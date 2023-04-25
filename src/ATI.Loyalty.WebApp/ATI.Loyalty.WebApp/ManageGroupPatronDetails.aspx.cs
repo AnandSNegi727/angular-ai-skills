@@ -1,6 +1,8 @@
 ﻿using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
+using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
@@ -35,7 +37,7 @@ namespace ATI.Loyalty.WebApp
         private const string GROUP_LIST_PAGE_INDEX = "GroupListPageIndex";
         private GroupPermissionInfo _objGroupPermission = null;        
 
-        enum RowIndex { ID = 0, UniversalPlayerID = 1, PlayerName = 2, Earner = 3, Redeemer = 4 }
+        enum RowIndex { ID = 0, UniversalPlayerID = 1, PlayerName = 2, Earner = 3, Redeemer = 4, Action = 5 }
 
         private int PageIndex
         {
@@ -49,20 +51,40 @@ namespace ATI.Loyalty.WebApp
             set => ViewState[GROUP_LIST] = value;
         }
 
-        public int GroupMasterId
+        private int GroupMasterId
         {
             get
             {
-                if (Request.QueryString["groupId"] != null
-                    && int.TryParse(Request.QueryString["groupId"].ToString(), out int groupMasterId))
+                int groupMasterId = 0;
+                var group = (Group)Session["GroupInfo"];
+                if (group != null)
                 {
-                    return groupMasterId;
+                    groupMasterId = group.GroupMasterID;
                 }
-                return 0;
+                return groupMasterId;
             }
         }
 
-        private bool IsRewardGroup => (Request.QueryString["isreward"] != null && Request.QueryString["isreward"] == "true");
+        private bool IsRewardGroup
+        {
+            get
+            {
+                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(GroupMasterId);
+                IEnumerable<GroupMasterBenefits> masterbenefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+                foreach (var selectedBenefit in selectedBenfits)
+                {
+                    var benefit = masterbenefits.FirstOrDefault(B => B.BenefitID == selectedBenefit.BenefitID);
+                    if (benefit != null)
+                    {
+                        if (benefit.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()))
+                        {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }
+        }
 
         #endregion
 
@@ -84,8 +106,12 @@ namespace ATI.Loyalty.WebApp
                 if (GroupMasterId > 0)
                 {
                     lblErrorMessage.Text = string.Empty;
-                    GroupPatrons = null;
+                    GroupPatrons = new List<GroupPlayer>();
                     LoadPlayers();
+                    if (!_objGroupPermission.GROUPMANAGEMENT || !IsRewardGroup)
+                    {
+                        SaveBtn.Enabled = false;
+                    }
                 }
             }
         }
@@ -166,7 +192,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
+                ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return ds;
@@ -198,7 +224,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
+                ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog("LoadPlayers", "ManageGroupPatronDetails", ex.Message);
             }
         }
@@ -207,27 +233,20 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<GroupPlayer> players = new List<GroupPlayer>();
-                if (GroupPatrons != null && GroupPatrons.Count > 0)
-                {
-                    gvPlayers.DataSource = GroupPatrons;
-                    gvPlayers.DataBind();                   
-                }
-                else
-                {
-                    LoadPlayers();
-                }
+                gvPlayers.DataSource = null;
+                gvPlayers.DataSource = GroupPatrons;
+                gvPlayers.DataBind();
             }
             catch (Exception ex)
             {
-                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
+                ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog("LoadPlayers", "ManageGroupPatronDetails", ex.Message);
             }
         }
 
         private List<GroupPlayer> GetPatrons(string PlayerIds = "", int top = 50, int skip = 0)
         {
-            List<GroupPlayer> players = GetPatronsFromServer(top:top, skip: skip);           
+            List<GroupPlayer> players = GetPatronsFromServer(PlayerIds, top: top, skip: skip);           
             if (GroupPatrons?.Any() == true)
             {
                 GroupPatrons.AddRange(players);
@@ -258,21 +277,33 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnDelete_Click(object sender, EventArgs e)
         {
-            DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
-            HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
-            int.TryParse(hdnRowIndex.Value, out int rowIndex);
-            if (GroupPatrons?.Any() == true)
+            try
             {
-                var deletedGroupContact = GroupPatrons[rowIndex - 1];
-                string errorMessage = string.Empty;
-                var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, deletedGroupContact.UniversalPlayerID, out errorMessage);
-                //Put the data                
-                if (result)
+                lblErrorMessage.Text = string.Empty;
+                DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
+                HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
+                int.TryParse(hdnRowIndex.Value, out int rowIndex);
+                if (GroupPatrons?.Any() == true)
                 {
-                    GroupPatrons.RemoveAt(rowIndex - 1);
-                    BindGridForPagination();
+                    var deletedGroupContact = GroupPatrons[rowIndex - 1];
+                    string errorMessage = string.Empty;
+                    var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, deletedGroupContact.UniversalPlayerID, out errorMessage);
+                    //Put the data                
+                    if (result)
+                    {
+                        GroupPatrons.RemoveAt(rowIndex - 1);
+                        lblErrorMessage.Text = Localize("PLAYER_DELETED_SUCCESSFULLY");
+                        lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                        BindGridForPagination();
+                    }
                 }
             }
+            catch(Exception ex)
+            {
+                ShowMessage(false, Globalize("GenericError"));
+                LoggingManager.WriteError(ex.Message);
+                BindGridForPagination();
+            }            
         }
 
         protected void OnSelectedIndexChanged(object sender, EventArgs e)
@@ -309,8 +340,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             var groupPatronToUpdate = GroupPatrons.Where(x => x.UniversalPlayerID == patron.UniversalPlayerID).FirstOrDefault();
                             groupPatronToUpdate.Earner = patron.IsEarner.GetValueOrDefault();
-                            groupPatronToUpdate.Redeemer = patron.IsRedeemer.GetValueOrDefault();
-                            gvPlayers.SelectedIndex = -1;
+                            groupPatronToUpdate.Redeemer = patron.IsRedeemer.GetValueOrDefault();                            
                             lblErrorMessage.Text = Localize("SAVE_SUCCESSFULLY");
                             lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                         }
@@ -319,9 +349,8 @@ namespace ATI.Loyalty.WebApp
                 BindGridForPagination();
             }
             catch (Exception ex)
-            {                
-                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS"); ;
-                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+            {
+                ShowMessage(false, Globalize("GenericError"));                
                 LoggingManager.WriteError(ex.Message);
                 BindGridForPagination();
             }
@@ -344,6 +373,13 @@ namespace ATI.Loyalty.WebApp
             return patron;
         }
 
+        private void ShowMessage(bool isSuccess, string msg)
+        {
+            lblErrorMessage.Text = string.Empty;
+            lblErrorMessage.Text = msg;
+            lblErrorMessage.ForeColor = isSuccess ? System.Drawing.Color.Green : System.Drawing.Color.Red;            
+        }
+
         private bool ValidateControl()
         {
             bool result = true;
@@ -354,13 +390,63 @@ namespace ATI.Loyalty.WebApp
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
+            if(!IsGroupPatronDetailsUnChanged())
+            {
+                lblErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
             return result;
+        }
+
+        public bool IsGroupPatronDetailsUnChanged()
+        {
+            bool isChanged = false;
+            try
+            {
+                var row = gvPlayers.SelectedRow;
+                if(row != null)
+                {                    
+                    var UniversalPlayerID = row.Cells[(int)RowIndex.UniversalPlayerID].Text;
+                    var playerExistInGroup = GroupPatrons.Where(x => x.UniversalPlayerID == UniversalPlayerID).FirstOrDefault();
+                    if(playerExistInGroup != null)
+                    {
+                        CheckBox chkEarner = (CheckBox)row.FindControl("chkEarner");
+                        var SelectedPlayerIsEarner = Convert.ToBoolean(chkEarner.Checked);
+
+                        CheckBox chkRedeemer = (CheckBox)row.FindControl("chkRedeemer");
+                        var SelectedPlayerIsRedeemer = Convert.ToBoolean(chkRedeemer.Checked);
+
+                        if (playerExistInGroup.Earner != SelectedPlayerIsEarner)
+                        {
+                            isChanged = true;
+                        }
+
+                        if (playerExistInGroup.Redeemer != SelectedPlayerIsRedeemer)
+                        {
+                            isChanged = true;
+                        }
+                    }
+                }                
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex.Message);
+            }
+            return isChanged;
         }
 
         protected void gvPlayers_RowDataBound(object sender, GridViewRowEventArgs e)
         {
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
+                if (!_objGroupPermission.GROUPMANAGEMENT)
+                {
+                    e.Row.Cells[(int)RowIndex.Earner].Enabled = false;
+                    e.Row.Cells[(int)RowIndex.Redeemer].Enabled = false;
+                    e.Row.Cells[(int)RowIndex.Action].Enabled = false;
+                }
+
                 e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvPlayers, "Select$" + e.Row.RowIndex);
 
                 if (e.Row.RowIndex == -1)
@@ -374,7 +460,7 @@ namespace ATI.Loyalty.WebApp
                 lnDownload.Visible = true;
                 if (lnDownload != null && lnDownload.Visible)
                     ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(lnDownload);
-            }
+            }            
         }
 
         protected override void Render(HtmlTextWriter writer)
@@ -409,7 +495,16 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                GetPatrons(skip: skip);
+                try
+                {
+                    lblErrorMessage.Text = string.Empty;
+                    GetPatrons(GetDistinctPlayerIdsToSearch(), skip: skip);                    
+                }
+                catch(Exception ex)
+                {
+                    ShowMessage(false, Globalize("GenericError"));
+                    LoggingManager.WriteError(ex.Message);
+                }
                 BindGridForPagination();
             }
         }
@@ -420,11 +515,12 @@ namespace ATI.Loyalty.WebApp
             {
                 lblErrorMessage.Text = string.Empty;
                 List<GroupPlayer> players = GetPatronsFromServer(GetDistinctPlayerIdsToSearch());                                
-                GroupPatrons = GroupPatrons.DistinctBy(x => x.Id).ToList();
+                GroupPatrons = players.DistinctBy(x => x.Id).ToList();
                 BindGridForPagination();
             }
             catch (Exception ex)
             {
+                ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
@@ -440,6 +536,16 @@ namespace ATI.Loyalty.WebApp
             return PlayersToSearch;
         }
 
+        private string GetSuffix(string suffix)
+        {
+            string Suffix = suffix;
+            if(suffix.Equals("N/A", StringComparison.OrdinalIgnoreCase) || suffix.Equals("None", StringComparison.OrdinalIgnoreCase))
+            {
+                Suffix = string.Empty;
+            }
+            return Suffix;
+        }
+
         private List<GroupPlayer> GetPatronsFromServer(string PlayerIds = "", int top = 50, int skip = 0)
         {
             List<GroupPlayer> players = new List<GroupPlayer>();
@@ -450,7 +556,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     Id = s.PlayerID.GetValueOrDefault(),
                     UniversalPlayerID = s.UniversalPlayerID,
-                    PlayerName = $"{s.FirstName} {s.MiddleName} {s.LastName} {s.Suffix}",
+                    PlayerName = $"{s.FirstName} {s.MiddleName} {s.LastName} " + GetSuffix(s.Suffix),
                     Earner = s.IsEarner.GetValueOrDefault(),
                     Redeemer = s.IsRedeemer.GetValueOrDefault()
                 }).ToList();

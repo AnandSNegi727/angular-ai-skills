@@ -27,7 +27,7 @@
                                                 <div class="row">
                                                     <div class="form-group col-3 col-md-3">
                                                         <asp:Label ID="lblPlayerSearch" runat="server" Text='<%$Resources:PLAYER_ID %>'></asp:Label>
-                                                        <asp:TextBox ID="txtPlayerSearch" CssClass="form-control form-control-sm disabled" runat="server" />
+                                                        <asp:TextBox ID="txtPlayerSearch" CssClass="form-control form-control-sm disabled" runat="server" onkeypress="return allowOnlyAlphaNumericAndComma(this,event)" />
                                                     </div>
                                                     <div class="col-3 col-md-3" style="padding-top: 23px;">
                                                         <asp:Button ID="SearchBtn" runat="server" Text="<%$Resources:SEARCH %>" CssClass="btn btn-sm btn-info" OnClick="SearchBtn_Click" />
@@ -55,7 +55,7 @@
 
                                                                 <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="<%$Resources:EARNER %>">
                                                                     <ItemTemplate>
-                                                                        <div class="text-right py-0 align-middle">
+                                                                        <div class="py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">
                                                                                 <asp:CheckBox ID="chkEarner" DataField="Earner"  runat="server" Checked='<%# Eval("Earner") %>'/>                                                                                                                     
                                                                             </div>
@@ -65,7 +65,7 @@
 
                                                                 <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="<%$Resources:REDEEMER %>">
                                                                     <ItemTemplate>
-                                                                        <div class="text-right py-0 align-middle">
+                                                                        <div class="py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">
                                                                                 <asp:CheckBox ID="chkRedeemer" DataField="Redeemer"  runat="server" Checked='<%# Eval("Redeemer") %>'/>                                                                                                                                                                                                                   
                                                                             </div>
@@ -75,7 +75,7 @@
 
                                                                 <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="Action">
                                                                     <ItemTemplate>
-                                                                        <div class="text-right py-0 align-middle">
+                                                                        <div class="py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">                                                                                
                                                                                 <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='<%$Resources:DELETE %>' OnClick="btnDelete_Click" />                                                                               
                                                                             </div>
@@ -131,8 +131,9 @@
     <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
-    <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
-    <link href="CSS/manage-group.css" rel="stylesheet" />
+    <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>    
+    <link href="CSS/manage-group.css" rel="stylesheet" />  
+    <script src="JS/utility.js" type="text/javascript"></script>
 
 </asp:Content>
 
