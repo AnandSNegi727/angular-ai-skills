@@ -177,4 +177,7 @@
   <data name="PLAYER_DELETED_SUCCESSFULLY" xml:space="preserve">
     <value>Player deleted successfully from group. </value>
   </data>
+  <data name="INFORMATION_FOR_SEARCH" xml:space="preserve">
+    <value>Please input player ids comma seperated for search.</value>
+  </data>
 </root>
