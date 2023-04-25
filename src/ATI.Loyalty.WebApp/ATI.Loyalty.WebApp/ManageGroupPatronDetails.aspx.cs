@@ -54,7 +54,7 @@ namespace ATI.Loyalty.WebApp
         {
             get
             {
-                int groupMasterId = 0;
+                int groupMasterId = 1;
                 var group = (Group)Session["GroupInfo"];
                 if (group != null)
                 {
@@ -88,7 +88,7 @@ namespace ATI.Loyalty.WebApp
                     lblErrorMessage.Text = string.Empty;
                     GroupPatrons = new List<GroupPlayer>();
                     LoadPlayers();
-                    if (!_objGroupPermission.GROUPMANAGEMENT)
+                    if (!_objGroupPermission.GROUPMANAGEMENT || !IsRewardGroup)
                     {
                         SaveBtn.Enabled = false;
                     }
@@ -478,6 +478,7 @@ namespace ATI.Loyalty.WebApp
             {
                 try
                 {
+                    lblErrorMessage.Text = string.Empty;
                     GetPatrons(skip: skip);                    
                 }
                 catch(Exception ex)
