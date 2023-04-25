@@ -51,6 +51,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             get => (ViewState["GroupMasterIds"] != null) ? (List<int>)ViewState["GroupMasterIds"] : new List<int>();
             set { ViewState["GroupMasterIds"] = value; }
         }
+        public bool IncludeExpiredGroups { get; set; } = true;
         public bool DownloadVisible { get; set; } = true;
         public int PageSize { get; set; } = 10;
         private const int PageVisible = 5;
@@ -71,6 +72,8 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void LoadGroupSearch()
         {
+            LoggingManager.WriteDebug($"LoadGroupSearch :: uc_GroupSearchView :: Loading search criteria pagesize {PageSize} startdate {StartDate} end date {EndDate} groupmasterid " +
+                $"{string.Join("," ,this.GroupMasterIds)}");
             grid_GroupList.CheckBoxVisible = CheckBoxVisible;
             grid_GroupList.PageSize = PageSize;
             if (DisableStartDate)
@@ -104,6 +107,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         public void btnSearchResult_Click(object sender, EventArgs e)
         {
+            LoadGroupSearch();
             lblErrorMessage.Text = string.Empty;
             grid_GroupList.ClearDataSource();
             grid_GroupList.ResetPageIndex();
@@ -418,6 +422,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 GroupTypeIDs = this.GetUIGroupTypes(),
                 GroupMasterIDs = groupMasterIds
             };
+            LoggingManager.WriteDebug($"GetUIGroups :: uc_GroupSearchView :: Get Groups for filter start date {txtStartDate.Text} end date {txtEndDate.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");
             var groupsData = ApiHelper.RestApiAccess.GetGroups(groupFilter).ToList<Group>();
             groups = groupsData.Select(x => new Groups.GroupModel
             {
@@ -435,7 +440,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private bool GetIncludeExpiredGroups()
         {
-            return this.IsPostBack;
+            return this.IsPostBack && IncludeExpiredGroups; 
         }
 
         private bool? GetUIStatuses()

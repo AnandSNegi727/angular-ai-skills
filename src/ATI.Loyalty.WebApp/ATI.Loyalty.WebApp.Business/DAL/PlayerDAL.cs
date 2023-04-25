@@ -889,7 +889,7 @@ namespace ATI.Loyalty.WebApp.Business
                         objPlayerInfo.JoinDate = DataParser.GetSafeDateTime(dataReader, "MemberSince", DateTime.MinValue);
                         objPlayerInfo.DATEOFBIRTH = DataParser.GetSafeDateTime(dataReader, "BirthDate", DateTime.MinValue);
                         objPlayerInfo.IsPlayerMerged = DataParser.GetSafeBool(dataReader, "IsMergedPayer", false);
-                        objPlayerInfo.SurvivorPlayerId = DataParser.GetSafeString(dataReader, "SurvivorPlayerId", string.Empty);
+                        objPlayerInfo.SurvivorPlayerId = DataParser.GetSafeString(dataReader, "SurvivorPlayerId", string.Empty).Trim();
                         objPlayerInfo.IsDiscreet = (dataReader["IsDiscreet"] != DBNull.Value);
                         objPlayerInfo.EnrollmentPropertyId = DataParser.GetSafeLong(dataReader, "EnrollmentPropertyId", 0);
                         objPlayerInfo.EnrollmentTypeId = DataParser.GetSafeLong(dataReader, "EnrollmentTypeId", 0);

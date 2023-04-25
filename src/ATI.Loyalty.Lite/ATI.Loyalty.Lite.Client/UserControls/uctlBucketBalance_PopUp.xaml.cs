@@ -5,7 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;
+using ATI.Loyalty.Lite.Client.Converter;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.ViewModel;
 using Infragistics.Controls.Grids;

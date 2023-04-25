@@ -166,12 +166,24 @@
     <value>Please select a player to update.</value>
   </data>
   <data name="SAVE_SUCCESSFULLY" xml:space="preserve">
-    <value>Player details saved successfully.</value>
+    <value>Player details saved successfully in group.</value>
   </data>
   <data name="CANCEL" xml:space="preserve">
     <value>Cancel</value>
   </data>
   <data name="DELETE" xml:space="preserve">
     <value>Delete</value>
+  </data>
+  <data name="PLAYER_DELETED_SUCCESSFULLY" xml:space="preserve">
+    <value>Player removed successfully from group. </value>
+  </data>
+  <data name="INFORMATION_FOR_SEARCH" xml:space="preserve">
+    <value>Please enter player id comma separated to search.</value>
+  </data>
+  <data name="MSG_ERROR_REMOVE_PLAYER" xml:space="preserve">
+    <value>An error occured while removing player from Group.</value>
+  </data>
+  <data name="MSG_ERROR_UPDATING_PLAYER" xml:space="preserve">
+    <value>An error occured while updating player in Group.</value>
   </data>
 </root>

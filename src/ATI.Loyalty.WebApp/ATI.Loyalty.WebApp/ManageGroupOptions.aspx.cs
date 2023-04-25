@@ -198,8 +198,8 @@ namespace ATI.Loyalty.WebApp
             VenueName = 9,
             CateringDateTime = 10,
             NoOfGuests = 11,
-            TotalCost = 12,
-            CompAmopunt = 13,
+            CompAmount = 12,
+            TotalCost = 13,       
             IsActive = 14,
             Notes = 15,
             Action = 16
@@ -1348,7 +1348,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.LocationName].Text = Localize("LOCATION");
                 e.Row.Cells[(int)RowIndex.VenueName].Text = Localize("VENUE");
                 e.Row.Cells[(int)RowIndex.NoOfGuests].Text = Localize("GUESTS");
-                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = Localize("COMPAMOUNT");
+                e.Row.Cells[(int)RowIndex.CompAmount].Text = Localize("COMPAMOUNT");
                 e.Row.Cells[(int)RowIndex.TotalCost].Text = Localize("TOTALCOST");
                 e.Row.Cells[(int)RowIndex.CateringDateTime].Text = Localize("DATETIME");
             }
@@ -1365,8 +1365,8 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.NoOfGuests].Font.Bold = true;
                 e.Row.Cells[(int)RowIndex.TotalCost].Text ="$" + TotalCost.ToString();
                 e.Row.Cells[(int)RowIndex.TotalCost].Font.Bold = true;
-                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = "$" + CompCost.ToString();
-                e.Row.Cells[(int)RowIndex.CompAmopunt].Font.Bold = true;
+                e.Row.Cells[(int)RowIndex.CompAmount].Text = "$" + CompCost.ToString();
+                e.Row.Cells[(int)RowIndex.CompAmount].Font.Bold = true;
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
             {
@@ -1383,10 +1383,10 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.Notes].ToolTip = e.Row.Cells[(int)RowIndex.Notes].Text;
                 e.Row.Cells[(int)RowIndex.Notes].Text = e.Row.Cells[(int)RowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.Notes].Text;         
                 e.Row.Cells[(int)RowIndex.NoOfGuests].Text = e.Row.Cells[(int)RowIndex.NoOfGuests].Text;
-                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = e.Row.Cells[(int)RowIndex.CompAmopunt].Text;
+                e.Row.Cells[(int)RowIndex.CompAmount].Text = e.Row.Cells[(int)RowIndex.CompAmount].Text;
                 e.Row.Cells[(int)RowIndex.TotalCost].Text = e.Row.Cells[(int)RowIndex.TotalCost].Text;
                 TotalCost += Convert.ToDecimal(e.Row.Cells[(int)RowIndex.TotalCost].Text);
-                CompCost += Convert.ToDecimal(e.Row.Cells[(int)RowIndex.CompAmopunt].Text);
+                CompCost += Convert.ToDecimal(e.Row.Cells[(int)RowIndex.CompAmount].Text);
             }
         }
         protected void CateringTypes_SelectedIndexChanged(object sender, EventArgs e)
@@ -1399,7 +1399,7 @@ namespace ATI.Loyalty.WebApp
             ddlLocation.SelectedValue = GroupCateringBenefits != null && GroupCateringBenefits.Any() ? GroupCateringBenefits.Where(x => x.LocationID.ToString() == row.Cells[(int)RowIndex.LocationID].Text)?.FirstOrDefault().LocationID.ToString() : "1";
             ddlVenue.SelectedValue = GroupCateringBenefits != null && GroupCateringBenefits.Any() ? GroupCateringBenefits.Where(x => x.VenueID.ToString() == row.Cells[(int)RowIndex.VenueID].Text)?.FirstOrDefault().VenueID.ToString() : "1";
             txtNoOfGuests.Text = row.Cells[(int)RowIndex.NoOfGuests].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.NoOfGuests].Text;
-            txtCompAmount.Text = row.Cells[(int)RowIndex.CompAmopunt].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.CompAmopunt].Text;
+            txtCompAmount.Text = row.Cells[(int)RowIndex.CompAmount].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.CompAmount].Text;
             txtTotalCost.Text = row.Cells[(int)RowIndex.TotalCost].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.TotalCost].Text;
             txtStartDate.Text = row.Cells[(int)RowIndex.CateringDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)RowIndex.CateringDateTime].Text).Date.ToShortDateString();
             txtStartTime.Text = row.Cells[(int)RowIndex.CateringDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)RowIndex.CateringDateTime].Text).TimeOfDay.ToString();
