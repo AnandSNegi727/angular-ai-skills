@@ -3001,16 +3001,40 @@ namespace ATI.Loyalty.WebApp
         {
             if (uc_GroupSearchView.Groups.Any())
             {
-                UpdateGroupDDL(uc_GroupSearchView.Groups);
+                UpdateGroups(uc_GroupSearchView.Groups);
             }
         }
 
-        private void UpdateGroupDDL(List<GroupModel> groups)
+        private void UpdateGroups(List<GroupModel> groups)
         {
             ucGroups.DataSource = groups.Where(x => x.Active).ToList();
             ucGroups.DisplayFieldName = "GroupName";
             ucGroups.DataKeyName = "GroupMasterID";
             ucGroups.DataBind();
+        }
+
+        protected void ucGroups_Deleting(object sender, EventArgs e)
+        {
+            try
+            {
+                DataListItem data = (DataListItem)(((System.Web.UI.Control)(sender)).Parent);
+                HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
+                int.TryParse(hdnDataKeyValue.Value, out var groupId);
+                uc_GroupSearchView.Groups.ForEach(x =>
+                {
+                    if (x.GroupMasterID.Equals(groupId))
+                    {
+                        x.Active = false;
+                    }
+                });
+
+                UpdateGroups(uc_GroupSearchView.Groups);
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
         }
     }
 }

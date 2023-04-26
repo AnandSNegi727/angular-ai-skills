@@ -678,12 +678,12 @@
                                                                 Text="Add Player" CssClass="btn btn-sm btn-primary sameBtnSize" />
                                                         </div>
                                                     </div>
-
+                                                    <hr />
                                                     <div class="row form-group">
                                                         <div class="form-group col-6 col-md-6">
                                                             <uc:ucCustom runat="server" ID="ucGroups"
                                                                 DeleteVisible="true"
-                                                                RepeatColumns="5" />
+                                                                RepeatColumns="5" OnDeleting="ucGroups_Deleting" />
                                                         </div>
                                                         <div class="form-group col-6 col-md-6">
                                                             <asp:Button ID="btnAddRemoveGroups" OnClick="btnAddRemoveGroups_Click" runat="server"
