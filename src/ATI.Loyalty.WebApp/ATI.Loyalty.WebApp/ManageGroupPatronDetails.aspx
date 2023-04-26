@@ -61,7 +61,7 @@
                                                                     <ItemTemplate>
                                                                         <div class="py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">
-                                                                                <asp:CheckBox ID="chkEarner" DataField="IsEarner" runat="server" Checked='<%# Eval("Earner") %>' />
+                                                                                <asp:CheckBox ID="chkEarner" DataField="IsEarner" runat="server" Checked='<%# Eval("IsEarner") %>' />
                                                                             </div>
                                                                         </div>
                                                                     </ItemTemplate>
@@ -71,7 +71,7 @@
                                                                     <ItemTemplate>
                                                                         <div class="py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">
-                                                                                <asp:CheckBox ID="chkRedeemer" DataField="IsRedeemer" runat="server" Checked='<%# Eval("Redeemer") %>' />
+                                                                                <asp:CheckBox ID="chkRedeemer" DataField="IsRedeemer" runat="server" Checked='<%# Eval("IsRedeemer") %>' />
                                                                             </div>
                                                                         </div>
                                                                     </ItemTemplate>
