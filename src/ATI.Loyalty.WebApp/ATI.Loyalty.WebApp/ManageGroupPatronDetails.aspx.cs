@@ -27,7 +27,7 @@ namespace ATI.Loyalty.WebApp
         private const string XLS_FORMAT = ".XLS";
         private const string REWARD_GROUP_PATRONS = "RewardGroupPatrons";
         private const string GROUP_PATRONS = "GroupPatrons";
-        private const string UNIVERSAL_PLAYER_ID = "Universal ID";
+        private const string PLAYER_ID = "Player ID";
         private const string PLAYER_NAME = "Player Name";
         private const string EARNER = "Earner";
         private const string REDEEMER = "Redeemer";
@@ -166,7 +166,7 @@ namespace ATI.Loyalty.WebApp
             {
                 DataTable dataTable = new DataTable(typeof(GroupPlayer).Name);
 
-                dataTable.Columns.Add(UNIVERSAL_PLAYER_ID);
+                dataTable.Columns.Add(PLAYER_ID);
                 dataTable.Columns.Add(PLAYER_NAME);
 
                 if (IsRewardGroup)
@@ -478,6 +478,10 @@ namespace ATI.Loyalty.WebApp
 
         private string GetSuffix(string suffix)
         {
+            if(string.IsNullOrEmpty(suffix))
+            {
+                suffix = string.Empty;
+            }
             string Suffix = suffix;
             if(suffix.Equals("N/A", StringComparison.OrdinalIgnoreCase) || suffix.Equals("None", StringComparison.OrdinalIgnoreCase))
             {
