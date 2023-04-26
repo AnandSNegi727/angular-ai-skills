@@ -411,6 +411,9 @@
   <data name="SCHEDULE" xml:space="preserve">
     <value>Schedule</value>
   </data>
+  <data name="SELECT" xml:space="preserve">
+    <value>Select</value>
+  </data>
   <data name="SELECT_ACCESS_TYPE" xml:space="preserve">
     <value>Please Select An Access Type.</value>
   </data>

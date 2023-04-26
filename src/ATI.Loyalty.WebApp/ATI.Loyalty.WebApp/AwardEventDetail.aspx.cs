@@ -2674,7 +2674,7 @@ namespace ATI.Loyalty.WebApp
 
                 var entity = new EventDefinitionInvitedEntity
                 {
-                    Blacklist = chkIsPlayerBlackList.Checked,
+                    Blacklist = radBtnAccessType.SelectedValue != "1",
                     EventDefinitionID = Event.ID,
                     UniversalPlayerID = Utitlity.StringModifier.AdjustUniversalPlayerIdLength(txtPlayerId.Text.Trim(), out externalPlayerID)
                 };
@@ -2977,5 +2977,40 @@ namespace ATI.Loyalty.WebApp
             txtRedemptionPeriodToTime.Text = string.Empty;
         }
         #endregion
+
+        protected void btnAddRemoveGroups_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                uc_GroupSearchView.ResetGridPageIndex();
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            
+        }
+
+        protected void btnCancelGroupPopup_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        protected void btnSelect_Click(object sender, EventArgs e)
+        {
+            if (uc_GroupSearchView.Groups.Any())
+            {
+                UpdateGroupDDL(uc_GroupSearchView.Groups);
+            }
+        }
+
+        private void UpdateGroupDDL(List<GroupModel> groups)
+        {
+            ucGroups.DataSource = groups.Where(x => x.Active).ToList();
+            ucGroups.DisplayFieldName = "GroupName";
+            ucGroups.DataKeyName = "GroupMasterID";
+            ucGroups.DataBind();
+        }
     }
 }
