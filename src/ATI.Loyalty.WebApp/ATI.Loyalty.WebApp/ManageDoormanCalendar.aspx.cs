@@ -1668,12 +1668,13 @@ namespace ATI.Loyalty.WebApp
         {
             var selectedMasterIDs = selectedGroupModels?.Select(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.GroupMasterIds = selectedMasterIDs;
-            UpdateGroupDDL();
+            uc_GroupSearchView.btnSearchResult_Click(null,null);
+            UpdateGroupDDL(selectedGroupModels);
         }
 
-        private void UpdateGroupDDL()
+        private void UpdateGroupDDL(List<GroupModel> selectedGroupModels)
         {
-            ddlGroups.DataSource = uc_GroupSearchView.Groups.Where(x=>x.Active).ToList();
+            ddlGroups.DataSource = selectedGroupModels.Where(x=>x.Active).ToList();
             ddlGroups.DisplayFieldName = "GroupName";
             ddlGroups.DataKeyName = "GroupMasterID";
             ddlGroups.DataBind();
@@ -2250,10 +2251,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnSelect_Click(object sender, EventArgs e)
         {
-            if (uc_GroupSearchView.Groups.Any())
-            {
-                UpdateGroupDDL();
-            }
+            UpdateGroupDDL(uc_GroupSearchView.Groups);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divDiscountCriteriaPopup');", true);
         }
         protected void uc_CustomDataList_Deleting(object sender, EventArgs e)
@@ -2267,7 +2265,7 @@ namespace ATI.Loyalty.WebApp
                 uc_GroupSearchView.IncludeExpiredGroups = false;
                 uc_GroupSearchView.btnSearchResult_Click(null, null);
 
-                UpdateGroupDDL();
+                UpdateGroupDDL(uc_GroupSearchView.Groups);
             }
             catch (Exception ex)
             {

@@ -1179,7 +1179,7 @@ namespace ATI.Loyalty.Doorman.DAL
                 db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
                 if (selectedProperty.HasValue)
                 {
-                    db.AddInParameter(cmd, "@PropertyID", DbType.Int64, doormanID);
+                    db.AddInParameter(cmd, "@PropertyID", DbType.Int64, selectedProperty.Value);
                 }
                 result = new DoormanAccess();
 
