@@ -54,11 +54,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public bool DownloadVisible { get; set; } = true;
         public int PageSize { get; set; } = 10;
         private const int PageVisible = 5;
-        public List<int> SelectedGroupMasterIds
-        {
-            get => (ViewState["SelectedGroupMasterIds"] != null) ? (List<int>)ViewState["SelectedGroupMasterIds"] : new List<int>();
-            set { ViewState["SelectedGroupMasterIds"] = value; }
-        }
+  
         protected void Page_Load(object sender, EventArgs e)
         {
             LoadGroupSearch();
