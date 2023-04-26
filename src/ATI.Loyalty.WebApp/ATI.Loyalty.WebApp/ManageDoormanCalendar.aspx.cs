@@ -107,6 +107,14 @@ namespace ATI.Loyalty.WebApp
         private readonly PropertyManager _objPropertyManager = new PropertyManager();
         private List<BucketInfo> BucketInfoCollection => BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
         private static List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> bucketViewInfo;
+        /// <summary>
+        /// The list of group model benfit ids previously saved/stored in database for a lounge
+        /// </summary>
+        private List<GroupModel> _selectedGroupModels
+        {
+            get => (ViewState["SelectedGroupModels"] != null) ? (List<GroupModel>)ViewState["SelectedGroupModels"] : null;
+            set => ViewState["SelectedGroupModels"] = value;
+        }
 
 
         /// <summary>
@@ -1639,7 +1647,8 @@ namespace ATI.Loyalty.WebApp
                 chkListBasedAccess.Checked = one.ListBasedAccess;
                 rblFreeEntryWithListAccess.SelectedValue = one.FreeEntryWithListAccess ? "1" : "0";
                 chkListBasedAccess.Enabled = true;
-                SyncGroupModelDDL(one?.GroupModels);
+                _selectedGroupModels = one?.GroupModels;
+                SyncGroupModelDDL(_selectedGroupModels);
                 chkListBasedAccess_CheckedChanged(null, null);
                 btnSaveList.Visible = true;
                 btnCancelList.Visible = true;
@@ -1660,7 +1669,6 @@ namespace ATI.Loyalty.WebApp
             uc_GroupSearchView.StartDate = string.Empty;
             uc_GroupSearchView.EndDate = string.Empty;
             uc_GroupSearchView.GroupMasterIds = new List<int>();
-            uc_GroupSearchView.IncludeExpiredGroups = false;
             uc_GroupSearchView.btnSearchResult_Click(null, null);
         }
 
@@ -1668,14 +1676,13 @@ namespace ATI.Loyalty.WebApp
         {
             var selectedMasterIDs = selectedGroupModels?.Select(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.GroupMasterIds = selectedMasterIDs;
-            uc_GroupSearchView.IncludeExpiredGroups = false;
             uc_GroupSearchView.btnSearchResult_Click(null,null);
-            UpdateGroupDDL(selectedGroupModels);
+            UpdateGroupDDL();
         }
 
-        private void UpdateGroupDDL(List<GroupModel> selectedGroupModels)
+        private void UpdateGroupDDL()
         {
-            ddlGroups.DataSource = selectedGroupModels.Where(x=>x.Active).ToList();
+            ddlGroups.DataSource = _selectedGroupModels.Where(x=>x.Active).ToList();
             ddlGroups.DisplayFieldName = "GroupName";
             ddlGroups.DataKeyName = "GroupMasterID";
             ddlGroups.DataBind();
@@ -1711,7 +1718,7 @@ namespace ATI.Loyalty.WebApp
                         OtherBenefitTypeID = DoormanID
                     }} ;
                     var userId = Convert.ToInt32(Session["LoginUserId"]);
-                    List<GroupModel> selectedGroups = uc_GroupSearchView.Groups.Where(x=>x.Active).ToList();
+                    List<GroupModel> selectedGroups = _selectedGroupModels.Where(x=>x.Active).ToList();
                     dal.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
                 }
                 lblMessageList.Text = Localize("DoormanAccessUpdateMsg"); 
@@ -2252,7 +2259,9 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnSelect_Click(object sender, EventArgs e)
         {
-            UpdateGroupDDL(uc_GroupSearchView.Groups);
+            _selectedGroupModels.AddRange(uc_GroupSearchView.Groups);
+            _selectedGroupModels =_selectedGroupModels.DistinctBy(x=>x.GroupMasterID).ToList();
+            UpdateGroupDDL();
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divDiscountCriteriaPopup');", true);
         }
         protected void uc_CustomDataList_Deleting(object sender, EventArgs e)
@@ -2263,10 +2272,10 @@ namespace ATI.Loyalty.WebApp
                 HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
                 int.TryParse(hdnDataKeyValue.Value, out var groupId);
                 uc_GroupSearchView.GroupMasterIds.Remove(groupId);
-                uc_GroupSearchView.IncludeExpiredGroups = false;
                 uc_GroupSearchView.btnSearchResult_Click(null, null);
-
-                UpdateGroupDDL(uc_GroupSearchView.Groups);
+                _selectedGroupModels.RemoveAll(x=> x.GroupMasterID.Equals(groupId));
+                _selectedGroupModels = _selectedGroupModels;
+                UpdateGroupDDL();
             }
             catch (Exception ex)
             {
