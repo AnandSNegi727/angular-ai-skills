@@ -122,7 +122,7 @@ namespace ATI.Loyalty.Rewards.DAL
 
         public static readonly string usp_UC_X_DoormanAccess_Get = "lng.usp_UC_X_Lounge_Get";
         public static readonly string usp_UC_X_DoormanAccess_Update = "lng.usp_UC_X_Lounge_Update";
-        public static readonly string usp_GroupOtherBenefits_mrg = "Groups.usp_GroupOtherBenefits_mrg_Sha";
+        public static readonly string usp_GroupOtherBenefits_mrg = "Groups.usp_GroupOtherBenefits_mrg";
 
         public static readonly string usp_UC_X_ExchangeExpirePeriodType_Get = "exc.usp_UC_X_ExchangeExpirePeriodType_Get";
         public static readonly string usp_UC_X_ExchangeSlotPlayConfig_Delete = "exc.usp_UC_X_ExchangeSlotPlayConfig_Delete";
