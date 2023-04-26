@@ -32,6 +32,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string BtnOptions = "btnOptions";
         private const string BtnPatrons = "btnPatrons";
         private const string BtnGroupBalanceRundown = "btnGroupBalanceRundown";
+        private const string BtnGroupGamingStatistics = "btnGroupGamingStatistics";
 
         #endregion
 
@@ -43,7 +44,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             ContactPerson = 2,
             Options = 3,
             Patrons = 4,
-            BalanceRunDown=5,
+            BalanceRunDown = 5,
+            GamingStatistics = 6,
         }
 
         #endregion
@@ -59,7 +61,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             btnGroup.CssClass = "nav-link";
             btnContactPerson.CssClass = "nav-link";
             btnOptions.CssClass = "nav-link";
-            btnPatrons.CssClass = "nav-link";            
+            btnPatrons.CssClass = "nav-link";
             btnGroupBalanceRundown.CssClass = "nav-link";
             switch (tabId)
             {
@@ -81,6 +83,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case 5:
                     btnGroupBalanceRundown.AddCssClass("active");
+                    break;
+
+                case 6:
+                    btnGroupGamingStatistics.AddCssClass("active");
                     break;
             }
         }
@@ -172,6 +178,20 @@ namespace ATI.Loyalty.WebApp.UserControls
                     DoLinkActivation(selected.ID);
                 }
             }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/GroupGamingStatistics.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                GroupGamingStatistics groupGamingStatistics = this.Page as GroupGamingStatistics;
+                if (groupGamingStatistics != null)
+                {
+                    Group_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
+            }
+
             else
             {
                 DoLinkActivation(selected.ID);
@@ -183,6 +203,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             btnGroup.CssClass = "nav-link";
             btnContactPerson.CssClass = "nav-link";
             btnOptions.CssClass = "nav-link";
+            btnGroupGamingStatistics.CssClass = "nav-link";
             btnPatrons.CssClass = "nav-link";           
             switch (selectedLinkButtonId)
             {
@@ -211,6 +232,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                     btnGroupBalanceRundown.AddCssClass("active");
                     Response.Redirect($"GroupBalanceRundown.aspx?tab={(int)GroupTabEnum.BalanceRunDown}", false);
                     break;
+
+                case BtnGroupGamingStatistics:
+                    btnGroupGamingStatistics.AddCssClass("active");
+                    Response.Redirect($"GroupGamingStatistics.aspx?tab={(int)GroupTabEnum.GamingStatistics}", false);
+                    break;
+
             }
         }
 
@@ -238,6 +265,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                     Response.Redirect($"GroupBalanceRundown.aspx?tab={(int)GroupTabEnum.BalanceRunDown}");
                     break;
 
+                case BtnGroupGamingStatistics:
+                    Response.Redirect($"GroupGamingStatistics.aspx?tab={(int)GroupTabEnum.GamingStatistics}");
+                    break;
             }
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);
         }

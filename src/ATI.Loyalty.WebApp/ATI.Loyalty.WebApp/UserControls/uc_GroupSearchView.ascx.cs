@@ -51,6 +51,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             get => (ViewState["GroupMasterIds"] != null) ? (List<int>)ViewState["GroupMasterIds"] : new List<int>();
             set { ViewState["GroupMasterIds"] = value; }
         }
+        public bool IncludeExpiredGroups { get; set; } = true;
         public bool DownloadVisible { get; set; } = true;
         public int PageSize { get; set; } = 10;
         private const int PageVisible = 5;
@@ -108,6 +109,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         public void btnSearchResult_Click(object sender, EventArgs e)
         {
+            LoadGroupSearch();
             lblErrorMessage.Text = string.Empty;
             grid_GroupList.ClearDataSource();
             grid_GroupList.ResetPageIndex();
@@ -449,7 +451,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private bool GetIncludeExpiredGroups()
         {
-            return (GetUIStatuses().HasValue) ? !GetUIStatuses().HasValue : true;
+            return this.IsPostBack && IncludeExpiredGroups; 
         }
 
         private bool? GetUIStatuses()
