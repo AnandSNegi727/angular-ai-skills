@@ -2260,6 +2260,8 @@ namespace ATI.Loyalty.WebApp
         protected void btnSelect_Click(object sender, EventArgs e)
         {
             _selectedGroupModels = uc_GroupSearchView.Groups.Where(x => x.Active).ToList();
+            uc_GroupSearchView.GroupMasterIds = _selectedGroupModels.Select(x => x.GroupMasterID).ToList();
+            uc_GroupSearchView.btnSearchResult_Click(null, null);
             UpdateGroupDDL();
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divDiscountCriteriaPopup');", true);
         }
