@@ -52,7 +52,7 @@
                     parent.showModelPopup('Search Schedule', 'TourSearch.aspx?Child=0', '', '', '', '520px');
                     break;
                 case 'VIEWTOURDETAILS':
-                    parent.showModelPopup('View Tour', 'ViewTourDetails.aspx?Child=0', '', '', '', '550px');
+                    parent.showModelPopup('View Tour', 'ViewTourDetails.aspx?Child=0', '', '', 'lg', '550px');
                     break;
             }
         }
