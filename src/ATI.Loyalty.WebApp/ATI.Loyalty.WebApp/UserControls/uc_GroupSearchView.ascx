@@ -145,7 +145,7 @@
                                             OnPageIndexChanging="grid_GroupList_OnPageIndexChanging"
                                             OnCheckBoxClick="grid_GroupList_CheckBoxClick"
                                             OnRowDataBound="grid_GroupList_RowDataBound" 
-                                            ActionVisible="false" CheckBoxVisible="false" 
+                                            ActionVisible="false" CheckBoxVisible="true" 
                                             OnCheckedChanged="chkActive_CheckedChanged"
                                             OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
                                             OnPositiveClicking="grid_GroupList_ViewClicking"

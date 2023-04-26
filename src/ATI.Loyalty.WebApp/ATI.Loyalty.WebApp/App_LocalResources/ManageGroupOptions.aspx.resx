@@ -151,7 +151,7 @@
     <value>Group catering updated successfully.</value>
   </data>
   <data name="COMPAMOUNT" xml:space="preserve">
-    <value>Internal Cost($)</value>
+    <value>Internal Cost ($)</value>
   </data>
   <data name="CONFIGURE" xml:space="preserve">
     <value>Configure</value>
@@ -170,6 +170,9 @@
   </data>
   <data name="DATE_ERROR" xml:space="preserve">
     <value>Please enter Date.</value>
+  </data>
+  <data name="DATE_TIME" xml:space="preserve">
+    <value>Date/Time</value>
   </data>
   <data name="DELETE" xml:space="preserve">
     <value>Delete</value>

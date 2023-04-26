@@ -1118,7 +1118,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)TransportationRowIndex.VendorName].Text = Localize("VENDOR");
                 e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = Localize("UNITS");
                 e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = Localize("TOTALCOST");
-                e.Row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text = Localize("DATETIME");
+                e.Row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text = Localize("DATE_TIME");
             }
             else if (e.Row.RowType == DataControlRowType.Footer)
             {
@@ -1324,7 +1324,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.NoOfGuests].Text = Localize("GUESTS");
                 e.Row.Cells[(int)RowIndex.CompAmount].Text = Localize("COMPAMOUNT");
                 e.Row.Cells[(int)RowIndex.TotalCost].Text = Localize("TOTALCOST");
-                e.Row.Cells[(int)RowIndex.CateringDateTime].Text = Localize("DATETIME");
+                e.Row.Cells[(int)RowIndex.CateringDateTime].Text = Localize("DATE_TIME");
             }
             else if (e.Row.RowType == DataControlRowType.Footer)
             {
@@ -1429,14 +1429,16 @@ namespace ATI.Loyalty.WebApp
             var cateringTypeOption = GroupMasterConfigurationCollection.FirstOrDefault(x => x.ConfigName.Equals("CateringType", StringComparison.InvariantCultureIgnoreCase));
             if (cateringTypeOption != null)
             {
-                cateringTypes = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(cateringTypeOption.MasterConfigID);               
-                 UIUtility.BindDropDown(ddlCateringType, cateringTypes, "OptionName", "MasterConfigDetailID");         
+                cateringTypes = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(cateringTypeOption.MasterConfigID);
+                cateringTypes = cateringTypes?.Where(x => x.Active == true).ToList();
+                UIUtility.BindDropDown(ddlCateringType, cateringTypes, "OptionName", "MasterConfigDetailID");         
             }
 
             var venueOptions = GroupMasterConfigurationCollection.FirstOrDefault(x => x.ConfigName.Equals("Venue", StringComparison.InvariantCultureIgnoreCase));
             if (venueOptions != null)
             {
                 venues = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(venueOptions.MasterConfigID);
+                venues = venues?.Where(x => x.Active == true).ToList();
                 UIUtility.BindDropDown(ddlVenue, venues, "OptionName", "MasterConfigDetailID");
             }
 
@@ -1444,6 +1446,7 @@ namespace ATI.Loyalty.WebApp
             if (locationOptions != null)
             {
                 locations = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(locationOptions.MasterConfigID);
+                locations = locations?.Where(x => x.Active == true).ToList();
                 UIUtility.BindDropDown(ddlLocation, locations, "OptionName", "MasterConfigDetailID");
             }
 
@@ -1538,19 +1541,23 @@ namespace ATI.Loyalty.WebApp
                     lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }
-                if (Convert.ToDateTime(txtStartDate.Text) + DateTime.Parse(txtStartTime.Text).TimeOfDay < DateTime.Now)
-                {
-                    lblCateringErrorMessage.Text = Localize("INVALID_DATETIME");
-                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
-                    return false;
-
-                }
                 DateTime? startDate = null;
                 var group = (Group)Session["GroupInfo"];
                 if (group != null)
                 {
                     startDate = group.StartDate;
                 }
+                if(startDate != null && startDate > DateTime.Now)
+                {
+                    if (Convert.ToDateTime(txtStartDate.Text) + DateTime.Parse(txtStartTime.Text).TimeOfDay < DateTime.Now)
+                    {
+                        lblCateringErrorMessage.Text = Localize("INVALID_DATETIME");
+                        lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                        return false;
+
+                    }
+                }
+                              
                 if (startDate != null && DateTime.Parse(txtStartDate.Text).Date < startDate)
                 {
                     lblCateringErrorMessage.Text = Localize("INVALID_GROUPDATETIME");
@@ -1672,6 +1679,7 @@ namespace ATI.Loyalty.WebApp
             if (transportationTypeOption != null)
             {
                 transportationTypes = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(transportationTypeOption.MasterConfigID);
+                transportationTypes = transportationTypes?.Where(x => x.Active == true).ToList();
                 UIUtility.BindDropDown(ddlTransportationType, transportationTypes, "OptionName", "MasterConfigDetailID");
             }
 
@@ -1679,6 +1687,7 @@ namespace ATI.Loyalty.WebApp
             if (vendorOptions != null)
             {
                 vendors = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(vendorOptions.MasterConfigID);
+                vendors = vendors?.Where(x => x.Active == true).ToList();
                 UIUtility.BindDropDown(ddlVendor, vendors, "OptionName", "MasterConfigDetailID");
             }
             GroupTransportationBenefits = ApiHelper.RestApiAccess.GetGroupTransportationBenefits(masterGroupId);
@@ -1754,13 +1763,6 @@ namespace ATI.Loyalty.WebApp
                     lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }
-                if (Convert.ToDateTime(txtTransportationStartDate.Text) + DateTime.Parse(txtTransportationStartTime.Text).TimeOfDay < DateTime.Now)
-                {
-                    lblTransportationErrorMessage.Text = Localize("INVALID_DATETIME");
-                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
-                    return false;
-
-                }
 
                 DateTime? startDate = null;
                 var group = (Group)Session["GroupInfo"];
@@ -1768,6 +1770,17 @@ namespace ATI.Loyalty.WebApp
                 {
                     startDate = group.StartDate;
                 }
+                if(startDate != null && startDate > DateTime.Now)
+                {
+                    if (Convert.ToDateTime(txtTransportationStartDate.Text) + DateTime.Parse(txtTransportationStartTime.Text).TimeOfDay < DateTime.Now)
+                    {
+                        lblTransportationErrorMessage.Text = Localize("INVALID_DATETIME");
+                        lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                        return false;
+
+                    }
+                }
+                
                 if(startDate != null && DateTime.Parse(txtTransportationStartDate.Text).Date < startDate)
                 {
                     lblTransportationErrorMessage.Text = Localize("INVALID_GROUPDATETIME");
@@ -1927,20 +1940,22 @@ namespace ATI.Loyalty.WebApp
                     lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }
-
-                if (Convert.ToDateTime(txtOtherStartDate.Text) + DateTime.Parse(txtOtherStartTime.Text).TimeOfDay < DateTime.Now)
-                {
-                    lblOthersNShowErrorMessage.Text = Localize("INVALID_DATETIME");
-                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
-                    return false;
-
-                }
                 DateTime? startDate = null;
                 var group = (Group)Session["GroupInfo"];
                 if (group != null)
                 {
                     startDate = group.StartDate;
                 }
+                if(startDate != null && startDate > DateTime.Now)
+                {
+                    if (Convert.ToDateTime(txtOtherStartDate.Text) + DateTime.Parse(txtOtherStartTime.Text).TimeOfDay < DateTime.Now)
+                    {
+                        lblOthersNShowErrorMessage.Text = Localize("INVALID_DATETIME");
+                        lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                        return false;
+                    }
+                }              
+               
                 if (startDate != null && DateTime.Parse(txtOtherStartDate.Text).Date < startDate)
                 {
                     lblOthersNShowErrorMessage.Text = Localize("INVALID_GROUPDATETIME");
@@ -2009,6 +2024,7 @@ namespace ATI.Loyalty.WebApp
             if (venueOptions != null)
             {
                 venues = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(venueOptions.MasterConfigID);
+                venues = venues?.Where(x => x.Active == true).ToList();
                 UIUtility.BindDropDown(ddlOtherVenue, venues, "OptionName", "MasterConfigDetailID");
             }
 
@@ -2016,6 +2032,7 @@ namespace ATI.Loyalty.WebApp
             if (locationOptions != null)
             {
                 locations = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(locationOptions.MasterConfigID);
+                locations = locations?.Where(x => x.Active == true).ToList();
                 UIUtility.BindDropDown(ddlOtheLocation, locations, "OptionName", "MasterConfigDetailID");
             }
             GroupOtherBenefits = ApiHelper.RestApiAccess.GetGroupOtherBenefits(masterGroupId, benefitId);
@@ -2150,7 +2167,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)OtherBenefitsRowIndex.NumberOfUnits].Text = Localize("GUESTS");
                 e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text = Localize("COMPAMOUNT");
                 e.Row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text = Localize("TOTALCOST");
-                e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitDateTime].Text = Localize("DATETIME");
+                e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitDateTime].Text = Localize("DATE_TIME");
             }
             else if (e.Row.RowType == DataControlRowType.Footer)
             {
