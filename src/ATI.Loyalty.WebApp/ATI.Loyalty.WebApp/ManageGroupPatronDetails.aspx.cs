@@ -183,8 +183,8 @@ namespace ATI.Loyalty.WebApp
 
                     if (IsRewardGroup)
                     {
-                        values[2] = item.Earner ? YES : NO;
-                        values[3] = item.Redeemer ? YES : NO;
+                        values[2] = item.IsEarner ? YES : NO;
+                        values[3] = item.IsRedeemer ? YES : NO;
                     }
                     dataTable.Rows.Add(values);
                 }
@@ -325,8 +325,8 @@ namespace ATI.Loyalty.WebApp
                         if (result)
                         {
                             var groupPatronToUpdate = GroupPatrons.Where(x => x.UniversalPlayerID == patron.UniversalPlayerID).FirstOrDefault();
-                            groupPatronToUpdate.Earner = patron.IsEarner.GetValueOrDefault();
-                            groupPatronToUpdate.Redeemer = patron.IsRedeemer.GetValueOrDefault();                             
+                            groupPatronToUpdate.IsEarner = patron.IsEarner.GetValueOrDefault();
+                            groupPatronToUpdate.IsRedeemer = patron.IsRedeemer.GetValueOrDefault();                             
                             lblErrorMessage.Text = Localize("SAVE_SUCCESSFULLY");
                             lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                         }
@@ -424,12 +424,12 @@ namespace ATI.Loyalty.WebApp
                         CheckBox chkRedeemer = (CheckBox)row.FindControl("chkRedeemer");
                         var SelectedPlayerIsRedeemer = Convert.ToBoolean(chkRedeemer.Checked);
 
-                        if (playerExistInGroup.Earner != SelectedPlayerIsEarner)
+                        if (playerExistInGroup.IsEarner != SelectedPlayerIsEarner)
                         {
                             isChanged = true;
                         }
 
-                        if (playerExistInGroup.Redeemer != SelectedPlayerIsRedeemer)
+                        if (playerExistInGroup.IsRedeemer != SelectedPlayerIsRedeemer)
                         {
                             isChanged = true;
                         }
@@ -501,8 +501,8 @@ namespace ATI.Loyalty.WebApp
                     Id = s.PlayerID.GetValueOrDefault(),
                     UniversalPlayerID = s.UniversalPlayerID,
                     PlayerName = $"{s.FirstName} {s.MiddleName} {s.LastName} " + GetSuffix(s.Suffix),
-                    Earner = s.IsEarner.GetValueOrDefault(),
-                    Redeemer = s.IsRedeemer.GetValueOrDefault()
+                    IsEarner = s.IsEarner.GetValueOrDefault(),
+                    IsRedeemer = s.IsRedeemer.GetValueOrDefault()
                 }).ToList();
                 players = players.OrderBy(p => p.PlayerName).ToList();                
             }
