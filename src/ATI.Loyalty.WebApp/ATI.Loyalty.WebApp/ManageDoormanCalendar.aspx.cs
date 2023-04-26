@@ -1668,6 +1668,7 @@ namespace ATI.Loyalty.WebApp
         {
             var selectedMasterIDs = selectedGroupModels?.Select(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.GroupMasterIds = selectedMasterIDs;
+            uc_GroupSearchView.IncludeExpiredGroups = false;
             uc_GroupSearchView.btnSearchResult_Click(null,null);
             UpdateGroupDDL(selectedGroupModels);
         }
