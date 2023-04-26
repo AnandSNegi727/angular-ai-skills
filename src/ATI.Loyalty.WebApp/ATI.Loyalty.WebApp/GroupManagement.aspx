@@ -136,8 +136,11 @@
                                                 <div class="col-11 col-md-11 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
                                                     <asp:Button ID="btnCopyGroups" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CopyGroups %>" ToolTip="<%$Resources:CopyGroups %>" />                                                    
                                                 </div>
+                                                <div class="col-11 col-md-11 offset-md-1" style="margin-top:10px; position: relative; text-align: right">
+                                                    <asp:Label ID="lblErrorMessage" runat="server"></asp:Label>
+                                                </div>
                                             </asp:Panel>
-                                                    <asp:Panel ID="pnlMasterOptions" Width="100%" runat="server" Visible="false">
+                                            <asp:Panel ID="pnlMasterOptions" Width="100%" runat="server" Visible="false">
                                                 <uc2:uc_MasterOptions runat="server" ID="uc_MasterOption" />
                                             </asp:Panel>
                                             

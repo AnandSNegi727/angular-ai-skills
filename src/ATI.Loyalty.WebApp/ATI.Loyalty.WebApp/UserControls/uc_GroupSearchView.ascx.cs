@@ -42,7 +42,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public bool DisableEndDate { get; set; } = false;
         public string StartDate { get; set; }
         public string EndDate { get; set; }
-        public bool CheckBoxVisible { get; set; } = false;
+        public bool CheckBoxVisible { get; set; } = true;
         public bool StatusVisible { get; set; } = true;
         public bool PositiveActionVisible { get; set; } = true;
         public bool StatusEnabled { get; set; } = true;
@@ -55,6 +55,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public bool DownloadVisible { get; set; } = true;
         public int PageSize { get; set; } = 10;
         private const int PageVisible = 5;
+  
         protected void Page_Load(object sender, EventArgs e)
         {
             LoadGroupSearch();
@@ -63,6 +64,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 this.SetActiveUIStatus();
                 this.SetUIGroupTypes();
                 btnSearchResult_Click(sender, e);
+                Session["CopiedGroupMasterIds"] = null;
             }
             else
             {
@@ -145,6 +147,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 LinkButton viewGroupButttom = (LinkButton)sender;
                 GridViewRow group = (GridViewRow)viewGroupButttom.NamingContainer;
                 var id = group.Cells[(int)RowIndex.GroupMasterID].Text;
+                Session["CopiedGroupMasterIds"] = null;
                 Session["GroupMasterId"] = id;
                 Response.Redirect($"ManageGroupDefinition.aspx?tab=1", false);
                 Context.ApplicationInstance.CompleteRequest();
@@ -211,9 +214,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                 HiddenField hdnRow = (HiddenField)data.FindControl("hdnRowIndex");
                 CheckBox chkActive = (CheckBox)data.FindControl("chkActive");
                 int.TryParse(hdnRow.Value, out int rowIndex);
+                if(Session["CopiedGroupMasterIds"] == null)
+                {
+                    Session["CopiedGroupMasterIds"] = new List<int>();
+                }
                 if (Groups?.Any() == true)
                 {
                     Groups[rowIndex - 1].Active = !Groups[rowIndex - 1].Active;
+                    var groupMasterIds = (List<int>)Session["CopiedGroupMasterIds"];
+                    groupMasterIds.Add(Groups[rowIndex - 1].GroupMasterID);
+                    Session["CopiedGroupMasterIds"] = groupMasterIds;
                     Groups = Groups;
                 }
                 BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
@@ -335,6 +345,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         {
                             CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
                             chkActive.Checked = Groups.FirstOrDefault(x => x.GroupMasterID.ToString().Equals(e.Row.Cells[(int)RowIndex.GroupMasterID].Text)).Active;
+                            chkActive.AddCssClass("ml-3");
                         }
                     }
                     break;
