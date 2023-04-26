@@ -1266,6 +1266,13 @@ namespace ATI.Loyalty.Doorman.DAL
                 }
                 var tGroupMasterID = new DataTable();
                 tGroupMasterID.Columns.Add("GroupMasterID", typeof(int));
+                if (!groupModels.Any())
+                {
+                    groupModels.Add(new GroupModel()
+                    {
+                        GroupMasterID = 0
+                    });
+                }
                 foreach (var groupModel in groupModels)
                 {
                     var tGroupMasterIDRow = tGroupMasterID.NewRow();
@@ -1291,8 +1298,15 @@ namespace ATI.Loyalty.Doorman.DAL
                         cmd.Parameters.Add(new SqlParameter("@IsMultiGroupAllowed", 1));
                         cmd.Parameters.Add(new SqlParameter("@UserId", userId));
                         cmd.Parameters.Add(new SqlParameter("@BenefitDateTime", groupOptionBenefitRequest.BenefitDateTime));
-                        cmd.ExecuteNonQuery();
-                        transaction.Commit();
+                        try
+                        {
+                            cmd.ExecuteNonQuery();
+                            transaction.Commit();
+                        }
+                        catch (Exception)
+                        {
+                            transaction.Rollback();
+                        }
                     }
                 }
 
