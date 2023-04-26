@@ -51,7 +51,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             get => (ViewState["GroupMasterIds"] != null) ? (List<int>)ViewState["GroupMasterIds"] : new List<int>();
             set { ViewState["GroupMasterIds"] = value; }
         }
-        public bool IncludeExpiredGroups { get; set; } = true;
+        public bool IncludeExpiredGroups
+        {
+            get => (ViewState["IncludeExpiredGroups"] != null) ? (bool)ViewState["IncludeExpiredGroups"] : true;
+            set { ViewState["IncludeExpiredGroups"] = value; }
+        }
         public bool DownloadVisible { get; set; } = true;
         public int PageSize { get; set; } = 10;
         private const int PageVisible = 5;
