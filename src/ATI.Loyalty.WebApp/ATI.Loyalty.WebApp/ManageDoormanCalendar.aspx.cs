@@ -23,6 +23,10 @@ using ATI.Loyalty.WebApp.Utils;
 using ATI.Loyalty.Doorman.DAL;
 using ATI.Loyalty.Doorman.Data;
 using ATI.Loyalty.Common.Sql;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.WebApp.Common;
+using System.Reflection;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -87,6 +91,10 @@ namespace ATI.Loyalty.WebApp
         /// The doorman calendar manage whitelist
         /// </summary>
         private const string DOORMAN_CALENDAR_MANAGE_WHITELIST = "Doorman Calendar Control - Manage Included List";
+        /// <summary>
+        /// The list of group model benfit ids previously saved/stored in database for a lounge
+        /// </summary>
+        private List<int> _savedGroupModelBenefitIDs = new List<int>();
         #endregion
 
         #region " Private Variables"
@@ -1629,11 +1637,14 @@ namespace ATI.Loyalty.WebApp
                 btnBlackListCount.Text = dal.GetInvitedPlayersCount(DoormanID, true).ToString();
                 txtBrowserBlacklist.Text = btnBlackListCount.Text;
                 txtFindPlayerBlacklist.Text = btnBlackListCount.Text;
-
-                DoormanAccess one = dal.GetDoormanAccess(DoormanID);
+                ResetGroupSearchView();
+                var selectedProperty = Convert.ToInt64(ddlLocation.SelectedValue);
+                DoormanAccess one = dal.GetDoormanAccess(DoormanID, selectedProperty);
                 chkListBasedAccess.Checked = one.ListBasedAccess;
                 rblFreeEntryWithListAccess.SelectedValue = one.FreeEntryWithListAccess ? "1" : "0";
                 chkListBasedAccess.Enabled = true;
+                _savedGroupModelBenefitIDs = one?.GroupModels.Select(x => x.GroupBenefitID).ToList();
+                SyncGroupModelDDL(one?.GroupModels);
                 chkListBasedAccess_CheckedChanged(null, null);
                 btnSaveList.Visible = true;
                 btnCancelList.Visible = true;
@@ -1648,6 +1659,36 @@ namespace ATI.Loyalty.WebApp
                 btnCancelList.Visible = false;
             }
         }
+
+        private void ResetGroupSearchView()
+        {
+            uc_GroupSearchView.StartDate = default(Nullable<DateTime>).ToString();
+            uc_GroupSearchView.EndDate = default(Nullable<DateTime>).ToString();
+            uc_GroupSearchView.GroupMasterIds = new List<int>();
+            uc_GroupSearchView.btnSearchResult_Click(null, null);
+        }
+
+        private void SyncGroupModelDDL(List<GroupModel> selectedGroupModels)
+        {
+            var selectedMasterIDs = selectedGroupModels?.Select(x => x.GroupMasterID).ToArray();
+            uc_GroupSearchView.Groups.ForEach(group =>
+            {
+                if (selectedMasterIDs != null && group.GroupMasterID.IsIn(selectedMasterIDs))
+                {
+                    group.Active = true;
+                }
+            });
+            UpdateGroupDDL();
+        }
+
+        private void UpdateGroupDDL()
+        {
+            ddlGroups.DataSource = uc_GroupSearchView.Groups.Where(x=>x.Active).ToList();
+            ddlGroups.DisplayFieldName = "GroupName";
+            ddlGroups.DataKeyName = "GroupMasterID";
+            ddlGroups.DataBind();
+        }
+
         /// <summary>
         /// Handles the Click event of the btnSaveList control.
         /// </summary>
@@ -1666,6 +1707,27 @@ namespace ATI.Loyalty.WebApp
                 one.FreeEntryWithListAccess = rblFreeEntryWithListAccess.SelectedValue == "1";
                 one.UpdatedBy = objSessionInfo.LoginName;
                 dal.UpdateDoormanAccess(one);
+                List<GroupMasterBenefits> masterBenefits = ApiHelper.RestApiAccess.GetMasterBenefits();
+                var benfitID = masterBenefits?.FirstOrDefault(x => x.BenefitName.Equals("Doorman", StringComparison.InvariantCultureIgnoreCase))?.BenefitID;
+                if (benfitID != null)
+                {
+                    GroupOptionBenefitRequest groupOptionBenefitRequest = new GroupOptionBenefitRequest();
+                    groupOptionBenefitRequest.BenefitDateTime = DateTime.Now;
+                    groupOptionBenefitRequest.GroupBenefits = new List<GroupBenefit>();
+                    _savedGroupModelBenefitIDs.ForEach(x =>
+                    {
+                        var groupBenefit = new GroupBenefit()
+                        {
+                            BenefitID = benfitID.Value,
+                            OtherBenefitTypeID = DoormanID,
+                            GroupBenefitID = x
+                        };
+                        groupOptionBenefitRequest.GroupBenefits.Add(groupBenefit);
+                    });
+                    var userId = Convert.ToInt32(Session["LoginUserId"]);
+                    List<GroupModel> selectedGroups = uc_GroupSearchView.Groups.Where(x=>x.Active).ToList();
+                    dal.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
+                }
                 lblMessageList.Text = Localize("DoormanAccessUpdateMsg"); 
                 lblMessageList.ForeColor = System.Drawing.Color.Green;
             }
@@ -2191,5 +2253,46 @@ namespace ATI.Loyalty.WebApp
 
         #endregion
 
+        protected void btnAddGroup_Click(object sender, EventArgs e)
+        {
+            uc_GroupSearchView.ResetGridPageIndex();
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
+        }
+
+        protected void btnCancelGroupPopup_Click(object sender, EventArgs e)
+        {
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
+        }
+
+        protected void btnSelect_Click(object sender, EventArgs e)
+        {
+            if (uc_GroupSearchView.Groups.Any())
+            {
+                UpdateGroupDDL();
+            }
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divDiscountCriteriaPopup');", true);
+        }
+        protected void uc_CustomDataList_Deleting(object sender, EventArgs e)
+        {
+            try
+            {
+                DataListItem data = (DataListItem)(((System.Web.UI.Control)(sender)).Parent);
+                HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
+                int.TryParse(hdnDataKeyValue.Value, out var groupId);
+                uc_GroupSearchView.Groups.ForEach(x =>
+                {
+                    if (x.GroupMasterID.Equals(groupId))
+                    {
+                        x.Active = false;
+                    }
+                });
+
+                UpdateGroupDDL();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
     }
 }

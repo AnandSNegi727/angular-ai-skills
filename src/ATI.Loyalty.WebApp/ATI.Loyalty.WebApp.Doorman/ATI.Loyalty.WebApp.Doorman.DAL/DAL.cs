@@ -10,7 +10,8 @@ using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Rewards.DAL.Utilities;
 using System.Data.SqlClient;
 using ATI.Loyalty.Common.Shared;
-
+using ATI.Loyalty.WebApp.Entity;
+using BoGroup = ATI.Loyalty.Models.BO.Group;
 namespace ATI.Loyalty.Doorman.DAL
 {
     public class DoormanDAL
@@ -1167,7 +1168,7 @@ namespace ATI.Loyalty.Doorman.DAL
         #endregion 
 
         #region Doorman Access
-        public DoormanAccess GetDoormanAccess(long doormanID)
+        public DoormanAccess GetDoormanAccess(long doormanID, long? selectedProperty)
         {
             DoormanAccess result = null;
 
@@ -1176,7 +1177,10 @@ namespace ATI.Loyalty.Doorman.DAL
                 var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_X_DoormanAccess_Get);
 
                 db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
-
+                if (selectedProperty.HasValue)
+                {
+                    db.AddInParameter(cmd, "@PropertyID", DbType.Int64, doormanID);
+                }
                 result = new DoormanAccess();
 
                 using (var reader = db.ExecuteReader(cmd))
@@ -1186,6 +1190,10 @@ namespace ATI.Loyalty.Doorman.DAL
                         result.ID = SafeDataUtil.SafeLong(reader["ID"]);
                         result.ListBasedAccess = SafeDataUtil.SafeBool(reader["ListBasedAccess"]);
                         result.FreeEntryWithListAccess = SafeDataUtil.SafeBool(reader["FreeEntryWithListAccess"]);
+                        var groupNames = SafeDataUtil.SafeString(reader["GroupNames"]);
+                        var groupMasterIDs = SafeDataUtil.SafeString(reader["GroupMasterIDs"]);
+                        var groupBenefitIDs = SafeDataUtil.SafeString(reader["GroupBenefitID"]);
+                        result.GroupModels = GetGroupModels(groupNames, groupMasterIDs, groupBenefitIDs);
                     }
                 }
             }
@@ -1196,6 +1204,34 @@ namespace ATI.Loyalty.Doorman.DAL
 
             return result;
         }
+
+        private List<GroupModel> GetGroupModels(string groupNames, string groupMasterIDs, string groupBenefitIDs)
+        {
+            var groupModels = new List<GroupModel>();
+            if (string.IsNullOrEmpty(groupNames) || string.IsNullOrEmpty(groupMasterIDs))
+            {
+                return groupModels;
+            }
+            var groupNamesList = groupNames.Split(',').Where(x => !string.IsNullOrEmpty(x)).ToList();
+            var groupMasterIDsList = groupMasterIDs.Split(',').Where(x => !string.IsNullOrEmpty(x)).Select(x => Convert.ToInt32(x)).ToList();
+            var groupBenefitIDsList = groupBenefitIDs.Split(',').Where(x => !string.IsNullOrEmpty(x)).Select(x => Convert.ToInt32(x)).ToList();
+            if (groupNamesList.Count() != groupMasterIDsList.Count())
+            {
+                return groupModels;
+            }
+            Enumerable.Range(0, groupNamesList.Count()).ToList().ForEach(i => {
+                var grpModel = new GroupModel()
+                {
+                    GroupName = groupNamesList[i],
+                    GroupMasterID = groupMasterIDsList[i],
+                    GroupBenefitID = groupBenefitIDsList[i],
+                    Active = true
+                };
+                groupModels.Add(grpModel);
+            });
+            return groupModels;
+        }
+
         public void UpdateDoormanAccess(DoormanAccess one)
         {
             try
@@ -1215,6 +1251,63 @@ namespace ATI.Loyalty.Doorman.DAL
                 throw ex;
             }
         }
+
+        public void UpdateDoormanGroups(BoGroup.GroupOptionBenefitRequest groupOptionBenefitRequest, List<GroupModel> groupModels, int userId)
+        {
+            try
+            {
+                var tOtherBenefitTypeID = new DataTable();
+                tOtherBenefitTypeID.Columns.Add("BenefitID", typeof(int));
+                tOtherBenefitTypeID.Columns.Add("OtherBenefitTypeID", typeof(long));
+                tOtherBenefitTypeID.Columns.Add("GroupBenefitID", typeof(int));
+                tOtherBenefitTypeID.Columns.Add("GroupMultiplier", typeof(decimal));
+                foreach(var groupBenefit in groupOptionBenefitRequest.GroupBenefits)
+                {
+                    var tOtherBenefitTypeIdRow = tOtherBenefitTypeID.NewRow();
+                    tOtherBenefitTypeIdRow["BenefitID"] = groupBenefit.BenefitID;
+                    tOtherBenefitTypeIdRow["OtherBenefitTypeID"] = groupBenefit.OtherBenefitTypeID;
+                    tOtherBenefitTypeIdRow["GroupBenefitID"] = groupBenefit.GroupBenefitID;
+                    tOtherBenefitTypeID.Rows.Add(tOtherBenefitTypeIdRow);
+                }
+                var tGroupMasterID = new DataTable();
+                tGroupMasterID.Columns.Add("GroupMasterID", typeof(int));
+                foreach (var groupModel in groupModels)
+                {
+                    var tGroupMasterIDRow = tGroupMasterID.NewRow();
+                    tGroupMasterIDRow["GroupMasterID"] = groupModel.GroupMasterID;
+                    tGroupMasterID.Rows.Add(tGroupMasterIDRow);
+                }
+                using (SqlConnection con = new SqlConnection(db.ConnectionString))
+                {
+                    SqlTransaction transaction;
+                    if (con.State == ConnectionState.Closed)
+                    {
+                        con.Open();
+                    }
+                    transaction = con.BeginTransaction();
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = DBCommands.usp_GroupOtherBenefits_mrg;
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.Transaction = transaction;
+                        cmd.Parameters.AddWithValue("@GroupMasterID", tGroupMasterID);
+                        cmd.Parameters.AddWithValue("@OtherBenefitTypeIDs", tOtherBenefitTypeID);
+                        cmd.Parameters.Add(new SqlParameter("@IsMultiGroupAllowed", 1));
+                        cmd.Parameters.Add(new SqlParameter("@UserId", userId));
+                        cmd.Parameters.Add(new SqlParameter("@BenefitDateTime", groupOptionBenefitRequest.BenefitDateTime));
+                        cmd.ExecuteNonQuery();
+                        transaction.Commit();
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
         #endregion
 
     }
