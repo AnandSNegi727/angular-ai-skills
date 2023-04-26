@@ -31,6 +31,8 @@ using BUSINESS.Utility;
 using Entity;
 using Api.ResponseModel;
 using CommonSharedRef = ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Models.BO.GroupsAndRewards;
+using ATI.Loyalty.Common.Shared.Helpers;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -91,6 +93,17 @@ namespace ATI.Loyalty.WebApp
         {
             get => (IEnumerable<GroupMasterBenefits>)ViewState["BenefitList"];
             set => ViewState["BenefitList"] = value;
+        }
+
+        private IEnumerable<GroupRewardEarningSource> RewardMatrixConfiguration
+        {
+            get => (IEnumerable<GroupRewardEarningSource>)ViewState["RewardMatrixConfigurationList"];
+            set => ViewState["RewardMatrixConfigurationList"] = value;
+        }
+        private IEnumerable<GroupRewardMatrix> GroupRewardMatrix
+        {
+            get => (IEnumerable<GroupRewardMatrix>)ViewState["GroupRewardMatrixList"];
+            set => ViewState["GroupRewardMatrixList"] = value;
         }
 
 
@@ -166,6 +179,12 @@ namespace ATI.Loyalty.WebApp
         {
             get => ViewState["GroupBenefitID"] != null ? (short)ViewState["GroupBenefitID"] : (short)0;
             set => ViewState["GroupBenefitID"] = value;
+        }
+
+        private int RewardMatrixGroupBenefitID
+        {
+            get => ViewState["RewardMatrixGroupBenefitID"] != null ? (int)ViewState["RewardMatrixGroupBenefitID"] : (int)0;
+            set => ViewState["RewardMatrixGroupBenefitID"] = value;
         }
 
         private DateTime? GroupStartDate
@@ -277,7 +296,8 @@ namespace ATI.Loyalty.WebApp
 
                         IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(masterGroupId);
                         populateBenefits(selectedBenfits);
-
+                        if (selectedBenfits.Any(x => x.BenefitID == 4))
+                            rewardMatrixStatus(selectedBenfits);
                     }
 
                     if (!_objGroupPermission.GROUPMANAGEMENT && _objGroupPermission.VIEWGROUPMANAGEMENT)
@@ -447,7 +467,27 @@ namespace ATI.Loyalty.WebApp
 
 
         #region Private Methods
+        private void rewardMatrixStatus(IEnumerable<GroupBenefit> groupBenefits)
+        {
+            if (ddlRewards.SelectedValue == "-1")
+                btnRewardsMatrix.Enabled = false;
+            else
+                btnRewardsMatrix.Enabled = true;
 
+            var data = groupBenefits.Where(x => x.BenefitID == 4).Select(x => new { x.GroupBenefitID, x.IsConfigured }).FirstOrDefault();
+            this.RewardMatrixGroupBenefitID = data.GroupBenefitID;
+            LblRewardMatrixStatus.CssClass = data.IsConfigured == false? LblRewardMatrixStatus.CssClass.Replace("btn-circle btn-sm bg-green ml-3", "btn-circle btn-sm bg-danger ml-3")
+                : LblRewardMatrixStatus.CssClass.Replace("btn-circle btn-sm bg-danger ml-3", "btn-circle btn-sm bg-green ml-3");
+            if (this.RewardMatrixConfiguration.IsNullOrEmpty())
+            {
+                this.RewardMatrixConfiguration = ApiHelper.RestApiAccess.GetRewardMatrixConfiguration();
+            }
+            if (this.GroupRewardMatrix.IsNullOrEmpty())
+            {
+                this.GroupRewardMatrix = ApiHelper.RestApiAccess.GetRewardMatrixByGroupBenefitID(RewardMatrixGroupBenefitID);
+            }
+
+        }
         /// <summary>
         /// Binds master benefits.
         /// </summary>
@@ -746,6 +786,7 @@ namespace ATI.Loyalty.WebApp
                 if (this.BucketViewCollection != null)
                 {
                     UIUtility.BindDropDown(ddlRewards, this.BucketViewCollection.OrderBy(x => x.DisplayName), DISPLAY_NAME, FIELD_ID);
+                    if(ddlRewards.SelectedValue == "-1") { btnRewardsMatrix.Enabled = false; }
                 }
             }
             catch (Exception ex)
@@ -1101,7 +1142,66 @@ namespace ATI.Loyalty.WebApp
         {
         }
 
+        protected void btnRewardsMatrix_Click(object sender, EventArgs e)
+        {
+            if (this.RewardMatrixConfiguration.IsNullOrEmpty())
+            {
+                this.RewardMatrixConfiguration = ApiHelper.RestApiAccess.GetRewardMatrixConfiguration();  //ddlWillBeBindFromThereByRatingType
+            }
+            if (this.GroupRewardMatrix.IsNullOrEmpty())
+            {
+                this.GroupRewardMatrix = ApiHelper.RestApiAccess.GetRewardMatrixByGroupBenefitID(this.RewardMatrixGroupBenefitID);
+            }
 
+            var dtRewardMatrixConfig = new DataTable();
+            dtRewardMatrixConfig = this.RewardMatrixConfiguration.GroupBy(x => x.RatingType).ToList().ToDataTable();
+
+            rptRewardMatrix.DataSource = dtRewardMatrixConfig;
+            rptRewardMatrix.DataBind();
+            updModel.Update();
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "RewardMatrix", "ShowRewardMatrixModal('" + Localize("REWARD_MATRIX") + "');", true);
+        }
+
+        public DataTable GetOptions(dynamic ratingType)
+        {
+            DataTable dataTable = new DataTable();
+            var list = RewardMatrixConfiguration.Where(x => x.RatingType == ratingType).Select(x => new { x.RatingSource, x.GroupRewardEarningSourceID }).ToList();
+            DataRow toInsert = dataTable.NewRow();
+
+            dataTable.Columns.Add("SourceName");
+            dataTable.Columns.Add("SourceId");
+            for (int i = 0; i < list.Count(); i++)
+            {
+                dataTable.Rows.Add(list[i].RatingSource, list[i].GroupRewardEarningSourceID);
+            }
+            return dataTable;
+        }
+
+        public string GetOptions(dynamic ratingType, string controlType)
+        {
+            string data = string.Empty;
+            var dtRewardMatrixWithList = (from Grm1 in RewardMatrixConfiguration
+                                          join Grm2 in GroupRewardMatrix on
+                                          new { Grm1.RatingType, Grm1.GroupRewardEarningSourceID } equals new { Grm2.RatingType, Grm2.GroupRewardEarningSourceID }
+                                          select new { Grm2.RatingType, Grm2.RatingSource, Grm2.GroupRewardEarningSourceID, Grm2.Multiplier, Grm2.Active, Grm2.GroupRewardMatrixID }).ToList();
+
+
+            if (controlType == "txtMultiPlier")
+            {
+                data = dtRewardMatrixWithList.Count > 0 ? dtRewardMatrixWithList.Where(x => x.RatingType == ratingType).Select(x => x.Multiplier).FirstOrDefault().ToString() : null;
+            }
+            else if (controlType == "chkIsActive")
+            {
+                data = dtRewardMatrixWithList.Any(x => x.RatingType == ratingType) ?
+                     dtRewardMatrixWithList.Where(x => x.RatingType == ratingType).Select(x => x.Active).FirstOrDefault().ToString()
+                     : "True";
+            }
+            else if (controlType == "GRMatrixId")
+            {
+                data = dtRewardMatrixWithList.Count > 0 ? dtRewardMatrixWithList.Where(x => x.RatingType == ratingType).Select(x => x.GroupRewardMatrixID).FirstOrDefault().ToString() : null;
+            }
+            return data;
+        }
 
         #region Transportation Type
         private void BindTransportationGrid(DataTable dt)
@@ -2321,7 +2421,54 @@ namespace ATI.Loyalty.WebApp
             return ParseSucess;
         }
 
+        protected void ddlRewards_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlRewards.SelectedValue == "-1")
+                btnRewardsMatrix.Enabled = false;
+            else
+                btnRewardsMatrix.Enabled = true;
+        }
 
+        protected void btnSaveRewardMatrix_Click(object sender, EventArgs e)
+        {
+
+            GroupRewardMatrixMerge groupRewardMatrixMerge = new GroupRewardMatrixMerge();
+            groupRewardMatrixMerge.GroupMasterID = group.GroupMasterID;
+            groupRewardMatrixMerge.BenefitID = 4;
+            groupRewardMatrixMerge.GroupBenefitID = RewardMatrixGroupBenefitID == 0 ? (int?)null : RewardMatrixGroupBenefitID;
+            groupRewardMatrixMerge.BenefitDateTime = DateTimeOffset.Now;
+
+            List<GroupRewardMatrix> groupRewardMatrix = new List<GroupRewardMatrix>();
+
+            foreach (RepeaterItem ri in rptRewardMatrix.Items)
+            {
+                TextBox MultiPlierData = (TextBox)ri.FindControl("txtMultiPlier");
+                DropDownList EarningSourceList = (DropDownList)ri.FindControl("ddlEarningSourceList");
+                CheckBox IsActive = (CheckBox)ri.FindControl("chkIsActive");
+                HiddenField GRMatrixId = (HiddenField)ri.FindControl("hdnGRMatrixId");
+
+                int selectedEarningSourceCombo = -1;
+
+                if (!string.IsNullOrEmpty(EarningSourceList.SelectedValue))
+                    selectedEarningSourceCombo = Convert.ToInt32(EarningSourceList.SelectedValue);
+
+                groupRewardMatrix.Add(new GroupRewardMatrix
+                {
+                    GroupRewardEarningSourceID = selectedEarningSourceCombo,
+                    Multiplier = string.IsNullOrEmpty(MultiPlierData.Text) ? (decimal?)null : Convert.ToDecimal(MultiPlierData.Text),
+                    Active = Convert.ToBoolean(IsActive.Checked),
+                    GroupRewardMatrixID = string.IsNullOrEmpty(GRMatrixId.Value) ? (int?)null : Convert.ToInt32(GRMatrixId.Value)
+
+                });
+            }
+            groupRewardMatrixMerge.RewardMatrix = groupRewardMatrix;
+            var result = (int)ApiHelper.RestApiAccess.CreateRewardMatrixByGroupBenefitID(groupRewardMatrixMerge);
+            ViewState["RewardMatrixConfigurationList"] = ViewState["GroupRewardMatrixList"] = null;
+            LblRewardMatrixStatus.CssClass = LblRewardMatrixStatus.CssClass.Replace("btn-circle btn-sm bg-danger ml-3", "btn-circle btn-sm bg-green ml-3");
+            Page.Response.Redirect(Page.Request.Url.ToString(), true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp(); RemoveMatrixModelPopupDiv();", true);
+
+        }
 
         /// <summary>
         /// Handles the Cancel event of the ucMessage control.
@@ -2396,7 +2543,16 @@ namespace ATI.Loyalty.WebApp
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceOfferSearchPopup');", true);
         }
 
-
+        protected void rptRewardMatrix_ItemDataBound(object sender, RepeaterItemEventArgs e)
+        {
+            if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
+            {
+                Label RatingTypeID = (Label)e.Item.FindControl("RatingTypeID");
+                DropDownList dropDownListValue = (DropDownList)e.Item.FindControl("ddlEarningSourceList");
+                if (this.GroupRewardMatrix.Any(x => x.RatingType == RatingTypeID.Text))
+                    dropDownListValue.SelectedValue = this.GroupRewardMatrix.Where(x => x.RatingType == RatingTypeID.Text).Select(x => x.GroupRewardEarningSourceID).FirstOrDefault().ToString();
+            }
+        }
         private void BindSelectedOffers(DataTable data)
         {
             uc_CustomDataListOffer.DataSource = data;
