@@ -613,7 +613,7 @@
                                     <table class="table table-head-fixed text-nowrap">
                                         <tr>
                                             <td style="width: 75%;">
-                                                <label id="lblRewardMatrixErrorMessage"></label>
+                                                <label id="lblRewardMatrixErrorMessage" style="color:Red;"></label>
                                             </td>
                                             <td style="width: 25%;">
                                                 <asp:Button ID="btnCancelRewardMatrix" runat="server"  OnClientClick="return HideModelPopUp('ConfigureRewardMatrixPopUp');" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
@@ -810,7 +810,7 @@ function ValidateDeciamlScale(evt) {
         });
 
         }
-$(document).on('click', '#startTime', function () {
+        $(document).on('click', '#startTime', function () {
             $(this).timepicker().on('changeTime', startTimeChanged1);
         });
 
@@ -821,11 +821,11 @@ $(document).on('click', '#startTime', function () {
             }
         };
 
-$(document).on('click', '#transportationStartTime', function () {
+        $(document).on('click', '#transportationStartTime', function () {
             $(this).timepicker().on('changeTime', startTimeChanged2);
         });
 
-function startTimeChanged2(ev) {
+        function startTimeChanged2(ev) {
             if (ev != undefined) {
                 var output = $('#transportationStartTime').timepicker('getFormatTime').toString();
                 document.getElementById("<%=txtTransportationStartTime.ClientID%>").value = output;
@@ -859,14 +859,13 @@ function startTimeChanged2(ev) {
         function validateRewardMatrixMultiplier() {
             var count = 0;
             $('#tblRewardMatrix :input[type=text]').each(function () {
-                debugger;
                 let val = $("#" + this.id).val();
                 if (val > 0) count++;
             })
             if (count > 0)
                 return true;
             else {
-                $('#lblRewardMatrixErrorMessage').html = "Test";
+                $('#lblRewardMatrixErrorMessage').html('Enter atleast one multiplier.');
                 return false;
             }
         }
