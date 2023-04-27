@@ -5,11 +5,7 @@
 <%@ Register Src="~/UserControls/uc_AdvanceOfferSearch.ascx" TagPrefix="ucAOS" TagName="uc_AdvanceOfferSearch" %>
 <%@ Register Src="~/UserControls/uc_CustomDataList.ascx" TagPrefix="ucCDLOffer" TagName="uc_CustomDataListOffer" %>
 
-
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
-    <script type="text/javascript">
-    </script>
-    </script>
     <link href="CSS/manage-group.css" rel="stylesheet" />
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -555,19 +551,11 @@
             </div>
         </div>
     </div>
-
-
     <asp:HiddenField ID="hdnRowIndex" runat="server" />
-    <!-- jQuery -->
-    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
-    <!-- jQuery UI 1.11.4 -->
-    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
     <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
-    <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
-    <script src="js/utility.js" type="text/javascript"></script>
-
+    <script src="JS/utility.js" type="text/javascript"></script>
     <script type="text/javascript">
         function ValidateDecimal(evt) {
     var e = event || evt;
