@@ -168,7 +168,22 @@
   <data name="COST_ERROR" xml:space="preserve">
     <value>Please enter internal cost.</value>
   </data>
-  <data name="DATETIME" xml:space="preserve">
+	<data name="REWARD_MATRIX" xml:space="preserve">
+  <value>Reward Matrix</value>
+  </data>
+	<data name="CONFIGURE_REWARD_MATRIX" xml:space="preserve">
+  <value>Configure Reward Matrix</value>
+  </data>
+  <data name="RATING_TYPE_LABEL" xml:space="preserve">
+    <value>Rating Type</value>
+  </data>
+	<data name="EARNING_SOURCE_LABEL" xml:space="preserve">
+    <value>Earning Source</value>
+  </data>
+	<data name="MULTIPLIER" xml:space="preserve">
+    <value>Multiplier</value>
+  </data>
+	<data name="DATETIME" xml:space="preserve">
     <value>Date</value>
   </data>
   <data name="DATE_ERROR" xml:space="preserve">
