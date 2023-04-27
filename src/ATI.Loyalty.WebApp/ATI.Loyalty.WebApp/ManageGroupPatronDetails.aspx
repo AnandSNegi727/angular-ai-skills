@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" EnableEventValidation="false" CodeBehind="ManageGroupPatronDetails.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupPatronDetails" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" CodeBehind="ManageGroupPatronDetails.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupPatronDetails" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>

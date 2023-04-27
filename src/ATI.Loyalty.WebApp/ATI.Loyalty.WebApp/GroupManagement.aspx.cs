@@ -28,7 +28,7 @@ namespace ATI.Loyalty.WebApp
                         objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                         objGroupPermission = (GroupPermissionInfo)Session[GROUPPERMISSIONS];
                     }
-                    if(objGroupPermission.GROUPMANAGEMENT)
+                    if (objGroupPermission.GROUPMANAGEMENT)
                     {
                         btnAddGroup.Visible = true;
                     }
@@ -106,21 +106,22 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCopyGroups_Click(object sender, EventArgs e)
         {
-            if(Session["CopiedGroupMasterIds"] != null && (List<int>)Session["CopiedGroupMasterIds"] != null && ((List<int>)Session["CopiedGroupMasterIds"]).Count > 0)
+            if (Session["CopiedGroupMasterIds"] != null && (List<int>)Session["CopiedGroupMasterIds"] != null && ((List<int>)Session["CopiedGroupMasterIds"]).Count > 0)
             {
                 CopyGroupEntity copyGroupEntity = new CopyGroupEntity();
                 copyGroupEntity.GroupMasterIds = (List<int>)Session["CopiedGroupMasterIds"];
                 copyGroupEntity.DefaultPropertyDateTime = new DateTimeOffset(GetCurrentDefaultPropertyDateTime());
-                long result = ApiHelper.RestApiAccess.CopyGroups(copyGroupEntity);
-                if(result > 0)
+                try
                 {
+                    ApiHelper.RestApiAccess.CopyGroups(copyGroupEntity);
                     lblErrorMessage.Text = "Groups copied successfully";
                     lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                 }
-                else
+                catch (Exception ex)
                 {
+                    LoggingManager.WriteError(ex);
                     lblErrorMessage.Text = "Error in copying the groups. Kindly check logs for more details.";
-                    lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                    lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 }
             }
         }
