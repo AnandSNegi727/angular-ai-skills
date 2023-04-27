@@ -473,6 +473,15 @@ namespace ATI.Loyalty.WebApp.Utils
                     RatingTypeName = RatingTypesEnum.Slots.ToString()
                 }
             });
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.AVERAGE_BET, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                }
+            });
+
             return dataPointsAndRatingMappings;
         }
 
