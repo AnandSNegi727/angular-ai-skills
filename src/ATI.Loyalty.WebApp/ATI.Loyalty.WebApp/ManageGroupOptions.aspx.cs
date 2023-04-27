@@ -1143,13 +1143,17 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnRewardsMatrix_Click(object sender, EventArgs e)
         {
+            IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+            var data = selectedBenfits.Where(x => x.BenefitID == 4).Select(x => new { x.GroupBenefitID }).FirstOrDefault();
+
             if (this.RewardMatrixConfiguration.IsNullOrEmpty())
             {
                 this.RewardMatrixConfiguration = ApiHelper.RestApiAccess.GetRewardMatrixConfiguration();  //ddlWillBeBindFromThereByRatingType
             }
             if (this.GroupRewardMatrix.IsNullOrEmpty())
             {
-                this.GroupRewardMatrix = ApiHelper.RestApiAccess.GetRewardMatrixByGroupBenefitID(this.RewardMatrixGroupBenefitID);
+                this.GroupRewardMatrix = ApiHelper.RestApiAccess.GetRewardMatrixByGroupBenefitID(data == null ? 0 : data.GroupBenefitID);
+                this.RewardMatrixGroupBenefitID = data == null ? 0 : data.GroupBenefitID;
             }
 
             var dtRewardMatrixConfig = new DataTable();
@@ -2464,7 +2468,6 @@ namespace ATI.Loyalty.WebApp
             var result = (int)ApiHelper.RestApiAccess.CreateRewardMatrixByGroupBenefitID(groupRewardMatrixMerge);
             ViewState["RewardMatrixConfigurationList"] = ViewState["GroupRewardMatrixList"] = null;
             LblRewardMatrixStatus.CssClass = LblRewardMatrixStatus.CssClass.Replace("btn-circle btn-sm bg-danger ml-3", "btn-circle btn-sm bg-green ml-3");
-            Page.Response.Redirect(Page.Request.Url.ToString(), true);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp(); RemoveMatrixModelPopupDiv();", true);
 
         }
