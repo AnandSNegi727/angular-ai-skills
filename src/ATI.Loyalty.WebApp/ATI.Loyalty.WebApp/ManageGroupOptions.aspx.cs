@@ -1128,6 +1128,7 @@ namespace ATI.Loyalty.WebApp
                         }
                     }
 
+                    groupOptionBenefitRequest.GroupMasterIDs = new List<int>() { group.GroupMasterID };
                     var res = ApiHelper.RestApiAccess.AddGroupOptionBenefits(groupOptionBenefitRequest);
                     lblErrorMessage.Text = Localize("SAVE_MESSAGE");
                     lblErrorMessage.ForeColor = System.Drawing.Color.Green;
