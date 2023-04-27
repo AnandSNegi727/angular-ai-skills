@@ -858,11 +858,18 @@ function ValidateDeciamlScale(evt) {
 
         function validateRewardMatrixMultiplier() {
             var count = 0;
+            var isZero = false;
             $('#tblRewardMatrix :input[type=text]').each(function () {
                 let val = $("#" + this.id).val();
                 if (val > 0) count++;
+                if (val == 0 && val.length > 0)
+                    isZero = true;
             })
-            if (count > 0)
+            if (isZero == true) {
+                $('#lblRewardMatrixErrorMessage').html('Zero is not valid multiplier.');
+                return false;
+            }
+            else if (count > 0)
                 return true;
             else {
                 $('#lblRewardMatrixErrorMessage').html('Enter atleast one multiplier.');
