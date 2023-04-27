@@ -2047,7 +2047,7 @@ namespace ATI.Loyalty.WebApp
                     lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }
-                if (Convert.ToInt32(txtOtherNoOfGuests.Text) > 0)
+                if (Convert.ToInt32(txtOtherNoOfGuests.Text) == 0)
                 {
                     lblOthersNShowErrorMessage.Text = Localize("GUESTS_NO_ZERO");
                     lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
