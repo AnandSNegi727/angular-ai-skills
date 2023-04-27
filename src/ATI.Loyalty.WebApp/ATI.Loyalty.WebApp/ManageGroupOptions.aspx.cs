@@ -855,11 +855,11 @@ namespace ATI.Loyalty.WebApp
                         lblErrorMessage.Text = Localize("VALIDATION_GROUP_MULTIPLIER");
                         return false;
                     }
-                    //else if (BenefitName.Text.IsIn(FixedBenefits.Offers.GetDisplayName()) && lstOffers.SelectedItem == null)
-                    //{
-                    //    lblErrorMessage.Text = Localize("VALIDATION_OFFER_SELECTION");
-                    //    return;
-                    //}
+                    else if (item.BenefitName.IsIn(FixedBenefits.Offers.GetDisplayName()) && (uc_AdvanceOfferSearch.SelectedOffers == null || uc_AdvanceOfferSearch.SelectedOffers.Count == 0))
+                    {
+                        lblErrorMessage.Text = Localize("VALIDATION_OFFER_SELECTION");
+                        return false;
+                    }
                     else if (item.BenefitName.IsIn(FixedBenefits.PeriodicAward.GetDisplayName()) && ddlPeriodicAward.SelectedValue == GlobalConstants.NEGONE)
                     {
                         lblErrorMessage.Text = Localize("VALIDATION_PERIODIC_AWARD_SELECTION");
