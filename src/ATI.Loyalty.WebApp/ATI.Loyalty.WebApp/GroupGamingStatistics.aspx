@@ -45,11 +45,16 @@
 
                                         <div class="col-5 col-md-5">
                                             <asp:Label ID="lblPlayerID" runat="server" Text="<%$Resources:Global, PlayerID %>"></asp:Label>
-                                            <asp:TextBox ID="txtPlayerID" Text="<%$Resources:Global, PlayerID %>" CssClass="form-control form-control-sm" runat="server" />
+                                            <asp:TextBox ID="txtPlayerID" Text="" placeholder="<%$Resources:Global, PlayerID %>" CssClass="form-control form-control-sm" runat="server" />
                                         </div>
 
                                         <div class="col-2 col-md-2 mt-3 pt-1">
-                                            <asp:Button ID="btnSearch" runat="server" Text="<%$Resources:Global, Search %>" CssClass="btn btn-sm btn-info" />
+                                            <asp:Button ID="btnSearch" runat="server" Text="<%$Resources:Global, Search %>" CssClass="btn btn-sm btn-info" OnClick="btnSearch_Click" />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col col-md text-center">
+                                            <asp:Label ID="lblMessage" runat="server"></asp:Label>
                                         </div>
                                     </div>
 
@@ -107,9 +112,9 @@
                 includeSelectAllOption: true,
                 enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
                 nonSelectedText: '<%= Localize("SELECT_RATING") %>',
-                nSelectedText: '<%= Localize("SELECTED") %>',
+                nSelectedText: '<%= Globalize("Selected") %>',
                 allSelectedText: '<%= Localize("ALL_RATING") %>',
-                selectAllText: '<%= Localize("SELECT_ALL") %>'
+                selectAllText: '<%= Globalize("SelectAll") %>'
             });
 
             $('.lstRatingType-class').unbind('click');
@@ -138,9 +143,6 @@
 
         function ToggleGridView(sender) {
             $('.tr_' + sender).toggle();
-
-            debugger;
-
             var element = $("." + sender)[0].children[0];
             if ($(element).hasClass('fa fa-chevron-circle-down text-info')) {
                 $(element).removeClass("fa fa-chevron-circle-down text-info");

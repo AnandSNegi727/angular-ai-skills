@@ -17,5 +17,6 @@ namespace ATI.Loyalty.WebApp.Entity
         public string EndDate { get; set; }
         public string Status { get; set; }
         public bool Active { get; set; }
+        public int GroupBenefitID { get; set; }
     }
 }

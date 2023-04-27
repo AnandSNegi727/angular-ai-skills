@@ -126,16 +126,13 @@
 	<data name="RATING_TYPE" xml:space="preserve">
     <value>Rating Type</value>
   </data>
-	<data name="SELECTED" xml:space="preserve">
-    <value>Selected</value>
-  </data>
-	<data name="SELECT_ALL" xml:space="preserve">
-    <value>Select All</value>
-  </data>
 	<data name="SELECT_RATING" xml:space="preserve">
     <value>----Select Rating Type----</value>
   </data>
 	<data name="NO_DATA_EXIST" xml:space="preserve">
     <value>No gaming statistics exist for the selected filters.</value>
+  </data>
+	<data name="MSG_INVALID_PLAYER_ID" xml:space="preserve">
+    <value>Please enter a valid PlayerId.</value>
   </data>
 </root>
