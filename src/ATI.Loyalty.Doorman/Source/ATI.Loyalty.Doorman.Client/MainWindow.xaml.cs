@@ -1,20 +1,10 @@
 using ATI.Loyalty.Common.Data.ConfigurationServiceHelper;
+using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
-using System;
-using System.Collections.Generic;
 using System.Configuration;
-using System.Linq;
 using System.Reflection;
-using System.Text;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.Doorman.Client
 {
@@ -91,6 +81,10 @@ namespace ATI.Loyalty.Doorman.Client
                     });
                     collection.SetValue(settings, true);
                     areValuesSet = true;
+
+                    if (!ContainerUnity.IsRegistered<IRepositoryHelper>())
+                        ContainerUnity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
+
                 }
                 catch
                 {
