@@ -679,7 +679,7 @@
                                                         </div>
                                                     </div>
                                                     <hr />
-                                                    <div class="row form-group">
+                                                    <div class="row form-group align-items-center">
                                                         <div class="form-group col-6 col-md-6">
                                                             <uc:ucCustom runat="server" ID="ucGroups"
                                                                 DeleteVisible="true"
