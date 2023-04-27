@@ -29,6 +29,12 @@ using Infragistics.Web.UI.GridControls;
 using Infragistics.Web.UI.ListControls;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
+using ATI.Loyalty.WebApp.UserControls;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.Doorman.DAL;
+using ATI.Loyalty.Models.Enums.GroupsAndRewards;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -1644,12 +1650,15 @@ namespace ATI.Loyalty.WebApp
             {
                 LoadStatuses();
                 grdTourDetail.DataSource = new DataTable();
+                grdTourDetail.DataSource = new DataTable();
                 grdTourDetail.DataBind();
                 Tour tourDetail = FetchTourDetailsById(_tourId);
                 List<LetterTemplate> letterTemplates = FetchAllLetterTemplates();
                 PopulateLetterTemplates(letterTemplates);
                 PopulateTourDetails(tourDetail);
                 BindBucketViews(tourDetail);
+                uc_GroupSearchView.StartDate = tourDetail.StartDate.ToString("MM/dd/yyyy");
+                uc_GroupSearchView.EndDate = tourDetail.EndDate.ToString("MM/dd/yyyy");
             }
             catch (Exception ex)
             {
@@ -1728,7 +1737,7 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private void PopulateBucketAward()
         {
-            List<TransportationOffer> bucketAwardList = new TransportationOffersDAL().GetActiveBucketAwardOffer().Where(x=>!x.IsKiosk).ToList();
+            List<TransportationOffer> bucketAwardList = new TransportationOffersDAL().GetActiveBucketAwardOffer().Where(x => !x.IsKiosk).ToList();
             bucketAwardList.Insert(0, new TransportationOffer { OfferType = "O", Name = Localize("SelectTxt"), ID = -1 });
             if (bucketAwardList != null && bucketAwardList.Count > 0)
             {
@@ -1767,6 +1776,20 @@ namespace ATI.Loyalty.WebApp
             _scheduleTourDal = new ScheduledTourDAL();
             _tour = _scheduleTourDal.GetTourDetailsByTourID(tourId);
             return _tour;
+        }
+
+
+        private List<int> GetTourGroups(long tourId)
+        {
+            _scheduleTourDal = new ScheduledTourDAL();
+            return _scheduleTourDal.GetTourGroups(tourId);
+
+        }
+        private bool AddGroupsToTour(List<int> groupMasterIds, long tourId, int userId, long? menuId)
+        {
+            _scheduleTourDal = new ScheduledTourDAL();
+            return _scheduleTourDal.AddGroupsToTour(groupMasterIds, tourId,userId,menuId);
+
         }
 
         /// <summary>
@@ -2002,6 +2025,8 @@ namespace ATI.Loyalty.WebApp
 
             table.Columns.Add(Localize("TableColumnDOB"), typeof(string));
             table.Columns.Add(Localize("TableColumnTier"), typeof(string));
+            table.Columns.Add(Localize("TableColumnGroupName"), typeof(string));
+
             table.Columns.Add(Localize("TableColumnAddress"), typeof(string));
             table.Columns.Add(Localize("TableColumnCity"), typeof(string));
             table.Columns.Add(Localize("TableColumnState"), typeof(string));
@@ -2017,7 +2042,7 @@ namespace ATI.Loyalty.WebApp
             {
                 foreach (TourPlayerDetails row in tour.TourPlayerDetailsList)
                 {
-                    table.Rows.Add(lblDestinationValue.Text, row.UniversalPlayerID, (row.FirstName + row.LastName), row.DOB.ToString("dd/MM/yyyy"), row.Tier, row.Address, row.City, row.State, row.ZipCode, row.Country, row.CreatedBy, row.CreatedDate);
+                    table.Rows.Add(lblDestinationValue.Text, row.UniversalPlayerID, (row.FirstName + row.LastName), row.DOB.ToString("dd/MM/yyyy"), row.Tier, row.GroupName, row.Address, row.City, row.State, row.ZipCode, row.Country, row.CreatedBy, row.CreatedDate);
                 }
             }
             //Notes table
@@ -2697,7 +2722,7 @@ namespace ATI.Loyalty.WebApp
 
                     DataTable dt = ds.Tables[1];
                     PdfPTable table = new PdfPTable(dt.Columns.Count);
-                    float[] widths = new float[] { 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f };
+                    float[] widths = new float[] { 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f };
 
                     table.SetWidths(widths);
 
@@ -2726,6 +2751,7 @@ namespace ATI.Loyalty.WebApp
                         table.AddCell(new Phrase(r[9].ToString(), font10));
                         table.AddCell(new Phrase(r[10].ToString(), font10));
                         table.AddCell(new Phrase(r[11].ToString(), font10));
+                        table.AddCell(new Phrase(r[12].ToString(), font10));
 
                     }
 
@@ -2951,6 +2977,55 @@ namespace ATI.Loyalty.WebApp
         protected void ucMessage_Proceed(object sender, EventArgs e)
         {
             ShowErrorPopup();
+        }
+
+        protected void btnAddRemoveGroup_Click(object sender, EventArgs e)
+        {
+            var groupIds = GetTourGroups(_tourId);
+
+            uc_GroupSearchView.GroupMasterIds = groupIds;
+
+            uc_GroupSearchView.btnSearchResult_Click(null, null);
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
+
+
+        }
+
+        protected void btnCancelGroupPopup_Click(object sender, EventArgs e)
+        {
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
+
+        }
+
+        protected void btnSelect_Click(object sender, EventArgs e)
+
+        {
+            List<GroupMasterBenefits> masterBenefits = ApiHelper.RestApiAccess.GetMasterBenefits();
+            var benfitID = masterBenefits?.FirstOrDefault(x => x.BenefitName.Equals("Transportation Management", StringComparison.InvariantCultureIgnoreCase))?.BenefitID;
+            if (benfitID != null)
+            {
+                DoormanListDAL dal = new DoormanListDAL();
+
+                GroupOptionBenefitRequest groupOptionBenefitRequest = new GroupOptionBenefitRequest();
+                groupOptionBenefitRequest.BenefitDateTime = DateTime.Now;
+                groupOptionBenefitRequest.GroupBenefits = new List<GroupBenefit>() { new GroupBenefit()
+                    {
+                        BenefitID = benfitID.Value,
+                        OtherBenefitTypeID = _tourId
+                    }};
+                var userId = Convert.ToInt32(Session["LoginUserId"]);
+                List<GroupModel> selectedGroups = uc_GroupSearchView.Groups.Where(x => x.Active).ToList();
+                dal.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
+                var selectedGroupIds = selectedGroups.Select(x => x.GroupMasterID).ToList();
+                AddGroupsToTour(selectedGroupIds, _tourId, userId,null);
+
+                InitializePage();
+
+            }
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
+
         }
     }
 

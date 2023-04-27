@@ -728,10 +728,8 @@ namespace ATI.Loyalty.WebApp
                     var patron = new Patron();
                     patron.GroupMasterID = GroupMasterId;
                     patron.UniversalPlayerID = player.UniversalPlayerID.Trim();
-                    patron.IsEarner = player.Earner;
-                    patron.IsRedeemer = player.Redeemer;
-                    patron.IsEarner = true;
-                    patron.IsRedeemer = true;
+                    patron.IsEarner = player.Earner != null && player.Earner.Equals(YES, StringComparison.InvariantCultureIgnoreCase);
+                    patron.IsRedeemer = player.Redeemer != null && player.Redeemer.Equals(YES, StringComparison.InvariantCultureIgnoreCase);
                     patron.IsDapOverrideGranted = _objGroupPermission.DAPOVERRIDE;
                     patron.AddedDTO = currentPropertyDateTime;
                     apiRequestBody.Add(patron);

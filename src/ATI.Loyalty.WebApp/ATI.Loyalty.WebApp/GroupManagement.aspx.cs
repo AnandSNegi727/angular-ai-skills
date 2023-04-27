@@ -1,7 +1,11 @@
-﻿using ATI.Loyalty.Common.Shared;
+﻿using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using System;
+using System.Collections.Generic;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -30,6 +34,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     if (!IsPostBack)
                     {
+                        lblErrorMessage.Text = String.Empty;
                     }
                 }
                 else
@@ -101,7 +106,30 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCopyGroups_Click(object sender, EventArgs e)
         {
+            if(Session["CopiedGroupMasterIds"] != null && (List<int>)Session["CopiedGroupMasterIds"] != null && ((List<int>)Session["CopiedGroupMasterIds"]).Count > 0)
+            {
+                CopyGroupEntity copyGroupEntity = new CopyGroupEntity();
+                copyGroupEntity.GroupMasterIds = (List<int>)Session["CopiedGroupMasterIds"];
+                copyGroupEntity.DefaultPropertyDateTime = new DateTimeOffset(GetCurrentDefaultPropertyDateTime());
+                long result = ApiHelper.RestApiAccess.CopyGroups(copyGroupEntity);
+                if(result > 0)
+                {
+                    lblErrorMessage.Text = "Groups copied successfully";
+                    lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                }
+                else
+                {
+                    lblErrorMessage.Text = "Error in copying the groups. Kindly check logs for more details.";
+                    lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                }
+            }
+        }
 
+        private DateTime GetCurrentDefaultPropertyDateTime()
+        {
+            long propID = Convert.ToInt64(Session["DefaultProp"]);
+            var currentPropertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
+            return currentPropertyDateTime;
         }
     }
 }
