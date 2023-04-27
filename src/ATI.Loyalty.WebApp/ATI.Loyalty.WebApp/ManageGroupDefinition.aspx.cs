@@ -142,7 +142,6 @@ namespace ATI.Loyalty.WebApp
                     || group.EndDate == null && !string.IsNullOrEmpty(txtGroupEndDate.Text)
                     || !group.StartDate.Value.Date.ToShortDateString().Equals(txtGroupStartDate.Text)
                     || !group.EndDate.Value.Date.ToShortDateString().Equals(txtGroupEndDate.Text)
-                    || (group.GroupAddress != null && !group.GroupAddress.Address1.Equals(txtAddress1.Text))
                     || (group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.Address1) && !group.GroupAddress.Address1.Equals(txtAddress1.Text))
                     || (group.GroupAddress != null && string.IsNullOrEmpty(group.GroupAddress.Address1) && !string.IsNullOrEmpty(txtAddress1.Text))
                     || (group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.Address2) && !group.GroupAddress.Address2.Equals(txtAddress2.Text))
