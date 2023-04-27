@@ -26,8 +26,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             StartDate = 5,
             EndDate = 6,
             Status = 7,
-            Action = 8,
-            Active = 9,
+            Active = 8,
+            GroupBenefitID = 9
         };
 
         public List<Groups.GroupModel> Groups
@@ -252,7 +252,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = StatusDataColumnVisible;
-                        e.Row.Cells[(int)RowIndex.Action].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupBenefitID].Visible = false;
                         e.Row.Cells[(int)RowIndex.Active].Visible = false;
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
@@ -278,10 +278,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
                         e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Status].Text = Localize("Status");
-
-                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(10);
-                        e.Row.Cells[(int)RowIndex.Action].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.Action].Text = Localize("Action");
                     }
                     break;
                 case DataControlRowType.Footer:
@@ -294,7 +290,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.Status].Visible = false;
-                        e.Row.Cells[(int)RowIndex.Action].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupBenefitID].Visible = false;
                         e.Row.Cells[(int)RowIndex.Active].Visible = false;
                     }
                     break;
@@ -308,8 +304,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = StatusDataColumnVisible;
-                        e.Row.Cells[(int)RowIndex.Action].Visible = false;
-                        e.Row.Cells[(int)RowIndex.Active].Visible = true;
+                        e.Row.Cells[(int)RowIndex.GroupBenefitID].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Active].Visible = false;
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.GroupTypeName].Width = Unit.Percentage(15);
@@ -317,7 +313,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.EndDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
-                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(10);
 
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.GroupTypeName].CssClass = "text-left";
@@ -325,7 +320,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.EndDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.Action].CssClass = "text-left";
 
                         e.Row.Cells[(int)RowIndex.GroupName].ToolTip = e.Row.Cells[(int)RowIndex.GroupName].Text;
                         e.Row.Cells[(int)RowIndex.GroupTypeName].ToolTip = e.Row.Cells[(int)RowIndex.GroupTypeName].Text;
