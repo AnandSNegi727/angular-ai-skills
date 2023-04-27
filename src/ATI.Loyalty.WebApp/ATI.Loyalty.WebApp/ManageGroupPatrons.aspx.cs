@@ -62,10 +62,10 @@ namespace ATI.Loyalty.WebApp
                     {
                         if (benefit.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()))
                         {
-                            return true;                            
+                            return true;
                         }
                     }
-                }                    
+                }
                 return false;
             }
         }
@@ -334,15 +334,15 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId, string.Empty, Int32.MaxValue, 0);
-                if(!txtTotalPatrons.Text.Equals(result?.Count().ToString())
+                if (!txtTotalPatrons.Text.Equals(result?.Count().ToString())
                      || ((rblActionType.SelectedIndex == 1 || rblActionType.SelectedIndex == 2) && !string.IsNullOrEmpty(txtPlayer.Text))
-                     || (rblActionType.SelectedIndex == 0  && !string.IsNullOrEmpty(uploadPatronFile.FileName))
+                     || (rblActionType.SelectedIndex == 0 && !string.IsNullOrEmpty(uploadPatronFile.FileName))
                     )
                 {
                     isChanged = true;
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("CheckFormChanges", "ManageGroupPatrons", ex.ToString());
             }
@@ -697,9 +697,6 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-                var _logger = LoggingManagerSerilog.Log;
-                var apiClientConfig = new ApiClientConfiguration(_logger, connectionString);
-                var apiUrl = $"{RemoveForwardSlash(apiClientConfig.GetBackendApiAddress())}/api/v1/group/{GroupMasterId}/player";
                 var results = WebAppPageHelper.GetBatch<GroupPlayer>(players.ToList(), StaticGlobalInfo.objConfigInfo.BatchSizeGroupPatronUpload);
                 foreach (var request in results)
                 {
@@ -708,7 +705,7 @@ namespace ATI.Loyalty.WebApp
                         Id = $"AddPlayerToGroup-{Guid.NewGuid()}",
                         Headers = _headers,
                         Method = HttpMethod.Post,
-                        Url = apiUrl,
+                        Url = ApiHelper.RestApiAccess.GetAddPlayersToGroupApiEndPoint(GroupMasterId),
                         Body = GetRequestBodyToAddPlayer(request)
                     });
                 }
@@ -831,14 +828,5 @@ namespace ATI.Loyalty.WebApp
             updTotalPatron.Update();
         }
 
-        private string RemoveForwardSlash(string url)
-        {
-            if (!string.IsNullOrEmpty(url) && url.EndsWith("/"))
-            {
-                url = url.Substring(0, url.LastIndexOf('/'));
-            }
-
-            return url;
-        }
     }
 }
