@@ -804,7 +804,7 @@ namespace ATI.Loyalty.WebApp
 				GroupDetail objGD = new GroupDetail();
 				DataSet lstGroupDetails = new DataSet();
 				lstGroupDetails = _objManager.GetGroupdetails(objGD);
-				if (lstGroupDetails != null && lstGroupDetails.Tables[0] != null)
+				if (lstGroupDetails != null && lstGroupDetails.Tables.Count > 0 && lstGroupDetails.Tables[0] != null)
 				{
 					ddlUserGroup.DataSource = lstGroupDetails;
 					ddlUserGroup.DataTextField = "NAME";
@@ -828,7 +828,7 @@ namespace ATI.Loyalty.WebApp
 				//Timeframe
 				DataSet dsEarningTimeframes = new DataSet();
 				dsEarningTimeframes = _objMultiplierManager.GetEarningTimeframe();
-				if (dsEarningTimeframes != null && dsEarningTimeframes.Tables[0].Rows.Count > 0)
+				if (dsEarningTimeframes != null && dsEarningTimeframes.Tables.Count > 0 &&  dsEarningTimeframes.Tables[0].Rows.Count > 0)
 				{
 					ddlEarningTimeframe.DataSource = dsEarningTimeframes;
 					ddlEarningTimeframe.DataTextField = "Name";
@@ -864,7 +864,7 @@ namespace ATI.Loyalty.WebApp
 				//Status
 				DataSet dsStatus = new DataSet();
 				dsStatus = _objMultiplierManager.GetPointMultiplierfilters();
-				if (dsStatus != null && dsStatus.Tables[0].Rows.Count > 0)
+				if (dsStatus != null && dsStatus.Tables.Count > 0 && dsStatus.Tables[0].Rows.Count > 0)
 				{
 					ddlExtStatus.DataSource = dsStatus;
 					ddlExtStatus.DataTextField = "Name";
