@@ -56,4 +56,5 @@
     margin: 2px;
     white-space: nowrap;
     overflow: hidden;
+    width: fit-content;
 }
