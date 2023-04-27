@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" CodeBehind="ManageGroupPatrons.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupPatrons" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" EnableEventValidation="false" AutoEventWireup="true" CodeBehind="ManageGroupPatrons.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupPatrons" %>
 
 <%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
 

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" CodeBehind="ManageContactPersons.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageContactPersons" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" EnableEventValidation="false" AutoEventWireup="true" CodeBehind="ManageContactPersons.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageContactPersons" %>
 
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc2" %>
 <%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
