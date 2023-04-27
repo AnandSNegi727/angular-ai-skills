@@ -154,7 +154,7 @@
     <value>Group catering updated successfully.</value>
   </data>
   <data name="COMPAMOUNT" xml:space="preserve">
-    <value>Internal Cost($)</value>
+    <value>Internal Cost ($)</value>
   </data>
   <data name="CONFIGURE" xml:space="preserve">
     <value>Configure</value>
@@ -168,11 +168,29 @@
   <data name="COST_ERROR" xml:space="preserve">
     <value>Please enter internal cost.</value>
   </data>
-  <data name="DATETIME" xml:space="preserve">
+	<data name="REWARD_MATRIX" xml:space="preserve">
+  <value>Reward Matrix</value>
+  </data>
+	<data name="CONFIGURE_REWARD_MATRIX" xml:space="preserve">
+  <value>Configure Reward Matrix</value>
+  </data>
+  <data name="RATING_TYPE_LABEL" xml:space="preserve">
+    <value>Rating Type</value>
+  </data>
+	<data name="EARNING_SOURCE_LABEL" xml:space="preserve">
+    <value>Earning Source</value>
+  </data>
+	<data name="MULTIPLIER" xml:space="preserve">
+    <value>Multiplier</value>
+  </data>
+	<data name="DATETIME" xml:space="preserve">
     <value>Date</value>
   </data>
   <data name="DATE_ERROR" xml:space="preserve">
     <value>Please enter Date.</value>
+  </data>
+  <data name="DATE_TIME" xml:space="preserve">
+    <value>Date/Time</value>
   </data>
   <data name="DELETE" xml:space="preserve">
     <value>Delete</value>
@@ -208,7 +226,7 @@
     <value>Number of guests can not be zero</value>
   </data>
   <data name="INVALID_DATETIME" xml:space="preserve">
-    <value>Start Date Time cant be less than current date time</value>
+    <value>Start Date Time can not be less than current date time</value>
   </data>
   <data name="INVALID_GROUPDATETIME" xml:space="preserve">
     <value>Date can not be less than group's start date</value>

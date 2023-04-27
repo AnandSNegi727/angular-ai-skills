@@ -1179,7 +1179,7 @@ namespace ATI.Loyalty.Doorman.DAL
                 db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
                 if (selectedProperty.HasValue)
                 {
-                    db.AddInParameter(cmd, "@PropertyID", DbType.Int64, doormanID);
+                    db.AddInParameter(cmd, "@PropertyID", DbType.Int64, selectedProperty.Value);
                 }
                 result = new DoormanAccess();
 
@@ -1192,8 +1192,7 @@ namespace ATI.Loyalty.Doorman.DAL
                         result.FreeEntryWithListAccess = SafeDataUtil.SafeBool(reader["FreeEntryWithListAccess"]);
                         var groupNames = SafeDataUtil.SafeString(reader["GroupNames"]);
                         var groupMasterIDs = SafeDataUtil.SafeString(reader["GroupMasterIDs"]);
-                        var groupBenefitIDs = SafeDataUtil.SafeString(reader["GroupBenefitID"]);
-                        result.GroupModels = GetGroupModels(groupNames, groupMasterIDs, groupBenefitIDs);
+                        result.GroupModels = GetGroupModels(groupNames, groupMasterIDs);
                     }
                 }
             }
@@ -1205,7 +1204,7 @@ namespace ATI.Loyalty.Doorman.DAL
             return result;
         }
 
-        private List<GroupModel> GetGroupModels(string groupNames, string groupMasterIDs, string groupBenefitIDs)
+        private List<GroupModel> GetGroupModels(string groupNames, string groupMasterIDs)
         {
             var groupModels = new List<GroupModel>();
             if (string.IsNullOrEmpty(groupNames) || string.IsNullOrEmpty(groupMasterIDs))
@@ -1214,7 +1213,6 @@ namespace ATI.Loyalty.Doorman.DAL
             }
             var groupNamesList = groupNames.Split(',').Where(x => !string.IsNullOrEmpty(x)).ToList();
             var groupMasterIDsList = groupMasterIDs.Split(',').Where(x => !string.IsNullOrEmpty(x)).Select(x => Convert.ToInt32(x)).ToList();
-            var groupBenefitIDsList = groupBenefitIDs.Split(',').Where(x => !string.IsNullOrEmpty(x)).Select(x => Convert.ToInt32(x)).ToList();
             if (groupNamesList.Count() != groupMasterIDsList.Count())
             {
                 return groupModels;
@@ -1224,7 +1222,6 @@ namespace ATI.Loyalty.Doorman.DAL
                 {
                     GroupName = groupNamesList[i],
                     GroupMasterID = groupMasterIDsList[i],
-                    GroupBenefitID = groupBenefitIDsList[i],
                     Active = true
                 };
                 groupModels.Add(grpModel);
@@ -1259,18 +1256,23 @@ namespace ATI.Loyalty.Doorman.DAL
                 var tOtherBenefitTypeID = new DataTable();
                 tOtherBenefitTypeID.Columns.Add("BenefitID", typeof(int));
                 tOtherBenefitTypeID.Columns.Add("OtherBenefitTypeID", typeof(long));
-                tOtherBenefitTypeID.Columns.Add("GroupBenefitID", typeof(int));
                 tOtherBenefitTypeID.Columns.Add("GroupMultiplier", typeof(decimal));
                 foreach(var groupBenefit in groupOptionBenefitRequest.GroupBenefits)
                 {
                     var tOtherBenefitTypeIdRow = tOtherBenefitTypeID.NewRow();
                     tOtherBenefitTypeIdRow["BenefitID"] = groupBenefit.BenefitID;
                     tOtherBenefitTypeIdRow["OtherBenefitTypeID"] = groupBenefit.OtherBenefitTypeID;
-                    tOtherBenefitTypeIdRow["GroupBenefitID"] = groupBenefit.GroupBenefitID;
                     tOtherBenefitTypeID.Rows.Add(tOtherBenefitTypeIdRow);
                 }
                 var tGroupMasterID = new DataTable();
                 tGroupMasterID.Columns.Add("GroupMasterID", typeof(int));
+                if (!groupModels.Any())
+                {
+                    groupModels.Add(new GroupModel()
+                    {
+                        GroupMasterID = 0
+                    });
+                }
                 foreach (var groupModel in groupModels)
                 {
                     var tGroupMasterIDRow = tGroupMasterID.NewRow();
@@ -1296,8 +1298,15 @@ namespace ATI.Loyalty.Doorman.DAL
                         cmd.Parameters.Add(new SqlParameter("@IsMultiGroupAllowed", 1));
                         cmd.Parameters.Add(new SqlParameter("@UserId", userId));
                         cmd.Parameters.Add(new SqlParameter("@BenefitDateTime", groupOptionBenefitRequest.BenefitDateTime));
-                        cmd.ExecuteNonQuery();
-                        transaction.Commit();
+                        try
+                        {
+                            cmd.ExecuteNonQuery();
+                            transaction.Commit();
+                        }
+                        catch (Exception)
+                        {
+                            transaction.Rollback();
+                        }
                     }
                 }
 

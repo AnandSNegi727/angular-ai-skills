@@ -26,8 +26,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             StartDate = 5,
             EndDate = 6,
             Status = 7,
-            Action = 8,
-            Active = 9,
+            Active = 8,
+            GroupBenefitID = 9
         };
 
         public List<Groups.GroupModel> Groups
@@ -42,7 +42,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public bool DisableEndDate { get; set; } = false;
         public string StartDate { get; set; }
         public string EndDate { get; set; }
-        public bool CheckBoxVisible { get; set; } = false;
+        public bool CheckBoxVisible { get; set; } = true;
         public bool StatusVisible { get; set; } = true;
         public bool PositiveActionVisible { get; set; } = true;
         public bool StatusEnabled { get; set; } = true;
@@ -51,10 +51,15 @@ namespace ATI.Loyalty.WebApp.UserControls
             get => (ViewState["GroupMasterIds"] != null) ? (List<int>)ViewState["GroupMasterIds"] : new List<int>();
             set { ViewState["GroupMasterIds"] = value; }
         }
-        public bool IncludeExpiredGroups { get; set; } = true;
+        public bool IncludeExpiredGroups
+        {
+            get => (ViewState["IncludeExpiredGroups"] != null) ? (bool)ViewState["IncludeExpiredGroups"] : true;
+            set { ViewState["IncludeExpiredGroups"] = value; }
+        }
         public bool DownloadVisible { get; set; } = true;
         public int PageSize { get; set; } = 10;
         private const int PageVisible = 5;
+  
         protected void Page_Load(object sender, EventArgs e)
         {
             LoadGroupSearch();
@@ -63,6 +68,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 this.SetActiveUIStatus();
                 this.SetUIGroupTypes();
                 btnSearchResult_Click(sender, e);
+                Session["CopiedGroupMasterIds"] = null;
             }
             else
             {
@@ -145,6 +151,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 LinkButton viewGroupButttom = (LinkButton)sender;
                 GridViewRow group = (GridViewRow)viewGroupButttom.NamingContainer;
                 var id = group.Cells[(int)RowIndex.GroupMasterID].Text;
+                Session["CopiedGroupMasterIds"] = null;
                 Session["GroupMasterId"] = id;
                 Response.Redirect($"ManageGroupDefinition.aspx?tab=1", false);
                 Context.ApplicationInstance.CompleteRequest();
@@ -211,9 +218,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                 HiddenField hdnRow = (HiddenField)data.FindControl("hdnRowIndex");
                 CheckBox chkActive = (CheckBox)data.FindControl("chkActive");
                 int.TryParse(hdnRow.Value, out int rowIndex);
+                if(Session["CopiedGroupMasterIds"] == null)
+                {
+                    Session["CopiedGroupMasterIds"] = new List<int>();
+                }
                 if (Groups?.Any() == true)
                 {
                     Groups[rowIndex - 1].Active = !Groups[rowIndex - 1].Active;
+                    var groupMasterIds = (List<int>)Session["CopiedGroupMasterIds"];
+                    groupMasterIds.Add(Groups[rowIndex - 1].GroupMasterID);
+                    Session["CopiedGroupMasterIds"] = groupMasterIds;
                     Groups = Groups;
                 }
                 BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
@@ -238,7 +252,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = StatusDataColumnVisible;
-                        e.Row.Cells[(int)RowIndex.Action].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupBenefitID].Visible = false;
                         e.Row.Cells[(int)RowIndex.Active].Visible = false;
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
@@ -264,10 +278,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
                         e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Status].Text = Localize("Status");
-
-                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(10);
-                        e.Row.Cells[(int)RowIndex.Action].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.Action].Text = Localize("Action");
                     }
                     break;
                 case DataControlRowType.Footer:
@@ -280,7 +290,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.Status].Visible = false;
-                        e.Row.Cells[(int)RowIndex.Action].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupBenefitID].Visible = false;
                         e.Row.Cells[(int)RowIndex.Active].Visible = false;
                     }
                     break;
@@ -294,8 +304,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = StatusDataColumnVisible;
-                        e.Row.Cells[(int)RowIndex.Action].Visible = false;
-                        e.Row.Cells[(int)RowIndex.Active].Visible = true;
+                        e.Row.Cells[(int)RowIndex.GroupBenefitID].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Active].Visible = false;
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.GroupTypeName].Width = Unit.Percentage(15);
@@ -303,7 +313,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.EndDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
-                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(10);
 
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.GroupTypeName].CssClass = "text-left";
@@ -311,7 +320,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.EndDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.Action].CssClass = "text-left";
 
                         e.Row.Cells[(int)RowIndex.GroupName].ToolTip = e.Row.Cells[(int)RowIndex.GroupName].Text;
                         e.Row.Cells[(int)RowIndex.GroupTypeName].ToolTip = e.Row.Cells[(int)RowIndex.GroupTypeName].Text;
@@ -335,6 +343,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         {
                             CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
                             chkActive.Checked = Groups.FirstOrDefault(x => x.GroupMasterID.ToString().Equals(e.Row.Cells[(int)RowIndex.GroupMasterID].Text)).Active;
+                            chkActive.AddCssClass("ml-3");
                         }
                     }
                     break;

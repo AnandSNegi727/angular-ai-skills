@@ -181,8 +181,12 @@
                                                                             <div class="col-2">
                                                                                 <asp:Label ID="lblRewardsHeader" runat="server" Text='<%$Resources:REWARDS%>'></asp:Label>
                                                                             </div>
+                                                                           <div class="col-3">
+                                                                                <asp:DropDownList ID="ddlRewards" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlRewards_SelectedIndexChanged" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                                                            </div>
                                                                             <div class="col-3">
-                                                                                <asp:DropDownList ID="ddlRewards" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+	                                                                            <asp:LinkButton ID="btnRewardsMatrix" runat="server" CssClass="btn btn-sm btn-info" Enabled="true" OnClick="btnRewardsMatrix_Click" Text='<%$Resources:CONFIGURE_REWARD_MATRIX%>' />
+                                                                                <asp:Label runat="server" ID="LblRewardMatrixStatus" CssClass="btn-circle btn-sm bg-danger ml-3" />
                                                                             </div>
                                                                         </div>
 
@@ -551,6 +555,80 @@
             </div>
         </div>
     </div>
+    <div class="bootstrap-iso">
+        <div class="container-fluid">
+            <asp:UpdatePanel ID="updModel" runat="server" UpdateMode="Conditional">
+                <ContentTemplate>
+                    <%--Modal for View Detail button DComp modal-dialog-scrollable--%>
+            <div id="ConfigureRewardMatrixPopUp" class="modal fade">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header alert-info">
+                            <h4 class="modal-title"></h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row form-group">
+                                <div class="col-12 col-md-12">
+                                    <asp:Repeater ID="rptRewardMatrix" runat="server" OnItemDataBound="rptRewardMatrix_ItemDataBound">
+                                        <HeaderTemplate>
+                                            <table id="tblRewardMatrix" class="table table-head-fixed text-nowrap">
+                                                <tr>
+                                                    <th style="width: 25%;"><%=Localize("RATING_TYPE_LABEL") %></th>
+                                                    <th style="width: 25%;"><%=Localize("EARNING_SOURCE_LABEL") %></th>
+                                                    <th style="width: 25%;"><%=Localize("MULTIPLIER") %></th>
+                                                    <th style="width: 25%;"></th>
+                                                </tr>
+                                        </HeaderTemplate>
+                                        <ItemTemplate>
+                                            <tr>
+                                                <td>
+                                                    <asp:HiddenField ID="hdnGRMatrixId" runat="server" Value='<%# GetOptions( Eval("Key"), "GRMatrixId") %>' />
+                                                    <asp:Label ID="RatingTypeID" runat="server" Text='<%# Eval("Key") %>' Width="0px" />
+                                                </td>
+                                                <td>
+                                                    <asp:DropDownList ID="ddlEarningSourceList" runat="server" CssClass="form-control form-control-sm"
+                                                        DataSource='<%# GetOptions( Eval("Key")) %>' DataTextField="SourceName" DataValueField="SourceId">
+                                                    </asp:DropDownList>
+                                                </td>
+                                                <td>
+                                                        <asp:TextBox ID="txtMultiPlier" runat="server" Text='<%# GetOptions(Eval("Key"), "txtMultiPlier" )%>' 
+                                                            CssClass="form-control form-control-sm" onkeypress="return allowOnlyDecimal(this,event);"/>                                    
+                                                </td>
+                                                <td>
+                                                    <asp:CheckBox ID="chkIsActive" runat="server" Checked='<%# Convert.ToBoolean(GetOptions(Eval("Key"), "chkIsActive" ))%>' />
+                                                </td>
+                                            </tr>
+                                        </ItemTemplate>
+                                        <FooterTemplate>
+                                            </table>
+                                        </FooterTemplate>
+                                    </asp:Repeater>
+                                    <table class="table table-head-fixed text-nowrap">
+                                        <tr>
+                                            <td style="width: 75%;">
+                                                <label id="lblRewardMatrixErrorMessage"></label>
+                                            </td>
+                                            <td style="width: 25%;">
+                                                <asp:Button ID="btnCancelRewardMatrix" runat="server"  OnClientClick="return HideModelPopUp('ConfigureRewardMatrixPopUp');" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
+                                                <asp:Button ID="btnSaveRewardMatrix" runat="server" CssClass="btn btn-sm btn-info" Text="<%$Resources:Global, Save %>" ValidationGroup="Save" OnClientClick="return validateRewardMatrixMultiplier();" OnClick="btnSaveRewardMatrix_Click"/>
+                                                
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+        </div>
+    </div>
+
     <asp:HiddenField ID="hdnRowIndex" runat="server" />
     <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
@@ -637,10 +715,16 @@ function ValidateDeciamlScale(evt) {
             $("#ConfigureOtherNShowsPopUp .modal-title").html(title);
             $("#ConfigureOtherNShowsPopUp").modal({ backdrop: 'static', keyboard: false });
         }
+        function ShowRewardMatrixModal(title) {
+            $("#ConfigureRewardMatrixPopUp .modal-title").html(title);
+            $("#ConfigureRewardMatrixPopUp").modal({ backdrop: 'static', keyboard: false });
+        }
         function HideModal() {
             $('#ConfigureCateringPopUp').modal('hide');
             $('#ConfigureTransportationPopUp').modal('hide');
             $('#ConfigureOtherNShowsPopUp').modal('hide');
+            $('#ConfigureRewardMatrixPopUp').modal('hide');
+
         }
 
   function RenderDatePicker() {
@@ -756,6 +840,25 @@ function startTimeChanged2(ev) {
 
         function HideModelPopUp(divId) {
             parent.hideModalPopup(divId);
+        }
+
+        function RemoveMatrixModelPopupDiv() {
+            $('.modal-backdrop').remove();
+        }
+
+        function validateRewardMatrixMultiplier() {
+            var count = 0;
+            $('#tblRewardMatrix :input[type=text]').each(function () {
+                debugger;
+                let val = $("#" + this.id).val();
+                if (val > 0) count++;
+            })
+            if (count > 0)
+                return true;
+            else {
+                $('#lblRewardMatrixErrorMessage').html = "Test";
+                return false;
+            }
         }
     </script>
 </asp:Content>
