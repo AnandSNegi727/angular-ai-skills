@@ -1419,14 +1419,19 @@ namespace ATI.Loyalty.WebApp
                         string groups = (string.Join(", ", uc_GroupSearchView.Groups.Where(x => x.Active).Select(x => x.GroupName)));
                         TxtGroups.Text = string.IsNullOrWhiteSpace(groups) ? CriteriaText.Text : groups;
                         TxtGroups.ToolTip = string.IsNullOrWhiteSpace(groups) ? CriteriaText.Text : groups;
-                            groupMasterIDs.Text = string.IsNullOrWhiteSpace(groups) ? groupMasterIDs.Text : string.Join(", ", uc_GroupSearchView.Groups.Where(x => x.Active).Select(x => x.GroupMasterID));
-                            if (string.IsNullOrWhiteSpace(groups) && !string.IsNullOrWhiteSpace(groupMasterIDs.Text))
-                            {
+                        groupMasterIDs.Text = string.IsNullOrWhiteSpace(groups) ? groupMasterIDs.Text : string.Join(", ", uc_GroupSearchView.Groups.Where(x => x.Active).Select(x => x.GroupMasterID));
+                        if (string.IsNullOrWhiteSpace(groups) && !string.IsNullOrWhiteSpace(groupMasterIDs.Text))
+                        {
                                 string[] groupIDs = groupMasterIDs.Text.Split(',');
                                 uc_GroupSearchView.GroupMasterIds = uc_GroupSearchView.Groups.Where(x => groupIDs.Any(y => x.GroupMasterID.ToString() == y)).Select(x => (int)x.GroupMasterID).ToList();
                                 LoggingManager.WriteDebug($"Repeater1_ItemDataBound :: DiscountDetails :: Refreshing Groups for #{uc_GroupSearchView.GroupMasterIds?.Count} GroupMasterIDs: {groupMasterIDs.Text}");
                                 uc_GroupSearchView.btnSearchResult_Click(null, null);
-                            }
+                        }
+                        else
+                        {
+                            uc_GroupSearchView.GroupMasterIds = uc_GroupSearchView.Groups.Where(x => x.Active).Select(x => (int)x.GroupMasterID).ToList();
+                            uc_GroupSearchView.btnSearchResult_Click(null, null);
+                        }
                         TxtGroups.Text = TxtGroups.Text.Length > 77 ? TxtGroups.Text.Substring(0, 77) + "..." : TxtGroups.Text;
 
                     }
@@ -1489,8 +1494,8 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
         protected void btnAdddiscountDefinition_Click(object sender, EventArgs e)
         {
-            uc_GroupSearchView.Groups = null;
-            uc_GroupSearchView.GroupMasterIds = null;
+            uc_GroupSearchView.Groups = new List<GroupModel>();
+            uc_GroupSearchView.GroupMasterIds = new List<int>();
             ViewState["ControlVal"] = null;
             ResetControls();
             ResetControls(true);

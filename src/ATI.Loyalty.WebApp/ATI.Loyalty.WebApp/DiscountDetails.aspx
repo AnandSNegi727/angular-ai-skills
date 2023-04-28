@@ -814,32 +814,6 @@
                                                         </td>
                                                     </tr>
                                                 </ItemTemplate>
-
-                                                <%--<AlternatingItemTemplate>
-                                                    <tr>
-                                                        <td>
-                                                            <asp:Label runat="server" ID="CriteriaID" Visible="false" Width="0px"
-                                                                Text='<%# Eval("CriteriaID") %>' />
-
-                                                            <asp:Label runat="server" ID="Label4"
-                                                                Text='<%# Eval("CriteriaType") %>' />
-                                                        </td>
-                                                        <td>
-                                                            <asp:TextBox runat="server" ID="CriteriaValue" CssClass="form-control form-control-sm"
-                                                                Text='<%# Eval("CriteriaValue") %>' />
-                                                            <asp:DropDownList runat="server" CssClass="form-control form-control-sm searchable" ID="cboCriteria"
-                                                                DataSource='<%# GetOptions( Eval("CriteriaID")) %>' DataTextField="CriteriaValue" DataValueField="CriteriaID">
-                                                            </asp:DropDownList>
-                                                            <asp:TextBox runat="server" ID="txtGroups" CssClass="form-control form-control-sm" Text='<%# Eval("CriteriaValue") %>' ToolTip='<%# Eval("CriteriaValue") %>' ReadOnly="true" />
-                                                            <asp:Label runat="server" ID="CriteriaType" Visible="false" Width="0px" Text='<%# Eval("CriteriaType") %>' />
-                                                        </td>
-                                                        <td>
-                                                            <asp:LinkButton ID="ImageButton2" runat="server" CssClass="btn btn-tool bg-danger" CommandName="Delete" CommandArgument='<%#Eval("CriteriaID") %>' ToolTip="Delete">
-                                                                        <i class="fa fa-trash"></i>     
-                                                            </asp:LinkButton>
-                                                        </td>
-                                                    </tr>
-                                                </AlternatingItemTemplate>--%>
                                                 <FooterTemplate>
                                                     </table>
                                                 </FooterTemplate>
@@ -909,7 +883,7 @@
                         </div>
                         <div class="row">
                             <div class="col-12 text-right">
-                                <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Cancel %>" ToolTip="<%$Resources:Cancel %>" />
+                                <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:Cancel %>" ToolTip="<%$Resources:Cancel %>" />
                                 <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClick="btnSelect_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Select %>" ToolTip="<%$Resources:Select %>" />
                             </div>
                         </div>
