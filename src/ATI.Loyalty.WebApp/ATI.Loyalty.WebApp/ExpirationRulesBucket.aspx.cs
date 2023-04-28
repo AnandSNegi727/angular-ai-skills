@@ -1221,6 +1221,7 @@ namespace ATI.Loyalty.WebApp
                     maxTempBucketSeedingRuleID = rangeList.Max(t => t.TempBucketSeedingRuleID);
                     maxTempBucketSeedingRuleID++;
                 }
+
                 if (string.IsNullOrEmpty(hidTypeID.Value))
                 {
                     BucketSeedingRange bucketSeedingRange = new BucketSeedingRange()
