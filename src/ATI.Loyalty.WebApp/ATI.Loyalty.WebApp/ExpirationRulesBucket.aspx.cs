@@ -909,7 +909,7 @@ namespace ATI.Loyalty.WebApp
         {
             lstExpirationRule.SelectedIndex = -1;
             ResetExpirationRule();
-            chkActive.Checked = true;         
+            chkActive.Checked = true;
             hidExpirationRuleID.Value = "-1";
             IsBucketSeeded.Value = "-1";
             hidID.Value = "-1";
@@ -1213,13 +1213,20 @@ namespace ATI.Loyalty.WebApp
         {
             var rangeList = ListSeedBuckets;
             lblError.Text = string.Empty;
+            short maxTempBucketSeedingRuleID = 0;
             if (ValidateBucketLimit())
             {
+                if (rangeList.Count > 0)
+                {
+                    maxTempBucketSeedingRuleID = rangeList.Max(t => t.TempBucketSeedingRuleID);
+                    maxTempBucketSeedingRuleID++;
+                }
+
                 if (string.IsNullOrEmpty(hidTypeID.Value))
                 {
                     BucketSeedingRange bucketSeedingRange = new BucketSeedingRange()
                     {
-                        TempBucketSeedingRuleID = 0,
+                        TempBucketSeedingRuleID = maxTempBucketSeedingRuleID,
                         BucketSeedingRuleID = 0,
                         BucketSeedingCriteria = ddlCriteria.SelectedValue,
                         CriteriaValue = Convert.ToDecimal(txtPercAmt.Text),
@@ -1234,8 +1241,6 @@ namespace ATI.Loyalty.WebApp
                         bucketSeedingRange.CarryOverValue = Convert.ToInt32(txtCriteria.Text);
                         bucketSeedingRange.GrdCarryOverValue = bucketSeedingRange.CarryOverValue == 0 ? "" : Convert.ToString(bucketSeedingRange.CarryOverValue);
                     }
-
-
                     if (ddlTier.SelectedIndex > 0)
                     {
                         bucketSeedingRange.TierID = Convert.ToInt64(ddlTier.SelectedValue);
@@ -1301,7 +1306,7 @@ namespace ATI.Loyalty.WebApp
                 hidTypeID.Value = "";
             }
             rangeList = ListSeedBuckets;
-            gvBucketLimits.DataSource = rangeList.OrderBy(x => x.MinValue).ToList(); ;
+            gvBucketLimits.DataSource = rangeList.OrderBy(x => x.MinValue).ToList();
             gvBucketLimits.DataBind();
 
         }
