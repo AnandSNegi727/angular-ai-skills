@@ -53,6 +53,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void Page_Load(object sender, EventArgs e)
         {
             HighlightTab();
+            long groupRewardBenefitId = Session["GroupRewardBenefitId"] != null ? (long)Session["GroupRewardBenefitId"] : 0;
+            if(groupRewardBenefitId <1)
+            {
+                btnGroupBalanceRundown.Visible = false;
+            }
         }
 
         public void HighlightTab()

@@ -28,6 +28,8 @@ using ATI.Loyalty.WebApp.Utils;
 using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
+using ATI.Loyalty.Models.Enums.GroupsAndRewards;
+using ATI.Loyalty.WebApp.CommonHelper;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -121,6 +123,15 @@ namespace ATI.Loyalty.WebApp
                 groupForEdit = ApiHelper.RestApiAccess.GetGroupById(groupId);
                 Session["GroupInfo"] = groupForEdit;
                 RestoreControlsState(groupForEdit);
+
+                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(groupForEdit.GroupMasterID);
+                IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+
+                var rewardBenefit = benefits?.FirstOrDefault(b => b.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase));
+                if (rewardBenefit != null)
+                {
+                    Session["GroupRewardBenefitId"] = selectedBenfits.Where(b => b.BenefitID == rewardBenefit.BenefitID)?.FirstOrDefault()?.OtherBenefitTypeID;                    
+                }
             }
         }
 
@@ -170,21 +181,21 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     if (!string.IsNullOrEmpty(txtGroupName.Text.Trim())
-                   || !string.Equals("-1", ddlGroupType.SelectedValue.Trim(), StringComparison.OrdinalIgnoreCase)
-                   || !string.IsNullOrEmpty(txtGroupStartDate.Text)
-                   | !string.IsNullOrEmpty(txtGroupEndDate.Text)
-                   || !string.IsNullOrEmpty(txtAddress1.Text)
-                   || !string.IsNullOrEmpty(txtAddress2.Text)
-                   || !string.IsNullOrEmpty(ddlcountry.SelectedItem.Text) && ddlcountry.SelectedIndex != 0
-                   || !string.IsNullOrEmpty(ddlState.SelectedItem.Text) && ddlState.SelectedIndex != 0
-                   || !string.IsNullOrEmpty(ddlCity.SelectedItem.Text) && ddlCity.SelectedIndex != 0
-                   || !string.IsNullOrEmpty(txtZip.Text)
-                   || !string.IsNullOrEmpty(txtRewardCode.Text)
-                   || !string.IsNullOrEmpty(txtWebsite.Text)
-                   || !string.IsNullOrEmpty(txtNote.Text)
-                   || !chkActive.Checked
-                   || lstPropertiesIncluded.Items.Count > 0
-                   || GetHosts().Count > 0)
+                    || !string.Equals("-1", ddlGroupType.SelectedValue.Trim(), StringComparison.OrdinalIgnoreCase)
+                    || !string.IsNullOrEmpty(txtGroupStartDate.Text)
+                    | !string.IsNullOrEmpty(txtGroupEndDate.Text)
+                    || !string.IsNullOrEmpty(txtAddress1.Text)
+                    || !string.IsNullOrEmpty(txtAddress2.Text)
+                    || !string.IsNullOrEmpty(ddlcountry.SelectedItem.Text) && ddlcountry.SelectedIndex != 0
+                    || !string.IsNullOrEmpty(ddlState.SelectedItem.Text) && ddlState.SelectedIndex != 0
+                    || !string.IsNullOrEmpty(ddlCity.SelectedItem.Text) && ddlCity.SelectedIndex != 0
+                    || !string.IsNullOrEmpty(txtZip.Text)
+                    || !string.IsNullOrEmpty(txtRewardCode.Text)
+                    || !string.IsNullOrEmpty(txtWebsite.Text)
+                    || !string.IsNullOrEmpty(txtNote.Text)
+                    || !chkActive.Checked
+                    || lstPropertiesIncluded.Items.Count > 0
+                    || GetHosts().Count > 0)
                     {
                         isChanged = true;
                     }
@@ -724,7 +735,7 @@ namespace ATI.Loyalty.WebApp
 
                     groupForCreation.GroupMasterID = Convert.ToInt32(res);
                     Session["GroupMasterId"] = groupForCreation.GroupMasterID;
-                    Session["GroupInfo"] = groupForCreation;
+                    Session["GroupInfo"] = groupForCreation;                    
                 }
                 catch (Exception ex)
                 {
