@@ -40,6 +40,8 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
         public bool DisableStartDate { get; set; } = false;
         public bool DisableEndDate { get; set; } = false;
+        public string GroupName { get => txtGroupName.Text; set => txtGroupName.Text = value; }
+        public string ContactName { get => txtContactName.Text; set => txtContactName.Text = value; }
         public string StartDate { get; set; }
         public string EndDate { get; set; }
         public bool CheckBoxVisible { get; set; } = true;
