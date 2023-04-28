@@ -254,8 +254,9 @@
                                                         <asp:Button ID="secondryAddressFlag" OnClick="btnsecondryAddressFlag_Click" Text="Sa" Class="btn btn-sm playerFlagSa" Visible="false" runat="server" ToolTip="<%$ Resources: SeasonalAddress %>"/>
                                                         <asp:Button ID="btnExpiredIDflag" Text="ID" OnClick="btnExpiredIDflag_OnClick" Class="btn btn-sm playerFlagID" Visible="false" runat="server" ToolTip="<%$ Resources: IdExpired %>"/>
                                                         <asp:Button ID="btnTempAccountFlag" OnClick="btnTempAccountFlag_Click" Text="TM" Class="btn btn-sm playerFlagTm" Visible="false" runat="server" ToolTip="<%$ Resources: TemporaryAccount %>"/>
-                                                        <asp:Button ID="btnEp" Text="Ep" OnClick="btnEp_Click" Class="btn btn-sm playerFlagEp" Visible="true" runat="server" ToolTip="<%$ Resources: Earner %>"/>
-                                                        <asp:Button ID="btnEr" Text="Er" OnClick="btnEr_Click" Class="btn btn-sm playerFlagEr" Visible="true" runat="server" ToolTip="<%$ Resources: Redeemer %>"/>                                                        
+                                                        <asp:Button ID="btnGp" Text="GP" OnClick="btnGp_Click" Class="btn btn-sm playerFlagGp" Visible="true" runat="server" ToolTip="<%$ Resources: Participant %>"/>
+                                                        <asp:Button ID="btnGr" Text="GR" OnClick="btnGr_Click" Class="btn btn-sm playerFlagGr" Visible="true" runat="server" ToolTip="<%$ Resources: Redeemer %>"/>
+                                                        <asp:Button ID="btnGe" Text="GE" OnClick="btnGe_Click" Class="btn btn-sm playerFlagGe" Visible="true" runat="server" ToolTip="<%$ Resources: Earner %>"/>                                                        
                                                         <asp:Button ID="btnPinLock" OnClick="btnPinLock_Click" Text="BP" CssClass="btn btn-sm playerFlagBP" Visible="false" runat="server" ToolTip="<%$ Resources: BadPin  %>"  />                                                        
                                                         <asp:Button ID="btnMr" runat="server" CssClass="btn btn-sm playerFlagMR" OnClick="btnMR_Click" Text="MR" ToolTip="<%$ Resources: MergeError  %>"  />
                                                     </div>
@@ -2008,7 +2009,7 @@
 <asp:HiddenField ID="hdnTheoDvId" Value="0" runat="server" />
 <asp:HiddenField ID="hdnDefaultPropId" runat="server" />
 <asp:HiddenField ID="hdnDefaultPropName" runat="server" />
-
+<asp:HiddenField ID="BrowserDateTime" runat="server" />
 <asp:LinkButton ID="lnkTheoWindow" Style="display: none;" OnClick="lnkTheoWindow_Click"
     runat="server"></asp:LinkButton>
 <script src="Scripts/webapp-playerDashboardDetails.js"></script>

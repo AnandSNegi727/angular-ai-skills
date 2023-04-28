@@ -855,11 +855,11 @@ namespace ATI.Loyalty.WebApp
                         lblErrorMessage.Text = Localize("VALIDATION_GROUP_MULTIPLIER");
                         return false;
                     }
-                    //else if (BenefitName.Text.IsIn(FixedBenefits.Offers.GetDisplayName()) && lstOffers.SelectedItem == null)
-                    //{
-                    //    lblErrorMessage.Text = Localize("VALIDATION_OFFER_SELECTION");
-                    //    return;
-                    //}
+                    else if (item.BenefitName.IsIn(FixedBenefits.Offers.GetDisplayName()) && (uc_AdvanceOfferSearch.SelectedOffers == null || uc_AdvanceOfferSearch.SelectedOffers.Count == 0))
+                    {
+                        lblErrorMessage.Text = Localize("VALIDATION_OFFER_SELECTION");
+                        return false;
+                    }
                     else if (item.BenefitName.IsIn(FixedBenefits.PeriodicAward.GetDisplayName()) && ddlPeriodicAward.SelectedValue == GlobalConstants.NEGONE)
                     {
                         lblErrorMessage.Text = Localize("VALIDATION_PERIODIC_AWARD_SELECTION");
@@ -1132,6 +1132,15 @@ namespace ATI.Loyalty.WebApp
                     var res = ApiHelper.RestApiAccess.AddGroupOptionBenefits(groupOptionBenefitRequest);
                     lblErrorMessage.Text = Localize("SAVE_MESSAGE");
                     lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                    //This will be used to Show/Hide GroupBalanceRundown tab 
+                    bool enableBalanceRunDownTab= ddlRewards.SelectedValue != GlobalConstants.NEGONE ? true : false;
+                    if (enableBalanceRunDownTab)
+                    {
+                        LinkButton balanceRunDownButton = uc_ManageGroupTabs.FindControl("btnGroupBalanceRundown") as LinkButton;
+                        Session["GroupRewardBenefitId"] = Convert.ToInt64(ddlRewards.SelectedValue);
+                        balanceRunDownButton.Visible = true;
+                    }
+
                 }
 
             }

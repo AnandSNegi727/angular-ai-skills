@@ -180,8 +180,11 @@
 	<data name="EARNING_SOURCE_LABEL" xml:space="preserve">
     <value>Earning Source</value>
   </data>
-	<data name="MULTIPLIER" xml:space="preserve">
+  <data name="MULTIPLIER" xml:space="preserve">
     <value>Multiplier</value>
+  </data>
+  <data name="ACTIVE" xml:space="preserve">
+    <value>Active</value>
   </data>
 	<data name="DATETIME" xml:space="preserve">
     <value>Date</value>

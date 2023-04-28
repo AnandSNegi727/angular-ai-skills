@@ -579,7 +579,7 @@
                                                     <th style="width: 25%;"><%=Localize("RATING_TYPE_LABEL") %></th>
                                                     <th style="width: 25%;"><%=Localize("EARNING_SOURCE_LABEL") %></th>
                                                     <th style="width: 25%;"><%=Localize("MULTIPLIER") %></th>
-                                                    <th style="width: 25%;"></th>
+                                                    <th style="width: 25%;"><%=Localize("ACTIVE") %></th>
                                                 </tr>
                                         </HeaderTemplate>
                                         <ItemTemplate>

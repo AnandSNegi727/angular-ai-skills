@@ -366,11 +366,11 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                         e.Row.Cells[(int)RowIndex.OfferStartDate].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.OfferStartDate].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.OfferStartDate].Text = Localize("From");
+                        e.Row.Cells[(int)RowIndex.OfferStartDate].Text = Localize("StartDate");
 
                         e.Row.Cells[(int)RowIndex.OfferEndDate].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.OfferEndDate].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.OfferEndDate].Text = Localize("To");
+                        e.Row.Cells[(int)RowIndex.OfferEndDate].Text = Localize("EndDate");
 
                         e.Row.Cells[(int)RowIndex.OfferAmount].Width = Unit.Percentage(10);
                         e.Row.Cells[(int)RowIndex.OfferAmount].CssClass = "text-left";
@@ -433,10 +433,20 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.PrivateStatus].CssClass = "text-left";
 
                         e.Row.Cells[(int)RowIndex.OfferName].ToolTip = e.Row.Cells[(int)RowIndex.OfferName].Text;
+                        e.Row.Cells[(int)RowIndex.OfferCode].ToolTip = e.Row.Cells[(int)RowIndex.OfferCode].Text;
+                        e.Row.Cells[(int)RowIndex.OfferTypeName].ToolTip = e.Row.Cells[(int)RowIndex.OfferTypeName].Text;
                         e.Row.Cells[(int)RowIndex.CorpProps].ToolTip = e.Row.Cells[(int)RowIndex.PropertyNames].Text;
                         if (e.Row.Cells[(int)RowIndex.OfferName].Text.Length > 22)
                         {
                             e.Row.Cells[(int)RowIndex.OfferName].Text = $@"{e.Row.Cells[(int)RowIndex.OfferName].Text.Substring(0, 20)}..";
+                        }
+                        if (e.Row.Cells[(int)RowIndex.OfferCode].Text.Length > 22)
+                        {
+                            e.Row.Cells[(int)RowIndex.OfferCode].Text = $@"{e.Row.Cells[(int)RowIndex.OfferCode].Text.Substring(0, 20)}..";
+                        }
+                        if (e.Row.Cells[(int)RowIndex.OfferTypeName].Text.Length > 22)
+                        {
+                            e.Row.Cells[(int)RowIndex.OfferTypeName].Text = $@"{e.Row.Cells[(int)RowIndex.OfferTypeName].Text.Substring(0, 20)}..";
                         }
                         if (e.Row.Cells[(int)RowIndex.CorpProps].Text.Length > 22)
                         {
@@ -630,9 +640,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                             BucketStatuses = new[] { BucketStatus.Active },
                             CurrentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP])),
                             ExcludeDComp = true,
-                            ExcludeFreePlayBuckets = true,
+                            ExcludeFreePlayBuckets = false,
                             ExcludeTierPoint = true,
-                            ExcludePromo = true
+                            ExcludePromo = false
                         };
 
                         var response = BucketViewsHelper.Instance().ValidateBucketViews(request);
