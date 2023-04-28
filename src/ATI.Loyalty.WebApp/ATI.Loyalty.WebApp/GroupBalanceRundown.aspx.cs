@@ -149,7 +149,7 @@ namespace ATI.Loyalty.WebApp
         {
             List<GroupBalance> groupTransactions = GetBalanceFromAPI();
             List<GroupBalanceUIModel> updatedGroupTransactions = TransformGroupTransactions(groupTransactions);
-            BindCustomGrid(DBUtil.ListToDataTable<GroupBalanceUIModel>(updatedGroupTransactions));
+            //BindCustomGrid(DBUtil.ListToDataTable<GroupBalanceUIModel>(updatedGroupTransactions));
         }
 
         private List<GroupBalanceUIModel> TransformGroupTransactions(List<GroupBalance> groupTransactions)
@@ -303,22 +303,7 @@ namespace ATI.Loyalty.WebApp
                         e.Row.Cells[(int)RowIndex.Status].Text = Localize("STATUS");
 
                     }
-                    break;
-                //case DataControlRowType.Footer:
-                //    {
-                //        e.Row.Cells[(int)RowIndex.No].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.PlayerId].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.Property].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.TransactionDateTime].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.TransactionType].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.TransactionAmount].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.AvailableBalance].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.Status].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.AvailableBalanceToolTip].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.TransactionAmountToolTip].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.Action].Visible = false;
-                //    }
-                //    break;
+                    break;             
                 case DataControlRowType.DataRow:
                     {
                         e.Row.Cells[(int)RowIndex.No].Visible = false;
