@@ -28,6 +28,7 @@
     <link href="Themes/plugins/select2/css/select2.min.css" rel="stylesheet" />
     <link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
     <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/daterangepicker/daterangepicker.css" rel="stylesheet" />
     <link href="Themes/custom.css" rel="stylesheet" />
     
     <style type="text/css">
@@ -814,7 +815,7 @@
                                                     </tr>
                                                 </ItemTemplate>
 
-                                                <AlternatingItemTemplate>
+                                                <%--<AlternatingItemTemplate>
                                                     <tr>
                                                         <td>
                                                             <asp:Label runat="server" ID="CriteriaID" Visible="false" Width="0px"
@@ -838,7 +839,7 @@
                                                             </asp:LinkButton>
                                                         </td>
                                                     </tr>
-                                                </AlternatingItemTemplate>
+                                                </AlternatingItemTemplate>--%>
                                                 <FooterTemplate>
                                                     </table>
                                                 </FooterTemplate>
