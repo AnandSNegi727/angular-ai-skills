@@ -931,14 +931,12 @@
 
                                 </div>
                                 <div class="row form-group"></div>
-                                <div class="row" style="font-weight: bold;">
-                                    <asp:CheckBox ID="chkListBasedAccess" runat="server"
-                                        Text="<%$Resources:chkListBasedAccessTxt %>" Font-Bold="true"
-                                        AutoPostBack="True" OnCheckedChanged="chkListBasedAccess_CheckedChanged" />
-                                </div>
                                 <div class="row card-body">
                                     <div class="col-7 col-md-7">
                                         <asp:Panel ID="pnlWhiteList" runat="server">
+                                            <div class="row form-group col-8" style="font-weight: bold;">
+                                                <asp:CheckBox ID="chkListBasedAccess" runat="server" Text="<%$Resources:chkListBasedAccessTxt %>" Font-Bold="true" AutoPostBack="True" OnCheckedChanged="chkListBasedAccess_CheckedChanged" />
+                                            </div>
                                             <div class="table-responsive-lg">
                                                 <table class="table table-striped table-bordered table-hover">
                                                     <thead>
@@ -969,9 +967,9 @@
                                             </div>
                                             <div class="row form-group">
                                                 <div class="col-8">
-                                                    <uc_CDL:uc_CustomDataList runat="server" id="ddlGroups" DeleteVisible="true" RepeatColumns="5" ControlHeight="100px" OnDeleting="uc_CustomDataList_Deleting"/>
+                                                    <uc_CDL:uc_CustomDataList runat="server" id="ddlGroups" DeleteVisible="true" RepeatColumns="3" ControlHeight="100px" OnDeleting="uc_CustomDataList_Deleting"/>
                                                 </div>
-                                                <div class="col-3 mt-3">
+                                                <div class="col-3">
                                                     <asp:Button ID="btnAddGroup" runat="server" CssClass="btn btn-sm btn-secondary" style="width: 140px;" Text="<%$Resources:btnAddGroup %>" OnClick="btnAddGroup_Click" />
                                                 </div>
                                             </div>
@@ -1358,10 +1356,10 @@
         </div>
         
         <div id="divGroupSearchPopup" class="modal fade">
-            <div class="modal-dialog" style="max-width:900px">
+            <div class="modal-dialog" style="max-width:1100px">
                             <div class="modal-content">
                                 <div class="modal-header bg-info">
-                                    <h4 class="modal-title">Select Groups</h4>
+                                    <h4 class="modal-title">"<%$Resources:SelectGroupsTxt %>"</h4>
                                 </div>
                                 <div class="modal-body">
                                     <div class="row">
@@ -1372,7 +1370,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-12 text-right">
-                                            <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CancelTxt %>" ToolTip="<%$Resources:CancelTxt %>" />
+                                            <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:CancelTxt %>" ToolTip="<%$Resources:CancelTxt %>" />
                                             <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClick="btnSelect_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SelectTxt %>" ToolTip="<%$Resources:SelectTxt %>" />
                                         </div>
                                     </div>
