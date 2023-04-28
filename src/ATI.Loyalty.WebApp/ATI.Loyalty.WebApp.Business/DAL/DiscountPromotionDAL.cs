@@ -603,9 +603,6 @@ namespace BUSINESS.DAL
             var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             using (TransactionScope scope = new TransactionScope())
             {
-                //using (DbConnection connection = db.CreateConnection())
-                //{
-                   // connection.Open();
                     DbCommand dbCriteriaCommand = null;
 
 
@@ -625,8 +622,6 @@ namespace BUSINESS.DAL
                         ErrorLoggerDAL.ErrorLog("CreateDiscountPromotion", "DiscountsDAL", ex.Message);
                         result = -1;
                     }
-
-                //}
             }
             return result;
 

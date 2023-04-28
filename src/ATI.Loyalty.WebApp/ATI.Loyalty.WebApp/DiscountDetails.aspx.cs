@@ -20,11 +20,12 @@ using ATI.Loyalty.Common.Shared;
 using Property = Entity.Property;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
     /// <seealso cref="System.Web.UI.Page" />
-    public partial class DiscountDetails : System.Web.UI.Page
+    public partial class DiscountDetails : BasePage
     {
         /// <summary>
         /// The included events
@@ -730,12 +731,12 @@ namespace ATI.Loyalty.WebApp
             lblError.Visible = true;
             if (response > 0)
             {
-                lblError.Text = "Saved Successfully.";
+                lblError.Text = Localize("SAVED_SUCCESSFULLY");
                 lblError.ForeColor = System.Drawing.Color.Green;
             }
             else
             {
-                lblError.Text = "Some error occured, Please check log for more details.";
+                lblError.Text = Localize("ERROR_OCCURED");
                 lblError.ForeColor = System.Drawing.Color.Red;
             }
         }
