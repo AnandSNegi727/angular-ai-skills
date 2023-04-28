@@ -510,22 +510,31 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.Button btnTempAccountFlag;
 
         /// <summary>
-        /// btnEp control.
+        /// btnGp control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnEp;
+        protected global::System.Web.UI.WebControls.Button btnGp;
 
         /// <summary>
-        /// btnEr control.
+        /// btnGr control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnEr;
+        protected global::System.Web.UI.WebControls.Button btnGr;
+
+        /// <summary>
+        /// btnGe control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnGe;
 
         /// <summary>
         /// btnPinLock control.
@@ -2002,6 +2011,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hdnDefaultPropName;
+
+        /// <summary>
+        /// BrowserDateTime control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField BrowserDateTime;
 
         /// <summary>
         /// lnkTheoWindow control.
