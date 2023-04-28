@@ -1065,6 +1065,15 @@ namespace ATI.Loyalty.WebApp
                     var res = ApiHelper.RestApiAccess.AddGroupOptionBenefits(group.GroupMasterID, groupOptionBenefitRequest);
                     lblErrorMessage.Text = Localize("SAVE_MESSAGE");
                     lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                    //This will be used to Show/Hide GroupBalanceRundown tab 
+                    bool enableBalanceRunDownTab= ddlRewards.SelectedValue != GlobalConstants.NEGONE ? true : false;
+                    if (enableBalanceRunDownTab)
+                    {
+                        LinkButton balanceRunDownButton = uc_ManageGroupTabs.FindControl("btnGroupBalanceRundown") as LinkButton;
+                        Session["GroupRewardBenefitId"] = Convert.ToInt64(ddlRewards.SelectedValue);
+                        balanceRunDownButton.Visible = true;
+                    }
+
                 }
 
             }

@@ -115,7 +115,7 @@
                                                                  ActionVisible="false"    
                                                                  OnRowDataBound="grid_GroupBalance_RowDataBound" 
                                                                 EmptyDataText="<%$Resources:NOTRANSACTIONSFOUND %>"
-                                                                PageSize="10" CheckBoxVisible="false"                                                                    
+                                                                PageSize="10" CheckBoxVisible="false" ShowFooter="false"                                                                   
                                                                     />
                                                         </div>
                                                     </div>

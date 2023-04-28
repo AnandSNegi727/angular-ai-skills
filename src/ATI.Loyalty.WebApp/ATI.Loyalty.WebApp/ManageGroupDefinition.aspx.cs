@@ -28,6 +28,8 @@ using ATI.Loyalty.WebApp.Utils;
 using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
+using ATI.Loyalty.Models.Enums.GroupsAndRewards;
+using ATI.Loyalty.WebApp.CommonHelper;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -121,6 +123,15 @@ namespace ATI.Loyalty.WebApp
                 groupForEdit = ApiHelper.RestApiAccess.GetGroupById(groupId);
                 Session["GroupInfo"] = groupForEdit;
                 RestoreControlsState(groupForEdit);
+
+                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(groupForEdit.GroupMasterID);
+                IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+
+                var rewardBenefit = benefits?.FirstOrDefault(b => b.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase));
+                if (rewardBenefit != null)
+                {
+                    Session["GroupRewardBenefitId"] = selectedBenfits.Where(b => b.BenefitID == rewardBenefit.BenefitID)?.FirstOrDefault()?.OtherBenefitTypeID;                    
+                }
             }
         }
 
@@ -142,7 +153,6 @@ namespace ATI.Loyalty.WebApp
                     || group.EndDate == null && !string.IsNullOrEmpty(txtGroupEndDate.Text)
                     || !group.StartDate.Value.Date.ToShortDateString().Equals(txtGroupStartDate.Text)
                     || !group.EndDate.Value.Date.ToShortDateString().Equals(txtGroupEndDate.Text)
-                    || (group.GroupAddress != null && !group.GroupAddress.Address1.Equals(txtAddress1.Text))
                     || (group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.Address1) && !group.GroupAddress.Address1.Equals(txtAddress1.Text))
                     || (group.GroupAddress != null && string.IsNullOrEmpty(group.GroupAddress.Address1) && !string.IsNullOrEmpty(txtAddress1.Text))
                     || (group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.Address2) && !group.GroupAddress.Address2.Equals(txtAddress2.Text))
@@ -155,9 +165,12 @@ namespace ATI.Loyalty.WebApp
                     || group.GroupAddress != null && !group.GroupAddress.CityCodeID.HasValue && !string.IsNullOrEmpty(ddlCity.SelectedItem.Text) && ddlCity.SelectedIndex != 0
                     || group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.ZipCode) && !group.GroupAddress.ZipCode.Equals(txtZip.Text)
                     || group.GroupAddress != null && string.IsNullOrEmpty(group.GroupAddress.ZipCode) && !string.IsNullOrEmpty(txtZip.Text)
-                    || group.GroupAttribute != null && !group.GroupAttribute.RewardCode.Equals(txtRewardCode.Text)
-                    || group.GroupAttribute != null && !group.GroupAttribute.Website.Equals(txtWebsite.Text)
-                    || group.GroupAttribute != null && !group.GroupAttribute.Note.Equals(txtNote.Text)
+                    || group.GroupAttribute != null && !string.IsNullOrEmpty(group.GroupAttribute.RewardCode) && !group.GroupAttribute.RewardCode.Equals(txtRewardCode.Text)
+                    || group.GroupAttribute != null && !string.IsNullOrEmpty(group.GroupAttribute.Website) && !group.GroupAttribute.Website.Equals(txtWebsite.Text)
+                    || group.GroupAttribute != null && !string.IsNullOrEmpty(group.GroupAttribute.Note) && !group.GroupAttribute.Note.Equals(txtNote.Text)
+                    || group.GroupAttribute != null && string.IsNullOrEmpty(group.GroupAttribute.RewardCode) && !string.IsNullOrEmpty(txtRewardCode.Text)
+                    || group.GroupAttribute != null && string.IsNullOrEmpty(group.GroupAttribute.Website) && !string.IsNullOrEmpty(txtWebsite.Text)
+                    || group.GroupAttribute != null && string.IsNullOrEmpty(group.GroupAttribute.Note) && !string.IsNullOrEmpty(txtNote.Text)
                     || !group.Active.Equals(chkActive.Checked)
                     || IsPropertyChanged(group.GroupProperties)
                     || IsHostsChanged(group.GroupHosts))
@@ -168,21 +181,21 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     if (!string.IsNullOrEmpty(txtGroupName.Text.Trim())
-                   || !string.Equals("-1", ddlGroupType.SelectedValue.Trim(), StringComparison.OrdinalIgnoreCase)
-                   || !string.IsNullOrEmpty(txtGroupStartDate.Text)
-                   | !string.IsNullOrEmpty(txtGroupEndDate.Text)
-                   || !string.IsNullOrEmpty(txtAddress1.Text)
-                   || !string.IsNullOrEmpty(txtAddress2.Text)
-                   || !string.IsNullOrEmpty(ddlcountry.SelectedItem.Text) && ddlcountry.SelectedIndex != 0
-                   || !string.IsNullOrEmpty(ddlState.SelectedItem.Text) && ddlState.SelectedIndex != 0
-                   || !string.IsNullOrEmpty(ddlCity.SelectedItem.Text) && ddlCity.SelectedIndex != 0
-                   || !string.IsNullOrEmpty(txtZip.Text)
-                   || !string.IsNullOrEmpty(txtRewardCode.Text)
-                   || !string.IsNullOrEmpty(txtWebsite.Text)
-                   || !string.IsNullOrEmpty(txtNote.Text)
-                   || !chkActive.Checked
-                   || lstPropertiesIncluded.Items.Count > 0
-                   || GetHosts().Count > 0)
+                    || !string.Equals("-1", ddlGroupType.SelectedValue.Trim(), StringComparison.OrdinalIgnoreCase)
+                    || !string.IsNullOrEmpty(txtGroupStartDate.Text)
+                    | !string.IsNullOrEmpty(txtGroupEndDate.Text)
+                    || !string.IsNullOrEmpty(txtAddress1.Text)
+                    || !string.IsNullOrEmpty(txtAddress2.Text)
+                    || !string.IsNullOrEmpty(ddlcountry.SelectedItem.Text) && ddlcountry.SelectedIndex != 0
+                    || !string.IsNullOrEmpty(ddlState.SelectedItem.Text) && ddlState.SelectedIndex != 0
+                    || !string.IsNullOrEmpty(ddlCity.SelectedItem.Text) && ddlCity.SelectedIndex != 0
+                    || !string.IsNullOrEmpty(txtZip.Text)
+                    || !string.IsNullOrEmpty(txtRewardCode.Text)
+                    || !string.IsNullOrEmpty(txtWebsite.Text)
+                    || !string.IsNullOrEmpty(txtNote.Text)
+                    || !chkActive.Checked
+                    || lstPropertiesIncluded.Items.Count > 0
+                    || GetHosts().Count > 0)
                     {
                         isChanged = true;
                     }
@@ -722,7 +735,7 @@ namespace ATI.Loyalty.WebApp
 
                     groupForCreation.GroupMasterID = Convert.ToInt32(res);
                     Session["GroupMasterId"] = groupForCreation.GroupMasterID;
-                    Session["GroupInfo"] = groupForCreation;
+                    Session["GroupInfo"] = groupForCreation;                    
                 }
                 catch (Exception ex)
                 {

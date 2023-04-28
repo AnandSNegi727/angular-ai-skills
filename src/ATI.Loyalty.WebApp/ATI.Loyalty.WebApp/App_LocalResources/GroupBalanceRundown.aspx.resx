@@ -153,5 +153,26 @@
   <data name="AVAILABLEBALANCE" xml:space="preserve">
     <value>Balance</value>
   </data>
+  <data name="REWARDNOTCONFIGURED" xml:space="preserve">
+    <value>Reward is not configured for Group</value>
+  </data>
+  <data name="EXPIREDBUCKET" xml:space="preserve">
+    <value>Bucket is expired</value>
+  </data>
+  <data name="BUCKETNOTSTARTED" xml:space="preserve">
+    <value>Bucket is not started yet</value>
+  </data>
+  <data name="INACTIVEBUCKET" xml:space="preserve">
+    <value>Bucket is inactive</value>
+  </data>
+  <data name="INACTIVEGRUOUP" xml:space="preserve">
+    <value>Group is not active</value>
+  </data>
+  <data name="ADJUSTMENTSUCCESS" xml:space="preserve">
+    <value>Adjustment success</value>
+  </data>
+  <data name="ADJUSTMENTFAILED" xml:space="preserve">
+    <value>Adjustment failed</value>
+  </data>
   
 </root>
