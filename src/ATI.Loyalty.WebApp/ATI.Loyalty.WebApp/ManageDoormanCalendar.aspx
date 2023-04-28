@@ -1359,7 +1359,7 @@
             <div class="modal-dialog" style="max-width:1100px">
                             <div class="modal-content">
                                 <div class="modal-header bg-info">
-                                    <h4 class="modal-title">Select Groups</h4>
+                                    <h4 class="modal-title">"<%$Resources:SelectGroupsTxt %>"</h4>
                                 </div>
                                 <div class="modal-body">
                                     <div class="row">
