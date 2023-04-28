@@ -159,11 +159,6 @@ namespace ATI.Loyalty.WebApp
             uc_GroupSearchView.btnSearchResult_Click(null, null);
             DiscountManager mgr = new DiscountManager();
             DataTable dt = mgr.GetDiscountCriteriaByDiscountID(DiscountID);
-            //if (dt.Rows.Cast<DataRow>().Any(r => string.IsNullOrWhiteSpace(r["CriteriaValue"].ToString())))
-            //{
-            //    dt.Rows.Cast<DataRow>().Where(r => string.IsNullOrWhiteSpace(r["CriteriaValue"].ToString())).ToList().ForEach(r => r.Delete());
-            //    dt.AcceptChanges();
-            //}
             LoggingManager.WriteDebug($"PopulateCriteriaFeilds :: DiscountDetails :: Discount criteria fetched");
             ct = (from DataRow row in dt.Rows
 
@@ -174,8 +169,9 @@ namespace ATI.Loyalty.WebApp
                       CriteriaValue = row["CriteriaValue"].ToString(),
                       GroupMasterIDs= row["GroupMasterIDs"].ToString()
                   }).ToList();
-            Repeater1.DataSource = ToDataTable(ct);// dt;
+            Repeater1.DataSource = ToDataTable(ct);
             Repeater1.DataBind();
+
             ViewState["ControlVal"] = ct;
             LoggingManager.WriteDebug($"PopulateCriteriaFeilds :: DiscountDetails :: Going for repeater bind");
         }
