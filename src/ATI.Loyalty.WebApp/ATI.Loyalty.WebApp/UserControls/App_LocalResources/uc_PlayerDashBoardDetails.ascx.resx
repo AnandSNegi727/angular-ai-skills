@@ -163,7 +163,7 @@
     <value>Do Not Archive</value>
   </data>
   <data name="Earner" xml:space="preserve">
-    <value>Corporate Rewards- Earner Flag</value>
+    <value>Group Earner</value>
   </data>
   <data name="EnrolledAt" xml:space="preserve">
     <value>Enrolled At:</value>
@@ -219,6 +219,9 @@
   <data name="OCCUPATION" xml:space="preserve">
     <value>Occupation:</value>
   </data>
+  <data name="Participant" xml:space="preserve">
+    <value>Group Participant</value>
+  </data>
   <data name="PbtCashAccount" xml:space="preserve">
     <value>PBT Cash Account</value>
   </data>
@@ -238,7 +241,7 @@
     <value>Print/Reissue Card</value>
   </data>
   <data name="Redeemer" xml:space="preserve">
-    <value>Corporate Rewards- Redeemer Flag</value>
+    <value>Group Redeemer</value>
   </data>
   <data name="SeasonalAddress" xml:space="preserve">
     <value>Seasonal Address</value>
