@@ -474,7 +474,8 @@ namespace ATI.Loyalty.WebApp
         
         private bool ValidateSearchTextBox()
         {
-            if(txtPlayerSearch.Text != string.Empty)
+            txtPlayerSearch.Text = txtPlayerSearch.Text.Trim();
+            if (txtPlayerSearch.Text != string.Empty)
             {
                 var match = System.Text.RegularExpressions.Regex.Match(txtPlayerSearch.Text, Localize("RegExAlphaNumeric"), System.Text.RegularExpressions.RegexOptions.IgnoreCase);
                 if (!match.Success)
