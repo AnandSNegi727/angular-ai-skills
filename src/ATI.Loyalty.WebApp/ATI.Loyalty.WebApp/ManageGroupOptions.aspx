@@ -595,7 +595,7 @@
                                                 </td>
                                                 <td>
                                                         <asp:TextBox ID="txtMultiPlier" runat="server" Text='<%# GetOptions(Eval("Key"), "txtMultiPlier" )%>' 
-                                                            CssClass="form-control form-control-sm" onkeypress="return allowOnlyDecimal(this,event);"/>                                    
+                                                            CssClass="form-control form-control-sm" MaxLength="9" onkeypress="return allowOnlyDecimal(this,event);"/>                                    
                                                 </td>
                                                 <td>
                                                     <asp:CheckBox ID="chkIsActive" runat="server" Checked='<%# Convert.ToBoolean(GetOptions(Eval("Key"), "chkIsActive" ))%>' />
