@@ -1,3 +1,4 @@
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -75,6 +76,7 @@ namespace ATI.Loyalty.Doorman.Data
         public bool ListBasedAccess { set; get; }
         public bool FreeEntryWithListAccess { set; get; }
         public string UpdatedBy { set; get; }
+        public List<GroupModel> GroupModels { get; set; }
     }
     public class Outlet
     {

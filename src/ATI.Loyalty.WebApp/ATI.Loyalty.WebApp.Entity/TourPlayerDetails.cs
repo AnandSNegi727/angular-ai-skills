@@ -67,6 +67,8 @@ namespace ATI.Loyalty.WebApp.Entity
         /// </value>
         public string Tier { get; set; }
 
+        public string GroupName { get; set; }
+
 
         /// <summary>
         /// Gets or sets the player schedules.

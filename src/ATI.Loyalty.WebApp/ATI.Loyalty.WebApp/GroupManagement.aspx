@@ -78,18 +78,8 @@
             text-align: left !important;
         }
     </style>
-    <!-- jQuery -->
-    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
-    <!-- jQuery UI 1.11.4 -->
-    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
-    <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
-    <%--<script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>--%>
-    <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
-    <%--<script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>--%>
-    <script language="javascript" type="text/javascript">
-        $(document).ready(function () {
-        });
-    </script>
+    
+
 </asp:Content>
 
 <asp:Content ID="GroupManagementBody" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -136,8 +126,11 @@
                                                 <div class="col-11 col-md-11 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
                                                     <asp:Button ID="btnCopyGroups" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CopyGroups %>" ToolTip="<%$Resources:CopyGroups %>" />                                                    
                                                 </div>
+                                                <div class="col-11 col-md-11" style="margin-top:10px; position: relative;">
+                                                    <asp:Label ID="lblErrorMessage" runat="server"></asp:Label>
+                                                </div>
                                             </asp:Panel>
-                                                    <asp:Panel ID="pnlMasterOptions" Width="100%" runat="server" Visible="false">
+                                            <asp:Panel ID="pnlMasterOptions" Width="100%" runat="server" Visible="false">
                                                 <uc2:uc_MasterOptions runat="server" ID="uc_MasterOption" />
                                             </asp:Panel>
                                             
@@ -152,4 +145,7 @@
             </div>
         </div>
     </div>
+    <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
 </asp:Content>
