@@ -18,11 +18,11 @@ using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
 using EBBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
+using GamingStatisticsEntity = ATI.Loyalty.WebApp.Entity.GroupGamingStatistics;
 
 
 namespace ATI.Loyalty.WebApp
 {
-    // TODO : Work in progress 
     public partial class GroupGamingStatistics : BasePage
     {
         private const string TOTAL_PLAYERS_IN_GROUP_DISPLAY = "Total Players In Group";
@@ -189,7 +189,7 @@ namespace ATI.Loyalty.WebApp
 
         private void BindGamingStatistics()
         {
-            List<GamingStatistics> gamingStatistics = new List<GamingStatistics>();
+            List<GamingStatisticsEntity> gamingStatistics = new List<GamingStatisticsEntity>();
 
             try
             {
@@ -208,15 +208,15 @@ namespace ATI.Loyalty.WebApp
                     playerId = lstPlayerInfo.FirstOrDefault().PlayerId;
                 }
 
-                IEnumerable<Models.BO.Group.GamingStatistics> groupsGamingStatistics = ApiHelper.RestApiAccess.GetGroupGamingStatistics(GroupMasterId, DateTime.Now, (short)PromoBucketViewId, playerId);
+                IEnumerable<GamingStatistics> groupsGamingStatistics = ApiHelper.RestApiAccess.GetGroupGamingStatistics(GroupMasterId, DateTime.Now, (short)PromoBucketViewId, playerId);
 
                 totalPlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerCount != null)?.TotalPlayerCount.Value;
                 totalActivePlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerWithActivityCount != null)?.TotalPlayerWithActivityCount.Value;
                 var promoUsed = groupsGamingStatistics.FirstOrDefault(g => g.PromoUsed != null)?.PromoUsed.Value ?? 0;
 
-                gamingStatistics.Add(new GamingStatistics() { Id = 1, Name = string.Empty, DisplayName = TOTAL_PLAYERS_IN_GROUP_DISPLAY, Value = totalPlayerInGroup.ToString() });
-                gamingStatistics.Add(new GamingStatistics() { Id = 2, Name = string.Empty, DisplayName = TOTAL_PLAYERS_WITH_GAMING_DISPLAY, Value = totalActivePlayerInGroup.ToString() });
-                gamingStatistics.Add(new GamingStatistics() { Id = 3, Name = string.Empty, DisplayName = PROMO_USED, Value = promoUsed.ToString() });
+                gamingStatistics.Add(new GamingStatisticsEntity() { Name = string.Empty, DisplayName = TOTAL_PLAYERS_IN_GROUP_DISPLAY, Value = totalPlayerInGroup.ToString() });
+                gamingStatistics.Add(new GamingStatisticsEntity() { Name = string.Empty, DisplayName = TOTAL_PLAYERS_WITH_GAMING_DISPLAY, Value = totalActivePlayerInGroup.ToString() });
+                gamingStatistics.Add(new GamingStatisticsEntity() { Name = string.Empty, DisplayName = PROMO_USED, Value = promoUsed.ToString() });
 
                 List<RatingType> selectedRatings = GetSelectedRatingTypes();
                 if (!selectedRatings.IsNullOrEmpty()
@@ -232,7 +232,7 @@ namespace ATI.Loyalty.WebApp
                     var ratingWiseGroupGamingStats = groupsGamingStatistics.GroupBy(t => t.RatingTypeID)?.Where(g => g.Key != null)?.ToList();
                     foreach (var dataPoint in dataPoints)
                     {
-                        var gameStatistics = new GamingStatistics();
+                        var gameStatistics = new GamingStatisticsEntity();
                         gameStatistics.Name = dataPoint.Key;
                         gameStatistics.DisplayName = GetDataPointDisplayName(dataPoint.Key);
                         gameStatistics.Value = GetGamingStatsValue(ratingWiseGroupGamingStats, dataPoint.Key);
@@ -244,7 +244,7 @@ namespace ATI.Loyalty.WebApp
                             {
                                 if (selectedRatings.Any(r => r.RatingTypeID == rating.RatingTypeID))
                                 {
-                                    var ratingStatistics = new GamingStatistics();
+                                    var ratingStatistics = new GamingStatisticsEntity();
                                     ratingStatistics.Name = $"{dataPoint.Key}-{RATING}";
                                     ratingStatistics.DisplayName = rating.RatingTypeName;
                                     ratingStatistics.Value = GetGamingStatsValueRatingSpecific(ratingWiseGroupGamingStats, rating.RatingTypeID, dataPoint.Key);
@@ -267,14 +267,14 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private string GetGamingStatsValue(List<IGrouping<long?, Models.BO.Group.GamingStatistics>> ratingWiseGroupGamingStats, string dataPointname)
+        private string GetGamingStatsValue(List<IGrouping<long?, GamingStatistics>> ratingWiseGroupGamingStats, string dataPointname)
         {
             decimal? returnValue = 0;
             if (ratingWiseGroupGamingStats.IsNullOrEmpty()) return returnValue.ToString();
 
             try
             {
-                List<IGrouping<long?, Models.BO.Group.GamingStatistics>> gamingStatistics;
+                List<IGrouping<long?, GamingStatistics>> gamingStatistics;
 
                 switch (dataPointname)
                 {
@@ -385,14 +385,14 @@ namespace ATI.Loyalty.WebApp
             return returnValue.ToString();
         }
 
-        private string GetGamingStatsValueRatingSpecific(List<IGrouping<long?, Models.BO.Group.GamingStatistics>> ratingWiseGroupGamingStats, long ratingTypeId, string dataPointname)
+        private string GetGamingStatsValueRatingSpecific(List<IGrouping<long?, GamingStatistics>> ratingWiseGroupGamingStats, long ratingTypeId, string dataPointname)
         {
             decimal? returnValue = 0;
             if (ratingWiseGroupGamingStats.IsNullOrEmpty()) return returnValue.ToString();
 
             try
             {
-                List<IGrouping<long?, Models.BO.Group.GamingStatistics>> gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == ratingTypeId).ToList();
+                List<IGrouping<long?, GamingStatistics>> gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == ratingTypeId).ToList();
 
                 switch (dataPointname)
                 {
@@ -558,15 +558,5 @@ namespace ATI.Loyalty.WebApp
         }
         #endregion
 
-
-    }
-
-
-    public class GamingStatistics
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string DisplayName { get; set; }
-        public string Value { get; set; }
     }
 }
