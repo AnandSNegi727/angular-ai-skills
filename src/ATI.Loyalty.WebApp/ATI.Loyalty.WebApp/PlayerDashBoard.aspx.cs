@@ -569,7 +569,7 @@ namespace ATI.Loyalty.WebApp
                             Session[IS_CREDIT_OR_LIMITED] = lstPlayerInfo[0].IsCreditOrLimited;
                             Session[IS_CREDIT] = lstPlayerInfo[0].IsCredit;
                             Session[IS_LIMITED] = lstPlayerInfo[0].IsLimited;
-                            ViewState[MERGE_SURVIVOR] = lstPlayerInfo[0].SurvivorPlayerId;
+                            ViewState[MERGE_SURVIVOR] = lstPlayerInfo[0].SurvivorPlayerId.Trim();
                             Label lbl = (Label)Master.FindControl(LBL_CONTENT);
                             string UvPlayerId = lstPlayerInfo[0].IdentificationValue;
 

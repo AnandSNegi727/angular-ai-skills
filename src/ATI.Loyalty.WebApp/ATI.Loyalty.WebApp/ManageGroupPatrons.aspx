@@ -3,9 +3,6 @@
 <%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
-    <script type="text/javascript">
-
-</script>
     <link href="CSS/manage-group.css" rel="stylesheet" />
 </asp:Content>
 

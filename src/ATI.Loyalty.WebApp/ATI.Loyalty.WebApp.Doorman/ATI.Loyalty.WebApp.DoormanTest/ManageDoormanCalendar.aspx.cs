@@ -1184,7 +1184,7 @@ namespace ATI.Loyalty.WebApp
                 txtBrowserBlacklist.Text = btnBlackListCount.Text;
                 txtFindPlayerBlacklist.Text = btnBlackListCount.Text;
 
-                DoormanAccess one = dal.GetDoormanAccess(DoormanID);
+                DoormanAccess one = dal.GetDoormanAccess(DoormanID,null);
                 chkListBasedAccess.Checked = one.ListBasedAccess;
                 rblFreeEntryWithListAccess.SelectedValue = one.FreeEntryWithListAccess ? "1" : "0";
                 chkListBasedAccess.Enabled = true;

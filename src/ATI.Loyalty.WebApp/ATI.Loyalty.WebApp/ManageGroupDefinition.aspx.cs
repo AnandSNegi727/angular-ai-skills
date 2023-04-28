@@ -165,7 +165,7 @@ namespace ATI.Loyalty.WebApp
                     || group.GroupAddress != null && !group.GroupAddress.CityCodeID.HasValue && !string.IsNullOrEmpty(ddlCity.SelectedItem.Text) && ddlCity.SelectedIndex != 0
                     || group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.ZipCode) && !group.GroupAddress.ZipCode.Equals(txtZip.Text)
                     || group.GroupAddress != null && string.IsNullOrEmpty(group.GroupAddress.ZipCode) && !string.IsNullOrEmpty(txtZip.Text)
-                    || group.GroupAttribute != null && !string.IsNullOrEmpty(group.GroupAttribute.RewardCode) && !group.GroupAttribute.RewardCode.Equals(txtRewardCode.Text)
+                    || group.GroupAttribute != null && !string.IsNullOrEmpty(group.GroupAttribute.RewardCode) &&  !group.GroupAttribute.RewardCode.Equals(txtRewardCode.Text)
                     || group.GroupAttribute != null && !string.IsNullOrEmpty(group.GroupAttribute.Website) && !group.GroupAttribute.Website.Equals(txtWebsite.Text)
                     || group.GroupAttribute != null && !string.IsNullOrEmpty(group.GroupAttribute.Note) && !group.GroupAttribute.Note.Equals(txtNote.Text)
                     || group.GroupAttribute != null && string.IsNullOrEmpty(group.GroupAttribute.RewardCode) && !string.IsNullOrEmpty(txtRewardCode.Text)

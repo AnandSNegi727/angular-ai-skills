@@ -1,7 +1,11 @@
-﻿using ATI.Loyalty.Common.Shared;
+﻿using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using System;
+using System.Collections.Generic;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -24,12 +28,13 @@ namespace ATI.Loyalty.WebApp
                         objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                         objGroupPermission = (GroupPermissionInfo)Session[GROUPPERMISSIONS];
                     }
-                    if(objGroupPermission.GROUPMANAGEMENT)
+                    if (objGroupPermission.GROUPMANAGEMENT)
                     {
                         btnAddGroup.Visible = true;
                     }
                     if (!IsPostBack)
                     {
+                        lblErrorMessage.Text = String.Empty;
                     }
                 }
                 else
@@ -101,7 +106,31 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCopyGroups_Click(object sender, EventArgs e)
         {
+            if (Session["CopiedGroupMasterIds"] != null && (List<int>)Session["CopiedGroupMasterIds"] != null && ((List<int>)Session["CopiedGroupMasterIds"]).Count > 0)
+            {
+                CopyGroupEntity copyGroupEntity = new CopyGroupEntity();
+                copyGroupEntity.GroupMasterIds = (List<int>)Session["CopiedGroupMasterIds"];
+                copyGroupEntity.DefaultPropertyDateTime = new DateTimeOffset(GetCurrentDefaultPropertyDateTime());
+                try
+                {
+                    ApiHelper.RestApiAccess.CopyGroups(copyGroupEntity);
+                    lblErrorMessage.Text = "Groups copied successfully";
+                    lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                }
+                catch (Exception ex)
+                {
+                    LoggingManager.WriteError(ex);
+                    lblErrorMessage.Text = "Error in copying the groups. Kindly check logs for more details.";
+                    lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                }
+            }
+        }
 
+        private DateTime GetCurrentDefaultPropertyDateTime()
+        {
+            long propID = Convert.ToInt64(Session["DefaultProp"]);
+            var currentPropertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
+            return currentPropertyDateTime;
         }
     }
 }
