@@ -185,7 +185,7 @@
                                                                                 <asp:DropDownList ID="ddlRewards" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlRewards_SelectedIndexChanged" CssClass="form-control form-control-sm"></asp:DropDownList>
                                                                             </div>
                                                                             <div class="col-3">
-	                                                                            <asp:LinkButton ID="btnRewardsMatrix" runat="server" CssClass="btn btn-sm btn-info" Enabled="true" OnClick="btnRewardsMatrix_Click" Text='<%$Resources:CONFIGURE_REWARD_MATRIX%>' />
+	                                                                            <asp:Button ID="btnRewardsMatrix" runat="server" CssClass="btn btn-sm btn-info" Enabled="true" OnClick="btnRewardsMatrix_Click" Text='<%$Resources:CONFIGURE_REWARD_MATRIX%>' />
                                                                                 <asp:Label runat="server" ID="LblRewardMatrixStatus" CssClass="btn-circle btn-sm bg-danger ml-3" />
                                                                             </div>
                                                                         </div>
@@ -576,7 +576,7 @@
                                                     <th style="width: 25%;"><%=Localize("RATING_TYPE_LABEL") %></th>
                                                     <th style="width: 25%;"><%=Localize("EARNING_SOURCE_LABEL") %></th>
                                                     <th style="width: 25%;"><%=Localize("MULTIPLIER") %></th>
-                                                    <th style="width: 25%;"></th>
+                                                    <th style="width: 25%;"><%=Localize("ACTIVE") %></th>
                                                 </tr>
                                         </HeaderTemplate>
                                         <ItemTemplate>
@@ -592,7 +592,7 @@
                                                 </td>
                                                 <td>
                                                         <asp:TextBox ID="txtMultiPlier" runat="server" Text='<%# GetOptions(Eval("Key"), "txtMultiPlier" )%>' 
-                                                            CssClass="form-control form-control-sm" onkeypress="return allowOnlyDecimal(this,event);"/>                                    
+                                                            CssClass="form-control form-control-sm" MaxLength="9" onkeypress="return allowOnlyDecimal(this,event);"/>                                    
                                                 </td>
                                                 <td>
                                                     <asp:CheckBox ID="chkIsActive" runat="server" Checked='<%# Convert.ToBoolean(GetOptions(Eval("Key"), "chkIsActive" ))%>' />

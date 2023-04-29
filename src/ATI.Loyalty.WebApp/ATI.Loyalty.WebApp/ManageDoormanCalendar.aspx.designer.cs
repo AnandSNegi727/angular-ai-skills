@@ -870,15 +870,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.ListBox lstDoormanList1;
 
         /// <summary>
-        /// chkListBasedAccess control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkListBasedAccess;
-
-        /// <summary>
         /// pnlWhiteList control.
         /// </summary>
         /// <remarks>
@@ -886,6 +877,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlWhiteList;
+
+        /// <summary>
+        /// chkListBasedAccess control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBox chkListBasedAccess;
 
         /// <summary>
         /// Label2 control.

@@ -40,7 +40,7 @@ namespace BUSINESS.Interfaces
         /// Creates the discount promotion.
         /// </summary>
         /// <param name="objPromo">The object promo.</param>
-        int CreateDiscountPromotion(DiscountPromotion objPromo);
+        long CreateDiscountPromotion(DiscountPromotion objPromo);
 
         /// <summary>
         /// Updates the discount promotion.
@@ -88,5 +88,7 @@ namespace BUSINESS.Interfaces
         /// <param name="DiscountID">The discount identifier.</param>
         /// <returns></returns>
         DataTable GetDiscountCriteriByDiscountID(long DiscountID);
+
+        int CreateUpdateDiscountCriteria(DiscountCriteriaInfo discountCriteriaInfos, long discountId, string createdBy);
     }
 }

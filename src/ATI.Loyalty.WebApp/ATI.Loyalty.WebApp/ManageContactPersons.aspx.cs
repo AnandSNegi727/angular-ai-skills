@@ -79,17 +79,22 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            int masterGroupId = 0;
+            var masterGroup = (ATI.Loyalty.Models.BO.Group.Group)Session["GroupInfo"];
+            if (masterGroup != null)
+            {
+                masterGroupId = masterGroup.GroupMasterID;
+            }
             if (!IsPostBack)
             {
-                lblErrorMainMessage.Text = String.Empty;
-                int masterGroupId = 0;
-                var masterGroup = (ATI.Loyalty.Models.BO.Group.Group)Session["GroupInfo"];
-                if (masterGroup != null)
-                {
-                    masterGroupId = masterGroup.GroupMasterID;
-                }
+                lblErrorMainMessage.Text = String.Empty;             
                 GetContactTypes();
                 BindExistingContactPersons(masterGroupId);
+            }
+            else
+            {
+                BindGroupContactsGrid(ToDataTable(GroupContacts));
+                BindSearchContactsGrid(ToDataTable(MasterContacts));
             }
         }
 
@@ -295,7 +300,6 @@ namespace ATI.Loyalty.WebApp
 
         private void BindGroupContactsGrid(DataTable dt)
         {
-            GroupContactsGrid.DataSource = null;
             GroupContactsGrid.DataSource = dt;
             GroupContactsGrid.DataKeyNames = new string[] { "ContactID" };
             GroupContactsGrid.DataBind();
@@ -303,7 +307,6 @@ namespace ATI.Loyalty.WebApp
 
         private void BindSearchContactsGrid(DataTable dt)
         {
-            SearchContactGrid.DataSource = null;
             SearchContactGrid.DataSource = dt;
             SearchContactGrid.DataKeyNames = new string[] { "ContactID" };
             SearchContactGrid.DataBind();

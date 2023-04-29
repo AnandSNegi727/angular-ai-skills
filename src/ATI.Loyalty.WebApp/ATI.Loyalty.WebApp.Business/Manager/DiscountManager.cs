@@ -95,7 +95,7 @@ namespace BUSINESS.Manager
         /// Creates the discount promotion.
         /// </summary>
         /// <param name="objPromo">The object promo.</param>
-        public int CreateDiscountPromotion(DiscountPromotion objPromo)
+        public long CreateDiscountPromotion(DiscountPromotion objPromo)
         {
            return _discountPromoDal.CreateDiscountPromotion(objPromo);
         }
@@ -146,6 +146,11 @@ namespace BUSINESS.Manager
         public DataTable GetDiscountCriteriaByDiscountID(long DiscountID)
         {
             return _discountPromoDal.GetDiscountCriteriByDiscountID(DiscountID);
+        }
+
+        public int CreateUpdateDiscountCriteria(DiscountCriteriaInfo discountCriteriaInfos, long discountId, string createdBy)
+        {
+            return _discountPromoDal.CreateUpdateDiscountCriteria(discountCriteriaInfos, discountId, createdBy);
         }
         #endregion
     }

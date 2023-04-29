@@ -1669,6 +1669,8 @@ namespace ATI.Loyalty.WebApp
             uc_GroupSearchView.StartDate = string.Empty;
             uc_GroupSearchView.EndDate = string.Empty;
             uc_GroupSearchView.GroupMasterIds = new List<int>();
+            uc_GroupSearchView.GroupName = string.Empty;
+            uc_GroupSearchView.ContactName = string.Empty;
             uc_GroupSearchView.btnSearchResult_Click(null, null);
         }
 

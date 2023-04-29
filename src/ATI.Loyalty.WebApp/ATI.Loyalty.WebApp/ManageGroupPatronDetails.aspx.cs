@@ -454,15 +454,42 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 ResetControls();
-                List<GroupPlayer> players = GetPatronsFromServer(GetDistinctPlayerIdsToSearch());                                
-                GroupPatrons = players.DistinctBy(x => x.Id).ToList();
-                BindGridForPagination();
+                if (ValidateSearchTextBox())
+                {
+                    List<GroupPlayer> players = GetPatronsFromServer(GetDistinctPlayerIdsToSearch());
+                    GroupPatrons = players.DistinctBy(x => x.Id).ToList();
+                    BindGridForPagination();
+                }
+                else
+                {
+                    ShowMessage(false, Localize("EnterValidCharacters"));
+                }                
             }
             catch (Exception ex)
             {
                 ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }   
+        
+        private bool ValidateSearchTextBox()
+        {
+            txtPlayerSearch.Text = txtPlayerSearch.Text.Trim();
+            if (txtPlayerSearch.Text != string.Empty)
+            {
+                var match = System.Text.RegularExpressions.Regex.Match(txtPlayerSearch.Text, Localize("RegExAlphaNumeric"), System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                if (!match.Success)
+                {
+                    return false;
+                }
+                
+                match = System.Text.RegularExpressions.Regex.Match(txtPlayerSearch.Text, Localize("RegExpOnlyAplaNumericAndComma") , System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                if (!match.Success)
+                {
+                    return false;
+                }
+            }            
+            return true;
         }
 
         private string GetDistinctPlayerIdsToSearch()
