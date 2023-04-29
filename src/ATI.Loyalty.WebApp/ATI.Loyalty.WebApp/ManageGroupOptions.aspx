@@ -529,9 +529,6 @@
             <div class="modal-content" style="width:900px !important">
                 <div class="modal-header bg-info">
                     <h4 class="modal-title"><%=Localize("OFFER_SEARCH") %></h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
                 </div>
                 <asp:UpdatePanel runat="server" ID="updPnlOfferSearch" UpdateMode="Conditional">
                     <ContentTemplate>
@@ -545,8 +542,8 @@
 
                             <div class="row">
                             <div class="col-12 text-right">
-                               <asp:Button ID="btnCancelOfferSearch" OnClick="btnCancelOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
-                               <asp:Button ID="btnSelectOfferSearch" Class="btn btn-secondary" OnClick="btnSelectOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SELECT%>" ToolTip="<%$Resources:SELECT%>" />
+                               <asp:Button ID="btnCancelOfferSearch" OnClick="btnCancelOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
+                               <asp:Button ID="btnSelectOfferSearch" OnClick="btnSelectOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SELECT%>" ToolTip="<%$Resources:SELECT%>" />
                             </div>
                         </div>
                         </div>
@@ -688,14 +685,21 @@ function ValidateDeciamlScale(evt) {
             });
         };
 
+        function SetMultiselectDropdown() {
+            $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+            $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+        }
+
         $(document).ready(function () {
             RenderPlanNamesMultiSelectDropDown();
+            SetMultiselectDropdown();
             RenderDatePicker();
             RenderTransportationDatePicker();
             RenderOthersDatePicker();
             Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
             function EndRequestHandler(sender, args) {
                 RenderPlanNamesMultiSelectDropDown();
+                SetMultiselectDropdown();
                 RenderDatePicker();
                 RenderTransportationDatePicker();
                 RenderOthersDatePicker();

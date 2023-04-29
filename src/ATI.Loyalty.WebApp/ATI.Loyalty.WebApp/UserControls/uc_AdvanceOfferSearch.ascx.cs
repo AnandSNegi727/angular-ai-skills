@@ -322,9 +322,24 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     Offers[rowIndex - 1].Active = !Offers[rowIndex - 1].Active;
                     Offers = Offers;
+                    if(!Offers[rowIndex - 1].Active)
+                    {
+                        SelectedOffers.RemoveAll(r => r.OfferMasterId == Offers[rowIndex - 1].OfferMasterId);
+                    }
+                    else
+                    {
+                        if (SelectedOffers == null || SelectedOffers.Count == 0)
+                        {
+                            SelectedOffers = Offers.Where(a => a.OfferMasterId == Offers[rowIndex - 1].OfferMasterId).ToList();
+                        }
+                        else
+                        {
+                            SelectedOffers.Add(Offers.Where(a => a.OfferMasterId == Offers[rowIndex - 1].OfferMasterId).First());
+                        }
+                    }
                 }
                 BindCustomGrid(DBUtil.ListToDataTable<SearchOffer>(Offers));
-                SelectedOffers = Offers.Where(x => x.Active).ToList();
+                SelectedOffers = SelectedOffers.Distinct().ToList();
             }
             catch (Exception ex)
             {
