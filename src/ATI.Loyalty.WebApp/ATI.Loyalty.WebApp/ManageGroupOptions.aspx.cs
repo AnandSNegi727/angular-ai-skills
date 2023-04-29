@@ -2523,7 +2523,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     selectedOffers.Remove(selectedOffers.Find(x => x.OfferMasterId == offerId));
                 }
-                BindSelectedOffers(ToDataTable(selectedOffers));
+                BindSelectedOffers(ToDataTable(selectedOffers?.OrderBy(x => x.OfferName).ToList()));
             }
             catch (Exception ex)
             {
@@ -2536,6 +2536,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (uc_AdvanceOfferSearch.SelectedOffers != null)
             {
+                SelectedBenefitOffers = uc_AdvanceOfferSearch.SelectedOffers;
                 BindSelectedOffers(ToDataTable(uc_AdvanceOfferSearch.SelectedOffers?.OrderBy(x => x.OfferName).ToList()));
             }
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceOfferSearchPopup');", true);
@@ -2543,6 +2544,11 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancelOfferSearch_Click(object sender, EventArgs e)
         {
+            if (uc_AdvanceOfferSearch.SelectedOffers != null)
+            {
+                uc_AdvanceOfferSearch.SelectedOffers = SelectedBenefitOffers;
+                BindSelectedOffers(ToDataTable(uc_AdvanceOfferSearch.SelectedOffers?.OrderBy(x => x.OfferName).ToList()));
+            }
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceOfferSearchPopup');", true);
         }
 
