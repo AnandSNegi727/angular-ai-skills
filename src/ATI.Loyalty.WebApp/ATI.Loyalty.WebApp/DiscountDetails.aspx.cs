@@ -758,6 +758,7 @@ namespace ATI.Loyalty.WebApp
                                 OtherBenefitTypeID = discountId
                             }};
                     groupOptionBenefitRequest.GroupMasterIDs = groupMasterIds;
+                    groupOptionBenefitRequest.IsMultiGroupAllowed = true;
                     var res = ApiHelper.RestApiAccess.AddGroupOptionBenefits(groupOptionBenefitRequest);
                 }
             }
