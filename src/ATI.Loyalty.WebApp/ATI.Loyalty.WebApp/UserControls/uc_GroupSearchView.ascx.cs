@@ -38,6 +38,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ViewState["Groups"] = value;
             }
         }
+        public List<Groups.GroupModel> SelectedGroups
+        {
+            get => (ViewState["SelectedGroups"] != null) ? (List<Groups.GroupModel>)ViewState["SelectedGroups"] : new List<Groups.GroupModel>();
+            set
+            {
+                ViewState["SelectedGroups"] = value;
+            }
+        }
         public bool DisableStartDate { get; set; } = false;
         public bool DisableEndDate { get; set; } = false;
         public string GroupName { get => txtGroupName.Text; set => txtGroupName.Text = value; }
@@ -71,11 +79,23 @@ namespace ATI.Loyalty.WebApp.UserControls
                 this.SetUIGroupTypes();
                 btnSearchResult_Click(sender, e);
                 Session["CopiedGroupMasterIds"] = null;
+                SelectedGroups = null;
             }
             else
             {
                 BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
             }
+        }
+        public void ResetGroupSearch()
+        {
+            this.SetActiveUIStatus();
+            this.SetUIGroupTypes();
+            GroupName = string.Empty;
+            ContactName = string.Empty;
+            txtContactName.Text = string.Empty;
+            txtGroupName.Text = string.Empty;
+            txtStartDate.Text = string.Empty;
+            txtEndDate.Text = string.Empty;
         }
 
         private void LoadGroupSearch()
@@ -191,6 +211,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void BindGroups(int topRecords, int skip = 0, List<int> groupMasterIds = null)
         {
             var groups = this.GetUIGroups(top: topRecords, skip: skip,groupMasterIds: groupMasterIds);
+            if (groupMasterIds != null && groupMasterIds.Count > 0)
+            {
+                if (SelectedGroups == null || SelectedGroups.Count == 0)
+                    SelectedGroups = groups.Where(x => groupMasterIds.Any(y => y == x.GroupMasterID)).ToList();
+                else
+                {
+                    SelectedGroups.AddRange(groups.Where(x => groupMasterIds.Any(y => y == x.GroupMasterID)).ToList());
+                }
+            }
             List<Groups.GroupModel> availableGroups = new List<Groups.GroupModel>();
             availableGroups.AddRange(Groups);
             availableGroups.AddRange(groups);
@@ -231,6 +260,17 @@ namespace ATI.Loyalty.WebApp.UserControls
                     groupMasterIds.Add(Groups[rowIndex - 1].GroupMasterID);
                     Session["CopiedGroupMasterIds"] = groupMasterIds;
                     Groups = Groups;
+                    if(!Groups[rowIndex - 1].Active)
+                    {
+                        SelectedGroups.RemoveAll(x => x.GroupMasterID == Groups[rowIndex - 1].GroupMasterID);
+                    }
+                    else
+                    {
+                        if (SelectedGroups == null || SelectedGroups.Count == 0)
+                            SelectedGroups = Groups.Where(x => x.GroupMasterID == Groups[rowIndex - 1].GroupMasterID).ToList();
+                        else
+                            SelectedGroups.AddRange(Groups.Where(x => x.GroupMasterID == Groups[rowIndex - 1].GroupMasterID).ToList());
+                    }
                 }
                 BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
             }

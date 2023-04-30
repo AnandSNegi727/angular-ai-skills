@@ -152,10 +152,12 @@ namespace ATI.Loyalty.WebApp
         /// <param name="DiscountID">The discount identifier.</param>
         private void PopulateCriteriaFeilds(long DiscountID)
         {
+            uc_GroupSearchView.ResetGroupSearch();
             uc_GroupSearchView.StartDate = txtStartDate.Text;
             uc_GroupSearchView.EndDate = txtEndDate.Text;
             uc_GroupSearchView.IncludeExpiredGroups = false;
             uc_GroupSearchView.GroupMasterIds = new List<int>();
+            uc_GroupSearchView.SelectedGroups = new List<GroupModel>();
             LoggingManager.WriteDebug($"PopulateCriteriaFeilds :: DiscountDetails :: Refreshing Grid view {txtStartDate.Text} {txtEndDate.Text}");
             uc_GroupSearchView.btnSearchResult_Click(null, null);
             DiscountManager mgr = new DiscountManager();
@@ -307,6 +309,7 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private void ResetControls()
         {
+            lblError.Text = string.Empty;
             lblError.Visible = false;
             hdnDiscountTypeID.Value = string.Empty;
             BindUsageCombo();
@@ -1057,6 +1060,16 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                if (FormValidator.IsRequired(txtStartDate, lblError, "Start Date") ||
+                FormValidator.IsRequired(txtEndDate, lblError, "End Date") ||
+                FormValidator.IsValidDateTime(txtStartDate.Text, lblError, "Start Date") ||
+                FormValidator.IsValidDateTime(txtEndDate.Text, lblError, "End Date"))
+                {
+                    lblError.Visible = true;
+                    return;
+                }
+                else
+                    lblError.Visible = false;
                 uc_GroupSearchView.IncludeExpiredGroups = false;
                 uc_GroupSearchView.btnSearchResult_Click(null, null);
                 BindDiscountCriteriaListBox();
@@ -1458,15 +1471,18 @@ namespace ATI.Loyalty.WebApp
             {
                 string DiscountCiteriaID = e.CommandArgument.ToString();
                 var mgr = new DiscountManager();
+                var lstCriteria = (List<Criteria>)ViewState["ControlVal"];
+                string criteriaType = lstCriteria.Where(Y => Y.CriteriaID == Convert.ToInt32(DiscountCiteriaID)).FirstOrDefault().CriteriaType;
                 if (lstDiscounts != null && !string.IsNullOrEmpty(lstDiscounts.SelectedValue))
                 {
-                    var lstCriteria = (List<Criteria>)ViewState["ControlVal"];
-                    string criteriaType = lstCriteria.Where(Y=> Y.CriteriaID == Convert.ToInt32(DiscountCiteriaID)).FirstOrDefault().CriteriaType;
                     if (criteriaType.Equals("Group (equal to)", StringComparison.InvariantCultureIgnoreCase))
                     {
                         CreateUpdateGroupDiscountCriteria(Convert.ToInt64(lstDiscounts.SelectedValue), new List<int> { 0 });
                     }
-                    mgr.DeleteCriteriaValue(Convert.ToInt64(DiscountCiteriaID), Convert.ToInt64(lstDiscounts.SelectedValue), _objGetSessionInfo.LoginName);
+                    else
+                        mgr.DeleteCriteriaValue(Convert.ToInt64(DiscountCiteriaID), Convert.ToInt64(lstDiscounts.SelectedValue), _objGetSessionInfo.LoginName);
+
+                    PopulateCriteriaFeilds(Convert.ToInt64(lstDiscounts.SelectedValue));
                 }
                 else
                 {
@@ -1477,11 +1493,12 @@ namespace ATI.Loyalty.WebApp
 
                     Repeater1.DataSource = dt;
                     Repeater1.DataBind();
-                    return;
                 }
-
-
-                PopulateCriteriaFeilds(Convert.ToInt64(lstDiscounts.SelectedValue));
+                if (criteriaType.Equals("Group (equal to)", StringComparison.InvariantCultureIgnoreCase))
+                {
+                    uc_GroupSearchView.GroupMasterIds = new List<int>();
+                    uc_GroupSearchView.SelectedGroups = null;
+                }
             }
         }
 
@@ -1736,9 +1753,22 @@ namespace ATI.Loyalty.WebApp
         }
         protected void btnSelect_Click(object sender, EventArgs e)
         {
+            if(uc_GroupSearchView.SelectedGroups != null && uc_GroupSearchView.SelectedGroups.Count > 0)
+            {
+                if (uc_GroupSearchView.Groups == null)
+                    uc_GroupSearchView.Groups = new List<GroupModel>();
+
+                foreach (GroupModel group in uc_GroupSearchView.SelectedGroups)
+                {
+                    if(!uc_GroupSearchView.Groups.Any(x=> x.GroupMasterID == group.GroupMasterID))
+                    {
+                        uc_GroupSearchView.Groups.Add(group);
+                    }
+                }
+            }
+            uc_GroupSearchView.ResetGroupSearch();
             if (Session["GroupCriteriaListItem"] != null)
             {
-
                 ct.Add((Criteria)Session["GroupCriteriaListItem"]);
 
                 DataTable dt = new DataTable();
@@ -1763,7 +1793,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         if (lstDiscounts != null && !string.IsNullOrEmpty(lstDiscounts.SelectedValue))
                         {
-                            new DiscountManager().DeleteCriteriaValue(Convert.ToInt64(c.CriteriaID), Convert.ToInt64(lstDiscounts.SelectedValue), _objGetSessionInfo.LoginName);
+                            CreateUpdateGroupDiscountCriteria(Convert.ToInt64(lstDiscounts.SelectedValue), new List<int> { 0 });
                         }
                         ct.Remove(c);
                         uc_GroupSearchView.GroupMasterIds = new List<int>();
