@@ -900,7 +900,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private DateTimeOffset? GetExpirationDate(decimal adjustmentValue)
         {
-            TimeZoneWrapper timeZoneWrapper = new TimeZoneWrapper();
             DateTimeOffset? expirationDate = null;
             long propertyId;
             long.TryParse(PropertyComboBox.SelectedValue.ToString(), out propertyId);
@@ -912,7 +911,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     ExpirationRule expirationRule;
                     expirationRule = (new ClientManager()).GetDefaultPromoExpirationDate(DateTime.Now, propertyId);
                     string timeZone = clientManager.GetPropTimeZoneInfo(propertyId);
-                    expirationDate = timeZoneWrapper.GetPropertyTimeZoneDate(timeZone, expirationRule.ExpirationDate);
+                    expirationDate = clientManager.GetPropertyTimeZoneDate(timeZone, expirationRule.ExpirationDate);
                 }
                 else if (IsDefaultExpirationCheckBox.Content.Equals("No Expiration") && IsDefaultExpirationCheckBox.IsChecked.HasValue && IsDefaultExpirationCheckBox.IsChecked.Value)
                 {
@@ -924,7 +923,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     DateTime.TryParse(_gamingTime.ToString(), out gamingEndTime);
                     var expirationDateTime = Convert.ToDateTime(ExpirationDatePicker.Text).Add(gamingEndTime.TimeOfDay);
                     string timeZone = clientManager.GetPropTimeZoneInfo(propertyId);
-                    expirationDate = timeZoneWrapper.GetPropertyTimeZoneDate(timeZone, expirationDateTime);
+                    expirationDate = clientManager.GetPropertyTimeZoneDate(timeZone, expirationDateTime);
                 }
             }
 

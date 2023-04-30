@@ -10233,6 +10233,13 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         [OperationBehavior]
+        public DateTimeOffset? GetPropertyTimeZoneDate(string timeZone, DateTime dateTime)
+        {
+            var gamingDate = _timeZoneWrapper.GetPropertyTimeZoneDate(timeZone, dateTime);
+            return gamingDate;
+        }
+
+        [OperationBehavior]
         public DateTime ConvertedPropertyDateTimeByPropertyId(DateTime dateTime, long propertyId)
         {
             return _timeZoneWrapper.ConvertedPropertyDateTimeByPropertyId(dateTime, propertyId);
