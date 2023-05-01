@@ -5,11 +5,7 @@
 <%@ Register Src="~/UserControls/uc_AdvanceOfferSearch.ascx" TagPrefix="ucAOS" TagName="uc_AdvanceOfferSearch" %>
 <%@ Register Src="~/UserControls/uc_CustomDataList.ascx" TagPrefix="ucCDLOffer" TagName="uc_CustomDataListOffer" %>
 
-
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
-    <script type="text/javascript">
-    </script>
-    </script>
     <link href="CSS/manage-group.css" rel="stylesheet" />
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -185,8 +181,12 @@
                                                                             <div class="col-2">
                                                                                 <asp:Label ID="lblRewardsHeader" runat="server" Text='<%$Resources:REWARDS%>'></asp:Label>
                                                                             </div>
+                                                                           <div class="col-3">
+                                                                                <asp:DropDownList ID="ddlRewards" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlRewards_SelectedIndexChanged" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                                                            </div>
                                                                             <div class="col-3">
-                                                                                <asp:DropDownList ID="ddlRewards" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+	                                                                            <asp:Button ID="btnRewardsMatrix" runat="server" CssClass="btn btn-sm btn-info" Enabled="true" OnClick="btnRewardsMatrix_Click" Text='<%$Resources:CONFIGURE_REWARD_MATRIX%>' />
+                                                                                <asp:Label runat="server" ID="LblRewardMatrixStatus" CssClass="btn-circle btn-sm bg-danger ml-3" />
                                                                             </div>
                                                                         </div>
 
@@ -529,9 +529,6 @@
             <div class="modal-content" style="width:900px !important">
                 <div class="modal-header bg-info">
                     <h4 class="modal-title"><%=Localize("OFFER_SEARCH") %></h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
                 </div>
                 <asp:UpdatePanel runat="server" ID="updPnlOfferSearch" UpdateMode="Conditional">
                     <ContentTemplate>
@@ -545,8 +542,8 @@
 
                             <div class="row">
                             <div class="col-12 text-right">
-                               <asp:Button ID="btnCancelOfferSearch" OnClick="btnCancelOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
-                               <asp:Button ID="btnSelectOfferSearch" Class="btn btn-secondary" OnClick="btnSelectOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SELECT%>" ToolTip="<%$Resources:SELECT%>" />
+                               <asp:Button ID="btnCancelOfferSearch" OnClick="btnCancelOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
+                               <asp:Button ID="btnSelectOfferSearch" OnClick="btnSelectOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SELECT%>" ToolTip="<%$Resources:SELECT%>" />
                             </div>
                         </div>
                         </div>
@@ -555,19 +552,85 @@
             </div>
         </div>
     </div>
-
+    <div class="bootstrap-iso">
+        <div class="container-fluid">
+            <asp:UpdatePanel ID="updModel" runat="server" UpdateMode="Conditional">
+                <ContentTemplate>
+                    <%--Modal for View Detail button DComp modal-dialog-scrollable--%>
+            <div id="ConfigureRewardMatrixPopUp" class="modal fade">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header alert-info">
+                            <h4 class="modal-title"></h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row form-group">
+                                <div class="col-12 col-md-12">
+                                    <asp:Repeater ID="rptRewardMatrix" runat="server" OnItemDataBound="rptRewardMatrix_ItemDataBound">
+                                        <HeaderTemplate>
+                                            <table id="tblRewardMatrix" class="table table-head-fixed text-nowrap">
+                                                <tr>
+                                                    <th style="width: 25%;"><%=Localize("RATING_TYPE_LABEL") %></th>
+                                                    <th style="width: 25%;"><%=Localize("EARNING_SOURCE_LABEL") %></th>
+                                                    <th style="width: 25%;"><%=Localize("MULTIPLIER") %></th>
+                                                    <th style="width: 25%;"><%=Localize("ACTIVE") %></th>
+                                                </tr>
+                                        </HeaderTemplate>
+                                        <ItemTemplate>
+                                            <tr>
+                                                <td>
+                                                    <asp:HiddenField ID="hdnGRMatrixId" runat="server" Value='<%# GetOptions( Eval("Key"), "GRMatrixId") %>' />
+                                                    <asp:Label ID="RatingTypeID" runat="server" Text='<%# Eval("Key") %>' Width="0px" />
+                                                </td>
+                                                <td>
+                                                    <asp:DropDownList ID="ddlEarningSourceList" runat="server" CssClass="form-control form-control-sm"
+                                                        DataSource='<%# GetOptions( Eval("Key")) %>' DataTextField="SourceName" DataValueField="SourceId">
+                                                    </asp:DropDownList>
+                                                </td>
+                                                <td>
+                                                        <asp:TextBox ID="txtMultiPlier" runat="server" Text='<%# GetOptions(Eval("Key"), "txtMultiPlier" )%>' 
+                                                            CssClass="form-control form-control-sm" MaxLength="9" onkeypress="return allowOnlyDecimal(this,event);"/>                                    
+                                                </td>
+                                                <td>
+                                                    <asp:CheckBox ID="chkIsActive" runat="server" Checked='<%# Convert.ToBoolean(GetOptions(Eval("Key"), "chkIsActive" ))%>' />
+                                                </td>
+                                            </tr>
+                                        </ItemTemplate>
+                                        <FooterTemplate>
+                                            </table>
+                                        </FooterTemplate>
+                                    </asp:Repeater>
+                                    <table class="table table-head-fixed text-nowrap">
+                                        <tr>
+                                            <td style="width: 75%;">
+                                                <label id="lblRewardMatrixErrorMessage" style="color:Red;"></label>
+                                            </td>
+                                            <td style="width: 25%;">
+                                                <asp:Button ID="btnCancelRewardMatrix" runat="server"  OnClientClick="return HideModelPopUp('ConfigureRewardMatrixPopUp');" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
+                                                <asp:Button ID="btnSaveRewardMatrix" runat="server" CssClass="btn btn-sm btn-info" Text="<%$Resources:Global, Save %>" ValidationGroup="Save" OnClientClick="return validateRewardMatrixMultiplier();" OnClick="btnSaveRewardMatrix_Click"/>
+                                                
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+        </div>
+    </div>
 
     <asp:HiddenField ID="hdnRowIndex" runat="server" />
-    <!-- jQuery -->
-    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
-    <!-- jQuery UI 1.11.4 -->
-    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
     <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
-    <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
-    <script src="js/utility.js" type="text/javascript"></script>
-
+    <script src="JS/utility.js" type="text/javascript"></script>
     <script type="text/javascript">
         function ValidateDecimal(evt) {
     var e = event || evt;
@@ -622,14 +685,21 @@ function ValidateDeciamlScale(evt) {
             });
         };
 
+        function SetMultiselectDropdown() {
+            $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+            $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+        }
+
         $(document).ready(function () {
             RenderPlanNamesMultiSelectDropDown();
+            SetMultiselectDropdown();
             RenderDatePicker();
             RenderTransportationDatePicker();
             RenderOthersDatePicker();
             Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
             function EndRequestHandler(sender, args) {
                 RenderPlanNamesMultiSelectDropDown();
+                SetMultiselectDropdown();
                 RenderDatePicker();
                 RenderTransportationDatePicker();
                 RenderOthersDatePicker();
@@ -649,10 +719,16 @@ function ValidateDeciamlScale(evt) {
             $("#ConfigureOtherNShowsPopUp .modal-title").html(title);
             $("#ConfigureOtherNShowsPopUp").modal({ backdrop: 'static', keyboard: false });
         }
+        function ShowRewardMatrixModal(title) {
+            $("#ConfigureRewardMatrixPopUp .modal-title").html(title);
+            $("#ConfigureRewardMatrixPopUp").modal({ backdrop: 'static', keyboard: false });
+        }
         function HideModal() {
             $('#ConfigureCateringPopUp').modal('hide');
             $('#ConfigureTransportationPopUp').modal('hide');
             $('#ConfigureOtherNShowsPopUp').modal('hide');
+            $('#ConfigureRewardMatrixPopUp').modal('hide');
+
         }
 
   function RenderDatePicker() {
@@ -728,7 +804,7 @@ function ValidateDeciamlScale(evt) {
         });
 
         }
-$(document).on('click', '#startTime', function () {
+        $(document).on('click', '#startTime', function () {
             $(this).timepicker().on('changeTime', startTimeChanged1);
         });
 
@@ -739,11 +815,11 @@ $(document).on('click', '#startTime', function () {
             }
         };
 
-$(document).on('click', '#transportationStartTime', function () {
+        $(document).on('click', '#transportationStartTime', function () {
             $(this).timepicker().on('changeTime', startTimeChanged2);
         });
 
-function startTimeChanged2(ev) {
+        function startTimeChanged2(ev) {
             if (ev != undefined) {
                 var output = $('#transportationStartTime').timepicker('getFormatTime').toString();
                 document.getElementById("<%=txtTransportationStartTime.ClientID%>").value = output;
@@ -768,6 +844,34 @@ function startTimeChanged2(ev) {
 
         function HideModelPopUp(divId) {
             parent.hideModalPopup(divId);
+        }
+
+        function RemoveMatrixModelPopupDiv() {
+            $('.modal-backdrop').remove();
+        }
+
+        function validateRewardMatrixMultiplier() {
+            var count = 0;
+            var isZero = false;
+            $('#tblRewardMatrix :input[type=text]').each(function () {
+                let val = $("#" + this.id).val();
+                if (val > 0) count++;
+                if (val == 0 && val.length > 0)
+                    isZero = true;
+            })
+            if (isZero == true) {
+                $('#lblRewardMatrixErrorMessage').html('Zero is not valid multiplier.');
+                return false;
+            }
+            else if (count > 0)
+            {
+                $('body').eq(0).css({'overflow-y':'auto'});
+                return true;
+            }
+            else {
+                $('#lblRewardMatrixErrorMessage').html('Enter atleast one multiplier.');
+                return false;
+            }
         }
     </script>
 </asp:Content>

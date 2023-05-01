@@ -46,6 +46,7 @@ using EBBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EProperty = Entity.Property;
 using FrozenBucket = Ati.Buckets.Models.BO.Transactions.PlayerFrozenBucket;
 using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
+using ATI.Loyalty.Models.BO.GroupsAndRewards;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -1156,18 +1157,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails HasScheduledTours end");
                     #endregion
 
-                    #region Corporate Award
+                    #region Player Groups
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFlagParticipantTypeDetails start");
-                    CorporateRewardInfo rewardInfo = objPlayerManager.GetPlayerFlagParticipantTypeDetails(playerID, _lnPropId);
+                    DateTime todaysDate = DateTime.Now;
+                    DateTime.TryParseExact(todaysDate.ToString(GlobalConstants.MM_DD_YYYY_DateFormat), GlobalConstants.MM_DD_YYYY_DateFormat, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out todaysDate);
+                    List<Patron> playerGroupFlags = objPlayerManager.GetPlayerGroupParticipationFlags(playerID, todaysDate);
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFlagParticipantTypeDetails end");
 
-                    btnEp.Visible = (rewardInfo.AssociatedPlayers.Count > 0) ? rewardInfo.AssociatedPlayers[0].IsEarner : false;
-                    btnEr.Visible = (rewardInfo.AssociatedPlayers.Count > 0) ? rewardInfo.AssociatedPlayers[0].IsRedeemer : false;
-                    if (rewardInfo != null && rewardInfo.AssociatedPlayers.Count > 0)
-                    {
-                        Session[CORPORATE_REWARD_ID] = rewardInfo.CorporateRewardID;
-                        Session[CORPORATE_REWARD_NAME] = rewardInfo.Name;
-                    }
+                    btnGp.Visible = playerGroupFlags.Any(x=> x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value);
+                    btnGr.Visible = playerGroupFlags.Any(x => x.IsRedeemer.HasValue && x.IsRedeemer.Value);
+                    btnGe.Visible = playerGroupFlags.Any(x => x.IsEarner.HasValue && x.IsEarner.Value);
 
                     #endregion
 
@@ -1309,17 +1308,23 @@ namespace ATI.Loyalty.WebApp.UserControls
             Session["PROPERTYDAP"] = null;
             Session["IsTempPlayer"] = null;
         }
-        protected void btnEp_Click(object sender, EventArgs e)
+        protected void btnGp_Click(object sender, EventArgs e)
         {
             //This flag will appear if a player is a participant in a corporate reward as an earner.  
             //Clicking on this flag will navigate the web app to the Corporate Reward Add / Update screen.
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CorporateRewards');", true);
+            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CorporateRewards');", true);
         }
-        protected void btnEr_Click(object sender, EventArgs e)
+        protected void btnGr_Click(object sender, EventArgs e)
         {
             //This flag will appear if the player is a participant in a corporate reward as a redeemer.   
             //Clicking on this flag will navigate the web app to the Corporate Reward Add / Update screen.
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CorporateRewards');", true);
+           // ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CorporateRewards');", true);
+        }
+        protected void btnGe_Click(object sender, EventArgs e)
+        {
+            //This flag will appear if the player is a participant in a corporate reward as a redeemer.   
+            //Clicking on this flag will navigate the web app to the Corporate Reward Add / Update screen.
+            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CorporateRewards');", true);
         }
 
         protected void IB_Click(object sender, System.Web.UI.WebControls.CommandEventArgs e)

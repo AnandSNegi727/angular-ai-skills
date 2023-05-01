@@ -292,30 +292,38 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 var enroll = (EnrollNewPlayer)this.Page;
                 int MinimumAge;
                 // Assign Required field value
-                if (this.ViewState["IdentificationFieldsCryteria"] != null)
+                long IdentificationTypeMasterID = 0;
+                List<IdentificationTypeField> lstIdentificationFieldsIsRequired = new List<IdentificationTypeField>();
+                if (IdentificationList.ContainsKey(Convert.ToInt64(ddlType.SelectedValue)))
                 {
-                    List<IdentificationTypeField> lstIdentificationFieldsIsRequired = (List<IdentificationTypeField>)(this.ViewState["IdentificationFieldsCryteria"]);
-                    if (lstIdentificationFieldsIsRequired.Count > 0)
+                    IdentificationTypeMasterID = IdentificationList[Convert.ToInt64(ddlType.SelectedValue)];
+                }
+                if (IdentificationTypeMasterID > 0)
+                {
+                    lstIdentificationFieldsIsRequired = manager.GetIdentificationFields(IdentificationTypeMasterID);
+                }
+                if (lstIdentificationFieldsIsRequired.Count > 0)
+                {
+                    foreach (var FieldItems in lstIdentificationFieldsIsRequired)
                     {
-                        foreach (var FieldItems in lstIdentificationFieldsIsRequired)
-                        {
-                            if (FieldItems.FieldName == "ID Number")
-                                IDNumberIsRequired = FieldItems.IsRequired;
-                            else if (FieldItems.FieldName == "Date of Birth")
-                                DOBIsRequired = FieldItems.IsRequired;
-                            else if (FieldItems.FieldName == "Expiration Date")
-                                ExpiredateIsRequired = FieldItems.IsRequired;
-                            else if (FieldItems.FieldName == "Country")
-                                CountryIsRequired = FieldItems.IsRequired;
-                            else if (FieldItems.FieldName == "State")
-                                StateIsRequired = FieldItems.IsRequired;
-                            else if (FieldItems.FieldName == "Nationality")
-                                NationalityIsRequired = FieldItems.IsRequired;
-                            else if (FieldItems.FieldName == "Gender")
-                                GenderIsRequired = FieldItems.IsRequired;
-                        }
+                        if (FieldItems.FieldName == "ID Number")
+                            IDNumberIsRequired = FieldItems.IsRequired;
+                        else if (FieldItems.FieldName == "Date of Birth")
+                            DOBIsRequired = FieldItems.IsRequired;
+                        else if (FieldItems.FieldName == "Expiration Date")
+                            ExpiredateIsRequired = FieldItems.IsRequired;
+                        else if (FieldItems.FieldName == "Country")
+                            CountryIsRequired = FieldItems.IsRequired;
+                        else if (FieldItems.FieldName == "State")
+                            StateIsRequired = FieldItems.IsRequired;
+                        else if (FieldItems.FieldName == "Nationality")
+                            NationalityIsRequired = FieldItems.IsRequired;
+                        else if (FieldItems.FieldName == "Gender")
+                            GenderIsRequired = FieldItems.IsRequired;
+
                     }
                 }
+                //}
                 // set minimum age according to other config
                 if (enroll.OtherCriterias.ExceptionCount > 0)
                 {
@@ -510,6 +518,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         ddlState.CssClass = ddlState.CssClass.Replace("ValidationError", "");
                     }
                 }
+
                 else
                 {
                     sb.Append(string.Format("{0}", string.Empty));
@@ -879,7 +888,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 btnDelete.Attributes.Add("enabled", "true");
                 if (Session["CrLtPermission"] != null
                     && Session["IsCreditOrLimited"] != null
-                    && !Convert.ToBoolean(Session["CrLtPermission"]) 
+                    && !Convert.ToBoolean(Session["CrLtPermission"])
                     && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                 {
                     btnDelete.Attributes.Add("disabled", "true");

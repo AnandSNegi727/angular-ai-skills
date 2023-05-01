@@ -1,10 +1,13 @@
 ﻿using Ati.Buckets.Models.BO;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.Models.Enums.Bucket;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Utils;
 using System;
 using System.Collections.Generic;
@@ -14,10 +17,12 @@ using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
+using EBBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
+using GamingStatisticsEntity = ATI.Loyalty.WebApp.Entity.GroupGamingStatistics;
+
 
 namespace ATI.Loyalty.WebApp
 {
-    // TODO : Work in progress 
     public partial class GroupGamingStatistics : BasePage
     {
         private const string TOTAL_PLAYERS_IN_GROUP_DISPLAY = "Total Players In Group";
@@ -32,10 +37,47 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["RatingTypes"] = value;
         }
 
+        private List<EBBucketInfo> _bucketInfoCollection
+        {
+            get => (ViewState["BucketInfo"] != null)
+                    ? (List<EBBucketInfo>)ViewState["BucketInfo"]
+                    : null;
+            set => ViewState["BucketInfo"] = value;
+        }
+
+        #region // Page Events 
+
+        protected int PromoBucketViewId
+        {
+            get
+            {
+                return _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
+            }
+        }
+
+        private int GroupMasterId
+        {
+            get
+            {
+                int groupMasterId = 0;
+                var group = (Group)Session["GroupInfo"];
+                if (group != null)
+                {
+                    groupMasterId = group.GroupMasterID;
+                }
+                return groupMasterId;
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!Page.IsPostBack)
             {
+                if (_bucketInfoCollection.IsNullOrEmpty())
+                {
+                    _bucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
+                }
+
                 BindRatingTypes();
                 BindGamingStatistics();
             }
@@ -57,11 +99,17 @@ namespace ATI.Loyalty.WebApp
                     ExpandableCollapsableTotals(e.Row, dataPointName);
                 }
                 AlignRatingTypeRows(e.Row, dataPointName);
-
             }
         }
 
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            BindGamingStatistics();
+        }
 
+        #endregion
+
+        #region // Privae Methods 
 
         private void BindRatingTypes()
         {
@@ -97,41 +145,339 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private void BindGamingStatistics()
+        private List<RatingType> GetSelectedRatingTypes()
         {
-            // TODO : have to remove dummy values, during api integration  
-            var dataPoints = WebAppPageHelper.GamingStatisticsDataPointsAndRatingMapping();
-            List<GamingStatistics> gamingStatistics = new List<GamingStatistics>();
-            gamingStatistics.Add(new GamingStatistics() { Id = 1, Name = String.Empty, DisplayName = TOTAL_PLAYERS_IN_GROUP_DISPLAY, Value = "100" });
-            gamingStatistics.Add(new GamingStatistics() { Id = 2, Name = String.Empty, DisplayName = TOTAL_PLAYERS_WITH_GAMING_DISPLAY, Value = "40" });
-            gamingStatistics.Add(new GamingStatistics() { Id = 3, Name = String.Empty, DisplayName = PROMO_USED, Value = "10" });
+            List<RatingType> selectedRatingTypes = new List<RatingType>();
+            var ratingsSelected = lstRatingType.Items.Cast<ListItem>().Where(item => item.Selected).Count();
 
-            foreach (var dataPoint in dataPoints)
+            if (ratingsSelected == 0)
             {
-                var gameStatistics = new GamingStatistics();
-                gameStatistics.Name = dataPoint.Key;
-                gameStatistics.DisplayName = GetDataPointDisplayName(dataPoint.Key);
-                gameStatistics.Value = "100";
-                gamingStatistics.Add(gameStatistics);
-
-                if (dataPoint.Value.Count > 0)
+                foreach (ListItem item in lstRatingType.Items)
                 {
-                    foreach (var rating in dataPoint.Value)
+                    if (long.TryParse(item.Value, out long raingTypeId))
                     {
-                        var ratingStatistics = new GamingStatistics();
-                        ratingStatistics.Name = $"{dataPoint.Key}-{RATING}";
-                        ratingStatistics.DisplayName = rating.RatingTypeName;
-                        ratingStatistics.Value = (100/ dataPoint.Value.Count()).ToString();
-                        gamingStatistics.Add(ratingStatistics);
+                        selectedRatingTypes.Add(new RatingType() { RatingTypeID = raingTypeId });
                     }
                 }
             }
+            else if (ratingsSelected > 0)
+            {
+                foreach (ListItem item in lstRatingType.Items)
+                {
+                    if (item.Selected)
+                    {
+                        RatingType ratingIds = new RatingType { RatingTypeID = Convert.ToInt64(item.Value), RatingTypeName = item.Text };
+                        selectedRatingTypes.Add(ratingIds);
+                    }
+                }
+            }
+            return selectedRatingTypes;
+        }
 
-            grdGamingStatistics.AutoGenerateColumns = true;
-            grdGamingStatistics.DataSource = gamingStatistics;
-            grdGamingStatistics.DataBind();
+        private List<RatingType> GetTripDetailRatingTypes(bool includeAllRatingTypes = false)
+        {
+            List<RatingType> ratingTypes = new List<RatingType>();
+            foreach (ListItem item in lstRatingType.Items)
+            {
+                if ((item.Selected || includeAllRatingTypes) && long.TryParse(item.Value, out long raingTypeId))
+                {
+                    ratingTypes.Add(new RatingType() { RatingTypeID = raingTypeId });
+                }
+            }
+            return ratingTypes;
+        }
 
-            updGamingStatistics.Update();
+        private void BindGamingStatistics()
+        {
+            List<GamingStatisticsEntity> gamingStatistics = new List<GamingStatisticsEntity>();
+
+            try
+            {
+                long? playerId = null;
+                int? totalPlayerInGroup = 0;
+                int? totalActivePlayerInGroup = 0;
+
+                if (!txtPlayerID.Text.IsNullOrEmpty())
+                {
+                    var lstPlayerInfo = PlayerDAL.getPlayerInfo(txtPlayerID.Text.Trim());
+                    if (lstPlayerInfo.IsNullOrEmpty())
+                    {
+                        ShowMessage(false, Localize("MSG_INVALID_PLAYER_ID"));
+                        return;
+                    }
+                    playerId = lstPlayerInfo.FirstOrDefault().PlayerId;
+                }
+
+                IEnumerable<GamingStatistics> groupsGamingStatistics = ApiHelper.RestApiAccess.GetGroupGamingStatistics(GroupMasterId, DateTime.Now, (short)PromoBucketViewId, playerId);
+
+                totalPlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerCount != null)?.TotalPlayerCount.Value;
+                totalActivePlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerWithActivityCount != null)?.TotalPlayerWithActivityCount.Value;
+                var promoUsed = groupsGamingStatistics.FirstOrDefault(g => g.PromoUsed != null)?.PromoUsed.Value ?? 0;
+
+                gamingStatistics.Add(new GamingStatisticsEntity() { Name = string.Empty, DisplayName = TOTAL_PLAYERS_IN_GROUP_DISPLAY, Value = totalPlayerInGroup.ToString() });
+                gamingStatistics.Add(new GamingStatisticsEntity() { Name = string.Empty, DisplayName = TOTAL_PLAYERS_WITH_GAMING_DISPLAY, Value = totalActivePlayerInGroup.ToString() });
+                gamingStatistics.Add(new GamingStatisticsEntity() { Name = string.Empty, DisplayName = PROMO_USED, Value = promoUsed.ToString() });
+
+                List<RatingType> selectedRatings = GetSelectedRatingTypes();
+                if (!selectedRatings.IsNullOrEmpty()
+                    && !groupsGamingStatistics.IsNullOrEmpty())
+                {
+                    var ratingIds = selectedRatings.Select(s => s.RatingTypeID).ToArray();
+                    groupsGamingStatistics = groupsGamingStatistics.Where(gs => gs.RatingTypeID != null && gs.RatingTypeID.Value.IsIn<long>(ratingIds)).ToList();
+                }
+
+                if (!groupsGamingStatistics.IsNullOrEmpty())
+                {
+                    var dataPoints = WebAppPageHelper.GamingStatisticsDataPointsAndRatingMapping();
+                    var ratingWiseGroupGamingStats = groupsGamingStatistics.GroupBy(t => t.RatingTypeID)?.Where(g => g.Key != null)?.ToList();
+                    foreach (var dataPoint in dataPoints)
+                    {
+                        var gameStatistics = new GamingStatisticsEntity();
+                        gameStatistics.Name = dataPoint.Key;
+                        gameStatistics.DisplayName = GetDataPointDisplayName(dataPoint.Key);
+                        gameStatistics.Value = GetGamingStatsValue(ratingWiseGroupGamingStats, dataPoint.Key);
+                        gamingStatistics.Add(gameStatistics);
+
+                        if (dataPoint.Value.Count > 0)
+                        {
+                            foreach (var rating in dataPoint.Value)
+                            {
+                                if (selectedRatings.Any(r => r.RatingTypeID == rating.RatingTypeID))
+                                {
+                                    var ratingStatistics = new GamingStatisticsEntity();
+                                    ratingStatistics.Name = $"{dataPoint.Key}-{RATING}";
+                                    ratingStatistics.DisplayName = rating.RatingTypeName;
+                                    ratingStatistics.Value = GetGamingStatsValueRatingSpecific(ratingWiseGroupGamingStats, rating.RatingTypeID, dataPoint.Key);
+                                    gamingStatistics.Add(ratingStatistics);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                grdGamingStatistics.AutoGenerateColumns = true;
+                grdGamingStatistics.DataSource = gamingStatistics;
+                grdGamingStatistics.DataBind();
+                updGamingStatistics.Update();
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(false, Globalize("GenericError"));
+                LoggingManager.WriteError(ex.ToString());
+            }
+        }
+
+        private string GetGamingStatsValue(List<IGrouping<long?, GamingStatistics>> ratingWiseGroupGamingStats, string dataPointname)
+        {
+            decimal? returnValue = 0;
+            if (ratingWiseGroupGamingStats.IsNullOrEmpty()) return returnValue.ToString();
+
+            try
+            {
+                List<IGrouping<long?, GamingStatistics>> gamingStatistics;
+
+                switch (dataPointname)
+                {
+                    case TripDataPointsConstants.ACTUAL_WIN_LOSS:
+
+                        gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == (int)RatingTypesEnum.Tables
+                                                                    || r.Key == (int)RatingTypesEnum.Slots
+                                                                    || r.Key == (int)RatingTypesEnum.Race).ToList();
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.SlotActualwin);
+                            }
+                        }
+                        break;
+
+                    case TripDataPointsConstants.TIME_PLAYED:
+                        gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == (int)RatingTypesEnum.Tables
+                                                                    || r.Key == (int)RatingTypesEnum.Slots
+                                                                    || r.Key == (int)RatingTypesEnum.Keno
+                                                                    || r.Key == (int)RatingTypesEnum.Poker).ToList();
+
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.TimePlayed);
+                            }
+                        }
+                        break;
+
+                    case TripDataPointsConstants.THEO:
+                        gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == (int)RatingTypesEnum.Tables
+                                                                    || r.Key == (int)RatingTypesEnum.Slots
+                                                                    || r.Key == (int)RatingTypesEnum.Race).ToList();
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.TheoWin);
+                            }
+                        }
+
+                        break;
+
+                    case TripDataPointsConstants.COIN_IN:
+                        gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == (int)RatingTypesEnum.Slots).ToList();
+
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.SlotActualwin);
+                            }
+                        }
+
+                        break;
+
+                    case TripDataPointsConstants.BUY_IN:
+                        gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == (int)RatingTypesEnum.Tables
+                                                                    || r.Key == (int)RatingTypesEnum.Bingo
+                                                                    || r.Key == (int)RatingTypesEnum.Keno).ToList();
+
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.TotalBuyIn);
+                            }
+                        }
+
+                        break;
+
+
+                    case TripDataPointsConstants.JACKPOT:
+                        gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == (int)RatingTypesEnum.Tables
+                                                                    || r.Key == (int)RatingTypesEnum.Slots).ToList();
+
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.Jackpot);
+                            }
+                        }
+                        break;
+
+                    case TripDataPointsConstants.AVERAGE_BET:
+                        gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == (int)RatingTypesEnum.Tables).ToList();
+
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                // returnValue += stats.Sum(x => x.a); // TODO : need to include average bet || DB proc Change is required 
+                            }
+                        }
+
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+
+            return returnValue.ToString();
+        }
+
+        private string GetGamingStatsValueRatingSpecific(List<IGrouping<long?, GamingStatistics>> ratingWiseGroupGamingStats, long ratingTypeId, string dataPointname)
+        {
+            decimal? returnValue = 0;
+            if (ratingWiseGroupGamingStats.IsNullOrEmpty()) return returnValue.ToString();
+
+            try
+            {
+                List<IGrouping<long?, GamingStatistics>> gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == ratingTypeId).ToList();
+
+                switch (dataPointname)
+                {
+                    case TripDataPointsConstants.ACTUAL_WIN_LOSS:
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.SlotActualwin);
+                            }
+                        }
+                        break;
+
+                    case TripDataPointsConstants.TIME_PLAYED:
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.TimePlayed);
+                            }
+                        }
+                        break;
+
+                    case TripDataPointsConstants.THEO:
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.TheoWin);
+                            }
+                        }
+
+                        break;
+
+                    case TripDataPointsConstants.COIN_IN:
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.SlotActualwin);
+                            }
+                        }
+
+                        break;
+
+                    case TripDataPointsConstants.BUY_IN:
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.TotalBuyIn);
+                            }
+                        }
+
+                        break;
+
+
+                    case TripDataPointsConstants.JACKPOT:
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.Jackpot);
+                            }
+                        }
+                        break;
+
+                    case TripDataPointsConstants.AVERAGE_BET:
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                // returnValue += stats.Sum(x => x.a); // TODO : need to include average bet || DB proc Change is required 
+                            }
+                        }
+
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+
+            return returnValue == null ? string.Empty : returnValue.ToString();
         }
 
         private string GetDataPointDisplayName(string key)
@@ -203,14 +549,14 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteError(ex.ToString());
             }
         }
-    }
 
+        private void ShowMessage(bool isSuccess, string msg)
+        {
+            lblMessage.Text = string.Empty;
+            lblMessage.Text = msg;
+            lblMessage.ForeColor = isSuccess ? System.Drawing.Color.Green : System.Drawing.Color.Red;
+        }
+        #endregion
 
-    public class GamingStatistics
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string DisplayName { get; set; }
-        public string Value { get; set; }
     }
 }

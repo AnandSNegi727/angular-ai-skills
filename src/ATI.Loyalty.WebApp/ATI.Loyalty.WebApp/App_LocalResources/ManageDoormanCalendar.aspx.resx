@@ -144,6 +144,9 @@
   <data name="SelectTxt" xml:space="preserve">
     <value>Select</value>
   </data>
+  <data name="SelectGroupsTxt" xml:space="preserve">
+    <value>Select Groups</value>
+  </data>
   <data name="btnClearList" xml:space="preserve">
     <value>Clear List</value>
   </data>

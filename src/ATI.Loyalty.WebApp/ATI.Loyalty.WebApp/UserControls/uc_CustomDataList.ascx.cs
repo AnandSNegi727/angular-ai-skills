@@ -30,16 +30,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         #endregion
         protected void Page_Load(object sender, EventArgs e)
         {
+            divDataList.Style.Add("Height", ControlHeight);
+            uc_DataList.RepeatColumns = RepeatColumns;
+            uc_DataList.RepeatDirection = IsRepeatHorizontal ? RepeatDirection.Horizontal : RepeatDirection.Vertical;
         }
 
         public override void DataBind()
         {
-            divDataList.Style.Add("Height", ControlHeight);
             uc_DataList.DataSource = DataSource;
             uc_DataList.DataKeyField = DataKeyName;
-            uc_DataList.RepeatColumns = RepeatColumns;
-            uc_DataList.RepeatDirection = IsRepeatHorizontal ? RepeatDirection.Horizontal : RepeatDirection.Vertical;
-            
             uc_DataList.DataBind();
         }
 

@@ -56,4 +56,10 @@
     margin: 2px;
     white-space: nowrap;
     overflow: hidden;
+    width: fit-content;
+    float:left !important;
+}
+.my_datalist_cssclass br {
+    display: none;
+    clear: both;
 }

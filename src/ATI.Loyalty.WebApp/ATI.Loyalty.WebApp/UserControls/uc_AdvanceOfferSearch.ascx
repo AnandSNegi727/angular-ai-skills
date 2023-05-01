@@ -34,18 +34,18 @@
                                         <asp:ListBox runat="server" ID="lbProperties" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
                                     </div>
                                     <div class="col-2">
-                                        <asp:Label runat="server" Text="<%$Resources:OfferStartDate %>" Visible="true" />
+                                        <asp:Label runat="server" Text="<%$Resources:StartDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="startDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:OfferStartDate %>" ></asp:TextBox>
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:StartDate %>" ></asp:TextBox>
                                             <span class="input-group-addon cal" id="spnPickerStartDate" runat="server">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
                                         </div>
                                     </div>
                                     <div class="col-2">
-                                        <asp:Label runat="server" Text="<%$Resources:OfferEndDate %>" Visible="true" />
+                                        <asp:Label runat="server" Text="<%$Resources:EndDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="endDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:OfferEndDate %>" />
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:EndDate %>" />
                                             <span class="input-group-addon cal" id="spnPickerEndDate" runat="server">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
@@ -96,10 +96,6 @@
     </div>
 </div>
 
-<!-- jQuery -->
-<%--<script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
-<!-- jQuery UI 1.11.4 -->
-<script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>--%>
 <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
 <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
 <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
@@ -112,7 +108,7 @@
         var prm = Sys.WebForms.PageRequestManager.getInstance();
         prm.add_endRequest(function () {
             RenderPropertiesMultiSelectDropDown();
-            SetMultiselectDropdown();
+           SetMultiselectDropdown();
         });
         RenderDatePicker();
         Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
@@ -177,7 +173,7 @@
             includeSelectAllOption: true,
             nonSelectedText: '<%= Globalize("NoneSelected") %>',
             nSelectedText: '<%= Globalize("Selected") %>',
-                allSelectedText: '<%= Globalize("AllSelected") %>',
+            allSelectedText: '<%= Globalize("AllSelected") %>',
             selectAllText: '<%= Globalize("SelectAll") %>',
             enableFiltering: true,
             enableCaseInsensitiveFiltering: true,

@@ -1669,6 +1669,8 @@ namespace ATI.Loyalty.WebApp
             uc_GroupSearchView.StartDate = string.Empty;
             uc_GroupSearchView.EndDate = string.Empty;
             uc_GroupSearchView.GroupMasterIds = new List<int>();
+            uc_GroupSearchView.GroupName = string.Empty;
+            uc_GroupSearchView.ContactName = string.Empty;
             uc_GroupSearchView.btnSearchResult_Click(null, null);
         }
 
@@ -2260,6 +2262,8 @@ namespace ATI.Loyalty.WebApp
         protected void btnSelect_Click(object sender, EventArgs e)
         {
             _selectedGroupModels = uc_GroupSearchView.Groups.Where(x => x.Active).ToList();
+            uc_GroupSearchView.GroupMasterIds = _selectedGroupModels.Select(x => x.GroupMasterID).ToList();
+            uc_GroupSearchView.btnSearchResult_Click(null, null);
             UpdateGroupDDL();
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divDiscountCriteriaPopup');", true);
         }

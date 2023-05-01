@@ -132,11 +132,11 @@
   <data name="DateFormat_Placeholder" xml:space="preserve">
     <value>MM/DD/YYYY</value>
   </data>
+  <data name="EndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
   <data name="EndDateValidation" xml:space="preserve">
     <value>End date should be greater than Start date</value>
-  </data>
-  <data name="From" xml:space="preserve">
-    <value>From</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>Inactive</value>
@@ -156,14 +156,8 @@
   <data name="OfferCode" xml:space="preserve">
     <value>Offer Code</value>
   </data>
-  <data name="OfferEndDate" xml:space="preserve">
-    <value>Offer End Date</value>
-  </data>
   <data name="OfferName" xml:space="preserve">
     <value>Offer Name</value>
-  </data>
-  <data name="OfferStartDate" xml:space="preserve">
-    <value>Offer Start Date</value>
   </data>
   <data name="OfferType" xml:space="preserve">
     <value>Offer Type</value>
@@ -177,8 +171,8 @@
   <data name="Search" xml:space="preserve">
     <value>Search</value>
   </data>
-  <data name="To" xml:space="preserve">
-    <value>To</value>
+  <data name="StartDate" xml:space="preserve">
+    <value>Start Date</value>
   </data>
   <data name="VALIDFROM_ERROR_MESSAGE" xml:space="preserve">
     <value>Please enter correct From date in {0} format</value>
