@@ -832,6 +832,8 @@
     <Compile Include="ViewModel\BucketAwardViewModel.cs" />
     <Compile Include="ViewModel\BucketBalance_PopUpViewModel.cs" />
     <Compile Include="ViewModel\BucketsBalancesDetailViewModel.cs" />
+    <Compile Include="ViewModel\MultiSelectComboBoxItemViewModel.cs" />
+    <Compile Include="ViewModel\MultiSelectComboBoxViewModel.cs" />
     <Compile Include="ViewModel\PushPlayerEnrollmentVM.cs" />
     <Compile Include="ViewModel\AddExclusionPopupVM.cs" />
     <Compile Include="ViewModel\CardSwipeConfig.cs" />
