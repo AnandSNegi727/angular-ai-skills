@@ -33,11 +33,11 @@ using ATI.Loyalty.Common.Data2.Helper;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
-	/// <summary>
-	/// UniMerge Service.
-	/// </summary>
-	/// <seealso cref="System.ServiceProcess.ServiceBase" />
-	public partial class UniMergeWinService : ServiceBase
+    /// <summary>
+    /// UniMerge Service.
+    /// </summary>
+    /// <seealso cref="System.ServiceProcess.ServiceBase" />
+    public partial class UniMergeWinService : ServiceBase
     {
         #region Private Variables
         private IServiceEngine _engine = null;
@@ -47,7 +47,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         /// <summary>
         /// The performancemonitoringenable
         /// </summary>
-        private const string PERFORMANCEMONITORINGENABLE = "PerformanceMonitoringEnable";       
+        private const string PERFORMANCEMONITORINGENABLE = "PerformanceMonitoringEnable";
 
         /// <summary>
         /// The port
@@ -62,9 +62,9 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         public UniMergeWinService(string serviceName = null)
         {
             InitializeComponent();
-            
+
             InitializeDependencies();
-            
+
             ServiceName = string.IsNullOrWhiteSpace(serviceName) ? this.ServiceName : serviceName;
             _engine = new StandardEngine(this.ServiceName);
             _host = new System.ServiceModel.ServiceHost(typeof(UniMergeWebService));
@@ -153,6 +153,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
 
             if (!UnityContainer.Unity.IsRegistered<IRepositoryHelper>())
                 UnityContainer.Unity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
+            UnityContainer.Unity.CheckRegistered<ATI.Loyalty.Common.Data2.DAL.Abstractions.ISystemSettingsDal>(new ATI.Loyalty.Common.Data2.DAL.Repositories.SystemSettingsDal(connectionString));
 
             if (!UnityContainer.Unity.IsRegistered<IBusServiceCollection>())
                 UnityContainer.Unity.RegisterInstance<IBusServiceCollection>(new BusServiceCollection());
@@ -161,8 +162,13 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             if (!UnityContainer.Unity.IsRegistered<IBusConfigurator>())
                 UnityContainer.Unity.RegisterType<IBusConfigurator, BusConfigurator>();
 
+            UnityContainer.Unity.CheckRegistered<IBusServiceCollection>(new BusServiceCollection());
+
+            IBusServiceCollection busServiceCollection = UnityContainer.Unity.Resolve<IBusServiceCollection>();
+            IBusConfigurator busConfigurator = UnityContainer.Unity.Resolve<IBusConfigurator>();
+
             if (!UnityContainer.Unity.IsRegistered<IBusFactory>())
-                UnityContainer.Unity.RegisterType<IBusFactory, BusFactory>();
+                UnityContainer.Unity.CheckRegistered<IBusFactory>(new BusFactory(busServiceCollection, busConfigurator));
 
             UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(new UniMergeServiceDAL());
             UnityContainer.Unity.CheckRegistered<IProcessThreadFactory>(new ThreadFactory());
@@ -174,8 +180,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             UnityContainer.Unity.CheckRegistered<IPennUnivDBDB>(new PennUnivDBDB());
             UnityContainer.Unity.CheckRegistered<IBalanceDAL>(new BalanceDAL(GlobalConstants.LOYALTY_DB));
             UnityContainer.Unity.CheckRegistered<IExclusionManager>(new ExclusionManager(GlobalConstants.LOYALTY_DB, GlobalConstants.MERGEDAPACCOUNT_PERMISSION));
-            if (!UnityContainer.Unity.IsRegistered<IPlayerMergeS2SMessage151>())
-                UnityContainer.Unity.RegisterType<IPlayerMergeS2SMessage151, PlayerMergeS2SMessage151>();
+            UnityContainer.Unity.CheckRegistered<IPlayerMergeS2SMessage151>(new PlayerMergeS2SMessage151());
         }
         private void InitializeCache()
         {
