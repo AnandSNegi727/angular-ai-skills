@@ -63,6 +63,7 @@ using ATI.Loyalty.Common.Data2.Helper;
 using UnityContainer = ATI.Loyalty.Common.Container.Unity;
 using System.ServiceModel.Channels;
 
+
 namespace ATI.Loyalty.Lite.Service
 {
     [ServiceBehavior]
@@ -176,7 +177,7 @@ namespace ATI.Loyalty.Lite.Service
         private IBucketPermissionDal _bucketPermissionDal = null;
         private IPlayerBll _playerBll = null;
         private CommonUtility.CardReaderHelper _cardReaderHelper;
-
+        private IPlayerManager _playerManager = null;
         #endregion
 
         #region Constructor
@@ -198,6 +199,7 @@ namespace ATI.Loyalty.Lite.Service
             _playerBll = new PlayerBLL();
             _timeZoneWrapper = new TimeZoneWrapper();
             _cardReaderHelper = new CommonUtility.CardReaderHelper();
+            _playerManager = new PlayerManager();
 
         }
 
@@ -10872,6 +10874,28 @@ namespace ATI.Loyalty.Lite.Service
             return output;
         }
 
+        [OperationBehavior]
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        {
+            List<PlayerGroupParticipationFlags> output = new List<PlayerGroupParticipationFlags>();
+            try
+            {
+                output = _playerManager.GetPlayerGroupParticipationFlags(playerId, todayDate);
+            }
+            catch (Exception ex)
+            {
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = $"{this.GetType().Name}.{System.Reflection.MethodBase.GetCurrentMethod().Name}",
+                    SourceType = SOURCETYPE
+                };
+                _dataAccessLayer.LogError(objErr);
+            }
+            return output;
+        }
         private ContactStatusTypeEnum GetValidContactStatus(ContactStatusTypeEnum contactStatus)
         {
             if (contactStatus.GetDisplayShortName().IsIn(ContactStatusTypeEnum.No.GetDisplayShortName(), ContactStatusTypeEnum.NoneProvided.GetDisplayShortName()))

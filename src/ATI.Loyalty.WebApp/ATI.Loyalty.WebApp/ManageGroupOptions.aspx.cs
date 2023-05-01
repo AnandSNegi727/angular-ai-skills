@@ -1134,7 +1134,7 @@ namespace ATI.Loyalty.WebApp
                     lblErrorMessage.Text = Localize("SAVE_MESSAGE");
                     lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                     //This will be used to Show/Hide GroupBalanceRundown tab 
-                    bool enableBalanceRunDownTab= ddlRewards.SelectedValue != GlobalConstants.NEGONE ? true : false;
+                    bool enableBalanceRunDownTab= (ddlRewards.SelectedValue != GlobalConstants.NEGONE && ddlRewards.Items.Count>0) ? true : false;
                     if (enableBalanceRunDownTab)
                     {
                         LinkButton balanceRunDownButton = uc_ManageGroupTabs.FindControl("btnGroupBalanceRundown") as LinkButton;

@@ -158,6 +158,7 @@ namespace ATI.Loyalty.WebApp
             uc_GroupSearchView.IncludeExpiredGroups = false;
             uc_GroupSearchView.GroupMasterIds = new List<int>();
             uc_GroupSearchView.SelectedGroups = new List<GroupModel>();
+            uc_GroupSearchView.IsLandingPage = false;
             LoggingManager.WriteDebug($"PopulateCriteriaFeilds :: DiscountDetails :: Refreshing Grid view {txtStartDate.Text} {txtEndDate.Text}");
             uc_GroupSearchView.btnSearchResult_Click(null, null);
             DiscountManager mgr = new DiscountManager();
@@ -1071,6 +1072,7 @@ namespace ATI.Loyalty.WebApp
                 else
                     lblError.Visible = false;
                 uc_GroupSearchView.IncludeExpiredGroups = false;
+                uc_GroupSearchView.IsLandingPage = false;
                 uc_GroupSearchView.btnSearchResult_Click(null, null);
                 BindDiscountCriteriaListBox();
                 uc_GroupSearchView.ResetGridPageIndex();
@@ -1339,7 +1341,7 @@ namespace ATI.Loyalty.WebApp
                             CriteriaID = Convert.ToInt32(lstCriteriaType.Items[i].Value),
                             CriteriaType = Convert.ToString(lstCriteriaType.Items[i].Text)
                         };
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add Groups');", true);
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
                     }
                     else
                     {
@@ -1431,6 +1433,7 @@ namespace ATI.Loyalty.WebApp
                         TxtGroups.Text = string.IsNullOrWhiteSpace(groups) ? CriteriaText.Text : groups;
                         TxtGroups.ToolTip = string.IsNullOrWhiteSpace(groups) ? CriteriaText.Text : groups;
                         groupMasterIDs.Text = string.IsNullOrWhiteSpace(groups) ? groupMasterIDs.Text : string.Join(", ", uc_GroupSearchView.Groups.Where(x => x.Active).Select(x => x.GroupMasterID));
+                        uc_GroupSearchView.IsLandingPage = false;
                         if (string.IsNullOrWhiteSpace(groups) && !string.IsNullOrWhiteSpace(groupMasterIDs.Text))
                         {
                                 string[] groupIDs = groupMasterIDs.Text.Split(',');
