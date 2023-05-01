@@ -864,7 +864,10 @@ function ValidateDeciamlScale(evt) {
                 return false;
             }
             else if (count > 0)
+            {
+                $('body').eq(0).css({'overflow-y':'auto'});
                 return true;
+            }
             else {
                 $('#lblRewardMatrixErrorMessage').html('Enter atleast one multiplier.');
                 return false;
