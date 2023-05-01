@@ -177,6 +177,12 @@ namespace ATI.Loyalty.WebApp
             DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
             HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
             int.TryParse(hdnRowIndex.Value, out int rowIndex);
+            int masterGroupId = 0;
+            var masterGroup = (ATI.Loyalty.Models.BO.Group.Group)Session["GroupInfo"];
+            if (masterGroup != null)
+            {
+                masterGroupId = masterGroup.GroupMasterID;
+            }
             if (GroupContacts?.Any() == true)
             {
                 var deletedGroupContact = GroupContacts[rowIndex - 1];
@@ -189,7 +195,7 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
                 //Put the data
-                long result = ApiHelper.RestApiAccess.AddContactsToGroup(GroupContacts.Select(x => x.ContactID).ToList(), 1);//to do put here the groupId
+                long result = ApiHelper.RestApiAccess.AddContactsToGroup(GroupContacts.Select(x => x.ContactID).ToList(), masterGroupId);
                 if (result > 0)
                 {
                     BindGroupContactsGrid(ToDataTable(GroupContacts));
