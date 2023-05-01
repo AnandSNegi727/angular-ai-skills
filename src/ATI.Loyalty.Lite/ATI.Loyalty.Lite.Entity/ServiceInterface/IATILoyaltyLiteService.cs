@@ -3154,5 +3154,8 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         
         [OperationContract]
         DateTimeOffset? GetPropertyTimeZoneDate(string timeZone, DateTime dateTime);
+
+        [OperationContract]
+        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate);
     }
 }

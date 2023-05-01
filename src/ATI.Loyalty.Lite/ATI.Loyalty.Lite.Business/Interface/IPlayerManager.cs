@@ -1,3 +1,4 @@
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,5 +10,6 @@ namespace ATI.Loyalty.Lite.Business.Interface
     public interface IPlayerManager
     {
         long AdjustPlayerTier(long playerID, long tierID, long? reasonID, long? locktypeID, DateTime? txtdate, string strUserName, long? sourcePropertyID, string userId, string authorizerID, string propCode = null);
+        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate);
     }
 }
