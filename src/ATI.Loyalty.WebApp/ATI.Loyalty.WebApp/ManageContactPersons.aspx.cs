@@ -275,7 +275,7 @@ namespace ATI.Loyalty.WebApp
             List<Contacts> lstPointOfContacts = new List<Contacts>();
             try
             {
-                lstPointOfContacts = ApiHelper.RestApiAccess.GetMasterContactTypes(null, null, null, 50, skip);
+                lstPointOfContacts = ApiHelper.RestApiAccess.GetMasterContactTypes(!string.IsNullOrEmpty(txtSearchContact.Text.Trim()) ? txtSearchContact.Text : null, null, null, 50, skip);
                 foreach (Contacts contact in lstPointOfContacts)
                 {
                     contact.ContactType = ContactTypes?.FirstOrDefault(x => x.ContactTypeID == contact.ContactTypeID)?.ContactTypeName;
@@ -664,7 +664,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<Contacts> contacts = ApiHelper.RestApiAccess.GetMasterContactTypes(txtSearchContact.Text, txtSearchEmail.Text, txtSearchPhone.Text, 50, 0);
+                List<Contacts> contacts = ApiHelper.RestApiAccess.GetMasterContactTypes(txtSearchContact.Text.Trim(), txtSearchEmail.Text, txtSearchPhone.Text, 50, 0);
                 foreach (Contacts contact in contacts)
                 {
                     contact.ContactType = ContactTypes?.Where(x => x.ContactTypeID == contact.ContactTypeID)?.FirstOrDefault().ContactTypeName;
