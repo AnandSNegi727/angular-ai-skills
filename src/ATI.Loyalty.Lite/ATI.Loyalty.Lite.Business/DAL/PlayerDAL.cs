@@ -8,6 +8,7 @@ using System.Data.SqlClient;
 using System.Reflection;
 using System.Transactions;
 using HALo.SideCar.Business;
+using System.Collections.Generic;
 
 namespace ATI.Loyalty.Lite.Business.DAL
 {
@@ -81,6 +82,53 @@ namespace ATI.Loyalty.Lite.Business.DAL
 
         #endregion
 
+
+        /// <summary>
+        /// Gets the player group participation flags.
+        /// </summary>
+        /// <param name="playerId">The player identifier.</param>
+        /// <returns></returns>
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        {
+            List<PlayerGroupParticipationFlags> lstPlayerGroupFlags = new List<PlayerGroupParticipationFlags>();
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(_connectionString))
+                {
+                    using (SqlCommand command = new SqlCommand())
+                    {
+                        command.Parameters.AddWithValue("@PlayerID", playerId);
+                        command.Parameters.AddWithValue("@ReferenceDate", todayDate);
+                        command.Connection = conn;
+                        command.Connection.Open();
+                        command.CommandText = "Player.usp_PlayerGroupsEarnerRedeemer_sel";
+                        command.CommandType = CommandType.StoredProcedure;
+                        using (IDataReader dataReader = command.ExecuteReader())
+                        {
+                            while (dataReader != null && dataReader.Read())
+                            {
+                                bool result = false;
+                                lstPlayerGroupFlags.Add(
+                                    new PlayerGroupParticipationFlags()
+                                    {
+                                        IsEarner = bool.TryParse(dataReader["IsEarner"].ToString(), out result) ? result : false,
+                                        IsRedeemer = bool.TryParse(dataReader["IsRedeemer"].ToString(), out result) ? result : false,
+                                        GroupMasterID = int.TryParse(dataReader["GroupMasterID"].ToString(), out int groupMasterId) ? groupMasterId : -1,
+                                        GroupName = dataReader["GroupName"]?.ToString()
+                                    }
+                                 );
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LogError(ex, ex.Message, $" {MethodBase.GetCurrentMethod().ReflectedType.Name}.{MethodBase.GetCurrentMethod().Name}");
+            }
+            return lstPlayerGroupFlags;
+        }
 
 
 

@@ -11360,6 +11360,20 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
             return ds;
         }
+
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        {
+            List<PlayerGroupParticipationFlags> result = new List<PlayerGroupParticipationFlags>();
+            try
+            {
+                result = ATILoyaltyLiteService.GetPlayerGroupParticipationFlags(playerId, todayDate);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerGroupParticipationFlags :: " + ex.ToString());
+            }
+            return result;
+        }
     }
 
     /// <summary>
