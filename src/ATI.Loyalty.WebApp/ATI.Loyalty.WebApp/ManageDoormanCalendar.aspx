@@ -940,9 +940,6 @@
                                             </div>
                                         </asp:Panel>
                                         <asp:Panel ID="pnlWhiteList" runat="server">
-                                            <%--<div class="row form-group col-8" style="font-weight: bold;">
-                                                <asp:CheckBox ID="chkListBasedAccess" runat="server" Text="<%$Resources:chkListBasedAccessTxt %>" Font-Bold="true" AutoPostBack="True" OnCheckedChanged="chkListBasedAccess_CheckedChanged" />
-                                            </div>--%>
                                             <div class="table-responsive-lg">
                                                 <table class="table table-striped table-bordered table-hover">
                                                     <thead>
