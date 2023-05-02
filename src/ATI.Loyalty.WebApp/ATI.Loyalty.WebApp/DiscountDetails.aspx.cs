@@ -1434,7 +1434,7 @@ namespace ATI.Loyalty.WebApp
                         if (string.IsNullOrWhiteSpace(groups) && !string.IsNullOrWhiteSpace(groupMasterIDs.Text))
                         {
                                 string[] groupIDs = groupMasterIDs.Text.Split(',');
-                                uc_GroupSearchView.GroupMasterIds = uc_GroupSearchView.Groups.Where(x => groupIDs.Any(y => x.GroupMasterID.ToString() == y)).Select(x => (int)x.GroupMasterID).ToList();
+                            uc_GroupSearchView.GroupMasterIds = groupMasterIDs.Text.Split(',').Select(x => int.Parse(x)).ToList();
                                 LoggingManager.WriteDebug($"Repeater1_ItemDataBound :: DiscountDetails :: Refreshing Groups for #{uc_GroupSearchView.GroupMasterIds?.Count} GroupMasterIDs: {groupMasterIDs.Text}");
                                 uc_GroupSearchView.btnSearchResult_Click(null, null);
                         }
