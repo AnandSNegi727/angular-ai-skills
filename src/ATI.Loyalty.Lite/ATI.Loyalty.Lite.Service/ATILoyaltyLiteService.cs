@@ -7831,7 +7831,7 @@ namespace ATI.Loyalty.Lite.Service
             bool returnValue = false;
             try
             {
-                returnValue = ATILoyaltyLiteDataAccess.GetSecondaryUserAuthorizationConfig();
+                returnValue = _dataAccessLayer.GetSecondaryUserAuthorizationConfig();
             }
             catch (Exception ex)
             {
@@ -8062,7 +8062,7 @@ namespace ATI.Loyalty.Lite.Service
             long ret = 0;
             try
             {
-                ret = ATILoyaltyLiteDataAccess.InsertCardTrackData(TrackData, playerID, strlogin);
+                ret = _dataAccessLayer.InsertCardTrackData(TrackData, playerID, strlogin);
             }
             catch (Exception ex)
             {
@@ -8083,7 +8083,7 @@ namespace ATI.Loyalty.Lite.Service
             string Result = string.Empty;
             try
             {
-                Result = ATILoyaltyLiteDataAccess.GetUniversalPlayerByEncoreID(EncoreID);
+                Result = _dataAccessLayer.GetUniversalPlayerByEncoreID(EncoreID);
             }
             catch (Exception ex)
             {
