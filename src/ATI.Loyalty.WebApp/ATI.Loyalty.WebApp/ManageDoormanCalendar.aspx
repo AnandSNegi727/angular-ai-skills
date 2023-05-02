@@ -301,7 +301,7 @@
         border: none;
         color: Black;
     }
-
+    .replaceable{}
     </style>
 </asp:Content>
 
@@ -352,30 +352,26 @@
                         <div class="row">
                             <div class="col-7 col-md-7">
                                 <asp:Panel ID="pnlLeft" runat="server">
-                                    <asp:UpdatePanel runat="server" ID="UpdateDdlPanel">
-                                        <ContentTemplate>
-                                            <div class="row form-group">
-                                                <div class="col-3 col-md-3 text-left">
-                                                    <asp:Label ID="lblLocation" Text="<%$ Resources: LblLocationTxt %>" runat="server"></asp:Label>
-                                                </div>
-                                                <div class="col-6 col-md-6">
-                                                    <asp:DropDownList ID="ddlLocation" CssClass="form-control form-control-sm searchable" runat="server"
+                                        <div class="row form-group">
+                                            <div class="col-3 col-md-3 text-left">
+                                                <asp:Label ID="lblLocation" Text="<%$ Resources: LblLocationTxt %>" runat="server"></asp:Label>
+                                            </div>
+                                            <div class="col-6 col-md-6">
+                                                <asp:DropDownList ID="ddlLocation" CssClass="form-control form-control-sm searchable" runat="server"
                                                         AutoPostBack="True" OnSelectedIndexChanged="ddlLocation_SelectedIndexChanged">
-                                                    </asp:DropDownList>
-                                                </div>
+                                                </asp:DropDownList>
                                             </div>
-                                            <div class="row form-group">
-                                                <div class="col-3 col-md-3 text-left">
-                                                    <asp:Label ID="lblSelectDoorman" Text="<%$ Resources: LblSelectDoormanTxt %>" runat="server"></asp:Label>
-                                                </div>
-                                                <div class="col-6 col-md-6">
-                                                    <asp:DropDownList ID="ddlDoorman" CssClass="form-control form-control-sm searchable" runat="server"
+                                        </div>
+                                        <div class="row form-group">
+                                            <div class="col-3 col-md-3 text-left">
+                                                <asp:Label ID="lblSelectDoorman" Text="<%$ Resources: LblSelectDoormanTxt %>" runat="server"></asp:Label>
+                                            </div>
+                                            <div class="col-6 col-md-6">
+                                                <asp:DropDownList ID="ddlDoorman" CssClass="form-control form-control-sm searchable" runat="server"
                                                         AutoPostBack="True" OnSelectedIndexChanged="ddlDoorman_SelectedIndexChanged">
-                                                    </asp:DropDownList>
-                                                </div>
+                                                </asp:DropDownList>
                                             </div>
-                                        </ContentTemplate>
-                                    </asp:UpdatePanel>
+                                        </div>
 
                                     <asp:Panel ID="pnlBasic" runat="server">
                                         <div class="row form-group">
