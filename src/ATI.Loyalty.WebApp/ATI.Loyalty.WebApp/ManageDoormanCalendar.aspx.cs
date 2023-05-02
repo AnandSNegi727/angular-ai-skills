@@ -2250,17 +2250,20 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddGroup_Click(object sender, EventArgs e)
         {
+            ddlLocation.CssClass = ddlLocation.CssClass.Replace("searchable", "replaceable");
             uc_GroupSearchView.ResetGridPageIndex();
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
         }
 
         protected void btnCancelGroupPopup_Click(object sender, EventArgs e)
         {
+            ddlLocation.CssClass = ddlLocation.CssClass.Replace("replaceable", "searchable");
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
         }
 
         protected void btnSelect_Click(object sender, EventArgs e)
         {
+            ddlLocation.CssClass = ddlLocation.CssClass.Replace("replaceable", "searchable");
             _selectedGroupModels = uc_GroupSearchView.Groups.Where(x => x.Active).ToList();
             uc_GroupSearchView.GroupMasterIds = _selectedGroupModels.Select(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.btnSearchResult_Click(null, null);
