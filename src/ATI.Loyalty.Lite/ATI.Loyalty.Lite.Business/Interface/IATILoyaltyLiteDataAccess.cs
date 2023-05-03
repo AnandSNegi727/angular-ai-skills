@@ -478,6 +478,8 @@ namespace ATI.Loyalty.Lite.Business.Interface
         DataSet CheckDuplicateEncoreID(string EncoreID, long PlayerID, string CardString);
         List<DomainInfo> getAllDomain();
         string ChangePassword(string _Username, string _OldPassword, string _NewPassword, string _configdetailcode);
-
+        string GetUniversalPlayerByEncoreID(string EncoreID);
+        long InsertCardTrackData(string TrackData, long playerID, string strlogin);
+        bool GetSecondaryUserAuthorizationConfig();
     }
 }
