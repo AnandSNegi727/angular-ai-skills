@@ -38,8 +38,18 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ViewState["Groups"] = value;
             }
         }
+        public List<Groups.GroupModel> SelectedGroups
+        {
+            get => (ViewState["SelectedGroups"] != null) ? (List<Groups.GroupModel>)ViewState["SelectedGroups"] : new List<Groups.GroupModel>();
+            set
+            {
+                ViewState["SelectedGroups"] = value;
+            }
+        }
         public bool DisableStartDate { get; set; } = false;
         public bool DisableEndDate { get; set; } = false;
+        public string GroupName { get => txtGroupName.Text; set => txtGroupName.Text = value; }
+        public string ContactName { get => txtContactName.Text; set => txtContactName.Text = value; }
         public string StartDate { get; set; }
         public string EndDate { get; set; }
         public bool CheckBoxVisible { get; set; } = true;
@@ -47,6 +57,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public bool PositiveActionVisible { get; set; } = true;
         public bool StatusEnabled { get; set; } = true;
         public bool StatusDataColumnVisible { get; set; } = true;
+        public bool IsLandingPage { get; set; } = true;
         public List<int> GroupMasterIds {
             get => (ViewState["GroupMasterIds"] != null) ? (List<int>)ViewState["GroupMasterIds"] : new List<int>();
             set { ViewState["GroupMasterIds"] = value; }
@@ -69,11 +80,23 @@ namespace ATI.Loyalty.WebApp.UserControls
                 this.SetUIGroupTypes();
                 btnSearchResult_Click(sender, e);
                 Session["CopiedGroupMasterIds"] = null;
+                SelectedGroups = null;
             }
             else
             {
                 BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
             }
+        }
+        public void ResetGroupSearch()
+        {
+            this.SetActiveUIStatus();
+            this.SetUIGroupTypes();
+            GroupName = string.Empty;
+            ContactName = string.Empty;
+            txtContactName.Text = string.Empty;
+            txtGroupName.Text = string.Empty;
+            txtStartDate.Text = string.Empty;
+            txtEndDate.Text = string.Empty;
         }
 
         private void LoadGroupSearch()
@@ -189,6 +212,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void BindGroups(int topRecords, int skip = 0, List<int> groupMasterIds = null)
         {
             var groups = this.GetUIGroups(top: topRecords, skip: skip,groupMasterIds: groupMasterIds);
+            if (groupMasterIds != null && groupMasterIds.Count > 0)
+            {
+                if (SelectedGroups == null || SelectedGroups.Count == 0)
+                    SelectedGroups = groups.Where(x => groupMasterIds.Any(y => y == x.GroupMasterID)).ToList();
+                else
+                {
+                    SelectedGroups.AddRange(groups.Where(x => groupMasterIds.Any(y => y == x.GroupMasterID)).ToList());
+                }
+            }
             List<Groups.GroupModel> availableGroups = new List<Groups.GroupModel>();
             availableGroups.AddRange(Groups);
             availableGroups.AddRange(groups);
@@ -229,6 +261,17 @@ namespace ATI.Loyalty.WebApp.UserControls
                     groupMasterIds.Add(Groups[rowIndex - 1].GroupMasterID);
                     Session["CopiedGroupMasterIds"] = groupMasterIds;
                     Groups = Groups;
+                    if(!Groups[rowIndex - 1].Active)
+                    {
+                        SelectedGroups.RemoveAll(x => x.GroupMasterID == Groups[rowIndex - 1].GroupMasterID);
+                    }
+                    else
+                    {
+                        if (SelectedGroups == null || SelectedGroups.Count == 0)
+                            SelectedGroups = Groups.Where(x => x.GroupMasterID == Groups[rowIndex - 1].GroupMasterID).ToList();
+                        else
+                            SelectedGroups.AddRange(Groups.Where(x => x.GroupMasterID == Groups[rowIndex - 1].GroupMasterID).ToList());
+                    }
                 }
                 BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
             }
@@ -429,7 +472,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 Skip = skip,
                 Top = top,
                 GroupTypeIDs = this.GetUIGroupTypes(),
-                GroupMasterIDs = groupMasterIds
+                GroupMasterIDs = groupMasterIds,
+                IsLandingPage = IsLandingPage
             };
             LoggingManager.WriteDebug($"GetUIGroups :: uc_GroupSearchView :: Get Groups for filter start date {txtStartDate.Text} end date {txtEndDate.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");
             var groupsData = ApiHelper.RestApiAccess.GetGroups(groupFilter).ToList<Group>();

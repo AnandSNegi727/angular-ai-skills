@@ -1266,13 +1266,6 @@ namespace ATI.Loyalty.Doorman.DAL
                 }
                 var tGroupMasterID = new DataTable();
                 tGroupMasterID.Columns.Add("GroupMasterID", typeof(int));
-                if (!groupModels.Any())
-                {
-                    groupModels.Add(new GroupModel()
-                    {
-                        GroupMasterID = 0
-                    });
-                }
                 foreach (var groupModel in groupModels)
                 {
                     var tGroupMasterIDRow = tGroupMasterID.NewRow();

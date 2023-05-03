@@ -3151,5 +3151,11 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         DataSet AssignSameOffertoMultiplePatron(PatronOffer offer);
         [OperationContract]
         DataSet RemoveOfferFromMultiPlePlayers(long? offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId);
+        
+        [OperationContract]
+        DateTimeOffset? GetPropertyTimeZoneDate(string timeZone, DateTime dateTime);
+
+        [OperationContract]
+        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate);
     }
 }

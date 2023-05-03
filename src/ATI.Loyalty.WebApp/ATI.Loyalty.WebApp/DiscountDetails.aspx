@@ -30,6 +30,7 @@
     <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
     <link href="Themes/plugins/daterangepicker/daterangepicker.css" rel="stylesheet" />
     <link href="Themes/custom.css" rel="stylesheet" />
+    <link href="CSS/CustomGridView.css" rel="stylesheet" />
     
     <style type="text/css">
         .select2-container {
@@ -86,6 +87,17 @@
         .text-left {
             text-align: left !important;
         }
+
+        .dropdown-toggle::after {
+            display: inline-block;
+            margin-left: 0.255em;
+            vertical-align: 0.255em;
+            content: "";
+            border-top: none !important;
+            border-right: 0.3em solid transparent;
+            border-bottom: 0;
+            border-left: 0.3em solid transparent;
+        }
     </style>
     <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
     <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
@@ -878,7 +890,7 @@
                         <div class="row">
                             <div class="col-12">
                                 <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" CheckBoxVisible="true" PageSize="5" DisableStartDate="true" DisableEndDate="true" 
-                                    PositiveActionVisible="false" StatusVisible="true" StatusEnabled ="false" StatusDataColumnVisible="false" DownloadVisible="false"/>
+                                    PositiveActionVisible="false" StatusVisible="true" StatusEnabled ="false" StatusDataColumnVisible="false" DownloadVisible="false" IsLandingPage="false"/>
                             </div>
                         </div>
                         <div class="row">
