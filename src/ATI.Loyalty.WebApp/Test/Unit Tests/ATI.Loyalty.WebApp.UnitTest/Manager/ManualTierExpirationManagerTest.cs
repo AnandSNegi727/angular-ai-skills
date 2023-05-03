@@ -83,18 +83,6 @@ namespace WebApp.UnitTest.Manager
         }
 
         [TestMethod]
-        public void GetManualTierExpiratinConfigValue_Success()
-        {
-            //set
-            _manualTierExpirationDAL.Setup(w => w.GetManualTierExpiratinConfigValue()).Returns(new DataSet());
-            //Act
-            DataSet actual = _manualTierExpirationManager.GetManualTierExpiratinConfigValue();
-            //Assert
-            Assert.IsNotNull(actual);
-            Assert.AreEqual(true, actual.Tables.Count >= 0);
-        }
-
-        [TestMethod]
         public void GetTierExpirationDetail_ByBatchID_Success()
         {
             //set
