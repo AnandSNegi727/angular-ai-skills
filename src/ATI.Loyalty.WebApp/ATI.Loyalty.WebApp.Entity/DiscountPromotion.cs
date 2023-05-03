@@ -36,14 +36,14 @@ namespace Entity
         public string Properties { get; set; }
         public string RevenueCentre { get; set; }
         public List<string> DiscountCriteria { get; set; }
-
         public List<DiscountCriteriaInfo> DiscountCriteriaValues { get; set; }
-
     }
     public class DiscountCriteriaInfo
     {
         public long CriteriaID { get; set; }
         public string CriteriaValue { get; set; }
+        public string CriteriaType { get; set; }
+        public int? GroupBenifitTypeID { get; set; }
     }
 }
 

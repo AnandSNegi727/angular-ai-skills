@@ -107,17 +107,13 @@ namespace ATI.Loyalty.Rewards.DAL
         public static readonly string USP_UC_X_Config_Get = "dbo.USP_UC_X_Config_Get";
 
         public static readonly string usp_UC_L_ApplicationLog_Insert = "dbo.usp_UC_L_ApplicationLog_Insert";
-
-        public static readonly string usp_UC_PL_InvitedPatronsRun_Get = "lng.usp_UC_PL_InvitedPatronsRun_Get";
+        
         public static readonly string usp_UC_PL_InvitedPatronsRun_Insert = "lng.usp_UC_PL_InvitedPatronsRun_Insert";
-        public static readonly string usp_UC_PL_InvitedPatronsUnsaved_Get = "lng.usp_UC_PL_InvitedPatronsUnsaved_Get";
         public static readonly string usp_UC_PL_InvitedPatronsUnsaved_Insert = "lng.usp_UC_PL_InvitedPatronsUnsaved_Insert";
-        public static readonly string usp_UC_PL_InvitedPatrons_Get = "lng.usp_UC_PL_InvitedPatrons_Get";
         public static readonly string usp_UC_PL_InvitedPatrons_Insert = "lng.usp_UC_PL_InvitedPatrons_Insert";
         public static readonly string usp_UC_PL_InvitedPatrons_CommitRun = "lng.usp_UC_PL_InvitedPatrons_CommitRun";
         public static readonly string usp_UC_PL_InvitedPatrons_ClearList = "lng.usp_UC_PL_InvitedPatrons_ClearList";
         public static readonly string usp_UC_PL_InvitedPatrons_ListPatronForPlayer = "lng.usp_UC_PL_InvitedPatrons_ListPatronForPlayer";
-        public static readonly string usp_UC_PL_InvitedPatrons_ListPatronsForDoorman = "lng.usp_UC_PL_InvitedPatrons_ListPatronsForLounge";
         public static readonly string usp_UC_PL_InvitedPatrons_ListPatronsForDoormanCount = "lng.usp_UC_PL_InvitedPatrons_ListPatronsForLoungeCount";
 
         public static readonly string usp_UC_X_DoormanAccess_Get = "lng.usp_UC_X_Lounge_Get";

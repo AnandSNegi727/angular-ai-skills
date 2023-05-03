@@ -5,11 +5,7 @@
 <%@ Register Src="~/UserControls/uc_AdvanceOfferSearch.ascx" TagPrefix="ucAOS" TagName="uc_AdvanceOfferSearch" %>
 <%@ Register Src="~/UserControls/uc_CustomDataList.ascx" TagPrefix="ucCDLOffer" TagName="uc_CustomDataListOffer" %>
 
-
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
-    <script type="text/javascript">
-    </script>
-    </script>
     <link href="CSS/manage-group.css" rel="stylesheet" />
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -87,7 +83,7 @@
                                                                                                 <asp:Label runat="server" ID="lblBenefitName" Text='<%# Eval("BenefitName") %>' />
                                                                                             </div>
                                                                                             <div class="col-9">
-                                                                                                <asp:LinkButton ID="btnConfigureBenefits" runat="server" Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnConfigureBenefits_Click" OnCommand="btnConfigureBenefits_Command" CommandName="Configure" CommandArgument='<%#Eval("BenefitID") %>' />
+                                                                                                <asp:Button ID="btnConfigureBenefits" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>'  Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnConfigureBenefits_Click" OnCommand="btnConfigureBenefits_Command" CommandName="Configure" CommandArgument='<%#Eval("BenefitID") %>' />
                                                                                            <asp:Label runat="server" ID="LblStatus" CssClass='<%# Convert.ToBoolean(Eval("IsConfigured")) ? "btn-circle btn-sm bg-green ml-3" : "btn-circle btn-sm bg-danger ml-3"%>' />
                                                                                                 </div>
                                                                                         </div>
@@ -157,7 +153,7 @@
                                                                                     OnDeleting="uc_CustomDataListOffer_Deleting"/>
                                                                             </div>
                                                                             <div class="col-2">
-                                                                                <asp:Button ID="btnAddOffer" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Text='<%$Resources:ADD_CHANGE_OFFER%>' OnClick="btnAddOffer_Click" />
+                                                                                <asp:Button ID="btnAddOffer" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server"  Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_CHANGE_OFFER%>' OnClick="btnAddOffer_Click" />
                                                                             </div>
                                                                         </div>
 
@@ -189,7 +185,7 @@
                                                                                 <asp:DropDownList ID="ddlRewards" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlRewards_SelectedIndexChanged" CssClass="form-control form-control-sm"></asp:DropDownList>
                                                                             </div>
                                                                             <div class="col-3">
-	                                                                            <asp:LinkButton ID="btnRewardsMatrix" runat="server" CssClass="btn btn-sm btn-info" Enabled="true" OnClick="btnRewardsMatrix_Click" Text='<%$Resources:CONFIGURE_REWARD_MATRIX%>' />
+	                                                                            <asp:Button ID="btnRewardsMatrix" runat="server" CssClass="btn btn-sm btn-info"  Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' OnClick="btnRewardsMatrix_Click" Text='<%$Resources:CONFIGURE_REWARD_MATRIX%>' />
                                                                                 <asp:Label runat="server" ID="LblRewardMatrixStatus" CssClass="btn-circle btn-sm bg-danger ml-3" />
                                                                             </div>
                                                                         </div>
@@ -305,7 +301,7 @@
                                             <div class="col-md-6 col-sm-6 text-right">
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-right">
-                                                <asp:Button ID="btnCancelSave" runat="server" OnClick="btnCancelSave_Click" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnCancelSave" runat="server" OnClick="btnCancelSave_Click" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
                                                 <asp:Button ID="btnAddUpdate" runat="server" OnClick="btnAddUpdate_Click" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
                                             </div>
                                         </div>
@@ -398,7 +394,7 @@
                                             <div class="col-md-6 col-sm-6 text-right">
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-right">
-                                                <asp:Button ID="btnCancelTransportation" OnClick="btnCancelTransportation_Click" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnCancelTransportation" OnClick="btnCancelTransportation_Click" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
                                                 <asp:Button ID="btnSaveTransportation" OnClick="btnSaveTransportation_Click" runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
                                             </div>
                                         </div>
@@ -499,7 +495,7 @@
                                             <div class="col-md-6 col-sm-6 text-right">
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-right">
-                                                <asp:Button ID="btnCancelOther" OnClick="btnCancelOther_Click" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnCancelOther" OnClick="btnCancelOther_Click" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
                                                 <asp:Button ID="btnSaveOther" OnClick="btnSaveOther_Click" runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
                                             </div>
                                         </div>
@@ -533,9 +529,6 @@
             <div class="modal-content" style="width:900px !important">
                 <div class="modal-header bg-info">
                     <h4 class="modal-title"><%=Localize("OFFER_SEARCH") %></h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
                 </div>
                 <asp:UpdatePanel runat="server" ID="updPnlOfferSearch" UpdateMode="Conditional">
                     <ContentTemplate>
@@ -549,8 +542,8 @@
 
                             <div class="row">
                             <div class="col-12 text-right">
-                               <asp:Button ID="btnCancelOfferSearch" OnClick="btnCancelOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
-                               <asp:Button ID="btnSelectOfferSearch" Class="btn btn-secondary" OnClick="btnSelectOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SELECT%>" ToolTip="<%$Resources:SELECT%>" />
+                               <asp:Button ID="btnCancelOfferSearch" OnClick="btnCancelOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
+                               <asp:Button ID="btnSelectOfferSearch" OnClick="btnSelectOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SELECT%>" ToolTip="<%$Resources:SELECT%>" />
                             </div>
                         </div>
                         </div>
@@ -583,7 +576,7 @@
                                                     <th style="width: 25%;"><%=Localize("RATING_TYPE_LABEL") %></th>
                                                     <th style="width: 25%;"><%=Localize("EARNING_SOURCE_LABEL") %></th>
                                                     <th style="width: 25%;"><%=Localize("MULTIPLIER") %></th>
-                                                    <th style="width: 25%;"></th>
+                                                    <th style="width: 25%;"><%=Localize("ACTIVE") %></th>
                                                 </tr>
                                         </HeaderTemplate>
                                         <ItemTemplate>
@@ -599,7 +592,7 @@
                                                 </td>
                                                 <td>
                                                         <asp:TextBox ID="txtMultiPlier" runat="server" Text='<%# GetOptions(Eval("Key"), "txtMultiPlier" )%>' 
-                                                            CssClass="form-control form-control-sm" onkeypress="return allowOnlyDecimal(this,event);"/>                                    
+                                                            CssClass="form-control form-control-sm" MaxLength="9" onkeypress="return allowOnlyDecimal(this,event);"/>                                    
                                                 </td>
                                                 <td>
                                                     <asp:CheckBox ID="chkIsActive" runat="server" Checked='<%# Convert.ToBoolean(GetOptions(Eval("Key"), "chkIsActive" ))%>' />
@@ -613,7 +606,7 @@
                                     <table class="table table-head-fixed text-nowrap">
                                         <tr>
                                             <td style="width: 75%;">
-                                                <label id="lblRewardMatrixErrorMessage"></label>
+                                                <label id="lblRewardMatrixErrorMessage" style="color:Red;"></label>
                                             </td>
                                             <td style="width: 25%;">
                                                 <asp:Button ID="btnCancelRewardMatrix" runat="server"  OnClientClick="return HideModelPopUp('ConfigureRewardMatrixPopUp');" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
@@ -634,16 +627,10 @@
     </div>
 
     <asp:HiddenField ID="hdnRowIndex" runat="server" />
-    <!-- jQuery -->
-    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
-    <!-- jQuery UI 1.11.4 -->
-    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
     <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
-    <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
-    <script src="js/utility.js" type="text/javascript"></script>
-
+    <script src="JS/utility.js" type="text/javascript"></script>
     <script type="text/javascript">
         function ValidateDecimal(evt) {
     var e = event || evt;
@@ -698,14 +685,21 @@ function ValidateDeciamlScale(evt) {
             });
         };
 
+        function SetMultiselectDropdown() {
+            $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+            $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+        }
+
         $(document).ready(function () {
             RenderPlanNamesMultiSelectDropDown();
+            SetMultiselectDropdown();
             RenderDatePicker();
             RenderTransportationDatePicker();
             RenderOthersDatePicker();
             Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
             function EndRequestHandler(sender, args) {
                 RenderPlanNamesMultiSelectDropDown();
+                SetMultiselectDropdown();
                 RenderDatePicker();
                 RenderTransportationDatePicker();
                 RenderOthersDatePicker();
@@ -810,7 +804,7 @@ function ValidateDeciamlScale(evt) {
         });
 
         }
-$(document).on('click', '#startTime', function () {
+        $(document).on('click', '#startTime', function () {
             $(this).timepicker().on('changeTime', startTimeChanged1);
         });
 
@@ -821,11 +815,11 @@ $(document).on('click', '#startTime', function () {
             }
         };
 
-$(document).on('click', '#transportationStartTime', function () {
+        $(document).on('click', '#transportationStartTime', function () {
             $(this).timepicker().on('changeTime', startTimeChanged2);
         });
 
-function startTimeChanged2(ev) {
+        function startTimeChanged2(ev) {
             if (ev != undefined) {
                 var output = $('#transportationStartTime').timepicker('getFormatTime').toString();
                 document.getElementById("<%=txtTransportationStartTime.ClientID%>").value = output;
@@ -858,15 +852,24 @@ function startTimeChanged2(ev) {
 
         function validateRewardMatrixMultiplier() {
             var count = 0;
+            var isZero = false;
             $('#tblRewardMatrix :input[type=text]').each(function () {
-                debugger;
                 let val = $("#" + this.id).val();
                 if (val > 0) count++;
+                if (val == 0 && val.length > 0)
+                    isZero = true;
             })
-            if (count > 0)
+            if (isZero == true) {
+                $('#lblRewardMatrixErrorMessage').html('Zero is not valid multiplier.');
+                return false;
+            }
+            else if (count > 0)
+            {
+                $('body').eq(0).css({'overflow-y':'auto'});
                 return true;
+            }
             else {
-                $('#lblRewardMatrixErrorMessage').html = "Test";
+                $('#lblRewardMatrixErrorMessage').html('Enter atleast one multiplier.');
                 return false;
             }
         }

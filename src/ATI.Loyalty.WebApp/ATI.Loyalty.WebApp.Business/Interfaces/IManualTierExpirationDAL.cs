@@ -53,11 +53,6 @@ namespace BUSINESS.Interfaces
         /// </summary>
         /// <returns></returns>
         bool CheckTierExpiration();
-        /// <summary>
-        /// Gets the manual tier expiratin configuration value.
-        /// </summary>
-        /// <returns></returns>
-        DataSet GetManualTierExpiratinConfigValue();
 
     }
 }

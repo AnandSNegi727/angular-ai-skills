@@ -120,6 +120,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
+  <data name="ERROR_OCCURED" xml:space="preserve">
+    <value>Some error occured, Please check log for more details.</value>
+  </data>
+  <data name="SAVED_SUCCESSFULLY" xml:space="preserve">
+    <value>Saved Successfully.</value>
+  </data>
   <data name="Select" xml:space="preserve">
     <value>Select</value>
   </data>

@@ -20,7 +20,8 @@ var OverRideType = {
     "AddConfigExclusion": 60060,
     "AdjustPromoDollars": 80000,
     "AdjustBucketBalance": 61000,
-    "BucketActivation": 80003
+    "BucketActivation": 80003,
+    "AdjustGroupRewardBalance": 50050
 };
 
 function LoadMessage(message) {
@@ -146,6 +147,7 @@ function showSecAuthorizeModalPopup(overridetypeid, showpassword, showreason, sh
     document.getElementById('ddlBucketReason').style.display = "none";
     document.getElementById('ddlAddExclusion').style.display = "none";
     document.getElementById('ddlRemoveExclusion').style.display = "none";
+    document.getElementById('ddlAdjustGroupRewardBalanceReason').style.display = "none";
 
     document.getElementById('pnlReason').style.display = showreason ? 'block' : 'none';
     document.getElementById('pnlPass').style.display = showpassword ? 'block' : 'none';
@@ -222,6 +224,10 @@ function showSecAuthorizeModalPopup(overridetypeid, showpassword, showreason, sh
         case OverRideType.BucketActivation:
             document.getElementById('ddlBucketReason').style.display = "block";
             document.getElementById('ddlBucketReason').selectedIndex = 0;
+            break;
+        case OverRideType.AdjustGroupRewardBalance:
+            document.getElementById('ddlAdjustGroupRewardBalanceReason').style.display = "block";
+            document.getElementById('ddlAdjustGroupRewardBalanceReason').selectedIndex = 0;
             break;
         default:
             document.getElementById('pnlReason').style.display = 'none';

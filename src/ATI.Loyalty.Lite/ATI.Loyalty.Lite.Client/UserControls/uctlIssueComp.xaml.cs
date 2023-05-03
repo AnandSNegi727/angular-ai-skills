@@ -1643,7 +1643,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 DateTime.TryParse(IssuedDateEditor.Text, out DateTime compIssueDto);
                 DateTime compIssueDate;
                 DateTimeOffset compIssuedOffset;
-                TimeZoneWrapper timeZoneWrapper = new TimeZoneWrapper();
                 string timeZone = string.Empty;
                 if (new DateTime(compIssueDto.Year, compIssueDto.Month, compIssueDto.Day) == new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day))
                 {
@@ -1651,7 +1650,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     //Get property timezone                 
                     timeZone = TimeZone.CurrentTimeZone.StandardName;
-                    compIssuedOffset = timeZoneWrapper.GetPropertyTimeZoneDate(timeZone, compIssueDate);
+                    compIssuedOffset = clientManager.GetPropertyTimeZoneDate(timeZone, compIssueDate).Value;
                     compIssuedOffset = TimeZoneInfo.ConvertTime(compIssuedOffset, TimeZoneInfo.FindSystemTimeZoneById(clientManager.GetPropTimeZoneInfo(Convert.ToInt64(cmbProperty.SelectedValue))));
                 }
                 else
@@ -1660,7 +1659,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     //Get property timezone
                     timeZone = clientManager.GetPropTimeZoneInfo(Convert.ToInt64(cmbProperty.SelectedValue));
-                    compIssuedOffset = timeZoneWrapper.GetPropertyTimeZoneDate(timeZone, compIssueDate);
+                    compIssuedOffset = clientManager.GetPropertyTimeZoneDate(timeZone, compIssueDate).Value;
                 }
                 compIssueInfo.CompItemId = selectedCompItem.ID;
                 compIssueInfo.CompCount = compCount;

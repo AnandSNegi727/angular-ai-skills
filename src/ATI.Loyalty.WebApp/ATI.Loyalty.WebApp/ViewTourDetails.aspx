@@ -33,15 +33,15 @@
     <link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
     <link href="Themes/custom.css" rel="stylesheet" />
 
-    <!-- jQuery -->
+     <!-- jQuery -->
     <!-- jQuery -->
     <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
     <!-- jQuery UI 1.11.4 -->
     <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
 
-    <script type="text/javascript" src="JS/jquery.min.js"></script>
-    <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
-    <script type="text/javascript" src="JS/Bootstrap/bootstrap.js"></script>
+    <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
 </head>
 
 <body>
@@ -671,7 +671,7 @@
                             <div class="col-12 col-md-12">
                                 <asp:UpdatePanel runat="server" ID="pnlPlayerGrid" UpdateMode="Always" EnableViewState="true">
                                     <ContentTemplate>
-                                        <ig:WebDataGrid ID="grdTourDetail" runat="server"  Width="99%" Height="150px" border="0"
+                                        <ig:WebDataGrid ID="grdTourDetail" runat="server" Width="99%" Height="150px" border="0"
                                             ShowHeader="true" cellpadding="0" StyleSetName="Default" initialdatabinddepth="-1"
                                             DataKeyFields="UniversalPlayerID" key="UniversalPlayerID" autogeneratebands="False"
                                             AutoGenerateColumns="False" EnableDataViewState="True" OnPageIndexChanged="wdgPlayerDetails_PageIndexChanged" OnDataFiltering="wdgPlayerDetails_DataFiltering">
@@ -700,7 +700,7 @@
                                                 <ig:BoundDataField DataFieldName="Tier" Key="Tier">
                                                     <Header Text="<%$ Resources: GrdHeaderTierTxt %>"></Header>
                                                 </ig:BoundDataField>
-                                                  <ig:BoundDataField DataFieldName="GroupName" Key="GroupName">
+                                                <ig:BoundDataField DataFieldName="GroupName" Key="GroupName">
                                                     <Header Text="<%$ Resources: GrdHeaderGroupNameTxt %>"></Header>
                                                 </ig:BoundDataField>
                                                 <ig:TemplateDataField Key="Remove">
@@ -749,7 +749,7 @@
 
                     <div class="card-footer text-right">
                         <asp:Panel runat="server" ID="Panel1">
-                            <asp:Button ID="btnAddRemoveGroup" runat="server" CssClass="btn btn-sm btn-info" Text="<%$Resources:btnAddGroup %>"  OnClick="btnAddRemoveGroup_Click" />
+                            <asp:Button ID="btnAddRemoveGroup" runat="server" CssClass="btn btn-sm btn-info" Text="<%$Resources:btnAddGroup %>" OnClick="btnAddRemoveGroup_Click" />
                             <asp:Button ID="btnAdd" runat="server" CssClass="btn btn-sm btn-info" Text="<%$Resources:btnAddTxt %>" OnClick="btnAdd_Click" />
                             <asp:Button ID="btnImport" runat="server" CssClass="btn btn-sm btn-success" Text="<%$Resources:btnImportTxt %>" OnClick="btnImport_Click" />
                             <asp:Button ID="btnExportPDF" OnClick="btnExportPDF_Click" runat="server" CssClass="btn btn-sm btn-primary"
@@ -1150,31 +1150,31 @@
 
         <div id="mask">
         </div>
-           <div id="divGroupSearchPopup" class="modal fade">
-        <div class="modal-dialog" >
-            <div class="modal-content" style="width: 675px">
-                <div class="modal-header bg-info">
-                    <h4 class="modal-title">Select Groups</h4>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-12">
-                            <uc2:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" CheckBoxVisible="true" PageSize="5" DisableStartDate="true" DisableEndDate="true"
-                                PositiveActionVisible="false" StatusVisible="true" StatusEnabled="false" StatusDataColumnVisible="false" DownloadVisible="false" />
-                        </div>
+        <div id="divGroupSearchPopup" class="modal fade">
+            <div class="modal-dialog">
+                <div class="modal-content" style="width: 675px">
+                    <div class="modal-header bg-info">
+                        <h4 class="modal-title">Select Groups</h4>
                     </div>
-                    <div class="row">
-                        <div class="col-12 text-right">
-                            <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CancelTxt %>" ToolTip="<%$Resources:CancelTxt %>" />
-                            <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClick="btnSelect_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SelectTxt %>" ToolTip="<%$Resources:SelectTxt %>" />
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <uc2:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" CheckBoxVisible="true" PageSize="5" DisableStartDate="true" DisableEndDate="true"
+                                    PositiveActionVisible="false" StatusVisible="true" StatusEnabled="false" StatusDataColumnVisible="false" DownloadVisible="false" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 text-right">
+                                <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CancelTxt %>" ToolTip="<%$Resources:CancelTxt %>" />
+                                <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClick="btnSelect_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SelectTxt %>" ToolTip="<%$Resources:SelectTxt %>" />
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
     </form>
- 
+
     <script type="text/javascript" src="Themes/plugins/jqvmap/jquery.vmap.min.js"></script>
     <script type="text/javascript" src="Themes/plugins/jqvmap/maps/jquery.vmap.usa.js"></script>
     <script type="text/javascript" src="Themes/plugins/moment/moment.min.js"></script>

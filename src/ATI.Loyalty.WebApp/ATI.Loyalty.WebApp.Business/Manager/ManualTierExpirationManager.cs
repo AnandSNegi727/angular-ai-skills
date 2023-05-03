@@ -73,16 +73,6 @@ namespace ATI.Loyalty.WebApp.Business
         }
 
         /// <summary>
-        /// Gets the manual tier expiratin configuration value.
-        /// </summary>
-        /// <returns></returns>
-        public DataSet GetManualTierExpiratinConfigValue()
-        {
-            return _manualtierExpirationDAL.GetManualTierExpiratinConfigValue();
-
-        }
-
-        /// <summary>
         /// Cancels the tier process.
         /// </summary>
         /// <param name="BatchID">The batch identifier.</param>

@@ -256,15 +256,20 @@ input.playerFlag
     color: #000000 !important;
 }
 
-/* Player Flag Corporate Rewards- Earner Flag */
-.playerFlagEp {
+/* Player Flag Group - Earner Flag */
+.playerFlagGe {
     background-color: #B3E5FC;
     color: #000000 !important;
 }
 
-/* Player Flag Corporate Rewards- Redeemer Flag */
-.playerFlagEr {
+/* Player Flag Group - Redeemer Flag */
+.playerFlagGr {
     background-color: #0277BD;
+}
+
+/* Player Flag Group - Participant Flag */
+.playerFlagGp {
+    background-color: #3333CC;
 }
 
 /* Player Flag Do not Archive */
