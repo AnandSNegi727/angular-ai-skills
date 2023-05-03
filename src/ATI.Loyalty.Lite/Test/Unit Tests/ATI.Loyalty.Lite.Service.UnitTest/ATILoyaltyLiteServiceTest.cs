@@ -957,6 +957,87 @@ namespace ATI.Loyalty.Test.Lite.Service
             //Assert
             Assert.AreEqual(0,result.Tables.Count);
         }
+        [TestMethod]
+        public void GetUniversalPlayerByEncoreID_Success()
+        {
+            //Set Up
+            var res = "test";
+
+            _dataAccessLayer.Setup(fake => fake.GetUniversalPlayerByEncoreID(It.IsAny<string>())).Returns(res);
+
+            //Act
+            var result = _sideCarService.GetUniversalPlayerByEncoreID(res);
+
+            //Assert
+            Assert.IsFalse(string.IsNullOrEmpty(result));
+            Assert.AreEqual(res,result);
+        }
+        [TestMethod]
+        public void GetUniversalPlayerByEncoreID_Error()
+        {
+            //Set Up
+            var res = "test";
+            _dataAccessLayer.Setup(fake => fake.GetUniversalPlayerByEncoreID(It.IsAny<string>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetUniversalPlayerByEncoreID(res);
+
+            //Assert
+            Assert.IsTrue(string.IsNullOrEmpty(result));
+            Assert.AreNotEqual(res,result);
+        }
+        [TestMethod]
+        public void InsertCardTrackData_Success()
+        {
+            //Set Up
+            (string, long, string) param = ("trackData", 2147483716, "strLogin");
+
+            _dataAccessLayer.Setup(fake => fake.InsertCardTrackData(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Returns(param.Item2);
+
+            //Act
+            var result = _sideCarService.InsertCardTrackData(param.Item1, param.Item2, param.Item3);
+
+            //Assert
+            Assert.AreEqual(param.Item2, result);
+        }
+        [TestMethod]
+        public void InsertCardTrackData_Error()
+        {
+            //Set Up
+            (string, long, string) param = ("trackData", 2147483716, "strLogin");
+            _dataAccessLayer.Setup(fake => fake.InsertCardTrackData(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.InsertCardTrackData(param.Item1, param.Item2, param.Item3);
+
+            //Assert
+            Assert.AreNotEqual(param.Item2, result);
+        }
+        [TestMethod]
+        public void GetSecondaryUserAuthorizationConfig_Success()
+        {
+            //Set Up
+
+            _dataAccessLayer.Setup(fake => fake.GetSecondaryUserAuthorizationConfig()).Returns(true);
+
+            //Act
+            var result = _sideCarService.GetSecondaryUserAuthorizationConfig();
+
+            //Assert
+            Assert.IsTrue(result);
+        }
+        [TestMethod]
+        public void GetSecondaryUserAuthorizationConfig_Error()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.GetSecondaryUserAuthorizationConfig()).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetSecondaryUserAuthorizationConfig();
+
+            //Assert
+            Assert.IsFalse(result);
+        }
         /// <summary>
         /// Gets the event block details success.
         /// </summary>

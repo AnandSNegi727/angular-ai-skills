@@ -15316,7 +15316,7 @@ namespace ATI.Loyalty.Lite.Business
         /// Gets the secondary user authorization configuration.
         /// </summary>
         /// <returns></returns>
-        public static bool GetSecondaryUserAuthorizationConfig()
+        public bool GetSecondaryUserAuthorizationConfig()
         {
             bool result = false;
             var SecondaryUserAuthorizationConfig = getConfigvalues(SECONDARYUSERAUTHORIZATION);
@@ -16321,7 +16321,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <param name="playerID">The player identifier.</param>
         /// <param name="strlogin">The strlogin.</param>
         /// <returns></returns>
-        public static long InsertCardTrackData(string TrackData, long playerID, string strlogin)
+        public long InsertCardTrackData(string TrackData, long playerID, string strlogin)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16432,7 +16432,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="EncoreID">The encore identifier.</param>
         /// <returns></returns>
-        public static string GetUniversalPlayerByEncoreID(string EncoreID)
+        public string GetUniversalPlayerByEncoreID(string EncoreID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
