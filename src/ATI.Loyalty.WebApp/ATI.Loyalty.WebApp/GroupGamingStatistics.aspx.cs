@@ -12,6 +12,7 @@ using ATI.Loyalty.WebApp.Utils;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Web.UI;
@@ -26,10 +27,17 @@ namespace ATI.Loyalty.WebApp
     public partial class GroupGamingStatistics : BasePage
     {
         private const string TOTAL_PLAYERS_IN_GROUP_DISPLAY = "Total Players In Group";
-        private const string TOTAL_PLAYERS_WITH_GAMING_DISPLAY = "Total Players With Gaming";
+        private const string TOTAL_PLAYERS_WITH_GAMING_DISPLAY = "Total Players With Gaming Activity";
         private const string TOTAL = "Total";
         private const string PROMO_USED = "Promo Used";
         private const string RATING = "rating";
+        private const string FILE_NAME = "GroupGamingStatistics.xls";
+        private const string CURRENCY = "$";
+        private const int DATA_PRECISION = 2;
+        private const string EXCEL_COLUMN_DATA_POINT = "Data Points Name";
+        private const string EXCEL_COLUMN_RATING = "Ratings";
+        private const string EXCEL_COLUMN_VALUES = "Value";
+
 
         private List<RatingType> RatingTypes
         {
@@ -107,6 +115,62 @@ namespace ATI.Loyalty.WebApp
             BindGamingStatistics();
         }
 
+        protected void lbDownloadStatistics_Click(object sender, EventArgs e)
+        {
+            Response.ContentType = "application/vnd.ms-excel";
+            Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", FILE_NAME));
+            Response.Clear();
+
+            MemoryStream result = null;
+            var data = new DataSet();
+
+            var dt = new DataTable();
+            dt.Columns.Add(EXCEL_COLUMN_DATA_POINT, typeof(string));
+            dt.Columns.Add(EXCEL_COLUMN_RATING, typeof(string));
+            dt.Columns.Add(EXCEL_COLUMN_VALUES, typeof(string));
+
+            if (!IsValidPlayerId(out long? playerId)) return;
+            var gamingStatistics = GetGroupGamingStatistics(playerId);
+            if (!gamingStatistics.IsNullOrEmpty())
+            {
+                foreach (var statistics in gamingStatistics)
+                {
+                    var row = dt.NewRow();
+                    if (!statistics.Name.Contains("rating"))
+                    {
+                        row[0] = statistics.DisplayName;
+                        row[1] = string.Empty;
+                    }
+                    else
+                    {
+                        row[0] = string.Empty;
+                        row[1] = statistics.DisplayName;
+                    }
+                    row[2] = statistics.Value;
+                    dt.Rows.Add(row);
+                }
+
+                data.Tables.Add(dt);
+            }
+            try
+            {
+                ExcelHandler exclhndlr = new ExcelHandler();
+                result = exclhndlr.ExportDataToExcel(data);
+                Response.BinaryWrite(result.GetBuffer());
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            finally
+            {
+                if (result != null)
+                {
+                    result.Dispose();
+                }
+            }
+        }
+
         #endregion
 
         #region // Privae Methods 
@@ -174,49 +238,65 @@ namespace ATI.Loyalty.WebApp
             return selectedRatingTypes;
         }
 
-        private List<RatingType> GetTripDetailRatingTypes(bool includeAllRatingTypes = false)
+        private void BindGamingStatistics()
         {
-            List<RatingType> ratingTypes = new List<RatingType>();
-            foreach (ListItem item in lstRatingType.Items)
+            long? playerId;
+            try
             {
-                if ((item.Selected || includeAllRatingTypes) && long.TryParse(item.Value, out long raingTypeId))
-                {
-                    ratingTypes.Add(new RatingType() { RatingTypeID = raingTypeId });
-                }
+                IsValidPlayerId(out playerId);
+
+                grdGamingStatistics.AutoGenerateColumns = true;
+                grdGamingStatistics.DataSource = GetGroupGamingStatistics(playerId);
+                grdGamingStatistics.DataBind();
+                updGamingStatistics.Update();
             }
-            return ratingTypes;
+            catch (Exception ex)
+            {
+                ShowMessage(false, Globalize("GenericError"));
+                LoggingManager.WriteError(ex.ToString());
+            }
         }
 
-        private void BindGamingStatistics()
+        private bool IsValidPlayerId(out long? playerId)
+        {
+            playerId = null;
+            if (!txtPlayerID.Text.IsNullOrEmpty())
+            {
+                var lstPlayerInfo = PlayerDAL.getPlayerInfo(txtPlayerID.Text.Trim());
+                if (lstPlayerInfo.IsNullOrEmpty())
+                {
+                    ShowMessage(false, Localize("MSG_INVALID_PLAYER_ID"));
+                    return false;
+                }
+                playerId = lstPlayerInfo.FirstOrDefault().PlayerId;
+                return true;
+            }
+            return true;
+        }
+
+        private IEnumerable<GamingStatisticsEntity> GetGroupGamingStatistics(long? playerId)
         {
             List<GamingStatisticsEntity> gamingStatistics = new List<GamingStatisticsEntity>();
 
             try
             {
-                long? playerId = null;
                 int? totalPlayerInGroup = 0;
                 int? totalActivePlayerInGroup = 0;
-
-                if (!txtPlayerID.Text.IsNullOrEmpty())
-                {
-                    var lstPlayerInfo = PlayerDAL.getPlayerInfo(txtPlayerID.Text.Trim());
-                    if (lstPlayerInfo.IsNullOrEmpty())
-                    {
-                        ShowMessage(false, Localize("MSG_INVALID_PLAYER_ID"));
-                        return;
-                    }
-                    playerId = lstPlayerInfo.FirstOrDefault().PlayerId;
-                }
+                var promoBucketInfo = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture));
 
                 IEnumerable<GamingStatistics> groupsGamingStatistics = ApiHelper.RestApiAccess.GetGroupGamingStatistics(GroupMasterId, DateTime.Now, (short)PromoBucketViewId, playerId);
-
                 totalPlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerCount != null)?.TotalPlayerCount.Value;
                 totalActivePlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerWithActivityCount != null)?.TotalPlayerWithActivityCount.Value;
                 var promoUsed = groupsGamingStatistics.FirstOrDefault(g => g.PromoUsed != null)?.PromoUsed.Value ?? 0;
 
                 gamingStatistics.Add(new GamingStatisticsEntity() { Name = string.Empty, DisplayName = TOTAL_PLAYERS_IN_GROUP_DISPLAY, Value = totalPlayerInGroup.ToString() });
                 gamingStatistics.Add(new GamingStatisticsEntity() { Name = string.Empty, DisplayName = TOTAL_PLAYERS_WITH_GAMING_DISPLAY, Value = totalActivePlayerInGroup.ToString() });
-                gamingStatistics.Add(new GamingStatisticsEntity() { Name = string.Empty, DisplayName = PROMO_USED, Value = promoUsed.ToString() });
+                gamingStatistics.Add(new GamingStatisticsEntity()
+                {
+                    Name = string.Empty,
+                    DisplayName = PROMO_USED,
+                    Value = FormatUtility.GetFormattedAmount(promoBucketInfo.CurrencySymbol, promoUsed, promoBucketInfo.DataPrecision)
+                });
 
                 List<RatingType> selectedRatings = GetSelectedRatingTypes();
                 if (!selectedRatings.IsNullOrEmpty()
@@ -255,21 +335,19 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
 
-                grdGamingStatistics.AutoGenerateColumns = true;
-                grdGamingStatistics.DataSource = gamingStatistics;
-                grdGamingStatistics.DataBind();
-                updGamingStatistics.Update();
             }
             catch (Exception ex)
             {
-                ShowMessage(false, Globalize("GenericError"));
-                LoggingManager.WriteError(ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+
+            return gamingStatistics;
         }
 
         private string GetGamingStatsValue(List<IGrouping<long?, GamingStatistics>> ratingWiseGroupGamingStats, string dataPointname)
         {
             decimal? returnValue = 0;
+            string result = string.Empty;
             if (ratingWiseGroupGamingStats.IsNullOrEmpty()) return returnValue.ToString();
 
             try
@@ -290,6 +368,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.SlotActualwin);
                             }
                         }
+                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
                         break;
 
                     case TripDataPointsConstants.TIME_PLAYED:
@@ -297,14 +376,15 @@ namespace ATI.Loyalty.WebApp
                                                                     || r.Key == (int)RatingTypesEnum.Slots
                                                                     || r.Key == (int)RatingTypesEnum.Keno
                                                                     || r.Key == (int)RatingTypesEnum.Poker).ToList();
-
+                        double duration = 0;
                         if (!gamingStatistics.IsNullOrEmpty())
                         {
                             foreach (var stats in gamingStatistics)
                             {
-                                returnValue += stats.Sum(x => x.TimePlayed);
+                                duration += stats.Sum(x => (double)x.TimePlayed);
                             }
                         }
+                        result = WebAppPageHelper.GetTimeSpan(duration).ToString();
                         break;
 
                     case TripDataPointsConstants.THEO:
@@ -318,6 +398,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.TheoWin);
                             }
                         }
+                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
 
                         break;
 
@@ -331,6 +412,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.SlotActualwin);
                             }
                         }
+                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
 
                         break;
 
@@ -346,6 +428,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.TotalBuyIn);
                             }
                         }
+                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
 
                         break;
 
@@ -361,6 +444,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.Jackpot);
                             }
                         }
+                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
                         break;
 
                     case TripDataPointsConstants.AVERAGE_BET:
@@ -372,7 +456,9 @@ namespace ATI.Loyalty.WebApp
                             {
                                 // returnValue += stats.Sum(x => x.a); // TODO : need to include average bet || DB proc Change is required 
                             }
+
                         }
+                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
 
                         break;
                 }
@@ -382,11 +468,12 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteError(ex);
             }
 
-            return returnValue.ToString();
+            return result;
         }
 
         private string GetGamingStatsValueRatingSpecific(List<IGrouping<long?, GamingStatistics>> ratingWiseGroupGamingStats, long ratingTypeId, string dataPointname)
         {
+            string result = string.Empty;
             decimal? returnValue = 0;
             if (ratingWiseGroupGamingStats.IsNullOrEmpty()) return returnValue.ToString();
 
@@ -404,16 +491,19 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.SlotActualwin);
                             }
                         }
+                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
                         break;
 
                     case TripDataPointsConstants.TIME_PLAYED:
+                        double duration = 0;
                         if (!gamingStatistics.IsNullOrEmpty())
                         {
                             foreach (var stats in gamingStatistics)
                             {
-                                returnValue += stats.Sum(x => x.TimePlayed);
+                                duration += stats.Sum(x => (double)x.TimePlayed);
                             }
                         }
+                        result = WebAppPageHelper.GetTimeSpan(duration).ToString();
                         break;
 
                     case TripDataPointsConstants.THEO:
@@ -424,7 +514,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.TheoWin);
                             }
                         }
-
+                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
                         break;
 
                     case TripDataPointsConstants.COIN_IN:
@@ -435,7 +525,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.SlotActualwin);
                             }
                         }
-
+                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
                         break;
 
                     case TripDataPointsConstants.BUY_IN:
@@ -446,9 +536,8 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.TotalBuyIn);
                             }
                         }
-
+                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
                         break;
-
 
                     case TripDataPointsConstants.JACKPOT:
                         if (!gamingStatistics.IsNullOrEmpty())
@@ -458,6 +547,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.Jackpot);
                             }
                         }
+                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
                         break;
 
                     case TripDataPointsConstants.AVERAGE_BET:
@@ -468,7 +558,7 @@ namespace ATI.Loyalty.WebApp
                                 // returnValue += stats.Sum(x => x.a); // TODO : need to include average bet || DB proc Change is required 
                             }
                         }
-
+                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
                         break;
                 }
             }
@@ -477,7 +567,7 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteError(ex);
             }
 
-            return returnValue == null ? string.Empty : returnValue.ToString();
+            return result == null ? string.Empty : result;
         }
 
         private string GetDataPointDisplayName(string key)
@@ -486,18 +576,31 @@ namespace ATI.Loyalty.WebApp
             switch (key)
             {
                 case TripDataPointsConstants.ACTUAL_WIN_LOSS:
+                    displayName = $"{TOTAL} Actual Win/Loss";
+                    break;
+
                 case TripDataPointsConstants.THEO:
-                case TripDataPointsConstants.COIN_IN:
-                case TripDataPointsConstants.BUY_IN:
                     displayName = $"{TOTAL} {key}";
                     break;
 
+                case TripDataPointsConstants.COIN_IN:
+                    displayName = $"{TOTAL} Coin In";
+                    break;
+
+                case TripDataPointsConstants.BUY_IN:
+                    displayName = $"{TOTAL} Buy In";
+                    break;
+
                 case TripDataPointsConstants.TIME_PLAYED:
-                    displayName = key;
+                    displayName = "Time Played";
                     break;
 
                 case TripDataPointsConstants.JACKPOT:
                     displayName = key;
+                    break;
+
+                case TripDataPointsConstants.AVERAGE_BET:
+                    displayName = "Average Bet";
                     break;
             }
 
@@ -557,6 +660,5 @@ namespace ATI.Loyalty.WebApp
             lblMessage.ForeColor = isSuccess ? System.Drawing.Color.Green : System.Drawing.Color.Red;
         }
         #endregion
-
     }
 }
