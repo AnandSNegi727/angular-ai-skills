@@ -26,18 +26,7 @@ namespace ATI.Loyalty.WebApp
 {
     public partial class GroupGamingStatistics : BasePage
     {
-        private const string TOTAL_PLAYERS_IN_GROUP_DISPLAY = "Total Players In Group";
-        private const string TOTAL_PLAYERS_WITH_GAMING_DISPLAY = "Total Players With Gaming Activity";
-        private const string TOTAL = "Total";
-        private const string PROMO_USED = "Promo Used";
-        private const string RATING = "rating";
-        private const string FILE_NAME = "GroupGamingStatistics.xls";
-        private const string CURRENCY = "$";
-        private const int DATA_PRECISION = 2;
-        private const string EXCEL_COLUMN_DATA_POINT = "Data Points Name";
-        private const string EXCEL_COLUMN_RATING = "Ratings";
-        private const string EXCEL_COLUMN_VALUES = "Value";
-
+        private const int PRECISION_VALUE = 2;
 
         private List<RatingType> RatingTypes
         {
@@ -118,16 +107,15 @@ namespace ATI.Loyalty.WebApp
         protected void lbDownloadStatistics_Click(object sender, EventArgs e)
         {
             Response.ContentType = "application/vnd.ms-excel";
-            Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", FILE_NAME));
+            Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", Localize("FILE_NAME")));
             Response.Clear();
 
             MemoryStream result = null;
             var data = new DataSet();
-
             var dt = new DataTable();
-            dt.Columns.Add(EXCEL_COLUMN_DATA_POINT, typeof(string));
-            dt.Columns.Add(EXCEL_COLUMN_RATING, typeof(string));
-            dt.Columns.Add(EXCEL_COLUMN_VALUES, typeof(string));
+            dt.Columns.Add(Localize("EXCEL_COLUMN_DATA_POINT"), typeof(string));
+            dt.Columns.Add(Localize("EXCEL_COLUMN_RATING"), typeof(string));
+            dt.Columns.Add(Localize("EXCEL_COLUMN_VALUES"), typeof(string));
 
             if (!IsValidPlayerId(out long? playerId)) return;
             var gamingStatistics = GetGroupGamingStatistics(playerId);
@@ -289,12 +277,12 @@ namespace ATI.Loyalty.WebApp
                 totalActivePlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerWithActivityCount != null)?.TotalPlayerWithActivityCount.Value;
                 var promoUsed = groupsGamingStatistics.FirstOrDefault(g => g.PromoUsed != null)?.PromoUsed.Value ?? 0;
 
-                gamingStatistics.Add(new GamingStatisticsEntity() { Name = string.Empty, DisplayName = TOTAL_PLAYERS_IN_GROUP_DISPLAY, Value = totalPlayerInGroup.ToString() });
-                gamingStatistics.Add(new GamingStatisticsEntity() { Name = string.Empty, DisplayName = TOTAL_PLAYERS_WITH_GAMING_DISPLAY, Value = totalActivePlayerInGroup.ToString() });
+                gamingStatistics.Add(new GamingStatisticsEntity() { Name = string.Empty, DisplayName = Localize("TOTAL_PLAYERS_IN_GROUP_DISPLAY"), Value = totalPlayerInGroup.ToString() });
+                gamingStatistics.Add(new GamingStatisticsEntity() { Name = string.Empty, DisplayName = Localize("TOTAL_PLAYERS_WITH_GAMING_DISPLAY"), Value = totalActivePlayerInGroup.ToString() });
                 gamingStatistics.Add(new GamingStatisticsEntity()
                 {
                     Name = string.Empty,
-                    DisplayName = PROMO_USED,
+                    DisplayName = Localize("PROMO_USED"),
                     Value = FormatUtility.GetFormattedAmount(promoBucketInfo.CurrencySymbol, promoUsed, promoBucketInfo.DataPrecision)
                 });
 
@@ -325,7 +313,7 @@ namespace ATI.Loyalty.WebApp
                                 if (selectedRatings.Any(r => r.RatingTypeID == rating.RatingTypeID))
                                 {
                                     var ratingStatistics = new GamingStatisticsEntity();
-                                    ratingStatistics.Name = $"{dataPoint.Key}-{RATING}";
+                                    ratingStatistics.Name = $"{dataPoint.Key}-{Localize("RATING")}";
                                     ratingStatistics.DisplayName = rating.RatingTypeName;
                                     ratingStatistics.Value = GetGamingStatsValueRatingSpecific(ratingWiseGroupGamingStats, rating.RatingTypeID, dataPoint.Key);
                                     gamingStatistics.Add(ratingStatistics);
@@ -368,7 +356,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.SlotActualwin);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
                         break;
 
                     case TripDataPointsConstants.TIME_PLAYED:
@@ -398,7 +386,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.TheoWin);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
 
                         break;
 
@@ -412,7 +400,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.SlotActualwin);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(string.Empty, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(string.Empty, returnValue.Value, PRECISION_VALUE);
 
                         break;
 
@@ -428,7 +416,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.TotalBuyIn);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
 
                         break;
 
@@ -444,7 +432,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.Jackpot);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
                         break;
 
                     case TripDataPointsConstants.AVERAGE_BET:
@@ -454,11 +442,11 @@ namespace ATI.Loyalty.WebApp
                         {
                             foreach (var stats in gamingStatistics)
                             {
-                                // returnValue += stats.Sum(x => x.a); // TODO : need to include average bet || DB proc Change is required 
+                                returnValue += stats.Sum(x => x.AverageBet);
                             }
 
                         }
-                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
 
                         break;
                 }
@@ -491,7 +479,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.SlotActualwin);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
                         break;
 
                     case TripDataPointsConstants.TIME_PLAYED:
@@ -514,7 +502,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.TheoWin);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
                         break;
 
                     case TripDataPointsConstants.COIN_IN:
@@ -525,7 +513,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.SlotActualwin);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(string.Empty, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(string.Empty, returnValue.Value, PRECISION_VALUE);
                         break;
 
                     case TripDataPointsConstants.BUY_IN:
@@ -536,7 +524,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.TotalBuyIn);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
                         break;
 
                     case TripDataPointsConstants.JACKPOT:
@@ -547,7 +535,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.Jackpot);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
                         break;
 
                     case TripDataPointsConstants.AVERAGE_BET:
@@ -558,7 +546,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.AverageBet);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
                         break;
                 }
             }
@@ -576,19 +564,19 @@ namespace ATI.Loyalty.WebApp
             switch (key)
             {
                 case TripDataPointsConstants.ACTUAL_WIN_LOSS:
-                    displayName = $"{TOTAL} Actual Win/Loss";
+                    displayName = $"{Localize("TOTAL")} Actual Win/Loss";
                     break;
 
                 case TripDataPointsConstants.THEO:
-                    displayName = $"{TOTAL} {key}";
+                    displayName = $"{Localize("TOTAL")} {key}";
                     break;
 
                 case TripDataPointsConstants.COIN_IN:
-                    displayName = $"{TOTAL} Coin In";
+                    displayName = $"{Localize("TOTAL")} Coin In";
                     break;
 
                 case TripDataPointsConstants.BUY_IN:
-                    displayName = $"{TOTAL} Buy In";
+                    displayName = $"{Localize("TOTAL")} Buy In";
                     break;
 
                 case TripDataPointsConstants.TIME_PLAYED:
@@ -613,7 +601,7 @@ namespace ATI.Loyalty.WebApp
             {
                 if (gridViewRow != null && dataPointName != "&nbsp;")
                 {
-                    if (!dataPointName.Contains(RATING))
+                    if (!dataPointName.Contains(Localize("RATING")))
                     {
                         gridViewRow.Cells[0].ID = dataPointName;
 
@@ -623,9 +611,9 @@ namespace ATI.Loyalty.WebApp
                         gridViewRow.Cells[0].Controls.Add(iTag);
                         gridViewRow.Cells[0].Width = 10;
 
-                        string MethodName = $"ToggleGridView('{dataPointName}-{RATING}');";
+                        string MethodName = $"ToggleGridView('{dataPointName}-{Localize("RATING")}');";
                         gridViewRow.Cells[0].Attributes.Add("onclick", MethodName);
-                        gridViewRow.Cells[0].AddCssClass($"{dataPointName}-{RATING}");
+                        gridViewRow.Cells[0].AddCssClass($"{dataPointName}-{Localize("RATING")}");
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), dataPointName, MethodName, true);
                     }
                 }
@@ -640,7 +628,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (dataPointName.Contains(RATING))
+                if (dataPointName.Contains(Localize("RATING")))
                 {
                     gridViewRow.Cells[2].AddCssClass("ratingrowalign");
                     gridViewRow.Cells[3].AddCssClass("font-italic");

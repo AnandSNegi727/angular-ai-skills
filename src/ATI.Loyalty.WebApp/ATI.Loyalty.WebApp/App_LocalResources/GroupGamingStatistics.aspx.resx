@@ -138,4 +138,34 @@
   <data name="DOWNLOAD_GROUP_GAMING_STATISTICS" xml:space="preserve">
     <value>Download Group Gaming Statistics</value>
   </data>
+  <data name="CURRENCY" xml:space="preserve">
+    <value>$</value>
+  </data>
+  <data name="EXCEL_COLUMN_DATA_POINT" xml:space="preserve">
+    <value>Data Points Name</value>
+  </data>
+  <data name="EXCEL_COLUMN_RATING" xml:space="preserve">
+    <value>Ratings</value>
+  </data>
+  <data name="EXCEL_COLUMN_VALUES" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="FILE_NAME" xml:space="preserve">
+    <value>GroupGamingStatistics.xls</value>
+  </data>
+  <data name="PROMO_USED" xml:space="preserve">
+    <value>Promo Used</value>
+  </data>
+  <data name="RATING" xml:space="preserve">
+    <value>rating</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="TOTAL_PLAYERS_IN_GROUP_DISPLAY" xml:space="preserve">
+    <value>Total Players In Group</value>
+  </data>
+  <data name="TOTAL_PLAYERS_WITH_GAMING_DISPLAY" xml:space="preserve">
+    <value>Total Players With Gaming Activity</value>
+  </data>
 </root>
