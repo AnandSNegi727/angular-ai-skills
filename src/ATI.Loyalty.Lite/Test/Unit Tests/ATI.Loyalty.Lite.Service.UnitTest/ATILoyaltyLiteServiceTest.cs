@@ -2452,5 +2452,90 @@ namespace ATI.Loyalty.Test.Lite.Service
             //Assert
             Assert.IsTrue(string.IsNullOrEmpty(result));
         }
+
+        [TestMethod]
+        public void DeleteBlockAllocationGuest_Success()
+        {
+            //Set Up
+            var playerID = 2147483716;
+
+            _dataAccessLayer.Setup(fake => fake.DeleteBlockAllocationGuest(It.IsAny<long>())).Returns(playerID);
+
+            //Act
+            var result = _sideCarService.DeleteBlockAllocationGuest(playerID);
+
+            //Assert
+            Assert.AreEqual(playerID, result);
+        }
+        [TestMethod]
+        public void DeleteBlockAllocationGuest_Error()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _dataAccessLayer.Setup(fake => fake.DeleteBlockAllocationGuest(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.DeleteBlockAllocationGuest(playerID);
+
+            //Assert
+            Assert.AreNotEqual(playerID, result);
+        }
+        [TestMethod]
+        public void InsertBlockAllocationGuest_Success()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            (long, long, string) param = (0, playerID, "createdBy");
+
+            _dataAccessLayer.Setup(fake => fake.InsertBlockAllocationGuest(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Returns(playerID);
+
+            //Act
+            var result = _sideCarService.InsertBlockAllocationGuest(param.Item1, param.Item2, param.Item3);
+
+            //Assert
+            Assert.AreEqual(playerID, result);
+        }
+        [TestMethod]
+        public void InsertBlockAllocationGuest_Error()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            (long, long, string) param = (0, playerID, "createdBy");
+            _dataAccessLayer.Setup(fake => fake.InsertBlockAllocationGuest(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.InsertBlockAllocationGuest(param.Item1, param.Item2, param.Item3);
+
+            //Assert
+            Assert.AreNotEqual(playerID, result);
+        }
+        [TestMethod]
+        public void UpdateBlockAllocation_Success()
+        {
+            //Set Up
+            var ret = decimal.MaxValue;
+            (long, long, int, string, long?) param = (long.MaxValue, long.MaxValue, int.MaxValue, "updatedBy", null);
+
+            _dataAccessLayer.Setup(fake => fake.UpdateBlockAllocation(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<long?>())).Returns(ret);
+
+            //Act
+            var result = _sideCarService.UpdateBlockAllocation(param.Item1, param.Item2, param.Item3, param.Item4, param.Item5);
+
+            //Assert
+            Assert.AreEqual(ret, result);
+        }
+        [TestMethod]
+        public void UpdateBlockAllocation_Error()
+        {
+            //Set Up
+            (long, long, int, string, long?) param = (long.MaxValue, long.MaxValue, int.MaxValue, "updatedBy", null);
+            _dataAccessLayer.Setup(fake => fake.UpdateBlockAllocation(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<long?>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.UpdateBlockAllocation(param.Item1, param.Item2, param.Item3, param.Item4, param.Item5);
+
+            //Assert
+            Assert.AreEqual(0, result);
+        }
     }
 }
