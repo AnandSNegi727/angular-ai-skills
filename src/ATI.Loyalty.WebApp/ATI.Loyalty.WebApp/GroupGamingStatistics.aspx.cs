@@ -555,7 +555,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             foreach (var stats in gamingStatistics)
                             {
-                                // returnValue += stats.Sum(x => x.a); // TODO : need to include average bet || DB proc Change is required 
+                                returnValue += stats.Sum(x => x.AverageBet);
                             }
                         }
                         result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
