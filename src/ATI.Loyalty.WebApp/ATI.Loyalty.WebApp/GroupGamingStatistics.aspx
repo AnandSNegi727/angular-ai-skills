@@ -52,7 +52,7 @@
                                             <asp:Button ID="btnSearch" runat="server" Text="<%$Resources:Global, Search %>" CssClass="btn btn-sm btn-info" OnClick="btnSearch_Click" Width="100%" />
                                         </div>
                                         <div class="col-1 col-md-1 mt-3">
-                                            <asp:LinkButton runat="server" ID="lbDownloadStatistics" class="btn h-auto w-auto pull-right pt-1" ToolTip='Download Group Gaming Statistics' OnClick="lbDownloadStatistics_Click">
+                                            <asp:LinkButton runat="server" ID="lbDownloadStatistics" class="btn h-auto w-auto pull-right pt-1" ToolTip='<%$Resources:DOWNLOAD_GROUP_GAMING_STATISTICS %>' OnClick="lbDownloadStatistics_Click">
                                                  <i class="fa fa-2x fa-download text-primary"></i>
                                             </asp:LinkButton>
                                         </div>
