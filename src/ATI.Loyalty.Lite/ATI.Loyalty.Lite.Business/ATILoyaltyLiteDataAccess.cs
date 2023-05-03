@@ -15720,7 +15720,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static decimal UpdateBlockAllocation(long blockallocationId, long allocationStatusId, int allocationCount, string updatedBy, long? transactionId = null)
+        public decimal UpdateBlockAllocation(long blockallocationId, long allocationStatusId, int allocationCount, string updatedBy, long? transactionId = null)
         {
             decimal pickedUpAmount = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -15802,7 +15802,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long InsertBlockAllocationGuest(long playeid, long BlockallocationID, string CreatedBy)
+        public long InsertBlockAllocationGuest(long playeid, long BlockallocationID, string CreatedBy)
         {
             long id = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -15910,7 +15910,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long DeleteBlockAllocationGuest(long BlockallocationID)
+        public long DeleteBlockAllocationGuest(long BlockallocationID)
         {
             long id = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();

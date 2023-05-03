@@ -7703,7 +7703,7 @@ namespace ATI.Loyalty.Lite.Service
             decimal result = 0;
             try
             {
-                result = ATILoyaltyLiteDataAccess.UpdateBlockAllocation(blockallocationId, allocationStatusId, allocationCount, updatedBy, transactionId);
+                result = _dataAccessLayer.UpdateBlockAllocation(blockallocationId, allocationStatusId, allocationCount, updatedBy, transactionId);
             }
             catch (Exception ex)
             {
@@ -7731,7 +7731,7 @@ namespace ATI.Loyalty.Lite.Service
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteDataAccess.InsertBlockAllocationGuest(playeid, BlockallocationID, CreatedBy);
+                result = _dataAccessLayer.InsertBlockAllocationGuest(playeid, BlockallocationID, CreatedBy);
             }
             catch (Exception ex)
             {
@@ -7783,7 +7783,7 @@ namespace ATI.Loyalty.Lite.Service
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteDataAccess.DeleteBlockAllocationGuest(BlockallocationID);
+                result = _dataAccessLayer.DeleteBlockAllocationGuest(BlockallocationID);
             }
             catch (Exception ex)
             {

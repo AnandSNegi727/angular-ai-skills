@@ -481,5 +481,8 @@ namespace ATI.Loyalty.Lite.Business.Interface
         string GetUniversalPlayerByEncoreID(string EncoreID);
         long InsertCardTrackData(string TrackData, long playerID, string strlogin);
         bool GetSecondaryUserAuthorizationConfig();
+        long DeleteBlockAllocationGuest(long BlockallocationID);
+        long InsertBlockAllocationGuest(long playeid, long BlockallocationID, string CreatedBy);
+        decimal UpdateBlockAllocation(long blockallocationId, long allocationStatusId, int allocationCount, string updatedBy, long? transactionId = null);
     }
 }
