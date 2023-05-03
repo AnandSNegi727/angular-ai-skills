@@ -435,24 +435,6 @@ namespace ATI.Loyalty.Doorman.DAL
 
             return data;
         }
-        public void DelBaseEarningsRelativeWeeklyConfig(long ID, string UpdatedBy)
-        {
-            BaseEarningsRelativeWeeklyConfig data = new BaseEarningsRelativeWeeklyConfig();
-
-            if (!_conn.IsConnected && !_conn.Connect())
-                return;
-            try
-            {
-                IDbCommand cmd = _conn.CreateProcedure("[exc].[usp_UC_X_BaseEarningsRelativeWeeklyConfig_Delete]");
-                cmd.Parameters.Add(_conn.NewParameter("BaseEarningConfigID", DbType.Int64, ID));
-                cmd.Parameters.Add(_conn.NewParameter("UpdatedBy", DbType.String, UpdatedBy));
-
-                cmd.ExecuteNonQuery();
-            }
-            catch (Exception)
-            {
-            }
-        }
         #endregion
 
         #region AdjustBaseEarnings
