@@ -1,15 +1,9 @@
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Windows;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Common.Shared.WPFCommonSupport.ViewModels;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
-using ATI.Loyalty.Lite.Entity;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using System;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
 
 namespace ATI.Loyalty.Lite.Client.ViewModel
 {

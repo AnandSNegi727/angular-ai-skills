@@ -2691,6 +2691,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 PlayerEnrollmentInfo lstPlayerInfo = _clientManager.GetPlayerInfo(PlayerID);
                 List<PlayerExclusionFlagStatus> playerExclusionStatus = _clientManager.GetPatronExclusionStatus(PlayerID, DateTimeOffset.Now);
 
+                // Player Group Flags
+                var playerGroupFlags = _clientManager.GetPlayerGroupParticipationFlags(PlayerID, DateTime.Now.Date);
+
+                btnGp.Visibility = playerGroupFlags.Any(x => x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value) ? Visibility.Visible : Visibility.Collapsed;
+                btnGr.Visibility = playerGroupFlags.Any(x => x.IsRedeemer.HasValue && x.IsRedeemer.Value) ? Visibility.Visible : Visibility.Collapsed;
+                btnGe.Visibility = playerGroupFlags.Any(x => x.IsEarner.HasValue && x.IsEarner.Value) ? Visibility.Visible : Visibility.Collapsed;
+
+
                 if (isFirstSearch)
                 {
                     if (checkDeceased || objPlayerSearch.IsPlayerMerged || objPlayerSearch.HasDAPPlan)

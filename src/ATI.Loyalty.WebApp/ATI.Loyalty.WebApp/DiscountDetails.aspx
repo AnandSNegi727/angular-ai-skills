@@ -28,7 +28,9 @@
     <link href="Themes/plugins/select2/css/select2.min.css" rel="stylesheet" />
     <link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
     <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/daterangepicker/daterangepicker.css" rel="stylesheet" />
     <link href="Themes/custom.css" rel="stylesheet" />
+    <link href="CSS/CustomGridView.css" rel="stylesheet" />
     
     <style type="text/css">
         .select2-container {
@@ -85,6 +87,17 @@
         .text-left {
             text-align: left !important;
         }
+
+        .dropdown-toggle::after {
+            display: inline-block;
+            margin-left: 0.255em;
+            vertical-align: 0.255em;
+            content: "";
+            border-top: none !important;
+            border-right: 0.3em solid transparent;
+            border-bottom: 0;
+            border-left: 0.3em solid transparent;
+        }
     </style>
     <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
     <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
@@ -813,32 +826,6 @@
                                                         </td>
                                                     </tr>
                                                 </ItemTemplate>
-
-                                                <AlternatingItemTemplate>
-                                                    <tr>
-                                                        <td>
-                                                            <asp:Label runat="server" ID="CriteriaID" Visible="false" Width="0px"
-                                                                Text='<%# Eval("CriteriaID") %>' />
-
-                                                            <asp:Label runat="server" ID="Label4"
-                                                                Text='<%# Eval("CriteriaType") %>' />
-                                                        </td>
-                                                        <td>
-                                                            <asp:TextBox runat="server" ID="CriteriaValue" CssClass="form-control form-control-sm"
-                                                                Text='<%# Eval("CriteriaValue") %>' />
-                                                            <asp:DropDownList runat="server" CssClass="form-control form-control-sm searchable" ID="cboCriteria"
-                                                                DataSource='<%# GetOptions( Eval("CriteriaID")) %>' DataTextField="CriteriaValue" DataValueField="CriteriaID">
-                                                            </asp:DropDownList>
-                                                            <asp:TextBox runat="server" ID="txtGroups" CssClass="form-control form-control-sm" Text='<%# Eval("CriteriaValue") %>' ToolTip='<%# Eval("CriteriaValue") %>' ReadOnly="true" />
-                                                            <asp:Label runat="server" ID="CriteriaType" Visible="false" Width="0px" Text='<%# Eval("CriteriaType") %>' />
-                                                        </td>
-                                                        <td>
-                                                            <asp:LinkButton ID="ImageButton2" runat="server" CssClass="btn btn-tool bg-danger" CommandName="Delete" CommandArgument='<%#Eval("CriteriaID") %>' ToolTip="Delete">
-                                                                        <i class="fa fa-trash"></i>     
-                                                            </asp:LinkButton>
-                                                        </td>
-                                                    </tr>
-                                                </AlternatingItemTemplate>
                                                 <FooterTemplate>
                                                     </table>
                                                 </FooterTemplate>
@@ -903,12 +890,12 @@
                         <div class="row">
                             <div class="col-12">
                                 <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" CheckBoxVisible="true" PageSize="5" DisableStartDate="true" DisableEndDate="true" 
-                                    PositiveActionVisible="false" StatusVisible="true" StatusEnabled ="false" StatusDataColumnVisible="false" DownloadVisible="false"/>
+                                    PositiveActionVisible="false" StatusVisible="true" StatusEnabled ="false" StatusDataColumnVisible="false" DownloadVisible="false" IsLandingPage="false"/>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-12 text-right">
-                                <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Cancel %>" ToolTip="<%$Resources:Cancel %>" />
+                                <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:Cancel %>" ToolTip="<%$Resources:Cancel %>" />
                                 <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClick="btnSelect_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Select %>" ToolTip="<%$Resources:Select %>" />
                             </div>
                         </div>
