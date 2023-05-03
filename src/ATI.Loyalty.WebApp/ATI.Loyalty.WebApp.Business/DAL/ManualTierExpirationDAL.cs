@@ -193,29 +193,6 @@ namespace ATI.Loyalty.WebApp.Business
             return isValid;
         }
 
-        /// <summary>
-        /// Gets the manual tier expiratin configuration value.
-        /// </summary>
-        /// <returns></returns>
-        public DataSet GetManualTierExpiratinConfigValue()
-        {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            DbCommand dbCommand = null;
-            DataSet dsManualTier = new DataSet();
-            try
-            {
-                dbCommand = db.GetStoredProcCommand("USP_UC_PL_ManualTierExpirationConfigValue_Get");
-                dsManualTier = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetManualTierExpiratinConfigValue", "ManualTierExpirationDAL", ex.Message);
-            }
-            return dsManualTier;
-        }
-
-
         #endregion
     }
 }

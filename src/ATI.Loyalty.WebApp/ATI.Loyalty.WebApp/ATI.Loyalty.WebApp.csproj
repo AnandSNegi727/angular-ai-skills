@@ -889,7 +889,6 @@
     <Content Include="ManageOfferType.aspx" />
     <Content Include="ManagePreferences.aspx" />
     <Content Include="ManageSocialNetworkType.aspx" />
-    <Content Include="ManualTierExpiration.aspx" />
     <Content Include="ManualTierExpiration_popup.aspx" />
     <Content Include="ManageMasterOfferEdit.aspx" />
     <Content Include="MessageControls\ucMessage.ascx" />
@@ -4584,13 +4583,6 @@
     </Compile>
     <Compile Include="ManageSocialNetworkType.aspx.designer.cs">
       <DependentUpon>ManageSocialNetworkType.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ManualTierExpiration.aspx.cs">
-      <DependentUpon>ManualTierExpiration.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManualTierExpiration.aspx.designer.cs">
-      <DependentUpon>ManualTierExpiration.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManualTierExpiration_popup.aspx.cs">
       <DependentUpon>ManualTierExpiration_popup.aspx</DependentUpon>

@@ -168,24 +168,6 @@ namespace ATI.Loyalty.Doorman.Data
         }
 
         /// <summary>
-        /// Usps the uc l Doorman log insert.
-        /// </summary>
-        /// <param name="LogLevel">The log level.</param>
-        /// <param name="Message">The message.</param>
-        /// <param name="PlayerID">The player identifier.</param>
-        /// <param name="doormanID">The Doorman identifier.</param>
-        public void usp_UC_L_DoormanLog_Insert(int? LogLevel = null, string Message = null, long PlayerID = 0, long doormanID = 0)
-        {
-            StoredProcedure sp = new StoredProcedure("LNG.usp_UC_L_LoungeLog_Insert", this.Provider);
-            sp.Command.AddParameter("LogLevel", LogLevel, DbType.Int32);
-            sp.Command.AddParameter("Message", Message, DbType.AnsiString);
-            sp.Command.AddParameter("PlayerID", PlayerID, DbType.Int64);
-            sp.Command.AddParameter("LoungeID", doormanID, DbType.Int64);
-            sp.Execute();
-        }
-
-
-        /// <summary>
         /// Usps the uc pl lookup Doorman player.
         /// </summary>
         /// <param name="UniversalID">The universal identifier.</param>
