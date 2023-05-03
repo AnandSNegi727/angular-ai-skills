@@ -412,7 +412,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.SlotActualwin);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(string.Empty, returnValue.Value, DATA_PRECISION);
 
                         break;
 
@@ -525,7 +525,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.SlotActualwin);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(CURRENCY, returnValue.Value, DATA_PRECISION);
+                        result = FormatUtility.GetFormattedAmount(string.Empty, returnValue.Value, DATA_PRECISION);
                         break;
 
                     case TripDataPointsConstants.BUY_IN:
