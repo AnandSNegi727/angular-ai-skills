@@ -791,6 +791,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 alnkTierHistory.Visible = groupPermissionInfo.VIEWTIERHISTORYTAB;
                 alnkTrips.Visible = groupPermissionInfo.VIEWTRIPSTAB;
                 alnkContactInformation.Visible = groupPermissionInfo.VIEWCONTACTINFOTAB;
+                alnkGroups.Visible = groupPermissionInfo.VIEWPLAYERGROUPSTAB;
 
                 long propertyId = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : 0;
                 playerID = Session[PLAYER_ID] != null ? Convert.ToInt64(Session[PLAYER_ID].ToString()) : 0;
