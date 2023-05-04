@@ -211,6 +211,9 @@
                                            <div id="dvProfitability" class="btn GoLeft M2" onclick="LoadTabPage(33,'ctl00_ContentPlaceHolder1_dvProfitability');"  runat="server">
                                                 Profitability
                                            </div>
+                                           <div id="dvGroups" class="btn GoLeft M2" onclick="LoadTabPage(34,'ctl00_ContentPlaceHolder1_dvGroups');" runat="server">
+                                               Groups                                            
+                                           </div>
                                         </td>
                                     </tr>
                                     <tr>

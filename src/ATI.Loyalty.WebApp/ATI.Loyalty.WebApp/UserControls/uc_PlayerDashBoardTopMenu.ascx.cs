@@ -505,6 +505,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 case "33":
                     Redirect("DashboardProfitability.aspx");
                     break;
+                case "34":
+                    Redirect("DashboardPlayerGroups.aspx");
+                    break;
             }
         }
 
@@ -645,6 +648,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                 case "dashboardprofitability":
                     {
                         a1nkProfitability.Attributes.Add("class", "nav-link active");
+                        break;
+                    }
+                case "34":
+                case "dashboardplayergroups":
+                    {
+                        alnkGroups.Attributes.Add("class", "nav-link active");
                         break;
                     }
             }
