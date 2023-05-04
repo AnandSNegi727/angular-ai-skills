@@ -2983,8 +2983,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     var crntTierID = Convert.ToInt64(DsTierProgressInfo.Tables[0].Rows[0]["TierID"]);
                     imgTierImage.ImageUrl = LoadTierImageData(crntTierID);
-                    var currentTier = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["Tier"]);
-                    imgTierImage.ToolTip = currentTier;
+                    imgTierImage.ToolTip = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["Tier"]);
                     decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"].ToString(), out decimal tierPointBalance);
                     lblTierPoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
                     // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"])));
