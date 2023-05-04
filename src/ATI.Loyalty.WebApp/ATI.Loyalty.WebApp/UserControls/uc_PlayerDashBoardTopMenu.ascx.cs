@@ -1738,7 +1738,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), "Timer", "launchWindow1('#dialog3','ViewExclusions_Popup.aspx?Child=14','Exclusions Management'," + lnPlayerId.ToString() + ");", true);
                         break;
                     case OverRideType.AdjustCorporateRewardBalance:
-                        Response.Redirect("GroupBalanceRundown.aspx", false);
+                        Response.Redirect($"GroupBalanceRundown.aspx?tab=5", false);
                         break;
 
                     default:

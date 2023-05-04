@@ -174,5 +174,13 @@
   <data name="ADJUSTMENTFAILED" xml:space="preserve">
     <value>Adjustment failed</value>
   </data>
-  
+  <data name="EMPTYAMOUNT" xml:space="preserve">
+    <value>Please enter adjustment amount</value>
+  </data>
+  <data name="NEGATIVEAMOUNT" xml:space="preserve">
+    <value>Negative adjustment amount not allowed</value>
+  </data>
+  <data name="GROUPBALANCERUNDOWN" xml:space="preserve">
+    <value>Group Balance Rundown</value>
+  </data>
 </root>
