@@ -479,7 +479,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 Response.Redirect(LOGIN_PAGE);
             }
-
             str_UniversalPlayerID = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
             //hidEnrollID.Value = str_UniversalPlayerID.Substring(0, 2) + " " + str_UniversalPlayerID.Substring(2);
             playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
@@ -2984,6 +2983,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     var crntTierID = Convert.ToInt64(DsTierProgressInfo.Tables[0].Rows[0]["TierID"]);
                     imgTierImage.ImageUrl = LoadTierImageData(crntTierID);
+                    var currentTier = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["Tier"]);
+                    imgTierImage.ToolTip = currentTier;
                     decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"].ToString(), out decimal tierPointBalance);
                     lblTierPoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
                     // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"])));
