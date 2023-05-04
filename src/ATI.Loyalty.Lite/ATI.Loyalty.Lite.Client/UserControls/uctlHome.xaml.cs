@@ -989,7 +989,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_VIEWPLAYERGROUPSTAB);
                     ViewPlayerGroupsStackPanel.Visibility = function != null ? Visibility.Visible : Visibility.Collapsed;
                 }
-                //bool b = clientManager.authenticateUser(user_name, password, DomainComboBox.Text, out objprop, out  objFunctions);
                 ClientManager.logEvent(LogLevel.INFO, AUTHENTICATION_INVOKE_COMPLETE);
 
                 //Load duplicate check criteria
