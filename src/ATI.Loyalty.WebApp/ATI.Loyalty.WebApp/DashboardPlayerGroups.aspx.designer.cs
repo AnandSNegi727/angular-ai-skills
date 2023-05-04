@@ -9,8 +9,6 @@
 
 namespace ATI.Loyalty.WebApp
 {
-
-
     public partial class DashboardPlayerGroups
     {
     }
