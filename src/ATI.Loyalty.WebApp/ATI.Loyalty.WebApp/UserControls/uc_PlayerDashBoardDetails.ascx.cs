@@ -480,7 +480,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 Response.Redirect(LOGIN_PAGE);
             }
             str_UniversalPlayerID = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
-            //hidEnrollID.Value = str_UniversalPlayerID.Substring(0, 2) + " " + str_UniversalPlayerID.Substring(2);
             playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
             propertyId = Convert.ToInt64(Session[Default_Prop]);
 
