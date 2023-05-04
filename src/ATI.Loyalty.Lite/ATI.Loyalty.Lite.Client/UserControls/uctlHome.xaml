@@ -842,6 +842,15 @@
                                                         </StackPanel>
                                                     </StackPanel>
                                                 </Grid>
+                                                <Grid Grid.Row="30">
+                                                    <StackPanel Orientation="Vertical" Name="ViewPlayerGroupsStackPanel">
+                                                        <StackPanel VerticalAlignment="Center" Height="25" Background="#FFFFFF">
+                                                            <TextBlock Name="ViewPlayerGroupsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Groups</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
                                                 <!--<Grid Grid.Row="29">
                                                     <StackPanel Orientation="Vertical" Name="ArchivePlayerStatusStackPanel">
                                                         <StackPanel VerticalAlignment="Center" Height="25" Background="#FFFFFF">

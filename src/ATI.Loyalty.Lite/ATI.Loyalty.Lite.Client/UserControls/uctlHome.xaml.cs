@@ -454,6 +454,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// The tierpoint retain column
         /// </summary>
         private const string TIERPOINTRETAIN_COLUMN = "Need to Retain Tier";
+        /// <summary>
+        /// The view kiosk promotion permission
+        /// </summary>
+        private const string SC_VIEWPLAYERGROUPSTAB = "SC_VIEWPLAYERGROUPSTAB";
         #endregion
 
 
@@ -981,6 +985,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper().Trim() == "SC_VIEWCONFIGUREDEXCLUSIONPLAYER");
                     ViewManagePlayerExclusionsStackPanel.Visibility = function != null ? Visibility.Visible : System.Windows.Visibility.Collapsed;
+
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_VIEWPLAYERGROUPSTAB);
+                    ViewPlayerGroupsStackPanel.Visibility = function != null ? Visibility.Visible : Visibility.Collapsed;
                 }
                 //bool b = clientManager.authenticateUser(user_name, password, DomainComboBox.Text, out objprop, out  objFunctions);
                 ClientManager.logEvent(LogLevel.INFO, AUTHENTICATION_INVOKE_COMPLETE);
@@ -2221,6 +2228,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 Show_UserControl(UIHelper.BucketBalancePopup);
                             }
                         }
+                        break;
+                    case "VIEWPLAYERGROUPS":
+                        Show_UserControl(UIHelper.ViewPlayerGroups);
                         break;
                 }
                 if (LoginStackPanel.Visibility != Visibility.Visible)
