@@ -466,7 +466,8 @@ namespace ATI.Loyalty.WebApp
                 dvEventBlock.Visible = objGroupPermissionInfo.EBM_EVENTBLOCKVIEW;
                 dvPlayPlus.Visible = objGroupPermissionInfo.VIEWPLAYPLUS;
                 dvDiscounts.Visible = objGroupPermissionInfo.VIEWPLAYERDISCOUNTS;
-                
+                dvGroups.Visible = objGroupPermissionInfo.VIEWPLAYERGROUPSTAB;
+
                 SessionInfo objSessionInfoNew = new SessionInfo();
                 objSessionInfoNew = (SessionInfo)Session["UserSessionData"];
                 _loginName = objSessionInfoNew.LoginName;
