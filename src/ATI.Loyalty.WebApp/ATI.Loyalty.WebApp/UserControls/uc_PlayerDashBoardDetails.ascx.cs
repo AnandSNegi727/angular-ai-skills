@@ -2975,7 +2975,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                         currency = bucketInfo.CurrencySymbol;
                     }
                 }
-
                 SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
                 DataSet DsTierProgressInfo = PlayerDAL.GetTierProgressInfo(playerID, objSessionInfo.LoginName, Convert.ToInt64(Session["DefaultProp"]), GetUserIP(), ignoreRestriction: true);
                 if (DsTierProgressInfo.Tables.Count > 0
@@ -2986,9 +2985,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     imgTierImage.ToolTip = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["Tier"]);
                     decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"].ToString(), out decimal tierPointBalance);
                     lblTierPoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
-                    // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"])));
-                    //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"])));
-
                     if (DsTierProgressInfo.Tables[0].Rows[0]["Expirationdate"] != DBNull.Value)
                         retainTierDate = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["Expirationdate"]).ToString("d");
 
@@ -3001,11 +2997,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierId"] != DBNull.Value)
                     {
-                        // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));                        
-
-                        //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));
-                        //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsToEarnNextTier"])));
-                        if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"] != DBNull.Value)
+                      if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"] != DBNull.Value)
                             nextTierDate = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"]).ToString("d");
 
                         decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["PointsToEarnNextTier"].ToString(), out decimal pointsToEarnNextTier);
