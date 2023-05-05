@@ -5,14 +5,7 @@
 <asp:Content ID="GroupBalanceRundown" ContentPlaceHolderID="head" runat="server">
     <link href="Themes/custom.css" rel="stylesheet" type="text/css" />
     <link href="CSS/bucket-vertical-slice.css" rel="stylesheet" />
-    <script type="text/javascript">
-
-        function IsNumberKey(evt) {
-            var charCode = (evt.which) ? evt.which : evt.keyCode;
-            if (charCode > 31 && (charCode < 48 || charCode > 57))
-                return false;
-            return true;
-        }
+    <script type="text/javascript">       
 
         function ShowPopUp() {
             $("#ViewReinstatingModal .modal-title").html("ERROR!");
@@ -103,7 +96,7 @@
                                                         </div>
                                                             <div class="form-group col-3 col-md-3">
                                                             <asp:Label ID="lblTransactionType" runat="server" Text='<%$Resources:TRANSACTIONTYPE %>'></asp:Label>                                                                 
-                                                            <asp:DropDownList ID="ddlTransactionType" OnSelectedIndexChanged="ddlTransactionType_SelectedIndexChanged" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
+                                                            <asp:DropDownList ID="ddlTransactionType" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                         </div>
                                                         <div class="form-group col-3 col-md-3 mt-3 pt-1">
                                                             <asp:Button ID="btnSearch" runat="server" Text="<%$Resources:SEARCH %>" CssClass="btn btn-sm btn-info" OnClick="btnSearch_Click" />
@@ -114,9 +107,12 @@
                                                             <uc1:uc_CustomGridview ID="grid_GroupBalance" runat="server"
                                                                  ActionVisible="false"    
                                                                  OnRowDataBound="grid_GroupBalance_RowDataBound" 
-                                                                EmptyDataText="<%$Resources:NOTRANSACTIONSFOUND %>"
-                                                                PageSize="10" CheckBoxVisible="false" ShowFooter="false"                                                                   
-                                                                    />
+                                                                 OnPageIndexChanging="grid_GroupBalance_OnPageIndexChanging"
+                                                                 EmptyDataText="<%$Resources:NOTRANSACTIONSFOUND %>"
+                                                                 PageSize="10" 
+                                                                 CheckBoxVisible="false" 
+                                                                 ShowFooter="false"                                                                  
+                                                                />
                                                         </div>
                                                     </div>
                                                     <div class="row">
@@ -126,7 +122,7 @@
                                                         </div>
                                                         <div class="form-group col-3 col-md-3">
                                                             <asp:Label ID="lblAdjustmentAmount" runat="server" Text='<%$Resources:AMOUNT %>'></asp:Label>                                                                 
-                                                            <asp:TextBox ID="txtAdjustmentAmount" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
+                                                            <asp:TextBox ID="txtAdjustmentAmount" CssClass="form-control form-control-sm" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" MaxLength="50"></asp:TextBox>
                                                         </div>
                                                         <div class="form-group col-3 col-md-3 mt-3 pt-1">
                                                             <asp:Button ID="btnAdjustGroupBalance" runat="server" Text="<%$Resources:ADJUSTGROUPBALANCE %>" CssClass="btn btn-sm btn-info" 
@@ -147,6 +143,7 @@
                             </div>
                         </asp:Panel>
                         <asp:HiddenField ID="hidID" runat="server" />
+                        <asp:HiddenField ID="hdnScalingLength" runat="server" />
                         <asp:UpdateProgress ID="updateProgress" runat="server">
                             <ProgressTemplate>
                                 <div style="position: fixed; text-align: center; height: 100%; width: 100%; top: 20%; right: 10%; left: 0; z-index: 9999999;">
