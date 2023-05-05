@@ -1715,6 +1715,13 @@ namespace ATI.Loyalty.WebApp.Entity
         ///   <c>true</c> if viewpromotionstab; otherwise, <c>false</c>.
         /// </value>
         public bool VIEWPROMOTIONSTAB { get; set; }
+        /// <summary>
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewplayergroupstab.
+        /// </summary>
+        /// <value>
+        ///   <c>true</c> if viewplayergroupstab; otherwise, <c>false</c>.
+        /// </value>
+        public bool VIEWPLAYERGROUPSTAB { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is addplayeroptins.
@@ -3748,8 +3755,5 @@ namespace ATI.Loyalty.WebApp.Entity
         /// Allow to manage Groups and Rewards
         /// </summary>
         public bool GROUPMANAGEMENT { get; set; }
-
-
-
     }
 }

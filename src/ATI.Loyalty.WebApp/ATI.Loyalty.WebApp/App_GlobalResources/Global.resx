@@ -526,4 +526,19 @@
   <data name="AssetNumberMessage" xml:space="preserve">
     <value>For Oasis Versions below 15.1 Asset Number will display SlotMastID</value>
   </data>
+  <data name="EB000501" xml:space="preserve">
+    <value>Transaction limit exceeded for bucketview.</value>
+  </data>
+  <data name="EB000502" xml:space="preserve">
+    <value>Bucket and bucketview mapping doesn't exist.</value>
+  </data>
+  <data name="EB000503" xml:space="preserve">
+    <value>Default bucketview for bucket not found.</value>
+  </data>
+  <data name="EB000504" xml:space="preserve">
+    <value>ADGroup not found.</value>
+  </data>
+  <data name="EB000100" xml:space="preserve">
+    <value>This process did not complete successfully, Please contact IT.</value>
+  </data>
 </root>

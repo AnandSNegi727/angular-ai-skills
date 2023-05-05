@@ -78,6 +78,7 @@ namespace ATI.Loyalty.WebApp
                 BindRatingTypes();
                 BindGamingStatistics();
             }
+            lblMessage.Text = string.Empty;
         }
 
         protected void grdGamingStatistics_RowDataBound(object sender, GridViewRowEventArgs e)
@@ -106,6 +107,14 @@ namespace ATI.Loyalty.WebApp
 
         protected void lbDownloadStatistics_Click(object sender, EventArgs e)
         {
+            if (!IsValidPlayerId(out long? playerId, out string message))
+            {
+                ShowMessage(false, message);
+                grdGamingStatistics.Visible = false;
+                return;
+            }
+            var gamingStatistics = GetGroupGamingStatistics(playerId);
+
             Response.ContentType = "application/vnd.ms-excel";
             Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", Localize("FILE_NAME")));
             Response.Clear();
@@ -117,8 +126,6 @@ namespace ATI.Loyalty.WebApp
             dt.Columns.Add(Localize("EXCEL_COLUMN_RATING"), typeof(string));
             dt.Columns.Add(Localize("EXCEL_COLUMN_VALUES"), typeof(string));
 
-            if (!IsValidPlayerId(out long? playerId)) return;
-            var gamingStatistics = GetGroupGamingStatistics(playerId);
             if (!gamingStatistics.IsNullOrEmpty())
             {
                 foreach (var statistics in gamingStatistics)
@@ -138,8 +145,8 @@ namespace ATI.Loyalty.WebApp
                     dt.Rows.Add(row);
                 }
 
-                data.Tables.Add(dt);
             }
+            data.Tables.Add(dt);
             try
             {
                 ExcelHandler exclhndlr = new ExcelHandler();
@@ -157,6 +164,7 @@ namespace ATI.Loyalty.WebApp
                     result.Dispose();
                 }
             }
+
         }
 
         #endregion
@@ -228,14 +236,25 @@ namespace ATI.Loyalty.WebApp
 
         private void BindGamingStatistics()
         {
-            long? playerId;
             try
             {
-                IsValidPlayerId(out playerId);
-
-                grdGamingStatistics.AutoGenerateColumns = true;
-                grdGamingStatistics.DataSource = GetGroupGamingStatistics(playerId);
-                grdGamingStatistics.DataBind();
+                grdGamingStatistics.Visible = true;
+                if (IsValidPlayerId(out long? playerId, out string message))
+                {
+                    var results = GetGroupGamingStatistics(playerId);
+                    grdGamingStatistics.AutoGenerateColumns = true;
+                    grdGamingStatistics.DataSource = results;
+                    grdGamingStatistics.DataBind();
+                    lbDownloadStatistics.Visible = results.Count() > 0 ? true : false;
+                }
+                else
+                {
+                    ShowMessage(false, message);
+                    grdGamingStatistics.DataSource = null;
+                    grdGamingStatistics.DataBind();
+                    grdGamingStatistics.Visible = false;
+                    lbDownloadStatistics.Visible = false;
+                }
                 updGamingStatistics.Update();
             }
             catch (Exception ex)
@@ -245,15 +264,16 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private bool IsValidPlayerId(out long? playerId)
+        private bool IsValidPlayerId(out long? playerId, out string message)
         {
             playerId = null;
+            message = string.Empty;
             if (!txtPlayerID.Text.IsNullOrEmpty())
             {
                 var lstPlayerInfo = PlayerDAL.getPlayerInfo(txtPlayerID.Text.Trim());
                 if (lstPlayerInfo.IsNullOrEmpty())
                 {
-                    ShowMessage(false, Localize("MSG_INVALID_PLAYER_ID"));
+                    message = Localize("MSG_INVALID_PLAYER_ID");
                     return false;
                 }
                 playerId = lstPlayerInfo.FirstOrDefault().PlayerId;
@@ -265,7 +285,6 @@ namespace ATI.Loyalty.WebApp
         private IEnumerable<GamingStatisticsEntity> GetGroupGamingStatistics(long? playerId)
         {
             List<GamingStatisticsEntity> gamingStatistics = new List<GamingStatisticsEntity>();
-
             try
             {
                 int? totalPlayerInGroup = 0;
@@ -274,6 +293,8 @@ namespace ATI.Loyalty.WebApp
 
                 IEnumerable<GamingStatistics> groupsGamingStatistics = ApiHelper.RestApiAccess.GetGroupGamingStatistics(GroupMasterId, DateTime.Now, (short)PromoBucketViewId, playerId);
                 totalPlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerCount != null)?.TotalPlayerCount.Value;
+                if (totalPlayerInGroup == 0) { return gamingStatistics; }
+
                 totalActivePlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerWithActivityCount != null)?.TotalPlayerWithActivityCount.Value;
                 var promoUsed = groupsGamingStatistics.FirstOrDefault(g => g.PromoUsed != null)?.PromoUsed.Value ?? 0;
 
@@ -314,7 +335,7 @@ namespace ATI.Loyalty.WebApp
                                 {
                                     var ratingStatistics = new GamingStatisticsEntity();
                                     ratingStatistics.Name = $"{dataPoint.Key}-{Localize("RATING")}";
-                                    ratingStatistics.DisplayName = rating.RatingTypeName;
+                                    ratingStatistics.DisplayName = GetRatingTypeName(rating.RatingTypeID);
                                     ratingStatistics.Value = GetGamingStatsValueRatingSpecific(ratingWiseGroupGamingStats, rating.RatingTypeID, dataPoint.Key);
                                     gamingStatistics.Add(ratingStatistics);
                                 }
@@ -330,6 +351,11 @@ namespace ATI.Loyalty.WebApp
             }
 
             return gamingStatistics;
+        }
+
+        private string GetRatingTypeName(long ratingTypeID)
+        {
+            return RatingTypes?.FirstOrDefault(r => r.RatingTypeID == ratingTypeID)?.RatingTypeName;
         }
 
         private string GetGamingStatsValue(List<IGrouping<long?, GamingStatistics>> ratingWiseGroupGamingStats, string dataPointname)
