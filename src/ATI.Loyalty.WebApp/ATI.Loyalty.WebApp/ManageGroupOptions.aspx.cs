@@ -1139,11 +1139,15 @@ namespace ATI.Loyalty.WebApp
                     lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                     //This will be used to Show/Hide GroupBalanceRundown tab 
                     bool enableBalanceRunDownTab = (ddlRewards.SelectedValue != GlobalConstants.NEGONE && ddlRewards.Items.Count > 0) ? true : false;
+                    LinkButton balanceRunDownButton = uc_ManageGroupTabs.FindControl("btnGroupBalanceRundown") as LinkButton;
                     if (enableBalanceRunDownTab)
-                    {
-                        LinkButton balanceRunDownButton = uc_ManageGroupTabs.FindControl("btnGroupBalanceRundown") as LinkButton;
+                    {                        
                         Session["GroupRewardBenefitId"] = Convert.ToInt64(ddlRewards.SelectedValue);
                         balanceRunDownButton.Visible = true;
+                    }
+                    else
+                    {
+                        balanceRunDownButton.Visible = false;
                     }
 
                 }
