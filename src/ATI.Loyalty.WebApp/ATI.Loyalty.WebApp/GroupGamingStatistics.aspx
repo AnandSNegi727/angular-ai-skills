@@ -57,7 +57,7 @@
                                             </asp:LinkButton>
                                         </div>
                                     </div>
-                                    <div class="row">
+                                    <div class="row form-group">
                                         <div class="col col-md text-center">
                                             <asp:Label ID="lblMessage" runat="server"></asp:Label>
                                         </div>
