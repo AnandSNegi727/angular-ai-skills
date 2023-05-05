@@ -1527,7 +1527,7 @@
                 <ContentTemplate>
                     <div class="modal-body">
                         <div class="row">
-                                <asp:Repeater ID="repeaterPlayerGroups" runat="server" OnItemDataBound="repeaterPlayerGroups_ItemDataBound">
+                                <asp:Repeater ID="repeaterPlayerGroups" runat="server" OnItemDataBound="repeaterPlayerGroups_ItemDataBound" OnItemCommand="repeaterPlayerGroups_ItemCommand">
                                     <HeaderTemplate>
                                                     <table style="width: 100%; table-layout: fixed;">
                                                         <tr>
@@ -1548,7 +1548,7 @@
                                                             <asp:Label runat="server" ID="lblGroupMasterId" Visible="false"
                                                                 Text='<%# Eval("GroupMasterID") %>' />
                                                             <asp:LinkButton runat="server" Enabled="true" ID="lnkGroupName" Text='<%# Eval("GroupName") %>'
-                                                                Visible="true" OnClientClick="SetGroupMasterID(this);" CssClass="nav-link"/>
+                                                                Visible="true" CommandArgument='<%#Eval("GroupMasterID") %>' CssClass="nav-link"/>
                                                         </td>
                                                             <td><asp:Label runat="server" ID="lblHeaderGroupTypeName" Visible="true"
                                                                 Text='<%# Eval("GroupTypeName") %>' /></td>
@@ -2063,10 +2063,6 @@
         $('#btnRefreshBalanceTab').click();
     }
 
-    function SetGroupMasterID(sender) {
-        $('#<%=hdnGroupMasterID.ClientID%>').val(sender.innerText);
-    }
-
     function HideModelPopUp(divId) {
         $('#' + divId).modal('hide');
     }
@@ -2086,7 +2082,6 @@
 <asp:HiddenField ID="hdnDefaultPropId" runat="server" />
 <asp:HiddenField ID="hdnDefaultPropName" runat="server" />
 <asp:HiddenField ID="BrowserDateTime" runat="server" />
-<asp:HiddenField ID="hdnGroupMasterID" runat="server" OnValueChanged="hdnGroupMasterID_ValueChanged" />
 <asp:LinkButton ID="lnkTheoWindow" Style="display: none;" OnClick="lnkTheoWindow_Click"
     runat="server"></asp:LinkButton>
 <script src="Scripts/webapp-playerDashboardDetails.js"></script>

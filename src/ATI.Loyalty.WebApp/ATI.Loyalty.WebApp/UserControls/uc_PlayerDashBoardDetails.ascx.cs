@@ -4867,14 +4867,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
             }
         }
-        protected void hdnGroupMasterID_ValueChanged(object sender, EventArgs e)
+
+        protected void repeaterPlayerGroups_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
-            HiddenField hdnGroupMasterId = (HiddenField)sender;
-            if (!string.IsNullOrEmpty(hdnGroupMasterId.Value))
+            if(!string.IsNullOrWhiteSpace(e.CommandArgument.ToString()))
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divPlayerGroupsModelPopup');", true);
+                Session["GroupMasterId"] = e.CommandArgument.ToString();
+                Response.Redirect("ManageGroupDefinition.aspx?tab=1");
             }
-            //Session["GroupMasterId"]
         }
 
         private void GetPointBucketBalance(List<PlayerBucketBalanceInfo> playerBucketBalanceInfo, BucketViewInfo bucketView, bool isCompOnOasis)
