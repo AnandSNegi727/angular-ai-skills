@@ -573,11 +573,15 @@ namespace ATI.Loyalty.WebApp
                     // if bucket is not comp
                     if (extendedBucketViewList.Any(x => x.IsActive && x.Id == bucketViewId && x.IsCashable))
                     {
-                        chkCashable.Enabled = true;
+                        chkCashable.Enabled = true;                     
                     }
                     else if (extendedBucketViewList.Any(x => x.IsActive && x.IsCashable))
                     {
                         chkCashable.Enabled = false;
+                    }
+                    else if (extendedBucketViewList.Any(x => x.IsActive && x.Id == bucketViewId && x.IsAllowGroupRewards))
+                    {
+                        chkCashable.Enabled = false;                     
                     }
                     else
                     {
@@ -912,6 +916,11 @@ namespace ATI.Loyalty.WebApp
                 chkDownloadable.Checked = false;
                 chkDownloadable.Enabled = false;
             }
+            if (chkCashable.Checked && chkAllowGroupReward.Checked)
+            {
+                chkCashable.Checked = false;
+                chkCashable.Enabled = false;
+            }
             if (!chkAllowGroupReward.Checked)
             {
                 if (!BucketViewCollection.Any(x => x.IsActive && x.IsDownloadable))
@@ -921,6 +930,14 @@ namespace ATI.Loyalty.WebApp
                 if (BucketViewCollection.Any(x => x.IsActive && x.Id == bucketViewId && x.IsDownloadable))
                 {
                     chkDownloadable.Enabled = true;
+                }
+                if (!BucketViewCollection.Any(x => x.IsActive && x.IsCashable))
+                {
+                    chkCashable.Enabled = true;
+                }
+                if (BucketViewCollection.Any(x => x.IsActive && x.Id == bucketViewId && x.IsCashable))
+                {
+                    chkCashable.Enabled = true;
                 }
             }
             if (bucketViewId > 0)
@@ -945,6 +962,7 @@ namespace ATI.Loyalty.WebApp
             if (chkAllowGroupReward.Checked)
             {
                 chkDownloadable.Enabled = false;
+                chkCashable.Enabled = false;
             }
 
         }
@@ -954,6 +972,19 @@ namespace ATI.Loyalty.WebApp
             if (chkCashable.Checked && chkDownloadable.Checked)
             {
                 chkDownloadable.Checked = false;
+                chkAllowGroupReward.Enabled = true;
+            }
+            if (chkCashable.Checked && chkAllowGroupReward.Checked)
+            {
+                chkAllowGroupReward.Checked = false;
+                chkAllowGroupReward.Enabled = true;
+            }
+            if (chkCashable.Checked)
+            {
+                chkAllowGroupReward.Enabled = false;
+            }
+            if (!chkCashable.Checked)
+            {
                 chkAllowGroupReward.Enabled = true;
             }
         }
@@ -1862,6 +1893,10 @@ namespace ATI.Loyalty.WebApp
                 chkExtAllowExceptionView.Enabled = IsEnable;
                 chkExtAllowAward.Enabled = IsEnable;
                 if (chkDownloadable.Checked)
+                {
+                    chkAllowGroupReward.Enabled = false;
+                }
+                if (chkCashable.Checked)
                 {
                     chkAllowGroupReward.Enabled = false;
                 }
