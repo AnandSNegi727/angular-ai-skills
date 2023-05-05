@@ -981,6 +981,51 @@ namespace ATI.Loyalty.Doorman.DAL
             return result;
         }
 
+        public List<PlayerDoormanPatrons> ListInvitedPlayers(long doormanId, bool blackListed, long pageSize, long pageIndex)
+        {
+            List<PlayerDoormanPatrons> result = null;
+
+            try
+            {
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronsForDoorman);
+
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanId);
+                db.AddInParameter(cmd, "@BlackListed", DbType.Boolean, blackListed);
+                db.AddInParameter(cmd, "@PageSize", DbType.Int64, pageSize);
+                db.AddInParameter(cmd, "@PageIndex", DbType.Int64, pageIndex);
+
+                result = new List<PlayerDoormanPatrons>();
+
+                using (var reader = db.ExecuteReader(cmd))
+                {
+                    while (reader.Read())
+                    {
+                        var data = new PlayerDoormanPatrons();
+
+                        data.UniversalPlayerID = SafeDataUtil.SafeString(reader["UniversalPlayerID"]);
+                        data.RunID = SafeDataUtil.SafeLong(reader["RunID"]);
+                        data.BlackListed = SafeDataUtil.SafeBool(reader["BlackListed"]);
+
+                        result.Add(data);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                //RSTD: Exception
+            }
+
+            return result;
+        }
+
+        public List<PlayerDoormanPatrons> GetInvitedPlayers(int startRows, int maxRows, long doormanID, Boolean Blacklist)
+        {
+            if (doormanID == 0)
+                return new List<PlayerDoormanPatrons>();
+            else
+                return ListInvitedPlayers(doormanID, Blacklist, maxRows, startRows / maxRows + 1);
+        }
+
         public int GetInvitedPlayersCount(long doormanID, Boolean blacklist)
         {
             if (doormanID == 0)

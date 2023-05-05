@@ -568,6 +568,9 @@
     <Compile Include="UserControls\uctlPlayerFrozenAccount.xaml.cs">
       <DependentUpon>uctlPlayerFrozenAccount.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\uctlPlayerGroups.xaml.cs">
+      <DependentUpon>uctlPlayerGroups.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\uctlPlayerGuestPreferences.xaml.cs">
       <DependentUpon>uctlPlayerGuestPreferences.xaml</DependentUpon>
     </Compile>
@@ -1044,6 +1047,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\uctlPlayerFrozenAccount.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPlayerGroups.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
