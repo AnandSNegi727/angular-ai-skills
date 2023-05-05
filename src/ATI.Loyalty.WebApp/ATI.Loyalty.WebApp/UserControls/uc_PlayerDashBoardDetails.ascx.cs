@@ -83,6 +83,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         long propertyId;
         private const int NINE_DIGIT_PLAYERID = 9;
         private const string CONFIGURABLE_EXCLUSION_HEADER_KEY = "ConfigurableExclusionHeader";
+        private const string PLAYER_GROUPS_HEADER_KEY = "PlayerGroups";
         private const string SINGLE_QUOTE = "'";
         private const string REPLACE_SINGLE_QUOTE = "\\'";
         private ExclusionManagementManager _manager;
@@ -421,6 +422,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
 
         protected List<PopupBucketViewBalance> _pinnedBucketViewBalances = new List<PopupBucketViewBalance>();
+        private List<PlayerGroupParticipationFlags> playerGroupFlags
+        {
+            get => (ViewState["playerGroupFlags"] != null)
+                    ? (List<PlayerGroupParticipationFlags>)ViewState["playerGroupFlags"]
+                    : new List<PlayerGroupParticipationFlags>();
+            set => ViewState["playerGroupFlags"] = value;
+        }
 
         protected List<PopupBucketViewBalance> _bucketAwardBalances
         {
@@ -1161,7 +1169,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFlagParticipantTypeDetails start");
                     DateTime todaysDate = DateTime.Now;
                     DateTime.TryParseExact(todaysDate.ToString(GlobalConstants.MM_DD_YYYY_DateFormat), GlobalConstants.MM_DD_YYYY_DateFormat, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out todaysDate);
-                    List<Patron> playerGroupFlags = objPlayerManager.GetPlayerGroupParticipationFlags(playerID, todaysDate);
+                    playerGroupFlags = objPlayerManager.GetPlayerGroupParticipationFlags(playerID, todaysDate);
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFlagParticipantTypeDetails end");
 
                     btnGp.Visible = playerGroupFlags.Any(x=> x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value);
@@ -1310,21 +1318,24 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
         protected void btnGp_Click(object sender, EventArgs e)
         {
-            //This flag will appear if a player is a participant in a corporate reward as an earner.  
-            //Clicking on this flag will navigate the web app to the Corporate Reward Add / Update screen.
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CorporateRewards');", true);
+            repeaterPlayerGroups.DataSource = playerGroupFlags.Where(x => x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value).ToList();
+            repeaterPlayerGroups.DataBind();
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "showPlayerGroupsModelPopup", "showPlayerGroupsModelPopup('" + Localize("PlayerGroups") + "');", true);
+            UpdatePanePlayerGroups.Update();
         }
         protected void btnGr_Click(object sender, EventArgs e)
         {
-            //This flag will appear if the player is a participant in a corporate reward as a redeemer.   
-            //Clicking on this flag will navigate the web app to the Corporate Reward Add / Update screen.
-           // ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CorporateRewards');", true);
+            repeaterPlayerGroups.DataSource = playerGroupFlags.Where(x => x.IsRedeemer.HasValue && x.IsRedeemer.Value).ToList();
+            repeaterPlayerGroups.DataBind();
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "showPlayerGroupsModelPopup", "showPlayerGroupsModelPopup('" + Localize("PlayerGroups") + "');", true);
+            UpdatePanePlayerGroups.Update();
         }
         protected void btnGe_Click(object sender, EventArgs e)
         {
-            //This flag will appear if the player is a participant in a corporate reward as a redeemer.   
-            //Clicking on this flag will navigate the web app to the Corporate Reward Add / Update screen.
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CorporateRewards');", true);
+            repeaterPlayerGroups.DataSource = playerGroupFlags.Where(x => x.IsEarner.HasValue && x.IsEarner.Value).ToList();
+            repeaterPlayerGroups.DataBind();
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "showPlayerGroupsModelPopup", "showPlayerGroupsModelPopup('"+Localize("PlayerGroups")+"');", true);
+            UpdatePanePlayerGroups.Update();
         }
 
         protected void IB_Click(object sender, System.Web.UI.WebControls.CommandEventArgs e)
@@ -4841,6 +4852,29 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             PopulateBalances();
             updBalanceSummary.Update();
+        }
+
+        protected void repeaterPlayerGroups_ItemDataBound(object sender, RepeaterItemEventArgs e)
+        {
+            if (e.Item.ItemType == ListItemType.AlternatingItem || e.Item.ItemType == ListItemType.Item)
+            {
+                if (!objGroupPermission.GROUPMANAGEMENT)
+                {
+                    LinkButton lnkGroupName = (LinkButton)e.Item.FindControl("lnkGroupName");
+                    lnkGroupName.Enabled = false;
+                    lnkGroupName.CssClass = string.Empty;
+                    lnkGroupName.Style.Add(HtmlTextWriterStyle.Cursor, "default");
+                }
+            }
+        }
+        protected void hdnGroupMasterID_ValueChanged(object sender, EventArgs e)
+        {
+            HiddenField hdnGroupMasterId = (HiddenField)sender;
+            if (!string.IsNullOrEmpty(hdnGroupMasterId.Value))
+            {
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divPlayerGroupsModelPopup');", true);
+            }
+            //Session["GroupMasterId"]
         }
 
         private void GetPointBucketBalance(List<PlayerBucketBalanceInfo> playerBucketBalanceInfo, BucketViewInfo bucketView, bool isCompOnOasis)

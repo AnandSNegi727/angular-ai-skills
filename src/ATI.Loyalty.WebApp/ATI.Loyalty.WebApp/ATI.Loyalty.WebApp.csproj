@@ -925,6 +925,7 @@
     <Content Include="PlayerDashboardTheoWinZoomChart.aspx" />
     <Content Include="PlayerEnrollmentConfiguration.aspx" />
     <Content Include="PlayerEventBlock.aspx" />
+    <Content Include="PlayerGroups_Popup.aspx" />
     <Content Include="PlayerTransactionLog_Popup.aspx" />
     <Content Include="PlayPlus_Popup.aspx" />
     <Content Include="PointMultiplier_Popup.aspx" />
@@ -4815,6 +4816,13 @@
     <Compile Include="PlayerEventBlock.aspx.designer.cs">
       <DependentUpon>PlayerEventBlock.aspx</DependentUpon>
     </Compile>
+    <Compile Include="PlayerGroups_Popup.aspx.cs">
+      <DependentUpon>PlayerGroups_Popup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PlayerGroups_Popup.aspx.designer.cs">
+      <DependentUpon>PlayerGroups_Popup.aspx</DependentUpon>
+    </Compile>
     <Compile Include="PlayerTransactionLog_Popup.aspx.cs">
       <DependentUpon>PlayerTransactionLog_Popup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -8570,6 +8578,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\GroupGamingStatistics.aspx.resx" />
+    <Content Include="App_LocalResources\PlayerGroups_Popup.aspx.resx" />
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>

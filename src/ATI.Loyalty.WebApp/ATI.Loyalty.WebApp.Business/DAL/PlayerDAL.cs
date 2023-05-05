@@ -2447,9 +2447,9 @@ namespace ATI.Loyalty.WebApp.Business
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <returns></returns>
-        public List<Patron> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
         {
-            List<Patron> lstPlayerGroupFlags = new List<Patron>();
+            List<PlayerGroupParticipationFlags> lstPlayerGroupFlags = new List<PlayerGroupParticipationFlags>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 
@@ -2464,12 +2464,15 @@ namespace ATI.Loyalty.WebApp.Business
                     while (dataReader != null && dataReader.Read())
                     {
                         lstPlayerGroupFlags.Add(
-                            new Patron()
+                            new PlayerGroupParticipationFlags()
                             {
                                 IsEarner = DataParser.GetSafeBool(dataReader, "IsEarner", false),
                                 IsRedeemer = DataParser.GetSafeBool(dataReader, "IsRedeemer", false),
                                 GroupMasterID = DataParser.GetSafeInt(dataReader, "GroupMasterID",-1),
-                                GroupName = DataParser.GetSafeString(dataReader, "GroupName", string.Empty)
+                                GroupName = DataParser.GetSafeString(dataReader, "GroupName", string.Empty),
+                                GroupStartDate = DataParser.GetSafeDateTime(dataReader, "GroupStartDate", DateTime.MinValue),
+                                GroupEndDate = DataParser.GetSafeDateTime(dataReader, "GroupEndDate", DateTime.MinValue),
+                                GroupTypeName = DataParser.GetSafeString(dataReader, "GroupTypeName",string.Empty),
                             }
                          );
                     }

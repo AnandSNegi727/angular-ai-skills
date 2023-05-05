@@ -477,37 +477,38 @@ namespace ATI.Loyalty.WebApp
 
         private void InitiateAdjustment(out Guid transactionId, decimal adjustmentAmount, long propertyId, int bucketViewId, int bucketId)
         {
-            GroupBalanceAdjustmentRequest requestMessage = new GroupBalanceAdjustmentRequest()
-            {                
-                BucketId = bucketId,
-                BucketViewId = bucketViewId,
-                Amount = adjustmentAmount,
-                UserId = SessionUserId,
-                TransactionTypeId = TransactionTypesEnum.Adjustment,
-                AdGroupId = BucketViewHelper.AdGroupBucketViewMapper.Where(x => x.Key.Id == bucketViewId) != null ? BucketViewHelper.AdGroupBucketViewMapper.Where(x => x.Key.Id == bucketViewId).FirstOrDefault().Value : -1,
-                PropertyId = propertyId,
-                TransactionInitiatorId = TransactionInitiatorsEnum.Adjustment,
-                InterfaceId = InterfacesEnum.OasisLoyaltyWeb,
-                ExpirationDTO = DateTimeOffset.MaxValue,                
-                Comments = Session["AuthComments"] as string,
-                PasswordUsed = Convert.ToBoolean(FormDAL.longornull(Session["AuthPassword"])),
-                ReasonID = FormDAL.longornull(Session["AuthReason"]),
-                UserIp = Request.UserHostAddress,
-                OverrideTypeId = Convert.ToInt64(OverRideType.AdjustCorporateRewardBalance),
-                PropertyGroupList = propertyId.ToString(),   
-                GroupMasterID= GroupInfo.GroupMasterID
-            };
+            //GroupBalanceAdjustmentRequest requestMessage = new GroupBalanceAdjustmentRequest()
+            //{                
+            //    BucketId = bucketId,
+            //    BucketViewId = bucketViewId,
+            //    Amount = adjustmentAmount,
+            //    UserId = SessionUserId,
+            //    TransactionTypeId = TransactionTypesEnum.Adjustment,
+            //    AdGroupId = BucketViewHelper.AdGroupBucketViewMapper.Where(x => x.Key.Id == bucketViewId) != null ? BucketViewHelper.AdGroupBucketViewMapper.Where(x => x.Key.Id == bucketViewId).FirstOrDefault().Value : -1,
+            //    PropertyId = propertyId,
+            //    TransactionInitiatorId = TransactionInitiatorsEnum.Adjustment,
+            //    InterfaceId = InterfacesEnum.OasisLoyaltyWeb,
+            //    ExpirationDTO = DateTimeOffset.MaxValue,                
+            //    Comments = Session["AuthComments"] as string,
+            //    PasswordUsed = Convert.ToBoolean(FormDAL.longornull(Session["AuthPassword"])),
+            //    ReasonID = FormDAL.longornull(Session["AuthReason"]),
+            //    UserIp = Request.UserHostAddress,
+            //    OverrideTypeId = Convert.ToInt64(OverRideType.AdjustCorporateRewardBalance),
+            //    PropertyGroupList = propertyId.ToString(),   
+            //    GroupMasterID= GroupInfo.GroupMasterID
+            //};
 
-            transactionId = BucketApiHandler.ApiAccess.PostGroupAdjustment(requestMessage);
-            if(transactionId!=Guid.Empty)
-            {
-                lblMessageGroup.ForeColor = System.Drawing.Color.Green;
-                lblMessageGroup.Text = Localize(ADJUSTMENTSUCCESS);
-            }
-            else
-            {
-                lblMessageGroup.Text = Localize(ADJUSTMENTFAILED);
-            }
+            //transactionId = BucketApiHandler.ApiAccess.PostGroupAdjustment(requestMessage);
+            //if(transactionId!=Guid.Empty)
+            //{
+            //    lblMessageGroup.ForeColor = System.Drawing.Color.Green;
+            //    lblMessageGroup.Text = Localize(ADJUSTMENTSUCCESS);
+            //}
+            //else
+            //{
+            //    lblMessageGroup.Text = Localize(ADJUSTMENTFAILED);
+            //}
+            transactionId = new Guid();
         }
 
         private List<long> GetAdGroupList()

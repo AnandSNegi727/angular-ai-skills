@@ -1512,6 +1512,70 @@
 <asp:HiddenField ID="msg1" runat="server" />
 <asp:HiddenField ID="title1" runat="server" />
 
+<%-- Player groups model popup --%>
+
+<div id="divPlayerGroupsModelPopup" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content" style="width:900px !important">
+            <div class="modal-header bg-info">
+                <h4 class="modal-title"><%=Localize("PlayerGroups") %></h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <asp:UpdatePanel runat="server" ID="UpdatePanePlayerGroups" UpdateMode="Conditional">
+                <ContentTemplate>
+                    <div class="modal-body">
+                        <div class="row">
+                                <asp:Repeater ID="repeaterPlayerGroups" runat="server" OnItemDataBound="repeaterPlayerGroups_ItemDataBound">
+                                    <HeaderTemplate>
+                                                    <table style="width: 100%; table-layout: fixed;">
+                                                        <tr>
+                                                            <th><asp:Label runat="server" ID="lblHeaderGroupName" Visible="true"
+                                                                Text="<%$Resources:GroupName%>" /></th>
+                                                            <th><asp:Label runat="server" ID="lblHeaderGroupTypeName" Visible="true"
+                                                                Text="<%$Resources:GroupTypeName%>" /></th>
+                                                            <th><asp:Label runat="server" ID="lblHeaderGroupStartDate" Visible="true"
+                                                                Text="<%$Resources:GroupStartDate%>" /></th>
+                                                            <th><asp:Label runat="server" ID="lblHeaderGroupEndDate" Visible="true"
+                                                                Text="<%$Resources:GroupEndDate%>" /></th>
+                                                        </tr>
+                                                </HeaderTemplate>
+
+                                                <ItemTemplate>
+                                                    <tr>
+                                                        <td>
+                                                            <asp:Label runat="server" ID="lblGroupMasterId" Visible="false"
+                                                                Text='<%# Eval("GroupMasterID") %>' />
+                                                            <asp:LinkButton runat="server" Enabled="true" ID="lnkGroupName" Text='<%# Eval("GroupName") %>'
+                                                                Visible="true" OnClientClick="SetGroupMasterID(this);" CssClass="nav-link"/>
+                                                        </td>
+                                                            <td><asp:Label runat="server" ID="lblHeaderGroupTypeName" Visible="true"
+                                                                Text='<%# Eval("GroupTypeName") %>' /></td>
+                                                            <td><asp:Label runat="server" ID="lblHeaderGroupStartDate" Visible="true"
+                                                                Text='<%# Convert.ToDateTime(Eval("GroupStartDate")).ToShortDateString() %>' /></td>
+                                                            <td><asp:Label runat="server" ID="lblHeaderGroupEndDate" Visible="true"
+                                                                Text='<%# Convert.ToDateTime(Eval("GroupEndDate")).ToShortDateString() %>' /></td>
+                                                    </tr>
+                                                </ItemTemplate>
+                                                <FooterTemplate>
+                                                    </table>
+                                                </FooterTemplate>
+                                </asp:Repeater>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-3 col-md-3 text-center">
+                                <asp:Label ID="Label5" runat="server" ForeColor="Red"></asp:Label>
+                            </div>
+                        </div>
+                    </div>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+        </div>
+    </div>
+</div>
+
+
 <div id="mask">
 </div>
 <table border="1" style="background-color: White; border: 0px; display: none;" cellspacing="0" cellpadding="0">
@@ -1941,6 +2005,10 @@
         $("#warn-modal-default .modal-body").html(title);
         $("#warn-modal-default").modal({ backdrop: 'static', keyboard: false });
     }
+    function showPlayerGroupsModelPopup(title) {
+        $("#divPlayerGroupsModelPopup .modal-title").html(title);
+        $("#divPlayerGroupsModelPopup").modal({ backdrop: 'static', keyboard: false });
+    }
 
     function showCurrentTab(type) {
         $('#custom-tabs-three-home-tab').removeClass('active');
@@ -1995,6 +2063,14 @@
         $('#btnRefreshBalanceTab').click();
     }
 
+    function SetGroupMasterID(sender) {
+        $('#<%=hdnGroupMasterID.ClientID%>').val(sender.innerText);
+    }
+
+    function HideModelPopUp(divId) {
+        $('#' + divId).modal('hide');
+    }
+
     function iframeclick() { }
 
 </script>
@@ -2010,6 +2086,7 @@
 <asp:HiddenField ID="hdnDefaultPropId" runat="server" />
 <asp:HiddenField ID="hdnDefaultPropName" runat="server" />
 <asp:HiddenField ID="BrowserDateTime" runat="server" />
+<asp:HiddenField ID="hdnGroupMasterID" runat="server" OnValueChanged="hdnGroupMasterID_ValueChanged" />
 <asp:LinkButton ID="lnkTheoWindow" Style="display: none;" OnClick="lnkTheoWindow_Click"
     runat="server"></asp:LinkButton>
 <script src="Scripts/webapp-playerDashboardDetails.js"></script>
