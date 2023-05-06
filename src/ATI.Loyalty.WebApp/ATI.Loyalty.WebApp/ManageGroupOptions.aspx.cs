@@ -528,43 +528,6 @@ namespace ATI.Loyalty.WebApp
         }
 
         /// <summary>
-        /// Bind Awards List
-        /// </summary>
-        private void BindBucketAwards()
-        {
-            try
-            {
-                var group = (Group)Session["GroupInfo"];
-                DashBoardBucketAwardManager bucketAwardManager = new DashBoardBucketAwardManager();
-                string validFromDate = group != null ? group.StartDate.HasValue ? group.StartDate.Value.ToString() : string.Empty : string.Empty;
-                string validToDate = group != null ? group.EndDate.HasValue ? group.EndDate.Value.ToString() : string.Empty : string.Empty; ;
-                var DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_CS");
-                DateTime? validFrom = null, validTo = null;
-                if (!string.IsNullOrEmpty(validFromDate) && !string.IsNullOrEmpty(validToDate))
-                {
-                    DateTime.TryParseExact(validFromDate, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime startDate);
-                    DateTime.TryParseExact(validToDate, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime endDate);
-                    validFrom = startDate;
-                    validTo = endDate;
-                }
-                bool? isPrivate = null;
-                if (!_objGroupPermission.VIEWASSIGNPRIVATEAWARD)
-                {
-                    isPrivate = false;
-                }
-                var bucketAwardsList = bucketAwardManager.GetNotAssignedBucketAward(PlayerID: 0, status: "A", recordSkip: 0, recordCount: int.MaxValue, isPrivate: isPrivate, startDate: validFrom, endDate: validTo);
-                if (bucketAwardsList != null)
-                {
-                    UIUtility.BindListBox(lstAwards, bucketAwardsList.FindAll(x => x.IsKiosk != "Y")?.OrderBy(y => y.Name), FIELD_NAME, FIELD_ID);
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
-            }
-        }
-
-        /// <summary>
         /// Bind Discounts List
         /// </summary>
         private void BindDiscounts()
@@ -687,37 +650,6 @@ namespace ATI.Loyalty.WebApp
                         }
                     }
                     ddlBlock.Items.Insert(0, new ListItem() { Text = GlobalConstants.SELECT, Value = GlobalConstants.NEGONE });
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
-            }
-        }
-
-        /// <summary>
-        /// Bind Periodic Awards
-        /// </summary>
-        private void BindPeriodicAwards()
-        {
-            try
-            {
-                ddlPeriodicAward.Items.Clear();
-                ValidateFromAndtoDate(out validFrom, out validTo);
-                var _objPeriodicAwardsManager = new PeriodicAwardsManager();
-                var lstPeriodicAwards = _objPeriodicAwardsManager.GetPeriodicGroups();
-                if (lstPeriodicAwards != null && lstPeriodicAwards.Count > 0)
-                {
-                    lstPeriodicAwards = lstPeriodicAwards.Where(x => x.StartDate != null && x.EndDate != null && (validFrom <= x.StartDate || (validFrom >= x.StartDate && validFrom <= x.EndDate)) &&
-                                                                     (validTo >= x.EndDate || (validTo >= x.StartDate && validTo <= x.EndDate))).ToList();
-                    if (lstPeriodicAwards != null)
-                    {
-                        UIUtility.BindDropDown(ddlPeriodicAward, lstPeriodicAwards.OrderBy(x => x.Name), FIELD_NAME, FIELD_ID);
-                    }
-                }
-                else
-                {
-                    ddlPeriodicAward.Items.Insert(0, new ListItem() { Text = GlobalConstants.SELECT, Value = GlobalConstants.NEGONE });
                 }
             }
             catch (Exception ex)
@@ -879,11 +811,6 @@ namespace ATI.Loyalty.WebApp
                         lblErrorMessage.Text = Localize("VALIDATION_OFFER_SELECTION");
                         return false;
                     }
-                    else if (item.BenefitName.IsIn(FixedBenefits.PeriodicAward.GetDisplayName()) && ddlPeriodicAward.SelectedValue == GlobalConstants.NEGONE)
-                    {
-                        lblErrorMessage.Text = Localize("VALIDATION_PERIODIC_AWARD_SELECTION");
-                        return false;
-                    }
                     else if (item.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()) && ddlPeriodicMultiplier.SelectedValue == GlobalConstants.NEGONE)
                     {
                         lblErrorMessage.Text = Localize("VALIDATION_PERIODIC_MULTIPLIER_SELECTION");
@@ -948,10 +875,9 @@ namespace ATI.Loyalty.WebApp
                         {
                             dtConfigureBenefits.Rows.Add(item.Value, item.Text, false);
                         }
-                        else if (item.Text.IsIn(FixedBenefits.Awards.GetDisplayName()) && lstAwards.SelectedItem == null)
+                        else if (item.Text.IsIn(FixedBenefits.Awards.GetDisplayName()))
                         {
                             divAwards.Visible = true;
-                            BindBucketAwards();
                         }
                         else if (item.Text.IsIn(FixedBenefits.Discounts.GetDisplayName()) && lstDiscounts.SelectedItem == null)
                         {
@@ -972,11 +898,6 @@ namespace ATI.Loyalty.WebApp
                         {
                             divOffers.Visible = true;
                         }
-                        //else if (item.Text.IsIn(FixedBenefits.PeriodicAward.GetDisplayName()))
-                        //{
-                        //    divPeriodicAward.Visible = true;
-                        //    BindPeriodicAwards();
-                        //}
                         else if (item.Text.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()) && (ddlPeriodicMultiplier.SelectedValue.IsNullOrEmpty() || ddlPeriodicMultiplier.SelectedValue == GlobalConstants.NEGONE))
                         {
                             divPeriodicMultiplier.Visible = true;
@@ -1015,10 +936,6 @@ namespace ATI.Loyalty.WebApp
                         else if (item.Text.IsIn(FixedBenefits.Offers.GetDisplayName()))
                         {
                             divOffers.Visible = false;
-                        }
-                        else if (item.Text.IsIn(FixedBenefits.PeriodicAward.GetDisplayName()))
-                        {
-                            divPeriodicAward.Visible = false;
                         }
                         else if (item.Text.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()))
                         {

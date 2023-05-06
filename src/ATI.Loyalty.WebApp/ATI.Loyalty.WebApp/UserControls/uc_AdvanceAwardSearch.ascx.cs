@@ -403,10 +403,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.AwardName].Width = Unit.Percentage(18);
                         e.Row.Cells[(int)RowIndex.AwardName].CssClass = "text-left";
 
-                        e.Row.Cells[(int)RowIndex.AwardStartDate].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.AwardStartDate].Width = Unit.Percentage(11);
                         e.Row.Cells[(int)RowIndex.AwardStartDate].CssClass = "text-left";
 
-                        e.Row.Cells[(int)RowIndex.AwardEndDate].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.AwardEndDate].Width = Unit.Percentage(11);
                         e.Row.Cells[(int)RowIndex.AwardEndDate].CssClass = "text-left";
 
                         e.Row.Cells[(int)RowIndex.BucketName].Width = Unit.Percentage(18);
@@ -415,14 +415,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.AwardAmount].Width = Unit.Percentage(10);
                         e.Row.Cells[(int)RowIndex.AwardAmount].CssClass = "text-left";
 
-                        e.Row.Cells[(int)RowIndex.CorpProps].Width = Unit.Percentage(18);
+                        e.Row.Cells[(int)RowIndex.CorpProps].Width = Unit.Percentage(16);
                         e.Row.Cells[(int)RowIndex.CorpProps].CssClass = "text-left";
 
                         e.Row.Cells[(int)RowIndex.PrivateStatus].Width = Unit.Percentage(8);
-                        e.Row.Cells[(int)RowIndex.PrivateStatus].CssClass = "text-left";
-
                         e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(8);
-                        e.Row.Cells[(int)RowIndex.Action].CssClass = "text-left";
 
                         e.Row.Cells[(int)RowIndex.AwardName].ToolTip = e.Row.Cells[(int)RowIndex.AwardName].Text;
                         e.Row.Cells[(int)RowIndex.BucketName].ToolTip = e.Row.Cells[(int)RowIndex.BucketName].Text;
@@ -652,20 +649,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
             return adGroupIds;
-        }
-
-        /// <summary>
-        /// Gets the currency symbol.
-        /// </summary>
-        /// <param name="currencyId">The currency identifier.</param>
-        /// <returns></returns>
-        private string GetNonPromoSymbol(string currencyCode)
-        {
-
-            var bucketLookups = BucketApiHandler.ApiAccess.GetBucketLookUps();
-            CurrencyCollection = bucketLookups?.Currencies.ToList();
-            var currency = CurrencyCollection?.SingleOrDefault(c => c.CurrencyCode.Equals(currencyCode));
-            return (currency != null) ? currency.Symbol : string.Empty;
         }
 
         private string GetCurrencySymbol(int currencyId)

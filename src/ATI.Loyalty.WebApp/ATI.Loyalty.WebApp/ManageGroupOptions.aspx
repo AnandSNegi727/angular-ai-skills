@@ -100,8 +100,6 @@
                                                                                 <asp:Label ID="lblAwardsHeader" runat="server" Text='<%$Resources:AWARDS%>'></asp:Label>
                                                                             </div>
                                                                             <div class="col-7">
-                                                                                <asp:ListBox runat="server" Visible="false" ID="lstAwards" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
-                                                                                
                                                                                 <ucCDLAward:uc_CustomDataListAward runat="server" id="uc_CustomDataListAward" 
                                                                                     DeleteVisible="true" 
                                                                                     RepeatColumns="4"
@@ -164,16 +162,6 @@
                                                                             </div>
                                                                             <div class="col-2">
                                                                                 <asp:Button ID="btnAddOffer" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server"  Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_CHANGE_OFFER%>' OnClick="btnAddOffer_Click" />
-                                                                            </div>
-                                                                        </div>
-
-                                                                        <div class="row pt-3 align-items-center" id="divPeriodicAward" runat="server" visible="false">
-                                                                            <div class="col-1"></div>
-                                                                            <div class="col-2">
-                                                                                <asp:Label ID="lblPeriodicAwardHeader" runat="server" Text='<%$Resources:PERIODICAWARD%>'></asp:Label>
-                                                                            </div>
-                                                                            <div class="col-3">
-                                                                                <asp:DropDownList ID="ddlPeriodicAward" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                                                             </div>
                                                                         </div>
 
