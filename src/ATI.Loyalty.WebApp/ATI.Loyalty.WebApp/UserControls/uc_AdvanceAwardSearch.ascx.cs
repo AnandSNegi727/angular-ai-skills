@@ -152,7 +152,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public int PageSize { get; set; } = 10;
 
         private const int PageVisible = 5;
-        public string SelectedAwardIds { get; set; }
+        public List<long> SelectedAwardList { get; set; }
         public List<long> FilteredProperties { get; set; }
 
         /// <summary>
@@ -293,7 +293,6 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
 
         }
-
 
         protected void chkActive_CheckedChanged(object sender, EventArgs e)
         {
@@ -563,18 +562,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                 isPrivate = false;
             }
             var awardList = new List<long>();
-            if (string.IsNullOrWhiteSpace(SelectedAwardIds) && SelectedAwards != null && SelectedAwards.Count > 0)
+            if (SelectedAwards != null && SelectedAwards.Count > 0)
             {
-                SelectedAwardIds = string.Join(",", SelectedAwards.Select(x => x.AwardId));
-                SelectedAwards.ToList().ForEach((x) => { awardList.Add(Convert.ToInt64(x.AwardId)); });
+                SelectedAwards.ToList().ForEach(x => { awardList.Add(Convert.ToInt64(x.AwardId)); });
             }
-            //lstMasterOffers = objOffer.GetNotAssignedOffer(playerID: 0, propertyIDs : string.IsNullOrEmpty(propertyIds) && FilteredProperties == null ? Session["ASSIGNEDPROPERTIES"].ToString() : propertyIds,
-            //                                               defaultPropertyID: defaultPropertyID, isPrivate : isPrivate, skip: skip, top: top, offerName: GetUIAwardName(), 
-            //                                               validFrom: validFrom, validTo: validTo, 
-            //                                               campaignCode: string.IsNullOrWhiteSpace(txtCampaignCode.Text) ? null : txtCampaignCode.Text, 
-            //                                               selectedOfferIds: SelectedAwardIds, 
-            //                                               isAdvanceSearch: true);
-
             lstMasterAwards = objBucketAwardManager.GetNotAssignedBucketAward(PlayerID: 0, status: "A", recordSkip: skip, recordCount: top, isPrivate: isPrivate, bucketViewId: null,
                                                                               propertyIds: propertyIds, bucketAwardName: GetUIAwardName(), startDate: validFrom, endDate: validTo,
                                                                               awardIds: awardList.Count > 0 ? awardList : null, isKiosk: false, isAdvanceSearch: true);
@@ -591,7 +582,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     PropertyNames = x.PropertyName,
                     CorpProps = x.CorpProps,
                     AwardAmount = GetFormattedBalance(x.BucketView, x.Amount),
-                    PrivateStatus = x.IsPrivate //? Localize("Y") : Localize("N")
+                    PrivateStatus = x.IsPrivate
                 }).ToList();
             }
             return lstSearchAwards;

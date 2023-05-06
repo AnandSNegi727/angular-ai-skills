@@ -21,7 +21,7 @@
                                     <div class="col-2">
                                         <asp:Label runat="server" Text="<%$Resources:StartDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="startDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtAwardStartDate" AutoPostBack="false" placeholder="<%=DateTimeFormats.MM_dd_yyyy %>" ToolTip="<%$Resources:StartDate %>" ></asp:TextBox>
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtAwardStartDate" AutoPostBack="false" placeholder="<%#ATI.Loyalty.Models.Constants.DateTimeFormats.MM_dd_yyyy.ToUpper() %>" ToolTip="<%$Resources:StartDate %>" ></asp:TextBox>
                                             <span class="input-group-addon cal" id="spnPickerStartDate" runat="server">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
@@ -30,7 +30,7 @@
                                     <div class="col-2">
                                         <asp:Label runat="server" Text="<%$Resources:EndDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="endDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtAwardEndDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:EndDate %>" />
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtAwardEndDate" AutoPostBack="false" placeholder="<%#ATI.Loyalty.Models.Constants.DateTimeFormats.MM_dd_yyyy.ToUpper() %>" ToolTip="<%$Resources:EndDate %>" />
                                             <span class="input-group-addon cal" id="spnPickerEndDate" runat="server">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>

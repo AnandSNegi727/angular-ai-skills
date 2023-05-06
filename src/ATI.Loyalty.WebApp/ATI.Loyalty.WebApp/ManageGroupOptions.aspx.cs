@@ -391,6 +391,7 @@ namespace ATI.Loyalty.WebApp
                     IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
 
                     var benefitOffers = new List<SearchOffer>();
+                    var benefitAwards = new List<SearchAward>();
                     foreach (var selectedBenefit in selectedBenfits)
                     {
                         var benefit = benefits.FirstOrDefault(B => B.BenefitID == selectedBenefit.BenefitID);
@@ -409,6 +410,10 @@ namespace ATI.Loyalty.WebApp
                             if (benefit.BenefitName.IsIn(FixedBenefits.Offers.GetDisplayName()))
                             {
                                 benefitOffers.Add(new SearchOffer() { OfferMasterId = Convert.ToInt64(selectedBenefit.OtherBenefitTypeID), OfferName = selectedBenefit.OtherBenefitTypeName });
+                            }
+                            else if (benefit.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()))
+                            {
+                                benefitAwards.Add(new SearchAward() { AwardId = Convert.ToInt64(selectedBenefit.OtherBenefitTypeID), AwardName = selectedBenefit.OtherBenefitTypeName });
                             }
                             else if (benefit.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()))
                             {
@@ -461,6 +466,11 @@ namespace ATI.Loyalty.WebApp
                     {
                         uc_AdvanceOfferSearch.SelectedOffers = SelectedBenefitOffers = benefitOffers.OrderBy(x => x.OfferName).ToList();
                         BindSelectedOffers(ToDataTable(uc_AdvanceOfferSearch.SelectedOffers));
+                    }
+                    if (benefitAwards != null && benefitAwards.Count > 0)
+                    {
+                        uc_AdvanceAwardSearch.SelectedAwards = SelectedBenefitAwards = benefitAwards.OrderBy(x => x.AwardName).ToList();
+                        BindSelectedAwards(ToDataTable(uc_AdvanceAwardSearch.SelectedAwards));
                     }
                     rptConfigureBenefits.DataSource = dtConfigureBenefits;
                     rptConfigureBenefits.DataBind();
@@ -831,7 +841,7 @@ namespace ATI.Loyalty.WebApp
             {
                 foreach (GroupMasterBenefits item in SelectedBenefits)
                 {
-                    if (item.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()) && lstAwards.SelectedItem == null)
+                    if (item.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()) && (uc_AdvanceAwardSearch.SelectedAwards == null || uc_AdvanceAwardSearch.SelectedAwards.Count == 0))
                     {
                         lblErrorMessage.Text = Localize("VALIDATION_AWARD_SELECTION");
                         return false;
@@ -1056,19 +1066,18 @@ namespace ATI.Loyalty.WebApp
                     {
                         SelectedBenefitOffers = uc_AdvanceOfferSearch.SelectedOffers;
                     }
-
+                    if (uc_AdvanceAwardSearch.SelectedAwards != null && uc_AdvanceAwardSearch.SelectedAwards.Count > 0)
+                    {
+                        SelectedBenefitAwards = uc_AdvanceAwardSearch.SelectedAwards;
+                    }
                     foreach (GroupMasterBenefits item in SelectedBenefits)
                     {
                         //Add awards to request object
-                        if (item.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()) && lstAwards.SelectedItem != null)
+                        if (item.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()) && SelectedBenefitAwards.Count > 0)
                         {
-
-                            foreach (ListItem award in lstAwards.Items)
+                            foreach (SearchAward award in SelectedBenefitAwards)
                             {
-                                if (award.Selected)
-                                {
-                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(award.Value) });
-                                }
+                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(award.AwardId) });
                             }
                         }
                         //Add Discount
@@ -2517,10 +2526,10 @@ namespace ATI.Loyalty.WebApp
                     uc_AdvanceAwardSearch.StartDate = group.StartDate.Value.ToString(DATE_FORMAT);
                     uc_AdvanceAwardSearch.EndDate = group.EndDate.Value.ToString(DATE_FORMAT);
                     uc_AdvanceAwardSearch.FilteredProperties = group.GroupProperties;
-                    if (uc_AdvanceAwardSearch.SelectedAwards != null && uc_AdvanceAwardSearch.SelectedAwards.Count > 0)
-                    {
-                        uc_AdvanceAwardSearch.SelectedAwardIds = string.Join(",", uc_AdvanceAwardSearch.SelectedAwards.Select(x => x.AwardId));
-                    }
+                    //if (uc_AdvanceAwardSearch.SelectedAwards != null && uc_AdvanceAwardSearch.SelectedAwards.Count > 0)
+                    //{
+                    //    uc_AdvanceAwardSearch.SelectedAwards.ToList().ForEach(x => { uc_AdvanceAwardSearch.SelectedAwardList.Add(Convert.ToInt64(x.AwardId)); });
+                    //}
                     uc_AdvanceAwardSearch.btnAwardSearchResult_Click(null, null);
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "AwardSearchPopUp", "AwardSearchPopUp('" + Localize("AWARD_SEARCH") + "');", true);
                     updPnlAwardSearch.Update();
