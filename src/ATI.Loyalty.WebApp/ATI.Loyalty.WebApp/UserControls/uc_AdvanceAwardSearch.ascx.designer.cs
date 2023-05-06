@@ -15,31 +15,31 @@ namespace ATI.Loyalty.WebApp.UserControls
     {
 
         /// <summary>
-        /// pnlUpdteAdvanceOfferSearch control.
+        /// pnlUpdteAdvanceAwardSearch control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.UpdatePanel pnlUpdteAdvanceOfferSearch;
+        protected global::System.Web.UI.UpdatePanel pnlUpdteAdvanceAwardSearch;
 
         /// <summary>
-        /// pnlOfferSearch control.
+        /// pnlAwardSearch control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlOfferSearch;
+        protected global::System.Web.UI.WebControls.Panel pnlAwardSearch;
 
         /// <summary>
-        /// pnlAdvanceOfferSearch control.
+        /// pnlAdvanceAwardSearch control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlAdvanceOfferSearch;
+        protected global::System.Web.UI.WebControls.Panel pnlAdvanceAwardSearch;
 
         /// <summary>
         /// txtAwardName control.

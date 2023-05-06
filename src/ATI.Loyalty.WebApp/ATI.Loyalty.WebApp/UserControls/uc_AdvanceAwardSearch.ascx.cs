@@ -28,7 +28,6 @@ namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_AdvanceAwardSearch : BaseUserControl
     {
-        private const string NON_PROMO_OFFER_CURRENCY = "NonPromoOfferCurrency";
         private const string BUCKET_VIEWS = "BucketsViews";
 
         enum RowIndex
@@ -106,18 +105,6 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         ConfigurationBLL configurationBll = new ConfigurationBLL();
         private readonly BucketPermissionDal _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.LOYALTYCONNSTRING);
-        private UC_X_Config NonPromoOfferCurrencyConfig
-        {
-            get
-            {
-                if (Application[NON_PROMO_OFFER_CURRENCY] == null)
-                {
-                    Application[NON_PROMO_OFFER_CURRENCY] = configurationBll.LoadConfigurationByName(NON_PROMO_OFFER_CURRENCY);
-                }
-                return (UC_X_Config)Application[NON_PROMO_OFFER_CURRENCY];
-            }
-        }
-
 
         /// <summary>
         /// Gets or sets the bucket view collection.

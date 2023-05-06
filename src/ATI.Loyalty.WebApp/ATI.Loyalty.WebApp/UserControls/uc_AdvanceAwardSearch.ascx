@@ -3,12 +3,12 @@
 
 <div class="row">
     <div class="col-12 col-md-12">
-        <asp:UpdatePanel ID="pnlUpdteAdvanceOfferSearch" runat="server">
+        <asp:UpdatePanel ID="pnlUpdteAdvanceAwardSearch" runat="server">
             <ContentTemplate>
-                <asp:Panel ID="pnlOfferSearch" runat="server">
+                <asp:Panel ID="pnlAwardSearch" runat="server">
                     <div class="row form-group">
                         <div class="col col-md">
-                            <asp:Panel ID="pnlAdvanceOfferSearch" Width="100%" runat="server">
+                            <asp:Panel ID="pnlAdvanceAwardSearch" Width="100%" runat="server">
                                 <div class="row align-items-center p-1">
                                    <div class="col-4">
                                         <asp:Label runat="server" Text="<%$Resources:AwardName %>" Visible="true" />
