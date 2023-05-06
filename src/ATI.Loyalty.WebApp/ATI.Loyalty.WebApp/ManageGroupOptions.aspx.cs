@@ -33,6 +33,7 @@ using Api.ResponseModel;
 using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.Common.Shared.Helpers;
+using ATI.Loyalty.Models.Constants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -203,6 +204,11 @@ namespace ATI.Loyalty.WebApp
             get => (ViewState["SelectedBenefitOffers"] != null) ? (List<SearchOffer>)ViewState["SelectedBenefitOffers"] : new List<SearchOffer>();
             set => ViewState["SelectedBenefitOffers"] = value;
         }
+        private List<SearchAward> SelectedBenefitAwards
+        {
+            get => (ViewState["SelectedBenefitAwards"] != null) ? (List<SearchAward>)ViewState["SelectedBenefitAwards"] : new List<SearchAward>();
+            set => ViewState["SelectedBenefitAwards"] = value;
+        }
         enum RowIndex
         {
             No = 0,
@@ -279,11 +285,11 @@ namespace ATI.Loyalty.WebApp
                     if (Session["GroupInfo"] != null)
                     {
                         group = (Group)Session["GroupInfo"];
-                        DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_CS");
-                        uc_AdvanceOfferSearch.DisableStartDate = uc_AdvanceOfferSearch.DisableEndDate = true;
-                        uc_AdvanceOfferSearch.StartDate = group.StartDate.Value.ToString(DATE_FORMAT);
-                        uc_AdvanceOfferSearch.EndDate = group.EndDate.Value.ToString(DATE_FORMAT);
-                        uc_AdvanceOfferSearch.FilteredProperties = group.GroupProperties;
+                        DATE_FORMAT = DateTimeFormats.MM_dd_yyyy;
+                        uc_AdvanceOfferSearch.DisableStartDate = uc_AdvanceOfferSearch.DisableEndDate = uc_AdvanceAwardSearch.DisableStartDate = uc_AdvanceAwardSearch.DisableEndDate = true;
+                        uc_AdvanceOfferSearch.StartDate = uc_AdvanceAwardSearch.StartDate = group.StartDate.Value.ToString(DATE_FORMAT);
+                        uc_AdvanceOfferSearch.EndDate = uc_AdvanceAwardSearch.EndDate = group.EndDate.Value.ToString(DATE_FORMAT);
+                        uc_AdvanceOfferSearch.FilteredProperties = uc_AdvanceAwardSearch.FilteredProperties = group.GroupProperties;
                     }
 
                     if (!_objGroupPermission.GROUPMANAGEMENT && _objGroupPermission.VIEWGROUPMANAGEMENT)
@@ -2497,6 +2503,85 @@ namespace ATI.Loyalty.WebApp
             Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
         }
 
+        #region Bucket Awards Add/Remove
+        public void btnAddAward_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (Session["GroupInfo"] != null)
+                {
+                    group = (Group)Session["GroupInfo"];
+                    DATE_FORMAT = DateTimeFormats.MM_dd_yyyy;
+
+                    uc_AdvanceAwardSearch.DisableStartDate = uc_AdvanceAwardSearch.DisableEndDate = true;
+                    uc_AdvanceAwardSearch.StartDate = group.StartDate.Value.ToString(DATE_FORMAT);
+                    uc_AdvanceAwardSearch.EndDate = group.EndDate.Value.ToString(DATE_FORMAT);
+                    uc_AdvanceAwardSearch.FilteredProperties = group.GroupProperties;
+                    if (uc_AdvanceAwardSearch.SelectedAwards != null && uc_AdvanceAwardSearch.SelectedAwards.Count > 0)
+                    {
+                        uc_AdvanceAwardSearch.SelectedAwardIds = string.Join(",", uc_AdvanceAwardSearch.SelectedAwards.Select(x => x.AwardId));
+                    }
+                    uc_AdvanceAwardSearch.btnAwardSearchResult_Click(null, null);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "AwardSearchPopUp", "AwardSearchPopUp('" + Localize("AWARD_SEARCH") + "');", true);
+                    updPnlAwardSearch.Update();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        protected void uc_CustomDataListAward_Deleting(object sender, EventArgs e)
+        {
+            try
+            {
+                DataListItem data = (DataListItem)(((System.Web.UI.Control)(sender)).Parent);
+                HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
+                long.TryParse(hdnDataKeyValue.Value, out long awardId);
+                var selectedAwards = uc_AdvanceAwardSearch.SelectedAwards;
+                if (selectedAwards?.Any() == true)
+                {
+                    selectedAwards.Remove(selectedAwards.Find(x => x.AwardId == awardId));
+                }
+                BindSelectedAwards(ToDataTable(selectedAwards?.OrderBy(x => x.AwardName).ToList()));
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        protected void btnSelectAwardSearch_Click(object sender, EventArgs e)
+        {
+            if (uc_AdvanceAwardSearch.SelectedAwards != null)
+            {
+                SelectedBenefitAwards = uc_AdvanceAwardSearch.SelectedAwards;
+                BindSelectedAwards(ToDataTable(uc_AdvanceAwardSearch.SelectedAwards?.OrderBy(x => x.AwardName).ToList()));
+            }
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceAwardSearchPopup');", true);
+        }
+
+        protected void btnCancelAwardSearch_Click(object sender, EventArgs e)
+        {
+            if (uc_AdvanceAwardSearch.SelectedAwards != null)
+            {
+                uc_AdvanceAwardSearch.SelectedAwards = SelectedBenefitAwards;
+                BindSelectedAwards(ToDataTable(uc_AdvanceAwardSearch.SelectedAwards?.OrderBy(x => x.AwardName).ToList()));
+            }
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceAwardSearchPopup');", true);
+        }
+
+        private void BindSelectedAwards(DataTable data)
+        {
+            uc_CustomDataListAward.DataSource = data;
+            uc_CustomDataListAward.DataKeyName = "AwardId";
+            uc_CustomDataListAward.DisplayFieldName = "AwardName";
+            uc_CustomDataListAward.DataBind();
+        }
+        #endregion
+
+        #region Bucket Offers Add/Remove
         public void btnAddOffer_Click(object sender, EventArgs e)
         {
             try
@@ -2565,6 +2650,15 @@ namespace ATI.Loyalty.WebApp
             }
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceOfferSearchPopup');", true);
         }
+        
+        private void BindSelectedOffers(DataTable data)
+        {
+            uc_CustomDataListOffer.DataSource = data;
+            uc_CustomDataListOffer.DataKeyName = "OfferMasterId";
+            uc_CustomDataListOffer.DisplayFieldName = "OfferName";
+            uc_CustomDataListOffer.DataBind();
+        }
+        #endregion
 
         protected void rptRewardMatrix_ItemDataBound(object sender, RepeaterItemEventArgs e)
         {
@@ -2575,13 +2669,6 @@ namespace ATI.Loyalty.WebApp
                 if (this.GroupRewardMatrix.Any(x => x.RatingType == RatingTypeID.Text))
                     dropDownListValue.SelectedValue = this.GroupRewardMatrix.Where(x => x.RatingType == RatingTypeID.Text).Select(x => x.GroupRewardEarningSourceID).FirstOrDefault().ToString();
             }
-        }
-        private void BindSelectedOffers(DataTable data)
-        {
-            uc_CustomDataListOffer.DataSource = data;
-            uc_CustomDataListOffer.DataKeyName = "OfferMasterId";
-            uc_CustomDataListOffer.DisplayFieldName = "OfferName";
-            uc_CustomDataListOffer.DataBind();
         }
         #endregion
     }

@@ -4,6 +4,8 @@
 <%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
 <%@ Register Src="~/UserControls/uc_AdvanceOfferSearch.ascx" TagPrefix="ucAOS" TagName="uc_AdvanceOfferSearch" %>
 <%@ Register Src="~/UserControls/uc_CustomDataList.ascx" TagPrefix="ucCDLOffer" TagName="uc_CustomDataListOffer" %>
+<%@ Register Src="~/UserControls/uc_AdvanceAwardSearch.ascx" TagPrefix="ucAAS" TagName="uc_AdvanceAwardSearch" %>
+<%@ Register Src="~/UserControls/uc_CustomDataList.ascx" TagPrefix="ucCDLAward" TagName="uc_CustomDataListAward" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
     <link href="CSS/manage-group.css" rel="stylesheet" />
@@ -97,8 +99,16 @@
                                                                             <div class="col-2">
                                                                                 <asp:Label ID="lblAwardsHeader" runat="server" Text='<%$Resources:AWARDS%>'></asp:Label>
                                                                             </div>
-                                                                            <div class="col-9">
-                                                                                <asp:ListBox runat="server" ID="lstAwards" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                            <div class="col-7">
+                                                                                <asp:ListBox runat="server" Visible="false" ID="lstAwards" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                                
+                                                                                <ucCDLAward:uc_CustomDataListAward runat="server" id="uc_CustomDataListAward" 
+                                                                                    DeleteVisible="true" 
+                                                                                    RepeatColumns="4"
+                                                                                    OnDeleting="uc_CustomDataListAward_Deleting"/>
+                                                                            </div>
+                                                                            <div class="col-2">
+                                                                                <asp:Button ID="btnAddAward" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server"  Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_CHANGE_AWARD%>' OnClick="btnAddAward_Click" />
                                                                             </div>
                                                                         </div>
 
@@ -552,6 +562,36 @@
             </div>
         </div>
     </div>
+    
+     <%-- Award Search model popup --%>
+    <div id="divAdvanceAwardSearchPopup" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content" style="width:900px !important">
+                <div class="modal-header bg-info">
+                    <h4 class="modal-title"><%=Localize("AWARD_SEARCH") %></h4>
+                </div>
+                <asp:UpdatePanel runat="server" ID="updPnlAwardSearch" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <div class="modal-body">
+                            <div class="row">
+                                 <ucAAS:uc_AdvanceAwardSearch runat="server" ID="uc_AdvanceAwardSearch" 
+                                     DownloadVisible="false"  
+                                     CheckBoxVisible="true" 
+                                     PositiveActionVisible ="false"/>
+                            </div>
+
+                            <div class="row">
+                            <div class="col-12 text-right">
+                               <asp:Button ID="btnCancelAwardSearch" OnClick="btnCancelAwardSearch_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
+                               <asp:Button ID="btnSelectAwardSearch" OnClick="btnSelectAwardSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SELECT%>" ToolTip="<%$Resources:SELECT%>" />
+                            </div>
+                        </div>
+                        </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+            </div>
+        </div>
+    </div>
     <div class="bootstrap-iso">
         <div class="container-fluid">
             <asp:UpdatePanel ID="updModel" runat="server" UpdateMode="Conditional">
@@ -840,6 +880,11 @@ function ValidateDeciamlScale(evt) {
         function OfferSearchPopUp(title) {
             $("#divAdvanceOfferSearchPopup .modal-title").html(title);
             $("#divAdvanceOfferSearchPopup").modal({ backdrop: 'static', keyboard: false });
+        } 
+
+        function AwardSearchPopUp(title) {
+            $("#divAdvanceAwardSearchPopup .modal-title").html(title);
+            $("#divAdvanceAwardSearchPopup").modal({ backdrop: 'static', keyboard: false });
         }
 
         function HideModelPopUp(divId) {

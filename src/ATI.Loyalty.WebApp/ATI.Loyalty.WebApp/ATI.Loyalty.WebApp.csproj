@@ -982,6 +982,7 @@
     <Content Include="UserControls\App_LocalResources\uc_CustomGridview.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_MasterOptions.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_AdvanceOfferSearch.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_AdvanceAwardSearch.ascx.resx" />
     <None Include="packages.config" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />
@@ -3248,6 +3249,7 @@
     <Content Include="UserControls\Filters\uc_SingleDate.ascx" />
     <Content Include="UserControls\Filters\uc_Textbox.ascx" />
     <Content Include="UserControls\uc_AddEditCorporateReward.ascx" />
+    <Content Include="UserControls\uc_AdvanceAwardSearch.ascx" />
     <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
     <Content Include="UserControls\uc_CustomDataList.ascx" />
     <Content Include="UserControls\uc_CustomGridview.ascx" />
@@ -5745,6 +5747,13 @@
     </Compile>
     <Compile Include="UserControls\uc_AddEditCorporateReward.ascx.designer.cs">
       <DependentUpon>uc_AddEditCorporateReward.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_AdvanceAwardSearch.ascx.cs">
+      <DependentUpon>uc_AdvanceAwardSearch.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_AdvanceAwardSearch.ascx.designer.cs">
+      <DependentUpon>uc_AdvanceAwardSearch.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_ComparisonPeriods.ascx.cs">
       <DependentUpon>uc_ComparisonPeriods.ascx</DependentUpon>
