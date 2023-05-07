@@ -33,6 +33,7 @@ using Api.ResponseModel;
 using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.Common.Shared.Helpers;
+using ATI.Loyalty.Models.Constants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -203,6 +204,11 @@ namespace ATI.Loyalty.WebApp
             get => (ViewState["SelectedBenefitOffers"] != null) ? (List<SearchOffer>)ViewState["SelectedBenefitOffers"] : new List<SearchOffer>();
             set => ViewState["SelectedBenefitOffers"] = value;
         }
+        private List<SearchAward> SelectedBenefitAwards
+        {
+            get => (ViewState["SelectedBenefitAwards"] != null) ? (List<SearchAward>)ViewState["SelectedBenefitAwards"] : new List<SearchAward>();
+            set => ViewState["SelectedBenefitAwards"] = value;
+        }
         enum RowIndex
         {
             No = 0,
@@ -279,11 +285,11 @@ namespace ATI.Loyalty.WebApp
                     if (Session["GroupInfo"] != null)
                     {
                         group = (Group)Session["GroupInfo"];
-                        DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_CS");
-                        uc_AdvanceOfferSearch.DisableStartDate = uc_AdvanceOfferSearch.DisableEndDate = true;
-                        uc_AdvanceOfferSearch.StartDate = group.StartDate.Value.ToString(DATE_FORMAT);
-                        uc_AdvanceOfferSearch.EndDate = group.EndDate.Value.ToString(DATE_FORMAT);
-                        uc_AdvanceOfferSearch.FilteredProperties = group.GroupProperties;
+                        DATE_FORMAT = DateTimeFormats.MM_dd_yyyy;
+                        uc_AdvanceOfferSearch.DisableStartDate = uc_AdvanceOfferSearch.DisableEndDate = uc_AdvanceAwardSearch.DisableStartDate = uc_AdvanceAwardSearch.DisableEndDate = true;
+                        uc_AdvanceOfferSearch.StartDate = uc_AdvanceAwardSearch.StartDate = group.StartDate.Value.ToString(DATE_FORMAT);
+                        uc_AdvanceOfferSearch.EndDate = uc_AdvanceAwardSearch.EndDate = group.EndDate.Value.ToString(DATE_FORMAT);
+                        uc_AdvanceOfferSearch.FilteredProperties = uc_AdvanceAwardSearch.FilteredProperties = group.GroupProperties;
                     }
 
                     if (!_objGroupPermission.GROUPMANAGEMENT && _objGroupPermission.VIEWGROUPMANAGEMENT)
@@ -385,6 +391,7 @@ namespace ATI.Loyalty.WebApp
                     IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
 
                     var benefitOffers = new List<SearchOffer>();
+                    var benefitAwards = new List<SearchAward>();
                     foreach (var selectedBenefit in selectedBenfits)
                     {
                         var benefit = benefits.FirstOrDefault(B => B.BenefitID == selectedBenefit.BenefitID);
@@ -403,6 +410,10 @@ namespace ATI.Loyalty.WebApp
                             if (benefit.BenefitName.IsIn(FixedBenefits.Offers.GetDisplayName()))
                             {
                                 benefitOffers.Add(new SearchOffer() { OfferMasterId = Convert.ToInt64(selectedBenefit.OtherBenefitTypeID), OfferName = selectedBenefit.OtherBenefitTypeName });
+                            }
+                            else if (benefit.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()))
+                            {
+                                benefitAwards.Add(new SearchAward() { AwardId = Convert.ToInt64(selectedBenefit.OtherBenefitTypeID), AwardName = selectedBenefit.OtherBenefitTypeName });
                             }
                             else if (benefit.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()))
                             {
@@ -456,6 +467,11 @@ namespace ATI.Loyalty.WebApp
                         uc_AdvanceOfferSearch.SelectedOffers = SelectedBenefitOffers = benefitOffers.OrderBy(x => x.OfferName).ToList();
                         BindSelectedOffers(ToDataTable(uc_AdvanceOfferSearch.SelectedOffers));
                     }
+                    if (benefitAwards != null && benefitAwards.Count > 0)
+                    {
+                        uc_AdvanceAwardSearch.SelectedAwards = SelectedBenefitAwards = benefitAwards.OrderBy(x => x.AwardName).ToList();
+                        BindSelectedAwards(ToDataTable(uc_AdvanceAwardSearch.SelectedAwards));
+                    }
                     rptConfigureBenefits.DataSource = dtConfigureBenefits;
                     rptConfigureBenefits.DataBind();
                 }
@@ -503,43 +519,6 @@ namespace ATI.Loyalty.WebApp
                 {
                     UIUtility.BindListBox(lstBenefits, benefits.OrderByDescending(x => x.IsConfigurable).ThenBy(y => y.BenefitName), BENEFITNAME, BENEFITID);
                     Benefits = benefits;
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
-            }
-        }
-
-        /// <summary>
-        /// Bind Awards List
-        /// </summary>
-        private void BindBucketAwards()
-        {
-            try
-            {
-                var group = (Group)Session["GroupInfo"];
-                DashBoardBucketAwardManager bucketAwardManager = new DashBoardBucketAwardManager();
-                string validFromDate = group != null ? group.StartDate.HasValue ? group.StartDate.Value.ToString() : string.Empty : string.Empty;
-                string validToDate = group != null ? group.EndDate.HasValue ? group.EndDate.Value.ToString() : string.Empty : string.Empty; ;
-                var DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_CS");
-                DateTime? validFrom = null, validTo = null;
-                if (!string.IsNullOrEmpty(validFromDate) && !string.IsNullOrEmpty(validToDate))
-                {
-                    DateTime.TryParseExact(validFromDate, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime startDate);
-                    DateTime.TryParseExact(validToDate, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime endDate);
-                    validFrom = startDate;
-                    validTo = endDate;
-                }
-                bool? isPrivate = null;
-                if (!_objGroupPermission.VIEWASSIGNPRIVATEAWARD)
-                {
-                    isPrivate = false;
-                }
-                var bucketAwardsList = bucketAwardManager.GetNotAssignedBucketAward(PlayerID: 0, status: "A", recordSkip: 0, recordCount: int.MaxValue, isPrivate: isPrivate, startDate: validFrom, endDate: validTo);
-                if (bucketAwardsList != null)
-                {
-                    UIUtility.BindListBox(lstAwards, bucketAwardsList.FindAll(x => x.IsKiosk != "Y")?.OrderBy(y => y.Name), FIELD_NAME, FIELD_ID);
                 }
             }
             catch (Exception ex)
@@ -679,37 +658,6 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        /// <summary>
-        /// Bind Periodic Awards
-        /// </summary>
-        private void BindPeriodicAwards()
-        {
-            try
-            {
-                ddlPeriodicAward.Items.Clear();
-                ValidateFromAndtoDate(out validFrom, out validTo);
-                var _objPeriodicAwardsManager = new PeriodicAwardsManager();
-                var lstPeriodicAwards = _objPeriodicAwardsManager.GetPeriodicGroups();
-                if (lstPeriodicAwards != null && lstPeriodicAwards.Count > 0)
-                {
-                    lstPeriodicAwards = lstPeriodicAwards.Where(x => x.StartDate != null && x.EndDate != null && (validFrom <= x.StartDate || (validFrom >= x.StartDate && validFrom <= x.EndDate)) &&
-                                                                     (validTo >= x.EndDate || (validTo >= x.StartDate && validTo <= x.EndDate))).ToList();
-                    if (lstPeriodicAwards != null)
-                    {
-                        UIUtility.BindDropDown(ddlPeriodicAward, lstPeriodicAwards.OrderBy(x => x.Name), FIELD_NAME, FIELD_ID);
-                    }
-                }
-                else
-                {
-                    ddlPeriodicAward.Items.Insert(0, new ListItem() { Text = GlobalConstants.SELECT, Value = GlobalConstants.NEGONE });
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
-            }
-        }
-
         private void ValidateFromAndtoDate(out DateTime? validFrom, out DateTime? validTo)
         {
             validFrom = null;
@@ -825,7 +773,7 @@ namespace ATI.Loyalty.WebApp
             {
                 foreach (GroupMasterBenefits item in SelectedBenefits)
                 {
-                    if (item.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()) && lstAwards.SelectedItem == null)
+                    if (item.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()) && (uc_AdvanceAwardSearch.SelectedAwards == null || uc_AdvanceAwardSearch.SelectedAwards.Count == 0))
                     {
                         lblErrorMessage.Text = Localize("VALIDATION_AWARD_SELECTION");
                         return false;
@@ -861,11 +809,6 @@ namespace ATI.Loyalty.WebApp
                     else if (item.BenefitName.IsIn(FixedBenefits.Offers.GetDisplayName()) && (uc_AdvanceOfferSearch.SelectedOffers == null || uc_AdvanceOfferSearch.SelectedOffers.Count == 0))
                     {
                         lblErrorMessage.Text = Localize("VALIDATION_OFFER_SELECTION");
-                        return false;
-                    }
-                    else if (item.BenefitName.IsIn(FixedBenefits.PeriodicAward.GetDisplayName()) && ddlPeriodicAward.SelectedValue == GlobalConstants.NEGONE)
-                    {
-                        lblErrorMessage.Text = Localize("VALIDATION_PERIODIC_AWARD_SELECTION");
                         return false;
                     }
                     else if (item.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()) && ddlPeriodicMultiplier.SelectedValue == GlobalConstants.NEGONE)
@@ -932,10 +875,9 @@ namespace ATI.Loyalty.WebApp
                         {
                             dtConfigureBenefits.Rows.Add(item.Value, item.Text, false);
                         }
-                        else if (item.Text.IsIn(FixedBenefits.Awards.GetDisplayName()) && lstAwards.SelectedItem == null)
+                        else if (item.Text.IsIn(FixedBenefits.Awards.GetDisplayName()))
                         {
                             divAwards.Visible = true;
-                            BindBucketAwards();
                         }
                         else if (item.Text.IsIn(FixedBenefits.Discounts.GetDisplayName()) && lstDiscounts.SelectedItem == null)
                         {
@@ -956,11 +898,6 @@ namespace ATI.Loyalty.WebApp
                         {
                             divOffers.Visible = true;
                         }
-                        //else if (item.Text.IsIn(FixedBenefits.PeriodicAward.GetDisplayName()))
-                        //{
-                        //    divPeriodicAward.Visible = true;
-                        //    BindPeriodicAwards();
-                        //}
                         else if (item.Text.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()) && (ddlPeriodicMultiplier.SelectedValue.IsNullOrEmpty() || ddlPeriodicMultiplier.SelectedValue == GlobalConstants.NEGONE))
                         {
                             divPeriodicMultiplier.Visible = true;
@@ -999,10 +936,6 @@ namespace ATI.Loyalty.WebApp
                         else if (item.Text.IsIn(FixedBenefits.Offers.GetDisplayName()))
                         {
                             divOffers.Visible = false;
-                        }
-                        else if (item.Text.IsIn(FixedBenefits.PeriodicAward.GetDisplayName()))
-                        {
-                            divPeriodicAward.Visible = false;
                         }
                         else if (item.Text.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()))
                         {
@@ -1050,19 +983,18 @@ namespace ATI.Loyalty.WebApp
                     {
                         SelectedBenefitOffers = uc_AdvanceOfferSearch.SelectedOffers;
                     }
-
+                    if (uc_AdvanceAwardSearch.SelectedAwards != null && uc_AdvanceAwardSearch.SelectedAwards.Count > 0)
+                    {
+                        SelectedBenefitAwards = uc_AdvanceAwardSearch.SelectedAwards;
+                    }
                     foreach (GroupMasterBenefits item in SelectedBenefits)
                     {
                         //Add awards to request object
-                        if (item.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()) && lstAwards.SelectedItem != null)
+                        if (item.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()) && SelectedBenefitAwards.Count > 0)
                         {
-
-                            foreach (ListItem award in lstAwards.Items)
+                            foreach (SearchAward award in SelectedBenefitAwards)
                             {
-                                if (award.Selected)
-                                {
-                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(award.Value) });
-                                }
+                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(award.AwardId) });
                             }
                         }
                         //Add Discount
@@ -2501,6 +2433,85 @@ namespace ATI.Loyalty.WebApp
             Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
         }
 
+        #region Bucket Awards Add/Remove
+        public void btnAddAward_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (Session["GroupInfo"] != null)
+                {
+                    group = (Group)Session["GroupInfo"];
+                    DATE_FORMAT = DateTimeFormats.MM_dd_yyyy;
+
+                    uc_AdvanceAwardSearch.DisableStartDate = uc_AdvanceAwardSearch.DisableEndDate = true;
+                    uc_AdvanceAwardSearch.StartDate = group.StartDate.Value.ToString(DATE_FORMAT);
+                    uc_AdvanceAwardSearch.EndDate = group.EndDate.Value.ToString(DATE_FORMAT);
+                    uc_AdvanceAwardSearch.FilteredProperties = group.GroupProperties;
+                    //if (uc_AdvanceAwardSearch.SelectedAwards != null && uc_AdvanceAwardSearch.SelectedAwards.Count > 0)
+                    //{
+                    //    uc_AdvanceAwardSearch.SelectedAwards.ToList().ForEach(x => { uc_AdvanceAwardSearch.SelectedAwardList.Add(Convert.ToInt64(x.AwardId)); });
+                    //}
+                    uc_AdvanceAwardSearch.btnAwardSearchResult_Click(null, null);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "AwardSearchPopUp", "AwardSearchPopUp('" + Localize("AWARD_SEARCH") + "');", true);
+                    updPnlAwardSearch.Update();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        protected void uc_CustomDataListAward_Deleting(object sender, EventArgs e)
+        {
+            try
+            {
+                DataListItem data = (DataListItem)(((System.Web.UI.Control)(sender)).Parent);
+                HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
+                long.TryParse(hdnDataKeyValue.Value, out long awardId);
+                var selectedAwards = uc_AdvanceAwardSearch.SelectedAwards;
+                if (selectedAwards?.Any() == true)
+                {
+                    selectedAwards.Remove(selectedAwards.Find(x => x.AwardId == awardId));
+                }
+                BindSelectedAwards(ToDataTable(selectedAwards?.OrderBy(x => x.AwardName).ToList()));
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        protected void btnSelectAwardSearch_Click(object sender, EventArgs e)
+        {
+            if (uc_AdvanceAwardSearch.SelectedAwards != null)
+            {
+                SelectedBenefitAwards = uc_AdvanceAwardSearch.SelectedAwards;
+                BindSelectedAwards(ToDataTable(uc_AdvanceAwardSearch.SelectedAwards?.OrderBy(x => x.AwardName).ToList()));
+            }
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceAwardSearchPopup');", true);
+        }
+
+        protected void btnCancelAwardSearch_Click(object sender, EventArgs e)
+        {
+            if (uc_AdvanceAwardSearch.SelectedAwards != null)
+            {
+                uc_AdvanceAwardSearch.SelectedAwards = SelectedBenefitAwards;
+                BindSelectedAwards(ToDataTable(uc_AdvanceAwardSearch.SelectedAwards?.OrderBy(x => x.AwardName).ToList()));
+            }
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceAwardSearchPopup');", true);
+        }
+
+        private void BindSelectedAwards(DataTable data)
+        {
+            uc_CustomDataListAward.DataSource = data;
+            uc_CustomDataListAward.DataKeyName = "AwardId";
+            uc_CustomDataListAward.DisplayFieldName = "AwardName";
+            uc_CustomDataListAward.DataBind();
+        }
+        #endregion
+
+        #region Bucket Offers Add/Remove
         public void btnAddOffer_Click(object sender, EventArgs e)
         {
             try
@@ -2569,6 +2580,15 @@ namespace ATI.Loyalty.WebApp
             }
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceOfferSearchPopup');", true);
         }
+        
+        private void BindSelectedOffers(DataTable data)
+        {
+            uc_CustomDataListOffer.DataSource = data;
+            uc_CustomDataListOffer.DataKeyName = "OfferMasterId";
+            uc_CustomDataListOffer.DisplayFieldName = "OfferName";
+            uc_CustomDataListOffer.DataBind();
+        }
+        #endregion
 
         protected void rptRewardMatrix_ItemDataBound(object sender, RepeaterItemEventArgs e)
         {
@@ -2579,13 +2599,6 @@ namespace ATI.Loyalty.WebApp
                 if (this.GroupRewardMatrix.Any(x => x.RatingType == RatingTypeID.Text))
                     dropDownListValue.SelectedValue = this.GroupRewardMatrix.Where(x => x.RatingType == RatingTypeID.Text).Select(x => x.GroupRewardEarningSourceID).FirstOrDefault().ToString();
             }
-        }
-        private void BindSelectedOffers(DataTable data)
-        {
-            uc_CustomDataListOffer.DataSource = data;
-            uc_CustomDataListOffer.DataKeyName = "OfferMasterId";
-            uc_CustomDataListOffer.DisplayFieldName = "OfferName";
-            uc_CustomDataListOffer.DataBind();
         }
         #endregion
     }
