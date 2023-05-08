@@ -70,25 +70,25 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-8-Daily\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Bus, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.1.0.0-37-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Bus.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.1.0.0-45-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Bus.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Business, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-74-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-86-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-158-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-171-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-30-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-42-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-70-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-72-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-23-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-25-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-140-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-156-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-23-Daily\lib\netstandard2.0\ATI.Loyalty.PlayerPin.dll</HintPath>
@@ -593,6 +593,7 @@
     <Content Include="CustomButtonConfiguration.aspx" />
     <Content Include="CustomContent.aspx" />
     <Content Include="DashboardPlayerEarnings.aspx" />
+    <Content Include="DashboardPlayerGroups.aspx" />
     <Content Include="DashboardPlayerTransaction.aspx" />
     <Content Include="DcompBucketAdtMatrix.aspx" />
     <Content Include="DcompBucketConfiguration.aspx" />
@@ -601,6 +602,7 @@
     <Content Include="DashboardProfitability.aspx" />
     <Content Include="ExcessiveCoinInRating.aspx" />
     <Content Include="FoFlagPopUp.aspx" />
+    <Content Include="GroupGamingStatistics.aspx" />
     <Content Include="GroupManagement.aspx" />
     <Content Include="Images\bucket\ExclusiveBucket.jpg" />
     <Content Include="Images\bucket\FreeplayBucket.jpg" />
@@ -888,7 +890,6 @@
     <Content Include="ManageOfferType.aspx" />
     <Content Include="ManagePreferences.aspx" />
     <Content Include="ManageSocialNetworkType.aspx" />
-    <Content Include="ManualTierExpiration.aspx" />
     <Content Include="ManualTierExpiration_popup.aspx" />
     <Content Include="ManageMasterOfferEdit.aspx" />
     <Content Include="MessageControls\ucMessage.ascx" />
@@ -982,6 +983,7 @@
     <Content Include="UserControls\App_LocalResources\uc_CustomGridview.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_MasterOptions.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_AdvanceOfferSearch.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_AdvanceAwardSearch.ascx.resx" />
     <None Include="packages.config" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />
@@ -3248,6 +3250,7 @@
     <Content Include="UserControls\Filters\uc_SingleDate.ascx" />
     <Content Include="UserControls\Filters\uc_Textbox.ascx" />
     <Content Include="UserControls\uc_AddEditCorporateReward.ascx" />
+    <Content Include="UserControls\uc_AdvanceAwardSearch.ascx" />
     <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
     <Content Include="UserControls\uc_CustomDataList.ascx" />
     <Content Include="UserControls\uc_CustomGridview.ascx" />
@@ -3737,6 +3740,13 @@
     <Compile Include="DashboardPlayerEarnings.aspx.designer.cs">
       <DependentUpon>DashboardPlayerEarnings.aspx</DependentUpon>
     </Compile>
+    <Compile Include="DashboardPlayerGroups.aspx.cs">
+      <DependentUpon>DashboardPlayerGroups.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DashboardPlayerGroups.aspx.designer.cs">
+      <DependentUpon>DashboardPlayerGroups.aspx</DependentUpon>
+    </Compile>
     <Compile Include="DashboardPlayerTransaction.aspx.cs">
       <DependentUpon>DashboardPlayerTransaction.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4111,6 +4121,13 @@
     </Compile>
     <Compile Include="FoFlagPopUp.aspx.designer.cs">
       <DependentUpon>FoFlagPopUp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GroupGamingStatistics.aspx.cs">
+      <DependentUpon>GroupGamingStatistics.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GroupGamingStatistics.aspx.designer.cs">
+      <DependentUpon>GroupGamingStatistics.aspx</DependentUpon>
     </Compile>
     <Compile Include="GroupManagement.aspx.cs">
       <DependentUpon>GroupManagement.aspx</DependentUpon>
@@ -4576,13 +4593,6 @@
     </Compile>
     <Compile Include="ManageSocialNetworkType.aspx.designer.cs">
       <DependentUpon>ManageSocialNetworkType.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ManualTierExpiration.aspx.cs">
-      <DependentUpon>ManualTierExpiration.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManualTierExpiration.aspx.designer.cs">
-      <DependentUpon>ManualTierExpiration.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManualTierExpiration_popup.aspx.cs">
       <DependentUpon>ManualTierExpiration_popup.aspx</DependentUpon>
@@ -5745,6 +5755,13 @@
     </Compile>
     <Compile Include="UserControls\uc_AddEditCorporateReward.ascx.designer.cs">
       <DependentUpon>uc_AddEditCorporateReward.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_AdvanceAwardSearch.ascx.cs">
+      <DependentUpon>uc_AdvanceAwardSearch.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_AdvanceAwardSearch.ascx.designer.cs">
+      <DependentUpon>uc_AdvanceAwardSearch.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_ComparisonPeriods.ascx.cs">
       <DependentUpon>uc_ComparisonPeriods.ascx</DependentUpon>
@@ -8453,7 +8470,9 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\AwardDefinition_Popup.aspx.resx" />
-    <Content Include="App_LocalResources\AwardAdjustInventory.aspx.resx" />
+    <Content Include="App_LocalResources\AwardAdjustInventory.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\AwardRedeemPrizes.aspx.resx" />
     <Content Include="App_LocalResources\ConfigPlayerArchiveSettings.aspx.resx">
       <SubType>Designer</SubType>
@@ -8485,7 +8504,9 @@
     <Content Include="App_LocalResources\ConfigurableExclusion.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_LocalResources\ViewConfigurableExclusion_Popup.aspx.resx" />
+    <Content Include="App_LocalResources\ViewConfigurableExclusion_Popup.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\DashBoardTierHistory.aspx.resx" />
     <Content Include="App_LocalResources\AddConfiguredExclusion.aspx.resx" />
     <Content Include="App_LocalResources\RemoveConfiguredExclusion.aspx.resx" />
@@ -8503,7 +8524,9 @@
     <Content Include="App_LocalResources\ConfigurationProperty.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="UserControls\App_LocalResources\uc_PlayerDashBoardTopMenu.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_PlayerDashBoardTopMenu.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\TerminalGroups.aspx.resx" />
     <Content Include="App_LocalResources\CompTerminalGroupMapping.aspx.resx" />
     <Content Include="App_LocalResources\PageNotFound.aspx.resx" />
@@ -8567,6 +8590,9 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\GroupBalanceRundown.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\GroupGamingStatistics.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
     <EmbeddedResource Include="Resources\Resource.resx">

@@ -193,7 +193,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             result.s2sBody.playerInfo.mergePlayer.playerMergeReason = GlobalConstants.DUPLICATE_PLAYER;
             result.s2sBody.playerInfo.mergePlayer.playerMergeAction = TXT_M.ToString();
             result.s2sBody.playerInfo.mergePlayer.playerIdVictim = victimPlayerId;
-            result.s2sBody.playerInfo.mergePlayer.playerId = survivorId;
+            result.s2sBody.playerInfo.mergePlayer.playerId = survivorId.Trim();
             return result;
         }
 

@@ -347,6 +347,12 @@ namespace BUSINESS.Utility
             (bool status, _) = BucketInfoHelper.GetMatchedBucketStatus(bucketInfo, bucketStatuses, currentPropertyDateTime);
             return status;
         }
+        public static (bool, BucketStatus) GetBucketStatus(BucketInfo bucketInfo, DateTime currentPropertyDateTime, bool IsStarted = false)
+        {
+            var bucketStatuses = !IsStarted ? new[] { BucketStatus.Active } : new[] { BucketStatus.Started };
+            return BucketInfoHelper.GetMatchedBucketStatus(bucketInfo, bucketStatuses, currentPropertyDateTime);
+            
+        }
     }
 
     [Serializable]

@@ -64,7 +64,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             set
             {
                 ViewState["SelectedOffers"] = value;
-                //Session["SelectedOffers"] = value;
             }
         }
         /// <summary>
@@ -211,7 +210,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
 
 
-        protected void btnSearchResult_Click(object sender, EventArgs e)
+        public void btnSearchResult_Click(object sender, EventArgs e)
         {
             lblErrorMessage.Text = string.Empty;
             grid_OfferList.ClearDataSource();
@@ -248,8 +247,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             try
             {
                 LinkButton viewGroupButttom = (LinkButton)sender;
-                GridViewRow group = (GridViewRow)viewGroupButttom.NamingContainer;
-                var id = group.Cells[(int)RowIndex.OfferMasterId].Text;
+                GridViewRow offer = (GridViewRow)viewGroupButttom.NamingContainer;
+                var id = offer.Cells[(int)RowIndex.OfferMasterId].Text;
                 Response.Redirect($"ManageGroupDefinition.aspx?groupId={id}", false);
                 Context.ApplicationInstance.CompleteRequest();
             }
@@ -290,6 +289,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             availableOffers.AddRange(Offers);
             availableOffers.AddRange(offers);
             Offers = availableOffers;
+
+            if (SelectedOffers != null && SelectedOffers.Count>0)
+            {
+                Offers.Where(x => x.OfferMasterId.IsIn(SelectedOffers.Select(y => y.OfferMasterId).ToArray())).ToList()?.ForEach(x => x.Active = true);
+            }
             BindCustomGrid(DBUtil.ListToDataTable<SearchOffer>(Offers));
         }
 
@@ -318,9 +322,24 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     Offers[rowIndex - 1].Active = !Offers[rowIndex - 1].Active;
                     Offers = Offers;
+                    if(!Offers[rowIndex - 1].Active)
+                    {
+                        SelectedOffers.RemoveAll(r => r.OfferMasterId == Offers[rowIndex - 1].OfferMasterId);
+                    }
+                    else
+                    {
+                        if (SelectedOffers == null || SelectedOffers.Count == 0)
+                        {
+                            SelectedOffers = Offers.Where(a => a.OfferMasterId == Offers[rowIndex - 1].OfferMasterId).ToList();
+                        }
+                        else
+                        {
+                            SelectedOffers.Add(Offers.Where(a => a.OfferMasterId == Offers[rowIndex - 1].OfferMasterId).First());
+                        }
+                    }
                 }
                 BindCustomGrid(DBUtil.ListToDataTable<SearchOffer>(Offers));
-                SelectedOffers = Offers.Where(x => x.Active).ToList();
+                SelectedOffers = SelectedOffers.Distinct().ToList();
             }
             catch (Exception ex)
             {
@@ -343,30 +362,30 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.OfferEndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.OfferAmount].Visible = true;
                         e.Row.Cells[(int)RowIndex.CorpProps].Visible = true;
-                        e.Row.Cells[(int)RowIndex.PrivateStatus].Visible = _objGroupPermission.VIEWASSIGNPLAYERPRIVATEOFFER;
+                        e.Row.Cells[(int)RowIndex.PrivateStatus].Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
                         e.Row.Cells[(int)RowIndex.PropertyNames].Visible = false;
                         e.Row.Cells[(int)RowIndex.Action].Visible = false;
-                        e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Active].Visible = true;
 
                         e.Row.Cells[(int)RowIndex.OfferName].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.OfferName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.OfferName].Text = Localize("OfferName");
 
-                        e.Row.Cells[(int)RowIndex.OfferCode].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.OfferCode].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.OfferCode].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.OfferCode].Text = Localize("OfferCode");
 
-                        e.Row.Cells[(int)RowIndex.OfferTypeName].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.OfferTypeName].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.OfferTypeName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.OfferTypeName].Text = Localize("OfferType");
 
                         e.Row.Cells[(int)RowIndex.OfferStartDate].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.OfferStartDate].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.OfferStartDate].Text = Localize("From");
+                        e.Row.Cells[(int)RowIndex.OfferStartDate].Text = Localize("StartDate");
 
                         e.Row.Cells[(int)RowIndex.OfferEndDate].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.OfferEndDate].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.OfferEndDate].Text = Localize("To");
+                        e.Row.Cells[(int)RowIndex.OfferEndDate].Text = Localize("EndDate");
 
                         e.Row.Cells[(int)RowIndex.OfferAmount].Width = Unit.Percentage(10);
                         e.Row.Cells[(int)RowIndex.OfferAmount].CssClass = "text-left";
@@ -377,32 +396,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.CorpProps].Text = Localize("Properties");
 
 
-                        e.Row.Cells[(int)RowIndex.PrivateStatus].Width = Unit.Percentage(8);
+                        e.Row.Cells[(int)RowIndex.PrivateStatus].Width = Unit.Percentage(6);
                         e.Row.Cells[(int)RowIndex.PrivateStatus].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.PrivateStatus].Text = Localize("Private");
 
-                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(8);
+                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(6);
                         e.Row.Cells[(int)RowIndex.Action].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Action].Text = Localize("Action");
                     }
                     break;
-                //case DataControlRowType.Footer:
-                //    {
-                //        e.Row.Cells[(int)RowIndex.No].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.OfferMasterId].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.OfferName].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.OfferCode].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.OfferTypeName].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.OfferStartDate].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.OfferEndDate].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.OfferAmount].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.CorpProps].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.PrivateStatus].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.PropertyNames].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.Action].Visible = false;
-                //        e.Row.Cells[(int)RowIndex.Active].Visible = false;
-                //    }
-                //    break;
+
                 case DataControlRowType.DataRow:
                     {
                         e.Row.Cells[(int)RowIndex.No].Visible = false;
@@ -414,7 +417,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.OfferEndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.OfferAmount].Visible = true;
                         e.Row.Cells[(int)RowIndex.CorpProps].Visible = true;
-                        e.Row.Cells[(int)RowIndex.PrivateStatus].Visible = _objGroupPermission.VIEWASSIGNPLAYERPRIVATEOFFER;
+                        e.Row.Cells[(int)RowIndex.PrivateStatus].Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
                         e.Row.Cells[(int)RowIndex.PropertyNames].Visible = false;
                         e.Row.Cells[(int)RowIndex.Action].Visible = false;
                         e.Row.Cells[(int)RowIndex.Active].Visible = true;
@@ -423,10 +426,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.OfferName].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.OfferName].CssClass = "text-left";
 
-                        e.Row.Cells[(int)RowIndex.OfferCode].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.OfferCode].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.OfferCode].CssClass = "text-left";
 
-                        e.Row.Cells[(int)RowIndex.OfferTypeName].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.OfferTypeName].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.OfferTypeName].CssClass = "text-left";
 
                         e.Row.Cells[(int)RowIndex.OfferStartDate].Width = Unit.Percentage(12);
@@ -441,17 +444,24 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.CorpProps].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.CorpProps].CssClass = "text-left";
 
-                        e.Row.Cells[(int)RowIndex.PrivateStatus].Width = Unit.Percentage(8);
-                        e.Row.Cells[(int)RowIndex.PrivateStatus].CssClass = "text-left";
-
-                        //e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(8);
-                        //e.Row.Cells[(int)RowIndex.Action].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.PrivateStatus].Width = Unit.Percentage(6);
+                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(6);
 
                         e.Row.Cells[(int)RowIndex.OfferName].ToolTip = e.Row.Cells[(int)RowIndex.OfferName].Text;
+                        e.Row.Cells[(int)RowIndex.OfferCode].ToolTip = e.Row.Cells[(int)RowIndex.OfferCode].Text;
+                        e.Row.Cells[(int)RowIndex.OfferTypeName].ToolTip = e.Row.Cells[(int)RowIndex.OfferTypeName].Text;
                         e.Row.Cells[(int)RowIndex.CorpProps].ToolTip = e.Row.Cells[(int)RowIndex.PropertyNames].Text;
                         if (e.Row.Cells[(int)RowIndex.OfferName].Text.Length > 22)
                         {
                             e.Row.Cells[(int)RowIndex.OfferName].Text = $@"{e.Row.Cells[(int)RowIndex.OfferName].Text.Substring(0, 20)}..";
+                        }
+                        if (e.Row.Cells[(int)RowIndex.OfferCode].Text.Length > 22)
+                        {
+                            e.Row.Cells[(int)RowIndex.OfferCode].Text = $@"{e.Row.Cells[(int)RowIndex.OfferCode].Text.Substring(0, 20)}..";
+                        }
+                        if (e.Row.Cells[(int)RowIndex.OfferTypeName].Text.Length > 22)
+                        {
+                            e.Row.Cells[(int)RowIndex.OfferTypeName].Text = $@"{e.Row.Cells[(int)RowIndex.OfferTypeName].Text.Substring(0, 20)}..";
                         }
                         if (e.Row.Cells[(int)RowIndex.CorpProps].Text.Length > 22)
                         {
@@ -469,8 +479,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
             }
         }
-
-
 
         private string GetUIOfferName()
         {
@@ -497,13 +505,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                     dv.Sort = "PropertyDesc";
                     foreach (DataRowView row in dv)
                     {
-                        ListItem lsitem = new ListItem
+                        if (FilteredProperties == null || (FilteredProperties.Count > 0 && Convert.ToInt64(row["PropertyID"]).IsIn(FilteredProperties.ToArray())))
                         {
-                            Text = row["PropertyName"].ToString(),
-                            Value = row["PropertyID"].ToString()
-                        };
-                        listBox.Items.Add(lsitem);
-                        dv.Sort = "PropertyName";
+                            ListItem lsitem = new ListItem
+                            {
+                                Text = row["PropertyName"].ToString(),
+                                Value = row["PropertyID"].ToString()
+                            };
+                            listBox.Items.Add(lsitem);
+                            dv.Sort = "PropertyName";
+                        }
                     }
 
                     foreach (ListItem item in listBox.Items)
@@ -518,31 +529,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
-
-        //private List<int> GetUIGroupTypes()
-        //{
-        //    List<int> groupTypeIds = new List<int>();
-        //    var groupTypeSelectionCount = lstGroupTypeSearch.Items.Cast<ListItem>().Where(item => item.Selected).Count();
-        //    if (groupTypeSelectionCount > 0)
-        //    {
-        //        foreach (ListItem item in lstGroupTypeSearch.Items)
-        //        {
-        //            if (item.Selected)
-        //            {
-        //                groupTypeIds.Add(Convert.ToInt32(item.Value));
-        //            }
-        //        }
-        //    }
-        //    else
-        //    {
-        //        foreach (ListItem item in lstGroupTypeSearch.Items)
-        //        {
-        //            groupTypeIds.Add(Convert.ToInt32(item.Value));
-        //        }
-        //    }
-        //    return groupTypeIds;
-        //}
-
 
         private List<SearchOffer> GetUIOffers(int top = 1000, int skip = 0)
         {
@@ -597,19 +583,29 @@ namespace ATI.Loyalty.WebApp.UserControls
 
 
             bool? isPrivate;
-            if (_objGroupPermission.VIEWASSIGNPLAYERPRIVATEOFFER)
+            if (_objGroupPermission.MANAGEPRIVATEOFFER)
+            {
+                dvPrivateFilter.Visible = true;
                 if (ddlIsPrivate.SelectedIndex == 0)
                     isPrivate = null;
                 else
                     isPrivate = (ddlIsPrivate.SelectedValue.Equals("1")) ? true : false;
+            }
             else
+            {
+                dvPrivateFilter.Visible = false;
                 isPrivate = false;
-            lstMasterOffers = objOffer.GetNotAssignedOffer(playerID: 0, propertyIDs : string.IsNullOrEmpty(propertyIds) ? Session["ASSIGNEDPROPERTIES"].ToString() : propertyIds,
+            }
+            if(string.IsNullOrWhiteSpace(SelectedOfferIds) && SelectedOffers != null && SelectedOffers.Count > 0)
+            {
+                SelectedOfferIds = string.Join(",", SelectedOffers.Select(x => x.OfferMasterId));
+            }
+            lstMasterOffers = objOffer.GetNotAssignedOffer(playerID: 0, propertyIDs : string.IsNullOrEmpty(propertyIds) && FilteredProperties == null ? Session["ASSIGNEDPROPERTIES"].ToString() : propertyIds,
                                                            defaultPropertyID: defaultPropertyID, isPrivate : isPrivate, skip: skip, top: top, offerName: GetUIOfferName(), 
                                                            validFrom: validFrom, validTo: validTo, 
                                                            campaignCode: string.IsNullOrWhiteSpace(txtCampaignCode.Text) ? null : txtCampaignCode.Text, 
                                                            selectedOfferIds: SelectedOfferIds, 
-                                                           isAdvanceSearch: false);
+                                                           isAdvanceSearch: true);
 
             if (lstMasterOffers != null && lstMasterOffers.Count > 0)
             {
@@ -659,9 +655,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                             BucketStatuses = new[] { BucketStatus.Active },
                             CurrentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP])),
                             ExcludeDComp = true,
-                            ExcludeFreePlayBuckets = true,
+                            ExcludeFreePlayBuckets = false,
                             ExcludeTierPoint = true,
-                            ExcludePromo = true
+                            ExcludePromo = false
                         };
 
                         var response = BucketViewsHelper.Instance().ValidateBucketViews(request);
@@ -752,10 +748,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     formattedAmount.Replace('-', ' ');
                 }
-                //if (ViewState[PROMO_CURRENCY_SYMBOL] == null)
-                //{
-                //    ViewState[PROMO_CURRENCY_SYMBOL] = currencySymbol;
-                //}
             }
             else
             {
@@ -763,11 +755,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 var currencySymbol = GetNonPromoSymbol(config.ConfigValue1);
                 var amountStr = GetDecimalFormat(2, amount);
                 formattedAmount = string.Format("{0}{1}", currencySymbol?.ToString() ?? string.Empty, amountStr);
-
-                //if (ViewState[NON_PROMO_CURRENCY_SYMBOL] == null)
-                //{
-                //    ViewState[NON_PROMO_CURRENCY_SYMBOL] = currencySymbol;
-                //}
             }
 
             return formattedAmount;

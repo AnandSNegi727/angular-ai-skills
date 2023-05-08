@@ -10,7 +10,8 @@ using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Rewards.DAL.Utilities;
 using System.Data.SqlClient;
 using ATI.Loyalty.Common.Shared;
-
+using ATI.Loyalty.WebApp.Entity;
+using BoGroup = ATI.Loyalty.Models.BO.Group;
 namespace ATI.Loyalty.Doorman.DAL
 {
     public class DoormanDAL
@@ -914,137 +915,6 @@ namespace ATI.Loyalty.Doorman.DAL
             return false;
         }
 
-
-
-        public List<DoormanPatrons> GetAchieverInvitedPatronsUnsaved(long? RunID, long? doormanID)
-        {
-            List<DoormanPatrons> result = null;
-
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatronsUnsaved_Get);
-
-                db.AddInParameter(cmd, "@RunID", DbType.Int64, RunID);
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
-
-                result = new List<DoormanPatrons>();
-
-                using (var reader = db.ExecuteReader(cmd))
-                {
-                    while (reader.Read())
-                    {
-                        var data = new DoormanPatrons();
-
-                        //data.PlayerID = SafeDataUtil.SafeLong(reader["PlayerID"]);
-                        data.BlackListed = SafeDataUtil.SafeBool(reader["BlackListed"]);
-
-                        result.Add(data);
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                //RSTD: Exception
-            }
-
-            return result;
-        }
-
-        public List<DoormanPatrons> GetAchieverInvitedPatrons(long? RunID, long? doormanID)
-        {
-            List<DoormanPatrons> result = null;
-
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_Get);
-
-                db.AddInParameter(cmd, "@RunID", DbType.Int64, RunID);
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
-
-                result = new List<DoormanPatrons>();
-
-                using (var reader = db.ExecuteReader(cmd))
-                {
-                    while (reader.Read())
-                    {
-                        var data = new DoormanPatrons();
-
-                        //data.PlayerID = SafeDataUtil.SafeLong(reader["PlayerID"]);
-                        data.BlackListed = SafeDataUtil.SafeBool(reader["BlackListed"]);
-
-                        result.Add(data);
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                //RSTD: Exception
-            }
-
-            return result;
-        }
-
-        public List<DoormanPatronsRun> GetAchieverInvitedPatronsRun(long doormanID)
-        {
-            List<DoormanPatronsRun> result = null;
-
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatronsRun_Get);
-
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
-
-                result = new List<DoormanPatronsRun>();
-
-                using (var reader = db.ExecuteReader(cmd))
-                {
-                    while (reader.Read())
-                    {
-                        var data = new DoormanPatronsRun();
-
-                        data.ID = SafeDataUtil.SafeLong(reader["RunID"]);
-
-                        result.Add(data);
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                //RSTD: Exception
-            }
-
-            return result;
-        }
-
-        //public long ListInvitedPlayersCount(string universalPlayerId, long achieverId)
-        //{
-        //    long result = 0;
-
-        //    try
-        //    {
-        //        var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronInvitedEventsCount);
-
-        //        db.AddInParameter(cmd, "@UniversalPlayerID", DbType.String, universalPlayerId);
-        //        db.AddInParameter(cmd, "@AchieverID", DbType.Int64, achieverId);
-
-        //        result = 0;
-
-        //        using (var reader = db.ExecuteReader(cmd))
-        //        {
-        //            while (reader.Read())
-        //            {
-        //                result = SafeDataUtil.SafeLong(reader["Count"]);
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        //RSTD: Exception
-        //    }
-
-        //    return result;
-        //}
-
         public List<PlayerDoormanPatrons> ListPlayerInvitedEvents(string universalPlayerId, long doormanId, long pageSize, long pageIndex)
         {
             List<PlayerDoormanPatrons> result = null;
@@ -1148,7 +1018,6 @@ namespace ATI.Loyalty.Doorman.DAL
             return result;
         }
 
-
         public List<PlayerDoormanPatrons> GetInvitedPlayers(int startRows, int maxRows, long doormanID, Boolean Blacklist)
         {
             if (doormanID == 0)
@@ -1156,6 +1025,7 @@ namespace ATI.Loyalty.Doorman.DAL
             else
                 return ListInvitedPlayers(doormanID, Blacklist, maxRows, startRows / maxRows + 1);
         }
+
         public int GetInvitedPlayersCount(long doormanID, Boolean blacklist)
         {
             if (doormanID == 0)
@@ -1167,7 +1037,7 @@ namespace ATI.Loyalty.Doorman.DAL
         #endregion 
 
         #region Doorman Access
-        public DoormanAccess GetDoormanAccess(long doormanID)
+        public DoormanAccess GetDoormanAccess(long doormanID, long? selectedProperty)
         {
             DoormanAccess result = null;
 
@@ -1176,7 +1046,10 @@ namespace ATI.Loyalty.Doorman.DAL
                 var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_X_DoormanAccess_Get);
 
                 db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
-
+                if (selectedProperty.HasValue)
+                {
+                    db.AddInParameter(cmd, "@PropertyID", DbType.Int64, selectedProperty.Value);
+                }
                 result = new DoormanAccess();
 
                 using (var reader = db.ExecuteReader(cmd))
@@ -1186,6 +1059,9 @@ namespace ATI.Loyalty.Doorman.DAL
                         result.ID = SafeDataUtil.SafeLong(reader["ID"]);
                         result.ListBasedAccess = SafeDataUtil.SafeBool(reader["ListBasedAccess"]);
                         result.FreeEntryWithListAccess = SafeDataUtil.SafeBool(reader["FreeEntryWithListAccess"]);
+                        var groupNames = SafeDataUtil.SafeString(reader["GroupNames"]);
+                        var groupMasterIDs = SafeDataUtil.SafeString(reader["GroupMasterIDs"]);
+                        result.GroupModels = GetGroupModels(groupNames, groupMasterIDs);
                     }
                 }
             }
@@ -1196,6 +1072,32 @@ namespace ATI.Loyalty.Doorman.DAL
 
             return result;
         }
+
+        private List<GroupModel> GetGroupModels(string groupNames, string groupMasterIDs)
+        {
+            var groupModels = new List<GroupModel>();
+            if (string.IsNullOrEmpty(groupNames) || string.IsNullOrEmpty(groupMasterIDs))
+            {
+                return groupModels;
+            }
+            var groupNamesList = groupNames.Split(',').Where(x => !string.IsNullOrEmpty(x)).ToList();
+            var groupMasterIDsList = groupMasterIDs.Split(',').Where(x => !string.IsNullOrEmpty(x)).Select(x => Convert.ToInt32(x)).ToList();
+            if (groupNamesList.Count() != groupMasterIDsList.Count())
+            {
+                return groupModels;
+            }
+            Enumerable.Range(0, groupNamesList.Count()).ToList().ForEach(i => {
+                var grpModel = new GroupModel()
+                {
+                    GroupName = groupNamesList[i],
+                    GroupMasterID = groupMasterIDsList[i],
+                    Active = true
+                };
+                groupModels.Add(grpModel);
+            });
+            return groupModels;
+        }
+
         public void UpdateDoormanAccess(DoormanAccess one)
         {
             try
@@ -1215,6 +1117,68 @@ namespace ATI.Loyalty.Doorman.DAL
                 throw ex;
             }
         }
+
+        public void UpdateDoormanGroups(BoGroup.GroupOptionBenefitRequest groupOptionBenefitRequest, List<GroupModel> groupModels, int userId)
+        {
+            try
+            {
+                var tOtherBenefitTypeID = new DataTable();
+                tOtherBenefitTypeID.Columns.Add("BenefitID", typeof(int));
+                tOtherBenefitTypeID.Columns.Add("OtherBenefitTypeID", typeof(long));
+                tOtherBenefitTypeID.Columns.Add("GroupMultiplier", typeof(decimal));
+                foreach(var groupBenefit in groupOptionBenefitRequest.GroupBenefits)
+                {
+                    var tOtherBenefitTypeIdRow = tOtherBenefitTypeID.NewRow();
+                    tOtherBenefitTypeIdRow["BenefitID"] = groupBenefit.BenefitID;
+                    tOtherBenefitTypeIdRow["OtherBenefitTypeID"] = groupBenefit.OtherBenefitTypeID;
+                    tOtherBenefitTypeID.Rows.Add(tOtherBenefitTypeIdRow);
+                }
+                var tGroupMasterID = new DataTable();
+                tGroupMasterID.Columns.Add("GroupMasterID", typeof(int));
+                foreach (var groupModel in groupModels)
+                {
+                    var tGroupMasterIDRow = tGroupMasterID.NewRow();
+                    tGroupMasterIDRow["GroupMasterID"] = groupModel.GroupMasterID;
+                    tGroupMasterID.Rows.Add(tGroupMasterIDRow);
+                }
+                using (SqlConnection con = new SqlConnection(db.ConnectionString))
+                {
+                    SqlTransaction transaction;
+                    if (con.State == ConnectionState.Closed)
+                    {
+                        con.Open();
+                    }
+                    transaction = con.BeginTransaction();
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = DBCommands.usp_GroupOtherBenefits_mrg;
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.Transaction = transaction;
+                        cmd.Parameters.AddWithValue("@GroupMasterID", tGroupMasterID);
+                        cmd.Parameters.AddWithValue("@OtherBenefitTypeIDs", tOtherBenefitTypeID);
+                        cmd.Parameters.Add(new SqlParameter("@IsMultiGroupAllowed", 1));
+                        cmd.Parameters.Add(new SqlParameter("@UserId", userId));
+                        cmd.Parameters.Add(new SqlParameter("@BenefitDateTime", groupOptionBenefitRequest.BenefitDateTime));
+                        try
+                        {
+                            cmd.ExecuteNonQuery();
+                            transaction.Commit();
+                        }
+                        catch (Exception)
+                        {
+                            transaction.Rollback();
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
         #endregion
 
     }

@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ATI.Loyalty.WebApp.Entity
+{
+    public class GroupBalanceUIModel
+    {
+        public string UniversalPlayerID { get; set; }
+        public string PropertyName { get; set; }
+        public DateTime TransactionDateTime { get; set; }
+        public string TransactionType { get; set; }
+        public string TransctionAmount { get; set; }
+        public string AvailableBalance { get; set; }
+        public string Status { get; set; }
+        public string TransactionAmountToolTip { get; set; }
+        public string AvailableBalanceToolTip { get; set; }
+    }
+}

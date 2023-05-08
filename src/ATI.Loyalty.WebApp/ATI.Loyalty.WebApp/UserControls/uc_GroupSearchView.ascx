@@ -87,7 +87,7 @@
                         <div class="col col-md">
                             <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
                                 <div class="row align-items-center p-1">
-                                    <div class="col-2">
+                                    <div class="col-2 col-md-2 col-sm-2 text-left">
                                         <asp:Label runat="server" Text="<%$Resources:GroupName %>" Visible="true" />
                                         <asp:TextBox ID="txtGroupName" runat="server" CssClass="form-control form-control-sm" placeholder="<%$Resources:GroupName %>" ToolTip="<%$Resources:GroupName %>" TextMode="Search" autocomplete="off"></asp:TextBox>
                                     </div>
@@ -99,11 +99,11 @@
                                         <asp:HiddenField runat="server" ID="hdnFewSelected" Value="<%$Resources:Global, Selected %>" />
                                         <asp:HiddenField runat="server" ID="hdnSelectAll" Value="<%$Resources:Global, SelectAll %>" />
                                     </div>
-                                    <div class="col-2">
+                                    <div class="col-2 col-md-2 col-sm-2 text-left">
                                         <asp:Label runat="server" Text="<%$Resources:ContactName %>" Visible="true" />
                                         <asp:TextBox ID="txtContactName" runat="server" CssClass="form-control form-control-sm" placeholder="<%$Resources:ContactName %>" TextMode="Search" autocomplete="off" ToolTip="<%$Resources:ContactName %>"></asp:TextBox>
                                     </div>
-                                    <div class="col-2">
+                                    <div class="col-2 col-md-2 col-sm-2 text-left">
                                         <asp:Label runat="server" Text="<%$Resources:StartDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="startDate">
                                             <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:StartDate %>" />
@@ -112,7 +112,7 @@
                                             </span>
                                         </div>
                                     </div>
-                                    <div class="col-2">
+                                    <div class="col-2 col-md-2 col-sm-2 text-left">
                                         <asp:Label runat="server" Text="<%$Resources:EndDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="endDate">
                                             <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:EndDate %>" />
@@ -121,7 +121,7 @@
                                             </span>
                                         </div>
                                     </div>
-                                    <div class="col-2">
+                                    <div class="col-2 col-md-2 col-sm-2 text-left">
                                         <asp:Label runat="server" Text="<%$Resources:Status %>" Visible="true" ID="lblStatus"/>
                                         <asp:DropDownList ID="ddlStatuses" runat="server" CssClass="form-control form-control-sm" ToolTip="<%$Resources:Status %>">
                                             <asp:ListItem Value="-1" Text="<%$Resources:All %>"></asp:ListItem>
@@ -145,7 +145,7 @@
                                             OnPageIndexChanging="grid_GroupList_OnPageIndexChanging"
                                             OnCheckBoxClick="grid_GroupList_CheckBoxClick"
                                             OnRowDataBound="grid_GroupList_RowDataBound" 
-                                            ActionVisible="false" CheckBoxVisible="false" 
+                                            ActionVisible="false" CheckBoxVisible="true" 
                                             OnCheckedChanged="chkActive_CheckedChanged"
                                             OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
                                             OnPositiveClicking="grid_GroupList_ViewClicking"
@@ -155,7 +155,8 @@
                                             PositiveActionVisible="true"
                                             EmptyDataText="<%$Resources:NoGroupsFound %>"
                                             PageSize="10"
-                                            ActionPositiveText="<%$Resources:View %>" 
+                                            ActionPositiveText="<%$Resources:View %>"
+                                            ShowFooter ="false"
                                              />
                                     </div>
                                 </div>

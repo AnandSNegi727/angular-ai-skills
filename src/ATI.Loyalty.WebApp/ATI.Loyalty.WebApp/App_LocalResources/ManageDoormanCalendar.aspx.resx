@@ -138,6 +138,15 @@
   <data name="btnAddPlayer" xml:space="preserve">
     <value>Add Player</value>
   </data>
+  <data name="btnAddGroup" xml:space="preserve">
+    <value>Add/Remove Groups</value>
+  </data>
+  <data name="SelectTxt" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="SelectGroupsTxt" xml:space="preserve">
+    <value>Select Groups</value>
+  </data>
   <data name="btnClearList" xml:space="preserve">
     <value>Clear List</value>
   </data>

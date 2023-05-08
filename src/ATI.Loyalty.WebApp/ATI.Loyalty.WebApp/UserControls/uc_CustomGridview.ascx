@@ -1,9 +1,4 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_CustomGridview.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_CustomGridview" %>
-<link href="CSS/font-awesome.min.css" rel="stylesheet" />
-<script type="text/javascript" src="../JS/jquery.min.js"></script>
-<script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
-<!-- jQuery UI 1.11.4 -->
-<script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
 
 <div id="dvGrid" class="table-responsive p-0 gridview">
     <asp:GridView ID="uc_GridView" runat="server" AllowSorting="true" ShowHeaderWhenEmpty="true"

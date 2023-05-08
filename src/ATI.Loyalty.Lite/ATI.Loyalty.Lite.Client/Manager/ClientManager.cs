@@ -1457,7 +1457,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();
 
         public static bool IsIdImageScanEnabled { get; set; } = false;
-        
+
         public static List<Offer> allOffer { get; set; }
 
         /// <summary>
@@ -8247,7 +8247,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// DataSet.
         /// </returns>
-        public DataSet GetScanDataByKey(string ScanDataKey,long propertyId)
+        public DataSet GetScanDataByKey(string ScanDataKey, long propertyId)
         {
             DataSet returnValue = new DataSet();
             try
@@ -10813,7 +10813,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             catch (Exception ex)
             {
-                logEvent(LogLevel.ERROR, $"Error in Client Manager { MethodBase.GetCurrentMethod().Name} :: " + ex);
+                logEvent(LogLevel.ERROR, $"Error in Client Manager {MethodBase.GetCurrentMethod().Name} :: " + ex);
             }
 
             return totalBalance;
@@ -10829,7 +10829,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             catch (Exception ex)
             {
-                logEvent(LogLevel.ERROR, $"Error in Client Manager { MethodBase.GetCurrentMethod().Name} :: " + ex);
+                logEvent(LogLevel.ERROR, $"Error in Client Manager {MethodBase.GetCurrentMethod().Name} :: " + ex);
             }
 
             return bucketViewBalance;
@@ -11291,6 +11291,11 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return ATILoyaltyLiteService.GetPropertyTimeZoneInfo(propertyId);
         }
 
+        public DateTimeOffset? GetPropertyTimeZoneDate(string timeZone, DateTime dateTime)
+        {
+            return ATILoyaltyLiteService.GetPropertyTimeZoneDate(timeZone, dateTime);
+        }
+
         public void PublishMessageToOutbound(DataSet ds)
         {
             ATILoyaltyLiteService.PublishMessageToOutbound(ds, LoggedInUserId);
@@ -11346,7 +11351,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             DataSet ds = new DataSet();
             try
             {
-                ds = ATILoyaltyLiteService.RemoveOfferFromMultiPlePlayers(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource, ipAddress, comment,reasonId ,overrideTypeId);
+                ds = ATILoyaltyLiteService.RemoveOfferFromMultiPlePlayers(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource, ipAddress, comment, reasonId, overrideTypeId);
             }
             catch (Exception ex)
             {
@@ -11354,6 +11359,20 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
 
             return ds;
+        }
+
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        {
+            List<PlayerGroupParticipationFlags> result = new List<PlayerGroupParticipationFlags>();
+            try
+            {
+                result = ATILoyaltyLiteService.GetPlayerGroupParticipationFlags(playerId, todayDate);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerGroupParticipationFlags :: " + ex.ToString());
+            }
+            return result;
         }
     }
 

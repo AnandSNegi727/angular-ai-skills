@@ -466,7 +466,8 @@ namespace ATI.Loyalty.WebApp
                 dvEventBlock.Visible = objGroupPermissionInfo.EBM_EVENTBLOCKVIEW;
                 dvPlayPlus.Visible = objGroupPermissionInfo.VIEWPLAYPLUS;
                 dvDiscounts.Visible = objGroupPermissionInfo.VIEWPLAYERDISCOUNTS;
-                
+                dvGroups.Visible = objGroupPermissionInfo.VIEWPLAYERGROUPSTAB;
+
                 SessionInfo objSessionInfoNew = new SessionInfo();
                 objSessionInfoNew = (SessionInfo)Session["UserSessionData"];
                 _loginName = objSessionInfoNew.LoginName;
@@ -569,7 +570,7 @@ namespace ATI.Loyalty.WebApp
                             Session[IS_CREDIT_OR_LIMITED] = lstPlayerInfo[0].IsCreditOrLimited;
                             Session[IS_CREDIT] = lstPlayerInfo[0].IsCredit;
                             Session[IS_LIMITED] = lstPlayerInfo[0].IsLimited;
-                            ViewState[MERGE_SURVIVOR] = lstPlayerInfo[0].SurvivorPlayerId;
+                            ViewState[MERGE_SURVIVOR] = lstPlayerInfo[0].SurvivorPlayerId.Trim();
                             Label lbl = (Label)Master.FindControl(LBL_CONTENT);
                             string UvPlayerId = lstPlayerInfo[0].IdentificationValue;
 

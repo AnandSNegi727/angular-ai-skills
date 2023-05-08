@@ -79,17 +79,22 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            int masterGroupId = 0;
+            var masterGroup = (ATI.Loyalty.Models.BO.Group.Group)Session["GroupInfo"];
+            if (masterGroup != null)
+            {
+                masterGroupId = masterGroup.GroupMasterID;
+            }
             if (!IsPostBack)
             {
-                lblErrorMainMessage.Text = String.Empty;
-                int masterGroupId = 0;
-                var masterGroup = (ATI.Loyalty.Models.BO.Group.Group)Session["GroupInfo"];
-                if (masterGroup != null)
-                {
-                    masterGroupId = masterGroup.GroupMasterID;
-                }
+                lblErrorMainMessage.Text = String.Empty;             
                 GetContactTypes();
                 BindExistingContactPersons(masterGroupId);
+            }
+            else
+            {
+                BindGroupContactsGrid(ToDataTable(GroupContacts));
+                BindSearchContactsGrid(ToDataTable(MasterContacts));
             }
         }
 
@@ -172,6 +177,12 @@ namespace ATI.Loyalty.WebApp
             DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
             HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
             int.TryParse(hdnRowIndex.Value, out int rowIndex);
+            int masterGroupId = 0;
+            var masterGroup = (ATI.Loyalty.Models.BO.Group.Group)Session["GroupInfo"];
+            if (masterGroup != null)
+            {
+                masterGroupId = masterGroup.GroupMasterID;
+            }
             if (GroupContacts?.Any() == true)
             {
                 var deletedGroupContact = GroupContacts[rowIndex - 1];
@@ -184,7 +195,7 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
                 //Put the data
-                long result = ApiHelper.RestApiAccess.AddContactsToGroup(GroupContacts.Select(x => x.ContactID).ToList(), 1);//to do put here the groupId
+                long result = ApiHelper.RestApiAccess.AddContactsToGroup(GroupContacts.Select(x => x.ContactID).ToList(), masterGroupId);
                 if (result > 0)
                 {
                     BindGroupContactsGrid(ToDataTable(GroupContacts));
@@ -264,7 +275,7 @@ namespace ATI.Loyalty.WebApp
             List<Contacts> lstPointOfContacts = new List<Contacts>();
             try
             {
-                lstPointOfContacts = ApiHelper.RestApiAccess.GetMasterContactTypes(null, null, null, 50, skip);
+                lstPointOfContacts = ApiHelper.RestApiAccess.GetMasterContactTypes(!string.IsNullOrEmpty(txtSearchContact.Text.Trim()) ? txtSearchContact.Text : null, null, null, 50, skip);
                 foreach (Contacts contact in lstPointOfContacts)
                 {
                     contact.ContactType = ContactTypes?.FirstOrDefault(x => x.ContactTypeID == contact.ContactTypeID)?.ContactTypeName;
@@ -295,7 +306,6 @@ namespace ATI.Loyalty.WebApp
 
         private void BindGroupContactsGrid(DataTable dt)
         {
-            GroupContactsGrid.DataSource = null;
             GroupContactsGrid.DataSource = dt;
             GroupContactsGrid.DataKeyNames = new string[] { "ContactID" };
             GroupContactsGrid.DataBind();
@@ -303,7 +313,6 @@ namespace ATI.Loyalty.WebApp
 
         private void BindSearchContactsGrid(DataTable dt)
         {
-            SearchContactGrid.DataSource = null;
             SearchContactGrid.DataSource = dt;
             SearchContactGrid.DataKeyNames = new string[] { "ContactID" };
             SearchContactGrid.DataBind();
@@ -655,7 +664,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<Contacts> contacts = ApiHelper.RestApiAccess.GetMasterContactTypes(txtSearchContact.Text, txtSearchEmail.Text, txtSearchPhone.Text, 50, 0);
+                List<Contacts> contacts = ApiHelper.RestApiAccess.GetMasterContactTypes(txtSearchContact.Text.Trim(), txtSearchEmail.Text, txtSearchPhone.Text, 50, 0);
                 foreach (Contacts contact in contacts)
                 {
                     contact.ContactType = ContactTypes?.Where(x => x.ContactTypeID == contact.ContactTypeID)?.FirstOrDefault().ContactTypeName;

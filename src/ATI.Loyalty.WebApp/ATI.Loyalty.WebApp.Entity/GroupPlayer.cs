@@ -8,7 +8,9 @@ namespace ATI.Loyalty.WebApp.Entity
         public long Id { get; set; }
         public string UniversalPlayerID { get; set; }
         public string PlayerName { get; set; }
-        public bool Earner { get; set; }
-        public bool Redeemer { get; set; }
+        public string Earner { get; set; }
+        public string Redeemer { get; set; }
+        public bool IsEarner { get; set; }
+        public bool IsRedeemer { get; set; }
     }
 }

@@ -360,6 +360,15 @@
                                                     <Border Height="25" Width="25" Background="#303F9F" Margin="5" Name="brdMergeError" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="MR"  MouseLeftButtonUp="MR_OnMouseLeftButtonUp" FontWeight="Bold" ToolTip="{x:Static shared:GlobalConstants.MergeErrorFlag}"/>
                                                     </Border>
+                                                    <Border Height="25" Width="25" Background="#B3E5FC" Margin="5" Name="btnGe" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="GE"  FontWeight="Bold" ToolTip="Group Earner"/>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#0277BD" Margin="5" Name="btnGr" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="GR"  FontWeight="Bold" ToolTip="Group Redeemer"/>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#3333CC" Margin="5" Name="btnGp" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="GP"  FontWeight="Bold" ToolTip="Group Participant"/>
+                                                    </Border>
                                                 </StackPanel>
                                                 <Grid >
                                                     <Grid.ColumnDefinitions>
@@ -828,6 +837,15 @@
                                                     <StackPanel Orientation="Vertical" Name="ViewManagePlayerExclusionsStackPanel">
                                                         <StackPanel VerticalAlignment="Center" Height="25" Background="#FFFFFF">
                                                             <TextBlock Name="ViewManagePlayerExclusionsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Manage Player Exclusions</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="30">
+                                                    <StackPanel Orientation="Vertical" Name="ViewPlayerGroupsStackPanel">
+                                                        <StackPanel VerticalAlignment="Center" Height="25" Background="#FFFFFF">
+                                                            <TextBlock Name="ViewPlayerGroupsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Groups</TextBlock>
                                                         </StackPanel>
                                                         <StackPanel  Background="#DAD9D9" Height="3">
                                                         </StackPanel>

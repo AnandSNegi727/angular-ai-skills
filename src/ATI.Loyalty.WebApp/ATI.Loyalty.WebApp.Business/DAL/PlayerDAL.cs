@@ -4,6 +4,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
@@ -889,7 +890,7 @@ namespace ATI.Loyalty.WebApp.Business
                         objPlayerInfo.JoinDate = DataParser.GetSafeDateTime(dataReader, "MemberSince", DateTime.MinValue);
                         objPlayerInfo.DATEOFBIRTH = DataParser.GetSafeDateTime(dataReader, "BirthDate", DateTime.MinValue);
                         objPlayerInfo.IsPlayerMerged = DataParser.GetSafeBool(dataReader, "IsMergedPayer", false);
-                        objPlayerInfo.SurvivorPlayerId = DataParser.GetSafeString(dataReader, "SurvivorPlayerId", string.Empty);
+                        objPlayerInfo.SurvivorPlayerId = DataParser.GetSafeString(dataReader, "SurvivorPlayerId", string.Empty).Trim();
                         objPlayerInfo.IsDiscreet = (dataReader["IsDiscreet"] != DBNull.Value);
                         objPlayerInfo.EnrollmentPropertyId = DataParser.GetSafeLong(dataReader, "EnrollmentPropertyId", 0);
                         objPlayerInfo.EnrollmentTypeId = DataParser.GetSafeLong(dataReader, "EnrollmentTypeId", 0);
@@ -2440,6 +2441,49 @@ namespace ATI.Loyalty.WebApp.Business
         }
 
         #endregion
+
+        /// <summary>
+        /// Gets the player group participation flags.
+        /// </summary>
+        /// <param name="playerId">The player identifier.</param>
+        /// <returns></returns>
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        {
+            List<PlayerGroupParticipationFlags> lstPlayerGroupFlags = new List<PlayerGroupParticipationFlags>();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+
+            DbCommand dbCommand = db.GetStoredProcCommand("Player.usp_PlayerGroupsEarnerRedeemer_sel");
+            db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
+            db.AddInParameter(dbCommand, "@ReferenceDate", DbType.Date, todayDate.Date);
+
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    while (dataReader != null && dataReader.Read())
+                    {
+                        lstPlayerGroupFlags.Add(
+                            new PlayerGroupParticipationFlags()
+                            {
+                                IsEarner = DataParser.GetSafeBool(dataReader, "IsEarner", false),
+                                IsRedeemer = DataParser.GetSafeBool(dataReader, "IsRedeemer", false),
+                                GroupMasterID = DataParser.GetSafeInt(dataReader, "GroupMasterID",-1),
+                                GroupName = DataParser.GetSafeString(dataReader, "GroupName", string.Empty),
+                                GroupStartDate = DataParser.GetSafeDateTime(dataReader, "GroupStartDate", DateTime.MinValue),
+                                GroupEndDate = DataParser.GetSafeDateTime(dataReader, "GroupEndDate", DateTime.MinValue),
+                                GroupTypeName = DataParser.GetSafeString(dataReader, "GroupTypeName",string.Empty),
+                            }
+                         );
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetPlayerGroupParticipationFlags", "PlayerDAL", ex.Message);
+            }
+            return lstPlayerGroupFlags;
+        }
 
         /// <summary>
         /// Determines whether this instance [can print expire date] the specified ln player identifier.

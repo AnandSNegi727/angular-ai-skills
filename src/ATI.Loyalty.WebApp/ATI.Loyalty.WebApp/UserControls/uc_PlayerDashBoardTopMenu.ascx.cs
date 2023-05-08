@@ -505,6 +505,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 case "33":
                     Redirect("DashboardProfitability.aspx");
                     break;
+                case "34":
+                    Redirect("DashboardPlayerGroups.aspx");
+                    break;
             }
         }
 
@@ -647,6 +650,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                         a1nkProfitability.Attributes.Add("class", "nav-link active");
                         break;
                     }
+                case "34":
+                case "dashboardplayergroups":
+                    {
+                        alnkGroups.Attributes.Add("class", "nav-link active");
+                        break;
+                    }
             }
         }
 
@@ -782,6 +791,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 alnkTierHistory.Visible = groupPermissionInfo.VIEWTIERHISTORYTAB;
                 alnkTrips.Visible = groupPermissionInfo.VIEWTRIPSTAB;
                 alnkContactInformation.Visible = groupPermissionInfo.VIEWCONTACTINFOTAB;
+                alnkGroups.Visible = groupPermissionInfo.VIEWPLAYERGROUPSTAB;
 
                 long propertyId = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : 0;
                 playerID = Session[PLAYER_ID] != null ? Convert.ToInt64(Session[PLAYER_ID].ToString()) : 0;
@@ -1031,6 +1041,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ddlDeleteExclusionReason.Style.Add("display", "none");
                     ddlIssueComp.Style.Add(DISPLAY, NONE);
                     ddlBucketReason.Style.Add(DISPLAY, NONE);
+                    ddlAdjustGroupRewardBalanceReason.Style.Add(DISPLAY, NONE);
 
                     //Overriding for Issue Comp as Secondary Auth is required in case the Limits are exhausted.
                     if (Session[PLAYER_FUNCTION] != null)
@@ -1121,6 +1132,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                         case OverRideType.BucketActivation:
                             ddlBucketReason.Style.Add(DISPLAY, BLOCK);
                             break;
+                        case OverRideType.AdjustCorporateRewardBalance:
+                            ddlAdjustGroupRewardBalanceReason.Style.Add(DISPLAY, BLOCK);
+                            break;
                     }
                 }
                 catch (Exception ex)
@@ -1154,6 +1168,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             BindOverRideReasons(ddlDeleteExclusionReason, OverRideType.DeleteExclusion, overridereasonsList);
             BindOverRideReasons(ddlIssueComp, OverRideType.IssueComp, overridereasonsList);
             BindOverRideReasons(ddlBucketReason, OverRideType.BucketActivation, overridereasonsList);
+            BindOverRideReasons(ddlAdjustGroupRewardBalanceReason, OverRideType.AdjustCorporateRewardBalance, overridereasonsList);
 
             ddlTierReason.DataSource = objPlayerManager.GetTierReasonLookup();
             ddlTierReason.DataTextField = "TierReason";
@@ -1732,6 +1747,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                             );
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), "Timer", "launchWindow1('#dialog3','ViewExclusions_Popup.aspx?Child=14','Exclusions Management'," + lnPlayerId.ToString() + ");", true);
                         break;
+                    case OverRideType.AdjustCorporateRewardBalance:
+                        Response.Redirect($"GroupBalanceRundown.aspx?tab=5", false);
+                        break;
 
                     default:
                         ErrorLoggerDAL.ErrorLog(DO_OVERRIDE_ACTION, "DashBoard", "Unknown Override Type");
@@ -1867,6 +1885,8 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     case OverRideType.BucketActivation:
                         return ddlBucketReason.SelectedValue;
+                    case OverRideType.AdjustCorporateRewardBalance:
+                        return ddlAdjustGroupRewardBalanceReason.SelectedValue;
 
                     default:
                         return GlobalConstants.ZERO;

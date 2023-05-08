@@ -83,9 +83,12 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="PlayerID">The player identifier.</param>
         /// <param name="status">The status.</param>
         /// <returns>List of bucket wards</returns>
-        public List<BucketAward> GetNotAssignedBucketAward(long PlayerID, string status, int recordSkip, int recordCount, bool? isPrivate, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, DateTime? startDate = null, DateTime? endDate = null)
+        public List<BucketAward> GetNotAssignedBucketAward(long PlayerID, string status, int recordSkip, int recordCount, bool? isPrivate, List<short> bucketViewId = null,
+                                                           List<int> propertyIds = null, string bucketAwardName = null, DateTime? startDate = null, DateTime? endDate = null,
+                                                           List<long> awardIds = null, bool? isKiosk = null,  bool isAdvanceSearch = false)
         {
-            return _dashboardBucketDAL.GetNotAssignedBucketAward(PlayerID, status, recordSkip, recordCount,isPrivate, bucketViewId, propertyIds, bucketAwardName, startDate , endDate);
+            return _dashboardBucketDAL.GetNotAssignedBucketAward(PlayerID, status, recordSkip, recordCount,isPrivate, bucketViewId, propertyIds, 
+                                                                 bucketAwardName, startDate , endDate, awardIds, isKiosk, isAdvanceSearch);
         }
 
         /// <summary>
