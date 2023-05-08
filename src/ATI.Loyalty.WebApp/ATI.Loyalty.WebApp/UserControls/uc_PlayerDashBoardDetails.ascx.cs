@@ -4849,7 +4849,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             if (e.Item.ItemType == ListItemType.AlternatingItem || e.Item.ItemType == ListItemType.Item)
             {
-                if (!objGroupPermission.GROUPMANAGEMENT)
+                if (!objGroupPermission.VIEWGROUPMANAGEMENT)
                 {
                     LinkButton lnkGroupName = (LinkButton)e.Item.FindControl("lnkGroupName");
                     lnkGroupName.Enabled = false;
