@@ -1532,13 +1532,13 @@
                                                     <table style="width: 100%; table-layout: fixed;" class="table table-head-fixed text-nowrap">
                                                         <tr>
                                                             <th><asp:Label runat="server" ID="lblHeaderGroupName" Visible="true"
-                                                                Text="<%$Resources:GroupName%>" /></th>
+                                                                Text="<%$Resources:GroupName%>" Width="30%" CssClass="text-left"/></th>
                                                             <th><asp:Label runat="server" ID="lblHeaderGroupTypeName" Visible="true"
-                                                                Text="<%$Resources:GroupTypeName%>" /></th>
+                                                                Text="<%$Resources:GroupTypeName%>" Width="30%" CssClass="text-left"/></th>
                                                             <th><asp:Label runat="server" ID="lblHeaderGroupStartDate" Visible="true"
-                                                                Text="<%$Resources:GroupStartDate%>" /></th>
+                                                                Text="<%$Resources:GroupStartDate%>" Width="20%" CssClass="text-left"/></th>
                                                             <th><asp:Label runat="server" ID="lblHeaderGroupEndDate" Visible="true"
-                                                                Text="<%$Resources:GroupEndDate%>" /></th>
+                                                                Text="<%$Resources:GroupEndDate%>" Width="20%" CssClass="text-left"/></th>
                                                         </tr>
                                                 </HeaderTemplate>
 
@@ -1546,16 +1546,18 @@
                                                     <tr>
                                                         <td>
                                                             <asp:Label runat="server" ID="lblGroupMasterId" Visible="false"
-                                                                Text='<%# Eval("GroupMasterID") %>' />
-                                                            <asp:LinkButton runat="server" Enabled="true" ID="lnkGroupName" Text='<%# Eval("GroupName") %>'
-                                                                Visible="true" CommandArgument='<%#Eval("GroupMasterID") %>' CssClass="nav-link"/>
+                                                                Text='<%# Eval("GroupMasterID") %>' CssClass="text-left"/>
+                                                            <asp:LinkButton runat="server" Enabled="true" ID="lnkGroupName" Text='<%# Eval("GroupName").ToString().Length > 22 ? 
+                                                                    Eval("GroupName").ToString().Substring(0,20)+ ".." : Eval("GroupName") %>'
+                                                                Visible="true" CommandArgument='<%#Eval("GroupMasterID") %>' ToolTip ='<%# Eval("GroupName")%>' Width="30%" CssClass="text-left"/>
                                                         </td>
-                                                            <td><asp:Label runat="server" ID="lblHeaderGroupTypeName" Visible="true"
-                                                                Text='<%# Eval("GroupTypeName") %>' /></td>
+                                                            <td><asp:Label runat="server" ID="lblHeaderGroupTypeName" Visible="true" Text='<%# Eval("GroupTypeName").ToString().Length > 22 
+                                                                        ? Eval("GroupTypeName").ToString().Substring(0,20)+ ".." : Eval("GroupTypeName") %>'
+                                                                ToolTip='<%# Eval("GroupTypeName") %>' Width="30%" CssClass="text-left"/></td>
                                                             <td><asp:Label runat="server" ID="lblHeaderGroupStartDate" Visible="true"
-                                                                Text='<%# Convert.ToDateTime(Eval("GroupStartDate")).ToShortDateString() %>' /></td>
+                                                                Text='<%# Convert.ToDateTime(Eval("GroupStartDate")).ToShortDateString() %>' Width="20%" CssClass="text-left"/></td>
                                                             <td><asp:Label runat="server" ID="lblHeaderGroupEndDate" Visible="true"
-                                                                Text='<%# Convert.ToDateTime(Eval("GroupEndDate")).ToShortDateString() %>' /></td>
+                                                                Text='<%# Convert.ToDateTime(Eval("GroupEndDate")).ToShortDateString() %>' Width="20%" CssClass="text-left"/></td>
                                                     </tr>
                                                 </ItemTemplate>
                                                 <FooterTemplate>
