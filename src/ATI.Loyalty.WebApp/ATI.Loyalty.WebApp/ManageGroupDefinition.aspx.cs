@@ -116,9 +116,9 @@ namespace ATI.Loyalty.WebApp
 
         private void HandleEditGroup()
         {
+            Session["GroupRewardBenefitId"] = null;
             if (Session["GroupMasterId"] != null && Convert.ToInt32(Session["GroupMasterId"]) > 0)
-            {
-                Session["GroupRewardBenefitId"]=null;
+            {               
                 var groupId = GroupEditId = Convert.ToInt32(Session["GroupMasterId"]);
 
                 groupForEdit = ApiHelper.RestApiAccess.GetGroupById(groupId);
