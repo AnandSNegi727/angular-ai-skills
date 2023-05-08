@@ -1,5 +1,6 @@
 ﻿using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.Messages;
+using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
@@ -408,11 +409,12 @@ namespace ATI.Loyalty.WebApp
                 if (players.IsNullOrEmpty()) return;
                 ProcessBulkoperation(players);
                 #region Assigning offers immediately after the group has started
-                if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value < DateTime.Now)
+                DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
+                if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
                 {
                     GroupBenefitsAssignmentRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRequest();
                     benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
-                    benefitsAssignmentRequest.CurrentDate = DateTime.Now;
+                    benefitsAssignmentRequest.CurrentDate = currentDefaultPropertyDateTime;
                     benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
                     benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
                     ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.AssignGroupBenefits);
@@ -425,6 +427,13 @@ namespace ATI.Loyalty.WebApp
                 ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog("UploadPlayerList", "ManageGroupPatrons", ex.Message);
             }
+        }
+
+        private DateTime GetCurrentDefaultPropertyDateTime()
+        {
+            long propID = Convert.ToInt64(Session["DefaultProp"]);
+            var currentPropertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
+            return currentPropertyDateTime;
         }
 
         private void AddRemovePlyer(bool isRemove, bool isClearList = false)
@@ -460,11 +469,12 @@ namespace ATI.Loyalty.WebApp
                     var result = ApiHelper.RestApiAccess.AddPlayersToGroup(GroupMasterId, patrons, out errorMessage);
                     ShowActionMessage(result, ADD, errorMessage);
                     #region Assign Benefits To Player
-                    if(GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value < DateTime.Now)
+                    DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
+                    if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
                     {
                         GroupBenefitsAssignmentRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRequest();
                         benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
-                        benefitsAssignmentRequest.CurrentDate = DateTime.Now;
+                        benefitsAssignmentRequest.CurrentDate = currentDefaultPropertyDateTime;
                         benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
                         benefitsAssignmentRequest.PlayerID = _objManager.GetPlayerId(txtPlayer.Text.Trim());
                         benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
