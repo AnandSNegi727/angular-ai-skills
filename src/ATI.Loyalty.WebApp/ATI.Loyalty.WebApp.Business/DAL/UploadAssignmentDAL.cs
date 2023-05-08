@@ -123,7 +123,7 @@ namespace BUSINESS.DAL
 
                 if (obj != null)
                 {
-                    saved = (long)obj;
+                    saved = (obj == DBNull.Value) ? 0 : Convert.ToInt64(obj);
                     InsertHostFileUploadInBulk(filePath, saved);
                     UpdateHostFileUploadCount(saved);
                 }
@@ -145,10 +145,7 @@ namespace BUSINESS.DAL
             {
                 var obj = _db.ExecuteScalar(dbCommand);
 
-                if (obj != null)
-                {
-                    saved = (long)obj;
-                }
+                saved = (obj == DBNull.Value) ? 0 : Convert.ToInt64(obj);
             }
             catch (Exception ex)
             {
@@ -167,10 +164,7 @@ namespace BUSINESS.DAL
             {
                 var obj = _db.ExecuteScalar(dbCommand);
 
-                if (obj != null)
-                {
-                    saved = (long)obj;                                                
-                }
+                saved = (obj == DBNull.Value) ? 0 : Convert.ToInt64(obj);
             }
             catch (Exception ex)
             {
@@ -308,10 +302,7 @@ namespace BUSINESS.DAL
             try
             {
                 var obj = _db.ExecuteScalar(dbCommand);
-                if (obj != null)
-                {
-                    saved = (long)obj;
-                }
+                saved = (obj == DBNull.Value) ? 0 : Convert.ToInt64(obj);
             }
             catch (Exception ex)
             {
@@ -329,10 +320,7 @@ namespace BUSINESS.DAL
             try
             {
                 var obj = _db.ExecuteScalar(dbCommand);
-                if (obj != null)
-                {
-                    saved = (long)obj;
-                }
+                saved = (obj == DBNull.Value) ? 0 : Convert.ToInt64(obj);
             }
             catch (Exception ex)
             {
