@@ -573,7 +573,7 @@ namespace ATI.Loyalty.WebApp
                     // if bucket is not comp
                     if (extendedBucketViewList.Any(x => x.IsActive && x.Id == bucketViewId && x.IsCashable))
                     {
-                        chkCashable.Enabled = true;                     
+                        chkCashable.Enabled = true;
                     }
                     else if (extendedBucketViewList.Any(x => x.IsActive && x.IsCashable))
                     {
@@ -581,7 +581,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     else if (extendedBucketViewList.Any(x => x.IsActive && x.Id == bucketViewId && x.IsAllowGroupRewards))
                     {
-                        chkCashable.Enabled = false;                     
+                        chkCashable.Enabled = false;
                     }
                     else
                     {
@@ -910,16 +910,19 @@ namespace ATI.Loyalty.WebApp
             int bucketViewId;
             var selectedID = lstBucketView.SelectedValue;
             int.TryParse(selectedID, out bucketViewId);
-       
-            if (chkDownloadable.Checked && chkAllowGroupReward.Checked)
+
+            if ((chkDownloadable.Checked || chkCashable.Checked) && chkAllowGroupReward.Checked)
             {
-                chkDownloadable.Checked = false;
-                chkDownloadable.Enabled = false;
-            }
-            if (chkCashable.Checked && chkAllowGroupReward.Checked)
-            {
-                chkCashable.Checked = false;
-                chkCashable.Enabled = false;
+                if (chkDownloadable.Checked)
+                {
+                    chkDownloadable.Checked = false;
+                    chkDownloadable.Enabled = false;
+                }
+                else
+                {
+                    chkCashable.Checked = false;
+                    chkCashable.Enabled = false;
+                }
             }
             if (!chkAllowGroupReward.Checked)
             {
@@ -969,21 +972,24 @@ namespace ATI.Loyalty.WebApp
 
         protected void chkCashable_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkCashable.Checked && chkDownloadable.Checked)
+            if (chkCashable.Checked && (chkDownloadable.Checked || chkAllowGroupReward.Checked))
             {
-                chkDownloadable.Checked = false;
-                chkAllowGroupReward.Enabled = true;
-            }
-            if (chkCashable.Checked && chkAllowGroupReward.Checked)
-            {
-                chkAllowGroupReward.Checked = false;
-                chkAllowGroupReward.Enabled = true;
+                if (chkDownloadable.Checked)
+                {
+                    chkDownloadable.Checked = false;
+                    chkAllowGroupReward.Enabled = true;
+                }
+                else
+                {
+                    chkAllowGroupReward.Checked = false;
+                    chkAllowGroupReward.Enabled = true;
+                }
             }
             if (chkCashable.Checked)
             {
                 chkAllowGroupReward.Enabled = false;
             }
-            if (!chkCashable.Checked)
+            else
             {
                 chkAllowGroupReward.Enabled = true;
             }
