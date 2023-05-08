@@ -407,19 +407,24 @@ namespace ATI.Loyalty.WebApp
                 if (File.Exists(path)) File.Delete(path);
 
                 if (players.IsNullOrEmpty()) return;
-                ProcessBulkoperation(players);
-                #region Assigning offers immediately after the group has started
-                DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
-                if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                if(ProcessBulkoperation(players))
                 {
-                    GroupBenefitsAssignmentRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRequest();
-                    benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
-                    benefitsAssignmentRequest.CurrentDate = currentDefaultPropertyDateTime;
-                    benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
-                    benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
-                    ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.AssignGroupBenefits);
+                    #region Assigning offers immediately after the group has started
+                    DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
+                    if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                    {
+                        LoggingManager.WriteInfo("Starting process for for sending request for assigning group offers");
+                        GroupBenefitsAssignmentRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRequest();
+                        benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+                        benefitsAssignmentRequest.CurrentDate = currentDefaultPropertyDateTime;
+                        benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+                        benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
+                        ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.AssignGroupBenefits);
+                        LoggingManager.WriteInfo("Finished process for sending request for assigning group offers");
+                    }
+                    #endregion
                 }
-                #endregion
+
                 LoggingManager.WriteInfo("Upload Player Finished");
             }
             catch (Exception ex)
@@ -470,15 +475,17 @@ namespace ATI.Loyalty.WebApp
                     ShowActionMessage(result, ADD, errorMessage);
                     #region Assign Benefits To Player
                     DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
-                    if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                    if (GroupStartDate != null && string.IsNullOrEmpty(errorMessage) && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
                     {
+                        LoggingManager.WriteInfo("Starting process for for sending request for assigning group offers");
                         GroupBenefitsAssignmentRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRequest();
                         benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
                         benefitsAssignmentRequest.CurrentDate = currentDefaultPropertyDateTime;
                         benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
-                        benefitsAssignmentRequest.PlayerID = _objManager.GetPlayerId(txtPlayer.Text.Trim());
+                        benefitsAssignmentRequest.PlayerID = _objManager.GetPlayerId(patron.UniversalPlayerID);
                         benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
                         ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.AssignGroupBenefits);
+                        LoggingManager.WriteInfo("Finished process for for sending request for assigning group offers");
                     }
                     #endregion
                 }
@@ -698,7 +705,7 @@ namespace ATI.Loyalty.WebApp
             return players;
         }
 
-        private void ProcessBulkoperation(IEnumerable<GroupPlayer> players)
+        private bool ProcessBulkoperation(IEnumerable<GroupPlayer> players)
         {
             try
             {
@@ -722,21 +729,23 @@ namespace ATI.Loyalty.WebApp
                         if (isSaved)
                         {
                             ShowMessage(true, Localize("MSG_PLAYERS_UPLOAD"));
-                            return;
+                            return true;
                         }
                         else
                         {
                             ShowMessage(false, Globalize("GenericError"));
-                            return;
+                            return false;
 
                         }
                     }
                 }
+                return false;
             }
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
                 ShowMessage(false, Globalize("GenericError"));
+                return false;
             }
         }
 
