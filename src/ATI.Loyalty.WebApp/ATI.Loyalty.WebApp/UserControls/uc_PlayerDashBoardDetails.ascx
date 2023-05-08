@@ -1525,11 +1525,11 @@
             </div>
             <asp:UpdatePanel runat="server" ID="UpdatePanePlayerGroups" UpdateMode="Conditional">
                 <ContentTemplate>
-                    <div class="modal-body">
-                        <div class="row">
+                    <div class="modal-body scroll-y-auto" style="height: 350px;">
+                        <div class="row table-responsive p-0 gridview">
                                 <asp:Repeater ID="repeaterPlayerGroups" runat="server" OnItemDataBound="repeaterPlayerGroups_ItemDataBound" OnItemCommand="repeaterPlayerGroups_ItemCommand">
                                     <HeaderTemplate>
-                                                    <table style="width: 100%; table-layout: fixed;">
+                                                    <table style="width: 100%; table-layout: fixed;" class="table table-head-fixed text-nowrap">
                                                         <tr>
                                                             <th><asp:Label runat="server" ID="lblHeaderGroupName" Visible="true"
                                                                 Text="<%$Resources:GroupName%>" /></th>
