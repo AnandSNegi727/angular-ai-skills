@@ -505,6 +505,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 case "33":
                     Redirect("DashboardProfitability.aspx");
                     break;
+                case "34":
+                    Redirect("DashboardPlayerGroups.aspx");
+                    break;
             }
         }
 
@@ -647,6 +650,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                         a1nkProfitability.Attributes.Add("class", "nav-link active");
                         break;
                     }
+                case "34":
+                case "dashboardplayergroups":
+                    {
+                        alnkGroups.Attributes.Add("class", "nav-link active");
+                        break;
+                    }
             }
         }
 
@@ -782,6 +791,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 alnkTierHistory.Visible = groupPermissionInfo.VIEWTIERHISTORYTAB;
                 alnkTrips.Visible = groupPermissionInfo.VIEWTRIPSTAB;
                 alnkContactInformation.Visible = groupPermissionInfo.VIEWCONTACTINFOTAB;
+                alnkGroups.Visible = groupPermissionInfo.VIEWPLAYERGROUPSTAB;
 
                 long propertyId = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : 0;
                 playerID = Session[PLAYER_ID] != null ? Convert.ToInt64(Session[PLAYER_ID].ToString()) : 0;
@@ -1738,7 +1748,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), "Timer", "launchWindow1('#dialog3','ViewExclusions_Popup.aspx?Child=14','Exclusions Management'," + lnPlayerId.ToString() + ");", true);
                         break;
                     case OverRideType.AdjustCorporateRewardBalance:
-                        Response.Redirect("GroupBalanceRundown.aspx", false);
+                        Response.Redirect($"GroupBalanceRundown.aspx?tab=5", false);
                         break;
 
                     default:

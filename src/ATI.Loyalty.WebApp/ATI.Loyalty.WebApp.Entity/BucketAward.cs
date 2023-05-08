@@ -16,6 +16,7 @@ namespace Entity
         public decimal Remaining { get; set; }
         public string Status { get; set; }
         public string PropertyName { get; set; }
+        public string CorpProps { get; set; }
         public Int32 BlackOut { get; set; }
         public long BucketAwardTypeId { get; set; }
         public string BucketView { get; set; }
@@ -130,5 +131,24 @@ namespace Entity
         public string PlayerName { get; set; }
         public int BucketViewId { get; set; }
         public string IsPrivate { get; set; }
+    }
+
+    /// <summary>
+    /// Bucket Search Award Object
+    /// </summary>
+    [Serializable]
+    public class SearchAward
+    {
+        public long AwardId { get; set; }
+        public string AwardName { get; set; }
+        public string AwardStartDate { get; set; }
+        public string AwardEndDate { get; set; }
+        public string BucketName { get; set; }
+        public string AwardAmount { get; set; }
+        public string PropertyNames { get; set; }
+        public string CorpProps { get; set; }
+        public string PrivateStatus { get; set; }
+        public bool Active { get; set; }
+
     }
 }

@@ -27,6 +27,6 @@ namespace BUSINESS.Interfaces
         /// <param name="isPlayerDeceased">if set to <c>true</c> [is player deceased].</param>
         DataSet AddRemoveDeaceasedFlag(long playerId,bool isPlayerDeceased, string userId);
 
-        List<Patron> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate);
+        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate);
     }
 }

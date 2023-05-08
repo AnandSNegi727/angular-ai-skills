@@ -10,7 +10,7 @@ namespace ATI.Loyalty.WebApp.Entity
     {
         public string UniversalPlayerID { get; set; }
         public string PropertyName { get; set; }
-        public DateTimeOffset TransactionDateTime { get; set; }
+        public DateTime TransactionDateTime { get; set; }
         public string TransactionType { get; set; }
         public string TransctionAmount { get; set; }
         public string AvailableBalance { get; set; }

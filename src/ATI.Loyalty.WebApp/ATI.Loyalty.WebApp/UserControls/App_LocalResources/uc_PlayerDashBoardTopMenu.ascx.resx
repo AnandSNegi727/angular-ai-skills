@@ -183,4 +183,7 @@
   <data name="UniversalPromoTransaction" xml:space="preserve">
     <value>Universal Promo Transaction</value>
   </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Groups</value>
+  </data>
 </root>

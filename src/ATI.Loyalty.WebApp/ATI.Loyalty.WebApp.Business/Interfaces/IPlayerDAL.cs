@@ -267,6 +267,6 @@ namespace BUSINESS.Interfaces
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <returns></returns>
-        List<Patron> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate);
+        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate);
     }
 }

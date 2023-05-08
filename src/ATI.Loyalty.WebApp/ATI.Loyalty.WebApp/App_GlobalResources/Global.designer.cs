@@ -412,6 +412,51 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This process did not complete successfully, Please contact IT..
+        /// </summary>
+        internal static string EB000100 {
+            get {
+                return ResourceManager.GetString("EB000100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transaction limit exceeded for bucketview..
+        /// </summary>
+        internal static string EB000501 {
+            get {
+                return ResourceManager.GetString("EB000501", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bucket and bucketview mapping doesn&apos;t exist..
+        /// </summary>
+        internal static string EB000502 {
+            get {
+                return ResourceManager.GetString("EB000502", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default bucketview for bucket not found..
+        /// </summary>
+        internal static string EB000503 {
+            get {
+                return ResourceManager.GetString("EB000503", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ADGroup not found..
+        /// </summary>
+        internal static string EB000504 {
+            get {
+                return ResourceManager.GetString("EB000504", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Email.
         /// </summary>
         internal static string Email {

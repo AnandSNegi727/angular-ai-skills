@@ -579,6 +579,10 @@ namespace ATI.Loyalty.WebApp
                     {
                         chkCashable.Enabled = false;
                     }
+                    else if (extendedBucketViewList.Any(x => x.IsActive && x.Id == bucketViewId && x.IsAllowGroupRewards))
+                    {
+                        chkCashable.Enabled = false;
+                    }
                     else
                     {
                         chkCashable.Enabled = true;
@@ -906,11 +910,19 @@ namespace ATI.Loyalty.WebApp
             int bucketViewId;
             var selectedID = lstBucketView.SelectedValue;
             int.TryParse(selectedID, out bucketViewId);
-       
-            if (chkDownloadable.Checked && chkAllowGroupReward.Checked)
+
+            if ((chkDownloadable.Checked || chkCashable.Checked) && chkAllowGroupReward.Checked)
             {
-                chkDownloadable.Checked = false;
-                chkDownloadable.Enabled = false;
+                if (chkDownloadable.Checked)
+                {
+                    chkDownloadable.Checked = false;
+                    chkDownloadable.Enabled = false;
+                }
+                else
+                {
+                    chkCashable.Checked = false;
+                    chkCashable.Enabled = false;
+                }
             }
             if (!chkAllowGroupReward.Checked)
             {
@@ -921,6 +933,14 @@ namespace ATI.Loyalty.WebApp
                 if (BucketViewCollection.Any(x => x.IsActive && x.Id == bucketViewId && x.IsDownloadable))
                 {
                     chkDownloadable.Enabled = true;
+                }
+                if (!BucketViewCollection.Any(x => x.IsActive && x.IsCashable))
+                {
+                    chkCashable.Enabled = true;
+                }
+                if (BucketViewCollection.Any(x => x.IsActive && x.Id == bucketViewId && x.IsCashable))
+                {
+                    chkCashable.Enabled = true;
                 }
             }
             if (bucketViewId > 0)
@@ -945,15 +965,32 @@ namespace ATI.Loyalty.WebApp
             if (chkAllowGroupReward.Checked)
             {
                 chkDownloadable.Enabled = false;
+                chkCashable.Enabled = false;
             }
 
         }
 
         protected void chkCashable_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkCashable.Checked && chkDownloadable.Checked)
+            if (chkCashable.Checked && (chkDownloadable.Checked || chkAllowGroupReward.Checked))
             {
-                chkDownloadable.Checked = false;
+                if (chkDownloadable.Checked)
+                {
+                    chkDownloadable.Checked = false;
+                    chkAllowGroupReward.Enabled = true;
+                }
+                else
+                {
+                    chkAllowGroupReward.Checked = false;
+                    chkAllowGroupReward.Enabled = true;
+                }
+            }
+            if (chkCashable.Checked)
+            {
+                chkAllowGroupReward.Enabled = false;
+            }
+            else
+            {
                 chkAllowGroupReward.Enabled = true;
             }
         }
@@ -1862,6 +1899,10 @@ namespace ATI.Loyalty.WebApp
                 chkExtAllowExceptionView.Enabled = IsEnable;
                 chkExtAllowAward.Enabled = IsEnable;
                 if (chkDownloadable.Checked)
+                {
+                    chkAllowGroupReward.Enabled = false;
+                }
+                if (chkCashable.Checked)
                 {
                     chkAllowGroupReward.Enabled = false;
                 }

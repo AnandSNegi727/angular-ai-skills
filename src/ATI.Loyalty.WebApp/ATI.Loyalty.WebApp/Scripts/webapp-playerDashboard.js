@@ -652,6 +652,9 @@ function LaunchConfiguredExclusion(key, source, headerText, universalPlayerId, h
     LaunchBootstrapModal(key, source, headerText, universalPlayerId, height);
 }
 
+function LaunchGroupManagement(key, source, headerText, universalPlayerId, height) {
+    LaunchBootstrapModal(key, source, headerText, universalPlayerId, height);
+}
 function showModelPopup(title, url, type, msg) {
     if (type == '') {
         $("#modal-default .modal-title").html(title);

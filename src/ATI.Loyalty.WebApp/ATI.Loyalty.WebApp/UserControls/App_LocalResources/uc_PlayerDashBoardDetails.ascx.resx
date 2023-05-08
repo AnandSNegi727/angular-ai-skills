@@ -177,6 +177,18 @@
   <data name="FrozenOasisAccount" xml:space="preserve">
     <value>Frozen Oasis Account</value>
   </data>
+  <data name="GroupEndDate" xml:space="preserve">
+    <value>Group End Date</value>
+  </data>
+  <data name="GroupName" xml:space="preserve">
+    <value>Group Name</value>
+  </data>
+  <data name="GroupStartDate" xml:space="preserve">
+    <value>Group Start Date</value>
+  </data>
+  <data name="GroupTypeName" xml:space="preserve">
+    <value>Group Type Name</value>
+  </data>
   <data name="Host" xml:space="preserve">
     <value>Host</value>
   </data>
@@ -227,6 +239,9 @@
   </data>
   <data name="PlayerArchivalStatus" xml:space="preserve">
     <value>Player Archival Status</value>
+  </data>
+  <data name="PlayerGroups" xml:space="preserve">
+    <value>Player Groups</value>
   </data>
   <data name="PlayerID" xml:space="preserve">
     <value>Player ID:</value>

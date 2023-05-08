@@ -1,4 +1,6 @@
 ﻿using Ati.Buckets.Models.Enums;
+using Ati.Buckets.Models.Messages;
+using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
@@ -34,7 +36,7 @@ namespace ATI.Loyalty.WebApp
             Redeemer = 2,
             RedeemerAndEarner = 3
         }
-
+        private const string GroupBenefits = "tx.groupbenefits";
         private const string ADD = "ADD";
         private const string REMOVE = "REMOVE";
         private const string CLEAR = "CLEAR";
@@ -47,6 +49,7 @@ namespace ATI.Loyalty.WebApp
         private const string ErrorFileName = "PlayerUploadErrorReport.xls";
         private const string REWARDGROUPPATRONS = "RewardGroupPatrons";
         private const string GROUPPATRONS = "GroupPatrons";
+        private readonly GroupManager _objManager = new GroupManager();
 
 
         private bool IsRewardGroup
@@ -81,6 +84,20 @@ namespace ATI.Loyalty.WebApp
                     groupMasterId = group.GroupMasterID;
                 }
                 return groupMasterId;
+            }
+        }
+
+        private DateTime? GroupStartDate
+        {
+            get
+            {
+                DateTime? groupStartDate = null;
+                var group = (Group)Session["GroupInfo"];
+                if (group != null)
+                {
+                    groupStartDate = group.StartDate;
+                }
+                return groupStartDate;
             }
         }
 
@@ -390,7 +407,23 @@ namespace ATI.Loyalty.WebApp
                 if (File.Exists(path)) File.Delete(path);
 
                 if (players.IsNullOrEmpty()) return;
-                ProcessBulkoperation(players);
+                if(ProcessBulkoperation(players))
+                {
+                    #region Assigning offers immediately after the group has started
+                    DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
+                    if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                    {
+                        LoggingManager.WriteInfo("Starting process for for sending request for assigning group offers");
+                        GroupBenefitsAssignmentRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRequest();
+                        benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+                        benefitsAssignmentRequest.CurrentDate = currentDefaultPropertyDateTime;
+                        benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+                        benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
+                        ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.AssignGroupBenefits);
+                        LoggingManager.WriteInfo("Finished process for sending request for assigning group offers");
+                    }
+                    #endregion
+                }
 
                 LoggingManager.WriteInfo("Upload Player Finished");
             }
@@ -399,6 +432,13 @@ namespace ATI.Loyalty.WebApp
                 ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog("UploadPlayerList", "ManageGroupPatrons", ex.Message);
             }
+        }
+
+        private DateTime GetCurrentDefaultPropertyDateTime()
+        {
+            long propID = Convert.ToInt64(Session["DefaultProp"]);
+            var currentPropertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
+            return currentPropertyDateTime;
         }
 
         private void AddRemovePlyer(bool isRemove, bool isClearList = false)
@@ -433,6 +473,21 @@ namespace ATI.Loyalty.WebApp
                     List<Patron> patrons = new List<Patron>() { patron };
                     var result = ApiHelper.RestApiAccess.AddPlayersToGroup(GroupMasterId, patrons, out errorMessage);
                     ShowActionMessage(result, ADD, errorMessage);
+                    #region Assign Benefits To Player
+                    DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
+                    if (GroupStartDate != null && string.IsNullOrEmpty(errorMessage) && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                    {
+                        LoggingManager.WriteInfo("Starting process for for sending request for assigning group offers");
+                        GroupBenefitsAssignmentRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRequest();
+                        benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+                        benefitsAssignmentRequest.CurrentDate = currentDefaultPropertyDateTime;
+                        benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+                        benefitsAssignmentRequest.PlayerID = _objManager.GetPlayerId(patron.UniversalPlayerID);
+                        benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
+                        ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.AssignGroupBenefits);
+                        LoggingManager.WriteInfo("Finished process for for sending request for assigning group offers");
+                    }
+                    #endregion
                 }
             }
             catch (Exception ex)
@@ -650,7 +705,7 @@ namespace ATI.Loyalty.WebApp
             return players;
         }
 
-        private void ProcessBulkoperation(IEnumerable<GroupPlayer> players)
+        private bool ProcessBulkoperation(IEnumerable<GroupPlayer> players)
         {
             try
             {
@@ -674,21 +729,23 @@ namespace ATI.Loyalty.WebApp
                         if (isSaved)
                         {
                             ShowMessage(true, Localize("MSG_PLAYERS_UPLOAD"));
-                            return;
+                            return true;
                         }
                         else
                         {
                             ShowMessage(false, Globalize("GenericError"));
-                            return;
+                            return false;
 
                         }
                     }
                 }
+                return false;
             }
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
                 ShowMessage(false, Globalize("GenericError"));
+                return false;
             }
         }
 
