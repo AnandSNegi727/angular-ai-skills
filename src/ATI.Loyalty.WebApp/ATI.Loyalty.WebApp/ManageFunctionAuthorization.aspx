@@ -129,7 +129,7 @@
 
                                                                 <div class="row">
                                                                     <div class="form-group col-2 col-md-3">
-                                                                        <span><%= Globalize("Reason") %></span>
+                                                                        <span><%= Globalize("Comment") %></span>
                                                                     </div>
                                                                     <div class="form-group col-2 col-md-2 form-check ml-3">
                                                                         <asp:CheckBox ID="chkRequireComment" runat="server" OnCheckedChanged="checkbox_CheckedChanged" AutoPostBack="true" />

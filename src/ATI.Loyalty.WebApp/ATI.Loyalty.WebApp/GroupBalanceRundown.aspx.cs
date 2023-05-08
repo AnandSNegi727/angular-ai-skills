@@ -131,7 +131,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     btnAdjustGroupBalance.Enabled = false;
                 }
-
+                lblMessageGroup.Text = String.Empty;
                 if (!IsPostBack)
                 {
                     BindTransactionTypes();
@@ -165,7 +165,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 BindGroupBalanceTransactions();
                 hdnScalingLength.Value = Convert.ToString(StaticGlobalInfo.objConfigInfo.DecimalScalingValue);
-                lblMessageGroup.Text = String.Empty;
+                
 
             }
             else
@@ -193,6 +193,11 @@ namespace ATI.Loyalty.WebApp
         {
             List<GroupBalanceUIModel> updatedGroupTransactions = new List<GroupBalanceUIModel>();
             GroupBalanceUIModel groupBalanceUIModel=null;
+            TimeZoneInfo localZone = null;
+            if (Session["TimeZone"] != null)
+            {
+                localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
+            }
             foreach (GroupBalance groupBalance in groupTransactions)
             {
                 groupBalanceUIModel = new GroupBalanceUIModel();
@@ -207,7 +212,14 @@ namespace ATI.Loyalty.WebApp
 
                 groupBalanceUIModel.PropertyName = groupBalance.PropertyName;
                 groupBalanceUIModel.Status = groupBalance.InitiatorStatus;
-                groupBalanceUIModel.TransactionDateTime = groupBalance.TransactionDTO.DateTime;
+                if (localZone != null)
+                {
+                    groupBalanceUIModel.TransactionDateTime = TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(groupBalance.TransactionDTO.UtcDateTime), localZone); 
+                }
+                else
+                {
+                    groupBalanceUIModel.TransactionDateTime = groupBalance.TransactionDTO.UtcDateTime.ToLocalTime();
+                }
                 groupBalanceUIModel.UniversalPlayerID = groupBalance.UniversalPlayerID;
                 groupBalanceUIModel.TransactionType= groupBalance.TransactionType;
                 groupBalanceUIModel.Status = groupBalance.TransactionType == TransactionTypesEnum.Adjustment.ToString() ? 
