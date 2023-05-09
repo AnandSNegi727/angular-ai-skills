@@ -1314,6 +1314,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
         }
 
+        public static List<PlayerGroupParticipationFlags> PlayerGroupParticipationFlags { get; set; } = new List<PlayerGroupParticipationFlags>();
         #region  // Enum OverRideType 
         /// <summary>
         /// Enum OverRideType

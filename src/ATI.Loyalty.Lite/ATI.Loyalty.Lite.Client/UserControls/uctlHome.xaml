@@ -361,13 +361,13 @@
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="MR"  MouseLeftButtonUp="MR_OnMouseLeftButtonUp" FontWeight="Bold" ToolTip="{x:Static shared:GlobalConstants.MergeErrorFlag}"/>
                                                     </Border>
                                                     <Border Height="25" Width="25" Background="#B3E5FC" Margin="5" Name="btnGe" Visibility="Collapsed">
-                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="GE"  FontWeight="Bold" ToolTip="Group Earner"/>
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="GE"  FontWeight="Bold" ToolTip="Group Earner" MouseLeftButtonUp="GE_MouseLeftButtonUp"/>
                                                     </Border>
                                                     <Border Height="25" Width="25" Background="#0277BD" Margin="5" Name="btnGr" Visibility="Collapsed">
-                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="GR"  FontWeight="Bold" ToolTip="Group Redeemer"/>
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="GR"  FontWeight="Bold" ToolTip="Group Redeemer" MouseLeftButtonUp="GR_MouseLeftButtonUp"/>
                                                     </Border>
                                                     <Border Height="25" Width="25" Background="#3333CC" Margin="5" Name="btnGp" Visibility="Collapsed">
-                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="GP"  FontWeight="Bold" ToolTip="Group Participant"/>
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="GP"  FontWeight="Bold" ToolTip="Group Participant" MouseLeftButtonUp="GP_MouseLeftButtonUp"/>
                                                     </Border>
                                                 </StackPanel>
                                                 <Grid >

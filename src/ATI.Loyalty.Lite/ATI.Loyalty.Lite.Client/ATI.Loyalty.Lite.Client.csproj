@@ -520,6 +520,9 @@
     <Compile Include="UserControls\uctlFlagPlayerFO.xaml.cs">
       <DependentUpon>uctlFlagPlayerFO.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\uctlFlagPlayerGroupParticipationTypePopup.xaml.cs">
+      <DependentUpon>uctlFlagPlayerGroupParticipationTypePopup.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\uctlFlagPlayerLT.xaml.cs">
       <DependentUpon>uctlFlagPlayerLT.xaml</DependentUpon>
     </Compile>
@@ -985,6 +988,10 @@
     <Page Include="UserControls\uctlFlagPlayerFO.xaml">
       <SubType>Designer</SubType>
       <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="UserControls\uctlFlagPlayerGroupParticipationTypePopup.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\uctlFlagPlayerLT.xaml">
       <SubType>Designer</SubType>
