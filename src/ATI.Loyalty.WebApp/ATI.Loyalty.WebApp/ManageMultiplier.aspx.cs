@@ -1311,9 +1311,7 @@ namespace ATI.Loyalty.WebApp
         txtToAge.Text = string.Empty;
         txtAgeFilter.Text = string.Empty;
         ddlAgeFilter.ClearSelection();
-        //ddlUserGroup.ClearSelection();
         hdnSelectedGroups.Value = string.Empty;
-        //ddlUserGroup.Enabled = false;
         btnAddRemoveGroup.Enabled = false;
         ddlGender.ClearSelection();
         ddlGender.Enabled = false;
@@ -1529,7 +1527,6 @@ namespace ATI.Loyalty.WebApp
         BindMultipliers();
         ResetMultiplier();
 
-        //_selectedGroupModels= 
     }
 
     private BucketEarningMultiplier GetMultiplierModel()

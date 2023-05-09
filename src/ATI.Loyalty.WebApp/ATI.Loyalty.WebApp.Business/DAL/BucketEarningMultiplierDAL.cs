@@ -7,10 +7,6 @@ using System.Data.SqlClient;
 using System.Linq;
 using ConnectionString = BUSINESS.Config.ConnectionString;
 using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Common.Shared;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using ATI.Loyalty.WebApp.Entity;
 
 namespace BUSINESS.DAL
 {
@@ -48,9 +44,9 @@ namespace BUSINESS.DAL
                     command.Parameters.Add(new SqlParameter { ParameterName = "@IsTierFilterEnabled", Value = bucketEarningMultiplier.IsTierFilterEnabled, SqlDbType = SqlDbType.Bit });
                     command.Parameters.Add(new SqlParameter { ParameterName = "@IsAssetFilterEnabled", Value = bucketEarningMultiplier.IsAssetFilterEnabled, SqlDbType = SqlDbType.Bit });
                     command.Parameters.Add(new SqlParameter { ParameterName = "@IsGameFilterEnabled", Value = bucketEarningMultiplier.IsGameFilterEnabled, SqlDbType = SqlDbType.Bit });
-                    command.Parameters.Add(new SqlParameter { ParameterName = "@IsUserGroupFilterEnabled", Value = bucketEarningMultiplier.IsUserGroupFilterEnabled, SqlDbType = SqlDbType.Bit });                    
+                    command.Parameters.Add(new SqlParameter { ParameterName = "@IsUserGroupFilterEnabled", Value = bucketEarningMultiplier.IsUserGroupFilterEnabled, SqlDbType = SqlDbType.Bit });
                     command.Parameters.Add(new SqlParameter { ParameterName = "@PointMultiplierTiers", Value = bucketEarningMultiplier.bucketEarningMultiplierTiers.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "FLX.tPointMultiplierTiers" });
-                    
+
                     if (string.IsNullOrEmpty(bucketEarningMultiplier.GameFilterText))
                     {
                         command.Parameters.Add(new SqlParameter { ParameterName = "@GameFilterText", Value = DBNull.Value, SqlDbType = SqlDbType.VarChar });
@@ -78,7 +74,7 @@ namespace BUSINESS.DAL
                     if (bucketEarningMultiplier.IsAssetGroupIncluded == null)
                     {
                         command.Parameters.Add(new SqlParameter { ParameterName = "@IsAssetGroupIncluded", Value = DBNull.Value, SqlDbType = SqlDbType.Bit });
-                    } 
+                    }
                     else
                     {
                         command.Parameters.Add(new SqlParameter { ParameterName = "@IsAssetGroupIncluded", Value = bucketEarningMultiplier.IsAssetGroupIncluded, SqlDbType = SqlDbType.Bit });
@@ -162,7 +158,7 @@ namespace BUSINESS.DAL
                         command.Parameters.Add(new SqlParameter { ParameterName = "@MenuID", Value = DBNull.Value, SqlDbType = SqlDbType.BigInt });
                     }
                     command.Parameters.Add(new SqlParameter { ParameterName = "@IsSchedulebyday", Value = schedule.ScheduleByDay, SqlDbType = SqlDbType.Bit });
-                  
+
                     if (schedule.StartDate != null)
                     {
                         command.Parameters.Add(new SqlParameter { ParameterName = "@StartDate", Value = schedule.StartDate, SqlDbType = SqlDbType.Date });
@@ -450,127 +446,127 @@ namespace BUSINESS.DAL
             SqlDataReader reader = null;
 
             using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
-            {              
-                
+            {
 
-                    using (SqlCommand command = new SqlCommand { CommandText = UspUcXPointMultipliersSel, CommandType = CommandType.StoredProcedure, Connection = connection })
+
+                using (SqlCommand command = new SqlCommand { CommandText = UspUcXPointMultipliersSel, CommandType = CommandType.StoredProcedure, Connection = connection })
+                {
+                    if (multiplierID != null)
                     {
-                        if (multiplierID != null)
-                        {
-                            command.Parameters.Add(new SqlParameter { ParameterName = "@PointMultiplierID", Value = multiplierID, SqlDbType = SqlDbType.BigInt });
-                        }
+                        command.Parameters.Add(new SqlParameter { ParameterName = "@PointMultiplierID", Value = multiplierID, SqlDbType = SqlDbType.BigInt });
+                    }
 
-                        if (command.Connection.State != ConnectionState.Open)
-                        {
-                            command.Connection.Open();
-                        }
+                    if (command.Connection.State != ConnectionState.Open)
+                    {
+                        command.Connection.Open();
+                    }
 
-                        reader = command.ExecuteReader();
+                    reader = command.ExecuteReader();
 
-                        while (reader.HasRows)
+                    while (reader.HasRows)
+                    {
+                        while (reader.Read())
                         {
-                            while (reader.Read())                            
+                            BucketEarningMultiplier multiplier = new BucketEarningMultiplier();
+                            multiplier.ID = Convert.ToInt64(reader["PointMultiplierID"]);
+                            multiplier.Name = (reader["Name"] == DBNull.Value) ? string.Empty : Convert.ToString(reader["Name"]);
+                            multiplier.Multiplier = Convert.ToInt32(reader["Multiplier"]);
+                            multiplier.MaxBaseEarning = Convert.ToDecimal(reader["MaxEarningLimit"]);
+                            if (reader["BaseBucketViewID"] != DBNull.Value)
                             {
-                                BucketEarningMultiplier multiplier = new BucketEarningMultiplier();
-                                multiplier.ID = Convert.ToInt64(reader["PointMultiplierID"]);
-                                multiplier.Name = (reader["Name"] == DBNull.Value) ? string.Empty : Convert.ToString(reader["Name"]);
-                                multiplier.Multiplier = Convert.ToInt32(reader["Multiplier"]);
-                                multiplier.MaxBaseEarning = Convert.ToDecimal(reader["MaxEarningLimit"]);
-                                if (reader["BaseBucketViewID"] != DBNull.Value)
-                                {
-                                    multiplier.BaseBucketViewID = Convert.ToInt32(reader["BaseBucketViewID"]);
-                                }
-                                if (reader["TargetBucketViewID"] != DBNull.Value)
-                                {
-                                    multiplier.TargetBucketViewID = Convert.ToInt32(reader["TargetBucketViewID"]);
-                                }
-                                if (reader["PointMultiplierStatusID"] != DBNull.Value)
-                                {
-                                    multiplier.StatusID = Convert.ToInt64(reader["PointMultiplierStatusID"]);
-                                }
-                                if (reader["TimeFrameID"] != DBNull.Value)
-                                {
-                                    multiplier.TimeFrameID = Convert.ToInt64(reader["TimeFrameID"]);
-                                }
-                                if (reader["IsTierFilterEnabled"] != DBNull.Value)
-                                {
-                                    multiplier.IsTierFilterEnabled = Convert.ToBoolean(reader["IsTierFilterEnabled"]);
-                                }
-                                if (reader["IsAssetFilterEnabled"] != DBNull.Value)
-                                {
-                                    multiplier.IsAssetFilterEnabled = Convert.ToBoolean(reader["IsAssetFilterEnabled"]);
-                                }
-                                if (reader["IsAssetFilterEnabled"] != DBNull.Value)
-                                {
-                                    multiplier.IsGameFilterEnabled = Convert.ToBoolean(reader["IsGameFilterEnabled"]);
-                                }
-                                multiplier.GameFilterText = (reader["GameFilterText"] == DBNull.Value) ? string.Empty : Convert.ToString(reader["GameFilterText"]);
-                                if (reader["IsAssetFilterEnabled"] != DBNull.Value)
-                                {
-                                    multiplier.IsUserGroupFilterEnabled = Convert.ToBoolean(reader["IsUserGroupFilterEnabled"]);
-                                }
-                                multiplier.UserGroupID = (reader["UserGroupID"] == DBNull.Value) ? string.Empty : Convert.ToString(reader["UserGroupID"]);
-                                if (reader["AssetGroupID"] != DBNull.Value)
-                                {
-                                    multiplier.AssetGroupID = Convert.ToInt64(reader["AssetGroupID"]);
-                                }
-                                if (reader["IsAssetGroupIncluded"] != DBNull.Value)
-                                {
-                                    multiplier.IsAssetGroupIncluded = Convert.ToBoolean(reader["IsAssetGroupIncluded"]);
-                                }
-                                if (reader["GenderID"] != DBNull.Value)
-                                {
-                                    multiplier.GenderID = Convert.ToInt64(reader["GenderID"]);
-                                }
-                                if (reader["AgeFilterTypeID"] != DBNull.Value)
-                                {
-                                    multiplier.AgeFilterTypeID = Convert.ToByte(reader["AgeFilterTypeID"]);
-                                }
-                                if (reader["FromAge"] != DBNull.Value)
-                                {
-                                    multiplier.FromAge = Convert.ToByte(reader["FromAge"]);
-                                }
-                                if (reader["ToAge"] != DBNull.Value)
-                                {
-                                    multiplier.ToAge = Convert.ToByte(reader["ToAge"]);
-                                }
-                                bucketEarningMultipliers.Add(multiplier);
+                                multiplier.BaseBucketViewID = Convert.ToInt32(reader["BaseBucketViewID"]);
                             }
+                            if (reader["TargetBucketViewID"] != DBNull.Value)
+                            {
+                                multiplier.TargetBucketViewID = Convert.ToInt32(reader["TargetBucketViewID"]);
+                            }
+                            if (reader["PointMultiplierStatusID"] != DBNull.Value)
+                            {
+                                multiplier.StatusID = Convert.ToInt64(reader["PointMultiplierStatusID"]);
+                            }
+                            if (reader["TimeFrameID"] != DBNull.Value)
+                            {
+                                multiplier.TimeFrameID = Convert.ToInt64(reader["TimeFrameID"]);
+                            }
+                            if (reader["IsTierFilterEnabled"] != DBNull.Value)
+                            {
+                                multiplier.IsTierFilterEnabled = Convert.ToBoolean(reader["IsTierFilterEnabled"]);
+                            }
+                            if (reader["IsAssetFilterEnabled"] != DBNull.Value)
+                            {
+                                multiplier.IsAssetFilterEnabled = Convert.ToBoolean(reader["IsAssetFilterEnabled"]);
+                            }
+                            if (reader["IsAssetFilterEnabled"] != DBNull.Value)
+                            {
+                                multiplier.IsGameFilterEnabled = Convert.ToBoolean(reader["IsGameFilterEnabled"]);
+                            }
+                            multiplier.GameFilterText = (reader["GameFilterText"] == DBNull.Value) ? string.Empty : Convert.ToString(reader["GameFilterText"]);
+                            if (reader["IsAssetFilterEnabled"] != DBNull.Value)
+                            {
+                                multiplier.IsUserGroupFilterEnabled = Convert.ToBoolean(reader["IsUserGroupFilterEnabled"]);
+                            }
+                            multiplier.UserGroupID = (reader["UserGroupID"] == DBNull.Value) ? string.Empty : Convert.ToString(reader["UserGroupID"]);
+                            if (reader["AssetGroupID"] != DBNull.Value)
+                            {
+                                multiplier.AssetGroupID = Convert.ToInt64(reader["AssetGroupID"]);
+                            }
+                            if (reader["IsAssetGroupIncluded"] != DBNull.Value)
+                            {
+                                multiplier.IsAssetGroupIncluded = Convert.ToBoolean(reader["IsAssetGroupIncluded"]);
+                            }
+                            if (reader["GenderID"] != DBNull.Value)
+                            {
+                                multiplier.GenderID = Convert.ToInt64(reader["GenderID"]);
+                            }
+                            if (reader["AgeFilterTypeID"] != DBNull.Value)
+                            {
+                                multiplier.AgeFilterTypeID = Convert.ToByte(reader["AgeFilterTypeID"]);
+                            }
+                            if (reader["FromAge"] != DBNull.Value)
+                            {
+                                multiplier.FromAge = Convert.ToByte(reader["FromAge"]);
+                            }
+                            if (reader["ToAge"] != DBNull.Value)
+                            {
+                                multiplier.ToAge = Convert.ToByte(reader["ToAge"]);
+                            }
+                            bucketEarningMultipliers.Add(multiplier);
+                        }
 
                         reader.NextResult();
 
-                            while (reader.Read())
-                            {
-                                MultiplierMappedTier multiplierTier = new MultiplierMappedTier();
-                                multiplierTier.TierID = Convert.ToInt64(reader["TierID"]);
-                                multiplierTier.MaxTierEarning = Convert.ToInt32(reader["MultiplierLimit"]);
-                                multiplierTier.Active = Convert.ToBoolean(reader["Active"]);
-                                long multiplierId = Convert.ToInt64(reader["PointMultiplierID"]);
-
-                                multiplierTiers.Add(new MultiplierMappedTier
-                                {
-                                    MultiplierID = multiplierId,
-                                    TierID = multiplierTier.TierID,
-                                    Active = multiplierTier.Active,
-                                    MaxTierEarning = multiplierTier.MaxTierEarning
-                                });
-                            }
-                        }
-
-                        if (multiplierTiers.Any())
+                        while (reader.Read())
                         {
-                            bucketEarningMultipliers.ForEach(item =>
+                            MultiplierMappedTier multiplierTier = new MultiplierMappedTier();
+                            multiplierTier.TierID = Convert.ToInt64(reader["TierID"]);
+                            multiplierTier.MaxTierEarning = Convert.ToInt32(reader["MultiplierLimit"]);
+                            multiplierTier.Active = Convert.ToBoolean(reader["Active"]);
+                            long multiplierId = Convert.ToInt64(reader["PointMultiplierID"]);
+
+                            multiplierTiers.Add(new MultiplierMappedTier
                             {
-                                List<BucketEarningMultiplierTier> list = new List<BucketEarningMultiplierTier>();
-                                var tiers = multiplierTiers.FindAll(x => x.MultiplierID == item.ID);
-                                tiers?.ForEach(tier =>
-                                {
-                                    list.Add(new BucketEarningMultiplierTier { TierID = tier.TierID, MaxTierEarning = tier.MaxTierEarning, Active = tier.Active });
-                                });
-                                item.bucketEarningMultiplierTiers = list;
+                                MultiplierID = multiplierId,
+                                TierID = multiplierTier.TierID,
+                                Active = multiplierTier.Active,
+                                MaxTierEarning = multiplierTier.MaxTierEarning
                             });
                         }
-                    }                
+                    }
+
+                    if (multiplierTiers.Any())
+                    {
+                        bucketEarningMultipliers.ForEach(item =>
+                        {
+                            List<BucketEarningMultiplierTier> list = new List<BucketEarningMultiplierTier>();
+                            var tiers = multiplierTiers.FindAll(x => x.MultiplierID == item.ID);
+                            tiers?.ForEach(tier =>
+                            {
+                                list.Add(new BucketEarningMultiplierTier { TierID = tier.TierID, MaxTierEarning = tier.MaxTierEarning, Active = tier.Active });
+                            });
+                            item.bucketEarningMultiplierTiers = list;
+                        });
+                    }
+                }
 
                 return bucketEarningMultipliers;
             }
@@ -766,33 +762,5 @@ namespace BUSINESS.DAL
             }
             return bucketEarningMultiplierSchedule;
         }
-        //public List<GroupModel > GetMultiplierGroups(long multiplierId)
-        //{
-        //    List<GroupModel> groups = new List<GroupModel>();
-        //    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-        //    var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-        //    var dbCommand = db.GetStoredProcCommand("[Groups].[usp_PlayerGroupPeriodicMultiplier_sel]");
-
-        //    {
-        //        db.AddInParameter(dbCommand, "@MultiplierID", DbType.Int64, multiplierId);
-
-        //        using (var resultSet = db.ExecuteDataSet(dbCommand))
-        //        {
-
-        //            if (resultSet.HasData(0))
-        //            {
-        //                foreach (DataRow row in resultSet.Tables[0].Rows)
-        //                {
-        //                    groups.Add(new GroupModel { GroupMasterID= DBUtil.Parse<int>(row["GroupMasterID"], 0),
-        //                        GroupName= DBUtil.Parse<string>(row["GroupName"],string.Empty ),Active=true});
-
-        //                }
-        //            }
-        //        }
-        //    }
-
-        //    return groups;
-        //}
-
     }
 }
