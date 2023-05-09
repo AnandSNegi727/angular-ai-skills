@@ -19,7 +19,6 @@
 
 <head id="Head1" runat="server">
     <title>Oasis Loyalty Web App</title>
-    <link href="CSS/bootstrap-datepicker.css" rel="stylesheet" />
     <link href="CSS/CustomGridView.css" rel="stylesheet" />
     <link href="CSS/font-awesome.min.css" rel="stylesheet" />
     <link href="CSS/bootstrap-multiselect.css" rel="stylesheet" />

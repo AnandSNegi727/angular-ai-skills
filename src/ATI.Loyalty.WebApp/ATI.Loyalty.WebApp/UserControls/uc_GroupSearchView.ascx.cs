@@ -95,8 +95,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             ContactName = string.Empty;
             txtContactName.Text = string.Empty;
             txtGroupName.Text = string.Empty;
-            txtStartDate.Text = string.Empty;
-            txtEndDate.Text = string.Empty;
+            txtStartDateGroup.Text = string.Empty;
+            txtEndDateGroup.Text = string.Empty;
         }
 
         private void LoadGroupSearch()
@@ -109,21 +109,21 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 spnPickerStartDate.Controls.Clear();
                 spnPickerStartDate.Attributes.Add("class", "input-group-addon");
-                txtStartDate.Enabled = false;
+                txtStartDateGroup.Enabled = false;
             }
             if (DisableEndDate)
             {
                 spnPickerEndDate.Controls.Clear();
                 spnPickerEndDate.Attributes.Add("class", "input-group-addon");
-                txtEndDate.Enabled = false;
+                txtEndDateGroup.Enabled = false;
             }
             if (!string.IsNullOrEmpty(StartDate))
             {
-                txtStartDate.Text = StartDate;
+                txtStartDateGroup.Text = StartDate;
             }
             if (!string.IsNullOrEmpty(EndDate))
             {
-                txtEndDate.Text = EndDate;
+                txtEndDateGroup.Text = EndDate;
             }
             lblStatus.Visible = StatusVisible;
             ddlStatuses.Visible = StatusVisible;
@@ -140,8 +140,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             lblErrorMessage.Text = string.Empty;
             grid_GroupList.ClearDataSource();
             grid_GroupList.ResetPageIndex();
-            var startDate = this.GetUIDate(txtStartDate);
-            var endDate = this.GetUIDate(txtEndDate);
+            var startDate = this.GetUIDate(txtStartDateGroup);
+            var endDate = this.GetUIDate(txtEndDateGroup);
             if (startDate > endDate)
             {
                 lblErrorMessage.Text = Localize("EndDateValidation"); ;
@@ -465,17 +465,17 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 Active = this.GetUIStatuses(),
                 ContactName = this.GetUIContactName(),
-                EndDate = txtEndDate.Text,
+                EndDate = txtEndDateGroup.Text,
                 GroupName = this.GetUIGroupName(),
                 IncludeExpiredGroups = this.GetIncludeExpiredGroups(),
-                StartDate = txtStartDate.Text,
+                StartDate = txtStartDateGroup.Text,
                 Skip = skip,
                 Top = top,
                 GroupTypeIDs = this.GetUIGroupTypes(),
                 GroupMasterIDs = groupMasterIds,
                 IsLandingPage = IsLandingPage
             };
-            LoggingManager.WriteDebug($"GetUIGroups :: uc_GroupSearchView :: Get Groups for filter start date {txtStartDate.Text} end date {txtEndDate.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");
+            LoggingManager.WriteDebug($"GetUIGroups :: uc_GroupSearchView :: Get Groups for filter start date {txtStartDateGroup.Text} end date {txtEndDateGroup.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");
             var groupsData = ApiHelper.RestApiAccess.GetGroups(groupFilter).ToList<Group>();
             groups = groupsData.Select(x => new Groups.GroupModel
             {
