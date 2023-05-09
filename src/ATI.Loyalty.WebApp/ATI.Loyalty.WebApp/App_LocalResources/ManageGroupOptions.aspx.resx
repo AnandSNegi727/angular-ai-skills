@@ -363,4 +363,10 @@
   <data name="AWARD_SEARCH" xml:space="preserve">
     <value>Award Search</value>
   </data>
+  <data name="PRIZE_EVENT" xml:space="preserve">
+    <value>Prize Event</value>
+  </data>
+  <data name="VALIDATION_PRIZEEVENT_SELECTION" xml:space="preserve">
+    <value>Please select atleast one Prize Event</value>
+  </data>
 </root>

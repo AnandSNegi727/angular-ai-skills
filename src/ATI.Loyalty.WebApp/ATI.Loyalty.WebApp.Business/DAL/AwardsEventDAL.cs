@@ -46,7 +46,8 @@ namespace BUSINESS.DAL
         private const string Skip = "@Skip";
         private const string NAME = "@Name";
         private const string TEMPLATE ="@Template";
-
+        private const string STARTDATE = "@StartDate";
+        private const string ENDDATE = "@EndDate";
         #endregion
 
         #region Constructor
@@ -76,7 +77,9 @@ namespace BUSINESS.DAL
         /// <param name="redemptionScheduleId"></param>
         /// <param name="active"></param>
         /// <returns></returns>
-        public List<EventDefinitionEntity> GetAllEventsWithSchedules(long? eventDefId = null, string name = null, string desciption = null, long? earningScheduleId = null, bool? redemptionSameAsEarning = null, long? redemptionScheduleId = null, bool? active = null)
+        public List<EventDefinitionEntity> GetAllEventsWithSchedules(long? eventDefId = null, string name = null, string desciption = null, long? earningScheduleId = null, 
+                                                                     bool? redemptionSameAsEarning = null, long? redemptionScheduleId = null, bool? active = null,
+                                                                     DateTime? startDate = null, DateTime? endDate = null)
         {
             var list = new List<EventDefinitionEntity>();
             DbCommand dbCommand = _db.GetStoredProcCommand(AWA_USP_UC_X_EventDefinition_GetAll);
@@ -86,9 +89,12 @@ namespace BUSINESS.DAL
             _db.AddInParameter(dbCommand, EarningScheduleID, DbType.Int64, earningScheduleId);
             _db.AddInParameter(dbCommand, RedemptionSameAsEarning, DbType.Boolean, redemptionSameAsEarning);
             _db.AddInParameter(dbCommand, RedemptionScheduleID, DbType.Int64, redemptionScheduleId);
-            _db.AddInParameter(dbCommand, Active, DbType.Boolean, active);          
-
-
+            _db.AddInParameter(dbCommand, Active, DbType.Boolean, active);
+            if (startDate != null && endDate != null)
+            {
+                _db.AddInParameter(dbCommand, STARTDATE, DbType.DateTime, startDate);
+                _db.AddInParameter(dbCommand, ENDDATE, DbType.DateTime, endDate);
+            }
             try
             {
                 using (var reader = _db.ExecuteReader(dbCommand))
