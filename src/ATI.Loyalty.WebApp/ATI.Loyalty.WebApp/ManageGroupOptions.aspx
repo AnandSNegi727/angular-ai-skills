@@ -174,6 +174,15 @@
                                                                                 <asp:ListBox ID="ddlPeriodicMultiplier" runat="server" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
                                                                             </div>
                                                                         </div>
+                                                                        <div class="row pt-3 align-items-center" id="divPrizeEvent" runat="server" visible="false">
+                                                                            <div class="col-1"></div>
+                                                                            <div class="col-2">
+                                                                                <asp:Label ID="lblPrizeEventHeader" runat="server" Text='<%$Resources:PRIZE_EVENT%>'></asp:Label>
+                                                                            </div>
+                                                                            <div class="col-9">
+                                                                                <asp:ListBox runat="server" ID="lbPrizeEvent" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                            </div>
+                                                                        </div>
                                                                         <div class="row pt-3 align-items-center"  id="divRewards" runat="server" visible="false">
                                                                             <div class="col-1"></div>
                                                                             <div class="col-2">
