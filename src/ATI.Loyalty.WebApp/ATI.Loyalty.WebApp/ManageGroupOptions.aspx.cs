@@ -541,7 +541,7 @@ namespace ATI.Loyalty.WebApp
                 var bucketAwardManager = new DashBoardBucketAwardManager();
                 ValidateFromAndtoDate(out validFrom, out validTo);
                 var lstActiveDiscounts = new List<LookupInfo>();
-                lstActiveDiscounts = TerminalDiscountManager.GetAllActiveDiscounts(startDate: validFrom, endDate: validTo);
+                lstActiveDiscounts = TerminalDiscountManager.GetAllActiveDiscounts(startDate: validFrom, endDate: validTo)?.Where(x => x.Active).ToList();
                 if (lstActiveDiscounts != null)
                 {
                     UIUtility.BindListBox(lstDiscounts, lstActiveDiscounts.OrderBy(x => x.Name), FIELD_NAME, FIELD_ID);
