@@ -41,6 +41,12 @@
     <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
+    <style>
+        .input-group-text {
+            font-size: .875rem !important;
+            z-index: 0 !important;
+        }
+    </style>
 </head>
 
 <body>
