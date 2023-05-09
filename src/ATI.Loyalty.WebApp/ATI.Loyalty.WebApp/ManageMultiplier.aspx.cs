@@ -841,18 +841,7 @@ namespace ATI.Loyalty.WebApp
                 //Multipliers
                 Dal.BucketEarningMultiplierDAL dal = new Dal.BucketEarningMultiplierDAL();
                 MultiplierCollection = dal.GetAllMultipliers();
-
-                //User Group
-                GroupDetail objGD = new GroupDetail();
-                DataSet lstGroupDetails = new DataSet();
-                lstGroupDetails = _objManager.GetGroupdetails(objGD); //
-                                                                      //if (lstGroupDetails != null && lstGroupDetails.Tables.Count > 0 && lstGroupDetails.Tables[0] != null)
-                                                                      //{
-                                                                      //	ddlUserGroup.DataSource = lstGroupDetails;
-                                                                      //	ddlUserGroup.DataTextField = "NAME";
-                                                                      //	ddlUserGroup.DataValueField = "ID";
-                                                                      //	ddlUserGroup.DataBind();
-                                                                      //}
+         
 
                 //Asset Group
                 List<AssetGroup> lstAssetGroups = new List<AssetGroup>();
