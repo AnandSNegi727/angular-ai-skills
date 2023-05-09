@@ -13,6 +13,7 @@ using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
+using System.Configuration;
 #endregion Namespaces
 namespace BUSINESS.DAL
 {
@@ -123,7 +124,7 @@ namespace BUSINESS.DAL
 
                 if (obj != null)
                 {
-                    saved = (long)obj;
+                    saved = (obj == DBNull.Value) ? 0 : Convert.ToInt64(obj);
                     InsertHostFileUploadInBulk(filePath, saved);
                     UpdateHostFileUploadCount(saved);
                 }
@@ -145,10 +146,7 @@ namespace BUSINESS.DAL
             {
                 var obj = _db.ExecuteScalar(dbCommand);
 
-                if (obj != null)
-                {
-                    saved = (long)obj;
-                }
+                saved = (obj == DBNull.Value) ? 0 : Convert.ToInt64(obj);
             }
             catch (Exception ex)
             {
@@ -167,10 +165,7 @@ namespace BUSINESS.DAL
             {
                 var obj = _db.ExecuteScalar(dbCommand);
 
-                if (obj != null)
-                {
-                    saved = (long)obj;                                                
-                }
+                saved = (obj == DBNull.Value) ? 0 : Convert.ToInt64(obj);
             }
             catch (Exception ex)
             {
@@ -258,37 +253,31 @@ namespace BUSINESS.DAL
         private bool InsertHostFileUploadInBulk(string filePath, Int64 HostFileUploadID)
         {
             string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-            using (var objSqlCon = new SqlConnection(strConnectionString))
+
+            try
             {
-                try
+                var lstBatchUploads = CsvToDataTableNoHeader(filePath, HostFileUploadID);
+                using (var objBulkCopy = new SqlBulkCopy(strConnectionString))
                 {
-                    var lstBatchUploads = CsvToDataTableNoHeader(filePath, HostFileUploadID);                    
-                    using (var objBulkCopy = new SqlBulkCopy(objSqlCon.ConnectionString))
-                    {                       
-                        objBulkCopy.BatchSize = 10000;
-                        objBulkCopy.DestinationTableName = "UC_H_HostFileUploadDetail";
-                        objBulkCopy.ColumnMappings.Add("HostFileUploadID", "HostFileUploadID");
-                        objBulkCopy.ColumnMappings.Add("UniversalPlayerID", "UniversalPlayerID");
-                        objBulkCopy.ColumnMappings.Add("HostID", "HostID");
-                        objBulkCopy.ColumnMappings.Add("Assignability", "DoNotReassign");
-                        objBulkCopy.ColumnMappings.Add("PlayerTypeID", "PlayerType");
-                        objBulkCopy.ColumnMappings.Add("CorpProp", "CorpProp");
-                        objBulkCopy.ColumnMappings.Add("Status", "Status");
-                        objBulkCopy.ColumnMappings.Add("Comments", "Comments");
-                        objBulkCopy.ColumnMappings.Add("HostStatus", "HostStatus"); 
-                        objBulkCopy.WriteToServer(lstBatchUploads);
-                        return true;
-                    }
+                    objBulkCopy.BatchSize = 10000;
+                    objBulkCopy.DestinationTableName = "UC_H_HostFileUploadDetail";
+                    objBulkCopy.ColumnMappings.Add("HostFileUploadID", "HostFileUploadID");
+                    objBulkCopy.ColumnMappings.Add("UniversalPlayerID", "UniversalPlayerID");
+                    objBulkCopy.ColumnMappings.Add("HostID", "HostID");
+                    objBulkCopy.ColumnMappings.Add("Assignability", "DoNotReassign");
+                    objBulkCopy.ColumnMappings.Add("PlayerTypeID", "PlayerType");
+                    objBulkCopy.ColumnMappings.Add("CorpProp", "CorpProp");
+                    objBulkCopy.ColumnMappings.Add("Status", "Status");
+                    objBulkCopy.ColumnMappings.Add("Comments", "Comments");
+                    objBulkCopy.ColumnMappings.Add("HostStatus", "HostStatus");
+                    objBulkCopy.WriteToServer(lstBatchUploads);
+                    return true;
                 }
-                catch (Exception ex)
-                {
-                    _logger.InsertLog("UploadAssignmentDAL", "InsertHostFileUploadInBulk", ex);
-                    return false;
-                }
-                finally
-                {
-                    objSqlCon.Close();
-                }
+            }
+            catch (Exception ex)
+            {
+                _logger.InsertLog("UploadAssignmentDAL", "InsertHostFileUploadInBulk", ex);
+                return false;
             }
         }
         #endregion
@@ -296,8 +285,13 @@ namespace BUSINESS.DAL
         #region Process Records
         public long HostFileUploadProcess(Int64 HostFileUploadID, Int64 BatchSize,string source, long propertyId, string userId,string authorizerid, bool dapOverride = false)
         {
-            long saved = 0;
+            long saved;
+            int timeout = 300;
+            if (ConfigurationManager.AppSettings["BulkConnectionTimeout"] != null)
+                timeout = Convert.ToInt32(ConfigurationManager.AppSettings["BulkConnectionTimeout"].ToString());
+
             DbCommand dbCommand = _db.GetStoredProcCommand("usp_UC_H_HostFileUpload_Process");
+            dbCommand.CommandTimeout = timeout;
             _db.AddInParameter(dbCommand, "@HostFileUploadID", DbType.AnsiString, HostFileUploadID);
             _db.AddInParameter(dbCommand, "@BatchSize", DbType.AnsiString, BatchSize);
             _db.AddInParameter(dbCommand, "@Source", DbType.AnsiString, source);
@@ -308,10 +302,7 @@ namespace BUSINESS.DAL
             try
             {
                 var obj = _db.ExecuteScalar(dbCommand);
-                if (obj != null)
-                {
-                    saved = (long)obj;
-                }
+                saved = (obj == DBNull.Value) ? 0 : Convert.ToInt64(obj);
             }
             catch (Exception ex)
             {
@@ -329,10 +320,7 @@ namespace BUSINESS.DAL
             try
             {
                 var obj = _db.ExecuteScalar(dbCommand);
-                if (obj != null)
-                {
-                    saved = (long)obj;
-                }
+                saved = (obj == DBNull.Value) ? 0 : Convert.ToInt64(obj);
             }
             catch (Exception ex)
             {
