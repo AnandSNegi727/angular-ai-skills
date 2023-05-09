@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using System;
+using System.Runtime.Serialization;
 
 namespace ATI.Loyalty.Lite.Entity
 {
@@ -35,5 +36,12 @@ namespace ATI.Loyalty.Lite.Entity
             get;
             set;
         }
+        [DataMember]
+        public string GroupTypeName { get; set; }
+        [DataMember]
+        public DateTime StartDate { get; set; }
+        [DataMember]
+        public DateTime EndDate { get; set; }
+
     }
 }

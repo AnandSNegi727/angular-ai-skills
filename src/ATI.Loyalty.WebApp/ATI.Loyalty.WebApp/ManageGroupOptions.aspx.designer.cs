@@ -114,13 +114,22 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Label lblAwardsHeader;
 
         /// <summary>
-        /// lstAwards control.
+        /// uc_CustomDataListAward control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox lstAwards;
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomDataList uc_CustomDataListAward;
+
+        /// <summary>
+        /// btnAddAward control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAddAward;
 
         /// <summary>
         /// divDiscounts control.
@@ -258,33 +267,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnAddOffer;
 
         /// <summary>
-        /// divPeriodicAward control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriodicAward;
-
-        /// <summary>
-        /// lblPeriodicAwardHeader control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblPeriodicAwardHeader;
-
-        /// <summary>
-        /// ddlPeriodicAward control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlPeriodicAward;
-
-        /// <summary>
         /// divPeriodicMultiplier control.
         /// </summary>
         /// <remarks>
@@ -309,7 +291,34 @@ namespace ATI.Loyalty.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlPeriodicMultiplier;
+        protected global::System.Web.UI.WebControls.ListBox ddlPeriodicMultiplier;
+
+        /// <summary>
+        /// divPrizeEvent control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPrizeEvent;
+
+        /// <summary>
+        /// lblPrizeEventHeader control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblPrizeEventHeader;
+
+        /// <summary>
+        /// lbPrizeEvent control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ListBox lbPrizeEvent;
 
         /// <summary>
         /// divRewards control.
@@ -859,6 +868,42 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSelectOfferSearch;
+
+        /// <summary>
+        /// updPnlAwardSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel updPnlAwardSearch;
+
+        /// <summary>
+        /// uc_AdvanceAwardSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_AdvanceAwardSearch uc_AdvanceAwardSearch;
+
+        /// <summary>
+        /// btnCancelAwardSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnCancelAwardSearch;
+
+        /// <summary>
+        /// btnSelectAwardSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnSelectAwardSearch;
 
         /// <summary>
         /// updModel control.

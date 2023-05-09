@@ -915,137 +915,6 @@ namespace ATI.Loyalty.Doorman.DAL
             return false;
         }
 
-
-
-        public List<DoormanPatrons> GetAchieverInvitedPatronsUnsaved(long? RunID, long? doormanID)
-        {
-            List<DoormanPatrons> result = null;
-
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatronsUnsaved_Get);
-
-                db.AddInParameter(cmd, "@RunID", DbType.Int64, RunID);
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
-
-                result = new List<DoormanPatrons>();
-
-                using (var reader = db.ExecuteReader(cmd))
-                {
-                    while (reader.Read())
-                    {
-                        var data = new DoormanPatrons();
-
-                        //data.PlayerID = SafeDataUtil.SafeLong(reader["PlayerID"]);
-                        data.BlackListed = SafeDataUtil.SafeBool(reader["BlackListed"]);
-
-                        result.Add(data);
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                //RSTD: Exception
-            }
-
-            return result;
-        }
-
-        public List<DoormanPatrons> GetAchieverInvitedPatrons(long? RunID, long? doormanID)
-        {
-            List<DoormanPatrons> result = null;
-
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_Get);
-
-                db.AddInParameter(cmd, "@RunID", DbType.Int64, RunID);
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
-
-                result = new List<DoormanPatrons>();
-
-                using (var reader = db.ExecuteReader(cmd))
-                {
-                    while (reader.Read())
-                    {
-                        var data = new DoormanPatrons();
-
-                        //data.PlayerID = SafeDataUtil.SafeLong(reader["PlayerID"]);
-                        data.BlackListed = SafeDataUtil.SafeBool(reader["BlackListed"]);
-
-                        result.Add(data);
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                //RSTD: Exception
-            }
-
-            return result;
-        }
-
-        public List<DoormanPatronsRun> GetAchieverInvitedPatronsRun(long doormanID)
-        {
-            List<DoormanPatronsRun> result = null;
-
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatronsRun_Get);
-
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
-
-                result = new List<DoormanPatronsRun>();
-
-                using (var reader = db.ExecuteReader(cmd))
-                {
-                    while (reader.Read())
-                    {
-                        var data = new DoormanPatronsRun();
-
-                        data.ID = SafeDataUtil.SafeLong(reader["RunID"]);
-
-                        result.Add(data);
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                //RSTD: Exception
-            }
-
-            return result;
-        }
-
-        //public long ListInvitedPlayersCount(string universalPlayerId, long achieverId)
-        //{
-        //    long result = 0;
-
-        //    try
-        //    {
-        //        var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronInvitedEventsCount);
-
-        //        db.AddInParameter(cmd, "@UniversalPlayerID", DbType.String, universalPlayerId);
-        //        db.AddInParameter(cmd, "@AchieverID", DbType.Int64, achieverId);
-
-        //        result = 0;
-
-        //        using (var reader = db.ExecuteReader(cmd))
-        //        {
-        //            while (reader.Read())
-        //            {
-        //                result = SafeDataUtil.SafeLong(reader["Count"]);
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        //RSTD: Exception
-        //    }
-
-        //    return result;
-        //}
-
         public List<PlayerDoormanPatrons> ListPlayerInvitedEvents(string universalPlayerId, long doormanId, long pageSize, long pageIndex)
         {
             List<PlayerDoormanPatrons> result = null;
@@ -1149,7 +1018,6 @@ namespace ATI.Loyalty.Doorman.DAL
             return result;
         }
 
-
         public List<PlayerDoormanPatrons> GetInvitedPlayers(int startRows, int maxRows, long doormanID, Boolean Blacklist)
         {
             if (doormanID == 0)
@@ -1157,6 +1025,7 @@ namespace ATI.Loyalty.Doorman.DAL
             else
                 return ListInvitedPlayers(doormanID, Blacklist, maxRows, startRows / maxRows + 1);
         }
+
         public int GetInvitedPlayersCount(long doormanID, Boolean blacklist)
         {
             if (doormanID == 0)

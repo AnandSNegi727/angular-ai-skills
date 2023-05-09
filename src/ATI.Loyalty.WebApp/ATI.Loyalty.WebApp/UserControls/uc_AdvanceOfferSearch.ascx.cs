@@ -365,17 +365,17 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.PrivateStatus].Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
                         e.Row.Cells[(int)RowIndex.PropertyNames].Visible = false;
                         e.Row.Cells[(int)RowIndex.Action].Visible = false;
-                        e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Active].Visible = true;
 
                         e.Row.Cells[(int)RowIndex.OfferName].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.OfferName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.OfferName].Text = Localize("OfferName");
 
-                        e.Row.Cells[(int)RowIndex.OfferCode].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.OfferCode].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.OfferCode].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.OfferCode].Text = Localize("OfferCode");
 
-                        e.Row.Cells[(int)RowIndex.OfferTypeName].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.OfferTypeName].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.OfferTypeName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.OfferTypeName].Text = Localize("OfferType");
 
@@ -396,11 +396,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.CorpProps].Text = Localize("Properties");
 
 
-                        e.Row.Cells[(int)RowIndex.PrivateStatus].Width = Unit.Percentage(8);
+                        e.Row.Cells[(int)RowIndex.PrivateStatus].Width = Unit.Percentage(6);
                         e.Row.Cells[(int)RowIndex.PrivateStatus].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.PrivateStatus].Text = Localize("Private");
 
-                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(8);
+                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(6);
                         e.Row.Cells[(int)RowIndex.Action].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Action].Text = Localize("Action");
                     }
@@ -426,10 +426,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.OfferName].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.OfferName].CssClass = "text-left";
 
-                        e.Row.Cells[(int)RowIndex.OfferCode].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.OfferCode].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.OfferCode].CssClass = "text-left";
 
-                        e.Row.Cells[(int)RowIndex.OfferTypeName].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.OfferTypeName].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.OfferTypeName].CssClass = "text-left";
 
                         e.Row.Cells[(int)RowIndex.OfferStartDate].Width = Unit.Percentage(12);
@@ -444,8 +444,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.CorpProps].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.CorpProps].CssClass = "text-left";
 
-                        e.Row.Cells[(int)RowIndex.PrivateStatus].Width = Unit.Percentage(8);
-                        e.Row.Cells[(int)RowIndex.PrivateStatus].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.PrivateStatus].Width = Unit.Percentage(6);
+                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(6);
 
                         e.Row.Cells[(int)RowIndex.OfferName].ToolTip = e.Row.Cells[(int)RowIndex.OfferName].Text;
                         e.Row.Cells[(int)RowIndex.OfferCode].ToolTip = e.Row.Cells[(int)RowIndex.OfferCode].Text;

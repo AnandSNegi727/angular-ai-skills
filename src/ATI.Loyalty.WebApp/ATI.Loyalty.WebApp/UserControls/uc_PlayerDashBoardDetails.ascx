@@ -1512,6 +1512,72 @@
 <asp:HiddenField ID="msg1" runat="server" />
 <asp:HiddenField ID="title1" runat="server" />
 
+<%-- Player groups model popup --%>
+
+<div id="divPlayerGroupsModelPopup" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content" style="width:900px !important">
+            <div class="modal-header bg-info">
+                <h4 class="modal-title"><%=Localize("PlayerGroups") %></h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <asp:UpdatePanel runat="server" ID="UpdatePanePlayerGroups" UpdateMode="Conditional">
+                <ContentTemplate>
+                    <div class="modal-body scroll-y-auto" style="height: 350px;">
+                        <div class="row table-responsive p-0 gridview">
+                                <asp:Repeater ID="repeaterPlayerGroups" runat="server" OnItemDataBound="repeaterPlayerGroups_ItemDataBound" OnItemCommand="repeaterPlayerGroups_ItemCommand">
+                                    <HeaderTemplate>
+                                                    <table style="width: 100%; table-layout: fixed;" class="table table-head-fixed text-nowrap">
+                                                        <tr>
+                                                            <th><asp:Label runat="server" ID="lblHeaderGroupName" Visible="true"
+                                                                Text="<%$Resources:GroupName%>" Width="30%" CssClass="text-left"/></th>
+                                                            <th><asp:Label runat="server" ID="lblHeaderGroupTypeName" Visible="true"
+                                                                Text="<%$Resources:GroupTypeName%>" Width="30%" CssClass="text-left"/></th>
+                                                            <th><asp:Label runat="server" ID="lblHeaderGroupStartDate" Visible="true"
+                                                                Text="<%$Resources:GroupStartDate%>" Width="20%" CssClass="text-left"/></th>
+                                                            <th><asp:Label runat="server" ID="lblHeaderGroupEndDate" Visible="true"
+                                                                Text="<%$Resources:GroupEndDate%>" Width="20%" CssClass="text-left"/></th>
+                                                        </tr>
+                                                </HeaderTemplate>
+
+                                                <ItemTemplate>
+                                                    <tr>
+                                                        <td>
+                                                            <asp:Label runat="server" ID="lblGroupMasterId" Visible="false"
+                                                                Text='<%# Eval("GroupMasterID") %>' CssClass="text-left"/>
+                                                            <asp:LinkButton runat="server" Enabled="true" ID="lnkGroupName" Text='<%# Eval("GroupName").ToString().Length > 22 ? 
+                                                                    Eval("GroupName").ToString().Substring(0,20)+ ".." : Eval("GroupName") %>'
+                                                                Visible="true" CommandArgument='<%#Eval("GroupMasterID") %>' ToolTip ='<%# Eval("GroupName")%>' Width="30%" CssClass="text-left"/>
+                                                        </td>
+                                                            <td><asp:Label runat="server" ID="lblHeaderGroupTypeName" Visible="true" Text='<%# Eval("GroupTypeName").ToString().Length > 22 
+                                                                        ? Eval("GroupTypeName").ToString().Substring(0,20)+ ".." : Eval("GroupTypeName") %>'
+                                                                ToolTip='<%# Eval("GroupTypeName") %>' Width="30%" CssClass="text-left"/></td>
+                                                            <td><asp:Label runat="server" ID="lblHeaderGroupStartDate" Visible="true"
+                                                                Text='<%# Convert.ToDateTime(Eval("GroupStartDate")).ToShortDateString() %>' Width="20%" CssClass="text-left"/></td>
+                                                            <td><asp:Label runat="server" ID="lblHeaderGroupEndDate" Visible="true"
+                                                                Text='<%# Convert.ToDateTime(Eval("GroupEndDate")).ToShortDateString() %>' Width="20%" CssClass="text-left"/></td>
+                                                    </tr>
+                                                </ItemTemplate>
+                                                <FooterTemplate>
+                                                    </table>
+                                                </FooterTemplate>
+                                </asp:Repeater>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-3 col-md-3 text-center">
+                                <asp:Label ID="Label5" runat="server" ForeColor="Red"></asp:Label>
+                            </div>
+                        </div>
+                    </div>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+        </div>
+    </div>
+</div>
+
+
 <div id="mask">
 </div>
 <table border="1" style="background-color: White; border: 0px; display: none;" cellspacing="0" cellpadding="0">
@@ -1941,6 +2007,10 @@
         $("#warn-modal-default .modal-body").html(title);
         $("#warn-modal-default").modal({ backdrop: 'static', keyboard: false });
     }
+    function showPlayerGroupsModelPopup(title) {
+        $("#divPlayerGroupsModelPopup .modal-title").html(title);
+        $("#divPlayerGroupsModelPopup").modal({ backdrop: 'static', keyboard: false });
+    }
 
     function showCurrentTab(type) {
         $('#custom-tabs-three-home-tab').removeClass('active');
@@ -1993,6 +2063,10 @@
     function unPinBucket1(bucketId) {
         setBucketToCookie(bucketId, true, '');
         $('#btnRefreshBalanceTab').click();
+    }
+
+    function HideModelPopUp(divId) {
+        $('#' + divId).modal('hide');
     }
 
     function iframeclick() { }

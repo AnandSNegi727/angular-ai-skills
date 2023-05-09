@@ -154,25 +154,39 @@
     <value>Balance</value>
   </data>
   <data name="REWARDNOTCONFIGURED" xml:space="preserve">
-    <value>Reward is not configured for Group</value>
+    <value>Reward is not configured for Group.</value>
   </data>
   <data name="EXPIREDBUCKET" xml:space="preserve">
-    <value>Bucket is expired</value>
+    <value>Bucket is expired.</value>
   </data>
   <data name="BUCKETNOTSTARTED" xml:space="preserve">
-    <value>Bucket is not started yet</value>
+    <value>Bucket is not started yet.</value>
   </data>
   <data name="INACTIVEBUCKET" xml:space="preserve">
-    <value>Bucket is inactive</value>
+    <value>Bucket is inactive.</value>
   </data>
   <data name="INACTIVEGRUOUP" xml:space="preserve">
-    <value>Group is not active</value>
+    <value>Adjustment cannot proceed as Group is not active.</value>
   </data>
   <data name="ADJUSTMENTSUCCESS" xml:space="preserve">
-    <value>Adjustment success</value>
+    <value>Adjustment done successfully.</value>
   </data>
   <data name="ADJUSTMENTFAILED" xml:space="preserve">
-    <value>Adjustment failed</value>
+    <value>Adjustment failed, please contact IT.</value>
   </data>
-  
+  <data name="EMPTYAMOUNT" xml:space="preserve">
+    <value>Please enter adjustment amount.</value>
+  </data>
+  <data name="NEGATIVEAMOUNT" xml:space="preserve">
+    <value>Negative adjustment amount is not allowed.</value>
+  </data>
+  <data name="GROUPBALANCERUNDOWN" xml:space="preserve">
+    <value>Group Balance Rundown</value>
+  </data>
+  <data name="INVALIDAMOUNT" xml:space="preserve">
+    <value>Invalid adjustment amount.</value>
+  </data>
+  <data name="GROUPENDED" xml:space="preserve">
+    <value>Adjustment cannot proceed as Group is already ended.</value>
+  </data>
 </root>

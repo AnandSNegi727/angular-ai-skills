@@ -789,7 +789,7 @@ namespace ATI.Loyalty.WebApp.Business
             return _playerDal.GetKioskUrl(userName, domainName);
         }
 
-        public List<Patron> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
         {
             return _playerDal.GetPlayerGroupParticipationFlags(playerId,todayDate);
         }

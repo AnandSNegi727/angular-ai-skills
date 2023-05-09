@@ -11,7 +11,6 @@ using Group = ATI.Loyalty.Models.BO.Group.Group;
 using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.WebApp.Utils;
 using ATI.Loyalty.Common.Shared.Utilities;
-using Ati.Buckets.Models.Messages.Request.Transactions;
 using BUSINESS.Utility;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.Common.Authentication;
@@ -19,13 +18,12 @@ using System.Text;
 using ATI.Loyalty.Rewards.DAL;
 using BUSINESS.Enums;
 using ATI.Loyalty.Common.Shared;
-using Entity.Enums;
 using Entity;
 using ATI.Loyalty.Models.BO.Group;
-using System.Runtime.InteropServices.WindowsRuntime;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.Models.Enums.GroupsAndRewards;
-using Ati.Buckets.Models.BO.Comp;
+using Ati.Buckets.Models.BO.BucketStore;
+using System.Drawing;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -55,6 +53,7 @@ namespace ATI.Loyalty.WebApp
         private const string DATAPRECISION = "DataPrecision";
         private const string CURRENCYSYMBOL = "CurrencySymbol";
         private const string REWARDBUCKETVIEWID = "RewardBucketViewId";        
+        private const string BUCKETINFOKEY = "BUCKETINFOKEY";        
         #endregion
 
         #region ResxKeys
@@ -66,9 +65,19 @@ namespace ATI.Loyalty.WebApp
         private const string GROUPENDED = "GROUPENDED";
         private const string ADJUSTMENTFAILED = "ADJUSTMENTFAILED";
         private const string ADJUSTMENTSUCCESS = "ADJUSTMENTSUCCESS";
+        private const string EMPTYAMOUNT = "EMPTYAMOUNT";
+        private const string NEGATIVEAMOUNT = "NEGATIVEAMOUNT";
+        private const string INVALIDAMOUNT = "INVALIDAMOUNT";
+        private const string CONTACTADMINONERROR = "ContactAdminOnError";
+        private const string ADJUSTMENTTRANINITIATORSTATUS ="Group Adjustment";
         #endregion
 
         #region Private Members
+        private BucketInfo BucketInfo
+        {
+            get => (ViewState[BUCKETINFOKEY] != null) ? (BucketInfo)ViewState[BUCKETINFOKEY] : null;
+            set => ViewState[BUCKETINFOKEY] = value;
+        }
 
         private long? RewardBucketViewId
         {
@@ -118,7 +127,11 @@ namespace ATI.Loyalty.WebApp
 
             if (groupPermission != null && (groupPermission.GROUPMANAGEMENT || groupPermission.VIEWGROUPMANAGEMENT))
             {
-
+                if(!groupPermission.GROUPMANAGEMENT)
+                {
+                    btnAdjustGroupBalance.Enabled = false;
+                }
+                lblMessageGroup.Text = String.Empty;
                 if (!IsPostBack)
                 {
                     BindTransactionTypes();
@@ -131,13 +144,29 @@ namespace ATI.Loyalty.WebApp
                     {
                         groupRewardBenefitId = RewardBucketViewId = selectedBenfits.Where(b => b.BenefitID == rewardBenefit.BenefitID)?.FirstOrDefault()?.OtherBenefitTypeID;
                         var bucketViews = BucketApiHandler.ApiAccess.GetAllBucketViews(true);
-                        txtGroupBucketView.Text = bucketViews.Where(x => x.Id == groupRewardBenefitId)?.FirstOrDefault()?.DisplayName;
-                    }
+                        var bucketViewInfo = bucketViews.Where(x => x.Id == (int)groupRewardBenefitId).FirstOrDefault();
 
-                    BindGroupBalanceTransactions();
+                        txtGroupBucketView.Text = bucketViewInfo?.DisplayName;
+                        bucketViews.CheckBucketViewPermission(bucketViews, GetAdGroupList());
+                                              
+                        var bucket = bucketViewInfo.BucketInfo.Where(y => y.IsPrimaryBucket).FirstOrDefault();                        
+
+                        IsNumericBucket = bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric;
+
+                        var buckets = BucketApiHandler.ApiAccess.GetAllExtendedBuckets(true);
+                        var bucketInfo = BucketInfo= buckets?.FirstOrDefault(y => y.ID == bucket.Id);
+
+                        DataPrecision = bucketInfo.DataPrecision;
+                        CurrencySymbol = bucketInfo.CurrencySymbol;
+
+                    }                    
 
                     HandleRedirectFromFunctionAuthorization();
-                }                
+                }
+                BindGroupBalanceTransactions();
+                hdnScalingLength.Value = Convert.ToString(StaticGlobalInfo.objConfigInfo.DecimalScalingValue);
+                
+
             }
             else
             {
@@ -147,15 +176,28 @@ namespace ATI.Loyalty.WebApp
 
         private void BindGroupBalanceTransactions()
         {
-            List<GroupBalance> groupTransactions = GetBalanceFromAPI();
-            List<GroupBalanceUIModel> updatedGroupTransactions = TransformGroupTransactions(groupTransactions);
-            //BindCustomGrid(DBUtil.ListToDataTable<GroupBalanceUIModel>(updatedGroupTransactions));
+            try
+            {
+                List<GroupBalance> groupTransactions = GetBalanceFromAPI();
+                List<GroupBalanceUIModel> updatedGroupTransactions = TransformGroupTransactions(groupTransactions);
+                BindCustomGrid(DBUtil.ListToDataTable<GroupBalanceUIModel>(updatedGroupTransactions));
+            }
+            catch(Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString());                                                
+                lblMessageGroup.Text = Globalize(CONTACTADMINONERROR);                
+            }
         }
 
         private List<GroupBalanceUIModel> TransformGroupTransactions(List<GroupBalance> groupTransactions)
         {
             List<GroupBalanceUIModel> updatedGroupTransactions = new List<GroupBalanceUIModel>();
             GroupBalanceUIModel groupBalanceUIModel=null;
+            TimeZoneInfo localZone = null;
+            if (Session["TimeZone"] != null)
+            {
+                localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
+            }
             foreach (GroupBalance groupBalance in groupTransactions)
             {
                 groupBalanceUIModel = new GroupBalanceUIModel();
@@ -164,15 +206,24 @@ namespace ATI.Loyalty.WebApp
                 groupBalanceUIModel.AvailableBalance = formatedBalance;
                 groupBalanceUIModel.AvailableBalanceToolTip= balanceTooltip;
 
-                GetFormatedBalance(groupBalance.RunningBalance, out string transactionTooltip, out string formatedTransactionAmount);
+                GetFormatedBalance(groupBalance.BucketAmount, out string transactionTooltip, out string formatedTransactionAmount);
                 groupBalanceUIModel.TransctionAmount = formatedTransactionAmount;
                 groupBalanceUIModel.TransactionAmountToolTip = transactionTooltip;
 
                 groupBalanceUIModel.PropertyName = groupBalance.PropertyName;
                 groupBalanceUIModel.Status = groupBalance.InitiatorStatus;
-                groupBalanceUIModel.TransactionDateTime = groupBalance.TransactionDTO;
+                if (localZone != null)
+                {
+                    groupBalanceUIModel.TransactionDateTime = TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(groupBalance.TransactionDTO.UtcDateTime), localZone); 
+                }
+                else
+                {
+                    groupBalanceUIModel.TransactionDateTime = groupBalance.TransactionDTO.UtcDateTime.ToLocalTime();
+                }
                 groupBalanceUIModel.UniversalPlayerID = groupBalance.UniversalPlayerID;
                 groupBalanceUIModel.TransactionType= groupBalance.TransactionType;
+                groupBalanceUIModel.Status = groupBalance.TransactionType == TransactionTypesEnum.Adjustment.ToString() ? 
+                                             ADJUSTMENTTRANINITIATORSTATUS : groupBalance.InitiatorStatus;
 
                 updatedGroupTransactions.Add(groupBalanceUIModel);
 
@@ -182,12 +233,9 @@ namespace ATI.Loyalty.WebApp
         }
 
         private void GetFormatedBalance(decimal balance, out string tooltip, out string formatedBalance)
-        {
-            bool isNegativeBalance = balance < 0;
-            balance = Convert.ToDecimal(isNegativeBalance ? balance * -1 : balance);
-            string formattedValue = FormatUtility.GetFormattedAmount(balance, DataPrecision, CurrencySymbol, IstrimExpected: true);
-
-            tooltip = isNegativeBalance ? "(" + formattedValue + ")" : formattedValue;
+        {            
+            string formattedValue = FormatUtility.GetFormattedAmount(balance, DataPrecision, CurrencySymbol, IstrimExpected: false);            
+            tooltip =  formattedValue;
             formatedBalance = formattedValue.Length > 10 ? formattedValue.Substring(0, 10) + "..." : formattedValue;
         }
 
@@ -210,21 +258,19 @@ namespace ATI.Loyalty.WebApp
         {
 
             string transactionMessage = string.Empty;
-            long? transactionId = null;
+            Guid transactionId = Guid.Empty;
             int bucketId = 0;
-            int bucketViewId = 0;
-            long playerId=0;
+            int bucketViewId = 0;            
             decimal adjustmentAmount = 0;
             PlayerFunction playerFunction = Session[PLAYER_FUNCTION] as PlayerFunction;
             if (playerFunction != null
-                && playerFunction.Authorized
-                && long.TryParse(playerFunction.FunctionValue1, out playerId)
-                && int.TryParse(playerFunction.FunctionValue2, out bucketViewId)
-                && int.TryParse(playerFunction.FunctionValue3, out bucketId)
-                && decimal.TryParse(playerFunction.FunctionValue4, out adjustmentAmount)
+                && playerFunction.Authorized               
+                && int.TryParse(playerFunction.FunctionValue1, out bucketViewId)
+                && int.TryParse(playerFunction.FunctionValue2, out bucketId)
+                && decimal.TryParse(playerFunction.FunctionValue3, out adjustmentAmount)
                 )
             {
-                InitiateAdjustment(out transactionMessage, out transactionId, playerId, adjustmentAmount, Convert.ToInt64(Session["DefaultProp"]), bucketViewId, bucketId);
+                InitiateAdjustment(adjustmentAmount, Convert.ToInt64(Session["DefaultProp"]), bucketViewId, bucketId);
                 ClearSession();
             }
         }
@@ -241,12 +287,12 @@ namespace ATI.Loyalty.WebApp
         {
             IEnumerable<GroupBalance>  groupBalances =BucketApiHandler.ApiAccess.GetGroupBalance(new Models.BO.Group.GroupBalanceRequest()
             {
-                TransactionTypeID = Convert.ToInt16(ddlTransactionType.SelectedValue),
+                TransactionTypeName = ddlTransactionType.SelectedItem.Text,
                 GroupMasterID = GroupInfo.GroupMasterID,
                 UniversalPlayerID = txtUniversalPlayerId.Text
             });                
 
-            return groupBalances?.ToList();
+            return groupBalances?.OrderByDescending(t=>t.TransactionDTO).ToList();
         }
 
         private void BindCustomGrid(DataTable data)
@@ -282,19 +328,19 @@ namespace ATI.Loyalty.WebApp
                         e.Row.Cells[(int)RowIndex.Property].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Property].Text = Localize("PROPERTY");
 
-                        e.Row.Cells[(int)RowIndex.TransactionDateTime].Width = Unit.Percentage(15);
+                        e.Row.Cells[(int)RowIndex.TransactionDateTime].Width = Unit.Percentage(14);
                         e.Row.Cells[(int)RowIndex.TransactionDateTime].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.TransactionDateTime].Text = Localize("TRANSACTIONDATETIME");
 
-                        e.Row.Cells[(int)RowIndex.TransactionType].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.TransactionType].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.TransactionType].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.TransactionType].Text = Localize("TRANSACTIONTYPE");
 
-                        e.Row.Cells[(int)RowIndex.TransactionAmount].Width = Unit.Percentage(15);
+                        e.Row.Cells[(int)RowIndex.TransactionAmount].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.TransactionAmount].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.TransactionAmount].Text = Localize("TRANSACTIONAMOUNT");
 
-                        e.Row.Cells[(int)RowIndex.AvailableBalance].Width = Unit.Percentage(15);
+                        e.Row.Cells[(int)RowIndex.AvailableBalance].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.AvailableBalance].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.AvailableBalance].Text = Localize("AVAILABLEBALANCE");
 
@@ -321,10 +367,10 @@ namespace ATI.Loyalty.WebApp
 
                         e.Row.Cells[(int)RowIndex.PlayerId].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.Property].Width = Unit.Percentage(15);
-                        e.Row.Cells[(int)RowIndex.TransactionDateTime].Width = Unit.Percentage(15);
-                        e.Row.Cells[(int)RowIndex.TransactionType].Width = Unit.Percentage(10);
-                        e.Row.Cells[(int)RowIndex.TransactionAmount].Width = Unit.Percentage(15);
-                        e.Row.Cells[(int)RowIndex.AvailableBalance].Width = Unit.Percentage(15);
+                        e.Row.Cells[(int)RowIndex.TransactionDateTime].Width = Unit.Percentage(14);
+                        e.Row.Cells[(int)RowIndex.TransactionType].Width = Unit.Percentage(12);
+                        e.Row.Cells[(int)RowIndex.TransactionAmount].Width = Unit.Percentage(12);
+                        e.Row.Cells[(int)RowIndex.AvailableBalance].Width = Unit.Percentage(12);
                         e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
                         
 
@@ -345,6 +391,8 @@ namespace ATI.Loyalty.WebApp
                         e.Row.Cells[(int)RowIndex.TransactionAmount].ToolTip = e.Row.Cells[(int)RowIndex.TransactionAmountToolTip].Text;
                         e.Row.Cells[(int)RowIndex.AvailableBalance].ToolTip = e.Row.Cells[(int)RowIndex.AvailableBalanceToolTip].Text;                        
                         e.Row.Cells[(int)RowIndex.Status].ToolTip = e.Row.Cells[(int)RowIndex.Status].Text;                        
+                        e.Row.Cells[(int)RowIndex.TransactionAmount].ForeColor = e.Row.Cells[(int)RowIndex.TransactionAmountToolTip].Text.StartsWith("(")?Color.Red:Color.Black;                        
+                        e.Row.Cells[(int)RowIndex.AvailableBalance].ForeColor = e.Row.Cells[(int)RowIndex.AvailableBalanceToolTip].Text.StartsWith("(")?Color.Red:Color.Black;                        
                         
                     }
                     break;
@@ -355,44 +403,42 @@ namespace ATI.Loyalty.WebApp
         protected void btnSearch_Click(object sender, EventArgs e)
         {
             BindGroupBalanceTransactions();
+            lblMessageGroup.Text = String.Empty;
+            txtAdjustmentAmount.Text = String.Empty;
 
         }
         protected void btnAdjustGroupBalance_Click(object sender, EventArgs e)
         {
-            string transactionMessage = string.Empty;
-            long? transactionId = null;
-            //TODO:
-            //long playerId=GetGroupAdjustmentPlayerId();
-            //TODO
-            long playerId = 209;
-            decimal adjustmentAmount = Convert.ToDecimal(txtAdjustmentAmount.Text);
-            long propertyId = Convert.ToInt64(Session["DefaultProp"]);
-            
-            if(!RewardBucketViewId.HasValue)
+            lblMessageGroup.Text = String.Empty;
+            lblMessageGroup.ForeColor = Color.Red;
+
+            string groupDateValidation = ValidateGroupState();
+            if (!string.IsNullOrEmpty(groupDateValidation))
             {
-                lblMessageGroup.Text = Localize(REWARDNOTCONFIGURED);
+                lblMessageGroup.Text = groupDateValidation;
                 return;
             }
-            int bucketViewId = (int)RewardBucketViewId.Value;
-            int bucketId = 0;
 
-            var bucketViews=BucketApiHandler.ApiAccess.GetAllBucketViews(true);
-            bucketViews.CheckBucketViewPermission(bucketViews, GetAdGroupList());
+            if (string.IsNullOrWhiteSpace(txtAdjustmentAmount.Text))
+            {
+                lblMessageGroup.Text = Localize(EMPTYAMOUNT);
+                return;
+            }
 
-            var bucketViewInfo = bucketViews.Where(x => x.Id == bucketViewId).FirstOrDefault();
-            var bucket = bucketViewInfo.BucketInfo.Where(y => y.IsPrimaryBucket).FirstOrDefault();
-            bucketId = bucket.Id;
+            bool isValidAdjustmentAmount = Decimal.TryParse(txtAdjustmentAmount.Text, out decimal adjustmentAmount);
 
-            IsNumericBucket = bucketViewInfo.BucketTypeId==(int)BucketTypeEnum.Numeric;
-            
-
-            var buckets = BucketApiHandler.ApiAccess.GetAllExtendedBuckets(true);
-            var bucketInfo = buckets?.FirstOrDefault(y => y.ID == bucketId);
-
-            DataPrecision = bucketInfo.DataPrecision;
-            CurrencySymbol = bucketInfo.CurrencySymbol;
-
-            (bool isValidBucket, BucketStatus bucketStatus) = BucketInfoHelper.GetBucketStatus(bucketInfo, WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"])));
+            if (!isValidAdjustmentAmount)
+            {
+                lblMessageGroup.Text = Localize(INVALIDAMOUNT);
+                return;
+            }
+            if (adjustmentAmount<0)
+            {
+                lblMessageGroup.Text = Localize(NEGATIVEAMOUNT);
+                return;
+            }
+                                
+            (bool isValidBucket, BucketStatus bucketStatus) = BucketInfoHelper.GetBucketStatus(BucketInfo, WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"])));
 
             if (!isValidBucket)
             {
@@ -404,12 +450,7 @@ namespace ATI.Loyalty.WebApp
                     lblMessageGroup.Text = Localize(INACTIVEBUCKET);
                 return;
             }
-            string groupDateValidation=ValidateGroupState();
-            if(!string.IsNullOrEmpty(groupDateValidation))
-            {
-                lblMessageGroup.Text = groupDateValidation;
-                return;
-            }
+           
             
             //Introduce the Function Authorization
             OverrideDAL overridedal = new OverrideDAL();
@@ -418,17 +459,15 @@ namespace ATI.Loyalty.WebApp
 
             if (adjstCrprtRwrdBlncFnctnAuthorization != null && (adjstCrprtRwrdBlncFnctnAuthorization.ShowComment
                 || adjstCrprtRwrdBlncFnctnAuthorization.ShowPassword
-                || adjstCrprtRwrdBlncFnctnAuthorization.ShowReason) && bucketInfo.IsFunctionalAuthorization)
+                || adjstCrprtRwrdBlncFnctnAuthorization.ShowReason) && BucketInfo.IsFunctionalAuthorization)
             {
 
                 var playerFunction = new PlayerFunction()
                 {
-                    Authorized = false,
-                    FunctionValue1 = playerId.ToString(),
-                    FunctionValue2 = bucketViewId.ToString(),
-                    FunctionValue3 = bucketId.ToString(),
-                    FunctionValue4 = txtAdjustmentAmount.Text,
-                    PlayerID = playerId.ToString(),
+                    Authorized = false,                    
+                    FunctionValue1 = RewardBucketViewId?.ToString(),
+                    FunctionValue2 = BucketInfo.ID.ToString(),
+                    FunctionValue3 = txtAdjustmentAmount.Text,                    
                     PlayerFunctionType = OverRideType.AdjustCorporateRewardBalance
                 };
                 string js = FormDAL.OverrideJS(OverRideType.AdjustCorporateRewardBalance);
@@ -440,12 +479,14 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    InitiateAdjustment(out transactionMessage, out transactionId, playerId, adjustmentAmount, propertyId, bucketViewId, bucketId);
+                    InitiateAdjustment(adjustmentAmount, Convert.ToInt64(Session["DefaultProp"]), (int)RewardBucketViewId, BucketInfo.ID);
+                    BindGroupBalanceTransactions();
                 }
             }
             else
             {
-                InitiateAdjustment(out transactionMessage, out transactionId, playerId, adjustmentAmount, propertyId, bucketViewId, bucketId);
+                InitiateAdjustment(adjustmentAmount, Convert.ToInt64(Session["DefaultProp"]), (int)RewardBucketViewId, BucketInfo.ID);
+                BindGroupBalanceTransactions();
             }
         }
 
@@ -464,11 +505,14 @@ namespace ATI.Loyalty.WebApp
             return String.Empty;
         }
 
-        private void InitiateAdjustment(out string transactionMessage, out long? transactionId, long playerId, decimal adjustmentAmount, long propertyId, int bucketViewId, int bucketId)
+        private void InitiateAdjustment(decimal adjustmentAmount, long propertyId, int bucketViewId, int bucketId)
         {
-            AdjustmentRequestMessage requestMessage = new AdjustmentRequestMessage()
-            {
-                PlayerId = playerId,
+            Guid transactionId = Guid.Empty;
+            string errorCode=string.Empty;
+            string errorMessage=string.Empty;
+
+            GroupBalanceAdjustmentRequest requestMessage = new GroupBalanceAdjustmentRequest()
+            {                
                 BucketId = bucketId,
                 BucketViewId = bucketViewId,
                 Amount = adjustmentAmount,
@@ -478,27 +522,39 @@ namespace ATI.Loyalty.WebApp
                 PropertyId = propertyId,
                 TransactionInitiatorId = TransactionInitiatorsEnum.Adjustment,
                 InterfaceId = InterfacesEnum.OasisLoyaltyWeb,
-                ExpirationDTO = DateTimeOffset.MaxValue,
-                IsVoid = false,
+                ExpirationDTO = DateTimeOffset.MaxValue,                
                 Comments = Session["AuthComments"] as string,
                 PasswordUsed = Convert.ToBoolean(FormDAL.longornull(Session["AuthPassword"])),
                 ReasonID = FormDAL.longornull(Session["AuthReason"]),
                 UserIp = Request.UserHostAddress,
                 OverrideTypeId = Convert.ToInt64(OverRideType.AdjustCorporateRewardBalance),
-                PropertyGroupList = propertyId.ToString(),
-                DefaultPropertyId = propertyId,
-                PlayerGroupID = 389000
-
+                PropertyGroupList = propertyId.ToString(),   
+                GroupMasterID= GroupInfo.GroupMasterID
             };
-            (transactionMessage, transactionId) = BucketApiHandler.ApiAccess.PostAdjustment(playerId, requestMessage);
-            if(transactionMessage != null && transactionId>0)
+
+            try
             {
-                lblMessageGroup.ForeColor = System.Drawing.Color.Green;
-                lblMessageGroup.Text = Localize(ADJUSTMENTSUCCESS);
+                (transactionId, errorCode, errorMessage) = BucketApiHandler.ApiAccess.PostGroupAdjustment(requestMessage);
+                if (transactionId != Guid.Empty)
+                {
+                    lblMessageGroup.ForeColor = System.Drawing.Color.Green;
+                    lblMessageGroup.Text = Localize(ADJUSTMENTSUCCESS);
+                }
+                else if(!string.IsNullOrEmpty(errorCode))
+                {                    
+                    string errorMessageFromResourceFile = Globalize(errorCode);
+                    lblMessageGroup.Text = string.IsNullOrWhiteSpace(errorMessageFromResourceFile)? errorMessage: Globalize(errorCode);
+                }
+                else
+                {
+                    lblMessageGroup.Text = Globalize(CONTACTADMINONERROR);
+                }
             }
-            else
-            {
-                lblMessageGroup.Text = Localize(ADJUSTMENTFAILED);
+            catch (Exception ex)
+            {           
+                LoggingManager.WriteError(ex.ToString());               
+                lblMessageGroup.Text = Globalize(CONTACTADMINONERROR);
+               
             }
         }
 
@@ -553,20 +609,11 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             return groupList;
+        }   
+       
+        protected void grid_GroupBalance_OnPageIndexChanging(object sender, EventArgs e)
+        {           
+            BindGroupBalanceTransactions();               
         }
-
-        private long GetGroupAdjustmentPlayerId()
-        {
-            //TODO:
-            throw new  NotImplementedException();
-        }
-
-        protected void ddlTransactionType_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-        protected void grid_GroupList_SelectedIndexChanged(object sender, EventArgs e)
-        {
-        }        
     }
 }

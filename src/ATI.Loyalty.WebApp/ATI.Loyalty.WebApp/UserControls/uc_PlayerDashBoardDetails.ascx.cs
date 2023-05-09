@@ -83,6 +83,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         long propertyId;
         private const int NINE_DIGIT_PLAYERID = 9;
         private const string CONFIGURABLE_EXCLUSION_HEADER_KEY = "ConfigurableExclusionHeader";
+        private const string PLAYER_GROUPS_HEADER_KEY = "PlayerGroups";
         private const string SINGLE_QUOTE = "'";
         private const string REPLACE_SINGLE_QUOTE = "\\'";
         private ExclusionManagementManager _manager;
@@ -421,6 +422,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
 
         protected List<PopupBucketViewBalance> _pinnedBucketViewBalances = new List<PopupBucketViewBalance>();
+        private List<PlayerGroupParticipationFlags> playerGroupFlags
+        {
+            get => (ViewState["playerGroupFlags"] != null)
+                    ? (List<PlayerGroupParticipationFlags>)ViewState["playerGroupFlags"]
+                    : new List<PlayerGroupParticipationFlags>();
+            set => ViewState["playerGroupFlags"] = value;
+        }
 
         protected List<PopupBucketViewBalance> _bucketAwardBalances
         {
@@ -480,9 +488,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 Response.Redirect(LOGIN_PAGE);
             }
-
             str_UniversalPlayerID = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
-            //hidEnrollID.Value = str_UniversalPlayerID.Substring(0, 2) + " " + str_UniversalPlayerID.Substring(2);
             playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
             propertyId = Convert.ToInt64(Session[Default_Prop]);
 
@@ -1161,7 +1167,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFlagParticipantTypeDetails start");
                     DateTime todaysDate = DateTime.Now;
                     DateTime.TryParseExact(todaysDate.ToString(GlobalConstants.MM_DD_YYYY_DateFormat), GlobalConstants.MM_DD_YYYY_DateFormat, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out todaysDate);
-                    List<Patron> playerGroupFlags = objPlayerManager.GetPlayerGroupParticipationFlags(playerID, todaysDate);
+                    playerGroupFlags = objPlayerManager.GetPlayerGroupParticipationFlags(playerID, todaysDate);
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFlagParticipantTypeDetails end");
 
                     btnGp.Visible = playerGroupFlags.Any(x=> x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value);
@@ -1310,21 +1316,24 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
         protected void btnGp_Click(object sender, EventArgs e)
         {
-            //This flag will appear if a player is a participant in a corporate reward as an earner.  
-            //Clicking on this flag will navigate the web app to the Corporate Reward Add / Update screen.
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CorporateRewards');", true);
+            repeaterPlayerGroups.DataSource = playerGroupFlags.Where(x => x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value).ToList();
+            repeaterPlayerGroups.DataBind();
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "showPlayerGroupsModelPopup", "showPlayerGroupsModelPopup('" + Localize("PlayerGroups") + "');", true);
+            UpdatePanePlayerGroups.Update();
         }
         protected void btnGr_Click(object sender, EventArgs e)
         {
-            //This flag will appear if the player is a participant in a corporate reward as a redeemer.   
-            //Clicking on this flag will navigate the web app to the Corporate Reward Add / Update screen.
-           // ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CorporateRewards');", true);
+            repeaterPlayerGroups.DataSource = playerGroupFlags.Where(x => x.IsRedeemer.HasValue && x.IsRedeemer.Value).ToList();
+            repeaterPlayerGroups.DataBind();
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "showPlayerGroupsModelPopup", "showPlayerGroupsModelPopup('" + Localize("PlayerGroups") + "');", true);
+            UpdatePanePlayerGroups.Update();
         }
         protected void btnGe_Click(object sender, EventArgs e)
         {
-            //This flag will appear if the player is a participant in a corporate reward as a redeemer.   
-            //Clicking on this flag will navigate the web app to the Corporate Reward Add / Update screen.
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CorporateRewards');", true);
+            repeaterPlayerGroups.DataSource = playerGroupFlags.Where(x => x.IsEarner.HasValue && x.IsEarner.Value).ToList();
+            repeaterPlayerGroups.DataBind();
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "showPlayerGroupsModelPopup", "showPlayerGroupsModelPopup('"+Localize("PlayerGroups")+"');", true);
+            UpdatePanePlayerGroups.Update();
         }
 
         protected void IB_Click(object sender, System.Web.UI.WebControls.CommandEventArgs e)
@@ -2981,7 +2990,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                         currency = bucketInfo.CurrencySymbol;
                     }
                 }
-
                 SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
                 DataSet DsTierProgressInfo = PlayerDAL.GetTierProgressInfo(playerID, objSessionInfo.LoginName, Convert.ToInt64(Session["DefaultProp"]), GetUserIP(), ignoreRestriction: true);
                 if (DsTierProgressInfo.Tables.Count > 0
@@ -2989,11 +2997,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     var crntTierID = Convert.ToInt64(DsTierProgressInfo.Tables[0].Rows[0]["TierID"]);
                     imgTierImage.ImageUrl = LoadTierImageData(crntTierID);
+                    imgTierImage.ToolTip = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["Tier"]);
                     decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"].ToString(), out decimal tierPointBalance);
                     lblTierPoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
-                    // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"])));
-                    //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"])));
-
                     if (DsTierProgressInfo.Tables[0].Rows[0]["Expirationdate"] != DBNull.Value)
                         retainTierDate = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["Expirationdate"]).ToString("d");
 
@@ -3006,11 +3012,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierId"] != DBNull.Value)
                     {
-                        // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));                        
-
-                        //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));
-                        //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsToEarnNextTier"])));
-                        if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"] != DBNull.Value)
+                      if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"] != DBNull.Value)
                             nextTierDate = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"]).ToString("d");
 
                         decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["PointsToEarnNextTier"].ToString(), out decimal pointsToEarnNextTier);
@@ -4841,6 +4843,30 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             PopulateBalances();
             updBalanceSummary.Update();
+        }
+
+        protected void repeaterPlayerGroups_ItemDataBound(object sender, RepeaterItemEventArgs e)
+        {
+            if (e.Item.ItemType == ListItemType.AlternatingItem || e.Item.ItemType == ListItemType.Item)
+            {
+                if (!objGroupPermission.VIEWGROUPMANAGEMENT)
+                {
+                    LinkButton lnkGroupName = (LinkButton)e.Item.FindControl("lnkGroupName");
+                    lnkGroupName.Enabled = false;
+                    lnkGroupName.CssClass = string.Empty;
+                    lnkGroupName.Style.Add(HtmlTextWriterStyle.Cursor, "default");
+                }
+            }
+        }
+
+        protected void repeaterPlayerGroups_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            if(!string.IsNullOrWhiteSpace(e.CommandArgument.ToString()))
+            {
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divPlayerGroupsModelPopup');", true);
+                Session["GroupMasterId"] = e.CommandArgument.ToString();
+                Response.Redirect("ManageGroupDefinition.aspx?tab=1");
+            }
         }
 
         private void GetPointBucketBalance(List<PlayerBucketBalanceInfo> playerBucketBalanceInfo, BucketViewInfo bucketView, bool isCompOnOasis)

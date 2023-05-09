@@ -109,13 +109,17 @@ namespace ATI.Loyalty.Lite.Business.DAL
                             while (dataReader != null && dataReader.Read())
                             {
                                 bool result = false;
+                                DateTime dateTime = DateTime.MinValue;
                                 lstPlayerGroupFlags.Add(
                                     new PlayerGroupParticipationFlags()
                                     {
                                         IsEarner = bool.TryParse(dataReader["IsEarner"].ToString(), out result) ? result : false,
                                         IsRedeemer = bool.TryParse(dataReader["IsRedeemer"].ToString(), out result) ? result : false,
                                         GroupMasterID = int.TryParse(dataReader["GroupMasterID"].ToString(), out int groupMasterId) ? groupMasterId : -1,
-                                        GroupName = dataReader["GroupName"]?.ToString()
+                                        GroupName = dataReader["GroupName"]?.ToString(),
+                                        GroupTypeName = dataReader["GroupTypeName"]?.ToString(),
+                                        EndDate = DateTime.TryParse(dataReader["GroupEndDate"].ToString(), out dateTime) ? dateTime : DateTime.MinValue,
+                                        StartDate = DateTime.TryParse(dataReader["GroupStartDate"].ToString(), out dateTime) ? dateTime : DateTime.MinValue,
                                     }
                                  );
                             }

@@ -73,7 +73,9 @@
                     <li class="nav-item">
                         <a id="alnkKioskPromotions" runat="server" class="nav-link linkClr" data-toggle="pill" role="tab" tabindex="0" aria-selected="false"><%=Localize("KioskPromotions") %></a>
                     </li>
-
+                    <li class="nav-item">
+                        <a id="alnkGroups" onclick="LoadTabPage(34,'');" onkeyup="javascript: if (event.keyCode==13) LoadTabPage(34,'');" runat="server" class="nav-link linkClr" tabindex="0" data-toggle="pill" role="tab" aria-selected="false"><%=Localize("Groups") %></a>
+                    </li>
                     
                     <li class="nav-item">
                         <a id="alnkCustomBtn1" onclick="LoadTabPage(25,'');" onkeyup="javascript: if (event.keyCode==13) LoadTabPage(25,'');" runat="server" class="nav-link linkClr" tabindex="0" data-toggle="pill" role="tab" aria-selected="false"></a>

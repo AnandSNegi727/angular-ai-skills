@@ -1,6 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_GroupSearchView.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_GroupSearchView" %>
-<%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc1" %>
-<link href="CSS/bootstrap-datepicker.css" rel="stylesheet" />
+<%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="ucCGV" %>
 <link href="CSS/bootstrap-multiselect.css" rel="stylesheet" />
 <link href="CSS/font-awesome.min.css" rel="stylesheet" />
 <link href="Themes/google-font.css" rel="stylesheet" />
@@ -78,7 +77,7 @@
                 <asp:Panel ID="pnlGroupMgmt" runat="server">
                     <div class="row justify-content-center">
                         <div class="col-1 align-self-center">
-                            <div class="spinner-border text-info" style="display: none;" id="page-spinner" role="status">
+                            <div class="spinner-border text-info" style="display: none;" id="grpupSearch-spinner" role="status">
                                 <span class="sr-only"></span>
                             </div>
                         </div>
@@ -105,8 +104,8 @@
                                     </div>
                                     <div class="col-2 col-md-2 col-sm-2 text-left">
                                         <asp:Label runat="server" Text="<%$Resources:StartDate %>" Visible="true" />
-                                        <div class="input-group date datepicker" id="startDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:StartDate %>" />
+                                        <div class="input-group date datepicker" id="startDateGroup">
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDateGroup" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:StartDate %>" />
                                             <span class="input-group-addon cal" id="spnPickerStartDate" runat="server">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
@@ -114,8 +113,8 @@
                                     </div>
                                     <div class="col-2 col-md-2 col-sm-2 text-left">
                                         <asp:Label runat="server" Text="<%$Resources:EndDate %>" Visible="true" />
-                                        <div class="input-group date datepicker" id="endDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:EndDate %>" />
+                                        <div class="input-group date datepicker" id="endDateGroup">
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDateGroup" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:EndDate %>" />
                                             <span class="input-group-addon cal" id="spnPickerEndDate" runat="server">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
@@ -141,7 +140,7 @@
                                 </div>
                                 <div class="row p-1">
                                     <div class="col GoLeft">
-                                        <uc1:uc_CustomGridview ID="grid_GroupList" runat="server"
+                                        <ucCGV:uc_CustomGridview ID="grid_GroupList" runat="server"
                                             OnPageIndexChanging="grid_GroupList_OnPageIndexChanging"
                                             OnCheckBoxClick="grid_GroupList_CheckBoxClick"
                                             OnRowDataBound="grid_GroupList_RowDataBound" 
@@ -202,14 +201,14 @@
     });
 
     function RenderDatePicker() {
-        $("#startDate").datepicker({
+        $("#startDateGroup").datepicker({
             format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
             //endDate: "dateToday",
             todayHighlight: true,
             autoclose: true
         }).on('clearDate', function (selected) {
             $(this).data('stickyStartDate', 'clear');
-            $('#endDate').datepicker('setStartDate', null);
+            $('#endDateGroup').datepicker('setStartDate', null);
         }).on('show', function (e) {
             if (e.date) {
                 $(this).data('stickyStartDate', e.date);
@@ -225,14 +224,14 @@
             }
         });
 
-        $("#endDate").datepicker({
+        $("#endDateGroup").datepicker({
             format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
             startDate: new Date(Date.now() + 86400000),
             todayHighlight: false,
             autoclose: true
         }).on('clearDate', function (selected) {
             $(this).data('stickyEndDate', 'clear');
-            $('#startDate').datepicker('setEndDate', null);
+            $('#startDateGroup').datepicker('setEndDate', null);
         }).on('show', function (e) {
             if (e.date) {
                 $(this).data('stickyEndDate', e.date);
@@ -277,7 +276,7 @@
     }
 
     function ShowProgress() {
-        var spinner = document.getElementById("page-spinner");
+        var spinner = document.getElementById("grpupSearch-spinner");
         spinner.style.display = "block";
     }
 
