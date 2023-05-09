@@ -1589,7 +1589,7 @@ namespace ATI.Loyalty.WebApp
             bucketEarningMultiplier.IsGameFilterEnabled = chkByGame.Checked;
             bucketEarningMultiplier.GameFilterText = chkByGame.Checked ? txtByGame.Text : null;
             bucketEarningMultiplier.IsUserGroupFilterEnabled = chkByUserGroup.Checked;
-            bucketEarningMultiplier.UserGroupID = chkByUserGroup.Checked ? string.Join(",", _selectedGroupModels.Select(x => x.GroupName)) : null;
+            bucketEarningMultiplier.UserGroupID = chkByUserGroup.Checked ? string.Join(",", _selectedGroupModels.Select(x => x.GroupMasterID)) : null;
 
             bucketEarningMultiplier.GenderID = chkGender.Checked ? Convert.ToInt64(ddlGender.SelectedValue) : (long?)null;
 
