@@ -170,8 +170,8 @@
                                                                             <div class="col-2">
                                                                                 <asp:Label ID="lblPeriodicMultiplierHeader" runat="server" Text='<%$Resources:PERIODICMULTIPLIER%>'></asp:Label>
                                                                             </div>
-                                                                            <div class="col-3">
-                                                                                <asp:DropDownList ID="ddlPeriodicMultiplier" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                                                            <div class="col-9">
+                                                                                <asp:ListBox ID="ddlPeriodicMultiplier" runat="server" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
                                                                             </div>
                                                                         </div>
                                                                         <div class="row pt-3 align-items-center"  id="divRewards" runat="server" visible="false">

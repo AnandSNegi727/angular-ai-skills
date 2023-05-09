@@ -77,7 +77,7 @@
                 <asp:Panel ID="pnlGroupMgmt" runat="server">
                     <div class="row justify-content-center">
                         <div class="col-1 align-self-center">
-                            <div class="spinner-border text-info" style="display: none;" id="page-spinner" role="status">
+                            <div class="spinner-border text-info" style="display: none;" id="grpupSearch-spinner" role="status">
                                 <span class="sr-only"></span>
                             </div>
                         </div>
@@ -276,7 +276,7 @@
     }
 
     function ShowProgress() {
-        var spinner = document.getElementById("page-spinner");
+        var spinner = document.getElementById("grpupSearch-spinner");
         spinner.style.display = "block";
     }
 

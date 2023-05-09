@@ -166,7 +166,7 @@
     <value>Bucket is inactive.</value>
   </data>
   <data name="INACTIVEGRUOUP" xml:space="preserve">
-    <value>Group is not active.</value>
+    <value>Adjustment cannot proceed as Group is not active.</value>
   </data>
   <data name="ADJUSTMENTSUCCESS" xml:space="preserve">
     <value>Adjustment done successfully.</value>
@@ -185,5 +185,8 @@
   </data>
   <data name="INVALIDAMOUNT" xml:space="preserve">
     <value>Invalid adjustment amount.</value>
+  </data>
+  <data name="GROUPENDED" xml:space="preserve">
+    <value>Adjustment cannot proceed as Group is already ended.</value>
   </data>
 </root>
