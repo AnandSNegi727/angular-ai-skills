@@ -378,6 +378,12 @@
   <data name="TuesdayLabel" xml:space="preserve">
     <value>Tuesday</value>
   </data>
+  <data name="TxtCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="TxtSelect" xml:space="preserve">
+    <value>Select</value>
+  </data>
   <data name="ValidationAgeFilterErrMsg" xml:space="preserve">
     <value>Age Filter</value>
   </data>

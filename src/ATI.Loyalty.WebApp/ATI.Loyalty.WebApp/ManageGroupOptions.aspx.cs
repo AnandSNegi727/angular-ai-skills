@@ -421,7 +421,11 @@ namespace ATI.Loyalty.WebApp
                             }
                             else if (benefit.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()))
                             {
-                                ddlPeriodicMultiplier.SelectedIndex = ddlPeriodicMultiplier.Items.IndexOf(ddlPeriodicMultiplier.Items.FindByValue(selectedBenefit.OtherBenefitTypeID.Value.ToString()));
+                                for (int i = 0; i < ddlPeriodicMultiplier.Items.Count; i++)
+                                {
+                                    if (Convert.ToInt64(ddlPeriodicMultiplier.Items[i].Value) == selectedBenefit.OtherBenefitTypeID)
+                                        ddlPeriodicMultiplier.Items[i].Selected = true;
+                                }
                             }
                             else if (benefit.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()))
                             {
@@ -686,7 +690,8 @@ namespace ATI.Loyalty.WebApp
                 var lstPeriodicMultipliers = objBucketEarningMultiplierDAL.GetAllMultipliers()?.FindAll(x => x.StatusID == 1).ToList();
                 if (lstPeriodicMultipliers != null)
                 {
-                    UIUtility.BindDropDown(ddlPeriodicMultiplier, lstPeriodicMultipliers.OrderBy(x => x.Name), FIELD_NAME, FIELD_ID);
+                    UIUtility.BindListBox(ddlPeriodicMultiplier, lstPeriodicMultipliers.OrderBy(x => x.Name), FIELD_NAME, FIELD_ID);
+
                 }
             }
             catch (Exception ex)
@@ -1044,7 +1049,13 @@ namespace ATI.Loyalty.WebApp
                         //Add PeriodicMultiplier
                         else if (item.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()) && ddlPeriodicMultiplier.SelectedValue != GlobalConstants.NEGONE)
                         {
-                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(ddlPeriodicMultiplier.SelectedValue) });
+
+                            foreach (ListItem periodicMultiplier in ddlPeriodicMultiplier.Items)
+                            {
+                                if (periodicMultiplier.Selected)
+                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(periodicMultiplier.Value) });
+
+                            }
 
                         }//Add Rewards
                         else if (item.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()) && ddlRewards.SelectedValue != GlobalConstants.NEGONE)
@@ -1073,7 +1084,7 @@ namespace ATI.Loyalty.WebApp
                     bool enableBalanceRunDownTab = (ddlRewards.SelectedValue != GlobalConstants.NEGONE && ddlRewards.Items.Count > 0) ? true : false;
                     LinkButton balanceRunDownButton = uc_ManageGroupTabs.FindControl("btnGroupBalanceRundown") as LinkButton;
                     if (enableBalanceRunDownTab)
-                    {                        
+                    {
                         Session["GroupRewardBenefitId"] = Convert.ToInt64(ddlRewards.SelectedValue);
                         balanceRunDownButton.Visible = true;
                     }
@@ -2580,7 +2591,7 @@ namespace ATI.Loyalty.WebApp
             }
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceOfferSearchPopup');", true);
         }
-        
+
         private void BindSelectedOffers(DataTable data)
         {
             uc_CustomDataListOffer.DataSource = data;
