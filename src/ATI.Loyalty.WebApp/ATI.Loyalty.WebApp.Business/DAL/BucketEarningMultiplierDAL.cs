@@ -7,6 +7,10 @@ using System.Data.SqlClient;
 using System.Linq;
 using ConnectionString = BUSINESS.Config.ConnectionString;
 using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using Microsoft.Practices.EnterpriseLibrary.Data;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace BUSINESS.DAL
 {
@@ -762,7 +766,33 @@ namespace BUSINESS.DAL
             }
             return bucketEarningMultiplierSchedule;
         }
+        //public List<GroupModel > GetMultiplierGroups(long multiplierId)
+        //{
+        //    List<GroupModel> groups = new List<GroupModel>();
+        //    DatabaseProviderFactory factory = new DatabaseProviderFactory();
+        //    var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+        //    var dbCommand = db.GetStoredProcCommand("[Groups].[usp_PlayerGroupPeriodicMultiplier_sel]");
 
-        
+        //    {
+        //        db.AddInParameter(dbCommand, "@MultiplierID", DbType.Int64, multiplierId);
+
+        //        using (var resultSet = db.ExecuteDataSet(dbCommand))
+        //        {
+
+        //            if (resultSet.HasData(0))
+        //            {
+        //                foreach (DataRow row in resultSet.Tables[0].Rows)
+        //                {
+        //                    groups.Add(new GroupModel { GroupMasterID= DBUtil.Parse<int>(row["GroupMasterID"], 0),
+        //                        GroupName= DBUtil.Parse<string>(row["GroupName"],string.Empty ),Active=true});
+
+        //                }
+        //            }
+        //        }
+        //    }
+
+        //    return groups;
+        //}
+
     }
 }
