@@ -2151,8 +2151,7 @@ namespace ATI.Loyalty.WebApp
                                     Assignability = Convert.ToInt32(currentLine1[2]),
                                     PlayerType = Convert.ToString(currentLine1[3]),
                                     CorpProp = Convert.ToString(currentLine1[4]),
-                                    HostStatus = Convert.ToString(currentLine1[5]),
-                                    PlayerFunctionStatus = IsPlayerStatusValid(currentLine1[0])
+                                    HostStatus = Convert.ToString(currentLine1[5])
                                 }).ToList();
 
                                 if (lstHostFileUploadDetailEntity.Count(x => x.HostID.ToString().Trim().Length == 0) > 0)
