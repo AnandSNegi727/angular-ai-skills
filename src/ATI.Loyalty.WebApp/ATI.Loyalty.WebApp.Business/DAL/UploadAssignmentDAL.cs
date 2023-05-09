@@ -320,7 +320,6 @@ namespace BUSINESS.DAL
             try
             {
                 var obj = _db.ExecuteScalar(dbCommand);
-                saved = (obj == DBNull.Value) ? 0 : Convert.ToInt64(obj);
             }
             catch (Exception ex)
             {

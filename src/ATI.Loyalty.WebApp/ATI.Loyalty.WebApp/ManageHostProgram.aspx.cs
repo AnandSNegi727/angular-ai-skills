@@ -2051,6 +2051,10 @@ namespace ATI.Loyalty.WebApp
                     result = true;
                 }
             }
+            else
+            {
+                result = false;
+            }
             return result;
         }
 
