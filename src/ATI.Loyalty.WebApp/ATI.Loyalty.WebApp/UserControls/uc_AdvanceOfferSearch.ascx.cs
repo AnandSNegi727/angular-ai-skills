@@ -287,7 +287,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             var offers = this.GetUIOffers(top: topRecords, skip: skip);
             var availableOffers = new List<SearchOffer>();
             availableOffers.AddRange(Offers);
-            availableOffers.AddRange(offers);
+            if(offers != null)
+            {
+                availableOffers.AddRange(offers);
+            }            
             Offers = availableOffers;
 
             if (SelectedOffers != null && SelectedOffers.Count>0)
