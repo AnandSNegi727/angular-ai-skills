@@ -274,6 +274,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                 }
                 BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
+                SelectedGroups = SelectedGroups.Distinct().ToList();
             }
             catch (Exception ex)
             {
