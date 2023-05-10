@@ -1,5 +1,7 @@
 ﻿using Ati.Buckets.Models.BO;
+using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.Enums.Bucket;
@@ -291,7 +293,13 @@ namespace ATI.Loyalty.WebApp
                 int? totalActivePlayerInGroup = 0;
                 var promoBucketInfo = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture));
 
-                IEnumerable<GamingStatistics> groupsGamingStatistics = ApiHelper.RestApiAccess.GetGroupGamingStatistics(GroupMasterId, DateTime.Now, (short)PromoBucketViewId, playerId);
+                //Fetching the Configured Group Stats Report Time Lag
+                ConfigurationBLL configBll = new ConfigurationBLL();
+                UC_X_Config configTimeLag = configBll.LoadConfigurationByName(ConfigSectionNames.GroupStatisticsReportTimeLag);
+                int configValue = Convert.ToInt32(configTimeLag.ConfigValue1);
+
+                DateTime propertyDate = DateTime.Now.AddMinutes(-(configValue));
+                IEnumerable<GamingStatistics> groupsGamingStatistics = ApiHelper.RestApiAccess.GetGroupGamingStatistics(GroupMasterId, propertyDate, (short)PromoBucketViewId, playerId);
                 totalPlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerCount != null)?.TotalPlayerCount.Value;
                 if (totalPlayerInGroup == 0) { return gamingStatistics; }
 
