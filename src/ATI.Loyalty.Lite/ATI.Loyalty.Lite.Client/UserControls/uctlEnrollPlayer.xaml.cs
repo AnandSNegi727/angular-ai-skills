@@ -44,6 +44,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string idExpiredErr = ",ID Expired";
         private const string DISPLAYCAPTUREIDIMAGE = "DISPLAYCAPTUREIDIMAGE";
         private const string DUMMYBAS64VALUE = "0xFF";
+        private const string MMDDYYYY = "MM/dd/yyyy";
+        private const string DOBDOESNOTMATCH = ",DOB does not match.";
         #region Variable
         public bool IsCreditOrLimited { get; set; } = false;
         private string ScandataKey = string.Empty;
@@ -619,6 +621,28 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     // only one primary ID allowed.
                     errorMessages += ONEPRIMARYALLOWED;
+                }
+                foreach (var id in identifications)
+                {            
+                    if (!string.IsNullOrWhiteSpace(id.txtDOBDate.Text))
+                    {
+                        if (Convert.ToDateTime(id.txtDOBDate.Text).ToString(MMDDYYYY) != string.Empty)
+                        {
+                            if (Convert.ToDateTime(id.txtDOBDate.Text).ToString(MMDDYYYY) != Convert.ToDateTime(txtBirthDateEditor.Text).ToString(MMDDYYYY))
+                            {
+
+                                if (Convert.ToDateTime(txtBirthDateEditor.Text).ToString(MMDDYYYY) != "")
+                                {
+                                    errorMessages += DOBDOESNOTMATCH;                                   
+                                }
+                                else
+                                {
+                                    txtBirthDateEditor.Text = id.txtDOBDate.Text;
+                                }
+
+                            }
+                        }
+                    }                 
                 }
             }
             address.ForEach(x => errorMessages += x.Validate());
