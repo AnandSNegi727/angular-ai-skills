@@ -347,8 +347,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 ShowMessage(false, Globalize("GenericError"));                
-                LoggingManager.WriteError(ex.Message);
-                BindGridForPagination();
+                LoggingManager.WriteError(ex.Message);                
             }
             HighlightSelectedRow();
         }
