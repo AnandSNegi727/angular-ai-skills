@@ -105,13 +105,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.TextBox txtContactName;
 
         /// <summary>
-        /// txtStartDate control.
+        /// txtStartDateGroup control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtStartDate;
+        protected global::System.Web.UI.WebControls.TextBox txtStartDateGroup;
 
         /// <summary>
         /// spnPickerStartDate control.
@@ -123,13 +123,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl spnPickerStartDate;
 
         /// <summary>
-        /// txtEndDate control.
+        /// txtEndDateGroup control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtEndDate;
+        protected global::System.Web.UI.WebControls.TextBox txtEndDateGroup;
 
         /// <summary>
         /// spnPickerEndDate control.

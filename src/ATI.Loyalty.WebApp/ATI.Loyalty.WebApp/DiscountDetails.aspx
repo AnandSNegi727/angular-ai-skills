@@ -18,7 +18,6 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head id="Head1" runat="server">
     <title></title>
-    <link href="CSS/bootstrap-datepicker.css" rel="stylesheet" />
     <link href="CSS/bootstrap-multiselect.css" rel="stylesheet" />
     <link href="CSS/font-awesome.min.css" rel="stylesheet" />
     <link href="Themes/google-font.css" rel="stylesheet" />
@@ -950,6 +949,5 @@
         });
 
     }
-
 </script>
 </html>

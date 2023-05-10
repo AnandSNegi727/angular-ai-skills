@@ -582,6 +582,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         LoyaltyConfiguration _kioskManager;
 
+        private List<PlayerGroupParticipationFlags> _participationFlags = new List<PlayerGroupParticipationFlags>();
         /// <summary>
         /// Initializes a new instance of the <see cref="UctlHome"/> class.
         /// </summary>
@@ -2701,11 +2702,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 List<PlayerExclusionFlagStatus> playerExclusionStatus = _clientManager.GetPatronExclusionStatus(PlayerID, DateTimeOffset.Now);
 
                 // Player Group Flags
-                var playerGroupFlags = _clientManager.GetPlayerGroupParticipationFlags(PlayerID, DateTime.Now.Date);
+                _participationFlags = _clientManager.GetPlayerGroupParticipationFlags(PlayerID, DateTime.Now.Date);
 
-                btnGp.Visibility = playerGroupFlags.Any(x => x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value) ? Visibility.Visible : Visibility.Collapsed;
-                btnGr.Visibility = playerGroupFlags.Any(x => x.IsRedeemer.HasValue && x.IsRedeemer.Value) ? Visibility.Visible : Visibility.Collapsed;
-                btnGe.Visibility = playerGroupFlags.Any(x => x.IsEarner.HasValue && x.IsEarner.Value) ? Visibility.Visible : Visibility.Collapsed;
+                btnGp.Visibility = _participationFlags.Any(x => x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value) ? Visibility.Visible : Visibility.Collapsed;
+                btnGr.Visibility = _participationFlags.Any(x => x.IsRedeemer.HasValue && x.IsRedeemer.Value) ? Visibility.Visible : Visibility.Collapsed;
+                btnGe.Visibility = _participationFlags.Any(x => x.IsEarner.HasValue && x.IsEarner.Value) ? Visibility.Visible : Visibility.Collapsed;
 
 
                 if (isFirstSearch)
@@ -3945,6 +3946,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void FO_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             Show_UserControl(UIHelper.FOPopUp);
+        }
+
+        private void GP_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            ClientManager.PlayerGroupParticipationFlags = _participationFlags.Where(x => x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value).ToList();
+            Show_UserControl(UIHelper.PlayerGroupsFlagTypePopup);
+        }
+        private void GR_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            ClientManager.PlayerGroupParticipationFlags = _participationFlags.Where(x => x.IsRedeemer.HasValue && x.IsRedeemer.Value).ToList();
+            Show_UserControl(UIHelper.PlayerGroupsFlagTypePopup);
+        }
+        private void GE_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            ClientManager.PlayerGroupParticipationFlags = _participationFlags.Where(x => x.IsEarner.HasValue && x.IsEarner.Value).ToList();
+            Show_UserControl(UIHelper.PlayerGroupsFlagTypePopup);
         }
     }
 }

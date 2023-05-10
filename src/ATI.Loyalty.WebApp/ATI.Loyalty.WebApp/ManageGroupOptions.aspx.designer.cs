@@ -291,7 +291,34 @@ namespace ATI.Loyalty.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlPeriodicMultiplier;
+        protected global::System.Web.UI.WebControls.ListBox ddlPeriodicMultiplier;
+
+        /// <summary>
+        /// divPrizeEvent control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPrizeEvent;
+
+        /// <summary>
+        /// lblPrizeEventHeader control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblPrizeEventHeader;
+
+        /// <summary>
+        /// lbPrizeEvent control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ListBox lbPrizeEvent;
 
         /// <summary>
         /// divRewards control.

@@ -509,6 +509,8 @@ namespace ATI.Loyalty.WebApp
         {
             Guid transactionId = Guid.Empty;
             string errorCode=string.Empty;
+            string errorMessage=string.Empty;
+
             GroupBalanceAdjustmentRequest requestMessage = new GroupBalanceAdjustmentRequest()
             {                
                 BucketId = bucketId,
@@ -532,7 +534,7 @@ namespace ATI.Loyalty.WebApp
 
             try
             {
-                (transactionId, errorCode) = BucketApiHandler.ApiAccess.PostGroupAdjustment(requestMessage);
+                (transactionId, errorCode, errorMessage) = BucketApiHandler.ApiAccess.PostGroupAdjustment(requestMessage);
                 if (transactionId != Guid.Empty)
                 {
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
@@ -540,7 +542,8 @@ namespace ATI.Loyalty.WebApp
                 }
                 else if(!string.IsNullOrEmpty(errorCode))
                 {                    
-                    lblMessageGroup.Text = Globalize(errorCode);
+                    string errorMessageFromResourceFile = Globalize(errorCode);
+                    lblMessageGroup.Text = string.IsNullOrWhiteSpace(errorMessageFromResourceFile)? errorMessage: Globalize(errorCode);
                 }
                 else
                 {
