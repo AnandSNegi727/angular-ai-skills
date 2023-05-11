@@ -41,7 +41,7 @@ namespace BUSINESS.Interfaces
         /// <param name="UpdatedBy">The updated by.</param>
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        decimal UpdateWaitListStatus(long eventScheduleId, long AllocationStatusID, string PlayerIDs, string UpdatedBy, long? transactionId = null);
+        decimal UpdateWaitListStatus(long eventScheduleId, long allocationStatusID, List<long> playerIDs, string updatedBy, long? transactionId = null, List<int> groupMasterIds = null);
         /// <summary>
         /// Determines whether [is block allocation seat available] [the specified request count].
         /// </summary>

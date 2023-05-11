@@ -326,9 +326,9 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="sourcePropertyID"></param>
         /// <param name="authorizerID"></param>
         /// <returns></returns>
-        public DataSet RemoveOfferFromMultiPlePlayers(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId)
+        public DataSet RemoveOfferFromMultiPlePlayers(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId, long eventScheduleBlockID, DataTable groupMasterIDs)
         {
-            return _dashboardOfferDAL.USP_PlayerOfferBulk_upd(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource,ipAddress,comment,reasonId,overrideTypeId);
+            return _dashboardOfferDAL.USP_PlayerOfferBulk_upd(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource,ipAddress,comment,reasonId,overrideTypeId, eventScheduleBlockID, groupMasterIDs);
         }
         #endregion
     }

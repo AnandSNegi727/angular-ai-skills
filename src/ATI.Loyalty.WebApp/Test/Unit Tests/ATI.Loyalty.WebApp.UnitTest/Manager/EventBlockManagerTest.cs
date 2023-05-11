@@ -180,10 +180,10 @@ namespace WebApp.UnitTest.Manager
         public void UpdateWaitListStatus_Success()
         {
             //Arrange
-            _eventBlockDal.Setup(x => x.UpdateWaitListStatus(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long?>())).Returns(ONE);
+            _eventBlockDal.Setup(x => x.UpdateWaitListStatus(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<List<long>>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<List<int>>())).Returns(ONE);
 
             //Act
-            var actual = _eventBlockManager.UpdateWaitListStatus(ONE, ONE, string.Empty, string.Empty);
+            var actual = _eventBlockManager.UpdateWaitListStatus(ONE, ONE, new List<long>(), string.Empty);
 
             //Assert
             Assert.IsNotNull(actual);
@@ -197,13 +197,13 @@ namespace WebApp.UnitTest.Manager
         public void UpdateWaitListStatus_Error()
         {
             //Arrange
-            _eventBlockDal.Setup(x => x.UpdateWaitListStatus(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long?>())).Throws(new Exception(SQL_EXCEPTION));
+            _eventBlockDal.Setup(x => x.UpdateWaitListStatus(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<List<long>>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<List<int>>())).Throws(new Exception(SQL_EXCEPTION));
 
             decimal actual = 0;
             try
             {
                 //Act
-                actual = _eventBlockManager.UpdateWaitListStatus(ONE, ONE, string.Empty, string.Empty);
+                actual = _eventBlockManager.UpdateWaitListStatus(ONE, ONE, new List<long>(), string.Empty);
             }
             catch (Exception ex)
             {
