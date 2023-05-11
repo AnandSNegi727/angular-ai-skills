@@ -463,15 +463,11 @@ namespace ATI.Loyalty.WebApp
 
                                 }
                             }
-                            else if (benefit.BenefitName.IsIn(FixedBenefits.Catering.GetDisplayName()))
+                            else if (benefit.IsConfigurable)
                             {
                                 dtConfigureBenefits.Rows.Add(benefit.BenefitID, benefit.BenefitName, selectedBenefit.IsConfigured);
                             }
-                            else if (benefit.BenefitName.IsIn(FixedBenefits.Shows.GetDisplayName()))
-                            {
-                                dtConfigureBenefits.Rows.Add(benefit.BenefitID, benefit.BenefitName, selectedBenefit.IsConfigured);
-
-                            }
+                          
                         }
                     }
                     if (benefitOffers != null && benefitOffers.Count > 0)
@@ -1040,6 +1036,9 @@ namespace ATI.Loyalty.WebApp
                     {
                         SelectedBenefitAwards = uc_AdvanceAwardSearch.SelectedAwards;
                     }
+
+                    IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+
                     foreach (GroupMasterBenefits item in SelectedBenefits)
                     {
                         //Add awards to request object
@@ -1118,12 +1117,8 @@ namespace ATI.Loyalty.WebApp
                             groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(ddlRewards.SelectedValue) });
 
                         }
-                        else if (item.BenefitName.IsIn(FixedBenefits.Catering.GetDisplayName()))
-                        {
-                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID });
-
-                        }
-                        else if (item.BenefitName.IsIn(FixedBenefits.Shows.GetDisplayName()))
+              
+                        else if (benefits.Any(b => b.BenefitID == item.BenefitID) && benefits.FirstOrDefault(b => b.BenefitID == item.BenefitID).IsConfigurable)
                         {
                             groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID });
 
