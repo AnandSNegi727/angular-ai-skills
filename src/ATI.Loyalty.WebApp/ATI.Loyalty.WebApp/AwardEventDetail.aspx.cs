@@ -239,7 +239,14 @@ namespace ATI.Loyalty.WebApp
                     #endregion                    
                 }
                 DDLTitleName(ddlCriteriaPrizeName);
-                
+                if(radBtnAccessType.SelectedValue == "1")
+                {
+                    divAddRemoveGroups.Attributes.Add("style", "display:''");
+                }
+                else
+                {
+                    divAddRemoveGroups.Attributes.Add("style", "display:none");
+                }
             }
             catch (Exception ex)
             {
@@ -2077,6 +2084,8 @@ namespace ATI.Loyalty.WebApp
                     BindAssociatedGroups(Convert.ToInt64(eventId));
                     btnDefinitionSave.Enabled = true;
                     btnDefinitionCancel.Enabled = true;
+                    radBtnAccessType.SelectedValue = "1";
+                    divAddRemoveGroups.Attributes.Add("style", "display:''");
                 }
 
             }
@@ -2234,7 +2243,7 @@ namespace ATI.Loyalty.WebApp
                         BindInvitedPlayers(Event.ID);
                         BindAssociatedGroups(Event.ID);
                         radBtnAccessType.SelectedValue = "1";
-                        divAddRemoveGroups.Visible = true;
+                        divAddRemoveGroups.Attributes.Add("style", "display:''");
                     }
                     else
                     {
@@ -2827,6 +2836,7 @@ namespace ATI.Loyalty.WebApp
             if (string.IsNullOrEmpty(txtFindPlayerId.Text))
             {
                 lblErrorMessage.Text = Localize("PLAYER_ID_REQUIRED");
+                lblErrorMessage.ForeColor = Color.Red;
                 return;
             }
             string externalPlayerID = string.Empty;

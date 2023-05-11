@@ -243,7 +243,7 @@
             }
             if (selected) {
                 if (selected.value == "1") {
-                    document.getElementById("<%=divAddRemoveGroups.ClientID%>").style.display = 'block';
+                    document.getElementById("<%=divAddRemoveGroups.ClientID%>").style.display = '';
                 }
                 else {
                     document.getElementById("<%=divAddRemoveGroups.ClientID%>").style.display = 'none';
@@ -741,7 +741,7 @@
                                                 <div class="row">
                                                     <div class="col-12">
                                                         <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" CheckBoxVisible="true" PageSize="5" DisableStartDate="true" DisableEndDate="true"
-                                                            PositiveActionVisible="false" StatusVisible="true" StatusEnabled="false" StatusDataColumnVisible="false" DownloadVisible="false" />
+                                                            PositiveActionVisible="false" StatusVisible="true" StatusEnabled="false" StatusDataColumnVisible="false" DownloadVisible="false" IsLandingPage="false"/>
                                                     </div>
                                                 </div>
                                                 <div class="row">
