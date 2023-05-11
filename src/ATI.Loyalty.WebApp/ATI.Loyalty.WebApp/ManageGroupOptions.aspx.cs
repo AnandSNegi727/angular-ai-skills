@@ -1174,23 +1174,37 @@ namespace ATI.Loyalty.WebApp
                     if (previousBenfits != null && previousBenfits.Count > 0)
                     {
                         groupOptionBenefitRequestRemove.GroupBenefits = new List<GroupBenefit>();
+
+                        IEnumerable<GroupBenefit> allSelectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+
                         foreach (var item in previousBenfits)
                         {
                             var previousSelected = SelectedBenefits.Where(x => x.BenefitID == item).FirstOrDefault();
                             if (previousSelected == null)
                             {
-                                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
                                 GroupBenefit groupBenefit = new GroupBenefit();
-                                groupBenefit = selectedBenfits.Where(x => x.BenefitID == item).FirstOrDefault();
+                                groupBenefit = allSelectedBenfits.Where(x => x.BenefitID == item).FirstOrDefault();
                                 groupOptionBenefitRequestRemove.GroupBenefits.Add(groupBenefit);
                             }
                         }
                     }
                     if (groupOptionBenefitRequestRemove != null && groupOptionBenefitRequestRemove.GroupBenefits != null && groupOptionBenefitRequestRemove.GroupBenefits.Count > 0)
                     {
-                        var rem = ApiHelper.RestApiAccess.RemoveGroupOptionBenefits(group.GroupMasterID, String.Join(",", groupOptionBenefitRequestRemove.GroupBenefits.Select(x => x.BenefitID).ToList()), out string errorMessage);
-                        lblErrorMessage.Text = Localize("SAVE_MESSAGE");
-                        lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                       
+                            var rem = ApiHelper.RestApiAccess.RemoveGroupOptionBenefits(group.GroupMasterID, String.Join(",", groupOptionBenefitRequestRemove.GroupBenefits.Select(x => x.BenefitID).ToList()), out string errorMessage);
+                        if (string.IsNullOrEmpty(errorMessage))
+                        {
+                            lblErrorMessage.Text = Localize("SAVE_MESSAGE");
+                            lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                        }
+                        else
+                        {
+                            lblErrorMessage.Text = Localize("VALIDATION_BENEFIT_SELECTION");
+                            lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                            ErrorLoggerDAL.ErrorLog("Remove Group Option", "Remove Group", errorMessage);
+                        }
+                       
+                        
                     }
 
                 }
