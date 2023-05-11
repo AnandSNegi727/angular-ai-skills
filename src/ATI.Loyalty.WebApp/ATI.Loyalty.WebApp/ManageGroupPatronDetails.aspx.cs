@@ -326,9 +326,8 @@ namespace ATI.Loyalty.WebApp
                         {
                             var groupPatronToUpdate = GroupPatrons.Where(x => x.UniversalPlayerID == patron.UniversalPlayerID).FirstOrDefault();
                             groupPatronToUpdate.IsEarner = patron.IsEarner.GetValueOrDefault();
-                            groupPatronToUpdate.IsRedeemer = patron.IsRedeemer.GetValueOrDefault();                             
-                            lblErrorMessage.Text = Localize("SAVE_SUCCESSFULLY");
-                            lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                            groupPatronToUpdate.IsRedeemer = patron.IsRedeemer.GetValueOrDefault();
+                            ShowSaveSuccessMessage(groupPatronToUpdate);
                         }
                         else
                         {
@@ -348,10 +347,29 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 ShowMessage(false, Globalize("GenericError"));                
-                LoggingManager.WriteError(ex.Message);
-                BindGridForPagination();
+                LoggingManager.WriteError(ex.Message);                
             }
             HighlightSelectedRow();
+        }
+
+        private void ShowSaveSuccessMessage(GroupPlayer groupPlayer)
+        {
+            if(groupPlayer.IsEarner && groupPlayer.IsRedeemer)
+            {
+                ShowMessage(true, Localize("PLAYER_SET_AS_EARNER_REDEEMER_BOTH"));
+            }
+            else if(groupPlayer.IsEarner)
+            {
+                ShowMessage(true, Localize("PLAYER_SET_AS_EARNER"));
+            }
+            else if(groupPlayer.IsRedeemer)
+            {
+                ShowMessage(true, Localize("PLAYER_SET_AS_REDEEMER"));                
+            }
+            else
+            {
+                ShowMessage(true, Localize("PLAYER_NOT_EARNER_NOT_REDEEMER"));
+            }
         }
 
         private void HighlightSelectedRow()

@@ -48,7 +48,7 @@ namespace ATI.Loyalty.WebApp
         private const string HOSTNAME = "HostName";
         private const string GROUPTYPEID = "GroupTypeId";
         private const string GROUPTYPENAME = "GroupTypeName";
-        private const string GROUPEDITID = "GroupEditId";
+        private const string GROUPEDITID = "GroupEditId";        
         #endregion
 
         #region ResxKeys
@@ -82,7 +82,7 @@ namespace ATI.Loyalty.WebApp
         {
             get => (ViewState[GROUPEDITID] != null) ? (int)ViewState[GROUPEDITID] : (int)0;
             set => ViewState[GROUPEDITID] = value;
-        }
+        }        
         private int SessionUserId
         {
             get
@@ -211,6 +211,7 @@ namespace ATI.Loyalty.WebApp
 
         private bool IsPropertyChanged(List<long> propertyGroups)
         {
+            propertyGroups = FilterGroupActiveProperties(propertyGroups);
             var isPropertyChanged = false;
             if (lstPropertiesIncluded.Items.Count != propertyGroups.Count) { isPropertyChanged = true; return isPropertyChanged; }
 
@@ -229,7 +230,20 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             return isPropertyChanged;
+        }
 
+        private List<long> FilterGroupActiveProperties(List<long> propertyGroupsIds)
+        {
+            List<long> filterGroupActiveProperties = new List<long>();
+            foreach (ListItem item in lstPropertiesIncluded.Items)
+            {
+                long.TryParse(item.Value, out long id);
+                if (propertyGroupsIds.Contains(id))
+                {
+                    filterGroupActiveProperties.Add(id);
+                }                    
+            }
+            return filterGroupActiveProperties;
         }
 
         private bool IsHostsChanged(List<long> hosts)
@@ -563,7 +577,7 @@ namespace ATI.Loyalty.WebApp
                 if (ds != null && ds.Tables[0] != null)
                 {
                     DataTable table = ds.Tables[0];
-                    allProperties = ConversionHelper.ConvertDataTableToList<Property>(table);
+                    allProperties = ConversionHelper.ConvertDataTableToList<Property>(table);                    
                     BindListBoxProperties(lstExcludedProperties, allProperties);
                 }
             }

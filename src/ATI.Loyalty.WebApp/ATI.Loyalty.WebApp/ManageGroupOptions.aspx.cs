@@ -440,7 +440,7 @@ namespace ATI.Loyalty.WebApp
                                         ddlPeriodicMultiplier.Items[i].Selected = true;
                                 }
                             }
-                            if (benefit.BenefitName.IsIn(FixedBenefits.PrizeEvent.GetDisplayName()))
+                            else if (benefit.BenefitName.IsIn(FixedBenefits.PrizeEvent.GetDisplayName()))
                             {
                                 for (int i = 0; i < lbPrizeEvent.Items.Count; i++)
                                 {

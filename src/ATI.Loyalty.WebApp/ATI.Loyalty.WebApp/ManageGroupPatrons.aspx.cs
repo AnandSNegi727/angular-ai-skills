@@ -371,12 +371,12 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId, string.Empty, Int32.MaxValue, 0);
-                txtTotalPatrons.Text = result?.Count().ToString();
+                txtTotalPatrons.Text = result?.Count().ToString();                
                 if (IsRewardGroup)
                 {
                     txtTotalEarners.Text = result?.Where(x => x.IsEarner.GetValueOrDefault()).Count().ToString();
                     txtTotalRedeemers.Text = result?.Where(x => x.IsRedeemer.GetValueOrDefault()).Count().ToString();
-                }
+                }                
 
                 updTotalPatron.Update();
                 updEarnerRedeemer.Update();
@@ -729,6 +729,8 @@ namespace ATI.Loyalty.WebApp
                         if (isSaved)
                         {
                             ShowMessage(true, Localize("MSG_PLAYERS_UPLOAD"));
+                            BindPatronDetails();                            
+                            RenderControls();
                             return true;
                         }
                         else

@@ -165,8 +165,8 @@
   <data name="PLEASE_SELECT_A_PLAYER_TO_UPDATE" xml:space="preserve">
     <value>Please select a player to update.</value>
   </data>
-  <data name="SAVE_SUCCESSFULLY" xml:space="preserve">
-    <value>Player details saved successfully in group.</value>
+  <data name="PLAYER_NOT_EARNER_NOT_REDEEMER" xml:space="preserve">
+    <value>Player have been set as not Earner &amp; not Redeemer in group.</value>
   </data>
   <data name="CANCEL" xml:space="preserve">
     <value>Cancel</value>
@@ -194,5 +194,14 @@
   </data>
   <data name="RegExpOnlyAplaNumericAndComma" xml:space="preserve">
     <value>^[a-zA-Z0-9,]*$</value>
+  </data>
+  <data name="PLAYER_SET_AS_EARNER" xml:space="preserve">
+    <value>Player have been set as Earner in group.</value>
+  </data>
+  <data name="PLAYER_SET_AS_EARNER_REDEEMER_BOTH" xml:space="preserve">
+    <value>Player have been set as Earner &amp; Redeemer in group.</value>
+  </data>
+  <data name="PLAYER_SET_AS_REDEEMER" xml:space="preserve">
+    <value>Player have been set as Redeemer in group.</value>
   </data>
 </root>
