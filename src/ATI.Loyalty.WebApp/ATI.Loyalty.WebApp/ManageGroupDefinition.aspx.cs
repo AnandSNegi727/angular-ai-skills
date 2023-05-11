@@ -235,12 +235,12 @@ namespace ATI.Loyalty.WebApp
         private List<long> FilterGroupActiveProperties(List<long> propertyGroupsIds)
         {
             List<long> filterGroupActiveProperties = new List<long>();
-            foreach (ListItem item in lstPropertiesIncluded.Items)
-            {
-                long.TryParse(item.Value, out long id);
-                if (propertyGroupsIds.Contains(id))
+            var allProperties = GetAllPropertiesList();
+            foreach (var property in allProperties)
+            {                
+                if (propertyGroupsIds.Contains(property.PropertyID))
                 {
-                    filterGroupActiveProperties.Add(id);
+                    filterGroupActiveProperties.Add(property.PropertyID);
                 }                    
             }
             return filterGroupActiveProperties;
@@ -571,20 +571,29 @@ namespace ATI.Loyalty.WebApp
         private void BindProperties()
         {
             try
-            {
-                allProperties = new List<Property>();
-                DataSet ds = _objPropertyManager.GetAllProperty(0);
-                if (ds != null && ds.Tables[0] != null)
+            {                
+                allProperties = GetAllPropertiesList();
+                if (!allProperties.IsNullOrEmpty())
                 {
-                    DataTable table = ds.Tables[0];
-                    allProperties = ConversionHelper.ConvertDataTableToList<Property>(table);                    
                     BindListBoxProperties(lstExcludedProperties, allProperties);
-                }
+                }                
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("BindProperties", "ManageGroupDefinition", ex.Message);
             }
+        }
+
+        private List<Property> GetAllPropertiesList()
+        {
+            var allProperties = new List<Property>();
+            DataSet ds = _objPropertyManager.GetAllProperty(0);
+            if (ds != null && ds.Tables[0] != null)
+            {
+                DataTable table = ds.Tables[0];
+                allProperties = ConversionHelper.ConvertDataTableToList<Property>(table);                
+            }
+            return allProperties;
         }
 
         private void BindListBoxProperties(ListBox listBox, List<Property> properties)
