@@ -623,26 +623,21 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     errorMessages += ONEPRIMARYALLOWED;
                 }
                 foreach (var id in identifications)
-                {            
+                {
                     if (!string.IsNullOrWhiteSpace(id.txtDOBDate.Text))
                     {
-                        if (Convert.ToDateTime(id.txtDOBDate.Text).ToString(MMDDYYYY) != string.Empty)
+                        if (Convert.ToDateTime(id.txtDOBDate.Text).ToString(MMDDYYYY) != Convert.ToDateTime(txtBirthDateEditor.Text).ToString(MMDDYYYY))
                         {
-                            if (Convert.ToDateTime(id.txtDOBDate.Text).ToString(MMDDYYYY) != Convert.ToDateTime(txtBirthDateEditor.Text).ToString(MMDDYYYY))
+                            if (Convert.ToDateTime(txtBirthDateEditor.Text).ToString(MMDDYYYY) != "")
                             {
-
-                                if (Convert.ToDateTime(txtBirthDateEditor.Text).ToString(MMDDYYYY) != "")
-                                {
-                                    errorMessages += DOBDOESNOTMATCH;                                   
-                                }
-                                else
-                                {
-                                    txtBirthDateEditor.Text = id.txtDOBDate.Text;
-                                }
-
+                                errorMessages += DOBDOESNOTMATCH;
+                            }
+                            else
+                            {
+                                txtBirthDateEditor.Text = id.txtDOBDate.Text;
                             }
                         }
-                    }                 
+                    }
                 }
             }
             address.ForEach(x => errorMessages += x.Validate());
@@ -1562,7 +1557,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (existingDefaultEmails?.Any() == true)
                     {
                         var existingDefaultEmail = existingDefaultEmails.FirstOrDefault();
-                        if (existingDefaultEmail != null && string.IsNullOrEmpty(existingDefaultEmail.txtEmailAddress.Text) && Convert.ToString(existingDefaultEmail.StatusComboBox.SelectedValue).IsIn("0","-1"))
+                        if (existingDefaultEmail != null && string.IsNullOrEmpty(existingDefaultEmail.txtEmailAddress.Text) && Convert.ToString(existingDefaultEmail.StatusComboBox.SelectedValue).IsIn("0", "-1"))
                         {
                             emails = emails.Except(existingDefaultEmails).ToList();
                         }
@@ -1604,7 +1599,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (existingDefaultSMSes?.Any() == true)
                     {
                         var existingDefaultSMS = existingDefaultSMSes.FirstOrDefault();
-                        if (existingDefaultSMS != null && string.IsNullOrEmpty(existingDefaultSMS.txtAccount.Text) && Convert.ToString(existingDefaultSMS.StatusComboBox.SelectedValue).IsIn("0","-1"))
+                        if (existingDefaultSMS != null && string.IsNullOrEmpty(existingDefaultSMS.txtAccount.Text) && Convert.ToString(existingDefaultSMS.StatusComboBox.SelectedValue).IsIn("0", "-1"))
                         {
                             sms = sms.Except(existingDefaultSMSes).ToList();
                         }
@@ -1646,7 +1641,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (existingDefaultSocials?.Any() == true)
                     {
                         var existingDefaultSocial = existingDefaultSocials.FirstOrDefault();
-                        if (existingDefaultSocial != null && string.IsNullOrEmpty(existingDefaultSocial.txtAccount.Text) && Convert.ToString(existingDefaultSocial.StatusComboBox.SelectedValue).IsIn("-1","0"))
+                        if (existingDefaultSocial != null && string.IsNullOrEmpty(existingDefaultSocial.txtAccount.Text) && Convert.ToString(existingDefaultSocial.StatusComboBox.SelectedValue).IsIn("-1", "0"))
                         {
                             socials = socials.Except(existingDefaultSocials).ToList();
                         }
@@ -1688,7 +1683,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (existingDefaultPhones?.Any() == true)
                     {
                         var existingDefaultPhone = existingDefaultPhones.FirstOrDefault();
-                        if (existingDefaultPhone != null && string.IsNullOrEmpty(existingDefaultPhone.txtTelephoneNumber.Text) && Convert.ToString(existingDefaultPhone.StatusComboBox.SelectedValue).IsIn("0","-1"))
+                        if (existingDefaultPhone != null && string.IsNullOrEmpty(existingDefaultPhone.txtTelephoneNumber.Text) && Convert.ToString(existingDefaultPhone.StatusComboBox.SelectedValue).IsIn("0", "-1"))
                         {
                             telephones = telephones.Except(existingDefaultPhones).ToList();
                         }
