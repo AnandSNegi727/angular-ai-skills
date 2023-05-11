@@ -312,22 +312,6 @@ namespace BUSINESS.DAL
             return saved;
         }
 
-        public long GetInCompleteHostFileUploadDetail(Int64 HostFileUploadID)
-        {
-            long saved = 0;
-            DbCommand dbCommand = _db.GetStoredProcCommand("usp_UC_H_HostFileUploadDetail_GetInComplete");
-            _db.AddInParameter(dbCommand, "@HostFileUploadID", DbType.Int64, HostFileUploadID);
-            try
-            {
-                var obj = _db.ExecuteScalar(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                _logger.InsertLog("UploadAssignmentDAL", "GetInCompleteHostFileUploadDetail", ex);
-                saved = 0;
-            }
-            return saved;
-        }
         #endregion
     }
 }
