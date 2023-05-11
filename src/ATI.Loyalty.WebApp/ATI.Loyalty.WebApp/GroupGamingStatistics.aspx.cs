@@ -292,12 +292,23 @@ namespace ATI.Loyalty.WebApp
                 int? totalActivePlayerInGroup = 0;
                 var promoBucketInfo = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture));
 
-                //Fetching the Configured Group Stats Report Time Lag
-                var configDetail = ApiHelper.RestApiAccess.GetConfigDataFromConfigCode(ConfigSectionNames.GroupStatisticsReportTimeLag, null);
-                int reportTimeLag = configDetail.Config == null ? 0 : Convert.ToInt32(configDetail.Config.ConfigValue1);
-
                 DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
-                DateTime propertyDate = currentDefaultPropertyDateTime.AddMinutes(-(reportTimeLag));
+                DateTime propertyDate = currentDefaultPropertyDateTime;
+                try
+                {
+                    //Fetching the Configured Group Stats Report Time Lag
+                    int reportTimeLag = 0;
+                    var configDetail = ApiHelper.RestApiAccess.GetConfigDataFromConfigCode(ConfigSectionNames.GroupStatisticsReportTimeLag, null);
+                    if (configDetail != null && configDetail.Config != null && !String.IsNullOrEmpty(configDetail.Config.ConfigValue1)) 
+                    {
+                        reportTimeLag = Convert.ToInt32(configDetail.Config.ConfigValue1);
+                    }
+                    propertyDate = currentDefaultPropertyDateTime.AddMinutes(-(reportTimeLag));
+                }
+                catch (Exception ex)
+                {
+                    ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                }
 
                 IEnumerable<GamingStatistics> groupsGamingStatistics = ApiHelper.RestApiAccess.GetGroupGamingStatistics(GroupMasterId, propertyDate, (short)PromoBucketViewId, playerId);
                 totalPlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerCount != null)?.TotalPlayerCount.Value;
