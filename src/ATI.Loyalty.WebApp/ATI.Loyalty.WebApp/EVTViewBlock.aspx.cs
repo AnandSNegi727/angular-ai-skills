@@ -863,7 +863,11 @@ namespace ATI.Loyalty.WebApp
 
                 List<string> lstPlayers = (List<string>)ViewState[UPDATE_STATUS_PLAYER_ID];
 
-                string playerIds = String.Join(",", lstPlayers);
+                List<long> playerIds = new List<long>();
+                lstPlayers.ForEach(x =>
+                {
+                    playerIds.Add(Convert.ToInt64(x));
+                });
 
                 decimal result = _eventBlockManager.UpdateWaitListStatus(eventScheduleBlockID, Convert.ToInt64(drpStatusList.SelectedValue), playerIds, strUserName);
 
@@ -876,8 +880,9 @@ namespace ATI.Loyalty.WebApp
                     List<EventScheduleWaitList> objeventSchedule = (List<EventScheduleWaitList>)Session["EventScheduleWaitList"];
                     PatronOffer patronOffer = CreatePatronOfferObj();
                     OfferInsertPlayer offerInsertPlayers = null;
+                    OfferRemovePlayer offerRemovalPlayers = null;
                     List<OfferInsertPlayer> lstPlayeridsToAssignOffer = new List<OfferInsertPlayer>();
-                    List<OfferInsertPlayer> lstPlayeridsToRemoveOffer = new List<OfferInsertPlayer>();
+                    List<OfferRemovePlayer> lstPlayeridsToRemoveOffer = new List<OfferRemovePlayer>();
                     List<PlayerOffer> lstPlayerOffers = new List<PlayerOffer>();
 
                     string[] statusWithOffer = { "Picked Up", "Accepted", "RSVP" };
@@ -897,8 +902,8 @@ namespace ATI.Loyalty.WebApp
                         else if (eventScheduleWaitList != null && statusWithOffer.Contains(eventScheduleWaitList.AllocationStatus)
                             && (drpStatusList.SelectedValue.Equals("3") || drpStatusList.SelectedValue.Equals("4") || drpStatusList.SelectedValue.Equals("8")))
                         {
-                            offerInsertPlayers = new OfferInsertPlayer { PlayerId = Convert.ToInt64(playerId) };
-                            lstPlayeridsToRemoveOffer.Add(offerInsertPlayers);
+                            offerRemovalPlayers = new OfferRemovePlayer { PlayerId = Convert.ToInt64(playerId) };
+                            lstPlayeridsToRemoveOffer.Add(offerRemovalPlayers);
                         }
                     }
 
@@ -914,7 +919,9 @@ namespace ATI.Loyalty.WebApp
                     if (lstPlayeridsToRemoveOffer.Any())
                     {
                         DataTable dtPlayerIds = ConversionHelper.ToDataTable(lstPlayeridsToRemoveOffer);
-                        DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock",Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer);
+                        DataTable dtGroupMasterIds = new DataTable();
+                        dtGroupMasterIds.Columns.Add("GroupMasterID", typeof(int));
+                        DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock",Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, eventScheduleBlockID, dtGroupMasterIds);
 
                         if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
                             ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, txtOffer.Text);
@@ -946,7 +953,7 @@ namespace ATI.Loyalty.WebApp
                                 lblMessage.Text = errorMsg;
                                 lblMessage.ForeColor = System.Drawing.Color.Red;
                                 string oldStatus = objeventSchedule.FirstOrDefault(x => x.PlayerID.Equals(Convert.ToInt64(item)))?.AllocationStatus;
-                                _eventBlockManager.UpdateWaitListStatus(eventScheduleBlockID, GetStatusValue(oldStatus), item, strUserName);
+                                _eventBlockManager.UpdateWaitListStatus(eventScheduleBlockID, GetStatusValue(oldStatus), new List<long>() { Convert.ToInt64(item) }, strUserName);
                                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "Status Change", "HideModelPopUp('divAuthentication');", true);
                                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "TransactionFailModalPopup", "TransactionFailModalPopup('Failed');", true);
                                 return;
@@ -955,14 +962,14 @@ namespace ATI.Loyalty.WebApp
                             //If API call get success save transaction id
                             if (transactionID > 0)
                             {
-                                _eventBlockManager.UpdateWaitListStatus(eventScheduleBlockID, Convert.ToInt64(drpStatusList.SelectedValue), item, strUserName, transactionID);
+                                _eventBlockManager.UpdateWaitListStatus(eventScheduleBlockID, Convert.ToInt64(drpStatusList.SelectedValue), new List<long>() { Convert.ToInt64(item) }, strUserName, transactionID);
                                 count++;
                             }
                             //If get fail for Redeem or reversal
                             else
                             {
                                 string oldStatus = objeventSchedule.FirstOrDefault(x => x.PlayerID.Equals(Convert.ToInt64(item)))?.AllocationStatus;
-                                _eventBlockManager.UpdateWaitListStatus(eventScheduleBlockID, GetStatusValue(oldStatus), item, strUserName);
+                                _eventBlockManager.UpdateWaitListStatus(eventScheduleBlockID, GetStatusValue(oldStatus), new List<long>() { Convert.ToInt64(item) }, strUserName);
                             }
                         }
                         // Count should equal for all players

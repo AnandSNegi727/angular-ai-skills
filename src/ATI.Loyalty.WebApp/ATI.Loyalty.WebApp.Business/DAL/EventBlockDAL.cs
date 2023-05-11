@@ -11,6 +11,9 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
+using System.Data.SqlClient;
+using System.Web.Configuration;
+using ATI.Loyalty.Common.Shared;
 
 namespace BUSINESS.DAL
 {
@@ -832,30 +835,66 @@ namespace BUSINESS.DAL
         /// <param name="updatedBy">The updated by.</param>
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        public decimal UpdateWaitListStatus(long eventScheduleId, long allocationStatusID, string playerIDs, string updatedBy, long? transactionId = null)
+        public decimal UpdateWaitListStatus(long eventScheduleId, long allocationStatusID, List<long> playerIDs, string updatedBy, long? transactionId = null, List<int> groupMasterIds = null)
         {
+            if (groupMasterIds == null)
+            {
+                groupMasterIds = new List<int>();
+            }
+
             decimal pickedUpAmount = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             try
             {
                 using (TransactionScope scope = new TransactionScope())
                 {
-                    DbCommand dbCommand = db.GetStoredProcCommand("EVT.usp_UCPLBlockAllocationStatusChange_Sel");
-                    db.AddInParameter(dbCommand, "@TransactionID ", DbType.Int64, transactionId);
-                    db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleId);
-                    db.AddInParameter(dbCommand, "@AllocationStatusID", DbType.Int64, allocationStatusID);
-                    db.AddInParameter(dbCommand, "@PlayerIDs", DbType.String, playerIDs);
-                    db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, updatedBy);
-                    string amountVal = db.ExecuteScalar(dbCommand).ToString();
-                    pickedUpAmount = (allocationStatusID.Equals(2) || !string.IsNullOrEmpty(amountVal)) ? Math.Round(Convert.ToDecimal(amountVal), 3) : 0;
-                    scope.Complete();
+                    using (var objSqlCon = new SqlConnection(strConnectionString))
+                    {
+                        pickedUpAmount = this.UpdateWaitListStatusExecute(eventScheduleId, allocationStatusID, playerIDs, updatedBy, transactionId, groupMasterIds, scope, objSqlCon);
+                    }
                 }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("InsertBlockAllocationGuest", "EventBlockDAL", ex.Message);
             }
+            return pickedUpAmount;
+        }
+
+        private decimal UpdateWaitListStatusExecute(long eventScheduleId, long allocationStatusID, List<long> playerIDs, string updatedBy, long? transactionId, List<int> groupMasterIds, TransactionScope scope, SqlConnection objSqlCon)
+        {
+            decimal pickedUpAmount;
+            SqlCommand sqlCommand = new SqlCommand("EVT.usp_UCPLBlockAllocationStatusChange_Sel", objSqlCon);
+            sqlCommand.CommandType = CommandType.StoredProcedure;
+            sqlCommand.Parameters.AddWithValue("@TransactionID", transactionId);
+            sqlCommand.Parameters.AddWithValue("@EventScheduleBlockID", eventScheduleId);
+            sqlCommand.Parameters.AddWithValue("@AllocationStatusID", allocationStatusID);
+            sqlCommand.Parameters.AddWithValue("@UpdatedBy", updatedBy);
+
+            DataTable tvpPlayerDatatable = new DataTable();
+            tvpPlayerDatatable.Columns.Add("PlayerID", typeof(long));
+            foreach (var id in playerIDs)
+            {
+                tvpPlayerDatatable.Rows.Add(id);
+            }
+            SqlParameter tvpPlayerParam = sqlCommand.Parameters.AddWithValue("@PlayerIDs", tvpPlayerDatatable);
+            tvpPlayerParam.SqlDbType = SqlDbType.Structured;
+
+
+            DataTable tvpGroupDatatable = new DataTable();
+            tvpGroupDatatable.Columns.Add("GroupMasterID", typeof(int));
+            foreach (var id in groupMasterIds)
+            {
+                tvpGroupDatatable.Rows.Add(id);
+            }
+            SqlParameter tvpGroupParam = sqlCommand.Parameters.AddWithValue("@GroupMasterIDs", tvpGroupDatatable);
+            tvpGroupParam.SqlDbType = SqlDbType.Structured;
+
+            if (objSqlCon.State != ConnectionState.Open)
+                objSqlCon.Open();
+            string amountVal = sqlCommand.ExecuteScalar().ToString();
+            pickedUpAmount = (allocationStatusID.Equals(2) || !string.IsNullOrEmpty(amountVal)) ? Math.Round(Convert.ToDecimal(amountVal), 3) : 0;
+            scope.Complete();
             return pickedUpAmount;
         }
 
