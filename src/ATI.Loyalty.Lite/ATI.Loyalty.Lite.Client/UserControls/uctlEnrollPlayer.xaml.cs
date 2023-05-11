@@ -624,17 +624,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 foreach (var id in identifications)
                 {
-                    if (!string.IsNullOrWhiteSpace(id.txtDOBDate.Text))
+                    if (!string.IsNullOrWhiteSpace(id.txtDOBDate.Text) && Convert.ToDateTime(txtBirthDateEditor.Text.Trim()).ToString(MMDDYYYY) != "")
                     {
-                        if (Convert.ToDateTime(id.txtDOBDate.Text.Trim()).ToString(MMDDYYYY) != Convert.ToDateTime(txtBirthDateEditor.Text.Trim()).ToString(MMDDYYYY))
+                        if ((IsValidDateTimeOnly(id.txtDOBDate)) && (IsValidDateTimeOnly(txtBirthDateEditor)))
                         {
-                            if (Convert.ToDateTime(txtBirthDateEditor.Text.Trim()).ToString(MMDDYYYY) != "")
+                            if (Convert.ToDateTime(id.txtDOBDate.Text.Trim()).ToString(MMDDYYYY) != Convert.ToDateTime(txtBirthDateEditor.Text.Trim()).ToString(MMDDYYYY))
                             {
                                 errorMessages += DOBDOESNOTMATCH;
-                            }
-                            else
-                            {
-                                txtBirthDateEditor.Text = id.txtDOBDate.Text;
                             }
                         }
                     }
@@ -3274,6 +3270,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             ImagePopup.messageTextCaptureImage.Text = String.Empty;
 
             ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 60);
+        }
+        private static bool IsValidDateTimeOnly(DatePicker one)
+        {
+            DateTime dateTime;
+            if (DateTime.TryParse(one.ToString(), out dateTime))
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 }
