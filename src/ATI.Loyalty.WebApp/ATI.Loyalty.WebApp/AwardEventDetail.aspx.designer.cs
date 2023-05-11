@@ -546,6 +546,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button imgBtnAddPlayerSave;
 
         /// <summary>
+        /// divAddRemoveGroups control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divAddRemoveGroups;
+
+        /// <summary>
         /// ucGroups control.
         /// </summary>
         /// <remarks>
@@ -609,13 +618,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnCancelGroupPopup;
 
         /// <summary>
-        /// btnSelect control.
+        /// btnSelectGroupPopup control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnSelect;
+        protected global::System.Web.UI.WebControls.Button btnSelectGroupPopup;
 
         /// <summary>
         /// pnlDefinitionCommand control.
