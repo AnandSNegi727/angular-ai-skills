@@ -389,6 +389,7 @@ namespace ATI.Loyalty.WebApp
 
         private void UploadPlayerList()
         {
+            bool processBulkCardSuccess = false;
             try
             {
                 LoggingManager.WriteInfo("Upload Player Started");
@@ -407,7 +408,9 @@ namespace ATI.Loyalty.WebApp
                 if (File.Exists(path)) File.Delete(path);
 
                 if (players.IsNullOrEmpty()) return;
-                if(ProcessBulkoperation(players))
+
+                processBulkCardSuccess = ProcessBulkoperation(players);
+                if(processBulkCardSuccess)
                 {
                     #region Assigning offers immediately after the group has started
                     DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
@@ -420,9 +423,9 @@ namespace ATI.Loyalty.WebApp
                         benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
                         benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
                         ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.AssignGroupBenefits);
-                        LoggingManager.WriteInfo("Finished process for sending request for assigning group offers");
+                        LoggingManager.WriteInfo("Finished process for sending request for assigning group offers");                        
                     }
-                    #endregion
+                    #endregion                    
                 }
 
                 LoggingManager.WriteInfo("Upload Player Finished");
@@ -431,6 +434,13 @@ namespace ATI.Loyalty.WebApp
             {
                 ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog("UploadPlayerList", "ManageGroupPatrons", ex.Message);
+            }
+            finally
+            {
+                if(processBulkCardSuccess)
+                {
+                    Response.Redirect(Request.RawUrl);
+                }
             }
         }
 
@@ -728,9 +738,7 @@ namespace ATI.Loyalty.WebApp
 
                         if (isSaved)
                         {
-                            ShowMessage(true, Localize("MSG_PLAYERS_UPLOAD"));
-                            BindPatronDetails();                            
-                            RenderControls();
+                            ShowMessage(true, Localize("MSG_PLAYERS_UPLOAD"));                            
                             return true;
                         }
                         else
@@ -887,5 +895,9 @@ namespace ATI.Loyalty.WebApp
             updTotalPatron.Update();
         }
 
+        protected void txtTotalPatrons_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
