@@ -1,23 +1,25 @@
-﻿using Ati.Buckets.Models.BO;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Models.BO.Group;
-using ATI.Loyalty.Models.Enums.Bucket;
-using ATI.Loyalty.WebApp.App_Constants;
-using ATI.Loyalty.WebApp.Business;
+﻿using System;
+using System.IO;
+using System.Data;
+using System.Linq;
+using System.Web.UI;
+using System.Reflection;
+using Ati.Buckets.Models.BO;
+using ATI.Loyalty.WebApp.Utils;
+using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.Common.Shared;
+using System.Web.UI.HtmlControls;
+using System.Collections.Generic;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
-using ATI.Loyalty.WebApp.Utils;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.IO;
-using System.Linq;
-using System.Reflection;
-using System.Web.UI;
-using System.Web.UI.HtmlControls;
-using System.Web.UI.WebControls;
+using ATI.Loyalty.Models.Enums.Bucket;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using EBBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using GamingStatisticsEntity = ATI.Loyalty.WebApp.Entity.GroupGamingStatistics;
 
@@ -169,8 +171,7 @@ namespace ATI.Loyalty.WebApp
 
         #endregion
 
-        #region // Privae Methods 
-
+        #region // Private Methods 
         private void BindRatingTypes()
         {
             try
@@ -291,7 +292,25 @@ namespace ATI.Loyalty.WebApp
                 int? totalActivePlayerInGroup = 0;
                 var promoBucketInfo = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture));
 
-                IEnumerable<GamingStatistics> groupsGamingStatistics = ApiHelper.RestApiAccess.GetGroupGamingStatistics(GroupMasterId, DateTime.Now, (short)PromoBucketViewId, playerId);
+                DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
+                DateTime propertyDate = currentDefaultPropertyDateTime;
+                try
+                {
+                    //Fetching the Configured Group Stats Report Time Lag
+                    int reportTimeLag = 0;
+                    var configDetail = ApiHelper.RestApiAccess.GetConfigDataFromConfigCode(ConfigSectionNames.GroupStatisticsReportTimeLag, null);
+                    if (configDetail != null && configDetail.Config != null && !String.IsNullOrEmpty(configDetail.Config.ConfigValue1)) 
+                    {
+                        reportTimeLag = Convert.ToInt32(configDetail.Config.ConfigValue1);
+                    }
+                    propertyDate = currentDefaultPropertyDateTime.AddMinutes(-(reportTimeLag));
+                }
+                catch (Exception ex)
+                {
+                    ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                }
+
+                IEnumerable<GamingStatistics> groupsGamingStatistics = ApiHelper.RestApiAccess.GetGroupGamingStatistics(GroupMasterId, propertyDate, (short)PromoBucketViewId, playerId);
                 totalPlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerCount != null)?.TotalPlayerCount.Value;
                 if (totalPlayerInGroup == 0) { return gamingStatistics; }
 
@@ -672,6 +691,13 @@ namespace ATI.Loyalty.WebApp
             lblMessage.Text = string.Empty;
             lblMessage.Text = msg;
             lblMessage.ForeColor = isSuccess ? System.Drawing.Color.Green : System.Drawing.Color.Red;
+        }
+
+        private DateTime GetCurrentDefaultPropertyDateTime()
+        {
+            long propID = Convert.ToInt64(Session["DefaultProp"]);
+            var currentPropertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
+            return currentPropertyDateTime;
         }
         #endregion
     }
