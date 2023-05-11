@@ -721,7 +721,7 @@ namespace ATI.Loyalty.WebApp
                         OtherBenefitTypeID = multiplierID
                     }};
                             var userId = Convert.ToInt32(Session["LoginUserId"]);
-                            List<GroupModel> selectedGroups = _selectedGroupModels.Where(x => x.Active).ToList();
+                            List<GroupModel> selectedGroups = _selectedGroupModels. Where(x => x.Active).DistinctBy(x=>x.GroupMasterID).ToList();
                             doorman.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
                         }
                     }
@@ -841,7 +841,7 @@ namespace ATI.Loyalty.WebApp
                 //Multipliers
                 Dal.BucketEarningMultiplierDAL dal = new Dal.BucketEarningMultiplierDAL();
                 MultiplierCollection = dal.GetAllMultipliers();
-         
+
 
                 //Asset Group
                 List<AssetGroup> lstAssetGroups = new List<AssetGroup>();
@@ -1160,9 +1160,9 @@ namespace ATI.Loyalty.WebApp
                     {
                         OtherBenefitTypeId = Convert.ToInt64(lstBox.SelectedValue),
                         BenefitId = benefits?.FirstOrDefault(x => x.BenefitName.Equals(FixedBenefits.PeriodicMultiplier.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID
-                };
+                    };
 
-                var selectedGroups = ApiHelper.RestApiAccess.GetGroups(groupFilter);
+                    var selectedGroups = ApiHelper.RestApiAccess.GetGroups(groupFilter);
                     _selectedGroupModels = new List<GroupModel>();
 
                     if (selectedGroups.Any())
@@ -1174,1205 +1174,1205 @@ namespace ATI.Loyalty.WebApp
                     }
 
 
-                UpdateGroupDDL();
-                uc_GroupSearchView.GroupMasterIds = _selectedGroupModels?.Select(x => x.GroupMasterID).ToList();
+                    UpdateGroupDDL();
+                    uc_GroupSearchView.GroupMasterIds = _selectedGroupModels?.Select(x => x.GroupMasterID).ToList();
 
+                }
             }
         }
-    }
 
-    /// <summary>
-    /// Handles the OnCheckedChanged event of the chkGender control.
-    /// </summary>
-    /// <param name="sender">The source of the event.</param>
-    /// <param name="e">The <see cref="EventArgs" /> instance containing the event data.</param>
-    protected void chkGender_OnCheckedChanged(object sender, EventArgs e)
-    {
-        ddlGender.ClearSelection();
-        ddlGender.Enabled = ((CheckBox)sender).Checked;
-    }
-
-    /// <summary>
-    /// Handles the OnCheckedChanged event of the chkAge control.
-    /// </summary>
-    /// <param name="sender">The source of the event.</param>
-    /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-    protected void chkAge_OnCheckedChanged(object sender, EventArgs e)
-    {
-        txtFromAge.Text = string.Empty;
-        txtToAge.Text = string.Empty;
-        txtAgeFilter.Text = string.Empty;
-        ddlAgeFilter.ClearSelection();
-        EnableDisableAgeFilterControl(chkAge.Checked);
-    }
-
-    /// <summary>
-    /// Enables the diable age filter control.
-    /// </summary>
-    /// <param name="IsChecked">if set to <c>true</c> [is checked].</param>
-    public void EnableDisableAgeFilterControl(bool IsChecked)
-    {
-        rbFromAndToAge.Enabled = IsChecked;
-        rbAgeDropDown.Enabled = IsChecked;
-        txtFromAge.Enabled = IsChecked;
-        txtToAge.Enabled = IsChecked;
-        ddlAgeFilter.Enabled = IsChecked;
-        txtAgeFilter.Enabled = IsChecked;
-
-        if (IsChecked && rbFromAndToAge.Checked)
+        /// <summary>
+        /// Handles the OnCheckedChanged event of the chkGender control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs" /> instance containing the event data.</param>
+        protected void chkGender_OnCheckedChanged(object sender, EventArgs e)
         {
-            txtFromAge.Enabled = true;
-            txtToAge.Enabled = true;
-            ddlAgeFilter.Enabled = false;
-            txtAgeFilter.Enabled = false;
+            ddlGender.ClearSelection();
+            ddlGender.Enabled = ((CheckBox)sender).Checked;
         }
-        if (IsChecked && rbAgeDropDown.Checked)
+
+        /// <summary>
+        /// Handles the OnCheckedChanged event of the chkAge control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void chkAge_OnCheckedChanged(object sender, EventArgs e)
         {
-            ddlAgeFilter.Enabled = true;
-            txtAgeFilter.Enabled = true;
-            txtFromAge.Enabled = false;
-            txtToAge.Enabled = false;
-        }
-    }
-
-    /// <summary>
-    /// Handles the OnCheckedChanged event of the rbFromAndToAge control.
-    /// </summary>
-    /// <param name="sender">The source of the event.</param>
-    /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-    protected void rbFromAndToAge_OnCheckedChanged(object sender, EventArgs e)
-    {
-        if (rbFromAndToAge.Checked)
-        {
-            txtFromAge.Enabled = true;
-            txtToAge.Enabled = true;
-
-            ddlAgeFilter.SelectedIndex = -1;
-            txtAgeFilter.Text = string.Empty;
-            ddlAgeFilter.Enabled = false;
-            txtAgeFilter.Enabled = false;
-        }
-    }
-
-    /// <summary>
-    /// Handles the OnCheckedChanged event of the rbAgeDropDown control.
-    /// </summary>
-    /// <param name="sender">The source of the event.</param>
-    /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-    protected void rbAgeDropDown_OnCheckedChanged(object sender, EventArgs e)
-    {
-        if (rbAgeDropDown.Checked)
-        {
-            ddlAgeFilter.SelectedIndex = -1;
-            ddlAgeFilter.Enabled = true;
-            txtAgeFilter.Enabled = true;
-
             txtFromAge.Text = string.Empty;
             txtToAge.Text = string.Empty;
-            txtFromAge.Enabled = false;
-            txtToAge.Enabled = false;
+            txtAgeFilter.Text = string.Empty;
+            ddlAgeFilter.ClearSelection();
+            EnableDisableAgeFilterControl(chkAge.Checked);
         }
-    }
 
-    private void ResetMultiplier()
-    {
-        lblMultiplierErrorMsg.Text = string.Empty;
-        ClearValidations(new List<TextBox> { txtName, txtMultiplier, txtMaxEarning, txtByGame, txtAgeFilter, txtToAge, txtFromAge });
-        ClearValidations(new List<DropDownList> { ddlMultiplierStatus, ddlEarningTimeframe, ddlBaseBucket, ddlTargetBucket, ddlByAssetGroup, ddlGender, ddlAgeFilter });
-        txtName.Text = string.Empty;
-        txtMultiplier.Text = string.Empty;
-        txtMaxEarning.Text = string.Empty;
-        ddlMultiplierStatus.ClearSelection();
-        ddlEarningTimeframe.ClearSelection();
-        ddlBaseBucket.ClearSelection();
-        ddlTargetBucket.ClearSelection();
-        ddlTargetBucket.Items.Clear();
-        //Filters
-        chkByTier.Checked = false;
-        chkByAssetGroup.Checked = false;
-        chkByGame.Checked = false;
-        chkByUserGroup.Checked = false;
-        chkGender.Checked = false;
-        chkAge.Checked = false;
-        txtByGame.Text = string.Empty;
-        txtByGame.Enabled = false;
-        txtFromAge.Text = string.Empty;
-        txtToAge.Text = string.Empty;
-        txtAgeFilter.Text = string.Empty;
-        ddlAgeFilter.ClearSelection();
-        hdnSelectedGroups.Value = string.Empty;
-        btnAddRemoveGroup.Enabled = false;
-        ddlGender.ClearSelection();
-        ddlGender.Enabled = false;
-        ddlByAssetGroup.ClearSelection();
-        btnCopy.Visible = false;
-        btnSchedule.Enabled = false;
-        EnableDisableTiersInnerControls(false);
-        EnableDisableAssetsControl(false);
-        EnableDisableAgeFilterControl(false);
-        DisableControl(true);
-        BindAllowedStatus(true);
-        SelectedMultiplier = GetMultiplierModel();
-        if (pnlMultiplierTab.Visible && lstMultipliers.SelectedIndex != 0)
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ClearGroups", $"SyncGroupModelDDL('{hdnSelectedGroups.Value}');", true);
-    }
-
-    private void BindBaseBucketViews()
-    {
-        try
+        /// <summary>
+        /// Enables the diable age filter control.
+        /// </summary>
+        /// <param name="IsChecked">if set to <c>true</c> [is checked].</param>
+        public void EnableDisableAgeFilterControl(bool IsChecked)
         {
-            //Base Bucket
-            BucketCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
-            BucketViewCollection = BucketApiHandler.ApiAccess.GetAllBucketViews()
-                ?.Where(x => (!x.PrimaryBucketViewId.HasValue || x.PrimaryBucketViewId == 0))?.ToList();
+            rbFromAndToAge.Enabled = IsChecked;
+            rbAgeDropDown.Enabled = IsChecked;
+            txtFromAge.Enabled = IsChecked;
+            txtToAge.Enabled = IsChecked;
+            ddlAgeFilter.Enabled = IsChecked;
+            txtAgeFilter.Enabled = IsChecked;
 
-            var defaultBucketViews = BucketViewCollection?.FindAll(x => x.IsDefaultBucketView);
-            defaultBucketViews = defaultBucketViews != null ? BucketViewHelper.FilterOutPointInTimeBucketViews(defaultBucketViews) : defaultBucketViews;
-
-            List<long> adGroupList = GetAdGroupList();
-
-            defaultBucketViews = BucketViewCollection.CheckBucketViewPermission(defaultBucketViews, adGroupList);
-
-
-            //exclude Freeplay bucket and inactive
-            List<BucketViewInfo> bucketViewList = new List<BucketViewInfo>();
-            defaultBucketViews.ForEach(x =>
+            if (IsChecked && rbFromAndToAge.Checked)
             {
-                bool isActiveBucketView = false;
-                if (x.BucketInfo != null)
-                {
-                    List<BucketViewBucketInfo> bucketInfos = x.BucketInfo.ToList();
-                    bucketInfos.ForEach(item =>
-                    {
-                        isActiveBucketView = isActiveBucketView || (BucketCollection?.Find(k => k.ID == item.Id).IsActive ?? false);
-                    });
-                    var info = BucketCollection?.FirstOrDefault(y => y.ID == bucketInfos.FirstOrDefault().Id);
-                    if (info != null && !info.IsFreeplay && isActiveBucketView)
-                    {
-                        bucketViewList.Add(x);
-                    }
-                }
-            });
-
-            if (bucketViewList != null && bucketViewList.Count > 0)
+                txtFromAge.Enabled = true;
+                txtToAge.Enabled = true;
+                ddlAgeFilter.Enabled = false;
+                txtAgeFilter.Enabled = false;
+            }
+            if (IsChecked && rbAgeDropDown.Checked)
             {
-                ddlBaseBucket.DataSource = bucketViewList.OrderBy(x => x.DisplayName);
-                ddlBaseBucket.DataTextField = "DisplayName";
-                ddlBaseBucket.DataValueField = "Id";
-                ddlBaseBucket.DataBind();
-                ddlBaseBucket.Items.Insert(0, new ListItem { Text = "-Select-", Value = "-1" });
+                ddlAgeFilter.Enabled = true;
+                txtAgeFilter.Enabled = true;
+                txtFromAge.Enabled = false;
+                txtToAge.Enabled = false;
             }
         }
-        catch (Exception ex)
+
+        /// <summary>
+        /// Handles the OnCheckedChanged event of the rbFromAndToAge control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void rbFromAndToAge_OnCheckedChanged(object sender, EventArgs e)
         {
-            lblMultiplierErrorMsg.ForeColor = Color.Red;
-            lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-            ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            if (rbFromAndToAge.Checked)
+            {
+                txtFromAge.Enabled = true;
+                txtToAge.Enabled = true;
+
+                ddlAgeFilter.SelectedIndex = -1;
+                txtAgeFilter.Text = string.Empty;
+                ddlAgeFilter.Enabled = false;
+                txtAgeFilter.Enabled = false;
+            }
         }
-    }
 
-    private void BindTargetBucketViews(int baseBucketViewID)
-    {
-        try
+        /// <summary>
+        /// Handles the OnCheckedChanged event of the rbAgeDropDown control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void rbAgeDropDown_OnCheckedChanged(object sender, EventArgs e)
         {
-            //Target Bucket
-            List<BucketViewBucketInfo> bucketInfos = BucketViewCollection.Find(x => x.Id == baseBucketViewID).BucketInfo.ToList();
-
-            List<int> bucketViewIds = new List<int>();
-            bucketInfos.ForEach(item =>
+            if (rbAgeDropDown.Checked)
             {
-                var info = BucketCollection?.Find(k => k.ID == item.Id);
-                if (info != null && info.IsActive)
+                ddlAgeFilter.SelectedIndex = -1;
+                ddlAgeFilter.Enabled = true;
+                txtAgeFilter.Enabled = true;
+
+                txtFromAge.Text = string.Empty;
+                txtToAge.Text = string.Empty;
+                txtFromAge.Enabled = false;
+                txtToAge.Enabled = false;
+            }
+        }
+
+        private void ResetMultiplier()
+        {
+            lblMultiplierErrorMsg.Text = string.Empty;
+            ClearValidations(new List<TextBox> { txtName, txtMultiplier, txtMaxEarning, txtByGame, txtAgeFilter, txtToAge, txtFromAge });
+            ClearValidations(new List<DropDownList> { ddlMultiplierStatus, ddlEarningTimeframe, ddlBaseBucket, ddlTargetBucket, ddlByAssetGroup, ddlGender, ddlAgeFilter });
+            txtName.Text = string.Empty;
+            txtMultiplier.Text = string.Empty;
+            txtMaxEarning.Text = string.Empty;
+            ddlMultiplierStatus.ClearSelection();
+            ddlEarningTimeframe.ClearSelection();
+            ddlBaseBucket.ClearSelection();
+            ddlTargetBucket.ClearSelection();
+            ddlTargetBucket.Items.Clear();
+            //Filters
+            chkByTier.Checked = false;
+            chkByAssetGroup.Checked = false;
+            chkByGame.Checked = false;
+            chkByUserGroup.Checked = false;
+            chkGender.Checked = false;
+            chkAge.Checked = false;
+            txtByGame.Text = string.Empty;
+            txtByGame.Enabled = false;
+            txtFromAge.Text = string.Empty;
+            txtToAge.Text = string.Empty;
+            txtAgeFilter.Text = string.Empty;
+            ddlAgeFilter.ClearSelection();
+            hdnSelectedGroups.Value = string.Empty;
+            btnAddRemoveGroup.Enabled = false;
+            ddlGender.ClearSelection();
+            ddlGender.Enabled = false;
+            ddlByAssetGroup.ClearSelection();
+            btnCopy.Visible = false;
+            btnSchedule.Enabled = false;
+            EnableDisableTiersInnerControls(false);
+            EnableDisableAssetsControl(false);
+            EnableDisableAgeFilterControl(false);
+            DisableControl(true);
+            BindAllowedStatus(true);
+            SelectedMultiplier = GetMultiplierModel();
+            if (pnlMultiplierTab.Visible && lstMultipliers.SelectedIndex != 0)
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ClearGroups", $"SyncGroupModelDDL('{hdnSelectedGroups.Value}');", true);
+        }
+
+        private void BindBaseBucketViews()
+        {
+            try
+            {
+                //Base Bucket
+                BucketCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
+                BucketViewCollection = BucketApiHandler.ApiAccess.GetAllBucketViews()
+                    ?.Where(x => (!x.PrimaryBucketViewId.HasValue || x.PrimaryBucketViewId == 0))?.ToList();
+
+                var defaultBucketViews = BucketViewCollection?.FindAll(x => x.IsDefaultBucketView);
+                defaultBucketViews = defaultBucketViews != null ? BucketViewHelper.FilterOutPointInTimeBucketViews(defaultBucketViews) : defaultBucketViews;
+
+                List<long> adGroupList = GetAdGroupList();
+
+                defaultBucketViews = BucketViewCollection.CheckBucketViewPermission(defaultBucketViews, adGroupList);
+
+
+                //exclude Freeplay bucket and inactive
+                List<BucketViewInfo> bucketViewList = new List<BucketViewInfo>();
+                defaultBucketViews.ForEach(x =>
                 {
-                    info.BucketViewInfos.ForEach(bv =>
+                    bool isActiveBucketView = false;
+                    if (x.BucketInfo != null)
                     {
-                        if (bv.IsConsolidatedBucketView)
+                        List<BucketViewBucketInfo> bucketInfos = x.BucketInfo.ToList();
+                        bucketInfos.ForEach(item =>
                         {
-                            var childBuckets = BucketViewCollection.Find(x => x.Id == bv.BucketViewId)?.BucketInfo.ToList();
-                            childBuckets?.ForEach(childBucket =>
-                            {
-                                int id = BucketCollection?.Find(k => k.ID == childBucket.Id).BucketViewInfos.Find(x => x.IsDefaultBucketView)?.BucketViewId ?? 0;
-                                if (id > 0)
-                                    bucketViewIds.Add(id);
-                            });
-                        }
-                        else
+                            isActiveBucketView = isActiveBucketView || (BucketCollection?.Find(k => k.ID == item.Id).IsActive ?? false);
+                        });
+                        var info = BucketCollection?.FirstOrDefault(y => y.ID == bucketInfos.FirstOrDefault().Id);
+                        if (info != null && !info.IsFreeplay && isActiveBucketView)
                         {
-                            bucketViewIds.Add(bv.BucketViewId);
+                            bucketViewList.Add(x);
                         }
-                    });
+                    }
+                });
+
+                if (bucketViewList != null && bucketViewList.Count > 0)
+                {
+                    ddlBaseBucket.DataSource = bucketViewList.OrderBy(x => x.DisplayName);
+                    ddlBaseBucket.DataTextField = "DisplayName";
+                    ddlBaseBucket.DataValueField = "Id";
+                    ddlBaseBucket.DataBind();
+                    ddlBaseBucket.Items.Insert(0, new ListItem { Text = "-Select-", Value = "-1" });
                 }
-            });
-
-            bucketViewIds = bucketViewIds.Distinct().ToList();
-            List<BucketViewInfo> bucketViewList = new List<BucketViewInfo>();
-            bucketViewIds.ForEach(id =>
+            }
+            catch (Exception ex)
             {
-                bucketViewList.Add(BucketViewCollection.Find(x => x.Id == id));
-            });
+                lblMultiplierErrorMsg.ForeColor = Color.Red;
+                lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
 
-            if (bucketViewList != null && bucketViewList.Count > 0)
+        private void BindTargetBucketViews(int baseBucketViewID)
+        {
+            try
             {
-                ddlTargetBucket.DataSource = bucketViewList.OrderBy(x => x.DisplayName);
+                //Target Bucket
+                List<BucketViewBucketInfo> bucketInfos = BucketViewCollection.Find(x => x.Id == baseBucketViewID).BucketInfo.ToList();
+
+                List<int> bucketViewIds = new List<int>();
+                bucketInfos.ForEach(item =>
+                {
+                    var info = BucketCollection?.Find(k => k.ID == item.Id);
+                    if (info != null && info.IsActive)
+                    {
+                        info.BucketViewInfos.ForEach(bv =>
+                        {
+                            if (bv.IsConsolidatedBucketView)
+                            {
+                                var childBuckets = BucketViewCollection.Find(x => x.Id == bv.BucketViewId)?.BucketInfo.ToList();
+                                childBuckets?.ForEach(childBucket =>
+                                {
+                                    int id = BucketCollection?.Find(k => k.ID == childBucket.Id).BucketViewInfos.Find(x => x.IsDefaultBucketView)?.BucketViewId ?? 0;
+                                    if (id > 0)
+                                        bucketViewIds.Add(id);
+                                });
+                            }
+                            else
+                            {
+                                bucketViewIds.Add(bv.BucketViewId);
+                            }
+                        });
+                    }
+                });
+
+                bucketViewIds = bucketViewIds.Distinct().ToList();
+                List<BucketViewInfo> bucketViewList = new List<BucketViewInfo>();
+                bucketViewIds.ForEach(id =>
+                {
+                    bucketViewList.Add(BucketViewCollection.Find(x => x.Id == id));
+                });
+
+                if (bucketViewList != null && bucketViewList.Count > 0)
+                {
+                    ddlTargetBucket.DataSource = bucketViewList.OrderBy(x => x.DisplayName);
+                    ddlTargetBucket.DataTextField = "DisplayName";
+                    ddlTargetBucket.DataValueField = "Id";
+                    ddlTargetBucket.DataBind();
+                    ddlTargetBucket.Items.Insert(0, new ListItem { Text = "-Select-", Value = "-1" });
+                }
+            }
+            catch (Exception ex)
+            {
+                lblMultiplierErrorMsg.ForeColor = Color.Red;
+                lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+
+                List<BucketViewInfo> bucketViewList = new List<BucketViewInfo>();
+                ddlTargetBucket.DataSource = bucketViewList;
                 ddlTargetBucket.DataTextField = "DisplayName";
                 ddlTargetBucket.DataValueField = "Id";
                 ddlTargetBucket.DataBind();
                 ddlTargetBucket.Items.Insert(0, new ListItem { Text = "-Select-", Value = "-1" });
             }
         }
-        catch (Exception ex)
-        {
-            lblMultiplierErrorMsg.ForeColor = Color.Red;
-            lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-            ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
 
-            List<BucketViewInfo> bucketViewList = new List<BucketViewInfo>();
-            ddlTargetBucket.DataSource = bucketViewList;
-            ddlTargetBucket.DataTextField = "DisplayName";
-            ddlTargetBucket.DataValueField = "Id";
-            ddlTargetBucket.DataBind();
-            ddlTargetBucket.Items.Insert(0, new ListItem { Text = "-Select-", Value = "-1" });
-        }
-    }
-
-    private List<long> GetAdGroupList()
-    {
-        List<long> groupList = new List<long>();
-        SessionInfo objSessionInfo = new SessionInfo();
-        List<ActiveDirectoryGroupInfo> adGroupList = new List<ActiveDirectoryGroupInfo>();
-        objSessionInfo = (SessionInfo)Session["UserSessionData"];
-        if (objSessionInfo != null)
+        private List<long> GetAdGroupList()
         {
-            AccessControlManager objaccesscontrolmanager = new AccessControlManager();
-            DataSet dsADUserGroups = null;
-            if (objSessionInfo.GlobalPrivilege == false)
+            List<long> groupList = new List<long>();
+            SessionInfo objSessionInfo = new SessionInfo();
+            List<ActiveDirectoryGroupInfo> adGroupList = new List<ActiveDirectoryGroupInfo>();
+            objSessionInfo = (SessionInfo)Session["UserSessionData"];
+            if (objSessionInfo != null)
             {
-                StringBuilder sb = (StringBuilder)Session["LoginProperties"];
-                dsADUserGroups = objaccesscontrolmanager.getActiveDirectoryGroupsByPropIdList(sb.ToString());
-                if (objSessionInfo.lstActiveDirGrpInfo != null)
+                AccessControlManager objaccesscontrolmanager = new AccessControlManager();
+                DataSet dsADUserGroups = null;
+                if (objSessionInfo.GlobalPrivilege == false)
                 {
-                    adGroupList = objSessionInfo.lstActiveDirGrpInfo;
-                }
-            }
-            else
-            {
-                dsADUserGroups = objaccesscontrolmanager.getActiveDirectoryGroups();
-                if (dsADUserGroups != null && dsADUserGroups.Tables.Count > 0)
-                {
-                    foreach (DataRow row in dsADUserGroups.Tables[0].Rows)
+                    StringBuilder sb = (StringBuilder)Session["LoginProperties"];
+                    dsADUserGroups = objaccesscontrolmanager.getActiveDirectoryGroupsByPropIdList(sb.ToString());
+                    if (objSessionInfo.lstActiveDirGrpInfo != null)
                     {
-                        ActiveDirectoryGroupInfo groupInfo = new ActiveDirectoryGroupInfo();
-                        groupInfo.GroupId = Convert.ToInt64(row.ItemArray.GetValue(0).ToString());
-                        groupInfo.GroupName = row.ItemArray.GetValue(1).ToString();
-                        adGroupList.Add(groupInfo);
+                        adGroupList = objSessionInfo.lstActiveDirGrpInfo;
                     }
-                }
-            }
-        }
-
-        if (adGroupList != null && adGroupList.Any())
-        {
-            List<string> lstADGroups = objSessionInfo.ADGroups.ToString().Split(',').ToList();
-            if (lstADGroups != null && lstADGroups.Any())
-            {
-                foreach (var groupName in lstADGroups)
-                {
-                    var adGroup = adGroupList.Where(x => x.GroupName == groupName).FirstOrDefault();
-                    if (adGroup != null)
-                    {
-                        groupList.Add(adGroup.GroupId);
-                    }
-                }
-            }
-        }
-        return groupList;
-    }
-
-    protected void ddlBaseBucket_SelectedIndexChanged(object sender, EventArgs e)
-    {
-        int id = Convert.ToInt32(ddlBaseBucket.SelectedValue);
-        if (id > 0)
-        {
-            BindTargetBucketViews(Convert.ToInt32(ddlBaseBucket.SelectedValue));
-        }
-        else
-        {
-            List<BucketViewInfo> bucketViewList = new List<BucketViewInfo>();
-            ddlTargetBucket.DataSource = bucketViewList;
-            ddlTargetBucket.DataTextField = "DisplayName";
-            ddlTargetBucket.DataValueField = "Id";
-            ddlTargetBucket.DataBind();
-            ddlTargetBucket.Items.Insert(0, new ListItem { Text = "-Select-", Value = "-1" });
-        }
-    }
-
-    protected void ddlExtStatus_SelectedIndexChanged(object sender, EventArgs e)
-    {
-        if (pnlScheduleTab.Visible)
-        {
-            pnlScheduleTab.Visible = false;
-            pnlMultiplierTab.Visible = true;
-        }
-        BindMultipliers();
-        ResetMultiplier();
-
-    }
-
-    private BucketEarningMultiplier GetMultiplierModel()
-    {
-        try
-        {
-            BucketEarningMultiplier bucketEarningMultiplier = new BucketEarningMultiplier();
-
-            bucketEarningMultiplier.Name = txtName.Text;
-            if (!string.IsNullOrEmpty(txtMultiplier.Text))
-            {
-                bucketEarningMultiplier.Multiplier = Convert.ToInt32(txtMultiplier.Text);
-            }
-            if (!string.IsNullOrEmpty(txtMaxEarning.Text))
-            {
-                bucketEarningMultiplier.MaxBaseEarning = Convert.ToDecimal(txtMaxEarning.Text);
-            }
-            if (!string.IsNullOrEmpty(ddlMultiplierStatus.SelectedValue))
-            {
-                bucketEarningMultiplier.StatusID = Convert.ToInt64(ddlMultiplierStatus.SelectedValue);
-            }
-            if (!string.IsNullOrEmpty(ddlEarningTimeframe.SelectedValue))
-            {
-                bucketEarningMultiplier.TimeFrameID = Convert.ToInt64(ddlEarningTimeframe.SelectedValue);
-            }
-            if (!string.IsNullOrEmpty(ddlBaseBucket.SelectedValue))
-            {
-                bucketEarningMultiplier.BaseBucketViewID = Convert.ToInt32(ddlBaseBucket.SelectedValue);
-            }
-            if (!string.IsNullOrEmpty(ddlTargetBucket.SelectedValue))
-            {
-                bucketEarningMultiplier.TargetBucketViewID = Convert.ToInt32(ddlTargetBucket.SelectedValue);
-            }
-            bucketEarningMultiplier.UserID = Convert.ToInt64(Session["LoginUserId"]);
-            var menuId = HttpContext.Current?.Request?.QueryString?["Child"];
-            bucketEarningMultiplier.MenuID = Convert.ToInt64(menuId ?? "0");
-
-            //Filters
-            bucketEarningMultiplier.IsTierFilterEnabled = chkByTier.Checked;
-            if (chkByTier.Checked)
-            {
-                List<BucketEarningMultiplierTier> tiers = new List<BucketEarningMultiplierTier>();
-                foreach (RepeaterItem item in rptTiers.Items)
-                {
-                    CheckBox chkTierEnabled = (CheckBox)item.FindControl("chkTierEnabled");
-                    TextBox txtTierEarnLimit = (TextBox)item.FindControl("txtTierEarnLimit");
-                    Label lblTierID = (Label)item.FindControl("lblTierID");
-
-                    if (chkTierEnabled.Checked)
-                    {
-                        tiers.Add(new BucketEarningMultiplierTier
-                        {
-                            TierID = Convert.ToInt64(lblTierID.Text),
-                            MaxTierEarning = Convert.ToInt32(txtTierEarnLimit.Text),
-                            Active = chkTierEnabled.Checked
-                        });
-                    }
-                }
-
-                bucketEarningMultiplier.bucketEarningMultiplierTiers = tiers;
-            }
-            else
-            {
-                bucketEarningMultiplier.bucketEarningMultiplierTiers = new List<BucketEarningMultiplierTier>();
-            }
-
-            bucketEarningMultiplier.IsAssetFilterEnabled = chkByAssetGroup.Checked;
-            bucketEarningMultiplier.AssetGroupID = chkByAssetGroup.Checked ? Convert.ToInt64(ddlByAssetGroup.SelectedValue) : (long?)null;
-            bucketEarningMultiplier.IsAssetGroupIncluded = chkByAssetGroup.Checked ? Convert.ToBoolean(rblAssetInclude.SelectedValue) : (bool?)null;
-
-            bucketEarningMultiplier.IsGameFilterEnabled = chkByGame.Checked;
-            bucketEarningMultiplier.GameFilterText = chkByGame.Checked ? txtByGame.Text : null;
-            bucketEarningMultiplier.IsUserGroupFilterEnabled = chkByUserGroup.Checked;
-            bucketEarningMultiplier.UserGroupID = chkByUserGroup.Checked ? string.Join(",", _selectedGroupModels.Select(x => x.GroupMasterID)) : null;
-
-            bucketEarningMultiplier.GenderID = chkGender.Checked ? Convert.ToInt64(ddlGender.SelectedValue) : (long?)null;
-
-            if (chkAge.Checked)
-            {
-                if (rbFromAndToAge.Checked)
-                {
-                    bucketEarningMultiplier.AgeFilterTypeID = 4;
-                    bucketEarningMultiplier.FromAge = Convert.ToByte(txtFromAge.Text);
-                    bucketEarningMultiplier.ToAge = Convert.ToByte(txtToAge.Text);
                 }
                 else
                 {
-                    bucketEarningMultiplier.AgeFilterTypeID = Convert.ToByte(ddlAgeFilter.SelectedValue);
-                    bucketEarningMultiplier.FromAge = Convert.ToByte(txtAgeFilter.Text);
-                    bucketEarningMultiplier.ToAge = Convert.ToByte(txtAgeFilter.Text);
-                }
-            }
-
-            return bucketEarningMultiplier;
-        }
-        catch (Exception ex)
-        {
-            ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
-            return null;
-        }
-    }
-
-    private void SetSchedule(BucketEarningMultiplierSchedule schedule)
-    {
-        try
-        {
-            if (schedule != null)
-            {
-                txtStartDate.Text = schedule.StartDate == null ? "" :
-                    Convert.ToDateTime(schedule.StartDate).ToString("d", new CultureInfo(hidDateFormat.Value));
-                txtEndDate.Text = schedule.EndDate == null ? "" :
-                    Convert.ToDateTime(schedule.EndDate).ToString("d", new CultureInfo(hidDateFormat.Value));
-                txtStartTime.Text = schedule.StartTime == null ? "" : Convert.ToDateTime(schedule.StartTime.ToString()).ToShortTimeString();
-                txtEndTime.Text = schedule.EndTime == null ? "" : Convert.ToDateTime(schedule.EndTime.ToString()).ToShortTimeString();
-
-                //Days
-                ChkRepeating.Checked = schedule.ScheduleByDay == null ? false : Convert.ToBoolean(schedule.ScheduleByDay);
-                if (ChkRepeating.Checked)
-                {
-                    chk1.Enabled = chkMondayAllDay.Enabled = true;
-                    chk2.Enabled = chkTuesdayAllDay.Enabled = true;
-                    chk3.Enabled = chkWednesdayAllDay.Enabled = true;
-                    chk4.Enabled = chkThursdayAllDay.Enabled = true;
-                    chk5.Enabled = chkFridayAllDay.Enabled = true;
-                    chk6.Enabled = chkSaturdayAllDay.Enabled = true;
-                    chk7.Enabled = chkSundayAllDay.Enabled = true;
-
-                    chk1.Checked = schedule.IsMonday == null ? false : Convert.ToBoolean(schedule.IsMonday);
-                    if (chk1.Checked)
+                    dsADUserGroups = objaccesscontrolmanager.getActiveDirectoryGroups();
+                    if (dsADUserGroups != null && dsADUserGroups.Tables.Count > 0)
                     {
-                        txtStartTime1.Text = schedule.MonStartTime == null ? "" : Convert.ToDateTime(schedule.MonStartTime.ToString()).ToShortTimeString();
-                        txtEndTime1.Text = schedule.MonEndTime == null ? "" : Convert.ToDateTime(schedule.MonEndTime.ToString()).ToShortTimeString();
-                        chkMondayAllDay.Checked = schedule.MonAllDay == null ? false : Convert.ToBoolean(schedule.MonAllDay);
-                        txtStartTime1.Enabled = txtEndTime1.Enabled = !chkMondayAllDay.Checked;
-                    }
-
-                    chk2.Checked = schedule.IsTuesday == null ? false : Convert.ToBoolean(schedule.IsTuesday);
-                    if (chk2.Checked)
-                    {
-                        txtEndTime2.Text = schedule.TueEndTime == null ? "" : Convert.ToDateTime(schedule.TueEndTime.ToString()).ToShortTimeString();
-                        txtStartTime2.Text = schedule.TueStartTime == null ? "" : Convert.ToDateTime(schedule.TueStartTime.ToString()).ToShortTimeString();
-                        chkTuesdayAllDay.Checked = schedule.TueAllDay == null ? false : Convert.ToBoolean(schedule.TueAllDay);
-                        txtStartTime2.Enabled = txtEndTime2.Enabled = !chkTuesdayAllDay.Checked;
-                    }
-
-                    chk3.Checked = schedule.IsWednesday == null ? false : Convert.ToBoolean(schedule.IsWednesday);
-                    if (chk3.Checked)
-                    {
-                        txtEndTime3.Text = schedule.WedEndTime == null ? "" : Convert.ToDateTime(schedule.WedEndTime.ToString()).ToShortTimeString();
-                        txtStartTime3.Text = schedule.WedStartTime == null ? "" : Convert.ToDateTime(schedule.WedStartTime.ToString()).ToShortTimeString();
-                        chkWednesdayAllDay.Checked = schedule.WedAllDay == null ? false : Convert.ToBoolean(schedule.WedAllDay);
-                        txtStartTime3.Enabled = txtEndTime3.Enabled = !chkWednesdayAllDay.Checked;
-                    }
-
-                    chk4.Checked = schedule.IsThursday == null ? false : Convert.ToBoolean(schedule.IsThursday);
-                    if (chk4.Checked)
-                    {
-                        txtEndTime4.Text = schedule.ThuEndTime == null ? "" : Convert.ToDateTime(schedule.ThuEndTime.ToString()).ToShortTimeString();
-                        txtStartTime4.Text = schedule.ThuStartTime == null ? "" : Convert.ToDateTime(schedule.ThuStartTime.ToString()).ToShortTimeString();
-                        chkThursdayAllDay.Checked = schedule.ThuAllDay == null ? false : Convert.ToBoolean(schedule.ThuAllDay);
-                        txtStartTime4.Enabled = txtEndTime4.Enabled = !chkThursdayAllDay.Checked;
-                    }
-
-                    chk5.Checked = schedule.IsFriday == null ? false : Convert.ToBoolean(schedule.IsFriday);
-                    if (chk5.Checked)
-                    {
-                        txtEndTime5.Text = schedule.FriEndTime == null ? "" : Convert.ToDateTime(schedule.FriEndTime.ToString()).ToShortTimeString();
-                        txtStartTime5.Text = schedule.FriStartTime == null ? "" : Convert.ToDateTime(schedule.FriStartTime.ToString()).ToShortTimeString();
-                        chkFridayAllDay.Checked = schedule.FriAllDay == null ? false : Convert.ToBoolean(schedule.FriAllDay);
-                        txtStartTime5.Enabled = txtEndTime5.Enabled = !chkFridayAllDay.Checked;
-                    }
-
-                    chk6.Checked = schedule.IsSaturday == null ? false : Convert.ToBoolean(schedule.IsSaturday);
-                    if (chk6.Checked)
-                    {
-                        txtEndTime6.Text = schedule.SatEndTime == null ? "" : Convert.ToDateTime(schedule.SatEndTime.ToString()).ToShortTimeString();
-                        txtStartTime6.Text = schedule.SatStartTime == null ? "" : Convert.ToDateTime(schedule.SatStartTime.ToString()).ToShortTimeString();
-                        chkSaturdayAllDay.Checked = schedule.SatAllDay == null ? false : Convert.ToBoolean(schedule.SatAllDay);
-                        txtStartTime6.Enabled = txtEndTime6.Enabled = !chkSaturdayAllDay.Checked;
-                    }
-
-                    chk7.Checked = schedule.IsSunday == null ? false : Convert.ToBoolean(schedule.IsSunday);
-                    if (chk7.Checked)
-                    {
-                        txtEndTime7.Text = schedule.SunEndTime == null ? "" : Convert.ToDateTime(schedule.SunEndTime.ToString()).ToShortTimeString();
-                        txtStartTime7.Text = schedule.SunStartTime == null ? "" : Convert.ToDateTime(schedule.SunStartTime.ToString()).ToShortTimeString();
-                        chkSundayAllDay.Checked = schedule.SunAllDay == null ? false : Convert.ToBoolean(schedule.SunAllDay);
-                        txtStartTime7.Enabled = txtEndTime7.Enabled = !chkSundayAllDay.Checked;
+                        foreach (DataRow row in dsADUserGroups.Tables[0].Rows)
+                        {
+                            ActiveDirectoryGroupInfo groupInfo = new ActiveDirectoryGroupInfo();
+                            groupInfo.GroupId = Convert.ToInt64(row.ItemArray.GetValue(0).ToString());
+                            groupInfo.GroupName = row.ItemArray.GetValue(1).ToString();
+                            adGroupList.Add(groupInfo);
+                        }
                     }
                 }
             }
-        }
-        catch (Exception ex)
-        {
-            lblScheduleErrorMessage.ForeColor = Color.Red;
-            lblScheduleErrorMessage.Text = Localize("ErrorLogMsg");
-            ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
-        }
-    }
 
-    private void DisplaySchedule()
-    {
-        try
-        {
-            ResetSchedule();
-            if (lstMultipliers != null && lstMultipliers.SelectedIndex >= 0)
+            if (adGroupList != null && adGroupList.Any())
             {
-                Dal.BucketEarningMultiplierDAL dal = new Dal.BucketEarningMultiplierDAL();
-                BucketEarningMultiplierSchedule bucketEarningMultiplierSchedule = dal.GetMultiplierSchedule(Convert.ToInt64(lstMultipliers.SelectedValue));
-                if (bucketEarningMultiplierSchedule != null)
+                List<string> lstADGroups = objSessionInfo.ADGroups.ToString().Split(',').ToList();
+                if (lstADGroups != null && lstADGroups.Any())
                 {
-                    SetSchedule(bucketEarningMultiplierSchedule);
-                    SelectedSchedule = GetScheduleModel();
-
-                    if (ddlMultiplierStatus?.SelectedItem?.Text == Localize("MultiplierStatusActive"))
+                    foreach (var groupName in lstADGroups)
                     {
-                        btnSaveSchedule.Visible = false;
-                        pnlSchedule.Enabled = false;
+                        var adGroup = adGroupList.Where(x => x.GroupName == groupName).FirstOrDefault();
+                        if (adGroup != null)
+                        {
+                            groupList.Add(adGroup.GroupId);
+                        }
                     }
                 }
             }
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetReadOnlyDays", "SetReadOnlyDays();", true);
+            return groupList;
         }
-        catch (Exception ex)
+
+        protected void ddlBaseBucket_SelectedIndexChanged(object sender, EventArgs e)
         {
-            lblScheduleErrorMessage.ForeColor = Color.Red;
-            lblScheduleErrorMessage.Text = Localize("ErrorLogMsg");
-            ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetReadOnlyDays", "SetReadOnlyDays();", true);
+            int id = Convert.ToInt32(ddlBaseBucket.SelectedValue);
+            if (id > 0)
+            {
+                BindTargetBucketViews(Convert.ToInt32(ddlBaseBucket.SelectedValue));
+            }
+            else
+            {
+                List<BucketViewInfo> bucketViewList = new List<BucketViewInfo>();
+                ddlTargetBucket.DataSource = bucketViewList;
+                ddlTargetBucket.DataTextField = "DisplayName";
+                ddlTargetBucket.DataValueField = "Id";
+                ddlTargetBucket.DataBind();
+                ddlTargetBucket.Items.Insert(0, new ListItem { Text = "-Select-", Value = "-1" });
+            }
         }
-    }
 
-    private BucketEarningMultiplierSchedule GetScheduleModel()
-    {
-        try
+        protected void ddlExtStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
-            BucketEarningMultiplierSchedule schedule = new BucketEarningMultiplierSchedule();
-
-            schedule.MultiplierID = Convert.ToInt64(Convert.ToString(lstMultipliers.SelectedValue));
-
-            if (!string.IsNullOrEmpty(txtStartDate.Text))
+            if (pnlScheduleTab.Visible)
             {
-                schedule.StartDate = Convert.ToDateTime(Convert.ToDateTime(txtStartDate.Text)
-                     .ToString("d", new CultureInfo(hidDateFormat.Value)));
+                pnlScheduleTab.Visible = false;
+                pnlMultiplierTab.Visible = true;
             }
-            if (!string.IsNullOrEmpty(txtStartTime.Text))
-            {
-                schedule.StartTime = DateTime.Parse(txtStartTime.Text).TimeOfDay;
-            }
-            if (!string.IsNullOrEmpty(txtEndDate.Text))
-            {
-                schedule.EndDate = Convert.ToDateTime(Convert.ToDateTime(txtEndDate.Text)
-                     .ToString("d", new CultureInfo(hidDateFormat.Value)));
-            }
-            if (!string.IsNullOrEmpty(txtEndTime.Text))
-            {
-                schedule.EndTime = DateTime.Parse(txtEndTime.Text).TimeOfDay;
-            }
+            BindMultipliers();
+            ResetMultiplier();
 
-            //Days
-            schedule.ScheduleByDay = ChkRepeating.Checked;
-            if (ChkRepeating.Checked)
-            {
-                schedule.IsMonday = chk1.Checked;
-                if (chk1.Checked)
-                {
-                    schedule.MonAllDay = chkMondayAllDay.Checked;
-                    schedule.MonStartTime = DateTime.Parse(txtStartTime1.Text).TimeOfDay;
-                    schedule.MonEndTime = DateTime.Parse(txtEndTime1.Text).TimeOfDay;
-                }
-                schedule.IsTuesday = chk2.Checked;
-                if (chk2.Checked)
-                {
-                    schedule.TueAllDay = chkTuesdayAllDay.Checked;
-                    schedule.TueStartTime = DateTime.Parse(txtStartTime2.Text).TimeOfDay;
-                    schedule.TueEndTime = DateTime.Parse(txtEndTime2.Text).TimeOfDay;
-                }
-                schedule.IsWednesday = chk3.Checked;
-                if (chk3.Checked)
-                {
-                    schedule.WedAllDay = chkWednesdayAllDay.Checked;
-                    schedule.WedStartTime = DateTime.Parse(txtStartTime3.Text).TimeOfDay;
-                    schedule.WedEndTime = DateTime.Parse(txtEndTime3.Text).TimeOfDay;
-                }
-                schedule.IsThursday = chk4.Checked;
-                if (chk4.Checked)
-                {
-                    schedule.ThuAllDay = chkThursdayAllDay.Checked;
-                    schedule.ThuStartTime = DateTime.Parse(txtStartTime4.Text).TimeOfDay;
-                    schedule.ThuEndTime = DateTime.Parse(txtEndTime4.Text).TimeOfDay;
-                }
-                schedule.IsFriday = chk5.Checked;
-                if (chk5.Checked)
-                {
-                    schedule.FriAllDay = chkFridayAllDay.Checked;
-                    schedule.FriStartTime = DateTime.Parse(txtStartTime5.Text).TimeOfDay;
-                    schedule.FriEndTime = DateTime.Parse(txtEndTime5.Text).TimeOfDay;
-                }
-                schedule.IsSaturday = chk6.Checked;
-                if (chk6.Checked)
-                {
-                    schedule.SatAllDay = chkSaturdayAllDay.Checked;
-                    schedule.SatStartTime = DateTime.Parse(txtStartTime6.Text).TimeOfDay;
-                    schedule.SatEndTime = DateTime.Parse(txtEndTime6.Text).TimeOfDay;
-                }
-                schedule.IsSunday = chk7.Checked;
-                if (chk7.Checked)
-                {
-                    schedule.SunAllDay = chkSundayAllDay.Checked;
-                    schedule.SunStartTime = DateTime.Parse(txtStartTime7.Text).TimeOfDay;
-                    schedule.SunEndTime = DateTime.Parse(txtEndTime7.Text).TimeOfDay;
-                }
-            }
-
-            schedule.UserID = Convert.ToInt32(Session["LoginUserId"]);
-            var menuId = HttpContext.Current?.Request?.QueryString?["Child"];
-            schedule.MenuID = Convert.ToInt64(menuId ?? "0");
-
-            return schedule;
         }
-        catch (Exception ex)
-        {
-            ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
-            return null;
-        }
-    }
 
-    protected void btnSaveSchedule_Click(object sender, EventArgs e)
-    {
-        try
+        private BucketEarningMultiplier GetMultiplierModel()
         {
-            if (IsValidSchedule())
+            try
             {
-                if (IsSchedulePristine())
-                {
-                    lblScheduleErrorMessage.ForeColor = Color.Red;
-                    lblScheduleErrorMessage.Text = (string)GetLocalResourceObject("NoChangeMessage");
-                    return;
-                }
-                Dal.BucketEarningMultiplierDAL dal = new Dal.BucketEarningMultiplierDAL();
-                BucketEarningMultiplierSchedule schedule = GetScheduleModel();
+                BucketEarningMultiplier bucketEarningMultiplier = new BucketEarningMultiplier();
 
+                bucketEarningMultiplier.Name = txtName.Text;
+                if (!string.IsNullOrEmpty(txtMultiplier.Text))
+                {
+                    bucketEarningMultiplier.Multiplier = Convert.ToInt32(txtMultiplier.Text);
+                }
+                if (!string.IsNullOrEmpty(txtMaxEarning.Text))
+                {
+                    bucketEarningMultiplier.MaxBaseEarning = Convert.ToDecimal(txtMaxEarning.Text);
+                }
+                if (!string.IsNullOrEmpty(ddlMultiplierStatus.SelectedValue))
+                {
+                    bucketEarningMultiplier.StatusID = Convert.ToInt64(ddlMultiplierStatus.SelectedValue);
+                }
+                if (!string.IsNullOrEmpty(ddlEarningTimeframe.SelectedValue))
+                {
+                    bucketEarningMultiplier.TimeFrameID = Convert.ToInt64(ddlEarningTimeframe.SelectedValue);
+                }
+                if (!string.IsNullOrEmpty(ddlBaseBucket.SelectedValue))
+                {
+                    bucketEarningMultiplier.BaseBucketViewID = Convert.ToInt32(ddlBaseBucket.SelectedValue);
+                }
+                if (!string.IsNullOrEmpty(ddlTargetBucket.SelectedValue))
+                {
+                    bucketEarningMultiplier.TargetBucketViewID = Convert.ToInt32(ddlTargetBucket.SelectedValue);
+                }
+                bucketEarningMultiplier.UserID = Convert.ToInt64(Session["LoginUserId"]);
+                var menuId = HttpContext.Current?.Request?.QueryString?["Child"];
+                bucketEarningMultiplier.MenuID = Convert.ToInt64(menuId ?? "0");
+
+                //Filters
+                bucketEarningMultiplier.IsTierFilterEnabled = chkByTier.Checked;
+                if (chkByTier.Checked)
+                {
+                    List<BucketEarningMultiplierTier> tiers = new List<BucketEarningMultiplierTier>();
+                    foreach (RepeaterItem item in rptTiers.Items)
+                    {
+                        CheckBox chkTierEnabled = (CheckBox)item.FindControl("chkTierEnabled");
+                        TextBox txtTierEarnLimit = (TextBox)item.FindControl("txtTierEarnLimit");
+                        Label lblTierID = (Label)item.FindControl("lblTierID");
+
+                        if (chkTierEnabled.Checked)
+                        {
+                            tiers.Add(new BucketEarningMultiplierTier
+                            {
+                                TierID = Convert.ToInt64(lblTierID.Text),
+                                MaxTierEarning = Convert.ToInt32(txtTierEarnLimit.Text),
+                                Active = chkTierEnabled.Checked
+                            });
+                        }
+                    }
+
+                    bucketEarningMultiplier.bucketEarningMultiplierTiers = tiers;
+                }
+                else
+                {
+                    bucketEarningMultiplier.bucketEarningMultiplierTiers = new List<BucketEarningMultiplierTier>();
+                }
+
+                bucketEarningMultiplier.IsAssetFilterEnabled = chkByAssetGroup.Checked;
+                bucketEarningMultiplier.AssetGroupID = chkByAssetGroup.Checked ? Convert.ToInt64(ddlByAssetGroup.SelectedValue) : (long?)null;
+                bucketEarningMultiplier.IsAssetGroupIncluded = chkByAssetGroup.Checked ? Convert.ToBoolean(rblAssetInclude.SelectedValue) : (bool?)null;
+
+                bucketEarningMultiplier.IsGameFilterEnabled = chkByGame.Checked;
+                bucketEarningMultiplier.GameFilterText = chkByGame.Checked ? txtByGame.Text : null;
+                bucketEarningMultiplier.IsUserGroupFilterEnabled = chkByUserGroup.Checked;
+                bucketEarningMultiplier.UserGroupID = chkByUserGroup.Checked ? string.Join(",", _selectedGroupModels.Select(x => x.GroupMasterID)) : null;
+
+                bucketEarningMultiplier.GenderID = chkGender.Checked ? Convert.ToInt64(ddlGender.SelectedValue) : (long?)null;
+
+                if (chkAge.Checked)
+                {
+                    if (rbFromAndToAge.Checked)
+                    {
+                        bucketEarningMultiplier.AgeFilterTypeID = 4;
+                        bucketEarningMultiplier.FromAge = Convert.ToByte(txtFromAge.Text);
+                        bucketEarningMultiplier.ToAge = Convert.ToByte(txtToAge.Text);
+                    }
+                    else
+                    {
+                        bucketEarningMultiplier.AgeFilterTypeID = Convert.ToByte(ddlAgeFilter.SelectedValue);
+                        bucketEarningMultiplier.FromAge = Convert.ToByte(txtAgeFilter.Text);
+                        bucketEarningMultiplier.ToAge = Convert.ToByte(txtAgeFilter.Text);
+                    }
+                }
+
+                return bucketEarningMultiplier;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                return null;
+            }
+        }
+
+        private void SetSchedule(BucketEarningMultiplierSchedule schedule)
+        {
+            try
+            {
                 if (schedule != null)
                 {
-                    bool isSuccess = dal.AddOrUpdateSchedule(schedule);
-                    if (isSuccess)
+                    txtStartDate.Text = schedule.StartDate == null ? "" :
+                        Convert.ToDateTime(schedule.StartDate).ToString("d", new CultureInfo(hidDateFormat.Value));
+                    txtEndDate.Text = schedule.EndDate == null ? "" :
+                        Convert.ToDateTime(schedule.EndDate).ToString("d", new CultureInfo(hidDateFormat.Value));
+                    txtStartTime.Text = schedule.StartTime == null ? "" : Convert.ToDateTime(schedule.StartTime.ToString()).ToShortTimeString();
+                    txtEndTime.Text = schedule.EndTime == null ? "" : Convert.ToDateTime(schedule.EndTime.ToString()).ToShortTimeString();
+
+                    //Days
+                    ChkRepeating.Checked = schedule.ScheduleByDay == null ? false : Convert.ToBoolean(schedule.ScheduleByDay);
+                    if (ChkRepeating.Checked)
                     {
-                        DisplaySchedule();
-                        lblScheduleErrorMessage.ForeColor = Color.Green;
-                        lblScheduleErrorMessage.Text = Localize("LabelScheduleSuccessMsg");
+                        chk1.Enabled = chkMondayAllDay.Enabled = true;
+                        chk2.Enabled = chkTuesdayAllDay.Enabled = true;
+                        chk3.Enabled = chkWednesdayAllDay.Enabled = true;
+                        chk4.Enabled = chkThursdayAllDay.Enabled = true;
+                        chk5.Enabled = chkFridayAllDay.Enabled = true;
+                        chk6.Enabled = chkSaturdayAllDay.Enabled = true;
+                        chk7.Enabled = chkSundayAllDay.Enabled = true;
+
+                        chk1.Checked = schedule.IsMonday == null ? false : Convert.ToBoolean(schedule.IsMonday);
+                        if (chk1.Checked)
+                        {
+                            txtStartTime1.Text = schedule.MonStartTime == null ? "" : Convert.ToDateTime(schedule.MonStartTime.ToString()).ToShortTimeString();
+                            txtEndTime1.Text = schedule.MonEndTime == null ? "" : Convert.ToDateTime(schedule.MonEndTime.ToString()).ToShortTimeString();
+                            chkMondayAllDay.Checked = schedule.MonAllDay == null ? false : Convert.ToBoolean(schedule.MonAllDay);
+                            txtStartTime1.Enabled = txtEndTime1.Enabled = !chkMondayAllDay.Checked;
+                        }
+
+                        chk2.Checked = schedule.IsTuesday == null ? false : Convert.ToBoolean(schedule.IsTuesday);
+                        if (chk2.Checked)
+                        {
+                            txtEndTime2.Text = schedule.TueEndTime == null ? "" : Convert.ToDateTime(schedule.TueEndTime.ToString()).ToShortTimeString();
+                            txtStartTime2.Text = schedule.TueStartTime == null ? "" : Convert.ToDateTime(schedule.TueStartTime.ToString()).ToShortTimeString();
+                            chkTuesdayAllDay.Checked = schedule.TueAllDay == null ? false : Convert.ToBoolean(schedule.TueAllDay);
+                            txtStartTime2.Enabled = txtEndTime2.Enabled = !chkTuesdayAllDay.Checked;
+                        }
+
+                        chk3.Checked = schedule.IsWednesday == null ? false : Convert.ToBoolean(schedule.IsWednesday);
+                        if (chk3.Checked)
+                        {
+                            txtEndTime3.Text = schedule.WedEndTime == null ? "" : Convert.ToDateTime(schedule.WedEndTime.ToString()).ToShortTimeString();
+                            txtStartTime3.Text = schedule.WedStartTime == null ? "" : Convert.ToDateTime(schedule.WedStartTime.ToString()).ToShortTimeString();
+                            chkWednesdayAllDay.Checked = schedule.WedAllDay == null ? false : Convert.ToBoolean(schedule.WedAllDay);
+                            txtStartTime3.Enabled = txtEndTime3.Enabled = !chkWednesdayAllDay.Checked;
+                        }
+
+                        chk4.Checked = schedule.IsThursday == null ? false : Convert.ToBoolean(schedule.IsThursday);
+                        if (chk4.Checked)
+                        {
+                            txtEndTime4.Text = schedule.ThuEndTime == null ? "" : Convert.ToDateTime(schedule.ThuEndTime.ToString()).ToShortTimeString();
+                            txtStartTime4.Text = schedule.ThuStartTime == null ? "" : Convert.ToDateTime(schedule.ThuStartTime.ToString()).ToShortTimeString();
+                            chkThursdayAllDay.Checked = schedule.ThuAllDay == null ? false : Convert.ToBoolean(schedule.ThuAllDay);
+                            txtStartTime4.Enabled = txtEndTime4.Enabled = !chkThursdayAllDay.Checked;
+                        }
+
+                        chk5.Checked = schedule.IsFriday == null ? false : Convert.ToBoolean(schedule.IsFriday);
+                        if (chk5.Checked)
+                        {
+                            txtEndTime5.Text = schedule.FriEndTime == null ? "" : Convert.ToDateTime(schedule.FriEndTime.ToString()).ToShortTimeString();
+                            txtStartTime5.Text = schedule.FriStartTime == null ? "" : Convert.ToDateTime(schedule.FriStartTime.ToString()).ToShortTimeString();
+                            chkFridayAllDay.Checked = schedule.FriAllDay == null ? false : Convert.ToBoolean(schedule.FriAllDay);
+                            txtStartTime5.Enabled = txtEndTime5.Enabled = !chkFridayAllDay.Checked;
+                        }
+
+                        chk6.Checked = schedule.IsSaturday == null ? false : Convert.ToBoolean(schedule.IsSaturday);
+                        if (chk6.Checked)
+                        {
+                            txtEndTime6.Text = schedule.SatEndTime == null ? "" : Convert.ToDateTime(schedule.SatEndTime.ToString()).ToShortTimeString();
+                            txtStartTime6.Text = schedule.SatStartTime == null ? "" : Convert.ToDateTime(schedule.SatStartTime.ToString()).ToShortTimeString();
+                            chkSaturdayAllDay.Checked = schedule.SatAllDay == null ? false : Convert.ToBoolean(schedule.SatAllDay);
+                            txtStartTime6.Enabled = txtEndTime6.Enabled = !chkSaturdayAllDay.Checked;
+                        }
+
+                        chk7.Checked = schedule.IsSunday == null ? false : Convert.ToBoolean(schedule.IsSunday);
+                        if (chk7.Checked)
+                        {
+                            txtEndTime7.Text = schedule.SunEndTime == null ? "" : Convert.ToDateTime(schedule.SunEndTime.ToString()).ToShortTimeString();
+                            txtStartTime7.Text = schedule.SunStartTime == null ? "" : Convert.ToDateTime(schedule.SunStartTime.ToString()).ToShortTimeString();
+                            chkSundayAllDay.Checked = schedule.SunAllDay == null ? false : Convert.ToBoolean(schedule.SunAllDay);
+                            txtStartTime7.Enabled = txtEndTime7.Enabled = !chkSundayAllDay.Checked;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                lblScheduleErrorMessage.ForeColor = Color.Red;
+                lblScheduleErrorMessage.Text = Localize("ErrorLogMsg");
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
+        private void DisplaySchedule()
+        {
+            try
+            {
+                ResetSchedule();
+                if (lstMultipliers != null && lstMultipliers.SelectedIndex >= 0)
+                {
+                    Dal.BucketEarningMultiplierDAL dal = new Dal.BucketEarningMultiplierDAL();
+                    BucketEarningMultiplierSchedule bucketEarningMultiplierSchedule = dal.GetMultiplierSchedule(Convert.ToInt64(lstMultipliers.SelectedValue));
+                    if (bucketEarningMultiplierSchedule != null)
+                    {
+                        SetSchedule(bucketEarningMultiplierSchedule);
+                        SelectedSchedule = GetScheduleModel();
+
+                        if (ddlMultiplierStatus?.SelectedItem?.Text == Localize("MultiplierStatusActive"))
+                        {
+                            btnSaveSchedule.Visible = false;
+                            pnlSchedule.Enabled = false;
+                        }
+                    }
+                }
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetReadOnlyDays", "SetReadOnlyDays();", true);
+            }
+            catch (Exception ex)
+            {
+                lblScheduleErrorMessage.ForeColor = Color.Red;
+                lblScheduleErrorMessage.Text = Localize("ErrorLogMsg");
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetReadOnlyDays", "SetReadOnlyDays();", true);
+            }
+        }
+
+        private BucketEarningMultiplierSchedule GetScheduleModel()
+        {
+            try
+            {
+                BucketEarningMultiplierSchedule schedule = new BucketEarningMultiplierSchedule();
+
+                schedule.MultiplierID = Convert.ToInt64(Convert.ToString(lstMultipliers.SelectedValue));
+
+                if (!string.IsNullOrEmpty(txtStartDate.Text))
+                {
+                    schedule.StartDate = Convert.ToDateTime(Convert.ToDateTime(txtStartDate.Text)
+                         .ToString("d", new CultureInfo(hidDateFormat.Value)));
+                }
+                if (!string.IsNullOrEmpty(txtStartTime.Text))
+                {
+                    schedule.StartTime = DateTime.Parse(txtStartTime.Text).TimeOfDay;
+                }
+                if (!string.IsNullOrEmpty(txtEndDate.Text))
+                {
+                    schedule.EndDate = Convert.ToDateTime(Convert.ToDateTime(txtEndDate.Text)
+                         .ToString("d", new CultureInfo(hidDateFormat.Value)));
+                }
+                if (!string.IsNullOrEmpty(txtEndTime.Text))
+                {
+                    schedule.EndTime = DateTime.Parse(txtEndTime.Text).TimeOfDay;
+                }
+
+                //Days
+                schedule.ScheduleByDay = ChkRepeating.Checked;
+                if (ChkRepeating.Checked)
+                {
+                    schedule.IsMonday = chk1.Checked;
+                    if (chk1.Checked)
+                    {
+                        schedule.MonAllDay = chkMondayAllDay.Checked;
+                        schedule.MonStartTime = DateTime.Parse(txtStartTime1.Text).TimeOfDay;
+                        schedule.MonEndTime = DateTime.Parse(txtEndTime1.Text).TimeOfDay;
+                    }
+                    schedule.IsTuesday = chk2.Checked;
+                    if (chk2.Checked)
+                    {
+                        schedule.TueAllDay = chkTuesdayAllDay.Checked;
+                        schedule.TueStartTime = DateTime.Parse(txtStartTime2.Text).TimeOfDay;
+                        schedule.TueEndTime = DateTime.Parse(txtEndTime2.Text).TimeOfDay;
+                    }
+                    schedule.IsWednesday = chk3.Checked;
+                    if (chk3.Checked)
+                    {
+                        schedule.WedAllDay = chkWednesdayAllDay.Checked;
+                        schedule.WedStartTime = DateTime.Parse(txtStartTime3.Text).TimeOfDay;
+                        schedule.WedEndTime = DateTime.Parse(txtEndTime3.Text).TimeOfDay;
+                    }
+                    schedule.IsThursday = chk4.Checked;
+                    if (chk4.Checked)
+                    {
+                        schedule.ThuAllDay = chkThursdayAllDay.Checked;
+                        schedule.ThuStartTime = DateTime.Parse(txtStartTime4.Text).TimeOfDay;
+                        schedule.ThuEndTime = DateTime.Parse(txtEndTime4.Text).TimeOfDay;
+                    }
+                    schedule.IsFriday = chk5.Checked;
+                    if (chk5.Checked)
+                    {
+                        schedule.FriAllDay = chkFridayAllDay.Checked;
+                        schedule.FriStartTime = DateTime.Parse(txtStartTime5.Text).TimeOfDay;
+                        schedule.FriEndTime = DateTime.Parse(txtEndTime5.Text).TimeOfDay;
+                    }
+                    schedule.IsSaturday = chk6.Checked;
+                    if (chk6.Checked)
+                    {
+                        schedule.SatAllDay = chkSaturdayAllDay.Checked;
+                        schedule.SatStartTime = DateTime.Parse(txtStartTime6.Text).TimeOfDay;
+                        schedule.SatEndTime = DateTime.Parse(txtEndTime6.Text).TimeOfDay;
+                    }
+                    schedule.IsSunday = chk7.Checked;
+                    if (chk7.Checked)
+                    {
+                        schedule.SunAllDay = chkSundayAllDay.Checked;
+                        schedule.SunStartTime = DateTime.Parse(txtStartTime7.Text).TimeOfDay;
+                        schedule.SunEndTime = DateTime.Parse(txtEndTime7.Text).TimeOfDay;
+                    }
+                }
+
+                schedule.UserID = Convert.ToInt32(Session["LoginUserId"]);
+                var menuId = HttpContext.Current?.Request?.QueryString?["Child"];
+                schedule.MenuID = Convert.ToInt64(menuId ?? "0");
+
+                return schedule;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                return null;
+            }
+        }
+
+        protected void btnSaveSchedule_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (IsValidSchedule())
+                {
+                    if (IsSchedulePristine())
+                    {
+                        lblScheduleErrorMessage.ForeColor = Color.Red;
+                        lblScheduleErrorMessage.Text = (string)GetLocalResourceObject("NoChangeMessage");
+                        return;
+                    }
+                    Dal.BucketEarningMultiplierDAL dal = new Dal.BucketEarningMultiplierDAL();
+                    BucketEarningMultiplierSchedule schedule = GetScheduleModel();
+
+                    if (schedule != null)
+                    {
+                        bool isSuccess = dal.AddOrUpdateSchedule(schedule);
+                        if (isSuccess)
+                        {
+                            DisplaySchedule();
+                            lblScheduleErrorMessage.ForeColor = Color.Green;
+                            lblScheduleErrorMessage.Text = Localize("LabelScheduleSuccessMsg");
+                        }
+                        else
+                        {
+                            lblScheduleErrorMessage.ForeColor = Color.Red;
+                            lblScheduleErrorMessage.Text = Localize("LabelScheduleFailErrMsg");
+                        }
                     }
                     else
                     {
                         lblScheduleErrorMessage.ForeColor = Color.Red;
-                        lblScheduleErrorMessage.Text = Localize("LabelScheduleFailErrMsg");
+                        lblScheduleErrorMessage.Text = (string)GetLocalResourceObject("ErrorLogMsg");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                lblScheduleErrorMessage.ForeColor = Color.Red;
+                lblScheduleErrorMessage.Text = Localize("ErrorLogMsg");
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
+        private bool IsValidSchedule()
+        {
+            EnableScheduleTime();
+            lblScheduleErrorMessage.ForeColor = Color.Red;
+            ClearValidations(new List<TextBox> { txtStartDate, txtStartTime, txtEndDate, txtEndTime, txtStartTime1, txtEndTime1, txtStartTime2, txtEndTime2,
+                txtStartTime3, txtEndTime3, txtStartTime4, txtEndTime4, txtStartTime5, txtEndTime5, txtStartTime6, txtEndTime6, txtStartTime7, txtEndTime7});
+
+            if (IsRequiredField(txtStartDate, lblScheduleErrorMessage, Localize("StartDateErrMsg"))) return false;
+            if (IsRequiredField(txtStartTime, lblScheduleErrorMessage, Localize("StartTimeErrMsg"))) return false;
+            if (IsRequiredField(txtEndDate, lblScheduleErrorMessage, Localize("EndDateTimeLabel"))) return false;
+            if (IsRequiredField(txtEndTime, lblScheduleErrorMessage, Localize("EndTimeErrMsg"))) return false;
+
+            DateTime StartDate = new DateTime();
+            try
+            {
+                StartDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
+            }
+            catch
+            {
+                lblScheduleErrorMessage.Text = Localize("LabelScheduleStartDateMsg");
+                return false;
+            }
+
+            DateTime EndDate = new DateTime();
+            try
+            {
+                EndDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
+            }
+            catch
+            {
+                lblScheduleErrorMessage.Text = Localize("LabelScheduleEndDateMsg");
+                return false;
+            }
+            if (StartDate >= EndDate)
+            {
+                lblScheduleErrorMessage.Text = Localize("LabelScheduleDateTimeMsg");
+                return false;
+            }
+
+            if (ChkRepeating.Checked)
+            {
+                if (chk1.Checked)
+                {
+                    if (string.IsNullOrEmpty(txtStartTime1.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelMondayStartDateErrMsg");
+                        return false;
+                    }
+                    if (string.IsNullOrEmpty(txtEndTime1.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelMondayEndDateErrMsg");
+                        return false;
                     }
                 }
                 else
                 {
-                    lblScheduleErrorMessage.ForeColor = Color.Red;
-                    lblScheduleErrorMessage.Text = (string)GetLocalResourceObject("ErrorLogMsg");
+                    if (!string.IsNullOrEmpty(txtStartTime1.Text) || !string.IsNullOrEmpty(txtEndTime1.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelMonDayChkErrMsg");
+                        return false;
+                    }
                 }
+                if (chk2.Checked)
+                {
+                    if (string.IsNullOrEmpty(txtStartTime2.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelTuesDayStartTimeErrMsg");
+                        return false;
+                    }
+                    if (string.IsNullOrEmpty(txtEndTime2.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelTuesDayEndTimeErrMsg");
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!string.IsNullOrEmpty(txtStartTime2.Text) || !string.IsNullOrEmpty(txtEndTime2.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelTuesDayChkErrMsg");
+                        return false;
+                    }
+                }
+
+                if (chk3.Checked)
+                {
+                    if (string.IsNullOrEmpty(txtStartTime3.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelWedDayStartTimeErrMsg");
+                        return false;
+                    }
+                    if (string.IsNullOrEmpty(txtEndTime3.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelWedDayEndTimeErrMsg");
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!string.IsNullOrEmpty(txtStartTime3.Text) || !string.IsNullOrEmpty(txtEndTime3.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelWedDayChkErrMsg");
+                        return false;
+                    }
+                }
+                if (chk4.Checked)
+                {
+                    if (string.IsNullOrEmpty(txtStartTime4.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelThuDayStartTimeErrMsg");
+                        return false;
+                    }
+                    if (string.IsNullOrEmpty(txtEndTime4.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelThuDayEndTimeErrMsg");
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!string.IsNullOrEmpty(txtStartTime4.Text) || !string.IsNullOrEmpty(txtEndTime4.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelThuDayChkErrMsg");
+                        return false;
+                    }
+                }
+                if (chk5.Checked)
+                {
+                    if (string.IsNullOrEmpty(txtStartTime5.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelFriDayStartTimeErrMsg");
+                        return false;
+                    }
+                    if (string.IsNullOrEmpty(txtEndTime5.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelFriDayEndTimeErrMsg");
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!string.IsNullOrEmpty(txtStartTime5.Text) || !string.IsNullOrEmpty(txtEndTime5.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelFriDayChkErrMsg");
+                        return false;
+                    }
+                }
+                if (chk6.Checked)
+                {
+                    if (string.IsNullOrEmpty(txtStartTime6.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelSatDayStartTimeErrMsg");
+                        return false;
+                    }
+                    if (string.IsNullOrEmpty(txtEndTime6.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelSatDayEndTimeErrMsg");
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!string.IsNullOrEmpty(txtStartTime6.Text) || !string.IsNullOrEmpty(txtEndTime6.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelSatDayChkErrMsg");
+                        return false;
+                    }
+                }
+                if (chk7.Checked)
+                {
+                    if (string.IsNullOrEmpty(txtStartTime7.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelSunDayStartTimeErrMsg");
+                        return false;
+                    }
+                    if (string.IsNullOrEmpty(txtEndTime7.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelSunDayEndTimeErrMsg");
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!string.IsNullOrEmpty(txtStartTime7.Text) || !string.IsNullOrEmpty(txtEndTime7.Text))
+                    {
+                        lblScheduleErrorMessage.Text = Localize("LabelSunDayChkErrMsg");
+                        return false;
+                    }
+                }
+
+                if (!(chk1.Checked || chk2.Checked || chk3.Checked || chk4.Checked || chk5.Checked || chk6.Checked || chk7.Checked))
+                {
+                    lblScheduleErrorMessage.Text = Localize("LabelSelectOneDayErrMsg");
+                    return false;
+                }
+                if (chk1.Checked && FormValidator.IsValidFromTo(txtStartTime1, txtEndTime1, Localize("ValidationMondayTimeErrMsg"), lblScheduleErrorMessage))
+                {
+                    return false;
+                }
+                if (chk2.Checked && FormValidator.IsValidFromTo(txtStartTime2, txtEndTime2, Localize("ValidationTuesdayTimeErrMsg"), lblScheduleErrorMessage))
+                {
+                    return false;
+                }
+                if (chk3.Checked && FormValidator.IsValidFromTo(txtStartTime3, txtEndTime3, Localize("ValidationWednesdayTimeErrMsg"), lblScheduleErrorMessage))
+                {
+                    return false;
+                }
+                if (chk4.Checked && FormValidator.IsValidFromTo(txtStartTime4, txtEndTime4, Localize("ValidationThursdayTimeErrMsg"), lblScheduleErrorMessage))
+                {
+                    return false;
+                }
+                if (chk5.Checked && FormValidator.IsValidFromTo(txtStartTime5, txtEndTime5, Localize("ValidationFridayTimeErrMsg"), lblScheduleErrorMessage))
+                {
+                    return false;
+                }
+                if (chk6.Checked && FormValidator.IsValidFromTo(txtStartTime6, txtEndTime6, Localize("ValidationSaturdayTimeErrMsg"), lblScheduleErrorMessage))
+                {
+                    return false;
+                }
+                if (chk7.Checked && FormValidator.IsValidFromTo(txtStartTime7, txtEndTime7, Localize("ValidationSundayTimeErrMsg"), lblScheduleErrorMessage))
+                {
+                    return false;
+                }
+
             }
+            lblScheduleErrorMessage.Text = "";
+            return true;
         }
-        catch (Exception ex)
+
+        protected void chkByGame_CheckedChanged(object sender, EventArgs e)
         {
-            lblScheduleErrorMessage.ForeColor = Color.Red;
-            lblScheduleErrorMessage.Text = Localize("ErrorLogMsg");
-            ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
-        }
-    }
-
-    private bool IsValidSchedule()
-    {
-        EnableScheduleTime();
-        lblScheduleErrorMessage.ForeColor = Color.Red;
-        ClearValidations(new List<TextBox> { txtStartDate, txtStartTime, txtEndDate, txtEndTime, txtStartTime1, txtEndTime1, txtStartTime2, txtEndTime2,
-                txtStartTime3, txtEndTime3, txtStartTime4, txtEndTime4, txtStartTime5, txtEndTime5, txtStartTime6, txtEndTime6, txtStartTime7, txtEndTime7});
-
-        if (IsRequiredField(txtStartDate, lblScheduleErrorMessage, Localize("StartDateErrMsg"))) return false;
-        if (IsRequiredField(txtStartTime, lblScheduleErrorMessage, Localize("StartTimeErrMsg"))) return false;
-        if (IsRequiredField(txtEndDate, lblScheduleErrorMessage, Localize("EndDateTimeLabel"))) return false;
-        if (IsRequiredField(txtEndTime, lblScheduleErrorMessage, Localize("EndTimeErrMsg"))) return false;
-
-        DateTime StartDate = new DateTime();
-        try
-        {
-            StartDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
-        }
-        catch
-        {
-            lblScheduleErrorMessage.Text = Localize("LabelScheduleStartDateMsg");
-            return false;
+            txtByGame.Text = string.Empty;
+            txtByGame.Enabled = ((CheckBox)sender).Checked;
         }
 
-        DateTime EndDate = new DateTime();
-        try
-        {
-            EndDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
-        }
-        catch
-        {
-            lblScheduleErrorMessage.Text = Localize("LabelScheduleEndDateMsg");
-            return false;
-        }
-        if (StartDate >= EndDate)
-        {
-            lblScheduleErrorMessage.Text = Localize("LabelScheduleDateTimeMsg");
-            return false;
-        }
-
-        if (ChkRepeating.Checked)
-        {
-            if (chk1.Checked)
-            {
-                if (string.IsNullOrEmpty(txtStartTime1.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelMondayStartDateErrMsg");
-                    return false;
-                }
-                if (string.IsNullOrEmpty(txtEndTime1.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelMondayEndDateErrMsg");
-                    return false;
-                }
-            }
-            else
-            {
-                if (!string.IsNullOrEmpty(txtStartTime1.Text) || !string.IsNullOrEmpty(txtEndTime1.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelMonDayChkErrMsg");
-                    return false;
-                }
-            }
-            if (chk2.Checked)
-            {
-                if (string.IsNullOrEmpty(txtStartTime2.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelTuesDayStartTimeErrMsg");
-                    return false;
-                }
-                if (string.IsNullOrEmpty(txtEndTime2.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelTuesDayEndTimeErrMsg");
-                    return false;
-                }
-            }
-            else
-            {
-                if (!string.IsNullOrEmpty(txtStartTime2.Text) || !string.IsNullOrEmpty(txtEndTime2.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelTuesDayChkErrMsg");
-                    return false;
-                }
-            }
-
-            if (chk3.Checked)
-            {
-                if (string.IsNullOrEmpty(txtStartTime3.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelWedDayStartTimeErrMsg");
-                    return false;
-                }
-                if (string.IsNullOrEmpty(txtEndTime3.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelWedDayEndTimeErrMsg");
-                    return false;
-                }
-            }
-            else
-            {
-                if (!string.IsNullOrEmpty(txtStartTime3.Text) || !string.IsNullOrEmpty(txtEndTime3.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelWedDayChkErrMsg");
-                    return false;
-                }
-            }
-            if (chk4.Checked)
-            {
-                if (string.IsNullOrEmpty(txtStartTime4.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelThuDayStartTimeErrMsg");
-                    return false;
-                }
-                if (string.IsNullOrEmpty(txtEndTime4.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelThuDayEndTimeErrMsg");
-                    return false;
-                }
-            }
-            else
-            {
-                if (!string.IsNullOrEmpty(txtStartTime4.Text) || !string.IsNullOrEmpty(txtEndTime4.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelThuDayChkErrMsg");
-                    return false;
-                }
-            }
-            if (chk5.Checked)
-            {
-                if (string.IsNullOrEmpty(txtStartTime5.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelFriDayStartTimeErrMsg");
-                    return false;
-                }
-                if (string.IsNullOrEmpty(txtEndTime5.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelFriDayEndTimeErrMsg");
-                    return false;
-                }
-            }
-            else
-            {
-                if (!string.IsNullOrEmpty(txtStartTime5.Text) || !string.IsNullOrEmpty(txtEndTime5.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelFriDayChkErrMsg");
-                    return false;
-                }
-            }
-            if (chk6.Checked)
-            {
-                if (string.IsNullOrEmpty(txtStartTime6.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelSatDayStartTimeErrMsg");
-                    return false;
-                }
-                if (string.IsNullOrEmpty(txtEndTime6.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelSatDayEndTimeErrMsg");
-                    return false;
-                }
-            }
-            else
-            {
-                if (!string.IsNullOrEmpty(txtStartTime6.Text) || !string.IsNullOrEmpty(txtEndTime6.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelSatDayChkErrMsg");
-                    return false;
-                }
-            }
-            if (chk7.Checked)
-            {
-                if (string.IsNullOrEmpty(txtStartTime7.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelSunDayStartTimeErrMsg");
-                    return false;
-                }
-                if (string.IsNullOrEmpty(txtEndTime7.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelSunDayEndTimeErrMsg");
-                    return false;
-                }
-            }
-            else
-            {
-                if (!string.IsNullOrEmpty(txtStartTime7.Text) || !string.IsNullOrEmpty(txtEndTime7.Text))
-                {
-                    lblScheduleErrorMessage.Text = Localize("LabelSunDayChkErrMsg");
-                    return false;
-                }
-            }
-
-            if (!(chk1.Checked || chk2.Checked || chk3.Checked || chk4.Checked || chk5.Checked || chk6.Checked || chk7.Checked))
-            {
-                lblScheduleErrorMessage.Text = Localize("LabelSelectOneDayErrMsg");
-                return false;
-            }
-            if (chk1.Checked && FormValidator.IsValidFromTo(txtStartTime1, txtEndTime1, Localize("ValidationMondayTimeErrMsg"), lblScheduleErrorMessage))
-            {
-                return false;
-            }
-            if (chk2.Checked && FormValidator.IsValidFromTo(txtStartTime2, txtEndTime2, Localize("ValidationTuesdayTimeErrMsg"), lblScheduleErrorMessage))
-            {
-                return false;
-            }
-            if (chk3.Checked && FormValidator.IsValidFromTo(txtStartTime3, txtEndTime3, Localize("ValidationWednesdayTimeErrMsg"), lblScheduleErrorMessage))
-            {
-                return false;
-            }
-            if (chk4.Checked && FormValidator.IsValidFromTo(txtStartTime4, txtEndTime4, Localize("ValidationThursdayTimeErrMsg"), lblScheduleErrorMessage))
-            {
-                return false;
-            }
-            if (chk5.Checked && FormValidator.IsValidFromTo(txtStartTime5, txtEndTime5, Localize("ValidationFridayTimeErrMsg"), lblScheduleErrorMessage))
-            {
-                return false;
-            }
-            if (chk6.Checked && FormValidator.IsValidFromTo(txtStartTime6, txtEndTime6, Localize("ValidationSaturdayTimeErrMsg"), lblScheduleErrorMessage))
-            {
-                return false;
-            }
-            if (chk7.Checked && FormValidator.IsValidFromTo(txtStartTime7, txtEndTime7, Localize("ValidationSundayTimeErrMsg"), lblScheduleErrorMessage))
-            {
-                return false;
-            }
-
-        }
-        lblScheduleErrorMessage.Text = "";
-        return true;
-    }
-
-    protected void chkByGame_CheckedChanged(object sender, EventArgs e)
-    {
-        txtByGame.Text = string.Empty;
-        txtByGame.Enabled = ((CheckBox)sender).Checked;
-    }
-
-    protected void btnDialogCancel_Click(object sender, EventArgs e)
-    {
-        ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);
-        if (SelectedMultiplier == null || SelectedMultiplier.ID <= 0)
-        {
-            lstMultipliers.ClearSelection();
-        }
-        else
-        {
-            lstMultipliers.SelectedValue = SelectedMultiplier.ID.ToString();
-        }
-    }
-
-    protected void btnDialogOK_Click(object sender, EventArgs e)
-    {
-        try
+        protected void btnDialogCancel_Click(object sender, EventArgs e)
         {
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);
-            switch (MultiplierAction)
+            if (SelectedMultiplier == null || SelectedMultiplier.ID <= 0)
             {
-                case "Add":
-                    pnlMultiplierTab.Visible = true;
-                    pnlScheduleTab.Visible = false;
-                    ResetMultiplier();
-                    lstMultipliers.ClearSelection();
-                    break;
-
-                case "Select":
-                    if (lstMultipliers != null && lstMultipliers.SelectedIndex >= 0)
-                    {
-                        pnlMultiplierTab.Visible = true;
-                        pnlScheduleTab.Visible = false;
-                        DisplayMultiplier(Convert.ToInt64(lstMultipliers.SelectedValue));
-                    }
-                    break;
-
-                case "Cancel":
-                    if (lstMultipliers != null && !string.IsNullOrEmpty(lstMultipliers.SelectedValue))
-                    {
-                        DisplayMultiplier(Convert.ToInt64(lstMultipliers.SelectedValue));
-                    }
-                    else
-                    {
-                        ResetMultiplier();
-                    }
-                    break;
-
-                case "Copy":
-                    if (lstMultipliers.SelectedIndex >= 0)
-                    {
-                        lstMultipliers.ClearSelection();
-                        BucketEarningMultiplier multiplier = SelectedMultiplier;
-                        ResetMultiplier();
-                        SetMultiplier(multiplier);
-                        txtName.Text = txtName.Text + Localize("TextBox_copyMsg");
-                    }
-                    break;
-
-                case "Multiplier":
-                    Response.Redirect("ManageMultiplier.aspx");
-                    break;
-
-                case "Schedule":
-                    pnlScheduleTab.Visible = true;
-                    pnlMultiplierTab.Visible = false;
-                    DisplaySchedule();
-                    break;
-
-                case "Back":
-                    pnlScheduleTab.Visible = false;
-                    pnlMultiplierTab.Visible = true;
-                    DisplayMultiplier(Convert.ToInt64(lstMultipliers.SelectedValue));
-                    break;
-
-                case "PeriodicAward":
-                    Response.Redirect("ManagePeriodicAwards.aspx");
-                    break;
-
-                case "ReprocessMultiplier":
-                    Response.Redirect("ReprocessPointMultiplier.aspx");
-                    break;
-
-                case "Assets":
-                    Response.Redirect("ManageAssetGroups.aspx");
-                    break;
-
-                case "Groups":
-                    Response.Redirect("ManageGroups.aspx");
-                    break;
-
-                case "CancelSchedule":
-                    DisplaySchedule();
-                    break;
+                lstMultipliers.ClearSelection();
+            }
+            else
+            {
+                lstMultipliers.SelectedValue = SelectedMultiplier.ID.ToString();
             }
         }
-        catch (Exception ex)
-        {
-            lblMultiplierErrorMsg.ForeColor = Color.Red;
-            lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-            ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
-        }
-    }
 
-    private bool IsSchedulePristine()
-    {
-        bool isPristine = false;
-        BucketEarningMultiplierSchedule schedule1 = SelectedSchedule;
-        BucketEarningMultiplierSchedule schedule2 = GetScheduleModel();
+        protected void btnDialogOK_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);
+                switch (MultiplierAction)
+                {
+                    case "Add":
+                        pnlMultiplierTab.Visible = true;
+                        pnlScheduleTab.Visible = false;
+                        ResetMultiplier();
+                        lstMultipliers.ClearSelection();
+                        break;
 
-        if (schedule1 != null && schedule2 != null)
-        {
-            isPristine = (schedule1.StartDate == schedule2.StartDate) &&
-                (schedule1.StartTime == schedule2.StartTime) &&
-                (schedule1.EndDate == schedule2.EndDate) &&
-                (schedule1.EndTime == schedule2.EndTime) &&
-                (schedule1.ScheduleByDay == schedule2.ScheduleByDay) &&
-                (schedule1.IsMonday == schedule2.IsMonday) &&
-                (schedule1.MonAllDay == schedule2.MonAllDay) &&
-                (schedule1.MonStartTime == schedule2.MonStartTime) &&
-                (schedule1.MonEndTime == schedule2.MonEndTime) &&
-                (schedule1.IsTuesday == schedule2.IsTuesday) &&
-                (schedule1.TueAllDay == schedule2.TueAllDay) &&
-                (schedule1.TueStartTime == schedule2.TueStartTime) &&
-                (schedule1.TueEndTime == schedule2.TueEndTime) &&
-                (schedule1.IsWednesday == schedule2.IsWednesday) &&
-                (schedule1.WedAllDay == schedule2.WedAllDay) &&
-                (schedule1.WedStartTime == schedule2.WedStartTime) &&
-                (schedule1.WedEndTime == schedule2.WedEndTime) &&
-                (schedule1.IsThursday == schedule2.IsThursday) &&
-                (schedule1.ThuAllDay == schedule2.ThuAllDay) &&
-                (schedule1.ThuStartTime == schedule2.ThuStartTime) &&
-                (schedule1.ThuEndTime == schedule2.ThuEndTime) &&
-                (schedule1.IsFriday == schedule2.IsFriday) &&
-                (schedule1.FriAllDay == schedule2.FriAllDay) &&
-                (schedule1.FriStartTime == schedule2.FriStartTime) &&
-                (schedule1.FriEndTime == schedule2.FriEndTime) &&
-                (schedule1.IsSaturday == schedule2.IsSaturday) &&
-                (schedule1.SatAllDay == schedule2.SatAllDay) &&
-                (schedule1.SatStartTime == schedule2.SatStartTime) &&
-                (schedule1.SatEndTime == schedule2.SatEndTime) &&
-                (schedule1.IsSunday == schedule2.IsSunday) &&
-                (schedule1.SunAllDay == schedule2.SunAllDay) &&
-                (schedule1.SunStartTime == schedule2.SunStartTime) &&
-                (schedule1.SunEndTime == schedule2.SunEndTime);
-        }
-        return isPristine;
-    }
+                    case "Select":
+                        if (lstMultipliers != null && lstMultipliers.SelectedIndex >= 0)
+                        {
+                            pnlMultiplierTab.Visible = true;
+                            pnlScheduleTab.Visible = false;
+                            DisplayMultiplier(Convert.ToInt64(lstMultipliers.SelectedValue));
+                        }
+                        break;
 
-    private void EnableScheduleTime()
-    {
-        if (ddlMultiplierStatus?.SelectedItem?.Text != Localize("MultiplierStatusActive"))
-        {
-            txtStartTime1.Enabled = txtEndTime1.Enabled = chk1.Checked && !chkMondayAllDay.Checked;
-            txtStartTime2.Enabled = txtEndTime2.Enabled = chk2.Checked && !chkTuesdayAllDay.Checked;
-            txtStartTime3.Enabled = txtEndTime3.Enabled = chk3.Checked && !chkWednesdayAllDay.Checked;
-            txtStartTime4.Enabled = txtEndTime4.Enabled = chk4.Checked && !chkThursdayAllDay.Checked;
-            txtStartTime5.Enabled = txtEndTime5.Enabled = chk5.Checked && !chkFridayAllDay.Checked;
-            txtStartTime6.Enabled = txtEndTime6.Enabled = chk6.Checked && !chkSaturdayAllDay.Checked;
-            txtStartTime7.Enabled = txtEndTime7.Enabled = chk7.Checked && !chkSundayAllDay.Checked;
-        }
-    }
+                    case "Cancel":
+                        if (lstMultipliers != null && !string.IsNullOrEmpty(lstMultipliers.SelectedValue))
+                        {
+                            DisplayMultiplier(Convert.ToInt64(lstMultipliers.SelectedValue));
+                        }
+                        else
+                        {
+                            ResetMultiplier();
+                        }
+                        break;
 
-    protected void lnkManageGroup_Click(object sender, EventArgs e)
-    {
-        MultiplierAction = "Groups";
-        if ((pnlMultiplierTab.Visible && !IsMultiplierPristine()) || (pnlScheduleTab.Visible && !IsSchedulePristine()))
-        {
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
-        }
-        else
-        {
-            Response.Redirect("ManageGroups.aspx");
-        }
-    }
+                    case "Copy":
+                        if (lstMultipliers.SelectedIndex >= 0)
+                        {
+                            lstMultipliers.ClearSelection();
+                            BucketEarningMultiplier multiplier = SelectedMultiplier;
+                            ResetMultiplier();
+                            SetMultiplier(multiplier);
+                            txtName.Text = txtName.Text + Localize("TextBox_copyMsg");
+                        }
+                        break;
 
-    protected void btnAddMultiplier_Click(object sender, EventArgs e)
-    {
-        if (!_objGroupPermission.POINTMULTIPLIERINDEVELOPMENT && !_objGroupPermission.POINTMULTIPLIERINAWAITINGAPPROVAL)
-        {
-            ScriptManager.RegisterStartupScript(Page, GetType(), "ManageMultiplier", "PumaMessage('" + Localize("AddMultiplierPermission") + "', 'Manage  Multiplier');", true);
-            return;
-        }
-        MultiplierAction = "Add";
-        if ((pnlMultiplierTab.Visible && !IsMultiplierPristine()) || (pnlScheduleTab.Visible && !IsSchedulePristine()))
-        {
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
-        }
-        else
-        {
-            pnlMultiplierTab.Visible = true;
-            pnlScheduleTab.Visible = false;
-            ResetMultiplier();
-            lstMultipliers.ClearSelection();
-        }
-    }
+                    case "Multiplier":
+                        Response.Redirect("ManageMultiplier.aspx");
+                        break;
 
-    private void UpdateGroupDDL()
-    {
-        if (_selectedGroupModels != null )
-        {
-            ddlGroups.DataSource = _selectedGroupModels.Where(x => x.Active).ToList();
-            ddlGroups.DisplayFieldName = "GroupName";
-            ddlGroups.DataKeyName = "GroupMasterID";
-            ddlGroups.DataBind();
-        }
-    }
+                    case "Schedule":
+                        pnlScheduleTab.Visible = true;
+                        pnlMultiplierTab.Visible = false;
+                        DisplaySchedule();
+                        break;
 
-    protected void ddlGroups_Deleting(object sender, EventArgs e)
-    {
-        try
+                    case "Back":
+                        pnlScheduleTab.Visible = false;
+                        pnlMultiplierTab.Visible = true;
+                        DisplayMultiplier(Convert.ToInt64(lstMultipliers.SelectedValue));
+                        break;
+
+                    case "PeriodicAward":
+                        Response.Redirect("ManagePeriodicAwards.aspx");
+                        break;
+
+                    case "ReprocessMultiplier":
+                        Response.Redirect("ReprocessPointMultiplier.aspx");
+                        break;
+
+                    case "Assets":
+                        Response.Redirect("ManageAssetGroups.aspx");
+                        break;
+
+                    case "Groups":
+                        Response.Redirect("ManageGroups.aspx");
+                        break;
+
+                    case "CancelSchedule":
+                        DisplaySchedule();
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                lblMultiplierErrorMsg.ForeColor = Color.Red;
+                lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
+        private bool IsSchedulePristine()
         {
-            DataListItem data = (DataListItem)(((System.Web.UI.Control)(sender)).Parent);
-            HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
-            int.TryParse(hdnDataKeyValue.Value, out var groupId);
-            uc_GroupSearchView.GroupMasterIds.Remove(groupId);
+            bool isPristine = false;
+            BucketEarningMultiplierSchedule schedule1 = SelectedSchedule;
+            BucketEarningMultiplierSchedule schedule2 = GetScheduleModel();
+
+            if (schedule1 != null && schedule2 != null)
+            {
+                isPristine = (schedule1.StartDate == schedule2.StartDate) &&
+                    (schedule1.StartTime == schedule2.StartTime) &&
+                    (schedule1.EndDate == schedule2.EndDate) &&
+                    (schedule1.EndTime == schedule2.EndTime) &&
+                    (schedule1.ScheduleByDay == schedule2.ScheduleByDay) &&
+                    (schedule1.IsMonday == schedule2.IsMonday) &&
+                    (schedule1.MonAllDay == schedule2.MonAllDay) &&
+                    (schedule1.MonStartTime == schedule2.MonStartTime) &&
+                    (schedule1.MonEndTime == schedule2.MonEndTime) &&
+                    (schedule1.IsTuesday == schedule2.IsTuesday) &&
+                    (schedule1.TueAllDay == schedule2.TueAllDay) &&
+                    (schedule1.TueStartTime == schedule2.TueStartTime) &&
+                    (schedule1.TueEndTime == schedule2.TueEndTime) &&
+                    (schedule1.IsWednesday == schedule2.IsWednesday) &&
+                    (schedule1.WedAllDay == schedule2.WedAllDay) &&
+                    (schedule1.WedStartTime == schedule2.WedStartTime) &&
+                    (schedule1.WedEndTime == schedule2.WedEndTime) &&
+                    (schedule1.IsThursday == schedule2.IsThursday) &&
+                    (schedule1.ThuAllDay == schedule2.ThuAllDay) &&
+                    (schedule1.ThuStartTime == schedule2.ThuStartTime) &&
+                    (schedule1.ThuEndTime == schedule2.ThuEndTime) &&
+                    (schedule1.IsFriday == schedule2.IsFriday) &&
+                    (schedule1.FriAllDay == schedule2.FriAllDay) &&
+                    (schedule1.FriStartTime == schedule2.FriStartTime) &&
+                    (schedule1.FriEndTime == schedule2.FriEndTime) &&
+                    (schedule1.IsSaturday == schedule2.IsSaturday) &&
+                    (schedule1.SatAllDay == schedule2.SatAllDay) &&
+                    (schedule1.SatStartTime == schedule2.SatStartTime) &&
+                    (schedule1.SatEndTime == schedule2.SatEndTime) &&
+                    (schedule1.IsSunday == schedule2.IsSunday) &&
+                    (schedule1.SunAllDay == schedule2.SunAllDay) &&
+                    (schedule1.SunStartTime == schedule2.SunStartTime) &&
+                    (schedule1.SunEndTime == schedule2.SunEndTime);
+            }
+            return isPristine;
+        }
+
+        private void EnableScheduleTime()
+        {
+            if (ddlMultiplierStatus?.SelectedItem?.Text != Localize("MultiplierStatusActive"))
+            {
+                txtStartTime1.Enabled = txtEndTime1.Enabled = chk1.Checked && !chkMondayAllDay.Checked;
+                txtStartTime2.Enabled = txtEndTime2.Enabled = chk2.Checked && !chkTuesdayAllDay.Checked;
+                txtStartTime3.Enabled = txtEndTime3.Enabled = chk3.Checked && !chkWednesdayAllDay.Checked;
+                txtStartTime4.Enabled = txtEndTime4.Enabled = chk4.Checked && !chkThursdayAllDay.Checked;
+                txtStartTime5.Enabled = txtEndTime5.Enabled = chk5.Checked && !chkFridayAllDay.Checked;
+                txtStartTime6.Enabled = txtEndTime6.Enabled = chk6.Checked && !chkSaturdayAllDay.Checked;
+                txtStartTime7.Enabled = txtEndTime7.Enabled = chk7.Checked && !chkSundayAllDay.Checked;
+            }
+        }
+
+        protected void lnkManageGroup_Click(object sender, EventArgs e)
+        {
+            MultiplierAction = "Groups";
+            if ((pnlMultiplierTab.Visible && !IsMultiplierPristine()) || (pnlScheduleTab.Visible && !IsSchedulePristine()))
+            {
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
+            }
+            else
+            {
+                Response.Redirect("ManageGroups.aspx");
+            }
+        }
+
+        protected void btnAddMultiplier_Click(object sender, EventArgs e)
+        {
+            if (!_objGroupPermission.POINTMULTIPLIERINDEVELOPMENT && !_objGroupPermission.POINTMULTIPLIERINAWAITINGAPPROVAL)
+            {
+                ScriptManager.RegisterStartupScript(Page, GetType(), "ManageMultiplier", "PumaMessage('" + Localize("AddMultiplierPermission") + "', 'Manage  Multiplier');", true);
+                return;
+            }
+            MultiplierAction = "Add";
+            if ((pnlMultiplierTab.Visible && !IsMultiplierPristine()) || (pnlScheduleTab.Visible && !IsSchedulePristine()))
+            {
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
+            }
+            else
+            {
+                pnlMultiplierTab.Visible = true;
+                pnlScheduleTab.Visible = false;
+                ResetMultiplier();
+                lstMultipliers.ClearSelection();
+            }
+        }
+
+        private void UpdateGroupDDL()
+        {
+            if (_selectedGroupModels != null)
+            {
+                ddlGroups.DataSource = _selectedGroupModels.Where(x => x.Active).ToList();
+                ddlGroups.DisplayFieldName = "GroupName";
+                ddlGroups.DataKeyName = "GroupMasterID";
+                ddlGroups.DataBind();
+            }
+        }
+
+        protected void ddlGroups_Deleting(object sender, EventArgs e)
+        {
+            try
+            {
+                DataListItem data = (DataListItem)(((System.Web.UI.Control)(sender)).Parent);
+                HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
+                int.TryParse(hdnDataKeyValue.Value, out var groupId);
+                uc_GroupSearchView.GroupMasterIds.Remove(groupId);
+                uc_GroupSearchView.btnSearchResult_Click(null, null);
+                _selectedGroupModels.RemoveAll(x => x.GroupMasterID.Equals(groupId));
+                _selectedGroupModels = _selectedGroupModels;
+                UpdateGroupDDL();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        protected void btnSelect_Click(object sender, EventArgs e)
+        {
+            _selectedGroupModels = uc_GroupSearchView.SelectedGroups.Where(x => x.Active).DistinctBy(x=>x.GroupMasterID).ToList();
+            uc_GroupSearchView.GroupMasterIds = _selectedGroupModels.Select(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.btnSearchResult_Click(null, null);
-            _selectedGroupModels.RemoveAll(x => x.GroupMasterID.Equals(groupId));
-            _selectedGroupModels = _selectedGroupModels;
             UpdateGroupDDL();
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divDiscountCriteriaPopup');", true);
         }
-        catch (Exception ex)
+
+        protected void btnCancelGroupPopup_Click(object sender, EventArgs e)
         {
-            ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
+
+        }
+
+        protected void btnAddRemoveGroup_Click(object sender, EventArgs e)
+        {
+
+            uc_GroupSearchView.btnSearchResult_Click(null, null);
+            uc_GroupSearchView.GroupMasterIds = _selectedGroupModels.Select(x => x.GroupMasterID).ToList();
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
+
+
         }
     }
-
-    protected void btnSelect_Click(object sender, EventArgs e)
-    {
-        _selectedGroupModels = uc_GroupSearchView.Groups.Where(x => x.Active).ToList();
-        uc_GroupSearchView.GroupMasterIds = _selectedGroupModels.Select(x => x.GroupMasterID).ToList();
-        uc_GroupSearchView.btnSearchResult_Click(null, null);
-        UpdateGroupDDL();
-        ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divDiscountCriteriaPopup');", true);
-    }
-
-    protected void btnCancelGroupPopup_Click(object sender, EventArgs e)
-    {
-        ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
-
-    }
-
-    protected void btnAddRemoveGroup_Click(object sender, EventArgs e)
-    {
-
-        uc_GroupSearchView.btnSearchResult_Click(null, null);
-        uc_GroupSearchView.GroupMasterIds = _selectedGroupModels.Select(x => x.GroupMasterID).ToList();
-
-        ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
-
-
-    }
-}
 }

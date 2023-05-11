@@ -300,7 +300,7 @@
                                                                     </div>
 
                                                                     <div class="form-group col-3 col-md-3">
-                                                                        <asp:Button ID="btnAddRemoveGroup" runat="server" CssClass="btn btn-sm bg-info" Text="Add/Remove Group" OnClick="btnAddRemoveGroup_Click"></asp:Button>
+                                                                        <asp:Button ID="btnAddRemoveGroup" runat="server" style="white-space: pre-line;" CssClass="btn btn-sm bg-info" Text="Add/Remove Group" OnClick="btnAddRemoveGroup_Click"></asp:Button>
                                                                     </div>
                                                                 </div>
 
