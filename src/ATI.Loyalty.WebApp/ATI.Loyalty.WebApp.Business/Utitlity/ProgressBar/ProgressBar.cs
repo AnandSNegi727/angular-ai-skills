@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
+using ATI.Loyalty.WebApp.Business;
 using BUSINESS.DAL;
 using Entity;
 
@@ -8,7 +11,9 @@ namespace BUSINESS.Utitlity.ProgressBar
 {
     public class ProgressBar : IProgressBar
     {
+        public const string HostUploadRecordsCount = "HostUploadRecordsCount";
         readonly UploadAssignmentDAL _uploadAssignmentDal = new UploadAssignmentDAL();
+        readonly ConfigDetailsManager _configDetailsManager = new ConfigDetailsManager();
 
         public void UploadFileContent(Guid guid, int contentLength)
         {
@@ -33,20 +38,18 @@ namespace BUSINESS.Utitlity.ProgressBar
         {
             _uploadAssignmentDal.InitializeHostFileUploadReprocess(uploadId);
             List<HostFileUploadEntity> list = _uploadAssignmentDal.GetHostFileUploadById(uploadId);
-
-            int totalCount = (int)(Math.Floor(Convert.ToDecimal(list[0].TotalRecords / 1000))) + 1;
+            var batchSize = _configDetailsManager.GetBatchSize(HostUploadRecordsCount);
+            int totalCount = (int)(Math.Floor(Convert.ToDecimal(list[0].TotalRecords / batchSize))) + 1;
             ProcessManager.Process_Start<ProcessStatus>(guid, totalCount);
 
-            for (int i = 0; i < totalCount; ++i)
+            Task.Run(async () =>
             {
-                Thread.Sleep(50);
-               
-                do
-                {                   
-                    _uploadAssignmentDal.HostFileUploadProcess(uploadId, 1000,source, propertyId, user, authorizerId, dapOverride);
-                } while (_uploadAssignmentDal.GetInCompleteHostFileUploadDetail(uploadId) != 0);
-                ProcessManager.Process_Update<ProcessStatus>(guid);
-            }
+                for (int i = 0; i < totalCount; ++i)
+                {
+                    await Task.Run(()=> _uploadAssignmentDal.HostFileUploadProcess(uploadId, batchSize, source, propertyId, user, authorizerId, dapOverride));
+                    ProcessManager.Process_Update<ProcessStatus>(guid);
+                }
+            });
         }
 
         public ProcessStatus GetProcessPercentage(Guid guid)

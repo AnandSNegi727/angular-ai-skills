@@ -106,7 +106,11 @@ namespace ATI.Loyalty.WebApp
             get => (IEnumerable<GroupRewardMatrix>)ViewState["GroupRewardMatrixList"];
             set => ViewState["GroupRewardMatrixList"] = value;
         }
-
+        private List<int> GroupSelectedBenefit
+        {
+            get => (List<int>)ViewState["groupSelectedBenefit"];
+            set => ViewState["groupSelectedBenefit"] = value;
+        }
 
         /// <summary>
         /// Gets or sets the Benefit list.
@@ -309,7 +313,7 @@ namespace ATI.Loyalty.WebApp
                         BindBenefits();
                         GroupStartDate = group.StartDate;
 
-                        IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(masterGroupId);
+                        IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
                         populateBenefits(selectedBenfits);
                         if (selectedBenfits.Any(x => x.BenefitID == 4))
                             rewardMatrixStatus(selectedBenfits);
@@ -380,13 +384,22 @@ namespace ATI.Loyalty.WebApp
                     dtConfigureBenefits.Columns.Add(BENEFITID);
                     dtConfigureBenefits.Columns.Add(BENEFITNAME);
                     dtConfigureBenefits.Columns.Add(IsConfigured, typeof(bool));
+                    List<int> previousSelectedBenefit = new List<int>();
 
                     for (int i = 0; i < lstBenefits.Items.Count; i++)
                     {
                         if (selectedBenfits.Any(x => x.BenefitID == Convert.ToInt32(lstBenefits.Items[i].Value)))
+                        {
                             lstBenefits.Items[i].Selected = true;
+                            var data = Convert.ToInt32(lstBenefits.Items[i].Value);
+                            if (data > 0)
+                            {
+                                previousSelectedBenefit.Add(data);
+                            }
+                        }
 
                     }
+                    GroupSelectedBenefit = previousSelectedBenefit;
                     btnAdd_Click(null, null);
                     IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
 
@@ -463,15 +476,11 @@ namespace ATI.Loyalty.WebApp
 
                                 }
                             }
-                            else if (benefit.BenefitName.IsIn(FixedBenefits.Catering.GetDisplayName()))
+                            else if (benefit.IsConfigurable)
                             {
                                 dtConfigureBenefits.Rows.Add(benefit.BenefitID, benefit.BenefitName, selectedBenefit.IsConfigured);
                             }
-                            else if (benefit.BenefitName.IsIn(FixedBenefits.Shows.GetDisplayName()))
-                            {
-                                dtConfigureBenefits.Rows.Add(benefit.BenefitID, benefit.BenefitName, selectedBenefit.IsConfigured);
-
-                            }
+                          
                         }
                     }
                     if (benefitOffers != null && benefitOffers.Count > 0)
@@ -868,6 +877,14 @@ namespace ATI.Loyalty.WebApp
                 lblErrorMessage.Text = string.Empty;
                 return true;
             }
+            else if (GroupSelectedBenefit.Count > 1)
+            {
+                lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                lblErrorMessage.Text = string.Empty;
+                return true;
+            }
+
+            lblErrorMessage.Text = Localize("VALIDATION_BENEFIT_SELECTION");
             return false;
         }
         #endregion
@@ -1003,8 +1020,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     if (selectedCount == 0)
                     {
-                        lblErrorMessage.Text = Localize("VALIDATION_BENEFIT_SELECTION");
-                        btnSave.Enabled = false;
+                        btnSave.Enabled = true;
                     }
                     else
                     {
@@ -1026,6 +1042,8 @@ namespace ATI.Loyalty.WebApp
         {
             if (ValidateControls())
             {
+                List<int> previousBenfits = this.GroupSelectedBenefit;
+                GroupOptionBenefitRequest groupOptionBenefitRequestRemove = new GroupOptionBenefitRequest();
                 if (SelectedBenefits.Count > 0)
                 {
                     GroupOptionBenefitRequest groupOptionBenefitRequest = new GroupOptionBenefitRequest();
@@ -1040,6 +1058,9 @@ namespace ATI.Loyalty.WebApp
                     {
                         SelectedBenefitAwards = uc_AdvanceAwardSearch.SelectedAwards;
                     }
+
+                    IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+
                     foreach (GroupMasterBenefits item in SelectedBenefits)
                     {
                         //Add awards to request object
@@ -1079,7 +1100,6 @@ namespace ATI.Loyalty.WebApp
                             {
                                 groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(ddlBlock.SelectedValue) });
 
-
                             }
 
                         }//Add GroupMultiplier
@@ -1097,7 +1117,6 @@ namespace ATI.Loyalty.WebApp
                             {
                                 if (periodicMultiplier.Selected)
                                     groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(periodicMultiplier.Value) });
-
                             }
 
                         }
@@ -1118,18 +1137,14 @@ namespace ATI.Loyalty.WebApp
                             groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(ddlRewards.SelectedValue) });
 
                         }
-                        else if (item.BenefitName.IsIn(FixedBenefits.Catering.GetDisplayName()))
-                        {
-                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID });
-
-                        }
-                        else if (item.BenefitName.IsIn(FixedBenefits.Shows.GetDisplayName()))
+              
+                        else if (benefits.Any(b => b.BenefitID == item.BenefitID) && benefits.FirstOrDefault(b => b.BenefitID == item.BenefitID).IsConfigurable)
                         {
                             groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID });
 
                         }
                     }
-
+                   
                     groupOptionBenefitRequest.GroupMasterIDs = new List<int>() { group.GroupMasterID };
                     groupOptionBenefitRequest.IsMultiGroupAllowed = false;
                     var res = ApiHelper.RestApiAccess.AddGroupOptionBenefits(groupOptionBenefitRequest);
@@ -1149,10 +1164,47 @@ namespace ATI.Loyalty.WebApp
                     }
 
                 }
+                if (GroupSelectedBenefit!=null && GroupSelectedBenefit.Count > 0)
+                {
+                    if (previousBenfits != null && previousBenfits.Count > 0)
+                    {
+                        groupOptionBenefitRequestRemove.GroupBenefits = new List<GroupBenefit>();
 
+                        IEnumerable<GroupBenefit> allSelectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+
+                        foreach (var item in previousBenfits)
+                        {
+                            var previousSelected = SelectedBenefits.Where(x => x.BenefitID == item).FirstOrDefault();
+                            if (previousSelected == null)
+                            {
+                                GroupBenefit groupBenefit = new GroupBenefit();
+                                groupBenefit = allSelectedBenfits.Where(x => x.BenefitID == item).FirstOrDefault();
+                                groupOptionBenefitRequestRemove.GroupBenefits.Add(groupBenefit);
+                            }
+                        }
+                    }
+                    if (groupOptionBenefitRequestRemove != null && groupOptionBenefitRequestRemove.GroupBenefits != null && groupOptionBenefitRequestRemove.GroupBenefits.Count > 0)
+                    {
+                       
+                            var rem = ApiHelper.RestApiAccess.RemoveGroupOptionBenefits(group.GroupMasterID, String.Join(",", groupOptionBenefitRequestRemove.GroupBenefits.Select(x => x.BenefitID).ToList()), out string errorMessage);
+                        if (string.IsNullOrEmpty(errorMessage))
+                        {
+                            lblErrorMessage.Text = Localize("SAVE_MESSAGE");
+                            lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                        }
+                        else
+                        {
+                            lblErrorMessage.Text = Localize("VALIDATION_BENEFIT_SELECTION");
+                            lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                            ErrorLoggerDAL.ErrorLog("Remove Group Option", "Remove Group", errorMessage);
+                        }
+                       
+                        
+                    }
+
+                }
             }
         }
-
 
         protected void btnConfigureBenefits_Click(object sender, EventArgs e)
         {

@@ -430,7 +430,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// </summary>
         /// <param name="configcode">The configcode.</param>
         /// <returns></returns>
-        public static ConfigDetailValues GetConfigDetailsByCode(string configcode)
+        public static List<ConfigDetailValues> GetConfigDetailsByCode(string configcode)
         {
             long configID = 0;
             DataSet ds = GetConfigInfoByCode(configcode);
@@ -443,7 +443,7 @@ namespace ATI.Loyalty.WebApp.Business
             }
 
 
-            ConfigDetailValues objInfoDetails = new ConfigDetailValues();
+            var objInfoDetails = new List<ConfigDetailValues>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.LOYALTYCONNSTRING);
@@ -455,7 +455,7 @@ namespace ATI.Loyalty.WebApp.Business
             {
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
                 {
-                    objInfoDetails = ReadConfigDetail(dataReader);
+                    objInfoDetails = ReadConfigDetails(dataReader);
                 }
             }
             catch (Exception ex)
@@ -493,6 +493,41 @@ namespace ATI.Loyalty.WebApp.Business
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ReadConfigDetail", "ConfigDetailsDAL", ex.Message);
+            }
+
+            return objInfoDetails;
+        }
+
+        /// <summary>
+        /// Reads the configuration detail.
+        /// </summary>
+        /// <param name="dataReader">The data reader.</param>
+        /// <returns></returns>
+        internal static List<ConfigDetailValues> ReadConfigDetails(IDataReader dataReader)
+        {
+            var objInfoDetails = new List<ConfigDetailValues>();
+
+            try
+            {
+                if (dataReader != null)
+                {
+                    while (dataReader.Read())
+                    {
+                        var objInfoDetail = new ConfigDetailValues();
+                        objInfoDetail.ConfigValue1 = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
+                        objInfoDetail.ConfigValue2 = DataParser.GetSafeString(dataReader, "ConfigValue2", string.Empty);
+                        objInfoDetail.ConfigValue3 = DataParser.GetSafeString(dataReader, "ConfigValue3", string.Empty);
+                        objInfoDetail.ConfigValue4 = DataParser.GetSafeString(dataReader, "ConfigValue4", string.Empty);
+                        objInfoDetail.ConfigValue5 = DataParser.GetSafeString(dataReader, "ConfigValue5", string.Empty);
+                        objInfoDetail.ConfigValue6 = DataParser.GetSafeString(dataReader, "ConfigValue6", string.Empty);
+                        objInfoDetails.Add(objInfoDetail);
+
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("ReadConfigDetails", "ConfigDetailsDAL", ex.Message);
             }
 
             return objInfoDetails;

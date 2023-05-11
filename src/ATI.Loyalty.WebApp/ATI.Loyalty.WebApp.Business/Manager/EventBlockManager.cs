@@ -266,7 +266,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="UpdatedBy">The updated by.</param>
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        public decimal UpdateWaitListStatus(long eventScheduleId, long AllocationStatusID, string PlayerIDs, string UpdatedBy, long? transactionId = null)
+        public decimal UpdateWaitListStatus(long eventScheduleId, long AllocationStatusID, List<long> PlayerIDs, string UpdatedBy, long? transactionId = null, List<int> groupMasterIds = null)
         {
             return _eventBlockDal.UpdateWaitListStatus(eventScheduleId, AllocationStatusID, PlayerIDs, UpdatedBy, transactionId);
         }

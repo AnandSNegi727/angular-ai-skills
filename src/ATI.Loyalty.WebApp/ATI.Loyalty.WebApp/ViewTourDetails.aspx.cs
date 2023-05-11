@@ -35,6 +35,7 @@ using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.Doorman.DAL;
 using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Filter.Group;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -1779,19 +1780,6 @@ namespace ATI.Loyalty.WebApp
         }
 
 
-        private List<int> GetTourGroups(long tourId)
-        {
-            _scheduleTourDal = new ScheduledTourDAL();
-            return _scheduleTourDal.GetTourGroups(tourId);
-
-        }
-        private bool AddGroupsToTour(List<int> groupMasterIds, long tourId, int userId, long? menuId)
-        {
-            _scheduleTourDal = new ScheduledTourDAL();
-            return _scheduleTourDal.AddGroupsToTour(groupMasterIds, tourId,userId,menuId);
-
-        }
-
         /// <summary>
         /// Fetches all letter templates.
         /// </summary>
@@ -2981,10 +2969,27 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddRemoveGroup_Click(object sender, EventArgs e)
         {
-            var groupIds = GetTourGroups(_tourId);
+            var groupIds = new List<int>();
+            IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+
+            GroupFilter groupFilter = new GroupFilter
+            {
+                OtherBenefitTypeId = _tourId,
+                BenefitId = benefits?.FirstOrDefault(x => x.BenefitName.Equals("Transportation Management", StringComparison.OrdinalIgnoreCase)).BenefitID
+            };
+
+            var selectedGroups = ApiHelper.RestApiAccess.GetGroups(groupFilter);
+
+            if (selectedGroups.Any())
+            {
+                foreach (var group in selectedGroups)
+                {
+                    groupIds.Add(group.GroupMasterID);
+                }
+            }
 
             uc_GroupSearchView.GroupMasterIds = groupIds;
-
+            uc_GroupSearchView.SelectedGroups.Clear();
             uc_GroupSearchView.btnSearchResult_Click(null, null);
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
@@ -3015,10 +3020,8 @@ namespace ATI.Loyalty.WebApp
                         OtherBenefitTypeID = _tourId
                     }};
                 var userId = Convert.ToInt32(Session["LoginUserId"]);
-                List<GroupModel> selectedGroups = uc_GroupSearchView.Groups.Where(x => x.Active).ToList();
+                List<GroupModel> selectedGroups = uc_GroupSearchView.SelectedGroups.Where(x => x.Active).DistinctBy(x => x.GroupMasterID).ToList();
                 dal.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
-                var selectedGroupIds = selectedGroups.Select(x => x.GroupMasterID).ToList();
-                AddGroupsToTour(selectedGroupIds, _tourId, userId,null);
 
                 InitializePage();
 

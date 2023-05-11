@@ -647,7 +647,7 @@
 
                                 <div class="row form-group">
                                     <div class="col-8 col-md-8">
-                                        <asp:Label ID="Label3" Text="<%$ Resources: Label3Txt %>" runat="server"></asp:Label>
+                                        <asp:Label ID="Label3" style="vertical-align: top;" Text="<%$ Resources: Label3Txt %>" runat="server"></asp:Label>
                                         <textarea cols="45" rows="3" runat="server" disabled="disabled" id="txtComments"></textarea>
                                     </div>
                                     <div class="col col-md">

@@ -1344,6 +1344,27 @@
 
         }
 
+        function showModelPopupWithSize(title, url, popupModalSize, popupHeight, popupWidth) {
+                       if (popupModalSize == 'lg') {
+                $('#lgCommonModalPopup1 div').first().addClass("modal-lg");
+            }
+            else {
+                $('#lgCommonModalPopup1 div').first().removeClass("modal-lg");
+            }
+            loadPopupbodywithSize(url, title, popupHeight, popupWidth);
+        }
+
+
+
+        function loadPopupbodywithSize(url, title, popupHeight, popupWidth) {
+            $('#ctl00_ifModalContent')[0].src = url;
+            $("#lgCommonModalPopup1 .modal-title").html(title);
+            $("#lgCommonModalPopup1").modal({ backdrop: 'static', keyboard: false });
+            $("#lgCommonModalPopup1 .modal-content").width(popupWidth);
+            var iframe = document.getElementById("ctl00_ifModalContent");
+            iframe.style.height = popupHeight;
+        }
+
     </script>
 </body>
 </html>

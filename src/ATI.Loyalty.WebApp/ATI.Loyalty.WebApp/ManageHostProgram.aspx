@@ -794,7 +794,12 @@
 										</asp:Panel>
 									</div>
 								</div>
-
+								
+									<div class="row form-group">
+										<div class="col-12 col-md-12 text-center">
+											<asp:Label ID="lblHostUpload" runat="server" ForeColor="Red"></asp:Label>
+										</div>
+									</div>
 								<div class="card-footer text-right">
 									<asp:Button ID="imgUploadStart" runat="server" CssClass="btn btn-sm btn-info" Text="Upload"
 										OnClick="imgUploadStart_OnClick" />
@@ -1063,5 +1068,5 @@
 		function HideErrorPopup() {
 			$('#mdlErrorMsg').modal('hide');
 		}
-	</script>
+    </script>
 </asp:Content>
