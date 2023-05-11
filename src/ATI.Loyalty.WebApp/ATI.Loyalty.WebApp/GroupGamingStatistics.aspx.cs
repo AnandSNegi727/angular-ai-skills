@@ -1,25 +1,25 @@
-﻿using Ati.Buckets.Models.BO;
-using ATI.Loyalty.Common.Business.System.Configuration;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Constants.Configuration;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Models.BO.Group;
-using ATI.Loyalty.Models.Enums.Bucket;
-using ATI.Loyalty.WebApp.App_Constants;
-using ATI.Loyalty.WebApp.Business;
+﻿using System;
+using System.IO;
+using System.Data;
+using System.Linq;
+using System.Web.UI;
+using System.Reflection;
+using Ati.Buckets.Models.BO;
+using ATI.Loyalty.WebApp.Utils;
+using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.Common.Shared;
+using System.Web.UI.HtmlControls;
+using System.Collections.Generic;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
-using ATI.Loyalty.WebApp.Utils;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.IO;
-using System.Linq;
-using System.Reflection;
-using System.Web.UI;
-using System.Web.UI.HtmlControls;
-using System.Web.UI.WebControls;
+using ATI.Loyalty.Models.Enums.Bucket;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using EBBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using GamingStatisticsEntity = ATI.Loyalty.WebApp.Entity.GroupGamingStatistics;
 
@@ -171,8 +171,7 @@ namespace ATI.Loyalty.WebApp
 
         #endregion
 
-        #region // Privae Methods 
-
+        #region // Private Methods 
         private void BindRatingTypes()
         {
             try
@@ -294,11 +293,12 @@ namespace ATI.Loyalty.WebApp
                 var promoBucketInfo = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture));
 
                 //Fetching the Configured Group Stats Report Time Lag
-                ConfigurationBLL configBll = new ConfigurationBLL();
-                UC_X_Config configTimeLag = configBll.LoadConfigurationByName(ConfigSectionNames.GroupStatisticsReportTimeLag);
-                int configValue = Convert.ToInt32(configTimeLag.ConfigValue1);
+                var configDetail = ApiHelper.RestApiAccess.GetConfigDataFromConfigCode(ConfigSectionNames.GroupStatisticsReportTimeLag, null);
+                int reportTimeLag = configDetail.Config == null ? 0 : Convert.ToInt32(configDetail.Config.ConfigValue1);
 
-                DateTime propertyDate = DateTime.Now.AddMinutes(-(configValue));
+                DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
+                DateTime propertyDate = currentDefaultPropertyDateTime.AddMinutes(-(reportTimeLag));
+
                 IEnumerable<GamingStatistics> groupsGamingStatistics = ApiHelper.RestApiAccess.GetGroupGamingStatistics(GroupMasterId, propertyDate, (short)PromoBucketViewId, playerId);
                 totalPlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerCount != null)?.TotalPlayerCount.Value;
                 if (totalPlayerInGroup == 0) { return gamingStatistics; }
@@ -680,6 +680,13 @@ namespace ATI.Loyalty.WebApp
             lblMessage.Text = string.Empty;
             lblMessage.Text = msg;
             lblMessage.ForeColor = isSuccess ? System.Drawing.Color.Green : System.Drawing.Color.Red;
+        }
+
+        private DateTime GetCurrentDefaultPropertyDateTime()
+        {
+            long propID = Convert.ToInt64(Session["DefaultProp"]);
+            var currentPropertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
+            return currentPropertyDateTime;
         }
         #endregion
     }
