@@ -626,9 +626,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     if (!string.IsNullOrWhiteSpace(id.txtDOBDate.Text))
                     {
-                        if (Convert.ToDateTime(id.txtDOBDate.Text).ToString(MMDDYYYY) != Convert.ToDateTime(txtBirthDateEditor.Text).ToString(MMDDYYYY))
+                        if (Convert.ToDateTime(id.txtDOBDate.Text.Trim()).ToString(MMDDYYYY) != Convert.ToDateTime(txtBirthDateEditor.Text.Trim()).ToString(MMDDYYYY))
                         {
-                            if (Convert.ToDateTime(txtBirthDateEditor.Text).ToString(MMDDYYYY) != "")
+                            if (Convert.ToDateTime(txtBirthDateEditor.Text.Trim()).ToString(MMDDYYYY) != "")
                             {
                                 errorMessages += DOBDOESNOTMATCH;
                             }
