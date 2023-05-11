@@ -623,14 +623,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 foreach (var id in identifications)
                 {
-                    if (!string.IsNullOrWhiteSpace(id.txtDOBDate.Text) && !string.IsNullOrWhiteSpace(txtBirthDateEditor.Text))
+                    if ((!string.IsNullOrWhiteSpace(id.txtDOBDate.Text) && !string.IsNullOrWhiteSpace(txtBirthDateEditor.Text)) && (!Convert.ToDateTime(id.txtDOBDate.Text).Equals(Convert.ToDateTime(txtBirthDateEditor.Text))))
                     {
-                        string identificationDOB = Convert.ToString(id.txtDOBDate);
-                        string identityDOB = Convert.ToString(txtBirthDateEditor);
-                        if (!identificationDOB.Equals(identityDOB))
-                        {
-                            errorMessages += DOBDOESNOTMATCH;
-                        }
+                        errorMessages += DOBDOESNOTMATCH;
                     }
                 }
             }
