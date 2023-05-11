@@ -894,10 +894,5 @@ namespace ATI.Loyalty.WebApp
             txtPlayer.Text = String.Empty;
             updTotalPatron.Update();
         }
-
-        protected void txtTotalPatrons_TextChanged(object sender, EventArgs e)
-        {
-
-        }
     }
 }
