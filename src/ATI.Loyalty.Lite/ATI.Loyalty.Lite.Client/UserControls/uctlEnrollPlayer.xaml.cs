@@ -627,7 +627,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         string identificationDOB = Convert.ToString(id.txtDOBDate);
                         string identityDOB = Convert.ToString(txtBirthDateEditor);
-                        if ((IsValidDateTimeOnly(Convert.ToString(id.txtDOBDate)) && IsValidDateTimeOnly(identificationDOB)) && identificationDOB != identityDOB)
+                        if (!identificationDOB.Equals(identityDOB))
                         {
                             errorMessages += DOBDOESNOTMATCH;
                         }
@@ -3268,18 +3268,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             ImagePopup.messageTextCaptureImage.Text = String.Empty;
 
             ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 60);
-        }
-        private bool IsValidDateTimeOnly(string dateTime)
-        {
-            DateTime cSateTime;
-            if (DateTime.TryParse(dateTime, out cSateTime))
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
         }
     }
 }
