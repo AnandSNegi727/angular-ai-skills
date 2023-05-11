@@ -44,7 +44,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string idExpiredErr = ",ID Expired";
         private const string DISPLAYCAPTUREIDIMAGE = "DISPLAYCAPTUREIDIMAGE";
         private const string DUMMYBAS64VALUE = "0xFF";
-        private const string MMDDYYYY = "MM/dd/yyyy";
         private const string DOBDOESNOTMATCH = ",DOB does not match.";
         #region Variable
         public bool IsCreditOrLimited { get; set; } = false;
@@ -624,14 +623,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 foreach (var id in identifications)
                 {
-                    if (!string.IsNullOrWhiteSpace(id.txtDOBDate.Text) && Convert.ToDateTime(txtBirthDateEditor.Text.Trim()).ToString(MMDDYYYY) != "")
+                    if (!string.IsNullOrWhiteSpace(id.txtDOBDate.Text) && !string.IsNullOrWhiteSpace(txtBirthDateEditor.Text))
                     {
-                        if ((IsValidDateTimeOnly(id.txtDOBDate)) && (IsValidDateTimeOnly(txtBirthDateEditor)))
+                        string identificationDOB = Convert.ToString(id.txtDOBDate);
+                        string identityDOB = Convert.ToString(txtBirthDateEditor);
+                        if ((IsValidDateTimeOnly(Convert.ToString(id.txtDOBDate)) && IsValidDateTimeOnly(identificationDOB)) && identificationDOB != identityDOB)
                         {
-                            if (Convert.ToDateTime(id.txtDOBDate.Text.Trim()).ToString(MMDDYYYY) != Convert.ToDateTime(txtBirthDateEditor.Text.Trim()).ToString(MMDDYYYY))
-                            {
-                                errorMessages += DOBDOESNOTMATCH;
-                            }
+                            errorMessages += DOBDOESNOTMATCH;
                         }
                     }
                 }
@@ -3271,10 +3269,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 60);
         }
-        private static bool IsValidDateTimeOnly(DatePicker one)
+        private bool IsValidDateTimeOnly(string dateTime)
         {
-            DateTime dateTime;
-            if (DateTime.TryParse(one.ToString(), out dateTime))
+            DateTime cSateTime;
+            if (DateTime.TryParse(dateTime, out cSateTime))
             {
                 return true;
             }
