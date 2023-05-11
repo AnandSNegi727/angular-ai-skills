@@ -133,6 +133,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add/Remove Groups.
+        /// </summary>
+        internal static string ADD_REMOVE_GROUPS {
+            get {
+                return ResourceManager.GetString("ADD_REMOVE_GROUPS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Alert.
         /// </summary>
         internal static string Alert {
