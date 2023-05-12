@@ -473,7 +473,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 Skip = skip,
                 Top = top,
                 GroupTypeIDs = this.GetUIGroupTypes(),
-                GroupMasterIDs = groupMasterIds.Count > 1 ? groupMasterIds.Distinct().ToList() : groupMasterIds,
+                GroupMasterIDs = groupMasterIds?.Count > 1 ? groupMasterIds?.Distinct().ToList() : groupMasterIds,
                 IsLandingPage = IsLandingPage
             };
             LoggingManager.WriteDebug($"GetUIGroups :: uc_GroupSearchView :: Get Groups for filter start date {txtStartDateGroup.Text} end date {txtEndDateGroup.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");
