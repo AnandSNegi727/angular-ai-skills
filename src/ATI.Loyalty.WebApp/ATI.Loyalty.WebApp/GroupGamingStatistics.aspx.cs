@@ -68,6 +68,11 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        public bool IsGroupSaved()
+        {
+            return (Session["GroupMasterId"] != null && Convert.ToInt32(Session["GroupMasterId"]) > 0);
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!Page.IsPostBack)
@@ -442,7 +447,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             foreach (var stats in gamingStatistics)
                             {
-                                returnValue += stats.Sum(x => x.SlotActualwin);
+                                returnValue += stats.Sum(x => x.CoinIn);
                             }
                         }
                         result = FormatUtility.GetFormattedAmount(string.Empty, returnValue.Value, PRECISION_VALUE);
@@ -555,7 +560,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             foreach (var stats in gamingStatistics)
                             {
-                                returnValue += stats.Sum(x => x.SlotActualwin);
+                                returnValue += stats.Sum(x => x.CoinIn);
                             }
                         }
                         result = FormatUtility.GetFormattedAmount(string.Empty, returnValue.Value, PRECISION_VALUE);
