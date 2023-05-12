@@ -180,9 +180,9 @@ namespace ATI.Loyalty.WebApp
 
         }
 
-        private short GroupBenefitID
+        private int GroupBenefitID
         {
-            get => ViewState["GroupBenefitID"] != null ? (short)ViewState["GroupBenefitID"] : (short)0;
+            get => ViewState["GroupBenefitID"] != null ? (int)ViewState["GroupBenefitID"] : (int)0;
             set => ViewState["GroupBenefitID"] = value;
         }
 
@@ -480,7 +480,7 @@ namespace ATI.Loyalty.WebApp
                             {
                                 dtConfigureBenefits.Rows.Add(benefit.BenefitID, benefit.BenefitName, selectedBenefit.IsConfigured);
                             }
-                          
+
                         }
                     }
                     if (benefitOffers != null && benefitOffers.Count > 0)
@@ -862,7 +862,7 @@ namespace ATI.Loyalty.WebApp
                         lblErrorMessage.Text = Localize("VALIDATION_PRIZEEVENT_SELECTION");
                         return false;
                     }
-                    else if (item.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()) && ddlPeriodicMultiplier.SelectedValue == GlobalConstants.NEGONE)
+                    else if (item.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()) && (ddlPeriodicMultiplier.SelectedValue == GlobalConstants.NEGONE || ddlPeriodicMultiplier.SelectedValue.IsNullOrEmpty()))
                     {
                         lblErrorMessage.Text = Localize("VALIDATION_PERIODIC_MULTIPLIER_SELECTION");
                         return false;
@@ -949,7 +949,7 @@ namespace ATI.Loyalty.WebApp
                             divEventBlocks.Visible = true;
                             BindEvents();
                         }
-                        else if (item.Text.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()))
+                        else if (item.Text.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()) && txtGroupMultiplier.Text.IsNullOrEmpty())
                         {
                             divGroupMultiplier.Visible = true;
                             txtGroupMultiplier.Text = "1.0";
@@ -1137,7 +1137,7 @@ namespace ATI.Loyalty.WebApp
                             groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(ddlRewards.SelectedValue) });
 
                         }
-              
+
                         else if (benefits.Any(b => b.BenefitID == item.BenefitID) && benefits.FirstOrDefault(b => b.BenefitID == item.BenefitID).IsConfigurable)
                         {
                             groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID });
@@ -1440,6 +1440,14 @@ namespace ATI.Loyalty.WebApp
             {
                 if (e != null)
                 {
+                    if (!string.IsNullOrEmpty(e.CommandArgument.ToString()))
+                    {
+                        int benefitId = Convert.ToInt32(e.CommandArgument);
+
+                        IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(masterGroupId);
+                        if (selectedBenfits != null && selectedBenfits.Any(x => x.BenefitID == benefitId))
+                            GroupBenefitID =selectedBenfits.FirstOrDefault(x => x.BenefitID == benefitId).GroupBenefitID;
+                    }
                     switch (e.CommandArgument.ToString())
                     {
                         case "1":
@@ -1649,6 +1657,8 @@ namespace ATI.Loyalty.WebApp
             }
 
             GroupCateringBenefits = ApiHelper.RestApiAccess.GetGroupCateringBenefits(masterGroupId);
+            if (GroupCateringBenefits != null && GroupCateringBenefits.Any())
+                GroupBenefitID = GroupCateringBenefits.FirstOrDefault().GroupBenefitID;
             foreach (var group in GroupCateringBenefits)
             {
                 group.CateringTypeName = cateringTypes?.FirstOrDefault(x => x.MasterConfigDetailID == group.CateringTypeID)?.OptionName;

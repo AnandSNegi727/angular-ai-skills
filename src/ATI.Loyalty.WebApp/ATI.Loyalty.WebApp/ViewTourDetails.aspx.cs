@@ -2990,6 +2990,8 @@ namespace ATI.Loyalty.WebApp
 
             uc_GroupSearchView.GroupMasterIds = groupIds;
             uc_GroupSearchView.SelectedGroups.Clear();
+            uc_GroupSearchView.ResetGroupSearch();
+            uc_GroupSearchView.ResetGridPageIndex();
             uc_GroupSearchView.btnSearchResult_Click(null, null);
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
