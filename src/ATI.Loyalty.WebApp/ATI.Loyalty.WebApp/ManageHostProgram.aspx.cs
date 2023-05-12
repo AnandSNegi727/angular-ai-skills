@@ -713,6 +713,7 @@ namespace ATI.Loyalty.WebApp
             lblPlayerTypeMessage.Text = string.Empty;
             lblFlagMessage.Text = string.Empty;
             lblPlayerMessage.Text = string.Empty;
+            lblHostUpload.Text = string.Empty;
         }
 
         #endregion Private Methods
@@ -2011,49 +2012,6 @@ namespace ATI.Loyalty.WebApp
 
         #region Upload Assigment List
 
-        /// <summary>
-        /// Check Player Status.
-        /// </summary>
-        private bool IsPlayerStatusValid(string universalPlayerID)
-        {
-            bool isDap = false;
-            bool isMerge = false;
-            bool isDeceased = false;
-            bool isTempPlayer = false;
-            bool result = false;
-            long PlayerId = 0;
-            long propertyId = 0;
-
-            PlayerManager objPM = new PlayerManager();
-            AwardsEventDAL _dal = new AwardsEventDAL();
-            MergeAccountInquiryManager objMergeInquiryMgr = new MergeAccountInquiryManager();
-            PlayerId = _dal.GetPlayerID(universalPlayerID.Trim());
-
-            if (Session[DEFAULT_PROPERTY] != null)
-            {
-                propertyId = Convert.ToInt64(Session[DEFAULT_PROPERTY]);
-            }
-
-            if (PlayerId != 0)
-            {
-                PlayerRestriction playerRestrictions = PlayerRestriction(PlayerId, propertyId, Restrictions.AssignHost, _objGroupPermission.DAPOVERRIDE);
-                isDap = playerRestrictions.IsRestricted;
-                isDeceased = objPM.PlayerDeceased(PlayerId);
-                isTempPlayer = objPM.IsTempPlayer(PlayerId);
-                isMerge = objMergeInquiryMgr.IsPlayerMergeVictim(PlayerId);
-
-                if (isTempPlayer || isDap || isDeceased || isMerge)
-                {
-                    result = false;
-                }
-                else
-                {
-                    result = true;
-                }
-            }
-            return result;
-        }
-
         protected void imgUploadStart_OnClick(object sender, EventArgs e)
         {
             long UploadID = 0;
@@ -2147,8 +2105,7 @@ namespace ATI.Loyalty.WebApp
                                     Assignability = Convert.ToInt32(currentLine1[2]),
                                     PlayerType = Convert.ToString(currentLine1[3]),
                                     CorpProp = Convert.ToString(currentLine1[4]),
-                                    HostStatus = Convert.ToString(currentLine1[5]),
-                                    PlayerFunctionStatus = IsPlayerStatusValid(currentLine1[0])
+                                    HostStatus = Convert.ToString(currentLine1[5])
                                 }).ToList();
 
                                 if (lstHostFileUploadDetailEntity.Count(x => x.HostID.ToString().Trim().Length == 0) > 0)
@@ -2181,6 +2138,7 @@ namespace ATI.Loyalty.WebApp
 
                         if (message == string.Empty)
                         {
+                            UpdateHostPlayerAssignmentMessage("Host assignment in progress.", Color.Green);
                             WCFProgressBar.Visible = true;
                             WCFProgressBar.ProgressBarGuid = Guid.NewGuid().ToString();
                             WCFProgressBar.StartProgressBar();
@@ -2224,6 +2182,7 @@ namespace ATI.Loyalty.WebApp
             #region Pre-Existed Upload
             else
             {
+                UpdateHostPlayerAssignmentMessage("Host assignment in progress.", Color.Green);
                 UploadID = Convert.ToInt64(ddlPreviousAssignments.SelectedValue);
                 WCFProgressBar.Visible = true;
                 WCFProgressBar.ProgressBarGuid = Guid.NewGuid().ToString();
@@ -2237,6 +2196,14 @@ namespace ATI.Loyalty.WebApp
             _UploadID = UploadID;
             ScriptManager.RegisterStartupScript(Page, GetType(), "",
                         "ShowHideUploadFeature('" + (rdbProcessNew.Checked ? "rdbProcessNew" : "none") + "');", true);
+        }
+
+        private void UpdateHostPlayerAssignmentMessage(string msg, Color foreColor)
+        {
+            lblHostUpload.Text = msg;
+            lblHostUpload.ForeColor = foreColor;
+            string method = string.Format(GlobalConstants.ERROR_MODAL, GlobalConstants.HOST_BULK_UPLOAD_HEADER, msg);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalConstants.HOST_BULK_UPLOAD_HEADER, method, true);
         }
 
         private long _UploadID
@@ -2255,6 +2222,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (_UploadID > 0)
             {
+                UpdateHostPlayerAssignmentMessage(string.Empty, Color.Green);
                 GetUploadAssignmentById(_UploadID);
                 WCFProgressBar.Visible = false;
                 _UploadID = 0;

@@ -4,11 +4,18 @@ using System.Data;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Entity;
+using System.Linq;
 
 namespace ATI.Loyalty.WebApp.Business
 {
     public class ConfigDetailsManager
     {
+        #region Private Constants
+        
+        private const string BatchSize = "BatchSize";
+        
+        #endregion
+
         #region Public Methods
 
 
@@ -191,6 +198,20 @@ namespace ATI.Loyalty.WebApp.Business
         public DataSet GetConfigInfo(long configID)
         {
             return ConfigDetailsDAL.GetConfigInfo(configID);
+        }
+
+        /// <summary>
+        /// Gets the size from config details.
+        /// </summary>
+        /// <param name="batchSizeConfigName">The configuration identifier.</param>
+        /// <returns></returns>
+        public long GetBatchSize(string batchSizeConfigName)
+        {
+            long batchSize = 1000;
+            var configDetails = ConfigDetailsDAL.GetConfigDetailsByCode(BatchSize);
+            var configDetail = configDetails?.FirstOrDefault(x => batchSizeConfigName.Equals(x.ConfigValue1, StringComparison.OrdinalIgnoreCase));
+            batchSize = Convert.ToInt64(configDetail?.ConfigValue2);
+            return batchSize;
         }
         #endregion
     }

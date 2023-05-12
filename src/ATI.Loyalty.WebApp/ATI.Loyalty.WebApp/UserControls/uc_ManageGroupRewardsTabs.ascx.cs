@@ -186,7 +186,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/GroupGamingStatistics.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 GroupGamingStatistics groupGamingStatistics = this.Page as GroupGamingStatistics;
-                if (groupGamingStatistics != null)
+                if (groupGamingStatistics != null && !groupGamingStatistics.IsGroupSaved())
                 {
                     Group_Action = selected.ID;
                     ShowWarningModal();

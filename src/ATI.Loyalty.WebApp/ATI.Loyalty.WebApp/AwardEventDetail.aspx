@@ -23,7 +23,11 @@
         }
 
         .setHeight {
-            height: 35px;
+            height: 35px !important;
+        }
+        .input-group-text {
+            font-size: .875rem !important;
+            z-index: 0 !important;
         }
     </style>
 
@@ -227,6 +231,25 @@
                 $("#ctl00_ContentPlaceHolder1_ddlCriteriaPrintTemplate").attr('disabled', true);
         }
 
+        function OnAccessTypeChanged() {
+            var list = document.getElementById("<%=radBtnAccessType.ClientID%>");
+            var inputs = list.getElementsByTagName("input");
+            var selected;
+            for (var i = 0; i < inputs.length; i++) {
+                if (inputs[i].checked) {
+                    selected = inputs[i];
+                    break;
+                }
+            }
+            if (selected) {
+                if (selected.value == "1") {
+                    document.getElementById("<%=divAddRemoveGroups.ClientID%>").style.display = '';
+                }
+                else {
+                    document.getElementById("<%=divAddRemoveGroups.ClientID%>").style.display = 'none';
+                }
+            }
+        }
     </script>
 
     <%-- ReSharper disable once ConditionIsAlwaysConst --%>
@@ -650,7 +673,7 @@
                                                     <hr />
                                                     <div class="row form-group align-items-center">
                                                         <div class="col-6 col-md-6">
-                                                            <asp:RadioButtonList runat="server" ID="radBtnAccessType" RepeatDirection="Horizontal">
+                                                            <asp:RadioButtonList runat="server" ID="radBtnAccessType" RepeatDirection="Horizontal" onclick="OnAccessTypeChanged();">
                                                                 <asp:ListItem Text="<%$ Resources: ADD_AS_WHITELIST %>" class="col col-md" Value="1"></asp:ListItem>
                                                                 <asp:ListItem Text="<%$ Resources: ADD_AS_BLACKLIST %>" class="col col-md" Value="2"></asp:ListItem>
                                                             </asp:RadioButtonList>
@@ -666,30 +689,30 @@
                                                             <asp:LinkButton ID="lbDownloadSampleXls" runat="server" Font-Underline="true" OnClick="lbDownloadSampleXls_Click" Text="<%$Resources:DOWNLOAD_SAMPLE %>"></asp:LinkButton>
                                                         </div>
                                                     </div>
+                                                    
+                                                        <div class="row">
+                                                            <div class="form-group col-6 col-md-6">
+                                                                <span>Add Players</span>
+                                                                <asp:TextBox runat="server" ID="txtPlayerId" CssClass="form-control form-control-sm" Text="" PlaceHolder="Player Id" AutoCompleteType="Disabled" />
+                                                            </div>
 
-                                                    <div class="row">
-                                                        <div class="form-group col-6 col-md-6">
-                                                            <span>Add Players</span>
-                                                            <asp:TextBox runat="server" ID="txtPlayerId" CssClass="form-control form-control-sm" Text="" PlaceHolder="Player Id" AutoCompleteType="Disabled" />
+                                                            <div class="form-group col-3 col-md-3 mt-3 pt-1">
+                                                                <asp:Button ID="imgBtnAddPlayerSave" OnClick="imgBtnAddPlayerSave_OnClick" runat="server"
+                                                                    Text="Add Player" CssClass="btn btn-sm btn-primary sameBtnSize" />
+                                                            </div>
                                                         </div>
-
-                                                        <div class="form-group col-3 col-md-3 mt-3 pt-1">
-                                                            <asp:Button ID="imgBtnAddPlayerSave" OnClick="imgBtnAddPlayerSave_OnClick" runat="server"
-                                                                Text="Add Player" CssClass="btn btn-sm btn-primary sameBtnSize" />
+                                                       
+                                                        <div class="row form-group align-items-center" id="divAddRemoveGroups" runat="server">
+                                                            <div class="form-group col-6 col-md-6">
+                                                                <uc:ucCustom runat="server" ID="ucGroups"
+                                                                    DeleteVisible="true"
+                                                                    RepeatColumns="5" OnDeleting="ucGroups_Deleting" />
+                                                            </div>
+                                                            <div class="form-group col-6 col-md-6">
+                                                                <asp:Button ID="btnAddRemoveGroups" OnClick="btnAddRemoveGroups_Click" runat="server"
+                                                                    Text="<%$Resources:Global, ADD_REMOVE_GROUPS %>" CssClass="btn btn-sm btn-primary" style="white-space: pre-line;"/>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <hr />
-                                                    <div class="row form-group align-items-center">
-                                                        <div class="form-group col-6 col-md-6">
-                                                            <uc:ucCustom runat="server" ID="ucGroups"
-                                                                DeleteVisible="true"
-                                                                RepeatColumns="5" OnDeleting="ucGroups_Deleting" />
-                                                        </div>
-                                                        <div class="form-group col-6 col-md-6">
-                                                            <asp:Button ID="btnAddRemoveGroups" OnClick="btnAddRemoveGroups_Click" runat="server"
-                                                                Text="Add/Remove Groups" CssClass="btn btn-sm btn-primary" />
-                                                        </div>
-                                                    </div>
                                                 </div>
                                             </ContentTemplate>
                                         </asp:UpdatePanel>
@@ -712,19 +735,19 @@
                                     <div class="modal-dialog" style="max-width: 65%">
                                         <div class="modal-content">
                                             <div class="modal-header bg-info">
-                                                <h4 class="modal-title">Select Groups</h4>
+                                                <h4 class="modal-title"><%=Globalize("ADD_REMOVE_GROUPS") %></h4>
                                             </div>
                                             <div class="modal-body">
                                                 <div class="row">
                                                     <div class="col-12">
                                                         <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" CheckBoxVisible="true" PageSize="5" DisableStartDate="true" DisableEndDate="true"
-                                                            PositiveActionVisible="false" StatusVisible="true" StatusEnabled="false" StatusDataColumnVisible="false" DownloadVisible="false" />
+                                                            PositiveActionVisible="false" StatusVisible="true" StatusEnabled="false" StatusDataColumnVisible="false" DownloadVisible="false" IsLandingPage="false"/>
                                                     </div>
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-12 text-right">
-                                                        <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CANCEL %>" ToolTip="<%$Resources:CANCEL %>" />
-                                                        <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClick="btnSelect_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SELECT %>" ToolTip="<%$Resources:SELECT %>" />
+                                                        <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:CANCEL %>" ToolTip="<%$Resources:CANCEL %>" />
+                                                        <asp:Button ID="btnSelectGroupPopup" Class="btn btn-secondary" OnClick="btnSelectGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SELECT %>" ToolTip="<%$Resources:SELECT %>" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -822,4 +845,6 @@
     </div>
 
     <asp:HiddenField ID="hidTabName" runat="server" />
+    <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
 </asp:Content>

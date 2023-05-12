@@ -1,35 +1,29 @@
-﻿using Ati.Buckets.Models.BO.TripConfiguration.TripCriteria;
-using ATI.Loyalty.Common.Business.Utilities;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.Common;
-using ATI.Loyalty.WebApp.CommonBase;
-using ATI.Loyalty.WebApp.Entity;
-using BUSINESS.Manager;
-using ClosedXML.Excel;
-using Newtonsoft.Json;
-using NPOI.SS.Formula.Functions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Reflection;
+using System.Text;
 using System.Text.RegularExpressions;
-using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
+using Api.ResponseModel;
+using Ati.Buckets.Models.BO.TripConfiguration.TripCriteria;
+using Ati.Buckets.Models.Enums;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.Host;
-using Group = ATI.Loyalty.Models.BO.Group.Group;
-using System.Runtime.Serialization.Json;
-using Ati.Buckets.Models.Enums;
-using System.Reflection;
-using Api.ResponseModel;
-using ATI.Loyalty.WebApp.Utils;
-using ATI.Loyalty.Common.Data.BackendAPIHelper;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
 using ATI.Loyalty.Models.Enums.GroupsAndRewards;
-using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using BUSINESS.Manager;
+using Newtonsoft.Json;
+using Group = ATI.Loyalty.Models.BO.Group.Group;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -48,7 +42,7 @@ namespace ATI.Loyalty.WebApp
         private const string HOSTNAME = "HostName";
         private const string GROUPTYPEID = "GroupTypeId";
         private const string GROUPTYPENAME = "GroupTypeName";
-        private const string GROUPEDITID = "GroupEditId";
+        private const string GROUPEDITID = "GroupEditId";        
         #endregion
 
         #region ResxKeys
@@ -82,7 +76,7 @@ namespace ATI.Loyalty.WebApp
         {
             get => (ViewState[GROUPEDITID] != null) ? (int)ViewState[GROUPEDITID] : (int)0;
             set => ViewState[GROUPEDITID] = value;
-        }
+        }        
         private int SessionUserId
         {
             get
@@ -211,6 +205,7 @@ namespace ATI.Loyalty.WebApp
 
         private bool IsPropertyChanged(List<long> propertyGroups)
         {
+            propertyGroups = FilterGroupActiveProperties(propertyGroups);
             var isPropertyChanged = false;
             if (lstPropertiesIncluded.Items.Count != propertyGroups.Count) { isPropertyChanged = true; return isPropertyChanged; }
 
@@ -229,7 +224,20 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             return isPropertyChanged;
+        }
 
+        private List<long> FilterGroupActiveProperties(List<long> propertyGroupsIds)
+        {
+            List<long> filterGroupActiveProperties = new List<long>();
+            var allProperties = GetAllPropertiesList();
+            foreach (var property in allProperties)
+            {                
+                if (propertyGroupsIds.Contains(property.PropertyID))
+                {
+                    filterGroupActiveProperties.Add(property.PropertyID);
+                }                    
+            }
+            return filterGroupActiveProperties;
         }
 
         private bool IsHostsChanged(List<long> hosts)
@@ -559,18 +567,33 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 allProperties = new List<Property>();
-                DataSet ds = _objPropertyManager.GetAllProperty(0);
-                if (ds != null && ds.Tables[0] != null)
+                var objConfigurationPropertyManager = new ConfigurationPropertyManager();
+                var sbPropertyList = (StringBuilder)Session["LoginProperties"];
+                DataSet dsProperty = new DataSet();
+                dsProperty = objConfigurationPropertyManager.getConfigurationProperty(sbPropertyList.ToString(), false);
+                if (dsProperty != null && dsProperty.Tables[0] != null && dsProperty.Tables[0].Rows.Count > 0)
                 {
-                    DataTable table = ds.Tables[0];
+                    DataTable table = dsProperty.Tables[0];
                     allProperties = ConversionHelper.ConvertDataTableToList<Property>(table);
                     BindListBoxProperties(lstExcludedProperties, allProperties);
-                }
+                }                
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindProperties", "ManageGroupDefinition", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+
+        private List<Property> GetAllPropertiesList()
+        {
+            var allProperties = new List<Property>();
+            DataSet ds = _objPropertyManager.GetAllProperty(0);
+            if (ds != null && ds.Tables[0] != null)
+            {
+                DataTable table = ds.Tables[0];
+                allProperties = ConversionHelper.ConvertDataTableToList<Property>(table);                
+            }
+            return allProperties;
         }
 
         private void BindListBoxProperties(ListBox listBox, List<Property> properties)

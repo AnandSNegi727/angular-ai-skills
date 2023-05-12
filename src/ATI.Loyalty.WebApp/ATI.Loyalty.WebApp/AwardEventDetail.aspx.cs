@@ -28,6 +28,13 @@ using ATI.Loyalty.Common.Shared.Enum;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using Image = System.Web.UI.WebControls.Image;
+using ATI.Loyalty.Models.Constants;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.Doorman.DAL;
+using ATI.Loyalty.Models.Enums.GroupsAndRewards;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Filter.Group;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -55,6 +62,12 @@ namespace ATI.Loyalty.WebApp
         {
             get => (ViewState["EventPrizeStore"] != null) ? (List<EventPrizeEntity>)ViewState["EventPrizeStore"] : new List<EventPrizeEntity>();
             set => ViewState["EventPrizeStore"] = value;
+        }
+
+        private List<GroupModel> _selectedSavedGroups
+        {
+            get => (ViewState["SelectedSavedGroups"] != null) ? (List<GroupModel>)ViewState["SelectedSavedGroups"] : new List<GroupModel>();
+            set => ViewState["SelectedSavedGroups"] = value;
         }
 
         private EventDefinitionEntity Event
@@ -226,7 +239,14 @@ namespace ATI.Loyalty.WebApp
                     #endregion                    
                 }
                 DDLTitleName(ddlCriteriaPrizeName);
-                
+                if(radBtnAccessType.SelectedValue == "1")
+                {
+                    divAddRemoveGroups.Attributes.Add("style", "display:''");
+                }
+                else
+                {
+                    divAddRemoveGroups.Attributes.Add("style", "display:none");
+                }
             }
             catch (Exception ex)
             {
@@ -2061,8 +2081,11 @@ namespace ATI.Loyalty.WebApp
                     ToggleControlsEnabling(pnlAddCriteria, false);
                     DisplayEventDetail(Convert.ToInt64(eventId));
                     BindInvitedPlayers(Convert.ToInt64(eventId));
+                    BindAssociatedGroups(Convert.ToInt64(eventId));
                     btnDefinitionSave.Enabled = true;
                     btnDefinitionCancel.Enabled = true;
+                    radBtnAccessType.SelectedValue = "1";
+                    divAddRemoveGroups.Attributes.Add("style", "display:''");
                 }
 
             }
@@ -2217,7 +2240,10 @@ namespace ATI.Loyalty.WebApp
                         ResetTab();
                         btnDefineEventList.AddCssClass("active");
                         hidTabName.Value = Tabs.EventList.ToString();
-                        BindInvitedPlayers(Event.ID);                        
+                        BindInvitedPlayers(Event.ID);
+                        BindAssociatedGroups(Event.ID);
+                        radBtnAccessType.SelectedValue = "1";
+                        divAddRemoveGroups.Attributes.Add("style", "display:''");
                     }
                     else
                     {
@@ -2487,6 +2513,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                lblErrorMessage.Text = String.Empty;
                 bool _Deceased = false, _MergeVictim = false, _TempPlayer = false, _Archived = false, archiveSuccess=false, archiveError=false;
                 long PlayerID = 0, PlayerCounts = -1;
 
@@ -2494,11 +2521,22 @@ namespace ATI.Loyalty.WebApp
                 if (radBtnAccessType.Items.OfType<ListItem>().Count(x => x.Selected) <= 0)
                 {
                     lblErrorMessage.Text = Localize("SELECT_ACCESS_TYPE");
+                    lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                     ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddAccesspage');", true);
                     return;
                 }
+
                 if (fuAddAccessList.HasFile)
                 {
+                    if (radBtnAccessType.SelectedValue == "1" && _selectedSavedGroups != null && _selectedSavedGroups.Count > 0)
+                    {
+                        SaveGroups(Event.ID);
+                    }
+                    else
+                    {
+                        ShowEventMessage(Localize("VALIDATION_GROUP_SELECTION"), false);
+                        return;
+                    }
                     string filePath = "~/Uploads/" + fuAddAccessList.FileName;
                     string path = Server.MapPath(filePath);
                     fuAddAccessList.SaveAs(path);
@@ -2531,11 +2569,13 @@ namespace ATI.Loyalty.WebApp
                         else
                         {
                             lblErrorMessage.Text = Localize("ENTER_PLAYER_ID");
+                            lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                         }
                     }
                     else
                     {
                         lblErrorMessage.Text = Localize("SELECT_CSV_XLSX_FILE");
+                        lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                         ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddAccesspage');", true);
                         return;
                     }
@@ -2547,7 +2587,6 @@ namespace ATI.Loyalty.WebApp
 
                     foreach (var playerId in playerIds)
                     {
-                        //string finalUniversalPlayerId = StringModifier.AdjustUniversalPlayerIdLength(playerId.Trim());
                         PlayerID = _dal.GetPlayerID(playerId.Trim());
                         if (PlayerID != 0)
                         {
@@ -2598,6 +2637,7 @@ namespace ATI.Loyalty.WebApp
                         if (id == 0)
                         {
                             lblErrorMessage.Text = Localize("NOT_SAVED");
+                            lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                             ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
                                 "PopDialog('#dialogAddAccesspage');", true);
                         }
@@ -2614,7 +2654,14 @@ namespace ATI.Loyalty.WebApp
                             }
                             else
                             {
-                                ShowEventMessage(Localize("UPLOAD_SUCCESS_MSG"));
+                                if (radBtnAccessType.SelectedValue == "1")
+                                {
+                                    ShowEventMessage(Localize("UPLOAD_AND_GROUP_SUCCESS_MSG"));
+                                }
+                                else
+                                {
+                                    ShowEventMessage(Localize("UPLOAD_SUCCESS_MSG"));
+                                }
                                 BindInvitedPlayers(Event.ID);
                             }
                             ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
@@ -2632,6 +2679,7 @@ namespace ATI.Loyalty.WebApp
                         else
                         {
                             lblErrorMessage.Text = Localize("NO_DATA_INTO_LIST");
+                            lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                         }
                             ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
                                            "PopDialog('#dialogAddAccesspage');", true);
@@ -2640,7 +2688,24 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    lblErrorMessage.Text = Localize("SELECT_FILE");
+                    if (radBtnAccessType.SelectedValue == "1")
+                    {
+                        if (_selectedSavedGroups != null && _selectedSavedGroups.Count > 0)
+                        {
+                            SaveGroups(Event.ID);
+                            ShowEventMessage(Localize("GROUP_ADD_SUCCESS_MSG"));
+                        }
+                        else
+                        {
+                            ShowEventMessage(Localize("VALIDATION_GROUP_SELECTION"), false);
+                            return;
+                        }
+                    }
+                    else
+                    { 
+                      lblErrorMessage.Text = Localize("SELECT_FILE");
+                      lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    }
                 }
             }
             catch (Exception ex)
@@ -2649,6 +2714,9 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
+
+
+
 
         /// <summary>
         /// Add Single Player to Invitation List
@@ -2754,6 +2822,7 @@ namespace ATI.Loyalty.WebApp
             _dal.DeleteAllEventInvitations(Event.ID);
             lblErrorMessage.Text = Localize("LIST_CLEARED");
             BindInvitedPlayers(Event.ID);
+            BindAssociatedGroups(Event.ID);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAlertModalPopup');", true);
         }
 
@@ -2767,6 +2836,7 @@ namespace ATI.Loyalty.WebApp
             if (string.IsNullOrEmpty(txtFindPlayerId.Text))
             {
                 lblErrorMessage.Text = Localize("PLAYER_ID_REQUIRED");
+                lblErrorMessage.ForeColor = Color.Red;
                 return;
             }
             string externalPlayerID = string.Empty;
@@ -2978,36 +3048,125 @@ namespace ATI.Loyalty.WebApp
         }
         #endregion
 
+
+        #region Add/Remove Groups
+        private void BindAssociatedGroups(long eventDefinitionId)
+        {
+            try
+            {
+                IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+                GroupFilter groupFilter = new GroupFilter
+                {
+                    OtherBenefitTypeId = eventDefinitionId,
+                    BenefitId = benefits?.FirstOrDefault(x => x.BenefitName.Equals(FixedBenefits.PrizeEvent.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID
+                };
+
+                var selectedGroups = ApiHelper.RestApiAccess.GetGroups(groupFilter);
+                _selectedSavedGroups = new List<GroupModel>();
+
+                if (selectedGroups.Any())
+                {
+                    foreach (var group in selectedGroups)
+                    {
+                        _selectedSavedGroups.Add(new GroupModel { GroupName = group.GroupName, GroupMasterID = group.GroupMasterID, Active = true });
+                    }
+                }
+                UpdateGroups(_selectedSavedGroups);
+                uc_GroupSearchView.GroupMasterIds = _selectedSavedGroups?.Select(x => x.GroupMasterID).ToList();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private void SaveGroups(long eventId)
+        {
+            try
+            {
+                List<GroupMasterBenefits> masterBenefits = ApiHelper.RestApiAccess.GetMasterBenefits();
+                var benfitID = masterBenefits?.FirstOrDefault(x => x.BenefitName.Equals(FixedBenefits.PrizeEvent.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase))?.BenefitID;
+                if (benfitID != null)
+                {
+                    var doorman = new DoormanListDAL();
+                    GroupOptionBenefitRequest groupOptionBenefitRequest = new GroupOptionBenefitRequest();
+                    groupOptionBenefitRequest.BenefitDateTime = DateTime.Now;
+                    groupOptionBenefitRequest.GroupBenefits = new List<GroupBenefit>() { new GroupBenefit()
+                    {
+                        BenefitID = benfitID.Value,
+                        OtherBenefitTypeID = eventId
+                    }};
+                    var userId = Convert.ToInt32(Session["LoginUserId"]);
+                    List<GroupModel> selectedGroups = _selectedSavedGroups.Where(x => x.Active).ToList();
+                    doorman.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
         protected void btnAddRemoveGroups_Click(object sender, EventArgs e)
         {
             try
             {
-                uc_GroupSearchView.ResetGridPageIndex();
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
+                string earningPeriod = Localize("EARNING_PERIOD");
+                string space = " ";
+                if (string.IsNullOrWhiteSpace(txtEarningPeriodFromDate.Text) || string.IsNullOrWhiteSpace(txtEarningPeriodToDate.Text))
+                {
+                    ShowEventMessage(Localize("VALIDATION_MESSAGE_ADD_GROUP_WO_EARNINGDATE"), false);
+                }
+                else if (!IsValidDateTime(txtEarningPeriodFromDate, earningPeriod + space + Localize("FROM_DATE")) &&
+                         !IsValidDateTime(txtEarningPeriodToDate, earningPeriod + space + Localize("TO_DATE")) &&
+                         !ValidateDates(DateTime.Parse(txtEarningPeriodFromDate.Text, CultureInfo.InvariantCulture, DateTimeStyles.None),
+                                       DateTime.Parse(txtEarningPeriodToDate.Text, CultureInfo.InvariantCulture, DateTimeStyles.None), earningPeriod + space + Localize("FROM_LESSTHAN_TO")))
+                {
+                    uc_GroupSearchView.ResetGroupSearch();
+                    uc_GroupSearchView.ResetGridPageIndex();
+                    uc_GroupSearchView.StartDate = ConvertToDateTime(txtEarningPeriodFromDate.Text).Value.ToString(DateTimeFormats.MM_dd_yyyy);
+                    uc_GroupSearchView.EndDate = ConvertToDateTime(txtEarningPeriodToDate.Text).Value.ToString(DateTimeFormats.MM_dd_yyyy);
+                    uc_GroupSearchView.SelectedGroups = null;
+                    uc_GroupSearchView.GroupMasterIds = _selectedSavedGroups.Select(x => x.GroupMasterID).ToList();
+                    uc_GroupSearchView.btnSearchResult_Click(null, null);
+
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('" + Globalize("ADD_REMOVE_GROUPS") + "');", true);
+                }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-            
         }
 
         protected void btnCancelGroupPopup_Click(object sender, EventArgs e)
         {
-
-        }
-
-        protected void btnSelect_Click(object sender, EventArgs e)
-        {
-            if (uc_GroupSearchView.Groups.Any())
+            if (uc_GroupSearchView.SelectedGroups != null)
             {
-                UpdateGroups(uc_GroupSearchView.Groups);
+                uc_GroupSearchView.SelectedGroups = _selectedSavedGroups;
+                UpdateGroups(uc_GroupSearchView.SelectedGroups);
             }
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
         }
 
+        protected void btnSelectGroupPopup_Click(object sender, EventArgs e)
+        {
+            if (uc_GroupSearchView.SelectedGroups != null)
+            {
+                _selectedSavedGroups = uc_GroupSearchView.SelectedGroups;
+                UpdateGroups(uc_GroupSearchView.SelectedGroups);
+            }
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceOfferSearchPopup');", true);
+
+        }
+
+        private DateTime? ConvertToDateTime(string textDate)
+        {
+            DateTime.TryParse(textDate, out DateTime dateTime);
+            return dateTime;
+        }
         private void UpdateGroups(List<GroupModel> groups)
         {
-            ucGroups.DataSource = groups.Where(x => x.Active).ToList();
+            ucGroups.DataSource = groups.Where(x => x.Active)?.OrderBy(x => x.GroupName).ToList();
             ucGroups.DisplayFieldName = "GroupName";
             ucGroups.DataKeyName = "GroupMasterID";
             ucGroups.DataBind();
@@ -3020,15 +3179,12 @@ namespace ATI.Loyalty.WebApp
                 DataListItem data = (DataListItem)(((System.Web.UI.Control)(sender)).Parent);
                 HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
                 int.TryParse(hdnDataKeyValue.Value, out var groupId);
-                uc_GroupSearchView.Groups.ForEach(x =>
+                if (_selectedSavedGroups?.Any() == true)
                 {
-                    if (x.GroupMasterID.Equals(groupId))
-                    {
-                        x.Active = false;
-                    }
-                });
+                    _selectedSavedGroups.Remove(_selectedSavedGroups.Find(x => x.GroupMasterID == groupId));
+                }
 
-                UpdateGroups(uc_GroupSearchView.Groups);
+                UpdateGroups(_selectedSavedGroups);
 
             }
             catch (Exception ex)
@@ -3036,5 +3192,6 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
+        #endregion
     }
 }

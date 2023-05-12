@@ -291,6 +291,9 @@
   <data name="FUN_NOT_ALLOW" xml:space="preserve">
     <value>Function not allowed due to account status.</value>
   </data>
+  <data name="GROUP_ADD_SUCCESS_MSG" xml:space="preserve">
+    <value>Groups data updated successfully</value>
+  </data>
   <data name="INVALID_UPLOADED_FILE" xml:space="preserve">
     <value>Invalid uploaded file.</value>
   </data>
@@ -468,11 +471,20 @@
   <data name="UNSUPPORTED_FILE_TYPE" xml:space="preserve">
     <value>Unsupported File Type</value>
   </data>
+  <data name="UPLOAD_AND_GROUP_SUCCESS_MSG" xml:space="preserve">
+    <value>Player data and Groups updated successfully</value>
+  </data>
   <data name="UPLOAD_ERROR" xml:space="preserve">
     <value>Player data uploaded with errors.</value>
   </data>
   <data name="UPLOAD_SUCCESS_MSG" xml:space="preserve">
     <value>Player Uploaded Successfully</value>
+  </data>
+  <data name="VALIDATION_GROUP_SELECTION" xml:space="preserve">
+    <value>Please select atleast one Group</value>
+  </data>
+  <data name="VALIDATION_MESSAGE_ADD_GROUP_WO_EARNINGDATE" xml:space="preserve">
+    <value>Please configure the schedule before proceeding to Add/Remove Groups</value>
   </data>
   <data name="VALUE_IN" xml:space="preserve">
     <value>Value in</value>
