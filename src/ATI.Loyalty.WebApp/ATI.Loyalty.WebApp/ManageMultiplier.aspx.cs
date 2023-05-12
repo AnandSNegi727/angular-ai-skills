@@ -354,6 +354,7 @@ namespace ATI.Loyalty.WebApp
             chkGender.Enabled = bFlag;
             ddlBaseBucket.Enabled = bFlag;
             ddlTargetBucket.Enabled = bFlag;
+            btnAddRemoveGroup.Enabled=bFlag;
             if (!bFlag)
             {
                 EnableDisableTiersInnerControls(false, false);
@@ -721,8 +722,11 @@ namespace ATI.Loyalty.WebApp
                         OtherBenefitTypeID = multiplierID
                     }};
                             var userId = Convert.ToInt32(Session["LoginUserId"]);
-                            List<GroupModel> selectedGroups = _selectedGroupModels. Where(x => x.Active).DistinctBy(x=>x.GroupMasterID).ToList();
-                            doorman.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
+                            if (_selectedGroupModels != null)
+                            {
+                                List<GroupModel> selectedGroups = _selectedGroupModels.Where(x => x.Active).DistinctBy(x => x.GroupMasterID).ToList();
+                                doorman.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
+                            }
                         }
                     }
                     else
@@ -1138,8 +1142,15 @@ namespace ATI.Loyalty.WebApp
         protected void lstMultipliers_SelectedIndexChanged(object sender, EventArgs e)
         {
             MultiplierAction = Localize("MultiplierActionSelect");
+            uc_GroupSearchView.SelectedGroups = null;
+            uc_GroupSearchView.GroupMasterIds?.Clear();
+
+            _selectedGroupModels = new List<GroupModel>();
+
             if ((pnlMultiplierTab.Visible && !IsMultiplierPristine()) || (pnlScheduleTab.Visible && !IsSchedulePristine()))
             {
+                UpdateGroupDDL();
+
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
             }
             else
@@ -1163,7 +1174,6 @@ namespace ATI.Loyalty.WebApp
                     };
 
                     var selectedGroups = ApiHelper.RestApiAccess.GetGroups(groupFilter);
-                    _selectedGroupModels = new List<GroupModel>();
 
                     if (selectedGroups.Any())
                     {
@@ -1312,6 +1322,7 @@ namespace ATI.Loyalty.WebApp
             EnableDisableAgeFilterControl(false);
             DisableControl(true);
             BindAllowedStatus(true);
+        
             SelectedMultiplier = GetMultiplierModel();
             if (pnlMultiplierTab.Visible && lstMultipliers.SelectedIndex != 0)
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ClearGroups", $"SyncGroupModelDDL('{hdnSelectedGroups.Value}');", true);
@@ -1589,7 +1600,7 @@ namespace ATI.Loyalty.WebApp
                 bucketEarningMultiplier.IsGameFilterEnabled = chkByGame.Checked;
                 bucketEarningMultiplier.GameFilterText = chkByGame.Checked ? txtByGame.Text : null;
                 bucketEarningMultiplier.IsUserGroupFilterEnabled = chkByUserGroup.Checked;
-                bucketEarningMultiplier.UserGroupID = chkByUserGroup.Checked ? string.Join(",", _selectedGroupModels.Select(x => x.GroupMasterID)) : null;
+                bucketEarningMultiplier.UserGroupID = chkByUserGroup.Checked ? string.Join(",", _selectedGroupModels?.Select(x => x.GroupMasterID)) : null;
 
                 bucketEarningMultiplier.GenderID = chkGender.Checked ? Convert.ToInt64(ddlGender.SelectedValue) : (long?)null;
 
@@ -2312,6 +2323,10 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
+                uc_GroupSearchView.SelectedGroups = null;
+                uc_GroupSearchView.GroupMasterIds?.Clear();
+                _selectedGroupModels = new List<GroupModel>();
+                UpdateGroupDDL();
                 pnlMultiplierTab.Visible = true;
                 pnlScheduleTab.Visible = false;
                 ResetMultiplier();
@@ -2338,10 +2353,10 @@ namespace ATI.Loyalty.WebApp
                 HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
                 int.TryParse(hdnDataKeyValue.Value, out var groupId);
                 uc_GroupSearchView.GroupMasterIds.Remove(groupId);
-                uc_GroupSearchView.btnSearchResult_Click(null, null);
                 _selectedGroupModels.RemoveAll(x => x.GroupMasterID.Equals(groupId));
                 _selectedGroupModels = _selectedGroupModels;
                 UpdateGroupDDL();
+
             }
             catch (Exception ex)
             {
@@ -2351,7 +2366,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnSelect_Click(object sender, EventArgs e)
         {
-            _selectedGroupModels = uc_GroupSearchView.SelectedGroups.Where(x => x.Active).DistinctBy(x=>x.GroupMasterID).ToList();
+            _selectedGroupModels = uc_GroupSearchView.SelectedGroups.Where(x => x.Active).DistinctBy(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.GroupMasterIds = _selectedGroupModels.Select(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.btnSearchResult_Click(null, null);
             UpdateGroupDDL();
@@ -2367,8 +2382,11 @@ namespace ATI.Loyalty.WebApp
         protected void btnAddRemoveGroup_Click(object sender, EventArgs e)
         {
 
+            uc_GroupSearchView.ResetGroupSearch();
+            uc_GroupSearchView.ResetGridPageIndex();
+            if (_selectedGroupModels != null)
+                uc_GroupSearchView.GroupMasterIds = _selectedGroupModels.Select(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.btnSearchResult_Click(null, null);
-            uc_GroupSearchView.GroupMasterIds = _selectedGroupModels.Select(x => x.GroupMasterID).ToList();
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
 
