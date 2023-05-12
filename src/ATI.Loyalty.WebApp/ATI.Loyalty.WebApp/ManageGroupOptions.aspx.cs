@@ -877,7 +877,7 @@ namespace ATI.Loyalty.WebApp
                 lblErrorMessage.Text = string.Empty;
                 return true;
             }
-            else if (GroupSelectedBenefit.Count > 1)
+            else if (GroupSelectedBenefit.Count > 0)
             {
                 lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                 lblErrorMessage.Text = string.Empty;
