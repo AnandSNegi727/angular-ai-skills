@@ -106,11 +106,10 @@ namespace ATI.Loyalty.WebApp
                 AlignRatingTypeRows(e.Row, dataPointName);
 
                 //Highlighting for negative values
-                int cellIndex = e.Row.Cells.Count - 1;
-                if (e.Row.Cells[cellIndex].Text.Contains('-'))
+                if (e.Row.Cells[3].Text.Contains('-'))
                 {
-                    e.Row.Cells[cellIndex].Text = $"({e.Row.Cells[cellIndex].Text.Replace("-", "")})";
-                    e.Row.Cells[cellIndex].ForeColor = System.Drawing.Color.Red;
+                    e.Row.Cells[3].Text = $"({e.Row.Cells[3].Text.Replace("-", "")})";
+                    e.Row.Cells[3].ForeColor = System.Drawing.Color.Red;
                 }
             }
         }
