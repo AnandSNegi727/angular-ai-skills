@@ -104,6 +104,14 @@ namespace ATI.Loyalty.WebApp
                     ExpandableCollapsableTotals(e.Row, dataPointName);
                 }
                 AlignRatingTypeRows(e.Row, dataPointName);
+
+                //Highlighting for negative values
+                int cellIndex = e.Row.Cells.Count - 1;
+                if (e.Row.Cells[cellIndex].Text.Contains('-'))
+                {
+                    e.Row.Cells[cellIndex].Text = $"({e.Row.Cells[cellIndex].Text.Replace("-", "")})";
+                    e.Row.Cells[cellIndex].ForeColor = System.Drawing.Color.Red;
+                }
             }
         }
 
