@@ -413,7 +413,7 @@ namespace ATI.Loyalty.WebApp
                             foreach (GridRecord row in grdPatronGrid.Rows)
                             {
                                 string playerID = Convert.ToString(row.Items[0].Value);
-                                bool isSelected = Convert.ToBoolean(row.Items[7].Value);
+                                bool isSelected = Convert.ToBoolean(row.Items[8].Value);
                                 if (isSelected)
                                 {
                                     lstplayerIDs.Add(playerID);
@@ -1330,7 +1330,7 @@ namespace ATI.Loyalty.WebApp
             btnAddImport_Click(sender, e);
             //lblListMessage.Text = string.Empty;
             BindData();
-            UpdateSelectedGroupList(null);
+            //UpdateSelectedGroupList(null);
         }
 
         protected void btnSelect_Click(object sender, EventArgs e)
@@ -1383,7 +1383,8 @@ namespace ATI.Loyalty.WebApp
                 if (!DatabaseSavedSelectedGroupModels.IsNullOrEmpty())
                 {
                     stopwatch.Start();
-                    removedGroupIds = DatabaseSavedSelectedGroupModels.Except(userSelectedGroups).Select(x=> x.GroupMasterID).ToList<int>();
+                    var databaseGroupIds = DatabaseSavedSelectedGroupModels.Select(x => x.GroupMasterID);
+                    removedGroupIds = databaseGroupIds.Except(userSelectedGroups.Select(y=> y.GroupMasterID)).ToList<int>();
                     if (!removedGroupIds.IsNullOrEmpty())
                     {
                         foreach (var groupId in removedGroupIds)
@@ -1615,9 +1616,9 @@ namespace ATI.Loyalty.WebApp
         protected void btnAddGroup_Click(object sender, EventArgs e)
         {
             lblMessage.Text = string.Empty;
-            uc_GroupSearchView.SelectedGroups = null;
-            uc_GroupSearchView.btnSearchResult_Click(sender, e);
             lblListMessage.Text = string.Empty;
+            uc_GroupSearchView.SelectedGroups = null;
+            uc_GroupSearchView.btnSearchResult_Click(sender, e);            
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAddOrImportPopup');", true);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
         }
@@ -1936,7 +1937,7 @@ namespace ATI.Loyalty.WebApp
             var status = e.Row.Items[grdPatronGrid.Columns.FromKey("AllocationStatus").Index].Value.ToString();
             if (status == "Picked Up")
             {
-                e.Row.Items[7].CssClass = "chk-disabled";
+                e.Row.Items[8].CssClass = "chk-disabled";
             }
         
         }
@@ -2358,13 +2359,20 @@ namespace ATI.Loyalty.WebApp
                     uc_GroupSearchView.GroupMasterIds = selectedGroups.Select(x => x.GroupMasterID).ToList<int>();
                     selectedGroups.ForEach(x =>
                     {
-                        selectedGroupModels.Add(new GroupModel() { GroupMasterID = x.GroupMasterID, GroupName = x.GroupName });
+                        selectedGroupModels.Add(new GroupModel() 
+                        { 
+                            GroupMasterID = x.GroupMasterID, 
+                            GroupName = x.GroupName,
+                        });
                     });
+                    
                 }
                 else
                 {
                     uc_GroupSearchView.GroupMasterIds = new List<int>();
                 }
+
+                DatabaseSavedSelectedGroupModels = selectedGroupModels;
             }
 
 
