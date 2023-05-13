@@ -36,6 +36,7 @@ using ATI.Loyalty.Doorman.DAL;
 using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Filter.Group;
+using BUSINESS.Interfaces;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -3024,7 +3025,8 @@ namespace ATI.Loyalty.WebApp
                 var userId = Convert.ToInt32(Session["LoginUserId"]);
                 List<GroupModel> selectedGroups = uc_GroupSearchView.SelectedGroups.Where(x => x.Active).DistinctBy(x => x.GroupMasterID).ToList();
                 dal.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
-
+                var selectedGroupIds = selectedGroups.Select(x => x.GroupMasterID).ToList();
+                AddGroupsToTour(selectedGroupIds, _tourId, userId, null);
                 InitializePage();
 
             }
@@ -3032,8 +3034,13 @@ namespace ATI.Loyalty.WebApp
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
 
         }
-    }
+        private bool AddGroupsToTour(List<int> groupMasterIds, long tourId, int userId, long? menuId)
+        {
+            _scheduleTourDal = new ScheduledTourDAL();
+            return _scheduleTourDal.AddGroupsToTour(groupMasterIds, tourId, userId, menuId);
 
+        }
+    }
     /// <summary>
     /// 
     /// </summary>
