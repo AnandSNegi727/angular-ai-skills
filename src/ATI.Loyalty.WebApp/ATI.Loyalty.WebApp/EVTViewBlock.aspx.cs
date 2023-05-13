@@ -11,6 +11,8 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Business.PlayerArchiveModels;
 using ATI.Loyalty.WebApp.Common;
@@ -28,12 +30,18 @@ using BUSINESS.Utility;
 using Entity;
 using Infragistics.Web.UI.GridControls;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
+using System.Transactions;
+using System.Web.Configuration;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -260,10 +268,10 @@ namespace ATI.Loyalty.WebApp
             set { ViewState["_eventID"] = value; }
         }
 
-        private List<GroupModel> UserChangedSelectedGroupModels
+        private List<GroupModel> UserSelectedGroupModels
         {
-            get => (ViewState["UserChangedSelectedGroupModels"] != null) ? (List<GroupModel>)ViewState["UserChangedSelectedGroupModels"] : null;
-            set => ViewState["UserChangedSelectedGroupModels"] = value;
+            get => (ViewState["UserSelectedGroupModels"] != null) ? (List<GroupModel>)ViewState["UserSelectedGroupModels"] : null;
+            set => ViewState["UserSelectedGroupModels"] = value;
         }
 
         private List<GroupModel> DatabaseSavedSelectedGroupModels
@@ -333,6 +341,7 @@ namespace ATI.Loyalty.WebApp
                 PropertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
             }
             Page.Form.Attributes.Add("enctype", "multipart/form-data");
+            List<EventBlockDetail> lstBlockDetails = null;
             if (!IsPostBack)
             {
                 eventScheduleBlockID = Convert.ToInt64(Request.QueryString[EVENT_SCHEDULE_BLOCKID]);
@@ -341,9 +350,22 @@ namespace ATI.Loyalty.WebApp
 
                 if (eventScheduleBlockID > 0)
                 {
-                    BindData();
+                    lstBlockDetails = BindData();
                 }
             }
+
+            if (lstBlockDetails.IsNullOrEmpty() && eventScheduleBlockID > 0)
+            {
+                lstBlockDetails = _eventBlockManager.GetEventBlockDetail(eventScheduleBlockID);
+            }
+
+            if (!lstBlockDetails.IsNullOrEmpty())
+            {
+                uc_GroupSearchView.StartDate = lstBlockDetails[0].ScheduleStartTime.ToString("d", CultureInfo.InvariantCulture);
+                uc_GroupSearchView.EndDate = lstBlockDetails[0].ScheduleEndTime.ToString("d", CultureInfo.InvariantCulture);
+                UpdateSelectedGroupList(null);
+            }
+
             BindWaitingList();
         }
 
@@ -1029,12 +1051,12 @@ namespace ATI.Loyalty.WebApp
             return lstPlayerOffer;
         }
 
-        private PatronOffer CreatePatronOfferObj()
+        private PatronOffer CreatePatronOfferObj(SqlConnection sqlConnectionObj = null)
         {
             PatronOffer patronOffer = null;
             List<EventBlockDetail> lstBlockDetails = new List<EventBlockDetail>();
-            lstBlockDetails = _eventBlockManager.GetEventBlockDetail(eventScheduleBlockID);
-            DataSet dsOfferDetail = _objOffer.GetOfferDetail(0, lstBlockDetails[0].OfferID, "");
+            lstBlockDetails = _eventBlockManager.GetEventBlockDetail(eventScheduleBlockID, sqlConnectionObj: sqlConnectionObj);
+            DataSet dsOfferDetail = _objOffer.GetOfferDetail(0, lstBlockDetails[0].OfferID, "", sqlConnectionObj: sqlConnectionObj);
             objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
             if (dsOfferDetail != null && dsOfferDetail.Tables[0] != null)
@@ -1303,19 +1325,302 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnCancelGroupPopup_Click(object sender, EventArgs e)
-        { }
+        {
+            uc_GroupSearchView.ResetGroupSearch();
+            btnAddImport_Click(sender, e);
+            //lblListMessage.Text = string.Empty;
+            BindData();
+            UpdateSelectedGroupList(null);
+        }
 
         protected void btnSelect_Click(object sender, EventArgs e)
-        { }
+        {
+            if (!uc_GroupSearchView.SelectedGroups.IsNullOrEmpty())
+            {
+                UserSelectedGroupModels = uc_GroupSearchView.SelectedGroups
+                    .OrderBy(x => DateTime.ParseExact(x.StartDate, ATI.Loyalty.Models.Constants.DateTimeFormats.MM_dd_yyyy, CultureInfo.InvariantCulture, DateTimeStyles.None))
+                    .ThenBy(y => y.GroupName)
+                    .DistinctBy(d => d.GroupMasterID)
+                    .ToList<GroupModel>();
+            }
+
+
+
+
+
+            //uc_GroupSearchView.ResetGroupSearch();
+            //btnAddImport_Click(sender, e);
+            ////lblListMessage.Text = string.Empty;
+            //BindData();
+
+            btnCancelGroupPopup_Click(sender, e);
+            UpdateSelectedGroupList(UserSelectedGroupModels);
+        }
 
         protected void btnSaveGroup_Click(object sender, EventArgs e)
-        { }
+        {
+            ConcurrentBag<OfferInsertPlayer> lstPlayeridsToAssignOffer = new ConcurrentBag<OfferInsertPlayer>();
+            ConcurrentBag<OfferRemovePlayer> lstPlayeridsToRemoveOffer = new ConcurrentBag<OfferRemovePlayer>();
+            ConcurrentBag<EventBlockGroupPlayer> newlySelectedGroupPlayers = new ConcurrentBag<EventBlockGroupPlayer>();
+            ConcurrentBag<EventBlockGroupPlayer> removedGroupPlayers = new ConcurrentBag<EventBlockGroupPlayer>();
+            ConcurrentDictionary<string, BlockAllocation> newPlayersToBeAssigned = new ConcurrentDictionary<string, BlockAllocation>();            
+            List<Restrictions> restrictionsToValidate = new List<Restrictions>()
+            {
+                Restrictions.IssueEventBlockManagementReservations,
+                Restrictions.RsvpEventBlockManagementReservations
+            };
+            List<int> removedGroupIds = new List<int>();            
+            List<int> newlySelectedGroupIds = new List<int>();
+            List<GroupModel> userSelectedGroups = new List<GroupModel>();
+            Stopwatch stopwatch = new Stopwatch();
+            try
+            {
+                if (!UserSelectedGroupModels.IsNullOrEmpty())
+                {
+                    userSelectedGroups = UserSelectedGroupModels;
+                }
+
+                if (!DatabaseSavedSelectedGroupModels.IsNullOrEmpty())
+                {
+                    stopwatch.Start();
+                    removedGroupIds = DatabaseSavedSelectedGroupModels.Except(userSelectedGroups).Select(x=> x.GroupMasterID).ToList<int>();
+                    if (!removedGroupIds.IsNullOrEmpty())
+                    {
+                        foreach (var groupId in removedGroupIds)
+                        {
+                            var localPlayers = this.GetPatronsFromServer(groupId, top: 1000000);
+                            if (!localPlayers.IsNullOrEmpty())
+                            {
+                                Parallel.ForEach(localPlayers, (EventBlockGroupPlayer player) =>
+                                {
+                                    removedGroupPlayers.Add(player);
+                                    lstPlayeridsToRemoveOffer.Add(new OfferRemovePlayer() { PlayerId = player.Id });
+                                });
+                            }
+                        }
+                    }
+
+                    stopwatch.Stop();
+                    LoggingManager.WriteInfo($"Time spent in getting players which needs to be marked in cancelled status : {stopwatch.ElapsedMilliseconds} milliseconds");
+                    stopwatch.Reset();
+                }
+
+                if (!userSelectedGroups.IsNullOrEmpty())
+                {                    
+                    stopwatch.Start();
+                    newlySelectedGroupIds = userSelectedGroups.Select(x => x.GroupMasterID).ToList<int>();
+                    foreach (var groupId in newlySelectedGroupIds)
+                    {
+                        var localPlayers = this.GetPatronsFromServer(groupId, top: 1000000);
+                        if (!localPlayers.IsNullOrEmpty())
+                        {
+                            Parallel.ForEach(localPlayers, (EventBlockGroupPlayer player) =>
+                            {
+                                if (this.IsValidGroupPlayer(player, restrictionsToValidate, removedGroupIds))
+                                {
+                                    newlySelectedGroupPlayers.Add(player);
+                                }
+                            });
+                        }
+                    }
+
+                    stopwatch.Stop();
+                    LoggingManager.WriteInfo($"Time spent in validating player to filterout invalid players : {stopwatch.ElapsedMilliseconds} milliseconds");
+                    stopwatch.Reset();
+                }
+
+                if (newlySelectedGroupPlayers.IsNullOrEmpty() && removedGroupPlayers.IsNullOrEmpty())
+                {
+                    lblListMessage.Text = "Please select/deselect any group";
+                    //lblListMessage.ForeColor = System.Drawing.Color.Red;
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString());
+                //scope.Dispose();
+                throw;
+            }
+            var transactionOptions = new TransactionOptions
+            {
+                IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted,
+                Timeout = TimeSpan.FromSeconds(3600)
+            };
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+            SqlConnectionStringBuilder sqlConnectionStringBuilder = new SqlConnectionStringBuilder(strConnectionString);
+            sqlConnectionStringBuilder.ConnectTimeout = 3600;
+            using (SqlConnection sqlConnectionObj = new SqlConnection(sqlConnectionStringBuilder.ConnectionString))
+            {
+                using (var transactionScope = new TransactionScope(TransactionScopeOption.Required, transactionOptions, TransactionScopeAsyncFlowOption.Enabled))
+                {
+                    try
+                    {
+                        stopwatch.Start();
+                        decimal result = 0;
+                        if (!removedGroupIds.IsNullOrEmpty())
+                        {
+                            result = _eventBlockManager.UpdateWaitListStatus(eventScheduleBlockID, 4, new List<long>(), _objGetSessionInfo.LoginName, groupMasterIds: newlySelectedGroupIds, sqlConnectionObj: sqlConnectionObj);
+                            stopwatch.Stop();
+                            LoggingManager.WriteInfo($"Time spent in updating {"Cancelled"} status of players against block : {stopwatch.ElapsedMilliseconds} milliseconds");
+                            stopwatch.Reset();
+                        }
+
+                        if (result.Equals(0))
+                        {
+                            if (!newlySelectedGroupPlayers.IsNullOrEmpty())
+                            {
+                                stopwatch.Start();
+                                bool isSeatAvailable = _eventBlockManager.IsBlockAllocationSeatAvailable(newlySelectedGroupPlayers.Count, eventScheduleBlockID, sqlConnectionObj: sqlConnectionObj);
+                                stopwatch.Stop();
+                                LoggingManager.WriteInfo($"Time spent in getting seat available status for block : {stopwatch.ElapsedMilliseconds} milliseconds");
+                                stopwatch.Reset();
+                                if (isSeatAvailable)
+                                {
+
+                                    Parallel.ForEach(newlySelectedGroupPlayers, (player) =>
+                                    {
+                                        this.AddValidPlayerToBlockAllocation(newPlayersToBeAssigned, lstPlayeridsToAssignOffer, player);
+                                    });
+
+                                    stopwatch.Start();
+                                    bool passed = _dal.InsertEventInvitations(new Dictionary<string, BlockAllocation>(newPlayersToBeAssigned), sqlConnectionObj: sqlConnectionObj);
+                                    stopwatch.Stop();
+                                    LoggingManager.WriteInfo($"Time spent in marking players' status as RSVP : {stopwatch.ElapsedMilliseconds} milliseconds");
+                                    stopwatch.Reset();
+
+                                    if (passed)
+                                    {
+                                        stopwatch.Start();
+                                        PatronOffer patronOffer = this.CreatePatronOfferObj(sqlConnectionObj: sqlConnectionObj);
+                                        stopwatch.Stop();
+                                        LoggingManager.WriteInfo($"Time spent in creating Offer detail : {stopwatch.ElapsedMilliseconds} milliseconds");
+                                        stopwatch.Reset();
+                                        if (lstPlayeridsToAssignOffer.Any() && patronOffer != null)
+                                        {
+                                            stopwatch.Start();
+                                            patronOffer.PlayerIds = ConversionHelper.ToDataTable(lstPlayeridsToAssignOffer.ToList<OfferInsertPlayer>());
+                                            DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer, sqlConnectionObj: sqlConnectionObj);
+
+                                            if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
+                                                ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
+                                            stopwatch.Stop();
+                                            LoggingManager.WriteInfo($"Time spent in assigning offers to players : {stopwatch.ElapsedMilliseconds} milliseconds");
+                                            stopwatch.Reset();
+
+                                        }
+
+                                        stopwatch.Start();
+                                        this.CreateUpdateGroupEventBlockBenefits(eventScheduleBlockID, newlySelectedGroupIds);
+                                        stopwatch.Stop();
+                                        LoggingManager.WriteInfo($"Time spent in creating mapping of assigned groups with Block : {stopwatch.ElapsedMilliseconds} milliseconds");
+                                        stopwatch.Reset();
+                                    }
+                                    else
+                                    {
+                                        transactionScope.Dispose();
+                                        lblListMessage.Text = NOT_SAVED;
+                                        lblListMessage.ForeColor = System.Drawing.Color.Red;
+                                    }
+                                }
+                                else
+                                {
+                                    transactionScope.Dispose();
+                                    lblErorUpdateStatus.Text = Localize("lblSeatNotAvailErrMsg");
+                                    lblListMessage.Text = Localize("lblSeatNotAvailErrMsg");
+                                    lblListMessage.ForeColor = System.Drawing.Color.Red;
+                                }
+                            }
+                            else
+                            {
+                                transactionScope.Dispose();
+                                lblListMessage.Text = "Selected Groups don't have valid players to add into event block.";
+                                //lblListMessage.ForeColor = System.Drawing.Color.Red;
+                            }
+
+                            if (!removedGroupPlayers.IsNullOrEmpty())
+                            {
+                                if (lstPlayeridsToRemoveOffer.Any())
+                                {
+                                    stopwatch.Start();
+
+                                    DataTable dtRemovedGroupIds = new DataTable();
+                                    dtRemovedGroupIds.Columns.Add("GroupMasterID", typeof(int));
+                                    removedGroupIds.ForEach(x=>
+                                    {
+                                        var row = dtRemovedGroupIds.NewRow();
+                                        row[0] = x.ToString();
+                                        dtRemovedGroupIds.Rows.Add(row);
+                                    });
+                                    DataTable dtPlayerIds = ConversionHelper.ToDataTable(new List<OfferRemovePlayer>());
+                                    DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, eventScheduleBlockID, dtRemovedGroupIds);
+
+                                    if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
+                                        ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, txtOffer.Text);
+
+                                    stopwatch.Stop();
+                                    LoggingManager.WriteInfo($"Time spent in removing offers from players : {stopwatch.ElapsedMilliseconds} milliseconds");
+                                    stopwatch.Reset();
+                                }
+
+                                stopwatch.Start();
+                                this.CreateUpdateGroupEventBlockBenefits(eventScheduleBlockID, newlySelectedGroupIds);
+                                stopwatch.Stop();
+                                LoggingManager.WriteInfo($"Time spent in creating mapping of assigned groups with Block : {stopwatch.ElapsedMilliseconds} milliseconds");
+                                stopwatch.Reset();
+                            }
+
+                            lblListMessage.Text = PLAYER_UPLOAD_SUCCESSFULLY;
+                            lblListMessage.ForeColor = System.Drawing.Color.Green;
+                            BindInvitedPlayers(eventScheduleBlockID);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        LoggingManager.WriteError(ex.ToString());
+                        transactionScope.Dispose();
+                        lblListMessage.Text = "Error occurred..";
+                    }
+                }
+            }
+
+
+
+
+            btnCancelGroupPopup_Click(sender, e);
+
+        }
 
         protected void uc_CustomDataList_Deleting(object sender, EventArgs e)
-        { }
+        {
+            try
+            {
+                DataListItem data = (DataListItem)(((System.Web.UI.Control)(sender)).Parent);
+                HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
+                int.TryParse(hdnDataKeyValue.Value, out var groupId);
+                uc_GroupSearchView.GroupMasterIds.Remove(groupId);
+                uc_GroupSearchView.btnSearchResult_Click(null, null);
+                UserSelectedGroupModels.RemoveAll(x => x.GroupMasterID.Equals(groupId));
+                //SelectedGroupModels = SelectedGroupModels;
+                //UpdateGroupDDL();
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+        }
 
         protected void btnAddGroup_Click(object sender, EventArgs e)
-        { }
+        {
+            lblMessage.Text = string.Empty;
+            uc_GroupSearchView.SelectedGroups = null;
+            uc_GroupSearchView.btnSearchResult_Click(sender, e);
+            lblListMessage.Text = string.Empty;
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAddOrImportPopup');", true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
+        }
 
         #endregion
 
@@ -1701,11 +2006,11 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// Binds the data.
         /// </summary>
-        private void BindData()
+        private List<EventBlockDetail> BindData()
         {
+            List<EventBlockDetail> lstBlockDetails = new List<EventBlockDetail>();
             try
             {
-                List<EventBlockDetail> lstBlockDetails = new List<EventBlockDetail>();
                 lstBlockDetails = _eventBlockManager.GetEventBlockDetail(eventScheduleBlockID);
                 if (lstBlockDetails.Count > 0)
                 {
@@ -1810,8 +2115,10 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             catch (Exception ex)
-            { ErrorLoggerDAL.ErrorLog("btnWaitingList_Click", "ViewBlock", ex.Message); }
-
+            {
+                LoggingManager.WriteError(ex.ToString());
+            }
+            return lstBlockDetails;
         }
 
         /// <summary>
@@ -2032,6 +2339,209 @@ namespace ATI.Loyalty.WebApp
             return bucketTransaction;
         }
 
+        private void UpdateGroupDDL(List<GroupModel> groupModels)
+        {
+            ddlGroups.DataSource = groupModels;
+            ddlGroups.DisplayFieldName = "GroupName";
+            ddlGroups.DataKeyName = "GroupMasterID";
+            ddlGroups.DataBind();
+        }
+
+        private void UpdateSelectedGroupList(List<GroupModel> selectedGroupModels)
+        {
+            if (selectedGroupModels == null)
+            {
+                var selectedGroups = this.GetGroupEventBlockBenefits(eventScheduleBlockID);
+                selectedGroupModels = new List<GroupModel>();
+                if (!selectedGroups.IsNullOrEmpty())
+                {
+                    uc_GroupSearchView.GroupMasterIds = selectedGroups.Select(x => x.GroupMasterID).ToList<int>();
+                    selectedGroups.ForEach(x =>
+                    {
+                        selectedGroupModels.Add(new GroupModel() { GroupMasterID = x.GroupMasterID, GroupName = x.GroupName });
+                    });
+                }
+                else
+                {
+                    uc_GroupSearchView.GroupMasterIds = new List<int>();
+                }
+            }
+
+
+            this.UpdateGroupDDL(selectedGroupModels);
+        }
+
+        private int CreateUpdateGroupEventBlockBenefits(long eventScheduleBlockID, List<int> groupMasterIds)
+        {
+            int result = 1;
+            try
+            {
+                List<GroupMasterBenefits> masterBenefits = ApiHelper.RestApiAccess.GetMasterBenefits();
+                var benefitId = masterBenefits?.FirstOrDefault(x => x.BenefitName.Equals("Event Block", StringComparison.InvariantCultureIgnoreCase))?.BenefitID;
+                if (benefitId != null)
+                {
+                    GroupOptionBenefitRequest groupOptionBenefitRequest = new GroupOptionBenefitRequest();
+                    groupOptionBenefitRequest.BenefitDateTime = DateTime.Now;
+                    groupOptionBenefitRequest.GroupBenefits = new List<GroupBenefit>() { new GroupBenefit()
+                            {
+                                BenefitID = benefitId.Value,
+                                OtherBenefitTypeID = eventScheduleBlockID
+                            }};
+                    groupOptionBenefitRequest.GroupMasterIDs = groupMasterIds;
+                    groupOptionBenefitRequest.IsMultiGroupAllowed = true;
+                    var res = ApiHelper.RestApiAccess.AddGroupOptionBenefits(groupOptionBenefitRequest);
+                }
+            }
+            catch (Exception ex)
+            {
+                result = -1;
+                LoggingManager.WriteError(ex.ToString());
+            }
+            return result;
+        }
+
+        private List<Group> GetGroupEventBlockBenefits(long eventScheduleBlockID)
+        {
+            List<Group> groups = new List<Group>();
+            try
+            {
+                List<GroupMasterBenefits> masterBenefits = ApiHelper.RestApiAccess.GetMasterBenefits();
+                var benefitId = masterBenefits?.FirstOrDefault(x => x.BenefitName.Equals("Event Block", StringComparison.InvariantCultureIgnoreCase))?.BenefitID;
+                if (benefitId.HasValue)
+                {
+                    var res = ApiHelper.RestApiAccess.GetGroups(new Models.BO.Filter.Group.GroupFilter() { BenefitId = benefitId.GetValueOrDefault(), OtherBenefitTypeId = eventScheduleBlockID });
+                    if (!res.IsNullOrEmpty())
+                    {
+                        groups.AddRange(res);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString());
+            }
+            return groups;
+        }
+
+        private bool IsValidGroupPlayer(EventBlockGroupPlayer groupPlayer, List<Restrictions> restrictionsToValidate, List<int> removedGroupMasterIds)
+        {
+            bool isValid = false;
+            string univPlayerId = groupPlayer.UniversalPlayerID.Trim();
+            long playerID = groupPlayer.Id;
+            if (playerID != 0
+                && (removedGroupMasterIds.IsNullOrEmpty()
+                || !removedGroupMasterIds.Contains(groupPlayer.GroupMasterId)))
+            {
+                // Check if player is already associated to this event block, if yes, then will not re-add
+                long existingplayerCounts = _dal.CheckPlayerCounts(univPlayerId, eventScheduleBlockID);
+                if (existingplayerCounts == 0)
+                {
+                    bool isPlayerTierValid = IsPlayerTierValid(univPlayerId);
+                    if (isPlayerTierValid)
+                    {
+                        PlayerManager objPM = new PlayerManager();
+                        bool tempPlayer = objPM.IsTempPlayer(playerID);
+                        if (!tempPlayer)
+                        {
+                            bool deceased = objPM.PlayerDeceased(playerID);
+                            if (!deceased)
+                            {
+                                bool archived = objPM.PlayerArchived(playerID);
+                                if (!archived)
+                                {
+                                    MergeAccountInquiryManager objMergeInquiryMgr = new MergeAccountInquiryManager();
+                                    bool mergeVictim = objMergeInquiryMgr.IsPlayerMergeVictim(playerID);
+                                    if (!mergeVictim)
+                                    {
+                                        List<PlayerRestriction> playerRestrictions = this.GetPlayerRestrictions(playerID, PropertyId, restrictionsToValidate, _objGroupPermission.DAPOVERRIDE);
+                                        if (!playerRestrictions.Any(x => x.IsRestricted))
+                                        {
+                                            isValid = true;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            return isValid;
+        }
+
+        private void AddValidPlayerToBlockAllocation(ConcurrentDictionary<string, BlockAllocation> playerBlockAllocationMapping, ConcurrentBag<OfferInsertPlayer> lstPlayeridsToAssignOffer, EventBlockGroupPlayer groupPlayer)
+        {
+            string univPlayerId = groupPlayer.UniversalPlayerID.Trim();
+            long playerID = groupPlayer.Id;
+            lstPlayeridsToAssignOffer.Add(new OfferInsertPlayer()
+            {
+                PlayerId = playerID,
+                GroupMasterID = groupPlayer.GroupMasterId
+            });
+            if (!playerBlockAllocationMapping.ContainsKey(univPlayerId))
+            {
+                playerBlockAllocationMapping.TryAdd(univPlayerId, new BlockAllocation()
+                {
+                    Blacklist = false,
+                    EventScheduleBlockID = eventScheduleBlockID,
+                    UniversalPlayerID = univPlayerId,
+                    PlayerID = playerID,
+                    CreatedBy = _objGetSessionInfo.LoginName,
+                    AllocationStatusID = 1,
+                    AllocationCount = 1,
+                    GroupMasterID = groupPlayer.GroupMasterId
+                });
+            }
+            else
+            {
+                playerBlockAllocationMapping[univPlayerId] = new BlockAllocation()
+                {
+                    Blacklist = false,
+                    EventScheduleBlockID = eventScheduleBlockID,
+                    UniversalPlayerID = univPlayerId,
+                    PlayerID = playerID,
+                    CreatedBy = _objGetSessionInfo.LoginName,
+                    AllocationStatusID = 1,
+                    AllocationCount = 1,
+                    GroupMasterID = groupPlayer.GroupMasterId
+                };
+            }
+        }
+
+        private string GetSuffix(string suffix)
+        {
+            if (string.IsNullOrEmpty(suffix))
+            {
+                suffix = string.Empty;
+            }
+            string Suffix = suffix;
+            if (suffix.Equals("N/A", StringComparison.OrdinalIgnoreCase) || suffix.Equals("None", StringComparison.OrdinalIgnoreCase))
+            {
+                Suffix = string.Empty;
+            }
+            return Suffix;
+        }
+
+        private List<EventBlockGroupPlayer> GetPatronsFromServer(int groupMasterId, string PlayerIds = "", int top = 50, int skip = 0)
+        {
+            List<EventBlockGroupPlayer> players = new List<EventBlockGroupPlayer>();
+            IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(groupMasterId, PlayerIds, top, skip);
+            if (result != null && result.Count() > 0)
+            {
+                players = result.Select(s => new EventBlockGroupPlayer()
+                {
+                    Id = s.PlayerID.GetValueOrDefault(),
+                    UniversalPlayerID = s.UniversalPlayerID,
+                    PlayerName = $"{s.FirstName} {s.MiddleName} {s.LastName} " + GetSuffix(s.Suffix),
+                    IsEarner = s.IsEarner.GetValueOrDefault(),
+                    IsRedeemer = s.IsRedeemer.GetValueOrDefault(),
+                    GroupMasterId = groupMasterId
+                }).ToList();
+                players = players.OrderBy(p => p.PlayerName).ToList();
+            }
+            return players;
+        }
+
         #endregion
 
         #region " Public methods"
@@ -2112,6 +2622,13 @@ namespace ATI.Loyalty.WebApp
             _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
-        }        
+        }
+
+        private List<PlayerRestriction> GetPlayerRestrictions(long playerId, long propertyId, List<Restrictions> restrictions, bool overrideRestriction)
+        {
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
+            List<PlayerRestriction> playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, string.Empty, restrictions, DateTime.Now, overrideRestriction);
+            return playerRestricted;
+        }
     }
 }
