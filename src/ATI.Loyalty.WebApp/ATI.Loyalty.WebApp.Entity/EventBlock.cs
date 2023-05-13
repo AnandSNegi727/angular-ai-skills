@@ -158,6 +158,7 @@ namespace Entity
         public DateTime? CreatedDate { get; set; }
         public string UpdatedBy { get; set; }
         public DateTime? UpdatedDate { get; set; }
+        public int GroupMasterID { get; set; }
     }
 
     [Serializable]
