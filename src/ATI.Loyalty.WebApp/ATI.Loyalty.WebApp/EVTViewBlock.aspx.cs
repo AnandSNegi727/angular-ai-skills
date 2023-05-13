@@ -1,3 +1,32 @@
+using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketView;
+using Ati.Buckets.Models.BO.Comp;
+using Ati.Buckets.Models.BO.Point;
+using Ati.Buckets.Models.Enums;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Business.PlayerArchiveModels;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Resources;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.WebApp.Utitlity;
+using BUSINESS;
+using BUSINESS.DAL;
+using BUSINESS.Enums;
+using BUSINESS.Manager;
+using BUSINESS.Utility;
+using Entity;
+using Infragistics.Web.UI.GridControls;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -7,36 +36,6 @@ using System.Linq;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using Ati.Buckets.Models.BO.BucketStore;
-using Ati.Buckets.Models.BO.BucketView;
-using Ati.Buckets.Models.BO.Comp;
-using Ati.Buckets.Models.BO.Point;
-using Ati.Buckets.Models.Enums;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using BUSINESS;
-using BUSINESS.DAL;
-using BUSINESS.Enums;
-using BUSINESS.Utility;
-using Entity;
-using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.CommonBase;
-using ATI.Loyalty.WebApp.CommonHelper;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Utils;
-using ATI.Loyalty.WebApp.Utitlity;
-using Infragistics.Web.UI.GridControls;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
-using ATI.Loyalty.WebApp.Resources;
-using BUSINESS.Manager;
-using ATI.Loyalty.Common.Business.Utilities;
-using ATI.Loyalty.WebApp.Business.PlayerArchiveModels;
-using ATI.Loyalty.WebApp.Common;
-using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -1392,8 +1391,8 @@ namespace ATI.Loyalty.WebApp
 
                     if (objDictionary.Any())
                     {
-                        long id = _dal.InsertEventInvitations(objDictionary);
-                        if (id == 0)
+                        bool saved = _dal.InsertEventInvitations(objDictionary);
+                        if (!saved)
                         {
                             lblListMessage.Text = NOT_SAVED;
                         }
@@ -1511,9 +1510,8 @@ namespace ATI.Loyalty.WebApp
 
                         if (!_TempPlayer && !playerRestriction.IsRestricted && !_Deceased && !_MergeVictim && !_Archived)
                         {
-                            long id = _dal.InsertEventInvitations(new Dictionary<string, BlockAllocation> { { entity.UniversalPlayerID, entity } });
-
-                            if (id == 0)
+                            bool saved = _dal.InsertEventInvitations(new Dictionary<string, BlockAllocation> { { entity.UniversalPlayerID, entity } });
+                            if (!saved)
                             {
                                 lblListMessage.Text = PLAYER_ADDED_FAILED;
                             }

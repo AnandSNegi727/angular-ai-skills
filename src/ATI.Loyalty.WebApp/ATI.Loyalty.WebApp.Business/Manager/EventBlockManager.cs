@@ -6,6 +6,7 @@ using BUSINESS.DAL;
 using BUSINESS.Interfaces;
 using Entity;
 using ATI.Loyalty.WebApp.Entity;
+using System.Data.SqlClient;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -239,10 +240,10 @@ namespace ATI.Loyalty.WebApp.Business
         /// </summary>
         /// <param name="eventScheduleBlockId">The event schedule block identifier.</param>
         /// <returns></returns>
-        public List<EventBlockDetail> GetEventBlockDetail(long eventScheduleBlockId)
+        public List<EventBlockDetail> GetEventBlockDetail(long eventScheduleBlockId, SqlConnection sqlConnectionObj = null)
         {
             _ = new List<EventBlockDetail>();
-            List<EventBlockDetail> objList = _eventBlockDal.GetEventBlockDetail(eventScheduleBlockId);
+            List<EventBlockDetail> objList = _eventBlockDal.GetEventBlockDetail(eventScheduleBlockId, sqlConnectionObj: sqlConnectionObj);
             return objList;
         }
 
@@ -266,9 +267,9 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="UpdatedBy">The updated by.</param>
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        public decimal UpdateWaitListStatus(long eventScheduleId, long AllocationStatusID, List<long> PlayerIDs, string UpdatedBy, long? transactionId = null, List<int> groupMasterIds = null)
+        public decimal UpdateWaitListStatus(long eventScheduleId, long AllocationStatusID, List<long> PlayerIDs, string UpdatedBy, long? transactionId = null, List<int> groupMasterIds = null, SqlConnection sqlConnectionObj = null)
         {
-            return _eventBlockDal.UpdateWaitListStatus(eventScheduleId, AllocationStatusID, PlayerIDs, UpdatedBy, transactionId);
+            return _eventBlockDal.UpdateWaitListStatus(eventScheduleId, AllocationStatusID, PlayerIDs, UpdatedBy, transactionId, groupMasterIds : groupMasterIds, sqlConnectionObj: sqlConnectionObj);
         }
 
         /// <summary>
@@ -279,9 +280,9 @@ namespace ATI.Loyalty.WebApp.Business
         /// <returns>
         ///   <c>true</c> if [is block allocation seat available] [the specified request count]; otherwise, <c>false</c>.
         /// </returns>
-        public bool IsBlockAllocationSeatAvailable(int RequestCount, long eventScheduleBlockId)
+        public bool IsBlockAllocationSeatAvailable(int RequestCount, long eventScheduleBlockId, SqlConnection sqlConnectionObj = null)
         {
-            return _eventBlockDal.IsBlockAllocationSeatAvailable(RequestCount, eventScheduleBlockId);
+            return _eventBlockDal.IsBlockAllocationSeatAvailable(RequestCount, eventScheduleBlockId, sqlConnectionObj: sqlConnectionObj);
         }
 
         /// <summary>

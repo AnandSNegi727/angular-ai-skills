@@ -1,15 +1,11 @@
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using BUSINESS.Interfaces;
+using Entity;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Data;
-using BUSINESS.Interfaces;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.BusinessObjects;
-using ATI.Loyalty.Common.Business.Utilities;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
-using ATI.Loyalty.Common.Data;
-using Entity;
+using System.Data.SqlClient;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -133,9 +129,9 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="OfferMasterID">The offer master identifier.</param>
         /// <param name="propertyIDs">The property i ds.</param>
         /// <returns></returns>
-        public DataSet GetOfferDetail(long PlayerOfferID, long OfferMasterID, string propertyIDs)
+        public DataSet GetOfferDetail(long PlayerOfferID, long OfferMasterID, string propertyIDs, SqlConnection sqlConnectionObj = null)
         {
-            return _dashboardOfferDAL.GetOfferDetail(PlayerOfferID, OfferMasterID, propertyIDs);
+            return _dashboardOfferDAL.GetOfferDetail(PlayerOfferID, OfferMasterID, propertyIDs, sqlConnectionObj : sqlConnectionObj);
         }
         /// <summary>
         /// Gets the offer exculsion.
@@ -312,10 +308,10 @@ namespace ATI.Loyalty.WebApp.Business
         /// </summary>
         /// <param name="patronOffer"></param>
         /// <returns>dataset containg the error results during assignment if any</returns>
-        public DataSet AssignSameOffertoMultiplePatron(PatronOffer patronOffer)
+        public DataSet AssignSameOffertoMultiplePatron(PatronOffer patronOffer, SqlConnection sqlConnectionObj = null)
 
         {
-            return _dashboardOfferDAL.USP_PlayerOfferBulkUpload_Ins(patronOffer);
+            return _dashboardOfferDAL.USP_PlayerOfferBulkUpload_Ins(patronOffer, sqlConnectionObj : sqlConnectionObj);
         }
         /// <summary>
         ///  remove an offer from multiple players
@@ -326,9 +322,9 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="sourcePropertyID"></param>
         /// <param name="authorizerID"></param>
         /// <returns></returns>
-        public DataSet RemoveOfferFromMultiPlePlayers(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId, long eventScheduleBlockID, DataTable groupMasterIDs)
+        public DataSet RemoveOfferFromMultiPlePlayers(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId, long eventScheduleBlockID, DataTable groupMasterIDs, SqlConnection sqlConnectionObj = null)
         {
-            return _dashboardOfferDAL.USP_PlayerOfferBulk_upd(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource,ipAddress,comment,reasonId,overrideTypeId, eventScheduleBlockID, groupMasterIDs);
+            return _dashboardOfferDAL.USP_PlayerOfferBulk_upd(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource,ipAddress,comment,reasonId,overrideTypeId, eventScheduleBlockID, groupMasterIDs, sqlConnectionObj : sqlConnectionObj);
         }
         #endregion
     }

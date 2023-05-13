@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 
 namespace Entity
 {
@@ -179,6 +177,7 @@ namespace Entity
         public string DateWaitList { get; set; }
         public string AllocationStatus { get; set; }
         public bool Check { get; set; }
+        public string GroupName { get; set; }
     }
 
     [Serializable]
