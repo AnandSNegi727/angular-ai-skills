@@ -260,6 +260,18 @@ namespace ATI.Loyalty.WebApp
             set { ViewState["_eventID"] = value; }
         }
 
+        private List<GroupModel> UserChangedSelectedGroupModels
+        {
+            get => (ViewState["UserChangedSelectedGroupModels"] != null) ? (List<GroupModel>)ViewState["UserChangedSelectedGroupModels"] : null;
+            set => ViewState["UserChangedSelectedGroupModels"] = value;
+        }
+
+        private List<GroupModel> DatabaseSavedSelectedGroupModels
+        {
+            get => (ViewState["DatabaseSavedSelectedGroupModels"] != null) ? (List<GroupModel>)ViewState["DatabaseSavedSelectedGroupModels"] : null;
+            set => ViewState["DatabaseSavedSelectedGroupModels"] = value;
+        }
+
         /// <summary>
         /// Gets or sets the offer search identifier.
         /// </summary>
@@ -1285,6 +1297,26 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        protected void btnFail_Click(object sender, EventArgs e)
+        {
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divFailModalPopup');", true);
+        }
+
+        protected void btnCancelGroupPopup_Click(object sender, EventArgs e)
+        { }
+
+        protected void btnSelect_Click(object sender, EventArgs e)
+        { }
+
+        protected void btnSaveGroup_Click(object sender, EventArgs e)
+        { }
+
+        protected void uc_CustomDataList_Deleting(object sender, EventArgs e)
+        { }
+
+        protected void btnAddGroup_Click(object sender, EventArgs e)
+        { }
+
         #endregion
 
         #region " Add / Import Player(s)"
@@ -2080,11 +2112,6 @@ namespace ATI.Loyalty.WebApp
             _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
-        }
-
-        protected void btnFail_Click(object sender, EventArgs e)
-        {
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divFailModalPopup');", true);
-        }
+        }        
     }
 }
