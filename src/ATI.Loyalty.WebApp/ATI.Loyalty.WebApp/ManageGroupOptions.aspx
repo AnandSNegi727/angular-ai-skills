@@ -106,7 +106,7 @@
                                                                                     OnDeleting="uc_CustomDataListAward_Deleting"/>
                                                                             </div>
                                                                             <div class="col-2">
-                                                                                <asp:Button ID="btnAddAward" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server"  Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_CHANGE_AWARD%>' OnClick="btnAddAward_Click" />
+                                                                                <asp:Button ID="btnAddAward" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server"  Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_UPDATE_AWARD%>' OnClick="btnAddAward_Click" />
                                                                             </div>
                                                                         </div>
 
@@ -161,7 +161,7 @@
                                                                                     OnDeleting="uc_CustomDataListOffer_Deleting" />
                                                                             </div>
                                                                             <div class="col-2">
-                                                                                <asp:Button ID="btnAddOffer" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_CHANGE_OFFER%>' OnClick="btnAddOffer_Click" />
+                                                                                <asp:Button ID="btnAddOffer" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_UPDATE_OFFER%>' OnClick="btnAddOffer_Click" />
                                                                             </div>
                                                                         </div>
 

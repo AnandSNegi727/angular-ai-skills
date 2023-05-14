@@ -123,8 +123,8 @@
   <data name="ADDUPDATE" xml:space="preserve">
     <value>Add/Update</value>
   </data>
-  <data name="ADD_CHANGE_OFFER" xml:space="preserve">
-    <value>Add/Change Offer</value>
+  <data name="ADD_UPDATE_OFFER" xml:space="preserve">
+    <value>Add/Update Offer</value>
   </data>
   <data name="AWARDS" xml:space="preserve">
     <value>Awards</value>
@@ -357,8 +357,8 @@
   <data name="VENUE_ERROR" xml:space="preserve">
     <value>Please select the venue</value>
   </data>
-  <data name="ADD_CHANGE_AWARD" xml:space="preserve">
-    <value>Add/Change Award</value>
+  <data name="ADD_UPDATE_AWARD" xml:space="preserve">
+    <value>Add/Update Award</value>
   </data>
   <data name="AWARD_SEARCH" xml:space="preserve">
     <value>Award Search</value>
