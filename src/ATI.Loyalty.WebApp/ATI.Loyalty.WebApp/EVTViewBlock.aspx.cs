@@ -351,9 +351,6 @@ namespace ATI.Loyalty.WebApp
                 {
                     lstBlockDetails = BindData();
                 }
-
-                //UpdateSelectedGroupList(null);
-                //UserSelectedGroupModels = DatabaseSavedSelectedGroupModels;
             }
 
             if (lstBlockDetails.IsNullOrEmpty() && eventScheduleBlockID > 0)
