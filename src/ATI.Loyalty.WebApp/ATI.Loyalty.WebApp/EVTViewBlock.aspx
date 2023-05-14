@@ -735,7 +735,7 @@
                                 <div class="col-3">
                                     <div class="row">
                                         <div class="col-md-3 offset-md-2 mb-1">
-                                            <asp:Button ID="btnAddGroup" OnClick="btnAddGroup_Click" Text="Add/Remove Groups" runat="server" CssClass="btn btn-sm btn-primary" />
+                                            <asp:Button ID="btnAddGroup" OnClick="btnAddGroup_Click" Text="<%$Resources:AddRemoveGroups %>" runat="server" CssClass="btn btn-sm btn-primary" />
                                         </div>
                                         
                                     </div>
@@ -792,7 +792,7 @@
            <div class="modal-dialog" style="max-width:2000px">
                 <div class="modal-content">
                     <div class="modal-header bg-info">
-                        <h4 class="modal-title">Select Groups</h4>
+                        <h4 class="modal-title"><asp:Literal runat="server" Text="<%$Resources:SelectGroups%>" /></h4>
                     </div>
                     <div class="modal-body">
                         <div class="row">
@@ -804,7 +804,7 @@
                         <div class="row">
                             <div class="col-12 text-right">
                                 <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:Global,Cancel %>" ToolTip="<%$Resources:Global,Cancel %>" />
-                                <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClick="btnSelect_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Global,Select %>" ToolTip="<%$Resources:Global,Select %>" />
+                                <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClick="btnSelectGroup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Global,Select %>" ToolTip="<%$Resources:Global,Select %>" />
                             </div>
                         </div>
                     </div>

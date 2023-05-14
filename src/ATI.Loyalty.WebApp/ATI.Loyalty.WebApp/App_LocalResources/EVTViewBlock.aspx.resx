@@ -363,4 +363,22 @@
   <data name="UPLOAD_ERROR" xml:space="preserve">
     <value>Player data uploaded with errors</value>
   </data>
+  <data name="OfferNotAssignedRemoved" xml:space="preserve">
+    <value>Error while assigning/removing offers from player(s) of group(s).</value>
+  </data>
+  <data name="PlayersAssignedRemovedSuccessfully" xml:space="preserve">
+    <value>Selected Groups' Player(s) have been added/removed Successfully.</value>
+  </data>
+  <data name="Select_Unselect_Groups" xml:space="preserve">
+    <value>Please select/deselect any group first.</value>
+  </data>
+  <data name="SOMETHING_WENT_WRONG" xml:space="preserve">
+    <value>Something went wrong. Please try again later and see logs.</value>
+  </data>
+  <data name="AddRemoveGroups" xml:space="preserve">
+    <value>Add/Remove Groups</value>
+  </data>
+  <data name="SelectGroups" xml:space="preserve">
+    <value>Select Groups</value>
+  </data>
 </root>

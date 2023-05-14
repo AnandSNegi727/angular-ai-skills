@@ -150,6 +150,10 @@ namespace BUSINESS.DAL
                 {
                     try
                     {
+                        if (!objSqlCon.State.Equals(ConnectionState.Open))
+                        {
+                            objSqlCon.Open();
+                        }
                         saved = InsertEventInvitationsExecute(eventInvitations, objSqlCon, sqlTransaction);
                     }
                     catch (Exception ex)

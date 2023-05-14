@@ -245,7 +245,7 @@ namespace ATI.Loyalty.WebApp.Business
         public List<EventBlockDetail> GetEventBlockDetail(long eventScheduleBlockId, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null)
         {
             _ = new List<EventBlockDetail>();
-            List<EventBlockDetail> objList = _eventBlockDal.GetEventBlockDetail(eventScheduleBlockId, sqlConnectionObj: sqlConnectionObj, sqlTransaction);
+            List<EventBlockDetail> objList = _eventBlockDal.GetEventBlockDetail(eventScheduleBlockId, sqlConnectionObj: sqlConnectionObj, sqlTransaction: sqlTransaction);
             return objList;
         }
 

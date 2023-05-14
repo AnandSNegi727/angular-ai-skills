@@ -32,6 +32,7 @@ using Infragistics.Web.UI.GridControls;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Globalization;
@@ -351,17 +352,19 @@ namespace ATI.Loyalty.WebApp
                     lstBlockDetails = BindData();
                 }
 
-                if (lstBlockDetails.IsNullOrEmpty() && eventScheduleBlockID > 0)
-                {
-                    lstBlockDetails = _eventBlockManager.GetEventBlockDetail(eventScheduleBlockID);
-                }
+                //UpdateSelectedGroupList(null);
+                //UserSelectedGroupModels = DatabaseSavedSelectedGroupModels;
+            }
 
-                if (!lstBlockDetails.IsNullOrEmpty())
-                {
-                    uc_GroupSearchView.StartDate = lstBlockDetails[0].ScheduleStartTime.ToString("d", CultureInfo.InvariantCulture);
-                    uc_GroupSearchView.EndDate = lstBlockDetails[0].ScheduleEndTime.ToString("d", CultureInfo.InvariantCulture);
-                    UpdateSelectedGroupList(null);
-                }
+            if (lstBlockDetails.IsNullOrEmpty() && eventScheduleBlockID > 0)
+            {
+                lstBlockDetails = _eventBlockManager.GetEventBlockDetail(eventScheduleBlockID);
+            }
+
+            if (!lstBlockDetails.IsNullOrEmpty())
+            {
+                uc_GroupSearchView.StartDate = lstBlockDetails[0].ScheduleStartTime.ToString("d", CultureInfo.InvariantCulture);
+                uc_GroupSearchView.EndDate = lstBlockDetails[0].ScheduleEndTime.ToString("d", CultureInfo.InvariantCulture);
             }
 
             BindWaitingList();
@@ -380,6 +383,8 @@ namespace ATI.Loyalty.WebApp
         {
             lblMessage.Text = "";
             BindInvitedPlayers(eventScheduleBlockID);
+            UpdateSelectedGroupList(null);
+            UserSelectedGroupModels = DatabaseSavedSelectedGroupModels;
             txtConfirmationBox.Text = string.Empty;
             txtTourName.Text = string.Empty;
             lblListMessage.Text = string.Empty;
@@ -1235,7 +1240,7 @@ namespace ATI.Loyalty.WebApp
             this.NavigatingToAddImportPopupFromGroupPopup(null);
         }        
 
-        protected void btnSelect_Click(object sender, EventArgs e)
+        protected void btnSelectGroup_Click(object sender, EventArgs e)
         {
             UserSelectedGroupModels = new List<GroupModel>();
             if (!uc_GroupSearchView.SelectedGroups.IsNullOrEmpty())
@@ -1251,7 +1256,8 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnSaveGroup_Click(object sender, EventArgs e)
-        {   
+        {
+            lblListMessage.Text = string.Empty;
             ConcurrentBag<OfferRemovePlayer> lstPlayeridsToRemoveOffer = new ConcurrentBag<OfferRemovePlayer>();
             ConcurrentBag<EventBlockGroupPlayer> newlySelectedGroupPlayers = new ConcurrentBag<EventBlockGroupPlayer>();
             ConcurrentBag<EventBlockGroupPlayer> removedGroupPlayers = new ConcurrentBag<EventBlockGroupPlayer>();            
@@ -1274,7 +1280,7 @@ namespace ATI.Loyalty.WebApp
                 newlySelectedGroupIds = this.ValidateSelectedGroups(newlySelectedGroupPlayers, removedGroupIds, userSelectedGroups, restrictionsToValidate);
                 if (newlySelectedGroupPlayers.IsNullOrEmpty() && removedGroupPlayers.IsNullOrEmpty())
                 {
-                    lblListMessage.Text = "Please select/deselect any group";
+                    lblListMessage.Text = Localize("Select_Unselect_Groups");
                     lblListMessage.ForeColor = System.Drawing.Color.Red;
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
@@ -1284,7 +1290,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex.ToString());
-                lblListMessage.Text = SOMETHING_WENT_WRONG;
+                lblListMessage.Text = Localize("SOMETHING_WENT_WRONG");
                 lblListMessage.ForeColor = System.Drawing.Color.Red;
                 return;
             }
@@ -1299,14 +1305,14 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                lblListMessage.Text = string.Empty;
                 DataListItem data = (DataListItem)(((System.Web.UI.Control)(sender)).Parent);
                 HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
                 int.TryParse(hdnDataKeyValue.Value, out var groupId);
                 uc_GroupSearchView.GroupMasterIds.Remove(groupId);
                 uc_GroupSearchView.btnSearchResult_Click(null, null);
                 UserSelectedGroupModels.RemoveAll(x => x.GroupMasterID.Equals(groupId));
-                //SelectedGroupModels = SelectedGroupModels;
-                //UpdateGroupDDL();
+                this.UpdateSelectedGroupList(UserSelectedGroupModels);
             }
             catch (Exception ex)
             {
@@ -1316,7 +1322,6 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddGroup_Click(object sender, EventArgs e)
         {
-            lblMessage.Text = string.Empty;
             lblListMessage.Text = string.Empty;
             uc_GroupSearchView.SelectedGroups = null;
             uc_GroupSearchView.btnSearchResult_Click(sender, e);            
@@ -2291,9 +2296,17 @@ namespace ATI.Loyalty.WebApp
             ConcurrentDictionary<string, BlockAllocation> newPlayersToBeAssigned = new ConcurrentDictionary<string, BlockAllocation>();
             bool added = false;
             bool removed = false;
+            objSessionInfo = (SessionInfo)Session["UserSessionData"];
+            int timeout = 300;
+            if (ConfigurationManager.AppSettings["BulkConnectionTimeout"] != null)
+                timeout = Convert.ToInt32(ConfigurationManager.AppSettings["BulkConnectionTimeout"].ToString());
+#if DEBUG
+            timeout = 3600;
+#endif
+
             string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             SqlConnectionStringBuilder sqlConnectionStringBuilder = new SqlConnectionStringBuilder(strConnectionString);
-            sqlConnectionStringBuilder.ConnectTimeout = 3600;
+            sqlConnectionStringBuilder.ConnectTimeout = timeout;
             using (SqlConnection sqlConnectionObj = new SqlConnection(sqlConnectionStringBuilder.ConnectionString))
             {
                 if (sqlConnectionObj.State != ConnectionState.Open)
@@ -2302,12 +2315,12 @@ namespace ATI.Loyalty.WebApp
                 {
                     try
                     {
-                        decimal result = 0;
+                        decimal result = 0;                        
                         if (!removedGroupIds.IsNullOrEmpty())
                         {
                             result = _eventBlockManager.UpdateWaitListStatus(eventScheduleBlockID, 4, new List<long>(), _objGetSessionInfo.LoginName, groupMasterIds: newlySelectedGroupIds, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
                         }
-
+                        
                         if (result.Equals(0))
                         {
                             if (!newlySelectedGroupPlayers.IsNullOrEmpty())
@@ -2329,7 +2342,13 @@ namespace ATI.Loyalty.WebApp
                                             DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
 
                                             if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
-                                                ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
+                                            {
+                                                transaction.Rollback();
+                                                ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);                                                
+                                                lblListMessage.Text = Localize("OfferNotAssignedRemoved");
+                                                lblListMessage.ForeColor = System.Drawing.Color.Red;
+                                                return;
+                                            }
                                         }
 
                                         this.CreateUpdateGroupEventBlockBenefits(eventScheduleBlockID, newlySelectedGroupIds);
@@ -2338,7 +2357,7 @@ namespace ATI.Loyalty.WebApp
                                     else
                                     {
                                         transaction.Rollback();
-                                        lblListMessage.Text = NOT_SAVED;
+                                        lblListMessage.Text = Localize("SOMETHING_WENT_WRONG");
                                         lblListMessage.ForeColor = System.Drawing.Color.Red;
                                     }
                                 }
@@ -2351,9 +2370,7 @@ namespace ATI.Loyalty.WebApp
                             }
                             else
                             {
-                                transaction.Rollback();
-                                lblListMessage.Text = "Selected Groups don't have valid players to add into event block.";
-                                lblListMessage.ForeColor = System.Drawing.Color.Red;
+                                LoggingManager.WriteWarning("Selected Groups don't have valid players to add into event block.");
                             }
 
                             if (!removedGroupPlayers.IsNullOrEmpty())
@@ -2371,7 +2388,13 @@ namespace ATI.Loyalty.WebApp
                                     DataTable dtPlayerIds = ConversionHelper.ToDataTable(new List<OfferRemovePlayer>());
                                     DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, eventScheduleBlockID, dtRemovedGroupIds, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
                                     if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
+                                    {
+                                        transaction.Rollback();
                                         ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, txtOffer.Text);
+                                        lblListMessage.Text = Localize("OfferNotAssignedRemoved");
+                                        lblListMessage.ForeColor = System.Drawing.Color.Red;
+                                        return;
+                                    }   
                                 }
 
                                 this.CreateUpdateGroupEventBlockBenefits(eventScheduleBlockID, newlySelectedGroupIds);
@@ -2381,7 +2404,7 @@ namespace ATI.Loyalty.WebApp
                         else
                         {
                             transaction.Rollback();
-                            lblListMessage.Text = NOT_SAVED;
+                            lblListMessage.Text = Localize("SOMETHING_WENT_WRONG");
                             lblListMessage.ForeColor = System.Drawing.Color.Red;
                         }
 
@@ -2389,7 +2412,7 @@ namespace ATI.Loyalty.WebApp
                 || (!removedGroupPlayers.IsNullOrEmpty() && removed))
                         {
                             transaction.Commit();
-                            lblListMessage.Text = PLAYER_UPLOAD_SUCCESSFULLY;
+                            lblListMessage.Text = Localize("PlayersAssignedRemovedSuccessfully");
                             lblListMessage.ForeColor = System.Drawing.Color.Green;
                         }
                     }
