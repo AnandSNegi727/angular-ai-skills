@@ -65,8 +65,9 @@ namespace BUSINESS.Interfaces
         /// <param name="OfferMasterID"></param>
         /// <param name="propertyIDs"></param>
         /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        DataSet GetOfferDetail(long PlayerOfferID = 0, long OfferMasterID = 0, string propertyIDs = "", SqlConnection sqlConnectionObj = null);
+        DataSet GetOfferDetail(long PlayerOfferID = 0, long OfferMasterID = 0, string propertyIDs = "", SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null);
         /// <summary>
         /// Gets the offer exculsion.
         /// </summary>
@@ -166,8 +167,9 @@ namespace BUSINESS.Interfaces
         /// </summary>
         /// <param name="patronOffer"></param>
         /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        DataSet USP_PlayerOfferBulkUpload_Ins(PatronOffer patronOffer, SqlConnection sqlConnectionObj = null);
+        DataSet USP_PlayerOfferBulkUpload_Ins(PatronOffer patronOffer, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null);
 
         /// <summary>
         /// remove an offer assigned to multiple players
@@ -185,8 +187,9 @@ namespace BUSINESS.Interfaces
         /// <param name="eventScheduleBlockID"></param>
         /// <param name="groupMasterIDs"></param>
         /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        DataSet USP_PlayerOfferBulk_upd(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId, long eventScheduleBlockID, DataTable groupMasterIDs, SqlConnection sqlConnectionObj = null);
+        DataSet USP_PlayerOfferBulk_upd(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId, long eventScheduleBlockID, DataTable groupMasterIDs, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null);
 
     }
 }

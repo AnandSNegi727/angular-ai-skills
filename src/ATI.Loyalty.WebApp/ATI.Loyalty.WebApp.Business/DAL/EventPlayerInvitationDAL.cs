@@ -138,18 +138,19 @@ namespace BUSINESS.DAL
         /// </summary>
         /// <param name="eventInvitations"></param>
         /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        public bool InsertEventInvitations(Dictionary<string, BlockAllocation> eventInvitations, SqlConnection sqlConnectionObj = null)
+        public bool InsertEventInvitations(Dictionary<string, BlockAllocation> eventInvitations, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null)
         {
             bool saved = false;
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             if (sqlConnectionObj == null)
-            {
-                string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+            {                
                 using (var objSqlCon = new SqlConnection(strConnectionString))
                 {
                     try
                     {
-                        saved = InsertEventInvitationsExecute(eventInvitations, strConnectionString);
+                        saved = InsertEventInvitationsExecute(eventInvitations, objSqlCon, sqlTransaction);
                     }
                     catch (Exception ex)
                     {
@@ -165,7 +166,7 @@ namespace BUSINESS.DAL
             {
                 try
                 {
-                    saved = InsertEventInvitationsExecute(eventInvitations, sqlConnectionObj.ConnectionString);
+                    saved = InsertEventInvitationsExecute(eventInvitations, sqlConnectionObj, sqlTransaction);
                 }
                 catch (Exception ex)
                 {
@@ -176,10 +177,10 @@ namespace BUSINESS.DAL
             return saved;
         }
 
-        private bool InsertEventInvitationsExecute(Dictionary<string, BlockAllocation> eventInvitations, string strConnectionString)
+        private bool InsertEventInvitationsExecute(Dictionary<string, BlockAllocation> eventInvitations, SqlConnection connection, SqlTransaction transaction)
         {
             bool saved;
-            using (var bulkCopy = new SqlBulkCopy(strConnectionString, SqlBulkCopyOptions.FireTriggers))
+            using (var bulkCopy = new SqlBulkCopy(connection, SqlBulkCopyOptions.FireTriggers, transaction))
             {
                 bulkCopy.BatchSize = eventInvitations.Count;
                 bulkCopy.DestinationTableName = "[EVT].[UC_PL_BlockAllocation]";

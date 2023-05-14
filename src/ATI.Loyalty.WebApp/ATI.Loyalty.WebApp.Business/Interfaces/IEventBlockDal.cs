@@ -26,8 +26,9 @@ namespace BUSINESS.Interfaces
         /// </summary>
         /// <param name="eventScheduleBlockId"></param>
         /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        List<EventBlockDetail> GetEventBlockDetail(long eventScheduleBlockId, SqlConnection sqlConnectionObj = null);
+        List<EventBlockDetail> GetEventBlockDetail(long eventScheduleBlockId, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null);
         /// <summary>
         /// Updates the event block.
         /// </summary>
@@ -37,21 +38,25 @@ namespace BUSINESS.Interfaces
         /// <summary>
         /// Updates the wait list status.
         /// </summary>
-        /// <param name="eventScheduleId">The event schedule identifier.</param>
-        /// <param name="AllocationStatusID">The allocation status identifier.</param>
-        /// <param name="PlayerIDs">The player i ds.</param>
-        /// <param name="UpdatedBy">The updated by.</param>
-        /// <param name="defaultPropertyID">The default property identifier.</param>
+        /// <param name="eventScheduleId"></param>
+        /// <param name="AllocationStatusID"></param>
+        /// <param name="PlayerIDs"></param>
+        /// <param name="UpdatedBy"></param>
+        /// <param name="transactionId"></param>
+        /// <param name="groupMasterIds"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        decimal UpdateWaitListStatus(long eventScheduleId, long AllocationStatusID, List<long> PlayerIDs, string UpdatedBy, long? transactionId = null, List<int> groupMasterIds = null, SqlConnection sqlConnectionObj = null);
+        decimal UpdateWaitListStatus(long eventScheduleId, long AllocationStatusID, List<long> PlayerIDs, string UpdatedBy, long? transactionId = null, List<int> groupMasterIds = null, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null);
         /// <summary>
         /// Determines whether [is block allocation seat available] [the specified request count].
         /// </summary>
         /// <param name="RequestCount"></param>
         /// <param name="eventScheduleBlockId"></param>
         /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        bool IsBlockAllocationSeatAvailable(int RequestCount, long eventScheduleBlockId, SqlConnection sqlConnectionObj = null);
+        bool IsBlockAllocationSeatAvailable(int RequestCount, long eventScheduleBlockId, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null);
 
         /// <summary>
         /// Get event blocks for player

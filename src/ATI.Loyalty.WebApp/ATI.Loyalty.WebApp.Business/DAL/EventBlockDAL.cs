@@ -709,8 +709,9 @@ namespace BUSINESS.DAL
         /// </summary>
         /// <param name="eventScheduleBlockId"></param>
         /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        public List<EventBlockDetail> GetEventBlockDetail(long eventScheduleBlockId, SqlConnection sqlConnectionObj = null)
+        public List<EventBlockDetail> GetEventBlockDetail(long eventScheduleBlockId, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null)
         {
             List<EventBlockDetail> objList = new List<EventBlockDetail>();
             string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
@@ -718,20 +719,20 @@ namespace BUSINESS.DAL
             {
                 using (var objSqlCon = new SqlConnection(strConnectionString))
                 {
-                    GetEventBlockDetailExecute(eventScheduleBlockId, objList, objSqlCon);
+                    GetEventBlockDetailExecute(eventScheduleBlockId, objList, objSqlCon, sqlTransaction);
                 }
             }
             else
             {
-                this.GetEventBlockDetailExecute(eventScheduleBlockId, objList, sqlConnectionObj);
+                this.GetEventBlockDetailExecute(eventScheduleBlockId, objList, sqlConnectionObj, sqlTransaction);
             }
 
             return objList;
         }
 
-        private void GetEventBlockDetailExecute(long eventScheduleBlockId, List<EventBlockDetail> objList, SqlConnection objSqlCon)
+        private void GetEventBlockDetailExecute(long eventScheduleBlockId, List<EventBlockDetail> objList, SqlConnection objSqlCon, SqlTransaction sqlTransaction)
         {
-            SqlCommand sqlCommand = new SqlCommand("EVT.usp_UC_X_EventScheduleBlock_sel", objSqlCon);
+            SqlCommand sqlCommand = new SqlCommand("EVT.usp_UC_X_EventScheduleBlock_sel", objSqlCon, sqlTransaction);
             sqlCommand.CommandType = CommandType.StoredProcedure;
             sqlCommand.Parameters.AddWithValue("@EventScheduleBlockID", eventScheduleBlockId);
             if (objSqlCon.State != ConnectionState.Open)
@@ -856,8 +857,9 @@ namespace BUSINESS.DAL
         /// <param name="transactionId"></param>
         /// <param name="groupMasterIds"></param>
         /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        public decimal UpdateWaitListStatus(long eventScheduleId, long allocationStatusID, List<long> playerIDs, string updatedBy, long? transactionId = null, List<int> groupMasterIds = null, SqlConnection sqlConnectionObj = null)
+        public decimal UpdateWaitListStatus(long eventScheduleId, long allocationStatusID, List<long> playerIDs, string updatedBy, long? transactionId = null, List<int> groupMasterIds = null, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null)
         {
             if (groupMasterIds == null)
             {
@@ -874,12 +876,12 @@ namespace BUSINESS.DAL
                     {
                         using (var objSqlCon = new SqlConnection(strConnectionString))
                         {
-                            pickedUpAmount = this.UpdateWaitListStatusExecute(eventScheduleId, allocationStatusID, playerIDs, updatedBy, transactionId, groupMasterIds, scope, objSqlCon);
+                            pickedUpAmount = this.UpdateWaitListStatusExecute(eventScheduleId, allocationStatusID, playerIDs, updatedBy, transactionId, groupMasterIds, scope, objSqlCon, sqlTransaction);
                         }
                     }
                     else
                     {
-                        pickedUpAmount = this.UpdateWaitListStatusExecute(eventScheduleId, allocationStatusID, playerIDs, updatedBy, transactionId, groupMasterIds, scope, sqlConnectionObj);
+                        pickedUpAmount = this.UpdateWaitListStatusExecute(eventScheduleId, allocationStatusID, playerIDs, updatedBy, transactionId, groupMasterIds, scope, sqlConnectionObj, sqlTransaction);
                     }
 
                 }
@@ -891,10 +893,10 @@ namespace BUSINESS.DAL
             return pickedUpAmount;
         }
 
-        private decimal UpdateWaitListStatusExecute(long eventScheduleId, long allocationStatusID, List<long> playerIDs, string updatedBy, long? transactionId, List<int> groupMasterIds, TransactionScope scope, SqlConnection objSqlCon)
+        private decimal UpdateWaitListStatusExecute(long eventScheduleId, long allocationStatusID, List<long> playerIDs, string updatedBy, long? transactionId, List<int> groupMasterIds, TransactionScope scope, SqlConnection objSqlCon, SqlTransaction sqlTransaction)
         {
             decimal pickedUpAmount;
-            SqlCommand sqlCommand = new SqlCommand("EVT.usp_UCPLBlockAllocationStatusChange_Sel", objSqlCon);
+            SqlCommand sqlCommand = new SqlCommand("EVT.usp_UCPLBlockAllocationStatusChange_Sel", objSqlCon, sqlTransaction);
             sqlCommand.CommandType = CommandType.StoredProcedure;
             sqlCommand.Parameters.AddWithValue("@TransactionID", transactionId);
             sqlCommand.Parameters.AddWithValue("@EventScheduleBlockID", eventScheduleId);
@@ -934,8 +936,9 @@ namespace BUSINESS.DAL
         /// <param name="requestCount"></param>
         /// <param name="eventScheduleBlockId"></param>
         /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        public bool IsBlockAllocationSeatAvailable(int requestCount, long eventScheduleBlockId, SqlConnection sqlConnectionObj = null)
+        public bool IsBlockAllocationSeatAvailable(int requestCount, long eventScheduleBlockId, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null)
         {
             bool result = false;
             string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
@@ -943,21 +946,21 @@ namespace BUSINESS.DAL
             {
                 using (var objSqlCon = new SqlConnection(strConnectionString))
                 {
-                    result = this.IsBlockAllocationSeatAvailableExecute(requestCount, eventScheduleBlockId, result, objSqlCon);
+                    result = this.IsBlockAllocationSeatAvailableExecute(requestCount, eventScheduleBlockId, result, objSqlCon, sqlTransaction);
                 }
             }
             else
             {
-                result = this.IsBlockAllocationSeatAvailableExecute(requestCount, eventScheduleBlockId, result, sqlConnectionObj);
+                result = this.IsBlockAllocationSeatAvailableExecute(requestCount, eventScheduleBlockId, result, sqlConnectionObj, sqlTransaction);
             }
             return result;
         }
 
-        private bool IsBlockAllocationSeatAvailableExecute(int requestCount, long eventScheduleBlockId, bool result, SqlConnection objSqlCon)
+        private bool IsBlockAllocationSeatAvailableExecute(int requestCount, long eventScheduleBlockId, bool result, SqlConnection objSqlCon, SqlTransaction sqlTransaction)
         {
             try
             {
-                SqlCommand sqlCommand = new SqlCommand("[EVT].[USP_UC_PL_BlockAllocation_IsSeatAvailable]", objSqlCon);
+                SqlCommand sqlCommand = new SqlCommand("[EVT].[USP_UC_PL_BlockAllocation_IsSeatAvailable]", objSqlCon, sqlTransaction);
                 sqlCommand.CommandType = CommandType.StoredProcedure;
                 sqlCommand.Parameters.AddWithValue("@RequestCount", requestCount);
                 sqlCommand.Parameters.AddWithValue("@EventScheduleBlockID", eventScheduleBlockId);

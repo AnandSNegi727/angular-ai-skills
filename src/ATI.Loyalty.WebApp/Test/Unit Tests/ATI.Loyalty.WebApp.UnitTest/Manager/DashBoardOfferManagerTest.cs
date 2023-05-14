@@ -327,7 +327,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetOfferDetail_When_ValidData()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetOfferDetail(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<SqlConnection>())).Returns(new DataSet());
+            _dashboardOfferDAL.Setup(x => x.GetOfferDetail(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<SqlConnection>(), It.IsAny<SqlTransaction>())).Returns(new DataSet());
 
             //Act
             var actual = _dashBoardOfferManager.GetOfferDetail(1, 1, "test");
@@ -344,7 +344,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetOfferDetail_When_Throws_Exception()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetOfferDetail(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<SqlConnection>())).Throws(new Exception("SQL Exception"));
+            _dashboardOfferDAL.Setup(x => x.GetOfferDetail(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<SqlConnection>(), It.IsAny<SqlTransaction>())).Throws(new Exception("SQL Exception"));
 
             //Act
             DataSet ds = null;
