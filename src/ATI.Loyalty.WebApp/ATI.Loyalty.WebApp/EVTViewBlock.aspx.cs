@@ -34,13 +34,11 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Transactions;
 using System.Web.Configuration;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -135,7 +133,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// Something went wrong
         /// </summary>
-        private const string SOMETHING_WENT_WRONG = "Something went wrong. Please try again later";
+        private const string SOMETHING_WENT_WRONG = "Something went wrong. Please try again later and see logs.";
         /// <summary>
         /// The one
         /// </summary>
@@ -352,18 +350,18 @@ namespace ATI.Loyalty.WebApp
                 {
                     lstBlockDetails = BindData();
                 }
-            }
 
-            if (lstBlockDetails.IsNullOrEmpty() && eventScheduleBlockID > 0)
-            {
-                lstBlockDetails = _eventBlockManager.GetEventBlockDetail(eventScheduleBlockID);
-            }
+                if (lstBlockDetails.IsNullOrEmpty() && eventScheduleBlockID > 0)
+                {
+                    lstBlockDetails = _eventBlockManager.GetEventBlockDetail(eventScheduleBlockID);
+                }
 
-            if (!lstBlockDetails.IsNullOrEmpty())
-            {
-                uc_GroupSearchView.StartDate = lstBlockDetails[0].ScheduleStartTime.ToString("d", CultureInfo.InvariantCulture);
-                uc_GroupSearchView.EndDate = lstBlockDetails[0].ScheduleEndTime.ToString("d", CultureInfo.InvariantCulture);
-                UpdateSelectedGroupList(null);
+                if (!lstBlockDetails.IsNullOrEmpty())
+                {
+                    uc_GroupSearchView.StartDate = lstBlockDetails[0].ScheduleStartTime.ToString("d", CultureInfo.InvariantCulture);
+                    uc_GroupSearchView.EndDate = lstBlockDetails[0].ScheduleEndTime.ToString("d", CultureInfo.InvariantCulture);
+                    UpdateSelectedGroupList(null);
+                }
             }
 
             BindWaitingList();
@@ -1326,15 +1324,22 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancelGroupPopup_Click(object sender, EventArgs e)
         {
-            uc_GroupSearchView.ResetGroupSearch();
-            btnAddImport_Click(sender, e);
-            lblListMessage.Text = string.Empty;
-            BindData();
-            //UpdateSelectedGroupList(null);
+            this.NavigatingToAddImportPopupFromGroupPopup(null);
+        }
+
+        private void NavigatingToAddImportPopupFromGroupPopup(List<GroupModel> selectedGroupModels)
+        {
+            this.uc_GroupSearchView.ResetGroupSearch();
+            this.BindInvitedPlayers(eventScheduleBlockID);
+            this.lblListMessage.Text = string.Empty;
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
+            this.BindData();
+            this.UpdateSelectedGroupList(selectedGroupModels);
         }
 
         protected void btnSelect_Click(object sender, EventArgs e)
         {
+            UserSelectedGroupModels = new List<GroupModel>();
             if (!uc_GroupSearchView.SelectedGroups.IsNullOrEmpty())
             {
                 UserSelectedGroupModels = uc_GroupSearchView.SelectedGroups
@@ -1344,17 +1349,7 @@ namespace ATI.Loyalty.WebApp
                     .ToList<GroupModel>();
             }
 
-
-
-
-
-            //uc_GroupSearchView.ResetGroupSearch();
-            //btnAddImport_Click(sender, e);
-            ////lblListMessage.Text = string.Empty;
-            //BindData();
-
-            btnCancelGroupPopup_Click(sender, e);
-            UpdateSelectedGroupList(UserSelectedGroupModels);
+            this.NavigatingToAddImportPopupFromGroupPopup(UserSelectedGroupModels);
         }
 
         protected void btnSaveGroup_Click(object sender, EventArgs e)
@@ -1391,12 +1386,15 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex.ToString());
-                throw;
+                lblListMessage.Text = SOMETHING_WENT_WRONG;
+                lblListMessage.ForeColor = System.Drawing.Color.Red;
+                return;
             }
 
-            this.SaveGroups(lstPlayeridsToRemoveOffer, newlySelectedGroupPlayers, removedGroupPlayers, removedGroupIds, newlySelectedGroupIds);
-            BindInvitedPlayers(eventScheduleBlockID);
-            btnCancelGroupPopup_Click(sender, e);
+            this.SaveGroups(lstPlayeridsToRemoveOffer, newlySelectedGroupPlayers, removedGroupPlayers, removedGroupIds, newlySelectedGroupIds);            
+            this.BindInvitedPlayers(eventScheduleBlockID);
+            this.BindData();
+            this.UpdateSelectedGroupList(null);
         }
 
         private void SaveGroups(ConcurrentBag<OfferRemovePlayer> lstPlayeridsToRemoveOffer, ConcurrentBag<EventBlockGroupPlayer> newlySelectedGroupPlayers, ConcurrentBag<EventBlockGroupPlayer> removedGroupPlayers, List<int> removedGroupIds, List<int> newlySelectedGroupIds)
@@ -2162,57 +2160,6 @@ namespace ATI.Loyalty.WebApp
             txtTotalBlackListRecords.Text = blackListCount.ToString();
         }
 
-        private long GetAdGroupId()
-        {
-            long AdGroupId = 0;
-            List<ActiveDirectoryGroupInfo> adGroupList = new List<ActiveDirectoryGroupInfo>();
-            objSessionInfo = (SessionInfo)Session["UserSessionData"];
-            if (objSessionInfo != null)
-            {
-                AccessControlManager objaccesscontrolmanager = new AccessControlManager();
-                DataSet dsADUserGroups = null;
-                if (objSessionInfo.GlobalPrivilege == false)
-                {
-                    StringBuilder sb = (StringBuilder)Session["LoginProperties"];
-                    dsADUserGroups = objaccesscontrolmanager.getActiveDirectoryGroupsByPropIdList(sb.ToString());
-                    if (objSessionInfo.lstActiveDirGrpInfo != null)
-                    {
-                        adGroupList = objSessionInfo.lstActiveDirGrpInfo;
-                    }
-                }
-                else
-                {
-                    dsADUserGroups = objaccesscontrolmanager.getActiveDirectoryGroups();
-                    if (dsADUserGroups != null && dsADUserGroups.Tables.Count > 0)
-                    {
-                        foreach (DataRow row in dsADUserGroups.Tables[0].Rows)
-                        {
-                            ActiveDirectoryGroupInfo groupInfo = new ActiveDirectoryGroupInfo
-                            {
-                                GroupId = Convert.ToInt64(row.ItemArray.GetValue(0).ToString()),
-                                GroupName = row.ItemArray.GetValue(1).ToString()
-                            };
-                            adGroupList.Add(groupInfo);
-                        }
-                    }
-                }
-            }
-            if (adGroupList != null && adGroupList.Any())
-            {
-                string[] ADsGroupList = objSessionInfo.ADGroups.TrimEnd(',').Split(',');
-                foreach (string AdGroup in ADsGroupList)
-                {
-                    var adGroup = adGroupList.Where(x => x.GroupName == AdGroup).FirstOrDefault();
-                    if (adGroup != null)
-                    {
-                        AdGroupId = adGroup.GroupId;
-                        break;
-                    }
-                }
-            }
-            return AdGroupId;
-        }
-
         private long GetAdjustmentDoneAfterDBSuccess(long playerId, decimal adjustmentAmount, out string errorMsg, long parentTransId = 0)
         {
             long resultTransactionId = 0;
@@ -2339,8 +2286,7 @@ namespace ATI.Loyalty.WebApp
                             GroupMasterID = x.GroupMasterID, 
                             GroupName = x.GroupName,
                         });
-                    });
-                    
+                    });                    
                 }
                 else
                 {
@@ -2349,7 +2295,6 @@ namespace ATI.Loyalty.WebApp
 
                 DatabaseSavedSelectedGroupModels = selectedGroupModels;
             }
-
 
             this.UpdateGroupDDL(selectedGroupModels);
         }
