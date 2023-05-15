@@ -354,7 +354,7 @@ namespace ATI.Loyalty.WebApp
             chkGender.Enabled = bFlag;
             ddlBaseBucket.Enabled = bFlag;
             ddlTargetBucket.Enabled = bFlag;
-            btnAddRemoveGroup.Enabled=bFlag;
+            btnAddRemoveGroup.Enabled = bFlag;
             if (!bFlag)
             {
                 EnableDisableTiersInnerControls(false, false);
@@ -1322,7 +1322,7 @@ namespace ATI.Loyalty.WebApp
             EnableDisableAgeFilterControl(false);
             DisableControl(true);
             BindAllowedStatus(true);
-        
+
             SelectedMultiplier = GetMultiplierModel();
             if (pnlMultiplierTab.Visible && lstMultipliers.SelectedIndex != 0)
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ClearGroups", $"SyncGroupModelDDL('{hdnSelectedGroups.Value}');", true);
@@ -2323,15 +2323,17 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                uc_GroupSearchView.SelectedGroups = null;
-                uc_GroupSearchView.GroupMasterIds?.Clear();
-                _selectedGroupModels = new List<GroupModel>();
-                UpdateGroupDDL();
                 pnlMultiplierTab.Visible = true;
                 pnlScheduleTab.Visible = false;
                 ResetMultiplier();
                 lstMultipliers.ClearSelection();
             }
+            //reset the gorup ddl 
+            uc_GroupSearchView.SelectedGroups = null;
+            uc_GroupSearchView.GroupMasterIds?.Clear();
+            _selectedGroupModels = new List<GroupModel>();
+            UpdateGroupDDL();
+
         }
 
         private void UpdateGroupDDL()
