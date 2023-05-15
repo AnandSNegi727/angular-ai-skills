@@ -367,7 +367,7 @@ namespace ATI.Loyalty.WebApp
 
                                     bool status = false;
                                     if (statusVal == Convert.ToInt64(AllocationStatus.PickedUp) ||
-                                        statusVal == Convert.ToInt64(AllocationStatus.RSVP) &&
+                                        statusVal == Convert.ToInt64(AllocationStatus.RSVP) ||
                                         statusVal == Convert.ToInt64(AllocationStatus.NoShow))
                                     {
                                         status = true;
@@ -670,7 +670,7 @@ namespace ATI.Loyalty.WebApp
                                 AllocationCountVal = (!String.IsNullOrEmpty(textbox.Text) && textbox != null) ? Convert.ToInt16(textbox.Text) : 0;
 
                                 bool status = false;
-                                if (statusVal == Convert.ToInt64(AllocationStatus.PickedUp) || statusVal == Convert.ToInt64(AllocationStatus.RSVP) && statusVal == Convert.ToInt64(AllocationStatus.NoShow))
+                                if (statusVal == Convert.ToInt64(AllocationStatus.PickedUp) || statusVal == Convert.ToInt64(AllocationStatus.RSVP) || statusVal == Convert.ToInt64(AllocationStatus.NoShow))
                                 {
                                     status = true;
                                 }

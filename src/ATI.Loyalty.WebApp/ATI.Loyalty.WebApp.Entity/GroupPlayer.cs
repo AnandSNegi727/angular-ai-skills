@@ -13,4 +13,10 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool IsEarner { get; set; }
         public bool IsRedeemer { get; set; }
     }
+
+    public class EventBlockGroupPlayer : GroupPlayer
+    {
+        public int GroupMasterId { get; set; }
+        public bool IsRestricted { get; set; }
+    }
 }
