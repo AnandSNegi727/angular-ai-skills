@@ -1191,8 +1191,8 @@ namespace ATI.Loyalty.WebApp
                     if (groupOptionBenefitRequestRemove != null && groupOptionBenefitRequestRemove.GroupBenefits != null && groupOptionBenefitRequestRemove.GroupBenefits.Count > 0)
                     {
                        
-                            var rem = ApiHelper.RestApiAccess.RemoveGroupOptionBenefits(group.GroupMasterID, String.Join(",", groupOptionBenefitRequestRemove.GroupBenefits.Select(x => x.BenefitID).ToList()), out string errorMessage);
-                        if (rem)
+                            bool response = ApiHelper.RestApiAccess.RemoveGroupOptionBenefits(group.GroupMasterID, String.Join(",", groupOptionBenefitRequestRemove.GroupBenefits.Select(x => x.BenefitID).ToList()), out string errorMessage);
+                        if (response)
                         {
                             lblErrorMessage.Text = Localize("SAVE_MESSAGE");
                             lblErrorMessage.ForeColor = System.Drawing.Color.Green;
