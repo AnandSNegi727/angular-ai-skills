@@ -1192,7 +1192,7 @@ namespace ATI.Loyalty.WebApp
                     {
                        
                             var rem = ApiHelper.RestApiAccess.RemoveGroupOptionBenefits(group.GroupMasterID, String.Join(",", groupOptionBenefitRequestRemove.GroupBenefits.Select(x => x.BenefitID).ToList()), out string errorMessage);
-                        if (string.IsNullOrEmpty(errorMessage))
+                        if (rem)
                         {
                             lblErrorMessage.Text = Localize("SAVE_MESSAGE");
                             lblErrorMessage.ForeColor = System.Drawing.Color.Green;
