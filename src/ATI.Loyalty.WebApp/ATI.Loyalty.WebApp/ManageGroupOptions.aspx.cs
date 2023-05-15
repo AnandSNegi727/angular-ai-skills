@@ -1191,7 +1191,7 @@ namespace ATI.Loyalty.WebApp
                     if (groupOptionBenefitRequestRemove != null && groupOptionBenefitRequestRemove.GroupBenefits != null && groupOptionBenefitRequestRemove.GroupBenefits.Count > 0)
                     {
                        
-                            bool isRemoned = ApiHelper.RestApiAccess.RemoveGroupOptionBenefits(group.GroupMasterID, String.Join(",", groupOptionBenefitRequestRemove.GroupBenefits.Select(x => x.BenefitID).ToList()), out string errorMessage);
+                            bool isRemoved = ApiHelper.RestApiAccess.RemoveGroupOptionBenefits(group.GroupMasterID, String.Join(",", groupOptionBenefitRequestRemove.GroupBenefits.Select(x => x.BenefitID).ToList()), out string errorMessage);
                         if (isRemoned)
                         {
                             lblErrorMessage.Text = Localize("SAVE_MESSAGE");
