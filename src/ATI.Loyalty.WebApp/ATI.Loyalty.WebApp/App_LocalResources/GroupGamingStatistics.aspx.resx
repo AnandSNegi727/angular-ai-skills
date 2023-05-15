@@ -130,7 +130,7 @@
     <value>----Select Rating Type----</value>
   </data>
   <data name="NO_DATA_EXIST" xml:space="preserve">
-    <value>No gaming statistics exist for the selected filters.</value>
+    <value>No gaming statistics exists for the selected filters.</value>
   </data>
   <data name="MSG_INVALID_PLAYER_ID" xml:space="preserve">
     <value>Please enter a valid PlayerId.</value>
