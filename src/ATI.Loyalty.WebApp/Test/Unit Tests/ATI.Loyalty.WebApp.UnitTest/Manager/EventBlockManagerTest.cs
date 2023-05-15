@@ -1,11 +1,12 @@
-using System;
-using System.Collections.Generic;
-using BUSINESS.Interfaces;
-using Entity;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.Interfaces;
+using Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
 
 namespace WebApp.UnitTest.Manager
 {
@@ -98,7 +99,7 @@ namespace WebApp.UnitTest.Manager
         public void IsBlockAllocationSeatAvailable_Success()
         {
             //Arrange
-            _eventBlockDal.Setup(x => x.IsBlockAllocationSeatAvailable(It.IsAny<int>(), It.IsAny<long>())).Returns(true);
+            _eventBlockDal.Setup(x => x.IsBlockAllocationSeatAvailable(It.IsAny<int>(), It.IsAny<long>(), It.IsAny<SqlConnection>(), It.IsAny<SqlTransaction>())).Returns(true);
 
             //Act
             var actual = _eventBlockManager.IsBlockAllocationSeatAvailable(Convert.ToInt16(ONE), ONE);
@@ -115,7 +116,7 @@ namespace WebApp.UnitTest.Manager
         public void IsBlockAllocationSeatAvailable_Error()
         {
             //Arrange
-            _eventBlockDal.Setup(x => x.IsBlockAllocationSeatAvailable(It.IsAny<int>(), It.IsAny<long>())).Throws(new Exception(SQL_EXCEPTION));
+            _eventBlockDal.Setup(x => x.IsBlockAllocationSeatAvailable(It.IsAny<int>(), It.IsAny<long>(), It.IsAny<SqlConnection>(), It.IsAny<SqlTransaction>())).Throws(new Exception(SQL_EXCEPTION));
 
             bool actual = false;
             try
@@ -180,7 +181,7 @@ namespace WebApp.UnitTest.Manager
         public void UpdateWaitListStatus_Success()
         {
             //Arrange
-            _eventBlockDal.Setup(x => x.UpdateWaitListStatus(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<List<long>>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<List<int>>())).Returns(ONE);
+            _eventBlockDal.Setup(x => x.UpdateWaitListStatus(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<List<long>>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<List<int>>(), It.IsAny<SqlConnection>(), It.IsAny<SqlTransaction>())).Returns(ONE);
 
             //Act
             var actual = _eventBlockManager.UpdateWaitListStatus(ONE, ONE, new List<long>(), string.Empty);
@@ -197,7 +198,7 @@ namespace WebApp.UnitTest.Manager
         public void UpdateWaitListStatus_Error()
         {
             //Arrange
-            _eventBlockDal.Setup(x => x.UpdateWaitListStatus(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<List<long>>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<List<int>>())).Throws(new Exception(SQL_EXCEPTION));
+            _eventBlockDal.Setup(x => x.UpdateWaitListStatus(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<List<long>>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<List<int>>(), It.IsAny<SqlConnection>(), It.IsAny<SqlTransaction>())).Throws(new Exception(SQL_EXCEPTION));
 
             decimal actual = 0;
             try
@@ -221,7 +222,7 @@ namespace WebApp.UnitTest.Manager
         public void GetEventBlockDetail_Success()
         {
             //Arrange
-            _eventBlockDal.Setup(x => x.GetEventBlockDetail(It.IsAny<long>())).Returns(new List<EventBlockDetail>() { new EventBlockDetail() { Active = true} });
+            _eventBlockDal.Setup(x => x.GetEventBlockDetail(It.IsAny<long>(), It.IsAny<SqlConnection>(), It.IsAny<SqlTransaction>())).Returns(new List<EventBlockDetail>() { new EventBlockDetail() { Active = true} });
 
             //Act
             var actual = _eventBlockManager.GetEventBlockDetail(ONE);
@@ -238,7 +239,7 @@ namespace WebApp.UnitTest.Manager
         public void GetEventBlockDetail_Error()
         {
             //Arrange
-            _eventBlockDal.Setup(x => x.GetEventBlockDetail(It.IsAny<long>())).Throws(new Exception(SQL_EXCEPTION));
+            _eventBlockDal.Setup(x => x.GetEventBlockDetail(It.IsAny<long>(), It.IsAny<SqlConnection>(), It.IsAny<SqlTransaction>())).Throws(new Exception(SQL_EXCEPTION));
 
             List<EventBlockDetail> actual = null;
             try

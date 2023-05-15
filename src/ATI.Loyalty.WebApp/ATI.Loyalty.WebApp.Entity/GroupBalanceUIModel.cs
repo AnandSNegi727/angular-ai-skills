@@ -8,9 +8,9 @@ namespace ATI.Loyalty.WebApp.Entity
 {
     public class GroupBalanceUIModel
     {
-        public string UniversalPlayerID { get; set; }
-        public string PropertyName { get; set; }
         public DateTime TransactionDateTime { get; set; }
+        public string UniversalPlayerID { get; set; }
+        public string PropertyName { get; set; }        
         public string TransactionType { get; set; }
         public string TransctionAmount { get; set; }
         public string AvailableBalance { get; set; }

@@ -221,6 +221,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     SelectedGroups.AddRange(groups.Where(x => groupMasterIds.Any(y => y == x.GroupMasterID)).ToList());
                 }
             }
+            SelectedGroups = SelectedGroups.DistinctBy(x => x.GroupMasterID).ToList();
             List<Groups.GroupModel> availableGroups = new List<Groups.GroupModel>();
             availableGroups.AddRange(Groups);
             availableGroups.AddRange(groups);
@@ -274,7 +275,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                 }
                 BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
-                SelectedGroups = SelectedGroups.Distinct().ToList();
+                SelectedGroups = SelectedGroups.DistinctBy(x => x.GroupMasterID).ToList();
             }
             catch (Exception ex)
             {

@@ -1,21 +1,19 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using System.Data.Common;
-
-using System.Data;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Interfaces;
-using ATI.Loyalty.Common.Shared;
-using System.Reflection;
 using Entity;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Common.Business.Utilities;
-using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
+using Microsoft.Practices.EnterpriseLibrary.Data;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Reflection;
 using System.Transactions;
 using System.Web.Configuration;
-using System.Data.SqlClient;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -271,33 +269,55 @@ namespace ATI.Loyalty.WebApp.Business
         /// <summary>
         /// Gets the offer detail.
         /// </summary>
-        /// <param name="PlayerOfferID">The player offer identifier.</param>
-        /// <param name="OfferMasterID">The offer master identifier.</param>
-        /// <param name="propertyIDs">The property i ds.</param>
+        /// <param name="PlayerOfferID"></param>
+        /// <param name="OfferMasterID"></param>
+        /// <param name="propertyIDs"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        public DataSet GetOfferDetail(long PlayerOfferID = 0, long OfferMasterID = 0, string propertyIDs = "")
+        public DataSet GetOfferDetail(long PlayerOfferID = 0, long OfferMasterID = 0, string propertyIDs = "", SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null)
         {
             DataSet ds = new DataSet();
-            try
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+            if (sqlConnectionObj == null)
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-                DbCommand dbCommand = db.GetStoredProcCommand(OFR_USP_UC_PL_Offer_GetByPlayerOfferID);
-                if (PlayerOfferID != 0)
-                    db.AddInParameter(dbCommand, PLAYER_OFFER_ID_PARAM, DbType.Int64, PlayerOfferID);
-                if (OfferMasterID != 0)
-                    db.AddInParameter(dbCommand, OFFER_MASTER_ID_PARAM_NAME, DbType.Int64, OfferMasterID);
-                if (propertyIDs != "")
-                    db.AddInParameter(dbCommand, PROPERTY_FILTER_VAR_NAME, DbType.String, propertyIDs);
-                ds = db.ExecuteDataSet(dbCommand);
+                using (var objSqlCon = new SqlConnection(strConnectionString))
+                {
+                    GetOfferDetailExecute(PlayerOfferID, OfferMasterID, propertyIDs, ds, objSqlCon, sqlTransaction);
+                }
             }
-            catch (Exception ex)
+            else
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                GetOfferDetailExecute(PlayerOfferID, OfferMasterID, propertyIDs, ds, sqlConnectionObj, sqlTransaction);
             }
 
             return ds;
+        }
 
+        private void GetOfferDetailExecute(long PlayerOfferID, long OfferMasterID, string propertyIDs, DataSet ds, SqlConnection objSqlCon, SqlTransaction sqlTransaction)
+        {
+            try
+            {
+                SqlCommand sqlCommand = new SqlCommand(OFR_USP_UC_PL_Offer_GetByPlayerOfferID, objSqlCon, sqlTransaction);
+                sqlCommand.CommandType = CommandType.StoredProcedure;
+                if (PlayerOfferID != 0)
+                    sqlCommand.Parameters.AddWithValue($"@{PLAYER_OFFER_ID_PARAM}", PlayerOfferID);
+                if (OfferMasterID != 0)
+                    sqlCommand.Parameters.AddWithValue($"@{OFFER_MASTER_ID_PARAM_NAME}", OfferMasterID);
+                if (propertyIDs != "")
+                    sqlCommand.Parameters.AddWithValue($"@{PROPERTY_FILTER_VAR_NAME}", propertyIDs);
+
+                if (objSqlCon.State != ConnectionState.Open)
+                    objSqlCon.Open();
+                using (SqlDataAdapter sqlDataAdapter = new SqlDataAdapter(sqlCommand))
+                {
+                    sqlDataAdapter.Fill(ds);
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString());
+            }
         }
 
         /// <summary>
@@ -661,29 +681,38 @@ namespace ATI.Loyalty.WebApp.Business
             }
         }
         /// <summary>
-        /// insert an offer aginst multiple plaers
+        /// insert an offer aginst multiple players
         /// </summary>
         /// <param name="patronOffer"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        public DataSet USP_PlayerOfferBulkUpload_Ins(PatronOffer patronOffer)
+        public DataSet USP_PlayerOfferBulkUpload_Ins(PatronOffer patronOffer, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null)
         {
             DataSet ds = new DataSet();
             string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-            using (var objSqlCon = new SqlConnection(strConnectionString))
+            if (sqlConnectionObj == null)
             {
-                USP_PlayerOfferBulkUpload_Ins_Execute(patronOffer, ds, objSqlCon);
+                using (var objSqlCon = new SqlConnection(strConnectionString))
+                {
+                    USP_PlayerOfferBulkUpload_Ins_Execute(patronOffer, ds, objSqlCon, sqlTransaction);
+                }
+            }
+            else
+            {
+                USP_PlayerOfferBulkUpload_Ins_Execute(patronOffer, ds, sqlConnectionObj, sqlTransaction);
             }
 
             return ds;
         }
 
-        private static void USP_PlayerOfferBulkUpload_Ins_Execute(PatronOffer patronOffer, DataSet ds, SqlConnection objSqlCon)
+        private static void USP_PlayerOfferBulkUpload_Ins_Execute(PatronOffer patronOffer, DataSet ds, SqlConnection objSqlCon, SqlTransaction sqlTransaction)
         {
             try
             {
                 using (TransactionScope scope = new TransactionScope())
                 {
-                    SqlCommand sqlCommand = new SqlCommand(OFR_USP_PlayerOfferBulkUpload_Ins, objSqlCon);
+                    SqlCommand sqlCommand = new SqlCommand(OFR_USP_PlayerOfferBulkUpload_Ins, objSqlCon, sqlTransaction);
                     sqlCommand.CommandType = CommandType.StoredProcedure;
                     sqlCommand.Parameters.AddWithValue("@OfferMasterId", patronOffer.OfferMasterId);
                     SqlParameter playerGroupsParam = new SqlParameter("@PlayerGroups", SqlDbType.Structured) { Value = patronOffer.PlayerIds };
@@ -737,50 +766,80 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="sourcePropertyID"></param>
         /// <param name="authorizerID"></param>
         /// <param name="assignmentSource"></param>
+        /// <param name="ipAddress"></param>
+        /// <param name="comment"></param>
+        /// <param name="reasonId"></param>
+        /// <param name="overrideTypeId"></param>
+        /// <param name="eventScheduleBlockID"></param>
+        /// <param name="groupMasterIDs"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        public DataSet USP_PlayerOfferBulk_upd(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource,string ipAddress,string comment,long? reasonId,long overrideTypeId, long eventScheduleBlockID, DataTable groupMasterIDs)
+        public DataSet USP_PlayerOfferBulk_upd(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource,string ipAddress,string comment,long? reasonId,long overrideTypeId, long eventScheduleBlockID, DataTable groupMasterIDs, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database database = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            SqlDatabase db = new SqlDatabase(database.ConnectionString);
-
-            DbCommand dbCommand = null;
             DataSet ds = new DataSet();
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+            if (sqlConnectionObj == null)
+            {
+                using (var objSqlCon = new SqlConnection(strConnectionString))
+                {
+                    USP_PlayerOfferBulk_upd_Execute(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource, ipAddress, comment, reasonId, overrideTypeId, eventScheduleBlockID, groupMasterIDs, ds, objSqlCon, sqlTransaction);
+                }
+            }
+            else
+            {
+                USP_PlayerOfferBulk_upd_Execute(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource, ipAddress, comment, reasonId, overrideTypeId, eventScheduleBlockID, groupMasterIDs, ds, sqlConnectionObj, sqlTransaction);
+            }
+
+            return ds;
+        }
+
+        private static void USP_PlayerOfferBulk_upd_Execute(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId, long eventScheduleBlockID, DataTable groupMasterIDs, DataSet ds, SqlConnection objSqlCon, SqlTransaction sqlTransaction)
+        {
             try
             {
                 using (TransactionScope scope = new TransactionScope())
                 {
-                    dbCommand = db.GetStoredProcCommand(OFR_USP_PlayerOfferBulk_upd);
+                    SqlCommand sqlCommand = new SqlCommand(OFR_USP_PlayerOfferBulk_upd, objSqlCon, sqlTransaction);
+                    sqlCommand.CommandType = CommandType.StoredProcedure;
+                    SqlParameter playerGroupsParam = new SqlParameter("@PlayerIDs", SqlDbType.Structured) { Value = playerIds };
+                    sqlCommand.Parameters.Add(playerGroupsParam);
+                    sqlCommand.Parameters.AddWithValue("@OfferMasterID", offerMasterId);
+                    sqlCommand.Parameters.AddWithValue("@UpdatedBy", updatedBy);
+                    sqlCommand.Parameters.AddWithValue("@source", StaticGlobalValues._source);
+                    sqlCommand.Parameters.AddWithValue("@sourcePropertyId", sourcePropertyID);
+                    sqlCommand.Parameters.AddWithValue("@userID", updatedBy);
+                    sqlCommand.Parameters.AddWithValue("@authorizerID", authorizerID);
+                    sqlCommand.Parameters.AddWithValue("@assignmentSource", assignmentSource);
+                    sqlCommand.Parameters.AddWithValue("@NewValue", string.Empty);
+                    sqlCommand.Parameters.AddWithValue("@OriginalValue", string.Empty);
+                    sqlCommand.Parameters.AddWithValue("@IPAddress", ipAddress);
+                    sqlCommand.Parameters.AddWithValue("@Comments", comment);
+                    sqlCommand.Parameters.AddWithValue("@OverrideTypeId", Convert.ToInt64(overrideTypeId));
+                    if (reasonId.GetValueOrDefault(0) > 0)
+                    {
+                        sqlCommand.Parameters.AddWithValue("@ReasonID", reasonId);
+                    }
 
-                    db.AddInParameter(dbCommand, "@PlayerIDs", SqlDbType.Structured, playerIds);
-                    db.AddInParameter(dbCommand, "@OfferMasterID", DbType.Int64, offerMasterId);
-                    db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, updatedBy);
-                    db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
-                    db.AddInParameter(dbCommand, "@sourcePropertyId", DbType.Int64, sourcePropertyID);
-                    db.AddInParameter(dbCommand, "@userID", DbType.String, updatedBy);
-                    db.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerID);
-                    db.AddInParameter(dbCommand, "@assignmentSource", DbType.String, assignmentSource);
+                    sqlCommand.Parameters.AddWithValue("@PasswordUsed", true);
+                    sqlCommand.Parameters.AddWithValue("@SupervisorLogin", string.Empty);
+                    SqlParameter groupMasterIdsParam = new SqlParameter("@GroupMasterIDs", SqlDbType.Structured) { Value = groupMasterIDs };
+                    sqlCommand.Parameters.Add(groupMasterIdsParam);
+                    sqlCommand.Parameters.AddWithValue("@EventScheduleBlockID", eventScheduleBlockID);
+                    if (objSqlCon.State != ConnectionState.Open)
+                        objSqlCon.Open();
+                    using (SqlDataAdapter sqlDataAdapter = new SqlDataAdapter(sqlCommand))
+                    {
+                        sqlDataAdapter.Fill(ds);
+                    }
 
-                    db.AddInParameter(dbCommand, "@NewValue", DbType.String, "");
-                    db.AddInParameter(dbCommand, "@OriginalValue", DbType.String, "");
-                    db.AddInParameter(dbCommand, "@IPAddress", DbType.String, ipAddress);
-                    db.AddInParameter(dbCommand, "@Comments", DbType.String,comment);
-                    db.AddInParameter(dbCommand, "@OverrideTypeId", DbType.Int64, Convert.ToInt64(overrideTypeId));
-                    if (reasonId != null && reasonId != 0) db.AddInParameter(dbCommand, "@ReasonID", DbType.Int64, reasonId);
-                    db.AddInParameter(dbCommand, "@PasswordUsed", DbType.Boolean,true);
-                    db.AddInParameter(dbCommand, "@SupervisorLogin", DbType.String, "");
-                    db.AddInParameter(dbCommand, "@GroupMasterIDs", SqlDbType.Structured, groupMasterIDs);
-                    db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleBlockID);
-
-                    ds = db.ExecuteDataSet(dbCommand);
                     scope.Complete();
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                LoggingManager.WriteError(ex);
             }
-            return ds;
         }
     }
 }

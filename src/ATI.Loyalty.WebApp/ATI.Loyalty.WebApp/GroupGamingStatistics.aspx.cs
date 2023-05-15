@@ -104,6 +104,13 @@ namespace ATI.Loyalty.WebApp
                     ExpandableCollapsableTotals(e.Row, dataPointName);
                 }
                 AlignRatingTypeRows(e.Row, dataPointName);
+
+                //Highlighting for negative values
+                if (e.Row.Cells[3].Text.Contains('-'))
+                {
+                    e.Row.Cells[3].Text = $"({e.Row.Cells[3].Text.Replace("-", "")})";
+                    e.Row.Cells[3].ForeColor = System.Drawing.Color.Red;
+                }
             }
         }
 
@@ -203,6 +210,12 @@ namespace ATI.Loyalty.WebApp
                     lstRatingType.DataTextField = AppConstants.RatingDataField;
                     lstRatingType.DataValueField = AppConstants.RatingValueField;
                     lstRatingType.DataBind();
+                }
+
+                // Selecting all rating types by Default
+                foreach (var item in lstRatingType.Items)
+                {
+                    ((ListItem)item).Selected = true;
                 }
             }
             catch (Exception ex)
@@ -593,7 +606,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             foreach (var stats in gamingStatistics)
                             {
-                                //returnValue += stats.Sum(x => x.AverageBet);
+                                returnValue += stats.Sum(x => x.AverageBet);
                             }
                         }
                         result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);

@@ -877,7 +877,7 @@ namespace ATI.Loyalty.WebApp
                 lblErrorMessage.Text = string.Empty;
                 return true;
             }
-            else if (GroupSelectedBenefit.Count > 1)
+            else if (GroupSelectedBenefit.Count > 0)
             {
                 lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                 lblErrorMessage.Text = string.Empty;
@@ -1186,8 +1186,8 @@ namespace ATI.Loyalty.WebApp
                     if (groupOptionBenefitRequestRemove != null && groupOptionBenefitRequestRemove.GroupBenefits != null && groupOptionBenefitRequestRemove.GroupBenefits.Count > 0)
                     {
                        
-                            var rem = ApiHelper.RestApiAccess.RemoveGroupOptionBenefits(group.GroupMasterID, String.Join(",", groupOptionBenefitRequestRemove.GroupBenefits.Select(x => x.BenefitID).ToList()), out string errorMessage);
-                        if (string.IsNullOrEmpty(errorMessage))
+                            bool isRemoved = ApiHelper.RestApiAccess.RemoveGroupOptionBenefits(group.GroupMasterID, String.Join(",", groupOptionBenefitRequestRemove.GroupBenefits.Select(x => x.BenefitID).ToList()), out string errorMessage);
+                        if (isRemoved)
                         {
                             lblErrorMessage.Text = Localize("SAVE_MESSAGE");
                             lblErrorMessage.ForeColor = System.Drawing.Color.Green;

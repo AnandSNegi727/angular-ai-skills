@@ -1477,7 +1477,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (criteriaType.Equals("Group (equal to)", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        CreateUpdateGroupDiscountCriteria(Convert.ToInt64(lstDiscounts.SelectedValue), new List<int> { 0 });
+                        CreateUpdateGroupDiscountCriteria(Convert.ToInt64(lstDiscounts.SelectedValue), new List<int>());
                     }
                     else
                         mgr.DeleteCriteriaValue(Convert.ToInt64(DiscountCiteriaID), Convert.ToInt64(lstDiscounts.SelectedValue), _objGetSessionInfo.LoginName);

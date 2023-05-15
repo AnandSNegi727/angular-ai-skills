@@ -2,8 +2,7 @@ using Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Linq;
-using System.Text;
+using System.Data.SqlClient;
 
 namespace BUSINESS.Interfaces
 {
@@ -62,11 +61,13 @@ namespace BUSINESS.Interfaces
         /// <summary>
         /// Gets the offer detail.
         /// </summary>
-        /// <param name="PlayerOfferID">The player offer identifier.</param>
-        /// <param name="OfferMasterID">The offer master identifier.</param>
-        /// <param name="propertyIDs">The property i ds.</param>
+        /// <param name="PlayerOfferID"></param>
+        /// <param name="OfferMasterID"></param>
+        /// <param name="propertyIDs"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        DataSet GetOfferDetail(long PlayerOfferID = 0, long OfferMasterID = 0, string propertyIDs = "");
+        DataSet GetOfferDetail(long PlayerOfferID = 0, long OfferMasterID = 0, string propertyIDs = "", SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null);
         /// <summary>
         /// Gets the offer exculsion.
         /// </summary>
@@ -165,8 +166,10 @@ namespace BUSINESS.Interfaces
         /// this method assign an offer to multiple players based on playerIds
         /// </summary>
         /// <param name="patronOffer"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        DataSet USP_PlayerOfferBulkUpload_Ins(PatronOffer patronOffer);
+        DataSet USP_PlayerOfferBulkUpload_Ins(PatronOffer patronOffer, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null);
 
         /// <summary>
         /// remove an offer assigned to multiple players
@@ -176,8 +179,17 @@ namespace BUSINESS.Interfaces
         /// <param name="updatedBy"></param>
         /// <param name="sourcePropertyID"></param>
         /// <param name="authorizerID"></param>
-        /// <returns>data set containing the errors during the removal </returns>
-        DataSet USP_PlayerOfferBulk_upd(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId, long eventScheduleBlockID, DataTable groupMasterIDs);
+        /// <param name="assignmentSource"></param>
+        /// <param name="ipAddress"></param>
+        /// <param name="comment"></param>
+        /// <param name="reasonId"></param>
+        /// <param name="overrideTypeId"></param>
+        /// <param name="eventScheduleBlockID"></param>
+        /// <param name="groupMasterIDs"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
+        /// <returns></returns>
+        DataSet USP_PlayerOfferBulk_upd(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId, long eventScheduleBlockID, DataTable groupMasterIDs, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null);
 
     }
 }
