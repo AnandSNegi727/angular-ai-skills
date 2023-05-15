@@ -2298,7 +2298,7 @@ namespace ATI.Loyalty.WebApp
             if (ConfigurationManager.AppSettings["BulkConnectionTimeout"] != null)
                 timeout = Convert.ToInt32(ConfigurationManager.AppSettings["BulkConnectionTimeout"].ToString());
 #if DEBUG
-            timeout = 3600;
+            timeout = 900;
 #endif
             string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             SqlConnectionStringBuilder sqlConnectionStringBuilder = new SqlConnectionStringBuilder(strConnectionString);
