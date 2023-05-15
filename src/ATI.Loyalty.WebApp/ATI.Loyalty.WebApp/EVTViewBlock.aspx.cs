@@ -2300,7 +2300,6 @@ namespace ATI.Loyalty.WebApp
 #if DEBUG
             timeout = 3600;
 #endif
-
             string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             SqlConnectionStringBuilder sqlConnectionStringBuilder = new SqlConnectionStringBuilder(strConnectionString);
             sqlConnectionStringBuilder.ConnectTimeout = timeout;
@@ -2337,7 +2336,6 @@ namespace ATI.Loyalty.WebApp
                                         {
                                             patronOffer.PlayerIds = ConversionHelper.ToDataTable(lstPlayeridsToAssignOffer.ToList<OfferInsertPlayer>());
                                             DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
-
                                             if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
                                             {
                                                 transaction.Rollback();
@@ -2417,7 +2415,8 @@ namespace ATI.Loyalty.WebApp
                     {
                         LoggingManager.WriteError(ex.ToString());
                         transaction.Rollback();
-                        lblListMessage.Text = NOT_SAVED;
+                        lblListMessage.Text = Localize("SOMETHING_WENT_WRONG");
+                        lblListMessage.ForeColor = System.Drawing.Color.Red;
                     }
                 }
             }
