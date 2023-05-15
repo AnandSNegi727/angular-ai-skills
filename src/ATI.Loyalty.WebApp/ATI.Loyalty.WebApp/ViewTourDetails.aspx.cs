@@ -37,6 +37,7 @@ using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Filter.Group;
 using BUSINESS.Interfaces;
+using ATI.Loyalty.Models.Constants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -1676,8 +1677,8 @@ namespace ATI.Loyalty.WebApp
                 PopulateLetterTemplates(letterTemplates);
                 PopulateTourDetails(tourDetail);
                 BindBucketViews(tourDetail);
-                uc_GroupSearchView.StartDate = _tourStartdate = tourDetail.StartDate.ToString("MM/dd/yyyy");
-                uc_GroupSearchView.EndDate = _tourEndDate = tourDetail.EndDate.ToString("MM/dd/yyyy");
+                uc_GroupSearchView.StartDate = _tourStartdate = tourDetail.StartDate.ToString(DateTimeFormats.MM_dd_yyyy);
+                uc_GroupSearchView.EndDate = _tourEndDate = tourDetail.EndDate.ToString(DateTimeFormats.MM_dd_yyyy);
             }
             catch (Exception ex)
             {
