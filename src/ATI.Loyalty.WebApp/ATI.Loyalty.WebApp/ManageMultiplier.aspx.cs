@@ -1145,12 +1145,11 @@ namespace ATI.Loyalty.WebApp
             uc_GroupSearchView.SelectedGroups = null;
             uc_GroupSearchView.GroupMasterIds?.Clear();
 
-            _selectedGroupModels = new List<GroupModel>();
+
 
             if ((pnlMultiplierTab.Visible && !IsMultiplierPristine()) || (pnlScheduleTab.Visible && !IsSchedulePristine()))
             {
-                UpdateGroupDDL();
-
+            
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
             }
             else
@@ -1158,35 +1157,40 @@ namespace ATI.Loyalty.WebApp
                 pnlMultiplierTab.Visible = true;
                 pnlScheduleTab.Visible = false;
                 ListBox lstBox = sender as ListBox;
+
                 if (lstBox != null && lstBox.SelectedIndex >= 0)
                 {
+                    long multiplierId = Convert.ToInt64(lstBox.SelectedValue);
+
+                    UpdateSelectedGroup(multiplierId);
                     DisplayMultiplier(Convert.ToInt64(lstBox.SelectedValue));
 
                     Dal.BucketEarningMultiplierDAL dal = new Dal.BucketEarningMultiplierDAL();
-
-
-                    IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
-
-                    GroupFilter groupFilter = new GroupFilter
-                    {
-                        OtherBenefitTypeId = Convert.ToInt64(lstBox.SelectedValue),
-                        BenefitId = benefits?.FirstOrDefault(x => x.BenefitName.Equals(FixedBenefits.PeriodicMultiplier.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID
-                    };
-
-                    var selectedGroups = ApiHelper.RestApiAccess.GetGroups(groupFilter);
-
-                    if (selectedGroups.Any())
-                    {
-                        foreach (var group in selectedGroups)
-                        {
-                            _selectedGroupModels.Add(new GroupModel { GroupName = group.GroupName, GroupMasterID = group.GroupMasterID, Active = true });
-                        }
-                    }
-
-
                     UpdateGroupDDL();
                     uc_GroupSearchView.GroupMasterIds = _selectedGroupModels?.Select(x => x.GroupMasterID).ToList();
 
+                }
+            }
+        }
+
+        private void UpdateSelectedGroup(long multiplierId)
+        {
+            _selectedGroupModels = new List<GroupModel>();
+            IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+
+            GroupFilter groupFilter = new GroupFilter
+            {
+                OtherBenefitTypeId = Convert.ToInt64(multiplierId),
+                BenefitId = benefits?.FirstOrDefault(x => x.BenefitName.Equals(FixedBenefits.PeriodicMultiplier.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID
+            };
+
+            var selectedGroups = ApiHelper.RestApiAccess.GetGroups(groupFilter);
+
+            if (selectedGroups.Any())
+            {
+                foreach (var group in selectedGroups)
+                {
+                    _selectedGroupModels.Add(new GroupModel { GroupName = group.GroupName, GroupMasterID = group.GroupMasterID, Active = true });
                 }
             }
         }
@@ -1600,7 +1604,7 @@ namespace ATI.Loyalty.WebApp
                 bucketEarningMultiplier.IsGameFilterEnabled = chkByGame.Checked;
                 bucketEarningMultiplier.GameFilterText = chkByGame.Checked ? txtByGame.Text : null;
                 bucketEarningMultiplier.IsUserGroupFilterEnabled = chkByUserGroup.Checked;
-                bucketEarningMultiplier.UserGroupID = chkByUserGroup.Checked ? string.Join(",", _selectedGroupModels?.Select(x => x.GroupMasterID)) : null;
+                bucketEarningMultiplier.UserGroupID = _selectedGroupModels == null ? string.Empty : string.Join(",", _selectedGroupModels?.Select(x => x.GroupMasterID));
 
                 bucketEarningMultiplier.GenderID = chkGender.Checked ? Convert.ToInt64(ddlGender.SelectedValue) : (long?)null;
 
@@ -2159,13 +2163,16 @@ namespace ATI.Loyalty.WebApp
                         pnlScheduleTab.Visible = false;
                         ResetMultiplier();
                         lstMultipliers.ClearSelection();
+                        _selectedGroupModels.Clear();
+                        UpdateGroupDDL();
                         break;
 
                     case "Select":
-                        if (lstMultipliers != null && lstMultipliers.SelectedIndex >= 0)
+                        if (lstMultipliers != null && Convert.ToInt64(lstMultipliers.SelectedValue) >= 0)
                         {
                             pnlMultiplierTab.Visible = true;
                             pnlScheduleTab.Visible = false;
+                            UpdateSelectedGroup(Convert.ToInt64(lstMultipliers.SelectedValue));
                             DisplayMultiplier(Convert.ToInt64(lstMultipliers.SelectedValue));
                         }
                         break;
@@ -2228,6 +2235,8 @@ namespace ATI.Loyalty.WebApp
                         DisplaySchedule();
                         break;
                 }
+                UpdateGroupDDL();
+
             }
             catch (Exception ex)
             {
@@ -2311,6 +2320,11 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddMultiplier_Click(object sender, EventArgs e)
         {
+
+            //reset the gorup ddl 
+            uc_GroupSearchView.SelectedGroups = null;
+            uc_GroupSearchView.GroupMasterIds?.Clear();
+
             if (!_objGroupPermission.POINTMULTIPLIERINDEVELOPMENT && !_objGroupPermission.POINTMULTIPLIERINAWAITINGAPPROVAL)
             {
                 ScriptManager.RegisterStartupScript(Page, GetType(), "ManageMultiplier", "PumaMessage('" + Localize("AddMultiplierPermission") + "', 'Manage  Multiplier');", true);
@@ -2323,16 +2337,14 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
+                _selectedGroupModels = new List<GroupModel>();
                 pnlMultiplierTab.Visible = true;
                 pnlScheduleTab.Visible = false;
                 ResetMultiplier();
                 lstMultipliers.ClearSelection();
+                UpdateGroupDDL();
+
             }
-            //reset the gorup ddl 
-            uc_GroupSearchView.SelectedGroups = null;
-            uc_GroupSearchView.GroupMasterIds?.Clear();
-            _selectedGroupModels = new List<GroupModel>();
-            UpdateGroupDDL();
 
         }
 
