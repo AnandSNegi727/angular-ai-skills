@@ -1255,10 +1255,9 @@ namespace ATI.Loyalty.WebApp
         protected void btnSaveGroup_Click(object sender, EventArgs e)
         {
             lblListMessage.Text = string.Empty;
-            ConcurrentBag<OfferRemovePlayer> lstPlayeridsToRemoveOffer = new ConcurrentBag<OfferRemovePlayer>();
             ConcurrentBag<EventBlockGroupPlayer> newlySelectedGroupPlayers = new ConcurrentBag<EventBlockGroupPlayer>();
-            ConcurrentBag<EventBlockGroupPlayer> removedGroupPlayers = new ConcurrentBag<EventBlockGroupPlayer>();            
-            List<int> removedGroupIds = new List<int>();
+            bool haveRemovalGroupPlayers = false;
+            List<int> removedGroupIds = null;
             List<int> newlySelectedGroupIds = new List<int>();
             List<GroupModel> userSelectedGroups = new List<GroupModel>();
             List<Restrictions> restrictionsToValidate = new List<Restrictions>()
@@ -1273,9 +1272,9 @@ namespace ATI.Loyalty.WebApp
                     userSelectedGroups = UserSelectedGroupModels;
                 }
 
-                removedGroupIds = this.ValidateRemovableGroups(lstPlayeridsToRemoveOffer, removedGroupPlayers, userSelectedGroups);
+                haveRemovalGroupPlayers = this.ValidateRemovableGroups(userSelectedGroups, out removedGroupIds);
                 newlySelectedGroupIds = this.ValidateSelectedGroups(newlySelectedGroupPlayers, removedGroupIds, userSelectedGroups, restrictionsToValidate);
-                if (newlySelectedGroupPlayers.IsNullOrEmpty() && removedGroupPlayers.IsNullOrEmpty())
+                if (newlySelectedGroupPlayers.IsNullOrEmpty() && !haveRemovalGroupPlayers)
                 {
                     lblListMessage.Text = Localize("Select_Unselect_Groups");
                     lblListMessage.ForeColor = System.Drawing.Color.Red;
@@ -1292,7 +1291,7 @@ namespace ATI.Loyalty.WebApp
                 return;
             }
 
-            this.SaveGroups(lstPlayeridsToRemoveOffer, newlySelectedGroupPlayers, removedGroupPlayers, removedGroupIds, newlySelectedGroupIds);            
+            this.SaveGroups(newlySelectedGroupPlayers, haveRemovalGroupPlayers, !removedGroupIds.IsNullOrEmpty(), newlySelectedGroupIds);
             this.BindInvitedPlayers(eventScheduleBlockID);
             this.BindData();
             this.UpdateSelectedGroupList(null);
@@ -2287,7 +2286,10 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private void SaveGroups(ConcurrentBag<OfferRemovePlayer> lstPlayeridsToRemoveOffer, ConcurrentBag<EventBlockGroupPlayer> newlySelectedGroupPlayers, ConcurrentBag<EventBlockGroupPlayer> removedGroupPlayers, List<int> removedGroupIds, List<int> newlySelectedGroupIds)
+        private void SaveGroups(ConcurrentBag<EventBlockGroupPlayer> newlySelectedGroupPlayers, 
+            bool haveRemovableGroupPlayers, 
+            bool haveToRemoveGroups, 
+            List<int> newlySelectedGroupIds)
         {
             ConcurrentBag<OfferInsertPlayer> lstPlayeridsToAssignOffer = new ConcurrentBag<OfferInsertPlayer>();
             ConcurrentDictionary<string, BlockAllocation> newPlayersToBeAssigned = new ConcurrentDictionary<string, BlockAllocation>();
@@ -2312,7 +2314,7 @@ namespace ATI.Loyalty.WebApp
                     try
                     {
                         decimal result = 0;                        
-                        if (!removedGroupIds.IsNullOrEmpty())
+                        if (haveToRemoveGroups)
                         {
                             result = _eventBlockManager.UpdateWaitListStatus(eventScheduleBlockID, 4, new List<long>(), _objGetSessionInfo.LoginName, groupMasterIds: newlySelectedGroupIds, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
                         }
@@ -2336,17 +2338,13 @@ namespace ATI.Loyalty.WebApp
                                         {
                                             patronOffer.PlayerIds = ConversionHelper.ToDataTable(lstPlayeridsToAssignOffer.ToList<OfferInsertPlayer>());
                                             DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
-                                            if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
+                                            if (dsResult.HasData(0))
                                             {
-                                                transaction.Rollback();
-                                                ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);                                                
-                                                lblListMessage.Text = Localize("OfferNotAssignedRemoved");
-                                                lblListMessage.ForeColor = System.Drawing.Color.Red;
-                                                return;
+                                                ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
+                                                LoggingManager.WriteWarning("While adding players from groups, few offers did not get assigned to players as those were already in \"active\" or \"redeemed\" state or were on different properties or were not relevant to this event block.");
                                             }
                                         }
 
-                                        this.CreateUpdateGroupEventBlockBenefits(eventScheduleBlockID, newlySelectedGroupIds);
                                         added = true;
                                     }
                                     else
@@ -2368,33 +2366,26 @@ namespace ATI.Loyalty.WebApp
                                 LoggingManager.WriteWarning("Selected Groups don't have valid players to add into event block.");
                             }
 
-                            if (!removedGroupPlayers.IsNullOrEmpty())
+                            if (haveRemovableGroupPlayers)
                             {
-                                if (lstPlayeridsToRemoveOffer.Any())
+                                DataTable dtRemovedGroupIds = new DataTable();
+                                dtRemovedGroupIds.Columns.Add("GroupMasterID", typeof(int));
+                                newlySelectedGroupIds.ForEach(x =>
                                 {
-                                    DataTable dtRemovedGroupIds = new DataTable();
-                                    dtRemovedGroupIds.Columns.Add("GroupMasterID", typeof(int));
-                                    removedGroupIds.ForEach(x =>
-                                    {
-                                        var row = dtRemovedGroupIds.NewRow();
-                                        row[0] = x.ToString();
-                                        dtRemovedGroupIds.Rows.Add(row);
-                                    });
-                                    DataTable dtPlayerIds = ConversionHelper.ToDataTable(new List<OfferRemovePlayer>());
-                                    DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, eventScheduleBlockID, dtRemovedGroupIds, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
-                                    if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
-                                    {
-                                        transaction.Rollback();
-                                        ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, txtOffer.Text);
-                                        lblListMessage.Text = Localize("OfferNotAssignedRemoved");
-                                        lblListMessage.ForeColor = System.Drawing.Color.Red;
-                                        return;
-                                    }   
+                                    var row = dtRemovedGroupIds.NewRow();
+                                    row[0] = x.ToString();
+                                    dtRemovedGroupIds.Rows.Add(row);
+                                });
+                                DataTable dtPlayerIds = ConversionHelper.ToDataTable(new List<OfferRemovePlayer>());
+                                DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, eventScheduleBlockID, dtRemovedGroupIds, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
+                                if (dsResult.HasData(0))
+                                {
+                                    ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, txtOffer.Text);
+                                    LoggingManager.WriteWarning("While removing groups, few players's offers did not get removed as those were not in active state or were not relevant to this event block.");
                                 }
-
-                                this.CreateUpdateGroupEventBlockBenefits(eventScheduleBlockID, newlySelectedGroupIds);
-                                removed = true;
                             }
+
+                            removed = true;
                         }
                         else
                         {
@@ -2404,8 +2395,9 @@ namespace ATI.Loyalty.WebApp
                         }
 
                         if ((!newlySelectedGroupPlayers.IsNullOrEmpty() && added)
-                || (!removedGroupPlayers.IsNullOrEmpty() && removed))
+                || (haveRemovableGroupPlayers && removed))
                         {
+                            this.CreateUpdateGroupEventBlockBenefits(eventScheduleBlockID, newlySelectedGroupIds);
                             transaction.Commit();
                             lblListMessage.Text = Localize("PlayersAssignedRemovedSuccessfully");
                             lblListMessage.ForeColor = System.Drawing.Color.Green;
@@ -2447,9 +2439,11 @@ namespace ATI.Loyalty.WebApp
             return newlySelectedGroupIds;
         }
 
-        private List<int> ValidateRemovableGroups(ConcurrentBag<OfferRemovePlayer> lstPlayeridsToRemoveOffer, ConcurrentBag<EventBlockGroupPlayer> removedGroupPlayers, List<GroupModel> userSelectedGroups)
+        private bool ValidateRemovableGroups(List<GroupModel> userSelectedGroups, out List<int> removedGroupIds)
         {
-            List<int> removedGroupIds = new List<int>();
+            bool haveRemovalGroupPlayers = false;
+            removedGroupIds = new List<int>();
+            List<EventBlockGroupPlayer> removedGroupPlayers = new List<EventBlockGroupPlayer>();
             if (!DatabaseSavedSelectedGroupModels.IsNullOrEmpty())
             {
                 var databaseGroupIds = DatabaseSavedSelectedGroupModels.Select(x => x.GroupMasterID);
@@ -2461,17 +2455,14 @@ namespace ATI.Loyalty.WebApp
                         var localPlayers = this.GetPatronsFromServer(groupId, top: 1000000);
                         if (!localPlayers.IsNullOrEmpty())
                         {
-                            Parallel.ForEach(localPlayers, (EventBlockGroupPlayer player) =>
-                            {
-                                removedGroupPlayers.Add(player);
-                                lstPlayeridsToRemoveOffer.Add(new OfferRemovePlayer() { PlayerId = player.Id });
-                            });
+                            haveRemovalGroupPlayers = true;
+                            break;
                         }
                     }
                 }
             }
 
-            return removedGroupIds;
+            return haveRemovalGroupPlayers;
         }
 
         private void NavigatingToAddImportPopupFromGroupPopup(List<GroupModel> selectedGroupModels)
