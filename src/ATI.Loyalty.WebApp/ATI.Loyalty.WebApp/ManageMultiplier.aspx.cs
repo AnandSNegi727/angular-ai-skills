@@ -1180,7 +1180,7 @@ namespace ATI.Loyalty.WebApp
 
             GroupFilter groupFilter = new GroupFilter
             {
-                OtherBenefitTypeId = Convert.ToInt64(multiplierId),
+                OtherBenefitTypeId = multiplierId,
                 BenefitId = benefits?.FirstOrDefault(x => x.BenefitName.Equals(FixedBenefits.PeriodicMultiplier.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID
             };
 
