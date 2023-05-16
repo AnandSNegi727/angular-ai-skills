@@ -211,6 +211,12 @@ namespace ATI.Loyalty.WebApp
                     lstRatingType.DataValueField = AppConstants.RatingValueField;
                     lstRatingType.DataBind();
                 }
+
+                // Selecting all rating types by Default
+                foreach (var item in lstRatingType.Items)
+                {
+                    ((ListItem)item).Selected = true;
+                }
             }
             catch (Exception ex)
             {
@@ -600,7 +606,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             foreach (var stats in gamingStatistics)
                             {
-                                //returnValue += stats.Sum(x => x.AverageBet);
+                                returnValue += stats.Sum(x => x.AverageBet);
                             }
                         }
                         result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);

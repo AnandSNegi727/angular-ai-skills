@@ -64,10 +64,16 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["EventPrizeStore"] = value;
         }
 
-        private List<GroupModel> _selectedSavedGroups
+        private List<GroupModel> _selectedGroups
         {
-            get => (ViewState["SelectedSavedGroups"] != null) ? (List<GroupModel>)ViewState["SelectedSavedGroups"] : new List<GroupModel>();
-            set => ViewState["SelectedSavedGroups"] = value;
+            get => (ViewState["SelectedGroups"] != null) ? (List<GroupModel>)ViewState["SelectedGroups"] : new List<GroupModel>();
+            set => ViewState["SelectedGroups"] = value;
+        }
+
+        private List<GroupModel> _savedGroups
+        {
+            get => (ViewState["SavedGroups"] != null) ? (List<GroupModel>)ViewState["SavedGroups"] : new List<GroupModel>();
+            set => ViewState["SavedGroups"] = value;
         }
 
         private EventDefinitionEntity Event
@@ -2525,17 +2531,13 @@ namespace ATI.Loyalty.WebApp
                     ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddAccesspage');", true);
                     return;
                 }
-
+                
                 if (fuAddAccessList.HasFile)
                 {
-                    if (radBtnAccessType.SelectedValue == "1" && _selectedSavedGroups != null && _selectedSavedGroups.Count > 0)
+                    if (radBtnAccessType.SelectedValue == "1" && IsGroupChanged())
                     {
                         SaveGroups(Event.ID);
-                    }
-                    else
-                    {
-                        ShowEventMessage(Localize("VALIDATION_GROUP_SELECTION"), false);
-                        return;
+                        _savedGroups = _selectedGroups;
                     }
                     string filePath = "~/Uploads/" + fuAddAccessList.FileName;
                     string path = Server.MapPath(filePath);
@@ -2654,14 +2656,7 @@ namespace ATI.Loyalty.WebApp
                             }
                             else
                             {
-                                if (radBtnAccessType.SelectedValue == "1")
-                                {
-                                    ShowEventMessage(Localize("UPLOAD_AND_GROUP_SUCCESS_MSG"));
-                                }
-                                else
-                                {
-                                    ShowEventMessage(Localize("UPLOAD_SUCCESS_MSG"));
-                                }
+                                ShowEventMessage(Localize("EVENT_SAVED_SUCCESS_MSG"));
                                 BindInvitedPlayers(Event.ID);
                             }
                             ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
@@ -2688,23 +2683,16 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    if (radBtnAccessType.SelectedValue == "1")
+                    if (radBtnAccessType.SelectedValue == "1" && IsGroupChanged())
                     {
-                        if (_selectedSavedGroups != null && _selectedSavedGroups.Count > 0)
-                        {
-                            SaveGroups(Event.ID);
-                            ShowEventMessage(Localize("GROUP_ADD_SUCCESS_MSG"));
-                        }
-                        else
-                        {
-                            ShowEventMessage(Localize("VALIDATION_GROUP_SELECTION"), false);
-                            return;
-                        }
+                        SaveGroups(Event.ID);
+                        _savedGroups = _selectedGroups;
+                        ShowEventMessage(Localize("EVENT_SAVED_SUCCESS_MSG"));
                     }
                     else
-                    { 
-                      lblErrorMessage.Text = Localize("SELECT_FILE");
-                      lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    {
+                        lblErrorMessage.Text = Localize("SELECT_FILE");
+                        lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                     }
                 }
             }
@@ -2714,9 +2702,6 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
-
-
-
 
         /// <summary>
         /// Add Single Player to Invitation List
@@ -3062,17 +3047,18 @@ namespace ATI.Loyalty.WebApp
                 };
 
                 var selectedGroups = ApiHelper.RestApiAccess.GetGroups(groupFilter);
-                _selectedSavedGroups = new List<GroupModel>();
-
+                _selectedGroups = _savedGroups = new List<GroupModel>();
+                
                 if (selectedGroups.Any())
                 {
                     foreach (var group in selectedGroups)
                     {
-                        _selectedSavedGroups.Add(new GroupModel { GroupName = group.GroupName, GroupMasterID = group.GroupMasterID, Active = true });
+                        _selectedGroups.Add(new GroupModel { GroupName = group.GroupName, GroupMasterID = group.GroupMasterID, Active = true });
                     }
+                    _savedGroups = _selectedGroups;
                 }
-                UpdateGroups(_selectedSavedGroups);
-                uc_GroupSearchView.GroupMasterIds = _selectedSavedGroups?.Select(x => x.GroupMasterID).ToList();
+                UpdateGroups(_selectedGroups);
+                uc_GroupSearchView.GroupMasterIds = _selectedGroups?.Select(x => x.GroupMasterID).ToList();
             }
             catch (Exception ex)
             {
@@ -3097,7 +3083,7 @@ namespace ATI.Loyalty.WebApp
                         OtherBenefitTypeID = eventId
                     }};
                     var userId = Convert.ToInt32(Session["LoginUserId"]);
-                    List<GroupModel> selectedGroups = _selectedSavedGroups.Where(x => x.Active).ToList();
+                    List<GroupModel> selectedGroups = _selectedGroups.Where(x => x.Active).ToList();
                     doorman.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
                 }
             }
@@ -3126,7 +3112,7 @@ namespace ATI.Loyalty.WebApp
                     uc_GroupSearchView.StartDate = ConvertToDateTime(txtEarningPeriodFromDate.Text).Value.ToString(DateTimeFormats.MM_dd_yyyy);
                     uc_GroupSearchView.EndDate = ConvertToDateTime(txtEarningPeriodToDate.Text).Value.ToString(DateTimeFormats.MM_dd_yyyy);
                     uc_GroupSearchView.SelectedGroups = null;
-                    uc_GroupSearchView.GroupMasterIds = _selectedSavedGroups.Select(x => x.GroupMasterID).ToList();
+                    uc_GroupSearchView.GroupMasterIds = _selectedGroups.Select(x => x.GroupMasterID).ToList();
                     uc_GroupSearchView.btnSearchResult_Click(null, null);
 
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('" + Globalize("ADD_REMOVE_GROUPS") + "');", true);
@@ -3142,7 +3128,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (uc_GroupSearchView.SelectedGroups != null)
             {
-                uc_GroupSearchView.SelectedGroups = _selectedSavedGroups;
+                uc_GroupSearchView.SelectedGroups = _selectedGroups;
                 UpdateGroups(uc_GroupSearchView.SelectedGroups);
             }
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
@@ -3152,7 +3138,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (uc_GroupSearchView.SelectedGroups != null)
             {
-                _selectedSavedGroups = uc_GroupSearchView.SelectedGroups;
+                _selectedGroups = uc_GroupSearchView.SelectedGroups;
                 UpdateGroups(uc_GroupSearchView.SelectedGroups);
             }
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceOfferSearchPopup');", true);
@@ -3179,18 +3165,34 @@ namespace ATI.Loyalty.WebApp
                 DataListItem data = (DataListItem)(((System.Web.UI.Control)(sender)).Parent);
                 HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
                 int.TryParse(hdnDataKeyValue.Value, out var groupId);
-                if (_selectedSavedGroups?.Any() == true)
+                if (_selectedGroups?.Any() == true)
                 {
-                    _selectedSavedGroups.Remove(_selectedSavedGroups.Find(x => x.GroupMasterID == groupId));
+                    _selectedGroups.Remove(_selectedGroups.Find(x => x.GroupMasterID == groupId));
                 }
 
-                UpdateGroups(_selectedSavedGroups);
+                UpdateGroups(_selectedGroups);
 
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+
+        private bool IsGroupChanged()
+        {
+            bool isChanged = false;
+            var removedData = _savedGroups.Select(x => x.GroupMasterID).ToList().Except(_selectedGroups.Select(x => x.GroupMasterID).ToList()).ToList();
+            var addedData = _selectedGroups.Select(x => x.GroupMasterID).ToList().Except(_savedGroups.Select(x => x.GroupMasterID).ToList()).ToList();
+            if (removedData.Count() == 0 && addedData.Count() == 0 )
+            {
+                isChanged = false;
+            }
+            else
+            {
+                isChanged = true;
+            }
+            return isChanged;
         }
         #endregion
     }

@@ -32,9 +32,9 @@ namespace ATI.Loyalty.WebApp
         enum RowIndex
         {
             No = 0,
-            PlayerId = 1,
-            Property = 2,
-            TransactionDateTime = 3,
+            TransactionDateTime=1,
+            PlayerId = 2,
+            Property = 3,
             TransactionType = 4,
             TransactionAmount = 5,
             AvailableBalance = 6,            
@@ -320,27 +320,27 @@ namespace ATI.Loyalty.WebApp
                         e.Row.Cells[(int)RowIndex.Action].Visible = false;
 
 
-                        e.Row.Cells[(int)RowIndex.PlayerId].Width = Unit.Percentage(15);
+                        e.Row.Cells[(int)RowIndex.PlayerId].Width = Unit.Percentage(13);
                         e.Row.Cells[(int)RowIndex.PlayerId].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.PlayerId].Text = Localize("UNIVERSALID");
 
-                        e.Row.Cells[(int)RowIndex.Property].Width = Unit.Percentage(15);
+                        e.Row.Cells[(int)RowIndex.Property].Width = Unit.Percentage(11);
                         e.Row.Cells[(int)RowIndex.Property].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Property].Text = Localize("PROPERTY");
 
-                        e.Row.Cells[(int)RowIndex.TransactionDateTime].Width = Unit.Percentage(14);
+                        e.Row.Cells[(int)RowIndex.TransactionDateTime].Width = Unit.Percentage(16);
                         e.Row.Cells[(int)RowIndex.TransactionDateTime].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.TransactionDateTime].Text = Localize("TRANSACTIONDATETIME");
 
-                        e.Row.Cells[(int)RowIndex.TransactionType].Width = Unit.Percentage(12);
+                        e.Row.Cells[(int)RowIndex.TransactionType].Width = Unit.Percentage(14);
                         e.Row.Cells[(int)RowIndex.TransactionType].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.TransactionType].Text = Localize("TRANSACTIONTYPE");
 
-                        e.Row.Cells[(int)RowIndex.TransactionAmount].Width = Unit.Percentage(12);
+                        e.Row.Cells[(int)RowIndex.TransactionAmount].Width = Unit.Percentage(13);
                         e.Row.Cells[(int)RowIndex.TransactionAmount].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.TransactionAmount].Text = Localize("TRANSACTIONAMOUNT");
 
-                        e.Row.Cells[(int)RowIndex.AvailableBalance].Width = Unit.Percentage(12);
+                        e.Row.Cells[(int)RowIndex.AvailableBalance].Width = Unit.Percentage(13);
                         e.Row.Cells[(int)RowIndex.AvailableBalance].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.AvailableBalance].Text = Localize("AVAILABLEBALANCE");
 
@@ -365,12 +365,12 @@ namespace ATI.Loyalty.WebApp
                         e.Row.Cells[(int)RowIndex.Action].Visible = false;
 
 
-                        e.Row.Cells[(int)RowIndex.PlayerId].Width = Unit.Percentage(15);
-                        e.Row.Cells[(int)RowIndex.Property].Width = Unit.Percentage(15);
-                        e.Row.Cells[(int)RowIndex.TransactionDateTime].Width = Unit.Percentage(14);
-                        e.Row.Cells[(int)RowIndex.TransactionType].Width = Unit.Percentage(12);
-                        e.Row.Cells[(int)RowIndex.TransactionAmount].Width = Unit.Percentage(12);
-                        e.Row.Cells[(int)RowIndex.AvailableBalance].Width = Unit.Percentage(12);
+                        e.Row.Cells[(int)RowIndex.PlayerId].Width = Unit.Percentage(13);
+                        e.Row.Cells[(int)RowIndex.Property].Width = Unit.Percentage(11);
+                        e.Row.Cells[(int)RowIndex.TransactionDateTime].Width = Unit.Percentage(16);
+                        e.Row.Cells[(int)RowIndex.TransactionType].Width = Unit.Percentage(14);
+                        e.Row.Cells[(int)RowIndex.TransactionAmount].Width = Unit.Percentage(13);
+                        e.Row.Cells[(int)RowIndex.AvailableBalance].Width = Unit.Percentage(13);
                         e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
                         
 

@@ -36,6 +36,8 @@ using ATI.Loyalty.Doorman.DAL;
 using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Filter.Group;
+using BUSINESS.Interfaces;
+using ATI.Loyalty.Models.Constants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -90,6 +92,23 @@ namespace ATI.Loyalty.WebApp
         /// The tour identifier
         /// </summary>
         private long _tourId = -1;
+        /// <summary>
+        /// tour start date
+        /// </summary>
+        private string _tourStartdate
+        {
+            get => (ViewState["TourStartDate"] != null) ? (string)ViewState["TourStartDate"] : null;
+            set => ViewState["TourStartDate"] = value;
+        }
+        /// <summary>
+        /// tour end date
+        /// </summary>
+        private string _tourEndDate
+        {
+            get => (ViewState["TourEndDate"] != null) ? (string)ViewState["TourEndDate"] : null;
+            set => ViewState["TourEndDate"] = value;
+        }
+
         /// <summary>
         /// The schedule tour dal
         /// </summary>
@@ -1658,8 +1677,8 @@ namespace ATI.Loyalty.WebApp
                 PopulateLetterTemplates(letterTemplates);
                 PopulateTourDetails(tourDetail);
                 BindBucketViews(tourDetail);
-                uc_GroupSearchView.StartDate = tourDetail.StartDate.ToString("MM/dd/yyyy");
-                uc_GroupSearchView.EndDate = tourDetail.EndDate.ToString("MM/dd/yyyy");
+                uc_GroupSearchView.StartDate = _tourStartdate = tourDetail.StartDate.ToString(DateTimeFormats.MM_dd_yyyy);
+                uc_GroupSearchView.EndDate = _tourEndDate = tourDetail.EndDate.ToString(DateTimeFormats.MM_dd_yyyy);
             }
             catch (Exception ex)
             {
@@ -2987,7 +3006,8 @@ namespace ATI.Loyalty.WebApp
                     groupIds.Add(group.GroupMasterID);
                 }
             }
-
+            uc_GroupSearchView.StartDate = _tourStartdate;
+            uc_GroupSearchView.EndDate = _tourEndDate;
             uc_GroupSearchView.GroupMasterIds = groupIds;
             uc_GroupSearchView.SelectedGroups.Clear();
             uc_GroupSearchView.ResetGroupSearch();
@@ -3024,7 +3044,8 @@ namespace ATI.Loyalty.WebApp
                 var userId = Convert.ToInt32(Session["LoginUserId"]);
                 List<GroupModel> selectedGroups = uc_GroupSearchView.SelectedGroups.Where(x => x.Active).DistinctBy(x => x.GroupMasterID).ToList();
                 dal.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
-
+                var selectedGroupIds = selectedGroups.Select(x => x.GroupMasterID).ToList();
+                AddGroupsToTour(selectedGroupIds, _tourId, userId, null);
                 InitializePage();
 
             }
@@ -3032,8 +3053,13 @@ namespace ATI.Loyalty.WebApp
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
 
         }
-    }
+        private bool AddGroupsToTour(List<int> groupMasterIds, long tourId, int userId, long? menuId)
+        {
+            _scheduleTourDal = new ScheduledTourDAL();
+            return _scheduleTourDal.AddGroupsToTour(groupMasterIds, tourId, userId, menuId);
 
+        }
+    }
     /// <summary>
     /// 
     /// </summary>
