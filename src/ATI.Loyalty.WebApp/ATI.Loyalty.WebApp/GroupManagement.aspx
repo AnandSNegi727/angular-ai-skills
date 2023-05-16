@@ -24,6 +24,8 @@
     <link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
     <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
     <link href="Themes/custom.css" rel="stylesheet" />
+     <link href="Themes/custom.css" rel="stylesheet" />
+    <link href="CSS/bootstrap-datepicker.css" rel="stylesheet" />
     <%--Style sheets--%>
     <style type="text/css">
         .header {
@@ -144,7 +146,215 @@
             </div>
         </div>
     </div>
+
+      <div class="bootstrap-iso">
+        <div class="container-fluid">            
+            <div id="CopyGroupPopup" class="modal fade">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header alert-info">
+                            <h4 class="modal-title"></h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <asp:UpdatePanel runat="server" ID="upCopyGroupPopupPopUp" UpdateMode="Conditional">
+                            <ContentTemplate>
+                                <div class="modal-body">
+                                    <asp:Panel ID="pnlCopyGroupPopup" runat="server" CssClass="pnlCopyGroupPopup">
+
+                                        <div class="row p-1">
+                                            <div class="col-md-3 col-sm-3 text-left">
+                                                <asp:Label ID="NumberofCopylbl" runat="server" Text="Number of Copy"></asp:Label>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 text-left">
+                                                <asp:TextBox ID="NumberOfCopytxt" onkeypress="return isNumberKey(event)" MaxLength="2" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                            </div>                                            
+                                            <div class="col-md-3 col-sm-3 text-left">
+                                                <asp:Button ID="Add" OnClick="Add_Click" CssClass="btn btn-sm btn-info" Width="125px" Text="Add" runat="server"></asp:Button>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 text-right">
+                                                <asp:Button ID="Cancel" Text="Cancel" runat="server" OnClick="Cancel_Click" CssClass="btn btn-sm btn-info" Width="125px" />
+                                            </div>
+                                        </div
+                                            <div class="row p-1">
+                                                <asp:Label ID="lblCopyNumberErrorMessage" ForeColor="Red" runat ="server"></asp:Label>
+                                            </div>
+                                    </asp:Panel>                                   
+                                </div>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bootstrap-iso">
+    <div class="container-fluid">            
+        <div id="CopyPopupEdit" class="modal fade">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content" style="width:1000px;">
+                    <div class="modal-header alert-info">
+                        <h4 class="modal-title"></h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <asp:UpdatePanel runat="server" ID="UpdatePanel1">
+                        <ContentTemplate>
+                            <div class="modal-body">                                   
+                                <asp:Panel ID="pnlCopyPopupEdit" runat="server" CssClass="pnlEUniversalLimits mt-2">
+                                    <div class="row form-group" runat="server" style="max-height: 500px; overflow: auto;">
+                                        <div class="col-12 col-md-12">
+                                            <asp:Repeater ID="rptConfigureBenefits" runat="server" OnItemCommand="rptConfigureBenefits_ItemCommand">
+                                                <ItemTemplate>
+                                                    <div class="row pt-3 align-items-center">
+                                                        <div class="col-0 col-md-0">
+                                                                <asp:TextBox ID="txtGroupMasterId" CssClass="form-control form-control-sm" runat="server" Visible="false" Text='<%# Eval("GroupMasterID") %>'></asp:TextBox>
+                                                        </div>
+                                                        <div class="col-2 col-md-2 col-sm-2 text-center">
+                                                            <asp:Label runat="server" Text="Group Name" Visible="true" />                                                                
+                                                        </div>
+
+                                                        <div class="col-2 col-md-2 col-sm-2 text-center">                                                                
+                                                            <asp:TextBox ID="txtCopiedGroupName" MaxLength="100" CssClass="form-control form-control-sm" runat="server" Text='<%# Eval("GroupName") %>' ToolTip='<%# Eval("GroupName") %>'></asp:TextBox>
+                                                        </div>
+
+                                                        <div class="col-1 col-md-1 col-sm-1 text-center">
+                                                            <asp:Label runat="server" Text="StartDate" Visible="true" />                                                                
+                                                        </div>
+
+                                                        <div class="col-2 col-md-2 col-sm-2 text-center">                                                                
+                                                           <div class="input-group date datepicker" id="startDate" style="width: 125px;">
+                                                    <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip="StartDate" />
+                                                    <span class="input-group-addon cal">
+                                                        <em class="fa fa-calendar p-2"></em>
+                                                    </span>
+                                                </div>
+                                                        </div>
+
+                                                        <div class="col-1 col-md-1 col-sm-1 text-center">
+                                                            <asp:Label runat="server" Text="EndDate" Visible="true" />                                                                
+                                                        </div>
+
+                                                        <div class="col-2 col-md-2 col-sm-2 text-center">                                                                
+                                                           <div class="input-group date datepicker" id="endDate" style="width: 125px;">
+                                                    <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip="EndDate" />
+                                                    <span class="input-group-addon cal">
+                                                        <em class="fa fa-calendar p-2"></em>
+                                                    </span>
+                                                </div>
+                                                        </div>
+
+                                                        <div class="col-1 col-md-1 col-sm-1 text-center">
+                                                            <asp:LinkButton ID="lnkDeleteCopy" runat="server" CssClass="btn btn-tool bg-danger" OnCommand="lnkDeleteCopy_Command" CommandName="Delete" CommandArgument='<%#Eval("GroupMasterID") %>' ToolTip="Delete">
+                                                                    <i class="fa fa-trash"></i>     
+                                                        </asp:LinkButton>
+                                                        </div>
+                                                            
+                                                    </div>
+                                                </ItemTemplate>
+                                            </asp:Repeater>
+                                        </div>
+                                    </div>
+                                </asp:Panel>
+                            </div>
+                        </ContentTemplate>
+                    </asp:UpdatePanel>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
     <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
+    <script src="JS/utility.js" type="text/javascript"></script>
+        <script type="text/javascript">
+
+            $(document).ready(function () {
+                RenderDatePicker();
+                Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+                function EndRequestHandler(sender, args) {
+                    RenderDatePicker();
+                }
+            });
+
+
+
+            function ShowGroupCopyModal(title) {
+                $("#CopyGroupPopup .modal-title").html(title);
+                $("#CopyGroupPopup").modal({ backdrop: 'static', keyboard: false });
+            }
+            function HideGroupCopyModal() {
+                $('#CopyGroupPopup').modal('hide');
+
+            }
+
+            function ShowCopyPopupEdit(title) {
+                $("#CopyPopupEdit .modal-title").html(title);
+                $("#CopyPopupEdit").modal({ backdrop: 'static', keyboard: false });
+            }
+            function HideModal() {
+                $('#CopyPopupEdit').modal('hide');
+
+            }
+
+            function isNumberKey(evt) {
+                var charCode = (evt.which) ? evt.which : evt.keyCode;
+                if (charCode > 31 && (charCode < 48 || charCode > 57))
+                    return false;
+                return true;
+            }
+
+            function RenderDatePicker() {
+                debugger;
+                $('[id*=txtStartDate]').datepicker({
+                    format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
+                    //endDate: "dateToday",
+                    todayHighlight: true,
+                    autoclose: true,
+                }).on('clearDate', function (selected) {
+                    $(this).data('stickyStartDate', 'clear');
+                }).on('show', function (e) {
+                    if (e.date) {
+                        $(this).data('stickyStartDate', e.date);
+                    }
+                    else {
+                        $(this).data('stickyStartDate', null);
+                    }
+                }).on('hide', function (e) {
+                    var stickyDate = $(this).data('stickyStartDate');
+                    if (!e.date && stickyDate && stickyDate != 'clear') {
+                        $(this).datepicker('setDate', stickyDate);
+                        $(this).data('stickyStartDate', null);
+                    }
+                });
+
+                $('[id*=txtEndDate]').datepicker({
+                    format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
+                //endDate: "dateToday",
+                todayHighlight: true,
+                autoclose: true
+            }).on('clearDate', function (selected) {
+                $(this).data('stickyEndDate', 'clear');
+            }).on('show', function (e) {
+                if (e.date) {
+                    $(this).data('stickyEndDate', e.date);
+                }
+                else {
+                    $(this).data('stickyEndDate', null);
+                }
+            }).on('hide', function (e) {
+                var stickyDate = $(this).data('stickyEndDate');
+                if (!e.date && stickyDate && stickyDate != 'clear') {
+                    $(this).datepicker('setDate', stickyDate);
+                    $(this).data('stickyEndDate', null);
+                }
+            });
+            }
+
+
+        </script>   
 </asp:Content>
