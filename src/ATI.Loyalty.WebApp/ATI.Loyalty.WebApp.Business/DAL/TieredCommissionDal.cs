@@ -20,24 +20,6 @@ namespace BUSINESS.DAL
 
         #region Public Methods
 
-        public void InsertTierDetails(TieredCommisionStrategy tieredobj)
-        {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(XcCnnString);
-            var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertTierCommissionDetails]");
-            PopulateCommandParams(tieredobj, db, dbCommand);
-            db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, tieredobj.CreatedBy);
-            try
-            {
-                db.ExecuteNonQuery(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("InsertTierDetails", "TierCommissionDal", ex.Message);
-            }
-
-        }
-
         public DataTable GetTierCommissionDetail()
         {
             DataSet dstierDetail = null;

@@ -151,15 +151,6 @@ namespace ATI.Loyalty.WebApp.Business
             ConfigDetailsDAL objConfigDetailsDAL = new ConfigDetailsDAL();
             objConfigDetailsDAL.DeleteConfig(configId);
         }
-        /// <summary>
-        /// Deletes the configuration detail.
-        /// </summary>
-        /// <param name="configDetailId">The configuration detail identifier.</param>
-        public void DeleteConfigDetail(long configDetailId)
-        {
-            ConfigDetailsDAL objConfigDetailsDAL = new ConfigDetailsDAL();
-            objConfigDetailsDAL.DeleteConfigDetails(configDetailId);
-        }
         #endregion
 
 
