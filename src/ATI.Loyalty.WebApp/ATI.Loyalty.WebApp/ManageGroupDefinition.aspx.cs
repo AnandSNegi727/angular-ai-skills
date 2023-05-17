@@ -160,10 +160,8 @@ namespace ATI.Loyalty.WebApp
                     || group.GroupAddress != null && !group.GroupAddress.CityCodeID.HasValue && !string.IsNullOrEmpty(ddlCity.SelectedItem.Text) && ddlCity.SelectedIndex != 0
                     || group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.ZipCode) && !group.GroupAddress.ZipCode.Equals(txtZip.Text)
                     || group.GroupAddress != null && string.IsNullOrEmpty(group.GroupAddress.ZipCode) && !string.IsNullOrEmpty(txtZip.Text)
-                    || group.GroupAttribute != null && !string.IsNullOrEmpty(group.GroupAttribute.RewardCode) &&  !group.GroupAttribute.RewardCode.Equals(txtRewardCode.Text)
                     || group.GroupAttribute != null && !string.IsNullOrEmpty(group.GroupAttribute.Website) && !group.GroupAttribute.Website.Equals(txtWebsite.Text)
                     || group.GroupAttribute != null && !string.IsNullOrEmpty(group.GroupAttribute.Note) && !group.GroupAttribute.Note.Equals(txtNote.Text)
-                    || group.GroupAttribute != null && string.IsNullOrEmpty(group.GroupAttribute.RewardCode) && !string.IsNullOrEmpty(txtRewardCode.Text)
                     || group.GroupAttribute != null && string.IsNullOrEmpty(group.GroupAttribute.Website) && !string.IsNullOrEmpty(txtWebsite.Text)
                     || group.GroupAttribute != null && string.IsNullOrEmpty(group.GroupAttribute.Note) && !string.IsNullOrEmpty(txtNote.Text)
                     || !group.Active.Equals(chkActive.Checked)
@@ -301,8 +299,7 @@ namespace ATI.Loyalty.WebApp
             }
             if (groupForEdit.GroupAttribute != null)
             {
-                txtWebsite.Text = groupForEdit.GroupAttribute.Website;
-                txtRewardCode.Text = groupForEdit.GroupAttribute.RewardCode;
+                txtWebsite.Text = groupForEdit.GroupAttribute.Website;              
                 txtNote.Text = groupForEdit.GroupAttribute.Note;
             }
             chkActive.Checked = groupForEdit.Active.Value;
@@ -746,8 +743,7 @@ namespace ATI.Loyalty.WebApp
                 GroupAttribute groupAttribute = new GroupAttribute();
                 groupAttribute.Note = string.IsNullOrWhiteSpace(txtNote.Text) ? null : txtNote.Text;
                 groupAttribute.Website = string.IsNullOrWhiteSpace(txtWebsite.Text) ? null : txtWebsite.Text;
-                groupAttribute.RewardCode = string.IsNullOrWhiteSpace(txtRewardCode.Text) ? null : txtRewardCode.Text;
-
+                
                 groupForCreation.GroupAttribute = groupAttribute;
                 groupForCreation.InterfaceID = InterfacesEnum.OasisLoyaltyWeb;
 

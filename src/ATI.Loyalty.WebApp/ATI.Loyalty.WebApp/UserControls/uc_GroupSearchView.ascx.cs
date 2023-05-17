@@ -46,6 +46,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ViewState["SelectedGroups"] = value;
             }
         }
+
+        public List<GroupCopyModel> CopiedGroups
+        {
+            get => (Session["CopiedGroups"] != null) ? (List<GroupCopyModel>)Session["CopiedGroups"] : new List<GroupCopyModel>();
+            set
+            {
+                Session["CopiedGroups"] = value;
+            }
+        }
         public bool DisableStartDate { get; set; } = false;
         public bool DisableEndDate { get; set; } = false;
         public string GroupName { get => txtGroupName.Text; set => txtGroupName.Text = value; }
@@ -79,7 +88,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 this.SetActiveUIStatus();
                 this.SetUIGroupTypes();
                 btnSearchResult_Click(sender, e);
-                Session["CopiedGroupMasterIds"] = null;
+                CopiedGroups = null;
                 SelectedGroups = null;
             }
             else
@@ -174,7 +183,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 LinkButton viewGroupButttom = (LinkButton)sender;
                 GridViewRow group = (GridViewRow)viewGroupButttom.NamingContainer;
                 var id = group.Cells[(int)RowIndex.GroupMasterID].Text;
-                Session["CopiedGroupMasterIds"] = null;
+                CopiedGroups = null;
                 Session["GroupMasterId"] = id;
                 Response.Redirect($"ManageGroupDefinition.aspx?tab=1", false);
                 Context.ApplicationInstance.CompleteRequest();
@@ -251,16 +260,21 @@ namespace ATI.Loyalty.WebApp.UserControls
                 HiddenField hdnRow = (HiddenField)data.FindControl("hdnRowIndex");
                 CheckBox chkActive = (CheckBox)data.FindControl("chkActive");
                 int.TryParse(hdnRow.Value, out int rowIndex);
-                if(Session["CopiedGroupMasterIds"] == null)
+                if(CopiedGroups == null)
                 {
-                    Session["CopiedGroupMasterIds"] = new List<int>();
+                    CopiedGroups = new List<GroupCopyModel>();
                 }
                 if (Groups?.Any() == true)
                 {
                     Groups[rowIndex - 1].Active = !Groups[rowIndex - 1].Active;
-                    var groupMasterIds = (List<int>)Session["CopiedGroupMasterIds"];
-                    groupMasterIds.Add(Groups[rowIndex - 1].GroupMasterID);
-                    Session["CopiedGroupMasterIds"] = groupMasterIds;
+                    var copiedGroups = (List<GroupCopyModel>)CopiedGroups;
+
+                    copiedGroups.Add(new GroupCopyModel
+                    { 
+                        GroupMasterID =  Groups[rowIndex - 1].GroupMasterID,
+                        GroupName = Groups[rowIndex - 1].GroupName,
+                    });
+                    CopiedGroups = copiedGroups;
                     Groups = Groups;
                     if(!Groups[rowIndex - 1].Active)
                     {
