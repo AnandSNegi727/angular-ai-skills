@@ -210,8 +210,11 @@
                                             <asp:Repeater ID="rptConfigureBenefits" runat="server" OnItemCommand="rptConfigureBenefits_ItemCommand">
                                                 <ItemTemplate>
                                                     <div class="row pt-3 align-items-center">
+                                                         <div class="col-0 col-md-0">
+                                                                <asp:Label ID="lblCopyGroupId" CssClass="form-control form-control-sm" runat="server" Visible="false" Text='<%# Eval("CopyGroupID") %>'></asp:Label>
+                                                        </div>
                                                         <div class="col-0 col-md-0">
-                                                                <asp:TextBox ID="txtGroupMasterId" CssClass="form-control form-control-sm" runat="server" Visible="false" Text='<%# Eval("GroupMasterID") %>'></asp:TextBox>
+                                                                <asp:Label ID="lblGroupMasterId" CssClass="form-control form-control-sm" runat="server" Visible="false" Text='<%# Eval("GroupMasterID") %>'></asp:Label>
                                                         </div>
                                                         <div class="col-2 col-md-2 col-sm-2 text-center">
                                                             <asp:Label runat="server" Text="Group Name" Visible="true" />                                                                
@@ -248,7 +251,7 @@
                                                         </div>
 
                                                         <div class="col-1 col-md-1 col-sm-1 text-center">
-                                                            <asp:LinkButton ID="lnkDeleteCopy" runat="server" CssClass="btn btn-tool bg-danger" OnCommand="lnkDeleteCopy_Command" CommandName="Delete" CommandArgument='<%#Eval("GroupMasterID") %>' ToolTip="Delete">
+                                                            <asp:LinkButton ID="lnkDeleteCopy" runat="server" CssClass="btn btn-tool bg-danger" OnCommand="lnkDeleteCopy_Command" CommandName="Delete" CommandArgument='<%#Eval("CopyGroupID") %>' ToolTip="Delete">
                                                                     <i class="fa fa-trash"></i>     
                                                         </asp:LinkButton>
                                                         </div>
@@ -256,6 +259,16 @@
                                                     </div>
                                                 </ItemTemplate>
                                             </asp:Repeater>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-col-12 col-md-col-12 text-align-right">
+                                            <asp:Button ID="btnCopyRepeaterGroups" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnCopyRepeaterGroups_Click"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-col-12 col-md-col-12">
+                                            <asp:Button ID="lblMessageCopyRepeater" runat="server" />
                                         </div>
                                     </div>
                                 </asp:Panel>

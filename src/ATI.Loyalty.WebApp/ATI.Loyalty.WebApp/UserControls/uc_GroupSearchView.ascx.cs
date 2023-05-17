@@ -47,9 +47,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        public List<Groups.GroupModel> CopiedGroups
+        public List<GroupCopyModel> CopiedGroups
         {
-            get => (Session["CopiedGroups"] != null) ? (List<Groups.GroupModel>)Session["CopiedGroups"] : new List<Groups.GroupModel>();
+            get => (Session["CopiedGroups"] != null) ? (List<GroupCopyModel>)Session["CopiedGroups"] : new List<GroupCopyModel>();
             set
             {
                 Session["CopiedGroups"] = value;
@@ -262,14 +262,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                 int.TryParse(hdnRow.Value, out int rowIndex);
                 if(CopiedGroups == null)
                 {
-                    CopiedGroups = new List<Groups.GroupModel>();
+                    CopiedGroups = new List<GroupCopyModel>();
                 }
                 if (Groups?.Any() == true)
                 {
                     Groups[rowIndex - 1].Active = !Groups[rowIndex - 1].Active;
-                    var copiedGroups = (List<Groups.GroupModel>)CopiedGroups;
+                    var copiedGroups = (List<GroupCopyModel>)CopiedGroups;
 
-                    copiedGroups.Add(new Groups.GroupModel
+                    copiedGroups.Add(new GroupCopyModel
                     { 
                         GroupMasterID =  Groups[rowIndex - 1].GroupMasterID,
                         GroupName = Groups[rowIndex - 1].GroupName,
