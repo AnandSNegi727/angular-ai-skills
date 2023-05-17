@@ -1944,7 +1944,7 @@ namespace ATI.Loyalty.WebApp
 
                     if (txtPlayerId.Text.Length != 11 && txtPlayerId.Text.Length != 9)
                     {
-                        uvPlayerId = txtPlayerId.Text = CardReader.GetUniversalPlayerID(ViewState["AdjustedPlayerID"].ToString(),
+                        uvPlayerId = CardReader.GetUniversalPlayerID(ViewState["AdjustedPlayerID"].ToString(),
                                                                         CardTrack.Track2, out isParsed, out isCardSwipe);
                     }
                     else
@@ -1967,6 +1967,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             ShowAlertMessage(FUNCTION_NOT_ALLOWED, false);
                             lstEvents.Items.Clear();
+
                             lstEvents.DataSource = null;
                             lstEvents.DataBind();
                         }
