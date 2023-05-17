@@ -136,7 +136,7 @@
     <value>No Transactions Found!</value>
   </data>
   <data name="GROUPBUCKETVIEW" xml:space="preserve">
-    <value>Bucket View</value>
+    <value>Bucket</value>
   </data>
   <data name="AMOUNT" xml:space="preserve">
     <value>Adjustment Value</value>
@@ -166,7 +166,7 @@
     <value>Bucket is inactive.</value>
   </data>
   <data name="INACTIVEGRUOUP" xml:space="preserve">
-    <value>Adjustment cannot proceed as Group is not active.</value>
+    <value>Adjustment cannot be processed as Group is not active.</value>
   </data>
   <data name="ADJUSTMENTSUCCESS" xml:space="preserve">
     <value>Adjustment done successfully.</value>
@@ -187,6 +187,6 @@
     <value>Invalid adjustment amount.</value>
   </data>
   <data name="GROUPENDED" xml:space="preserve">
-    <value>Adjustment cannot proceed as Group is already ended.</value>
+    <value>Adjustment cannot be processed as Group is already ended.</value>
   </data>
 </root>
