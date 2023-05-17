@@ -1156,30 +1156,6 @@ namespace ATI.Loyalty.WebApp.Business
             return (ret > 0);
         }
 
-        /// <summary>
-        /// Deletes the configuration details.
-        /// </summary>
-        /// <param name="ConfigDetailId">The configuration detail identifier.</param>
-        /// <returns></returns>
-        public bool DeleteConfigDetails(long ConfigDetailId)
-        {
-            int ret = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ConfigDetail_Del");
-            db.AddInParameter(dbCommand, "@ConfigDetailID", DbType.Int32, ConfigDetailId);
-            try
-            {
-                ret = db.ExecuteNonQuery(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("DeleteConfigDetails", "ConfigDetailsDAL", ex.Message);
-            }
-
-            return (ret > 0);
-        }
-
         #endregion
 
         #region GET CONFIG PROPERTY DETAILS

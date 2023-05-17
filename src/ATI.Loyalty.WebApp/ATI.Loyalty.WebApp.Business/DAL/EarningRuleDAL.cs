@@ -13,30 +13,6 @@ namespace ATI.Loyalty.WebApp.Business
     public class EarningRuleDAL
     {
         #region "Earning rule Rules"
-        public DataTable GetEarningBasisInfo()
-        {
-            DataTable dt = new DataTable();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningBasis_Get");
-            try
-            {
-                DataSet ds = db.ExecuteDataSet(dbCommand);
-                if (ds.Tables.Count > 0)
-                {
-                    dt = ds.Tables[0];
-                }
-                else
-                {
-                    dt = null;
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetEarningBasisInfo", "EarningRuleDAL", ex.Message);
-            }
-            return dt;
-        }
 
         public DataTable GetRatingTypeInfo(long ln_EarningRuleID)
         {

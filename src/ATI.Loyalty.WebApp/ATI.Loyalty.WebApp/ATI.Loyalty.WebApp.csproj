@@ -4382,13 +4382,6 @@
     <Compile Include="ConfigPointToCash.aspx.designer.cs">
       <DependentUpon>ConfigPointToCash.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ConfigScreenOLD.aspx.cs">
-      <DependentUpon>ConfigScreenOLD.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ConfigScreenOLD.aspx.designer.cs">
-      <DependentUpon>ConfigScreenOLD.aspx</DependentUpon>
-    </Compile>
     <Compile Include="ConfigTierExpiration.aspx.cs">
       <DependentUpon>ConfigTierExpiration.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -6014,7 +6007,6 @@
     <Content Include="CaptureIDImage_Popup.aspx" />
     <Content Include="Certificate.aspx" />
     <Content Include="ChangePassword.aspx" />
-    <Content Include="ConfigScreenOLD.aspx" />
     <Content Include="ConfigurationTiersSlice.aspx" />
     <Content Include="ConfigurationTiersSliceOff.aspx" />
     <Content Include="Images\1-.png" />
