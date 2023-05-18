@@ -1272,9 +1272,17 @@ namespace ATI.Loyalty.WebApp
                     userSelectedGroups = UserSelectedGroupModels;
                 }
 
-                haveRemovalGroupPlayers = this.ValidateRemovableGroups(userSelectedGroups, out removedGroupIds);
-                newlySelectedGroupIds = this.ValidateSelectedGroups(newlySelectedGroupPlayers, removedGroupIds, userSelectedGroups, restrictionsToValidate);
-                if (newlySelectedGroupPlayers.IsNullOrEmpty() && !haveRemovalGroupPlayers)
+                bool noChange = DatabaseSavedSelectedGroupModels.IsNullOrEmpty()
+                    && userSelectedGroups.IsNullOrEmpty();
+                if (!noChange)
+                {
+                    var databaseSavedGroupIds = DatabaseSavedSelectedGroupModels?.Select(d => d.GroupMasterID);
+                    var userSelectedGroupIds = userSelectedGroups?.Select(d => d.GroupMasterID);
+                    noChange = (databaseSavedGroupIds.Count() == userSelectedGroupIds.Count())
+                        && databaseSavedGroupIds.All(g => userSelectedGroupIds.Contains(g));                    
+                }
+
+                if (noChange)
                 {
                     lblListMessage.Text = Localize("Select_Unselect_Groups");
                     lblListMessage.ForeColor = System.Drawing.Color.Red;
@@ -1282,6 +1290,9 @@ namespace ATI.Loyalty.WebApp
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
                     return;
                 }
+                
+                haveRemovalGroupPlayers = this.ValidateRemovableGroups(userSelectedGroups, out removedGroupIds);
+                newlySelectedGroupIds = this.ValidateSelectedGroups(newlySelectedGroupPlayers, removedGroupIds, userSelectedGroups, restrictionsToValidate);                
             }
             catch (Exception ex)
             {
@@ -2207,7 +2218,7 @@ namespace ATI.Loyalty.WebApp
             DataSet dsOfferDetail = _objOffer.GetOfferDetail(0, lstBlockDetails[0].OfferID, "", sqlConnectionObj: sqlConnectionObj, sqlTransaction: sqlTransaction);
             objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
-            if (dsOfferDetail != null && dsOfferDetail.Tables[0] != null)
+            if (dsOfferDetail.HasData(0))
             {
                 DataRow offer = dsOfferDetail.Tables[0].Rows[0];
                 if (SafeDataUtil.SafeBool(offer["IsPrivate"].ToString()) && !_objGroupPermission.VIEWASSIGNPLAYERPRIVATEOFFER)
@@ -2363,29 +2374,33 @@ namespace ATI.Loyalty.WebApp
                             }
                             else
                             {
+                                added = true;
                                 LoggingManager.WriteWarning("Selected Groups don't have valid players to add into event block.");
                             }
 
-                            if (haveRemovableGroupPlayers)
+                            if (haveToRemoveGroups)
                             {
-                                DataTable dtRemovedGroupIds = new DataTable();
-                                dtRemovedGroupIds.Columns.Add("GroupMasterID", typeof(int));
-                                newlySelectedGroupIds.ForEach(x =>
+                                if (haveRemovableGroupPlayers)
                                 {
-                                    var row = dtRemovedGroupIds.NewRow();
-                                    row[0] = x.ToString();
-                                    dtRemovedGroupIds.Rows.Add(row);
-                                });
-                                DataTable dtPlayerIds = ConversionHelper.ToDataTable(new List<OfferRemovePlayer>());
-                                DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, eventScheduleBlockID, dtRemovedGroupIds, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
-                                if (dsResult.HasData(0))
-                                {
-                                    ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, txtOffer.Text);
-                                    LoggingManager.WriteWarning("While removing groups, few players's offers did not get removed as those were not in active state or were not relevant to this event block.");
+                                    DataTable dtRemovedGroupIds = new DataTable();
+                                    dtRemovedGroupIds.Columns.Add("GroupMasterID", typeof(int));
+                                    newlySelectedGroupIds.ForEach(x =>
+                                    {
+                                        var row = dtRemovedGroupIds.NewRow();
+                                        row[0] = x.ToString();
+                                        dtRemovedGroupIds.Rows.Add(row);
+                                    });
+                                    DataTable dtPlayerIds = ConversionHelper.ToDataTable(new List<OfferRemovePlayer>());
+                                    DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, eventScheduleBlockID, dtRemovedGroupIds, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
+                                    if (dsResult.HasData(0))
+                                    {
+                                        ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, txtOffer.Text);
+                                        LoggingManager.WriteWarning("While removing groups, few players's offers did not get removed as those were not in active state or were not relevant to this event block.");
+                                    }
                                 }
-                            }
 
-                            removed = true;
+                                removed = true;
+                            }
                         }
                         else
                         {
@@ -2394,8 +2409,8 @@ namespace ATI.Loyalty.WebApp
                             lblListMessage.ForeColor = System.Drawing.Color.Red;
                         }
 
-                        if ((!newlySelectedGroupPlayers.IsNullOrEmpty() && added)
-                || (haveRemovableGroupPlayers && removed))
+                        if ((!newlySelectedGroupIds.IsNullOrEmpty() && added)
+                || (haveToRemoveGroups && removed))
                         {
                             this.CreateUpdateGroupEventBlockBenefits(eventScheduleBlockID, newlySelectedGroupIds);
                             transaction.Commit();
