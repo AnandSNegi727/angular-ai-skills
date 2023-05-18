@@ -2378,27 +2378,27 @@ namespace ATI.Loyalty.WebApp
                                 LoggingManager.WriteWarning("Selected Groups don't have valid players to add into event block.");
                             }
 
+                            if (haveRemovableGroupPlayers)
+                            {
+                                DataTable dtRemovedGroupIds = new DataTable();
+                                dtRemovedGroupIds.Columns.Add("GroupMasterID", typeof(int));
+                                newlySelectedGroupIds.ForEach(x =>
+                                {
+                                    var row = dtRemovedGroupIds.NewRow();
+                                    row[0] = x.ToString();
+                                    dtRemovedGroupIds.Rows.Add(row);
+                                });
+                                DataTable dtPlayerIds = ConversionHelper.ToDataTable(new List<OfferRemovePlayer>());
+                                DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, eventScheduleBlockID, dtRemovedGroupIds, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
+                                if (dsResult.HasData(0))
+                                {
+                                    ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, txtOffer.Text);
+                                    LoggingManager.WriteWarning("While removing groups, few players's offers did not get removed as those were not in active state or were not relevant to this event block.");
+                                }
+                            }
+
                             if (haveToRemoveGroups)
                             {
-                                if (haveRemovableGroupPlayers)
-                                {
-                                    DataTable dtRemovedGroupIds = new DataTable();
-                                    dtRemovedGroupIds.Columns.Add("GroupMasterID", typeof(int));
-                                    newlySelectedGroupIds.ForEach(x =>
-                                    {
-                                        var row = dtRemovedGroupIds.NewRow();
-                                        row[0] = x.ToString();
-                                        dtRemovedGroupIds.Rows.Add(row);
-                                    });
-                                    DataTable dtPlayerIds = ConversionHelper.ToDataTable(new List<OfferRemovePlayer>());
-                                    DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, eventScheduleBlockID, dtRemovedGroupIds, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
-                                    if (dsResult.HasData(0))
-                                    {
-                                        ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, txtOffer.Text);
-                                        LoggingManager.WriteWarning("While removing groups, few players's offers did not get removed as those were not in active state or were not relevant to this event block.");
-                                    }
-                                }
-
                                 removed = true;
                             }
                         }
