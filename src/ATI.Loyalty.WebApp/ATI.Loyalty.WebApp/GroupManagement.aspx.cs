@@ -1,6 +1,7 @@
 ﻿using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
@@ -8,6 +9,7 @@ using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -24,10 +26,10 @@ namespace ATI.Loyalty.WebApp
         SessionInfo objSessionInfo;
         public List<GroupCopyModel> ConfiguredCopiedGroups
         {
-            get => (ViewState["ConfiguredCopiedGroups"] != null) ? (List<GroupCopyModel>)ViewState["ConfiguredCopiedGroups"] : new List<GroupCopyModel>();
+            get => (Session["ConfiguredCopiedGroups"] != null) ? (List<GroupCopyModel>)Session["ConfiguredCopiedGroups"] : new List<GroupCopyModel>();
             set
             {
-                ViewState["ConfiguredCopiedGroups"] = value;
+                Session["ConfiguredCopiedGroups"] = value;
             }
         }
         protected void Page_Load(object sender, EventArgs e)
@@ -48,6 +50,12 @@ namespace ATI.Loyalty.WebApp
                     if (!IsPostBack)
                     {
                         lblErrorMessage.Text = String.Empty;
+                        NumberOfCopytxt.Text = String.Empty;
+                        //if(ConfiguredCopiedGroups != null && ConfiguredCopiedGroups.Any())
+                        //{
+                        //    rptConfigureBenefits.DataSource = ConfiguredCopiedGroups;
+                        //    rptConfigureBenefits.DataBind();
+                        //}
                     }
                 }
                 else
@@ -119,7 +127,17 @@ namespace ATI.Loyalty.WebApp
 
         protected void Cancel_Click(object sender, EventArgs e)
         {
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "CopyGroupPopup", "HideModal('" + String.Empty + "');", true);
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "CopyGroupPopup", "HideGroupCopyModal('" + String.Empty + "');", true);
+        }
+
+        protected string FormatDate(object date)
+        {
+            if(date == null || string.IsNullOrEmpty(date.ToString()))
+            {
+                return String.Empty;
+            }
+            var newdate = Convert.ToDateTime(date).ToString("d", new CultureInfo(hidDateFormat.Value));
+            return newdate;
         }
 
         protected void Add_Click(object sender, EventArgs e)
@@ -145,11 +163,13 @@ namespace ATI.Loyalty.WebApp
                         dtConfigureBenefits.Columns.Add("CopyGroupID");
                         dtConfigureBenefits.Columns.Add("GroupMasterID");
                         dtConfigureBenefits.Columns.Add("GroupName");
+                        dtConfigureBenefits.Columns.Add("StartDate");
+                        dtConfigureBenefits.Columns.Add("EndDate");
                         foreach (var group in copiedGroups)
                         {
                             for (int i = 0; i < numberOfCopies; i++)
                             {
-                                dtConfigureBenefits.Rows.Add(dtConfigureBenefits.Rows.Count, group.GroupMasterID, group.GroupName + "_" + i.ToString());
+                                dtConfigureBenefits.Rows.Add(dtConfigureBenefits.Rows.Count, group.GroupMasterID, group.GroupName + "_" + i.ToString(),string.Empty,string.Empty);
                             }
                         }
 
@@ -164,6 +184,7 @@ namespace ATI.Loyalty.WebApp
                                                       GroupName = row["GroupName"].ToString()
                                                   }).ToList();
                         ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowCopyPopupEdit", "ShowCopyPopupEdit('" + "Group Copy Edit" + "');", true);
+                        UpdatePanel1.Update();
                     }
                 }
                 else
@@ -184,9 +205,12 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCopyGroups_Click(object sender, EventArgs e)
         {
+            //uc_GroupSearchView.btnSearchResult_Click(null, null);
             lblErrorMessage.Text = string.Empty;
             lblCopyNumberErrorMessage.Text = String.Empty;
             NumberOfCopytxt.Text = String.Empty;
+            upCopyGroupPopupPopUp.Update();
+            uc_GroupSearchView.BindCustomGrid(DBUtil.ListToDataTable<GroupModel>(uc_GroupSearchView.Groups));           
             if (Session["CopiedGroups"] != null && (List<GroupCopyModel>)Session["CopiedGroups"] != null && ((List<GroupCopyModel>)Session["CopiedGroups"]).Count > 0)
             {
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowGroupCopyModal", "ShowGroupCopyModal('" + "Group Copy" + "');", true);
@@ -209,14 +233,40 @@ namespace ATI.Loyalty.WebApp
         {
             if (e != null && e.CommandArgument != null)
             {
+                if (ConfiguredCopiedGroups != null && ConfiguredCopiedGroups.Count > 0)
+                {
+
+                    foreach (RepeaterItem itm in rptConfigureBenefits.Items)
+                    {
+                        TextBox txtStartDate = (TextBox)itm.FindControl("txtStartDate");
+                        TextBox txtEndDate = (TextBox)itm.FindControl("txtEndDate");
+                        Label copyGroupId = (Label)itm.FindControl("lblCopyGroupId");
+                        if (copyGroupId != null && !string.IsNullOrEmpty(copyGroupId.Text))
+                        {
+                            var configuredCopiedGroups = ConfiguredCopiedGroups.FirstOrDefault(x => x.CopyGroupID.ToString() == copyGroupId.Text);
+                            if (configuredCopiedGroups != null)
+                            {
+                                if (!string.IsNullOrEmpty(txtStartDate.Text))
+                                {
+                                    configuredCopiedGroups.StartDate = Convert.ToDateTime(txtStartDate.Text);
+                                }
+                                if (!string.IsNullOrEmpty(txtEndDate.Text))
+                                {
+                                    configuredCopiedGroups.EndDate = Convert.ToDateTime(txtEndDate.Text);
+                                }
+                            }
+                        }
+                    }
+                }
                 int commandArgument = Convert.ToInt16(e.CommandArgument.ToString());
                 if (ConfiguredCopiedGroups?.Any() == true)
                 {
-                    ConfiguredCopiedGroups.RemoveAt(commandArgument);
+                    ConfiguredCopiedGroups =  ConfiguredCopiedGroups.Where(x => x.CopyGroupID != commandArgument).ToList();
                 }
                 rptConfigureBenefits.DataSource = null;
                 rptConfigureBenefits.DataSource = ConfiguredCopiedGroups;
                 rptConfigureBenefits.DataBind();
+                UpdatePanel1.Update();
             }
         }
 
@@ -252,9 +302,11 @@ namespace ATI.Loyalty.WebApp
                 copyGroupEntity.DefaultPropertyDateTime = new DateTimeOffset(GetCurrentDefaultPropertyDateTime());
                 try
                 {
-                    // ApiHelper.RestApiAccess.CopyGroups(copyGroupEntity); //todo
+                    ApiHelper.RestApiAccess.CopyGroups(copyGroupEntity);
                     lblErrorMessage.Text = "Groups copied successfully";
                     lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                    uc_GroupSearchView.btnSearchResult_Click(null, null);
+                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowCopyPopupEdit", "HideModal('" + String.Empty + "');", true);
                 }
                 catch (Exception ex)
                 {

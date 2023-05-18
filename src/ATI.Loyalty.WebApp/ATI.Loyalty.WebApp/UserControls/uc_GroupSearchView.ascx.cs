@@ -238,7 +238,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
         }
 
-        private void BindCustomGrid(DataTable data)
+        public void BindCustomGrid(DataTable data)
         {
             grid_GroupList.DataSource = data;
             grid_GroupList.DataKeyNames = new string[] { "GroupMasterID" };
