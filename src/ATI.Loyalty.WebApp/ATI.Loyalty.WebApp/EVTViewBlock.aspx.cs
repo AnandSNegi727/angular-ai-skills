@@ -1271,28 +1271,10 @@ namespace ATI.Loyalty.WebApp
                 {
                     userSelectedGroups = UserSelectedGroupModels;
                 }
-
-                bool noChange = DatabaseSavedSelectedGroupModels.IsNullOrEmpty()
-                    && userSelectedGroups.IsNullOrEmpty();
-                if (!noChange)
-                {
-                    var databaseSavedGroupIds = DatabaseSavedSelectedGroupModels?.Select(d => d.GroupMasterID);
-                    var userSelectedGroupIds = userSelectedGroups?.Select(d => d.GroupMasterID);
-                    noChange = (databaseSavedGroupIds.Count() == userSelectedGroupIds.Count())
-                        && databaseSavedGroupIds.All(g => userSelectedGroupIds.Contains(g));                    
-                }
-
-                if (noChange)
-                {
-                    lblListMessage.Text = Localize("Select_Unselect_Groups");
-                    lblListMessage.ForeColor = System.Drawing.Color.Red;
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
-                    return;
-                }
                 
                 haveRemovalGroupPlayers = this.ValidateRemovableGroups(userSelectedGroups, out removedGroupIds);
-                newlySelectedGroupIds = this.ValidateSelectedGroups(newlySelectedGroupPlayers, removedGroupIds, userSelectedGroups, restrictionsToValidate);                
+                newlySelectedGroupIds = this.ValidateSelectedGroups(newlySelectedGroupPlayers, removedGroupIds, userSelectedGroups, restrictionsToValidate);
+                this.SaveGroups(newlySelectedGroupPlayers, haveRemovalGroupPlayers, !removedGroupIds.IsNullOrEmpty(), newlySelectedGroupIds);
             }
             catch (Exception ex)
             {
@@ -1301,8 +1283,7 @@ namespace ATI.Loyalty.WebApp
                 lblListMessage.ForeColor = System.Drawing.Color.Red;
                 return;
             }
-
-            this.SaveGroups(newlySelectedGroupPlayers, haveRemovalGroupPlayers, !removedGroupIds.IsNullOrEmpty(), newlySelectedGroupIds);
+            
             this.BindInvitedPlayers(eventScheduleBlockID);
             this.BindData();
             this.UpdateSelectedGroupList(null);
