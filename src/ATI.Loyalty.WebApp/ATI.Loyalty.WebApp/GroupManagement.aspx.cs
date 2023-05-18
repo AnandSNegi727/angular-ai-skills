@@ -274,9 +274,10 @@ namespace ATI.Loyalty.WebApp
         {
             if (ConfiguredCopiedGroups != null && ConfiguredCopiedGroups.Count > 0)
             {
-
+                bool isValidated = true;
                 foreach (RepeaterItem itm in rptConfigureBenefits.Items)
                 {
+                    TextBox txtGroupName = (TextBox)itm.FindControl("txtCopiedGroupName");
                     TextBox txtStartDate = (TextBox)itm.FindControl("txtStartDate");
                     TextBox txtEndDate = (TextBox)itm.FindControl("txtEndDate");
                     Label copyGroupId = (Label)itm.FindControl("lblCopyGroupId");
@@ -293,27 +294,61 @@ namespace ATI.Loyalty.WebApp
                             {
                                 configuredCopiedGroups.EndDate = Convert.ToDateTime(txtEndDate.Text);
                             }
+                            if (!string.IsNullOrEmpty(txtGroupName.Text))
+                            {
+                                configuredCopiedGroups.GroupName = txtGroupName.Text;
+                            }
+                            if (configuredCopiedGroups.StartDate < DateTime.Now || configuredCopiedGroups.StartDate == DateTime.MinValue)
+                            {
+                                txtStartDate.CssClass = "border-danger";
+                                isValidated = false;
+                            }
+                            if (configuredCopiedGroups.EndDate < DateTime.Now || configuredCopiedGroups.EndDate == DateTime.MinValue)
+                            {
+                                txtEndDate.CssClass = "border-danger";
+                                isValidated = false;
+                            }
+                            if (configuredCopiedGroups.EndDate < configuredCopiedGroups.StartDate)
+                            {
+                                txtEndDate.CssClass = "border-danger";
+                                isValidated = false;
+                            }
+                            if(ConfiguredCopiedGroups.Where(x => x.GroupName == configuredCopiedGroups.GroupName).ToList().Count > 1 || string.IsNullOrEmpty(configuredCopiedGroups.GroupName))
+                            {
+                                txtGroupName.CssClass = "border-danger";
+                                isValidated = false;
+                            }
                         }
                     }
                 }
-                GroupCopyEntity copyGroupEntity = new GroupCopyEntity();
-                copyGroupEntity.GroupsCopiedData = ConfiguredCopiedGroups;
-                copyGroupEntity.InterfaceID = (short)InterfacesEnum.OasisLoyaltyWeb;
-                copyGroupEntity.DefaultPropertyDateTime = new DateTimeOffset(GetCurrentDefaultPropertyDateTime());
-                try
+                if(isValidated)
                 {
-                    ApiHelper.RestApiAccess.CopyGroups(copyGroupEntity);
-                    lblErrorMessage.Text = "Groups copied successfully";
-                    lblErrorMessage.ForeColor = System.Drawing.Color.Green;
-                    uc_GroupSearchView.btnSearchResult_Click(null, null);
-                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowCopyPopupEdit", "HideModal('" + String.Empty + "');", true);
+                    GroupCopyEntity copyGroupEntity = new GroupCopyEntity();
+                    copyGroupEntity.GroupsCopiedData = ConfiguredCopiedGroups;
+                    copyGroupEntity.InterfaceID = (short)InterfacesEnum.OasisLoyaltyWeb;
+                    copyGroupEntity.DefaultPropertyDateTime = new DateTimeOffset(GetCurrentDefaultPropertyDateTime());
+                    try
+                    {
+                        ApiHelper.RestApiAccess.CopyGroups(copyGroupEntity);
+                        lblErrorMessage.Text = "Groups copied successfully";
+                        lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                        uc_GroupSearchView.btnSearchResult_Click(null, null);
+                        ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowCopyPopupEdit", "HideModal('" + String.Empty + "');", true);
+                    }
+                    catch (Exception ex)
+                    {
+                        LoggingManager.WriteError(ex);
+                        lblErrorMessage.Text = "Error in copying the groups. Kindly check logs for more details.";
+                        lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    }
                 }
-                catch (Exception ex)
+                else
                 {
-                    LoggingManager.WriteError(ex);
-                    lblErrorMessage.Text = "Error in copying the groups. Kindly check logs for more details.";
-                    lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    lblMessageCopyRepeater.Text = "Kindly rectify the highligted fields.";
+                    lblMessageCopyRepeater.Visible = true;
+                    lblMessageCopyRepeater.ForeColor = System.Drawing.Color.Red;
                 }
+                
             }
         }
     }
