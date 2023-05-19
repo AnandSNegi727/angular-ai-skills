@@ -75,7 +75,8 @@ namespace ATI.Loyalty.WebApp
         private decimal TotalCost = (decimal)0.0;
         private decimal CompCost = (decimal)0.0;
         private Group group;
-        private int masterGroupId;        
+        private int masterGroupId;
+        private const int GroupAttachmentFileCountConst = 10;
 
         private readonly GroupManager _objManager = new GroupManager();
         /// <summary>
@@ -252,7 +253,7 @@ namespace ATI.Loyalty.WebApp
         {
             get
             {
-                int groupAttachmentFileCount = 10;
+                int groupAttachmentFileCount = GroupAttachmentFileCountConst;
                 var configDetail = ApiHelper.RestApiAccess.GetConfigDataFromConfigCode("GroupAttachmentCount", null);
                 if (configDetail != null && configDetail.Config != null && !String.IsNullOrEmpty(configDetail.Config.ConfigValue1))
                 {
@@ -3041,7 +3042,7 @@ namespace ATI.Loyalty.WebApp
             if(gvGroupAttachement.Rows.Count >= GetGroupAttachmentFileCount())
             {
                 isValidFile = false;
-                string msg = "Number of file attachment allowed : " + GetGroupAttachmentFileCount().ToString();
+                string msg = Localize("NUMBER_OF_FILE_ALLOWED") + GetGroupAttachmentFileCount().ToString();
                 ShowMessage(false, msg);
             }
 
@@ -3056,7 +3057,7 @@ namespace ATI.Loyalty.WebApp
 
         private int GetGroupAttachmentFileCount()
         {
-            int GroupAttachmentFileCount = 10;
+            int GroupAttachmentFileCount = GroupAttachmentFileCountConst;
             try
             {
                 if (GroupAttachmentFileCountSessionVar == -1)
