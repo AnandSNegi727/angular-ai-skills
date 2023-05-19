@@ -37,6 +37,7 @@ using ATI.Loyalty.Models.Constants;
 using System.IO;
 using System.Net;
 using System.Web;
+using Ati.Buckets.Models.Enums;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -227,6 +228,12 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["SelectedBenefitAwards"] = value;
         }
 
+        private int GroupAttachmentFileCountSessionVar
+        {
+            get => (ViewState["GroupAttachmentFileCount"] != null) ? (int)ViewState["GroupAttachmentFileCount"] : -1;
+            set => ViewState["GroupAttachmentFileCount"] = value;
+        }
+
         public int GroupAttachmentFileSize
         {
             get
@@ -238,6 +245,20 @@ namespace ATI.Loyalty.WebApp
                     groupAttachmentFileSize = Convert.ToInt32(configDetail.Config.ConfigValue1);
                 }
                 return groupAttachmentFileSize;
+            }
+        }
+
+        private int GroupAttachmentFileCount
+        {
+            get
+            {
+                int groupAttachmentFileCount = 10;
+                var configDetail = ApiHelper.RestApiAccess.GetConfigDataFromConfigCode("GroupAttachmentCount", null);
+                if (configDetail != null && configDetail.Config != null && !String.IsNullOrEmpty(configDetail.Config.ConfigValue1))
+                {
+                    groupAttachmentFileCount = Convert.ToInt32(configDetail.Config.ConfigValue1);
+                }
+                return groupAttachmentFileCount;
             }
         }
 
@@ -2563,7 +2584,8 @@ namespace ATI.Loyalty.WebApp
                         if (apiResponseModelInstance != null && !apiResponseModelInstance.Success && apiResponseModelInstance.Errors.Count > 0)
                         {
                             ErrorModel errorModelInstance = apiResponseModelInstance.Errors[0];
-                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069))
+                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 
+                                || Convert.ToInt32(errorModelInstance.ErrorCode) == (int)ErrorMessageEnum.GroupAttachmentMaxCount))
                             {
                                 errorModel = errorModelInstance;
                                 ParseSucess = true;
@@ -2878,28 +2900,41 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddAttachment_Click(object sender, EventArgs e)
         {            
-            if (ValidateFileExtension())
+            try
             {
-                List<GroupFileAttachment> groupFileAttachments = new List<GroupFileAttachment>();
-                if (Session[FILE_ATTACHMENTS] != null && ((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]).Any())
+                if (ValidateFileExtension())
                 {
-                    groupFileAttachments.AddRange((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]);
+                    List<GroupFileAttachment> groupFileAttachments = new List<GroupFileAttachment>();
+                    if (Session[FILE_ATTACHMENTS] != null && ((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]).Any())
+                    {
+                        groupFileAttachments.AddRange((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]);
+                    }
+                    GroupFileAttachment groupFileAttachment = new GroupFileAttachment();
+                    if (flUpload.HasFile)
+                    {
+                        groupFileAttachment.FileName = flUpload.FileName;
+                        groupFileAttachment.FileDescription = txtComment.Text.Trim();
+                        groupFileAttachment.FileBinary = flUpload.FileBytes;
+                        string objImageExt = System.IO.Path.GetExtension(flUpload.PostedFile.FileName).ToUpper();
+                        groupFileAttachment.FileExtension = objImageExt.Replace(".", "");
+                        groupFileAttachments.Add(groupFileAttachment);
+                    }
+
+                    txtComment.Text = string.Empty;
+                    Session[FILE_ATTACHMENTS] = groupFileAttachments;
+                    GroupAttachmentGridviewBinding(groupFileAttachments);
                 }
-                GroupFileAttachment groupFileAttachment = new GroupFileAttachment();
-                if (flUpload.HasFile)
-                {                    
-                    groupFileAttachment.FileName = flUpload.FileName;
-                    groupFileAttachment.FileDescription = txtComment.Text.Trim();
-                    groupFileAttachment.FileBinary = flUpload.FileBytes;
-                    string objImageExt = System.IO.Path.GetExtension(flUpload.PostedFile.FileName).ToUpper();                    
-                    groupFileAttachment.FileExtension = objImageExt.Replace(".", "");
-                    groupFileAttachments.Add(groupFileAttachment);
-                }
-                Session[FILE_ATTACHMENTS] = groupFileAttachments;
-                GroupAttachmentGridviewBinding(groupFileAttachments);
             }
-            GetPopUpAfterpostBack(CommandArgumentsId);
-            ShowAttachmentPopup(ADD_ATTACHMENT);
+            catch(Exception ex)
+            {
+                ShowMessage(false, Globalize("GenericError"));
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());                
+            }
+            finally
+            {
+                GetPopUpAfterpostBack(CommandArgumentsId);
+                ShowAttachmentPopup(ADD_ATTACHMENT);
+            }            
         }
 
         protected void GridView1_RowDataBound(object sender, GridViewRowEventArgs e)
@@ -2995,12 +3030,19 @@ namespace ATI.Loyalty.WebApp
         private bool ValidateFileExtension()
         {
             bool isValidFile = true;
-            lblErrorMessageAttachment.Text = string.Empty;            
+            lblErrorMessageAttachment.Text = string.Empty;                        
 
             if (!flUpload.HasFile)
             {
                 isValidFile = false;
                 ShowMessage(false, Localize("PLEASE_CHOOSE_FILE"));                
+            }
+
+            if(gvGroupAttachement.Rows.Count >= GetGroupAttachmentFileCount())
+            {
+                isValidFile = false;
+                string msg = "Number of file attachment allowed : " + GetGroupAttachmentFileCount().ToString();
+                ShowMessage(false, msg);
             }
 
             if (flUpload.HasFile && flUpload.PostedFile.ContentLength > GroupAttachmentFileSize * 1024 * 1024)
@@ -3010,6 +3052,27 @@ namespace ATI.Loyalty.WebApp
                 ShowMessage(false, msg);                
             }            
             return isValidFile;
+        }
+
+        private int GetGroupAttachmentFileCount()
+        {
+            int GroupAttachmentFileCount = 10;
+            try
+            {
+                if (GroupAttachmentFileCountSessionVar == -1)
+                {
+                    GroupAttachmentFileCountSessionVar = GroupAttachmentFileCount = this.GroupAttachmentFileCount;
+                }
+                else
+                {
+                    GroupAttachmentFileCount = GroupAttachmentFileCountSessionVar;
+                }
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return GroupAttachmentFileCount;
         }
 
         private void ShowAttachmentPopup(string key)
