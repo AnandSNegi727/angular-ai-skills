@@ -2453,9 +2453,9 @@ namespace ATI.Loyalty.WebApp.Business
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 
-            DbCommand dbCommand = db.GetStoredProcCommand("Player.usp_PlayerGroupsEarnerRedeemer_sel");
+            DbCommand dbCommand = db.GetStoredProcCommand("Player.usp_GroupMasterByPlayer_sel");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
-            db.AddInParameter(dbCommand, "@ReferenceDate", DbType.Date, todayDate.Date);
+            db.AddInParameter(dbCommand, "@EndDate", DbType.Date, todayDate.Date);
 
             try
             {

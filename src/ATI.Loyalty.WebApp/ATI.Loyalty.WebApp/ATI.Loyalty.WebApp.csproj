@@ -76,7 +76,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-86-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-184-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-187-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-42-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
@@ -88,7 +88,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-25-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-166-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-170-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-23-Daily\lib\netstandard2.0\ATI.Loyalty.PlayerPin.dll</HintPath>
@@ -4382,13 +4382,6 @@
     <Compile Include="ConfigPointToCash.aspx.designer.cs">
       <DependentUpon>ConfigPointToCash.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ConfigScreenOLD.aspx.cs">
-      <DependentUpon>ConfigScreenOLD.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ConfigScreenOLD.aspx.designer.cs">
-      <DependentUpon>ConfigScreenOLD.aspx</DependentUpon>
-    </Compile>
     <Compile Include="ConfigTierExpiration.aspx.cs">
       <DependentUpon>ConfigTierExpiration.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -6014,7 +6007,6 @@
     <Content Include="CaptureIDImage_Popup.aspx" />
     <Content Include="Certificate.aspx" />
     <Content Include="ChangePassword.aspx" />
-    <Content Include="ConfigScreenOLD.aspx" />
     <Content Include="ConfigurationTiersSlice.aspx" />
     <Content Include="ConfigurationTiersSliceOff.aspx" />
     <Content Include="Images\1-.png" />
