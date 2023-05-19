@@ -50,12 +50,7 @@ namespace ATI.Loyalty.WebApp
                     if (!IsPostBack)
                     {
                         lblErrorMessage.Text = String.Empty;
-                        NumberOfCopytxt.Text = String.Empty;
-                        //if(ConfiguredCopiedGroups != null && ConfiguredCopiedGroups.Any())
-                        //{
-                        //    rptConfigureBenefits.DataSource = ConfiguredCopiedGroups;
-                        //    rptConfigureBenefits.DataBind();
-                        //}
+                        NumberOfCopytxt.Text = String.Empty;                      
                     }
                 }
                 else
@@ -205,12 +200,11 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCopyGroups_Click(object sender, EventArgs e)
         {
-            //uc_GroupSearchView.btnSearchResult_Click(null, null);
             lblErrorMessage.Text = string.Empty;
             lblCopyNumberErrorMessage.Text = String.Empty;
             NumberOfCopytxt.Text = String.Empty;
             upCopyGroupPopupPopUp.Update();
-            uc_GroupSearchView.BindCustomGrid(DBUtil.ListToDataTable<GroupModel>(uc_GroupSearchView.Groups));           
+           // uc_GroupSearchView.BindCustomGrid(DBUtil.ListToDataTable<GroupModel>(uc_GroupSearchView.Groups));           
             if (Session["CopiedGroups"] != null && (List<GroupCopyModel>)Session["CopiedGroups"] != null && ((List<GroupCopyModel>)Session["CopiedGroups"]).Count > 0)
             {
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowGroupCopyModal", "ShowGroupCopyModal('" + "Group Copy" + "');", true);
@@ -283,6 +277,9 @@ namespace ATI.Loyalty.WebApp
                     Label copyGroupId = (Label)itm.FindControl("lblCopyGroupId");
                     if (copyGroupId != null && !string.IsNullOrEmpty(copyGroupId.Text))
                     {
+                        txtGroupName.RemoveCssClass("border-danger");
+                        txtStartDate.RemoveCssClass("border-danger");
+                        txtEndDate.RemoveCssClass("border-danger");
                         var configuredCopiedGroups = ConfiguredCopiedGroups.FirstOrDefault(x => x.CopyGroupID.ToString() == copyGroupId.Text);
                         if (configuredCopiedGroups != null)
                         {
