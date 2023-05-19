@@ -2585,7 +2585,7 @@ namespace ATI.Loyalty.WebApp
                         if (apiResponseModelInstance != null && !apiResponseModelInstance.Success && apiResponseModelInstance.Errors.Count > 0)
                         {
                             ErrorModel errorModelInstance = apiResponseModelInstance.Errors[0];
-                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 
+                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == (int)ErrorMessageEnum.POCAlreadyExist 
                                 || Convert.ToInt32(errorModelInstance.ErrorCode) == (int)ErrorMessageEnum.GroupAttachmentMaxCount))
                             {
                                 errorModel = errorModelInstance;
