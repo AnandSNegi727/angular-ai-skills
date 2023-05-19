@@ -81,9 +81,7 @@ namespace ATI.Loyalty.WebApp
         private decimal TotalCost = (decimal)0.0;
         private decimal CompCost = (decimal)0.0;
         private Group group;
-        private int masterGroupId;
-
-        string[] ImageExtensions = { ".DOC", ".JPG", ".JPEG", ".DOCX", ".CSV", ".TXT", ".PDF" };
+        private int masterGroupId;        
 
         private readonly GroupManager _objManager = new GroupManager();
         /// <summary>
@@ -1414,7 +1412,7 @@ namespace ATI.Loyalty.WebApp
             }
             GroupTransportationIdToUpdate = Convert.ToInt32(row.Cells[(int)TransportationRowIndex.GroupTransportationBenefitID].Text);
             GroupBenefitID = Convert.ToInt16(row.Cells[(int)TransportationRowIndex.GroupBenefitID].Text);
-            var groupTransportationBenefits = (GroupTransportationBenefits)GroupTransportationBenefits.Where(x => x.GroupTransportationBenefitID == GroupTransportationIdToUpdate);
+            var groupTransportationBenefits = (GroupTransportationBenefits)GroupTransportationBenefits.Where(x => x.GroupTransportationBenefitID == GroupTransportationIdToUpdate).FirstOrDefault();
             if (groupTransportationBenefits != null)
             {
                 Session[FILE_ATTACHMENTS] = groupTransportationBenefits.FileAttachments;
@@ -2525,7 +2523,7 @@ namespace ATI.Loyalty.WebApp
             }
             GroupOtherBenefitIdToUpdate = Convert.ToInt32(row.Cells[(int)OtherBenefitsRowIndex.GroupOtherConfigurableBenefitID].Text);
             GroupBenefitID = Convert.ToInt16(row.Cells[(int)OtherBenefitsRowIndex.GroupBenefitID].Text);
-            var groupOtherBenefits = (GroupOtherBenefits)GroupOtherBenefits.Where(x => x.GroupOtherConfigurableBenefitID == GroupOtherBenefitIdToUpdate);
+            var groupOtherBenefits = (GroupOtherBenefits)GroupOtherBenefits.Where(x => x.GroupOtherConfigurableBenefitID == GroupOtherBenefitIdToUpdate).FirstOrDefault();
             if (groupOtherBenefits != null)
             {
                 Session[FILE_ATTACHMENTS] = groupOtherBenefits.FileAttachments;
@@ -2950,19 +2948,18 @@ namespace ATI.Loyalty.WebApp
                     {
                         groupFileAttachments.RemoveAt(rowIndex - 1);
                     }
-                    lblErrorMessageAttachment.Text = "File deleted successfully.";
-                    lblErrorMessageAttachment.ForeColor = System.Drawing.Color.Green;
+                    ShowMessage(true, Localize("FILE_DELETE_SUCCESSFULLY"));                    
                     Session[FILE_ATTACHMENTS] = groupFileAttachments;
                     GroupAttachmentGridviewBinding(groupFileAttachments);
                 }
                 else
                 {
-                    lblErrorMessageAttachment.Text = "There was an error in deleting the file. Please refer log files.";
-                    lblErrorMessageAttachment.ForeColor = System.Drawing.Color.Red;
+                    ShowMessage(false, Localize("ERROR_IN_FILE_DELETE"));                   
                 }
             }
             catch(Exception ex)
             {
+                ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }  
             finally
@@ -2997,6 +2994,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch(Exception ex)
             {
+                ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             } 
             finally
@@ -3009,21 +3007,20 @@ namespace ATI.Loyalty.WebApp
         private bool ValidateFileExtension()
         {
             bool isValidFile = true;
-            lblErrorMessageAttachment.Text = string.Empty;
+            lblErrorMessageAttachment.Text = string.Empty;            
 
             if (!flUpload.HasFile)
             {
                 isValidFile = false;
-                lblErrorMessageAttachment.Text = "Please choose file";
-                lblErrorMessageAttachment.ForeColor = System.Drawing.Color.Red;
+                ShowMessage(false, Localize("PLEASE_CHOOSE_FILE"));                
             }
 
             if (flUpload.HasFile && flUpload.PostedFile.ContentLength > GroupAttachmentFileSize * 1024 * 1024)
             {
                 isValidFile = false;
-                lblErrorMessageAttachment.Text = "File size must be less than" + GroupAttachmentFileSize.ToString() + " MB";
-                lblErrorMessageAttachment.ForeColor = System.Drawing.Color.Red;
-            }
+                string msg = "File size must be less than" + GroupAttachmentFileSize.ToString() + " MB";
+                ShowMessage(false, msg);                
+            }            
             return isValidFile;
         }
 
@@ -3044,7 +3041,14 @@ namespace ATI.Loyalty.WebApp
             txtComment.Text = string.Empty;
         }
 
-        #endregion        
+        private void ShowMessage(bool isSuccess, string msg)
+        {
+            lblErrorMessageAttachment.Text = string.Empty;
+            lblErrorMessageAttachment.Text = msg;
+            lblErrorMessageAttachment.ForeColor = isSuccess ? System.Drawing.Color.Green : System.Drawing.Color.Red;
+        }
+
+        #endregion
 
         protected void rptRewardMatrix_ItemDataBound(object sender, RepeaterItemEventArgs e)
         {

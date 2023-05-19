@@ -369,10 +369,25 @@
   <data name="VALIDATION_PRIZEEVENT_SELECTION" xml:space="preserve">
     <value>Please select atleast one Prize Event</value>
   </data>
-  <data name="ADD_CHANGE_AWARD" xml:space="preserve">
-    <value>Add Change Award</value>
-  </data>
   <data name="ATTACHMENT" xml:space="preserve">
     <value>Attachment</value>
+  </data>
+  <data name="ERROR_IN_FILE_DELETE" xml:space="preserve">
+    <value>There was an error in deleting the file. Please refer log files.</value>
+  </data>
+  <data name="FILE_DELETE_SUCCESSFULLY" xml:space="preserve">
+    <value>File deleted successfully</value>
+  </data>
+  <data name="PLEASE_CHOOSE_FILE" xml:space="preserve">
+    <value>Please choose a file to upload</value>
+  </data>
+  <data name="COMMENT" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="DOWNLOAD" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="UPLOAD_FILE" xml:space="preserve">
+    <value>Upload File:</value>
   </data>
 </root>

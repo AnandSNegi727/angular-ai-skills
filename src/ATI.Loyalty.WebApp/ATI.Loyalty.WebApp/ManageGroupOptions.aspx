@@ -106,7 +106,7 @@
                                                                                     OnDeleting="uc_CustomDataListAward_Deleting" />
                                                                             </div>
                                                                             <div class="col-2">
-                                                                                <asp:Button ID="btnAddAward" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_CHANGE_AWARD%>' OnClick="btnAddAward_Click" />
+                                                                                <asp:Button ID="btnAddAward" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_UPDATE_AWARD%>' OnClick="btnAddAward_Click" />
                                                                             </div>
                                                                         </div>
 
@@ -699,16 +699,16 @@
                                                             <div class="col-12 col-md-12">
                                                                 <div class="row">
                                                                     <div class="col-6 col-md-6">
-                                                                        <asp:Label ID="lblUploadFile" runat="server" Text="Upload File:"></asp:Label>
+                                                                        <asp:Label ID="lblUploadFile" runat="server" Text="<%$Resources:UPLOAD_FILE%>"></asp:Label>
                                                                         <asp:FileUpload ID="flUpload" runat="server" CssClass="form-control form-control-sm setHeight" accept=".xls,.xlsx,.pdf,.png,.jpg,.docx" Style="padding-bottom: 36px;" ClientIDMode="Static" />
                                                                         <asp:Label ID="lblmsg" runat="server"></asp:Label>
                                                                     </div>
                                                                     <div class="col-5 col-md-5">
-                                                                        <asp:Label ID="lblComment" runat="server" Text="Comment"></asp:Label>
+                                                                        <asp:Label ID="lblComment" runat="server" Text="<%$Resources:COMMENT%>"></asp:Label>
                                                                         <asp:TextBox ID="txtComment" TextMode="MultiLine" CssClass="form-control" runat="server" />
                                                                     </div>
                                                                     <div class="col-1 col-md-1">
-                                                                        <asp:Button ID="btnAddAttachment" Text="Add" OnClick="btnAddAttachment_Click" CssClass="btn btn-sm btn-info" Style="margin-top: 30px; margin-left: -8px;" runat="server" />
+                                                                        <asp:Button ID="btnAddAttachment" Text="<%$Resources:ADD%>" OnClick="btnAddAttachment_Click" CssClass="btn btn-sm btn-info" Style="margin-top: 30px; margin-left: -8px;" runat="server" />
                                                                     </div>
                                                                 </div>
 
@@ -736,8 +736,8 @@
                                                                     <ItemTemplate>
                                                                         <div class="py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">
-                                                                                <asp:Button ID="btnDelete" runat="server" ToolTip="delete" CssClass="btn btn-danger" Text="Delete" CommandArgument='<%# Container.DataItemIndex %>' OnClick="btnDeleteAttachment_Click" />&nbsp;&nbsp;                                                                               
-                                                                                <asp:Button ID="btnDownload" CssClass="btn btn-success" runat="server" Text="Download" OnClick="btnDownload_Click" CommandArgument='<%# Container.DataItemIndex %>' />
+                                                                                <asp:Button ID="btnDelete" runat="server" ToolTip="<%$Resources:DELETE%>" CssClass="btn btn-danger" Text="<%$Resources:DELETE%>" CommandArgument='<%# Container.DataItemIndex %>' OnClick="btnDeleteAttachment_Click" />&nbsp;&nbsp;                                                                               
+                                                                                <asp:Button ID="btnDownload" CssClass="btn btn-success" runat="server" Text="<%$Resources:DOWNLOAD%>" OnClick="btnDownload_Click" CommandArgument='<%# Container.DataItemIndex %>' />
                                                                             </div>
                                                                         </div>
                                                                         <asp:HiddenField ID="hdnRowIndexdel" runat="server" Value='<%# Container.DataItemIndex + 1 %>' />
