@@ -37,13 +37,6 @@ using ATI.Loyalty.Models.Constants;
 using System.IO;
 using System.Net;
 using System.Web;
-using Infragistics.Win;
-using iTextSharp.text.pdf;
-using System.ComponentModel;
-using SubSonic.Extensions;
-using System.Configuration;
-using System.Data.SqlClient;
-using System.Threading.Tasks;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -2981,16 +2974,11 @@ namespace ATI.Loyalty.WebApp
                 byte[] bytes = selectedAttachmentToDownload.FileBinary;                                                
                 var fileName = selectedAttachmentToDownload.FileName;
                 var contentType = MimeMapping.GetMimeMapping(fileName);
-
-                Response.Clear();
-                Response.Buffer = true;
-                Response.Charset = "";                
+                              
                 Response.ContentType = contentType;
                 Response.AppendHeader("Content-Disposition", "attachment; filename=" + fileName);
                 Response.Clear();
-                Response.BinaryWrite(bytes);
-                Response.Flush();
-                Response.End();                
+                Response.BinaryWrite(bytes);                                
             }
             catch(Exception ex)
             {
