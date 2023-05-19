@@ -154,7 +154,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     else if (copiedGroups != null && copiedGroups.Count > 0 && copiedGroups.Count * numberOfCopies > 50)
                     {
-                        lblCopyNumberErrorMessage.Text = "Maximum 50 copies can be made.";
+                        lblCopyNumberErrorMessage.Text = "Maximum 50 copies can be created.";
                     }
                     else
                     {
