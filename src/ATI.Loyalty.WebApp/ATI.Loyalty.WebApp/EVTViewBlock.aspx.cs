@@ -1272,9 +1272,9 @@ namespace ATI.Loyalty.WebApp
                     userSelectedGroups = UserSelectedGroupModels;
                 }
 
-                haveRemovalGroupPlayers = this.ValidateRemovableGroups(userSelectedGroups, out removedGroupIds);
-                newlySelectedGroupIds = this.ValidateSelectedGroups(newlySelectedGroupPlayers, removedGroupIds, userSelectedGroups, restrictionsToValidate);
-                if (newlySelectedGroupPlayers.IsNullOrEmpty() && !haveRemovalGroupPlayers)
+                bool noSelection = DatabaseSavedSelectedGroupModels.IsNullOrEmpty()
+                    && userSelectedGroups.IsNullOrEmpty();                
+                if (noSelection)
                 {
                     lblListMessage.Text = Localize("Select_Unselect_Groups");
                     lblListMessage.ForeColor = System.Drawing.Color.Red;
@@ -1282,6 +1282,10 @@ namespace ATI.Loyalty.WebApp
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
                     return;
                 }
+
+                haveRemovalGroupPlayers = this.ValidateRemovableGroups(userSelectedGroups, out removedGroupIds);
+                newlySelectedGroupIds = this.ValidateSelectedGroups(newlySelectedGroupPlayers, removedGroupIds, userSelectedGroups, restrictionsToValidate);
+                this.SaveGroups(newlySelectedGroupPlayers, haveRemovalGroupPlayers, !removedGroupIds.IsNullOrEmpty(), newlySelectedGroupIds);
             }
             catch (Exception ex)
             {
@@ -1290,8 +1294,7 @@ namespace ATI.Loyalty.WebApp
                 lblListMessage.ForeColor = System.Drawing.Color.Red;
                 return;
             }
-
-            this.SaveGroups(newlySelectedGroupPlayers, haveRemovalGroupPlayers, !removedGroupIds.IsNullOrEmpty(), newlySelectedGroupIds);
+            
             this.BindInvitedPlayers(eventScheduleBlockID);
             this.BindData();
             this.UpdateSelectedGroupList(null);
@@ -2207,7 +2210,7 @@ namespace ATI.Loyalty.WebApp
             DataSet dsOfferDetail = _objOffer.GetOfferDetail(0, lstBlockDetails[0].OfferID, "", sqlConnectionObj: sqlConnectionObj, sqlTransaction: sqlTransaction);
             objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
-            if (dsOfferDetail != null && dsOfferDetail.Tables[0] != null)
+            if (dsOfferDetail.HasData(0))
             {
                 DataRow offer = dsOfferDetail.Tables[0].Rows[0];
                 if (SafeDataUtil.SafeBool(offer["IsPrivate"].ToString()) && !_objGroupPermission.VIEWASSIGNPLAYERPRIVATEOFFER)
@@ -2363,6 +2366,7 @@ namespace ATI.Loyalty.WebApp
                             }
                             else
                             {
+                                added = true;
                                 LoggingManager.WriteWarning("Selected Groups don't have valid players to add into event block.");
                             }
 
@@ -2385,7 +2389,10 @@ namespace ATI.Loyalty.WebApp
                                 }
                             }
 
-                            removed = true;
+                            if (haveToRemoveGroups)
+                            {
+                                removed = true;
+                            }
                         }
                         else
                         {
@@ -2394,8 +2401,8 @@ namespace ATI.Loyalty.WebApp
                             lblListMessage.ForeColor = System.Drawing.Color.Red;
                         }
 
-                        if ((!newlySelectedGroupPlayers.IsNullOrEmpty() && added)
-                || (haveRemovableGroupPlayers && removed))
+                        if ((!newlySelectedGroupIds.IsNullOrEmpty() && added)
+                || (haveToRemoveGroups && removed))
                         {
                             this.CreateUpdateGroupEventBlockBenefits(eventScheduleBlockID, newlySelectedGroupIds);
                             transaction.Commit();

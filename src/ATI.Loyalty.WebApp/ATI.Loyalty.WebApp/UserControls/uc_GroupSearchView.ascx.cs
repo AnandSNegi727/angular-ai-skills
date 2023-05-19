@@ -67,7 +67,8 @@ namespace ATI.Loyalty.WebApp.UserControls
         public bool StatusEnabled { get; set; } = true;
         public bool StatusDataColumnVisible { get; set; } = true;
         public bool IsLandingPage { get; set; } = true;
-        public List<int> GroupMasterIds {
+        public List<int> GroupMasterIds
+        {
             get => (ViewState["GroupMasterIds"] != null) ? (List<int>)ViewState["GroupMasterIds"] : new List<int>();
             set { ViewState["GroupMasterIds"] = value; }
         }
@@ -79,7 +80,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public bool DownloadVisible { get; set; } = true;
         public int PageSize { get; set; } = 10;
         private const int PageVisible = 5;
-  
+
         protected void Page_Load(object sender, EventArgs e)
         {
             LoadGroupSearch();
@@ -111,7 +112,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void LoadGroupSearch()
         {
             LoggingManager.WriteDebug($"LoadGroupSearch :: uc_GroupSearchView :: Loading search criteria pagesize {PageSize} startdate {StartDate} end date {EndDate} groupmasterid " +
-                $"{string.Join("," ,this.GroupMasterIds)}");
+                $"{string.Join(",", this.GroupMasterIds)}");
             grid_GroupList.CheckBoxVisible = CheckBoxVisible;
             grid_GroupList.PageSize = PageSize;
             if (DisableStartDate)
@@ -157,8 +158,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else
             {
-                Groups = new List<Groups.GroupModel>();                
-                this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1,0,GroupMasterIds);
+                Groups = new List<Groups.GroupModel>();
+                this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1, 0, GroupMasterIds);
             }
         }
 
@@ -220,7 +221,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void BindGroups(int topRecords, int skip = 0, List<int> groupMasterIds = null)
         {
-            var groups = this.GetUIGroups(top: topRecords, skip: skip,groupMasterIds: groupMasterIds);
+            var groups = this.GetUIGroups(top: topRecords, skip: skip, groupMasterIds: groupMasterIds);
             if (groupMasterIds != null && groupMasterIds.Count > 0)
             {
                 if (SelectedGroups == null || SelectedGroups.Count == 0)
@@ -238,7 +239,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
         }
 
-        private void BindCustomGrid(DataTable data)
+        public void BindCustomGrid(DataTable data)
         {
             grid_GroupList.DataSource = data;
             grid_GroupList.DataKeyNames = new string[] { "GroupMasterID" };
@@ -260,7 +261,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 HiddenField hdnRow = (HiddenField)data.FindControl("hdnRowIndex");
                 CheckBox chkActive = (CheckBox)data.FindControl("chkActive");
                 int.TryParse(hdnRow.Value, out int rowIndex);
-                if(CopiedGroups == null)
+                if (CopiedGroups == null)
                 {
                     CopiedGroups = new List<GroupCopyModel>();
                 }
@@ -268,15 +269,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     Groups[rowIndex - 1].Active = !Groups[rowIndex - 1].Active;
                     var copiedGroups = (List<GroupCopyModel>)CopiedGroups;
-
                     copiedGroups.Add(new GroupCopyModel
-                    { 
-                        GroupMasterID =  Groups[rowIndex - 1].GroupMasterID,
+                    {
+                        GroupMasterID = Groups[rowIndex - 1].GroupMasterID,
                         GroupName = Groups[rowIndex - 1].GroupName,
                     });
-                    CopiedGroups = copiedGroups;
+                    CopiedGroups = copiedGroups.DistinctBy(x => x.GroupMasterID).ToList(); ;
+
                     Groups = Groups;
-                    if(!Groups[rowIndex - 1].Active)
+                    if (!Groups[rowIndex - 1].Active)
                     {
                         SelectedGroups.RemoveAll(x => x.GroupMasterID == Groups[rowIndex - 1].GroupMasterID);
                     }
@@ -509,7 +510,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private bool GetIncludeExpiredGroups()
         {
-            return this.IsPostBack && IncludeExpiredGroups; 
+            return this.IsPostBack && IncludeExpiredGroups;
         }
 
         private bool? GetUIStatuses()

@@ -164,6 +164,8 @@ namespace ATI.Loyalty.WebApp
                     || group.GroupAttribute != null && !string.IsNullOrEmpty(group.GroupAttribute.Note) && !group.GroupAttribute.Note.Equals(txtNote.Text)
                     || group.GroupAttribute != null && string.IsNullOrEmpty(group.GroupAttribute.Website) && !string.IsNullOrEmpty(txtWebsite.Text)
                     || group.GroupAttribute != null && string.IsNullOrEmpty(group.GroupAttribute.Note) && !string.IsNullOrEmpty(txtNote.Text)
+                    || group.GroupAttribute != null && !string.IsNullOrEmpty(group.GroupAttribute.Description) && !group.GroupAttribute.Description.Equals(txtGroupDescription.Text)
+                    || group.GroupAttribute != null && string.IsNullOrEmpty(group.GroupAttribute.Description) && !string.IsNullOrEmpty(txtGroupDescription.Text)
                     || !group.Active.Equals(chkActive.Checked)
                     || IsPropertyChanged(group.GroupProperties)
                     || IsHostsChanged(group.GroupHosts))
@@ -183,7 +185,7 @@ namespace ATI.Loyalty.WebApp
                     || !string.IsNullOrEmpty(ddlState.SelectedItem.Text) && ddlState.SelectedIndex != 0
                     || !string.IsNullOrEmpty(ddlCity.SelectedItem.Text) && ddlCity.SelectedIndex != 0
                     || !string.IsNullOrEmpty(txtZip.Text)
-                    || !string.IsNullOrEmpty(txtRewardCode.Text)
+                    || !string.IsNullOrEmpty(txtGroupDescription.Text)
                     || !string.IsNullOrEmpty(txtWebsite.Text)
                     || !string.IsNullOrEmpty(txtNote.Text)
                     || !chkActive.Checked
@@ -299,7 +301,8 @@ namespace ATI.Loyalty.WebApp
             }
             if (groupForEdit.GroupAttribute != null)
             {
-                txtWebsite.Text = groupForEdit.GroupAttribute.Website;              
+                txtWebsite.Text = groupForEdit.GroupAttribute.Website;
+                txtGroupDescription.Text = groupForEdit.GroupAttribute.Description;
                 txtNote.Text = groupForEdit.GroupAttribute.Note;
             }
             chkActive.Checked = groupForEdit.Active.Value;
@@ -743,7 +746,7 @@ namespace ATI.Loyalty.WebApp
                 GroupAttribute groupAttribute = new GroupAttribute();
                 groupAttribute.Note = string.IsNullOrWhiteSpace(txtNote.Text) ? null : txtNote.Text;
                 groupAttribute.Website = string.IsNullOrWhiteSpace(txtWebsite.Text) ? null : txtWebsite.Text;
-                
+                groupAttribute.Description = string.IsNullOrWhiteSpace(txtGroupDescription.Text) ? null : txtGroupDescription.Text;
                 groupForCreation.GroupAttribute = groupAttribute;
                 groupForCreation.InterfaceID = InterfacesEnum.OasisLoyaltyWeb;
 

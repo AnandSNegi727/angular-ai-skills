@@ -99,10 +99,10 @@ namespace ATI.Loyalty.Lite.Business.DAL
                     using (SqlCommand command = new SqlCommand())
                     {
                         command.Parameters.AddWithValue("@PlayerID", playerId);
-                        command.Parameters.AddWithValue("@ReferenceDate", todayDate);
+                        command.Parameters.AddWithValue("@EndDate", todayDate);
                         command.Connection = conn;
                         command.Connection.Open();
-                        command.CommandText = "Player.usp_PlayerGroupsEarnerRedeemer_sel";
+                        command.CommandText = "Player.usp_GroupMasterByPlayer_sel";
                         command.CommandType = CommandType.StoredProcedure;
                         using (IDataReader dataReader = command.ExecuteReader())
                         {
