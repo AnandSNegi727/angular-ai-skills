@@ -299,6 +299,7 @@ namespace ATI.Loyalty.WebApp
                             if (!string.IsNullOrEmpty(txtGroupName.Text))
                             {
                                 configuredCopiedGroups.GroupName = txtGroupName.Text;
+                                txtGroupName.ToolTip = txtGroupName.Text;
                             }
                             if (configuredCopiedGroups.StartDate < DateTime.Now || configuredCopiedGroups.StartDate == DateTime.MinValue)
                             {
@@ -353,7 +354,7 @@ namespace ATI.Loyalty.WebApp
                         if (errorParsedSuccessfully && errorModel != null && !string.IsNullOrWhiteSpace(errorModel.ErrorCode)
                                                                           && errorModel.ErrorCode.Equals(((int)ErrorMessageEnum.GroupAlreadyExist).ToString()))
                         {
-                            lblMessageCopyRepeater.Text = errorModel.Detail + "could not be copied since they are duplicate.";
+                            lblMessageCopyRepeater.Text = errorModel.Detail + " could not be copied since they are duplicate.";
                             if (errorModel.Detail != null)
                             {
                                 string[] groupNames = errorModel.Detail.Split(',');

@@ -274,12 +274,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                         GroupMasterID = Groups[rowIndex - 1].GroupMasterID,
                         GroupName = Groups[rowIndex - 1].GroupName,
                     });
-                    CopiedGroups = copiedGroups.DistinctBy(x => x.GroupMasterID).ToList(); ;
-
+                    CopiedGroups = copiedGroups.DistinctBy(x => x.GroupMasterID).ToList();
                     Groups = Groups;
                     if (!Groups[rowIndex - 1].Active)
                     {
                         SelectedGroups.RemoveAll(x => x.GroupMasterID == Groups[rowIndex - 1].GroupMasterID);
+                        CopiedGroups.RemoveAll(x => x.GroupMasterID == Groups[rowIndex - 1].GroupMasterID);
                     }
                     else
                     {

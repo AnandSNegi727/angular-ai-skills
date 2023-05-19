@@ -269,7 +269,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-col-12 col-md-col-12">
-                                                <asp:Label ID="lblMessageCopyRepeater" runat="server"></asp:Label>
+                                                <asp:Label ID="lblMessageCopyRepeater" ForeColor="Red" runat="server"></asp:Label>
                                             </div>
                                         </div>
                                     </asp:Panel>
