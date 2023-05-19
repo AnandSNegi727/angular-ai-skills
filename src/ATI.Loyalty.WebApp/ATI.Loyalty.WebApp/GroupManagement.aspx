@@ -226,7 +226,7 @@
                                                             </div>
 
                                                             <div class="col-1 col-md-1 col-sm-1 text-center">
-                                                                <asp:Label runat="server" Text="StartDate" Visible="true" />
+                                                                <asp:Label runat="server" Text="Start Date" Visible="true" />
                                                             </div>
 
                                                             <div class="col-2 col-md-2 col-sm-2 text-center">
@@ -239,7 +239,7 @@
                                                             </div>
 
                                                             <div class="col-1 col-md-1 col-sm-1 text-center">
-                                                                <asp:Label runat="server" Text="EndDate" Visible="true" />
+                                                                <asp:Label runat="server" Text="End Date" Visible="true" />
                                                             </div>
 
                                                             <div class="col-2 col-md-2 col-sm-2 text-center">
