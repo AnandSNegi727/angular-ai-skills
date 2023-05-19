@@ -512,7 +512,7 @@ namespace ATI.Loyalty.WebApp
             }         
             benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
             benefitsAssignmentRequest.RemoveGroupBenefits = isRemove;
-            ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.AssignGroupBenefits);
+            ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
             LoggingManager.WriteInfo("Finished process for for sending request for assigning group offers");
 
         }
