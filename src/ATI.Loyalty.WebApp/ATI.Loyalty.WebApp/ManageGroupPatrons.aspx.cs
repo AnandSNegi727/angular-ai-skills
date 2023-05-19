@@ -464,11 +464,19 @@ namespace ATI.Loyalty.WebApp
                 {
                     var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, String.Empty, out errorMessage);
                     ShowActionMessage(result, CLEAR, errorMessage);
+                    if (GroupStartDate != null && string.IsNullOrEmpty(errorMessage) && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentPropertyDateTime.Date)
+                    {
+                        GroupBenefitsAssignRemove(currentPropertyDateTime, String.Empty, true);
+                    }
                 }
                 else if (isRemove && !isClearList)
                 {
                     var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, patron.UniversalPlayerID, out errorMessage);
                     ShowActionMessage(result, REMOVE, errorMessage);
+                    if (GroupStartDate != null && string.IsNullOrEmpty(errorMessage) && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentPropertyDateTime.Date)
+                    {
+                        GroupBenefitsAssignRemove(currentPropertyDateTime, patron.UniversalPlayerID, true);
+                    }
                 }
                 else
                 {
@@ -476,19 +484,10 @@ namespace ATI.Loyalty.WebApp
                     var result = ApiHelper.RestApiAccess.AddPlayersToGroup(GroupMasterId, patrons, out errorMessage);
                     ShowActionMessage(result, ADD, errorMessage);
                     #region Assign Benefits To Player
-                    DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
-                    if (GroupStartDate != null && string.IsNullOrEmpty(errorMessage) && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                    
+                    if (GroupStartDate != null && string.IsNullOrEmpty(errorMessage) && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentPropertyDateTime.Date)
                     {
-                        LoggingManager.WriteInfo("Starting process for for sending request for assigning group offers");
-                        GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
-                        benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
-                        benefitsAssignmentRequest.CurrentDate = currentDefaultPropertyDateTime;
-                        benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
-                        benefitsAssignmentRequest.PlayerID = _objManager.GetPlayerId(patron.UniversalPlayerID);
-                        benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
-                        benefitsAssignmentRequest.RemoveGroupBenefits = false;
-                        ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.AssignGroupBenefits);
-                        LoggingManager.WriteInfo("Finished process for for sending request for assigning group offers");
+                        GroupBenefitsAssignRemove(currentPropertyDateTime, patron.UniversalPlayerID, false);
                     }
                     #endregion
                 }
@@ -500,6 +499,23 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        private void GroupBenefitsAssignRemove(DateTime currentDate,string universalPlayerId,bool isRemove = false)
+        {
+            LoggingManager.WriteInfo("Starting process for for sending request for assigning group offers");
+            GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
+            benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+            benefitsAssignmentRequest.CurrentDate = currentDate;
+            benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+            if(!string.IsNullOrEmpty(universalPlayerId))
+            {
+                benefitsAssignmentRequest.PlayerID = _objManager.GetPlayerId(universalPlayerId);
+            }         
+            benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
+            benefitsAssignmentRequest.RemoveGroupBenefits = isRemove;
+            ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.AssignGroupBenefits);
+            LoggingManager.WriteInfo("Finished process for for sending request for assigning group offers");
+
+        }
         protected void SetAllPlayer(bool? isEarner = null, bool? isRedeemer = null)
         {
             try

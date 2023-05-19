@@ -300,22 +300,22 @@ namespace ATI.Loyalty.WebApp
                             }
                             if (configuredCopiedGroups.StartDate < DateTime.Now || configuredCopiedGroups.StartDate == DateTime.MinValue)
                             {
-                                txtStartDate.CssClass = "border-danger";
+                                txtStartDate.AddCssClass("border-danger");
                                 isValidated = false;
                             }
                             if (configuredCopiedGroups.EndDate < DateTime.Now || configuredCopiedGroups.EndDate == DateTime.MinValue)
                             {
-                                txtEndDate.CssClass = "border-danger";
+                                txtEndDate.AddCssClass("border-danger");
                                 isValidated = false;
                             }
                             if (configuredCopiedGroups.EndDate < configuredCopiedGroups.StartDate)
                             {
-                                txtEndDate.CssClass = "border-danger";
+                                txtEndDate.AddCssClass("border-danger");
                                 isValidated = false;
                             }
                             if(ConfiguredCopiedGroups.Where(x => x.GroupName == configuredCopiedGroups.GroupName).ToList().Count > 1 || string.IsNullOrEmpty(configuredCopiedGroups.GroupName))
                             {
-                                txtGroupName.CssClass = "border-danger";
+                                txtGroupName.AddCssClass("border-danger");
                                 isValidated = false;
                             }
                         }
