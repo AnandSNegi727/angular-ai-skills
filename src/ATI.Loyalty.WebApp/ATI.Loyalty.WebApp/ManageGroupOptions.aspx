@@ -687,7 +687,7 @@
                         <asp:UpdatePanel runat="server" ID="upAttachement" UpdateMode="Conditional">
                             <Triggers>
                                 <asp:PostBackTrigger ControlID="btnAddAttachment" />
-                            </Triggers>
+                            </Triggers>                            
                             <ContentTemplate>
                                 <asp:Panel ID="pnlGroupFileAttachment" runat="server">
                                     <div class="card-body" id="fileattach">
@@ -717,10 +717,10 @@
                                                     </div>
                                                 </div>
                                                 <div class="row">
-                                                    <div class="col gridview">
+                                                    <div class="col gridview" style="overflow-x:auto">
                                                         <asp:GridView runat="server" ID="gvGroupAttachement" AllowSorting="true" AllowPaging="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
                                                             PageSize="10" PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5" OnRowDataBound="GridView1_RowDataBound"
-                                                            DataKeyNames="FileID" SelectedIndex="-1" GridLines="None" PagerStyle-CssClass="pagination-ys" CssClass="table table-head-fixed text-nowrap">
+                                                            DataKeyNames="FileID" SelectedIndex="-1" GridLines="None" PagerStyle-CssClass="pagination-ys" CssClass="table table-head-fixed text-nowrap" OnSelectedIndexChanged="gvGroupAttachement_SelectedIndexChanged">
                                                             <EmptyDataTemplate>
                                                                 <div class="row">
                                                                     <div class="col text-center">

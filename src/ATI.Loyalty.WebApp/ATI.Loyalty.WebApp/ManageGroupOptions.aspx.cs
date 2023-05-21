@@ -355,7 +355,7 @@ namespace ATI.Loyalty.WebApp
                         AddBenefitPermission = false;
                     }
                     if (!IsPostBack)
-                    {                        
+                    {
                         masterGroupId = group.GroupMasterID;
                         validFromDate = group.StartDate.Value.ToString(DATE_FORMAT);
                         validToDate = group.EndDate.Value.ToString(DATE_FORMAT);
@@ -1464,15 +1464,20 @@ namespace ATI.Loyalty.WebApp
             PropertyInfo[] Props = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance);
             foreach (PropertyInfo prop in Props)
             {
-                dataTable.Columns.Add(prop.Name);
+                if(!prop.Name.Equals(FILE_ATTACHMENTS, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    dataTable.Columns.Add(prop.Name);
+                }                
             }
             foreach (T item in items)
             {
-                var values = new object[Props.Length];
+                var values = new object[Props.Length -1];
                 for (int i = 0; i < Props.Length; i++)
                 {
-
-                    values[i] = Props[i].GetValue(item, null);
+                    if(!Props[i].Name.Equals(FILE_ATTACHMENTS, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        values[i] = Props[i].GetValue(item, null);
+                    }                    
                 }
                 dataTable.Rows.Add(values);
             }
@@ -2306,7 +2311,7 @@ namespace ATI.Loyalty.WebApp
             txtOtherNotes.Enabled = true;
             txtEventActivities.Enabled = true;
             GroupOtherBenefitIdToUpdate = 0;
-
+            Session[FILE_ATTACHMENTS] = null;
         }
         private void BindOtherNShowControls(int masterGroupId, int benefitId)
         {
@@ -2945,8 +2950,9 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvGroupAttachement, "Select$" + e.Row.RowIndex);
 
                 Button btDownload = (Button)e.Row.FindControl("btnDownload");
+                btDownload.Visible = true;
                 if (btDownload != null && btDownload.Visible)
-                    ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(btDownload);                
+                    ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(btDownload);
 
                 if (e.Row.RowIndex == -1)
                 {
@@ -2971,7 +2977,7 @@ namespace ATI.Loyalty.WebApp
                     result = ApiHelper.RestApiAccess.DeleteFileByFileId((int)selectedAttachmentToDelete.FileID);
                 }
 
-                if (result || selectedAttachmentToDelete.FileID == 0)
+                if (result || selectedAttachmentToDelete.FileID == null)
                 {
                     if (groupFileAttachments != null && groupFileAttachments.Any())
                     {
@@ -3010,11 +3016,11 @@ namespace ATI.Loyalty.WebApp
                 byte[] bytes = selectedAttachmentToDownload.FileBinary;                                                
                 var fileName = selectedAttachmentToDownload.FileName;
                 var contentType = MimeMapping.GetMimeMapping(fileName);
-                              
+
                 Response.ContentType = contentType;
                 Response.AppendHeader("Content-Disposition", "attachment; filename=" + fileName);
                 Response.Clear();
-                Response.BinaryWrite(bytes);                                
+                Response.BinaryWrite(bytes);
             }
             catch(Exception ex)
             {
@@ -3022,7 +3028,7 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             } 
             finally
-            {
+            {                
                 GetPopUpAfterpostBack(CommandArgumentsId);
                 ShowAttachmentPopup(ADD_ATTACHMENT);
             }
@@ -3098,6 +3104,11 @@ namespace ATI.Loyalty.WebApp
             lblErrorMessageAttachment.Text = string.Empty;
             lblErrorMessageAttachment.Text = msg;
             lblErrorMessageAttachment.ForeColor = isSuccess ? System.Drawing.Color.Green : System.Drawing.Color.Red;
+        }
+
+        protected void gvGroupAttachement_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            GroupAttachmentGridviewBinding((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]);
         }
 
         #endregion
