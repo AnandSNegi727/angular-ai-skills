@@ -1472,7 +1472,7 @@ namespace ATI.Loyalty.WebApp
             foreach (T item in items)
             {
                 var values = new object[Props.Length -1];
-                for (int i = 0; i < Props.Length; i++)
+                for (int i = 0; i < Props.Length - 1; i++)
                 {
                     if(!Props[i].Name.Equals(FILE_ATTACHMENTS, StringComparison.InvariantCultureIgnoreCase))
                     {
