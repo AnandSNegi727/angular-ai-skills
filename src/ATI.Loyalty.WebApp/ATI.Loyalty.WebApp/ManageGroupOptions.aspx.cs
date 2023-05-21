@@ -37,13 +37,7 @@ using ATI.Loyalty.Models.Constants;
 using System.IO;
 using System.Net;
 using System.Web;
-using Infragistics.Win;
-using iTextSharp.text.pdf;
-using System.ComponentModel;
-using SubSonic.Extensions;
-using System.Configuration;
-using System.Data.SqlClient;
-using System.Threading.Tasks;
+using Ati.Buckets.Models.Enums;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -81,7 +75,8 @@ namespace ATI.Loyalty.WebApp
         private decimal TotalCost = (decimal)0.0;
         private decimal CompCost = (decimal)0.0;
         private Group group;
-        private int masterGroupId;        
+        private int masterGroupId;
+        private const int GroupAttachmentFileCountConst = 10;
 
         private readonly GroupManager _objManager = new GroupManager();
         /// <summary>
@@ -234,6 +229,12 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["SelectedBenefitAwards"] = value;
         }
 
+        private int GroupAttachmentFileCountSessionVar
+        {
+            get => (ViewState["GroupAttachmentFileCount"] != null) ? (int)ViewState["GroupAttachmentFileCount"] : -1;
+            set => ViewState["GroupAttachmentFileCount"] = value;
+        }
+
         public int GroupAttachmentFileSize
         {
             get
@@ -245,6 +246,20 @@ namespace ATI.Loyalty.WebApp
                     groupAttachmentFileSize = Convert.ToInt32(configDetail.Config.ConfigValue1);
                 }
                 return groupAttachmentFileSize;
+            }
+        }
+
+        private int GroupAttachmentFileCount
+        {
+            get
+            {
+                int groupAttachmentFileCount = GroupAttachmentFileCountConst;
+                var configDetail = ApiHelper.RestApiAccess.GetConfigDataFromConfigCode("GroupAttachmentCount", null);
+                if (configDetail != null && configDetail.Config != null && !String.IsNullOrEmpty(configDetail.Config.ConfigValue1))
+                {
+                    groupAttachmentFileCount = Convert.ToInt32(configDetail.Config.ConfigValue1);
+                }
+                return groupAttachmentFileCount;
             }
         }
 
@@ -340,7 +355,7 @@ namespace ATI.Loyalty.WebApp
                         AddBenefitPermission = false;
                     }
                     if (!IsPostBack)
-                    {                        
+                    {
                         masterGroupId = group.GroupMasterID;
                         validFromDate = group.StartDate.Value.ToString(DATE_FORMAT);
                         validToDate = group.EndDate.Value.ToString(DATE_FORMAT);
@@ -1449,15 +1464,20 @@ namespace ATI.Loyalty.WebApp
             PropertyInfo[] Props = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance);
             foreach (PropertyInfo prop in Props)
             {
-                dataTable.Columns.Add(prop.Name);
+                if(!prop.Name.Equals(FILE_ATTACHMENTS, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    dataTable.Columns.Add(prop.Name);
+                }                
             }
             foreach (T item in items)
             {
-                var values = new object[Props.Length];
-                for (int i = 0; i < Props.Length; i++)
+                var values = new object[Props.Length -1];
+                for (int i = 0; i < Props.Length - 1; i++)
                 {
-
-                    values[i] = Props[i].GetValue(item, null);
+                    if(!Props[i].Name.Equals(FILE_ATTACHMENTS, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        values[i] = Props[i].GetValue(item, null);
+                    }                    
                 }
                 dataTable.Rows.Add(values);
             }
@@ -2291,7 +2311,7 @@ namespace ATI.Loyalty.WebApp
             txtOtherNotes.Enabled = true;
             txtEventActivities.Enabled = true;
             GroupOtherBenefitIdToUpdate = 0;
-
+            Session[FILE_ATTACHMENTS] = null;
         }
         private void BindOtherNShowControls(int masterGroupId, int benefitId)
         {
@@ -2570,7 +2590,8 @@ namespace ATI.Loyalty.WebApp
                         if (apiResponseModelInstance != null && !apiResponseModelInstance.Success && apiResponseModelInstance.Errors.Count > 0)
                         {
                             ErrorModel errorModelInstance = apiResponseModelInstance.Errors[0];
-                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069))
+                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == (int)ErrorMessageEnum.POCAlreadyExist 
+                                || Convert.ToInt32(errorModelInstance.ErrorCode) == (int)ErrorMessageEnum.GroupAttachmentMaxCount))
                             {
                                 errorModel = errorModelInstance;
                                 ParseSucess = true;
@@ -2885,28 +2906,41 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddAttachment_Click(object sender, EventArgs e)
         {            
-            if (ValidateFileExtension())
+            try
             {
-                List<GroupFileAttachment> groupFileAttachments = new List<GroupFileAttachment>();
-                if (Session[FILE_ATTACHMENTS] != null && ((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]).Any())
+                if (ValidateFileExtension())
                 {
-                    groupFileAttachments.AddRange((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]);
+                    List<GroupFileAttachment> groupFileAttachments = new List<GroupFileAttachment>();
+                    if (Session[FILE_ATTACHMENTS] != null && ((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]).Any())
+                    {
+                        groupFileAttachments.AddRange((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]);
+                    }
+                    GroupFileAttachment groupFileAttachment = new GroupFileAttachment();
+                    if (flUpload.HasFile)
+                    {
+                        groupFileAttachment.FileName = flUpload.FileName;
+                        groupFileAttachment.FileDescription = txtComment.Text.Trim();
+                        groupFileAttachment.FileBinary = flUpload.FileBytes;
+                        string objImageExt = System.IO.Path.GetExtension(flUpload.PostedFile.FileName).ToUpper();
+                        groupFileAttachment.FileExtension = objImageExt.Replace(".", "");
+                        groupFileAttachments.Add(groupFileAttachment);
+                    }
+
+                    txtComment.Text = string.Empty;
+                    Session[FILE_ATTACHMENTS] = groupFileAttachments;
+                    GroupAttachmentGridviewBinding(groupFileAttachments);
                 }
-                GroupFileAttachment groupFileAttachment = new GroupFileAttachment();
-                if (flUpload.HasFile)
-                {                    
-                    groupFileAttachment.FileName = flUpload.FileName;
-                    groupFileAttachment.FileDescription = txtComment.Text.Trim();
-                    groupFileAttachment.FileBinary = flUpload.FileBytes;
-                    string objImageExt = System.IO.Path.GetExtension(flUpload.PostedFile.FileName).ToUpper();                    
-                    groupFileAttachment.FileExtension = objImageExt.Replace(".", "");
-                    groupFileAttachments.Add(groupFileAttachment);
-                }
-                Session[FILE_ATTACHMENTS] = groupFileAttachments;
-                GroupAttachmentGridviewBinding(groupFileAttachments);
             }
-            GetPopUpAfterpostBack(CommandArgumentsId);
-            ShowAttachmentPopup(ADD_ATTACHMENT);
+            catch(Exception ex)
+            {
+                ShowMessage(false, Globalize("GenericError"));
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());                
+            }
+            finally
+            {
+                GetPopUpAfterpostBack(CommandArgumentsId);
+                ShowAttachmentPopup(ADD_ATTACHMENT);
+            }            
         }
 
         protected void GridView1_RowDataBound(object sender, GridViewRowEventArgs e)
@@ -2916,8 +2950,9 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvGroupAttachement, "Select$" + e.Row.RowIndex);
 
                 Button btDownload = (Button)e.Row.FindControl("btnDownload");
+                btDownload.Visible = true;
                 if (btDownload != null && btDownload.Visible)
-                    ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(btDownload);                
+                    ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(btDownload);
 
                 if (e.Row.RowIndex == -1)
                 {
@@ -2942,7 +2977,7 @@ namespace ATI.Loyalty.WebApp
                     result = ApiHelper.RestApiAccess.DeleteFileByFileId((int)selectedAttachmentToDelete.FileID);
                 }
 
-                if (result || selectedAttachmentToDelete.FileID == 0)
+                if (result || selectedAttachmentToDelete.FileID == null)
                 {
                     if (groupFileAttachments != null && groupFileAttachments.Any())
                     {
@@ -2982,15 +3017,10 @@ namespace ATI.Loyalty.WebApp
                 var fileName = selectedAttachmentToDownload.FileName;
                 var contentType = MimeMapping.GetMimeMapping(fileName);
 
-                Response.Clear();
-                Response.Buffer = true;
-                Response.Charset = "";                
                 Response.ContentType = contentType;
                 Response.AppendHeader("Content-Disposition", "attachment; filename=" + fileName);
                 Response.Clear();
                 Response.BinaryWrite(bytes);
-                Response.Flush();
-                Response.End();                
             }
             catch(Exception ex)
             {
@@ -2998,7 +3028,7 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             } 
             finally
-            {
+            {                
                 GetPopUpAfterpostBack(CommandArgumentsId);
                 ShowAttachmentPopup(ADD_ATTACHMENT);
             }
@@ -3007,12 +3037,19 @@ namespace ATI.Loyalty.WebApp
         private bool ValidateFileExtension()
         {
             bool isValidFile = true;
-            lblErrorMessageAttachment.Text = string.Empty;            
+            lblErrorMessageAttachment.Text = string.Empty;                        
 
             if (!flUpload.HasFile)
             {
                 isValidFile = false;
                 ShowMessage(false, Localize("PLEASE_CHOOSE_FILE"));                
+            }
+
+            if(gvGroupAttachement.Rows.Count >= GetGroupAttachmentFileCount())
+            {
+                isValidFile = false;
+                string msg = Localize("NUMBER_OF_FILE_ALLOWED") + GetGroupAttachmentFileCount().ToString();
+                ShowMessage(false, msg);
             }
 
             if (flUpload.HasFile && flUpload.PostedFile.ContentLength > GroupAttachmentFileSize * 1024 * 1024)
@@ -3022,6 +3059,27 @@ namespace ATI.Loyalty.WebApp
                 ShowMessage(false, msg);                
             }            
             return isValidFile;
+        }
+
+        private int GetGroupAttachmentFileCount()
+        {
+            int GroupAttachmentFileCount = GroupAttachmentFileCountConst;
+            try
+            {
+                if (GroupAttachmentFileCountSessionVar == -1)
+                {
+                    GroupAttachmentFileCountSessionVar = GroupAttachmentFileCount = this.GroupAttachmentFileCount;
+                }
+                else
+                {
+                    GroupAttachmentFileCount = GroupAttachmentFileCountSessionVar;
+                }
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return GroupAttachmentFileCount;
         }
 
         private void ShowAttachmentPopup(string key)
@@ -3046,6 +3104,11 @@ namespace ATI.Loyalty.WebApp
             lblErrorMessageAttachment.Text = string.Empty;
             lblErrorMessageAttachment.Text = msg;
             lblErrorMessageAttachment.ForeColor = isSuccess ? System.Drawing.Color.Green : System.Drawing.Color.Red;
+        }
+
+        protected void gvGroupAttachement_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            GroupAttachmentGridviewBinding((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]);
         }
 
         #endregion
