@@ -509,9 +509,9 @@ namespace ATI.Loyalty.WebApp
 
         private void InitiateAdjustment(decimal adjustmentAmount, long propertyId, int bucketViewId, int bucketId)
         {
-            Guid transactionId = Guid.Empty;
-            string errorCode = string.Empty;
-            string errorMessage = string.Empty;
+            bool isSuccess = false;
+            string errorCode=string.Empty;
+            string errorMessage=string.Empty;
 
             GroupBalanceAdjustmentRequest requestMessage = new GroupBalanceAdjustmentRequest()
             {
@@ -536,8 +536,8 @@ namespace ATI.Loyalty.WebApp
 
             try
             {
-                (transactionId, errorCode, errorMessage) = BucketApiHandler.ApiAccess.PostGroupAdjustment(requestMessage);
-                if (transactionId != Guid.Empty)
+                (isSuccess, errorCode, errorMessage) = BucketApiHandler.ApiAccess.PostGroupAdjustment(requestMessage);
+                if (isSuccess)
                 {
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
                     lblMessageGroup.Text = Localize(ADJUSTMENTSUCCESS);
