@@ -394,12 +394,87 @@ namespace ATI.Loyalty.WebApp
             {
                 var group = (Group)Session["GroupInfo"];
                 masterGroupId = group.GroupMasterID;
-                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(masterGroupId);
-                if (selectedBenfits != null && selectedBenfits.Count() != GetSelectedOptions().Count
-                    || (selectedBenfits == null && GetSelectedOptions().Count() > 0)
-                    || (selectedBenfits != null && !selectedBenfits.Select(x => x.BenefitID).All(GetSelectedOptions().Select(x => x).Contains)
-                    || selectedBenfits != null && !GetSelectedOptions().Select(x => x).All(selectedBenfits.Select(y => y.BenefitID).Contains)
-                    ))
+
+                IEnumerable<GroupBenefit> selectedBenefits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(masterGroupId);
+                IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+
+                foreach (var selectedBenefit in selectedBenefits)
+                {
+                    var benefit = benefits.FirstOrDefault(B => B.BenefitID == selectedBenefit.BenefitID);
+
+                    if (benefit.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()))
+                    {
+                        if (!(selectedBenefit.GroupMultiplier == Convert.ToDecimal(txtGroupMultiplier.Text.Trim())))
+                        {
+                            isChanged = true;
+                        }
+                    }
+
+                    if (benefit.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
+                    {
+                        List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(selectedBenefit.OtherBenefitTypeID.Value);
+                        long? EventScheduleId = lstBlockDetails?.FirstOrDefault().EventScheduleID;
+                        List<EventScheduleOneTime> lsteventSchedule = new EventManagementDal().GetOneTimeEventSchedule(EventScheduleId);
+                        long? eventMasterId = lsteventSchedule.FirstOrDefault().MasterEventID;
+
+                        if (eventMasterId != null)
+                        {
+                            if (!(eventMasterId.Value.ToString() == ddlEvent.SelectedItem.Value)
+                            || !(EventScheduleId.Value.ToString() == ddlEBSchedule.SelectedItem.Value)
+                            || !(selectedBenefit.OtherBenefitTypeID == Convert.ToInt64(ddlBlock.SelectedItem.Value))
+                            )
+                            {
+                                isChanged = true;
+                            }
+                        }
+                    }
+
+                    if (benefit.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()))
+                    {
+                        if (!(selectedBenefit.OtherBenefitTypeID == Convert.ToInt64(ddlRewards.SelectedItem.Value)))
+                        {
+                            isChanged = true;
+                        }
+                    }
+                }
+
+                var benefitTypeIds = selectedBenefits.Where(y => y.OtherBenefitTypeID != null).ToList();
+
+                List<long?> selectedDiscounts = (from benefit in benefits
+                                                 join benefitTypeId in benefitTypeIds on benefit.BenefitID equals benefitTypeId.BenefitID
+                                                 where benefit.BenefitName.IsIn(FixedBenefits.PrizeEvent.GetDisplayName())
+                                                 select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
+
+                List<long?> selectedPrizeEvents = (from benefit in benefits
+                                                   join benefitTypeId in benefitTypeIds on benefit.BenefitID equals benefitTypeId.BenefitID
+                                                   where benefit.BenefitName.IsIn(FixedBenefits.PrizeEvent.GetDisplayName())
+                                                   select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
+
+                List<long?> selectedPeriodicMultipliers = (from benefit in benefits
+                                                           join benefitTypeId in benefitTypeIds on benefit.BenefitID equals benefitTypeId.BenefitID
+                                                           where benefit.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName())
+                                                           select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
+
+                List<long?> selectedOffers = (from benefit in benefits
+                                              join benefitTypeId in benefitTypeIds on benefit.BenefitID equals benefitTypeId.BenefitID
+                                              where benefit.BenefitName.IsIn(FixedBenefits.Offers.GetDisplayName())
+                                              select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
+
+                List<long?> selectedAwards = (from benefit in benefits
+                                              join benefitTypeId in benefitTypeIds on benefit.BenefitID equals benefitTypeId.BenefitID
+                                              where benefit.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName())
+                                              select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
+
+                if (selectedBenefits != null && selectedBenefits.GroupBy(x => x.BenefitID).Select(g => g.FirstOrDefault()).Count() != GetSelectedOptions().Count
+                        || (selectedBenefits == null && GetSelectedOptions().Count() > 0)
+                        || (selectedBenefits != null && !selectedBenefits.Select(x => x.BenefitID).All(GetSelectedOptions().Select(x => x).Contains)
+                        || selectedBenefits != null && !GetSelectedOptions().Select(x => x).All(selectedBenefits.Select(y => y.BenefitID).Contains))
+                        || IsDiscountsChanged(selectedDiscounts)
+                        || IsPrizeEventsChanged(selectedPrizeEvents)
+                        || IsPeriodicMultiplierChanged(selectedPeriodicMultipliers)
+                        || IsAwardsChanged(selectedAwards)
+                        || IsOffersChanged(selectedOffers)
+                        )
                 {
                     isChanged = true;
                 }
@@ -413,15 +488,144 @@ namespace ATI.Loyalty.WebApp
 
         private List<int> GetSelectedOptions()
         {
-            List<int> bemefits = new List<int>();
+            List<int> benefits = new List<int>();
             foreach (ListItem item in lstBenefits.Items)
             {
                 if (item.Selected)
                 {
-                    bemefits.Add(Convert.ToInt32(item.Value));
+                    benefits.Add(Convert.ToInt32(item.Value));
                 }
             }
-            return bemefits;
+            return benefits;
+        }
+
+        private bool IsAwardsChanged(List<long?> awards)
+        {
+            List<long> newAwards = uc_AdvanceAwardSearch.SelectedAwards.Select(x => x.AwardId).ToList();
+            var isAwardChanged = false;
+            if (newAwards.Count != awards.Distinct().ToList().Count) { isAwardChanged = true; return isAwardChanged; }
+
+            var awardIds = awards.Select(p => p);
+            if (awardIds != null)
+            {
+                foreach (var id in newAwards)
+                {
+                    if (!awardIds.Contains(id))
+                    {
+                        isAwardChanged = true;
+                        break;
+                    }
+                }
+            }
+            return isAwardChanged;
+        }
+
+        private bool IsOffersChanged(List<long?> offers)
+        {
+            List<long> newOffers = uc_AdvanceOfferSearch.SelectedOffers.Select(x => x.OfferMasterId).ToList();
+            var isOfferChanged = false;
+            if (newOffers.Count != offers.Distinct().ToList().Count) { isOfferChanged = true; return isOfferChanged; }
+
+            var offerIds = offers.Select(p => p);
+            if (offerIds != null)
+            {
+                foreach (var id in newOffers)
+                {
+                    if (!offerIds.Contains(id))
+                    {
+                        isOfferChanged = true;
+                        break;
+                    }
+                }
+            }
+            return isOfferChanged;
+        }
+
+        private bool IsDiscountsChanged(List<long?> discounts)
+        {
+            List<int> newDiscounts = GetSelectedDiscounts();
+            var isDiscountChanged = false;
+            if (newDiscounts.Count != discounts.Distinct().ToList().Count) { isDiscountChanged = true; return isDiscountChanged; }
+
+            var discountIds = discounts.Select(p => p);
+            if (discountIds != null)
+            {
+                foreach (var id in newDiscounts)
+                {
+                    if (!discountIds.Contains(id))
+                    {
+                        isDiscountChanged = true;
+                        break;
+                    }
+                }
+            }
+            return isDiscountChanged;
+        }
+
+        private List<int> GetSelectedDiscounts()
+        {
+            List<int> lstDiscs = new List<int>();
+
+            lstDiscounts.Items.Cast<ListItem>().ToList().ForEach((x) => { if (x.Selected) { lstDiscs.Add(Convert.ToInt32(x.Value)); } });
+            return lstDiscs;
+        }
+
+        private bool IsPeriodicMultiplierChanged(List<long?> periodicMultipliers)
+        {
+            List<int> newPeriodicMultipliers = GetPeriodicMultipliers();
+            var isPeriodicMultiplierChanged = false;
+            if (newPeriodicMultipliers.Count != periodicMultipliers.Distinct().ToList().Count) { isPeriodicMultiplierChanged = true; return isPeriodicMultiplierChanged; }
+
+            var periodicMultiplierIds = periodicMultipliers.Select(p => p);
+            if (periodicMultiplierIds != null)
+            {
+                foreach (var id in newPeriodicMultipliers)
+                {
+                    if (!periodicMultiplierIds.Contains(id))
+                    {
+                        isPeriodicMultiplierChanged = true;
+                        break;
+                    }
+                }
+            }
+            return isPeriodicMultiplierChanged;
+        }
+
+        private List<int> GetPeriodicMultipliers()
+        {
+            List<int> lstPeriodicMultipliers = new List<int>();
+
+            ddlPeriodicMultiplier.Items.Cast<ListItem>().ToList().ForEach((x) => { if (x.Selected) { lstPeriodicMultipliers.Add(Convert.ToInt32(x.Value)); } });
+            return lstPeriodicMultipliers;
+        }
+
+        private bool IsPrizeEventsChanged(List<long?> prizeEvents)
+        {
+            List<int> newPrizeEvents = GetSelectedPrizeEvents();
+            var isPrizeEventChanged = false;
+            if (newPrizeEvents.Count != prizeEvents.Distinct().ToList().Count) { isPrizeEventChanged = true; return isPrizeEventChanged; }
+
+            var prizeEventIds = prizeEvents.Select(p => p);
+            if (prizeEventIds != null)
+            {
+                foreach (var id in newPrizeEvents)
+                {
+                    if (!prizeEventIds.Contains(id))
+                    {
+                        isPrizeEventChanged = true;
+                        break;
+                    }
+                }
+            }
+            return isPrizeEventChanged;
+        }
+
+        private List<int> GetSelectedPrizeEvents()
+        {
+            List<int> lstPrizeEvents = new List<int>();
+
+            lbPrizeEvent.Items.Cast<ListItem>().ToList().ForEach((x) => { if (x.Selected) { lstPrizeEvents.Add(Convert.ToInt32(x.Value)); } });
+            return lstPrizeEvents;
         }
 
         private void populateBenefits(IEnumerable<GroupBenefit> selectedBenfits)

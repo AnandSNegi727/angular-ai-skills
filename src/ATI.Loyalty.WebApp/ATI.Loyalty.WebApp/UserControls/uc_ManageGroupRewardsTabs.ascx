@@ -1,5 +1,12 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_ManageGroupRewardsTabs.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_ManageGroupRewardsTabs" %>
 
+<style>
+    .backbutton
+    {
+        margin-left : auto;
+        margin-right : 0;
+    }
+</style>
 <div class="col col-md">
     <ul class="nav nav-pills">
         <li class="nav-item">
@@ -19,6 +26,9 @@
         </li>
         <li class="nav-item">
             <asp:LinkButton ID="btnGroupGamingStatistics" runat="server" CssClass="nav-link" Text="<%$Resources:GROUP_GAMING_STATISTICS %>" ToolTip="<%$Resources:GROUP_GAMING_STATISTICS %>" OnClick="btnGroup_Click" />
+        </li>
+        <li class="nav-item backbutton">
+            <asp:LinkButton ID="btnBacktoGroupManagement" runat="server" CssClass="nav-link active" Text="Back" ToolTip="<%$Resources:BACK_TO_GROUP_MANAGEMENT %>" OnClick="btnBacktoGroupManagement_Click" />
         </li>
     </ul>
 </div>
@@ -90,7 +100,6 @@
         </div>
     </div>
 
-
 <script type="text/javascript">
     function ShowWarningModal() {
             setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
@@ -99,7 +108,7 @@
         setTimeout(function () { $("#ViewGroupWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
     };
 
-        function HideWarningModal() {
+    function HideWarningModal() {
             $('#ViewWarningModal').modal('hide');
             $('.modal-backdrop').hide();
     };

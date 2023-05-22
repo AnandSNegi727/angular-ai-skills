@@ -17,6 +17,7 @@ using System.Linq;
 using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.WebApp.UserControls;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -75,10 +76,16 @@ namespace ATI.Loyalty.WebApp
             pnlGroupMgmt.Enabled = false;
         }
 
-
         protected void groupsTab_OnClick(object sender, EventArgs e)
         {
-            LinkActivationsAndPanelManagement("BtnGroups");
+            if (uc_MasterOption.IsMasterConfigurationChanged())
+            {
+                ShowWarningModal();
+            }
+            else
+            {
+                LinkActivationsAndPanelManagement("BtnGroups");
+            }
         }
 
         protected void masterOptionTab_OnClick(object sender, EventArgs e)
@@ -403,6 +410,22 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
             }
+        }
+
+        protected void btnDialogOK_Click(object sender, EventArgs e)
+        {
+            Response.Redirect($"GroupManagement.aspx", true);
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);
+        }
+
+        protected void btnDialogCancel_Click(object sender, EventArgs e)
+        {
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);
+        }
+
+        private void ShowWarningModal()
+        {
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
         }
     }
 }
