@@ -282,14 +282,6 @@ namespace ATI.Loyalty.WebApp
 				objCampaignEmailNotification.CampaignID = CampaignId;
 				dsEmail = _manager.GetCampaignEmailNotificationData(objCampaignEmailNotification);
 
-				if (!_objGroupPermission.MANAGECAMPAIGNDOCUMENT)
-				{
-					btnCampaignDocument.Enabled = false;
-				}
-				if (!_objGroupPermission.MANAGECAMPAIGNIMAGE)
-				{
-					btnCampaignImage.Enabled = false;
-				}
 			}
 			catch (Exception ex)
 			{
@@ -434,10 +426,10 @@ namespace ATI.Loyalty.WebApp
 			btnCampaignDocument.Enabled = EnableDisableControls;
 			btnCampaignOffer.Enabled = EnableDisableControls;
 			btnViewCampaign.Enabled = EnableDisableControls;
-			if (!_objGroupPermission.MANAGECAMPAIGNDOCUMENT)
+			if (!_objGroupPermission.CAMPAIGNDOCUMENTVIEW)
 				btnCampaignDocument.Enabled = false;
 
-			if (!_objGroupPermission.MANAGECAMPAIGNIMAGE)
+			if (!_objGroupPermission.CAMPAIGNIMAGEVIEW)
 				btnCampaignImage.Enabled = false;
 		}
 
