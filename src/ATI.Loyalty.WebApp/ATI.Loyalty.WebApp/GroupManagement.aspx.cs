@@ -428,5 +428,10 @@ namespace ATI.Loyalty.WebApp
         {
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
         }
+
+        protected void btnCancelCopyGroup_Click(object sender, EventArgs e)
+        {
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "CopyEditPopup", "HideModal('" + String.Empty + "');", true);
+        }
     }
 }
