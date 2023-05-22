@@ -3216,17 +3216,22 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    if (CommandArgumentsId == CATERING_BENEFIT_ID && GroupCateringBenefits.Count > 0)
+                    if (CommandArgumentsId == CATERING_BENEFIT_ID && GroupCateringBenefits != null &&
+                        GroupCateringBenefits.Count > 0)
                     {
                         BindCateringGrid(ToDataTable(GroupCateringBenefits));
                     }
-                    else if(CommandArgumentsId == TRANSPORTATION_BENEFIT_ID && GroupTransportationBenefits.Count > 0)
+                    else if(CommandArgumentsId == TRANSPORTATION_BENEFIT_ID && GroupTransportationBenefits != null &&
+                        GroupTransportationBenefits.Count > 0)
                     {
                         BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
                     }
                     else
                     {
-                        BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
+                        if(GroupOtherBenefits != null && GroupOtherBenefits.Count > 0)
+                        {
+                            BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
+                        }                        
                     }
                 }
                 ShowAttachmentPopup(ADD_ATTACHMENT);
