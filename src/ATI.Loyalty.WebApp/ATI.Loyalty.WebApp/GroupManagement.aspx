@@ -147,7 +147,40 @@
             </div>
         </div>
     </div>
-
+    <%--Unsaved changes pop-up--%>
+    <div id="ViewWarningModal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h4 class="modal-title"><%= Localize("MANAGE_GROUPS") %></h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <asp:UpdatePanel runat="server" ID="upWarningModal" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="form-group col-12 col-md-12 text-center">
+                                    <span><%=Localize("CONTINUE_TEXT") %></span>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <div class="modal-footer">
+                            <div class="row pt-2">
+                                <div class="col-12">
+                                    <asp:Button ID="btnDialogCancel" runat="server" Text="<%$Resources:CANCEL%>" CssClass="btn btn-sm btn-secondary" OnClick="btnDialogCancel_Click" OnClientClick="return HideWarningModal();" />
+                                    <asp:Button ID="btnDialogOK" runat="server" Text="<%$Resources:OK%>" CssClass="btn btn-sm btn-info" OnClick="btnDialogOK_Click" />
+                                </div>
+                            </div>
+                        </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+            </div>
+        </div>
+    </div>
+    <%--Unsaved changes pop-up--%>
     <div class="bootstrap-iso">
         <div class="container-fluid">
             <div id="CopyGroupPopup" class="modal fade">
@@ -226,7 +259,7 @@
                                                             </div>
 
                                                             <div class="col-1 col-md-1 col-sm-1 text-center">
-                                                                <asp:Label runat="server" Text="StartDate" Visible="true" />
+                                                                <asp:Label runat="server" Text="Start Date" Visible="true" />
                                                             </div>
 
                                                             <div class="col-2 col-md-2 col-sm-2 text-center">
@@ -239,7 +272,7 @@
                                                             </div>
 
                                                             <div class="col-1 col-md-1 col-sm-1 text-center">
-                                                                <asp:Label runat="server" Text="EndDate" Visible="true" />
+                                                                <asp:Label runat="server" Text="End Date" Visible="true" />
                                                             </div>
 
                                                             <div class="col-2 col-md-2 col-sm-2 text-center">
@@ -263,14 +296,21 @@
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-col-12 col-md-col-12  offset-md-11">
+                                            <div class="col-1 col-md-1">
+                                                 <asp:Label runat="server" ID="lblInfo" ToolTip=
+                                                    "Start Date and End Date can not be empty.
+End Date can not be greater than start date.
+Group Name can not be empty and must be unique."
+                                                    CssClass="BlackIcon"><i class="fas fa-info-circle" ></i></asp:Label>                                                  
+                                            </div>
+                                            <div class="col-col-11 col-md-col-11  offset-md-10">
                                                 <asp:Button ID="btnCopyRepeaterGroups" runat="server" Text="Copy" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnCopyRepeaterGroups_Click" />
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-col-12 col-md-col-12">
-                                                <asp:Label ID="lblMessageCopyRepeater" runat="server"></asp:Label>
-                                            </div>
+                                                <asp:Label ID="lblMessageCopyRepeater" ForeColor="Red" runat="server"></asp:Label>
+                                                </div>
                                         </div>
                                     </asp:Panel>
                                 </div>
@@ -369,6 +409,14 @@
                 });
         }
 
+        function ShowWarningModal() {
+            setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
+        };
+
+        function HideWarningModal() {
+            $('#ViewWarningModal').modal('hide');
+            $('.modal-backdrop').hide();
+        };
 
     </script>
 </asp:Content>

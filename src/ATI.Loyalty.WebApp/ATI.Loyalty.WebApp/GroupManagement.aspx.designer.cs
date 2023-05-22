@@ -123,6 +123,33 @@ namespace ATI.Loyalty.WebApp
         protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage CommonPopup;
 
         /// <summary>
+        /// upWarningModal control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel upWarningModal;
+
+        /// <summary>
+        /// btnDialogCancel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnDialogCancel;
+
+        /// <summary>
+        /// btnDialogOK control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnDialogOK;
+
+        /// <summary>
         /// upCopyGroupPopupPopUp control.
         /// </summary>
         /// <remarks>
@@ -211,6 +238,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Repeater rptConfigureBenefits;
+
+        /// <summary>
+        /// lblInfo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblInfo;
 
         /// <summary>
         /// btnCopyRepeaterGroups control.

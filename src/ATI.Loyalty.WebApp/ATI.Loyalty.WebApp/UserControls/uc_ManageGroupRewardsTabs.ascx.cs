@@ -33,6 +33,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string BtnPatrons = "btnPatrons";
         private const string BtnGroupBalanceRundown = "btnGroupBalanceRundown";
         private const string BtnGroupGamingStatistics = "btnGroupGamingStatistics";
+        private const string BtnBacktoGroupManagement = "btnBacktoGroupManagement";
 
         #endregion
 
@@ -203,6 +204,108 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
+        protected void btnBacktoGroupManagement_Click(object sender, EventArgs e)
+        {
+            var selected = sender as LinkButton;
+            if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupDefinition.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                ManageGroupDefinition groupDefinitionPage = this.Page as ManageGroupDefinition;
+                if (groupDefinitionPage != null && groupDefinitionPage.IsGroupDefinitionChanged())
+                {
+                    Group_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    Response.Redirect($"GroupManagement.aspx", true);
+                }
+            }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupOptions.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                ManageGroupOptions groupOptions = this.Page as ManageGroupOptions;
+                if (groupOptions != null && !groupOptions.IsGroupSaved())
+                {
+                    ShowGroupWarningModal();
+                }
+                else if (groupOptions != null && groupOptions.IsGroupOptionsChanged())
+                {
+                    Group_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    Response.Redirect($"GroupManagement.aspx", true);
+                }
+            }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupPatrons.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                ManageGroupPatrons manageGroupPatrons = this.Page as ManageGroupPatrons;
+                if (manageGroupPatrons != null && !manageGroupPatrons.IsGroupSaved())
+                {
+                    ShowGroupWarningModal();
+                }
+                if (manageGroupPatrons != null && manageGroupPatrons.IsPatronListChanged())
+                {
+                    Group_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    Response.Redirect($"GroupManagement.aspx", true);
+                }
+            }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageContactPersons.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                var manageContacts = this.Page as ManageContactPersons;
+                if (manageContacts != null && !manageContacts.IsGroupSaved())
+                {
+                    ShowGroupWarningModal();
+                }
+                else if (manageContacts != null)
+                {
+                    int groupId = 0;
+                    var group = (Group)Session["GroupInfo"];
+                    if (group != null)
+                    {
+                        groupId = group.GroupMasterID;
+                    }
+                    Group_Action = selected.ID;
+                    manageContacts.BindExistingContactPersons(groupId);
+                    Response.Redirect($"GroupManagement.aspx", true);
+                }
+            }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/GroupBalanceRundown.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                GroupBalanceRundown groupBalanceRundown = this.Page as GroupBalanceRundown;
+                if (groupBalanceRundown != null && !groupBalanceRundown.IsGroupSaved())
+                {
+                    ShowGroupWarningModal();
+                }
+                else if (groupBalanceRundown != null)
+                {
+                    Group_Action = selected.ID;
+                    Response.Redirect($"GroupManagement.aspx", true);
+                }
+            }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/GroupGamingStatistics.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                GroupGamingStatistics groupGamingStatistics = this.Page as GroupGamingStatistics;
+                if (groupGamingStatistics != null && !groupGamingStatistics.IsGroupSaved())
+                {
+                    Group_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    Response.Redirect($"GroupManagement.aspx", true);
+                }
+            }
+            else
+            {
+                Response.Redirect($"GroupManagement.aspx", true);
+            }
+        }
+
         public void DoLinkActivation(string selectedLinkButtonId, bool isSaveRedirect = false)
         {
             btnGroup.CssClass = "nav-link";
@@ -272,6 +375,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnGroupGamingStatistics:
                     Response.Redirect($"GroupGamingStatistics.aspx?tab={(int)GroupTabEnum.GamingStatistics}");
+                    break;
+
+                case BtnBacktoGroupManagement:
+                    Response.Redirect($"GroupManagement.aspx", true);
                     break;
             }
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);
