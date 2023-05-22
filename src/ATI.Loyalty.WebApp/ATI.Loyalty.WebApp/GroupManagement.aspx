@@ -263,14 +263,21 @@
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-col-12 col-md-col-12  offset-md-11">
+                                            <div class="col-1 col-md-1">
+                                                 <asp:Label runat="server" ID="lblInfo" ToolTip=
+                                                    "Start Date and End Date can not be empty.
+End Date can not be greater than start date.
+Group Name can not be empty and must be unique."
+                                                    CssClass="BlackIcon"><i class="fas fa-info-circle" ></i></asp:Label>                                                  
+                                            </div>
+                                            <div class="col-col-11 col-md-col-11  offset-md-10">
                                                 <asp:Button ID="btnCopyRepeaterGroups" runat="server" Text="Copy" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnCopyRepeaterGroups_Click" />
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-col-12 col-md-col-12">
                                                 <asp:Label ID="lblMessageCopyRepeater" ForeColor="Red" runat="server"></asp:Label>
-                                            </div>
+                                                </div>
                                         </div>
                                     </asp:Panel>
                                 </div>

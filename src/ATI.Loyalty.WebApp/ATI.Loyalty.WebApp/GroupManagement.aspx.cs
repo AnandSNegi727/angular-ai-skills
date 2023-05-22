@@ -274,6 +274,7 @@ namespace ATI.Loyalty.WebApp
             if (ConfiguredCopiedGroups != null && ConfiguredCopiedGroups.Count > 0)
             {
                 bool isValidated = true;
+                DateTime currentPropertyDateTime = GetCurrentDefaultPropertyDateTime();
                 foreach (RepeaterItem itm in rptConfigureBenefits.Items)
                 {
                     TextBox txtGroupName = (TextBox)itm.FindControl("txtCopiedGroupName");
@@ -301,17 +302,17 @@ namespace ATI.Loyalty.WebApp
                                 configuredCopiedGroups.GroupName = txtGroupName.Text;
                                 txtGroupName.ToolTip = txtGroupName.Text;
                             }
-                            if (configuredCopiedGroups.StartDate < DateTime.Now || configuredCopiedGroups.StartDate == DateTime.MinValue)
+                            if (configuredCopiedGroups.StartDate.Date < currentPropertyDateTime.Date)
                             {
                                 txtStartDate.AddCssClass("border-danger");
                                 isValidated = false;
                             }
-                            if (configuredCopiedGroups.EndDate < DateTime.Now || configuredCopiedGroups.EndDate == DateTime.MinValue)
+                            if (configuredCopiedGroups.EndDate.Date < currentPropertyDateTime)
                             {
                                 txtEndDate.AddCssClass("border-danger");
                                 isValidated = false;
                             }
-                            if (configuredCopiedGroups.EndDate < configuredCopiedGroups.StartDate)
+                            if (configuredCopiedGroups.EndDate.Date < configuredCopiedGroups.StartDate.Date)
                             {
                                 txtEndDate.AddCssClass("border-danger");
                                 isValidated = false;
@@ -364,7 +365,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    lblMessageCopyRepeater.Text = "Kindly rectify the highligted fields.";
+                    lblMessageCopyRepeater.Text = "Kindly rectify the highlighted fields.";
                     lblMessageCopyRepeater.Visible = true;
                     lblMessageCopyRepeater.ForeColor = System.Drawing.Color.Red;
                 }
