@@ -787,8 +787,9 @@ namespace ATI.Loyalty.WebApp
         }
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            Response.Redirect("GroupManagement.aspx");
-
+            Session["GroupMasterId"] = null;
+            Session["GroupInfo"] = null;
+            Response.Redirect("ManageGroupDefinition.aspx");
         }
 
 

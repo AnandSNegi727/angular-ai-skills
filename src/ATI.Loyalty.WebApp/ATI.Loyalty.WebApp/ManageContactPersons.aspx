@@ -48,7 +48,7 @@
                                         <div class="card">
                                             <div class="card-header" style="margin-top: 0">
                                                 <div class="row">
-                                                    <div class="col-10 col-md-10">
+                                                    <div class="col-12 col-md-12">
                                                         <uc1:uc_ManageGroupTabs runat="server" ID="uc_ManageGroupTabs" />
                                                     </div>
                                                     <div class="col-2 col-md-2" style="margin-top: 10PX; position: relative; text-align: right;">

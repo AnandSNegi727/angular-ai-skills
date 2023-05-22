@@ -147,7 +147,40 @@
             </div>
         </div>
     </div>
-
+    <%--Unsaved changes pop-up--%>
+    <div id="ViewWarningModal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h4 class="modal-title"><%= Localize("MANAGE_GROUPS") %></h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <asp:UpdatePanel runat="server" ID="upWarningModal" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="form-group col-12 col-md-12 text-center">
+                                    <span><%=Localize("CONTINUE_TEXT") %></span>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <div class="modal-footer">
+                            <div class="row pt-2">
+                                <div class="col-12">
+                                    <asp:Button ID="btnDialogCancel" runat="server" Text="<%$Resources:CANCEL%>" CssClass="btn btn-sm btn-secondary" OnClick="btnDialogCancel_Click" OnClientClick="return HideWarningModal();" />
+                                    <asp:Button ID="btnDialogOK" runat="server" Text="<%$Resources:OK%>" CssClass="btn btn-sm btn-info" OnClick="btnDialogOK_Click" />
+                                </div>
+                            </div>
+                        </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+            </div>
+        </div>
+    </div>
+    <%--Unsaved changes pop-up--%>
     <div class="bootstrap-iso">
         <div class="container-fluid">
             <div id="CopyGroupPopup" class="modal fade">
@@ -369,6 +402,14 @@
                 });
         }
 
+        function ShowWarningModal() {
+            setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
+        };
+
+        function HideWarningModal() {
+            $('#ViewWarningModal').modal('hide');
+            $('.modal-backdrop').hide();
+        };
 
     </script>
 </asp:Content>
