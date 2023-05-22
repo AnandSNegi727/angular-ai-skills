@@ -1,16 +1,20 @@
-﻿using Ati.Buckets.Models.Enums;
+﻿using Api.ResponseModel;
+using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
 using System.Linq;
+using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -22,6 +26,7 @@ namespace ATI.Loyalty.WebApp
         private const string GROUP_MANAGEMENT_TITLE_KEY = "GROUP_MANAGEMENT_TITLE";
         private const string GROUPPERMISSIONS = "GROUPPERMISSIONS";
         private const string USER_SESSION_DATA = "UserSessionData";
+        private const string CONTACTADMINONERROR = "ContactAdminOnError";
         GroupPermissionInfo objGroupPermission;
         SessionInfo objSessionInfo;
         public List<GroupCopyModel> ConfiguredCopiedGroups
@@ -50,7 +55,7 @@ namespace ATI.Loyalty.WebApp
                     if (!IsPostBack)
                     {
                         lblErrorMessage.Text = String.Empty;
-                        NumberOfCopytxt.Text = String.Empty;                      
+                        NumberOfCopytxt.Text = String.Empty;
                     }
                 }
                 else
@@ -127,7 +132,7 @@ namespace ATI.Loyalty.WebApp
 
         protected string FormatDate(object date)
         {
-            if(date == null || string.IsNullOrEmpty(date.ToString()))
+            if (date == null || string.IsNullOrEmpty(date.ToString()))
             {
                 return String.Empty;
             }
@@ -149,7 +154,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     else if (copiedGroups != null && copiedGroups.Count > 0 && copiedGroups.Count * numberOfCopies > 50)
                     {
-                        lblCopyNumberErrorMessage.Text = "Maximum 50 copies can be made.";
+                        lblCopyNumberErrorMessage.Text = "Maximum 50 copies can be created.";
                     }
                     else
                     {
@@ -164,7 +169,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             for (int i = 0; i < numberOfCopies; i++)
                             {
-                                dtConfigureBenefits.Rows.Add(dtConfigureBenefits.Rows.Count, group.GroupMasterID, group.GroupName + "_" + i.ToString(),string.Empty,string.Empty);
+                                dtConfigureBenefits.Rows.Add(dtConfigureBenefits.Rows.Count, group.GroupMasterID, group.GroupName + "_" + i.ToString(), string.Empty, string.Empty);
                             }
                         }
 
@@ -204,7 +209,7 @@ namespace ATI.Loyalty.WebApp
             lblCopyNumberErrorMessage.Text = String.Empty;
             NumberOfCopytxt.Text = String.Empty;
             upCopyGroupPopupPopUp.Update();
-           // uc_GroupSearchView.BindCustomGrid(DBUtil.ListToDataTable<GroupModel>(uc_GroupSearchView.Groups));           
+            // uc_GroupSearchView.BindCustomGrid(DBUtil.ListToDataTable<GroupModel>(uc_GroupSearchView.Groups));           
             if (Session["CopiedGroups"] != null && (List<GroupCopyModel>)Session["CopiedGroups"] != null && ((List<GroupCopyModel>)Session["CopiedGroups"]).Count > 0)
             {
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowGroupCopyModal", "ShowGroupCopyModal('" + "Group Copy" + "');", true);
@@ -255,7 +260,7 @@ namespace ATI.Loyalty.WebApp
                 int commandArgument = Convert.ToInt16(e.CommandArgument.ToString());
                 if (ConfiguredCopiedGroups?.Any() == true)
                 {
-                    ConfiguredCopiedGroups =  ConfiguredCopiedGroups.Where(x => x.CopyGroupID != commandArgument).ToList();
+                    ConfiguredCopiedGroups = ConfiguredCopiedGroups.Where(x => x.CopyGroupID != commandArgument).ToList();
                 }
                 rptConfigureBenefits.DataSource = null;
                 rptConfigureBenefits.DataSource = ConfiguredCopiedGroups;
@@ -294,6 +299,7 @@ namespace ATI.Loyalty.WebApp
                             if (!string.IsNullOrEmpty(txtGroupName.Text))
                             {
                                 configuredCopiedGroups.GroupName = txtGroupName.Text;
+                                txtGroupName.ToolTip = txtGroupName.Text;
                             }
                             if (configuredCopiedGroups.StartDate < DateTime.Now || configuredCopiedGroups.StartDate == DateTime.MinValue)
                             {
@@ -310,7 +316,7 @@ namespace ATI.Loyalty.WebApp
                                 txtEndDate.AddCssClass("border-danger");
                                 isValidated = false;
                             }
-                            if(ConfiguredCopiedGroups.Where(x => x.GroupName == configuredCopiedGroups.GroupName).ToList().Count > 1 || string.IsNullOrEmpty(configuredCopiedGroups.GroupName))
+                            if (ConfiguredCopiedGroups.Where(x => x.GroupName == configuredCopiedGroups.GroupName).ToList().Count > 1 || string.IsNullOrEmpty(configuredCopiedGroups.GroupName))
                             {
                                 txtGroupName.AddCssClass("border-danger");
                                 isValidated = false;
@@ -318,7 +324,7 @@ namespace ATI.Loyalty.WebApp
                         }
                     }
                 }
-                if(isValidated)
+                if (isValidated)
                 {
                     GroupCopyEntity copyGroupEntity = new GroupCopyEntity();
                     copyGroupEntity.GroupsCopiedData = ConfiguredCopiedGroups;
@@ -329,14 +335,31 @@ namespace ATI.Loyalty.WebApp
                         ApiHelper.RestApiAccess.CopyGroups(copyGroupEntity);
                         lblErrorMessage.Text = "Groups copied successfully";
                         lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                        ConfiguredCopiedGroups = new List<GroupCopyModel>();
                         uc_GroupSearchView.btnSearchResult_Click(null, null);
                         ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowCopyPopupEdit", "HideModal('" + String.Empty + "');", true);
                     }
                     catch (Exception ex)
                     {
-                        LoggingManager.WriteError(ex);
-                        lblErrorMessage.Text = "Error in copying the groups. Kindly check logs for more details.";
-                        lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                        bool errorParsedSuccessfully = false;
+                        ErrorModel errorModel = null;
+                        try
+                        {
+                            errorParsedSuccessfully = WebAppPageHelper.TryParseHttpResponseExceptionMessage(ex.Message, out errorModel);
+                        }
+                        catch (Exception parsingException)
+                        {
+                            ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, parsingException.ToString());
+                        }
+                        if (errorParsedSuccessfully && errorModel != null && !string.IsNullOrWhiteSpace(errorModel.ErrorCode)
+                                                                          && errorModel.ErrorCode.Equals(((int)ErrorMessageEnum.GroupAlreadyExist).ToString()))
+                        {
+                            ParsingError(errorModel.Detail);
+                        }
+                        else
+                        {
+                            lblMessageCopyRepeater.Text = Globalize(CONTACTADMINONERROR);
+                        }
                     }
                 }
                 else
@@ -345,7 +368,40 @@ namespace ATI.Loyalty.WebApp
                     lblMessageCopyRepeater.Visible = true;
                     lblMessageCopyRepeater.ForeColor = System.Drawing.Color.Red;
                 }
-                
+
+            }
+        }
+
+        private void ParsingError(string errorDetail)
+        {
+            lblMessageCopyRepeater.Text = errorDetail + " could not be copied since they are duplicate.";
+            if (!string.IsNullOrEmpty(errorDetail))
+            {
+                string[] groupNames = errorDetail.Split(',');
+                if (ConfiguredCopiedGroups != null && ConfiguredCopiedGroups.Any())
+                {
+                    List<GroupCopyModel> groupCopyModels = new List<GroupCopyModel>();
+                    foreach (string groupName in groupNames)
+                    {
+                        var erroredgroups = ConfiguredCopiedGroups.Where(x => x.GroupName == groupName)?.FirstOrDefault();
+                        if (erroredgroups != null)
+                        {
+                            groupCopyModels.Add(erroredgroups);
+                        }
+                    }
+                    if (groupCopyModels != null && groupCopyModels?.Any() == true)
+                    {
+                        rptConfigureBenefits.DataSource = null;
+                        rptConfigureBenefits.DataSource = groupCopyModels;
+                        rptConfigureBenefits.DataBind();
+                        ConfiguredCopiedGroups = groupCopyModels;
+                        foreach (RepeaterItem itm in rptConfigureBenefits.Items)
+                        {
+                            TextBox txtGroupName = (TextBox)itm.FindControl("txtCopiedGroupName");
+                            txtGroupName.AddCssClass("border-danger");
+                        }
+                    }
+                }
             }
         }
     }
