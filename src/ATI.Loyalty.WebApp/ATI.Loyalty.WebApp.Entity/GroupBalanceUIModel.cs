@@ -12,7 +12,7 @@ namespace ATI.Loyalty.WebApp.Entity
         public string UniversalPlayerID { get; set; }
         public string PropertyName { get; set; }        
         public string TransactionType { get; set; }
-        public string TransctionAmount { get; set; }
+        public string TransactionAmount { get; set; }
         public string AvailableBalance { get; set; }
         public string Status { get; set; }
         public string TransactionAmountToolTip { get; set; }

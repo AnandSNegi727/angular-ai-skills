@@ -1979,21 +1979,7 @@ namespace ATI.Loyalty.WebApp.Entity
         /// <value>
         ///   <c>true</c> if updatecampaignblackout; otherwise, <c>false</c>.
         /// </value>
-        public bool UPDATECAMPAIGNEXCLUDEDTIMEPERIOD { get; set; }
-        /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is managecampaigndocument.
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if managecampaigndocument; otherwise, <c>false</c>.
-        /// </value>
-        public bool MANAGECAMPAIGNDOCUMENT { get; set; }
-        /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is managecampaignimage.
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if managecampaignimage; otherwise, <c>false</c>.
-        /// </value>
-        public bool MANAGECAMPAIGNIMAGE { get; set; }
+        public bool UPDATECAMPAIGNEXCLUDEDTIMEPERIOD { get; set; }       
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is ecmgmtdeploy.
         /// </summary>

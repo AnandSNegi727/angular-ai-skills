@@ -37,13 +37,7 @@ using ATI.Loyalty.Models.Constants;
 using System.IO;
 using System.Net;
 using System.Web;
-using Infragistics.Win;
-using iTextSharp.text.pdf;
-using System.ComponentModel;
-using SubSonic.Extensions;
-using System.Configuration;
-using System.Data.SqlClient;
-using System.Threading.Tasks;
+using Ati.Buckets.Models.Enums;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -81,7 +75,8 @@ namespace ATI.Loyalty.WebApp
         private decimal TotalCost = (decimal)0.0;
         private decimal CompCost = (decimal)0.0;
         private Group group;
-        private int masterGroupId;        
+        private int masterGroupId;
+        private const int GroupAttachmentFileCountConst = 10;
 
         private readonly GroupManager _objManager = new GroupManager();
         /// <summary>
@@ -234,6 +229,12 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["SelectedBenefitAwards"] = value;
         }
 
+        private int GroupAttachmentFileCountSessionVar
+        {
+            get => (ViewState["GroupAttachmentFileCount"] != null) ? (int)ViewState["GroupAttachmentFileCount"] : -1;
+            set => ViewState["GroupAttachmentFileCount"] = value;
+        }
+
         public int GroupAttachmentFileSize
         {
             get
@@ -245,6 +246,20 @@ namespace ATI.Loyalty.WebApp
                     groupAttachmentFileSize = Convert.ToInt32(configDetail.Config.ConfigValue1);
                 }
                 return groupAttachmentFileSize;
+            }
+        }
+
+        private int GroupAttachmentFileCount
+        {
+            get
+            {
+                int groupAttachmentFileCount = GroupAttachmentFileCountConst;
+                var configDetail = ApiHelper.RestApiAccess.GetConfigDataFromConfigCode("GroupAttachmentCount", null);
+                if (configDetail != null && configDetail.Config != null && !String.IsNullOrEmpty(configDetail.Config.ConfigValue1))
+                {
+                    groupAttachmentFileCount = Convert.ToInt32(configDetail.Config.ConfigValue1);
+                }
+                return groupAttachmentFileCount;
             }
         }
 
@@ -340,7 +355,7 @@ namespace ATI.Loyalty.WebApp
                         AddBenefitPermission = false;
                     }
                     if (!IsPostBack)
-                    {                        
+                    {
                         masterGroupId = group.GroupMasterID;
                         validFromDate = group.StartDate.Value.ToString(DATE_FORMAT);
                         validToDate = group.EndDate.Value.ToString(DATE_FORMAT);
@@ -379,12 +394,90 @@ namespace ATI.Loyalty.WebApp
             {
                 var group = (Group)Session["GroupInfo"];
                 masterGroupId = group.GroupMasterID;
-                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(masterGroupId);
-                if (selectedBenfits != null && selectedBenfits.Count() != GetSelectedOptions().Count
-                    || (selectedBenfits == null && GetSelectedOptions().Count() > 0)
-                    || (selectedBenfits != null && !selectedBenfits.Select(x => x.BenefitID).All(GetSelectedOptions().Select(x => x).Contains)
-                    || selectedBenfits != null && !GetSelectedOptions().Select(x => x).All(selectedBenfits.Select(y => y.BenefitID).Contains)
-                    ))
+
+                IEnumerable<GroupBenefit> selectedBenefits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(masterGroupId);
+                IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+
+                foreach (var selectedBenefit in selectedBenefits)
+                {
+                    var benefit = benefits.FirstOrDefault(B => B.BenefitID == selectedBenefit.BenefitID);
+
+                    if (benefit != null)
+                    {
+                        if (benefit.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()))
+                        {
+                            if (!(selectedBenefit.GroupMultiplier == Convert.ToDecimal(txtGroupMultiplier.Text.Trim())))
+                            {
+                                isChanged = true;
+                            }
+                        }
+
+                        if (benefit.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
+                        {
+                            List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(selectedBenefit.OtherBenefitTypeID.Value);
+                            long? EventScheduleId = lstBlockDetails?.FirstOrDefault().EventScheduleID;
+                            List<EventScheduleOneTime> lsteventSchedule = new EventManagementDal().GetOneTimeEventSchedule(EventScheduleId);
+                            long? eventMasterId = lsteventSchedule.FirstOrDefault().MasterEventID;
+
+                            if (eventMasterId != null)
+                            {
+                                if (!(eventMasterId.Value.ToString() == ddlEvent.SelectedItem.Value)
+                                || !(EventScheduleId.Value.ToString() == ddlEBSchedule.SelectedItem.Value)
+                                || !(selectedBenefit.OtherBenefitTypeID == Convert.ToInt64(ddlBlock.SelectedItem.Value))
+                                )
+                                {
+                                    isChanged = true;
+                                }
+                            }
+                        }
+
+                        if (benefit.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()))
+                        {
+                            if (!(selectedBenefit.OtherBenefitTypeID == Convert.ToInt64(ddlRewards.SelectedItem.Value)))
+                            {
+                                isChanged = true;
+                            }
+                        }
+                    }
+                }
+
+                var benefitTypeIds = selectedBenefits.Where(y => y.OtherBenefitTypeID != null).ToList();
+
+                List<long?> selectedDiscounts = (from benefit in benefits
+                                                 join benefitTypeId in benefitTypeIds on benefit.BenefitID equals benefitTypeId.BenefitID
+                                                 where benefit.BenefitName.IsIn(FixedBenefits.PrizeEvent.GetDisplayName())
+                                                 select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
+
+                List<long?> selectedPrizeEvents = (from benefit in benefits
+                                                   join benefitTypeId in benefitTypeIds on benefit.BenefitID equals benefitTypeId.BenefitID
+                                                   where benefit.BenefitName.IsIn(FixedBenefits.PrizeEvent.GetDisplayName())
+                                                   select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
+
+                List<long?> selectedPeriodicMultipliers = (from benefit in benefits
+                                                           join benefitTypeId in benefitTypeIds on benefit.BenefitID equals benefitTypeId.BenefitID
+                                                           where benefit.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName())
+                                                           select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
+
+                List<long?> selectedOffers = (from benefit in benefits
+                                              join benefitTypeId in benefitTypeIds on benefit.BenefitID equals benefitTypeId.BenefitID
+                                              where benefit.BenefitName.IsIn(FixedBenefits.Offers.GetDisplayName())
+                                              select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
+
+                List<long?> selectedAwards = (from benefit in benefits
+                                              join benefitTypeId in benefitTypeIds on benefit.BenefitID equals benefitTypeId.BenefitID
+                                              where benefit.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName())
+                                              select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
+
+                if (selectedBenefits != null && selectedBenefits.GroupBy(x => x.BenefitID).Select(g => g.FirstOrDefault()).Count() != GetSelectedOptions().Count
+                        || (selectedBenefits == null && GetSelectedOptions().Count() > 0)
+                        || (selectedBenefits != null && !selectedBenefits.Select(x => x.BenefitID).All(GetSelectedOptions().Select(x => x).Contains)
+                        || selectedBenefits != null && !GetSelectedOptions().Select(x => x).All(selectedBenefits.Select(y => y.BenefitID).Contains))
+                        || IsDiscountsChanged(selectedDiscounts)
+                        || IsPrizeEventsChanged(selectedPrizeEvents)
+                        || IsPeriodicMultiplierChanged(selectedPeriodicMultipliers)
+                        || IsAwardsChanged(selectedAwards)
+                        || IsOffersChanged(selectedOffers)
+                        )
                 {
                     isChanged = true;
                 }
@@ -398,15 +491,144 @@ namespace ATI.Loyalty.WebApp
 
         private List<int> GetSelectedOptions()
         {
-            List<int> bemefits = new List<int>();
+            List<int> benefits = new List<int>();
             foreach (ListItem item in lstBenefits.Items)
             {
                 if (item.Selected)
                 {
-                    bemefits.Add(Convert.ToInt32(item.Value));
+                    benefits.Add(Convert.ToInt32(item.Value));
                 }
             }
-            return bemefits;
+            return benefits;
+        }
+
+        private bool IsAwardsChanged(List<long?> awards)
+        {
+            List<long> newAwards = uc_AdvanceAwardSearch.SelectedAwards.Select(x => x.AwardId).ToList();
+            var isAwardChanged = false;
+            if (newAwards.Count != awards.Distinct().ToList().Count) { isAwardChanged = true; return isAwardChanged; }
+
+            var awardIds = awards.Select(p => p);
+            if (awardIds != null)
+            {
+                foreach (var id in newAwards)
+                {
+                    if (!awardIds.Contains(id))
+                    {
+                        isAwardChanged = true;
+                        break;
+                    }
+                }
+            }
+            return isAwardChanged;
+        }
+
+        private bool IsOffersChanged(List<long?> offers)
+        {
+            List<long> newOffers = uc_AdvanceOfferSearch.SelectedOffers.Select(x => x.OfferMasterId).ToList();
+            var isOfferChanged = false;
+            if (newOffers.Count != offers.Distinct().ToList().Count) { isOfferChanged = true; return isOfferChanged; }
+
+            var offerIds = offers.Select(p => p);
+            if (offerIds != null)
+            {
+                foreach (var id in newOffers)
+                {
+                    if (!offerIds.Contains(id))
+                    {
+                        isOfferChanged = true;
+                        break;
+                    }
+                }
+            }
+            return isOfferChanged;
+        }
+
+        private bool IsDiscountsChanged(List<long?> discounts)
+        {
+            List<int> newDiscounts = GetSelectedDiscounts();
+            var isDiscountChanged = false;
+            if (newDiscounts.Count != discounts.Distinct().ToList().Count) { isDiscountChanged = true; return isDiscountChanged; }
+
+            var discountIds = discounts.Select(p => p);
+            if (discountIds != null)
+            {
+                foreach (var id in newDiscounts)
+                {
+                    if (!discountIds.Contains(id))
+                    {
+                        isDiscountChanged = true;
+                        break;
+                    }
+                }
+            }
+            return isDiscountChanged;
+        }
+
+        private List<int> GetSelectedDiscounts()
+        {
+            List<int> lstDiscs = new List<int>();
+
+            lstDiscounts.Items.Cast<ListItem>().ToList().ForEach((x) => { if (x.Selected) { lstDiscs.Add(Convert.ToInt32(x.Value)); } });
+            return lstDiscs;
+        }
+
+        private bool IsPeriodicMultiplierChanged(List<long?> periodicMultipliers)
+        {
+            List<int> newPeriodicMultipliers = GetPeriodicMultipliers();
+            var isPeriodicMultiplierChanged = false;
+            if (newPeriodicMultipliers.Count != periodicMultipliers.Distinct().ToList().Count) { isPeriodicMultiplierChanged = true; return isPeriodicMultiplierChanged; }
+
+            var periodicMultiplierIds = periodicMultipliers.Select(p => p);
+            if (periodicMultiplierIds != null)
+            {
+                foreach (var id in newPeriodicMultipliers)
+                {
+                    if (!periodicMultiplierIds.Contains(id))
+                    {
+                        isPeriodicMultiplierChanged = true;
+                        break;
+                    }
+                }
+            }
+            return isPeriodicMultiplierChanged;
+        }
+
+        private List<int> GetPeriodicMultipliers()
+        {
+            List<int> lstPeriodicMultipliers = new List<int>();
+
+            ddlPeriodicMultiplier.Items.Cast<ListItem>().ToList().ForEach((x) => { if (x.Selected) { lstPeriodicMultipliers.Add(Convert.ToInt32(x.Value)); } });
+            return lstPeriodicMultipliers;
+        }
+
+        private bool IsPrizeEventsChanged(List<long?> prizeEvents)
+        {
+            List<int> newPrizeEvents = GetSelectedPrizeEvents();
+            var isPrizeEventChanged = false;
+            if (newPrizeEvents.Count != prizeEvents.Distinct().ToList().Count) { isPrizeEventChanged = true; return isPrizeEventChanged; }
+
+            var prizeEventIds = prizeEvents.Select(p => p);
+            if (prizeEventIds != null)
+            {
+                foreach (var id in newPrizeEvents)
+                {
+                    if (!prizeEventIds.Contains(id))
+                    {
+                        isPrizeEventChanged = true;
+                        break;
+                    }
+                }
+            }
+            return isPrizeEventChanged;
+        }
+
+        private List<int> GetSelectedPrizeEvents()
+        {
+            List<int> lstPrizeEvents = new List<int>();
+
+            lbPrizeEvent.Items.Cast<ListItem>().ToList().ForEach((x) => { if (x.Selected) { lstPrizeEvents.Add(Convert.ToInt32(x.Value)); } });
+            return lstPrizeEvents;
         }
 
         private void populateBenefits(IEnumerable<GroupBenefit> selectedBenfits)
@@ -1449,15 +1671,20 @@ namespace ATI.Loyalty.WebApp
             PropertyInfo[] Props = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance);
             foreach (PropertyInfo prop in Props)
             {
-                dataTable.Columns.Add(prop.Name);
+                if(!prop.Name.Equals(FILE_ATTACHMENTS, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    dataTable.Columns.Add(prop.Name);
+                }                
             }
             foreach (T item in items)
             {
-                var values = new object[Props.Length];
-                for (int i = 0; i < Props.Length; i++)
+                var values = new object[Props.Length -1];
+                for (int i = 0; i < Props.Length - 1; i++)
                 {
-
-                    values[i] = Props[i].GetValue(item, null);
+                    if(!Props[i].Name.Equals(FILE_ATTACHMENTS, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        values[i] = Props[i].GetValue(item, null);
+                    }                    
                 }
                 dataTable.Rows.Add(values);
             }
@@ -2291,7 +2518,7 @@ namespace ATI.Loyalty.WebApp
             txtOtherNotes.Enabled = true;
             txtEventActivities.Enabled = true;
             GroupOtherBenefitIdToUpdate = 0;
-
+            Session[FILE_ATTACHMENTS] = null;
         }
         private void BindOtherNShowControls(int masterGroupId, int benefitId)
         {
@@ -2570,7 +2797,8 @@ namespace ATI.Loyalty.WebApp
                         if (apiResponseModelInstance != null && !apiResponseModelInstance.Success && apiResponseModelInstance.Errors.Count > 0)
                         {
                             ErrorModel errorModelInstance = apiResponseModelInstance.Errors[0];
-                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069))
+                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == (int)ErrorMessageEnum.POCAlreadyExist 
+                                || Convert.ToInt32(errorModelInstance.ErrorCode) == (int)ErrorMessageEnum.GroupAttachmentMaxCount))
                             {
                                 errorModel = errorModelInstance;
                                 ParseSucess = true;
@@ -2885,28 +3113,41 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddAttachment_Click(object sender, EventArgs e)
         {            
-            if (ValidateFileExtension())
+            try
             {
-                List<GroupFileAttachment> groupFileAttachments = new List<GroupFileAttachment>();
-                if (Session[FILE_ATTACHMENTS] != null && ((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]).Any())
+                if (ValidateFileExtension())
                 {
-                    groupFileAttachments.AddRange((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]);
+                    List<GroupFileAttachment> groupFileAttachments = new List<GroupFileAttachment>();
+                    if (Session[FILE_ATTACHMENTS] != null && ((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]).Any())
+                    {
+                        groupFileAttachments.AddRange((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]);
+                    }
+                    GroupFileAttachment groupFileAttachment = new GroupFileAttachment();
+                    if (flUpload.HasFile)
+                    {
+                        groupFileAttachment.FileName = flUpload.FileName;
+                        groupFileAttachment.FileDescription = txtComment.Text.Trim();
+                        groupFileAttachment.FileBinary = flUpload.FileBytes;
+                        string objImageExt = System.IO.Path.GetExtension(flUpload.PostedFile.FileName).ToUpper();
+                        groupFileAttachment.FileExtension = objImageExt.Replace(".", "");
+                        groupFileAttachments.Add(groupFileAttachment);
+                    }
+
+                    txtComment.Text = string.Empty;
+                    Session[FILE_ATTACHMENTS] = groupFileAttachments;
+                    GroupAttachmentGridviewBinding(groupFileAttachments);
                 }
-                GroupFileAttachment groupFileAttachment = new GroupFileAttachment();
-                if (flUpload.HasFile)
-                {                    
-                    groupFileAttachment.FileName = flUpload.FileName;
-                    groupFileAttachment.FileDescription = txtComment.Text.Trim();
-                    groupFileAttachment.FileBinary = flUpload.FileBytes;
-                    string objImageExt = System.IO.Path.GetExtension(flUpload.PostedFile.FileName).ToUpper();                    
-                    groupFileAttachment.FileExtension = objImageExt.Replace(".", "");
-                    groupFileAttachments.Add(groupFileAttachment);
-                }
-                Session[FILE_ATTACHMENTS] = groupFileAttachments;
-                GroupAttachmentGridviewBinding(groupFileAttachments);
             }
-            GetPopUpAfterpostBack(CommandArgumentsId);
-            ShowAttachmentPopup(ADD_ATTACHMENT);
+            catch(Exception ex)
+            {
+                ShowMessage(false, Globalize("GenericError"));
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());                
+            }
+            finally
+            {
+                GetPopUpAfterpostBack(CommandArgumentsId);
+                ShowAttachmentPopup(ADD_ATTACHMENT);
+            }            
         }
 
         protected void GridView1_RowDataBound(object sender, GridViewRowEventArgs e)
@@ -2916,8 +3157,9 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvGroupAttachement, "Select$" + e.Row.RowIndex);
 
                 Button btDownload = (Button)e.Row.FindControl("btnDownload");
+                btDownload.Visible = true;
                 if (btDownload != null && btDownload.Visible)
-                    ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(btDownload);                
+                    ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(btDownload);
 
                 if (e.Row.RowIndex == -1)
                 {
@@ -2942,7 +3184,7 @@ namespace ATI.Loyalty.WebApp
                     result = ApiHelper.RestApiAccess.DeleteFileByFileId((int)selectedAttachmentToDelete.FileID);
                 }
 
-                if (result || selectedAttachmentToDelete.FileID == 0)
+                if (result || selectedAttachmentToDelete.FileID == null)
                 {
                     if (groupFileAttachments != null && groupFileAttachments.Any())
                     {
@@ -2982,15 +3224,10 @@ namespace ATI.Loyalty.WebApp
                 var fileName = selectedAttachmentToDownload.FileName;
                 var contentType = MimeMapping.GetMimeMapping(fileName);
 
-                Response.Clear();
-                Response.Buffer = true;
-                Response.Charset = "";                
                 Response.ContentType = contentType;
                 Response.AppendHeader("Content-Disposition", "attachment; filename=" + fileName);
                 Response.Clear();
                 Response.BinaryWrite(bytes);
-                Response.Flush();
-                Response.End();                
             }
             catch(Exception ex)
             {
@@ -2998,7 +3235,7 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             } 
             finally
-            {
+            {                
                 GetPopUpAfterpostBack(CommandArgumentsId);
                 ShowAttachmentPopup(ADD_ATTACHMENT);
             }
@@ -3007,12 +3244,19 @@ namespace ATI.Loyalty.WebApp
         private bool ValidateFileExtension()
         {
             bool isValidFile = true;
-            lblErrorMessageAttachment.Text = string.Empty;            
+            lblErrorMessageAttachment.Text = string.Empty;                        
 
             if (!flUpload.HasFile)
             {
                 isValidFile = false;
                 ShowMessage(false, Localize("PLEASE_CHOOSE_FILE"));                
+            }
+
+            if(gvGroupAttachement.Rows.Count >= GetGroupAttachmentFileCount())
+            {
+                isValidFile = false;
+                string msg = Localize("NUMBER_OF_FILE_ALLOWED") + GetGroupAttachmentFileCount().ToString();
+                ShowMessage(false, msg);
             }
 
             if (flUpload.HasFile && flUpload.PostedFile.ContentLength > GroupAttachmentFileSize * 1024 * 1024)
@@ -3022,6 +3266,27 @@ namespace ATI.Loyalty.WebApp
                 ShowMessage(false, msg);                
             }            
             return isValidFile;
+        }
+
+        private int GetGroupAttachmentFileCount()
+        {
+            int GroupAttachmentFileCount = GroupAttachmentFileCountConst;
+            try
+            {
+                if (GroupAttachmentFileCountSessionVar == -1)
+                {
+                    GroupAttachmentFileCountSessionVar = GroupAttachmentFileCount = this.GroupAttachmentFileCount;
+                }
+                else
+                {
+                    GroupAttachmentFileCount = GroupAttachmentFileCountSessionVar;
+                }
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return GroupAttachmentFileCount;
         }
 
         private void ShowAttachmentPopup(string key)
@@ -3046,6 +3311,11 @@ namespace ATI.Loyalty.WebApp
             lblErrorMessageAttachment.Text = string.Empty;
             lblErrorMessageAttachment.Text = msg;
             lblErrorMessageAttachment.ForeColor = isSuccess ? System.Drawing.Color.Green : System.Drawing.Color.Red;
+        }
+
+        protected void gvGroupAttachement_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            GroupAttachmentGridviewBinding((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]);
         }
 
         #endregion

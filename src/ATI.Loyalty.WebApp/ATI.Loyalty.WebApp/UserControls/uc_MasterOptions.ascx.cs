@@ -529,5 +529,73 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }          
         }
+
+        public bool IsMasterConfigurationChanged()
+        {
+            bool isChanged = false;
+            int selectedValue = 0;
+            if (lstData != null && lstData.SelectedItem != null && !String.IsNullOrEmpty(txtName.Text))
+            {
+                selectedValue = Convert.ToInt32(lstData.SelectedValue);
+            
+                try
+                {
+
+                    if (rbBenefits.Checked)
+                    {
+                        List<GroupMasterBenefits> groupMasterBenefits = ApiHelper.RestApiAccess.GetMasterBenefits();
+                        GroupMasterBenefits masterBenefit = groupMasterBenefits.FirstOrDefault(x => x.BenefitID == selectedValue);
+
+                        if (groupMasterBenefits != null && groupMasterBenefits.Count() != lstData.Items.Count
+                            || (groupMasterBenefits == null && lstData.Items.Count > 0)
+                            || !string.Equals(masterBenefit.BenefitName, txtName.Text.Trim(), StringComparison.OrdinalIgnoreCase)
+                            || !string.Equals(masterBenefit.BenefitDescription, txtDescription.Text.Trim(), StringComparison.OrdinalIgnoreCase)
+                            || !masterBenefit.Active.Equals(chkActive.Checked)
+                            )
+                        {
+                            isChanged = true;
+                        }
+                    }
+                    if (rbOptions.Checked)
+                    {
+                        int optionId = ddlOption.Visible ? Convert.ToInt32(ddlOption.SelectedValue) : 0;
+                        List<GroupMasterConfigurationDetail> groupMasterConfigurationDetails = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(optionId);
+                        GroupMasterConfigurationDetail groupMasterConfig = groupMasterConfigurationDetails.FirstOrDefault(x => x.MasterConfigDetailID == selectedValue);
+
+                        if (groupMasterConfigurationDetails != null && groupMasterConfigurationDetails.Count() != lstData.Items.Count
+                            || (groupMasterConfigurationDetails == null && lstData.Items.Count > 0)
+                            || !string.Equals(groupMasterConfig.OptionName, txtName.Text.Trim(), StringComparison.OrdinalIgnoreCase)
+                            || !string.Equals(groupMasterConfig.OptionDescription, txtDescription.Text.Trim(), StringComparison.OrdinalIgnoreCase)
+                            || !groupMasterConfig.Active.Equals(chkActive.Checked)
+                            )
+                        {
+                            isChanged = true;
+                        }
+                    }
+                    if (rbGroupType.Checked)
+                    {
+                        GroupTypeFilter groupTypeFilter = new GroupTypeFilter();
+                        List<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(groupTypeFilter)?.ToList();
+                        GroupType groupType = groupTypes.FirstOrDefault(x => x.GroupTypeId == selectedValue);
+
+                        if (groupTypes != null && groupTypes.Count() != lstData.Items.Count
+                            || (groupTypes == null && lstData.Items.Count > 0)
+                            || !string.Equals(groupType.GroupTypeName, txtName.Text.Trim(), StringComparison.OrdinalIgnoreCase)
+                            || !string.Equals(groupType.GroupTypeDescription, txtDescription.Text.Trim(), StringComparison.OrdinalIgnoreCase)
+                            || !groupType.Active.Equals(chkActive.Checked)
+                            )
+                        {
+                            isChanged = true;
+                        }
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    ErrorLoggerDAL.ErrorLog("CheckFormChanges", "ManageGroupConfigurations", ex.ToString());
+                }
+            }
+            return isChanged;
+        }
     }
 }

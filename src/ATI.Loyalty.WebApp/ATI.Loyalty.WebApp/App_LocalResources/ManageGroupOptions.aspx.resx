@@ -390,4 +390,7 @@
   <data name="UPLOAD_FILE" xml:space="preserve">
     <value>Upload File:</value>
   </data>
+  <data name="NUMBER_OF_FILE_ALLOWED" xml:space="preserve">
+    <value>Number of file attachment allowed : </value>
+  </data>
 </root>
