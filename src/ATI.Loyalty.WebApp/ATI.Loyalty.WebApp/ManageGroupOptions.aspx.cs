@@ -62,6 +62,8 @@ namespace ATI.Loyalty.WebApp
         private const string ATTACHMENT = "Attachment";
         private const string FILE_ATTACHMENTS = "FileAttachments";
         private const string ADD_ATTACHMENT = "AddAttachment";
+        private const string CATERING_BENEFIT_ID = "1";
+        private const string TRANSPORTATION_BENEFIT_ID = "2";
 
         #endregion
 
@@ -1723,14 +1725,14 @@ namespace ATI.Loyalty.WebApp
                     CommandArgumentsId = e.CommandArgument.ToString();
                     switch (e.CommandArgument.ToString())
                     {
-                        case "1":
+                        case CATERING_BENEFIT_ID:
                             ResetCateringControls(false);
                             BindCateringControls(masterGroupId);
                             Session[FILE_ATTACHMENTS] = null;
                             GetPopUpAfterpostBack(e.CommandArgument.ToString());                            
                             upCateringBenefit.Update();
                             break;
-                        case "2":
+                        case TRANSPORTATION_BENEFIT_ID:
                             ResetTransportationControls(false);
                             BindTransportationControls(masterGroupId);
                             Session[FILE_ATTACHMENTS] = null;
@@ -1763,11 +1765,11 @@ namespace ATI.Loyalty.WebApp
             string header;
             switch (commandArgument)
             {
-                case "1":
+                case CATERING_BENEFIT_ID:
                     header = Localize("CONFIGURE_CATERING_TYPE");
                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureCateringType", "ShowCateringModal('" + header + "');", true);
                     break;
-                case "2":
+                case TRANSPORTATION_BENEFIT_ID:
                     header = Localize("CONFIGURE_TRANSPORTATION_TYPE");
                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureTransportationType", "ShowTransportationModal('" + header + "');", true);
                     break;
@@ -3161,9 +3163,9 @@ namespace ATI.Loyalty.WebApp
             finally
             {
                 GetPopUpAfterpostBack(CommandArgumentsId);               
-                if (CommandArgumentsId == "1")
+                if (CommandArgumentsId == CATERING_BENEFIT_ID)
                     CateringTypesGrid.SetSelectedIndex(GridRowIndex);
-                else if (CommandArgumentsId == "2")
+                else if (CommandArgumentsId == TRANSPORTATION_BENEFIT_ID)
                     uc_TransportationTypesGrid.SetSelectedIndex(GridRowIndex);
                 else
                     OtherNShowsGrid.SetSelectedIndex(GridRowIndex);
