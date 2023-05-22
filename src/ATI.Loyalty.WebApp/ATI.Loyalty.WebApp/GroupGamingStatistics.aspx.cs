@@ -29,6 +29,7 @@ namespace ATI.Loyalty.WebApp
     public partial class GroupGamingStatistics : BasePage
     {
         private const int PRECISION_VALUE = 2;
+        private const int COUNT = 1;
 
         private List<RatingType> RatingTypes
         {
@@ -197,6 +198,7 @@ namespace ATI.Loyalty.WebApp
                    , AppConstants.VoidTableRatingType
                    , AppConstants.OtherRatingType
                    , AppConstants.Parimutuel
+                   , AppConstants.Seeding
                    , AppConstants.Hotel
                    , AppConstants.Retail));
 
@@ -317,7 +319,7 @@ namespace ATI.Loyalty.WebApp
                     //Fetching the Configured Group Stats Report Time Lag
                     int reportTimeLag = 0;
                     var configDetail = ApiHelper.RestApiAccess.GetConfigDataFromConfigCode(ConfigSectionNames.GroupStatisticsReportTimeLag, null);
-                    if (configDetail != null && configDetail.Config != null && !String.IsNullOrEmpty(configDetail.Config.ConfigValue1)) 
+                    if (configDetail != null && configDetail.Config != null && !String.IsNullOrEmpty(configDetail.Config.ConfigValue1))
                     {
                         reportTimeLag = Convert.ToInt32(configDetail.Config.ConfigValue1);
                     }
@@ -500,16 +502,16 @@ namespace ATI.Loyalty.WebApp
 
                     case TripDataPointsConstants.AVERAGE_BET:
                         gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == (int)RatingTypesEnum.Tables).ToList();
-
+                        int ratingCount = COUNT;
                         if (!gamingStatistics.IsNullOrEmpty())
                         {
+                            ratingCount = gamingStatistics.FirstOrDefault().Select(s => s.AverageBet).Count();
                             foreach (var stats in gamingStatistics)
                             {
                                 returnValue += stats.Sum(x => x.AverageBet);
                             }
-
                         }
-                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
+                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value / ratingCount, PRECISION_VALUE);
 
                         break;
                 }
@@ -602,14 +604,16 @@ namespace ATI.Loyalty.WebApp
                         break;
 
                     case TripDataPointsConstants.AVERAGE_BET:
+                        int ratingCount = COUNT;
                         if (!gamingStatistics.IsNullOrEmpty())
                         {
+                            ratingCount = gamingStatistics.FirstOrDefault().Select(s => s.AverageBet).Count();
                             foreach (var stats in gamingStatistics)
                             {
                                 returnValue += stats.Sum(x => x.AverageBet);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
+                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value/ratingCount, PRECISION_VALUE);
                         break;
                 }
             }
