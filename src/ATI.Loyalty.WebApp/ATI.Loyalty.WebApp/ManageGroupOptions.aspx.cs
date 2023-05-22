@@ -402,38 +402,41 @@ namespace ATI.Loyalty.WebApp
                 {
                     var benefit = benefits.FirstOrDefault(B => B.BenefitID == selectedBenefit.BenefitID);
 
-                    if (benefit.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()))
+                    if (benefit != null)
                     {
-                        if (!(selectedBenefit.GroupMultiplier == Convert.ToDecimal(txtGroupMultiplier.Text.Trim())))
+                        if (benefit.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()))
                         {
-                            isChanged = true;
-                        }
-                    }
-
-                    if (benefit.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
-                    {
-                        List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(selectedBenefit.OtherBenefitTypeID.Value);
-                        long? EventScheduleId = lstBlockDetails?.FirstOrDefault().EventScheduleID;
-                        List<EventScheduleOneTime> lsteventSchedule = new EventManagementDal().GetOneTimeEventSchedule(EventScheduleId);
-                        long? eventMasterId = lsteventSchedule.FirstOrDefault().MasterEventID;
-
-                        if (eventMasterId != null)
-                        {
-                            if (!(eventMasterId.Value.ToString() == ddlEvent.SelectedItem.Value)
-                            || !(EventScheduleId.Value.ToString() == ddlEBSchedule.SelectedItem.Value)
-                            || !(selectedBenefit.OtherBenefitTypeID == Convert.ToInt64(ddlBlock.SelectedItem.Value))
-                            )
+                            if (!(selectedBenefit.GroupMultiplier == Convert.ToDecimal(txtGroupMultiplier.Text.Trim())))
                             {
                                 isChanged = true;
                             }
                         }
-                    }
 
-                    if (benefit.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()))
-                    {
-                        if (!(selectedBenefit.OtherBenefitTypeID == Convert.ToInt64(ddlRewards.SelectedItem.Value)))
+                        if (benefit.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
                         {
-                            isChanged = true;
+                            List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(selectedBenefit.OtherBenefitTypeID.Value);
+                            long? EventScheduleId = lstBlockDetails?.FirstOrDefault().EventScheduleID;
+                            List<EventScheduleOneTime> lsteventSchedule = new EventManagementDal().GetOneTimeEventSchedule(EventScheduleId);
+                            long? eventMasterId = lsteventSchedule.FirstOrDefault().MasterEventID;
+
+                            if (eventMasterId != null)
+                            {
+                                if (!(eventMasterId.Value.ToString() == ddlEvent.SelectedItem.Value)
+                                || !(EventScheduleId.Value.ToString() == ddlEBSchedule.SelectedItem.Value)
+                                || !(selectedBenefit.OtherBenefitTypeID == Convert.ToInt64(ddlBlock.SelectedItem.Value))
+                                )
+                                {
+                                    isChanged = true;
+                                }
+                            }
+                        }
+
+                        if (benefit.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()))
+                        {
+                            if (!(selectedBenefit.OtherBenefitTypeID == Convert.ToInt64(ddlRewards.SelectedItem.Value)))
+                            {
+                                isChanged = true;
+                            }
                         }
                     }
                 }
