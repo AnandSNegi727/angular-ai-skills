@@ -101,7 +101,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             uc_GridView.DataKeyNames = DataKeyNames;
             uc_GridView.ShowFooter = ShowFooter;
             uc_GridView.DataBind();
-        }
+        }        
 
         protected void btnDelete_Click(object sender, EventArgs e)
         {
@@ -206,6 +206,12 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             uc_GridView.DataSource = null;
             uc_GridView.DataBind();
+        }
+
+        public void SetSelectedIndex(int SelectedIndex)
+        {
+            uc_GridView.SelectedIndex = SelectedIndex;
+            SelectedIndexChanged?.Invoke(uc_GridView, null);
         }
 
         protected void upDownload_Unload(object sender, EventArgs e)
