@@ -354,35 +354,7 @@ namespace ATI.Loyalty.WebApp
                         if (errorParsedSuccessfully && errorModel != null && !string.IsNullOrWhiteSpace(errorModel.ErrorCode)
                                                                           && errorModel.ErrorCode.Equals(((int)ErrorMessageEnum.GroupAlreadyExist).ToString()))
                         {
-                            lblMessageCopyRepeater.Text = errorModel.Detail + " could not be copied since they are duplicate.";
-                            if (errorModel.Detail != null)
-                            {
-                                string[] groupNames = errorModel.Detail.Split(',');
-                                if (ConfiguredCopiedGroups != null && ConfiguredCopiedGroups.Any())
-                                {
-                                    List<GroupCopyModel> groupCopyModels = new List<GroupCopyModel>();
-                                    foreach (string groupName in groupNames)
-                                    {
-                                        var erroredgroups = ConfiguredCopiedGroups.Where(x => x.GroupName == groupName)?.FirstOrDefault();
-                                        if (erroredgroups != null)
-                                        {
-                                            groupCopyModels.Add(erroredgroups);
-                                        }
-                                    }
-                                    if (groupCopyModels != null && groupCopyModels?.Any() == true)
-                                    {
-                                        rptConfigureBenefits.DataSource = null;
-                                        rptConfigureBenefits.DataSource = groupCopyModels;
-                                        rptConfigureBenefits.DataBind();
-                                        ConfiguredCopiedGroups = groupCopyModels;
-                                        foreach (RepeaterItem itm in rptConfigureBenefits.Items)
-                                        {
-                                            TextBox txtGroupName = (TextBox)itm.FindControl("txtCopiedGroupName");
-                                            txtGroupName.AddCssClass("border-danger");
-                                        }
-                                    }
-                                }
-                            }
+                            ParsingError(errorModel.Detail);
                         }
                         else
                         {
@@ -397,6 +369,39 @@ namespace ATI.Loyalty.WebApp
                     lblMessageCopyRepeater.ForeColor = System.Drawing.Color.Red;
                 }
 
+            }
+        }
+
+        private void ParsingError(string errorDetail)
+        {
+            lblMessageCopyRepeater.Text = errorDetail + " could not be copied since they are duplicate.";
+            if (!string.IsNullOrEmpty(errorDetail))
+            {
+                string[] groupNames = errorDetail.Split(',');
+                if (ConfiguredCopiedGroups != null && ConfiguredCopiedGroups.Any())
+                {
+                    List<GroupCopyModel> groupCopyModels = new List<GroupCopyModel>();
+                    foreach (string groupName in groupNames)
+                    {
+                        var erroredgroups = ConfiguredCopiedGroups.Where(x => x.GroupName == groupName)?.FirstOrDefault();
+                        if (erroredgroups != null)
+                        {
+                            groupCopyModels.Add(erroredgroups);
+                        }
+                    }
+                    if (groupCopyModels != null && groupCopyModels?.Any() == true)
+                    {
+                        rptConfigureBenefits.DataSource = null;
+                        rptConfigureBenefits.DataSource = groupCopyModels;
+                        rptConfigureBenefits.DataBind();
+                        ConfiguredCopiedGroups = groupCopyModels;
+                        foreach (RepeaterItem itm in rptConfigureBenefits.Items)
+                        {
+                            TextBox txtGroupName = (TextBox)itm.FindControl("txtCopiedGroupName");
+                            txtGroupName.AddCssClass("border-danger");
+                        }
+                    }
+                }
             }
         }
     }
