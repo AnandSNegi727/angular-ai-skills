@@ -58,7 +58,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public string EmptyDataText { get; set; } = "No Data Available";
         public bool DownloadVisible { get; set; } = false;
         public string DownloadFileName { get; set; } = "OasisLoyaltyData.xls";
-        public int PageSize { get; set; }
+        public int PageSize { get; set; }        
         #endregion
 
         protected void Page_Load(object sender, EventArgs e)
@@ -94,7 +94,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             uc_GridView.DataKeyNames = DataKeyNames;
             uc_GridView.ShowFooter = ShowFooter;
             uc_GridView.DataBind();
-        }
+        }        
 
         protected void btnDelete_Click(object sender, EventArgs e)
         {
@@ -198,6 +198,12 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             uc_GridView.DataSource = null;
             uc_GridView.DataBind();
+        }
+
+        public void SetSelectedIndex(int SelectedIndex)
+        {
+            uc_GridView.SelectedIndex = SelectedIndex;
+            SelectedIndexChanged?.Invoke(uc_GridView, null);
         }
 
         protected void upDownload_Unload(object sender, EventArgs e)
