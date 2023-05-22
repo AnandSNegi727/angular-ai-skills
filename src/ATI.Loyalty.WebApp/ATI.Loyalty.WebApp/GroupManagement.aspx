@@ -172,10 +172,10 @@
                                                 <asp:TextBox ID="NumberOfCopytxt" onkeypress="return isNumberKey(event)" MaxLength="2" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                             </div>
                                             <div class="col-md-2 col-sm-3 text-left">
-                                                <asp:Button ID="Add" OnClick="Add_Click" CssClass="btn btn-sm btn-info" Width="80px" Text="Add" runat="server"></asp:Button>
+                                                <asp:Button ID="Add" OnClick="Add_Click" CssClass="btn btn-sm btn-info" Width="80px" Text="Configure" runat="server"></asp:Button>
                                             </div>
                                             <div class="col-md-2 col-sm-3 text-right">
-                                                <asp:Button ID="Cancel" Text="Cancel" runat="server" OnClick="Cancel_Click" CssClass="btn btn-sm btn-info" Width="75px" />
+                                                <asp:Button ID="Cancel" Text="Cancel" runat="server" OnClick="Cancel_Click" CssClass="btn btn-sm btn-danger" Width="75px" />
                                             </div>
                                         </div>                            
                                         <div class="row p-1">
@@ -270,8 +270,11 @@ End Date can not be greater than start date.
 Group Name can not be empty and must be unique."
                                                     CssClass="BlackIcon"><i class="fas fa-info-circle" ></i></asp:Label>                                                  
                                             </div>
-                                            <div class="col-col-11 col-md-col-11  offset-md-10">
-                                                <asp:Button ID="btnCopyRepeaterGroups" runat="server" Text="Copy" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnCopyRepeaterGroups_Click" />
+                                            <div class="col-col-5 col-md-col-5  offset-md-9">
+                                                <asp:Button ID="btnCopyRepeaterGroups" runat="server" Text="Save" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnCopyRepeaterGroups_Click" />
+                                            </div>
+                                             <div class="col-col-5 col-md-col-5 ml-2">
+                                                <asp:Button ID="btnCancelCopyGroup" runat="server" Text="Cancel" CssClass="btn btn-sm btn-danger" Font-Size="Small" OnClick="btnCancelCopyGroup_Click" />
                                             </div>
                                         </div>
                                         <div class="row">
