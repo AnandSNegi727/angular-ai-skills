@@ -1728,15 +1728,13 @@ namespace ATI.Loyalty.WebApp
                     {
                         case CATERING_BENEFIT_ID:
                             ResetCateringControls(false);
-                            BindCateringControls(masterGroupId);
-                            ResetFileAttachmentViewState();
+                            BindCateringControls(masterGroupId);                            
                             GetPopUpAfterpostBack(e.CommandArgument.ToString());                            
                             upCateringBenefit.Update();
                             break;
                         case TRANSPORTATION_BENEFIT_ID:
                             ResetTransportationControls(false);
-                            BindTransportationControls(masterGroupId);
-                            ResetFileAttachmentViewState();
+                            BindTransportationControls(masterGroupId);                            
                             GetPopUpAfterpostBack(e.CommandArgument.ToString());                            
                             upTransportation.Update();
                             break;
@@ -1745,8 +1743,7 @@ namespace ATI.Loyalty.WebApp
                             {
                                 int benefitId = Convert.ToInt32(e.CommandArgument);
                                 ResetOtherNShowsControls(false);
-                                BindOtherNShowControls(masterGroupId, benefitId);
-                                ResetFileAttachmentViewState();
+                                BindOtherNShowControls(masterGroupId, benefitId);                                
                                 GetPopUpAfterpostBack(e.CommandArgument.ToString());                                
                                 upOthernShows.Update();
                                 break;
@@ -2008,7 +2005,7 @@ namespace ATI.Loyalty.WebApp
             txtStartTime.Enabled = true;
             txtNotes.Enabled = true;
             GroupCateringIdToUpdate = 0;
-            ViewState[GRID_SELECTED_ROW_INDEX] = null;
+            ResetFileAttachmentViewState();            
         }
         private bool ValidateCateringControls()
         {
@@ -2152,8 +2149,7 @@ namespace ATI.Loyalty.WebApp
                         GroupCateringBenefits.Remove(GroupCateringBenefits.Where(x => x.GroupCateringBenefitID == GroupCateringIdToUpdate).FirstOrDefault());
                     }
                     GroupCateringBenefits.Insert(0, groupCateringBenefits);
-                    ResetCateringControls();
-                    ResetFileAttachmentViewState();
+                    ResetCateringControls();                    
                     lblCateringErrorMessage.Text = GroupCateringIdToUpdate > 0 ? Localize("CATERING_UPDATE_SUCCESS") : Localize("CATERING_SAVE_SUCCESS");
                     lblCateringErrorMessage.ForeColor = System.Drawing.Color.Green;
                 }
@@ -2376,8 +2372,7 @@ namespace ATI.Loyalty.WebApp
                         GroupTransportationBenefits.Remove(GroupTransportationBenefits.Where(x => x.GroupTransportationBenefitID == GroupTransportationIdToUpdate).FirstOrDefault());
                     }
                     GroupTransportationBenefits.Insert(0, groupTransportationBenefits);
-                    ResetTransportationControls();
-                    ResetFileAttachmentViewState();
+                    ResetTransportationControls();                   
                     lblTransportationErrorMessage.Text = GroupTransportationIdToUpdate > 0 ? Localize("TRANSPORTATION_UPDATE_SUCCESS") : Localize("TRANSPORTATION_SAVE_SUCCESS");
                     lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Green;
                 }
@@ -2642,8 +2637,7 @@ namespace ATI.Loyalty.WebApp
                         GroupOtherBenefits.Remove(GroupOtherBenefits.Where(x => x.GroupOtherConfigurableBenefitID == GroupOtherBenefitIdToUpdate).FirstOrDefault());
                     }
                     GroupOtherBenefits.Insert(0, groupOtherBenefits);
-                    ResetOtherNShowsControls();
-                    ResetFileAttachmentViewState();
+                    ResetOtherNShowsControls();                    
                     lblOthersNShowErrorMessage.Text = GroupOtherBenefitIdToUpdate > 0 ? Localize("BENEFITS_UPDATE_SUCCESS") : Localize("BENEFITS_SAVE_SUCCESS");
                     lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Green;
                 }
