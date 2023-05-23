@@ -64,6 +64,7 @@ namespace ATI.Loyalty.WebApp
         private const string ADD_ATTACHMENT = "AddAttachment";
         private const string CATERING_BENEFIT_ID = "1";
         private const string TRANSPORTATION_BENEFIT_ID = "2";
+        private const string GRID_SELECTED_ROW_INDEX = "GridSelectedRowIndex";
 
         #endregion
 
@@ -131,8 +132,8 @@ namespace ATI.Loyalty.WebApp
 
         private int GridRowIndex
         {
-            get => (int)ViewState["GridRowIndex"];
-            set => ViewState["GridRowIndex"] = value;
+            get => (ViewState[GRID_SELECTED_ROW_INDEX] != null) ? (int)ViewState[GRID_SELECTED_ROW_INDEX] : -1;
+            set => ViewState[GRID_SELECTED_ROW_INDEX] = value;
         }
 
         /// <summary>
@@ -1621,6 +1622,10 @@ namespace ATI.Loyalty.WebApp
             var row = gridView.SelectedRow;
             var rowIndex = gridView.SelectedIndex;
             hdnRowIndex.Value = rowIndex.ToString();
+            if (GridRowIndex != rowIndex)
+            {
+                Session[FILE_ATTACHMENTS] = null;
+            }
             GridRowIndex = rowIndex;
             ddlTransportationType.SelectedValue = GroupTransportationBenefits != null && GroupTransportationBenefits.Any() ? GroupTransportationBenefits.Where(x => x.TransportationTypeID.ToString() == row.Cells[(int)TransportationRowIndex.TransportationTypeID].Text)?.FirstOrDefault().TransportationTypeID.ToString() : "1";
             ddlVendor.SelectedValue = GroupTransportationBenefits != null && GroupTransportationBenefits.Any() ? GroupTransportationBenefits.Where(x => x.VendorID.ToString() == row.Cells[(int)TransportationRowIndex.VendorID].Text)?.FirstOrDefault().VendorID.ToString() : "1";
@@ -1727,15 +1732,13 @@ namespace ATI.Loyalty.WebApp
                     {
                         case CATERING_BENEFIT_ID:
                             ResetCateringControls(false);
-                            BindCateringControls(masterGroupId);
-                            Session[FILE_ATTACHMENTS] = null;
+                            BindCateringControls(masterGroupId);                            
                             GetPopUpAfterpostBack(e.CommandArgument.ToString());                            
                             upCateringBenefit.Update();
                             break;
                         case TRANSPORTATION_BENEFIT_ID:
                             ResetTransportationControls(false);
-                            BindTransportationControls(masterGroupId);
-                            Session[FILE_ATTACHMENTS] = null;
+                            BindTransportationControls(masterGroupId);                            
                             GetPopUpAfterpostBack(e.CommandArgument.ToString());                            
                             upTransportation.Update();
                             break;
@@ -1744,8 +1747,7 @@ namespace ATI.Loyalty.WebApp
                             {
                                 int benefitId = Convert.ToInt32(e.CommandArgument);
                                 ResetOtherNShowsControls(false);
-                                BindOtherNShowControls(masterGroupId, benefitId);
-                                Session[FILE_ATTACHMENTS] = null;
+                                BindOtherNShowControls(masterGroupId, benefitId);                                
                                 GetPopUpAfterpostBack(e.CommandArgument.ToString());                                
                                 upOthernShows.Update();
                                 break;
@@ -1875,6 +1877,10 @@ namespace ATI.Loyalty.WebApp
             var row = gridView.SelectedRow;
             var rowIndex = gridView.SelectedIndex;
             hdnRowIndex.Value = rowIndex.ToString();
+            if (GridRowIndex != rowIndex)
+            {
+                Session[FILE_ATTACHMENTS] = null;
+            }
             GridRowIndex = rowIndex;
             ddlCateringType.SelectedValue = GroupCateringBenefits != null && GroupCateringBenefits.Any() ? GroupCateringBenefits.Where(x => x.CateringTypeID.ToString() == row.Cells[(int)RowIndex.CateringTypeID].Text)?.FirstOrDefault().CateringTypeID.ToString() : "1";
             ddlLocation.SelectedValue = GroupCateringBenefits != null && GroupCateringBenefits.Any() ? GroupCateringBenefits.Where(x => x.LocationID.ToString() == row.Cells[(int)RowIndex.LocationID].Text)?.FirstOrDefault().LocationID.ToString() : "1";
@@ -2007,6 +2013,7 @@ namespace ATI.Loyalty.WebApp
             txtStartTime.Enabled = true;
             txtNotes.Enabled = true;
             GroupCateringIdToUpdate = 0;
+            ResetFileAttachmentViewState();            
         }
         private bool ValidateCateringControls()
         {
@@ -2150,8 +2157,7 @@ namespace ATI.Loyalty.WebApp
                         GroupCateringBenefits.Remove(GroupCateringBenefits.Where(x => x.GroupCateringBenefitID == GroupCateringIdToUpdate).FirstOrDefault());
                     }
                     GroupCateringBenefits.Insert(0, groupCateringBenefits);
-                    ResetCateringControls();
-                    Session[FILE_ATTACHMENTS] = null;
+                    ResetCateringControls();                    
                     lblCateringErrorMessage.Text = GroupCateringIdToUpdate > 0 ? Localize("CATERING_UPDATE_SUCCESS") : Localize("CATERING_SAVE_SUCCESS");
                     lblCateringErrorMessage.ForeColor = System.Drawing.Color.Green;
                 }
@@ -2237,6 +2243,7 @@ namespace ATI.Loyalty.WebApp
             txtTransportationStartTime.Enabled = true;
             txtNotesTransportation.Enabled = true;
             GroupTransportationIdToUpdate = 0;
+            ResetFileAttachmentViewState();
         }
         private bool ValidateTransportationControls()
         {
@@ -2373,8 +2380,7 @@ namespace ATI.Loyalty.WebApp
                         GroupTransportationBenefits.Remove(GroupTransportationBenefits.Where(x => x.GroupTransportationBenefitID == GroupTransportationIdToUpdate).FirstOrDefault());
                     }
                     GroupTransportationBenefits.Insert(0, groupTransportationBenefits);
-                    ResetTransportationControls();
-                    Session[FILE_ATTACHMENTS] = null;
+                    ResetTransportationControls();                   
                     lblTransportationErrorMessage.Text = GroupTransportationIdToUpdate > 0 ? Localize("TRANSPORTATION_UPDATE_SUCCESS") : Localize("TRANSPORTATION_SAVE_SUCCESS");
                     lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Green;
                 }
@@ -2528,7 +2534,7 @@ namespace ATI.Loyalty.WebApp
             txtOtherNotes.Enabled = true;
             txtEventActivities.Enabled = true;
             GroupOtherBenefitIdToUpdate = 0;
-            Session[FILE_ATTACHMENTS] = null;
+            ResetFileAttachmentViewState();
         }
         private void BindOtherNShowControls(int masterGroupId, int benefitId)
         {
@@ -2639,8 +2645,7 @@ namespace ATI.Loyalty.WebApp
                         GroupOtherBenefits.Remove(GroupOtherBenefits.Where(x => x.GroupOtherConfigurableBenefitID == GroupOtherBenefitIdToUpdate).FirstOrDefault());
                     }
                     GroupOtherBenefits.Insert(0, groupOtherBenefits);
-                    ResetOtherNShowsControls();
-                    Session[FILE_ATTACHMENTS] = null;
+                    ResetOtherNShowsControls();                    
                     lblOthersNShowErrorMessage.Text = GroupOtherBenefitIdToUpdate > 0 ? Localize("BENEFITS_UPDATE_SUCCESS") : Localize("BENEFITS_SAVE_SUCCESS");
                     lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Green;
                 }
@@ -2736,6 +2741,10 @@ namespace ATI.Loyalty.WebApp
             var row = gridView.SelectedRow;
             var rowIndex = gridView.SelectedIndex;
             hdnRowIndex.Value = rowIndex.ToString();
+            if(GridRowIndex != rowIndex)
+            {
+                Session[FILE_ATTACHMENTS] = null;
+            }
             GridRowIndex = rowIndex;
             ddlOtheLocation.SelectedValue = GroupOtherBenefits != null && GroupOtherBenefits.Any() ? GroupOtherBenefits.Where(x => x.LocationID.ToString() == row.Cells[(int)OtherBenefitsRowIndex.LocationID].Text)?.FirstOrDefault().LocationID.ToString() : "1";
             ddlOtherVenue.SelectedValue = GroupOtherBenefits != null && GroupOtherBenefits.Any() ? GroupOtherBenefits.Where(x => x.VenueID.ToString() == row.Cells[(int)OtherBenefitsRowIndex.VenueID].Text)?.FirstOrDefault().VenueID.ToString() : "1";
@@ -2765,7 +2774,7 @@ namespace ATI.Loyalty.WebApp
             if (groupOtherBenefits != null && groupOtherBenefits.FileAttachments != null && !groupOtherBenefits.FileAttachments.Any(x => x.FileID == null))
             {
                 Session[FILE_ATTACHMENTS] = groupOtherBenefits.FileAttachments;
-            }
+            }            
             BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
 
         }
@@ -3062,8 +3071,19 @@ namespace ATI.Loyalty.WebApp
                 Session[FILE_ATTACHMENTS] = groupFileAttachments;
                 GroupAttachmentGridviewBinding(groupFileAttachments);
                 upAttachement.Update();                
-                GetPopUpAfterpostBack(CommandArgumentsId);                
-                CateringTypesGrid.SetSelectedIndex(GridRowIndex);                
+                GetPopUpAfterpostBack(CommandArgumentsId);
+                if (GridRowIndex != -1)
+                {
+                    CateringTypesGrid.SetSelectedIndex(GridRowIndex);
+                }
+                else
+                {
+                    if (GroupCateringBenefits.Count > 0)
+                    {
+                        Session[FILE_ATTACHMENTS] = null;
+                        BindCateringGrid(ToDataTable(GroupCateringBenefits));
+                    }
+                }
                 ShowAttachmentPopup(ADD_ATTACHMENT);
             }
         }
@@ -3092,8 +3112,19 @@ namespace ATI.Loyalty.WebApp
                 Session[FILE_ATTACHMENTS] = groupFileAttachmentsTrans;
                 GroupAttachmentGridviewBinding(groupFileAttachmentsTrans);
                 upAttachement.Update();
-                GetPopUpAfterpostBack(CommandArgumentsId);                
-                uc_TransportationTypesGrid.SetSelectedIndex(GridRowIndex);
+                GetPopUpAfterpostBack(CommandArgumentsId);  
+                if(GridRowIndex != -1)
+                {
+                    uc_TransportationTypesGrid.SetSelectedIndex(GridRowIndex);
+                }
+                else
+                {
+                    if (GroupTransportationBenefits.Count > 0)
+                    {
+                        Session[FILE_ATTACHMENTS] = null;
+                        BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
+                    }
+                }
                 ShowAttachmentPopup(ADD_ATTACHMENT);
             }
         }
@@ -3122,8 +3153,19 @@ namespace ATI.Loyalty.WebApp
                 Session[FILE_ATTACHMENTS] = groupFileAttachmentsOther;
                 GroupAttachmentGridviewBinding(groupFileAttachmentsOther);
                 upAttachement.Update();
-                GetPopUpAfterpostBack(CommandArgumentsId);                
-                OtherNShowsGrid.SetSelectedIndex(GridRowIndex);
+                GetPopUpAfterpostBack(CommandArgumentsId);
+                if (GridRowIndex != -1)
+                {
+                    OtherNShowsGrid.SetSelectedIndex(GridRowIndex);
+                }
+                else
+                {
+                    if (GroupOtherBenefits.Count > 0)
+                    {
+                        Session[FILE_ATTACHMENTS] = null;
+                        BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
+                    }
+                }
                 ShowAttachmentPopup(ADD_ATTACHMENT);
             }
         }
@@ -3162,13 +3204,36 @@ namespace ATI.Loyalty.WebApp
             }
             finally
             {
-                GetPopUpAfterpostBack(CommandArgumentsId);               
-                if (CommandArgumentsId == CATERING_BENEFIT_ID)
-                    CateringTypesGrid.SetSelectedIndex(GridRowIndex);
-                else if (CommandArgumentsId == TRANSPORTATION_BENEFIT_ID)
-                    uc_TransportationTypesGrid.SetSelectedIndex(GridRowIndex);
+                GetPopUpAfterpostBack(CommandArgumentsId);
+                if (GridRowIndex != -1)
+                {
+                    if (CommandArgumentsId == CATERING_BENEFIT_ID)
+                        CateringTypesGrid.SetSelectedIndex(GridRowIndex);
+                    else if (CommandArgumentsId == TRANSPORTATION_BENEFIT_ID)
+                        uc_TransportationTypesGrid.SetSelectedIndex(GridRowIndex);
+                    else
+                        OtherNShowsGrid.SetSelectedIndex(GridRowIndex);
+                }
                 else
-                    OtherNShowsGrid.SetSelectedIndex(GridRowIndex);
+                {
+                    if (CommandArgumentsId == CATERING_BENEFIT_ID && GroupCateringBenefits != null &&
+                        GroupCateringBenefits.Count > 0)
+                    {
+                        BindCateringGrid(ToDataTable(GroupCateringBenefits));
+                    }
+                    else if(CommandArgumentsId == TRANSPORTATION_BENEFIT_ID && GroupTransportationBenefits != null &&
+                        GroupTransportationBenefits.Count > 0)
+                    {
+                        BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
+                    }
+                    else
+                    {
+                        if(GroupOtherBenefits != null && GroupOtherBenefits.Count > 0)
+                        {
+                            BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
+                        }                        
+                    }
+                }
                 ShowAttachmentPopup(ADD_ATTACHMENT);
             }            
         }
@@ -3340,6 +3405,12 @@ namespace ATI.Loyalty.WebApp
         {
             GroupAttachmentGridviewBinding((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]);
         }
+
+        private void ResetFileAttachmentViewState()
+        {
+            Session[FILE_ATTACHMENTS] = null;
+            ViewState[GRID_SELECTED_ROW_INDEX] = null;
+        }       
 
         #endregion
 
