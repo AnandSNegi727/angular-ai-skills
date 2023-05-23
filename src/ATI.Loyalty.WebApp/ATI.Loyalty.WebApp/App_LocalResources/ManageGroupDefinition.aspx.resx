@@ -144,8 +144,8 @@
   <data name="WEBSITE" xml:space="preserve">
     <value>Website</value>
   </data>
-  <data name="REWARDCODE" xml:space="preserve">
-    <value>Reward Code</value>
+  <data name="DESCRIPTION" xml:space="preserve">
+    <value>Group Description</value>
   </data>
   <data name="EXCLUDEDPROPERTY" xml:space="preserve">
     <value>Excluded Property</value>

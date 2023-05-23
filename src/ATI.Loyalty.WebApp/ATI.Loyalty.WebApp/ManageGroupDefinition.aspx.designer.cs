@@ -69,22 +69,22 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtGroupName;
 
         /// <summary>
-        /// lblGroupType control.
+        /// lblGroupDescription control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblGroupType;
+        protected global::System.Web.UI.WebControls.Label lblGroupDescription;
 
         /// <summary>
-        /// ddlGroupType control.
+        /// txtGroupDescription control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlGroupType;
+        protected global::System.Web.UI.WebControls.TextBox txtGroupDescription;
 
         /// <summary>
         /// txtGroupStartDate control.
@@ -103,6 +103,24 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtGroupEndDate;
+
+        /// <summary>
+        /// lblGroupType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblGroupType;
+
+        /// <summary>
+        /// ddlGroupType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlGroupType;
 
         /// <summary>
         /// lblAddress1 control.
@@ -229,24 +247,6 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtWebsite;
-
-        /// <summary>
-        /// lblRewardCode control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblRewardCode;
-
-        /// <summary>
-        /// txtRewardCode control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtRewardCode;
 
         /// <summary>
         /// chkActive control.

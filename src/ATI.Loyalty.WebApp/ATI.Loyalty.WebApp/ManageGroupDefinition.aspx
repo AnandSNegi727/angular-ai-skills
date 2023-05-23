@@ -90,13 +90,13 @@
             });
             $el.empty().append(newOptions);
         };
-        function AdjustMultiLineTextBoxMaxLength(text) {            
-            var maxlength = 500; 
-            var object = document.getElementById(text.id)  
+        function AdjustMultiLineTextBoxMaxLength(text) {
+            var maxlength = 500;
+            var object = document.getElementById(text.id)
             if (object.value.length > maxlength) {
-                object.focus(); 
-                object.value = text.value.substring(0, maxlength); 
-                object.scrollTop = object.scrollHeight; 
+                object.focus();
+                object.value = text.value.substring(0, maxlength);
+                object.scrollTop = object.scrollHeight;
                 return false;
             }
             return true;
@@ -127,7 +127,7 @@
                                         <div class="card">
                                             <div class="card-header" style="margin-top: 0">
                                                 <div class="row">
-                                                    <div class="col-11 col-md-11">
+                                                    <div class="col-12 col-md-12">
                                                         <uc1:uc_ManageGroupTabs runat="server" ID="uc_ManageGroupTabs" />
                                                     </div>
                                                 </div>
@@ -142,9 +142,8 @@
                                                                 <asp:TextBox ID="txtGroupName" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-3 col-md-3">
-                                                                <asp:Label ID="lblGroupType" runat="server" Text='<%$Resources:GROUPTYPE %>'></asp:Label>
-                                                                 <span class="error">*</span>
-                                                                <asp:DropDownList ID="ddlGroupType" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
+                                                                <asp:Label ID="lblGroupDescription" runat="server" Text='<%$Resources:DESCRIPTION%>'></asp:Label>
+                                                                <asp:TextBox ID="txtGroupDescription" CssClass="form-control form-control-sm" runat="server" MaxLength="250" TextMode="MultiLine" Style="height: 31px;"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-3 col-md-3">
                                                                 <span><%= Localize("STARTDATE")%></span>
@@ -169,50 +168,51 @@
                                                         </div>
                                                         <div class="row">
                                                             <div class="form-group col-3 col-md-3">
-                                                                <asp:Label ID="lblAddress1" runat="server" Text='<%$Resources:ADDRESS1 %>'></asp:Label>                                                                
+                                                                <asp:Label ID="lblGroupType" runat="server" Text='<%$Resources:GROUPTYPE %>'></asp:Label>
+                                                                <span class="error">*</span>
+                                                                <asp:DropDownList ID="ddlGroupType" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
+                                                            </div>
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblAddress1" runat="server" Text='<%$Resources:ADDRESS1 %>'></asp:Label>
                                                                 <asp:TextBox ID="txtAddress1" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-3 col-md-3">
                                                                 <asp:Label ID="lblAddress2" runat="server" Text='<%$Resources:ADDRESS2%>'></asp:Label>
                                                                 <asp:TextBox ID="txtAddress2" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
-                                                            </div>                                                            
+                                                            </div>
                                                             <div class="form-group col-3 col-md-3">
                                                                 <asp:Label ID="lblCountry" runat="server" Text='<%$Resources:COUNTRY %>'></asp:Label>
                                                                 <asp:DropDownList ID="ddlcountry" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm searchable m-2" OnSelectedIndexChanged="ddlCountry_SelectedIndexChanged">
                                                                 </asp:DropDownList>
-                                                            </div>                                                            
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
                                                             <div class="form-group col-3 col-md-3">
                                                                 <asp:Label ID="lblState" runat="server" Text='<%$Resources:STATE %>'></asp:Label>
                                                                 <asp:DropDownList ID="ddlState" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm searchable m-2" OnSelectedIndexChanged="ddlState_SelectedIndexChanged">
                                                                 </asp:DropDownList>
-                                                            </div>                                                            
-                                                        </div>
-                                                        <div class="row">                                                            
+                                                            </div>
                                                             <div class="form-group col-3 col-md-3">
                                                                 <asp:Label ID="lblCity" runat="server" Text='<%$Resources:CITY %>'></asp:Label>
-                                                                <asp:DropDownList ID="ddlCity" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm searchable m-2" >
+                                                                <asp:DropDownList ID="ddlCity" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm searchable m-2">
                                                                 </asp:DropDownList>
-                                                            </div>                                                            
+                                                            </div>
                                                             <div class="form-group col-3 col-md-3">
                                                                 <asp:Label ID="lblZip" runat="server" Text='<%$Resources:ZIP%>'></asp:Label>
                                                                 <asp:TextBox ID="txtZip" CssClass="form-control form-control-sm" runat="server" MaxLength="9" onkeypress="return IsNumberKey(event)"></asp:TextBox>
                                                             </div>
-                                                            <div class="form-group col-3 col-md-3">
+                                                            <div class="form-group col-2 col-md-2">
                                                                 <asp:Label ID="lblWebsite" runat="server" Text='<%$Resources:WEBSITE %>'></asp:Label>
                                                                 <asp:TextBox ID="txtWebsite" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
-                                                            </div>
-                                                            <div class="form-group col-2 col-md-2">
-                                                                <asp:Label ID="lblRewardCode" runat="server" Text='<%$Resources:REWARDCODE %>'></asp:Label>
-                                                                <asp:TextBox ID="txtRewardCode" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-1 col-md-1 form-check mt-4  ">
                                                                 <asp:CheckBox ID="chkActive" Checked="true" runat="server" Text="<%$Resources:ACTIVE %>" />
                                                             </div>
                                                         </div>
-                                                         <div class="row">
+                                                        <div class="row">
                                                             <div class="col-4 col-md-4">
-                                                                <asp:Label ID="lblProperty" runat="server" Text='<%$Resources:EXCLUDEDPROPERTY%>'></asp:Label>  
-                                                               
+                                                                <asp:Label ID="lblProperty" runat="server" Text='<%$Resources:EXCLUDEDPROPERTY%>'></asp:Label>
+
                                                                 <asp:TextBox ID="txtExcludedProperties" onsearch="SearchMechanism('ExcludedProperties')" onkeyup="SearchMechanism('ExcludedProperties')" TextMode="Search" CssClass="form-control form-control-sm"
                                                                     MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
                                                                 <asp:ListBox ID="lstExcludedProperties" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
@@ -238,14 +238,14 @@
                                                                     </asp:LinkButton>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-4 col-md-4">                                                               
+                                                            <div class="col-4 col-md-4">
                                                                 <asp:Label ID="lblIncludedProperty" runat="server" Text='<%$Resources:INCLUDEDPROPERTY%>'></asp:Label>
-                                                                 <span class="error">*</span>
+                                                                <span class="error">*</span>
                                                                 <asp:TextBox ID="txtIncludedProperties" onsearch="SearchMechanism('IncludedProperties')" onkeyup="SearchMechanism('IncludedProperties')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
                                                                     runat="server" placeholder="Search"></asp:TextBox>
                                                                 <asp:ListBox ID="lstPropertiesIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                             </div>
-                                                              <div class="form-group col-3 col-md-3">
+                                                            <div class="form-group col-3 col-md-3">
                                                                 <asp:Label ID="lblHost" runat="server" Text='<%$Resources:HOST %>'></asp:Label>
                                                                 <asp:ListBox runat="server" ID="lstBoxHost" CssClass="form-control form-control-sm searchable" multiple="true" SelectionMode="Multiple"></asp:ListBox>
                                                             </div>
@@ -254,7 +254,7 @@
                                                         <div class="row">
                                                             <div class="col-12 col-md-12">
                                                                 <asp:Label ID="lblNote" Text="<%$ Resources:NOTE %>" runat="server"></asp:Label>
-                                                                <asp:TextBox ID="txtNote" Rows="3" TextMode="MultiLine" CssClass="form-control form-control-sm"  runat="server"
+                                                                <asp:TextBox ID="txtNote" Rows="3" TextMode="MultiLine" CssClass="form-control form-control-sm" runat="server"
                                                                     onKeyUp="javascript:AdjustMultiLineTextBoxMaxLength(this);" onChange="javascript:AdjustMultiLineTextBoxMaxLength(this);"></asp:TextBox>
                                                             </div>
                                                         </div>
@@ -315,7 +315,7 @@
                 </div>
             </div>
         </div>
-    </div>   
+    </div>
 
     <script type="text/javascript">
 

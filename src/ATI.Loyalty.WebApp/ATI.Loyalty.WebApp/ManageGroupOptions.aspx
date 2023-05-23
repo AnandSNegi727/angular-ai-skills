@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" CodeBehind="ManageGroupOptions.aspx.cs" EnableEventValidation="false" Inherits="ATI.Loyalty.WebApp.ManageGroupOptions" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/ATI.Loyalty.WebApp.Master" CodeBehind="ManageGroupOptions.aspx.cs" EnableEventValidation="false" Inherits="ATI.Loyalty.WebApp.ManageGroupOptions" %>
 
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc2" %>
 <%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
@@ -45,7 +45,7 @@
                                                 <ContentTemplate>
                                                     <div class="card-header" style="margin-top: 0">
                                                         <div class="row">
-                                                            <div class="col-10 col-md-10">
+                                                            <div class="col-12 col-md-12">
                                                                 <uc1:uc_ManageGroupTabs runat="server" ID="uc_ManageGroupTabs" />
                                                             </div>
                                                             <div class="col-2 col-md-2" style="margin-top: 10PX; position: relative; text-align: right;">
@@ -100,13 +100,13 @@
                                                                                 <asp:Label ID="lblAwardsHeader" runat="server" Text='<%$Resources:AWARDS%>'></asp:Label>
                                                                             </div>
                                                                             <div class="col-7">
-                                                                                <ucCDLAward:uc_CustomDataListAward runat="server" id="uc_CustomDataListAward" 
-                                                                                    DeleteVisible="true" 
+                                                                                <ucCDLAward:uc_CustomDataListAward runat="server" ID="uc_CustomDataListAward"
+                                                                                    DeleteVisible="true"
                                                                                     RepeatColumns="4"
-                                                                                    OnDeleting="uc_CustomDataListAward_Deleting"/>
+                                                                                    OnDeleting="uc_CustomDataListAward_Deleting" />
                                                                             </div>
                                                                             <div class="col-2">
-                                                                                <asp:Button ID="btnAddAward" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server"  Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_UPDATE_AWARD%>' OnClick="btnAddAward_Click" />
+                                                                                <asp:Button ID="btnAddAward" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_UPDATE_AWARD%>' OnClick="btnAddAward_Click" />
                                                                             </div>
                                                                         </div>
 
@@ -308,7 +308,8 @@
                                             <div class="col-md-6 col-sm-6 text-right">
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-right">
-                                                <asp:Button ID="btnCancelSave" runat="server" OnClick="btnCancelSave_Click" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
+                                                <asp:Button ID="btnAttachment" runat="server" OnClick="btnAttachmentCatering_Click" Text="<%$Resources:ATTACHMENT%>" CssClass="btn btn-sm btn-success" />
+                                                <asp:Button ID="btnCancelSave" runat="server" OnClick="btnCancelSave_Click" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-info" />
                                                 <asp:Button ID="btnAddUpdate" runat="server" OnClick="btnAddUpdate_Click" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
                                             </div>
                                         </div>
@@ -335,6 +336,7 @@
             </div>
         </div>
     </div>
+
     <div class="bootstrap-iso">
         <div class="container-fluid">
             <%--Modal for View Detail button DComp modal-dialog-scrollable--%>
@@ -401,6 +403,7 @@
                                             <div class="col-md-6 col-sm-6 text-right">
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-right">
+                                                <asp:Button ID="btnAttachmentTransportation" runat="server" Text="Attachment" CssClass="btn btn-sm btn-success" OnClick="btnAttachmentTransportation_Click" />
                                                 <asp:Button ID="btnCancelTransportation" OnClick="btnCancelTransportation_Click" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
                                                 <asp:Button ID="btnSaveTransportation" OnClick="btnSaveTransportation_Click" runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
                                             </div>
@@ -428,6 +431,7 @@
             </div>
         </div>
     </div>
+
     <div class="bootstrap-iso">
         <div class="container-fluid">
             <%--Modal for View Detail button DComp modal-dialog-scrollable--%>
@@ -502,6 +506,7 @@
                                             <div class="col-md-6 col-sm-6 text-right">
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-right">
+                                                <asp:Button ID="btnAttachmentOther" runat="server" Text="Attachment" CssClass="btn btn-sm btn-success" OnClick="btnAttachmentOther_Click" />
                                                 <asp:Button ID="btnCancelOther" OnClick="btnCancelOther_Click" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
                                                 <asp:Button ID="btnSaveOther" OnClick="btnSaveOther_Click" runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
                                             </div>
@@ -529,6 +534,8 @@
             </div>
         </div>
     </div>
+
+
 
     <%-- Offer Search model popup --%>
     <div id="divAdvanceOfferSearchPopup" class="modal fade">
@@ -559,11 +566,11 @@
             </div>
         </div>
     </div>
-    
-     <%-- Award Search model popup --%>
+
+    <%-- Award Search model popup --%>
     <div id="divAdvanceAwardSearchPopup" class="modal fade">
         <div class="modal-dialog">
-            <div class="modal-content" style="width:900px !important">
+            <div class="modal-content" style="width: 900px !important">
                 <div class="modal-header bg-info">
                     <h4 class="modal-title"><%=Localize("AWARD_SEARCH") %></h4>
                 </div>
@@ -571,24 +578,25 @@
                     <ContentTemplate>
                         <div class="modal-body">
                             <div class="row">
-                                 <ucAAS:uc_AdvanceAwardSearch runat="server" ID="uc_AdvanceAwardSearch" 
-                                     DownloadVisible="false"  
-                                     CheckBoxVisible="true" 
-                                     PositiveActionVisible ="false"/>
+                                <ucAAS:uc_AdvanceAwardSearch runat="server" ID="uc_AdvanceAwardSearch"
+                                    DownloadVisible="false"
+                                    CheckBoxVisible="true"
+                                    PositiveActionVisible="false" />
                             </div>
 
                             <div class="row">
-                            <div class="col-12 text-right">
-                               <asp:Button ID="btnCancelAwardSearch" OnClick="btnCancelAwardSearch_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
-                               <asp:Button ID="btnSelectAwardSearch" OnClick="btnSelectAwardSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SELECT%>" ToolTip="<%$Resources:SELECT%>" />
+                                <div class="col-12 text-right">
+                                    <asp:Button ID="btnCancelAwardSearch" OnClick="btnCancelAwardSearch_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
+                                    <asp:Button ID="btnSelectAwardSearch" OnClick="btnSelectAwardSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SELECT%>" ToolTip="<%$Resources:SELECT%>" />
+                                </div>
                             </div>
-                        </div>
                         </div>
                     </ContentTemplate>
                 </asp:UpdatePanel>
             </div>
         </div>
     </div>
+
     <div class="bootstrap-iso">
         <div class="container-fluid">
             <asp:UpdatePanel ID="updModel" runat="server" UpdateMode="Conditional">
@@ -663,6 +671,101 @@
         </div>
     </div>
 
+    <%--Modal for add attachment--%>
+
+    <div class="bootstrap-iso">
+        <div class="container-fluid">
+            <div id="AddAttachmentPopUp" class="modal fade" style="padding-top: 100px">
+                <div class="modal-dialog" style="max-width: 720px">
+                    <div class="modal-content">
+                        <div class="modal-header alert-info">
+                            <h4 class="modal-title"></h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <asp:UpdatePanel runat="server" ID="upAttachement" UpdateMode="Conditional">
+                            <Triggers>
+                                <asp:PostBackTrigger ControlID="btnAddAttachment" />
+                            </Triggers>                            
+                            <ContentTemplate>
+                                <asp:Panel ID="pnlGroupFileAttachment" runat="server">
+                                    <div class="card-body" id="fileattach">
+                                        <div class="row">
+                                            <div class="col-12 col-md-12s">
+                                                <div class="card">
+                                                    <div class="card-body">
+                                                        <div class="row">
+                                                            <div class="col-12 col-md-12">
+                                                                <div class="row">
+                                                                    <div class="col-6 col-md-6">
+                                                                        <asp:Label ID="lblUploadFile" runat="server" Text="<%$Resources:UPLOAD_FILE%>"></asp:Label>
+                                                                        <asp:FileUpload ID="flUpload" runat="server" CssClass="form-control form-control-sm setHeight" accept=".xls,.xlsx,.pdf,.png,.jpg,.docx" Style="padding-bottom: 36px;" ClientIDMode="Static" />
+                                                                        <asp:Label ID="lblmsg" runat="server"></asp:Label>
+                                                                    </div>
+                                                                    <div class="col-5 col-md-5">
+                                                                        <asp:Label ID="lblComment" runat="server" Text="<%$Resources:COMMENT%>"></asp:Label>
+                                                                        <asp:TextBox ID="txtComment" TextMode="MultiLine" CssClass="form-control" runat="server" />
+                                                                    </div>
+                                                                    <div class="col-1 col-md-1">
+                                                                        <asp:Button ID="btnAddAttachment" Text="<%$Resources:ADD%>" OnClick="btnAddAttachment_Click" CssClass="btn btn-sm btn-info" Style="margin-top: 30px; margin-left: -8px;" runat="server" />
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col gridview" style="overflow-x:auto">
+                                                        <asp:GridView runat="server" ID="gvGroupAttachement" AllowSorting="true" AllowPaging="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
+                                                            PageSize="10" PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5" OnRowDataBound="GridView1_RowDataBound"
+                                                            DataKeyNames="FileID" SelectedIndex="-1" GridLines="None" PagerStyle-CssClass="pagination-ys" CssClass="table table-head-fixed text-nowrap" OnSelectedIndexChanged="gvGroupAttachement_SelectedIndexChanged">
+                                                            <EmptyDataTemplate>
+                                                                <div class="row">
+                                                                    <div class="col text-center">
+                                                                        <label class="text-danger">No records found.</label>
+                                                                    </div>
+                                                                </div>
+                                                            </EmptyDataTemplate>
+                                                            <Columns>
+                                                                <asp:BoundField DataField="FileID" Visible="false" HeaderText="Id" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-Width="20%" ItemStyle-Width="20%" HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left" />
+                                                                <asp:BoundField DataField="FileName" HeaderText="FileName" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-Width="30%" ItemStyle-Width="30%" HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left" />
+                                                                <asp:BoundField DataField="FileDescription" HeaderText="Comment" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-Width="30%" ItemStyle-Width="30%" HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left" />
+                                                                <asp:TemplateField Visible="true" HeaderStyle-Width="20%" ItemStyle-Width="20%" HeaderText="Action">
+                                                                    <ItemTemplate>
+                                                                        <div class="py-0 align-middle">
+                                                                            <div class="btn-group btn-group-sm">
+                                                                                <asp:Button ID="btnDelete" runat="server" ToolTip="<%$Resources:DELETE%>" CssClass="btn btn-danger" Text="<%$Resources:DELETE%>" CommandArgument='<%# Container.DataItemIndex %>' OnClick="btnDeleteAttachment_Click" />&nbsp;&nbsp;                                                                               
+                                                                                <asp:Button ID="btnDownload" CssClass="btn btn-success" runat="server" Text="<%$Resources:DOWNLOAD%>" OnClick="btnDownload_Click" CommandArgument='<%# Container.DataItemIndex %>' />
+                                                                            </div>
+                                                                        </div>
+                                                                        <asp:HiddenField ID="hdnRowIndexdel" runat="server" Value='<%# Container.DataItemIndex + 1 %>' />
+                                                                        <asp:HiddenField ID="hdnRowIndexDownload" runat="server" Value='<%# Container.DataItemIndex + 1 %>' />
+                                                                    </ItemTemplate>
+                                                                </asp:TemplateField>
+                                                            </Columns>
+                                                        </asp:GridView>
+                                                    </div>
+                                                </div>
+                                                <div cllass="row">
+                                                    <div class="col-12 col-md-12">
+                                                        <asp:Label ID="lblErrorMessageAttachment" runat="server"></asp:Label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </asp:Panel>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
     <asp:HiddenField ID="hdnRowIndex" runat="server" />
     <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
@@ -670,40 +773,40 @@
     <script src="JS/utility.js" type="text/javascript"></script>
     <script type="text/javascript">
         function ValidateDecimal(evt) {
-    var e = event || evt;
-    var charCode = e.which || e.keyCode;
-    var dot;
-    if (charCode == 13) {
-        return false;
-    }
-    if (charCode == 46) {
-        // Allow only 1 decimal point ('.')...
-        if ((evt.value) && (evt.value.indexOf('.') >= 0))
-            return false;
-        else
-            return true;
-    }
-    else if (charCode > 31 && (charCode < 48 || charCode > 57)) {
-        return false;
-    }
-}
-
-function ValidateDeciamlScale(evt) {
-    if (evt.value != null && evt.value.includes('.')) {
-        const values = evt.value.split('.');
-        if (values.length > 1) {
-            var scalingLength = $("[id$='hdnScalingLength']").val();
-            scalingLength = scalingLength == '' || scalingLength == undefined ? 4 : scalingLength;
-            if (values[1].length == scalingLength) {
-                return true;
+            var e = event || evt;
+            var charCode = e.which || e.keyCode;
+            var dot;
+            if (charCode == 13) {
+                return false;
             }
-            else if (values[1].length > scalingLength) {
-                values[1] = values[1].substring(0, scalingLength);
-                $('#' + evt.id).val(values[0] + '.' + values[1]);
+            if (charCode == 46) {
+                // Allow only 1 decimal point ('.')...
+                if ((evt.value) && (evt.value.indexOf('.') >= 0))
+                    return false;
+                else
+                    return true;
+            }
+            else if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+                return false;
             }
         }
-    }
-}
+
+        function ValidateDeciamlScale(evt) {
+            if (evt.value != null && evt.value.includes('.')) {
+                const values = evt.value.split('.');
+                if (values.length > 1) {
+                    var scalingLength = $("[id$='hdnScalingLength']").val();
+                    scalingLength = scalingLength == '' || scalingLength == undefined ? 4 : scalingLength;
+                    if (values[1].length == scalingLength) {
+                        return true;
+                    }
+                    else if (values[1].length > scalingLength) {
+                        values[1] = values[1].substring(0, scalingLength);
+                        $('#' + evt.id).val(values[0] + '.' + values[1]);
+                    }
+                }
+            }
+        }
 
         function RenderPlanNamesMultiSelectDropDown() {
             $('.multiselected-list').multiselect({
@@ -743,13 +846,13 @@ function ValidateDeciamlScale(evt) {
             }
         });
         function ShowCateringModal(title) {
-                $("#ConfigureCateringPopUp .modal-title").html(title);
-                $("#ConfigureCateringPopUp").modal({ backdrop: 'static', keyboard: false });
+            $("#ConfigureCateringPopUp .modal-title").html(title);
+            $("#ConfigureCateringPopUp").modal({ backdrop: 'static', keyboard: false });
         }
 
         function ShowTransportationModal(title) {
-                $("#ConfigureTransportationPopUp .modal-title").html(title);
-                $("#ConfigureTransportationPopUp").modal({ backdrop: 'static', keyboard: false });
+            $("#ConfigureTransportationPopUp .modal-title").html(title);
+            $("#ConfigureTransportationPopUp").modal({ backdrop: 'static', keyboard: false });
         }
 
         function ShowOthersNShowsModal(title) {
@@ -768,77 +871,77 @@ function ValidateDeciamlScale(evt) {
 
         }
 
-  function RenderDatePicker() {
-        $("#startDate").datepicker({
-            format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
-            //endDate: "dateToday",
-            todayHighlight: true,
-            autoclose: true
-        }).on('clearDate', function (selected) {
-            $(this).data('stickyStartDate', 'clear');
-        }).on('show', function (e) {
-            if (e.date) {
-                $(this).data('stickyStartDate', e.date);
-            }
-            else {
-                $(this).data('stickyStartDate', null);
-            }
-        }).on('hide', function (e) {
-            var stickyDate = $(this).data('stickyStartDate');
-            if (!e.date && stickyDate && stickyDate != 'clear') {
-                $(this).datepicker('setDate', stickyDate);
-                $(this).data('stickyStartDate', null);
-            }
-        });
+        function RenderDatePicker() {
+            $("#startDate").datepicker({
+                format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
+                //endDate: "dateToday",
+                todayHighlight: true,
+                autoclose: true
+            }).on('clearDate', function (selected) {
+                $(this).data('stickyStartDate', 'clear');
+            }).on('show', function (e) {
+                if (e.date) {
+                    $(this).data('stickyStartDate', e.date);
+                }
+                else {
+                    $(this).data('stickyStartDate', null);
+                }
+            }).on('hide', function (e) {
+                var stickyDate = $(this).data('stickyStartDate');
+                if (!e.date && stickyDate && stickyDate != 'clear') {
+                    $(this).datepicker('setDate', stickyDate);
+                    $(this).data('stickyStartDate', null);
+                }
+            });
 
-    }
- function RenderTransportationDatePicker() {
-        $("#transportationStartDate").datepicker({
-            format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
-            //endDate: "dateToday",
-            todayHighlight: true,
-            autoclose: true
-        }).on('clearDate', function (selected) {
-            $(this).data('stickyStartDate', 'clear');
-        }).on('show', function (e) {
-            if (e.date) {
-                $(this).data('stickyStartDate', e.date);
-            }
-            else {
-                $(this).data('stickyStartDate', null);
-            }
-        }).on('hide', function (e) {
-            var stickyDate = $(this).data('stickyStartDate');
-            if (!e.date && stickyDate && stickyDate != 'clear') {
-                $(this).datepicker('setDate', stickyDate);
-                $(this).data('stickyStartDate', null);
-            }
-        });
+        }
+        function RenderTransportationDatePicker() {
+            $("#transportationStartDate").datepicker({
+                format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
+                //endDate: "dateToday",
+                todayHighlight: true,
+                autoclose: true
+            }).on('clearDate', function (selected) {
+                $(this).data('stickyStartDate', 'clear');
+            }).on('show', function (e) {
+                if (e.date) {
+                    $(this).data('stickyStartDate', e.date);
+                }
+                else {
+                    $(this).data('stickyStartDate', null);
+                }
+            }).on('hide', function (e) {
+                var stickyDate = $(this).data('stickyStartDate');
+                if (!e.date && stickyDate && stickyDate != 'clear') {
+                    $(this).datepicker('setDate', stickyDate);
+                    $(this).data('stickyStartDate', null);
+                }
+            });
 
         }
 
         function RenderOthersDatePicker() {
             $("#otherStartDate").datepicker({
                 format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
-            //endDate: "dateToday",
-            todayHighlight: true,
-            autoclose: true
-        }).on('clearDate', function (selected) {
-            $(this).data('stickyStartDate', 'clear');
-        }).on('show', function (e) {
-            if (e.date) {
-                $(this).data('stickyStartDate', e.date);
-            }
-            else {
-                $(this).data('stickyStartDate', null);
-            }
-        }).on('hide', function (e) {
-            var stickyDate = $(this).data('stickyStartDate');
-            if (!e.date && stickyDate && stickyDate != 'clear') {
-                $(this).datepicker('setDate', stickyDate);
-                $(this).data('stickyStartDate', null);
-            }
-        });
+                //endDate: "dateToday",
+                todayHighlight: true,
+                autoclose: true
+            }).on('clearDate', function (selected) {
+                $(this).data('stickyStartDate', 'clear');
+            }).on('show', function (e) {
+                if (e.date) {
+                    $(this).data('stickyStartDate', e.date);
+                }
+                else {
+                    $(this).data('stickyStartDate', null);
+                }
+            }).on('hide', function (e) {
+                var stickyDate = $(this).data('stickyStartDate');
+                if (!e.date && stickyDate && stickyDate != 'clear') {
+                    $(this).datepicker('setDate', stickyDate);
+                    $(this).data('stickyStartDate', null);
+                }
+            });
 
         }
         $(document).on('click', '#startTime', function () {
@@ -877,7 +980,7 @@ function ValidateDeciamlScale(evt) {
         function OfferSearchPopUp(title) {
             $("#divAdvanceOfferSearchPopup .modal-title").html(title);
             $("#divAdvanceOfferSearchPopup").modal({ backdrop: 'static', keyboard: false });
-        } 
+        }
 
         function AwardSearchPopUp(title) {
             $("#divAdvanceAwardSearchPopup .modal-title").html(title);
@@ -905,9 +1008,8 @@ function ValidateDeciamlScale(evt) {
                 $('#lblRewardMatrixErrorMessage').html('Zero is not valid multiplier.');
                 return false;
             }
-            else if (count > 0)
-            {
-                $('body').eq(0).css({'overflow-y':'auto'});
+            else if (count > 0) {
+                $('body').eq(0).css({ 'overflow-y': 'auto' });
                 return true;
             }
             else {
@@ -915,5 +1017,11 @@ function ValidateDeciamlScale(evt) {
                 return false;
             }
         }
+
+        function ShowAttachmentModal(title) {
+            $("#AddAttachmentPopUp .modal-title").html(title);
+            $("#AddAttachmentPopUp").modal({ backdrop: 'static', keyboard: true });
+        }
+
     </script>
 </asp:Content>

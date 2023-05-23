@@ -38,12 +38,14 @@ namespace ATI.Loyalty.WebApp.UserControls
         public delegate void OnCheckedChangedEventHandler(object sender, EventArgs e);
         public event OnCheckedChangedEventHandler CheckedChanged;
 
+        public delegate void OnLinkDownloadAction(object sender, EventArgs e);
+        public event OnLinkDownloadAction lnkDownloadClick;
+
         #endregion
 
         #region Properties
         public bool CheckBoxVisible { get; set; } = false;
         public bool CheckBoxChecked { get; set; } = false;
-
         public object DataSource { get; set; }
         public string[] DataKeyNames { get; set; }
         public bool ActionVisible { get; set; } = true;
@@ -58,8 +60,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         public string ActionNegetiveText { get; set; } = "Void";
         public string EmptyDataText { get; set; } = "No Data Available";
         public bool DownloadVisible { get; set; } = false;
+        public bool DownloadEnabled { get; set; } = true;
         public string DownloadFileName { get; set; } = "OasisLoyaltyData.xls";
         public int PageSize { get; set; }
+        /// <summary>
+        /// Custom grid all data for download
+        /// </summary>
+        public DataTable DownloadGridData { get; set; }
         #endregion
 
         protected void Page_Load(object sender, EventArgs e)
@@ -95,7 +102,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             uc_GridView.DataKeyNames = DataKeyNames;
             uc_GridView.ShowFooter = ShowFooter;
             uc_GridView.DataBind();
-        }
+        }        
 
         protected void btnDelete_Click(object sender, EventArgs e)
         {
@@ -185,7 +192,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     LinkButton lnDownload = (LinkButton)e.Row.FindControl("lnkDownload");
                     lnDownload.Visible = DownloadVisible;
-                    if(lnDownload != null && lnDownload.Visible)
+                    lnDownload.Enabled = DownloadEnabled;
+                    if (lnDownload != null && lnDownload.Visible)
                         ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(lnDownload);
 
                     uc_GridView.Columns[uc_GridView.Columns.Count - 1].Visible = DownloadVisible;
@@ -204,6 +212,12 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             uc_GridView.DataSource = null;
             uc_GridView.DataBind();
+        }
+
+        public void SetSelectedIndex(int SelectedIndex)
+        {
+            uc_GridView.SelectedIndex = SelectedIndex;
+            SelectedIndexChanged?.Invoke(uc_GridView, null);
         }
 
         protected void upDownload_Unload(object sender, EventArgs e)
@@ -235,6 +249,8 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void lnkDownload_Click(object sender, EventArgs e)
         {
+            lnkDownloadClick?.Invoke(sender, e);
+
             Response.ContentType = "application/vnd.ms-excel";
             Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", DownloadFileName));
             Response.Clear();
@@ -265,36 +281,43 @@ namespace ATI.Loyalty.WebApp.UserControls
             DataSet dsGridData = new DataSet();
             try
             {
-                //Add the columns to the datatable            
-                uc_GridView.AllowPaging = false;
-                if (uc_GridView.DataSource != null)
-                    DataBind();
-                if (uc_GridView.HeaderRow != null)
+                if (DownloadGridData != null && DownloadGridData.Rows.Count > 0)
                 {
-                    for (int header = 1; header < uc_GridView.HeaderRow.Cells.Count - 2; header++)
-                    {
-                        if (uc_GridView.HeaderRow.Cells[header].Visible)
-                            dtGridData.Columns.Add(uc_GridView.HeaderRow.Cells[header].Text);
-                    }
+                    dsGridData.Tables.Add(DownloadGridData);
                 }
-
-                //Add each of the data rows to the table
-                foreach (GridViewRow row in uc_GridView.Rows)
+                else
                 {
-                    DataRow dr;
-                    int rowNumber = 0;
-                    dr = dtGridData.NewRow();
-                    for (int value = 1; value < row.Cells.Count - 2; value++)
+                    //Add the columns to the datatable            
+                    uc_GridView.AllowPaging = false;
+                    if (uc_GridView.DataSource != null)
+                        DataBind();
+                    if (uc_GridView.HeaderRow != null)
                     {
-                        if (uc_GridView.HeaderRow.Cells[value].Visible)
+                        for (int header = 1; header < uc_GridView.HeaderRow.Cells.Count - 2; header++)
                         {
-                            dr[rowNumber] = row.Cells[value].Text.Replace("&nbsp;", " ");
-                            rowNumber++;
+                            if (uc_GridView.HeaderRow.Cells[header].Visible)
+                                dtGridData.Columns.Add(uc_GridView.HeaderRow.Cells[header].Text);
                         }
                     }
-                    dtGridData.Rows.Add(dr);
+
+                    //Add each of the data rows to the table
+                    foreach (GridViewRow row in uc_GridView.Rows)
+                    {
+                        DataRow dr;
+                        int rowNumber = 0;
+                        dr = dtGridData.NewRow();
+                        for (int value = 1; value < row.Cells.Count - 2; value++)
+                        {
+                            if (uc_GridView.HeaderRow.Cells[value].Visible)
+                            {
+                                dr[rowNumber] = row.Cells[value].Text.Replace("&nbsp;", " ");
+                                rowNumber++;
+                            }
+                        }
+                        dtGridData.Rows.Add(dr);
+                    }
+                    dsGridData.Tables.Add(dtGridData);
                 }
-                dsGridData.Tables.Add(dtGridData);
             }
             catch (Exception ex)
             {

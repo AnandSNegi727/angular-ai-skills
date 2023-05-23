@@ -375,7 +375,7 @@ namespace ATI.Loyalty.WebApp
 
                                     if ((Session["EventState"].ToString() == Localize("ViewTxt") && status && objList.EventBlockLimit < AllocationCountVal) || (objList.EventBlockLimit < (AllocationCountVal + objList.BlockAllocated)))
                                     {
-                                        lblerror.Text = Localize("lblRsvpBlockErrMsg");
+                                        lblerror.Text = Localize("lblSeatNotAvailErrMsg");
                                         rsvpValidation = false;
                                         break;
                                     }
@@ -677,7 +677,7 @@ namespace ATI.Loyalty.WebApp
 
                                 if ((Session["EventState"].ToString() == Localize("ViewTxt") && !status && objList.EventBlockLimit < AllocationCountVal) || (status && (objList.EventBlockLimit < (AllocationCountVal + objList.BlockAllocated))))
                                 {
-                                    lblerror.Text = Localize("lblRsvpBlockErrMsg");
+                                    lblerror.Text = Localize("lblSeatNotAvailErrMsg");
                                     rsvpValidation = false;
                                     break;
                                 }

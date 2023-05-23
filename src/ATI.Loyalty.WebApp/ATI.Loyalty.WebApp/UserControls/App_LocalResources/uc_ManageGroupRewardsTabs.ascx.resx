@@ -147,7 +147,10 @@
   <data name="GROUPSETUP" xml:space="preserve">
     <value>Group Setup</value>
   </data>
-	<data name="BALANCERUNDOWN" xml:space="preserve">
+  <data name="BACK_TO_GROUP_MANAGEMENT" xml:space="preserve">
+    <value>Back to Group Management</value>
+  </data>
+  <data name="BALANCERUNDOWN" xml:space="preserve">
     <value>Balance Rundown</value>
   </data>
   <data name="GROUP_TEXT" xml:space="preserve">

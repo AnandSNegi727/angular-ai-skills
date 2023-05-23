@@ -52,6 +52,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ViewState["SelectedGroups"] = value;
             }
         }
+
+        public List<GroupCopyModel> CopiedGroups
+        {
+            get => (Session["CopiedGroups"] != null) ? (List<GroupCopyModel>)Session["CopiedGroups"] : new List<GroupCopyModel>();
+            set
+            {
+                Session["CopiedGroups"] = value;
+            }
+        }
         public bool DisableStartDate { get; set; } = false;
         public bool DisableEndDate { get; set; } = false;
         public string GroupName { get => txtGroupName.Text; set => txtGroupName.Text = value; }
@@ -66,7 +75,8 @@ namespace ATI.Loyalty.WebApp.UserControls
         public bool ActionVisible { get; set; } = true;
         public bool ActionHeaderVisible { get; set; } = true;
         public bool IsLandingPage { get; set; } = true;
-        public List<int> GroupMasterIds {
+        public List<int> GroupMasterIds
+        {
             get => (ViewState["GroupMasterIds"] != null) ? (List<int>)ViewState["GroupMasterIds"] : new List<int>();
             set { ViewState["GroupMasterIds"] = value; }
         }
@@ -85,7 +95,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public int SkipRecords { get; set; } = 0; 
 
         private const int PageVisible = 5;
-  
+
         protected void Page_Load(object sender, EventArgs e)
         {
             LoadGroupSearch();
@@ -94,7 +104,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 this.SetActiveUIStatus();
                 this.SetUIGroupTypes();
                 btnSearchResult_Click(sender, e);
-                Session["CopiedGroupMasterIds"] = null;
+                CopiedGroups = null;
                 SelectedGroups = null;
             }
             else
@@ -117,7 +127,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void LoadGroupSearch()
         {
             LoggingManager.WriteDebug($"LoadGroupSearch :: uc_GroupSearchView :: Loading search criteria pagesize {PageSize} startdate {StartDate} end date {EndDate} groupmasterid " +
-                $"{string.Join("," ,this.GroupMasterIds)}");
+                $"{string.Join(",", this.GroupMasterIds)}");
             grid_GroupList.CheckBoxVisible = CheckBoxVisible;
             grid_GroupList.PageSize = PageSize;
             if (DisableStartDate)
@@ -200,7 +210,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 LinkButton viewGroupButttom = (LinkButton)sender;
                 GridViewRow group = (GridViewRow)viewGroupButttom.NamingContainer;
                 var id = group.Cells[(int)RowIndex.GroupMasterID].Text;
-                Session["CopiedGroupMasterIds"] = null;
+                CopiedGroups = null;
                 Session["GroupMasterId"] = id;
                 Response.Redirect($"ManageGroupDefinition.aspx?tab=1", false);
                 Context.ApplicationInstance.CompleteRequest();
@@ -238,7 +248,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void BindGroups(int topRecords, int skip = 0, List<int> groupMasterIds = null)
         {
-            var groups = this.GetUIGroups(top: topRecords, skip: skip,groupMasterIds: groupMasterIds);
+            var groups = this.GetUIGroups(top: topRecords, skip: skip, groupMasterIds: groupMasterIds);
             if (groupMasterIds != null && groupMasterIds.Count > 0)
             {
                 if (SelectedGroups == null || SelectedGroups.Count == 0)
@@ -256,12 +266,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
         }
 
-        private void BindCustomGrid(DataTable data)
+        public void BindCustomGrid(DataTable data)
         {
+            grid_GroupList.DownloadEnabled = data != null && data.Rows.Count > 0;
             grid_GroupList.DataSource = data;
             grid_GroupList.DataKeyNames = new string[] { "GroupMasterID" };
             grid_GroupList.DataBind();
-            //DiscountPageLoad();
         }
 
         protected void grid_GroupList_CheckBoxClick(object sender, GridViewPageEventArgs e)
@@ -278,20 +288,25 @@ namespace ATI.Loyalty.WebApp.UserControls
                 HiddenField hdnRow = (HiddenField)data.FindControl("hdnRowIndex");
                 CheckBox chkActive = (CheckBox)data.FindControl("chkActive");
                 int.TryParse(hdnRow.Value, out int rowIndex);
-                if(Session["CopiedGroupMasterIds"] == null)
+                if (CopiedGroups == null)
                 {
-                    Session["CopiedGroupMasterIds"] = new List<int>();
+                    CopiedGroups = new List<GroupCopyModel>();
                 }
                 if (Groups?.Any() == true)
                 {
                     Groups[rowIndex - 1].Active = !Groups[rowIndex - 1].Active;
-                    var groupMasterIds = (List<int>)Session["CopiedGroupMasterIds"];
-                    groupMasterIds.Add(Groups[rowIndex - 1].GroupMasterID);
-                    Session["CopiedGroupMasterIds"] = groupMasterIds;
+                    var copiedGroups = (List<GroupCopyModel>)CopiedGroups;
+                    copiedGroups.Add(new GroupCopyModel
+                    {
+                        GroupMasterID = Groups[rowIndex - 1].GroupMasterID,
+                        GroupName = Groups[rowIndex - 1].GroupName,
+                    });
+                    CopiedGroups = copiedGroups.DistinctBy(x => x.GroupMasterID).ToList();
                     Groups = Groups;
-                    if(!Groups[rowIndex - 1].Active)
+                    if (!Groups[rowIndex - 1].Active)
                     {
                         SelectedGroups.RemoveAll(x => x.GroupMasterID == Groups[rowIndex - 1].GroupMasterID);
+                        CopiedGroups.RemoveAll(x => x.GroupMasterID == Groups[rowIndex - 1].GroupMasterID);
                     }
                     else
                     {
@@ -522,7 +537,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private bool GetIncludeExpiredGroups()
         {
-            return this.IsPostBack && IncludeExpiredGroups; 
+            return this.IsPostBack && IncludeExpiredGroups;
         }
 
         private bool? GetUIStatuses()
@@ -560,6 +575,34 @@ namespace ATI.Loyalty.WebApp.UserControls
                 || !DateTime.TryParseExact(txtDate.Text, ATI.Loyalty.Models.Constants.DateTimeFormats.MM_dd_yyyy, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime resolvedDate)) ?
                 default(Nullable<DateTime>)
                 : resolvedDate;
+        }
+
+        protected void grid_GroupList_lnkDownloadClick(object sender, EventArgs e)
+        {
+            List<Groups.GroupModel> groupModels = this.GetUIGroups(top: Int32.MaxValue);
+
+            if (groupModels != null && groupModels.Any())
+            {
+                foreach (Groups.GroupModel item in groupModels)
+                {
+                    item.Status = item.Status.Equals("true", StringComparison.InvariantCultureIgnoreCase) ? Globalize("Active") : Globalize("Inactive");
+                }
+
+                grid_GroupList.DownloadGridData = DBUtil.ListToDataTable<Groups.GroupModel>(groupModels);
+
+                //Removing unnecessary column
+                grid_GroupList.DownloadGridData.Columns.Remove(RowIndex.GroupMasterID.GetDisplayName());
+                grid_GroupList.DownloadGridData.Columns.Remove(RowIndex.Active.GetDisplayName());
+                grid_GroupList.DownloadGridData.Columns.Remove(RowIndex.GroupBenefitID.GetDisplayName());
+
+                //Renaming column
+                grid_GroupList.DownloadGridData.Columns[RowIndex.GroupName.GetDisplayName()].ColumnName = Localize("GroupName");
+                grid_GroupList.DownloadGridData.Columns[RowIndex.GroupTypeName.GetDisplayName()].ColumnName = Localize("GroupType");
+                grid_GroupList.DownloadGridData.Columns[RowIndex.ContactName.GetDisplayName()].ColumnName = Localize("ContactName");
+                grid_GroupList.DownloadGridData.Columns[RowIndex.StartDate.GetDisplayName()].ColumnName = Localize("StartDate");
+                grid_GroupList.DownloadGridData.Columns[RowIndex.EndDate.GetDisplayName()].ColumnName = Localize("EndDate");
+                grid_GroupList.DownloadGridData.Columns[RowIndex.Status.GetDisplayName()].ColumnName = Localize("Status");
+            }
         }
     }
 }

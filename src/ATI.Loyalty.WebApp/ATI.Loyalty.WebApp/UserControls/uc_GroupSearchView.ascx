@@ -76,11 +76,6 @@
             <ContentTemplate>
                 <asp:Panel ID="pnlGroupMgmt" runat="server">
                     <div class="row justify-content-center">
-                        <div class="col-1 align-self-center">
-                            <div class="spinner-border text-info" style="display: none;" id="grpupSearch-spinner" role="status">
-                                <span class="sr-only"></span>
-                            </div>
-                        </div>
                     </div>
                     <div class="row form-group">
                         <div class="col col-md">
@@ -121,7 +116,7 @@
                                         </div>
                                     </div>
                                     <div class="col-2 col-md-2 col-sm-2 text-left">
-                                        <asp:Label runat="server" Text="<%$Resources:Status %>" Visible="true" ID="lblStatus"/>
+                                        <asp:Label runat="server" Text="<%$Resources:Status %>" Visible="true" ID="lblStatus" />
                                         <asp:DropDownList ID="ddlStatuses" runat="server" CssClass="form-control form-control-sm" ToolTip="<%$Resources:Status %>">
                                             <asp:ListItem Value="-1" Text="<%$Resources:All %>"></asp:ListItem>
                                             <asp:ListItem Value="1" Text="<%$Resources:Active %>"></asp:ListItem>
@@ -130,7 +125,12 @@
                                     </div>
                                 </div>
                                 <div class="row mr-1">
-                                    <div class="col-12 text-right">
+                                    <div class="col-1 ml-6">
+                                        <div class="spinner-border text-info" style="display: none; margin-left:500px;" id="grpupSearch-spinner" role="status">
+                                            <span class="sr-only"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-11 text-right">
                                         <button class="btn btn-info w-auto h-auto pull-right" id="authorizing" style="display: none" disabled>
                                             <span class="spinner-border spinner-border-sm"></span>
                                             Search
@@ -143,11 +143,12 @@
                                         <ucCGV:uc_CustomGridview ID="grid_GroupList" runat="server"
                                             OnPageIndexChanging="grid_GroupList_OnPageIndexChanging"
                                             OnCheckBoxClick="grid_GroupList_CheckBoxClick"
-                                            OnRowDataBound="grid_GroupList_RowDataBound" 
-                                            ActionVisible="false" CheckBoxVisible="true" 
+                                            OnRowDataBound="grid_GroupList_RowDataBound"
+                                            ActionVisible="false" CheckBoxVisible="true"
                                             OnCheckedChanged="chkActive_CheckedChanged"
-                                            OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
+                                            OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"                                            
                                             OnPositiveClicking="grid_GroupList_ViewClicking"
+                                            OnlnkDownloadClick="grid_GroupList_lnkDownloadClick"                                            
                                             DownloadVisible="true"
                                             DownloadFileName="Groups.xls"
                                             NegativeActionVisible="false"
@@ -155,8 +156,7 @@
                                             EmptyDataText="<%$Resources:NoGroupsFound %>"
                                             PageSize="10"
                                             ActionPositiveText="<%$Resources:View %>"
-                                            ShowFooter ="false"
-                                             />
+                                            ShowFooter="false" />
                                     </div>
                                 </div>
                                 <div class="row justify-content-center">

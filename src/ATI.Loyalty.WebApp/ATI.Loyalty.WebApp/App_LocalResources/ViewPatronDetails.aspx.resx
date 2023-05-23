@@ -183,6 +183,9 @@
   <data name="lblRsvpBlockErrMsg" xml:space="preserve">
     <value>RSVPing for a block without availability.</value>
   </data>
+  <data name="lblSeatNotAvailErrMsg" xml:space="preserve">
+    <value>Seat is not available for player.</value>
+  </data>
   <data name="lblTicketAmtExceedErrMsg" xml:space="preserve">
     <value>The ticket amount exceeds the Max # Allowed.</value>
   </data>
