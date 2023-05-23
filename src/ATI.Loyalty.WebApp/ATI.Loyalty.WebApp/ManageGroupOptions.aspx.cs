@@ -1690,19 +1690,21 @@ namespace ATI.Loyalty.WebApp
                     dataTable.Columns.Add(prop.Name);
                 }                
             }
-            foreach (T item in items)
+            if(items != null && items.Count > 0)
             {
-                var values = new object[Props.Length -1];
-                for (int i = 0; i < Props.Length - 1; i++)
+                foreach (T item in items)
                 {
-                    if(!Props[i].Name.Equals(FILE_ATTACHMENTS, StringComparison.InvariantCultureIgnoreCase))
+                    var values = new object[Props.Length - 1];
+                    for (int i = 0; i < Props.Length - 1; i++)
                     {
-                        values[i] = Props[i].GetValue(item, null);
-                    }                        
+                        if(!Props[i].Name.Equals(FILE_ATTACHMENTS, StringComparison.InvariantCultureIgnoreCase))
+                        {
+                            values[i] = Props[i].GetValue(item, null);
+                        }
+                    }
+                    dataTable.Rows.Add(values);
                 }
-                dataTable.Rows.Add(values);
-            }
-
+            }            
             return dataTable;
         }
 
@@ -3075,16 +3077,17 @@ namespace ATI.Loyalty.WebApp
                 if (GridRowIndex != -1)
                 {
                     CateringTypesGrid.SetSelectedIndex(GridRowIndex);
+                    BindCateringGrid(ToDataTable(GroupCateringBenefits));
                 }
                 else
                 {
-                    if (GroupCateringBenefits.Count > 0)
-                    {
-                        Session[FILE_ATTACHMENTS] = null;
-                        BindCateringGrid(ToDataTable(GroupCateringBenefits));
-                    }
+                    BindCateringGrid(ToDataTable(GroupCateringBenefits));
                 }
                 ShowAttachmentPopup(ADD_ATTACHMENT);
+            }
+            else
+            {
+                BindCateringGrid(ToDataTable(GroupCateringBenefits));
             }
         }
 
@@ -3116,16 +3119,17 @@ namespace ATI.Loyalty.WebApp
                 if(GridRowIndex != -1)
                 {
                     uc_TransportationTypesGrid.SetSelectedIndex(GridRowIndex);
+                    BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
                 }
                 else
                 {
-                    if (GroupTransportationBenefits.Count > 0)
-                    {
-                        Session[FILE_ATTACHMENTS] = null;
-                        BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
-                    }
+                    BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
                 }
                 ShowAttachmentPopup(ADD_ATTACHMENT);
+            }
+            else
+            {
+                BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
             }
         }
 
@@ -3157,16 +3161,17 @@ namespace ATI.Loyalty.WebApp
                 if (GridRowIndex != -1)
                 {
                     OtherNShowsGrid.SetSelectedIndex(GridRowIndex);
+                    BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
                 }
                 else
                 {
-                    if (GroupOtherBenefits.Count > 0)
-                    {
-                        Session[FILE_ATTACHMENTS] = null;
-                        BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
-                    }
+                    BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
                 }
                 ShowAttachmentPopup(ADD_ATTACHMENT);
+            }
+            else
+            {
+                BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
             }
         }
 
@@ -3208,30 +3213,34 @@ namespace ATI.Loyalty.WebApp
                 if (GridRowIndex != -1)
                 {
                     if (CommandArgumentsId == CATERING_BENEFIT_ID)
+                    {
                         CateringTypesGrid.SetSelectedIndex(GridRowIndex);
+                        BindCateringGrid(ToDataTable(GroupCateringBenefits));
+                    }                        
                     else if (CommandArgumentsId == TRANSPORTATION_BENEFIT_ID)
+                    {
                         uc_TransportationTypesGrid.SetSelectedIndex(GridRowIndex);
+                        BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
+                    }                        
                     else
+                    {
                         OtherNShowsGrid.SetSelectedIndex(GridRowIndex);
+                        BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
+                    }                        
                 }
                 else
                 {
-                    if (CommandArgumentsId == CATERING_BENEFIT_ID && GroupCateringBenefits != null &&
-                        GroupCateringBenefits.Count > 0)
+                    if (CommandArgumentsId == CATERING_BENEFIT_ID)
                     {
                         BindCateringGrid(ToDataTable(GroupCateringBenefits));
                     }
-                    else if(CommandArgumentsId == TRANSPORTATION_BENEFIT_ID && GroupTransportationBenefits != null &&
-                        GroupTransportationBenefits.Count > 0)
+                    else if(CommandArgumentsId == TRANSPORTATION_BENEFIT_ID)
                     {
                         BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
                     }
                     else
                     {
-                        if(GroupOtherBenefits != null && GroupOtherBenefits.Count > 0)
-                        {
-                            BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
-                        }                        
+                        BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
                     }
                 }
                 ShowAttachmentPopup(ADD_ATTACHMENT);
@@ -3350,7 +3359,7 @@ namespace ATI.Loyalty.WebApp
             if (flUpload.HasFile && flUpload.PostedFile.ContentLength > GroupAttachmentFileSize * 1024 * 1024)
             {
                 isValidFile = false;
-                string msg = "File size must be less than" + GroupAttachmentFileSize.ToString() + " MB";
+                string msg = "File size must be less than " + GroupAttachmentFileSize.ToString() + " MB";
                 ShowMessage(false, msg);                
             }            
             return isValidFile;
