@@ -309,7 +309,7 @@
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-right">
                                                 <asp:Button ID="btnAttachment" runat="server" OnClick="btnAttachmentCatering_Click" Text="<%$Resources:ATTACHMENT%>" CssClass="btn btn-sm btn-success" />
-                                                <asp:Button ID="btnCancelSave" runat="server" OnClick="btnCancelSave_Click" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnCancelSave" runat="server" OnClick="btnCancelSave_Click" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
                                                 <asp:Button ID="btnAddUpdate" runat="server" OnClick="btnAddUpdate_Click" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
                                             </div>
                                         </div>
@@ -749,7 +749,7 @@
                                                     </div>
                                                 </div>
                                                 <div cllass="row">
-                                                    <div class="col-12 col-md-12">
+                                                    <div class="col-md-12 col-sm-12">
                                                         <asp:Label ID="lblErrorMessageAttachment" runat="server"></asp:Label>
                                                     </div>
                                                 </div>

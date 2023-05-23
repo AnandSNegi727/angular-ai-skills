@@ -3253,6 +3253,9 @@ namespace ATI.Loyalty.WebApp
             {
                 e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvGroupAttachement, "Select$" + e.Row.RowIndex);
 
+                e.Row.Cells[2].ToolTip = e.Row.Cells[2].Text;
+                e.Row.Cells[2].Text = e.Row.Cells[2].Text.Length > 20 ? e.Row.Cells[2].Text.Substring(0, 20) + "..." : e.Row.Cells[2].Text;
+
                 Button btDownload = (Button)e.Row.FindControl("btnDownload");
                 btDownload.Visible = true;
                 if (btDownload != null && btDownload.Visible)
