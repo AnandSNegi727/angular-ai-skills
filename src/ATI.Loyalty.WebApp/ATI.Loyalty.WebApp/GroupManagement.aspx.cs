@@ -52,7 +52,6 @@ namespace ATI.Loyalty.WebApp
                     if (objGroupPermission.GROUPMANAGEMENT)
                     {
                         btnAddGroup.Visible = true;
-                        btnCopyGroups.Visible = true;
                     }
                     if(!objGroupPermission.GROUPMANAGEMENT)
                     {
