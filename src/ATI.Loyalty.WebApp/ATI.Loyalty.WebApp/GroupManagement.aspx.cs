@@ -52,6 +52,11 @@ namespace ATI.Loyalty.WebApp
                     if (objGroupPermission.GROUPMANAGEMENT)
                     {
                         btnAddGroup.Visible = true;
+                        btnCopyGroups.Visible = true;
+                    }
+                    if(!objGroupPermission.GROUPMANAGEMENT)
+                    {
+                        btnCopyGroups.Visible = false;
                     }
                     if (!IsPostBack)
                     {
@@ -154,14 +159,20 @@ namespace ATI.Loyalty.WebApp
                 if (!string.IsNullOrEmpty(NumberOfCopytxt.Text))
                 {
                     int numberOfCopies = Convert.ToInt32(NumberOfCopytxt.Text);
+                    int groupCopiesLimit = 50;
+                    var copiesLimit = ApiHelper.RestApiAccess.GetConfigValueFromConfigCode("GroupCopiesLimit");
+                    if(!string.IsNullOrEmpty(copiesLimit))
+                    {
+                        groupCopiesLimit = Convert.ToInt32(copiesLimit) > 0 ? Convert.ToInt32(copiesLimit) : groupCopiesLimit;
+                    }
                     var copiedGroups = (List<GroupCopyModel>)Session["CopiedGroups"];
                     if (numberOfCopies == 0)
                     {
                         lblCopyNumberErrorMessage.Text = "Please enter valid value for number of copies";
                     }
-                    else if (copiedGroups != null && copiedGroups.Count > 0 && copiedGroups.Count * numberOfCopies > 50)
+                    else if (copiedGroups != null && copiedGroups.Count > 0 && copiedGroups.Count * numberOfCopies > groupCopiesLimit)
                     {
-                        lblCopyNumberErrorMessage.Text = "Maximum 50 copies can be created.";
+                        lblCopyNumberErrorMessage.Text = $"Maximum {groupCopiesLimit} copies can be created.";
                     }
                     else
                     {
