@@ -233,7 +233,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                lblErrorMessage.Text = "Kindly select the group(s) to copy";
+                lblErrorMessage.Text = "Please select the group(s) to copy";
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
             }
         }
