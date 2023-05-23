@@ -202,7 +202,7 @@
                                                 <asp:Label ID="NumberofCopylbl" runat="server" Text="Number of Copies(per group)"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:TextBox ID="NumberOfCopytxt" onkeypress="return isNumberKey(event)" MaxLength="2" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                <asp:TextBox ID="NumberOfCopytxt" oncopy="return false" onpaste="return false" oncut="return false" onkeypress="return isNumberKey(event)" MaxLength="3" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                             </div>
                                             <div class="col-md-2 col-sm-3 text-left">
                                                 <asp:Button ID="Add" OnClick="Add_Click" CssClass="btn btn-sm btn-info" Width="80px" Text="Configure" runat="server"></asp:Button>
