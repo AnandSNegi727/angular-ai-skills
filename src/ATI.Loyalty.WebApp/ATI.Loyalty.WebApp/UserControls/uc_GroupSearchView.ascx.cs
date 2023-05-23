@@ -6,6 +6,7 @@ using ATI.Loyalty.WebApp.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Web.UI.WebControls;
@@ -16,6 +17,11 @@ namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_GroupSearchView : BaseUserControl
     {
+        #region Events & Delegates
+        public delegate void OnSelectedIndexChangedEventHandler(object sender, EventArgs e);
+        public event OnSelectedIndexChangedEventHandler SelectedIndexChanged;
+        #endregion
+
         enum RowIndex
         {
             No = 0,
@@ -57,10 +63,17 @@ namespace ATI.Loyalty.WebApp.UserControls
         public bool PositiveActionVisible { get; set; } = true;
         public bool StatusEnabled { get; set; } = true;
         public bool StatusDataColumnVisible { get; set; } = true;
+        public bool ActionVisible { get; set; } = true;
+        public bool ActionHeaderVisible { get; set; } = true;
         public bool IsLandingPage { get; set; } = true;
         public List<int> GroupMasterIds {
             get => (ViewState["GroupMasterIds"] != null) ? (List<int>)ViewState["GroupMasterIds"] : new List<int>();
             set { ViewState["GroupMasterIds"] = value; }
+        }
+        public int SelectedGroupMasterId
+        {
+            get => (ViewState["SelectedGroupMasterId"] != null) ? (int)ViewState["SelectedGroupMasterId"] : 0;
+            set { ViewState["SelectedGroupMasterId"] = value; }
         }
         public bool IncludeExpiredGroups
         {
@@ -69,6 +82,8 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
         public bool DownloadVisible { get; set; } = true;
         public int PageSize { get; set; } = 10;
+        public int SkipRecords { get; set; } = 0; 
+
         private const int PageVisible = 5;
   
         protected void Page_Load(object sender, EventArgs e)
@@ -131,6 +146,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             lblStatus.Enabled = StatusEnabled;
             ddlStatuses.Enabled = StatusEnabled;
             grid_GroupList.DownloadVisible = DownloadVisible;
+            grid_GroupList.ActionHeaderVisible = ActionHeaderVisible;
         }
 
 
@@ -140,6 +156,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             lblErrorMessage.Text = string.Empty;
             grid_GroupList.ClearDataSource();
             grid_GroupList.ResetPageIndex();
+            SelectedGroupMasterId = 0;
             var startDate = this.GetUIDate(txtStartDateGroup);
             var endDate = this.GetUIDate(txtEndDateGroup);
             if (startDate > endDate)
@@ -148,8 +165,15 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else
             {
-                Groups = new List<Groups.GroupModel>();                
-                this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1,0,GroupMasterIds);
+                Groups = new List<Groups.GroupModel>();
+                if (SkipRecords > 0)
+                {
+                    this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1 + SkipRecords, SkipRecords, GroupMasterIds);
+                }
+                else
+                {
+                    this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1, 0, GroupMasterIds);
+                }
             }
         }
 
@@ -158,9 +182,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             try
             {
                 var gridView = (GridView)sender;
-                var row = gridView.SelectedRow;
+                var row = gridView.SelectedRow; 
                 var rowIndex = gridView.SelectedIndex;
-                BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
+                //// BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
+                SelectedGroupMasterId = Convert.ToInt32(gridView.SelectedRow.Cells[(int)RowIndex.GroupMasterID].Text);
+                SelectedIndexChanged?.Invoke(sender, e);
             }
             catch (Exception ex)
             {
@@ -191,6 +217,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 var gridView = (GridView)sender;
                 gridView.SelectedIndex = -1;
+                SelectedGroupMasterId = 0;
                 int topRecords = this.GetTopRecordCount(gridView.PageSize, gridView.PageIndex, gridView.PagerSettings.PageButtonCount);
                 int skip = Groups.Count;
                 if (skip >= topRecords)

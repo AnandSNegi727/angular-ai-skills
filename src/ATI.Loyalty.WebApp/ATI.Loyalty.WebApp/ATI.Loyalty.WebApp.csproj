@@ -551,6 +551,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\DiscountDetails.aspx.resx" />
+    <Content Include="App_LocalResources\DashboardPlayerGroups.aspx.resx" />
     <EmbeddedResource Include="App_LocalResources\Error.aspx.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>

@@ -47,6 +47,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public object DataSource { get; set; }
         public string[] DataKeyNames { get; set; }
         public bool ActionVisible { get; set; } = true;
+        public bool ActionHeaderVisible { get; set; } = true;
         public string ActionCss { get; set; } = "btn btn-danger";
         public string ActionText { get; set; } = "Delete";
         public bool PositiveActionVisible { get; set; } = false;
@@ -177,6 +178,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     lblNegetiveAction.CssClass = ActionCss;
                     lblNegetiveAction.Visible = NegativeActionVisible;
                     lblNegetiveAction.Text = ActionNegetiveText;
+                    uc_GridView.Columns[uc_GridView.Columns.Count - 1].Visible = DownloadVisible;
+                    uc_GridView.Columns[uc_GridView.Columns.Count - 2].Visible = ActionHeaderVisible;
                 }
                 else if (e.Row.RowType == DataControlRowType.Header)
                 {
@@ -184,6 +187,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                     lnDownload.Visible = DownloadVisible;
                     if(lnDownload != null && lnDownload.Visible)
                         ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(lnDownload);
+
+                    uc_GridView.Columns[uc_GridView.Columns.Count - 1].Visible = DownloadVisible;
+                    uc_GridView.Columns[uc_GridView.Columns.Count-2].Visible = ActionHeaderVisible;
                 }
             }
 
