@@ -1255,7 +1255,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnSaveGroup_Click(object sender, EventArgs e)
         {
             lblListMessage.Text = string.Empty;
-            ConcurrentBag<EventBlockGroupPlayer> newlySelectedGroupPlayers = new ConcurrentBag<EventBlockGroupPlayer>();
+            ConcurrentDictionary<long, EventBlockGroupPlayer> newlySelectedGroupPlayers = new ConcurrentDictionary<long, EventBlockGroupPlayer>();
             bool haveRemovalGroupPlayers = false;
             List<int> removedGroupIds = null;
             List<int> newlySelectedGroupIds = new List<int>();
@@ -2289,7 +2289,7 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private void SaveGroups(ConcurrentBag<EventBlockGroupPlayer> newlySelectedGroupPlayers, 
+        private void SaveGroups(ConcurrentDictionary<long, EventBlockGroupPlayer> newlySelectedGroupPlayers, 
             bool haveRemovableGroupPlayers, 
             bool haveToRemoveGroups, 
             List<int> newlySelectedGroupIds)
@@ -2331,7 +2331,7 @@ namespace ATI.Loyalty.WebApp
                                 {
                                     Parallel.ForEach(newlySelectedGroupPlayers, (player) =>
                                     {
-                                        this.AddValidPlayerToBlockAllocation(newPlayersToBeAssigned, lstPlayeridsToAssignOffer, player);
+                                        this.AddValidPlayerToBlockAllocation(newPlayersToBeAssigned, lstPlayeridsToAssignOffer, player.Value);
                                     });
                                     bool passed = _dal.InsertEventInvitations(new Dictionary<string, BlockAllocation>(newPlayersToBeAssigned), sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
                                     if (passed)
@@ -2421,7 +2421,7 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private List<int> ValidateSelectedGroups(ConcurrentBag<EventBlockGroupPlayer> newlySelectedGroupPlayers, List<int> removedGroupIds, List<GroupModel> userSelectedGroups, List<Restrictions> restrictionsToValidate)
+        private List<int> ValidateSelectedGroups(ConcurrentDictionary<long, EventBlockGroupPlayer> newlySelectedGroupPlayers, List<int> removedGroupIds, List<GroupModel> userSelectedGroups, List<Restrictions> restrictionsToValidate)
         {
             List<int> newlySelectedGroupIds = new List<int>();
             if (!userSelectedGroups.IsNullOrEmpty())
@@ -2434,9 +2434,10 @@ namespace ATI.Loyalty.WebApp
                     {
                         Parallel.ForEach(localPlayers, (EventBlockGroupPlayer player) =>
                         {
-                            if (this.IsValidGroupPlayer(player, restrictionsToValidate, removedGroupIds))
+                            if (!newlySelectedGroupPlayers.ContainsKey(player.Id)
+                            && this.IsValidGroupPlayer(player, restrictionsToValidate, removedGroupIds))
                             {
-                                newlySelectedGroupPlayers.Add(player);
+                                newlySelectedGroupPlayers.TryAdd(player.Id, player);
                             }
                         });
                     }
