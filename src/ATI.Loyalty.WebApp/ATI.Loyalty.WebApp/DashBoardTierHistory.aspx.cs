@@ -12,6 +12,7 @@ using System.Web.UI.WebControls;
 using System.Reflection;
 using System.Drawing;
 using System.Web;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -36,6 +37,11 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session[GlobalConstants.PLAYERID] == null)
+            {
+                Response.Redirect("Home.aspx", true);
+            }
+
             if (!IsPostBack)
             {
                 if (Session["PlayerId"] != null)

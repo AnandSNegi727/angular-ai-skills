@@ -406,7 +406,10 @@ namespace ATI.Loyalty.WebApp
                     btnVoidAward.Enabled = !Archived;
                 }
             }
-
+            else
+            {
+                Response.Redirect("Home.aspx", true);
+            }
             this.btnExportPlayerBucketAward.Enabled = _objGroupPermission.BUCKETAWARDSTABDISPLAYEXPORT;
             this.btnExportBucketAward.Enabled = _objGroupPermission.BUCKETAWARDSTABDISPLAYEXPORT;
 

@@ -110,6 +110,10 @@ namespace ATI.Loyalty.WebApp
             {
                 _objSessionInfo = (SessionInfo)Session[AppConstants.User_SessionData];
             }
+            if (Session[GlobalConstants.PLAYERID] == null)
+            {
+                Response.Redirect("Home.aspx", true);
+            }
             objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(groupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
             if (objGroupPermissionInfo.VIEWCONTACTINFORMATION)
             {
@@ -1005,6 +1009,7 @@ namespace ATI.Loyalty.WebApp
                 foreach (ListItem li in chkPlayerStatus.Items)
                 {
                     if (li.Text == NEW_FLAGTYPENAME && li.Selected)
+                        Session["IsCloseButton"] = null;
                         Response.Redirect($"PlayerDashBoard.aspx?UPlayerId={Session[GlobalConstants.UniversalPlayerId_Str]}&PlayerId={Session[GlobalConstants.PLAYER_ID]}");
                 }
 

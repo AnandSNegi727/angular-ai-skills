@@ -137,6 +137,10 @@ namespace ATI.Loyalty.WebApp
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
                 }
             }
+            else
+            {
+                Response.Redirect("Home.aspx", true);
+            }
         }
         #endregion
 

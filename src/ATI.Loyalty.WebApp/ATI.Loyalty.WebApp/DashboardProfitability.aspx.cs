@@ -58,6 +58,11 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                if (Session[GlobalConstants.PLAYERID] == null)
+                {
+                    Response.Redirect("Home.aspx", true);
+                }
+
                 if (this.ValidatePageOnInitialization(VIEW_PROFITABILITY_TAB_PERMISSION, Localize(PROFITABILITY_DETAIL_KEY), ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
                     if (this.IsPageAccessibleOnInactivePlayer())
@@ -76,6 +81,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     else
                     {
+                        Session["IsCloseButton"] = null;
                         Response.Redirect($"PlayerDashBoard.aspx?UPlayerId={Session[GlobalConstants.UniversalPlayerId_Str].ToString()}&PlayerId={Session[GlobalConstants.PLAYER_ID].ToString()}&Searched=true");
                     }
                 }

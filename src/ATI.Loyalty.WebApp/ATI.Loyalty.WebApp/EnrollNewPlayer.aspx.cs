@@ -1329,6 +1329,7 @@ namespace ATI.Loyalty.WebApp
             {
                 btnNUmberOfCard.Enabled = true;
                 ErrorLoggerDAL.ErrorLog("btnNUmberOfCard_Click", ENROLLNEWPLAYER, ex.Message);
+                Session["IsCloseButton"] = null;
                 Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" +
                                              StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out string externalPlayerId) + "&PlayerId=" +
                                              PlayerId, true);

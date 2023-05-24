@@ -498,6 +498,7 @@ namespace ATI.Loyalty.WebApp
                         Session["flagPop"] = null;
                         Session["IsPlayerSearched"] = true;
                         LoggingManager.WriteInfo("ImgSearch_Click PlayerDashBoard.aspx redirect");
+                        Session["IsCloseButton"] = null;
                         Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" + uvPlayerId + "&PlayerId=" + Ln_Flag + "&Searched=true");
                     }
                     else
@@ -1215,6 +1216,7 @@ namespace ATI.Loyalty.WebApp
                 Session[PLAYER_ID] = playerId;
                 hdnsearch.Value = ZERO;
                 Session["flagPop"] = null;
+                Session["IsCloseButton"] = null;
                 Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" + uvPlayerId1 + "&PlayerId=" + playerId + "&Searched=true");
             }
             else if (playerInfoSet.Tables[0].Rows.Count > 1)
@@ -1236,6 +1238,12 @@ namespace ATI.Loyalty.WebApp
         {
             string url = "EnrollNewPlayer.aspx";
             Response.Redirect(url, true);
+        }
+
+        protected void lnkCloseDashboard_OnClick(object sender, EventArgs e)
+        { 
+            Session["IsCloseButton"] = true;
+            Response.Redirect("Home.aspx", true);
         }
     }
 }

@@ -10,6 +10,7 @@ using BUSINESS.Manager;
 using Infragistics.Web.UI.GridControls;
 using Infragistics.Web.UI.Framework.Data;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Common.Shared;
 
 
 namespace ATI.Loyalty.WebApp
@@ -26,6 +27,11 @@ namespace ATI.Loyalty.WebApp
             if (Session["UserSessionData"] == null)
             {
                 Response.Redirect("Login.aspx", false);
+            }
+
+            if (Session[GlobalConstants.PLAYERID] == null)
+            {
+                Response.Redirect("Home.aspx", true);
             }
 
             if (Session["GROUPPERMISSIONS"] != null)
