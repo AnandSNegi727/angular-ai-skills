@@ -1234,7 +1234,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancelGroupPopup_Click(object sender, EventArgs e)
         {
-            this.NavigatingToAddImportPopupFromGroupPopup(null);
+            this.NavigatingToAddImportPopupFromGroupPopup(uc_GroupSearchView.SelectedGroups);
         }        
 
         protected void btnSelectGroup_Click(object sender, EventArgs e)
@@ -1322,7 +1322,8 @@ namespace ATI.Loyalty.WebApp
         protected void btnAddGroup_Click(object sender, EventArgs e)
         {
             lblListMessage.Text = string.Empty;
-            uc_GroupSearchView.SelectedGroups = null;
+            uc_GroupSearchView.GroupMasterIds = uc_GroupSearchView.SelectedGroups.Select(x=> x.GroupMasterID).ToList<int>() ?? new List<int>();
+            //uc_GroupSearchView.SelectedGroups = null;
             uc_GroupSearchView.btnSearchResult_Click(sender, e);            
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAddOrImportPopup');", true);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
@@ -2013,11 +2014,17 @@ namespace ATI.Loyalty.WebApp
                     uc_GroupSearchView.GroupMasterIds = selectedGroups.Select(x => x.GroupMasterID).ToList<int>();
                     selectedGroups.ForEach(x =>
                     {
-                        selectedGroupModels.Add(new GroupModel() 
-                        { 
-                            GroupMasterID = x.GroupMasterID, 
-                            GroupName = x.GroupName,
-                        });
+                        var localGroup = uc_GroupSearchView.Groups.FirstOrDefault(t => t.GroupMasterID.Equals(x.GroupMasterID));
+                        if (localGroup == null)
+                        {
+                            localGroup = new GroupModel()
+                            {
+                                GroupMasterID = x.GroupMasterID,
+                                GroupName = x.GroupName,
+                            };
+                        }
+
+                        selectedGroupModels.Add(localGroup);
                     });                    
                 }
                 else
@@ -2025,6 +2032,7 @@ namespace ATI.Loyalty.WebApp
                     uc_GroupSearchView.GroupMasterIds = new List<int>();
                 }
 
+                //uc_GroupSearchView.SelectedGroups = selectedGroupModels;
                 DatabaseSavedSelectedGroupModels = selectedGroupModels;
             }
 
