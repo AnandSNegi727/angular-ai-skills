@@ -2456,6 +2456,7 @@ namespace ATI.Loyalty.WebApp.Business
             DbCommand dbCommand = db.GetStoredProcCommand("Player.usp_GroupMasterByPlayer_sel");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
             db.AddInParameter(dbCommand, "@EndDate", DbType.Date, todayDate.Date);
+            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
 
             try
             {
