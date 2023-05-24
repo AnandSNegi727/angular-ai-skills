@@ -100,6 +100,7 @@ namespace ATI.Loyalty.Lite.Business.DAL
                     {
                         command.Parameters.AddWithValue("@PlayerID", playerId);
                         command.Parameters.AddWithValue("@EndDate", todayDate);
+                        command.Parameters.AddWithValue("@Active", true);
                         command.Connection = conn;
                         command.Connection.Open();
                         command.CommandText = "Player.usp_GroupMasterByPlayer_sel";
