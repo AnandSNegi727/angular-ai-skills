@@ -687,7 +687,7 @@
                         <asp:UpdatePanel runat="server" ID="upAttachement" UpdateMode="Conditional">
                             <Triggers>
                                 <asp:PostBackTrigger ControlID="btnAddAttachment" />
-                            </Triggers>                            
+                            </Triggers>
                             <ContentTemplate>
                                 <asp:Panel ID="pnlGroupFileAttachment" runat="server">
                                     <div class="card-body" id="fileattach">
@@ -717,7 +717,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="row">
-                                                    <div class="col gridview" style="overflow-x:auto">
+                                                    <div class="col gridview ml-1 mr-1" style="overflow-x: auto">
                                                         <asp:GridView runat="server" ID="gvGroupAttachement" AllowSorting="true" AllowPaging="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
                                                             PageSize="10" PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5" OnRowDataBound="GridView1_RowDataBound"
                                                             DataKeyNames="FileID" SelectedIndex="-1" GridLines="None" PagerStyle-CssClass="pagination-ys" CssClass="table table-head-fixed text-nowrap" OnSelectedIndexChanged="gvGroupAttachement_SelectedIndexChanged">
@@ -749,7 +749,7 @@
                                                     </div>
                                                 </div>
                                                 <div cllass="row">
-                                                    <div class="col-md-12 col-sm-12">
+                                                    <div class="col-md-12 col-sm-12 mb-1" >
                                                         <asp:Label ID="lblErrorMessageAttachment" runat="server"></asp:Label>
                                                     </div>
                                                 </div>
@@ -1023,5 +1023,6 @@
             $("#AddAttachmentPopUp").modal({ backdrop: 'static', keyboard: true });
         }
 
-    </script>
+    </script>    
+
 </asp:Content>

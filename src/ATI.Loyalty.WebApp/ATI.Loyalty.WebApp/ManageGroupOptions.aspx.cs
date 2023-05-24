@@ -3364,7 +3364,14 @@ namespace ATI.Loyalty.WebApp
                 isValidFile = false;
                 string msg = "File size must be less than " + GroupAttachmentFileSize.ToString() + " MB";
                 ShowMessage(false, msg);                
-            }            
+            }    
+            
+            if(txtComment.Text.ContainsSpecificSpecialCharacters())
+            {
+                isValidFile = false;
+                ShowMessage(false , Localize("COMMENT_CANNOT_CONTAIN_SPECIAL_CHARACTERS"));
+            }
+
             return isValidFile;
         }
 
