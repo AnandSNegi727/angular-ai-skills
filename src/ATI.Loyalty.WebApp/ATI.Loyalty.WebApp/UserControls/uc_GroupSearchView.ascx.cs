@@ -241,10 +241,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         public void BindCustomGrid(DataTable data)
         {
+            grid_GroupList.DownloadEnabled = data != null && data.Rows.Count > 0;
             grid_GroupList.DataSource = data;
             grid_GroupList.DataKeyNames = new string[] { "GroupMasterID" };
             grid_GroupList.DataBind();
-            //DiscountPageLoad();
         }
 
         protected void grid_GroupList_CheckBoxClick(object sender, GridViewPageEventArgs e)
@@ -548,6 +548,34 @@ namespace ATI.Loyalty.WebApp.UserControls
                 || !DateTime.TryParseExact(txtDate.Text, ATI.Loyalty.Models.Constants.DateTimeFormats.MM_dd_yyyy, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime resolvedDate)) ?
                 default(Nullable<DateTime>)
                 : resolvedDate;
+        }
+
+        protected void grid_GroupList_lnkDownloadClick(object sender, EventArgs e)
+        {
+            List<Groups.GroupModel> groupModels = this.GetUIGroups(top: Int32.MaxValue);
+
+            if (groupModels != null && groupModels.Any())
+            {
+                foreach (Groups.GroupModel item in groupModels)
+                {
+                    item.Status = item.Status.Equals("true", StringComparison.InvariantCultureIgnoreCase) ? Globalize("Active") : Globalize("Inactive");
+                }
+
+                grid_GroupList.DownloadGridData = DBUtil.ListToDataTable<Groups.GroupModel>(groupModels);
+
+                //Removing unnecessary column
+                grid_GroupList.DownloadGridData.Columns.Remove(RowIndex.GroupMasterID.GetDisplayName());
+                grid_GroupList.DownloadGridData.Columns.Remove(RowIndex.Active.GetDisplayName());
+                grid_GroupList.DownloadGridData.Columns.Remove(RowIndex.GroupBenefitID.GetDisplayName());
+
+                //Renaming column
+                grid_GroupList.DownloadGridData.Columns[RowIndex.GroupName.GetDisplayName()].ColumnName = Localize("GroupName");
+                grid_GroupList.DownloadGridData.Columns[RowIndex.GroupTypeName.GetDisplayName()].ColumnName = Localize("GroupType");
+                grid_GroupList.DownloadGridData.Columns[RowIndex.ContactName.GetDisplayName()].ColumnName = Localize("ContactName");
+                grid_GroupList.DownloadGridData.Columns[RowIndex.StartDate.GetDisplayName()].ColumnName = Localize("StartDate");
+                grid_GroupList.DownloadGridData.Columns[RowIndex.EndDate.GetDisplayName()].ColumnName = Localize("EndDate");
+                grid_GroupList.DownloadGridData.Columns[RowIndex.Status.GetDisplayName()].ColumnName = Localize("Status");
+            }
         }
     }
 }

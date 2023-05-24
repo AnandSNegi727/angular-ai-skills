@@ -69,7 +69,7 @@
                                                 <div class="row p-2">
 
                                                     <div id="dvGrid" class="table-responsive p-0 gridview">
-                                                        <uc2:uc_CustomGridview ID="GroupContactsGrid" runat="server" OnRowDataBound="uc_CustomGridview1_RowDataBound" OnSelectedIndexChanged="uc_CustomGridview1_SelectedIndexChanged" OnDeleting="uc_CustomGridview1_Deleting" ActionText="Delete" ActionCss="btn btn-danger" DownloadVisible="true" DownloadFileName="PointOfContact.xls"/>
+                                                        <uc2:uc_CustomGridview ID="GroupContactsGrid" runat="server" OnRowDataBound="uc_CustomGridview1_RowDataBound" OnSelectedIndexChanged="uc_CustomGridview1_SelectedIndexChanged" OnlnkDownloadClick="GroupContactsGrid_lnkDownloadClick" OnDeleting="uc_CustomGridview1_Deleting" ActionText="Delete" ActionCss="btn btn-danger" DownloadVisible="true" DownloadFileName="PointOfContact.xls"/>
                                                     </div>
 
                                                 </div>
@@ -222,7 +222,7 @@
                                         <div class="row">
                                             <div class="col-md-12 col-sm-col-12 text-left">
                                                 <div id="dvSearchGrid" class="p-1">
-                                                    <uc2:uc_CustomGridview ID="SearchContactGrid" PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5" PageSize="5" OnCheckBoxClick="SearchContactGrid_CheckBoxClick" OnSelectedIndexChanged="SearchContactGrid_SelectedIndexChanged" OnRowDataBound="SearchContactGrid_RowDataBound" runat="server" ActionVisible="false" PositiveActionVisible="false" NegativeActionVisible="false" CheckBoxVisible="true" OnPageIndexChanged="SearchContactGrid_PageIndexChanged" OnPageIndexChanging="SearchContactGrid_PageIndexChanging" OnCheckedChanged="chkActive_CheckedChanged" DownloadVisible="true" DownloadFileName="PointOfContact.xls" />
+                                                    <uc2:uc_CustomGridview ID="SearchContactGrid" PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5" PageSize="5" OnlnkDownloadClick="SearchContactGrid_lnkDownloadClick" OnCheckBoxClick="SearchContactGrid_CheckBoxClick" OnSelectedIndexChanged="SearchContactGrid_SelectedIndexChanged" OnRowDataBound="SearchContactGrid_RowDataBound" runat="server" ActionVisible="false" PositiveActionVisible="false" NegativeActionVisible="false" CheckBoxVisible="true" OnPageIndexChanged="SearchContactGrid_PageIndexChanged" OnPageIndexChanging="SearchContactGrid_PageIndexChanging" OnCheckedChanged="chkActive_CheckedChanged" DownloadVisible="true" DownloadFileName="PointOfContact.xls" />
                                                 </div>
                                             </div>
                                         </div>

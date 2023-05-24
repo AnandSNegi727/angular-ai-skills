@@ -53,6 +53,10 @@ namespace ATI.Loyalty.WebApp
                     {
                         btnAddGroup.Visible = true;
                     }
+                    if(!objGroupPermission.GROUPMANAGEMENT)
+                    {
+                        btnCopyGroups.Visible = false;
+                    }
                     if (!IsPostBack)
                     {
                         lblErrorMessage.Text = String.Empty;
@@ -154,14 +158,20 @@ namespace ATI.Loyalty.WebApp
                 if (!string.IsNullOrEmpty(NumberOfCopytxt.Text))
                 {
                     int numberOfCopies = Convert.ToInt32(NumberOfCopytxt.Text);
+                    int groupCopiesLimit = 50;
+                    var copiesLimit = ApiHelper.RestApiAccess.GetConfigValueFromConfigCode("GroupCopiesLimit");
+                    if(!string.IsNullOrEmpty(copiesLimit))
+                    {
+                        groupCopiesLimit = Convert.ToInt32(copiesLimit) > 0 ? Convert.ToInt32(copiesLimit) : groupCopiesLimit;
+                    }
                     var copiedGroups = (List<GroupCopyModel>)Session["CopiedGroups"];
                     if (numberOfCopies == 0)
                     {
                         lblCopyNumberErrorMessage.Text = "Please enter valid value for number of copies";
                     }
-                    else if (copiedGroups != null && copiedGroups.Count > 0 && copiedGroups.Count * numberOfCopies > 50)
+                    else if (copiedGroups != null && copiedGroups.Count > 0 && copiedGroups.Count * numberOfCopies > groupCopiesLimit)
                     {
-                        lblCopyNumberErrorMessage.Text = "Maximum 50 copies can be created.";
+                        lblCopyNumberErrorMessage.Text = $"Maximum {groupCopiesLimit} copies can be created.";
                     }
                     else
                     {
@@ -223,7 +233,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                lblErrorMessage.Text = "Kindly select the group(s) to copy";
+                lblErrorMessage.Text = "Please select the group(s) to copy";
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
             }
         }
@@ -281,6 +291,7 @@ namespace ATI.Loyalty.WebApp
             if (ConfiguredCopiedGroups != null && ConfiguredCopiedGroups.Count > 0)
             {
                 bool isValidated = true;
+                DateTime currentPropertyDateTime = GetCurrentDefaultPropertyDateTime();
                 foreach (RepeaterItem itm in rptConfigureBenefits.Items)
                 {
                     TextBox txtGroupName = (TextBox)itm.FindControl("txtCopiedGroupName");
@@ -308,17 +319,17 @@ namespace ATI.Loyalty.WebApp
                                 configuredCopiedGroups.GroupName = txtGroupName.Text;
                                 txtGroupName.ToolTip = txtGroupName.Text;
                             }
-                            if (configuredCopiedGroups.StartDate < DateTime.Now || configuredCopiedGroups.StartDate == DateTime.MinValue)
+                            if (configuredCopiedGroups.StartDate.Date < currentPropertyDateTime.Date)
                             {
                                 txtStartDate.AddCssClass("border-danger");
                                 isValidated = false;
                             }
-                            if (configuredCopiedGroups.EndDate < DateTime.Now || configuredCopiedGroups.EndDate == DateTime.MinValue)
+                            if (configuredCopiedGroups.EndDate.Date < currentPropertyDateTime)
                             {
                                 txtEndDate.AddCssClass("border-danger");
                                 isValidated = false;
                             }
-                            if (configuredCopiedGroups.EndDate < configuredCopiedGroups.StartDate)
+                            if (configuredCopiedGroups.EndDate.Date < configuredCopiedGroups.StartDate.Date)
                             {
                                 txtEndDate.AddCssClass("border-danger");
                                 isValidated = false;
@@ -371,7 +382,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    lblMessageCopyRepeater.Text = "Kindly rectify the highligted fields.";
+                    lblMessageCopyRepeater.Text = "Kindly rectify the highlighted fields.";
                     lblMessageCopyRepeater.Visible = true;
                     lblMessageCopyRepeater.ForeColor = System.Drawing.Color.Red;
                 }
@@ -426,6 +437,11 @@ namespace ATI.Loyalty.WebApp
         private void ShowWarningModal()
         {
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
+        }
+
+        protected void btnCancelCopyGroup_Click(object sender, EventArgs e)
+        {
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "CopyEditPopup", "HideModal('" + String.Empty + "');", true);
         }
     }
 }

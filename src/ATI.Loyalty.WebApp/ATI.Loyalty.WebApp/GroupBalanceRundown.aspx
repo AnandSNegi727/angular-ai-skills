@@ -111,7 +111,9 @@
                                                                  EmptyDataText="<%$Resources:NOTRANSACTIONSFOUND %>"
                                                                  PageSize="10" 
                                                                  CheckBoxVisible="false" 
-                                                                 ShowFooter="false"                                                                  
+                                                                 OnlnkDownloadClick="grid_GroupBalance_lnkDownloadClick"
+                                                                 ShowFooter="false"     
+                                                                 DownloadFileName="BalanceRundown.xls"
                                                                 />
                                                         </div>
                                                     </div>
