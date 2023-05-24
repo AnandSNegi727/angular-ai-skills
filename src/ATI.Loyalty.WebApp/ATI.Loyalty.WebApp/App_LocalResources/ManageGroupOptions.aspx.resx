@@ -393,4 +393,7 @@
   <data name="NUMBER_OF_FILE_ALLOWED" xml:space="preserve">
     <value>Number of file attachment allowed : </value>
   </data>
+  <data name="COMMENT_CANNOT_CONTAIN_SPECIAL_CHARACTERS" xml:space="preserve">
+    <value>Comment cannot contain special characters ( /\(){}[]^&lt;&gt;*&amp;'" )</value>
+  </data>
 </root>
