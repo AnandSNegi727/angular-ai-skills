@@ -49,6 +49,7 @@ namespace ATI.Loyalty.WebApp
             }
             btnAddActiveGroup.Enabled = _objGroupPermission?.GROUPMANAGEMENT ?? false;
             #endregion
+
             if (Session[GlobalConstants.PLAYERID] != null)
             {
                 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
@@ -56,6 +57,10 @@ namespace ATI.Loyalty.WebApp
                 {
                     BindPlayerAssociatedGroups();
                 }
+            }
+            else
+            {
+                Response.Redirect("Home.aspx", true);
             }
         }
 

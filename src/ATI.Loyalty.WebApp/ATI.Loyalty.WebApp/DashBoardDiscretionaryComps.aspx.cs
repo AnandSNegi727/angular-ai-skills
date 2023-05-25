@@ -188,6 +188,11 @@ namespace ATI.Loyalty.WebApp
                 Response.Redirect(GlobalConstants.LOGIN_PAGE_NAME);
             }
 
+            if (Session[GlobalConstants.PLAYERID] == null)
+            {
+                Response.Redirect("Home.aspx", true);
+            }
+
             if (!IsPostBack)
             {
                 ViewState["DComp"] = null;

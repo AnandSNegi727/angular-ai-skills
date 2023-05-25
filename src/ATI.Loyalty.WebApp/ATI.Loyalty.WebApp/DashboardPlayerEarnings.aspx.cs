@@ -96,7 +96,12 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void Page_Load(object sender, EventArgs e)
-        {           
+        {      
+            if (Session[GlobalConstants.PLAYERID] == null)
+            {
+                Response.Redirect("Home.aspx", true);
+            }
+
             if (!IsPostBack)
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
@@ -105,7 +110,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
                 }
-                if (Session["PlayerId"] == null || !objGroupPermission.VIEWPLAYERBUCKETEARNING)
+                if (!objGroupPermission.VIEWPLAYERBUCKETEARNING)
                 {
                     Response.Redirect("Home.aspx");
                 }

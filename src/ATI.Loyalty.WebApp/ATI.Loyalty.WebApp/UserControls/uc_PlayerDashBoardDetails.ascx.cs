@@ -1536,6 +1536,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void btnConfirmSuccess_Click(object sender, EventArgs e)
         {
             UpdatePlayerRecoverIDVerifiedFlag();
+            Session["IsCloseButton"] = null;
             Response.Redirect($"PlayerDashBoard.aspx?UPlayerId={Session[GlobalConstants.UniversalPlayerId_Str]}&PlayerId={Session[GlobalConstants.PLAYER_ID]}");
         }
 

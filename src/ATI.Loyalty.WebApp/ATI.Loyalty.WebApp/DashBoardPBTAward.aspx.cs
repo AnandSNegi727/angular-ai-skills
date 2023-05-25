@@ -50,12 +50,18 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                if (Session[GlobalConstants.PLAYERID] == null)
+                {
+                    Response.Redirect("Home.aspx", true);
+                }
+
                 if (!Page.IsPostBack)
                 {
                     Session["PlayerPromoTransactions"] = null;
                     BindMasterData();
                     BindPBTDetails();
                 }
+
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
             }
             catch (Exception ex)
