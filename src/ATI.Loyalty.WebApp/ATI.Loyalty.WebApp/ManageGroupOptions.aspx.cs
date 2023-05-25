@@ -3488,14 +3488,32 @@ namespace ATI.Loyalty.WebApp
         private void SetAttachmentButtonText()
         {
             var attachmentCount = Session[FILE_ATTACHMENTS] != null ? ((List<GroupFileAttachment>)Session[FILE_ATTACHMENTS]).Count : 0;
+            string ButtonText = string.Empty;
             if (attachmentCount == 0 )
             {
-                btnAttachment.Text = Localize("ATTACHMENT");
+                ButtonText = Localize("ATTACHMENT");
             }
             else
             {
-                btnAttachment.Text = Localize("ATTACHMENT") + WHITESPACE + "(" + attachmentCount.ToString() + ")";
-            }            
+                ButtonText = Localize("ATTACHMENT") + WHITESPACE + "(" + attachmentCount.ToString() + ")";
+            }
+
+            switch (CommandArgumentsId)
+            {
+                case CATERING_BENEFIT_ID:
+                    btnAttachment.Text = ButtonText;
+                    break;
+                case TRANSPORTATION_BENEFIT_ID:
+                    btnAttachmentTransportation.Text = ButtonText;
+                    break;
+                default:
+                    if (!string.IsNullOrEmpty(CommandArgumentsId))
+                    {
+                        btnAttachmentOther.Text = ButtonText;
+                        break;
+                    }
+                    break;
+            }
         }
 
         protected void gvGroupAttachement_PageIndexChanging1(object sender, GridViewPageEventArgs e)
