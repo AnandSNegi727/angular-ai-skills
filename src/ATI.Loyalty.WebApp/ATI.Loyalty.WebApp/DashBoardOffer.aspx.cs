@@ -462,6 +462,10 @@ namespace ATI.Loyalty.WebApp
                     one = dal.GetUC_X_OverrideTypeList((long)OverRideType.ReserveOffer)[0];
                 }
             }
+            else
+            {
+                Response.Redirect("Home.aspx", true);
+            }
             FillDetail();
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();ToggleGridPanel('0','0');", true);
         }

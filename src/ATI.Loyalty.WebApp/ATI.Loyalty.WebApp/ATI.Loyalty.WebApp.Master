@@ -75,11 +75,11 @@
         }
 
         .close-dash {
-            color : #ADB5AD !important;
+            color : red !important;
         }
 
         .close-dash:hover {
-            color : Black !important;
+            color : red !important;
         }
     </style>
 
@@ -454,7 +454,7 @@
                             <h3 class="card-title">PLAYER SEARCH
                                 <asp:Label ID="lblContent" runat="server"></asp:Label>
                             </h3>
-                            <a href="Home.aspx" class="close close-dash" aria-label="close" title="Close Player Dashboard">&times;</a>
+                            <a class="close close-dash" aria-label="close" title="Close Player Dashboard" onserverclick="lnkCloseDashboard_OnClick" runat="server">&times;</a>
                         </div>
                         <!-- /.card-header -->
                     </div>

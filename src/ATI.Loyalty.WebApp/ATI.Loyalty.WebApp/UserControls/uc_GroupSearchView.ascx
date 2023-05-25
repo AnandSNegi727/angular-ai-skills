@@ -87,7 +87,7 @@
                                     </div>
                                     <div class="col-2 col-md-2 col-sm-2 text-left">
                                         <asp:Label runat="server" Text="<%$Resources:GroupType %>" Visible="true" />
-                                        <asp:ListBox ID="lstGroupTypeSearch" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" ToolTip="<%$Resources:GroupType %>" />
+                                        <asp:ListBox ID="lstGroupTypeSearch" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm lstGroupTypeSearch" Width="0%" ToolTip="<%$Resources:GroupType %>" />
                                         <asp:HiddenField runat="server" ID="hdnAllSelected" Value="<%$Resources:AllGroupTypesSelected %>" />
                                         <asp:HiddenField runat="server" ID="hdnNoneSelected" Value="<%$Resources:NoneSelectedGroupTypes %>" />
                                         <asp:HiddenField runat="server" ID="hdnFewSelected" Value="<%$Resources:Global, Selected %>" />

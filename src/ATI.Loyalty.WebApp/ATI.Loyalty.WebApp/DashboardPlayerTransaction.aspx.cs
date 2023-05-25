@@ -216,9 +216,12 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session[GlobalConstants.PLAYERID] == null)
+            {
+                Response.Redirect("Home.aspx", true);
+            }
             if (!IsPostBack)
             {
-
                 Session["PlayerCompTransactions"] = null;
                 Session["PlayerNonCompTransactions"] = null;
                 Session[DAP] = null;

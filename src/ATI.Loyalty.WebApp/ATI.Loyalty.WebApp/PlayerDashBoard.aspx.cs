@@ -396,7 +396,6 @@ namespace ATI.Loyalty.WebApp
         #endregion MemberDeclaration
 
         #region Events
-
         /// <summary>
         /// Handles the Load event of the Page control.
         /// </summary>
@@ -405,6 +404,14 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             LoggingManager.WriteInfo("PlayerDashBoard.aspx load start");
+            if (Session["IsCloseButton"] != null)
+            {
+                if (Convert.ToBoolean(Session["IsCloseButton"]))
+                {
+                    Session["PlayerId"] = null;
+                    Response.Redirect("Home.aspx", true);
+                }
+            }
             if (Session["GROUPPERMISSIONS"] != null)
             {
                 objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
@@ -532,6 +539,7 @@ namespace ATI.Loyalty.WebApp
 
                             LoggingManager.WriteInfo("PlayerDashBoard.aspx redirecting again to same page");
                             string externalPlayerID = string.Empty;
+                            Session["IsCloseButton"] = null;
                             Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" +
                                               StringModifier.AdjustUniversalPlayerIdLength(str_UniversalPlayerID, out externalPlayerID) + "&PlayerId=" +
                                               playerInfo.PlayerProfileId.ToString(), true);
@@ -853,6 +861,10 @@ namespace ATI.Loyalty.WebApp
                 }
                 // }
             }
+            else
+            {
+                Response.Redirect("~/Home.aspx", true);
+            }
             Session["SelectedTheoWinGraphType"] = null;
             Session["TierPointBucketViewId"] = null;
             Session["TierPointDataPrecision"] = null;
@@ -1136,6 +1148,7 @@ namespace ATI.Loyalty.WebApp
             {
                 Session[PLAYER_ID] = Ln_Flag;
                 string externalPlayerID = string.Empty;
+                Session["IsCloseButton"] = null;
                 Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" + StringModifier.AdjustUniversalPlayerIdLength(Convert.ToString(ViewState[MERGE_SURVIVOR]), out externalPlayerID) + "&PlayerId=" + Ln_Flag, true);
             }
         }

@@ -122,6 +122,12 @@ namespace ATI.Loyalty.WebApp
             Session["PlayerDashBoard"] = null;
             if (Session["UserSessionData"] == null) Response.Redirect("Login.aspx");
             if (Session["GROUPPERMISSIONS"] == null) { Response.Redirect("Login.aspx"); }
+
+            if (Session["PlayerId"] == null)
+            {
+                Response.Redirect("Home.aspx", true);
+            }
+
             try
             {
                 if (!Page.IsPostBack)
