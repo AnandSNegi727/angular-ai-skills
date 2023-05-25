@@ -233,7 +233,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 else
                 {
-                    this.BindGroups(topRecords, skip);
+                    this.BindGroups(PageVisible * gridView.PageSize, skip);
                 }
 
             }
