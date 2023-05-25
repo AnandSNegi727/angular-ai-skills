@@ -95,7 +95,7 @@ namespace ATI.Loyalty.WebApp
                 };
                 var patrons = new List<Patron>() { patron };
                 bool result = ApiHelper.RestApiAccess.AddPlayersToGroup(uc_GroupSearchView.SelectedGroupMasterId, patrons, out errorMessage);
-                ShowActionMessage(isAdd: true, result, errorMessage);
+                ShowActionMessage(isAdd: true, result: result, message: errorMessage);
                 ShowActiveGroups();
                 upDashboardGroup.Update();
             }
@@ -406,7 +406,7 @@ namespace ATI.Loyalty.WebApp
         {
             string errorMessage;
             bool result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(Convert.ToInt32(hdnSelectedGroupId.Value), Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]), out errorMessage);
-            ShowActionMessage(isAdd: false, result, errorMessage);
+            ShowActionMessage(isAdd: false,result: result,message: errorMessage);
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ManagePlayerGroups", "HideWarningModalPatron();", true);
             BindPlayerAssociatedGroups(isResetErrorMessage: false);
         }
