@@ -450,7 +450,7 @@ namespace ATI.Loyalty.WebApp
             ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
         }
 
-        private void ShowMessage(bool isAdd, bool isSuccess, string msg)
+        private void ShowMessage(bool isAdd = true, bool isSuccess = true, string msg)
         {
             if (isAdd)
             {
@@ -465,7 +465,7 @@ namespace ATI.Loyalty.WebApp
             upDashboardGroup.Update();
         }
 
-        private void ShowActionMessage(bool isAdd, bool result, string message = "")
+        private void ShowActionMessage(bool isAdd = true, bool result = true, string message = "")
         {
             if (!string.IsNullOrEmpty(message))
             {
@@ -477,7 +477,6 @@ namespace ATI.Loyalty.WebApp
                 if (result)
                 {
                     ShowMessage(isAdd: true, isSuccess: true, Localize("MSG_SUCCESS_ADD_PLAYER"));
-                   // ResetControl();
                 }
                 else
                 {
@@ -489,7 +488,6 @@ namespace ATI.Loyalty.WebApp
                 if (result)
                 {
                     ShowMessage(isAdd: false, isSuccess: true, Localize("MSG_SUCCESS_REMOVE_PLAYER"));
-                    //ResetControl();
                 }
                 else
                 {
