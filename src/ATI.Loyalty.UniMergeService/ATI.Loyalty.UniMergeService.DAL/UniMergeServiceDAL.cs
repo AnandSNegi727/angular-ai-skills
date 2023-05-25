@@ -41,6 +41,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         private const string USERID = "@userId";
         private const string OVERRIDELOG_LOGINRESULT = "AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult";
         private const string APPLICATIONNAME_PARAM = "@applicationName";
+        private const string ISLOGOFF_PARAM = "@IsLogoff";
         private const string RESULT_PARAM = "@result";
         private const string ISLOGOFF_PARAM = "@IsLogoff";
         private const string IPADDRESS_PARAM = "@ipAddress";
@@ -1462,7 +1463,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <param name="result">The result.</param>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="ipAddress">The ip address.</param>
-        public void OverrideLogLoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
+        public void OverrideLogLoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(LOYALTY_DB);
@@ -1474,6 +1475,7 @@ namespace OasisLoyalty.UniMergeService.DAL
                 db.AddInParameter(dbCommand, RESULT_PARAM, DbType.String, result);
                 db.AddInParameter(dbCommand, PROPERTYID_PARAM, DbType.Int64, propertyId);
                 db.AddInParameter(dbCommand, IPADDRESS_PARAM, DbType.String, ipAddress);
+                db.AddInParameter(dbCommand, ISLOGOFF_PARAM, DbType.Boolean, isLogoff);
                 db.ExecuteNonQuery(dbCommand);
             }
             catch (Exception ex)

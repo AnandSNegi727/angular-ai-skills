@@ -127,8 +127,8 @@ namespace ATI.Loyalty.Doorman.Common.ServiceContract
         [OperationContract]
         bool DenyDoormanTrip(long? doormanId, long? playerId, string reason, string createdBy);
 
-
         [OperationContract]
+        void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false);
         bool VoidDoormanEntry(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo);
     }
 }

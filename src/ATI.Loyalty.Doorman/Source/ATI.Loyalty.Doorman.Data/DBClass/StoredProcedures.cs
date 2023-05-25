@@ -31,6 +31,10 @@ namespace ATI.Loyalty.Doorman.Data
         /// </summary>
         private const string IPADDRESS_PARAM = "@ipAddress";
         /// <summary>
+        /// The islogout parameter
+        /// </summary>
+        private const string ISLOGOUT_PARAM = "@IsLogoff";
+        /// <summary>
         /// The overridelog insert proc
         /// </summary>
         private const string OVERRIDELOG_INSERT_PROC = "dbo.USP_UC_L_OverrideLog_LoginResult";
@@ -569,7 +573,8 @@ namespace ATI.Loyalty.Doorman.Data
         /// <param name="result">The result.</param>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="ipAddress">The ip address.</param>
-        public void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
+        /// <param name="isLogoff">if set to <c>true</c> [is logoff].</param>
+        public void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false)
         {
             StoredProcedure sp = new StoredProcedure(OVERRIDELOG_INSERT_PROC, this.Provider);
             sp.Command.AddParameter(USERID, userId, DbType.String);
@@ -577,8 +582,9 @@ namespace ATI.Loyalty.Doorman.Data
             sp.Command.AddParameter(RESULT_PARAM, result, DbType.String);
             sp.Command.AddParameter(PROPERTYID_PARAM, propertyId, DbType.Int64);
             sp.Command.AddParameter(IPADDRESS_PARAM, ipAddress, DbType.String);
+            sp.Command.AddParameter(ISLOGOUT_PARAM, isLogoff, DbType.Boolean);
             sp.Execute();
-            
+
         }
 
         /// <summary>

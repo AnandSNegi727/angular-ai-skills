@@ -331,7 +331,6 @@
         }
     });
 
-
     // for Phone Validation---------------------------------------------------------------------
     $('#<%=txtTelephoneNumber.ClientID %>').change(function () {
         var TelephoneText = $('#<%=txtTelephoneNumber.ClientID%>').val();
@@ -342,20 +341,16 @@
         if (validatePhone(TelephoneText)) {
             if (selectedStatus == 2) {
                 $('#<%=drpTelephoneStatus.ClientID%>').val("2");
-                $('#<%=ChkOptin.ClientID%>').prop('checked', true);
             }
             else if (selectedStatus == 5) {
                 $('#<%=drpTelephoneStatus.ClientID%>').val("5");
-                $('#<%=ChkOptin.ClientID%>').prop('checked', false);
             }
             else if(selectedStatus == 4) {
                 $('#<%=drpTelephoneStatus.ClientID%>').val("0");
-                $('#<%=ChkOptin.ClientID%>').prop('checked', false);
             }
             return true;
         }
         else {
-            $('#<%=ChkOptin.ClientID%>').prop('checked', false);
             return false;
         }
     });

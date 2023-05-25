@@ -69,6 +69,10 @@ namespace ATI.Loyalty.OfferImport.DAL
         private const string OFFERUPLOADUTILITY = "ATI.Loyalty.OfferImport.uctlLoginPanel";
 
         /// <summary>
+        /// The islogoff parameter
+        /// </summary>
+        private const string ISLOGOFF_PARAM = "@IsLogoff";
+        /// <summary>
         /// Authorizes the user.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
@@ -181,8 +185,8 @@ namespace ATI.Loyalty.OfferImport.DAL
         /// <param name="result">The result.</param>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="ipAddress">The ip address.</param>
-        public static void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
-       {
+        public static void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false)
+        {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(Constants.LoyaltyCoreDB);
             DbCommand dbCommand = db.GetStoredProcCommand(OVERRIDELOG_INSERT_PROC);
@@ -193,6 +197,7 @@ namespace ATI.Loyalty.OfferImport.DAL
                 db.AddInParameter(dbCommand, RESULT_PARAM, DbType.String, result);
                 db.AddInParameter(dbCommand, PROPERTYID_PARAM, DbType.Int64, propertyId);
                 db.AddInParameter(dbCommand, IPADDRESS_PARAM, DbType.String, ipAddress);
+                db.AddInParameter(dbCommand, ISLOGOFF_PARAM, DbType.Boolean, isLogoff);
                 db.ExecuteNonQuery(dbCommand);
             }
             catch (Exception ex)

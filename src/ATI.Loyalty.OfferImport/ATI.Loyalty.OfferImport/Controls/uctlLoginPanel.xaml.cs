@@ -26,10 +26,6 @@ namespace ATI.Loyalty.OfferImport.Controls
         /// </summary>
         string HostName = string.Empty;
         /// <summary>
-        /// The ip address
-        /// </summary>
-        string IpAddress = string.Empty;
-        /// <summary>
         /// The failed
         /// </summary>
         private const string FAILED = "Failed";
@@ -171,7 +167,7 @@ namespace ATI.Loyalty.OfferImport.Controls
             var domain = TxtDomainName.Text;
             bool loginSuccess = false;
             HostName = Dns.GetHostName();
-            IpAddress = Dns.GetHostEntry(HostName).AddressList[0].ToString();
+            App.IpAddress = Dns.GetHostEntry(HostName).AddressList[0].ToString();
 
             if (String.IsNullOrWhiteSpace(userId))
             {
@@ -212,7 +208,7 @@ namespace ATI.Loyalty.OfferImport.Controls
                         }
 
                         Properties.Settings.Default.Save();
-                        AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult(userId, OFFERIMPORT, SUCCESSFULL, App.UserDefaultPropId, IpAddress);
+                        AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult(userId, OFFERIMPORT, SUCCESSFULL, App.UserDefaultPropId, App.IpAddress);
                         AuthenticationDAL.AddUpdateUserLogin(TxtDomainName.Text, UsernameTextBox.Text);
                         App.CurrentUserId = userId;
                         App.CurrentDomain = domain;
@@ -228,7 +224,7 @@ namespace ATI.Loyalty.OfferImport.Controls
                     }
                     else if (groupList != "")
                     {
-                        AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult(userId, OFFERIMPORT, FAILED, App.UserDefaultPropId, IpAddress);
+                        AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult(userId, OFFERIMPORT, FAILED, App.UserDefaultPropId, App.IpAddress);
                         BulkUploadUtlity.ShowMessage(Resource.UserDoesNotHavePermissions);
                         Logging.LoggingManager.WriteInfo(LOGGIN_FAILED);
                         UserPasswordBox.Focus();
@@ -239,7 +235,7 @@ namespace ATI.Loyalty.OfferImport.Controls
 
             if (!loginSuccess)
             {
-                AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult(userId, OFFERIMPORT, FAILED, App.UserDefaultPropId, IpAddress);
+                AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult(userId, OFFERIMPORT, FAILED, App.UserDefaultPropId, App.IpAddress);
                 BulkUploadUtlity.ShowMessage(Resource.InvalidLogin);
                 Logging.LoggingManager.WriteInfo(LOGGIN_FAILED);
                 UserPasswordBox.Focus();

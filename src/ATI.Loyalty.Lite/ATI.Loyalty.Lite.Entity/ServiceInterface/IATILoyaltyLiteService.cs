@@ -2603,7 +2603,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="ipAddress">The ip address.</param>
         [OperationContract]
-        void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress);
+        void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogout = false);
 
         /// <summary>
         /// Validates the comp detail identifier.
@@ -3051,6 +3051,11 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         [OperationContract]
         DateTime GetPropertyGamingDate(long propertyId, DateTimeOffset dto);
 
+        /// <summary>
+        /// GetAll NonUniverseProperties with GamingDate
+        /// </summary>
+        /// <param name="excludeChildAndNonCasino"></param>
+        /// <returns></returns>
         [OperationContract]
         DataTable GetAllNonUniversePropertiesGamingDate(bool excludeChildAndNonCasino = false);
 

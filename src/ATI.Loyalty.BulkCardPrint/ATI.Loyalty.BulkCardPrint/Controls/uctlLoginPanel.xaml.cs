@@ -37,13 +37,13 @@ namespace BulkCardPrint.Controls
         /// </summary>
         private const string FAILED = "Failed";
         /// <summary>
+        /// The successfull
+        /// </summary>
+        private const string SUCCESSFUL = "Successful";
+        /// <summary>
         /// The bulkcardprint
         /// </summary>
         private const string BULKCARDPRINT = "Bulk Card Print";
-        /// <summary>
-        /// The successfull
-        /// </summary>
-        private const string SUCCESSFULL = "Successfull";
         /// <summary>
         /// The filter
         /// </summary>
@@ -221,10 +221,11 @@ namespace BulkCardPrint.Controls
                                 ErrorLoggerDAL.ErrorLog(SIGNIN_BUTTON_CLICK, UTCLLOGINPANEL,ex.Message);
                             }
 
-                            AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult(txtUserName.Text, BULKCARDPRINT, SUCCESSFULL, App.UserDefaultPropId, IpAddress);
+                            AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult(txtUserName.Text, BULKCARDPRINT, SUCCESSFUL, App.UserDefaultPropId, IpAddress);
                             App.Permissions = permissions;
                             App.CurrentUserId = userId;
                             App.CurrentDomain = domain;
+                            App.IpAddress = IpAddress;
                             ControlRedirect.Redirect(this, Constants.UcHome);
                         }
                     }

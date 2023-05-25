@@ -62,5 +62,20 @@ namespace ATI.Loyalty.Doorman.Client.Model
                 String str = ex.Message;
             }
         }
+
+        /// <summary>
+        /// Logs the user login.
+        /// </summary>
+        /// <param name="userId">The user identifier.</param>
+        /// <param name="applicationName">Name of the application.</param>
+        /// <param name="result">The result.</param>
+        /// <param name="propertyId">The property identifier.</param>
+        /// <param name="ipAddress">The ip address.</param>
+        /// <param name="isLogoff">if set to <c>true</c> [is logoff].</param>
+        public void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false)
+        {
+            DoormanServiceClient client = new DoormanServiceClient();
+            client.LogUserLogin(userId, applicationName, result, propertyId, ipAddress, isLogoff);
+        }
     }
 }
