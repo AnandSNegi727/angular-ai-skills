@@ -3442,11 +3442,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         private void GroupAttachmentGridviewBinding(List<GroupFileAttachment> groupFileAttachments)
-        {
-            if(groupFileAttachments != null && groupFileAttachments.Count > 0)
-            {
-                groupFileAttachments = groupFileAttachments.OrderBy(p => p.FileName).ToList();
-            }
+        {            
             gvGroupAttachement.DataSource = groupFileAttachments;
             gvGroupAttachement.DataBind();
         }
