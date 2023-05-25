@@ -1167,7 +1167,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFlagParticipantTypeDetails start");
                     DateTime todaysDate = DateTime.Now;
                     DateTime.TryParseExact(todaysDate.ToString(GlobalConstants.MM_DD_YYYY_DateFormat), GlobalConstants.MM_DD_YYYY_DateFormat, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out todaysDate);
-                    playerGroupFlags = objPlayerManager.GetPlayerGroupParticipationFlags(playerID, todaysDate);
+                    playerGroupFlags = objPlayerManager.GetPlayerGroupParticipationFlags(playerID, todaysDate, true);
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFlagParticipantTypeDetails end");
 
                     btnGp.Visible = playerGroupFlags.Any(x=> x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value);

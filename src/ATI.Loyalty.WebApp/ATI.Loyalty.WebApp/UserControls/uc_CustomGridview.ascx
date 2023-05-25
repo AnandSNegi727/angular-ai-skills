@@ -32,7 +32,7 @@
                     <asp:HiddenField ID="hdnRowIndex" runat="server" Value='<%# Container.DataItemIndex + 1 %>' />
                 </ItemTemplate>
             </asp:TemplateField>
-            <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%">
+            <asp:TemplateField HeaderStyle-Width="5%" ItemStyle-Width="5%">
                 <HeaderTemplate>
                             <asp:LinkButton ID="lnkDownload" runat="server" ToolTip="<%$Resources:Download%>" OnClick="lnkDownload_Click">
                                 <i class="fa fa-solid fa-download"></i>

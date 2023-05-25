@@ -2445,9 +2445,11 @@ namespace ATI.Loyalty.WebApp.Business
         /// <summary>
         /// Gets the player group participation flags.
         /// </summary>
-        /// <param name="playerId">The player identifier.</param>
+        /// <param name="playerId"></param>
+        /// <param name="todayDate"></param>
+        /// <param name="isActive"></param>
         /// <returns></returns>
-        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool isActive)
         {
             List<PlayerGroupParticipationFlags> lstPlayerGroupFlags = new List<PlayerGroupParticipationFlags>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -2456,7 +2458,7 @@ namespace ATI.Loyalty.WebApp.Business
             DbCommand dbCommand = db.GetStoredProcCommand("Player.usp_GroupMasterByPlayer_sel");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
             db.AddInParameter(dbCommand, "@EndDate", DbType.Date, todayDate.Date);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
+            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, isActive);
 
             try
             {

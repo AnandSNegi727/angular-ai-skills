@@ -789,9 +789,9 @@ namespace ATI.Loyalty.WebApp.Business
             return _playerDal.GetKioskUrl(userName, domainName);
         }
 
-        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool isActive)
         {
-            return _playerDal.GetPlayerGroupParticipationFlags(playerId,todayDate);
+            return _playerDal.GetPlayerGroupParticipationFlags(playerId,todayDate, isActive);
         }
         #endregion
     }
