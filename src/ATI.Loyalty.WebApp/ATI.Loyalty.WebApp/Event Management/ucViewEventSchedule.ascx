@@ -158,8 +158,8 @@
                                                     <span>Wait Listed</span>
                                                     <asp:TextBox ID="txtWaitListed" CssClass="form-control form-control-sm" runat="server" Enabled="false"></asp:TextBox>
                                                 </div>
-                                                <div class="col col-md mt-4 pt-2">
-                                                    <asp:LinkButton ID="btnAddEvent" runat="server" Text="Add Event" CssClass="btn btn-tool bg-info" OnClick="btnAddEvent_Click">
+                                                <div class="col-1 col-md-1  mt-3 pt-1">
+                                                    <asp:LinkButton ID="btnAddEvent" runat="server" Text="Add Event" CssClass="btn btn-sm bg-info" OnClick="btnAddEvent_Click">
                                                     </asp:LinkButton>
                                                 </div>
                                             </div>

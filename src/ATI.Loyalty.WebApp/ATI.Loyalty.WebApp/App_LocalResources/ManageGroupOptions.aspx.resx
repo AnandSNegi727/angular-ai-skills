@@ -396,4 +396,7 @@
   <data name="COMMENT_CANNOT_CONTAIN_SPECIAL_CHARACTERS" xml:space="preserve">
     <value>Comment cannot contain special characters ( /\(){}[]^&lt;&gt;*&amp;'" )</value>
   </data>
+  <data name="UNSAVED_CHANGES_SAVE" xml:space="preserve">
+    <value>Please save unsaved changes for attachment</value>
+  </data>
 </root>
