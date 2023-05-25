@@ -91,9 +91,7 @@
                 var labelelement = document.getElementById("ctl00_ContentPlaceHolder1_ucOther_lblErrorException");
                 labelelement.innerText = "Please Select unique Property";
                 labelelement.style.color = "red";
-                labelelement.style.display = 'block';
-                
-                // document.getElementById("ctl00_ContentPlaceHolder1_ucOther_lblErrorException").style.display = 'inherit';
+                labelelement.style.display = 'block';        
                 return false;
 
             } else {
@@ -107,8 +105,6 @@
                         labelelement.innerText = "Please Select a valid age for exception property";
                         labelelement.style.color = "red";
                         labelelement.style.display = 'block';
-                        
-                        // document.getElementById("ctl00_ContentPlaceHolder1_ucOther_lblErrorException").style.display = 'inherit';
                         return false;
                     }
                     if (propertyID != undefined && age != undefined) {
