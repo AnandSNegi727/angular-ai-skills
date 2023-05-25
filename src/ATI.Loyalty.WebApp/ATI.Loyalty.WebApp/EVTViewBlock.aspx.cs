@@ -1255,6 +1255,7 @@ namespace ATI.Loyalty.WebApp
                 if (noSelection)
                 {
                     lblListMessage.Text = Localize("Select_Unselect_Groups");
+                    LoggingManager.WriteWarning(lblListMessage.Text);
                     lblListMessage.ForeColor = System.Drawing.Color.Red;
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
@@ -1611,7 +1612,7 @@ namespace ATI.Loyalty.WebApp
             {
                 e.Row.Items[8].CssClass = "chk-disabled";
             }
-        
+
         }
         #endregion
 
@@ -2285,78 +2286,37 @@ namespace ATI.Loyalty.WebApp
                         if (haveToRemoveGroups)
                         {
                             result = _eventBlockManager.UpdateWaitListStatus(eventScheduleBlockID, 4, new List<long>(), _objGetSessionInfo.LoginName, groupMasterIds: newlySelectedGroupIds, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
+                            LoggingManager.WriteInfo($"Marked removed groups' players as \"Cancelled\" in event block id : {eventScheduleBlockID}");
                         }
                         
                         if (result.Equals(0))
                         {
-                            if (!newlySelectedGroupPlayers.IsNullOrEmpty())
+                            added = newlySelectedGroupPlayers.IsNullOrEmpty();
+                            if (added)
                             {
-                                bool isSeatAvailable = _eventBlockManager.IsBlockAllocationSeatAvailable(newlySelectedGroupPlayers.Count, eventScheduleBlockID, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
-                                if (isSeatAvailable)
-                                {
-                                    Parallel.ForEach(newlySelectedGroupPlayers, (player) =>
-                                    {
-                                        this.AddValidPlayerToBlockAllocation(newPlayersToBeAssigned, lstPlayeridsToAssignOffer, player.Value);
-                                    });
-                                    bool passed = _dal.InsertEventInvitations(new Dictionary<string, BlockAllocation>(newPlayersToBeAssigned), sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
-                                    if (passed)
-                                    {
-                                        PatronOffer patronOffer = this.CreatePatronOfferObj(sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
-                                        if (lstPlayeridsToAssignOffer.Any() && patronOffer != null)
-                                        {
-                                            patronOffer.PlayerIds = ConversionHelper.ToDataTable(lstPlayeridsToAssignOffer.ToList<OfferInsertPlayer>());
-                                            DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
-                                            if (dsResult.HasData(0))
-                                            {
-                                                ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
-                                                LoggingManager.WriteWarning("While adding players from groups, few offers did not get assigned to players as those were already in \"active\" or \"redeemed\" state or were on different properties or were not relevant to this event block.");
-                                            }
-                                        }
-
-                                        added = true;
-                                    }
-                                    else
-                                    {
-                                        transaction.Rollback();
-                                        lblListMessage.Text = Localize("SOMETHING_WENT_WRONG");
-                                        lblListMessage.ForeColor = System.Drawing.Color.Red;
-                                    }
-                                }
-                                else
-                                {
-                                    transaction.Rollback();
-                                    lblListMessage.Text = Localize("lblSeatNotAvailErrMsg");
-                                    lblListMessage.ForeColor = System.Drawing.Color.Red;
-                                }
+                                LoggingManager.WriteWarning("Selected Groups don't have valid players to add into event block.");
                             }
                             else
                             {
-                                added = true;
-                                LoggingManager.WriteWarning("Selected Groups don't have valid players to add into event block.");
+                                added = this.AssignGroupPlayersToBlock(newlySelectedGroupPlayers, lstPlayeridsToAssignOffer, newPlayersToBeAssigned, sqlConnectionObj, transaction);                                
                             }
 
-                            if (haveRemovableGroupPlayers)
+                            if (added)
                             {
-                                DataTable dtRemovedGroupIds = new DataTable();
-                                dtRemovedGroupIds.Columns.Add("GroupMasterID", typeof(int));
-                                newlySelectedGroupIds.ForEach(x =>
+                                removed = !haveToRemoveGroups;
+                                if (removed)
                                 {
-                                    var row = dtRemovedGroupIds.NewRow();
-                                    row[0] = x.ToString();
-                                    dtRemovedGroupIds.Rows.Add(row);
-                                });
-                                DataTable dtPlayerIds = ConversionHelper.ToDataTable(new List<OfferRemovePlayer>());
-                                DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, eventScheduleBlockID, dtRemovedGroupIds, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
-                                if (dsResult.HasData(0))
-                                {
-                                    ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, txtOffer.Text);
-                                    LoggingManager.WriteWarning("While removing groups, few players's offers did not get removed as those were not in active state or were not relevant to this event block.");
+                                    LoggingManager.WriteWarning("No Groups to remove from event block.");
                                 }
-                            }
+                                else
+                                {
+                                    if (haveRemovableGroupPlayers)
+                                    {
+                                        this.RemoveGroupsPlayersFromBlock(newlySelectedGroupIds, sqlConnectionObj, transaction);
+                                    }
 
-                            if (haveToRemoveGroups)
-                            {
-                                removed = true;
+                                    removed = true;
+                                } 
                             }
                         }
                         else
@@ -2366,13 +2326,13 @@ namespace ATI.Loyalty.WebApp
                             lblListMessage.ForeColor = System.Drawing.Color.Red;
                         }
 
-                        if ((!newlySelectedGroupIds.IsNullOrEmpty() && added)
-                || (haveToRemoveGroups && removed))
+                        if (added && removed)
                         {
                             this.CreateUpdateGroupEventBlockBenefits(eventScheduleBlockID, newlySelectedGroupIds);
                             transaction.Commit();
                             lblListMessage.Text = Localize("PlayersAssignedRemovedSuccessfully");
                             lblListMessage.ForeColor = System.Drawing.Color.Green;
+                            LoggingManager.WriteInfo($"Group assignment and removal both got succeded for event block id : {eventScheduleBlockID}");
                         }
                     }
                     catch (Exception ex)
@@ -2386,6 +2346,74 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        private void RemoveGroupsPlayersFromBlock(List<int> newlySelectedGroupIds, SqlConnection sqlConnectionObj, SqlTransaction transaction)
+        {
+            DataTable dtRemovedGroupIds = new DataTable();
+            dtRemovedGroupIds.Columns.Add("GroupMasterID", typeof(int));
+            newlySelectedGroupIds.ForEach(x =>
+            {
+                var row = dtRemovedGroupIds.NewRow();
+                row[0] = x.ToString();
+                dtRemovedGroupIds.Rows.Add(row);
+            });
+            DataTable dtPlayerIds = ConversionHelper.ToDataTable(new List<OfferRemovePlayer>());
+            DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, eventScheduleBlockID, dtRemovedGroupIds, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
+            if (dsResult.HasData(0))
+            {
+                ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, txtOffer.Text);
+                LoggingManager.WriteWarning("While removing groups, few players's offers did not get removed as those were not in active state or were not relevant to this event block.");
+            }
+        }
+
+        private bool AssignGroupPlayersToBlock(ConcurrentDictionary<long, EventBlockGroupPlayer> newlySelectedGroupPlayers, ConcurrentBag<OfferInsertPlayer> lstPlayeridsToAssignOffer, ConcurrentDictionary<string, BlockAllocation> newPlayersToBeAssigned, SqlConnection sqlConnectionObj, SqlTransaction transaction)
+        {
+            bool added = false;
+            bool isSeatAvailable = _eventBlockManager.IsBlockAllocationSeatAvailable(newlySelectedGroupPlayers.Count, eventScheduleBlockID, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
+            if (isSeatAvailable)
+            {
+                Parallel.ForEach(newlySelectedGroupPlayers, (player) =>
+                {
+                    this.AddValidPlayerToBlockAllocation(newPlayersToBeAssigned, lstPlayeridsToAssignOffer, player.Value);
+                });
+                bool passed = _dal.InsertEventInvitations(new Dictionary<string, BlockAllocation>(newPlayersToBeAssigned), sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
+                if (passed)
+                {
+                    PatronOffer patronOffer = this.CreatePatronOfferObj(sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
+                    if (lstPlayeridsToAssignOffer.Any() && patronOffer != null)
+                    {
+                        patronOffer.PlayerIds = ConversionHelper.ToDataTable(lstPlayeridsToAssignOffer.ToList<OfferInsertPlayer>());
+                        DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
+                        if (dsResult.HasData(0))
+                        {
+                            ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
+                            LoggingManager.WriteWarning("While adding players from groups, few offers did not get assigned to players as those were already in \"active\" or \"redeemed\" state or were on different properties or were not relevant to this event block.");
+                        }
+
+                        LoggingManager.WriteInfo($"Assigned Block's available offer Id: {patronOffer.OfferMasterId} to {lstPlayeridsToAssignOffer.Count} players of groups in event block id : {eventScheduleBlockID}");
+                    }
+
+                    added = true;
+                    LoggingManager.WriteInfo($"Total {newlySelectedGroupPlayers.Count} players got added in event block id : {eventScheduleBlockID}");
+                }
+                else
+                {
+                    transaction.Rollback();
+                    lblListMessage.Text = Localize("SOMETHING_WENT_WRONG");
+                    lblListMessage.ForeColor = System.Drawing.Color.Red;
+                    LoggingManager.WriteError($"Error while adding group players to event block id: {eventScheduleBlockID} in bulk manner : {lblListMessage.Text}");
+                }
+            }
+            else
+            {
+                transaction.Rollback();
+                lblListMessage.Text = Localize("lblSeatNotAvailErrMsg");
+                lblListMessage.ForeColor = System.Drawing.Color.Red;
+                LoggingManager.WriteError($"Error while adding groups to event block id: {eventScheduleBlockID} : {lblListMessage.Text}");
+            }
+
+            return added;
+        }
+        
         private List<int> ValidateSelectedGroups(ConcurrentDictionary<long, EventBlockGroupPlayer> newlySelectedGroupPlayers, List<int> removedGroupIds, List<GroupModel> userSelectedGroups, List<Restrictions> restrictionsToValidate)
         {
             List<int> newlySelectedGroupIds = new List<int>();
@@ -2397,6 +2425,7 @@ namespace ATI.Loyalty.WebApp
                     var localPlayers = this.GetPatronsFromServer(groupId, top: 1000000);
                     if (!localPlayers.IsNullOrEmpty())
                     {
+                        LoggingManager.WriteInfo($"Found {localPlayers.Count} players in group master id : {groupId} while adding group to Event block id : {eventScheduleBlockID}.");
                         Parallel.ForEach(localPlayers, (EventBlockGroupPlayer player) =>
                         {
                             if (!newlySelectedGroupPlayers.ContainsKey(player.Id)
@@ -2409,6 +2438,7 @@ namespace ATI.Loyalty.WebApp
                 }
             }
 
+            LoggingManager.WriteInfo($"Total {newlySelectedGroupIds.Count} players will be processed further for assignment in Event block id : {eventScheduleBlockID} from group ids : {string.Join(",", newlySelectedGroupIds)}.");
             return newlySelectedGroupIds;
         }
 
@@ -2416,7 +2446,6 @@ namespace ATI.Loyalty.WebApp
         {
             bool haveRemovalGroupPlayers = false;
             removedGroupIds = new List<int>();
-            List<EventBlockGroupPlayer> removedGroupPlayers = new List<EventBlockGroupPlayer>();
             if (!DatabaseSavedSelectedGroupModels.IsNullOrEmpty())
             {
                 var databaseGroupIds = DatabaseSavedSelectedGroupModels.Select(x => x.GroupMasterID);
