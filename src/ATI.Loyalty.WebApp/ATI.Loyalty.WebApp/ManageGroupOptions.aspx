@@ -700,7 +700,7 @@
                                                                 <div class="row">
                                                                     <div class="col-6 col-md-6">
                                                                         <asp:Label ID="lblUploadFile" runat="server" Text="<%$Resources:UPLOAD_FILE%>"></asp:Label>
-                                                                        <asp:FileUpload ID="flUpload" runat="server" CssClass="form-control form-control-sm setHeight" accept=".xls,.xlsx,.pdf,.png,.jpg,.docx" Style="padding-bottom: 36px;" ClientIDMode="Static" />
+                                                                        <asp:FileUpload ID="flUpload" AllowMultiple="true" runat="server" CssClass="form-control form-control-sm setHeight" accept=".xls,.xlsx,.pdf,.png,.jpg,.docx" Style="padding-bottom: 36px;" ClientIDMode="Static" />
                                                                         <asp:Label ID="lblmsg" runat="server"></asp:Label>
                                                                     </div>
                                                                     <div class="col-5 col-md-5">
@@ -719,7 +719,7 @@
                                                 <div class="row">
                                                     <div class="col gridview ml-1 mr-1" style="overflow-x: auto">
                                                         <asp:GridView runat="server" ID="gvGroupAttachement" AllowSorting="true" AllowPaging="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
-                                                            PageSize="10" PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5" OnRowDataBound="GridView1_RowDataBound"
+                                                            PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5" OnRowDataBound="GridView1_RowDataBound" OnPageIndexChanging="gvGroupAttachement_PageIndexChanging1" PageSize="10"
                                                             DataKeyNames="FileID" SelectedIndex="-1" GridLines="None" PagerStyle-CssClass="pagination-ys" CssClass="table table-head-fixed text-nowrap" OnSelectedIndexChanged="gvGroupAttachement_SelectedIndexChanged">
                                                             <EmptyDataTemplate>
                                                                 <div class="row">
@@ -736,8 +736,19 @@
                                                                     <ItemTemplate>
                                                                         <div class="py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">
-                                                                                <asp:Button ID="btnDelete" runat="server" ToolTip="<%$Resources:DELETE%>" CssClass="btn btn-danger" Text="<%$Resources:DELETE%>" CommandArgument='<%# Container.DataItemIndex %>' OnClick="btnDeleteAttachment_Click" />&nbsp;&nbsp;                                                                               
-                                                                                <asp:Button ID="btnDownload" CssClass="btn btn-success" runat="server" Text="<%$Resources:DOWNLOAD%>" OnClick="btnDownload_Click" CommandArgument='<%# Container.DataItemIndex %>' />
+
+                                                                                <div>
+                                                                                    <asp:LinkButton ID="btnDownload" runat="server" ToolTip="<%$Resources:DOWNLOAD%>" OnClick="btnDownload_Click" CommandArgument='<%# Container.DataItemIndex %>'>
+                                                                                      <i class="fa fa-solid fa-download"></i>
+                                                                                    </asp:LinkButton>
+                                                                                </div>
+
+                                                                                <div class="col-2 col-md-2 col-sm-2 text-right">
+                                                                                    <asp:LinkButton ID="btnDelete" runat="server" ToolTip="<%$Resources:DELETE%>" CssClass="btn btn-tool bg-danger" CommandArgument='<%# Container.DataItemIndex %>' OnClick="btnDeleteAttachment_Click">
+                                                                                      <i class="fa fa-trash"></i>     
+                                                                                    </asp:LinkButton>
+                                                                                </div>
+
                                                                             </div>
                                                                         </div>
                                                                         <asp:HiddenField ID="hdnRowIndexdel" runat="server" Value='<%# Container.DataItemIndex + 1 %>' />
@@ -749,7 +760,7 @@
                                                     </div>
                                                 </div>
                                                 <div cllass="row">
-                                                    <div class="col-md-12 col-sm-12 mb-1" >
+                                                    <div class="col-md-12 col-sm-12 mb-1">
                                                         <asp:Label ID="lblErrorMessageAttachment" runat="server"></asp:Label>
                                                     </div>
                                                 </div>
