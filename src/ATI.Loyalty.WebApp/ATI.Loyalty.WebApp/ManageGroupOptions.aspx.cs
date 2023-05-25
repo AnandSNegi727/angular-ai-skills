@@ -3257,7 +3257,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvGroupAttachement, "Select$" + e.Row.RowIndex);
 
                 e.Row.Cells[1].ToolTip = e.Row.Cells[1].Text;
-                e.Row.Cells[1].Text = e.Row.Cells[1].Text.Length > 20 ? e.Row.Cells[1].Text.Substring(0, 20) + "..." : e.Row.Cells[1].Text;
+                e.Row.Cells[1].Text = e.Row.Cells[1].Text.Length > 40 ? e.Row.Cells[1].Text.Substring(0, 40) + "..." : e.Row.Cells[1].Text;
 
                 e.Row.Cells[2].Text = e.Row.Cells[2].Text == "&nbsp;" ? String.Empty : e.Row.Cells[2].Text;
                 e.Row.Cells[2].ToolTip = e.Row.Cells[2].Text;                
