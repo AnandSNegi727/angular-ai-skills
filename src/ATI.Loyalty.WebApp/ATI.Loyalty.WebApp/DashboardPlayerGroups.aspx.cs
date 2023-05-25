@@ -450,7 +450,7 @@ namespace ATI.Loyalty.WebApp
             ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
         }
 
-        private void ShowMessage(bool isAdd = true, bool isSuccess = true, string msg)
+        private void ShowMessage(bool isAdd = true, bool isSuccess = true, string msg = "")
         {
             if (isAdd)
             {
