@@ -23,12 +23,13 @@
             });
         });
 
-        function pageLoad() {
+         function pageLoad() {
             bindExceptionsList();
         }
 
         var countException = 1;
         function lnkAddException() {
+            document.getElementById('ctl00_ContentPlaceHolder1_ucOther_lblErrorException').innerText = "";
             AddException();
             $("#hdnId_" + countException).val("0");
             bindProperty(countException, null);
@@ -63,13 +64,22 @@
             var rowAdded = "<div class='row form-group'><div class='col-3 col-md-3'>Exceptions <select name='ddlProperty'  class='form-control form-control-sm searchable'  id='ddlProperty_" + countException + "'></select></div>" +
                 "<div class='col0 col-md0'><input type='hidden' name='hdnId' id='hdnId_" + countException + "' /></div>" +
                 "<div class='col-4 col-md-4'><span>Age</span><input name='Limit' id='txtAge_" + countException + "' type='text' class='form-control form-control-sm'/> </div>" +
-                "<div class='col-4 col-md-4 mt-3'> <input value='Delete' type='button'  class='btn btn-sm btn-danger' onClick='lnkDeleteException(" + countException + ")' id='DeleteLimit_" + countException + "'/></div>" +
+                "<div class='col-4 col-md-4 mt-3 '><input value='Delete' type='button'  class='btn btn-sm btn-danger' onClick='lnkDeleteException(" + countException + ")' id='DeleteLimit_" + countException + "'/></div>" +
                 "</div>";
             $('#ExceptionControls').append(rowAdded);
         }
 
         function lnkDeleteException(RowID) {
             $("#DeleteLimit_" + RowID + "").parent().closest('div').remove();
+            $("#ddlProperty_" + RowID + "").parent().closest('div').remove();
+            $("#txtAge_" + RowID + "").parent().closest('div').remove();
+
+            if (SaveException()) {
+                var labelelement = document.getElementById("ctl00_ContentPlaceHolder1_ucOther_lblErrorException");
+                labelelement.innerText = "Other type deleted successfully";
+                labelelement.style.color = "green";
+                labelelement.style.display = 'block';
+            }         
         }
 
         function SaveException(e) {
@@ -80,7 +90,9 @@
                 e.stopPropagation();
                 var labelelement = document.getElementById("ctl00_ContentPlaceHolder1_ucOther_lblErrorException");
                 labelelement.innerText = "Please Select unique Property";
+                labelelement.style.color = "red";
                 labelelement.style.display = 'block';
+                
                 // document.getElementById("ctl00_ContentPlaceHolder1_ucOther_lblErrorException").style.display = 'inherit';
                 return false;
 
@@ -93,7 +105,9 @@
                         e.stopPropagation();
                         var labelelement = document.getElementById("ctl00_ContentPlaceHolder1_ucOther_lblErrorException");
                         labelelement.innerText = "Please Select a valid age for exception property";
+                        labelelement.style.color = "red";
                         labelelement.style.display = 'block';
+                        
                         // document.getElementById("ctl00_ContentPlaceHolder1_ucOther_lblErrorException").style.display = 'inherit';
                         return false;
                     }
@@ -108,12 +122,14 @@
                     data: JSON.stringify({ 'lstEnrollmentException': dataArrayExceptionItem }),
                     contentType: "application/json; charset=utf-8",
                     dataType: "json",
+                    
                     success: function (response) {
                     },
                     error: function (data) {
+                     
                     }
                 });
-                return true;
+                return true; 
             }
         }
 
@@ -127,8 +143,6 @@
             }
 
         }
-
-
         function CheckRepeatedItems(RowsCount, ControlId) {
             var matchItems = [];
             for (var i = 1; i <= RowsCount; i++) {
@@ -163,13 +177,14 @@
 
         function BindExceptions(ExceptionsList) {
             var ExceptionsListData = ExceptionsList;
-            if (ExceptionsList != null) {
-                for (i = 0; i < ExceptionsList.d.length; i++) {
+            if (ExceptionsListData != null) {
+                for (i = 0; i < ExceptionsListData.d.length; i++) {
                     AddException();
-                    bindProperty(countException, ExceptionsList.d[i].PropertyID);
-                    $("#txtAge_" + countException).val(ExceptionsList.d[i].Age);
+                    bindProperty(countException, ExceptionsListData.d[i].PropertyID);
+                    $("#txtAge_" + countException).val(ExceptionsListData.d[i].Age);
                     countException++;
                 }
+                
             }
         }
     </script>

@@ -32,6 +32,7 @@ namespace ATI.Loyalty.WebApp
                 btnDuplicate.RemoveCssClass("active");
                 btnOther.RemoveCssClass("active");
             }
+          ClientScript.RegisterStartupScript(GetType(), "Javascript", "javascript:pageLoad(); ", true);
         }
 
 
