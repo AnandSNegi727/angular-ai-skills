@@ -216,8 +216,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         public void SetSelectedIndex(int SelectedIndex)
         {
-            uc_GridView.SelectedIndex = SelectedIndex;
-            SelectedIndexChanged?.Invoke(uc_GridView, null);
+            uc_GridView.SelectedIndex = SelectedIndex;            
         }
 
         protected void upDownload_Unload(object sender, EventArgs e)
