@@ -536,7 +536,7 @@
                                                                 <Header Text="Status"></Header>
                                                             </ig:BoundDataField>
                                                             <ig:BoundDataField DataFieldName="GroupName" Key="GroupName">
-                                                                <Header Text="Group"></Header>
+                                                                <Header Text="Group Name"></Header>
                                                             </ig:BoundDataField>
                                                             <ig:BoundCheckBoxField  Key="Check" Header-Text="<input type='checkbox' Style='margin-left:-5px;' onchange='headerCheckedChangedHandlerPatron(this);'"
                                                                 CssClass="wdgEditBlockCheck" />
