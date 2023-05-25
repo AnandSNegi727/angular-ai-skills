@@ -469,29 +469,29 @@ namespace ATI.Loyalty.WebApp
         {
             if (!string.IsNullOrEmpty(message))
             {
-                ShowMessage(isAdd: isAdd, isSuccess: false, message);
+                ShowMessage(isAdd: isAdd, isSuccess: false, msg: message);
                 return;
             }
             if (isAdd)
             {
                 if (result)
                 {
-                    ShowMessage(isAdd: true, isSuccess: true, Localize("MSG_SUCCESS_ADD_PLAYER"));
+                    ShowMessage(isAdd: true, isSuccess: true, msg: Localize("MSG_SUCCESS_ADD_PLAYER"));
                 }
                 else
                 {
-                    ShowMessage(isAdd: true, isSuccess: false, Localize("MSG_ERROR_ADD_PLAYER"));
+                    ShowMessage(isAdd: true, isSuccess: false, msg: Localize("MSG_ERROR_ADD_PLAYER"));
                 }
             }
             else
             {
                 if (result)
                 {
-                    ShowMessage(isAdd: false, isSuccess: true, Localize("MSG_SUCCESS_REMOVE_PLAYER"));
+                    ShowMessage(isAdd: false, isSuccess: true, msg: Localize("MSG_SUCCESS_REMOVE_PLAYER"));
                 }
                 else
                 {
-                    ShowMessage(isAdd: false, isSuccess: false, Localize("MSG_ERROR_REMOVE_PLAYER"));
+                    ShowMessage(isAdd: false, isSuccess: false, msg: Localize("MSG_ERROR_REMOVE_PLAYER"));
                 }
             }
         }
