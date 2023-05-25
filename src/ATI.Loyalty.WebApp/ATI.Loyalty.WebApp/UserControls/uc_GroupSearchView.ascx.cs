@@ -90,9 +90,13 @@ namespace ATI.Loyalty.WebApp.UserControls
             get => (ViewState["IncludeExpiredGroups"] != null) ? (bool)ViewState["IncludeExpiredGroups"] : true;
             set { ViewState["IncludeExpiredGroups"] = value; }
         }
+        public int SkipRecords
+        {
+            get => (ViewState["SkipRecords"] != null) ? (int)ViewState["SkipRecords"] : 0;
+            set { ViewState["SkipRecords"] = value; }
+        }
         public bool DownloadVisible { get; set; } = true;
         public int PageSize { get; set; } = 10;
-        public int SkipRecords { get; set; } = 0; 
 
         private const int PageVisible = 5;
 
@@ -176,14 +180,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             else
             {
                 Groups = new List<Groups.GroupModel>();
-                if (SkipRecords > 0)
-                {
-                    this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1 + SkipRecords, SkipRecords, GroupMasterIds);
-                }
-                else
-                {
-                    this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1, 0, GroupMasterIds);
-                }
+                this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1, 0, GroupMasterIds);
             }
         }
 
@@ -194,7 +191,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 var gridView = (GridView)sender;
                 var row = gridView.SelectedRow; 
                 var rowIndex = gridView.SelectedIndex;
-                //// BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
+                BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
                 SelectedGroupMasterId = Convert.ToInt32(gridView.SelectedRow.Cells[(int)RowIndex.GroupMasterID].Text);
                 SelectedIndexChanged?.Invoke(sender, e);
             }
@@ -410,7 +407,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                         e.Row.Cells[(int)RowIndex.GroupName].ToolTip = e.Row.Cells[(int)RowIndex.GroupName].Text;
                         e.Row.Cells[(int)RowIndex.GroupTypeName].ToolTip = e.Row.Cells[(int)RowIndex.GroupTypeName].Text;
-                        e.Row.Cells[(int)RowIndex.ContactName].ToolTip = e.Row.Cells[(int)RowIndex.ContactName].Text;
+                        e.Row.Cells[(int)RowIndex.ContactName].ToolTip = string.IsNullOrWhiteSpace(e.Row.Cells[(int)RowIndex.ContactName].Text) ? string.Empty : e.Row.Cells[(int)RowIndex.ContactName].Text;
                         e.Row.Cells[(int)RowIndex.Status].Text = e.Row.Cells[(int)RowIndex.Status].Text.Equals("true", StringComparison.InvariantCultureIgnoreCase) ? Globalize("Active") : Globalize("Inactive");
                         if (e.Row.Cells[(int)RowIndex.GroupName].Text.Length > 22)
                         {
@@ -504,6 +501,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private List<Groups.GroupModel> GetUIGroups(int top = 10000, int skip = 0, List<int> groupMasterIds = null)
         {
+            if (SkipRecords > 0)
+            {
+                skip = skip + SkipRecords;
+            }
             List<Groups.GroupModel> groups = new List<Groups.GroupModel>();
             GroupFilter groupFilter = new GroupFilter()
             {

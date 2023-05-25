@@ -265,8 +265,10 @@ namespace BUSINESS.Interfaces
         /// <summary>
         /// Gets the player group participation flags.
         /// </summary>
-        /// <param name="playerId">The player identifier.</param>
+        /// <param name="playerId"></param>
+        /// <param name="todayDate"></param>
+        /// <param name="isActive"></param>
         /// <returns></returns>
-        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate);
+        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool isActive);
     }
 }

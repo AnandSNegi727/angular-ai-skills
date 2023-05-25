@@ -123,9 +123,6 @@
   <data name="ADD_ACTIVE_GROUP" xml:space="preserve">
     <value>Add Active Group</value>
   </data>
-  <data name="AMOUNT" xml:space="preserve">
-    <value>Amount</value>
-  </data>
   <data name="ASSIGN_PLAYER_GROUP" xml:space="preserve">
     <value>Add Player to Active Group</value>
   </data>
@@ -156,128 +153,17 @@
   <data name="DESCRIPTION" xml:space="preserve">
     <value>Description</value>
   </data>
-  <data name="ENTER_BARCODE" xml:space="preserve">
-    <value>Please enter Barcode</value>
-  </data>
-  <data name="ENTER_COMMENT" xml:space="preserve">
-    <value>Enter Your Comment</value>
-  </data>
-  <data name="ENTER_PASSWORD" xml:space="preserve">
-    <value>Enter Your Password</value>
-  </data>
-  <data name="ERROR_ADDING" xml:space="preserve">
-    <value>Error adding</value>
-  </data>
-  <data name="EXPIRATION" xml:space="preserve">
-    <value>Expiration</value>
-  </data>
-  <data name="EXPIRED" xml:space="preserve">
-    <value>Expired</value>
-  </data>
-  <data name="EXPIRED_PASSWORD" xml:space="preserve">
-    <value>Your password has expired. Do you wish to change?</value>
-  </data>
-  <data name="FROM" xml:space="preserve">
-    <value>From</value>
-  </data>
-  <data name="INFORMATION" xml:space="preserve">
-    <value>INFORMATION</value>
-  </data>
-  <data name="INVALID_PASSWORD" xml:space="preserve">
-    <value>Invalid Password</value>
-  </data>
-  <data name="ISSUED_AMOUNT" xml:space="preserve">
-    <value>Issued Amount</value>
-  </data>
-  <data name="KIOSK" xml:space="preserve">
-    <value>Kiosk</value>
-  </data>
-  <data name="MEMO" xml:space="preserve">
-    <value>Memo</value>
-  </data>
   <data name="MY_DESCRIPTION" xml:space="preserve">
     <value>My Description</value>
-  </data>
-  <data name="NO_OFFER_EXISTS" xml:space="preserve">
-    <value>No offers exists.</value>
-  </data>
-  <data name="OFFER" xml:space="preserve">
-    <value>Offer</value>
-  </data>
-  <data name="OFFER_CODE" xml:space="preserve">
-    <value>Offer Code</value>
-  </data>
-  <data name="OFFER_DETAIL" xml:space="preserve">
-    <value>Offer Detail</value>
-  </data>
-  <data name="OFFER_RESTRICTED_ALERT" xml:space="preserve">
-    <value>This offer is restricted.</value>
-  </data>
-  <data name="OFFER_RESTRICTION" xml:space="preserve">
-    <value>OFFER RESTRICTIONS</value>
-  </data>
-  <data name="OFFER_START_DATE" xml:space="preserve">
-    <value>Offer Start Date</value>
-  </data>
-  <data name="OFFER_STATUS" xml:space="preserve">
-    <value>Offer Status</value>
-  </data>
-  <data name="OFFER_TYPE" xml:space="preserve">
-    <value>Offer Type</value>
-  </data>
-  <data name="PASSWORD_COLON" xml:space="preserve">
-    <value>Password:</value>
   </data>
   <data name="PLAYER_GROUPS" xml:space="preserve">
     <value>Player Groups</value>
   </data>
-  <data name="PLAYER_ASSIGNED_OFFERS" xml:space="preserve">
-    <value>View offers Assigned to Player</value>
-  </data>
   <data name="POPUP_VOIDERROR_MSG" xml:space="preserve">
     <value>Error voiding</value>
   </data>
-  <data name="POPUP_VOID_MSG" xml:space="preserve">
-    <value>Offer Voided</value>
-  </data>
   <data name="PROPERTY" xml:space="preserve">
     <value>Property</value>
-  </data>
-  <data name="REASON_COLON" xml:space="preserve">
-    <value>Reason:</value>
-  </data>
-  <data name="REDEEMED" xml:space="preserve">
-    <value>Redeemed</value>
-  </data>
-  <data name="REDEEMED_AMOUNT" xml:space="preserve">
-    <value>Redeemed Amount</value>
-  </data>
-  <data name="REDEEMED_DATE" xml:space="preserve">
-    <value>Redeemed Date</value>
-  </data>
-  <data name="REDEEMED_LOCATION" xml:space="preserve">
-    <value>Redeemed Location</value>
-  </data>
-  <data name="REDEEMED_PROPERTY" xml:space="preserve">
-    <value>Redeemed Property</value>
-  </data>
-  <data name="REDEEM_OFFER" xml:space="preserve">
-    <value>Redeem Offer</value>
-  </data>
-  <data name="REDEEM_OFFER_MSG" xml:space="preserve">
-    <value>Offer cannot be redeemed before</value>
-  </data>
-  <data name="REDEEM_PARTIAL" xml:space="preserve">
-    <value>Redeem Partial</value>
-  </data>
-  <data name="RESERVE" xml:space="preserve">
-    <value>Reserve</value>
-  </data>
-  <data name="RESERVED" xml:space="preserve">
-    <value>Reserved</value>
-  </data>
-  <data name="RESERVE_OFFER" xml:space="preserve">
-    <value>Reserve Offer</value>
   </data>
   <data name="RESTRICTED" xml:space="preserve">
     <value>Restricted</value>
@@ -291,12 +177,6 @@
   <data name="SCAN_BARCODE" xml:space="preserve">
     <value>Scan Barcode</value>
   </data>
-  <data name="SEGMENT_NAME" xml:space="preserve">
-    <value>Segment Name</value>
-  </data>
-  <data name="SELECT_REASON" xml:space="preserve">
-    <value>Select a Reason</value>
-  </data>
   <data name="STATUS" xml:space="preserve">
     <value>Status</value>
   </data>
@@ -308,12 +188,6 @@
   </data>
   <data name="TO_PLAYER" xml:space="preserve">
     <value>to player</value>
-  </data>
-  <data name="UNASSIGNED_OFFER" xml:space="preserve">
-    <value>View Active offers Not Assigned to Player</value>
-  </data>
-  <data name="UNRESERVE" xml:space="preserve">
-    <value>Unreserve</value>
   </data>
   <data name="USER_ID" xml:space="preserve">
     <value>User ID</value>
@@ -330,17 +204,11 @@
   <data name="WARNING" xml:space="preserve">
     <value>WARNING!</value>
   </data>
-  <data name="YOUVE_ADDED" xml:space="preserve">
-    <value>You've added</value>
-  </data>
   <data name="NOT_ALLOWED_ACCOUNT_STATUS" xml:space="preserve">
     <value>Function not allowed due to account status</value>
   </data>
   <data name="NO_RECORD_EXISTS" xml:space="preserve">
     <value>No record exists</value>
-  </data>
-  <data name="REDEEMED_OUTLET" xml:space="preserve">
-    <value>Outlet Name/EGM ID</value>
   </data>
   <data name="VOID" xml:space="preserve">
     <value>Void</value>
@@ -350,12 +218,6 @@
   </data>
   <data name="AllPropertySelected" xml:space="preserve">
     <value>All Properties</value>
-  </data>
-  <data name="NoneSelectedProperty" xml:space="preserve">
-    <value>----Select Property----</value>
-  </data>
-  <data name="OFFERNAME" xml:space="preserve">
-    <value>Offer Name</value>
   </data>
   <data name="SEARCH" xml:space="preserve">
     <value>Search</value>
@@ -374,9 +236,6 @@
   </data>
   <data name="MSG_SEARCH_INVALID_DATE" xml:space="preserve">
     <value>From Date should not be greater than To Date.</value>
-  </data>
-  <data name="IS_PRIVATE" xml:space="preserve">
-    <value>Private</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>Select All</value>
@@ -420,12 +279,6 @@
   <data name="NoGroupsFound" xml:space="preserve">
     <value>No Groups found.</value>
   </data>
-  <data name="NoneSelectedGroupTypes" xml:space="preserve">
-    <value>----Select Group Type----</value>
-  </data>
-  <data name="NoneSelectedStatuses" xml:space="preserve">
-    <value>----Select Status----</value>
-  </data>
   <data name="STARTDATE" xml:space="preserve">
     <value>Start Date</value>
   </data>
@@ -440,5 +293,14 @@
   </data>
   <data name="MSG_SUCCESS_REMOVE_PLAYER" xml:space="preserve">
     <value>Player removed successfully from Group.</value>
+  </data>
+  <data name="NoPlayersGroupsFound" xml:space="preserve">
+    <value>No Player Groups found.</value>
+  </data>
+  <data name="MSG_REMOVAL_WARNING" xml:space="preserve">
+    <value>Are you sure want to remove selected group?</value>
+  </data>
+  <data name="NoneSelectedGroupTypes" xml:space="preserve">
+    <value>----Select Group Type----</value>
   </data>
 </root>

@@ -42,13 +42,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Panel pnlPlayerGroup;
 
         /// <summary>
-        /// btnSearchAssignedOffer control.
+        /// chkActive control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnSearchAssignedOffer;
+        protected global::System.Web.UI.WebControls.CheckBox chkActive;
 
         /// <summary>
         /// btnAddActiveGroup control.
@@ -58,6 +58,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnAddActiveGroup;
+
+        /// <summary>
+        /// grid_PlayerGroupList control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomGridview grid_PlayerGroupList;
 
         /// <summary>
         /// lblRemoveErrorMessage control.
@@ -114,13 +123,40 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnAddToGroup;
 
         /// <summary>
-        /// btnCancel control.
+        /// btnCancelAndReturn control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnCancel;
+        protected global::System.Web.UI.WebControls.Button btnCancelAndReturn;
+
+        /// <summary>
+        /// upWarningModal control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel upWarningModal;
+
+        /// <summary>
+        /// btnDialogCancel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnDialogCancel;
+
+        /// <summary>
+        /// btnDialogOK control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnDialogOK;
 
         /// <summary>
         /// hdnSelectedGroupId control.
