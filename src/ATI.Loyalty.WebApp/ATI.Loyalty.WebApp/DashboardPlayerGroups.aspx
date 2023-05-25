@@ -5,9 +5,7 @@
 <%@ Register Src="~/UserControls/uc_GroupSearchView.ascx" TagName="uc_GroupSearchView" TagPrefix="ucGSV" %>
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="ucCGView" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <%--<script src="JS/jquery.min.js" type="text/javascript"> </script>--%>
     <link href="CSS/bootstrap-datepicker.css" rel="stylesheet" />
-    <%--<link href="CSS/bootstrap-multiselect.css" rel="stylesheet" />--%>
 </asp:Content>
 <asp:Content ID="ContentHolder" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
     <asp:HiddenField ID="hidDateFormat" runat="server" Value="en-US" />
@@ -32,12 +30,6 @@
                                          <asp:CheckBox ID="chkActive" Checked="true" runat="server" Text="<%$Resources:ACTIVE %>" AutoPostBack="true"
                                             OnCheckedChanged="chkStatusChanged" />
                                      </div>
-                                    <%-- <div class="col-2 text-left">
-                                         
-                                      </div>
-                                     <div class="col-1 col-md-1 col-sm-1 text-left">
-                                        <asp:Button ID="btnSearchAssignedOffer" Text="<%$Resources:SEARCH %>" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnSearchAssignedOffer_Click" />
-                                    </div>--%>
                                     <div class="col text-right">
                                         <asp:Button ID="btnAddActiveGroup" runat="server" Text="<%$Resources:ADD_ACTIVE_GROUP %>" CssClass="btn btn-sm btn-info" OnClick="btnAddActiveGroup_Click" />
                                     </div>

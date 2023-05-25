@@ -138,32 +138,14 @@
   <data name="CANCEL" xml:space="preserve">
     <value>Cancel</value>
   </data>
-  <data name="CHANGE_PASSWORD" xml:space="preserve">
-    <value>You are required to change your password at first log on</value>
-  </data>
-  <data name="COMMENT_COLON" xml:space="preserve">
-    <value>Comment:</value>
-  </data>
   <data name="DELETE_GROUP" xml:space="preserve">
     <value>Delete Player Group</value>
-  </data>
-  <data name="DESCLAIMER" xml:space="preserve">
-    <value>Disclaimer</value>
-  </data>
-  <data name="DESCRIPTION" xml:space="preserve">
-    <value>Description</value>
   </data>
   <data name="MY_DESCRIPTION" xml:space="preserve">
     <value>My Description</value>
   </data>
   <data name="PLAYER_GROUPS" xml:space="preserve">
     <value>Player Groups</value>
-  </data>
-  <data name="POPUP_VOIDERROR_MSG" xml:space="preserve">
-    <value>Error voiding</value>
-  </data>
-  <data name="PROPERTY" xml:space="preserve">
-    <value>Property</value>
   </data>
   <data name="RESTRICTED" xml:space="preserve">
     <value>Restricted</value>
@@ -174,9 +156,6 @@
   <data name="RETURN_PLAYER_GROUP" xml:space="preserve">
     <value>Cancel and Return to Player Groups</value>
   </data>
-  <data name="SCAN_BARCODE" xml:space="preserve">
-    <value>Scan Barcode</value>
-  </data>
   <data name="STATUS" xml:space="preserve">
     <value>Status</value>
   </data>
@@ -186,35 +165,11 @@
   <data name="TO" xml:space="preserve">
     <value>To</value>
   </data>
-  <data name="TO_PLAYER" xml:space="preserve">
-    <value>to player</value>
-  </data>
-  <data name="USER_ID" xml:space="preserve">
-    <value>User ID</value>
-  </data>
-  <data name="VIEW_DETAILS" xml:space="preserve">
-    <value>View Offer Details</value>
-  </data>
-  <data name="VOIDED" xml:space="preserve">
-    <value>Voided</value>
-  </data>
-  <data name="VOIDED_DATE" xml:space="preserve">
-    <value>Voided Date</value>
-  </data>
   <data name="WARNING" xml:space="preserve">
     <value>WARNING!</value>
   </data>
   <data name="NOT_ALLOWED_ACCOUNT_STATUS" xml:space="preserve">
     <value>Function not allowed due to account status</value>
-  </data>
-  <data name="NO_RECORD_EXISTS" xml:space="preserve">
-    <value>No record exists</value>
-  </data>
-  <data name="VOID" xml:space="preserve">
-    <value>Void</value>
-  </data>
-  <data name="SERVICE_ERROR_MESSAGE" xml:space="preserve">
-    <value>Transaction is still in progress, Please check logs for more details.</value>
   </data>
   <data name="AllPropertySelected" xml:space="preserve">
     <value>All Properties</value>
@@ -260,9 +215,6 @@
   </data>
   <data name="All_Selected" xml:space="preserve">
     <value>All</value>
-  </data>
-  <data name="CONTACTNAME" xml:space="preserve">
-    <value>Contact Name</value>
   </data>
   <data name="ENDDATE" xml:space="preserve">
     <value>End Date</value>
