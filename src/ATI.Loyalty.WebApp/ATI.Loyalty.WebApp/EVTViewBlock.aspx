@@ -265,6 +265,11 @@
             $("#divFailModalPopup").modal({ backdrop: 'static', keyboard: false });
         }
 
+        function ShowLoadButton() {
+            document.getElementById("authorizing").style.display = "block";
+            document.getElementById("<%=btnSelect.ClientID%>").style.display = "none";
+        }
+
         function HideModelPopUp(divId) {
             parent.hideModalPopup(divId);
         }
@@ -804,7 +809,11 @@
                         <div class="row">
                             <div class="col-12 text-right">
                                 <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:Global,Cancel %>" ToolTip="<%$Resources:Global,Cancel %>" />
-                                <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClick="btnSelectGroup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Global,Select %>" ToolTip="<%$Resources:Global,Select %>" />
+                                <button class="btn btn-info w-auto h-auto pull-right" id="authorizing" style="display: none" disabled>
+                                            <span class="spinner-border spinner-border-sm"></span>
+                                            Search
+                                        </button>
+                                <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClientClick="ShowLoadButton();" OnClick="btnSelectGroup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Global,Select %>" ToolTip="<%$Resources:Global,Select %>" />
                             </div>
                         </div>
                     </div>
