@@ -719,7 +719,7 @@
                                                 <div class="row">
                                                     <div class="col gridview ml-1 mr-1" style="overflow-x: auto">
                                                         <asp:GridView runat="server" ID="gvGroupAttachement" AllowSorting="true" AllowPaging="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
-                                                            PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5" OnRowDataBound="GridView1_RowDataBound" OnPageIndexChanging="gvGroupAttachement_PageIndexChanging1" PageSize="10"
+                                                            PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5" OnRowDataBound="GridView1_RowDataBound" OnPageIndexChanging="gvGroupAttachement_PageIndexChanging1" PageSize="6"
                                                             DataKeyNames="FileID" SelectedIndex="-1" GridLines="None" PagerStyle-CssClass="pagination-ys" CssClass="table table-head-fixed text-nowrap" OnSelectedIndexChanged="gvGroupAttachement_SelectedIndexChanged">
                                                             <EmptyDataTemplate>
                                                                 <div class="row">
