@@ -66,10 +66,6 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private const string UPDATE_WAIT_STATUS = "UpdateWaitStatus";
         /// <summary>
-        /// The comma
-        /// </summary>
-        private const string COMMA = ",";
-        /// <summary>
         /// The update status
         /// </summary>
         private const string UPDATE_STATUS = "UpdateStatus";
@@ -102,10 +98,6 @@ namespace ATI.Loyalty.WebApp
         /// The please select access type
         /// </summary>
         private const string PLEASE_SELECT_ACCESS_TYPE = "Please Select An Access Type";
-        /// <summary>
-        /// My fu n1
-        /// </summary>
-        private const string MY_FUN1 = "MyFun1";
         /// <summary>
         /// The uploads
         /// </summary>
@@ -164,10 +156,6 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private const string PLAYER_ADDED_SUCCESSFULLY = "Player Added successfully";
         /// <summary>
-        /// The function not allowed
-        /// </summary>
-        private const string FUNCTION_NOT_ALLOWED = "Function not allowed due to account status";
-        /// <summary>
         /// The player already in list
         /// </summary>
         private const string PLAYER_ALREADY_IN_LIST = "Player is already in the list";
@@ -180,11 +168,6 @@ namespace ATI.Loyalty.WebApp
         /// The tickets pickup access denied
         /// </summary>
         private const string TICKETS_PICKUP_ACCESS_DENIED = "Access Denied. You do not have appropriate permission.";
-
-        /// <summary>
-        /// The seat not available for n players
-        /// </summary>
-        private const string SEAT_NOT_AVAILABLE_FOR_N_PLAYERS = "Seat not available for {0} players.";
         private const string INACTIVE_PLAYER_MESSAGE = "Action restricted for Player(s).";
         #endregion
 
@@ -378,10 +361,9 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnAddImport_Click(object sender, EventArgs e)
         {
-            lblMessage.Text = "";
+            lblMessage.Text = string.Empty;
             BindInvitedPlayers(eventScheduleBlockID);
             UpdateSelectedGroupList(null);
-            UserSelectedGroupModels = DatabaseSavedSelectedGroupModels;
             txtConfirmationBox.Text = string.Empty;
             txtTourName.Text = string.Empty;
             lblListMessage.Text = string.Empty;
@@ -395,14 +377,14 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnUpdateStatus_Click(object sender, EventArgs e)
         {
-            lblMessage.Text = "";
+            lblMessage.Text = string.Empty;
             try
             {
                 var btn = sender as Button;
                 if (btn != null)
                 {
-                    lblError.Text = "";
-                    lblErorUpdateStatus.Text = "";
+                    lblError.Text = string.Empty;
+                    lblErorUpdateStatus.Text = string.Empty;
                     List<string> lstplayerIDs = new List<string>();
                     int Count = 0;
                     string currentAllocationStatus = string.Empty;
@@ -640,7 +622,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnUpdateStatusCancel_OnClick(object sender, EventArgs e)
         {
-            lblErorUpdateStatus.Text = "";
+            lblErorUpdateStatus.Text = string.Empty;
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divUpdateStatus');", true);
             BindData();
         }
@@ -654,13 +636,9 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                lblErorUpdateStatus.Text = "";
+                lblErorUpdateStatus.Text = string.Empty;
                 bool actionRestricted = false, _Deceased = false, _MergeVictim = false;
                 List<string> values = (List<string>)ViewState["UpdateStatusPlayerIDs"];
-
-                //if (val.Length > 0 && val.Substring(0, 1) == ",")
-                //    val = val.Substring(1, val.Length - 1);
-                //string[] values = val.Split(',');
 
                 foreach (string playerId in values)
                 {
@@ -729,7 +707,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnWaitingListCancel_OnClick(object sender, EventArgs e)
         {
-            lblError.Text = "";
+            lblError.Text = string.Empty;
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divWaitingList');", true);
 
         }
@@ -848,7 +826,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnCancelPatron_Click(object sender, EventArgs e)
         {
-            lblMessage.Text = "";
+            lblMessage.Text = string.Empty;
             lblListMessage.Text = string.Empty;
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAddOrImportPopup');", true);
             BindData();
@@ -861,7 +839,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnAddChange_Click(object sender, EventArgs e)
         {
-            lblMessage.Text = "";
+            lblMessage.Text = string.Empty;
             ucEventOfferSearch.ResetControl();
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "OfferSearchPopUp", "OfferSearchPopUp('Update Status');", true);
             updPnlOfferSearch.Update();
@@ -1084,11 +1062,11 @@ namespace ATI.Loyalty.WebApp
             {
                 lblListMessage.Text = string.Empty;
                 Tour objTour = new Tour();
-                if (txtConfirmationBox.Text.Trim() != "")
+                if (!string.IsNullOrWhiteSpace(txtConfirmationBox.Text))
                 {
                     long tourID = Convert.ToInt64(txtConfirmationBox.Text);
                     objTour = _eventBlockManager.GetTourDetail(tourID);
-                    if ((objTour.ScheduleName != null) && (objTour.ScheduleName != ""))
+                    if ((objTour.ScheduleName != null) && (!string.IsNullOrWhiteSpace(objTour.ScheduleName)))
                     {
                         txtTourName.Text = objTour.ScheduleName;
                         TourID = objTour.TourID;
@@ -1234,7 +1212,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancelGroupPopup_Click(object sender, EventArgs e)
         {
-            this.NavigatingToAddImportPopupFromGroupPopup(null);
+            this.GroupPopupToAddImportNavigation(null, isCancel:true);
         }        
 
         protected void btnSelectGroup_Click(object sender, EventArgs e)
@@ -1249,7 +1227,7 @@ namespace ATI.Loyalty.WebApp
                     .ToList<GroupModel>();
             }
 
-            this.NavigatingToAddImportPopupFromGroupPopup(UserSelectedGroupModels);
+            this.GroupPopupToAddImportNavigation(UserSelectedGroupModels);
         }
 
         protected void btnSaveGroup_Click(object sender, EventArgs e)
@@ -1308,10 +1286,9 @@ namespace ATI.Loyalty.WebApp
                 DataListItem data = (DataListItem)(((System.Web.UI.Control)(sender)).Parent);
                 HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
                 int.TryParse(hdnDataKeyValue.Value, out var groupId);
-                uc_GroupSearchView.GroupMasterIds.Remove(groupId);
-                uc_GroupSearchView.btnSearchResult_Click(null, null);
                 UserSelectedGroupModels.RemoveAll(x => x.GroupMasterID.Equals(groupId));
                 this.UpdateSelectedGroupList(UserSelectedGroupModels);
+                uc_GroupSearchView.btnSearchResult_Click(null, null);
             }
             catch (Exception ex)
             {
@@ -1322,7 +1299,6 @@ namespace ATI.Loyalty.WebApp
         protected void btnAddGroup_Click(object sender, EventArgs e)
         {
             lblListMessage.Text = string.Empty;
-            uc_GroupSearchView.SelectedGroups = null;
             uc_GroupSearchView.btnSearchResult_Click(sender, e);            
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAddOrImportPopup');", true);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
@@ -1349,7 +1325,6 @@ namespace ATI.Loyalty.WebApp
                 {
                     lblListMessage.Text = PLEASE_SELECT_CSV;
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
-                    //ScriptManager.RegisterStartupScript(Page, GetType(), MY_FUN1, "PopDialog('#dialogAddAccesspage');", true);
                     return;
                 }
                 if (radBtnAccessType.Items.OfType<ListItem>().Count(x => x.Selected) <= 0)
@@ -1368,12 +1343,6 @@ namespace ATI.Loyalty.WebApp
                     {
                         objDictionary = new Dictionary<string, BlockAllocation>();
                     }
-                    //if (string.IsNullOrWhiteSpace(txtBlockCount.Text) || Convert.ToInt32(txtBlockCount.Text) == 0)
-                    //{
-                    //    lblListMessage.Text = string.Format(SEAT_NOT_AVAILABLE_FOR_N_PLAYERS, playerIds.Count());
-                    //    ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
-                    //    return;
-                    //}
                     foreach (var playerId in playerIds)
                     {
                         PlayerID = _dal.GetPlayerID(playerId.Trim());
@@ -1528,8 +1497,7 @@ namespace ATI.Loyalty.WebApp
                     AllocationStatusID = 6,
                     AllocationCount = 1
                 };
-                //GetPlayerID, CheckPlayerCounts
-
+                
                 if (PlayerID != 0)
                 {
                     PlayerCounts = _dal.CheckPlayerCounts(txtPlayerId.Text.Trim(), eventScheduleBlockID);
@@ -1625,7 +1593,6 @@ namespace ATI.Loyalty.WebApp
                 lblListMessage.Text = Localize("lblPlayerIdReqErrMsg");
                 return;
             }
-            // string finalUniversalPlayerID = StringModifier.AdjustUniversalPlayerIdLength(txtFindPlayerId.Text.Trim());
             DataSet ds = _dal.GetPlayerListStatus(eventScheduleBlockID, txtPlayerId.Text.Trim());
             if (ds != null && ds.Tables[0].Rows.Count > 0)
             {
@@ -1655,8 +1622,8 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private void BindWaitingList()
         {
-            lblError.Text = "";
-            lblMessage.Text = "";
+            lblError.Text = string.Empty;
+            lblMessage.Text = string.Empty;
             List<EventScheduleWaitList> lst = new List<EventScheduleWaitList>();
             lst = _eventBlockManager.GetEventBlocksWaitList(eventScheduleBlockID);
 
@@ -1695,7 +1662,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                lblError.Text = "";
+                lblError.Text = string.Empty;
                 List<EventScheduleWaitList> lst = new List<EventScheduleWaitList>();
                 lst = _eventBlockManager.GetEventBlocksPlayerListSearch(eventScheduleBlockID, searchtext);
 
@@ -1789,7 +1756,7 @@ namespace ATI.Loyalty.WebApp
                     Session["AvailableCount"] = txtAvailable.Text;
                     if (lstBlockDetails[0].OfferlevelID == 0)
                     {
-                        txtOffer.Text = "";
+                        txtOffer.Text = string.Empty;
                         btnAddChange.Enabled = false;
                     }
                     else if (lstBlockDetails[0].OfferlevelID == 1 || lstBlockDetails[0].OfferlevelID == 2)
@@ -2010,24 +1977,22 @@ namespace ATI.Loyalty.WebApp
                 selectedGroupModels = new List<GroupModel>();
                 if (!selectedGroups.IsNullOrEmpty())
                 {
-                    uc_GroupSearchView.GroupMasterIds = selectedGroups.Select(x => x.GroupMasterID).ToList<int>();
                     selectedGroups.ForEach(x =>
                     {
-                        selectedGroupModels.Add(new GroupModel() 
-                        { 
-                            GroupMasterID = x.GroupMasterID, 
+                        selectedGroupModels.Add(new GroupModel()
+                        {
+                            GroupMasterID = x.GroupMasterID,
                             GroupName = x.GroupName,
                         });
-                    });                    
-                }
-                else
-                {
-                    uc_GroupSearchView.GroupMasterIds = new List<int>();
+                    });
                 }
 
-                DatabaseSavedSelectedGroupModels = selectedGroupModels;
+                UserSelectedGroupModels = DatabaseSavedSelectedGroupModels = selectedGroupModels;
             }
 
+            uc_GroupSearchView.GroupMasterIds = selectedGroupModels.IsNullOrEmpty() ? 
+                new List<int>()
+                : selectedGroupModels.Select(x => x.GroupMasterID).ToList<int>();
             this.UpdateGroupDDL(selectedGroupModels);
         }
 
@@ -2207,7 +2172,7 @@ namespace ATI.Loyalty.WebApp
             PatronOffer patronOffer = null;
             List<EventBlockDetail> lstBlockDetails = new List<EventBlockDetail>();
             lstBlockDetails = _eventBlockManager.GetEventBlockDetail(eventScheduleBlockID, sqlConnectionObj: sqlConnectionObj, sqlTransaction: sqlTransaction);
-            DataSet dsOfferDetail = _objOffer.GetOfferDetail(0, lstBlockDetails[0].OfferID, "", sqlConnectionObj: sqlConnectionObj, sqlTransaction: sqlTransaction);
+            DataSet dsOfferDetail = _objOffer.GetOfferDetail(0, lstBlockDetails[0].OfferID, string.Empty, sqlConnectionObj: sqlConnectionObj, sqlTransaction: sqlTransaction);
             objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
             if (dsOfferDetail.HasData(0))
@@ -2473,14 +2438,21 @@ namespace ATI.Loyalty.WebApp
             return haveRemovalGroupPlayers;
         }
 
-        private void NavigatingToAddImportPopupFromGroupPopup(List<GroupModel> selectedGroupModels)
+        private void GroupPopupToAddImportNavigation(List<GroupModel> selectedGroupModels, bool isCancel = false)
         {
             this.uc_GroupSearchView.ResetGroupSearch();
             this.BindInvitedPlayers(eventScheduleBlockID);
             this.lblListMessage.Text = string.Empty;
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
             this.BindData();
-            this.UpdateSelectedGroupList(selectedGroupModels);
+            if (isCancel)
+            {
+                this.uc_GroupSearchView.SelectedGroups.RemoveAll(x => !this.uc_GroupSearchView.GroupMasterIds.Contains(x.GroupMasterID));
+            }
+            else
+            {
+                this.UpdateSelectedGroupList(selectedGroupModels);
+            }
         }
 
         #endregion
@@ -2492,7 +2464,7 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         public void CloseOfferSearchPopup()
         {
-            lblMessage.Text = "";
+            lblMessage.Text = string.Empty;
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divOfferSearchPopup');", true);
         }
 
