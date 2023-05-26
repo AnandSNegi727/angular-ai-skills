@@ -678,17 +678,17 @@ namespace BUSINESS.DAL
                         EventScheduleWaitList data = new EventScheduleWaitList
                         {
                             BlockAllocationID = DataParser.GetSafeLong(reader, "BlockAllocationID", 0),
-                            TransactionId = DataParser.GetSafeLong(reader, "TransactionID", 0),
                             Name = DataParser.GetSafeString(reader, "FirstName", string.Empty) + " " + DataParser.GetSafeString(reader, "LastName", string.Empty),
                             PlayerID = DataParser.GetSafeLong(reader, "PlayerID", 0),
                             UniversalPlayerID = DataParser.GetSafeString(reader, "UniversalPlayerID", string.Empty),
                             TierName = DataParser.GetSafeString(reader, "TierName", string.Empty),
-                            AllocationStatus = DataParser.GetSafeString(reader, "AllocationStatus", string.Empty),
                             DateWaitList = DataParser.GetSafeString(reader, "DateWaitList", string.Empty),
+                            AllocationStatus = DataParser.GetSafeString(reader, "AllocationStatus", string.Empty),
                             City = DataParser.GetSafeString(reader, "City", string.Empty),
                             State = DataParser.GetSafeString(reader, "StateCodeDesc", string.Empty),
                             PhoneNumber = DataParser.GetSafeString(reader, "PhoneNumber", string.Empty),
-                            Check = false
+                            GroupName = DataParser.GetSafeString(reader, "GroupName", string.Empty),
+                            Check = false,                            
                         };
                         objList.Add(data);
                     }
