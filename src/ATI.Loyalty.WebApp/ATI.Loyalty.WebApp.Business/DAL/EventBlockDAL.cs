@@ -1,4 +1,5 @@
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
@@ -634,16 +635,21 @@ namespace BUSINESS.DAL
                             Check = false,
                             GroupName = DataParser.GetSafeString(reader, "GroupName", string.Empty)
                         };
-                        objList.Add(data);
+                        objList.Add(data);                        
                     }
                     #endregion
 
-                    reader.Close();
+                    reader.Close();                    
+                }
+
+                if (!objList.IsNullOrEmpty())
+                {
+                    objList = objList.OrderBy(x => x.BlockAllocationID).Reverse().ToList<EventScheduleWaitList>(); 
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetEventBlocksWaitList", "EventBlockDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetEventBlocksWaitList", "EventBlockDAL", ex.ToString());
             }
             return objList;
         }
@@ -694,12 +700,17 @@ namespace BUSINESS.DAL
                     }
                     #endregion
 
-                    reader.Close();
+                    reader.Close();                    
+                }
+
+                if (!objList.IsNullOrEmpty())
+                {
+                    objList = objList.OrderBy(x => x.BlockAllocationID).Reverse().ToList<EventScheduleWaitList>(); 
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetEventBlocksWaitList", "EventBlockDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetEventBlocksWaitList", "EventBlockDAL", ex.ToString());
             }
             return objList;
         }
