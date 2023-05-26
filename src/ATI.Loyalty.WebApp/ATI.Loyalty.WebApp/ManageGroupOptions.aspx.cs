@@ -2252,6 +2252,7 @@ namespace ATI.Loyalty.WebApp
             txtNotesTransportation.Enabled = true;
             GroupTransportationIdToUpdate = 0;
             ResetFileAttachmentViewState();
+            SetAttachmentButtonText();
         }
         private bool ValidateTransportationControls()
         {
@@ -2543,6 +2544,7 @@ namespace ATI.Loyalty.WebApp
             txtEventActivities.Enabled = true;
             GroupOtherBenefitIdToUpdate = 0;
             ResetFileAttachmentViewState();
+            SetAttachmentButtonText();
         }
         private void BindOtherNShowControls(int masterGroupId, int benefitId)
         {
@@ -3108,7 +3110,7 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     groupFileAttachmentsTrans = GetGroupFileAttachments(GroupBenefitID, GroupTransportationIdToUpdate);                    
-                }
+                }                
                 Session[FILE_ATTACHMENTS] = groupFileAttachmentsTrans;
                 GroupAttachmentGridviewBinding(groupFileAttachmentsTrans);
                 upAttachement.Update();
@@ -3206,6 +3208,7 @@ namespace ATI.Loyalty.WebApp
             {
                 GetPopUpAfterpostBack(CommandArgumentsId);
                 SetUnsavedChangesMessage();
+                gvGroupAttachement_SelectedIndexChanged(null, null);
                 if (GridRowIndex != -1)
                 {
                     if (CommandArgumentsId == CATERING_BENEFIT_ID)
