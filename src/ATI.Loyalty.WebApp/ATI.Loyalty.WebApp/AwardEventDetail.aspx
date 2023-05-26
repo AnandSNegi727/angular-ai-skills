@@ -684,35 +684,33 @@
                                                             <span>Import Players</span>
                                                             <asp:FileUpload runat="server" ID="fuAddAccessList" CssClass="form-control  form-control-sm setHeight" />
                                                         </div>
-
-                                                        <div class="col col-md mt-4">
-                                                            <asp:LinkButton ID="lbDownloadSampleXls" runat="server" Font-Underline="true" OnClick="lbDownloadSampleXls_Click" Text="<%$Resources:DOWNLOAD_SAMPLE %>"></asp:LinkButton>
+                                                 <div class="col col-md mt-4">
+                                                            <a href="SampleDownloads/Event/PlayerListSample.xlsx" style="cursor: pointer; text-decoration: underline;" target="_blank">Download Sample (xlsx)</a>
                                                         </div>
                                                     </div>
-                                                    
-                                                        <div class="row">
-                                                            <div class="form-group col-6 col-md-6">
-                                                                <span>Add Players</span>
-                                                                <asp:TextBox runat="server" ID="txtPlayerId" CssClass="form-control form-control-sm" Text="" PlaceHolder="Player Id" AutoCompleteType="Disabled" />
-                                                            </div>
+                                                    <div class="row">
+                                                        <div class="form-group col-6 col-md-6">
+                                                            <span>Add Players</span>
+                                                            <asp:TextBox runat="server" ID="txtPlayerId" CssClass="form-control form-control-sm" Text="" PlaceHolder="Player Id" AutoCompleteType="Disabled" />
+                                                        </div>
 
-                                                            <div class="form-group col-3 col-md-3 mt-3 pt-1">
-                                                                <asp:Button ID="imgBtnAddPlayerSave" OnClick="imgBtnAddPlayerSave_OnClick" runat="server"
-                                                                    Text="Add Player" CssClass="btn btn-sm btn-primary sameBtnSize" />
-                                                            </div>
+                                                        <div class="form-group col-3 col-md-3 mt-3 pt-1">
+                                                            <asp:Button ID="imgBtnAddPlayerSave" OnClick="imgBtnAddPlayerSave_OnClick" runat="server"
+                                                                Text="Add Player" CssClass="btn btn-sm btn-primary sameBtnSize" />
                                                         </div>
-                                                       
-                                                        <div class="row form-group align-items-center" id="divAddRemoveGroups" runat="server">
-                                                            <div class="form-group col-6 col-md-6">
-                                                                <uc:ucCustom runat="server" ID="ucGroups"
-                                                                    DeleteVisible="true"
-                                                                    RepeatColumns="5" OnDeleting="ucGroups_Deleting" />
-                                                            </div>
-                                                            <div class="form-group col-6 col-md-6">
-                                                                <asp:Button ID="btnAddRemoveGroups" OnClick="btnAddRemoveGroups_Click" runat="server"
-                                                                    Text="<%$Resources:Global, ADD_REMOVE_GROUPS %>" CssClass="btn btn-sm btn-primary" style="white-space: pre-line;"/>
-                                                            </div>
+                                                    </div>
+
+                                                    <div class="row form-group align-items-center" id="divAddRemoveGroups" runat="server">
+                                                        <div class="form-group col-6 col-md-6">
+                                                            <uc:ucCustom runat="server" ID="ucGroups"
+                                                                DeleteVisible="true"
+                                                                RepeatColumns="5" OnDeleting="ucGroups_Deleting" />
                                                         </div>
+                                                        <div class="form-group col-6 col-md-6">
+                                                            <asp:Button ID="btnAddRemoveGroups" OnClick="btnAddRemoveGroups_Click" runat="server"
+                                                                Text="<%$Resources:Global, ADD_REMOVE_GROUPS %>" CssClass="btn btn-sm btn-primary" style="white-space: pre-line;"/>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </ContentTemplate>
                                         </asp:UpdatePanel>
