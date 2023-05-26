@@ -367,7 +367,7 @@
     <value>Error while assigning/removing offers from player(s) of group(s).</value>
   </data>
   <data name="PlayersAssignedRemovedSuccessfully" xml:space="preserve">
-    <value>Groups Saved Successfully.</value>
+    <value>Groups saved Successfully.</value>
   </data>
   <data name="Select_Unselect_Groups" xml:space="preserve">
     <value>Please select at least one group to add in event block.</value>

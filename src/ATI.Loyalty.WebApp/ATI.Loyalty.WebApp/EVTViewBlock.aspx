@@ -265,6 +265,16 @@
             $("#divFailModalPopup").modal({ backdrop: 'static', keyboard: false });
         }
 
+        function ShowSelectLoadButton() {
+            document.getElementById("authorizingSelect").style.display = "block";
+            document.getElementById("<%=btnSelect.ClientID%>").style.display = "none";
+        }
+
+        function ShowSaveLoadButton() {
+            document.getElementById("authorizingSave").style.display = "block";
+            document.getElementById("<%=btnSaveGroups.ClientID%>").style.display = "none";
+        }
+
         function HideModelPopUp(divId) {
             parent.hideModalPopup(divId);
         }
@@ -741,7 +751,12 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-md-8 offset-md-2">
-                                            <asp:Button ID="btnSaveGroups" OnClick="btnSaveGroup_Click" Text="<%$Resources:btnSaveTxt %>" CssClass="btn btn-sm btn-success" runat="server"/>
+                                            <button class="btn btn-sm btn-success w-auto h-auto pull-right" id="authorizingSave" style="display: none" disabled>
+                                            <span class="spinner-border spinner-border-sm"></span>
+                                            Save
+                                        </button>
+
+                                            <asp:Button ID="btnSaveGroups" OnClientClick="ShowSaveLoadButton();" OnClick="btnSaveGroup_Click" Text="<%$Resources:btnSaveTxt %>" CssClass="btn btn-sm btn-success" runat="server"/>
                                         </div>
                                         
                                     </div>                                    
@@ -804,7 +819,11 @@
                         <div class="row">
                             <div class="col-12 text-right">
                                 <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:Global,Cancel %>" ToolTip="<%$Resources:Global,Cancel %>" />
-                                <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClick="btnSelectGroup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Global,Select %>" ToolTip="<%$Resources:Global,Select %>" />
+                                <button class="btn btn-secondary w-auto h-auto pull-right" id="authorizingSelect" style="display: none" disabled>
+                                            <span class="spinner-border spinner-border-sm"></span>
+                                            Select
+                                        </button>
+                                <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClientClick="ShowSelectLoadButton();" OnClick="btnSelectGroup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Global,Select %>" ToolTip="<%$Resources:Global,Select %>" />
                             </div>
                         </div>
                     </div>
