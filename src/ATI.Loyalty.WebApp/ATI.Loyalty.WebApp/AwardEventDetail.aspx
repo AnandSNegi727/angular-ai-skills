@@ -25,9 +25,14 @@
         .setHeight {
             height: 35px !important;
         }
+
         .input-group-text {
             font-size: .875rem !important;
             z-index: 0 !important;
+        }
+        #download {
+            cursor: pointer; 
+            text-decoration: underline;
         }
     </style>
 
@@ -684,8 +689,8 @@
                                                             <span>Import Players</span>
                                                             <asp:FileUpload runat="server" ID="fuAddAccessList" CssClass="form-control  form-control-sm setHeight" />
                                                         </div>
-                                                 <div class="col col-md mt-4">
-                                                            <a href="SampleDownloads/Event/PlayerListSample.xlsx" style="cursor: pointer; text-decoration: underline;" target="_blank">Download Sample (xlsx)</a>
+                                                        <div class="col col-md mt-4">
+                                                            <a href="SampleDownloads/Event/PlayerListSample.xlsx" id="download" target="_blank">Download Sample (xlsx)</a>
                                                         </div>
                                                     </div>
                                                     <div class="row">
@@ -708,7 +713,7 @@
                                                         </div>
                                                         <div class="form-group col-6 col-md-6">
                                                             <asp:Button ID="btnAddRemoveGroups" OnClick="btnAddRemoveGroups_Click" runat="server"
-                                                                Text="<%$Resources:Global, ADD_REMOVE_GROUPS %>" CssClass="btn btn-sm btn-primary" style="white-space: pre-line;"/>
+                                                                Text="<%$Resources:Global, ADD_REMOVE_GROUPS %>" CssClass="btn btn-sm btn-primary" Style="white-space: pre-line;" />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -739,7 +744,7 @@
                                                 <div class="row">
                                                     <div class="col-12">
                                                         <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" CheckBoxVisible="true" PageSize="5" DisableStartDate="true" DisableEndDate="true"
-                                                            PositiveActionVisible="false" StatusVisible="true" StatusEnabled="false" StatusDataColumnVisible="false" DownloadVisible="false" IsLandingPage="false"/>
+                                                            PositiveActionVisible="false" StatusVisible="true" StatusEnabled="false" StatusDataColumnVisible="false" DownloadVisible="false" IsLandingPage="false" />
                                                     </div>
                                                 </div>
                                                 <div class="row">
