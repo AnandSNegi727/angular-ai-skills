@@ -25,12 +25,11 @@
         .setHeight {
             height: 35px !important;
         }
-
         .input-group-text {
             font-size: .875rem !important;
             z-index: 0 !important;
         }
-        #download {
+        .samplefiledownload {
             cursor: pointer; 
             text-decoration: underline;
         }
@@ -690,7 +689,7 @@
                                                             <asp:FileUpload runat="server" ID="fuAddAccessList" CssClass="form-control  form-control-sm setHeight" />
                                                         </div>
                                                         <div class="col col-md mt-4">
-                                                            <a href="SampleDownloads/Event/PlayerListSample.xlsx" id="download" target="_blank">Download Sample (xlsx)</a>
+                                                            <a href="SampleDownloads/Event/PlayerListSample.xlsx" CssClass="samplefiledownload" target="_blank">Download Sample (xlsx)</a>
                                                         </div>
                                                     </div>
                                                     <div class="row">
