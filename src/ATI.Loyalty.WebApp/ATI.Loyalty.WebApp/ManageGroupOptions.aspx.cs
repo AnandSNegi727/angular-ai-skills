@@ -1,24 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Globalization;
-using System.Linq;
-using System.Reflection;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+﻿using Api.ResponseModel;
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
-using ATI.Loyalty.Models.BO.Group;
+using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
-using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BucketApiEnums;
 using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Helpers;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.Models.BO.GroupsAndRewards;
+using ATI.Loyalty.Models.Constants;
 using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using ATI.Loyalty.Rewards.DAL;
-using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
@@ -27,17 +22,18 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utils;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
-using BUSINESS.Utility;
 using Entity;
-using Api.ResponseModel;
-using CommonSharedRef = ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Models.BO.GroupsAndRewards;
-using ATI.Loyalty.Common.Shared.Helpers;
-using ATI.Loyalty.Models.Constants;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
 using System.IO;
-using System.Net;
+using System.Linq;
+using System.Reflection;
 using System.Web;
-using Ati.Buckets.Models.Enums;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using CommonSharedRef = ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -51,15 +47,12 @@ namespace ATI.Loyalty.WebApp
         private const string MASTER_EVENT_NAME = "MasterEventName";
         private const string EVENT_MASTER_ID = "EventMasterID";
         private const string EVENT_NAME = "EventName";
-        private const string EVENT_ID = "EventID";
-        private const string EVENT_BLOCK_ID = "EventBlockID";
+        private const string EVENT_SCHEDULE_ID = "EventScheduleID";
+        private const string EVENT_SCHEDULE_BLOCK_ID = "EventScheduleBlockID";
         private const string BLOCK_NAME = "BlockName";
         private const string BENEFITID = "BenefitID";
         private const string BENEFITNAME = "BenefitName";
         private const string IsConfigured = "IsConfigured";
-        private const string STARTDATE = "EndDate";
-        private const string ENDDATE = "EndDate";
-        private const string ATTACHMENT = "Attachment";
         private const string FILE_ATTACHMENTS = "FileAttachments";
         private const string ADD_ATTACHMENT = "AddAttachment";
         private const string CATERING_BENEFIT_ID = "1";
@@ -69,8 +62,6 @@ namespace ATI.Loyalty.WebApp
         #endregion
 
         #region Variable Declaration
-        //private GroupPermissionInfo _groupPermission;
-        //private SessionInfo _sessionInfo;
         private string DATE_FORMAT;
         private string validFromDate;
         private string validToDate;
@@ -88,7 +79,6 @@ namespace ATI.Loyalty.WebApp
         GroupPermissionInfo _objGroupPermission;
 
         private readonly BucketPermissionDal _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.LOYALTYCONNSTRING);
-
         private EventBlockManager _eventBlockManager = new EventBlockManager();
 
         #endregion
@@ -422,7 +412,6 @@ namespace ATI.Loyalty.WebApp
                             long? EventScheduleId = lstBlockDetails?.FirstOrDefault().EventScheduleID;
                             List<EventScheduleOneTime> lsteventSchedule = new EventManagementDal().GetOneTimeEventSchedule(EventScheduleId);
                             long? eventMasterId = lsteventSchedule.FirstOrDefault().MasterEventID;
-
                             if (eventMasterId != null)
                             {
                                 if (!(eventMasterId.Value.ToString() == ddlEvent.SelectedItem.Value)
@@ -717,24 +706,17 @@ namespace ATI.Loyalty.WebApp
                             {
 
                                 List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(selectedBenefit.OtherBenefitTypeID.Value);
-
                                 long? EventScheduleId = lstBlockDetails?.FirstOrDefault().EventScheduleID;
-
                                 List<EventScheduleOneTime> lsteventSchedule = new EventManagementDal().GetOneTimeEventSchedule(EventScheduleId);
-
                                 long? eventMasterId = lsteventSchedule.FirstOrDefault().MasterEventID;
-
                                 if (eventMasterId != null)
                                 {
                                     BindEvents();
                                     ddlEvent.SelectedIndex = ddlEvent.Items.IndexOf(ddlEvent.Items.FindByValue(eventMasterId.Value.ToString()));
                                     BindEventSchedules(eventMasterId.Value);
-
                                     ddlEBSchedule.SelectedIndex = ddlEBSchedule.Items.IndexOf(ddlEBSchedule.Items.FindByValue(EventScheduleId.Value.ToString()));
-                                    BindEventBlocks(eventMasterId.Value, EventScheduleId.Value);
-
+                                    BindEventBlocks(EventScheduleId.GetValueOrDefault());
                                     ddlBlock.SelectedIndex = ddlBlock.Items.IndexOf(ddlBlock.Items.FindByValue(selectedBenefit.OtherBenefitTypeID.Value.ToString()));
-
                                 }
                             }
                             else if (benefit.IsConfigurable)
@@ -911,16 +893,16 @@ namespace ATI.Loyalty.WebApp
                 {
                     var _objEventManagementDal = new EventManagementDal();
                     var dsMasterEventDetails = _objEventManagementDal.GetMasterEventDetailsByMasterEventId(masterEventId, 0);
-                    if (dsMasterEventDetails != null && dsMasterEventDetails.Tables.Count > 1 && dsMasterEventDetails.Tables[1] != null && dsMasterEventDetails.Tables[1].Rows.Count > 0)
+                    if (dsMasterEventDetails.HasData(1))
                     {
-                        UIUtility.BindDropDown(ddlEBSchedule, dsMasterEventDetails.Tables[1].AsEnumerable().OrderBy(row => row.Field<String>(EVENT_NAME)).CopyToDataTable(), EVENT_NAME, EVENT_ID);
+                        UIUtility.BindDropDown(ddlEBSchedule, dsMasterEventDetails.Tables[1].AsEnumerable().OrderBy(row => row.Field<String>(EVENT_NAME)).CopyToDataTable(), EVENT_NAME, EVENT_SCHEDULE_ID);
                     }
                     else
                     {
                         ddlEBSchedule.Items.Insert(0, new ListItem() { Text = GlobalConstants.SELECT, Value = GlobalConstants.NEGONE });
                     }
                 }
-                BindEventBlocks(masterEventId, Convert.ToInt64(GlobalConstants.NEGONE));
+                BindEventBlocks(Convert.ToInt64(GlobalConstants.NEGONE));
             }
             catch (Exception ex)
             {
@@ -931,28 +913,24 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// Bind Event's Schedules and Blocks
         /// </summary>
-        private void BindEventBlocks(long masterEventId, long eventId)
+        private void BindEventBlocks(long eventScheduleId)
         {
             try
             {
                 ddlBlock.Items.Clear();
-                if (masterEventId == Convert.ToInt64(GlobalConstants.NEGONE) || eventId == Convert.ToInt64(GlobalConstants.NEGONE))
+                if (eventScheduleId == Convert.ToInt64(GlobalConstants.NEGONE))
                 {
                     ddlBlock.Items.Insert(0, new ListItem() { Text = GlobalConstants.SELECT, Value = GlobalConstants.NEGONE });
                 }
                 else
                 {
                     var _objEventManagementDal = new EventManagementDal();
-                    var dsMasterEventDetails = _objEventManagementDal.GetMasterEventDetailsByMasterEventId(masterEventId, 0);
-                    if (dsMasterEventDetails != null && dsMasterEventDetails.Tables.Count > 2 && dsMasterEventDetails.Tables[2] != null
-                         && dsMasterEventDetails.Tables[2].AsEnumerable().Where(row => row.Field<long>(EVENT_ID) == eventId).Count() > 0)
+                    List<EventScheduleOneTime> lstEventSchedule = new List<EventScheduleOneTime>();
+                    lstEventSchedule = _objEventManagementDal.GetoneTimeScheduleBlock(eventScheduleId);
+                    if (!lstEventSchedule.IsNullOrEmpty())
                     {
-                        DataTable dtFiltered = dsMasterEventDetails.Tables[2].AsEnumerable().Where(row => row.Field<long>(EVENT_ID) == eventId).OrderBy(row => row.Field<String>(BLOCK_NAME))?.CopyToDataTable();
-                        if (dtFiltered != null)
-                        {
-                            UIUtility.BindDropDown(ddlBlock, dtFiltered, BLOCK_NAME, EVENT_BLOCK_ID);
-                            return;
-                        }
+                        UIUtility.BindDropDown(ddlBlock, lstEventSchedule.OrderBy(x => x.BlockName).ToList<EventScheduleOneTime>(), BLOCK_NAME, EVENT_SCHEDULE_BLOCK_ID);
+                        return;
                     }
                     ddlBlock.Items.Insert(0, new ListItem() { Text = GlobalConstants.SELECT, Value = GlobalConstants.NEGONE });
                 }
@@ -1159,7 +1137,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void ddlEBSchedule_SelectedIndexChanged(object sender, EventArgs e)
         {
-            BindEventBlocks(Convert.ToInt64(ddlEvent.SelectedValue), Convert.ToInt64(ddlEBSchedule.SelectedValue));
+            BindEventBlocks(Convert.ToInt64(ddlEBSchedule.SelectedValue));
         }
 
         /// <summary>
@@ -1251,7 +1229,6 @@ namespace ATI.Loyalty.WebApp
                             ddlEvent.ClearSelection();
                             ddlEBSchedule.ClearSelection();
                             ddlBlock.ClearSelection();
-
                             divEventBlocks.Visible = false;
                         }
                         else if (item.Text.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()))
@@ -1357,10 +1334,8 @@ namespace ATI.Loyalty.WebApp
                         else if (item.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
                         {
                             if (ddlBlock.SelectedValue != GlobalConstants.NEGONE)
-
                             {
                                 groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(ddlBlock.SelectedValue) });
-
                             }
 
                         }//Add GroupMultiplier
