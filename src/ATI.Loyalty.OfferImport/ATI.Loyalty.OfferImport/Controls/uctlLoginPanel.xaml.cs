@@ -152,6 +152,7 @@ namespace ATI.Loyalty.OfferImport.Controls
                     });
                 }
                 LstDomainName.ItemsSource = domains;
+                LstDomainName.SelectedItem = domains[0];
             }
             catch (Exception ex)
             {
