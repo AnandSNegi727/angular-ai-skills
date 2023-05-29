@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<<<<<<<< HEAD:src/ATI.Loyalty.Doorman/Source/ATI.Loyalty.Doorman.Client/Service References/DoormanService/DoormanService4.xsd
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:import schemaLocation="http://localhost:9917/DoormanService?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Enums" />
-========
-<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://localhost:9917/LoungeService?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Enums" />
->>>>>>>> origin/master:src/ATI.Loyalty.Doorman/Source/ATI.Loyalty.Doorman.Client/Service References/DoormanService/LoungeService1.xsd
   <xs:complexType name="ApplicationData">
     <xs:complexContent mixed="false">
       <xs:extension base="tns:BaseResponse">
