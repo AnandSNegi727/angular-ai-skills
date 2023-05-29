@@ -1,4 +1,5 @@
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
@@ -634,16 +635,21 @@ namespace BUSINESS.DAL
                             Check = false,
                             GroupName = DataParser.GetSafeString(reader, "GroupName", string.Empty)
                         };
-                        objList.Add(data);
+                        objList.Add(data);                        
                     }
                     #endregion
 
-                    reader.Close();
+                    reader.Close();                    
+                }
+
+                if (!objList.IsNullOrEmpty())
+                {
+                    objList = objList.OrderBy(x => x.BlockAllocationID).Reverse().ToList<EventScheduleWaitList>(); 
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetEventBlocksWaitList", "EventBlockDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetEventBlocksWaitList", "EventBlockDAL", ex.ToString());
             }
             return objList;
         }
@@ -678,28 +684,33 @@ namespace BUSINESS.DAL
                         EventScheduleWaitList data = new EventScheduleWaitList
                         {
                             BlockAllocationID = DataParser.GetSafeLong(reader, "BlockAllocationID", 0),
-                            TransactionId = DataParser.GetSafeLong(reader, "TransactionID", 0),
                             Name = DataParser.GetSafeString(reader, "FirstName", string.Empty) + " " + DataParser.GetSafeString(reader, "LastName", string.Empty),
                             PlayerID = DataParser.GetSafeLong(reader, "PlayerID", 0),
                             UniversalPlayerID = DataParser.GetSafeString(reader, "UniversalPlayerID", string.Empty),
                             TierName = DataParser.GetSafeString(reader, "TierName", string.Empty),
-                            AllocationStatus = DataParser.GetSafeString(reader, "AllocationStatus", string.Empty),
                             DateWaitList = DataParser.GetSafeString(reader, "DateWaitList", string.Empty),
+                            AllocationStatus = DataParser.GetSafeString(reader, "AllocationStatus", string.Empty),
                             City = DataParser.GetSafeString(reader, "City", string.Empty),
                             State = DataParser.GetSafeString(reader, "StateCodeDesc", string.Empty),
                             PhoneNumber = DataParser.GetSafeString(reader, "PhoneNumber", string.Empty),
-                            Check = false
+                            GroupName = DataParser.GetSafeString(reader, "GroupName", string.Empty),
+                            Check = false,                            
                         };
                         objList.Add(data);
                     }
                     #endregion
 
-                    reader.Close();
+                    reader.Close();                    
+                }
+
+                if (!objList.IsNullOrEmpty())
+                {
+                    objList = objList.OrderBy(x => x.BlockAllocationID).Reverse().ToList<EventScheduleWaitList>(); 
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetEventBlocksWaitList", "EventBlockDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetEventBlocksWaitList", "EventBlockDAL", ex.ToString());
             }
             return objList;
         }

@@ -156,7 +156,7 @@
                             <div class="row justify-content-around pt-4">
                                 <div class="col-4 border border-Black justify-content-center text-center">
                                     <asp:Label ID="lblRevenueOnGrid" runat="server" style="font-weight:700;" Text="<%$Resources:Revenue%>" Visible ="false"></asp:Label>
-                                    <cgv:uc_CustomGridview ID="revenueGrid" runat="server" Height="350px" Width="100%" OnRowDataBound="revenueGrid_RowDataBound" ActionVisible="false" PositiveActionVisible="false" NegativeActionVisible="false" OnPageIndexChanging="revenueGrid_PageIndexChanging"/>
+                                    <cgv:uc_CustomGridview ID="revenueGrid" runat="server" Height="350px" Width="100%" ShowFooter="false" OnRowDataBound="revenueGrid_RowDataBound" ActionVisible="false" PositiveActionVisible="false" NegativeActionVisible="false" OnPageIndexChanging="revenueGrid_PageIndexChanging"/>
                                 </div>
                                 <div class="col-2">
                                     <div class="span6">
@@ -166,7 +166,7 @@
                                 </div>
                                 <div class="col-4 border border-Black justify-content-center text-center">
                                     <asp:Label ID="lblExpenseOnGrid" runat="server" style="font-weight:700;" Text="<%$Resources:Expense%>" Visible ="false"></asp:Label>
-                                    <cgv:uc_CustomGridview ID="expenseGrid" runat="server" Height="350px" Width="100%" OnRowDataBound="expenseGrid_RowDataBound" ActionVisible="false" PositiveActionVisible="false" NegativeActionVisible="false" OnPageIndexChanging="expenseGrid_PageIndexChanging"/>
+                                    <cgv:uc_CustomGridview ID="expenseGrid" runat="server" Height="350px" Width="100%" OnRowDataBound="expenseGrid_RowDataBound" ShowFooter="false" ActionVisible="false" PositiveActionVisible="false" NegativeActionVisible="false" OnPageIndexChanging="expenseGrid_PageIndexChanging"/>
                                 </div>
                             </div>
                             <div class="row pt-3">

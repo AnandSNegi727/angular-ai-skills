@@ -69,7 +69,7 @@
                                                 <div class="row p-2">
 
                                                     <div id="dvGrid" class="table-responsive p-0 gridview">
-                                                        <uc2:uc_CustomGridview ID="GroupContactsGrid" runat="server" OnRowDataBound="uc_CustomGridview1_RowDataBound" OnSelectedIndexChanged="uc_CustomGridview1_SelectedIndexChanged" OnlnkDownloadClick="GroupContactsGrid_lnkDownloadClick" OnDeleting="uc_CustomGridview1_Deleting" ActionText="Delete" ActionCss="btn btn-danger" DownloadVisible="true" DownloadFileName="PointOfContact.xls"/>
+                                                        <uc2:uc_CustomGridview ID="GroupContactsGrid" runat="server" OnRowDataBound="uc_CustomGridview1_RowDataBound" OnSelectedIndexChanged="uc_CustomGridview1_SelectedIndexChanged" OnlnkDownloadClick="GroupContactsGrid_lnkDownloadClick" OnDeleting="uc_CustomGridview1_Deleting" ActionText="Delete" ActionCss="btn btn-danger" DownloadVisible="true" DownloadFileName="GroupPointOfContact.xls"/>
                                                     </div>
 
                                                 </div>
