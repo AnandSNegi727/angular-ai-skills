@@ -41,7 +41,7 @@ namespace ATI.Loyalty.OfferImport.Controls
         /// The successfull
         /// </summary>
         private const string SUCCESSFULL = "Successful";
-        
+
         /// <summary>
         /// The propertyid
         /// </summary>
@@ -79,7 +79,7 @@ namespace ATI.Loyalty.OfferImport.Controls
         /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
         void uctlLoginPanel_Loaded(object sender, RoutedEventArgs e)
         {
-            if(App.IsConnectionStringFetched)
+            if (App.IsConnectionStringFetched)
             {
                 string packUri = string.Empty;
                 if (App.LogoImage == "Loyalty")
@@ -124,7 +124,7 @@ namespace ATI.Loyalty.OfferImport.Controls
                     ErrorLoggerDal.ErrorLog("uctlLoginPanel_Loaded", OFFERUPLOADUTILITY, ex.Message);
                 }
             }
-           
+
         }
 
         /// <summary>
@@ -152,7 +152,10 @@ namespace ATI.Loyalty.OfferImport.Controls
                     });
                 }
                 LstDomainName.ItemsSource = domains;
-                LstDomainName.SelectedItem = domains[0];
+                if (domains.Count > 0)
+                {
+                    LstDomainName.SelectedItem = domains[0];
+                }
             }
             catch (Exception ex)
             {
@@ -304,12 +307,12 @@ namespace ATI.Loyalty.OfferImport.Controls
         {
             if (string.IsNullOrEmpty(UserPasswordBox.Password))
             {
-                PasswordHintText.Visibility = System.Windows.Visibility.Visible;                
+                PasswordHintText.Visibility = System.Windows.Visibility.Visible;
             }
             else
             {
                 PasswordHintText.Visibility = System.Windows.Visibility.Collapsed;
-            }            
+            }
         }
     }
 
