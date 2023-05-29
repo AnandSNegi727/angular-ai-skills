@@ -13,6 +13,7 @@ using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.SearchOptions;
 using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.CommonBase;

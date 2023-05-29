@@ -111,7 +111,7 @@ namespace ATI.Loyalty.Doorman.Client
                                        }
                                        Utility.Utility.NavigateTo(landing);
                                        App.IpAddress = IpAddress;
-                                       App.UserDefaultPropertyID = LoungeConfiguration.Instance().ConfigData.PropertyId;
+                                       App.UserDefaultPropertyID = DoormanConfiguration.Instance().ConfigData.PropertyId;
                                        App.UserName = txtUserID.Text.Trim();
                                    }
                                    else

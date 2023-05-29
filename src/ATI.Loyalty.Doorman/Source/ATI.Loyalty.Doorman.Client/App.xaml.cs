@@ -72,7 +72,7 @@ namespace ATI.Loyalty.Doorman.Client
         {
             if (!string.IsNullOrEmpty(App.UserName))
             {
-                LoungeConfiguration config = LoungeConfiguration.Instance();
+                DoormanConfiguration config = DoormanConfiguration.Instance();
                 config.LogUserLogin(App.UserName, DOORMAN, SUCCESSFULL, App.UserDefaultPropertyID, App.IpAddress, true);
                 App.UserName = null;
             }
