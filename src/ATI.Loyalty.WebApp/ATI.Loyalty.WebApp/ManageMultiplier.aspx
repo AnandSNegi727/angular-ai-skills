@@ -295,12 +295,13 @@
                                                                     </div>
 
                                                                     <div class="form-group col-6 col-md-6">
-                                                                        <uc_CDL:uc_CustomDataList runat="server" ID="ddlGroups" DeleteVisible="true" RepeatColumns="3" ControlHeight="100px" OnDeleting="ddlGroups_Deleting" />
+                                                                        <uc_CDL:uc_CustomDataList runat="server" ID="ddlGroups" DeleteVisible="true" RepeatColumns="3" ControlHeight="100px" OnDeleting="ddlGroups_Deleting" Visible="false" />
 
                                                                     </div>
 
                                                                     <div class="form-group col-3 col-md-3">
-                                                                        <asp:Button ID="btnAddRemoveGroup" runat="server" style="white-space: pre-line;" CssClass="btn btn-sm bg-info" Text="Add/Remove Group" OnClick="btnAddRemoveGroup_Click"></asp:Button>
+                                                                        <asp:LinkButton ID="lnkManageGroup" OnClick="lnkManageGroup_Click" runat="server">Manage Groups</asp:LinkButton>
+                                                                        <asp:Button ID="btnAddRemoveGroup" runat="server" style="white-space: pre-line;" CssClass="btn btn-sm bg-info" Text="Add/Remove Group" OnClick="btnAddRemoveGroup_Click" Visible="false"></asp:Button>
                                                                     </div>
                                                                 </div>
 
