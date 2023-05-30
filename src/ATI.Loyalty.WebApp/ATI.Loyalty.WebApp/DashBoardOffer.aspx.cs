@@ -847,7 +847,7 @@ namespace ATI.Loyalty.WebApp
                 bool? isPrivate = null;
                 if (Session[DEFAULT_PROP] != null)
                     defaultPropertyID = Convert.ToInt64(Session[DEFAULT_PROP]);
-                
+
                 if (isPageChanged && MasterOfferStore.Count > 0 && top <= MasterOfferStore.Count)
                 {
                     return MasterOfferStore;
@@ -1482,7 +1482,7 @@ namespace ATI.Loyalty.WebApp
                 patronOffer.TransactionDate = DateTime.Now;
                 patronOffer.Quantity = 1;
                 patronOffer.Status = 1;
-              
+
                 ConfigInfo objInfo = ConfigDetailsDAL.Get(PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD);
                 if (objInfo != null)
                 {
@@ -1926,6 +1926,8 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnRedeemOffer_Click(object sender, EventArgs e)
         {
+            pnlPopupMessage.Visible = true;
+            pnlPopupValidation.Visible = false;
             PlayerRestriction playerRestriction = PlayerRestriction(playerId, PropertyId, Restrictions.RedeemOffer, objGroupPermissionInfo.DAPOVERRIDE);
 
             if (_Temp || playerRestriction.IsRestricted || _Deceased || _Merge || Archived)
@@ -1959,8 +1961,10 @@ namespace ATI.Loyalty.WebApp
                         // From Date time comparison to current date time
                         if (fromDate >= propertyNow)
                         {
-                            string Msg = $"{Localize("REDEEM_OFFER_MSG")} {fromDate.ToString()}";
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), OFFER_ERROR, POPMESSAGE_BEGIN + Msg + POPMESSAGE_END, true);
+                            string header = Localize("WARNING");
+                            lblPopupMessage.Text = $"{Localize("REDEEM_OFFER_MSG")} {fromDate.ToString()}";
+                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "AuthorizationPopup", "ShowOfferAction('" + header + "');", true);
+
                         }
                         else
                         {
