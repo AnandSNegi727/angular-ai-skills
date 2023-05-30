@@ -77,7 +77,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The popmessage end
         /// </summary>
-        private const string POPMESSAGE_END = "', 'Warning!');";
+        private const string POPTITLE ="Warning!";
         /// <summary>
         /// The playerofferid
         /// </summary>
@@ -1926,8 +1926,6 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnRedeemOffer_Click(object sender, EventArgs e)
         {
-            pnlPopupMessage.Visible = true;
-            pnlPopupValidation.Visible = false;
             PlayerRestriction playerRestriction = PlayerRestriction(playerId, PropertyId, Restrictions.RedeemOffer, objGroupPermissionInfo.DAPOVERRIDE);
 
             if (_Temp || playerRestriction.IsRestricted || _Deceased || _Merge || Archived)
@@ -1961,9 +1959,9 @@ namespace ATI.Loyalty.WebApp
                         // From Date time comparison to current date time
                         if (fromDate >= propertyNow)
                         {
-                            string header = Localize("WARNING");
-                            lblPopupMessage.Text = $"{Localize("REDEEM_OFFER_MSG")} {fromDate.ToString()}";
-                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "AuthorizationPopup", "ShowOfferAction('" + header + "');", true);
+                            string message = $"{Localize("REDEEM_OFFER_MSG")} {fromDate.ToString()}";
+                            string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, POPTITLE, message);
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
 
                         }
                         else
