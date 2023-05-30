@@ -30,11 +30,6 @@
             font-size: .875rem !important;
             z-index: 0 !important;
         }
-
-        .samplefiledownload {
-            cursor: pointer;
-            text-decoration: underline;
-        }
     </style>
 
     <script type="text/javascript">
