@@ -77,7 +77,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The popmessage end
         /// </summary>
-        private const string POPMESSAGE_END = "', 'Warning!');";
+        private const string POPTITLE ="Warning!";
         /// <summary>
         /// The playerofferid
         /// </summary>
@@ -847,7 +847,7 @@ namespace ATI.Loyalty.WebApp
                 bool? isPrivate = null;
                 if (Session[DEFAULT_PROP] != null)
                     defaultPropertyID = Convert.ToInt64(Session[DEFAULT_PROP]);
-                
+
                 if (isPageChanged && MasterOfferStore.Count > 0 && top <= MasterOfferStore.Count)
                 {
                     return MasterOfferStore;
@@ -1482,7 +1482,7 @@ namespace ATI.Loyalty.WebApp
                 patronOffer.TransactionDate = DateTime.Now;
                 patronOffer.Quantity = 1;
                 patronOffer.Status = 1;
-              
+
                 ConfigInfo objInfo = ConfigDetailsDAL.Get(PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD);
                 if (objInfo != null)
                 {
@@ -1959,8 +1959,10 @@ namespace ATI.Loyalty.WebApp
                         // From Date time comparison to current date time
                         if (fromDate >= propertyNow)
                         {
-                            string Msg = $"{Localize("REDEEM_OFFER_MSG")} {fromDate.ToString()}";
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), OFFER_ERROR, POPMESSAGE_BEGIN + Msg + POPMESSAGE_END, true);
+                            string message = $"{Localize("REDEEM_OFFER_MSG")} {fromDate.ToString()}";
+                            string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, POPTITLE, message);
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
+
                         }
                         else
                         {
