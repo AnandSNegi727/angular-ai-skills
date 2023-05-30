@@ -50,6 +50,9 @@ namespace ATI.Loyalty.Doorman.Client.DoormanService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/LogUserLogin", ReplyAction="http://tempuri.org/IDoormanService/LogUserLoginResponse")]
         void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/VoidDoormanEntry", ReplyAction="http://tempuri.org/IDoormanService/VoidDoormanEntryResponse")]
+        bool VoidDoormanEntry(ATI.Loyalty.Doorman.Common.Entity.AdjustmentRequests adjustmentRequest, ATI.Loyalty.Doorman.Common.Entity.OverrideLogInfo overrideInfo);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -125,6 +128,10 @@ namespace ATI.Loyalty.Doorman.Client.DoormanService {
         
         public void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff) {
             base.Channel.LogUserLogin(userId, applicationName, result, propertyId, ipAddress, isLogoff);
+        }
+        
+        public bool VoidDoormanEntry(ATI.Loyalty.Doorman.Common.Entity.AdjustmentRequests adjustmentRequest, ATI.Loyalty.Doorman.Common.Entity.OverrideLogInfo overrideInfo) {
+            return base.Channel.VoidDoormanEntry(adjustmentRequest, overrideInfo);
         }
     }
 }

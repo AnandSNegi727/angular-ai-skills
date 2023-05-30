@@ -88,6 +88,12 @@
   <wsdl:message name="IDoormanService_LogUserLogin_OutputMessage">
     <wsdl:part name="parameters" element="tns:LogUserLoginResponse" />
   </wsdl:message>
+  <wsdl:message name="IDoormanService_VoidDoormanEntry_InputMessage">
+    <wsdl:part name="parameters" element="tns:VoidDoormanEntry" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_VoidDoormanEntry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:VoidDoormanEntryResponse" />
+  </wsdl:message>
   <wsdl:portType name="IDoormanService">
     <wsdl:operation name="IsRegisteredClient">
       <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/IsRegisteredClient" message="tns:IDoormanService_IsRegisteredClient_InputMessage" />
@@ -136,6 +142,10 @@
     <wsdl:operation name="LogUserLogin">
       <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/LogUserLogin" message="tns:IDoormanService_LogUserLogin_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/LogUserLoginResponse" message="tns:IDoormanService_LogUserLogin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="VoidDoormanEntry">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/VoidDoormanEntry" message="tns:IDoormanService_VoidDoormanEntry_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/VoidDoormanEntryResponse" message="tns:IDoormanService_VoidDoormanEntry_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IDoormanService" type="tns:IDoormanService">
@@ -242,6 +252,15 @@
     </wsdl:operation>
     <wsdl:operation name="LogUserLogin">
       <soap12:operation soapAction="http://tempuri.org/IDoormanService/LogUserLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VoidDoormanEntry">
+      <soap12:operation soapAction="http://tempuri.org/IDoormanService/VoidDoormanEntry" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

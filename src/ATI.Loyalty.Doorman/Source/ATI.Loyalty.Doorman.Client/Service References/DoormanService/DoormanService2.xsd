@@ -192,4 +192,19 @@
       <xs:sequence />
     </xs:complexType>
   </xs:element>
+  <xs:element name="VoidDoormanEntry">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="adjustmentRequest" nillable="true" type="q11:AdjustmentRequests" />
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="overrideInfo" nillable="true" type="q12:OverrideLogInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VoidDoormanEntryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="VoidDoormanEntryResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
 </xs:schema>

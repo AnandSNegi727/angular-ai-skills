@@ -129,6 +129,8 @@ namespace ATI.Loyalty.Doorman.Common.ServiceContract
 
         [OperationContract]
         void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false);
+
+        [OperationContract]
         bool VoidDoormanEntry(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo);
     }
 }
