@@ -25,12 +25,14 @@
         .setHeight {
             height: 35px !important;
         }
+
         .input-group-text {
             font-size: .875rem !important;
             z-index: 0 !important;
         }
+
         .samplefiledownload {
-            cursor: pointer; 
+            cursor: pointer;
             text-decoration: underline;
         }
     </style>
@@ -689,7 +691,7 @@
                                                             <asp:FileUpload runat="server" ID="fuAddAccessList" CssClass="form-control  form-control-sm setHeight" />
                                                         </div>
                                                         <div class="col col-md mt-4">
-                                                            <a href="SampleDownloads/Event/PlayerListSample.xlsx" CssClass="samplefiledownload" target="_blank">Download Sample (xlsx)</a>
+                                                            <asp:LinkButton ID="lbDownloadSampleXls" runat="server" Font-Underline="true" OnClick="lbDownloadSampleXls_Click" Text="<%$Resources:DOWNLOAD_SAMPLE %>"></asp:LinkButton>
                                                         </div>
                                                     </div>
                                                     <div class="row">
@@ -717,6 +719,9 @@
                                                     </div>
                                                 </div>
                                             </ContentTemplate>
+                                            <Triggers>
+                                                <asp:PostBackTrigger ControlID="lbDownloadSampleXls" />
+                                            </Triggers>
                                         </asp:UpdatePanel>
                                     </asp:Panel>
 
