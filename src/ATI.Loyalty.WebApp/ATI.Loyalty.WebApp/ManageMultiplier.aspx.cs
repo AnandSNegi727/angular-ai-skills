@@ -1,3 +1,22 @@
+using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketView;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Doorman.DAL;
+using ATI.Loyalty.Models.BO.Filter.Group;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.Models.Enums.GroupsAndRewards;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.UserControls;
+using ATI.Loyalty.WebApp.Utitlity;
+using BUSINESS.Manager;
+using BUSINESS.Utility;
+using Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -9,28 +28,7 @@ using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using Ati.Buckets.Models.BO.BucketStore;
-using Ati.Buckets.Models.BO.BucketView;
-using BUSINESS.Manager;
-using BUSINESS.Utility;
-using Entity;
-using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.CommonBase;
-using ATI.Loyalty.WebApp.CommonHelper;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Utitlity;
-using ATI.Loyalty.Doorman.Common;
 using Dal = BUSINESS.DAL;
-using ATI.Loyalty.WebApp.UserControls;
-using ATI.Loyalty.Doorman.DAL;
-using ATI.Loyalty.Models.BO.Group;
-using ATI.Loyalty.WebApp.Common;
-using ATI.Loyalty.Models.BO.Filter.Group;
-using DocumentFormat.OpenXml.Drawing.Charts;
-using ATI.Loyalty.Models.Enums.GroupsAndRewards;
-using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -259,6 +257,7 @@ namespace ATI.Loyalty.WebApp
             //Hide the button If user do not have permission 
             btnMultiplier.Visible = _objGroupPermission.VIEWPOINTMULTIPLIER;
             lnkManageAssets.Visible = _objGroupPermission.VIEWMANAGEASSETGROUP;
+            lnkManageGroup.Visible = _objGroupPermission.GROUPSVIEW;
             btnReprocessMultiplier.Visible = _objGroupPermission.REPROCESSPOINTMULTIPLIER;
             btnPeriodicAward.Visible = _objGroupPermission.VIEWPERIODICAWARD;
         }
@@ -590,7 +589,7 @@ namespace ATI.Loyalty.WebApp
 
             if (chkByUserGroup.Checked)
             {
-                if (IsRequiredField(_selectedGroupModels, lblMultiplierErrorMsg, Localize("ValidationUserGroupErrMsg"))) return false;
+                if (IsRequiredField(ddlUserGroup, lblMultiplierErrorMsg, Localize("ValidationUserGroupErrMsg"))) return false;
             }
 
             if (chkGender.Checked)
@@ -846,6 +845,17 @@ namespace ATI.Loyalty.WebApp
                 Dal.BucketEarningMultiplierDAL dal = new Dal.BucketEarningMultiplierDAL();
                 MultiplierCollection = dal.GetAllMultipliers();
 
+                //User Group
+                GroupDetail objGD = new GroupDetail();
+                DataSet lstGroupDetails = new DataSet();
+                lstGroupDetails = _objManager.GetGroupdetails(objGD);
+                if (lstGroupDetails != null && lstGroupDetails.Tables.Count > 0 && lstGroupDetails.Tables[0] != null)
+                {
+                    ddlUserGroup.DataSource = lstGroupDetails;
+                    ddlUserGroup.DataTextField = "NAME";
+                    ddlUserGroup.DataValueField = "ID";
+                    ddlUserGroup.DataBind();
+                }
 
                 //Asset Group
                 List<AssetGroup> lstAssetGroups = new List<AssetGroup>();
@@ -980,6 +990,9 @@ namespace ATI.Loyalty.WebApp
 
         protected void chkByUserGroup_CheckedChanged(object sender, EventArgs e)
         {
+            ddlUserGroup.ClearSelection();
+            ddlUserGroup.Enabled = ((CheckBox)sender).Checked;
+
             if (_selectedGroupModels != null && _selectedGroupModels.Count > 0)
                 _selectedGroupModels.Clear();
             ddlGroups.Attributes.Add("Disabled", "true");
@@ -1062,6 +1075,7 @@ namespace ATI.Loyalty.WebApp
                 //User Group
                 chkByUserGroup.Checked = multiplier.IsUserGroupFilterEnabled;  //ToDo check if we need  clear list there
                 btnAddRemoveGroup.Enabled = multiplier.IsUserGroupFilterEnabled;
+                ddlUserGroup.Enabled = multiplier.IsUserGroupFilterEnabled;
                 if (multiplier.IsUserGroupFilterEnabled)
                 {
                     hdnSelectedGroups.Value = multiplier.UserGroupID;
@@ -1314,8 +1328,10 @@ namespace ATI.Loyalty.WebApp
             txtToAge.Text = string.Empty;
             txtAgeFilter.Text = string.Empty;
             ddlAgeFilter.ClearSelection();
+            ddlUserGroup.ClearSelection();
             hdnSelectedGroups.Value = string.Empty;
             btnAddRemoveGroup.Enabled = false;
+            ddlUserGroup.Enabled = false;
             ddlGender.ClearSelection();
             ddlGender.Enabled = false;
             ddlByAssetGroup.ClearSelection();
@@ -1604,7 +1620,7 @@ namespace ATI.Loyalty.WebApp
                 bucketEarningMultiplier.IsGameFilterEnabled = chkByGame.Checked;
                 bucketEarningMultiplier.GameFilterText = chkByGame.Checked ? txtByGame.Text : null;
                 bucketEarningMultiplier.IsUserGroupFilterEnabled = chkByUserGroup.Checked;
-                bucketEarningMultiplier.UserGroupID = _selectedGroupModels == null ? string.Empty : string.Join(",", _selectedGroupModels?.Select(x => x.GroupMasterID));
+                bucketEarningMultiplier.UserGroupID = chkByUserGroup.Checked ? hdnSelectedGroups.Value : null;
 
                 bucketEarningMultiplier.GenderID = chkGender.Checked ? Convert.ToInt64(ddlGender.SelectedValue) : (long?)null;
 
