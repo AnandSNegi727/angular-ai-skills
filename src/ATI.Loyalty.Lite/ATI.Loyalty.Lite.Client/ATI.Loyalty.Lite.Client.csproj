@@ -97,6 +97,9 @@
     <Reference Include="Authentication.Module, Version=2.0.0.0, Culture=neutral, PublicKeyToken=a75c8cace691e5bd, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Authentication.Module.2.0.0-2\lib\netstandard2.0\Authentication.Module.dll</HintPath>
     </Reference>
+    <Reference Include="Authentication.Module, Version=2.0.0.0, Culture=neutral, PublicKeyToken=a75c8cace691e5bd, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Authentication.Module.2.0.0-2\lib\netstandard2.0\Authentication.Module.dll</HintPath>
+    </Reference>
     <Reference Include="CacheManager, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.CacheManager.2.0.0-4\lib\netstandard2.0\CacheManager.dll</HintPath>
     </Reference>

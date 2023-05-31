@@ -337,8 +337,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     e.Row.Cells[(int)RowIndex.CurrencySymbol].Text = $@"{e.Row.Cells[(int)RowIndex.CurrencySymbol].Text.Substring(0, 18)}..";
                 }
-                string compAmount = e.Row.Cells[(int)RowIndex.CompAmount].Text;
-                SetGridColumnCompValue(e, Convert.ToDecimal(compAmount));
+                string compAmount = e.Row.Cells[(int)RowIndex.CompAmount].Text;                
                 e.Row.Cells[(int)RowIndex.CompAmount].Text = GetFormattedAmount(null, Convert.ToDecimal(compAmount), Convert.ToInt32(e.Row.Cells[(int)RowIndex.DataPrecision].Text));
                 if (Decimal.Parse(compAmount, CultureInfo.InvariantCulture) >= 0)
                 {
@@ -351,7 +350,8 @@ namespace ATI.Loyalty.WebApp
                     e.Row.Cells[(int)RowIndex.CompAmount].ForeColor = Color.Red;
                     e.Row.Cells[(int)RowIndex.CompAmount].ToolTip = e.Row.Cells[(int)RowIndex.CompAmount].Text;                   
                 }
-                
+
+                SetGridColumnCompValue(e, Convert.ToDecimal(compAmount));
                 if (e.Row.Cells[(int)RowIndex.TransactionID].Text.Length > 10)
                 {
                     e.Row.Cells[(int)RowIndex.TransactionID].Text = $@"{e.Row.Cells[(int)RowIndex.TransactionID].Text.Substring(0, 8)}..";
