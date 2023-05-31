@@ -110,6 +110,9 @@ namespace ATI.Loyalty.Doorman.Client
                                            Settings.Default.Reset();
                                        }
                                        Utility.Utility.NavigateTo(landing);
+                                       App.IpAddress = IpAddress;
+                                       App.UserDefaultPropertyID = DoormanConfiguration.Instance().ConfigData.PropertyId;
+                                       App.UserName = txtUserID.Text.Trim();
                                    }
                                    else
                                    {

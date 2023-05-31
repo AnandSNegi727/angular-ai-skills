@@ -314,6 +314,7 @@ namespace ATI.Loyalty.WebApp
                         objLoginManager.AddUpdateUserLogin(ddlDomain.SelectedItem.Text, objUserSessionInfo.Userid, adGroups);
                         UserLoginDataStore details = objLoginManager.GetLoginDetails(ddlDomain.SelectedItem.Text, objUserSessionInfo.Userid);
                         Session["LoginUserId"] = details.UserId;
+                        Session["LoginUserName"] = objUserSessionInfo.Userid;
                         result = "Successful";
                     }
                     objLoginManager.USP_UC_L_OverrideLog_LoginResult(objUserSessionInfo.Userid, OASIS_LOYALTY, result, propertyID, lstrDeviceIP);
