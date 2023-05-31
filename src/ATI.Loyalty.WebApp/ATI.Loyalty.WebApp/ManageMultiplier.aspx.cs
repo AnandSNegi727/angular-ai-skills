@@ -453,7 +453,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = (string)GetLocalResourceObject("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -739,7 +739,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -829,7 +829,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -924,7 +924,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -960,7 +960,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
         /// <summary>
@@ -1112,7 +1112,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -1144,7 +1144,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -1398,7 +1398,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -1455,7 +1455,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 
                 List<BucketViewInfo> bucketViewList = new List<BucketViewInfo>();
                 ddlTargetBucket.DataSource = bucketViewList;
@@ -1644,7 +1644,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 return null;
             }
         }
@@ -1743,7 +1743,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblScheduleErrorMessage.ForeColor = Color.Red;
                 lblScheduleErrorMessage.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -1774,7 +1774,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblScheduleErrorMessage.ForeColor = Color.Red;
                 lblScheduleErrorMessage.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetReadOnlyDays", "SetReadOnlyDays();", true);
             }
         }
@@ -1869,7 +1869,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 return null;
             }
         }
@@ -1915,7 +1915,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblScheduleErrorMessage.ForeColor = Color.Red;
                 lblScheduleErrorMessage.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -2258,7 +2258,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
