@@ -1566,7 +1566,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 if (!string.IsNullOrEmpty(ddlMultiplierStatus.SelectedValue))
                 {
-                    bucketEarningMultiplier.StatusID = Convert.ToInt64(string.IsNullOrWhiteSpace(ddlMultiplierStatus.SelectedValue)? "-1" : ddlMultiplierStatus.SelectedValue);
+                    bucketEarningMultiplier.StatusID = Convert.ToInt64(ddlMultiplierStatus.SelectedValue);
                 }
                 if (!string.IsNullOrEmpty(ddlEarningTimeframe.SelectedValue))
                 {
@@ -1785,7 +1785,7 @@ namespace ATI.Loyalty.WebApp
             {
                 BucketEarningMultiplierSchedule schedule = new BucketEarningMultiplierSchedule();
 
-                schedule.MultiplierID = Convert.ToInt64(Convert.ToString(lstMultipliers.SelectedValue));
+                schedule.MultiplierID = Convert.ToInt64(Convert.ToString(string.IsNullOrWhiteSpace(lstMultipliers.SelectedValue) ? "-1" : lstMultipliers.SelectedValue));
 
                 if (!string.IsNullOrEmpty(txtStartDate.Text))
                 {
