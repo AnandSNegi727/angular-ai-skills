@@ -1566,7 +1566,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 if (!string.IsNullOrEmpty(ddlMultiplierStatus.SelectedValue))
                 {
-                    bucketEarningMultiplier.StatusID = Convert.ToInt64(ddlMultiplierStatus.SelectedValue);
+                    bucketEarningMultiplier.StatusID = Convert.ToInt64(string.IsNullOrWhiteSpace(ddlMultiplierStatus.SelectedValue)? "-1" : ddlMultiplierStatus.SelectedValue);
                 }
                 if (!string.IsNullOrEmpty(ddlEarningTimeframe.SelectedValue))
                 {
