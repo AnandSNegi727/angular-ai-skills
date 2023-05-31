@@ -545,9 +545,9 @@
                                                             <ig:BoundDataField DataFieldName="AllocationStatus" Key="AllocationStatus">
                                                                 <Header Text="Status"></Header>
                                                             </ig:BoundDataField>
-                                                            <ig:BoundDataField DataFieldName="GroupName" Key="GroupName">
+                                                            <%--<ig:BoundDataField DataFieldName="GroupName" Key="GroupName">
                                                                 <Header Text="Group Name"></Header>
-                                                            </ig:BoundDataField>
+                                                            </ig:BoundDataField>--%>
                                                             <ig:BoundCheckBoxField  Key="Check" Header-Text="<input type='checkbox' Style='margin-left:-5px;' onchange='headerCheckedChangedHandlerPatron(this);'"
                                                                 CssClass="wdgEditBlockCheck" />
                                                            </Columns>
@@ -740,12 +740,12 @@
 
                             <div class="row">
                                 <div class="col-8">
-                                                    <uc_CDL:uc_CustomDataList runat="server" id="ddlGroups" DeleteVisible="true" RepeatColumns="3" ControlHeight="100px" OnDeleting="uc_CustomDataList_Deleting"/>
+                                                    <uc_CDL:uc_CustomDataList runat="server" id="ddlGroups" Visible="false" DeleteVisible="true" RepeatColumns="3" ControlHeight="100px" OnDeleting="uc_CustomDataList_Deleting"/>
                                                 </div>
                                 <div class="col-3">
                                     <div class="row">
                                         <div class="col-md-3 offset-md-2 mb-1">
-                                            <asp:Button ID="btnAddGroup" OnClick="btnAddGroup_Click" Text="<%$Resources:AddRemoveGroups %>" runat="server" CssClass="btn btn-sm btn-primary" />
+                                            <asp:Button ID="btnAddGroup" OnClick="btnAddGroup_Click" Text="<%$Resources:AddRemoveGroups %>" runat="server" Visible="false" CssClass="btn btn-sm btn-primary" />
                                         </div>
                                         
                                     </div>
@@ -756,7 +756,7 @@
                                             Save
                                         </button>
 
-                                            <asp:Button ID="btnSaveGroups" OnClientClick="ShowSaveLoadButton();" OnClick="btnSaveGroup_Click" Text="<%$Resources:btnSaveTxt %>" CssClass="btn btn-sm btn-success" runat="server"/>
+                                            <asp:Button ID="btnSaveGroups" OnClientClick="ShowSaveLoadButton();" OnClick="btnSaveGroup_Click" Text="<%$Resources:btnSaveTxt %>" CssClass="btn btn-sm btn-success" runat="server" Visible="false"/>
                                         </div>
                                         
                                     </div>                                    
