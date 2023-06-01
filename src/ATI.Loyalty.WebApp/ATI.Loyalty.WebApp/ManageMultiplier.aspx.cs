@@ -149,7 +149,7 @@ namespace ATI.Loyalty.WebApp
                 EnableDisableDays();
             }
             if (pnlMultiplierTab.Visible && lstMultipliers.SelectedIndex != 0)
-                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ReloadGroups", $"SyncGroupModelDDL('{hdnSelectedGroups.Value}');", true);
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ReloadGroups", $"UpdateGroups('{hdnSelectedGroups.Value}');", true);
         }
 
 
@@ -1075,12 +1075,12 @@ namespace ATI.Loyalty.WebApp
                 //User Group
                 chkByUserGroup.Checked = multiplier.IsUserGroupFilterEnabled;  //ToDo check if we need  clear list there
                 btnAddRemoveGroup.Enabled = multiplier.IsUserGroupFilterEnabled;
-                ddlUserGroup.Enabled = multiplier.IsUserGroupFilterEnabled;
+                ddlUserGroup.Enabled = chkByUserGroup.Checked;
                 if (multiplier.IsUserGroupFilterEnabled)
                 {
                     hdnSelectedGroups.Value = multiplier.UserGroupID;
                 }
-                ScriptManager.RegisterStartupScript(this.Page, GetType(), "SyncGroupModelDDL", $"SyncGroupModelDDL('{hdnSelectedGroups.Value}');", true);
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "UpdateGroups", $"UpdateGroups('{hdnSelectedGroups.Value}');", true);
                 //Gender
                 chkGender.Checked = multiplier.GenderID > 0;
                 ddlGender.Enabled = chkGender.Checked;
@@ -1178,8 +1178,6 @@ namespace ATI.Loyalty.WebApp
 
                     UpdateSelectedGroup(multiplierId);
                     DisplayMultiplier(Convert.ToInt64(lstBox.SelectedValue));
-
-                    Dal.BucketEarningMultiplierDAL dal = new Dal.BucketEarningMultiplierDAL();
                     UpdateGroupDDL();
                     uc_GroupSearchView.GroupMasterIds = _selectedGroupModels?.Select(x => x.GroupMasterID).ToList();
 
@@ -1345,7 +1343,7 @@ namespace ATI.Loyalty.WebApp
 
             SelectedMultiplier = GetMultiplierModel();
             if (pnlMultiplierTab.Visible && lstMultipliers.SelectedIndex != 0)
-                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ClearGroups", $"SyncGroupModelDDL('{hdnSelectedGroups.Value}');", true);
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ClearGroups", $"UpdateGroups('{hdnSelectedGroups.Value}');", true);
         }
 
         private void BindBaseBucketViews()
