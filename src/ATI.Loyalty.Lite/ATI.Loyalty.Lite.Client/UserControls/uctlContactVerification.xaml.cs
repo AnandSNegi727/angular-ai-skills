@@ -1,6 +1,4 @@
-﻿using ATI.Loyalty.Lite.Client.Manager;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,8 +14,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
     /// </summary>
     public partial class uctlContactVerification : UserControl
     {
-
-        ClientManager clientManager = new ClientManager();
         public uctlContactVerification()
         {
             InitializeComponent();
@@ -26,7 +22,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         }
 
         private void BindContactVerificationGrid()
-        {
+        {   
+            //TODO -- These values are to be modified and fetched dynamically post Nuget update of Common Data
             StringBuilder currentAdd = new StringBuilder();
             currentAdd.Append("Address1 - 13a Narabang Way,").AppendLine();
             currentAdd.Append("Address2 - Street 2,").AppendLine();
@@ -40,11 +37,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             StringBuilder currentAdd2 = new StringBuilder();
             currentAdd2.Append("Address1 - Green View Fields,").AppendLine();
             currentAdd2.Append("Address2 - Line 356,").AppendLine();
-            currentAdd2.Append("City - Texas").AppendLine();
+            currentAdd2.Append("City - Alaska").AppendLine();
 
             StringBuilder suggestedAdd2 = new StringBuilder();
             suggestedAdd2.Append("Address1 - Green View Fields,").AppendLine();
-            suggestedAdd2.Append("Address2 - Street Line 356,").AppendLine();
+            suggestedAdd2.Append("Address2 - Street Line 36,").AppendLine();
             suggestedAdd2.Append("City - Alaska").AppendLine();
 
             List<PlayerAddress> verifiedPlayerAddresses = new List<PlayerAddress>()
@@ -60,8 +57,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 new PlayerAddress()
                 {
                         AddressType = "Work",
-                        Address1 = currentAdd.ToString(),
-                        Address2 = suggestedAdd.ToString(),
+                        Address1 = currentAdd2.ToString(),
+                        Address2 = suggestedAdd2.ToString(),
                         CreatedBy = "Address2 Corrected.",
                         Active = false
                 }
