@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Data.SqlClient;
+using ATI.Loyalty.WebApp.Utitlity;
 
 namespace BUSINESS.DAL
 {
@@ -121,12 +122,12 @@ namespace BUSINESS.DAL
                     while (reader.Read())
                     {
                         AssetGroup eventDetail = new AssetGroup();
-                        eventDetail.AssetGroupID = reader.GetInt64(reader.GetOrdinal("AssetGroupID"));
-                        eventDetail.Name = reader.GetString(reader.GetOrdinal("Name"));
-                        eventDetail.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
-                        eventDetail.AssetID = reader.GetInt64(reader.GetOrdinal("AssetID"));
-                        eventDetail.AssetIdentifier = reader.GetString(reader.GetOrdinal("AssetIdentifier"));
-                        eventDetail.PropertyID = reader.GetInt64(reader.GetOrdinal("PropertyID"));
+                        eventDetail.AssetGroupID = DataParser.GetSafeLong(reader, "AssetGroupID", 0);
+                        eventDetail.Name = DataParser.GetSafeString(reader, "Name", string.Empty);
+                        eventDetail.Active = DataParser.GetSafeBool(reader, "Active", false);
+                        eventDetail.AssetID = DataParser.GetSafeLong(reader, "AssetID", 0);
+                        eventDetail.AssetIdentifier = DataParser.GetSafeString(reader, "AssetIdentifier", string.Empty);
+                        eventDetail.PropertyID = DataParser.GetSafeLong(reader, "PropertyID", 0);
                         assetGroups.Add(eventDetail);
                     }
                     reader.Close();
