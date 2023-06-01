@@ -80,6 +80,7 @@ namespace ATI.Loyalty.WebApp
         private const string BADGE_RED_CSS = "badge bg-danger";
         private const string BADGE_GREEN_CSS = "badge bg-success dark-green";
         private const string Enroll_New_Player = "Enroll Player";
+        private const string OASIS_LOYALTY = "Oasis Loyalty";
         #endregion
 
         #region Variables
@@ -656,7 +657,7 @@ namespace ATI.Loyalty.WebApp
         {
             hidnTimeOutPeriod.Value = "";
             hidnWaitPeriod.Value = "";
-
+            Logout();
             Session.Clear();
             Session.Abandon();
             Response.Redirect("Login.aspx");
@@ -1238,6 +1239,35 @@ namespace ATI.Loyalty.WebApp
         {
             string url = "EnrollNewPlayer.aspx";
             Response.Redirect(url, true);
+        }
+
+        private void Logout()
+        {
+            long propertyID = 0;
+            string user = null;
+            string ipAddress = base.Context.Request.UserHostAddress;
+            try
+            {
+                if (Session["DefaultProp"] != null)
+                {
+                    propertyID = long.TryParse(Session["DefaultProp"].ToString(), out propertyID) ? propertyID : 0;
+                }
+
+                if (Session["LoginUserName"] != null && !string.IsNullOrEmpty(Session["LoginUserName"].ToString()))
+                {
+                    user = Session["LoginUserName"].ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteWarning($"Exception occured so inserting Log with default values. Exception -->  {ex}");
+            }
+            if (!string.IsNullOrWhiteSpace(user))
+            {
+                LoginManager objLoginManager = new LoginManager();
+                objLoginManager.USP_UC_L_OverrideLog_LoginResult(user, OASIS_LOYALTY, "Successful", propertyID, ipAddress, true);
+                Session["LoginUserName"] = null;
+            }
         }
 
         protected void lnkCloseDashboard_OnClick(object sender, EventArgs e)

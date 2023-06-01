@@ -20,7 +20,11 @@ namespace ATI.Loyalty.Lite.Client
     public partial class App : Application
     {
         private const string LOADREASONCODE_THEOEARNING_ERROR = "Error in  App loadReasonCodeTheoEarningCredit :: ";
-
+        /// <summary>
+        /// The loyaltylite
+        /// </summary>
+        private const string LOYALTYLITE = "LoyaltyLite";
+        private const string SUCCESSFUL = "Successful";
         /// <summary>
         /// The client manager
         /// </summary>
@@ -1490,13 +1494,31 @@ namespace ATI.Loyalty.Lite.Client
         {
             try
             {
-                ClientManager.logEvent(LogLevel.INFO, "SideCar 2.0 Application Starting up");
+                ClientManager.logEvent(LogLevel.INFO, "Loyalty Lite 2.0 Application Starting up");
                 LoadData();
-                ClientManager.logEvent(LogLevel.INFO, "SideCar 2.0 Application Startup Complete.");
+                ClientManager.logEvent(LogLevel.INFO, "Loyalty Lite 2.0 Application Startup Complete.");
             }
             catch (Exception ex)
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  App Application_Startup :: " + ex.Message);
+            }
+        }
+
+        private void Application_Exit(object sender, ExitEventArgs e)
+        {
+            try
+            {
+                ClientManager.logEvent(LogLevel.INFO, "Loyalty Lite 2.0 Application Exiting Started");
+
+                if (!string.IsNullOrEmpty(ClientManager.LogedInUser))
+                {
+                    clientManager.USP_UC_L_OverrideLog_LoginResult(ClientManager.LogedInUser, LOYALTYLITE, SUCCESSFUL, ClientManager.PropertyID, ClientManager.IpAddress, true);
+                }
+                ClientManager.logEvent(LogLevel.INFO, "Loyalty Lite 2.0 Application Exiting Complete.");
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, $"Error in  App Application_Exit :: {ex} ");
             }
         }
         /// <summary>

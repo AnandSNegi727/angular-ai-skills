@@ -48,6 +48,9 @@ namespace ATI.Loyalty.Doorman.Client.DoormanService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/DenyDoormanTrip", ReplyAction="http://tempuri.org/IDoormanService/DenyDoormanTripResponse")]
         bool DenyDoormanTrip(System.Nullable<long> doormanId, System.Nullable<long> playerId, string reason, string createdBy);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/LogUserLogin", ReplyAction="http://tempuri.org/IDoormanService/LogUserLoginResponse")]
+        void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/VoidDoormanEntry", ReplyAction="http://tempuri.org/IDoormanService/VoidDoormanEntryResponse")]
         bool VoidDoormanEntry(ATI.Loyalty.Doorman.Common.Entity.AdjustmentRequests adjustmentRequest, ATI.Loyalty.Doorman.Common.Entity.OverrideLogInfo overrideInfo);
     }
@@ -121,6 +124,10 @@ namespace ATI.Loyalty.Doorman.Client.DoormanService {
         
         public bool DenyDoormanTrip(System.Nullable<long> doormanId, System.Nullable<long> playerId, string reason, string createdBy) {
             return base.Channel.DenyDoormanTrip(doormanId, playerId, reason, createdBy);
+        }
+        
+        public void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff) {
+            base.Channel.LogUserLogin(userId, applicationName, result, propertyId, ipAddress, isLogoff);
         }
         
         public bool VoidDoormanEntry(ATI.Loyalty.Doorman.Common.Entity.AdjustmentRequests adjustmentRequest, ATI.Loyalty.Doorman.Common.Entity.OverrideLogInfo overrideInfo) {

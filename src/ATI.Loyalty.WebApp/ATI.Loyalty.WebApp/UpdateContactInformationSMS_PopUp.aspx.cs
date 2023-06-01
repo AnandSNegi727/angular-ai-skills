@@ -478,7 +478,7 @@ namespace ATI.Loyalty.WebApp
 
                 if ((ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
                                         && !chkPreferred.Checked
-                                        && !lstSMS.Any(x => x.Preferred.GetValueOrDefault(false)))
+                                        && IsPreferredRequired(Convert.ToInt64(hdnPlayerSMSID.Value)))
                     || (Convert.ToInt64(hdnPlayerSMSID.Value) <= 0
                                         && !ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
                                         && !lstSMS.Any(x => x.Preferred.GetValueOrDefault(false))))
@@ -572,6 +572,26 @@ namespace ATI.Loyalty.WebApp
                     chkPreferred.Checked = false;
                 }
             }
+        }
+
+        /// <summary>
+        /// Check whether preferred required
+        /// </summary>
+        /// <param name="playerSMSId"></param>
+        /// <returns></returns>
+        private bool IsPreferredRequired(long playerSMSId)
+        {
+            bool result = true;
+            var lstPlayerSMS = (List<ContactSMS>)Session["CISmsList"];
+            if (lstPlayerSMS != null && lstPlayerSMS.Count > 0)
+            {
+                lstPlayerSMS = lstPlayerSMS.Where(x => x.Preferred == true).ToList();
+                if (lstPlayerSMS != null && lstPlayerSMS.Count > 0)
+                {
+                    result = lstPlayerSMS[0].PlayerSMSID == playerSMSId;
+                }
+            }
+            return result;
         }
     }
 }

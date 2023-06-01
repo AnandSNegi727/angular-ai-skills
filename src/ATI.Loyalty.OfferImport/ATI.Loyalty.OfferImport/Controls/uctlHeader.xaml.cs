@@ -10,6 +10,14 @@ namespace ATI.Loyalty.OfferImport.Controls
     /// </summary>
     public partial class uctlHeader : UserControl
     {
+        /// <summary>
+        /// The bulkcardprint
+        /// </summary>
+        private const string OFFERIMPORT = "Offer Import";
+        /// <summary>
+        /// The successfull
+        /// </summary>
+        private const string SUCCESSFULL = "Successful";
         public uctlHeader()
         {
             InitializeComponent();
@@ -29,8 +37,18 @@ namespace ATI.Loyalty.OfferImport.Controls
 
         private void CrossButton_Click(object sender, RoutedEventArgs e)
         {
-            App.Current.Shutdown();
-            Environment.Exit(0);
+            try
+            {
+                if (!string.IsNullOrEmpty(App.CurrentUserId))
+                    AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult(App.CurrentUserId, OFFERIMPORT, SUCCESSFULL, App.UserDefaultPropId, App.IpAddress, true);
+                App.Current.Shutdown();
+                Environment.Exit(0);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDal.ErrorLog("CrossButton_Click", "uctlHeader", ex.ToString());
+            }
+
         }
     }
 }

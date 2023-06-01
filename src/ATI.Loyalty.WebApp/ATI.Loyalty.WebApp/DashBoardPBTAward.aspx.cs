@@ -10,14 +10,9 @@ using System.Text.RegularExpressions;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.SearchOptions;
-using BUSINESS.Enums;
-using BUSINESS.Manager;
-using BUSINESS.Utility;
-using Entity;
-using Entity.Enums;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;
@@ -25,6 +20,11 @@ using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utils;
+using BUSINESS.Enums;
+using BUSINESS.Manager;
+using BUSINESS.Utility;
+using Entity;
+using Entity.Enums;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
 namespace ATI.Loyalty.WebApp
@@ -210,6 +210,10 @@ namespace ATI.Loyalty.WebApp
                     if (transaction.TransactionTypeName.IsIn(BucketTransactionType.NCEPIn.Description(), BucketTransactionType.NCEPOut.Description()))
                     {
                         transaction.Originator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.Slots.ToString();
+                    }
+                    if (transaction.TransactionTypeName == BucketTransactionType.Void.Description() && transaction.InterfaceName.IsIn(InterfacesEnum.Mobility.GetDescription()))
+                    {
+                        transaction.UserName = transaction.InterfaceName;
                     }
                 }
             }

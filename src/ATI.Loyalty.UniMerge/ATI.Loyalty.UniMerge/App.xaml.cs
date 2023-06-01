@@ -6,6 +6,9 @@ using System.Linq;
 using System.Windows;
 using UniMerge.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
+using System.ServiceModel;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.Common.Shared;
 
 namespace UniMerge
 {
@@ -15,6 +18,14 @@ namespace UniMerge
     /// <seealso cref="System.Windows.Application" />
     public partial class App : Application
     {
+        /// <summary>
+        /// The unimerge
+        /// </summary>
+        private const string UNIMERGE = "UniMerge";
+        /// <summary>
+        /// The successfull
+        /// </summary>
+        private const string SUCCESSFUL = "Successful";
         /// <summary>
         /// Gets or sets the current user identifier.
         /// </summary>
@@ -172,5 +183,21 @@ namespace UniMerge
         public static bool IsUnmergeTransaction { get; set; }
 
         public static bool IsWalletMergeAllowed { get; set; }
+
+        public static string IpAddress { get; set; }
+        private void Application_Exit(object sender, ExitEventArgs e)
+        {
+            try
+            {
+                ChannelFactory<IUniMergeWebService> factory = new ChannelFactory<IUniMergeWebService>("IUniMergeService");
+                IUniMergeWebService _serviceClient = factory.CreateChannel();
+                if (!string.IsNullOrEmpty(App.CurrentUserId))
+                    _serviceClient.OverrideLogLoginResult(App.CurrentUserId, UNIMERGE, SUCCESSFUL, App.UserDefaultPropId, App.IpAddress, true);
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError($"Error occured during Application Exit. Erro --> {ex.ToString()}");
+            }
+        }
     }
 }

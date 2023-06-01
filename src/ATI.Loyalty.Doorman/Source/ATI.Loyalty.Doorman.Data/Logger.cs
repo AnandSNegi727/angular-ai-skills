@@ -60,9 +60,10 @@ namespace ATI.Loyalty.Doorman.Data
         /// <param name="result">The result.</param>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="ipAddress">The ip address.</param>
-        public void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress)
+        /// <param name="isLogoff"></param>
+        public void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false)
         {
-            db.USP_UC_L_OverrideLog_LoginResult(userId, applicationName, result, propertyId, ipAddress);
+            db.USP_UC_L_OverrideLog_LoginResult(userId, applicationName, result, propertyId, ipAddress, isLogoff);
         }
     }
 }

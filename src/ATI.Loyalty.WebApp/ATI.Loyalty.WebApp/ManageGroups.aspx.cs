@@ -319,7 +319,7 @@ namespace ATI.Loyalty.WebApp
 
 
                     //TODO
-
+ 
                     var _out = hidID.Value == "0"
                         ? _objManager.InsertGroup(objEntity)
                         : _objManager.UpdateGroup(objEntity);
