@@ -490,6 +490,9 @@
     <Compile Include="UserControls\uctlConfirmEncoreNumber.xaml.cs">
       <DependentUpon>uctlConfirmEncoreNumber.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\uctlContactVerification.xaml.cs">
+      <DependentUpon>uctlContactVerification.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\uctlEnrollPlayer.xaml.cs">
       <DependentUpon>uctlEnrollPlayer.xaml</DependentUpon>
     </Compile>
@@ -945,6 +948,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\uctlConfirmEncoreNumber.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlContactVerification.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
