@@ -322,6 +322,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             ClientManager.EnrollPrintStatus = "EnrollOnly";
             try
             {
+                //UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ContactVerification);
                 ClientManager _manager = new ClientManager();
                 string exclusionPlanName;
                 bool isRestricted = UIHelper.IsRestrictedAction(Restrictions.EditPatronData, out exclusionPlanName, hasDapOverridePermission: false);
