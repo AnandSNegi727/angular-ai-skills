@@ -145,7 +145,7 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// System.Int64.
         /// </returns>
         long Update_Preference(CurrentPreferenceDetails Preference, long? PreferenceCategoryID, bool isOriginal);
-        
+
         /// <summary>
         /// Inserts the player access log.
         /// </summary>
@@ -484,5 +484,11 @@ namespace ATI.Loyalty.Lite.Business.Interface
         long DeleteBlockAllocationGuest(long BlockallocationID);
         long InsertBlockAllocationGuest(long playeid, long BlockallocationID, string CreatedBy);
         decimal UpdateBlockAllocation(long blockallocationId, long allocationStatusId, int allocationCount, string updatedBy, long? transactionId = null);
+        List<ConfigDetailValues> GetConfigDetailsListById(long configID);
+        bool IsTimeFrameOverlap(long playerId, long playerAddrId, DateTime startDate, DateTime endDate);
+        DataSet GetScanDataByKey(string ScanDataKey, long propertyId);
+        DataSet GetIndentificationValidationCheck(long playerId);
+        bool CheckTempAccount(long PlayerID);
+        bool CheckTempAddressFlag(long PlayerID);
     }
 }
