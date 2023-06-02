@@ -7341,7 +7341,7 @@ namespace ATI.Loyalty.Lite.Service
             DataSet ds = new DataSet();
             try
             {
-                ds = ATILoyaltyLiteDataAccess.GetIndentificationValidationCheck(playerId);
+                ds = _dataAccessLayer.GetIndentificationValidationCheck(playerId);
 
             }
             catch (Exception ex)
@@ -7367,7 +7367,7 @@ namespace ATI.Loyalty.Lite.Service
             bool result = false;
             try
             {
-                result = ATILoyaltyLiteDataAccess.CheckTempAccount(PlayerID);
+                result = _dataAccessLayer.CheckTempAccount(PlayerID);
             }
             catch (Exception ex)
             {
@@ -7392,7 +7392,7 @@ namespace ATI.Loyalty.Lite.Service
             bool result = false;
             try
             {
-                result = ATILoyaltyLiteDataAccess.CheckTempAddressFlag(PlayerID);
+                result = _dataAccessLayer.CheckTempAddressFlag(PlayerID);
             }
             catch (Exception ex)
             {
@@ -7423,7 +7423,7 @@ namespace ATI.Loyalty.Lite.Service
             DataSet returnValue = new DataSet();
             try
             {
-                returnValue = ATILoyaltyLiteDataAccess.GetScanDataByKey(ScanDataKey, propertyId);
+                returnValue = _dataAccessLayer.GetScanDataByKey(ScanDataKey, propertyId);
             }
             catch (Exception ex)
             {
@@ -7453,7 +7453,7 @@ namespace ATI.Loyalty.Lite.Service
             bool _return = true;
             try
             {
-                _return = ATILoyaltyLiteDataAccess.IsTimeFrameOverlap(playerId, playerAddrId, startDate, endDate);
+                _return = _dataAccessLayer.IsTimeFrameOverlap(playerId, playerAddrId, startDate, endDate);
             }
             catch (Exception ex)
             {
@@ -8032,7 +8032,7 @@ namespace ATI.Loyalty.Lite.Service
         [OperationBehavior]
         public List<ConfigDetailValues> GetConfigDetailsListById(long configID)
         {
-            return ATILoyaltyLiteDataAccess.GetConfigDetailsListById(configID);
+            return _dataAccessLayer.GetConfigDetailsListById(configID);
         }
 
         [OperationBehavior]
