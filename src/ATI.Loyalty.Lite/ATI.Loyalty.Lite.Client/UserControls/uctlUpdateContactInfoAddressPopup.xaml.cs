@@ -87,8 +87,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
             string[] split = cookie.Split(new Char[] { ',' });
-            if (Action == "Add")
-                _address = new PlayerAddress();
+            if (Action == "Add") _address = new PlayerAddress();
             _address.PlayerId = ClientManager.AccountDetails.PlayerId;
             _address.AddressTypeID = Convert.ToInt64(AddressTypeComboBox.SelectedValue);
             _address.Address1 = txtAddress1.Text;
@@ -146,7 +145,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 uctlManagePlayerContactInformation.ManageSetAction("PhysicalAddresstxt");
                 UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ManagePlayerContactInformation);
-
             }
 
         }
@@ -327,8 +325,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 retVal = false;
             }
 
-            if (!Convert.ToBoolean(chkPreferred.IsChecked) 
-                && (!Convert.ToBoolean(chkBad.IsChecked) || _address.ID == 0) 
+            if (!Convert.ToBoolean(chkPreferred.IsChecked)
+                && (!Convert.ToBoolean(chkBad.IsChecked) || _address.ID == 0)
                 && IsPreferredRequired(_address.ID))
             {
                 MessageBox.Show(GlobalConstants.PlayerPreferredRequired);

@@ -138,7 +138,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     CountryComboBox.ItemsSource = lst;
                     CountryComboBox.DisplayMemberPath = "CountryName";
                     CountryComboBox.SelectedValuePath = "CountryCodeID";
-                    
+
                     List<StateCodeList> lststate = new List<StateCodeList>();
                     lststate = clientManager.GetStateCodeList(Convert.ToInt64(CountryComboBox.SelectedValue));
                     if (lststate.Count > 0)
@@ -298,7 +298,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     sb.Append(string.Format("{0}", FormValidator.IsRequired(txtZip, lbl, "Zip / Postal Code") ? ",Zip / Postal Code" : string.Empty));
                     sb.Append(string.Format("{0}", FormValidator.IsDropdownSelected(CountryComboBox, lbl, "Country") ? ",Country" : string.Empty));
                 }
-                if (Convert.ToBoolean(chkTempAddress.IsChecked) && (!IsOldTempAddress) )
+                if (Convert.ToBoolean(chkTempAddress.IsChecked) && (!IsOldTempAddress))
                 {
                     sb.Append(string.Format("{0}", FormValidator.IsRequiredDateTime(txtDOBDate.Text, lbl, "From Date") ? ",From Date" : (FormValidator.IsValidDateTime(txtDOBDate.Text, lbl, "From Date") ? ",From Date" : string.Empty)));
                     sb.Append(string.Format("{0}", FormValidator.IsRequiredDateTime(txtExpiryDate.Text, lbl, "To Date") ? ",To Date" : (FormValidator.IsValidDateTime(txtExpiryDate.Text, lbl, "To Date") ? ",To Date" : string.Empty)));
@@ -486,7 +486,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             else
             {
-                txtDOBDate.Text = Convert.ToDateTime(objAddress.TempAddressStartDateTime).ToString("MM/dd/yyyy");             
+                txtDOBDate.Text = Convert.ToDateTime(objAddress.TempAddressStartDateTime).ToString("MM/dd/yyyy");
                 txtExpiryDate.Text = Convert.ToDateTime(objAddress.TempAddressEndDateTime).ToString("MM/dd/yyyy");
                 chkTempAddress.IsChecked = true;
                 IsOldTempAddress = true;
@@ -532,7 +532,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         UserID = ClientManager.LogedInUser,
                         TransactionDate = DateTime.Now,
                         AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null
-                };
+                    };
 
                     //Primary
                     //GlobalPrefrence
@@ -657,14 +657,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         public PlayerAddress GetAddress()
         {
             PlayerAddress objPlayerAddress = new PlayerAddress();
-
             objPlayerAddress.AddressTypeID = Convert.ToInt64(TypeComboBox.SelectedValue);
+            objPlayerAddress.AddressType = objPlayerAddress.AddressTypeID != 0 ? ((Entity.AddressType)TypeComboBox.SelectedItem).AddressTypeName : String.Empty;
             objPlayerAddress.Address1 = txtAddressLine1.Text;
             objPlayerAddress.Address2 = txtAddressLine2.Text;
             objPlayerAddress.City = txtCity.Text;
-            objPlayerAddress.StateCodeID = Convert.ToInt64(ComboState.SelectedValue);
-            objPlayerAddress.StateCode = Convert.ToString(ComboState.Text);
+
+            var state = (StateCodeList)ComboState.SelectedItem;
+            objPlayerAddress.StateCodeID = state?.StateCodeId; // Convert.ToInt64(ComboState.SelectedValue);
+            objPlayerAddress.StateCode = state?.StateCodeDesc; // Convert.ToString(ComboState.Text);
+
             objPlayerAddress.CountryCodeID = Convert.ToInt32(CountryComboBox.SelectedValue);
+            objPlayerAddress.Country = objPlayerAddress.CountryCodeID != 0 ? ((CountryCode)CountryComboBox.SelectedItem).CountryName : String.Empty;
+
+            objPlayerAddress.ZipCode = Convert.ToString(txtZip.Text);
+            objPlayerAddress.ZipPlusFour = Convert.ToString(txtZipPlusFour.Text);
+
             return objPlayerAddress;
         }
 
@@ -732,9 +740,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     ide.AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
 
                     var isPreferred = lstObjPlayerInfo.Any(x => x.ID == ide.ID && x.Preferred == true);
-                    
-                    clientManager.DeleteAddress(ide); 
-                    
+
+                    clientManager.DeleteAddress(ide);
+
                     if (isPreferred)
                     {
                         var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID)?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
@@ -807,7 +815,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
         private void txtBox_LostFocus(object sender, RoutedEventArgs e)
-        {            
+        {
             var home1 = (uctlEnrollPlayer)GetDescendantFromName(App.Current.MainWindow, "uctlEnrollCtrl");
             home1.txtBox_LostFocus(null, null);
         }
@@ -848,9 +856,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         }
 
         private void Preferred_Checked(object sender, RoutedEventArgs e)
-        
+
         {
-            if(ClientManager.IsRescanClicked)
+            if (ClientManager.IsRescanClicked)
             {
                 return;
             }
@@ -864,7 +872,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     return;
                 }
-                    home1.txtBox_LostFocus(null,null);
+                home1.txtBox_LostFocus(null, null);
             }
         }
 
@@ -880,7 +888,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         public bool IsValidAddress()
         {
-            return !Convert.ToString(TypeComboBox.SelectedValue).IsIn("-1","0")
+            return !Convert.ToString(TypeComboBox.SelectedValue).IsIn("-1", "0")
                 || !string.IsNullOrEmpty(txtAddressLine1.Text)
                 || !string.IsNullOrEmpty(txtAddressLine2.Text)
                 || !string.IsNullOrEmpty(txtCity.Text)

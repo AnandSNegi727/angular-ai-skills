@@ -304,6 +304,7 @@
         <acv:uctlEnrollPlayerScanPopup x:Name="ScanPopup" Visibility="Hidden"   />
         <acv:uctlEnrollPlayerNotificationSpyder_Popup x:Name="EnrollPlayerNotificationSpyder" Visibility="Hidden" IsVisibleChanged="EnrollPlayerNotificationSpyder_IsVisibleChanged" />
         <acv:uctlAuthorizationBox x:Name="addPlayerAuthPopUp" Visibility="Hidden"/>
+        <acv:uctlContactVerification x:Name="ContactVerificationPopUp" Visibility="Hidden"/>
         <ucsi:uctEnrollmentImagePopup x:Name="ImagePopup" Visibility="Hidden"></ucsi:uctEnrollmentImagePopup>
     </Grid>
 </UserControl>
