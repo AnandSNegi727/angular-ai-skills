@@ -75,7 +75,7 @@ namespace ATI.Loyalty.Doorman.DAL
                     {
                         var data = new DoormanObject();
                         data.ID = SafeDataUtil.SafeLong(reader["ID"]);
-                        data.Name = SafeDataUtil.SafeString(reader["LoungeID"]);
+                        data.Name = SafeDataUtil.SafeString(reader["Name"]);
                         data.Description = SafeDataUtil.SafeString(reader["Description"]);
                         data.NonGamingCompPrice = SafeDataUtil.SafeDecimal(reader["NonGamingCompPrice"]);
                         data.RevenueCenter = SafeDataUtil.SafeString(reader["RevenueCenter"]);
@@ -160,7 +160,7 @@ namespace ATI.Loyalty.Doorman.DAL
                 cmd.Parameters.Add(_conn.NewParameter("Active", DbType.Boolean, one.Active));
                 if (one.Active)
                 {
-                    if (one.Name!=null) cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.String, one.Name));
+                    if (one.Name!=null) cmd.Parameters.Add(_conn.NewParameter("Name", DbType.String, one.Name));
                     if (one.Description!=null) cmd.Parameters.Add(_conn.NewParameter("Description", DbType.String, one.Description));
                     cmd.Parameters.Add(_conn.NewParameter("NonGamingCompPrice", DbType.Double, one.NonGamingCompPrice));
                     if (one.RevenueCenter!=null) cmd.Parameters.Add(_conn.NewParameter("RevenueCenter", DbType.String, one.RevenueCenter));
@@ -202,7 +202,7 @@ namespace ATI.Loyalty.Doorman.DAL
                         data.ScheduleID = reader.GetInt64(reader.GetOrdinal("ID"));
                         data.DoormanID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
                         data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
-                        data.Name = reader.GetString(reader.GetOrdinal("LoungeID"));
+                        data.Name = reader.GetString(reader.GetOrdinal("Name"));
                         data.Description = reader.GetString(reader.GetOrdinal("Description"));
                         data.PeakPrice = reader.GetDecimal(reader.GetOrdinal("PeakPrice"));
                         data.OffPeakPrice = reader.GetDecimal(reader.GetOrdinal("OffPeakPrice"));
@@ -247,7 +247,7 @@ namespace ATI.Loyalty.Doorman.DAL
                         data.OverrideScheduleID = reader.GetInt64(reader.GetOrdinal("ID"));
                         data.DoormanID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
                         data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
-                        data.Name = reader.GetString(reader.GetOrdinal("LoungeID"));
+                        data.Name = reader.GetString(reader.GetOrdinal("Name"));
                         data.Description = reader.GetString(reader.GetOrdinal("Description"));
                         data.Price = reader.GetDecimal(reader.GetOrdinal("Price"));
                         data.StartTime = reader.GetDateTime(reader.GetOrdinal("StartTime"));
@@ -302,7 +302,7 @@ namespace ATI.Loyalty.Doorman.DAL
                             cmd.Parameters.AddWithValue("@ID", one.ScheduleID);                          
                         }
                         cmd.Parameters.AddWithValue("@LoungeID", one.DoormanID);
-                        cmd.Parameters.AddWithValue("@LoungeID", one.Name);
+                        cmd.Parameters.AddWithValue("@Name", one.Name);
                         cmd.Parameters.AddWithValue("@Description", one.Description);
                         cmd.Parameters.AddWithValue("@OffPeakPrice", one.OffPeakPrice);
                         cmd.Parameters.AddWithValue("@PeakPrice", one.PeakPrice);
@@ -350,7 +350,7 @@ namespace ATI.Loyalty.Doorman.DAL
                                 data.ScheduleID = reader.GetInt64(reader.GetOrdinal("ID"));
                                 data.DoormanID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
                                 data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
-                                data.Name = reader.GetString(reader.GetOrdinal("LoungeID"));
+                                data.Name = reader.GetString(reader.GetOrdinal("Name"));
                                 data.Description = reader.GetString(reader.GetOrdinal("Description"));
                                 data.PeakPrice = reader.GetDecimal(reader.GetOrdinal("PeakPrice"));
                                 data.OffPeakPrice = reader.GetDecimal(reader.GetOrdinal("OffPeakPrice"));
@@ -394,7 +394,7 @@ namespace ATI.Loyalty.Doorman.DAL
                     cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, one.OverrideScheduleID));
                 }
                 cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.DoormanID));
-                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.String, one.Name));
+                cmd.Parameters.Add(_conn.NewParameter("Name", DbType.String, one.Name));
                 cmd.Parameters.Add(_conn.NewParameter("Description", DbType.String, one.Description));
                 cmd.Parameters.Add(_conn.NewParameter("Price", DbType.Decimal, one.Price));
                 cmd.Parameters.Add(_conn.NewParameter("@StartTime", DbType.DateTime, one.StartTime));
@@ -409,7 +409,7 @@ namespace ATI.Loyalty.Doorman.DAL
                         data.OverrideScheduleID = reader.GetInt64(reader.GetOrdinal("ID"));
                         data.DoormanID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
                         data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
-                        data.Name = reader.GetString(reader.GetOrdinal("LoungeID"));
+                        data.Name = reader.GetString(reader.GetOrdinal("Name"));
                         data.Description = reader.GetString(reader.GetOrdinal("Description"));
                         data.Price = reader.GetDecimal(reader.GetOrdinal("Price"));
                         data.StartTime = reader.GetDateTime(reader.GetOrdinal("StartTime"));
@@ -508,7 +508,7 @@ namespace ATI.Loyalty.Doorman.DAL
                 }
                 cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.DoormanID));
                 cmd.Parameters.Add(_conn.NewParameter("TierID", DbType.Int64, one.TierID));
-                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.String, one.Name));
+                cmd.Parameters.Add(_conn.NewParameter("Name", DbType.String, one.Name));
                 cmd.Parameters.Add(_conn.NewParameter("Description", DbType.String, one.Description));
                 cmd.Parameters.Add(_conn.NewParameter("@StartTime", DbType.DateTime, one.StartTime));
                 cmd.Parameters.Add(_conn.NewParameter("@EndTime", DbType.DateTime, one.EndTime));
@@ -602,7 +602,7 @@ namespace ATI.Loyalty.Doorman.DAL
                         data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
                         data.DoormanID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
                         data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
-                        data.Name = SafeDataUtil.SafeString(reader["LoungeID"]);
+                        data.Name = SafeDataUtil.SafeString(reader["Name"]);
                         data.Description = SafeDataUtil.SafeString(reader["Description"]);
                         data.StartTime = SafeDataUtil.SafeDateTime(reader["StartTime"]);
                         data.EndTime = SafeDataUtil.SafeDateTime(reader["EndTime"]);
@@ -654,7 +654,7 @@ namespace ATI.Loyalty.Doorman.DAL
             try
             {
                 IDbCommand cmd = _conn.CreateProcedure("usp_UC_X_Lounge_Insert");
-                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.String, obj.Name));
+                cmd.Parameters.Add(_conn.NewParameter("Name", DbType.String, obj.Name));
                 cmd.Parameters.Add(_conn.NewParameter("Description", DbType.String, obj.Description));
                 cmd.Parameters.Add(_conn.NewParameter("Active", DbType.Boolean, obj.Active));
                 cmd.Parameters.Add(_conn.NewParameter("NonGamingCompPrice", DbType.Double, obj.NonGamingCompPrice));
@@ -750,24 +750,6 @@ namespace ATI.Loyalty.Doorman.DAL
 
     public class DoormanListDAL
     {
-        private const string LoungeID = "@LoungeID";
-        private const string PropertyID = "@PropertyID";
-        private const string ID = "ID";
-        private const string ListBasedAccess = "ListBasedAccess";
-        private const string FreeEntryWithListAccess = "FreeEntryWithListAccess";
-        private const string GroupNames = "GroupNames";
-        private const string GroupMasterIDs = "GroupMasterIDs";
-        private const string GroupBenefitIDs = "GroupBenefitIDs";
-        private const string BenefitID = "BenefitID";
-        private const string OtherBenefitTypeID = "OtherBenefitTypeID";
-        private const string GroupBenefitID = "GroupBenefitID";
-        private const string GroupMultiplier = "GroupMultiplier";
-        private const string GroupMasterID = "GroupMasterID";
-        private const string OtherBenefitTypeIDs = "@OtherBenefitTypeIDs";
-        private const string IsMultiGroupAllowed = "@IsMultiGroupAllowed";
-        private const string UserId = "@UserId";
-        private const string Param_GroupMasterID = "@GroupMasterID";
-        private const string BenefitDateTime = "@BenefitDateTime";
         Database db;
 
         public DoormanListDAL()
@@ -1063,10 +1045,10 @@ namespace ATI.Loyalty.Doorman.DAL
             {
                 var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_X_DoormanAccess_Get);
 
-                db.AddInParameter(cmd, LoungeID, DbType.Int64, doormanID);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
                 if (selectedProperty.HasValue)
                 {
-                    db.AddInParameter(cmd, PropertyID, DbType.Int64, doormanID);
+                    db.AddInParameter(cmd, "@PropertyID", DbType.Int64, selectedProperty.Value);
                 }
                 result = new DoormanAccess();
 
@@ -1074,13 +1056,12 @@ namespace ATI.Loyalty.Doorman.DAL
                 {
                     if (reader.Read())
                     {
-                        result.ID = SafeDataUtil.SafeLong(reader[ID]);
-                        result.ListBasedAccess = SafeDataUtil.SafeBool(reader[ListBasedAccess]);
-                        result.FreeEntryWithListAccess = SafeDataUtil.SafeBool(reader[FreeEntryWithListAccess]);
-                        var groupNames = SafeDataUtil.SafeString(reader[GroupNames]);
-                        var groupMasterIDs = SafeDataUtil.SafeString(reader[GroupMasterIDs]);
-                        var groupBenefitIDs = SafeDataUtil.SafeString(reader[GroupBenefitIDs]);
-                        result.GroupModels = GetGroupModels(groupNames, groupMasterIDs, groupBenefitIDs);
+                        result.ID = SafeDataUtil.SafeLong(reader["ID"]);
+                        result.ListBasedAccess = SafeDataUtil.SafeBool(reader["ListBasedAccess"]);
+                        result.FreeEntryWithListAccess = SafeDataUtil.SafeBool(reader["FreeEntryWithListAccess"]);
+                        var groupNames = SafeDataUtil.SafeString(reader["GroupNames"]);
+                        var groupMasterIDs = SafeDataUtil.SafeString(reader["GroupMasterIDs"]);
+                        result.GroupModels = GetGroupModels(groupNames, groupMasterIDs);
                     }
                 }
             }
@@ -1142,24 +1123,22 @@ namespace ATI.Loyalty.Doorman.DAL
             try
             {
                 var tOtherBenefitTypeID = new DataTable();
-                tOtherBenefitTypeID.Columns.Add(BenefitID, typeof(int));
-                tOtherBenefitTypeID.Columns.Add(OtherBenefitTypeID, typeof(long));
-                tOtherBenefitTypeID.Columns.Add(GroupBenefitID, typeof(int));
-                tOtherBenefitTypeID.Columns.Add(GroupMultiplier, typeof(decimal));
+                tOtherBenefitTypeID.Columns.Add("BenefitID", typeof(int));
+                tOtherBenefitTypeID.Columns.Add("OtherBenefitTypeID", typeof(long));
+                tOtherBenefitTypeID.Columns.Add("GroupMultiplier", typeof(decimal));
                 foreach(var groupBenefit in groupOptionBenefitRequest.GroupBenefits)
                 {
                     var tOtherBenefitTypeIdRow = tOtherBenefitTypeID.NewRow();
-                    tOtherBenefitTypeIdRow[BenefitID] = groupBenefit.BenefitID;
-                    tOtherBenefitTypeIdRow[OtherBenefitTypeID] = groupBenefit.OtherBenefitTypeID;
-                    tOtherBenefitTypeIdRow[GroupBenefitID] = groupBenefit.GroupBenefitID;
+                    tOtherBenefitTypeIdRow["BenefitID"] = groupBenefit.BenefitID;
+                    tOtherBenefitTypeIdRow["OtherBenefitTypeID"] = groupBenefit.OtherBenefitTypeID;
                     tOtherBenefitTypeID.Rows.Add(tOtherBenefitTypeIdRow);
                 }
                 var tGroupMasterID = new DataTable();
-                tGroupMasterID.Columns.Add(GroupMasterID, typeof(int));
+                tGroupMasterID.Columns.Add("GroupMasterID", typeof(int));
                 foreach (var groupModel in groupModels)
                 {
                     var tGroupMasterIDRow = tGroupMasterID.NewRow();
-                    tGroupMasterIDRow[GroupMasterID] = groupModel.GroupMasterID;
+                    tGroupMasterIDRow["GroupMasterID"] = groupModel.GroupMasterID;
                     tGroupMasterID.Rows.Add(tGroupMasterIDRow);
                 }
                 using (SqlConnection con = new SqlConnection(db.ConnectionString))
@@ -1176,13 +1155,20 @@ namespace ATI.Loyalty.Doorman.DAL
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Connection = con;
                         cmd.Transaction = transaction;
-                        cmd.Parameters.AddWithValue(Param_GroupMasterID, tGroupMasterID);
-                        cmd.Parameters.AddWithValue(OtherBenefitTypeIDs, tOtherBenefitTypeID);
-                        cmd.Parameters.Add(new SqlParameter(IsMultiGroupAllowed, 1));
-                        cmd.Parameters.Add(new SqlParameter(UserId, userId));
-                        cmd.Parameters.Add(new SqlParameter(BenefitDateTime, groupOptionBenefitRequest.BenefitDateTime));
-                        cmd.ExecuteNonQuery();
-                        transaction.Commit();
+                        cmd.Parameters.AddWithValue("@GroupMasterID", tGroupMasterID);
+                        cmd.Parameters.AddWithValue("@OtherBenefitTypeIDs", tOtherBenefitTypeID);
+                        cmd.Parameters.Add(new SqlParameter("@IsMultiGroupAllowed", 1));
+                        cmd.Parameters.Add(new SqlParameter("@UserId", userId));
+                        cmd.Parameters.Add(new SqlParameter("@BenefitDateTime", groupOptionBenefitRequest.BenefitDateTime));
+                        try
+                        {
+                            cmd.ExecuteNonQuery();
+                            transaction.Commit();
+                        }
+                        catch (Exception)
+                        {
+                            transaction.Rollback();
+                        }
                     }
                 }
 
