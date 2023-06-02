@@ -510,7 +510,7 @@
                                                                             </div>
                              
                                                                             <div class="col-3 col-md-3 form-check">
-                                                                                <asp:CheckBox ID="chkAllowGroupReward" Visible="true" runat="server" Text="<%$Resources:ALLOW_GROUP_REWARDS %>" Checked="false" OnCheckedChanged="chkAllowGroupRewards_CheckedChanged" AutoPostBack="true"/>
+                                                                                <asp:CheckBox ID="chkAllowGroupReward" Visible="false" runat="server" Text="<%$Resources:ALLOW_GROUP_REWARDS %>" Checked="false" OnCheckedChanged="chkAllowGroupRewards_CheckedChanged" AutoPostBack="true"/>
                                                                             </div>
                                                                         </div>
 
