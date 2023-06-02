@@ -402,7 +402,7 @@ namespace ATI.Loyalty.WebApp.Business
                         if (playerInfo.Suffix != "-1")
                             db.AddInParameter(dbCommand, "@Suffix", DbType.String, playerInfo.Suffix);
                         db.AddInParameter(dbCommand, "@PreferredName", DbType.String, playerInfo.Preffered);
-                        db.AddInParameter(dbCommand, "@FullName", DbType.String, playerInfo.DisplayName);
+                        db.AddInParameter(dbCommand, "@FullName", DbType.String, playerInfo.FullName);
                         db.AddInParameter(dbCommand, "@PlayerVIP", DbType.Boolean, playerInfo.IsPlayerVIP);
                         db.AddInParameter(dbCommand, "@Hosted", DbType.Boolean, playerInfo.IsHosted);
                         db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, playerInfo.UpdatedBy);
