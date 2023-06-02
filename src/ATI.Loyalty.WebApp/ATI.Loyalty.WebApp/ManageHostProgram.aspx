@@ -753,7 +753,7 @@
 										<div class="col-6 col-md-5">
 											<span class="text-bold">Browse to and Select Host player Assignment List</span><br />
 											<asp:FileUpload ID="fileUpload" runat="server" />
-											<asp:DropDownList runat="server" ClientIDMode="Static" ID="ddlPreviousAssignments" Style="display: none;" CssClass="form-control form-control-sm" />
+											<asp:DropDownList runat="server" ClientIDMode="Static" ID="ddlPreviousAssignments" Style="display: none;" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlPreviousAssignments_SelectedIndexChanged"/>
 										</div>
 										<div class="col-6 col-md-6">
 											<asp:RadioButton ID="rdbProcessNew" runat="server" GroupName="rdbProcessType" Text="Upload New Assignment List"
@@ -906,6 +906,7 @@
 				<asp:HiddenField ID="hidLocationID" runat="server" />
 				<asp:HiddenField ID="hidFlagID" runat="server" />
 				<asp:HiddenField ID="hidHostID" runat="server" />
+				<asp:HiddenField ID="hidPrevAssignedHostUploadID" runat="server" />
 			</div>
 		</div>
 	</div>

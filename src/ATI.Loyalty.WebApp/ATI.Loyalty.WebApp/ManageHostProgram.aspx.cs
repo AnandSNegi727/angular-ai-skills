@@ -121,6 +121,10 @@ namespace ATI.Loyalty.WebApp
                     {
                         BindHostList(Convert.ToInt64(hidHostID.Value));
                     }
+                    else if (ddlAction.SelectedValue == "7" && hidPrevAssignedHostUploadID.Value != "")
+                    {
+                        ddlPreviousAssignments.SelectedValue = hidPrevAssignedHostUploadID.Value;
+                    }
                 }
                 _pageID = Convert.ToInt32(ddlAction.SelectedValue);
                 // Clear Message Lables
@@ -2602,6 +2606,11 @@ namespace ATI.Loyalty.WebApp
             _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
+        }
+
+        protected void ddlPreviousAssignments_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            hidPrevAssignedHostUploadID.Value = ddlPreviousAssignments.SelectedValue;
         }
     }
 }

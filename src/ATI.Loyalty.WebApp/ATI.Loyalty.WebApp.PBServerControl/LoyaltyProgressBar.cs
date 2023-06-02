@@ -61,7 +61,7 @@ namespace ATI.Loyalty.WebApp.PBServerControl
         [Browsable(true)]
         public int Interval { get; set; }
 
-        [DefaultValue(HorizontalAlign.Center)]
+        [DefaultValue(HorizontalAlign.Left)]
         [TypeConverter(typeof(HorizontalAlign))]
         public string LabelLayout { get; set; }
 
@@ -178,7 +178,7 @@ namespace ATI.Loyalty.WebApp.PBServerControl
         {
             get
             {
-                return this.Page.ClientScript.GetWebResourceUrl(this.GetType(), "ATI.Loyalty.WebApp.PBServerControl.Images.LoyaltyProgressBar.progress-bg.gif");
+                return this.Page.ClientScript.GetWebResourceUrl(this.GetType(), "ATI.Loyalty.WebApp.PBServerControl.Images.LoyaltyProgressBar.progress-green-bg.gif");
             }
             set
             {
