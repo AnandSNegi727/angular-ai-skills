@@ -15,6 +15,20 @@ namespace BUSINESS.Interfaces
         List<DiscountDetail> GetDiscountHistory(string PlayerID, long DiscountHistoryID);
 
         /// <summary>
+        /// Inserts the group discount mapping.
+        /// </summary>
+        /// <param name="DiscountID">The discount identifier.</param>
+        /// <param name="GroupIDs">The group i ds.</param>
+        void InsertGroupDiscountMapping(long DiscountID, string GroupIDs);
+
+        /// <summary>
+        /// Gets the group discount mapping.
+        /// </summary>
+        /// <param name="DiscountID">The discount identifier.</param>
+        /// <returns></returns>
+        DataTable GetGroupDiscountMapping(long DiscountID);
+
+        /// <summary>
         /// Gets the alldiscount group.
         /// </summary>
         /// <param name="TerminalGroupID">The terminal group identifier.</param>
@@ -40,7 +54,7 @@ namespace BUSINESS.Interfaces
         /// Creates the discount promotion.
         /// </summary>
         /// <param name="objPromo">The object promo.</param>
-        long CreateDiscountPromotion(DiscountPromotion objPromo);
+        int CreateDiscountPromotion(DiscountPromotion objPromo);
 
         /// <summary>
         /// Updates the discount promotion.
@@ -88,7 +102,5 @@ namespace BUSINESS.Interfaces
         /// <param name="DiscountID">The discount identifier.</param>
         /// <returns></returns>
         DataTable GetDiscountCriteriByDiscountID(long DiscountID);
-
-        int CreateUpdateDiscountCriteria(DiscountCriteriaInfo discountCriteriaInfos, long discountId, string createdBy);
     }
 }
