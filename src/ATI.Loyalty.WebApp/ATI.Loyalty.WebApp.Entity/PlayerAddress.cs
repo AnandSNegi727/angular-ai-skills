@@ -5,6 +5,7 @@ using System.Text;
 
 namespace ATI.Loyalty.WebApp.Entity
 {
+    [Serializable]
     public class PlayerAddress
     {
         public long ID { get; set; }
@@ -43,6 +44,7 @@ namespace ATI.Loyalty.WebApp.Entity
         public long PropertyId { get; set; }
         public long? sourcePropertyID { get; set; }
         public string userId { get; set; }
-        public string authorizerID { get; set; }
+        public string authorizerID { get; set; }       
+        public string ReferenceNumber { get; set; }
     }
 }

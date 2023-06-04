@@ -3040,11 +3040,11 @@ namespace ATI.Loyalty.WebApp
                     errorMessages += ValidateGlobalPreference();
 
                 #endregion
-
+                
                 if (string.IsNullOrEmpty(errorMessages))
                 {
                     pnlDuplicate.Visible = false;
-                    CheckDuplicateCriteria();
+                    CheckDuplicateCriteria();                    
                     #region ""      Enroll Or Save Player       ""
                     if (!pnlDuplicate.Visible)
                     {
@@ -3247,6 +3247,47 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(ENROLL, ENROLLNEWPLAYER, ex.Message);
             }
             return result;
+        }
+
+        private void OpenContactVerificationPopup()
+        {
+            try
+            {
+
+                List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
+                var addressList = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
+                if (pnlAddress.Visible)
+                {
+                    foreach (var address in addressList)
+                    {
+                        PlayerAddress playerAdd = address.GetAddress();
+                        playerAdd.ReferenceNumber = address.ID;
+                        playerAddresses.Add(playerAdd);                        
+                    }                    
+                }
+
+                List<PlayerEmail> playerEmails = new List<PlayerEmail>();
+                var ucPlayerEmails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
+                if (pnlEmail.Visible)
+                {
+                    foreach (var ucPlayerEmail in ucPlayerEmails)
+                    {
+                        PlayerEmail playerEmail = ucPlayerEmail.GetEmail();
+                        playerEmail.ReferenceNumber = ucPlayerEmail.ID;
+                        playerEmails.Add(playerEmail);                        
+                    }                    
+                }
+                
+                if(playerAddresses.Count > 0 || playerEmails.Count > 0)
+                {
+                    uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
+                    uc_ContactVerificationPopup.ShowContactVerification();                    
+                }                
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(ENROLL, ENROLLNEWPLAYER, ex.Message);
+            }
         }
 
 
@@ -5425,7 +5466,7 @@ namespace ATI.Loyalty.WebApp
             CheckDuplicateCriteria();
             LoggingManager.WriteInfo("Duplicate criteria check finished.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
         }
-
-    }
+             
+    }    
 }
 

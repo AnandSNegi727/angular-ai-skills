@@ -351,6 +351,7 @@
     <Compile Include="CardRange.cs" />
     <Compile Include="CardRangeType.cs" />
     <Compile Include="Carrier.cs" />
+    <Compile Include="ContactVerification.cs" />
     <Compile Include="GroupBalanceUIModel.cs" />
     <Compile Include="CommentAuditLogEntity.cs" />
     <Compile Include="CommentEntity.cs" />

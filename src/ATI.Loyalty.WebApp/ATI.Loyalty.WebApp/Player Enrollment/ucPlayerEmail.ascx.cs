@@ -16,6 +16,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -409,5 +410,27 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 }
             }
         }
+
+
+        public PlayerEmail GetEmail()
+        {
+            PlayerEmail objPlayerEmail = new PlayerEmail();
+            try
+            {
+                objPlayerEmail.ID = string.IsNullOrEmpty(hdnId.Value) ? 0 : Convert.ToInt64(hdnId.Value);
+                objPlayerEmail.OptIn = chkOptIn.Checked;
+                objPlayerEmail.Preferred = rbtPerferred.Checked;
+                objPlayerEmail.EmailTypeId = Convert.ToInt64(ddlEmailType.SelectedValue);
+                objPlayerEmail.EmailTypeDesc = ddlEmailType.SelectedItem.Text;
+                objPlayerEmail.EmailAddress = txtEmailAddress.Text;
+                objPlayerEmail.ContactStatusTypeID = Convert.ToInt64(ddlStatus.SelectedValue);               
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+            return objPlayerEmail;
+        }
+
     }
 }

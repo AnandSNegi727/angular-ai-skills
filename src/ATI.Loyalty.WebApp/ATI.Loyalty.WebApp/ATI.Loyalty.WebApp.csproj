@@ -63,6 +63,9 @@
     <Reference Include="Ati.Buckets.Gateway.Client, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-19-Daily\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
+    <Reference Include="ATI.EAPI.Entities.Verification, Version=0.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.EAPI.Entities.Verification.0.1.0-5-Daily\lib\netstandard2.0\ATI.EAPI.Entities.Verification.dll</HintPath>
+    </Reference>
     <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-29-Daily\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
     </Reference>
@@ -80,6 +83,7 @@
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-62-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
+      <Aliases>local</Aliases>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-73-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
@@ -367,8 +371,8 @@
     <Reference Include="Microsoft.ReportViewer.WebForms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Microsoft.Report.Viewer.10.0.0.0\lib\net\Microsoft.ReportViewer.WebForms.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="NPOI, Version=2.2.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\NPOI.2.2.1\lib\net40\NPOI.dll</HintPath>
@@ -3254,6 +3258,7 @@
     <Content Include="UserControls\uc_AdvanceAwardSearch.ascx" />
     <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
     <Content Include="UserControls\uc_CustomDataList.ascx" />
+    <Content Include="UserControls\uc_ContactVerificationPopup.ascx" />
     <Content Include="UserControls\uc_CustomGridview.ascx" />
     <Content Include="UserControls\uc_AdvanceOfferSearch.ascx" />
     <Content Include="UserControls\uc_GroupSearchView.ascx" />
@@ -3659,6 +3664,7 @@
     <Compile Include="BulkBalanceExpiration.aspx.designer.cs">
       <DependentUpon>BulkBalanceExpiration.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Common\VerificationServiceApiHelper.cs" />
     <Compile Include="Common\ApiHelper.cs" />
     <Compile Include="Common\BasePage.cs">
       <SubType>ASPXCodeBehind</SubType>
@@ -5777,6 +5783,13 @@
     </Compile>
     <Compile Include="UserControls\uc_CustomDataList.ascx.designer.cs">
       <DependentUpon>uc_CustomDataList.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_ContactVerificationPopup.ascx.cs">
+      <DependentUpon>uc_ContactVerificationPopup.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_ContactVerificationPopup.ascx.designer.cs">
+      <DependentUpon>uc_ContactVerificationPopup.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_GroupSearchView.ascx.cs">
       <DependentUpon>uc_GroupSearchView.ascx</DependentUpon>
@@ -8503,7 +8516,9 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\DashBoardTierHistory.aspx.resx" />
-    <Content Include="App_LocalResources\AddConfiguredExclusion.aspx.resx" />
+    <Content Include="App_LocalResources\AddConfiguredExclusion.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\RemoveConfiguredExclusion.aspx.resx" />
     <Content Include="App_LocalResources\AwardEventPrizeRedemptionHistory.aspx.resx" />
     <Content Include="App_LocalResources\DashBoardDiscretionaryComps.aspx.resx" />
