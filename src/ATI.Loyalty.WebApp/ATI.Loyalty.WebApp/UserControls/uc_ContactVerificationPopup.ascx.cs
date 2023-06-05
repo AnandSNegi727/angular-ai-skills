@@ -13,6 +13,8 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.EAPI.Entities.Verification;
 using ATI.Loyalty.WebApp.Common;
 using System.Text;
+using ATI.Loyalty.Common.Data2.VerificationAPIHelper;
+using System.Web;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -217,9 +219,17 @@ namespace ATI.Loyalty.WebApp.UserControls
             List<VerificationResponse> verificationResponseList = new List<VerificationResponse>();
             try
             {
-                foreach (var verificationQueryParam in verificationQueryParams)
+                var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                long.TryParse(loginId, out long loginUserId);
+                long? menuId = null;
+                var querystringMenuId = HttpContext.Current?.Request?.QueryString?["Child"];
+                if (long.TryParse(querystringMenuId, out var menuIdValue) && menuIdValue != 0)
                 {
-                    VerificationResponse verificationResponse = VerificationServiceApiHelper.VerificationServiceApiAccess.VerifyAddressAndEmail(verificationQueryParam).FirstOrDefault();
+                    menuId = menuIdValue;
+                }
+                foreach (var verificationQueryParam in verificationQueryParams)
+                {                    
+                    VerificationResponse verificationResponse = AtiVerificationApiHelper.AccessApi(loginUserId, menuId).VerifyAddressAndEmail(verificationQueryParam).FirstOrDefault();
                     if (verificationResponse != null)
                     {
                         verificationResponseList.Add(verificationResponse);
