@@ -18,7 +18,8 @@ using System.Text;
 namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_ContactVerificationPopup : BaseUserControl
-    {
+    {        
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -60,7 +61,23 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void btnOkContactVerification_Click(object sender, EventArgs e)
         {
-
+            try
+            {
+                foreach(GridViewRow suggetedAddress in gvContactVerification.Rows)
+                {
+                    CheckBox chkEarner = (CheckBox)suggetedAddress.FindControl("chkAccept");                    
+                    if (Convert.ToBoolean(chkEarner.Checked))
+                    {
+                        string ReferenceNumber = suggetedAddress.Cells[0].Text;
+                    }                    
+                }
+                var enrollPlayer = (EnrollNewPlayer)this.Page;
+                
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
         }
 
         public void ShowContactVerification()
@@ -109,6 +126,17 @@ namespace ATI.Loyalty.WebApp.UserControls
             return contactVerifications;
         }
 
+        private string GetPlayerSuggestedAddress(PlayerAddress playerAddress, List<VerificationResponse> verificationResponses)
+        {
+            string suggestedAddress = string.Empty;
+            //var suggestedAddressReponse = verificationResponses.Where(x => x.RefrenceNumber.Split(',').Equals(playerAddress.ReferenceNumber, StringComparison.InvariantCultureIgnoreCase));
+            //if(suggestedAddressReponse != null)
+            //{
+
+            //}
+            return suggestedAddress;
+        }
+
         private string GetPlayerAddress(PlayerAddress playerAddress)
         {
             StringBuilder stringBuilder = new StringBuilder();
@@ -134,11 +162,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                     verificationQueryParams = new VerificationQueryParams();
                     verificationQueryParams.Address = new EAPI.Entities.Verification.Address()
                     {
-                        Address1 = playerAddresses[i].Address1,
-                        Address2 = playerAddresses[i].Address2,
-                        City = playerAddresses[i].City,
-                        State = playerAddresses[i].StateCode,
-                        Country = playerAddresses[i].CountryCode
+                        Address1 = string.IsNullOrEmpty(playerAddresses[i].Address1) ? string.Empty : playerAddresses[i].Address1,
+                        Address2 = string.IsNullOrEmpty(playerAddresses[i].Address2) ? string.Empty : playerAddresses[i].Address2,
+                        City = string.IsNullOrEmpty(playerAddresses[i].City) ? string.Empty : playerAddresses[i].City,
+                        State = string.IsNullOrEmpty(playerAddresses[i].StateCode) ? string.Empty : playerAddresses[i].StateCode,
+                        Country = string.IsNullOrEmpty(playerAddresses[i].CountryCode) ? string.Empty : playerAddresses[i].CountryCode,
+                        PostalCode = string.IsNullOrEmpty(playerAddresses[i].ZipCode) ? string.Empty : playerAddresses[i].ZipCode
                     };
                     verificationQueryParams.Email = playerEmails.Count <= i ? null : playerEmails[i].EmailAddress;
                     if (!(playerEmails.Count <= i))
@@ -149,6 +178,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         verificationQueryParams.ReferenceNumber = playerAddresses[i].ReferenceNumber;
                     }
+                    verificationQueryParams.PropertyCode = "D1";
                     verificationQueryParamslist.Add(verificationQueryParams);
                 }
             }
@@ -159,13 +189,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                     verificationQueryParams = new VerificationQueryParams();
                     verificationQueryParams.Address = playerAddresses.Count <= i ? null : new EAPI.Entities.Verification.Address()
                     {
-                        Address1 = playerAddresses[i].Address1,
-                        Address2 = playerAddresses[i].Address2,
-                        City = playerAddresses[i].City,
-                        State = playerAddresses[i].StateCode,
-                        Country = playerAddresses[i].CountryCode
+                        Address1 = string.IsNullOrEmpty(playerAddresses[i].Address1) ? string.Empty : playerAddresses[i].Address1,
+                        Address2 = string.IsNullOrEmpty(playerAddresses[i].Address2) ? string.Empty : playerAddresses[i].Address2,
+                        City = string.IsNullOrEmpty(playerAddresses[i].City) ? string.Empty : playerAddresses[i].City,
+                        State = string.IsNullOrEmpty(playerAddresses[i].StateCode) ? string.Empty : playerAddresses[i].StateCode,
+                        Country = string.IsNullOrEmpty(playerAddresses[i].CountryCode) ? string.Empty : playerAddresses[i].CountryCode,
+                        PostalCode = string.IsNullOrEmpty(playerAddresses[i].ZipCode) ? string.Empty : playerAddresses[i].ZipCode
                     };
-                    verificationQueryParams.Email = playerEmails[i].EmailAddress;
+                    verificationQueryParams.Email = string.IsNullOrEmpty(playerEmails[i].EmailAddress) ? string.Empty : playerEmails[i].EmailAddress;
                     if (!(playerAddresses.Count <= i))
                     {
                         verificationQueryParams.ReferenceNumber = playerAddresses[i].ReferenceNumber + "," + playerEmails[i].ReferenceNumber;
@@ -174,7 +205,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         verificationQueryParams.ReferenceNumber = playerEmails[i].ReferenceNumber;
                     }
-
+                    verificationQueryParams.PropertyCode = "D1";
                     verificationQueryParamslist.Add(verificationQueryParams);
                 }
             }

@@ -521,7 +521,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                         </div>
 
                         <div id="dvPnlSubSection" runat="server" class="card-footer" visible="false">
-                            <div class="text-right">                                
+                            <div class="text-right">                            
                                 <asp:Button runat="server" ID="btnCancel" Text="Cancel" CssClass="btn btn-sm btn-secondary"
                                     OnClick="btnCancel_Click" />
                                 <asp:Button runat="server" ID="btnEnrollPrint" onFocus="callDuplicateCheck(this);" Text="Enroll and Print" CssClass="btn btn-sm btn-info"

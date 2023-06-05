@@ -4,12 +4,12 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content" style="width: 820px;">
             <div class="modal-header alert-info">
-                <h4 class="modal-title"></h4>                
+                <h4 class="modal-title"></h4>
             </div>
             <asp:UpdatePanel runat="server" ID="upContactVerification" UpdateMode="Conditional">
                 <ContentTemplate>
                     <div class="modal-body">
-                        <asp:Panel ID="pnlContactVerification" runat="server" CssClass="pnlEUniversalLimits mt-2">                            
+                        <asp:Panel ID="pnlContactVerification" runat="server" CssClass="pnlEUniversalLimits mt-2">
 
                             <div class="row" style="width: 810px">
                                 <div class="col-12 col-md-12">
@@ -21,11 +21,11 @@
                                         <EmptyDataTemplate>
                                             <div class="error" align="center">No Data Exist</div>
                                         </EmptyDataTemplate>
-                                        <Columns>
+                                        <Columns>                                            
                                             <asp:BoundField HeaderText="Type" DataField="Type" ItemStyle-CssClass="text-wrap" />
                                             <asp:BoundField HeaderText="Current" DataField="CurrentAddress" ItemStyle-CssClass="text-wrap" />
                                             <asp:BoundField HeaderText="Suggested" DataField="SuggestedAddress" ItemStyle-CssClass="text-wrap" />
-                                            <asp:BoundField HeaderText="Remark" DataField="Remark" ItemStyle-CssClass="text-wrap" />                                            
+                                            <asp:BoundField HeaderText="Remark" DataField="Remark" ItemStyle-CssClass="text-wrap" />
                                             <asp:TemplateField HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="Accept">
                                                 <ItemTemplate>
                                                     <asp:CheckBox ID="chkAccept" runat="server" />
@@ -34,7 +34,7 @@
                                         </Columns>
                                     </asp:GridView>
                                 </div>
-                            </div>                                                      
+                            </div>
 
                             <div class="row">
                                 <div class="col-col-11 col-md-col-11 offset-md-9">
@@ -63,14 +63,16 @@
         $("#ContactVerificationPopup .modal-title").html(title);
         $("#ContactVerificationPopup").modal({ backdrop: 'static', keyboard: false });
     }
-    
+
     function HideContactVerificationPopupModal() {
         $('#ContactVerificationPopup').modal('hide');
         $('.modal-backdrop').hide();
-    }    
+    }
 
 </script>
 
 <style type="text/css">
-    
+    .hiddencol {
+        display: none;
+    }
 </style>
