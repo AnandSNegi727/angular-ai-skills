@@ -872,6 +872,11 @@ namespace ATI.Loyalty.WebApp.Business
                                 string IsDisplayCaptureIdImage = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
                                 objInfo.DisplayCaptureIdImage = IsDisplayCaptureIdImage.Equals("Y", StringComparison.InvariantCultureIgnoreCase);
                             }
+                            if (strConfigCode.ToUpper() == "ENABLECONTACTVERIFICATION")
+                            {
+                                string IsEnableContactVerification = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
+                                objInfo.ENABLECONTACTVERIFICATION = IsEnableContactVerification.Equals("Y", StringComparison.InvariantCultureIgnoreCase);
+                            }
                         }
                     }
                 }
