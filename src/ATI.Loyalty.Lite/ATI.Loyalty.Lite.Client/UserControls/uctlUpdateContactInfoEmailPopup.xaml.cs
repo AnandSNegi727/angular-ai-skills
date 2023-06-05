@@ -18,6 +18,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
     /// </summary>
     public partial class uctlUpdateContactInfoEmailPopup : UserControl
     {
+        private const string YES = "Y";
+        private const string ADD = "Add";
         ClientManager clientmanager = new ClientManager();
         static PlayerEmail _email = new PlayerEmail();
         private static string Action;
@@ -27,7 +29,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             InitializeComponent();
             bindEmail(ClientManager.PropertyID, null);
             bindStatus();
-            if (Action == "Add")
+            if (Action == ADD)
             {
                 DialogTitleLabel.Text = "UPDATE CONTACT INFORMATION-EMAIL";
             }
@@ -40,7 +42,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 chkOptin.IsChecked = _email.OptIn;
                 chkPreferred.IsChecked = _email.Preferred;
                 chkGlobalPreference.IsChecked = _email.GlobalPrefrence;
-                
+
                 DialogTitleLabel.Text = "UPDATE CONTACT INFORMATION-EMAIL";
 
             }
@@ -52,7 +54,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             try
             {
                 this.Visibility = Visibility.Hidden;
-                
+
             }
             catch (Exception ex)
             {
@@ -64,10 +66,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
             string[] split = cookie.Split(new Char[] { ',' });
-            if (Action == "Add")
+            if (Action == ADD)
                 _email = new PlayerEmail();
             _email.PlayerId = ClientManager.AccountDetails.PlayerId;
             _email.EmailTypeID = Convert.ToInt64(EmailTypeComboBox.SelectedValue);
+            _email.EmailTypeDesc = ((Entity.EmailType)EmailTypeComboBox.SelectedItem).EmailTypeDesc;
             _email.EmailAddress = txtEmailAddress.Text;
             _email.ContactStatusTypeID = Convert.ToInt64(StatusComboBox.SelectedValue);
             _email.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
@@ -84,8 +87,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (validate())
             {
+                if (IsContactVerificationEnabled()) return;
+
                 long ID = 0;
-                if (Action == "Add")
+                if (Action == ADD)
                 {
                     //_email.Primary = _email.OptIn = true;
                     _email.CreatedBy = split[0].ToString();
@@ -106,9 +111,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 uctlManagePlayerContactInformation.ManageSetAction("EmailAddresstxt");
                 UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ManagePlayerContactInformation);
-               
+
             }
-            
+
         }
         private bool validate()
         {
@@ -135,7 +140,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 retVal = false;
             }
             if (IsPreferredRequired(_email.ID)
-                && Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                && Action.Equals(ADD, StringComparison.InvariantCultureIgnoreCase)
                 && !Convert.ToBoolean(chkPreferred.IsChecked))
             {
                 MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
@@ -163,7 +168,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !chkPreferred.IsChecked.GetValueOrDefault(false)
                                     && IsPreferredRequired(_email.ID))
-                || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                || (Action.Equals(ADD, StringComparison.InvariantCultureIgnoreCase)
                                     && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !lstEmail.Any(x => x.Preferred)))
             {
@@ -177,7 +182,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 MessageBox.Show("Email Type cannot be duplicate.");
                 retVal = false;
             }
-           
+
             return retVal;
         }
 
@@ -197,7 +202,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void bindStatus()
         {
-            List<TelephoneStatus> lst = clientmanager.GetContactTypeStatus().OrderBy(x=> x.ID).ToList();
+            List<TelephoneStatus> lst = clientmanager.GetContactTypeStatus().OrderBy(x => x.ID).ToList();
             if (lst.Count > 0)
             {
                 lst.Insert(0, new TelephoneStatus { Description = "-- Select One --" });
@@ -205,7 +210,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 StatusComboBox.DisplayMemberPath = "Description";
                 StatusComboBox.SelectedValuePath = "ID";
 
-                if (Action == "Add")
+                if (Action == ADD)
                 {
                     if (lst.Exists(X => X.Description == "None Provided"))
                         StatusComboBox.SelectedItem = lst.Where(X => X.Description == "None Provided").First();
@@ -227,7 +232,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 uctlManagePlayerContactInformation.ManageSetAction("EmailAddresstxt");
                 UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ManagePlayerContactInformation);
-              
+
             }
             catch (Exception ex)
             {
@@ -347,6 +352,75 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 StatusComboBox.SelectedValue = 2;
             }
             chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
+        }
+
+        private bool IsContactVerificationEnabled()
+        {
+            bool isEnabled = false;
+            var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
+            if (enableContactVerification != null
+                && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase)
+                && _email.EmailTypeID != 0)
+            {
+                ClientManager.PlayerAddresses = new List<PlayerAddress>();
+                ClientManager.PlayerEmails = new List<PlayerEmail>() { _email };
+
+                ContactVerificationPopUp.Source = Constants.ContactVerificationConstant.EMAIL;
+                ContactVerificationPopUp.BindContactVerificationGrid();
+                ContactVerificationPopUp.Visibility = Visibility.Visible;
+                isEnabled = true;
+            }
+
+            return isEnabled;
+        }
+
+        public void IgnoreAndSave()
+        {
+            string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
+            string[] split = cookie.Split(new Char[] { ',' });
+            if (Action == ADD)
+                _email = new PlayerEmail();
+            _email.PlayerId = ClientManager.AccountDetails.PlayerId;
+            _email.EmailTypeID = Convert.ToInt64(EmailTypeComboBox.SelectedValue);
+            _email.EmailAddress = txtEmailAddress.Text;
+            _email.ContactStatusTypeID = Convert.ToInt64(StatusComboBox.SelectedValue);
+            _email.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
+            _email.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
+            _email.GlobalPrefrence = Convert.ToBoolean(chkGlobalPreference.IsChecked);
+            _email.PropertyID = ClientManager.PropertyID;
+            _email.Source = ClientManager.Source;
+            _email.UserID = ClientManager.LogedInUser;
+            _email.AuthorizerID = null;
+            _email.TransactionDate = DateTime.Now;
+            _email.Active = true;
+            _email.BadEmail = StatusComboBox.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
+            _email.ExcludeEmail = StatusComboBox.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
+
+            if (validate())
+            {
+                long ID = 0;
+                if (Action == ADD)
+                {
+                    //_email.Primary = _email.OptIn = true;
+                    _email.CreatedBy = split[0].ToString();
+                    _email.CreatedDate = Convert.ToDateTime(DateTime.Now);
+                    ID = clientmanager.InsertContactInformationEmail(_email);
+                }
+                else
+                {
+                    _email.UpdatedBy = split[0].ToString();
+                    _email.UpdatedDate = Convert.ToDateTime(DateTime.Now);
+                    ID = clientmanager.UpdateContactInformationEmail(_email);
+                }
+                if (ID > 0)
+                {
+                    var properties = new List<propertyIdDet>();
+                    properties.Add(new propertyIdDet { PropertyID = ClientManager.PropertyID });
+                    clientmanager.SyncPlayerAfterUpdate(ClientManager.AccountDetails.PlayerId, ClientManager.AccountDetails.UniversalId, "", App.UserName, 0, true, true, true, true, false, true, true);
+                }
+                uctlManagePlayerContactInformation.ManageSetAction("EmailAddresstxt");
+                UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ManagePlayerContactInformation);
+            }
         }
     }
 }

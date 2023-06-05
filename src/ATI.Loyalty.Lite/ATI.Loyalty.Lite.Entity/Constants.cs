@@ -18,6 +18,15 @@ namespace ATI.Loyalty.Lite.Entity
         public const string AdjustBucketValue = "Adjust Bucket Value";
         public const string AdjustmentValue = "Adjustment Value";
 
+        public static class ContactVerificationConstant
+        {
+            public const string TITLE = "CONTACT VERIFICATION";
+            public const string ENROLL = "ENROLL";
+            public const string ADDRESS = "ADDRESS";
+            public const string EMAIL = "EMAIL";
+            public const string ENABLECONTACTVERIFICATION = "ENABLECONTACTVERIFICATION";
+        }
+
         public static class AppConstant
         {
             public const string ATI = "ATI";
