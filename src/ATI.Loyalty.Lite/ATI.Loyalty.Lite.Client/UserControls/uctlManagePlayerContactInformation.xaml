@@ -182,12 +182,12 @@
                                                                         <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="2">
                                                                             <Setter Property="Background" Value="Red"/>
                                                                             <Setter Property="ToolTip" Value="Not Verified"/>
-                                                                            <Setter Property="Content" Value="✘" />
+                                                                            <Setter Property="Content" Value="✖" />
                                                                         </DataTrigger>
                                                                         <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="1">
                                                                             <Setter Property="Background" Value="Red"/>
                                                                             <Setter Property="ToolTip" Value="Not Verified"/>
-                                                                            <Setter Property="Content" Value="✘" />
+                                                                            <Setter Property="Content" Value="✖" />
                                                                         </DataTrigger>
                                                                     </Style.Triggers>
                                                                 </Style>
@@ -293,12 +293,12 @@
                                                                         <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="2">
                                                                             <Setter Property="Background" Value="Red"/>
                                                                             <Setter Property="ToolTip" Value="Not Verified"/>
-                                                                            <Setter Property="Content" Value="✘" />
+                                                                            <Setter Property="Content" Value="✖" />
                                                                         </DataTrigger>
                                                                         <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="1">
                                                                             <Setter Property="Background" Value="Red"/>
                                                                             <Setter Property="ToolTip" Value="Not Verified"/>
-                                                                            <Setter Property="Content" Value="✘" />
+                                                                            <Setter Property="Content" Value="✖" />
                                                                         </DataTrigger>
                                                                     </Style.Triggers>
                                                                 </Style>
