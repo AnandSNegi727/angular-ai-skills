@@ -9828,6 +9828,7 @@ namespace ATI.Loyalty.Lite.Business
                         objPlayerAddressInfo.UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now);
                         if (objPlayerAddressInfo.Active)
                             lstObjPlayerAddressInfo.Add(objPlayerAddressInfo);
+                        objPlayerAddressInfo.ContactVerificationStatusID = DataParser.GetSafeByte(reader, "ContactVerificationStatusID", 0);
                     }
 
                     reader.Close();
@@ -9883,8 +9884,9 @@ namespace ATI.Loyalty.Lite.Business
                             ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0),
                             ContactStatusDesc = DataParser.GetSafeString(reader, "Description", string.Empty),
                             PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0),
-                            UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now)
-                        };
+                            UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now),
+                            ContactVerificationStatusID = DataParser.GetSafeByte(reader, "ContactVerificationStatusID", 0)
+                    };
                         if (objPlayerEmailInfo.Active)
                             lstObjPlayerEmailInfo.Add(objPlayerEmailInfo);
                     }
