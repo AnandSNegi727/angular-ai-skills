@@ -19,6 +19,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
     public partial class uctlUpdateContactInfoEmailPopup : UserControl
     {
         private const string YES = "Y";
+        private const string ADD = "Add";
         ClientManager clientmanager = new ClientManager();
         static PlayerEmail _email = new PlayerEmail();
         private static string Action;
@@ -28,7 +29,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             InitializeComponent();
             bindEmail(ClientManager.PropertyID, null);
             bindStatus();
-            if (Action == "Add")
+            if (Action == ADD)
             {
                 DialogTitleLabel.Text = "UPDATE CONTACT INFORMATION-EMAIL";
             }
@@ -65,7 +66,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
             string[] split = cookie.Split(new Char[] { ',' });
-            if (Action == "Add")
+            if (Action == ADD)
                 _email = new PlayerEmail();
             _email.PlayerId = ClientManager.AccountDetails.PlayerId;
             _email.EmailTypeID = Convert.ToInt64(EmailTypeComboBox.SelectedValue);
@@ -89,7 +90,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (IsContactVerificationEnabled()) return;
 
                 long ID = 0;
-                if (Action == "Add")
+                if (Action == ADD)
                 {
                     //_email.Primary = _email.OptIn = true;
                     _email.CreatedBy = split[0].ToString();
@@ -139,7 +140,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 retVal = false;
             }
             if (IsPreferredRequired(_email.ID)
-                && Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                && Action.Equals(ADD, StringComparison.InvariantCultureIgnoreCase)
                 && !Convert.ToBoolean(chkPreferred.IsChecked))
             {
                 MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
@@ -167,7 +168,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !chkPreferred.IsChecked.GetValueOrDefault(false)
                                     && IsPreferredRequired(_email.ID))
-                || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                || (Action.Equals(ADD, StringComparison.InvariantCultureIgnoreCase)
                                     && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !lstEmail.Any(x => x.Preferred)))
             {
@@ -209,7 +210,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 StatusComboBox.DisplayMemberPath = "Description";
                 StatusComboBox.SelectedValuePath = "ID";
 
-                if (Action == "Add")
+                if (Action == ADD)
                 {
                     if (lst.Exists(X => X.Description == "None Provided"))
                         StatusComboBox.SelectedItem = lst.Where(X => X.Description == "None Provided").First();
@@ -377,7 +378,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
             string[] split = cookie.Split(new Char[] { ',' });
-            if (Action == "Add")
+            if (Action == ADD)
                 _email = new PlayerEmail();
             _email.PlayerId = ClientManager.AccountDetails.PlayerId;
             _email.EmailTypeID = Convert.ToInt64(EmailTypeComboBox.SelectedValue);
@@ -398,8 +399,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (validate())
             {
                 long ID = 0;
-                if (Action == "Add")
+                if (Action == ADD)
                 {
+                    //_email.Primary = _email.OptIn = true;
                     _email.CreatedBy = split[0].ToString();
                     _email.CreatedDate = Convert.ToDateTime(DateTime.Now);
                     ID = clientmanager.InsertContactInformationEmail(_email);
