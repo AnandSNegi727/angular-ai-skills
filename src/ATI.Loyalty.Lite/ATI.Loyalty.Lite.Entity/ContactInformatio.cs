@@ -28,8 +28,10 @@ namespace ATI.Loyalty.Lite.Entity
         public string City { get; set; }
         public long? StateCodeID { get; set; }
         public string StateCode { get; set; }
+        public string State { get; set; }
         public string ZipCode { get; set; }
         public string CountryCode { get; set; }
+        public string Country { get; set; }
         public string ZipPlusFour { get; set; }
         public long AddressTypeID { get; set; }
         public long CountryCodeID { get; set; }
@@ -54,6 +56,8 @@ namespace ATI.Loyalty.Lite.Entity
         public string UserID { get; set; }
         public string AuthorizerID { get; set; }
         public DateTime? TransactionDate { get; set; }
+
+        public string ControlName { get; set; }
     }
     public class PlayerEmail : IPlayerContact
     {
@@ -81,6 +85,8 @@ namespace ATI.Loyalty.Lite.Entity
         public string UserID { get; set; }
         public string AuthorizerID { get; set; }
         public DateTime? TransactionDate { get; set; }
+
+        public string ControlName { get; set; }
 
     }
     public class PlayerPhone : IPlayerContact
@@ -231,5 +237,15 @@ namespace ATI.Loyalty.Lite.Entity
                 return buckets ?? string.Empty;
             }
         }
+    }
+
+    public class ContactVerification
+    {
+        public string ReferenceID { get; set; }
+        public string Type { get; set; }
+        public string CurrentAddress { get; set; }
+        public string SuggestedAddress { get; set; }
+        public string Remarks { get; set; }
+        public bool IsSelected { get; set; }
     }
 }

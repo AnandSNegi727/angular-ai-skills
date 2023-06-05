@@ -202,7 +202,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 else
                 {
-                    if(!string.IsNullOrEmpty(txtEmailAddress.Text))
+                    if (!string.IsNullOrEmpty(txtEmailAddress.Text))
                     {
                         if (FormValidator.IsDropdownSelected(TypeComboBox, lbl, "Email Type"))
                         {
@@ -237,15 +237,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
 
-            if (StatusComboBox.SelectedItem != null 
-                && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") 
+            if (StatusComboBox.SelectedItem != null
+                && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5")
                 && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
             {
                 var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
                 sb.Append(string.Format("{0}", msg));
             }
-            if (StatusComboBox.SelectedItem != null 
-                && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4") 
+            if (StatusComboBox.SelectedItem != null
+                && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4")
                 && !string.IsNullOrEmpty(txtEmailAddress.Text))
             {
                 sb.Append(string.Format("{0}", $",{StatusComboBox.Text} status cannot have Email account."));
@@ -374,6 +374,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             return result;
         }
+
+        public PlayerEmail GetPlayerEmail(string controlName = "")
+        {
+            PlayerEmail objPlayerEmail = new PlayerEmail();
+
+            if (!controlName.IsNullOrEmpty()) objPlayerEmail.ControlName = controlName;
+            objPlayerEmail.EmailTypeDesc = ((Entity.EmailType)TypeComboBox.SelectedItem).EmailTypeDesc;
+            objPlayerEmail.EmailAddress = txtEmailAddress.Text;
+            return objPlayerEmail;
+        }
+
         private void Preferred_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
             var radioButton = sender as RadioButton;
@@ -443,11 +454,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     ide.UserID = ClientManager.LogedInUser;
                     ide.AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
                     ide.TransactionDate = DateTime.Now;
-                    
+
                     var isPreferred = lstObjPlayerInfo.Any(x => x.ID == ide.ID && x.Preferred == true);
-                    
+
                     clientManager.DeleteEmail(ide);
-                    
+
                     if (isPreferred)
                     {
                         var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadEmail && !p.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();

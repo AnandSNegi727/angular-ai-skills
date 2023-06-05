@@ -5,10 +5,10 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
              mc:Ignorable="d" 
-             d:DesignHeight="700" Height="700" d:DesignWidth="700" Width="700">
+             d:DesignHeight="700" Height="700" d:DesignWidth="680" Width="680">
     <Grid>
-        <Border Name="DialogPanel" Height="Auto" Width="Auto" Margin="0,0,0,0" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0">
-            <StackPanel Width="700" Height="395" Margin="0,0,-2,0">
+        <Border Name="DialogPanel" Height="Auto" Width="Auto" Margin="0,100,0,0" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0">
+            <StackPanel Width="680" MaxHeight="395" Height="Auto" Margin="0,0,-2,0">
                 <StackPanel>
                     <Grid Background="{DynamicResource TitleBackGroundColor}" Height="25">
                         <TextBlock Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="0,0,0,0" FontWeight="Bold" ></TextBlock>
@@ -16,10 +16,20 @@
                 </StackPanel>
                 <StackPanel>
                     <DataGrid AutoGenerateColumns="False" Height="271" HorizontalAlignment="Center" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled" 
-                                    Margin="0,10,0,0" Name="ContactVerificationDataGrid" Width="680" SelectedItem="{Binding SelectedHost}" 
-                                          SelectionMode="Single" IsReadOnly="True" RowHeaderWidth="0">
+                                    Margin="0,10,0,0" Name="ContactVerificationDataGrid" Width="678" 
+                                    IsReadOnly="True" RowHeaderWidth="0">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Type" Binding="{Binding Path=AddressType}" Width="80">
+                            <DataGridTextColumn Header="Type" Binding="{Binding Path=Type}" Width="80">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="Margin" Value="0,0,0,0"/>
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Current" Binding="{Binding Path=CurrentAddress}" Width="180">
                                 <DataGridTextColumn.HeaderStyle>
                                     <Style TargetType="ContentControl">
                                         <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
@@ -28,7 +38,7 @@
                                     </Style>
                                 </DataGridTextColumn.HeaderStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Current" Binding="{Binding Path=Address1}" Width="180">
+                            <DataGridTextColumn Header="Suggested" Binding="{Binding Path=SuggestedAddress}" Width="180">
                                 <DataGridTextColumn.HeaderStyle>
                                     <Style TargetType="ContentControl">
                                         <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
@@ -37,7 +47,7 @@
                                     </Style>
                                 </DataGridTextColumn.HeaderStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Suggested" Binding="{Binding Path=Address2}" Width="180">
+                            <DataGridTextColumn Header="Remarks" Binding="{Binding Path=Remarks}" Width="180">
                                 <DataGridTextColumn.HeaderStyle>
                                     <Style TargetType="ContentControl">
                                         <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
@@ -46,16 +56,7 @@
                                     </Style>
                                 </DataGridTextColumn.HeaderStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Remarks" Binding="{Binding Path=CreatedBy}" Width="180">
-                                <DataGridTextColumn.HeaderStyle>
-                                    <Style TargetType="ContentControl">
-                                        <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
-                                        <Setter Property="Foreground" Value="White"/>
-                                        <Setter Property="FontWeight" Value="Bold"/>
-                                    </Style>
-                                </DataGridTextColumn.HeaderStyle>
-                            </DataGridTextColumn>
-                            <DataGridTemplateColumn Header="Active"  Width="60">
+                            <DataGridTemplateColumn Header="Accept"  Width="60">
                                 <DataGridTemplateColumn.HeaderStyle>
                                     <Style TargetType="ContentControl">
                                         <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
@@ -66,18 +67,17 @@
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel HorizontalAlignment="Center">
-                                            <CheckBox Name="chkAccept" IsChecked="{Binding Path=Active, Mode=TwoWay}" IsEnabled="{Binding Path=Active}"/>
+                                            <CheckBox Name="chkAccept" IsChecked="{Binding Path=IsSelected, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-
-                            
                         </DataGrid.Columns>
                     </DataGrid>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" Margin="0 50 30 0">
-                    <Button x:Name="OKandEnrollbutton" Content="OK and Enroll" Click="OKandEnrollbutton_Click" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Height="25" Width="80"/>
+                <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" Margin="0 40 30 10">
+                    <Button x:Name="Cancel" Content="Cancel" Click="Cancel_Click" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Height="25" Width="80" Margin="0,0,10,0"/>
+                    <Button x:Name="OKandEnrollbutton" Content="OK and Enroll" Click="OKandEnrollbutton_Click" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Height="25" Width="100"/>
                 </StackPanel>
             </StackPanel>
         </Border>

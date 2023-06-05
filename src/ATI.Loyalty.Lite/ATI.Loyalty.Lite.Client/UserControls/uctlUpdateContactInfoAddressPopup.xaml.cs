@@ -17,6 +17,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
     /// </summary>
     public partial class uctlUpdateContactInfoAddressPopup : UserControl
     {
+        private const string YES = "Y";
+
         ClientManager clientManager = new ClientManager();
         static PlayerAddress _address = new PlayerAddress();
         private static string Action;
@@ -74,9 +76,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             try
             {
                 this.Visibility = Visibility.Hidden;
-                //uctlManagePlayerContactInformation.ManageSetAction("PhysicalAddresstxt");
-                // UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ManagePlayerContactInformation);
-            }
+                }
             catch (Exception ex)
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlUpdateContactInfoAddressPopup CloseButton_Click -->" + ex.Message);
@@ -87,17 +87,24 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
             string[] split = cookie.Split(new Char[] { ',' });
-            if (Action == "Add")
-                _address = new PlayerAddress();
+            if (Action == "Add") _address = new PlayerAddress();
             _address.PlayerId = ClientManager.AccountDetails.PlayerId;
             _address.AddressTypeID = Convert.ToInt64(AddressTypeComboBox.SelectedValue);
             _address.Address1 = txtAddress1.Text;
             _address.Address2 = txtAddress2.Text;
             _address.City = txtCity.Text;
-            _address.StateCodeID = Convert.ToInt64(StateComboBox.SelectedValue);
+            var state = (StateDetails)StateComboBox.SelectedItem;
+            _address.StateCodeID = state != null ? state.StateCodeId : 0;
+            _address.StateCode = state != null ? state.StateCode : String.Empty;
+            _address.State = state != null ? state.StateCodeDesc : String.Empty;
+
             _address.ZipCode = txtZipCode.Text;
             _address.ZipPlusFour = txtZipCodePlus4.Text;
-            _address.CountryCodeID = Convert.ToInt64(CountryComboBox.SelectedValue);
+
+            var country = (CountryCode)CountryComboBox.SelectedItem;
+            _address.CountryCodeID = country != null ? country.CountryCodeID : 0; //  Convert.ToInt64(CountryComboBox.SelectedValue);
+            _address.Country = country != null ? country.CountryName : String.Empty; //  Convert.ToInt64(CountryComboBox.SelectedValue);
+
             _address.Status = Convert.ToChar(StatusComboBox.SelectedValue);
             _address.GlobalPrefrence = Convert.ToBoolean(chkGlobalPreference.IsChecked);
             _address.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
@@ -122,6 +129,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 _address.IsTempAddress = false;
             if (Validate())
             {
+                if (IsContactVerificationEnabled()) return;
+
                 if (Action == "Add")
                 {
                     //_address.Primary = _address.OptIn = true;
@@ -146,10 +155,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 uctlManagePlayerContactInformation.ManageSetAction("PhysicalAddresstxt");
                 UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ManagePlayerContactInformation);
-
             }
 
         }
+
         private void bindAddressType(long? propertyId = null, long? addressTypeId = null)
         {
             //var item = clientManager.GetAddressTypeList();
@@ -327,8 +336,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 retVal = false;
             }
 
-            if (!Convert.ToBoolean(chkPreferred.IsChecked) 
-                && (!Convert.ToBoolean(chkBad.IsChecked) || _address.ID == 0) 
+            if (!Convert.ToBoolean(chkPreferred.IsChecked)
+                && (!Convert.ToBoolean(chkBad.IsChecked) || _address.ID == 0)
                 && IsPreferredRequired(_address.ID))
             {
                 MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
@@ -472,6 +481,91 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 result = false;
             }
             return result;
+        }
+
+        private bool IsContactVerificationEnabled()
+        {
+            bool isEnabled = false;
+            var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
+            if (enableContactVerification != null
+                && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase)
+                && _address.AddressTypeID != 0)
+            {
+                ClientManager.PlayerAddresses = new List<PlayerAddress> { _address };
+                ClientManager.PlayerEmails = new List<PlayerEmail>();
+
+                ContactVerificationPopUp.Source = Constants.ContactVerificationConstant.ADDRESS;
+                ContactVerificationPopUp.BindContactVerificationGrid();
+                ContactVerificationPopUp.Visibility = Visibility.Visible;
+                isEnabled = true;
+            }
+
+            return isEnabled;
+        }
+
+        public void IgnoreAndSave()
+        {
+            string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
+            string[] split = cookie.Split(new Char[] { ',' });
+            if (Action == "Add") _address = new PlayerAddress();
+            _address.PlayerId = ClientManager.AccountDetails.PlayerId;
+            _address.AddressTypeID = Convert.ToInt64(AddressTypeComboBox.SelectedValue);
+            _address.Address1 = txtAddress1.Text;
+            _address.Address2 = txtAddress2.Text;
+            _address.City = txtCity.Text;
+            _address.StateCodeID = Convert.ToInt64(StateComboBox.SelectedValue);
+            _address.ZipCode = txtZipCode.Text;
+            _address.ZipPlusFour = txtZipCodePlus4.Text;
+            _address.CountryCodeID = Convert.ToInt64(CountryComboBox.SelectedValue);
+            _address.Status = Convert.ToChar(StatusComboBox.SelectedValue);
+            _address.GlobalPrefrence = Convert.ToBoolean(chkGlobalPreference.IsChecked);
+            _address.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
+            _address.BadAddress = Convert.ToBoolean(chkBad.IsChecked);
+            _address.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
+            _address.PropertyId = ClientManager.PropertyID;
+            _address.Source = ClientManager.Source;
+            _address.UserID = ClientManager.LogedInUser;
+            _address.TransactionDate = DateTime.Now;
+            _address.AuthorizerID = null;
+            if (Convert.ToString(StatusComboBox.SelectedValue) == "1")
+                _address.Active = true;
+            else
+                _address.Active = false;
+            if (chkTempAddress.IsChecked == true && !string.IsNullOrEmpty(txtFromDate.Text) && !string.IsNullOrEmpty(txtToDate.Text))
+            {
+                _address.IsTempAddress = Convert.ToBoolean(chkTempAddress.IsChecked);
+                _address.TempAddressStartDateTime = Convert.ToDateTime(txtFromDate.Text);
+                _address.TempAddressEndDateTime = Convert.ToDateTime(txtToDate.Text);
+            }
+            else
+                _address.IsTempAddress = false;
+            if (Validate())
+            {
+                if (Action == "Add")
+                {
+                    _address.CreatedBy = split[0].ToString();
+                    _address.CreatedDate = DateTime.Now;
+                    clientManager.InsertContactInformationAddress(_address);
+                }
+                else
+                {
+                    _address.UpdatedBy = split[0].ToString();
+                    _address.UpdatedDate = Convert.ToDateTime(DateTime.Now);
+                    clientManager.UpdateContactInformationAddress(_address);
+                }
+                if (_address.BadAddress)
+                {
+                    List<PlayerAddress> objPlayerAddress = clientManager.getPlayerAddress(ClientManager.AccountDetails.UniversalId).Where(p => !p.BadAddress).ToList();
+                    ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(_address.ID, GlobalConstants.ADDRESS, objPlayerAddress, clientManager);
+                }
+                var properties = new List<propertyIdDet>();
+                properties.Add(new propertyIdDet { PropertyID = ClientManager.PropertyID });
+                clientManager.SyncPlayerAfterUpdate(ClientManager.AccountDetails.PlayerId, ClientManager.AccountDetails.UniversalId, "", App.UserName, 0, true, true, true, true, false, true, true);
+
+                uctlManagePlayerContactInformation.ManageSetAction("PhysicalAddresstxt");
+                UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ManagePlayerContactInformation);
+            }
+
         }
     }
 }
