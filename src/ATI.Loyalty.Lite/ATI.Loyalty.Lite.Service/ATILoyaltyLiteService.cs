@@ -62,7 +62,8 @@ using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using ATI.Loyalty.Common.Data2.Helper;
 using UnityContainer = ATI.Loyalty.Common.Container.Unity;
 using System.ServiceModel.Channels;
-
+using ATI.Loyalty.Common.Data.VerificationAPIHelper;
+using ATI.EAPI.Entities.Verification;
 
 namespace ATI.Loyalty.Lite.Service
 {
@@ -10958,6 +10959,40 @@ namespace ATI.Loyalty.Lite.Service
 
             return ds;
         }
+        #endregion
+
+
+        #region " Contact Verification Service "
+
+        [OperationBehavior]
+        public IEnumerable<VerificationResponse> VerifyContactInformation(int sessionUserId, VerificationQueryParams verificationQuery)
+        {
+            IEnumerable<VerificationResponse> responses = new List<VerificationResponse>();
+            try
+            {
+                var result = AtiVerificationApiHelper.AccessApi(sessionUserId).VerifyAddressAndEmail(verificationQuery);
+                if (result != null)
+                {
+                    responses = JsonConvert.DeserializeObject<List<VerificationResponse>>(result.ToString());
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+
+            return responses;
+
+
+
+        }
+
         #endregion
     }
 }

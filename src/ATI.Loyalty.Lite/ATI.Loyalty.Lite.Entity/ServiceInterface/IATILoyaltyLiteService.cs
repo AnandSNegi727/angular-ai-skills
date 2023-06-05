@@ -30,6 +30,7 @@ using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
 using ATI.Loyalty.Lite.Entity;
 using Ati.Buckets.Models.BO.CardPrint;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using ATI.EAPI.Entities.Verification;
 
 namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 {
@@ -3162,5 +3163,8 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 
         [OperationContract]
         List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate);
+
+        [OperationContract]
+        IEnumerable<VerificationResponse> VerifyContactInformation(int sessionUserId, VerificationQueryParams verificationQuery);
     }
 }

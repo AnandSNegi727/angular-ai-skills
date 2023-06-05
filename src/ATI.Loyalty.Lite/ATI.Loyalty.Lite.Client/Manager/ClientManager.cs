@@ -47,6 +47,7 @@ using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 using Model = ATI.Loyalty.Common.Shared.WPFCommonSupport.Models;
 using PropertyInfo = ATI.Loyalty.Lite.Entity.PropertyInfo;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
+using ATI.EAPI.Entities.Verification;
 
 namespace ATI.Loyalty.Lite.Client.Manager
 {
@@ -1318,9 +1319,13 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
         public static List<PlayerGroupParticipationFlags> PlayerGroupParticipationFlags { get; set; } = new List<PlayerGroupParticipationFlags>();
 
+        #region " Contact Verification "
+
         public static List<PlayerAddress> PlayerAddresses { get; set; } = new List<PlayerAddress>();
         public static List<PlayerEmail> PlayerEmails { get; set; } = new List<PlayerEmail>();
-
+        public static List<VerificationResponse> VerificationResponses { get; set; } = new List<VerificationResponse>();
+        
+        #endregion
 
         #region  // Enum OverRideType 
         /// <summary>
@@ -11386,6 +11391,20 @@ namespace ATI.Loyalty.Lite.Client.Manager
                 logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerGroupParticipationFlags :: " + ex.ToString());
             }
             return result;
+        }
+
+        public VerificationResponse VerifyContactInformation(VerificationQueryParams verificationQuery)
+        {
+            var response = new VerificationResponse();
+            try
+            {
+                response = ATILoyaltyLiteService.VerifyContactInformation(LoggedInUserId, verificationQuery)?.FirstOrDefault();
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager VerifyContactInformation :: " + ex.ToString());
+            }
+            return response;
         }
     }
 
