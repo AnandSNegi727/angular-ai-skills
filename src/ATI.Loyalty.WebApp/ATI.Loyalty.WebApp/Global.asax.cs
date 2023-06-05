@@ -1,4 +1,3 @@
-extern alias local;
 using Ati.Buckets.Gateway.Client;
 using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
@@ -9,7 +8,7 @@ using System;
 using System.Configuration;
 using System.Web;
 using System.Web.SessionState;
-using local::ATI.Loyalty.Common.Data2.Helper;
+using ATI.Loyalty.Common.Data2.Helper;
 
 namespace ATI.Loyalty.WebApp
 {

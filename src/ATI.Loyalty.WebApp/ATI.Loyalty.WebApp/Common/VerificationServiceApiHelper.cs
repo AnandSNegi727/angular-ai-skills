@@ -1,4 +1,4 @@
-﻿using VerificationAPIHelperRef = ATI.Loyalty.Common.Data.VerificationAPIHelper;
+﻿using ATI.Loyalty.Common.Data2.VerificationAPIHelper;
 using ATI.Loyalty.Common.Shared;
 using System;
 using System.Configuration;
@@ -21,7 +21,7 @@ namespace ATI.Loyalty.WebApp.Common
 			}
 		}
 
-		public static VerificationAPIHelperRef.VerificationServiceHelper VerificationServiceApiAccess
+		public static VerificationServiceHelper VerificationServiceApiAccess
 		{
 			get
 			{
@@ -31,7 +31,7 @@ namespace ATI.Loyalty.WebApp.Common
 				{
 					menuId = menuIdValue;
 				}
-				return new VerificationAPIHelperRef.VerificationServiceHelper(ConnectionString, LoggingManagerSerilog.Log, SessionUserId, menuId);
+				return new VerificationServiceHelper(ConnectionString, LoggingManagerSerilog.Log, SessionUserId, menuId);
 			}
 		}		
 	}

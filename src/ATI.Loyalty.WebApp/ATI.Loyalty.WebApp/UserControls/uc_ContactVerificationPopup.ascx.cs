@@ -11,7 +11,6 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.EAPI.Entities.Verification;
-using ATI.Loyalty.Common.Data.VerificationAPIHelper;
 using ATI.Loyalty.WebApp.Common;
 using System.Text;
 
@@ -68,11 +67,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     CheckBox chkEarner = (CheckBox)suggetedAddress.FindControl("chkAccept");                    
                     if (Convert.ToBoolean(chkEarner.Checked))
                     {
-                        string ReferenceNumber = suggetedAddress.Cells[0].Text;
+                        //string ReferenceNumber = (string)gvContactVerification.DataKeys[suggetedAddress.RowIndex].Value;                        
                     }                    
                 }
                 var enrollPlayer = (EnrollNewPlayer)this.Page;
-                
+                enrollPlayer.IgnoreAndSave();
             }
             catch(Exception ex)
             {
