@@ -17,6 +17,7 @@ using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Common.Data2.Helper;
 using Container = ATI.Loyalty.Common.Container;
 
 namespace ATI.Loyalty.WebApp
