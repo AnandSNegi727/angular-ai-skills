@@ -1,5 +1,5 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigBaseReinvestment.aspx.cs"
- Inherits="ATI.Loyalty.WebApp.ConfigBaseReinvestment" %>
+    Inherits="ATI.Loyalty.WebApp.ConfigBaseReinvestment" %>
 
 <asp:Content ID="ConfigBaseReinvestment" ContentPlaceHolderID="head" runat="server">
     <script src="JS/jquery.limitkeypress.min.js" type="text/javascript"></script>
@@ -37,7 +37,7 @@
             } else {
                 if (charCode > 31 &&
                     (charCode < 48 || charCode > 57))
-                        return false;
+                    return false;
             }
             return true;
         }
@@ -314,7 +314,7 @@
 
                                         <asp:Panel ID="pnlTier" runat="server" CssClass="row">
                                             <div class="col-2 col-md-2 mt-1">
-                                               <b> <span id="tdhdr"><%=Localize("MatrixHeader") %></span></b>
+                                                <b> <span id="tdhdr"><%=Localize("MatrixHeader") %></span></b>
                                                 <asp:ListView ID="LVRowHeader" runat="server">
                                                     <ItemTemplate>
                                                         <div class="form-group">
@@ -323,9 +323,9 @@
                                                     </ItemTemplate>
 
                                                     <LayoutTemplate>
-                                                         <b> <div id="itemPlaceholderContainer" runat="server" class="mt-1">
-                                                            <span runat="server" id="itemPlaceholder" />
-                                                        </div>  </b>
+                                                        <b> <div id="itemPlaceholderContainer" runat="server" class="mt-1">
+                                                                <span runat="server" id="itemPlaceholder" />
+                                                            </div>  </b>
                                                     </LayoutTemplate>
                                                 </asp:ListView>
                                             </div>
@@ -338,7 +338,7 @@
                                                                 <asp:ListView ID="LVColHeader" runat="server">
                                                                     <ItemTemplate>
                                                                         <td class="lvheader">
-                                                                          <b>  <asp:Label CssClass="" runat="server" Text='<%# Eval("TierName") %>' /></b>
+                                                                            <b>  <asp:Label CssClass="" runat="server" Text='<%# Eval("TierName") %>' /></b>
                                                                         </td>
                                                                     </ItemTemplate>
 
@@ -362,10 +362,12 @@
                                                                 <td id="Td10" runat="server" />
                                                             </EmptyItemTemplate>
                                                             <GroupTemplate>
-                                                                   <b> <td id="itemPlaceholder" runat="server"></td>
-                                                                <tr id="itemPlaceholderContainer" runat="server">
-                                                                </tr></b>
-                                                          </GroupTemplate>
+                                                                <b>
+                                                                    <tr id="itemPlaceholder" runat="server">
+                                                                        <td id="itemPlaceholderContainer" runat="server"></td>
+                                                                    </tr>
+                                                                </b>
+                                                            </GroupTemplate>
                                                             <ItemTemplate>
                                                                 <td id="Td11" class="lvtieritem" runat="server">
                                                                     <asp:Label class="displayNone" ID="lblID" runat="server" Text='<%# Eval("ID") %>' />
