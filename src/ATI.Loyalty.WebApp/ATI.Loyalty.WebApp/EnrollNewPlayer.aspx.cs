@@ -34,6 +34,7 @@ using System.Web;
 using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
 using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
@@ -3040,11 +3041,19 @@ namespace ATI.Loyalty.WebApp
                     errorMessages += ValidateGlobalPreference();
 
                 #endregion
-
+                
                 if (string.IsNullOrEmpty(errorMessages))
                 {
                     pnlDuplicate.Visible = false;
                     CheckDuplicateCriteria();
+
+                    #region " Addres/Email Verification Started "
+
+                    //TODO : Will uncomment it
+                    //if (OpenContactVerificationPopup(address, emails)) return false;
+
+                    #endregion
+
                     #region ""      Enroll Or Save Player       ""
                     if (!pnlDuplicate.Visible)
                     {
@@ -3247,6 +3256,39 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(ENROLL, ENROLLNEWPLAYER, ex.Message);
             }
             return result;
+        }
+
+        private bool OpenContactVerificationPopup(List<ucPlayerAddress> ucPlayerAddresses, List<ucPlayerEmail> ucPlayerEmails)
+        {
+            bool isEnabled = true; //TODO: Set to default
+            try
+            {
+
+                List<PlayerAddress> playerAddresses = new List<PlayerAddress>();                
+                foreach (var address in ucPlayerAddresses)
+                {
+                    PlayerAddress playerAdd = address.GetAddress();
+                    playerAdd.ReferenceNumber = address.ID;
+                    playerAddresses.Add(playerAdd);
+                }
+
+                List<PlayerEmail> playerEmails = new List<PlayerEmail>();
+                foreach (var ucPlayerEmail in ucPlayerEmails)
+                {
+                    PlayerEmail playerEmail = ucPlayerEmail.GetEmail();
+                    playerEmail.ReferenceNumber = ucPlayerEmail.ID;
+                    playerEmails.Add(playerEmail);
+                }
+
+                Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.ENROLL;
+                uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
+                uc_ContactVerificationPopup.ShowContactVerification();
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(ENROLL, ENROLLNEWPLAYER, ex.Message);
+            }
+            return isEnabled;
         }
 
 
@@ -5424,8 +5466,8 @@ namespace ATI.Loyalty.WebApp
             LoggingManager.WriteInfo("Entered to check the duplicate criteria.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
             CheckDuplicateCriteria();
             LoggingManager.WriteInfo("Duplicate criteria check finished.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
-        }
+        }        
 
-    }
+    }    
 }
 

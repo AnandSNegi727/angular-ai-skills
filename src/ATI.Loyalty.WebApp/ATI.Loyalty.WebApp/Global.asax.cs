@@ -1,7 +1,6 @@
 using Ati.Buckets.Gateway.Client;
 using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
-using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
@@ -9,6 +8,7 @@ using System;
 using System.Configuration;
 using System.Web;
 using System.Web.SessionState;
+using ATI.Loyalty.Common.Data2.Helper;
 
 namespace ATI.Loyalty.WebApp
 {
