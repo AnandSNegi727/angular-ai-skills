@@ -10970,11 +10970,7 @@ namespace ATI.Loyalty.Lite.Service
             IEnumerable<VerificationResponse> responses = new List<VerificationResponse>();
             try
             {
-                var result = AtiVerificationApiHelper.AccessApi(sessionUserId).VerifyAddressAndEmail(verificationQuery);
-                if (result != null)
-                {
-                    responses = JsonConvert.DeserializeObject<List<VerificationResponse>>(result.ToString());
-                }
+                responses = AtiVerificationApiHelper.AccessApi(sessionUserId).VerifyAddressAndEmail(verificationQuery);
             }
             catch (Exception ex)
             {
