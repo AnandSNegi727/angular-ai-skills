@@ -21,7 +21,8 @@
                                         <EmptyDataTemplate>
                                             <div class="error" align="center">No Data Exist</div>
                                         </EmptyDataTemplate>
-                                        <Columns>                                            
+                                        <Columns>      
+                                            <asp:BoundField HeaderText="" DataField="ReferenceNumber" HeaderStyle-CssClass="hiddencol" ItemStyle-CssClass="hiddencol" />
                                             <asp:BoundField HeaderText="Type" DataField="Type" ItemStyle-CssClass="text-wrap" />
                                             <asp:BoundField HeaderText="Current" DataField="CurrentAddress" ItemStyle-CssClass="text-wrap" />
                                             <asp:BoundField HeaderText="Suggested" DataField="SuggestedAddress" ItemStyle-CssClass="text-wrap" />
@@ -64,9 +65,10 @@
         $("#ContactVerificationPopup").modal({ backdrop: 'static', keyboard: false });
     }
 
-    function HideContactVerificationPopupModal() {
+    function HideContactVerificationPopupModal() {        
         $('#ContactVerificationPopup').modal('hide');
-        $('.modal-backdrop').hide();
+        $('body').removeClass('modal-open');
+        $('.modal-backdrop').remove();
     }
 
 </script>

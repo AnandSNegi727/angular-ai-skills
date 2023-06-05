@@ -15,11 +15,43 @@ using ATI.Loyalty.WebApp.Common;
 using System.Text;
 using ATI.Loyalty.Common.Data2.VerificationAPIHelper;
 using System.Web;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using BUSINESS.Manager;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_ContactVerificationPopup : BaseUserControl
-    {        
+    {
+        #region Constants
+
+        private const string OKANDENROLL = "Ok & Enroll";
+        private const string OK = "Ok";
+
+        #endregion
+
+        #region Properties
+
+        private IEnumerable<PlayerAddress> PlayerAddresses
+        {
+            get => (IEnumerable<PlayerAddress>)ViewState["PlayerAddress"];
+            set => ViewState["PlayerAddress"] = value;
+        }
+
+        private IEnumerable<PlayerEmail> PlayerEmails
+        {
+            get => (IEnumerable<PlayerEmail>)ViewState["PlayerEmail"];
+            set => ViewState["PlayerEmail"] = value;
+        }
+
+        private IEnumerable<VerificationResponse> VerificationResponses
+        {
+            get => (IEnumerable<VerificationResponse>)ViewState["VerificationResponse"];
+            set => ViewState["VerificationResponse"] = value;
+        }
+
+        #endregion
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -40,13 +72,27 @@ namespace ATI.Loyalty.WebApp.UserControls
         {            
             try
             {
-                var response = GetSugguestedContactsFromServer(GetVerificationQueryParams(playerAddresses, playerEmails));
-                var contactVerifications = GetContactVerifications(playerAddresses, playerEmails);
+                this.PlayerAddresses = playerAddresses;
+                this.PlayerEmails = playerEmails;
+                var verficationResponse = GetSugguestedContactsFromServer(GetVerificationQueryParams(playerAddresses, playerEmails));
+                this.VerificationResponses = verficationResponse;
+                
+                var contactVerifications = GetContactVerifications(playerAddresses, playerEmails, verficationResponse);
 
                 gvContactVerification.Visible = true;
                 gvContactVerification.DataSource = contactVerifications;
                 gvContactVerification.DataBind();
                 upContactVerification.Update();
+
+                if (Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] != null &&
+                    Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE].ToString().Equals(ContactVerificationConstant.ENROLL, StringComparison.CurrentCultureIgnoreCase))
+                {
+                    btnOkContactVerification.Text = OKANDENROLL;
+                }
+                else
+                {
+                    btnOkContactVerification.Text = OK;
+                }
             }
             catch (Exception ex)
             {
@@ -64,21 +110,67 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             try
             {
+                List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
+                List<PlayerEmail> playerEmails = new List<PlayerEmail>();
+
                 foreach(GridViewRow suggetedAddress in gvContactVerification.Rows)
                 {
                     CheckBox chkEarner = (CheckBox)suggetedAddress.FindControl("chkAccept");                    
                     if (Convert.ToBoolean(chkEarner.Checked))
                     {
-                        //string ReferenceNumber = (string)gvContactVerification.DataKeys[suggetedAddress.RowIndex].Value;                        
+                        string ReferenceNumber = suggetedAddress.Cells[0].Text;
+                        var playerAddress = GetPlayerAddressSuggested(ReferenceNumber);
+                        playerAddresses.Add(playerAddress);
+                        var playerEmail = GetPlayerEmailSuggested(ReferenceNumber);
+                        playerEmails.Add(playerEmail);
                     }                    
                 }
-                var enrollPlayer = (EnrollNewPlayer)this.Page;
-                enrollPlayer.IgnoreAndSave();
+
+                if (Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] != null &&
+                    Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE].ToString().Equals(ContactVerificationConstant.ENROLL, StringComparison.CurrentCultureIgnoreCase))
+                {
+                    var enrollPlayer = (EnrollNewPlayer)this.Page;
+                    enrollPlayer.IgnoreAndSave(playerAddresses, playerEmails);
+                }
+                    
             }
             catch(Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
+        }
+
+        private PlayerEmail GetPlayerEmailSuggested(string ReferenceNumber)
+        {
+            var playerEmail = PlayerEmails.Where(x => x.ReferenceNumber == ReferenceNumber).FirstOrDefault();
+            if (playerEmail != null)
+            {
+                var verifiedContact = VerificationResponses.Where(v => v.RefrenceNumber.Contains(ReferenceNumber))?.FirstOrDefault();
+                if (verifiedContact != null)
+                {
+                    playerEmail.EmailAddress = verifiedContact.Email;                   
+                }
+            }
+            return playerEmail;
+        }
+
+        private PlayerAddress GetPlayerAddressSuggested(string ReferenceNumber)
+        {
+            var playerAddress = PlayerAddresses.Where(x => x.ReferenceNumber == ReferenceNumber).FirstOrDefault();
+            if (playerAddress != null)
+            {
+                var verifiedContact = VerificationResponses.Where(v => v.RefrenceNumber.Contains(ReferenceNumber))?.FirstOrDefault();
+                if(verifiedContact != null)
+                {
+                    playerAddress.Address1 = verifiedContact.Address.Address1;
+                    playerAddress.Address2 = verifiedContact.Address.Address2;
+                    playerAddress.City = verifiedContact.Address.City;
+                    playerAddress.State = verifiedContact.Address.State;
+                    playerAddress.Country = verifiedContact.Address.Country;
+                    playerAddress.ZipCode = verifiedContact.Address.PostalCode;
+                }
+            }
+            return playerAddress;
         }
 
         public void ShowContactVerification()
@@ -91,12 +183,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             GridViewRow row = e.Row;
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                row.Cells[1].Text = row.Cells[1].Text.Replace("\n", "<br />");
                 row.Cells[2].Text = row.Cells[2].Text.Replace("\n", "<br />");
+                row.Cells[3].Text = row.Cells[3].Text.Replace("\n", "<br />");
             }
         }
 
-        private List<ContactVerification> GetContactVerifications(List<PlayerAddress> playerAddresses, List<PlayerEmail> playerEmails)
+        private List<ContactVerification> GetContactVerifications(List<PlayerAddress> playerAddresses, List<PlayerEmail> playerEmails, List<VerificationResponse> verificationResponses)
         {
             List<ContactVerification> contactVerifications = new List<ContactVerification>();
 
@@ -105,9 +197,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ContactVerification contactVerification = new ContactVerification();
                 contactVerification.ReferenceNumber = playerAddress.ReferenceNumber;
                 contactVerification.Type = playerAddress.AddressType;
-                contactVerification.CurrentAddress = GetPlayerAddress(playerAddress);
-                contactVerification.SuggestedAddress = GetPlayerAddress(playerAddress);  //TODO get sugested data from API response.
-                contactVerification.Remark = "Address Corrected"; //TODO some parsing function to show remark.
+                contactVerification.CurrentAddress = GetPlayerAddress(playerAddress).ToString();
+                contactVerification.SuggestedAddress = GetSuggestedAddress(playerAddress.ReferenceNumber, verificationResponses, out string remarks).ToString();  //TODO get sugested data from API response.
+                contactVerification.Remark = remarks;
 
                 contactVerifications.Add(contactVerification);                
             }
@@ -125,36 +217,49 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
             return contactVerifications;
+        }        
+
+        private StringBuilder GetPlayerAddress(PlayerAddress address)
+        {
+            StringBuilder contactBuilder = new StringBuilder();
+
+            if (!address.Address1.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
+            if (!address.Address2.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
+            if (!address.City.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
+            if (!address.State.IsNullOrEmpty()) { contactBuilder.Append($"State - {address.State}").AppendLine(); }
+            if (!address.Country.IsNullOrEmpty()) { contactBuilder.Append($"Country - {address.Country}").AppendLine(); }
+            if (!address.ZipCode.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.ZipCode)} - {address.ZipCode}{address.ZipPlusFour}").AppendLine(); }
+            
+            return contactBuilder;
         }
 
-        private string GetPlayerSuggestedAddress(PlayerAddress playerAddress, List<VerificationResponse> verificationResponses)
+        private static StringBuilder GetSuggestedAddress(string controlName, List<VerificationResponse> verificationResponses, out string remarks)
         {
-            string suggestedAddress = string.Empty;
-            //var suggestedAddressReponse = verificationResponses.Where(x => x.RefrenceNumber.Split(',').Equals(playerAddress.ReferenceNumber, StringComparison.InvariantCultureIgnoreCase));
-            //if(suggestedAddressReponse != null)
-            //{
+            remarks = string.Empty;
+            StringBuilder contactBuilder = new StringBuilder();
+            if (verificationResponses.IsNullOrEmpty()) return contactBuilder;
+            var verifiedContact = verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName))?.FirstOrDefault();
 
-            //}
-            return suggestedAddress;
-        }
-
-        private string GetPlayerAddress(PlayerAddress playerAddress)
-        {
-            StringBuilder stringBuilder = new StringBuilder();
-
-            stringBuilder.Append("Address1-" + playerAddress.Address1 + Environment.NewLine);
-            stringBuilder.Append("Address2-" + playerAddress.Address2 + Environment.NewLine);
-            stringBuilder.Append("City-" + playerAddress.City + Environment.NewLine);
-            stringBuilder.Append("State-" + playerAddress.StateCode + Environment.NewLine);
-            stringBuilder.Append("Country-" + playerAddress.CountryCode + Environment.NewLine);
-            stringBuilder.Append("ZipCode-" + playerAddress.ZipCode + Environment.NewLine);
-            return stringBuilder.ToString();
+            if (verifiedContact != null)
+            {
+                var address = verifiedContact.Address;
+                if (!address.Address1.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
+                if (!address.Address2.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
+                if (!address.City.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
+                if (!address.State.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.State)} - {address.State}").AppendLine(); }
+                if (!address.Country.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
+                if (!address.PostalCode.IsNullOrEmpty()) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
+                remarks = verifiedContact.ResultCode;
+            }
+            return contactBuilder;
         }
 
         private List<VerificationQueryParams> GetVerificationQueryParams(List<PlayerAddress> playerAddresses, List<PlayerEmail> playerEmails)
         {
             List<VerificationQueryParams> verificationQueryParamslist = new List<VerificationQueryParams>();
             VerificationQueryParams verificationQueryParams;
+
+            var propertyCode = GetPropertyCode();
 
             if (playerAddresses.Count > playerEmails.Count)
             {
@@ -166,10 +271,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         Address1 = string.IsNullOrEmpty(playerAddresses[i].Address1) ? string.Empty : playerAddresses[i].Address1,
                         Address2 = string.IsNullOrEmpty(playerAddresses[i].Address2) ? string.Empty : playerAddresses[i].Address2,
                         City = string.IsNullOrEmpty(playerAddresses[i].City) ? string.Empty : playerAddresses[i].City,
-                        State = string.IsNullOrEmpty(playerAddresses[i].StateCode) ? string.Empty : playerAddresses[i].StateCode,
-                        Country = string.IsNullOrEmpty(playerAddresses[i].CountryCode) ? string.Empty : playerAddresses[i].CountryCode,
+                        State = string.IsNullOrEmpty(playerAddresses[i].State) ? string.Empty : playerAddresses[i].State,
+                        Country = string.IsNullOrEmpty(playerAddresses[i].Country) ? string.Empty : playerAddresses[i].Country,
                         PostalCode = string.IsNullOrEmpty(playerAddresses[i].ZipCode) ? string.Empty : playerAddresses[i].ZipCode
-                    };
+                    };                    
                     verificationQueryParams.Email = playerEmails.Count <= i ? null : playerEmails[i].EmailAddress;
                     if (!(playerEmails.Count <= i))
                     {
@@ -193,10 +298,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                         Address1 = string.IsNullOrEmpty(playerAddresses[i].Address1) ? string.Empty : playerAddresses[i].Address1,
                         Address2 = string.IsNullOrEmpty(playerAddresses[i].Address2) ? string.Empty : playerAddresses[i].Address2,
                         City = string.IsNullOrEmpty(playerAddresses[i].City) ? string.Empty : playerAddresses[i].City,
-                        State = string.IsNullOrEmpty(playerAddresses[i].StateCode) ? string.Empty : playerAddresses[i].StateCode,
-                        Country = string.IsNullOrEmpty(playerAddresses[i].CountryCode) ? string.Empty : playerAddresses[i].CountryCode,
+                        State = string.IsNullOrEmpty(playerAddresses[i].State) ? string.Empty : playerAddresses[i].State,
+                        Country = string.IsNullOrEmpty(playerAddresses[i].Country) ? string.Empty : playerAddresses[i].Country,
                         PostalCode = string.IsNullOrEmpty(playerAddresses[i].ZipCode) ? string.Empty : playerAddresses[i].ZipCode
                     };
+                    verificationQueryParams.PropertyCode = propertyCode;
                     verificationQueryParams.Email = string.IsNullOrEmpty(playerEmails[i].EmailAddress) ? string.Empty : playerEmails[i].EmailAddress;
                     if (!(playerAddresses.Count <= i))
                     {
@@ -205,13 +311,21 @@ namespace ATI.Loyalty.WebApp.UserControls
                     else
                     {
                         verificationQueryParams.ReferenceNumber = playerEmails[i].ReferenceNumber;
-                    }
-                    verificationQueryParams.PropertyCode = "D1";
+                    }                    
                     verificationQueryParamslist.Add(verificationQueryParams);
                 }
             }
 
             return verificationQueryParamslist;
+        }
+
+        private string GetPropertyCode()
+        {
+            string PropertyCode = string.Empty;
+            PropertyDetailDAL propDetailDal = new PropertyDetailDAL();
+            DataSet dsrows = propDetailDal.GetPropertyByPropID(Convert.ToInt32(Session["DefaultProp"].ToString())); ;
+            PropertyCode = dsrows.Tables[0].Rows[0]["CorpProp"].ToString();
+            return PropertyCode;
         }
 
         private List<VerificationResponse> GetSugguestedContactsFromServer(List<VerificationQueryParams> verificationQueryParams)

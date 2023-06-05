@@ -10,6 +10,7 @@ using ATI.Loyalty.Rewards.DAL.Utilities;
 using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Player_Enrollment;
@@ -28,6 +29,7 @@ using System.Configuration;
 using System.Data;
 using System.Globalization;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Web;
@@ -540,7 +542,8 @@ namespace ATI.Loyalty.WebApp
 
         CultureInfo CultureInfo => new CultureInfo(HttpContext.Current.Request.UserLanguages[0]);
 
-        string CultureDateFormat => CultureInfo?.DateTimeFormat?.ShortDatePattern;
+        string CultureDateFormat => CultureInfo?.DateTimeFormat?.ShortDatePattern;        
+
 
         #endregion
 
@@ -3048,9 +3051,8 @@ namespace ATI.Loyalty.WebApp
                     CheckDuplicateCriteria();
 
                     #region " Addres/Email Verification Started "
-
-                    //TODO : Will uncomment it
-                    //if (OpenContactVerificationPopup(address, emails)) return false;
+                    
+                    if (OpenContactVerificationPopup(address, emails)) return false;
 
                     #endregion
 
@@ -3260,11 +3262,10 @@ namespace ATI.Loyalty.WebApp
 
         private bool OpenContactVerificationPopup(List<ucPlayerAddress> ucPlayerAddresses, List<ucPlayerEmail> ucPlayerEmails)
         {
-            bool isEnabled = true; //TODO: Set to default
+            bool isEnabled = false;
             try
             {
-
-                List<PlayerAddress> playerAddresses = new List<PlayerAddress>();                
+                List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
                 foreach (var address in ucPlayerAddresses)
                 {
                     PlayerAddress playerAdd = address.GetAddress();
@@ -3280,9 +3281,14 @@ namespace ATI.Loyalty.WebApp
                     playerEmails.Add(playerEmail);
                 }
 
-                Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.ENROLL;
-                uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
-                uc_ContactVerificationPopup.ShowContactVerification();
+                var enableContactVerification = YES; // StaticGlobalInfo.objConfigInfo.;
+                if (enableContactVerification.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.ENROLL;
+                    uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
+                    uc_ContactVerificationPopup.ShowContactVerification();
+                    isEnabled = true;
+                }                                
             }
             catch(Exception ex)
             {
@@ -3913,7 +3919,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// Ignores the and save.
         /// </summary>
-        public void IgnoreAndSave()
+        public void IgnoreAndSave(List<PlayerAddress> playerAddresses = null, List<PlayerEmail> playerEmails = null)
         {
             try
             {
@@ -3921,6 +3927,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (Session["IsEnroll"] != null && Session["IsEnroll"].ToString() == "True")
                 {
+                    SetUserControlData(playerAddresses, playerEmails);
                     bool isUpdate = false;
                     SessionInfo _objSessionInfo;
                     string universalPlayerId = string.Empty;
@@ -4108,6 +4115,47 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(IGNORE_SAVE, ENROLLNEWPLAYER, ex.Message);
+            }
+        }
+
+        private void SetUserControlData(List<PlayerAddress> playerAddresses = null, List<PlayerEmail> playerEmails = null)
+        {
+            try
+            {
+                var addresses = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
+                if(addresses != null && addresses.Count > 0)
+                {
+                    foreach(var playerAddress in playerAddresses)
+                    {
+                        var addressUserControl = addresses.Where(x => x.ID.Equals(playerAddress.ReferenceNumber, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        if(addressUserControl != null)
+                        {
+                            addressUserControl.AddressLine1.Text = playerAddress.Address1;
+                            addressUserControl.AddressLine2.Text = playerAddress.Address2;
+                            addressUserControl.City.Text = playerAddress.City;
+                            //addressUserControl.State = playerAddress.State;  TODO: StateCodeID
+                            //addressUserControl.Country.SelectedValue = playerAddress.Country; TODO: Set country
+
+                        }
+                    }
+                }
+
+                var emails = pnlAddress.Controls.OfType<ucPlayerEmail>().ToList();
+                if (emails != null && emails.Count > 0)
+                {
+                    foreach (var playerEmail in playerEmails)
+                    {
+                        var emailUserControl = emails.Where(x => x.ID.Equals(playerEmail.ReferenceNumber, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        if (emailUserControl != null)
+                        {
+                            emailUserControl.EmailAddress.Text = playerEmail.EmailAddress;                            
+                        }
+                    }
+                }
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
