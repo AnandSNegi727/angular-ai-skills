@@ -17,6 +17,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
     /// </summary>
     public partial class uctlContactVerification : UserControl
     {
+        private const string OKANDENROLL = "OK and Enroll";
+        private const string OK = "OK";
+
         private uctlContactVerification Self;
 
         public string Source { get; set; }
@@ -41,12 +44,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (!address.Address1.IsNullOrEmpty()) { currentAddressBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
                     if (!address.Address2.IsNullOrEmpty()) { currentAddressBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
                     if (!address.City.IsNullOrEmpty()) { currentAddressBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
-                    if (!address.StateCode.IsNullOrEmpty()) { currentAddressBuilder.Append($"State - {address.StateCode}").AppendLine(); }
+                    if (!address.State.IsNullOrEmpty()) { currentAddressBuilder.Append($"{nameof(address.State)} - {address.State}").AppendLine(); }
                     if (!address.Country.IsNullOrEmpty()) { currentAddressBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
                     if (!address.ZipCode.IsNullOrEmpty()) { currentAddressBuilder.Append($"{nameof(address.ZipCode)} - {address.ZipCode}{address.ZipPlusFour}").AppendLine(); }
 
                     contactVerificationList.Add(new ContactVerification()
                     {
+                        ReferenceID = address.ControlName,
                         Type = address.AddressType,
                         CurrentAddress = currentAddressBuilder.ToString(),
                         SuggestedAddress = currentAddressBuilder.ToString(), // TODO : will be removed after verification services integration 
@@ -62,6 +66,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     contactVerificationList.Add(new ContactVerification()
                     {
+                        ReferenceID = email.ControlName,
                         Type = email.EmailTypeDesc,
                         CurrentAddress = email.EmailAddress,
                         SuggestedAddress = email.EmailAddress, // TODO : will be removed after verification services integration 
@@ -70,6 +75,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
             ContactVerificationDataGrid.ItemsSource = contactVerificationList;
+            if (Source.Equals(Constants.ContactVerificationConstant.ENROLL, StringComparison.CurrentCultureIgnoreCase))
+            {
+                OKandEnrollbutton.Content = OKANDENROLL;
+            }
+            else
+            {
+                OKandEnrollbutton.Content = OK;
+            }
+
         }
 
         private void OKandEnrollbutton_Click(object sender, RoutedEventArgs e)
@@ -82,9 +96,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 else if (Source.Equals(Constants.ContactVerificationConstant.ADDRESS, StringComparison.CurrentCultureIgnoreCase))
                 {
+                    ((uctlUpdateContactInfoAddressPopup)((Grid)Self.Parent).Parent).IgnoreAndSave();
                 }
                 else if (Source.Equals(Constants.ContactVerificationConstant.EMAIL, StringComparison.CurrentCultureIgnoreCase))
                 {
+                    ((uctlUpdateContactInfoEmailPopup)((Grid)Self.Parent).Parent).IgnoreAndSave();
                 }
                 this.Visibility = Visibility.Hidden;
             }
@@ -93,7 +109,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ClientManager.logEvent(LogLevel.ERROR, $"Error in  {nameof(uctlContactVerification)} {nameof(OKandEnrollbutton_Click)} -->" + ex.Message);
             }
         }
-        
+
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
             try

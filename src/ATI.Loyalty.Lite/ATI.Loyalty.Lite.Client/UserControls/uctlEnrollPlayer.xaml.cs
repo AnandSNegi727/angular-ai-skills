@@ -3234,10 +3234,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             bool isEnabled = false;
 
             List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
-            addresses.ForEach(x => playerAddresses.Add(x.GetAddress()));
+            addresses.ForEach(x => playerAddresses.Add(x.GetAddress(x.Name)));
 
             List<PlayerEmail> playerEmails = new List<PlayerEmail>();
-            emails.ForEach(x => playerEmails.Add(x.GetPlayerEmail()));
+            emails.ForEach(x => playerEmails.Add(x.GetPlayerEmail(x.Name)));
 
             var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
             if (enableContactVerification != null
@@ -3245,8 +3245,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 && (playerAddresses.Any(p => !p.AddressType.IsNullOrEmpty())
                     || playerEmails.Any(e => !e.EmailTypeDesc.IsNullOrEmpty())))
             {
-                ClientManager.PlayerAddresses = playerAddresses;
-                ClientManager.PlayerEmails = playerEmails;
+                ClientManager.PlayerAddresses = playerAddresses ?? new List<PlayerAddress>();
+                ClientManager.PlayerEmails = playerEmails ?? new List<PlayerEmail>();
                 ContactVerificationPopUp.Source = Constants.ContactVerificationConstant.ENROLL;
                 ContactVerificationPopUp.BindContactVerificationGrid();
                 ContactVerificationPopUp.Visibility = Visibility.Visible;

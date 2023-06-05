@@ -28,6 +28,7 @@ namespace ATI.Loyalty.Lite.Entity
         public string City { get; set; }
         public long? StateCodeID { get; set; }
         public string StateCode { get; set; }
+        public string State { get; set; }
         public string ZipCode { get; set; }
         public string CountryCode { get; set; }
         public string Country { get; set; }
@@ -55,6 +56,8 @@ namespace ATI.Loyalty.Lite.Entity
         public string UserID { get; set; }
         public string AuthorizerID { get; set; }
         public DateTime? TransactionDate { get; set; }
+
+        public string ControlName { get; set; }
     }
     public class PlayerEmail : IPlayerContact
     {
@@ -82,6 +85,8 @@ namespace ATI.Loyalty.Lite.Entity
         public string UserID { get; set; }
         public string AuthorizerID { get; set; }
         public DateTime? TransactionDate { get; set; }
+
+        public string ControlName { get; set; }
 
     }
     public class PlayerPhone : IPlayerContact

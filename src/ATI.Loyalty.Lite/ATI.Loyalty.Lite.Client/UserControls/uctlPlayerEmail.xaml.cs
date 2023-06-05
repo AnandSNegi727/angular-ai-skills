@@ -375,9 +375,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return result;
         }
 
-        public PlayerEmail GetPlayerEmail()
+        public PlayerEmail GetPlayerEmail(string controlName = "")
         {
             PlayerEmail objPlayerEmail = new PlayerEmail();
+
+            if (!controlName.IsNullOrEmpty()) objPlayerEmail.ControlName = controlName;
             objPlayerEmail.EmailTypeDesc = ((Entity.EmailType)TypeComboBox.SelectedItem).EmailTypeDesc;
             objPlayerEmail.EmailAddress = txtEmailAddress.Text;
             return objPlayerEmail;

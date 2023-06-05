@@ -654,9 +654,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// Gets the address.
         /// </summary>
         /// <returns></returns>
-        public PlayerAddress GetAddress()
+        public PlayerAddress GetAddress(string contorlName = "")
         {
             PlayerAddress objPlayerAddress = new PlayerAddress();
+            if (!string.IsNullOrEmpty(contorlName)) { objPlayerAddress.ControlName = contorlName; }
+
             objPlayerAddress.AddressTypeID = Convert.ToInt64(TypeComboBox.SelectedValue);
             objPlayerAddress.AddressType = objPlayerAddress.AddressTypeID != 0 ? ((Entity.AddressType)TypeComboBox.SelectedItem).AddressTypeName : String.Empty;
             objPlayerAddress.Address1 = txtAddressLine1.Text;
@@ -664,8 +666,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             objPlayerAddress.City = txtCity.Text;
 
             var state = (StateCodeList)ComboState.SelectedItem;
-            objPlayerAddress.StateCodeID = state?.StateCodeId; // Convert.ToInt64(ComboState.SelectedValue);
-            objPlayerAddress.StateCode = state?.StateCodeDesc; // Convert.ToString(ComboState.Text);
+            objPlayerAddress.StateCodeID = state?.StateCodeId;
+            objPlayerAddress.StateCode = state?.StateCodeDesc;
+            objPlayerAddress.State = state?.StateCodeDesc;
 
             objPlayerAddress.CountryCodeID = Convert.ToInt32(CountryComboBox.SelectedValue);
             objPlayerAddress.Country = objPlayerAddress.CountryCodeID != 0 ? ((CountryCode)CountryComboBox.SelectedItem).CountryName : String.Empty;
