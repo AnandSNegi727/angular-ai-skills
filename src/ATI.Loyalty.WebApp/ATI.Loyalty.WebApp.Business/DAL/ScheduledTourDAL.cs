@@ -675,7 +675,7 @@ namespace BUSINESS.DAL
             }
             return compBucketViewsMapping;
         }
-        public bool AddGroupsToTour(List<int> groupMasterIds, long tourId, int userId, long? menuId)
+        public bool AddGroupsToTour(List<int> groupMasterIds, long tourId, int userId, long? menuId, bool hasDapOverridePermission)
         {
             int result = -1;
             List<int> groups = new List<int>();
@@ -703,6 +703,8 @@ namespace BUSINESS.DAL
                 database.AddInParameter(dbCommand, "@MenuID", DbType.Int64, menuId);
 
             database.AddInParameter(dbCommand, "@GroupMasterIDs", SqlDbType.Structured, tGroupMasterID);
+            database.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, hasDapOverridePermission);
+
 
             try
             {
