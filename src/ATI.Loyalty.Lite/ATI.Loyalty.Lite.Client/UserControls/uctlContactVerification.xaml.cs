@@ -105,7 +105,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             remarks = string.Empty;
             StringBuilder contactBuilder = new StringBuilder();
             if (verificationResponses.IsNullOrEmpty()) return contactBuilder;
-            var verifiedContact = verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName))?.FirstOrDefault();
+            var verifiedContact = verificationResponses.Count > 1 && !string.IsNullOrEmpty(controlName)
+                ? verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName))?.FirstOrDefault()
+                : verificationResponses.FirstOrDefault();
 
             if (verifiedContact != null)
             {
