@@ -30,8 +30,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         #region Constants
 
         private const string OKANDENROLL = "Ok & Enroll";
-        private const string OK = "Ok";        
-
+        private const string OK = "Ok";
+        private const string API_ERROR = "A1001";
+        private const string API_ERROR_GENERIC_MSSAGE = "Some error occured";
+        private const string EmailControl = "ucPlayerEmail";
+        private const string AddressControl = "ucPlayerAddress";
         #endregion
 
         #region Properties
@@ -126,8 +129,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 foreach (GridViewRow suggetedAddress in gvContactVerification.Rows)
                 {
                     string ReferenceNumber = suggetedAddress.Cells[0].Text;
-                    CheckBox chkEarner = (CheckBox)suggetedAddress.FindControl("chkAccept");                    
-                    if (Convert.ToBoolean(chkEarner.Checked))
+                    CheckBox chkAccept = (CheckBox)suggetedAddress.FindControl("chkAccept");                    
+                    if (Convert.ToBoolean(chkAccept.Checked))
                     {
                         var contactVerificationStatus = contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.VERIFIED).FirstOrDefault();
                         var playerAddress = GetPlayerAddressSuggested(ReferenceNumber);
@@ -145,14 +148,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     else
                     {
-                        var contactVerificationStatus = contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.IGNORED).FirstOrDefault();
-                        var playerAddress = PlayerAddresses.Where(x => x.ReferenceNumber == ReferenceNumber).FirstOrDefault();
+                        ContactVerificationStatus contactVerificationStatus = null;
+                        if (chkAccept.Enabled)
+                            contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.IGNORED).FirstOrDefault();
+                        else
+                            contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.NOTVERIFIED).FirstOrDefault();
+                         
+                        var playerAddress = PlayerAddresses.Where(x => x.ReferenceNumber == string.Format("{0}{0}", AddressControl,ReferenceNumber)).FirstOrDefault();
                         if (playerAddress != null)
                         {
                             playerAddress.ContactVerificationStatusId = contactVerificationStatus.Id;
                             playerAddresses.Add(playerAddress);
                         }
-                        var playerEmail = PlayerEmails.Where(x => x.ReferenceNumber == ReferenceNumber).FirstOrDefault();
+                        var playerEmail = PlayerEmails.Where(x => x.ReferenceNumber == string.Format("{0}{0}", EmailControl, ReferenceNumber)).FirstOrDefault();
                         if (playerEmail != null)
                         {
                             playerEmail.ContactVerificationStatusId = contactVerificationStatus.Id;
@@ -222,6 +230,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             GridViewRow row = e.Row;
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
+                if(row.Cells[3].Text == API_ERROR_GENERIC_MSSAGE)
+                {
+                    CheckBox chkAccept = (CheckBox)row.FindControl("chkAccept");
+                    chkAccept.Enabled = false;
+                }
                 row.Cells[2].Text = row.Cells[2].Text.Replace("\n", "<br />");
                 row.Cells[3].Text = row.Cells[3].Text.Replace("\n", "<br />");
                 row.Cells[4].Text = row.Cells[4].Text.Replace("\n", "<br />");
@@ -278,7 +291,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             remarks = string.Empty;
             StringBuilder contactBuilder = new StringBuilder();
             if (verificationResponses.IsNullOrEmpty()) return contactBuilder;
-            var verifiedContact = verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName))?.FirstOrDefault();
+            var verifiedContact = verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName.Replace(AddressControl, string.Empty)))?.FirstOrDefault();
 
             if (verifiedContact != null)
             {
@@ -307,6 +320,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         remarkBuilder.Append(message).AppendLine();
                     }
+                    else
+                    {
+                        if(resultCode.Equals(API_ERROR, StringComparison.InvariantCultureIgnoreCase))
+                        {
+                            remarkBuilder.Append(API_ERROR_GENERIC_MSSAGE).AppendLine();
+                        }                        
+                    }
                 }
             }
             return remarkBuilder.ToString();
@@ -317,7 +337,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             remarks = string.Empty;
             StringBuilder contactBuilder = new StringBuilder();
             if (verificationResponses.IsNullOrEmpty()) return contactBuilder;
-            var verifiedContact = verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName))?.FirstOrDefault();
+            var verifiedContact = verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName.Replace(EmailControl, string.Empty)))?.FirstOrDefault();
 
             if (verifiedContact != null)
             {               
@@ -354,11 +374,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     verificationQueryParams.Email = playerEmails.Count <= i ? string.Empty : playerEmails[i].EmailAddress;
                     if (!(playerEmails.Count <= i))
                     {
-                        verificationQueryParams.ReferenceNumber = playerAddresses[i].ReferenceNumber + "," + playerEmails[i].ReferenceNumber;
+                        verificationQueryParams.ReferenceNumber = playerAddresses[i].ReferenceNumber.Replace(AddressControl, string.Empty) + "|" + playerEmails[i].ReferenceNumber.Replace(EmailControl, string.Empty);
                     }
                     else
                     {
-                        verificationQueryParams.ReferenceNumber = playerAddresses[i].ReferenceNumber;
+                        verificationQueryParams.ReferenceNumber = playerAddresses[i].ReferenceNumber.Replace(AddressControl, string.Empty);
                     }
                     verificationQueryParams.PropertyCode = propertyCode;
                     verificationQueryParamslist.Add(verificationQueryParams);
@@ -382,11 +402,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     verificationQueryParams.Email = string.IsNullOrEmpty(playerEmails[i].EmailAddress) ? string.Empty : playerEmails[i].EmailAddress;
                     if (!(playerAddresses.Count <= i))
                     {
-                        verificationQueryParams.ReferenceNumber = playerAddresses[i].ReferenceNumber + "," + playerEmails[i].ReferenceNumber;
+                        verificationQueryParams.ReferenceNumber = playerAddresses[i].ReferenceNumber.Replace(AddressControl, string.Empty) + "|" + playerEmails[i].ReferenceNumber.Replace(EmailControl, string.Empty);
                     }
                     else
                     {
-                        verificationQueryParams.ReferenceNumber = playerEmails[i].ReferenceNumber;
+                        verificationQueryParams.ReferenceNumber = playerEmails[i].ReferenceNumber.Replace(EmailControl, string.Empty);
                     }                    
                     verificationQueryParamslist.Add(verificationQueryParams);
                 }
@@ -454,12 +474,21 @@ namespace ATI.Loyalty.WebApp.UserControls
                     menuId = menuIdValue;
                 }
                 foreach (var verificationQueryParam in verificationQueryParams)
-                {                    
-                    VerificationResponse verificationResponse = AtiVerificationApiHelper.AccessApi(loginUserId, menuId).VerifyAddressAndEmail(verificationQueryParam).FirstOrDefault();
-                    if (verificationResponse != null)
+                {
+                    VerificationResponse verificationResponse = new VerificationResponse();
+                    try
                     {
-                        verificationResponseList.Add(verificationResponse);
+                        verificationResponse = AtiVerificationApiHelper.AccessApi(loginUserId, menuId).VerifyAddressAndEmail(verificationQueryParam).FirstOrDefault();
+                        if (verificationResponse != null)
+                        {
+                            verificationResponseList.Add(verificationResponse);
+                        }
                     }
+                    catch(Exception ex)
+                    {
+                        verificationResponse.ResultCode = "A1001";
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                    }                    
                 }
             }
             catch (Exception ex)
@@ -467,7 +496,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
             return verificationResponseList;
-        }
+        }        
     }
 
 }
