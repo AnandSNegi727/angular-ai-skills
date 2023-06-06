@@ -41,6 +41,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         //public HtmlImage imgFrom { get { return img1; } }
         //public HtmlImage imgTo { get { return img2; } }
         public HiddenField HdnId { get { return hdnId; } }
+        public HiddenField HdnContactVerificationId { get { return hdnContactVerificationId; } }
         public DropDownList DropDownType { get { return ddlAddressType; } }
         public TextBox AddressLine1 { get { return txtAddressLine1; } }
         public TextBox AddressLine2 { get { return txtAddressLine2; } }
@@ -489,6 +490,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 txtCity.Text = objAddress.City;
                 txtZipPostalCode.Text = objAddress.ZipCode;
                 txtZipPlusFour.Text = objAddress.ZipPlusFour;
+                hdnContactVerificationId.Value = objAddress.ContactVerificationStatusId.ToString();
 
                 DataSet ds = EnrollmentDAL.GetCountryCodeList(null, objAddress.CountryCodeID);
                 ddlCountry.Items.Clear();
@@ -530,12 +532,21 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
         }
 
+        private byte GetContactVerificationStatusId()
+        {
+            byte ContactVerificationStatusId = 1;
+            if (!string.IsNullOrEmpty(hdnContactVerificationId.Value))
+            {
+                ContactVerificationStatusId = Convert.ToByte(hdnContactVerificationId.Value);
+            }
+            return ContactVerificationStatusId;
+        }
+
         public long Save(long playerId)
         {
             long result = 0;
             try
             {
-
                 var playerAddress = new PlayerAddress
                 {
                     PlayerId = playerId,
@@ -547,6 +558,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     ZipCode = Convert.ToString(txtZipPostalCode.Text),
                     ZipPlusFour = Convert.ToString(txtZipPlusFour.Text),
                     CountryCodeID = Convert.ToInt32(ddlCountry.SelectedValue),
+                    ContactVerificationStatusId = GetContactVerificationStatusId(),
                     Active = true,
                     Primary = true
                 };
@@ -688,9 +700,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 objPlayerAddress.Address2 = txtAddressLine2.Text;
                 objPlayerAddress.City = txtCity.Text;
                 objPlayerAddress.StateCodeID = Convert.ToInt64(ddlState.SelectedValue);
-                objPlayerAddress.StateCode = ddlState.SelectedItem.Text;
+                objPlayerAddress.State = ddlState.SelectedItem.Text;
                 objPlayerAddress.CountryCodeID = Convert.ToInt64(ddlCountry.SelectedValue);
-                objPlayerAddress.CountryCode = ddlCountry.SelectedItem.Text;
+                objPlayerAddress.Country = ddlCountry.SelectedItem.Text;
+
             }
             catch (Exception ex)
             {

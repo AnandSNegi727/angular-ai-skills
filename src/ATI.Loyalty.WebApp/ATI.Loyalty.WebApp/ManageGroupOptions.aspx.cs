@@ -3304,7 +3304,8 @@ namespace ATI.Loyalty.WebApp
                 DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
                 HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndexDownload");
                 int.TryParse(hdnRowIndex.Value, out int rowIndex);
-                var selectedAttachmentToDownload = groupFileAttachments[rowIndex - 1];
+                var selectedAttachmentToDownload = groupFileAttachments[rowIndex - 1];                
+                
                 byte[] bytes = selectedAttachmentToDownload.FileBinary;                                                
                 var fileName = selectedAttachmentToDownload.FileName;
                 var contentType = MimeMapping.GetMimeMapping(fileName);
