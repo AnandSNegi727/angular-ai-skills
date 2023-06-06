@@ -35,6 +35,8 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string API_ERROR_GENERIC_MSSAGE = "Some error occured";
         private const string EmailControl = "ucPlayerEmail";
         private const string AddressControl = "ucPlayerAddress";
+        private const string ADDRESS_ERROR_START_STRING = "A";
+        private const string EMAIL_ERROR_START_STRING = "E";
         #endregion
 
         #region Properties
@@ -188,7 +190,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             var playerEmail = PlayerEmails.Where(x => x.ReferenceNumber == ReferenceNumber).FirstOrDefault();
             if (playerEmail != null)
             {
-                var verifiedContact = VerificationResponses.Where(v => v.RefrenceNumber.Contains(ReferenceNumber))?.FirstOrDefault();
+                var verifiedContact = VerificationResponses.Where(v => v.RefrenceNumber.Contains(ReferenceNumber.Replace(EmailControl, string.Empty)))?.FirstOrDefault();
                 if (verifiedContact != null)
                 {
                     playerEmail.EmailAddress = verifiedContact.Email;                   
@@ -202,7 +204,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             var playerAddress = PlayerAddresses.Where(x => x.ReferenceNumber == ReferenceNumber).FirstOrDefault();
             if (playerAddress != null)
             {
-                var verifiedContact = VerificationResponses.Where(v => v.RefrenceNumber.Contains(ReferenceNumber))?.FirstOrDefault();
+                var verifiedContact = VerificationResponses.Where(v => v.RefrenceNumber.Contains(ReferenceNumber.Replace(AddressControl, string.Empty)))?.FirstOrDefault();
                 if(verifiedContact != null)
                 {
                     playerAddress.Address1 = verifiedContact.Address.Address1;
@@ -302,17 +304,29 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (!address.StateFullName.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
                 if (!address.Country.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
                 if (!address.PostalCode.IsNullOrEmpty()) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
-                remarks = GetRemarks(verifiedContact.ResultCode);
+                remarks = GetRemarks(verifiedContact.ResultCode, true);
             }
             return contactBuilder;
         }
 
-        private static string GetRemarks(string resultCode)
+        private static string GetRemarks(string resultCode, bool AddressRemark)
         {
             StringBuilder remarkBuilder = new StringBuilder();
             if (!string.IsNullOrWhiteSpace(resultCode))
             {
+                List<string> filteredRemarks = new List<string>();
                 var remarksCodeList = resultCode.Split(',').ToList();
+                if(remarksCodeList != null)
+                {
+                    if (AddressRemark)
+                    {
+                        filteredRemarks = remarksCodeList.Where(x => x.StartsWith(EMAIL_ERROR_START_STRING)).ToList();
+                    }
+                    else
+                    {
+                        filteredRemarks = remarksCodeList.Where(x => x.StartsWith(ADDRESS_ERROR_START_STRING)).ToList();
+                    }
+                }                
                 foreach (var code in remarksCodeList)
                 {
                     var message = VerificationErrorCode.LoyaltyResultCodeMessages.Where(x => x.Key.Equals(code)).FirstOrDefault().Value;
@@ -345,7 +359,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     contactBuilder.Append($"{verifiedContact.Email}").AppendLine();
                 }
-                remarks = GetRemarks(verifiedContact.ResultCode);
+                remarks = GetRemarks(verifiedContact.ResultCode, false);
             }
             return contactBuilder;
         }
@@ -369,7 +383,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         City = string.IsNullOrEmpty(playerAddresses[i].City) ? string.Empty : playerAddresses[i].City,
                         State = string.IsNullOrEmpty(playerAddresses[i].State) ? string.Empty : playerAddresses[i].State,
                         Country = string.IsNullOrEmpty(playerAddresses[i].Country) ? string.Empty : playerAddresses[i].Country,
-                        PostalCode = string.IsNullOrEmpty(playerAddresses[i].ZipCode) ? string.Empty : playerAddresses[i].ZipCode
+                        PostalCode = string.IsNullOrEmpty(playerAddresses[i].ZipCode) ? string.Empty : GetZipCode(playerAddresses[i].ZipCode, playerAddresses[i].ZipPlusFour)
                     };                    
                     verificationQueryParams.Email = playerEmails.Count <= i ? string.Empty : playerEmails[i].EmailAddress;
                     if (!(playerEmails.Count <= i))
@@ -389,14 +403,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                 for (int i = 0; i < playerEmails.Count; i++)
                 {
                     verificationQueryParams = new VerificationQueryParams();
-                    verificationQueryParams.Address = playerAddresses.Count <= i ? new EAPI.Entities.Verification.Address() { Address1 = string.Empty, Address2 = string.Empty, City= string.Empty, Country= string.Empty, PostalCode = string.Empty, State=string.Empty, StateFullName= string.Empty } : new EAPI.Entities.Verification.Address()
+                    verificationQueryParams.Address = playerAddresses.Count <= i ? new EAPI.Entities.Verification.Address() { Address1 = string.Empty, Address2 = string.Empty, City = string.Empty, Country = string.Empty, PostalCode = string.Empty, State = string.Empty, StateFullName = string.Empty } : new EAPI.Entities.Verification.Address()
                     {
                         Address1 = string.IsNullOrEmpty(playerAddresses[i].Address1) ? string.Empty : playerAddresses[i].Address1,
                         Address2 = string.IsNullOrEmpty(playerAddresses[i].Address2) ? string.Empty : playerAddresses[i].Address2,
                         City = string.IsNullOrEmpty(playerAddresses[i].City) ? string.Empty : playerAddresses[i].City,
                         State = string.IsNullOrEmpty(playerAddresses[i].State) ? string.Empty : playerAddresses[i].State,
                         Country = string.IsNullOrEmpty(playerAddresses[i].Country) ? string.Empty : playerAddresses[i].Country,
-                        PostalCode = string.IsNullOrEmpty(playerAddresses[i].ZipCode) ? string.Empty : playerAddresses[i].ZipCode
+                        PostalCode = string.IsNullOrEmpty(playerAddresses[i].ZipCode) ? string.Empty : GetZipCode(playerAddresses[i].ZipCode, playerAddresses[i].ZipPlusFour)
                     };
                     verificationQueryParams.PropertyCode = propertyCode;
                     verificationQueryParams.Email = string.IsNullOrEmpty(playerEmails[i].EmailAddress) ? string.Empty : playerEmails[i].EmailAddress;
@@ -413,6 +427,20 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
             return verificationQueryParamslist;
+        }
+
+        private string GetZipCode(string ZipCode, string ZipPlusFour)
+        {
+            string zipCode = string.Empty;
+            if (!string.IsNullOrEmpty(ZipCode))
+            {
+                zipCode = ZipCode;
+                if (!string.IsNullOrEmpty(ZipPlusFour))
+                {
+                    zipCode = ZipCode + "-" + ZipPlusFour;
+                }
+            }
+            return zipCode;
         }
 
         private string GetPropertyCode()
