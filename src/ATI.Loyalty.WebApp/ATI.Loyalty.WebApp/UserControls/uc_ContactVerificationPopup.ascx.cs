@@ -152,9 +152,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         ContactVerificationStatus contactVerificationStatus = null;
                         if (chkAccept.Enabled)
-                            contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.IGNORED).FirstOrDefault();
+                            contactVerificationStatus = contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.IGNORED).FirstOrDefault();
                         else
-                            contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.NOTVERIFIED).FirstOrDefault();
+                            contactVerificationStatus = contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.NOTVERIFIED).FirstOrDefault();
                          
                         var playerAddress = PlayerAddresses.Where(x => x.ReferenceNumber == ReferenceNumber).FirstOrDefault();
                         if (playerAddress != null)
