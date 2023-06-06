@@ -84,7 +84,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Command.1.0.0-5-Daily\lib\net462\ATI.Loyalty.Common.Command.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-192-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-195-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-62-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
@@ -379,6 +379,7 @@
     <Compile Include="DAL\CampaignNotificationTypeDAL.cs" />
     <Compile Include="DAL\CompItemExpirationDAL.cs" />
     <Compile Include="DAL\ConfigurationPlayerArchiveDAL.cs" />
+    <Compile Include="DAL\ContactVerificationStatusDAL.cs" />
     <Compile Include="DAL\CorporateRewardsDAL.cs" />
     <Compile Include="DAL\CustomButtonConfigurationDAL.cs" />
     <Compile Include="DAL\DashboardPlayPlusDAL.cs" />
@@ -535,6 +536,7 @@
     <Compile Include="Interfaces\IConfigADGroupDAL.cs" />
     <Compile Include="Interfaces\IConfigBucketDetailDAL.cs" />
     <Compile Include="Interfaces\IConfigurationPropertyDAL.cs" />
+    <Compile Include="Interfaces\IContactVerificationStatusDAL.cs" />
     <Compile Include="Interfaces\ICorporateRewardManager.cs" />
     <Compile Include="Interfaces\ICorporateRewardsDAL.cs" />
     <Compile Include="Interfaces\IDashboardBucketAwardDAL.cs" />

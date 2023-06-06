@@ -33,5 +33,6 @@ namespace ATI.Loyalty.WebApp.Entity
         public string authorizerID { get; set; }
         public string ContactStatusDesc { get; set; }
         public string ReferenceNumber { get; set; }
+        public byte ContactVerificationStatusId { get; set; }
     }
 }

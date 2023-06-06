@@ -28,6 +28,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         public RadioButton Prefered { get { return rbtPerferred; } }
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
+        public HiddenField HdnContactVerificationId { get { return hdnContactVerificationId; } }
         public DropDownList DropDownType { get { return ddlEmailType; } }
         public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox EmailAddress { get { return txtEmailAddress; } }
@@ -280,6 +281,16 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
         }
 
+        private byte GetContactVerificationStatusId()
+        {
+            byte ContactVerificationStatusId = 1;
+            if (!string.IsNullOrEmpty(hdnContactVerificationId.Value))
+            {
+                Convert.ToByte(hdnContactVerificationId.Value);
+            }
+            return ContactVerificationStatusId;
+        }
+
         public long Save(long playerId)
         {
             long result = 0;
@@ -292,6 +303,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 playerEmail.Active = true;
                 playerEmail.ContactStatusTypeID = Convert.ToInt64(ddlStatus.SelectedValue);
                 playerEmail.Primary = true;
+                playerEmail.ContactVerificationStatusId = GetContactVerificationStatusId();                   
                 playerEmail.authorizerID = Session[SECONDARY_AUTH_CONFIG_CODE] != null ? Session[SECONDARY_AUTH_CONFIG_CODE].ToString() : _objSessionInfo.LoginName;
                 playerEmail.ExcludeEmail = ddlStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), StringComparison.OrdinalIgnoreCase);
                 playerEmail.BadEmail = ddlStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.OrdinalIgnoreCase);

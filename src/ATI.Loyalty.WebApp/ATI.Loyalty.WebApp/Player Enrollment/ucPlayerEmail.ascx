@@ -13,7 +13,7 @@
     <div class="card-body">
         <asp:Panel ID="pnlAddress" runat="server">
             <asp:HiddenField runat="server" ID="hdnId" />
-
+            <asp:HiddenField runat="server" ID="hdnContactVerificationId" />
             <div class="form-group row">
                 <div class="col-3 col-md-3" id="dvOptInPerferred" runat="server">
                     <asp:CheckBox ID="chkOptIn" runat="server" Text="Opt-In" Checked="true" />

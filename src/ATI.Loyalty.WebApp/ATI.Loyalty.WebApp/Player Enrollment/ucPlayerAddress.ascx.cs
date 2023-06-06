@@ -41,6 +41,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         //public HtmlImage imgFrom { get { return img1; } }
         //public HtmlImage imgTo { get { return img2; } }
         public HiddenField HdnId { get { return hdnId; } }
+        public HiddenField HdnContactVerificationId { get { return hdnContactVerificationId; } }
         public DropDownList DropDownType { get { return ddlAddressType; } }
         public TextBox AddressLine1 { get { return txtAddressLine1; } }
         public TextBox AddressLine2 { get { return txtAddressLine2; } }
@@ -530,12 +531,21 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
         }
 
+        private byte GetContactVerificationStatusId()
+        {
+            byte ContactVerificationStatusId = 1;
+            if (!string.IsNullOrEmpty(hdnContactVerificationId.Value))
+            {
+                Convert.ToByte(hdnContactVerificationId.Value);
+            }
+            return ContactVerificationStatusId;
+        }
+
         public long Save(long playerId)
         {
             long result = 0;
             try
             {
-
                 var playerAddress = new PlayerAddress
                 {
                     PlayerId = playerId,
@@ -547,6 +557,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     ZipCode = Convert.ToString(txtZipPostalCode.Text),
                     ZipPlusFour = Convert.ToString(txtZipPlusFour.Text),
                     CountryCodeID = Convert.ToInt32(ddlCountry.SelectedValue),
+                    ContactVerificationStatusId = GetContactVerificationStatusId(),
                     Active = true,
                     Primary = true
                 };

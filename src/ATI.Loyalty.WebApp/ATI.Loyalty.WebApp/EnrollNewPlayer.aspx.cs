@@ -9,6 +9,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Rewards.DAL.Utilities;
 using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Business.DAL;
 using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
@@ -3281,8 +3282,8 @@ namespace ATI.Loyalty.WebApp
                     playerEmails.Add(playerEmail);
                 }
 
-                var enableContactVerification = YES; // StaticGlobalInfo.objConfigInfo.;
-                if (enableContactVerification.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
+                var enableContactVerification = StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION;
+                if (enableContactVerification)
                 {
                     Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.ENROLL;
                     uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
@@ -4122,6 +4123,10 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                ContactVerificationStatusDAL contactVerificationStatusDAL = new ContactVerificationStatusDAL();
+                List<ContactVerificationStatus> contactVerificationStatuses = contactVerificationStatusDAL.GetAllContactVerificationStatus();
+                var contactVerificationStatus = contactVerificationStatuses.Where(x => x.StatusName.Equals("Verified", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+
                 var addresses = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
                 if(addresses != null && addresses.Count > 0)
                 {
@@ -4129,26 +4134,33 @@ namespace ATI.Loyalty.WebApp
                     {
                         var addressUserControl = addresses.Where(x => x.ID.Equals(playerAddress.ReferenceNumber, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
                         if(addressUserControl != null)
-                        {
-                            addressUserControl.AddressLine1.Text = playerAddress.Address1;
-                            addressUserControl.AddressLine2.Text = playerAddress.Address2;
-                            addressUserControl.City.Text = playerAddress.City;
-                            //addressUserControl.State = playerAddress.State;  TODO: StateCodeID
-                            //addressUserControl.Country.SelectedValue = playerAddress.Country; TODO: Set country
-
+                        {                            
+                            if (playerAddress.ContactVerificationStatusId == contactVerificationStatus.Id)
+                            {
+                                addressUserControl.AddressLine1.Text = playerAddress.Address1;
+                                addressUserControl.AddressLine2.Text = playerAddress.Address2;
+                                addressUserControl.City.Text = playerAddress.City;
+                                addressUserControl.ZipCode.Text = playerAddress.ZipCode;
+                                //addressUserControl.State = playerAddress.State;  TODO: StateCodeID                                 
+                            }
+                            addressUserControl.HdnContactVerificationId.Value = playerAddress.ContactVerificationStatusId.ToString();
                         }
                     }
                 }
 
-                var emails = pnlAddress.Controls.OfType<ucPlayerEmail>().ToList();
+                var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
                 if (emails != null && emails.Count > 0)
                 {
                     foreach (var playerEmail in playerEmails)
-                    {
+                    {                        
                         var emailUserControl = emails.Where(x => x.ID.Equals(playerEmail.ReferenceNumber, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
                         if (emailUserControl != null)
                         {
-                            emailUserControl.EmailAddress.Text = playerEmail.EmailAddress;                            
+                            if(playerEmail.ContactVerificationStatusId == contactVerificationStatus.Id)
+                            {
+                                emailUserControl.EmailAddress.Text = playerEmail.EmailAddress;
+                            }
+                            emailUserControl.HdnContactVerificationId.Value = playerEmail.ContactVerificationStatusId.ToString();
                         }
                     }
                 }

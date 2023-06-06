@@ -27,6 +27,7 @@
         <asp:Panel ID="pnlAddress" runat="server">
             <asp:HiddenField runat="server" ID="hdnId" />
             <asp:HiddenField runat="server" ID="hdnCounter" />
+            <asp:HiddenField runat="server" ID="hdnContactVerificationId" />
             <div class="form-group row">
                 <div class="col-4 col-md-4" id="dvOptInPerferred" runat="server">
                     <asp:CheckBox ID="chkOptIn" runat="server" Text="Opt-In" Checked="true" />
