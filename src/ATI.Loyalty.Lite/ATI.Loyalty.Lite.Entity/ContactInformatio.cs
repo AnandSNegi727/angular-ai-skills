@@ -247,5 +247,6 @@ namespace ATI.Loyalty.Lite.Entity
         public string SuggestedAddress { get; set; }
         public string Remarks { get; set; }
         public bool IsSelected { get; set; }
+        public string ResultCode { get; set; }
     }
 }

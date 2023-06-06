@@ -60,6 +60,12 @@
                                     </Style>
                                 </DataGridTextColumn.HeaderStyle>
                             </DataGridTextColumn>
+                            <DataGridTextColumn Header="ResultCode" Binding="{Binding Path=ResultCode}" Visibility="Hidden">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="ContentControl">
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                            </DataGridTextColumn>
                             <DataGridTemplateColumn Header="Accept"  Width="60">
                                 <DataGridTemplateColumn.HeaderStyle>
                                     <Style TargetType="ContentControl">
@@ -71,7 +77,7 @@
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel HorizontalAlignment="Center">
-                                            <CheckBox Name="chkAccept" IsChecked="{Binding Path=IsSelected, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" IsEnabled="{Binding Path=Remarks, Converter={StaticResource ErrorCodeConverter}}" />
+                                            <CheckBox Name="chkAccept" IsChecked="{Binding Path=IsSelected, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" IsEnabled="{Binding Path=ResultCode, Converter={StaticResource ErrorCodeConverter}}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>

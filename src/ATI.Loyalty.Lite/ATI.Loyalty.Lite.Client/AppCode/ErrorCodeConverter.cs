@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Windows;
 using System.Windows.Data;
 using ATI.EAPI.Entities.Verification.Constants;
@@ -12,17 +13,26 @@ namespace ATI.Loyalty.Lite.Client.Converter
     {
         public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
-            string errorCode = value.ToString();
-            if (errorCode == VerificationErrorCode.InvalidAddress || errorCode == VerificationErrorCode.ProductKeyError || errorCode == VerificationErrorCode.ProviderURLError
-            || errorCode == VerificationErrorCode.ProviderServiceError || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError || errorCode == VerificationErrorCode.NonSupportedCountry 
-            || errorCode == VerificationErrorCode.UnknownStatus || errorCode == VerificationErrorCode.EmailError)
+            object isEnabled = false;
+            if (value != null)
             {
-                return false;
+                string input = value.ToString();
+                string[] errorCodes = input.Split(',');
+                foreach (string errorCode in errorCodes)
+                {
+                    if (errorCode == VerificationErrorCode.InvalidAddress || errorCode == VerificationErrorCode.ProductKeyError || errorCode == VerificationErrorCode.ProviderURLError
+                    || errorCode == VerificationErrorCode.ProviderServiceError || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError || errorCode == VerificationErrorCode.NonSupportedCountry
+                    || errorCode == VerificationErrorCode.UnknownStatus || errorCode == VerificationErrorCode.EmailError)
+                    {
+                        isEnabled = false;
+                    }
+                    else
+                    {
+                        isEnabled = true;
+                    }
+                }
             }
-            else
-            {
-                return true;
-            }
+            return isEnabled;
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
