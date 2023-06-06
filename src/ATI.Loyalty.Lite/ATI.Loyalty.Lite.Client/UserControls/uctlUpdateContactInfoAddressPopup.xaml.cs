@@ -76,7 +76,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             try
             {
                 this.Visibility = Visibility.Hidden;
-                }
+            }
             catch (Exception ex)
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlUpdateContactInfoAddressPopup CloseButton_Click -->" + ex.Message);
@@ -90,6 +90,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (Action == "Add") _address = new PlayerAddress();
             _address.PlayerId = ClientManager.AccountDetails.PlayerId;
             _address.AddressTypeID = Convert.ToInt64(AddressTypeComboBox.SelectedValue);
+            _address.AddressType = ((Entity.AddressType)AddressTypeComboBox.SelectedItem).AddressTypeName;
+                
             _address.Address1 = txtAddress1.Text;
             _address.Address2 = txtAddress2.Text;
             _address.City = txtCity.Text;
