@@ -91,7 +91,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _address.PlayerId = ClientManager.AccountDetails.PlayerId;
             _address.AddressTypeID = Convert.ToInt64(AddressTypeComboBox.SelectedValue);
             _address.AddressType = ((Entity.AddressType)AddressTypeComboBox.SelectedItem).AddressTypeName;
-                
+
             _address.Address1 = txtAddress1.Text;
             _address.Address2 = txtAddress2.Text;
             _address.City = txtCity.Text;
@@ -505,20 +505,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return isEnabled;
         }
 
-        public void IgnoreAndSave()
+        public void IgnoreAndSave(PlayerAddress suggestedAddresses = null, byte? contactVerificationStatusID = null)
         {
             string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
             string[] split = cookie.Split(new Char[] { ',' });
             if (Action == "Add") _address = new PlayerAddress();
             _address.PlayerId = ClientManager.AccountDetails.PlayerId;
             _address.AddressTypeID = Convert.ToInt64(AddressTypeComboBox.SelectedValue);
-            _address.Address1 = txtAddress1.Text;
-            _address.Address2 = txtAddress2.Text;
-            _address.City = txtCity.Text;
-            _address.StateCodeID = Convert.ToInt64(StateComboBox.SelectedValue);
-            _address.ZipCode = txtZipCode.Text;
-            _address.ZipPlusFour = txtZipCodePlus4.Text;
-            _address.CountryCodeID = Convert.ToInt64(CountryComboBox.SelectedValue);
+            SetVerifiedAddress(suggestedAddresses, contactVerificationStatusID);
+
             _address.Status = Convert.ToChar(StatusComboBox.SelectedValue);
             _address.GlobalPrefrence = Convert.ToBoolean(chkGlobalPreference.IsChecked);
             _address.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
@@ -529,6 +524,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _address.UserID = ClientManager.LogedInUser;
             _address.TransactionDate = DateTime.Now;
             _address.AuthorizerID = null;
+
+            if (contactVerificationStatusID != null)
+            {
+                _address.ContactVerificationStatusID = contactVerificationStatusID.GetValueOrDefault();
+            }
+
             if (Convert.ToString(StatusComboBox.SelectedValue) == "1")
                 _address.Active = true;
             else
@@ -566,6 +567,37 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 uctlManagePlayerContactInformation.ManageSetAction("PhysicalAddresstxt");
                 UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ManagePlayerContactInformation);
+            }
+        }
+
+        private void SetVerifiedAddress(PlayerAddress suggestedAddress, byte? contactVerificationStatusID = null)
+        {
+            if (contactVerificationStatusID != null)
+            {
+                _address.ContactVerificationStatusID = contactVerificationStatusID.GetValueOrDefault();
+            }
+
+            if (contactVerificationStatusID != null
+                && suggestedAddress != null)
+            {
+                _address.Address1 = suggestedAddress.Address1;
+                _address.Address2 = suggestedAddress.Address2;
+                _address.City = suggestedAddress.City;
+                _address.StateCodeID = suggestedAddress.StateCodeID;
+                var zipCodes = suggestedAddress.ZipCode.Split('-').ToList();
+                _address.ZipCode = zipCodes.Count >= 1 ? zipCodes[0] : "";
+                _address.ZipPlusFour = zipCodes.Count >= 1 ? zipCodes[1] : "";
+                _address.CountryCodeID = suggestedAddress.CountryCodeID;
+            }
+            else
+            {
+                _address.Address1 = txtAddress1.Text;
+                _address.Address2 = txtAddress2.Text;
+                _address.City = txtCity.Text;
+                _address.StateCodeID = Convert.ToInt64(StateComboBox.SelectedValue);
+                _address.ZipCode = txtZipCode.Text;
+                _address.ZipPlusFour = txtZipCodePlus4.Text;
+                _address.CountryCodeID = Convert.ToInt64(CountryComboBox.SelectedValue);
             }
 
         }

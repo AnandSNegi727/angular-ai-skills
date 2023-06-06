@@ -92,7 +92,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 long ID = 0;
                 if (Action == ADD)
                 {
-                    //_email.Primary = _email.OptIn = true;
                     _email.CreatedBy = split[0].ToString();
                     _email.CreatedDate = Convert.ToDateTime(DateTime.Now);
                     ID = clientmanager.InsertContactInformationEmail(_email);

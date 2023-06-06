@@ -11440,4 +11440,21 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
     };
 
+
+    public enum ContactVerificationStatusEnum
+    {
+        /// <summary>
+        /// The notverified
+        /// </summary>
+        NOTVERIFIED = 1,
+        /// <summary>
+        /// The verified
+        /// </summary>
+        VERIFIED = 2,
+        /// <summary>
+        /// The ignored
+        /// </summary>
+        IGNORED = 3
+    };
+
 }
