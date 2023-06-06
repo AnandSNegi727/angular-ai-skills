@@ -359,7 +359,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
             if (enableContactVerification != null
                 && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase)
-                && _email.EmailTypeID != 0)
+                && _email.EmailTypeID != 0 && _email.ContactVerificationStatusID != (byte)ContactVerificationStatusEnum.VERIFIED)
             {
                 ClientManager.PlayerAddresses = new List<PlayerAddress>();
                 ClientManager.PlayerEmails = new List<PlayerEmail>() { _email };
@@ -373,7 +373,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return isEnabled;
         }
 
-        public void IgnoreAndSave()
+        public void IgnoreAndSave(PlayerEmail playerEmail = null, byte? contactVerificationStatusID = null)
         {
             string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
             string[] split = cookie.Split(new Char[] { ',' });
@@ -381,7 +381,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 _email = new PlayerEmail();
             _email.PlayerId = ClientManager.AccountDetails.PlayerId;
             _email.EmailTypeID = Convert.ToInt64(EmailTypeComboBox.SelectedValue);
-            _email.EmailAddress = txtEmailAddress.Text;
+
+            if (contactVerificationStatusID != null)
+            {
+                _email.ContactVerificationStatusID = contactVerificationStatusID.GetValueOrDefault();
+            }
+
+            _email.EmailAddress = (playerEmail != null && !string.IsNullOrWhiteSpace(playerEmail.EmailAddress))
+                        ? playerEmail.EmailAddress
+                        : txtEmailAddress.Text;
+
             _email.ContactStatusTypeID = Convert.ToInt64(StatusComboBox.SelectedValue);
             _email.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
             _email.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);

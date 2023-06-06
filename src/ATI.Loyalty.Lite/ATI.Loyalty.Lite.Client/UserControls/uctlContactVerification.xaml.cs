@@ -70,8 +70,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ReferenceID = email.ControlName,
                         Type = email.EmailTypeDesc,
                         CurrentAddress = email.EmailAddress,
-                        SuggestedAddress = email.EmailAddress, // TODO : will be removed after verification services integration 
-                        Remarks = "Domain Corrected. ", // TODO : will be removed after verification services integration 
+                        SuggestedAddress = GetSuggestedEmail(email.ControlName, ClientManager.VerificationResponses, out remarks),
+                        Remarks = remarks,
                     });
                 }
             }
@@ -85,6 +85,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 OKandEnrollbutton.Content = OK;
             }
+        }
+
+        private string GetSuggestedEmail(string controlName, List<VerificationResponse> verificationResponses, out string remarks)
+        {
+            remarks = string.Empty;
+            string verifiedEmail = string.Empty;
+            if (verificationResponses.IsNullOrEmpty()) return verifiedEmail;
+            var verifiedContact = verificationResponses.Count > 1 && !string.IsNullOrEmpty(controlName)
+                ? verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName))?.FirstOrDefault()
+                : verificationResponses.FirstOrDefault();
+
+            if (verifiedContact != null && !string.IsNullOrWhiteSpace(verifiedContact.Email))
+            {
+                verifiedEmail = verifiedContact.Email;
+                remarks = GetRemarks(verifiedContact.ResultCode);
+            }
+            return verifiedEmail;
         }
 
         private static StringBuilder GetCurrentAddress(PlayerAddress address)
@@ -148,6 +165,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 var suggestedContacts = (List<ContactVerification>)ContactVerificationDataGrid.ItemsSource;
                 var verifiedAddress = new List<PlayerAddress>();
+                var verifiedEmails = new List<PlayerEmail>();
 
                 if (Source.Equals(Constants.ContactVerificationConstant.ENROLL, StringComparison.CurrentCultureIgnoreCase))
                 {
@@ -155,6 +173,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 else if (Source.Equals(Constants.ContactVerificationConstant.ADDRESS, StringComparison.CurrentCultureIgnoreCase))
                 {
+                    #region " Address "
+
                     verifiedAddress = new List<PlayerAddress>();
                     if (!suggestedContacts.IsNullOrEmpty()
                         && suggestedContacts.Any(s => s.IsSelected))
@@ -172,10 +192,31 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ((uctlUpdateContactInfoAddressPopup)((Grid)Self.Parent).Parent).IgnoreAndSave(contactVerificationStatusID: (byte)ContactVerificationStatusEnum.NOTVERIFIED);
                     }
 
+                    #endregion
                 }
                 else if (Source.Equals(Constants.ContactVerificationConstant.EMAIL, StringComparison.CurrentCultureIgnoreCase))
                 {
-                    ((uctlUpdateContactInfoEmailPopup)((Grid)Self.Parent).Parent).IgnoreAndSave();
+                    #region " Email "
+
+                    verifiedEmails = new List<PlayerEmail>();
+
+                    if (!suggestedContacts.IsNullOrEmpty()
+                        && suggestedContacts.Any(s => s.IsSelected))
+                    {
+                        verifiedEmails.AddRange(GetVerifiedEmail(string.Empty));
+                        ((uctlUpdateContactInfoEmailPopup)((Grid)Self.Parent).Parent).IgnoreAndSave(verifiedEmails.FirstOrDefault(), (byte)ContactVerificationStatusEnum.VERIFIED);
+                    }
+                    else if (!suggestedContacts.IsNullOrEmpty()
+                      && suggestedContacts.Any(s => !s.IsSelected))
+                    {
+                        ((uctlUpdateContactInfoEmailPopup)((Grid)Self.Parent).Parent).IgnoreAndSave(verifiedEmails.FirstOrDefault(), (byte)ContactVerificationStatusEnum.IGNORED);
+                    }
+                    else
+                    {
+                        ((uctlUpdateContactInfoEmailPopup)((Grid)Self.Parent).Parent).IgnoreAndSave(contactVerificationStatusID: (byte)ContactVerificationStatusEnum.NOTVERIFIED);
+                    }
+
+                    #endregion
                 }
                 this.Visibility = Visibility.Hidden;
             }
@@ -305,6 +346,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 });
             }
             return address;
+        }
+
+        private List<PlayerEmail> GetVerifiedEmail(string referenceId)
+        {
+            var playerEmails = new List<PlayerEmail>();
+            foreach (var response in ClientManager.VerificationResponses)
+            {
+                response.RefrenceNumber.Contains(referenceId);// TODO : need to check for enrollment
+
+                playerEmails.Add(new PlayerEmail()
+                {
+                    EmailAddress = response.Email,
+                    ControlName = response.RefrenceNumber
+                });
+            }
+            return playerEmails;
         }
 
 
