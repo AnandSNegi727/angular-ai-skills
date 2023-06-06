@@ -31,6 +31,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// The is credit or limited
         /// </summary>
         private bool IsCreditOrLimited = false;
+        private const string YES = "Y";
+
         public uctlPlayerEmail()
         {
             InitializeComponent();
@@ -297,6 +299,29 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 StatusComboBox.SelectedValue = Convert.ToString(objEmail.ContactStatusTypeID);
                 chkOptin.IsChecked = Convert.ToBoolean(objEmail.OptIn);
                 Preferred.IsChecked = Convert.ToBoolean(objEmail.Preferred);
+                if (ClientManager.EnrollmentMode == "edit")
+                {
+                    var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
+                    if (enableContactVerification != null && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        List<ContactVerificationStatus> contactVerificationStatus = clientManager.GetContactVerificationStatus();
+                        var status = contactVerificationStatus.Where(x => x.ContactVerificationStatusID == objEmail.ContactVerificationStatusID)?.FirstOrDefault();
+
+                        if (status != null)
+                        {
+                            if (status.ContactVerificationStatusID == (int)ContactVerificationStatusEnum.VERIFIED)
+                            {
+                                VerifiedBtn.Visibility = Visibility.Visible;
+                                VerifiedLbl.Visibility = Visibility.Visible;
+                            }
+                            else
+                            {
+                                NotVerifiedBtn.Visibility = Visibility.Visible;
+                                NotVerifiedLbl.Visibility = Visibility.Visible;
+                            }
+                        }
+                    }
+                }
             }
             catch (Exception ex)
             {

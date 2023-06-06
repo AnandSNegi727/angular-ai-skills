@@ -49,6 +49,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// 
 
         private bool IsOldTempAddress = false;
+        private const string YES = "Y";
 
         public uctlPlayerAddress()
         {
@@ -497,6 +498,26 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 chkBad.Visibility = Visibility.Visible;
                 chkBad.IsChecked = objAddress.BadAddress;
+                var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
+                if (enableContactVerification != null && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    List<ContactVerificationStatus> contactVerificationStatus = clientManager.GetContactVerificationStatus();
+                    var status = contactVerificationStatus.Where(x => x.ContactVerificationStatusID == objAddress.ContactVerificationStatusID)?.FirstOrDefault();
+
+                    if (status != null)
+                    {
+                        if (status.ContactVerificationStatusID == (int)ContactVerificationStatusEnum.VERIFIED)
+                        {
+                            VerifiedBtn.Visibility = Visibility.Visible;
+                            VerifiedLbl.Visibility = Visibility.Visible;
+                        }
+                        else
+                        {
+                            NotVerifiedBtn.Visibility = Visibility.Visible;
+                            NotVerifiedLbl.Visibility = Visibility.Visible;
+                        }
+                    }
+                }
             }
         }
 
