@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
+using System.Linq;
 using System.Net;
 using System.Windows;
 using System.Windows.Controls;
@@ -148,9 +149,9 @@ namespace ATI.Loyalty.OfferImport.Controls
                     });
                 }
                 LstDomainName.ItemsSource = domains;
-                if (domains.Count > 0)
+                if (Properties.Settings.Default.RememberUser && domains != null)
                 {
-                    LstDomainName.SelectedItem = domains[0];
+                    LstDomainName.SelectedItem = domains.FirstOrDefault(x => x.Name == Properties.Settings.Default.Domain);
                 }
             }
             catch (Exception ex)
