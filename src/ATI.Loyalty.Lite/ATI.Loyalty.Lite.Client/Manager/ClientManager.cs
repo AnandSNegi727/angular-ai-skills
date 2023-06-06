@@ -1324,7 +1324,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public static List<PlayerAddress> PlayerAddresses { get; set; } = new List<PlayerAddress>();
         public static List<PlayerEmail> PlayerEmails { get; set; } = new List<PlayerEmail>();
         public static List<VerificationResponse> VerificationResponses { get; set; } = new List<VerificationResponse>();
-        
+
         #endregion
 
         #region  // Enum OverRideType 
@@ -11468,22 +11468,4 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// </summary>
         IGNORED = 3
     };
-
-
-    public enum ContactVerificationStatusEnum
-    {
-        /// <summary>
-        /// The notverified
-        /// </summary>
-        NOTVERIFIED = 1,
-        /// <summary>
-        /// The verified
-        /// </summary>
-        VERIFIED = 2,
-        /// <summary>
-        /// The ignored
-        /// </summary>
-        IGNORED = 3
-    };
-
 }
