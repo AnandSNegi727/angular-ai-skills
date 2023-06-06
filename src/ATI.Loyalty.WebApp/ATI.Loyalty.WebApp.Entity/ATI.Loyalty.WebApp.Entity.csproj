@@ -353,6 +353,7 @@
     <Compile Include="Carrier.cs" />
     <Compile Include="ContactVerification.cs" />
     <Compile Include="ContactVerificationStatus.cs" />
+    <Compile Include="Enums\ContactVerificationStatusEnum.cs" />
     <Compile Include="GroupBalanceUIModel.cs" />
     <Compile Include="CommentAuditLogEntity.cs" />
     <Compile Include="CommentEntity.cs" />

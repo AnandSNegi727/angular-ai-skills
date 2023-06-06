@@ -20,6 +20,7 @@ using ATI.Loyalty.Common.Shared;
 using BUSINESS.Manager;
 using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using ATI.Loyalty.WebApp.Business.DAL;
+using ATI.Loyalty.WebApp.Entity.Enums;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -28,10 +29,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         #region Constants
 
         private const string OKANDENROLL = "Ok & Enroll";
-        private const string OK = "Ok";
-        private const string VERIFIED = "Verified";
-        private const string NOT_VERIFIED = "Not Verified";
-        private const string IGNORED = "Ignored";
+        private const string OK = "Ok";        
 
         #endregion
 
@@ -130,7 +128,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     CheckBox chkEarner = (CheckBox)suggetedAddress.FindControl("chkAccept");                    
                     if (Convert.ToBoolean(chkEarner.Checked))
                     {
-                        var contactVerificationStatus = contactVerificationStatuses.Where(x => x.StatusName.Equals(VERIFIED, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        var contactVerificationStatus = contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.VERIFIED).FirstOrDefault();
                         var playerAddress = GetPlayerAddressSuggested(ReferenceNumber);
                         if(playerAddress != null)
                         {
@@ -146,7 +144,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     else
                     {
-                        var contactVerificationStatus = contactVerificationStatuses.Where(x => x.StatusName.Equals(IGNORED, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        var contactVerificationStatus = contactVerificationStatuses.Where(x => x.Id = (int)ContactVerificationStatusEnum.IGNORED).FirstOrDefault();
                         var playerAddress = PlayerAddresses.Where(x => x.ReferenceNumber == ReferenceNumber).FirstOrDefault();
                         if (playerAddress != null)
                         {

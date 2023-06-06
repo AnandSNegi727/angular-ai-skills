@@ -14,6 +14,7 @@ using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity.Enums;
 using ATI.Loyalty.WebApp.Player_Enrollment;
 using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.WebApp.Utitlity;
@@ -4125,7 +4126,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ContactVerificationStatusDAL contactVerificationStatusDAL = new ContactVerificationStatusDAL();
                 List<ContactVerificationStatus> contactVerificationStatuses = contactVerificationStatusDAL.GetAllContactVerificationStatus();
-                var contactVerificationStatus = contactVerificationStatuses.Where(x => x.StatusName.Equals("Verified", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                var contactVerificationStatus = contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.VERIFIED).FirstOrDefault();
 
                 var addresses = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
                 if(addresses != null && addresses.Count > 0)
