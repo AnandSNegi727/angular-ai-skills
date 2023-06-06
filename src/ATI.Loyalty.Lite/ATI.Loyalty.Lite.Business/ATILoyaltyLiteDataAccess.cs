@@ -9828,7 +9828,7 @@ namespace ATI.Loyalty.Lite.Business
                         objPlayerAddressInfo.UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now);
                         if (objPlayerAddressInfo.Active)
                             lstObjPlayerAddressInfo.Add(objPlayerAddressInfo);
-                        objPlayerAddressInfo.ContactVerificationStatusID = DataParser.GetSafeByte(reader, "ContactVerificationStatusID", 0);
+                        objPlayerAddressInfo.ContactVerificationStatusID = DataParser.GetSafeByte(reader, "ContactVerificationStatusID", 1);
                     }
 
                     reader.Close();
@@ -9885,7 +9885,7 @@ namespace ATI.Loyalty.Lite.Business
                             ContactStatusDesc = DataParser.GetSafeString(reader, "Description", string.Empty),
                             PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0),
                             UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now),
-                            ContactVerificationStatusID = DataParser.GetSafeByte(reader, "ContactVerificationStatusID", 0)
+                            ContactVerificationStatusID = DataParser.GetSafeByte(reader, "ContactVerificationStatusID", 1)
                     };
                         if (objPlayerEmailInfo.Active)
                             lstObjPlayerEmailInfo.Add(objPlayerEmailInfo);
@@ -13494,6 +13494,7 @@ namespace ATI.Loyalty.Lite.Business
                             Preferred = DataParser.GetSafeBool(dataReader, "Preferred", false),
                             TempAddressStartDateTime = DataParser.GetSafeDateTime(dataReader, "ValidFrom", DateTime.MinValue),
                             TempAddressEndDateTime = DataParser.GetSafeDateTime(dataReader, "ValidTo", DateTime.MinValue),
+                            ContactVerificationStatusID = DataParser.GetSafeByte(dataReader, "ContactVerificationStatusID", 1)
                         };
                         lstPlayerAddressInfo.Add(objPlayerAddressInfo);
                     }
@@ -13981,7 +13982,8 @@ namespace ATI.Loyalty.Lite.Business
                             BadEmail = DataParser.GetSafeBool(dataReader, "BadEmail", false),
                             OptIn = DataParser.GetSafeBool(dataReader, "OptIn", false),
                             Preferred = DataParser.GetSafeBool(dataReader, "Preferred", false),
-                            ContactStatusTypeID = DataParser.GetSafeLong(dataReader, "ContactStatusTypeID", 0)
+                            ContactStatusTypeID = DataParser.GetSafeLong(dataReader, "ContactStatusTypeID", 0),
+                            ContactVerificationStatusID = DataParser.GetSafeByte(dataReader, "ContactVerificationStatusID", 1)
                         };
 
                         lstPlayerEmailInfo.Add(objPlayerEmailInfo);
@@ -19624,6 +19626,43 @@ namespace ATI.Loyalty.Lite.Business
                 LogError(objErr);
             }
             return ds;
+        }
+
+        public static List<ContactVerificationStatus> GetContactVerificationStatus()
+        {
+            List<ContactVerificationStatus> lstObjContactVerificationStatus = new List<ContactVerificationStatus>();
+            try
+            {
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.PennDB);
+                DbCommand dbCommand = null;
+                dbCommand = db.GetStoredProcCommand("dbo.usp_ContactVerificationStatus_sel");
+                using (var reader = db.ExecuteReader(dbCommand))
+                {
+                    while (reader.Read())
+                    {
+                        var objContactVerificationStatus = new ContactVerificationStatus
+                        {
+                            ContactVerificationStatusID = DataParser.GetSafeByte(reader, "ContactVerificationStatusID", 1),
+                            ContactVerificationStatusName = DataParser.GetSafeString(reader, "ContactVerificationStatusName", string.Empty),
+                            ContactVerificationStatusDescription = DataParser.GetSafeString(reader, "ContactVerificationStatusDescription", string.Empty)
+                        };
+                        lstObjContactVerificationStatus.Add(objContactVerificationStatus);
+                    }
+                    reader.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+            return lstObjContactVerificationStatus;
         }
     }
 }

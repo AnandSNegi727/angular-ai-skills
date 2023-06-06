@@ -3166,5 +3166,8 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 
         [OperationContract]
         IEnumerable<VerificationResponse> VerifyContactInformation(int sessionUserId, VerificationQueryParams verificationQuery);
+
+        [OperationContract]
+        List<ContactVerificationStatus> GetContactVerificationStatus();
     }
 }

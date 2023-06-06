@@ -10984,11 +10984,28 @@ namespace ATI.Loyalty.Lite.Service
             }
 
             return responses;
-
-
-
         }
 
+        [OperationBehavior]
+        public List<ContactVerificationStatus> GetContactVerificationStatus()
+        {
+            List<ContactVerificationStatus> output = new List<ContactVerificationStatus>();
+            try
+            {
+                output = ATILoyaltyLiteDataAccess.GetContactVerificationStatus();
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return output;
+        }
         #endregion
     }
 }
