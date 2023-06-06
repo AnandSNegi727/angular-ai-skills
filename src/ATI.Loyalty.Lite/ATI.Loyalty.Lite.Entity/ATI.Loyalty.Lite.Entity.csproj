@@ -294,6 +294,7 @@
     <Compile Include="BucketDisplayName.cs" />
     <Compile Include="CashBackEarning.cs" />
     <Compile Include="CashBackEarningRatingDetail.cs" />
+    <Compile Include="ContactVerificationStatus.cs" />
     <Compile Include="DuplicateEnrollmentCriteria.cs" />
     <Compile Include="EarningHotelRating.cs" />
     <Compile Include="EarningParimutuelRating.cs" />

@@ -11406,6 +11406,20 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             return response;
         }
+
+        public List<ContactVerificationStatus> GetContactVerificationStatus()
+        {
+            List<ContactVerificationStatus> result = new List<ContactVerificationStatus>();
+            try
+            {
+                result = ATILoyaltyLiteService.GetContactVerificationStatus();
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetContactVerificationStatus :: " + ex.ToString());
+            }
+            return result;
+        }
     }
 
     /// <summary>
@@ -11437,7 +11451,22 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// All
         /// </summary>
         ALL = 6,
+    };
 
+    public enum ContactVerificationStatusEnum
+    {
+        /// <summary>
+        /// The notverified
+        /// </summary>
+        NOTVERIFIED = 1,
+        /// <summary>
+        /// The verified
+        /// </summary>
+        VERIFIED = 2,
+        /// <summary>
+        /// The ignored
+        /// </summary>
+        IGNORED = 3
     };
 
 }
