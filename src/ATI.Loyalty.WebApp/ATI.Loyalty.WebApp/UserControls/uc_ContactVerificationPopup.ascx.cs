@@ -156,13 +156,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                         else
                             contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.NOTVERIFIED).FirstOrDefault();
                          
-                        var playerAddress = PlayerAddresses.Where(x => x.ReferenceNumber == string.Format("{0}{0}", AddressControl,ReferenceNumber)).FirstOrDefault();
+                        var playerAddress = PlayerAddresses.Where(x => x.ReferenceNumber == ReferenceNumber).FirstOrDefault();
                         if (playerAddress != null)
                         {
                             playerAddress.ContactVerificationStatusId = contactVerificationStatus.Id;
                             playerAddresses.Add(playerAddress);
                         }
-                        var playerEmail = PlayerEmails.Where(x => x.ReferenceNumber == string.Format("{0}{0}", EmailControl, ReferenceNumber)).FirstOrDefault();
+                        var playerEmail = PlayerEmails.Where(x => x.ReferenceNumber == ReferenceNumber).FirstOrDefault();
                         if (playerEmail != null)
                         {
                             playerEmail.ContactVerificationStatusId = contactVerificationStatus.Id;
@@ -314,17 +314,16 @@ namespace ATI.Loyalty.WebApp.UserControls
             StringBuilder remarkBuilder = new StringBuilder();
             if (!string.IsNullOrWhiteSpace(resultCode))
             {
-                List<string> filteredRemarks = new List<string>();
                 var remarksCodeList = resultCode.Split(',').ToList();
                 if(remarksCodeList != null)
                 {
                     if (AddressRemark)
                     {
-                        filteredRemarks = remarksCodeList.Where(x => x.StartsWith(EMAIL_ERROR_START_STRING)).ToList();
+                        remarksCodeList = remarksCodeList.Where(x => !x.StartsWith(EMAIL_ERROR_START_STRING)).ToList();
                     }
                     else
                     {
-                        filteredRemarks = remarksCodeList.Where(x => x.StartsWith(ADDRESS_ERROR_START_STRING)).ToList();
+                        remarksCodeList = remarksCodeList.Where(x => !x.StartsWith(ADDRESS_ERROR_START_STRING)).ToList();
                     }
                 }                
                 foreach (var code in remarksCodeList)
@@ -515,6 +514,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     catch(Exception ex)
                     {
                         verificationResponse.ResultCode = "A1001";
+                        verificationResponseList.Add(verificationResponse);
                         ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
                     }                    
                 }
