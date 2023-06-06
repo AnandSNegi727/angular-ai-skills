@@ -144,7 +144,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     else
                     {
-                        var contactVerificationStatus = contactVerificationStatuses.Where(x => x.Id = (int)ContactVerificationStatusEnum.IGNORED).FirstOrDefault();
+                        var contactVerificationStatus = contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.IGNORED).FirstOrDefault();
                         var playerAddress = PlayerAddresses.Where(x => x.ReferenceNumber == ReferenceNumber).FirstOrDefault();
                         if (playerAddress != null)
                         {

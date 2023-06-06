@@ -3305,6 +3305,26 @@ namespace ATI.Loyalty.WebApp
                 HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndexDownload");
                 int.TryParse(hdnRowIndex.Value, out int rowIndex);
                 var selectedAttachmentToDownload = groupFileAttachments[rowIndex - 1];
+
+                List<GroupFileAttachment> _groupAttachmentToDownload;
+                if (selectedAttachmentToDownload.FileID > 0)
+                {
+                    int entityId = 0;
+                    if (CommandArgumentsId == CATERING_BENEFIT_ID)
+                    {
+                        entityId = GroupCateringIdToUpdate;
+                    }
+                    else if (CommandArgumentsId == TRANSPORTATION_BENEFIT_ID)
+                    {
+                        entityId = GroupTransportationIdToUpdate;
+                    }
+                    else
+                    {
+                        entityId = GroupOtherBenefitIdToUpdate;
+                    }
+                    _groupAttachmentToDownload = GetGroupFileAttachments(GroupBenefitID, entityId);                    
+                }
+                
                 byte[] bytes = selectedAttachmentToDownload.FileBinary;                                                
                 var fileName = selectedAttachmentToDownload.FileName;
                 var contentType = MimeMapping.GetMimeMapping(fileName);
