@@ -269,15 +269,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ClientManager.Message = "No Player Address Found";
                 AddressxamGrid.Visibility = Visibility.Collapsed;
             }
+
             if (!CreditOrLimited_Block)
             {
                 Addbutton.IsEnabled = true;
                 lblMessageCredit.Visibility = Visibility.Collapsed;
                 Savebutton.IsEnabled = SC_EDITCONTACTINFORMATION != null ? true : false;
             }
+
             Deletebutton.Visibility = Visibility.Collapsed;
             ValidateAndEnableControlsBasedOnPermissions();
         }
+
         private void bindPlayerEmail()
         {
             List<PlayerEmail> objplayeremail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);

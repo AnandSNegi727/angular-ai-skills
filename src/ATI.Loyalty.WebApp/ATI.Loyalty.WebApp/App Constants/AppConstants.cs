@@ -246,5 +246,15 @@ namespace ATI.Loyalty.WebApp.App_Constants
 
         #endregion
 
+        public static class ContactVerificationConstant
+        {
+            public const string TITLE = "CONTACT VERIFICATION";
+            public const string ENROLL = "ENROLL";
+            public const string ADDRESS = "ADDRESS";
+            public const string EMAIL = "EMAIL";
+            public const string ENABLECONTACTVERIFICATION = "ENABLECONTACTVERIFICATION";
+            public const string CONTACTVERIFICATIONSOURCE = "CONTACTVERIFICATIONSOURCE";
+        }
+
     }
 }

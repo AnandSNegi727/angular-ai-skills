@@ -56,8 +56,8 @@ namespace ATI.Loyalty.Lite.Entity
         public string UserID { get; set; }
         public string AuthorizerID { get; set; }
         public DateTime? TransactionDate { get; set; }
-
         public string ControlName { get; set; }
+        public byte ContactVerificationStatusID { get; set; }
     }
     public class PlayerEmail : IPlayerContact
     {
@@ -85,8 +85,8 @@ namespace ATI.Loyalty.Lite.Entity
         public string UserID { get; set; }
         public string AuthorizerID { get; set; }
         public DateTime? TransactionDate { get; set; }
-
         public string ControlName { get; set; }
+        public byte ContactVerificationStatusID { get; set; }
 
     }
     public class PlayerPhone : IPlayerContact

@@ -683,12 +683,14 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             try
             {
                 objPlayerAddress.AddressTypeID = Convert.ToInt64(ddlAddressType.SelectedValue);
+                objPlayerAddress.AddressType = ddlAddressType.SelectedItem.Text;
                 objPlayerAddress.Address1 = txtAddressLine1.Text;
                 objPlayerAddress.Address2 = txtAddressLine2.Text;
                 objPlayerAddress.City = txtCity.Text;
                 objPlayerAddress.StateCodeID = Convert.ToInt64(ddlState.SelectedValue);
                 objPlayerAddress.StateCode = ddlState.SelectedItem.Text;
                 objPlayerAddress.CountryCodeID = Convert.ToInt64(ddlCountry.SelectedValue);
+                objPlayerAddress.CountryCode = ddlCountry.SelectedItem.Text;
             }
             catch (Exception ex)
             {

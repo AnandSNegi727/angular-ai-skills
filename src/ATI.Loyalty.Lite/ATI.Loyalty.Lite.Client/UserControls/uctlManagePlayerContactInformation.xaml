@@ -145,6 +145,7 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
+                                        
                                         <ig:TemplateColumn HeaderText="Preferred" Key="Preferred">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
@@ -154,11 +155,44 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
+                                        
                                         <ig:TemplateColumn HeaderText="Bad" Key="BadAddress">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
                                                     <Grid Width="15">
                                                         <CheckBox Name="chkBoxBadAddress" IsEnabled="true" IsChecked="{Binding BadAddress}" Loaded="GridControl_Loaded"></CheckBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        
+                                        <ig:TemplateColumn HeaderText="Verified" Key="ContactVerificationStatusID">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid>
+                                                        <Button Name="VerifiedBtn" Margin="0 0 0 0" Height="20" Width="20" Foreground="White">
+                                                            <Button.Style>
+                                                                <Style TargetType="{x:Type Button}">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="3">
+                                                                            <Setter Property="Background" Value="Green"/>
+                                                                            <Setter Property="ToolTip" Value="Verified"/>
+                                                                            <Setter Property="Content" Value="✔" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="2">
+                                                                            <Setter Property="Background" Value="Red"/>
+                                                                            <Setter Property="ToolTip" Value="Not Verified"/>
+                                                                            <Setter Property="Content" Value="✖" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="1">
+                                                                            <Setter Property="Background" Value="Red"/>
+                                                                            <Setter Property="ToolTip" Value="Not Verified"/>
+                                                                            <Setter Property="Content" Value="✖" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Button.Style>
+                                                        </Button>
                                                     </Grid>
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
@@ -232,7 +266,7 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
-                                        
+
                                         <ig:TemplateColumn HeaderText="ContactStatusTypeID" Key="ContactStatusTypeID" Visibility=" Hidden">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
@@ -242,8 +276,39 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
-                                    </ig:XamGrid.Columns>
 
+                                        <ig:TemplateColumn HeaderText="Verified" Key="ContactVerificationStatusID">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid>
+                                                        <Button Name="VerifiedBtn" Margin="0 0 0 0" Height="20" Width="20" Foreground="White">
+                                                            <Button.Style>
+                                                                <Style TargetType="{x:Type Button}">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="3">
+                                                                            <Setter Property="Background" Value="Green"/>
+                                                                            <Setter Property="ToolTip" Value="Verified"/>
+                                                                            <Setter Property="Content" Value="✔" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="2">
+                                                                            <Setter Property="Background" Value="Red"/>
+                                                                            <Setter Property="ToolTip" Value="Not Verified"/>
+                                                                            <Setter Property="Content" Value="✖" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="1">
+                                                                            <Setter Property="Background" Value="Red"/>
+                                                                            <Setter Property="ToolTip" Value="Not Verified"/>
+                                                                            <Setter Property="Content" Value="✖" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Button.Style>
+                                                        </Button>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                    </ig:XamGrid.Columns>
                                     <ig:XamGrid.SortingSettings>
                                         <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
                                     </ig:XamGrid.SortingSettings>
