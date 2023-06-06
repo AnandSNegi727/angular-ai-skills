@@ -21,6 +21,7 @@ using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using System.Reflection;
 using ATI.Loyalty.WebApp.Resources;
+using ATI.Loyalty.WebApp.Entity.Enums;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -534,7 +535,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
         private byte GetContactVerificationStatusId()
         {
-            byte ContactVerificationStatusId = 1;
+            byte ContactVerificationStatusId = (int)ContactVerificationStatusEnum.NOTVERIFIED;
             if (!string.IsNullOrEmpty(hdnContactVerificationId.Value))
             {
                 ContactVerificationStatusId = Convert.ToByte(hdnContactVerificationId.Value);
@@ -703,7 +704,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 objPlayerAddress.State = ddlState.SelectedItem.Text;
                 objPlayerAddress.CountryCodeID = Convert.ToInt64(ddlCountry.SelectedValue);
                 objPlayerAddress.Country = ddlCountry.SelectedItem.Text;
-
+                objPlayerAddress.ZipCode = Convert.ToString(txtZipPostalCode.Text);
+                objPlayerAddress.ZipPlusFour = Convert.ToString(txtZipPlusFour.Text);
             }
             catch (Exception ex)
             {

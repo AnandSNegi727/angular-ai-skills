@@ -21,6 +21,7 @@ using BUSINESS.Manager;
 using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using ATI.Loyalty.WebApp.Business.DAL;
 using ATI.Loyalty.WebApp.Entity.Enums;
+using ATI.EAPI.Entities.Verification.Constants;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -201,7 +202,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     playerAddress.City = verifiedContact.Address.City;
                     playerAddress.State = verifiedContact.Address.State;
                     playerAddress.Country = verifiedContact.Address.Country;
-                    playerAddress.ZipCode = verifiedContact.Address.PostalCode;
+                    var zipCodes = verifiedContact.Address.PostalCode.Split('-').ToList();
+                    playerAddress.ZipCode = zipCodes.Count >= 1 ? zipCodes[0] : "";
+                    playerAddress.ZipPlusFour = zipCodes.Count > 1 ? zipCodes[1] : "";
+                    playerAddress.StateCodeID = GetStateCodeId(verifiedContact.Address.StateFullName);
+                    playerAddress.CountryCodeID = GetCountryCodeId(verifiedContact.Address.Country);
                 }
             }
             return playerAddress;
@@ -219,6 +224,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 row.Cells[2].Text = row.Cells[2].Text.Replace("\n", "<br />");
                 row.Cells[3].Text = row.Cells[3].Text.Replace("\n", "<br />");
+                row.Cells[4].Text = row.Cells[4].Text.Replace("\n", "<br />");
             }
         }
 
@@ -261,8 +267,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (!address.Address2.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
             if (!address.City.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
             if (!address.State.IsNullOrEmpty()) { contactBuilder.Append($"State - {address.State}").AppendLine(); }
-            if (!address.Country.IsNullOrEmpty()) { contactBuilder.Append($"Country - {address.Country}").AppendLine(); }
-            if (!address.ZipCode.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.ZipCode)} - {address.ZipCode}{address.ZipPlusFour}").AppendLine(); }
+            if (!address.Country.IsNullOrEmpty()) { contactBuilder.Append($"Country - {address.Country}").AppendLine(); }             
+            if (!address.ZipCode.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.ZipCode)} - {address.ZipCode}-{address.ZipPlusFour}").AppendLine(); }
             
             return contactBuilder;
         }
@@ -280,12 +286,30 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (!address.Address1.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
                 if (!address.Address2.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
                 if (!address.City.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
-                if (!address.State.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.State)} - {address.State}").AppendLine(); }
+                if (!address.StateFullName.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
                 if (!address.Country.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
                 if (!address.PostalCode.IsNullOrEmpty()) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
-                remarks = verifiedContact.ResultCode;
+                remarks = GetRemarks(verifiedContact.ResultCode);
             }
             return contactBuilder;
+        }
+
+        private static string GetRemarks(string resultCode)
+        {
+            StringBuilder remarkBuilder = new StringBuilder();
+            if (!string.IsNullOrWhiteSpace(resultCode))
+            {
+                var remarksCodeList = resultCode.Split(',').ToList();
+                foreach (var code in remarksCodeList)
+                {
+                    var message = VerificationErrorCode.LoyaltyResultCodeMessages.Where(x => x.Key.Equals(code)).FirstOrDefault().Value;
+                    if (!string.IsNullOrWhiteSpace(message))
+                    {
+                        remarkBuilder.Append(message).AppendLine();
+                    }
+                }
+            }
+            return remarkBuilder.ToString();
         }
 
         private static StringBuilder GetPlayerSuggetedEmail(string controlName, List<VerificationResponse> verificationResponses, out string remarks)
@@ -301,7 +325,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     contactBuilder.Append($"{verifiedContact.Email}").AppendLine();
                 }
-                remarks = verifiedContact.ResultCode;
+                remarks = GetRemarks(verifiedContact.ResultCode);
             }
             return contactBuilder;
         }
@@ -378,6 +402,42 @@ namespace ATI.Loyalty.WebApp.UserControls
             DataSet dsrows = propDetailDal.GetPropertyByPropID(Convert.ToInt32(Session["DefaultProp"].ToString())); ;
             PropertyCode = dsrows.Tables[0].Rows[0]["CorpProp"].ToString();
             return PropertyCode;
+        }
+
+        private long GetCountryCodeId(string countryName)
+        {
+            long countryCodeId = -1;
+            DataSet ds = EnrollmentDAL.GetCountryCodeList(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]), null);
+            if (ds != null && ds.Tables[0] != null)
+            {
+                var rowCol = ds.Tables[0].AsEnumerable();
+                var SelectedValue = (from r in rowCol
+                                     where r.Field<System.String>("CountryName").Equals(countryName, StringComparison.InvariantCultureIgnoreCase)
+                                     select r).FirstOrDefault();
+                if (SelectedValue != null)
+                {
+                    countryCodeId = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.COUNTRY_CODE_ID]);                    
+                }
+            }                
+            return countryCodeId;
+        }
+
+        private long? GetStateCodeId(string stateName)
+        {
+            long? stateCodeId = null;
+            DataSet ds = UpdateContactInformationDAL.GetStateCodeList(null);
+            if (ds != null && ds.Tables[0] != null)
+            {
+                var rowCol = ds.Tables[0].AsEnumerable();
+                var SelectedValue = (from r in rowCol
+                                     where r.Field<System.String>("StateCodeDesc").Equals(stateName, StringComparison.InvariantCultureIgnoreCase)
+                                     select r).FirstOrDefault();                
+                if(SelectedValue != null)
+                {
+                    stateCodeId = DBUtil.Parse<Int64>(SelectedValue["StateCodeID"]);
+                }
+            }            
+            return stateCodeId;
         }
 
         private List<VerificationResponse> GetSugguestedContactsFromServer(List<VerificationQueryParams> verificationQueryParams)

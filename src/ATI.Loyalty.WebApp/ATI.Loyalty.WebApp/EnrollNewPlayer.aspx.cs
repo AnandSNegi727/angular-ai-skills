@@ -3272,15 +3272,21 @@ namespace ATI.Loyalty.WebApp
                 {
                     PlayerAddress playerAdd = address.GetAddress();
                     playerAdd.ReferenceNumber = address.ID;
-                    playerAddresses.Add(playerAdd);
+                    if(playerAdd.AddressTypeID != -1)
+                    {
+                        playerAddresses.Add(playerAdd);
+                    }                    
                 }
 
                 List<PlayerEmail> playerEmails = new List<PlayerEmail>();
                 foreach (var ucPlayerEmail in ucPlayerEmails)
                 {
                     PlayerEmail playerEmail = ucPlayerEmail.GetEmail();
-                    playerEmail.ReferenceNumber = ucPlayerEmail.ID;
-                    playerEmails.Add(playerEmail);
+                    if(playerEmail.EmailTypeId != -1)
+                    {
+                        playerEmail.ReferenceNumber = ucPlayerEmail.ID;
+                        playerEmails.Add(playerEmail);
+                    }                    
                 }
 
                 var enableContactVerification = StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION;
@@ -4142,7 +4148,9 @@ namespace ATI.Loyalty.WebApp
                                 addressUserControl.AddressLine2.Text = playerAddress.Address2;
                                 addressUserControl.City.Text = playerAddress.City;
                                 addressUserControl.ZipCode.Text = playerAddress.ZipCode;
-                                //addressUserControl.State = playerAddress.State;  TODO: StateCodeID                                 
+                                addressUserControl.ZipPlusFour.Text = playerAddress.ZipPlusFour;
+                                addressUserControl.State.SelectedValue = playerAddress.StateCodeID.ToString();
+                                addressUserControl.Country.SelectedValue = playerAddress.CountryCodeID.ToString();
                             }
                             addressUserControl.HdnContactVerificationId.Value = playerAddress.ContactVerificationStatusId.ToString();
                         }
