@@ -490,6 +490,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 txtCity.Text = objAddress.City;
                 txtZipPostalCode.Text = objAddress.ZipCode;
                 txtZipPlusFour.Text = objAddress.ZipPlusFour;
+                hdnContactVerificationId.Value = objAddress.ContactVerificationStatusId.ToString();
 
                 DataSet ds = EnrollmentDAL.GetCountryCodeList(null, objAddress.CountryCodeID);
                 ddlCountry.Items.Clear();
@@ -536,7 +537,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             byte ContactVerificationStatusId = 1;
             if (!string.IsNullOrEmpty(hdnContactVerificationId.Value))
             {
-                Convert.ToByte(hdnContactVerificationId.Value);
+                ContactVerificationStatusId = Convert.ToByte(hdnContactVerificationId.Value);
             }
             return ContactVerificationStatusId;
         }

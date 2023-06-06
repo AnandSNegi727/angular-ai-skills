@@ -268,6 +268,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         {
             try
             {
+                hdnContactVerificationId.Value = objEmail.ContactVerificationStatusId.ToString();
                 hdnId.Value = Convert.ToString(objEmail.ID);
                 chkOptIn.Checked = objEmail.OptIn;
                 rbtPerferred.Checked = Convert.ToBoolean(objEmail.Preferred);
@@ -286,7 +287,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             byte ContactVerificationStatusId = 1;
             if (!string.IsNullOrEmpty(hdnContactVerificationId.Value))
             {
-                Convert.ToByte(hdnContactVerificationId.Value);
+                ContactVerificationStatusId = Convert.ToByte(hdnContactVerificationId.Value);
             }
             return ContactVerificationStatusId;
         }
