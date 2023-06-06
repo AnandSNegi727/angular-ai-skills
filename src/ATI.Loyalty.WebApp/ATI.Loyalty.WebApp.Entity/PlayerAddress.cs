@@ -19,11 +19,13 @@ namespace ATI.Loyalty.WebApp.Entity
         public string City { get; set; }
         public long? StateCodeID { get; set; }
         public string StateCode { get; set; }
+        public string State { get; set; }
         public string ZipCode { get; set; }
         public string CountryCode { get; set; }
         public string ZipPlusFour { get; set; }
         public long AddressTypeID { get; set; }
         public long CountryCodeID { get; set; }
+        public string Country { get; set; }
         public bool Primary { get; set; }
         public bool Active { get; set; }
         public string CreatedBy { get; set; }
@@ -46,5 +48,6 @@ namespace ATI.Loyalty.WebApp.Entity
         public string userId { get; set; }
         public string authorizerID { get; set; }       
         public string ReferenceNumber { get; set; }
+        public byte ContactVerificationStatusId { get; set; }
     }
 }
