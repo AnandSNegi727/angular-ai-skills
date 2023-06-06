@@ -299,7 +299,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {               
                 if (!verifiedContact.Email.IsNullOrEmpty())
                 {
-                    contactBuilder.Append($"{nameof(verifiedContact.Email)} - {verifiedContact.Email}").AppendLine();
+                    contactBuilder.Append($"{verifiedContact.Email}").AppendLine();
                 }
                 remarks = verifiedContact.ResultCode;
             }
@@ -327,7 +327,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         Country = string.IsNullOrEmpty(playerAddresses[i].Country) ? string.Empty : playerAddresses[i].Country,
                         PostalCode = string.IsNullOrEmpty(playerAddresses[i].ZipCode) ? string.Empty : playerAddresses[i].ZipCode
                     };                    
-                    verificationQueryParams.Email = playerEmails.Count <= i ? null : playerEmails[i].EmailAddress;
+                    verificationQueryParams.Email = playerEmails.Count <= i ? string.Empty : playerEmails[i].EmailAddress;
                     if (!(playerEmails.Count <= i))
                     {
                         verificationQueryParams.ReferenceNumber = playerAddresses[i].ReferenceNumber + "," + playerEmails[i].ReferenceNumber;
@@ -336,7 +336,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         verificationQueryParams.ReferenceNumber = playerAddresses[i].ReferenceNumber;
                     }
-                    verificationQueryParams.PropertyCode = "D1";
+                    verificationQueryParams.PropertyCode = propertyCode;
                     verificationQueryParamslist.Add(verificationQueryParams);
                 }
             }
@@ -345,7 +345,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 for (int i = 0; i < playerEmails.Count; i++)
                 {
                     verificationQueryParams = new VerificationQueryParams();
-                    verificationQueryParams.Address = playerAddresses.Count <= i ? null : new EAPI.Entities.Verification.Address()
+                    verificationQueryParams.Address = playerAddresses.Count <= i ? new EAPI.Entities.Verification.Address() { Address1 = string.Empty, Address2 = string.Empty, City= string.Empty, Country= string.Empty, PostalCode = string.Empty, State=string.Empty, StateFullName= string.Empty } : new EAPI.Entities.Verification.Address()
                     {
                         Address1 = string.IsNullOrEmpty(playerAddresses[i].Address1) ? string.Empty : playerAddresses[i].Address1,
                         Address2 = string.IsNullOrEmpty(playerAddresses[i].Address2) ? string.Empty : playerAddresses[i].Address2,
