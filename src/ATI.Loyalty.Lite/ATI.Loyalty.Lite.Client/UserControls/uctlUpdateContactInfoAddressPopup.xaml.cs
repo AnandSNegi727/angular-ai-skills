@@ -131,7 +131,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 _address.IsTempAddress = false;
             if (Validate())
             {
-                if (IsContactVerificationEnabled()) return;
+                if (IsChangeDetected() && IsContactVerificationEnabled()) return;
 
                 if (Action == "Add")
                 {
@@ -577,7 +577,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 _address.ContactVerificationStatusID = contactVerificationStatusID.GetValueOrDefault();
             }
-
             if (contactVerificationStatusID != null
                 && suggestedAddress != null)
             {
@@ -600,7 +599,38 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 _address.ZipPlusFour = txtZipCodePlus4.Text;
                 _address.CountryCodeID = Convert.ToInt64(CountryComboBox.SelectedValue);
             }
+        }
 
+        private bool IsChangeDetected()
+        {
+            bool isChanged = false;
+            if (Action == "ADD") 
+            {
+                isChanged = true;
+            }
+            else
+            {
+                var playerAddress = clientManager.GetAddress(ClientManager.AccountDetails.PlayerId, _address.ID);
+                foreach (PlayerAddress addr in playerAddress)
+                {
+                    if (txtAddress1.Text != addr.Address1
+                        || txtAddress2.Text != addr.Address2
+                        || txtCity.Text != addr.City
+                        || txtZipCode.Text != addr.ZipCode
+                        || txtZipCodePlus4.Text != addr.ZipPlusFour
+                        || Convert.ToInt64(CountryComboBox.SelectedValue) != addr.CountryCodeID
+                        || Convert.ToInt64(StateComboBox.SelectedValue) != addr.StateCodeID)
+                    {
+                        isChanged = true;
+                        _address.ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED;
+                    }
+                    else
+                    {
+                        isChanged = false;
+                    }
+                }
+            }
+            return isChanged;
         }
     }
 }
