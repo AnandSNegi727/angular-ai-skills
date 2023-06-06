@@ -1,15 +1,14 @@
-﻿using System;
+﻿using ATI.EAPI.Entities.Verification;
+using ATI.EAPI.Entities.Verification.Constants;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using ATI.EAPI.Entities.Verification;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Lite.Client.Manager;
-using ATI.Loyalty.Lite.Client.Utilities;
-using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -92,12 +91,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             StringBuilder contactBuilder = new StringBuilder();
 
-            if (!address.Address1.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
-            if (!address.Address2.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
-            if (!address.City.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
-            if (!address.State.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.State)} - {address.State}").AppendLine(); }
-            if (!address.Country.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
-            if (!address.ZipCode.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.ZipCode)} - {address.ZipCode}-{address.ZipPlusFour}").AppendLine(); }
+            if (!string.IsNullOrWhiteSpace(address.Address1)) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
+            if (!string.IsNullOrWhiteSpace(address.Address2)) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
+            if (!string.IsNullOrWhiteSpace(address.City)) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
+            if (!string.IsNullOrWhiteSpace(address.State)) { contactBuilder.Append($"{nameof(address.State)} - {address.State}").AppendLine(); }
+            if (!string.IsNullOrWhiteSpace(address.Country)) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
+            if (!string.IsNullOrWhiteSpace(address.ZipCode)) { contactBuilder.Append($"{nameof(address.ZipCode)} - {address.ZipCode}-{address.ZipPlusFour}").AppendLine(); }
 
             return contactBuilder;
         }
@@ -117,17 +116,34 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (!string.IsNullOrWhiteSpace(address.Address1)) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
                 if (!string.IsNullOrWhiteSpace(address.Address2)) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
                 if (!string.IsNullOrWhiteSpace(address.City)) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
-                if (!string.IsNullOrWhiteSpace(address.State)) { contactBuilder.Append($"{nameof(address.State)} - {address.State}").AppendLine(); }
+                if (!string.IsNullOrWhiteSpace(address.StateFullName)) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
                 if (!string.IsNullOrWhiteSpace(address.Country)) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
                 if (!string.IsNullOrWhiteSpace(address.PostalCode)) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
-                remarks = verifiedContact.ResultCode;
+                remarks = GetRemarks(verifiedContact.ResultCode);
             }
             return contactBuilder;
         }
 
+        private static string GetRemarks(string resultCode)
+        {
+            StringBuilder remarkBuilder = new StringBuilder();
+            if (!string.IsNullOrWhiteSpace(resultCode))
+            {
+                var remarksCodeList = resultCode.Split(',').ToList();
+                foreach (var code in remarksCodeList)
+                {
+                    var message = VerificationErrorCode.LoyaltyResultCodeMessages.Where(x => x.Key.Contains(code)).FirstOrDefault().Value;
+                    if (!string.IsNullOrWhiteSpace(message))
+                    {
+                        remarkBuilder.Append(message).AppendLine();
+                    }
+                }
+            }
+            return remarkBuilder.ToString();
+        }
+
         private void OKandEnrollbutton_Click(object sender, RoutedEventArgs e)
         {
-            //bool isIgnored = false;
             try
             {
                 var suggestedContacts = (List<ContactVerification>)ContactVerificationDataGrid.ItemsSource;
@@ -149,12 +165,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     else if (!suggestedContacts.IsNullOrEmpty()
                       && suggestedContacts.Any(s => !s.IsSelected))
                     {
-                        //isIgnored = true;
-                        ((uctlUpdateContactInfoAddressPopup)((Grid)Self.Parent).Parent).IgnoreAndSave(verifiedAddress.FirstOrDefault(), (byte)ContactVerificationStatusEnum.VERIFIED);
+                        ((uctlUpdateContactInfoAddressPopup)((Grid)Self.Parent).Parent).IgnoreAndSave(verifiedAddress.FirstOrDefault(), (byte)ContactVerificationStatusEnum.IGNORED);
                     }
                     else
                     {
-                        ((uctlUpdateContactInfoAddressPopup)((Grid)Self.Parent).Parent).IgnoreAndSave();
+                        ((uctlUpdateContactInfoAddressPopup)((Grid)Self.Parent).Parent).IgnoreAndSave(contactVerificationStatusID: (byte)ContactVerificationStatusEnum.NOTVERIFIED);
                     }
 
                 }
@@ -281,10 +296,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     Address1 = response.Address.Address1,
                     Address2 = response.Address.Address2,
                     City = response.Address.City,
-                    State = response.Address.State,
-                    StateCodeID = GetState(response.Address.State)?.StateCodeId,
+                    State = response.Address.StateFullName,
+                    StateCodeID = GetState(response.Address.StateFullName)?.StateCodeId,
                     Country = response.Address.Country,
-                    //CountryCodeID = GetCountry(response.Address.Country)?.CountryCodeID,
+                    CountryCodeID = GetCountry(response.Address.Country).CountryCodeID,
                     ZipCode = response.Address.PostalCode,
                     ControlName = response.RefrenceNumber
                 });

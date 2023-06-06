@@ -491,7 +491,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
             if (enableContactVerification != null
                 && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase)
-                && _address.AddressTypeID != 0)
+                && _address.AddressTypeID != 0
+                && _address.ContactVerificationStatusID != (byte)ContactVerificationStatusEnum.VERIFIED)
             {
                 ClientManager.PlayerAddresses = new List<PlayerAddress> { _address };
                 ClientManager.PlayerEmails = new List<PlayerEmail>();
