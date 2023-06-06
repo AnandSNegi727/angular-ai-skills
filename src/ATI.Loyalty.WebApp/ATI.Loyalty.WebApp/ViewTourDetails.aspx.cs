@@ -2915,13 +2915,14 @@ namespace ATI.Loyalty.WebApp
                             {
                                 DdlBucket.SelectedValue = buketViewId.ToString();
                             }
-                            
+
                             DdlBucket.DataTextField = "DisplayName";
                             DdlBucket.DataValueField = "Id";
                             DdlBucket.DataBind();
                         }
                     }
                 }
+            }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
