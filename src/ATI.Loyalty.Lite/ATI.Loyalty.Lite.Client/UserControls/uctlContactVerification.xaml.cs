@@ -132,7 +132,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var remarksCodeList = resultCode.Split(',').ToList();
                 foreach (var code in remarksCodeList)
                 {
-                    var message = VerificationErrorCode.LoyaltyResultCodeMessages.Where(x => x.Key.Contains(code)).FirstOrDefault().Value;
+                    var message = VerificationErrorCode.LoyaltyResultCodeMessages.Where(x => x.Key.Equals(code)).FirstOrDefault().Value;
                     if (!string.IsNullOrWhiteSpace(message))
                     {
                         remarkBuilder.Append(message).AppendLine();
