@@ -587,7 +587,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 _address.StateCodeID = suggestedAddress.StateCodeID;
                 var zipCodes = suggestedAddress.ZipCode.Split('-').ToList();
                 _address.ZipCode = zipCodes.Count >= 1 ? zipCodes[0] : "";
-                _address.ZipPlusFour = zipCodes.Count >= 1 ? zipCodes[1] : "";
+                _address.ZipPlusFour = zipCodes.Count > 1 ? zipCodes[1] : "";
                 _address.CountryCodeID = suggestedAddress.CountryCodeID;
             }
             else
