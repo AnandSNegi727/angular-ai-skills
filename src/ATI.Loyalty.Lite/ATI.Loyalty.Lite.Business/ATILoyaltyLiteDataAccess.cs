@@ -10915,6 +10915,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, address.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, address.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, address.TransactionDate);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);        
             if (address.IsTempAddress)
             {
                 db.AddInParameter(dbCommand, "@IsTemporary", DbType.String, address.IsTempAddress);
@@ -10968,6 +10969,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@BadAddress", DbType.Boolean, address.BadAddress);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, address.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, address.Preferred);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);
             if (address.IsTempAddress)
             {
                 db.AddInParameter(dbCommand, "@IsTemporary", DbType.String, address.IsTempAddress);
