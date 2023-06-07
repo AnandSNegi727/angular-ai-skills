@@ -23,10 +23,10 @@
                                         </EmptyDataTemplate>
                                         <Columns>      
                                             <asp:BoundField HeaderText="" DataField="ReferenceNumber" HeaderStyle-CssClass="hiddencol" ItemStyle-CssClass="hiddencol" />
-                                            <asp:BoundField HeaderText="Type" DataField="Type" ItemStyle-CssClass="text-wrap" />
-                                            <asp:BoundField HeaderText="Current" DataField="CurrentAddress" ItemStyle-CssClass="text-wrap" />
-                                            <asp:BoundField HeaderText="Suggested" DataField="SuggestedAddress" ItemStyle-CssClass="text-wrap" />
-                                            <asp:BoundField HeaderText="Remark" DataField="Remark" ItemStyle-CssClass="text-wrap" />
+                                            <asp:BoundField HeaderText="Type" DataField="Type" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="10%" />
+                                            <asp:BoundField HeaderText="Current" DataField="CurrentAddress" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="30%" />
+                                            <asp:BoundField HeaderText="Suggested" DataField="SuggestedAddress" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="30%" />
+                                            <asp:BoundField HeaderText="Remark" DataField="Remark" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="25%"/>
                                             <asp:TemplateField HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="Accept">
                                                 <ItemTemplate>
                                                     <asp:CheckBox ID="chkAccept" runat="server" />
@@ -68,7 +68,7 @@
     function HideContactVerificationPopupModal() {        
         $('#ContactVerificationPopup').modal('hide');
         $('body').removeClass('modal-open');
-        $('.modal-backdrop').remove();
+        $('.modal-backdrop').hide();
     }
 
 </script>
@@ -76,5 +76,9 @@
 <style type="text/css">
     .hiddencol {
         display: none;
+    }
+
+    .borderright{
+        border-right: 1px solid #dee2e6;
     }
 </style>
