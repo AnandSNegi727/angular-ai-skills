@@ -4135,7 +4135,7 @@ namespace ATI.Loyalty.WebApp
                 var contactVerificationStatus = contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.VERIFIED).FirstOrDefault();
 
                 var addresses = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
-                if(addresses != null && addresses.Count > 0)
+                if(addresses != null && addresses.Count > 0 && playerAddresses != null)
                 {
                     foreach(var playerAddress in playerAddresses)
                     {
@@ -4158,7 +4158,7 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
-                if (emails != null && emails.Count > 0)
+                if (emails != null && emails.Count > 0 && playerEmails != null)
                 {
                     foreach (var playerEmail in playerEmails)
                     {                        
