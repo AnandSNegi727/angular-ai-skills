@@ -23,6 +23,7 @@ using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Utility;
 using PlayerInfoService;
 using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -67,6 +68,9 @@ namespace ATI.Loyalty.WebApp
         private const string ZipCode = "ZipCode";
         private const string CIAddressList = "CIAddressList";
         private const string IDName = "id";
+        private const int WorkAddressType = 1;
+        private const int HomeAddressType = 2;
+        private const int OtherAddressType = 3;
         #endregion
 
         /// <summary>
@@ -343,6 +347,22 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 PlayerAddress address = FillData();
+                if (Convert.ToInt32(address.AddressTypeID) == WorkAddressType)
+                {
+                    address.AddressType = "Work";
+                }
+                else if (Convert.ToInt32(address.AddressTypeID) == HomeAddressType)
+                {
+                    address.AddressType = "Home";
+                }
+                else if (Convert.ToInt32(address.AddressTypeID) == OtherAddressType)
+                {
+                    address.AddressType = "Other";
+                }
+                else
+                {
+                    address.AddressType = "Mail";
+                }
                 address.ReferenceNumber=new Guid().ToString();
                 List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
                 playerAddresses.Add(address);
@@ -358,6 +378,107 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
+        }
+        public void SaveAddress(List<PlayerAddress> playerAddresses)
+        {
+            string strMsg;
+            PlayerAddress objPlayerAddress;
+            try
+            {
+                int count = Convert.ToInt32(Session["NonTempAddress"]);
+                int TotalAddress = Convert.ToInt32(Session["listPlayerAdd"]);
+                long AddressID = 0;
+                long PermanetAddress = 0;
+                var lstPhysicalAddress = (List<PlayerAddress>)Session[CIAddressList];
+                wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+                objPlayerAddress = FillAddressData(playerAddresses);
+
+                if (IsEditMode())
+                {
+                    strMsg = "updated.";
+                    objPlayerAddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+                    objPlayerAddress.userId = _objSessionInfo.LoginName;
+                    objPlayerAddress.authorizerID = null;
+
+                    if ((TotalAddress == 1 && !objPlayerAddress.IsTempAddress) || TotalAddress > 1)
+                    {
+                        AddressID = UpdateContactInformationDAL.UpdateContactInformationMailDefault(objPlayerAddress);
+                    }
+                    else
+                        PermanetAddress = 1;
+                }
+                else
+                {
+                    strMsg = "inserted.";
+                    objPlayerAddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+                    objPlayerAddress.userId = _objSessionInfo.LoginName;
+                    objPlayerAddress.authorizerID = null;
+                    if (TotalAddress == 0)
+                    {
+                        if (!objPlayerAddress.IsTempAddress)
+                            AddressID = UpdateContactInformationDAL.InsertContactInformationMailDefault(objPlayerAddress);
+                        else
+                            PermanetAddress = 1;
+                    }
+                    else if (count <= TotalAddress)
+                        AddressID = UpdateContactInformationDAL.InsertContactInformationMailDefault(objPlayerAddress);
+                    else
+                        PermanetAddress = 1;
+
+                }
+                if (objPlayerAddress.Bad)
+                {
+                    ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(objPlayerAddress.ID, GlobalConstants.ADDRESS, lstPhysicalAddress);
+                }
+
+                if (AddressID > 0)
+                {
+                    string UniversalPlayerId = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
+                    try
+                    {
+                        long loginUserId;
+                        var loginId = Convert.ToString(HttpContext.Current.Session[GlobalConstants.LOGIN_USER_ID]);
+                        long.TryParse(loginId, out loginUserId);
+                        new Thread(() =>
+                        {
+                            try
+                            {
+                                //Sending 0 propertyID so that it can send the request to own CMS as well
+                                SyncPlayerData syncPlayer = new SyncPlayerData(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), UniversalPlayerId, "", _objSessionInfo.LoginName, 0, true, true, true, true, false, true, true);
+                                syncPlayer.SyncPlayer(loginUserId);
+                            }
+                            catch (Exception ex)
+                            {
+                                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                            }
+                        }
+                        ).Start();
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                    }
+
+                    lblupdateStatus.Text = $"{Localize("ContactInfo")} {strMsg}";
+                    wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                    System.Web.UI.ScriptManager.RegisterStartupScript(Page, this.GetType(), "Refresh", "RefreshDashBoard();", true);
+                }
+                else if (PermanetAddress == 1)
+                {
+                    lblupdateStatus.Text = Localize("FirstAddressShouldParmanent");
+                    wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                }
+                else
+                {
+                    lblupdateStatus.Text = Localize("SomethingWrong");
+                    wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+
         }
         #region pop up
 
@@ -705,6 +826,37 @@ namespace ATI.Loyalty.WebApp
             }
             objPlayerAddress.Bad = chkBadMail.Checked;
             objPlayerAddress.OptIn = ChkOptin.Checked;
+            return objPlayerAddress;
+        }
+        private PlayerAddress FillAddressData(List<PlayerAddress> playerAddresses)
+        {
+            PlayerAddress objPlayerAddress = new PlayerAddress();
+            objPlayerAddress.ID = playerAddresses[0].ID;
+            objPlayerAddress.PlayerId = playerAddresses[0].PlayerId;
+            objPlayerAddress.Address1 = playerAddresses[0].Address1;
+            objPlayerAddress.Address2 = playerAddresses[0].Address2;
+            objPlayerAddress.AddressTypeID = playerAddresses[0].AddressTypeID;
+            objPlayerAddress.City = playerAddresses[0].City;
+            objPlayerAddress.StateCodeID = playerAddresses[0].StateCodeID;
+            objPlayerAddress.ZipCode = playerAddresses[0].ZipCode;
+            objPlayerAddress.ZipPlusFour = playerAddresses[0].ZipPlusFour;
+            objPlayerAddress.CountryCodeID = playerAddresses[0].CountryCodeID;
+            objPlayerAddress.Preferred = playerAddresses[0].Preferred;
+            objPlayerAddress.GlobalPrefrence = playerAddresses[0].GlobalPrefrence;
+            objPlayerAddress.Active = playerAddresses[0].Active;
+            objPlayerAddress.UpdatedBy = playerAddresses[0].UpdatedBy;
+            objPlayerAddress.UpdatedDate = DateTime.Now;
+            objPlayerAddress.CreatedBy = _objSessionInfo.LoginName;
+            objPlayerAddress.CreatedDate = DateTime.Now;
+            objPlayerAddress.ContactVerificationStatusId = playerAddresses[0].ContactVerificationStatusId;
+            if (playerAddresses[0].IsTempAddress && !string.IsNullOrEmpty(playerAddresses[0].TempAddressStartDateTime.ToString()) && !string.IsNullOrEmpty(playerAddresses[0].TempAddressEndDateTime.ToString()))
+            {
+                objPlayerAddress.IsTempAddress = playerAddresses[0].IsTempAddress;
+                objPlayerAddress.TempAddressStartDateTime = playerAddresses[0].TempAddressStartDateTime;
+                objPlayerAddress.TempAddressEndDateTime = playerAddresses[0].TempAddressEndDateTime;
+            }
+            objPlayerAddress.Bad = playerAddresses[0].Bad;
+            objPlayerAddress.OptIn = playerAddresses[0].OptIn;
             return objPlayerAddress;
         }
 

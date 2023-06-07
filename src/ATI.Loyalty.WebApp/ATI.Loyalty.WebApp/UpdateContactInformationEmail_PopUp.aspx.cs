@@ -64,6 +64,7 @@ namespace ATI.Loyalty.WebApp
         EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
 		private const string lstPlatyerEmail = "lstPlayerEmail";
 		private const string CIEmailList = "CIEmailList";
+		private const int EmailType = 2;
 		/// <summary>
 		/// Handles the Load event of the Page control.
 		/// </summary>
@@ -205,7 +206,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
 				PlayerEmail email = FillData();
-				if (email.EmailTypeId != 1)
+				if (email.EmailTypeId == EmailType)
 				{
 					email.EmailTypeDesc = "Work";
 				}
