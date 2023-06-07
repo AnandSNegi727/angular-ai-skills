@@ -329,6 +329,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 foreach (var verificationQueryParam in verificationQueryParams)
                 {
+                    verificationQueryParam.Address = verificationQueryParam.Address == null ? new Address() : verificationQueryParam.Address;
                     ClientManager clientManager = new ClientManager();
                     VerificationResponse verificationResponse = clientManager.VerifyContactInformation(verificationQueryParam);
                     if (verificationResponse != null)
