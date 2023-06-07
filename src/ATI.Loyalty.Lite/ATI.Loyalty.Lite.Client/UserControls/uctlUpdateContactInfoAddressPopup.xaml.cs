@@ -136,7 +136,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 if (Action == "Add")
                 {
-                    //_address.Primary = _address.OptIn = true;
+                    _address.ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED;
                     _address.CreatedBy = split[0].ToString();
                     _address.CreatedDate = DateTime.Now;
                     clientManager.InsertContactInformationAddress(_address);

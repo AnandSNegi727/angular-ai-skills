@@ -212,11 +212,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var verifiedAddress = new List<PlayerAddress>();
                 var verifiedEmails = new List<PlayerEmail>();
 
-                if (Source.Equals(Constants.ContactVerificationConstant.ENROLL, StringComparison.CurrentCultureIgnoreCase))
+                if (Source.Equals(Constants.ContactVerificationConstant.ENROLL, StringComparison.CurrentCultureIgnoreCase)
+                    || Source.Equals(Constants.ContactVerificationConstant.EDITPATRON, StringComparison.CurrentCultureIgnoreCase))
                 {
                     verifiedAddress = new List<PlayerAddress>();
-                    if (!suggestedContacts.IsNullOrEmpty()
-                        && suggestedContacts.Any(s => s.IsSelected))
+                    if (!suggestedContacts.IsNullOrEmpty())
                     {
                         var suggestedAddress = suggestedContacts.Where(s => s.ReferenceID.StartsWith(ADDRESS_CONTROL_NAME)).ToList();
                         var suggestedEmail = suggestedContacts.Where(s => s.ReferenceID.StartsWith(EMAIL_CONTROL_NAME)).ToList();
@@ -235,14 +235,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 verifiedEmails.AddRange(GetVerifiedEmail(email.ReferenceID, email.IsSelected));
                             }
                         }
-                    }
-                    // TODO :  Need to handle other scenario 
-                    //else if (!suggestedContacts.IsNullOrEmpty()
-                    //  && suggestedContacts.Any(s => !s.IsSelected))
-                    //{
-                    //}
 
-                    ((uctlEnrollPlayer)((Grid)Self.Parent).Parent).IgnoreAndSave(verifiedAddress, verifiedEmails);
+                        ((uctlEnrollPlayer)((Grid)Self.Parent).Parent).IgnoreAndSave(verifiedAddress, verifiedEmails);
+                    }
                 }
                 else if (Source.Equals(Constants.ContactVerificationConstant.ADDRESS, StringComparison.CurrentCultureIgnoreCase))
                 {
@@ -395,10 +390,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     verificationQueryParam.Address = verificationQueryParam.Address == null ? new Address() : verificationQueryParam.Address;
                     ClientManager clientManager = new ClientManager();
-                    VerificationResponse verificationResponse = clientManager.VerifyContactInformation(verificationQueryParam);
-                    if (verificationResponse != null)
+                    try
                     {
-                        verificationResponseList.Add(verificationResponse);
+                        VerificationResponse verificationResponse = clientManager.VerifyContactInformation(verificationQueryParam);
+                        if (verificationResponse != null)
+                        {
+                            verificationResponseList.Add(verificationResponse);
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        // TODO : need to handled with proper message
+                        VerificationResponse response = new VerificationResponse()
+                        {
+                            ResultCode = "1001",
+                            RefrenceNumber = verificationQueryParam.ReferenceNumber
+                        };
+                        verificationResponseList.Add(response);
                     }
                 }
             }
@@ -418,7 +426,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             var apiResponses = ClientManager.VerificationResponses.Where(r => r.RefrenceNumber.Contains(referenceId)).ToList();
 
-            if (isSelected)
+
+            if (!apiResponses.IsNullOrEmpty() && isSelected)
             {
                 foreach (var response in apiResponses)
                 {
@@ -437,12 +446,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     });
                 }
             }
-            else
+            else if (!apiResponses.IsNullOrEmpty() && !isSelected)
             {
                 address.Add(new PlayerAddress()
                 {
                     ControlName = controlName,
                     ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.IGNORED
+                });
+            }
+            else
+            {
+                address.Add(new PlayerAddress()
+                {
+                    ControlName = controlName,
+                    ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED
                 });
             }
 
@@ -467,12 +484,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.VERIFIED
                 });
             }
-            else
+            else if (!isSelected && verifiedEmails != null)
             {
                 playerEmails.Add(new PlayerEmail()
                 {
                     ControlName = controlName,
                     ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.IGNORED
+                });
+            }
+            else
+            {
+                playerEmails.Add(new PlayerEmail()
+                {
+                    ControlName = controlName,
+                    ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED
                 });
             }
             return playerEmails;
