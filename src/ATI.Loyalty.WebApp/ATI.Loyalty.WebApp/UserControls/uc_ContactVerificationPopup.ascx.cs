@@ -181,7 +181,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     Session[ContactVerificationConstant.ADDRESS].ToString().Equals(ContactVerificationConstant.ADDRESS, StringComparison.CurrentCultureIgnoreCase))
                 {
                     var saveAddress = (UpdateContactInformationMail_PopUp)this.Page;
-                    saveAddress.SaveAddress(playerAddresses);
+                    //writing logic for save suggested address.
+                    //saveAddress.SaveAddress(playerAddresses);
                 }
                 if (Session[ContactVerificationConstant.EMAIL] != null &&
                     Session[ContactVerificationConstant.EMAIL].ToString().Equals(ContactVerificationConstant.EMAIL, StringComparison.CurrentCultureIgnoreCase))
