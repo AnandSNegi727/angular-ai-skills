@@ -359,10 +359,6 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
-        public void SaveAddress(List<PlayerAddress> playerAddresses)
-        {
-
-        }
         #region pop up
 
         /// <summary>
