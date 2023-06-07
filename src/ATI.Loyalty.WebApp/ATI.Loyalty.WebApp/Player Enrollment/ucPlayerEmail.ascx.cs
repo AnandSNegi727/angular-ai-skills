@@ -17,6 +17,7 @@ using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using System.Reflection;
+using ATI.Loyalty.WebApp.Entity.Enums;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -284,7 +285,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
         private byte GetContactVerificationStatusId()
         {
-            byte ContactVerificationStatusId = 1;
+            byte ContactVerificationStatusId = (int)ContactVerificationStatusEnum.NOTVERIFIED; ;
             if (!string.IsNullOrEmpty(hdnContactVerificationId.Value))
             {
                 ContactVerificationStatusId = Convert.ToByte(hdnContactVerificationId.Value);

@@ -55,7 +55,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         Type = address.AddressType,
                         CurrentAddress = GetCurrentAddress(address).ToString(),
                         SuggestedAddress = GetSuggestedAddress(address.ControlName, ClientManager.VerificationResponses, out remarks).ToString(),
-                        Remarks = remarks
+                        Remarks = remarks,
+                        ResultCode = GetResultCode(address.ControlName, ClientManager.VerificationResponses)
                     });
                 }
             }
@@ -157,6 +158,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
             return remarkBuilder.ToString();
+        }
+
+        private static string GetResultCode(string controlName, List<VerificationResponse> verificationResponses)
+        {
+            string resultCode = string.Empty;
+            if (!verificationResponses.IsNullOrEmpty())
+            {
+                var verifiedContact = verificationResponses.Count > 1 && !string.IsNullOrEmpty(controlName)
+                ? verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName))?.FirstOrDefault()
+                : verificationResponses.FirstOrDefault();
+
+                if (verifiedContact != null)
+                {
+                    resultCode = verifiedContact.ResultCode;
+                }
+            }
+            return resultCode;
         }
 
         private void OKandEnrollbutton_Click(object sender, RoutedEventArgs e)

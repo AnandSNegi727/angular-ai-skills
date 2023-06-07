@@ -379,6 +379,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="AppCode\ErrorCodeConverter.cs" />
     <Compile Include="AppCode\AppModeToVisibilityConverter.cs" />
     <Compile Include="AppCode\boolReadOnlyConveter.cs" />
     <Compile Include="AppCode\BoolToVisibility.cs" />

@@ -87,7 +87,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (validate())
             {
-                if (IsContactVerificationEnabled()) return;
+                if (IsChangeDetected() && IsContactVerificationEnabled()) return;
 
                 long ID = 0;
                 if (Action == ADD)
@@ -429,6 +429,33 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 uctlManagePlayerContactInformation.ManageSetAction("EmailAddresstxt");
                 UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ManagePlayerContactInformation);
             }
+        }
+
+        private bool IsChangeDetected()
+        {
+            bool isChanged = false;
+            if (Action == "ADD")
+            {
+                isChanged = true;
+            }
+            else
+            {
+                var playerEmail = clientmanager.GetEmail(ClientManager.AccountDetails.PlayerId, _email.ID);
+                foreach (PlayerEmail email in playerEmail)
+                {
+                    if (email.EmailAddress != txtEmailAddress.Text
+                    || email.EmailTypeDesc != ((Entity.EmailType)EmailTypeComboBox.SelectedItem).EmailTypeDesc)
+                    {
+                        isChanged = true;
+                        _email.ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED;
+                    }
+                    else
+                    {
+                        isChanged = false;
+                    }
+                }
+            }
+            return isChanged;
         }
     }
 }
