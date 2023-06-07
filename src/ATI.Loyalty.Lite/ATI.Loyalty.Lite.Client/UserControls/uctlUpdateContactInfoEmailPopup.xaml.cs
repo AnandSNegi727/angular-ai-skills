@@ -443,8 +443,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var playerEmail = clientmanager.GetEmail(ClientManager.AccountDetails.PlayerId, _email.ID);
                 foreach (PlayerEmail email in playerEmail)
                 {
-                    if (email.EmailAddress != txtEmailAddress.Text
-                    || email.EmailTypeDesc != ((Entity.EmailType)EmailTypeComboBox.SelectedItem).EmailTypeDesc)
+                    if (email.EmailAddress != txtEmailAddress.Text)
                     {
                         isChanged = true;
                         _email.ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED;

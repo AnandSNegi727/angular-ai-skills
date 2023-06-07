@@ -18,7 +18,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
     public partial class uctlContactVerification : UserControl
     {
         private const string OKANDENROLL = "OK and Enroll";
-        private const string OK = "OK";
+        private const string OKANDUPDATE = "OK and Update";
 
         private uctlContactVerification Self;
 
@@ -73,6 +73,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         CurrentAddress = email.EmailAddress,
                         SuggestedAddress = GetSuggestedEmail(email.ControlName, ClientManager.VerificationResponses, out remarks),
                         Remarks = remarks,
+                        ResultCode = GetResultCode(email.ControlName, ClientManager.VerificationResponses)
                     });
                 }
             }
@@ -84,7 +85,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             else
             {
-                OKandEnrollbutton.Content = OK;
+                OKandEnrollbutton.Content = OKANDUPDATE;
             }
         }
 
