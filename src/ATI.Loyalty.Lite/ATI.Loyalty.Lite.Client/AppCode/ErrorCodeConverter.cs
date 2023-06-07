@@ -1,11 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Windows;
 using System.Windows.Data;
 using ATI.EAPI.Entities.Verification.Constants;
-using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.Lite.Client.Converter
 {
