@@ -363,8 +363,8 @@
                                                             </EmptyItemTemplate>
                                                             <GroupTemplate>
                                                                 <b>
-                                                                    <tr id="itemPlaceholder" runat="server">
-                                                                        <td id="itemPlaceholderContainer" runat="server"></td>
+                                                                    <tr id="itemPlaceholderContainer" runat="server">
+                                                                        <td id="itemPlaceholder" runat="server"></td>
                                                                     </tr>
                                                                 </b>
                                                             </GroupTemplate>
