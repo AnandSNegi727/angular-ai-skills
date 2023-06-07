@@ -41,6 +41,11 @@
                                         <Setter Property="FontWeight" Value="Bold"/>
                                     </Style>
                                 </DataGridTextColumn.HeaderStyle>
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding CurrentAddress}" />
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
                             <DataGridTextColumn Header="Suggested" Binding="{Binding Path=SuggestedAddress}" Width="180">
                                 <DataGridTextColumn.HeaderStyle>
@@ -50,6 +55,11 @@
                                         <Setter Property="FontWeight" Value="Bold"/>
                                     </Style>
                                 </DataGridTextColumn.HeaderStyle>
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding SuggestedAddress}" />
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
                             <DataGridTextColumn Header="Remarks" Binding="{Binding Path=Remarks}" Width="180">
                                 <DataGridTextColumn.HeaderStyle>
