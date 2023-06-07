@@ -446,7 +446,6 @@ namespace ATI.Loyalty.WebApp
                             }
                         }
                         ).Start();
-                        //new PlayerManager().SyncPlayer(UniversalPlayerId, Session["DefaultProp"].ToString());
                     }
                     catch (Exception ex)
                     {
