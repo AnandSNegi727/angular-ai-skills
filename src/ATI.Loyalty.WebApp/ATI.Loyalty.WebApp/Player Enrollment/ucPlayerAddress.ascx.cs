@@ -701,9 +701,9 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 objPlayerAddress.Address2 = txtAddressLine2.Text;
                 objPlayerAddress.City = txtCity.Text;
                 objPlayerAddress.StateCodeID = Convert.ToInt64(ddlState.SelectedValue);
-                objPlayerAddress.State = ddlState.SelectedItem.Text;
+                objPlayerAddress.State = Convert.ToInt64(ddlState.SelectedValue) != -1 ? ddlState.SelectedItem.Text : string.Empty;
                 objPlayerAddress.CountryCodeID = Convert.ToInt64(ddlCountry.SelectedValue);
-                objPlayerAddress.Country = ddlCountry.SelectedItem.Text;
+                objPlayerAddress.Country = Convert.ToInt64(ddlCountry.SelectedValue) != -1 ? ddlCountry.SelectedItem.Text : string.Empty;
                 objPlayerAddress.ZipCode = Convert.ToString(txtZipPostalCode.Text);
                 objPlayerAddress.ZipPlusFour = Convert.ToString(txtZipPlusFour.Text);
             }
