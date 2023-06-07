@@ -3290,7 +3290,7 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 var enableContactVerification = StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION;
-                if (enableContactVerification && (playerAddresses.Count > 0 || playerAddresses.Count > 0))
+                if (enableContactVerification && (playerAddresses.Count > 0 || playerEmails.Count > 0))
                 {
                     Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.ENROLL;
                     uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
