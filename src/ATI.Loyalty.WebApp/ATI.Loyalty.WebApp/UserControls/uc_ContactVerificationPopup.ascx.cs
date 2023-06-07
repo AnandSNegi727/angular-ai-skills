@@ -190,7 +190,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             var playerEmail = PlayerEmails.Where(x => x.ReferenceNumber == ReferenceNumber).FirstOrDefault();
             if (playerEmail != null)
             {
-                var verifiedContact = VerificationResponses.Where(v => v.RefrenceNumber.Contains(ReferenceNumber.Replace(EmailControl, string.Empty)))?.FirstOrDefault();
+                var verifiedContact = VerificationResponses.Where(v => v.RefrenceNumber != null && v.RefrenceNumber.Contains(ReferenceNumber.Replace(EmailControl, string.Empty)))?.FirstOrDefault();
                 if (verifiedContact != null)
                 {
                     playerEmail.EmailAddress = verifiedContact.Email;                   
@@ -204,7 +204,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             var playerAddress = PlayerAddresses.Where(x => x.ReferenceNumber == ReferenceNumber).FirstOrDefault();
             if (playerAddress != null)
             {
-                var verifiedContact = VerificationResponses.Where(v => v.RefrenceNumber.Contains(ReferenceNumber.Replace(AddressControl, string.Empty)))?.FirstOrDefault();
+                var verifiedContact = VerificationResponses.Where(v => v.RefrenceNumber != null && v.RefrenceNumber.Contains(ReferenceNumber.Replace(AddressControl, string.Empty)))?.FirstOrDefault();
                 if(verifiedContact != null)
                 {
                     playerAddress.Address1 = verifiedContact.Address.Address1;
@@ -293,17 +293,20 @@ namespace ATI.Loyalty.WebApp.UserControls
             remarks = string.Empty;
             StringBuilder contactBuilder = new StringBuilder();
             if (verificationResponses.IsNullOrEmpty()) return contactBuilder;
-            var verifiedContact = verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName.Replace(AddressControl, string.Empty)))?.FirstOrDefault();
+            var verifiedContact = verificationResponses.Where(v => v.RefrenceNumber != null && v.RefrenceNumber.Contains(controlName.Replace(AddressControl, string.Empty)))?.FirstOrDefault();
 
             if (verifiedContact != null)
             {
                 var address = verifiedContact.Address;
-                if (!address.Address1.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
-                if (!address.Address2.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
-                if (!address.City.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
-                if (!address.StateFullName.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
-                if (!address.Country.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
-                if (!address.PostalCode.IsNullOrEmpty()) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
+                if(address != null)
+                {
+                    if (!address.Address1.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
+                    if (!address.Address2.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
+                    if (!address.City.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
+                    if (!address.StateFullName.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
+                    if (!address.Country.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
+                    if (!address.PostalCode.IsNullOrEmpty()) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
+                }                
                 remarks = GetRemarks(verifiedContact.ResultCode, true);
             }
             return contactBuilder;
@@ -350,7 +353,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             remarks = string.Empty;
             StringBuilder contactBuilder = new StringBuilder();
             if (verificationResponses.IsNullOrEmpty()) return contactBuilder;
-            var verifiedContact = verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName.Replace(EmailControl, string.Empty)))?.FirstOrDefault();
+            var verifiedContact = verificationResponses.Where(v => v.RefrenceNumber != null && v.RefrenceNumber.Contains(controlName.Replace(EmailControl, string.Empty)))?.FirstOrDefault();
 
             if (verifiedContact != null)
             {               
@@ -513,7 +516,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     catch(Exception ex)
                     {
-                        verificationResponse.ResultCode = "A1001";
+                        verificationResponse.ResultCode = "A1001";                        
                         verificationResponseList.Add(verificationResponse);
                         ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
                     }                    

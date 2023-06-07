@@ -11,7 +11,7 @@
                     <div class="modal-body">
                         <asp:Panel ID="pnlContactVerification" runat="server" CssClass="pnlEUniversalLimits mt-2">
 
-                            <div class="row" style="width: 810px">
+                            <div class="row" style="width: 810px; max-height:800px;overflow-y:scroll;">
                                 <div class="col-12 col-md-12">
                                     <asp:GridView ID="gvContactVerification" runat="server" RowStyle-Wrap="true" GridLines="None" OnRowDataBound="gvContactVerification_RowDataBound"
                                         AutoGenerateColumns="false" CssClass="table table-head-fixed text-nowrap" ShowHeaderWhenEmpty="true">
