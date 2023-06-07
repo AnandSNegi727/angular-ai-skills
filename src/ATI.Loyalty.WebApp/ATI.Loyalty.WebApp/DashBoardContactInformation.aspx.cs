@@ -786,7 +786,6 @@ namespace ATI.Loyalty.WebApp
                             objPlayeraddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
                             objPlayeraddress.userId = _objSessionInfo.LoginName;
                             objPlayeraddress.authorizerID = null;
-                            objPlayeraddress.ContactVerificationStatusId = 1;
                             objPlayerAddressList.Add(objPlayeraddress);
                         }
                     }
