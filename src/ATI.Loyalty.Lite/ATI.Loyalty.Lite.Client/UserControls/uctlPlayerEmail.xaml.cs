@@ -33,6 +33,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsCreditOrLimited = false;
         private const string YES = "Y";
 
+        public byte VerificationStatusId { get; set; }
+
         public uctlPlayerEmail()
         {
             InitializeComponent();
@@ -329,12 +331,29 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
+        public void BindVerifiedEmail(PlayerEmail objEmail)
+        {
+            try
+            {
+                VerificationStatusId = objEmail.ContactVerificationStatusID;
+                if (VerificationStatusId == (byte)ContactVerificationStatusEnum.VERIFIED)
+                {
+                    txtEmailAddress.Text = Convert.ToString(objEmail.EmailAddress);
+                }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in BindVerifiedEmail. -->" + ex.Message);
+            }
+        }
+
+
         /// <summary>
         /// Saves the specified player identifier.
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <returns></returns>
-        public bool Save(long playerId)
+        public bool Save(long playerId, byte verificationStatusId = (byte)ContactVerificationStatusEnum.NOTVERIFIED)
         {
             bool result = false;
             long EnrollmentemailId = 0;
@@ -356,6 +375,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     playerEmail.TransactionDate = DateTime.Now;
                     playerEmail.BadEmail = StatusComboBox.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
                     playerEmail.ExcludeEmail = StatusComboBox.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
+                    playerEmail.ContactVerificationStatusID = verificationStatusId;
                     if (stkOptPreferred.IsVisible)
                     {
                         playerEmail.Preferred = Convert.ToBoolean(Preferred.IsChecked);

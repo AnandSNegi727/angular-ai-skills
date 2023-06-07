@@ -9886,7 +9886,7 @@ namespace ATI.Loyalty.Lite.Business
                             PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0),
                             UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now),
                             ContactVerificationStatusID = DataParser.GetSafeByte(reader, "ContactVerificationStatusID", 1)
-                    };
+                        };
                         if (objPlayerEmailInfo.Active)
                             lstObjPlayerEmailInfo.Add(objPlayerEmailInfo);
                     }
@@ -10915,7 +10915,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, address.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, address.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, address.TransactionDate);
-            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);        
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);
             if (address.IsTempAddress)
             {
                 db.AddInParameter(dbCommand, "@IsTemporary", DbType.String, address.IsTempAddress);
@@ -13337,6 +13337,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, address.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, address.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, address.TransactionDate);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);
             if (address.IsTempAddress)
             {
                 db.AddInParameter(dbCommand, "@IsTemporary", DbType.String, address.IsTempAddress);
@@ -13407,6 +13408,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, address.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, address.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, address.TransactionDate);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);
             try
             {
                 addressId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
@@ -13852,6 +13854,8 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, email.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, email.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, email.TransactionDate);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusID);
+            
             if (email.ContactStatusTypeID != 0)
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
             try
@@ -13900,6 +13904,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, email.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, email.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, email.TransactionDate);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusID);
             if (email.ContactStatusTypeID != 0)
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
             try

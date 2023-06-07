@@ -51,6 +51,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsOldTempAddress = false;
         private const string YES = "Y";
 
+        public byte VerificationStatusId { get; set; }
+
         public uctlPlayerAddress()
         {
             InitializeComponent();
@@ -521,12 +523,33 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
+        public void BindVerifiedAddress(PlayerAddress objAddress)
+        {
+            VerificationStatusId = objAddress.ContactVerificationStatusID;
+            if (VerificationStatusId == (byte)ContactVerificationStatusEnum.VERIFIED)
+            {
+                txtAddressLine1.Text = objAddress.Address1;
+                if (!string.IsNullOrWhiteSpace(objAddress.Address2)) txtAddressLine2.Text = objAddress.Address2;
+                if (!string.IsNullOrWhiteSpace(objAddress.City)) txtCity.Text = objAddress.City;
+                if (objAddress.StateCodeID != 0) { ComboState.SelectedValue = objAddress.StateCodeID; }
+                if (objAddress.CountryCodeID != 0) { CountryComboBox.SelectedValue = objAddress.CountryCodeID; }
+
+                if (!string.IsNullOrWhiteSpace(objAddress.ZipCode))
+                {
+                    var zipcodes = objAddress.ZipCode.Split('-').ToList();
+                    txtZip.Text = (zipcodes != null && zipcodes.Count > 0) ? zipcodes[0] : string.Empty;
+                    txtZipPlusFour.Text = (zipcodes != null && zipcodes.Count > 1) ? zipcodes[1] : string.Empty;
+                }
+            }
+        }
+
+
         /// <summary>
         /// Saves the specified player identifier.
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <returns></returns>
-        public bool Save(long playerId)
+        public bool Save(long playerId, byte verificationStatusId = (byte)ContactVerificationStatusEnum.NOTVERIFIED)
         {
             bool result = false;
             long EnrollmentaddressId = 0;
@@ -552,7 +575,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         Source = ClientManager.Source,
                         UserID = ClientManager.LogedInUser,
                         TransactionDate = DateTime.Now,
-                        AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null
+                        AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null,
+                        ContactVerificationStatusID = verificationStatusId
                     };
 
                     //Primary
