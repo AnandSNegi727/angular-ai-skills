@@ -352,7 +352,6 @@ namespace ATI.Loyalty.WebApp
                     uc_ContactInformationAddress.BindAddressAndEmailInGrid(playerAddresses, new List<PlayerEmail>());
                     uc_ContactInformationAddress.ShowContactVerification();
                     lblErrorMsg.Text = string.Empty;
-                    //wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
                 }
             }
             catch (Exception ex)
