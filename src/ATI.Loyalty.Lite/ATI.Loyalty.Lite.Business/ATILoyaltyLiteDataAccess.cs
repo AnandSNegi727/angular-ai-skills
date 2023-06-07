@@ -11068,6 +11068,8 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, email.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, email.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, email.TransactionDate);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusID);
+
             if (email.ContactStatusTypeID == 0)
             {
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, null);
@@ -11125,6 +11127,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, email.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, email.TransactionDate);
             db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusID);
 
             try
             {
