@@ -2040,7 +2040,6 @@ namespace ATI.Loyalty.WebApp
 
             table.Columns.Add(Localize("TableColumnDOB"), typeof(string));
             table.Columns.Add(Localize("TableColumnTier"), typeof(string));
-            table.Columns.Add(Localize("TableColumnGroupName"), typeof(string));
 
             table.Columns.Add(Localize("TableColumnAddress"), typeof(string));
             table.Columns.Add(Localize("TableColumnCity"), typeof(string));
@@ -2057,7 +2056,7 @@ namespace ATI.Loyalty.WebApp
             {
                 foreach (TourPlayerDetails row in tour.TourPlayerDetailsList)
                 {
-                    table.Rows.Add(lblDestinationValue.Text, row.UniversalPlayerID, (row.FirstName + row.LastName), row.DOB.ToString("dd/MM/yyyy"), row.Tier, row.GroupName, row.Address, row.City, row.State, row.ZipCode, row.Country, row.CreatedBy, row.CreatedDate);
+                    table.Rows.Add(lblDestinationValue.Text, row.UniversalPlayerID, (row.FirstName + row.LastName), row.DOB.ToString("dd/MM/yyyy"), row.Tier, row.Address, row.City, row.State, row.ZipCode, row.Country, row.CreatedBy, row.CreatedDate);
                 }
             }
             //Notes table
@@ -2737,7 +2736,7 @@ namespace ATI.Loyalty.WebApp
 
                     DataTable dt = ds.Tables[1];
                     PdfPTable table = new PdfPTable(dt.Columns.Count);
-                    float[] widths = new float[] { 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f };
+                    float[] widths = new float[] { 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f };
 
                     table.SetWidths(widths);
 
@@ -2766,7 +2765,6 @@ namespace ATI.Loyalty.WebApp
                         table.AddCell(new Phrase(r[9].ToString(), font10));
                         table.AddCell(new Phrase(r[10].ToString(), font10));
                         table.AddCell(new Phrase(r[11].ToString(), font10));
-                        table.AddCell(new Phrase(r[12].ToString(), font10));
 
                     }
 
