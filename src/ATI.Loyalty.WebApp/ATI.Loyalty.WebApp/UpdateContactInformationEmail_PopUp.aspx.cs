@@ -17,6 +17,10 @@ using System.Reflection;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using ATI.Loyalty.WebApp.UserControls;
+using PlayerInfoService;
+using SubSonic.Extensions;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -197,12 +201,27 @@ namespace ATI.Loyalty.WebApp
 		/// <param name="sender">The source of the event.</param>
 		/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 		protected void btnSave_Click(object sender, EventArgs e)
-		{
-			try
-			{
-				if (ValidateControl())
+        {
+            try
+            {
+				PlayerEmail email = FillData();
+				if (email.EmailTypeId != 1)
 				{
-					wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+					email.EmailTypeDesc = "Work";
+				}
+				else
+				{
+					email.EmailTypeDesc = "Primary";
+				}
+                lstPlayerEmail=new List<PlayerEmail>();
+				email.ReferenceNumber = new Guid().ToString();
+                lstPlayerEmail.Add(email);
+                if (ValidateControl())
+				{
+                    Session[ContactVerificationConstant.EMAIL] = ContactVerificationConstant.EMAIL;
+                    uc_ContactInformationEmail.BindAddressAndEmailInGrid(new List<PlayerAddress>(), lstPlayerEmail);
+                    uc_ContactInformationEmail.ShowContactVerification();
+                    //wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
 				}
 			}
 			catch (Exception ex)
@@ -274,13 +293,36 @@ namespace ATI.Loyalty.WebApp
             return playerEmail;
 		}
 
+        private PlayerEmail FillEmailData(List<PlayerEmail> playerEmails)
+        {
+            PlayerEmail playerEmail = new PlayerEmail();
+            playerEmail = new PlayerEmail();
+            playerEmail.ID = playerEmails[0].ID;
+            playerEmail.PlayerId = playerEmails[0].PlayerId;
+            playerEmail.EmailTypeId = playerEmails[0].EmailTypeId;
+            playerEmail.EmailAddress = playerEmails[0].EmailAddress;
+            playerEmail.Active = true;
+            playerEmail.UpdatedBy = _objSessionInfo.LoginName;
+            playerEmail.UpdatedDate = DateTime.Now;
+            playerEmail.CreatedBy = _objSessionInfo.LoginName;
+            playerEmail.CreatedDate = DateTime.Now;
+            playerEmail.GlobalPrefrence = playerEmails[0].GlobalPrefrence;
+            playerEmail.OptIn = playerEmails[0].OptIn;
+            playerEmail.Primary = playerEmails[0].Primary;
+            playerEmail.Preferred = playerEmails[0].Preferred;
+            playerEmail.ContactStatusTypeID = playerEmails[0].ContactStatusTypeID;
+            playerEmail.BadEmail = playerEmails[0].BadEmail;
+            playerEmail.ExcludeEmail = playerEmails[0].ExcludeEmail;
+            playerEmail.ContactVerificationStatusId = playerEmails[0].ContactVerificationStatusId;
+            return playerEmail;
+        }
 
-		/// <summary>
-		/// responsible for proceed for update information Email
-		/// </summary>
-		/// <param name="sender">The source of the event.</param>
-		/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-		protected void btnProceed_OnClick(object sender, EventArgs e)
+        /// <summary>
+        /// responsible for proceed for update information Email
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void btnProceed_OnClick(object sender, EventArgs e)
 		{
 			string strMsg;
 			PlayerEmail objplayerEmail;
@@ -356,6 +398,81 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        public void SaveEmail(List<PlayerEmail> playerEmails)
+		{
+            string strMsg;
+            PlayerEmail objplayerEmail;
+            try
+            {
+                long AddressID = 0;
+                wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+                objplayerEmail = FillEmailData(playerEmails);
+
+                if (Convert.ToInt64(hdnPlayerEmailID.Value) > 0)
+                {
+                    strMsg = "updated.";
+                    objplayerEmail.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+                    objplayerEmail.userId = _objSessionInfo.LoginName;
+                    objplayerEmail.authorizerID = null;
+                    AddressID = UpdateContactInformationDAL.UpdateContactInformationEmail(objplayerEmail);
+                }
+                else
+                {
+                    strMsg = "inserted.";
+                    objplayerEmail.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+                    objplayerEmail.userId = _objSessionInfo.LoginName;
+                    objplayerEmail.authorizerID = null;
+                    AddressID = UpdateContactInformationDAL.InsertContactInformationEmail(objplayerEmail);
+                }
+                if (AddressID > 0)
+                {
+                    string UniversalPlayerId = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
+                    try
+                    {
+                        long loginUserId;
+                        var loginId = Convert.ToString(HttpContext.Current.Session[GlobalConstants.LOGIN_USER_ID]);
+                        long.TryParse(loginId, out loginUserId);
+                        new Thread(() =>
+                        {
+                            try
+                            {
+                                //Sending 0 propertyID so that it can send the request to own CMS as well
+                                SyncPlayerData syncPlayer = new SyncPlayerData(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), UniversalPlayerId, "", _objSessionInfo.LoginName, 0, true, true, true, true, false, true, true);
+                                syncPlayer.SyncPlayer(loginUserId);
+                            }
+                            catch (Exception ex)
+                            {
+                                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                            }
+                        }
+                        ).Start();
+                        //new PlayerManager().SyncPlayer(UniversalPlayerId, Session["DefaultProp"].ToString());
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                    }
+
+                    lblupdateStatus.Text = "The Contact Information has been " + strMsg;
+                    wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                    Session[AppConstants.PANELTOSHOW] = AppConstants.Email;
+                    System.Web.UI.ScriptManager.RegisterStartupScript(Page, this.GetType(), "Refresh", "RefreshDashBoard();", true);
+                }
+                else
+                {
+                    lblupdateStatus.Text = "Something went wrong.";
+                    wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            finally
+            {
+                objplayerEmail = null;
+            }
+        }
 		/// <summary>
 		/// Validates the control.
 		/// </summary>

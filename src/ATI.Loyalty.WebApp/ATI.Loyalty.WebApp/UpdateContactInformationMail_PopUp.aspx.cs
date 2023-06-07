@@ -21,6 +21,8 @@ using ATI.Loyalty.Common.Shared.Enum;
 using System.Reflection;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Utility;
+using PlayerInfoService;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -340,10 +342,17 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                PlayerAddress address = FillData();
+                address.ReferenceNumber=new Guid().ToString();
+                List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
+                playerAddresses.Add(address);
                 if (ValidateControl())
                 {
+                    Session[ContactVerificationConstant.ADDRESS] = ContactVerificationConstant.ADDRESS;
+                    uc_ContactInformationAddress.BindAddressAndEmailInGrid(playerAddresses, new List<PlayerEmail>());
+                    uc_ContactInformationAddress.ShowContactVerification();
                     lblErrorMsg.Text = string.Empty;
-                    wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                    //wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
                 }
             }
             catch (Exception ex)
@@ -351,7 +360,10 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
+        public void SaveAddress(List<PlayerAddress> playerAddresses)
+        {
 
+        }
         #region pop up
 
         /// <summary>
