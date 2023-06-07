@@ -87,7 +87,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (validate())
             {
-                if (IsChangeDetected() && IsContactVerificationEnabled()) return;
+                if ((_email.ContactVerificationStatusID != (byte)ContactVerificationStatusEnum.VERIFIED || IsChangeDetected())
+                    && IsContactVerificationEnabled()) return;
 
                 long ID = 0;
                 if (Action == ADD)

@@ -131,7 +131,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 _address.IsTempAddress = false;
             if (Validate())
             {
-                if (IsChangeDetected() && IsContactVerificationEnabled()) return;
+                if ((_address.ContactVerificationStatusID != (byte)ContactVerificationStatusEnum.VERIFIED || IsChangeDetected())
+                    && IsContactVerificationEnabled()) return;
 
                 if (Action == "Add")
                 {
