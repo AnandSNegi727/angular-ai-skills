@@ -191,7 +191,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (playerEmail != null)
             {
                 var verifiedContact = VerificationResponses.Where(v => v.RefrenceNumber != null && v.RefrenceNumber.Contains(ReferenceNumber.Replace(EmailControl, string.Empty)))?.FirstOrDefault();
-                if (verifiedContact != null)
+                if (verifiedContact != null && verifiedContact.Email != null)
                 {
                     playerEmail.EmailAddress = verifiedContact.Email;                   
                 }
@@ -205,7 +205,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (playerAddress != null)
             {
                 var verifiedContact = VerificationResponses.Where(v => v.RefrenceNumber != null && v.RefrenceNumber.Contains(ReferenceNumber.Replace(AddressControl, string.Empty)))?.FirstOrDefault();
-                if(verifiedContact != null)
+                if(verifiedContact != null && verifiedContact.Address != null)
                 {
                     playerAddress.Address1 = verifiedContact.Address.Address1;
                     playerAddress.Address2 = verifiedContact.Address.Address2;
@@ -232,7 +232,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             GridViewRow row = e.Row;
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                if(row.Cells[3].Text == API_ERROR_GENERIC_MSSAGE)
+                if(row.Cells[4].Text == API_ERROR_GENERIC_MSSAGE)
                 {
                     CheckBox chkAccept = (CheckBox)row.FindControl("chkAccept");
                     chkAccept.Enabled = false;
@@ -306,9 +306,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                     if (!address.StateFullName.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
                     if (!address.Country.IsNullOrEmpty()) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
                     if (!address.PostalCode.IsNullOrEmpty()) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
-                }                
+                }
                 remarks = GetRemarks(verifiedContact.ResultCode, true);
-            }
+            }            
             return contactBuilder;
         }
 
@@ -340,7 +340,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         if(resultCode.Equals(API_ERROR, StringComparison.InvariantCultureIgnoreCase))
                         {
-                            remarkBuilder.Append(API_ERROR_GENERIC_MSSAGE).AppendLine();
+                            remarkBuilder.Append(API_ERROR_GENERIC_MSSAGE);
                         }                        
                     }
                 }
@@ -516,7 +516,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     catch(Exception ex)
                     {
-                        verificationResponse.ResultCode = "A1001";                        
+                        verificationResponse.ResultCode = "A1001";
+                        verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
                         verificationResponseList.Add(verificationResponse);
                         ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
                     }                    
