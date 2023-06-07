@@ -96,6 +96,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private string GetSuggestedEmail(string controlName, List<VerificationResponse> verificationResponses, out string remarks)
         {
             remarks = string.Empty;
+            if (!string.IsNullOrWhiteSpace(controlName))
+                controlName = controlName.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
+
             string verifiedEmail = string.Empty;
             if (verificationResponses.IsNullOrEmpty()) return verifiedEmail;
             var verifiedContact = verificationResponses.Count > 1 && !string.IsNullOrEmpty(controlName)
@@ -174,6 +177,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private static string GetResultCode(string controlName, List<VerificationResponse> verificationResponses)
         {
             string resultCode = string.Empty;
+            string searchTerm = string.Empty;
+            if (controlName != null)
+            {
+                searchTerm = controlName.StartsWith(ADDRESS_CONTROL_NAME) ? ADDRESS_CONTROL_SHORT_NAME : EMAIL_CONTROL_SHORT_NAME;
+            }
             if (!verificationResponses.IsNullOrEmpty())
             {
                 var verifiedContact = verificationResponses.Count > 1 && !string.IsNullOrEmpty(controlName)
@@ -182,8 +190,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 if (verifiedContact != null)
                 {
-                    var errorCodes = verifiedContact.ResultCode.Split(',')?.Where(v => v.StartsWith(ADDRESS_CONTROL_SHORT_NAME))?.ToList();
-                    resultCode = string.Join(",", errorCodes);
+                    if (!string.IsNullOrWhiteSpace(searchTerm))
+                    {
+                        var errorCodes = verifiedContact.ResultCode.Split(',')?.Where(v => v.StartsWith(searchTerm))?.ToList();
+                        resultCode = string.Join(",", errorCodes);
+                    }
+                    else
+                    {
+                        return verifiedContact.ResultCode;
+                    }
                 }
             }
             return resultCode;
@@ -215,12 +230,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                         if (!suggestedEmail.IsNullOrEmpty())
                         {
-                            foreach (var email in suggestedAddress)
+                            foreach (var email in suggestedEmail)
                             {
                                 verifiedEmails.AddRange(GetVerifiedEmail(email.ReferenceID, email.IsSelected));
                             }
                         }
                     }
+                    // TODO :  Need to handle other scenario 
                     //else if (!suggestedContacts.IsNullOrEmpty()
                     //  && suggestedContacts.Any(s => !s.IsSelected))
                     //{
@@ -325,7 +341,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        verificationQueryParams.ReferenceNumber = playerAddresses[i].ControlName.Replace(ADDRESS_CONTROL_NAME, ADDRESS_CONTROL_SHORT_NAME);
+                        if (playerAddresses[i].ControlName != null)
+                        {
+                            verificationQueryParams.ReferenceNumber = playerAddresses[i].ControlName.Replace(ADDRESS_CONTROL_NAME, ADDRESS_CONTROL_SHORT_NAME);
+                        }
                     }
                     verificationQueryParams.PropertyCode = ClientManager.CorpProp;
                     verificationQueryParamslist.Add(verificationQueryParams);
@@ -354,7 +373,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        verificationQueryParams.ReferenceNumber = playerEmails[i].ControlName.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
+                        if (playerEmails[i].ControlName != null)
+                        {
+                            verificationQueryParams.ReferenceNumber = playerEmails[i].ControlName.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
+                        }
                     }
                     verificationQueryParams.PropertyCode = ClientManager.CorpProp;
                     verificationQueryParamslist.Add(verificationQueryParams);
@@ -420,7 +442,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 address.Add(new PlayerAddress()
                 {
                     ControlName = controlName,
-                    ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.VERIFIED
+                    ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.IGNORED
                 });
             }
 
@@ -433,14 +455,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (!string.IsNullOrWhiteSpace(referenceId))
                 referenceId = referenceId.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
 
-            var verifiedAddress = ClientManager.VerificationResponses.FirstOrDefault(r => r.RefrenceNumber.Contains(referenceId));
+            var verifiedEmails = ClientManager.VerificationResponses.FirstOrDefault(r => r.RefrenceNumber.Contains(referenceId));
             var playerEmails = new List<PlayerEmail>();
 
-            if (isSelected && verifiedAddress != null)
+            if (isSelected && verifiedEmails != null)
             {
                 playerEmails.Add(new PlayerEmail()
                 {
-                    EmailAddress = verifiedAddress.Email,
+                    EmailAddress = verifiedEmails.Email,
                     ControlName = controlName,
                     ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.VERIFIED
                 });
@@ -455,7 +477,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             return playerEmails;
         }
-
 
         private CountryCode GetCountry(string countryName)
         {
@@ -478,7 +499,5 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             return stateCode;
         }
-
-
     }
 }

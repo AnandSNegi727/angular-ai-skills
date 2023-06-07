@@ -1032,11 +1032,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     #endregion
                     if (stkpnlAddress.IsVisible)
-                        address.ForEach(x => x.Save(PlayerId));
+                        address.ForEach(x => x.Save(PlayerId, x.VerificationStatusId));
                     if (stkpnlTelephone.IsVisible)
                         telephones.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
                     if (stkpnlEmailAddress.IsVisible)
-                        emails.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
+                        emails.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId, x.VerificationStatusId));
                     if (stkpnlSocialNetwork.IsVisible)
                         socials.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
                     if (stkpnlSMS.IsVisible)
@@ -1094,7 +1094,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             });
 
-            var ucEmails = stkpnlAddress.Children.OfType<uctlPlayerEmail>().ToList();
+            var ucEmails = stkpnlEmailAddress.Children.OfType<uctlPlayerEmail>().ToList();
             ucEmails.ForEach(em =>
             {
                 if (!verifiedEmail.IsNullOrEmpty()

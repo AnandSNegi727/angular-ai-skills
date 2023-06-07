@@ -529,11 +529,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (VerificationStatusId == (byte)ContactVerificationStatusEnum.VERIFIED)
             {
                 txtAddressLine1.Text = objAddress.Address1;
-                txtAddressLine2.Text = objAddress.Address2;
-                txtCity.Text = objAddress.City;
-                txtZip.Text = objAddress.ZipCode;
-                txtZipPlusFour.Text = objAddress.ZipPlusFour;
-                //CountryComboBox.SelectedValue = objAddress.CountryCodeID.ToString();
+                if (!string.IsNullOrWhiteSpace(objAddress.Address2)) txtAddressLine2.Text = objAddress.Address2;
+                if (!string.IsNullOrWhiteSpace(objAddress.City)) txtCity.Text = objAddress.City;
+                if (objAddress.StateCodeID != 0) { ComboState.SelectedValue = objAddress.StateCodeID; }
+                if (objAddress.CountryCodeID != 0) { CountryComboBox.SelectedValue = objAddress.CountryCodeID; }
+
+                if (!string.IsNullOrWhiteSpace(objAddress.ZipCode))
+                {
+                    var zipcodes = objAddress.ZipCode.Split('-').ToList();
+                    txtZip.Text = (zipcodes != null && zipcodes.Count > 0) ? zipcodes[0] : string.Empty;
+                    txtZipPlusFour.Text = (zipcodes != null && zipcodes.Count > 1) ? zipcodes[1] : string.Empty;
+                }
             }
         }
 
@@ -543,7 +549,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <returns></returns>
-        public bool Save(long playerId)
+        public bool Save(long playerId, byte verificationStatusId = (byte)ContactVerificationStatusEnum.NOTVERIFIED)
         {
             bool result = false;
             long EnrollmentaddressId = 0;
@@ -569,7 +575,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         Source = ClientManager.Source,
                         UserID = ClientManager.LogedInUser,
                         TransactionDate = DateTime.Now,
-                        AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null
+                        AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null,
+                        ContactVerificationStatusID = verificationStatusId
                     };
 
                     //Primary
