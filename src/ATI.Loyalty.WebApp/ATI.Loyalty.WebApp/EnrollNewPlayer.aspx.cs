@@ -3052,15 +3052,15 @@ namespace ATI.Loyalty.WebApp
                     pnlDuplicate.Visible = false;
                     CheckDuplicateCriteria();
 
-                    #region " Addres/Email Verification Started "
-                    
-                    if (OpenContactVerificationPopup(address, emails)) return false;
-
-                    #endregion
-
                     #region ""      Enroll Or Save Player       ""
                     if (!pnlDuplicate.Visible)
                     {
+                        #region " Addres/Email Verification Started "
+
+                        if (OpenContactVerificationPopup(address, emails)) return false;
+
+                        #endregion
+
                         string universalPlayerId = string.Empty;
 
                         objEnrollmentDto = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);

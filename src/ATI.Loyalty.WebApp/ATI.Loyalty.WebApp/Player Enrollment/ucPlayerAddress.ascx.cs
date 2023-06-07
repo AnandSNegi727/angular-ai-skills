@@ -22,6 +22,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using System.Reflection;
 using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.WebApp.Entity.Enums;
+using ATI.Loyalty.WebApp.Business.DAL;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -30,6 +31,9 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
         private const Int64 USA = 253;
         private const string Validation_Error = "ValidationError";
+        private const string VerifiedIconPath = @"/Images/VerifiedIcon.png";
+        private const string UnVerifedIconPath = @"/Images/UnverifiedIcon.png";
+        private const string UnVerifiedConst = "Not Verified";
 
         private SessionInfo _objSessionInfo = new SessionInfo();
         public RadioButton Prefered { get { return rbtPerferred; } }
@@ -492,6 +496,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 txtZipPostalCode.Text = objAddress.ZipCode;
                 txtZipPlusFour.Text = objAddress.ZipPlusFour;
                 hdnContactVerificationId.Value = objAddress.ContactVerificationStatusId.ToString();
+                SetContactVerificationIconAddress();
 
                 DataSet ds = EnrollmentDAL.GetCountryCodeList(null, objAddress.CountryCodeID);
                 ddlCountry.Items.Clear();
@@ -529,6 +534,52 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
+        private void SetContactVerificationIconAddress()
+        {
+            try
+            {
+                
+                if(StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+                {
+                    ContactVerificationStatusDAL contactVerificationStatusDAL = new ContactVerificationStatusDAL();
+                    List<ContactVerificationStatus> contactVerificationStatuses = contactVerificationStatusDAL.GetAllContactVerificationStatus();
+                    var status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(hdnContactVerificationId.Value)).FirstOrDefault();
+                    if (status != null)
+                    {
+                        ContactStatusButton.Visible = true;
+                        ContactStatusLbl.Visible = true;
+                        if (status.Id == (int)ContactVerificationStatusEnum.VERIFIED)
+                        {
+                            ContactStatusButton.ImageUrl = VerifiedIconPath;                       
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
+                            ContactStatusLbl.ForeColor = System.Drawing.Color.Green;                            
+                        }
+                        else
+                        {
+                            ContactStatusButton.ImageUrl = UnVerifedIconPath;
+                            status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED)).FirstOrDefault();
+                            if (status != null)
+                                ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
+                            else
+                                ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = UnVerifiedConst;
+                            ContactStatusLbl.ForeColor = System.Drawing.Color.Red;                            
+                        }
+                    }
+                    else
+                    {
+                        ContactStatusButton.Visible = false;
+                        ContactStatusLbl.Visible = false;
+                    }
+                }
+            }
+            catch(Exception ex)
+            {
+                ContactStatusButton.Visible = false;
+                ContactStatusLbl.Visible = false;
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }

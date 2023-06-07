@@ -18,12 +18,16 @@ using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using System.Reflection;
 using ATI.Loyalty.WebApp.Entity.Enums;
+using ATI.Loyalty.WebApp.Business.DAL;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucPlayerEmail : System.Web.UI.UserControl
     {
         private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
+        private const string VerifiedIconPath = @"/Images/VerifiedIcon.png";
+        private const string UnVerifedIconPath = @"/Images/UnverifiedIcon.png";
+        private const string UnVerifiedConst = "Not Verified";
 
         private SessionInfo _objSessionInfo = new SessionInfo();
         public RadioButton Prefered { get { return rbtPerferred; } }
@@ -270,6 +274,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             try
             {
                 hdnContactVerificationId.Value = objEmail.ContactVerificationStatusId.ToString();
+                SetContactVerificationIconEmail();
                 hdnId.Value = Convert.ToString(objEmail.ID);
                 chkOptIn.Checked = objEmail.OptIn;
                 rbtPerferred.Checked = Convert.ToBoolean(objEmail.Preferred);
@@ -280,6 +285,51 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("BindEmail", "ucPlayerEmail", ex.Message);
+            }
+        }
+
+        private void SetContactVerificationIconEmail()
+        {
+            try
+            {
+                if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+                {
+                    ContactVerificationStatusDAL contactVerificationStatusDAL = new ContactVerificationStatusDAL();
+                    List<ContactVerificationStatus> contactVerificationStatuses = contactVerificationStatusDAL.GetAllContactVerificationStatus();
+                    var status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(hdnContactVerificationId.Value)).FirstOrDefault();
+                    if (status != null)
+                    {
+                        ContactStatusButton.Visible = true;
+                        ContactStatusLbl.Visible = true;
+                        if (status.Id == (int)ContactVerificationStatusEnum.VERIFIED)
+                        {
+                            ContactStatusButton.ImageUrl = VerifiedIconPath;
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
+                            ContactStatusLbl.ForeColor = System.Drawing.Color.Green;
+                        }
+                        else
+                        {
+                            ContactStatusButton.ImageUrl = UnVerifedIconPath;
+                            status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED)).FirstOrDefault();
+                            if (status != null)
+                                ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
+                            else
+                                ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = UnVerifiedConst;
+                            ContactStatusLbl.ForeColor = System.Drawing.Color.Red;
+                        }
+                    }
+                    else
+                    {
+                        ContactStatusButton.Visible = false;
+                        ContactStatusLbl.Visible = false;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ContactStatusButton.Visible = false;
+                ContactStatusLbl.Visible = false;
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
