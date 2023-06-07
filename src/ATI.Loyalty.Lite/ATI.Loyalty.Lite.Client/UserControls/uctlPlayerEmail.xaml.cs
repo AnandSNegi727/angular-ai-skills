@@ -33,6 +33,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsCreditOrLimited = false;
         private const string YES = "Y";
 
+        public byte VerificationStatusId { get; set; }
+
         public uctlPlayerEmail()
         {
             InitializeComponent();
@@ -328,6 +330,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ClientManager.logEvent(LogLevel.ERROR, "Error in BindEmail. -->" + ex.Message);
             }
         }
+
+        public void BindVerifiedEmail(PlayerEmail objEmail)
+        {
+            try
+            {
+                VerificationStatusId = objEmail.ContactVerificationStatusID;
+                if (VerificationStatusId == (byte)ContactVerificationStatusEnum.VERIFIED)
+                {
+                    txtEmailAddress.Text = Convert.ToString(objEmail.EmailAddress);
+                }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in BindVerifiedEmail. -->" + ex.Message);
+            }
+        }
+
 
         /// <summary>
         /// Saves the specified player identifier.

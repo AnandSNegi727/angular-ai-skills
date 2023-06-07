@@ -51,6 +51,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsOldTempAddress = false;
         private const string YES = "Y";
 
+        public byte VerificationStatusId { get; set; }
+
         public uctlPlayerAddress()
         {
             InitializeComponent();
@@ -520,6 +522,21 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
         }
+
+        public void BindVerifiedAddress(PlayerAddress objAddress)
+        {
+            VerificationStatusId = objAddress.ContactVerificationStatusID;
+            if (VerificationStatusId == (byte)ContactVerificationStatusEnum.VERIFIED)
+            {
+                txtAddressLine1.Text = objAddress.Address1;
+                txtAddressLine2.Text = objAddress.Address2;
+                txtCity.Text = objAddress.City;
+                txtZip.Text = objAddress.ZipCode;
+                txtZipPlusFour.Text = objAddress.ZipPlusFour;
+                //CountryComboBox.SelectedValue = objAddress.CountryCodeID.ToString();
+            }
+        }
+
 
         /// <summary>
         /// Saves the specified player identifier.

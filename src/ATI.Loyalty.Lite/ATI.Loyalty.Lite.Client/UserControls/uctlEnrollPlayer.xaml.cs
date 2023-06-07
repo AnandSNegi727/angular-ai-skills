@@ -928,16 +928,19 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         }
         #endregion
 
-        public void IgnoreAndSave()
+        public void IgnoreAndSave(List<PlayerAddress> verifiedAddress = null, List<PlayerEmail> verifiedEmail = null)
         {
             Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
             PlayerPossibleDuplicateAccount.Visibility = Visibility.Hidden;
             if (ClientManager.IsEnrollClicked)
             {
+                SetVerifiedAddressAndEmail(verifiedAddress, verifiedEmail);
+
                 bool IsUpdate = false;
                 List<IdentificationType> identificationType = new List<IdentificationType>();
                 var identifications = stkpnlIdentification.Children.OfType<uctlPlayerIdentification>().ToList();
                 var address = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();
+
                 var telephones = stkpnlTelephone.Children.OfType<uctlPlayerTelephone>().ToList();
                 var emails = stkpnlEmailAddress.Children.OfType<uctlPlayerEmail>().ToList();
                 var socials = stkpnlSocialNetwork.Children.OfType<uctlPlayerSocial>().ToList();
@@ -1073,6 +1076,37 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
             Mouse.OverrideCursor = System.Windows.Input.Cursors.Arrow;
+        }
+
+        private void SetVerifiedAddressAndEmail(List<PlayerAddress> verifiedAddress, List<PlayerEmail> verifiedEmail)
+        {
+            var ucAddress = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();
+            ucAddress.ForEach(addr =>
+            {
+                if (!verifiedAddress.IsNullOrEmpty()
+                        && verifiedAddress.Any(a => a.ControlName.Equals(addr.Name)))
+                {
+                    var addres = verifiedAddress.FirstOrDefault(v => v.ControlName.Equals(addr.Name));
+                    if (addres != null)
+                    {
+                        addr.BindVerifiedAddress(addres);
+                    }
+                }
+            });
+
+            var ucEmails = stkpnlAddress.Children.OfType<uctlPlayerEmail>().ToList();
+            ucEmails.ForEach(em =>
+            {
+                if (!verifiedEmail.IsNullOrEmpty()
+                        && verifiedEmail.Any(a => a.ControlName.Equals(em.Name)))
+                {
+                    var email = verifiedEmail.FirstOrDefault(v => v.ControlName.Equals(em.Name));
+                    if (email != null)
+                    {
+                        em.BindVerifiedEmail(email);
+                    }
+                }
+            });
         }
 
         public EnrollmentSpyder Save(long playerId, out bool IsUpdate)
