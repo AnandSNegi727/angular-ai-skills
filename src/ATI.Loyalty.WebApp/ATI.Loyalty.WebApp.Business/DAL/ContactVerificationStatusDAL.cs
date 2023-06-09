@@ -55,7 +55,7 @@ namespace ATI.Loyalty.WebApp.Business.DAL
                             ContactVerificationStatus contactVerificationStatus = new ContactVerificationStatus();
                             contactVerificationStatus.Id = DataParser.GetSafeByte(dataReader, "ContactVerificationStatusID", 0);
                             contactVerificationStatus.StatusName = DataParser.GetSafeString(dataReader, "ContactVerificationStatusName", string.Empty);
-                            contactVerificationStatus.StatusDesc = DataParser.GetSafeString(dataReader, "Description", string.Empty);
+                            contactVerificationStatus.StatusDesc = DataParser.GetSafeString(dataReader, "ContactVerificationStatusDescription", string.Empty);
                             contactVerificationStatuses.Add(contactVerificationStatus);
                         }
                     }
