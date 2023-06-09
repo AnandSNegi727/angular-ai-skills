@@ -11006,12 +11006,22 @@ namespace ATI.Loyalty.Lite.Service
                         }
                         verificationResponseList.Add(contactVerificationResponse);
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
                         verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
                         contactVerificationResponse.ErrorMessage = API_ERROR_GENERIC_MSSAGE;
                         contactVerificationResponse.VerificationResponse = verificationResponse;
                         verificationResponseList.Add(contactVerificationResponse);
+
+                        ErrorLogInfo objErr = new ErrorLogInfo
+                        {
+                            Active = true,
+                            LogDate = DateTime.Now,
+                            LogMessage = ex.ToString(),
+                            LogType = reflection.MethodBase.GetCurrentMethod().Name,
+                            SourceType = SOURCETYPE
+                        };
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
                     }
                 }
             }
