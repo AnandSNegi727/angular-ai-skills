@@ -124,6 +124,9 @@ namespace ATI.Loyalty.WebApp
         private string SSN = string.Empty;
         private string GroupName = string.Empty;
         private string Source = string.Empty;
+        private string Options = string.Empty;
+        private string OptionStatus = string.Empty;
+        private string Action = string.Empty;
         /// <summary>
         /// The web application version
         /// </summary>
@@ -160,6 +163,9 @@ namespace ATI.Loyalty.WebApp
         private const string REASON = "Reason";
         private const string GROUPNAME = "GroupName";
         private const string SOURCE = "Source";
+        private const string OPTIONS = "Options";
+        private const string OPTIONSTATUS = "OptionStatus";
+        private const string ACTION = "Action";
         private const string ssnMaskedValue = "XXX-XX-{0}";
 
         /// <summary>
@@ -447,6 +453,18 @@ namespace ATI.Loyalty.WebApp
             if (Request.QueryString[SOURCE] != null)
             {
                 Source = Request.QueryString[SOURCE].ToString();
+            }
+            if (Request.QueryString[OPTIONS] != null)
+            {
+                Options = Request.QueryString[OPTIONS].ToString();
+            }
+            if (Request.QueryString[ACTION] != null)
+            {
+                Action = Request.QueryString[ACTION].ToString();
+            }
+            if (Request.QueryString[OPTIONSTATUS] != null)
+            {
+                OptionStatus = Request.QueryString[OPTIONSTATUS].ToString();
             }
             if (!IsPostBack)
             {               
@@ -1055,6 +1073,21 @@ namespace ATI.Loyalty.WebApp
                 if (!string.IsNullOrEmpty(Source) && rptParameterInfo[SOURCE] != null)
                 {
                     parameters[i] = new ReportParameter(SOURCE, Source, true);
+                    i += 1;
+                }
+                if (!string.IsNullOrEmpty(Options) && rptParameterInfo[OPTIONS] != null)
+                {
+                    parameters[i] = new ReportParameter(OPTIONS, Options, true);
+                    i += 1;
+                }
+                if (!string.IsNullOrEmpty(Action) && rptParameterInfo[ACTION] != null)
+                {
+                    parameters[i] = new ReportParameter(ACTION, Action, true);
+                    i += 1;
+                }
+                if (!string.IsNullOrEmpty(OptionStatus) && rptParameterInfo[OPTIONSTATUS] != null)
+                {
+                    parameters[i] = new ReportParameter(OPTIONSTATUS, OptionStatus, true);
                     i += 1;
                 }
                 try
