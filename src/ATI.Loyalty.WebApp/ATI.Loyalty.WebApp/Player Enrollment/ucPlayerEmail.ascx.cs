@@ -297,27 +297,27 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 ContactVerificationStatusDAL contactVerificationStatusDAL = new ContactVerificationStatusDAL();
                 List<ContactVerificationStatus> contactVerificationStatuses = contactVerificationStatusDAL.GetAllContactVerificationStatus();
-                var status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(hdnContactVerificationId.Value)).FirstOrDefault();
+                var status  = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(hdnContactVerificationId.Value))?.FirstOrDefault();
+                
                 if (status != null)
                 {
                     ContactStatusButton.Visible = true;
                     ContactStatusLbl.Visible = true;
-                    if (status.Id == (int)ContactVerificationStatusEnum.VERIFIED)
+                    switch (status.Id)
                     {
-                        ContactStatusButton.ImageUrl = VerifiedIconPath;
-                        ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
-                        ContactStatusLbl.ForeColor = System.Drawing.Color.Green;
-                    }
-                    else
-                    {
-                        ContactStatusButton.ImageUrl = UnVerifedIconPath;
-                        status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED)).FirstOrDefault();
-                        if (status != null)
+                        case (byte)ContactVerificationStatusEnum.VERIFIED:
+                            ContactStatusButton.ImageUrl = VerifiedIconPath;
                             ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
-                        else
-                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = UnVerifiedConst;
-                        ContactStatusLbl.ForeColor = System.Drawing.Color.Red;
-                    }
+                            ContactStatusLbl.ForeColor = System.Drawing.Color.Green;
+                            break;
+                        
+                        default:
+                            ContactStatusButton.ImageUrl = UnVerifedIconPath;
+                            status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED)).FirstOrDefault();
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status != null ? status.StatusDesc : UnVerifiedConst;
+                            ContactStatusLbl.ForeColor = System.Drawing.Color.Red;
+                            break;
+                    }                                        
                 }
                 else
                 {
