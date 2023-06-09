@@ -23,7 +23,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string EMAIL_CONTROL_SHORT_NAME = "E";
         private const string ADDRESS_CONTROL_NAME = "uctlPlayerAddress";
         private const string ADDRESS_CONTROL_SHORT_NAME = "A";
-        private const string API_ERROR_GENERIC_MSSAGE = "Some error occured.";
         private const string GENERIC_ERROR_CODE = "G";
 
         private uctlContactVerification Self;
