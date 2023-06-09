@@ -52,11 +52,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             get => (IEnumerable<PlayerEmail>)ViewState["PlayerEmail"];
             set => ViewState["PlayerEmail"] = value;
-        }
+        }        
 
         private IEnumerable<ContactVerificationResponse> VerificationResponses
         {
-            get => (IEnumerable<ContactVerificationResponse>)ViewState["ContactVerificationResponse"];
+            get => (ViewState["ContactVerificationResponse"] != null) ? (IEnumerable<ContactVerificationResponse>)ViewState["ContactVerificationResponse"] : new List<ContactVerificationResponse>();
             set => ViewState["ContactVerificationResponse"] = value;
         }        
 
@@ -230,26 +230,25 @@ namespace ATI.Loyalty.WebApp.UserControls
             GridViewRow row = e.Row;
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                var referenceNumber = row.Cells[0].Text;
-                if(!VerificationResponses.IsNullOrEmpty())
-                {
-                    referenceNumber = referenceNumber.Replace(AddressControl, string.Empty).Replace(EmailControl, string.Empty);
-                    var verifiedContact = VerificationResponses.Where(v => v.VerificationResponse.RefrenceNumber != null && v.VerificationResponse.RefrenceNumber.Contains(referenceNumber))?.FirstOrDefault();
-                    if(verifiedContact != null)
-                    {
-                        if(!verifiedContact.Success)
-                        {
-                            row.Cells[4].Text = string.IsNullOrWhiteSpace(verifiedContact.ErrorMessage) ? string.Empty : verifiedContact.ErrorMessage;
-                            row.Cells[4].ForeColor = Color.Red;
-                            CheckBox chkAccept = (CheckBox)row.FindControl("chkAccept");
-                            chkAccept.Enabled = false;
-                        }
-                    }
-                }                               
+                SetRemarksColumnInGrid(row);
 
                 row.Cells[2].Text = row.Cells[2].Text.Replace("\n", "<br />");
                 row.Cells[3].Text = row.Cells[3].Text.Replace("\n", "<br />");
                 row.Cells[4].Text = row.Cells[4].Text.Replace("\n", "<br />");
+            }
+        }
+
+        private void SetRemarksColumnInGrid(GridViewRow row)
+        {
+            var referenceNumber = row.Cells[0].Text;
+            referenceNumber = referenceNumber.Replace(AddressControl, string.Empty).Replace(EmailControl, string.Empty);
+            var verifiedContact = VerificationResponses.Where(v => v.VerificationResponse.RefrenceNumber != null && v.VerificationResponse.RefrenceNumber.Contains(referenceNumber))?.FirstOrDefault();
+            if (verifiedContact != null && !verifiedContact.Success)
+            {
+                row.Cells[4].Text = string.IsNullOrWhiteSpace(verifiedContact.ErrorMessage) ? string.Empty : verifiedContact.ErrorMessage;
+                row.Cells[4].ForeColor = Color.Red;
+                CheckBox chkAccept = (CheckBox)row.FindControl("chkAccept");
+                chkAccept.Enabled = false;
             }
         }
 

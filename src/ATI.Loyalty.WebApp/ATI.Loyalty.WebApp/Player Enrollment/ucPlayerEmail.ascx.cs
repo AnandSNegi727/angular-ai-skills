@@ -274,7 +274,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             try
             {
                 hdnContactVerificationId.Value = objEmail.ContactVerificationStatusId.ToString();
-                SetContactVerificationIconEmail();
+                if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+                {
+                    SetContactVerificationIconEmail();
+                }                    
                 hdnId.Value = Convert.ToString(objEmail.ID);
                 chkOptIn.Checked = objEmail.OptIn;
                 rbtPerferred.Checked = Convert.ToBoolean(objEmail.Preferred);
@@ -292,37 +295,34 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         {
             try
             {
-                if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+                ContactVerificationStatusDAL contactVerificationStatusDAL = new ContactVerificationStatusDAL();
+                List<ContactVerificationStatus> contactVerificationStatuses = contactVerificationStatusDAL.GetAllContactVerificationStatus();
+                var status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(hdnContactVerificationId.Value)).FirstOrDefault();
+                if (status != null)
                 {
-                    ContactVerificationStatusDAL contactVerificationStatusDAL = new ContactVerificationStatusDAL();
-                    List<ContactVerificationStatus> contactVerificationStatuses = contactVerificationStatusDAL.GetAllContactVerificationStatus();
-                    var status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(hdnContactVerificationId.Value)).FirstOrDefault();
-                    if (status != null)
+                    ContactStatusButton.Visible = true;
+                    ContactStatusLbl.Visible = true;
+                    if (status.Id == (int)ContactVerificationStatusEnum.VERIFIED)
                     {
-                        ContactStatusButton.Visible = true;
-                        ContactStatusLbl.Visible = true;
-                        if (status.Id == (int)ContactVerificationStatusEnum.VERIFIED)
-                        {
-                            ContactStatusButton.ImageUrl = VerifiedIconPath;
-                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
-                            ContactStatusLbl.ForeColor = System.Drawing.Color.Green;
-                        }
-                        else
-                        {
-                            ContactStatusButton.ImageUrl = UnVerifedIconPath;
-                            status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED)).FirstOrDefault();
-                            if (status != null)
-                                ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
-                            else
-                                ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = UnVerifiedConst;
-                            ContactStatusLbl.ForeColor = System.Drawing.Color.Red;
-                        }
+                        ContactStatusButton.ImageUrl = VerifiedIconPath;
+                        ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
+                        ContactStatusLbl.ForeColor = System.Drawing.Color.Green;
                     }
                     else
                     {
-                        ContactStatusButton.Visible = false;
-                        ContactStatusLbl.Visible = false;
+                        ContactStatusButton.ImageUrl = UnVerifedIconPath;
+                        status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED)).FirstOrDefault();
+                        if (status != null)
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
+                        else
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = UnVerifiedConst;
+                        ContactStatusLbl.ForeColor = System.Drawing.Color.Red;
                     }
+                }
+                else
+                {
+                    ContactStatusButton.Visible = false;
+                    ContactStatusLbl.Visible = false;
                 }
             }
             catch (Exception ex)
