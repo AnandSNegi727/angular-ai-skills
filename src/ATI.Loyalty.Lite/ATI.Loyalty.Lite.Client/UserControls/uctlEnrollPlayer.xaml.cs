@@ -1084,7 +1084,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             ucAddress.ForEach(addr =>
             {
                 if (!verifiedAddress.IsNullOrEmpty()
-                        && verifiedAddress.Any(a => a.ControlName.Equals(addr.Name)))
+                     && verifiedAddress.Any(a => a.ControlName.Equals(addr.Name)))
                 {
                     var addres = verifiedAddress.FirstOrDefault(v => v.ControlName.Equals(addr.Name));
                     if (addres != null)
@@ -1098,7 +1098,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             ucEmails.ForEach(em =>
             {
                 if (!verifiedEmail.IsNullOrEmpty()
-                        && verifiedEmail.Any(a => a.ControlName.Equals(em.Name)))
+                     && verifiedEmail.Any(a => a.ControlName.Equals(em.Name)))
                 {
                     var email = verifiedEmail.FirstOrDefault(v => v.ControlName.Equals(em.Name));
                     if (email != null)
@@ -2173,7 +2173,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     var userContAdd = new uctlPlayerAddress();
                     tempList = AddressList;
-                    tempList[lastKey] = "ucPlayerAddress" + lastKey;
+                    tempList[lastKey] = "uctlPlayerAddress" + lastKey;
                     AddressList = tempList;
                     userContAdd.Name = AddressList[lastKey];
                     userContAdd.BindData();
@@ -2221,7 +2221,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     var userContEmail = new uctlPlayerEmail();
                     tempList = EmailList;
-                    tempList[lastKey] = "ucPlayerEmail" + lastKey;
+                    tempList[lastKey] = "uctlPlayerEmail" + lastKey;
                     EmailList = tempList;
                     userContEmail.Name = EmailList[lastKey];
                     userContEmail.BindData();
@@ -3281,7 +3281,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 ClientManager.PlayerAddresses = playerAddresses ?? new List<PlayerAddress>();
                 ClientManager.PlayerEmails = playerEmails ?? new List<PlayerEmail>();
-                ContactVerificationPopUp.Source = Constants.ContactVerificationConstant.ENROLL;
+                ContactVerificationPopUp.Source = PlayerId == 0
+                                                    ? Constants.ContactVerificationConstant.ENROLL
+                                                    : Constants.ContactVerificationConstant.EDITPATRON;
                 ContactVerificationPopUp.BindContactVerificationGrid();
                 ContactVerificationPopUp.Visibility = Visibility.Visible;
                 isEnabled = true;

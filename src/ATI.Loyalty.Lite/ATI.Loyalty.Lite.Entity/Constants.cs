@@ -22,6 +22,7 @@ namespace ATI.Loyalty.Lite.Entity
         {
             public const string TITLE = "CONTACT VERIFICATION";
             public const string ENROLL = "ENROLL";
+            public const string EDITPATRON = "EDITPATRON";
             public const string ADDRESS = "ADDRESS";
             public const string EMAIL = "EMAIL";
             public const string ENABLECONTACTVERIFICATION = "ENABLECONTACTVERIFICATION";

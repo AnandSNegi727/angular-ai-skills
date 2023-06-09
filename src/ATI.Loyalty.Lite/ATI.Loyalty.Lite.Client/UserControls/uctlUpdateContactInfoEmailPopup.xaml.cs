@@ -93,6 +93,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 long ID = 0;
                 if (Action == ADD)
                 {
+                    _email.ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED;
                     _email.CreatedBy = split[0].ToString();
                     _email.CreatedDate = Convert.ToDateTime(DateTime.Now);
                     ID = clientmanager.InsertContactInformationEmail(_email);

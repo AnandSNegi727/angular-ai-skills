@@ -713,7 +713,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             var state = (StateCodeList)ComboState.SelectedItem;
             objPlayerAddress.StateCodeID = state?.StateCodeId;
             objPlayerAddress.StateCode = state?.StateCodeDesc;
-            objPlayerAddress.State = state?.StateCodeDesc;
+            objPlayerAddress.State = state?.StateCodeId != 0 ? state?.StateCodeDesc : string.Empty;
 
             objPlayerAddress.CountryCodeID = Convert.ToInt32(CountryComboBox.SelectedValue);
             objPlayerAddress.Country = objPlayerAddress.CountryCodeID != 0 ? ((CountryCode)CountryComboBox.SelectedItem).CountryName : String.Empty;
