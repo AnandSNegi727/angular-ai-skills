@@ -114,7 +114,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 && verifiedContactResponse.Success
                 && !string.IsNullOrWhiteSpace(verifiedContactResponse.VerificationResponse.Email))
             {
-                var errorCodes = verifiedContactResponse.VerificationResponse.ResultCode.Split(',')?.Where(v => v.StartsWith(EMAIL_CONTROL_SHORT_NAME))?.ToList();
+                List<string> errorCodes = GetResultCode(verifiedContactResponse.VerificationResponse, controlName);
                 verifiedEmail = verifiedContactResponse.VerificationResponse.Email;
                 remarks = GetRemarks(string.Join(",", errorCodes));
             }
@@ -440,6 +440,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     });
                 }
             }
+            else
+            {
+                address.Add(new PlayerAddress()
+                {
+                    ControlName = controlName,
+                    ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED
+                });
+            }
             return address;
         }
 
@@ -482,6 +490,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED
                     });
                 }
+            }
+            else
+            {
+                playerEmails.Add(new PlayerEmail()
+                {
+                    ControlName = controlName,
+                    ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED
+                });
             }
             return playerEmails;
         }

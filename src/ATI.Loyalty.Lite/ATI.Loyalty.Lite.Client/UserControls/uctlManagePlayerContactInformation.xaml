@@ -291,7 +291,7 @@
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
 
-                                        <ig:TemplateColumn HeaderText="Verified" Key="ContactVerificationStatusID" Visibility="Collapsed">
+                                        <ig:TemplateColumn HeaderText="Verified" Key="ContactVerificationStatusID" Visibility="Collapsed" Width="60">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
                                                     <Grid>

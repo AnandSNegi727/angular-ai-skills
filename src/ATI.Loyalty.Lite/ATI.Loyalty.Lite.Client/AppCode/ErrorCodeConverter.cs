@@ -22,7 +22,8 @@ namespace ATI.Loyalty.Lite.Client.Converter
                         || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError
                         || errorCode == VerificationErrorCode.NonSupportedCountry
                         || errorCode == VerificationErrorCode.UnknownStatus
-                        || errorCode == VerificationErrorCode.EmailError)
+                        || errorCode == VerificationErrorCode.EmailError
+                        || errorCode == ((int)System.Net.HttpStatusCode.BadRequest).ToString())
                     {
                         isEnabled = false;
                     }
