@@ -12,13 +12,17 @@ namespace ATI.Loyalty.Lite.Client.Converter
             object isEnabled = false;
             if (value != null)
             {
-                string input = value.ToString();
-                string[] errorCodes = input.Split(',');
+                string[] errorCodes = value.ToString().Split(',');
                 foreach (string errorCode in errorCodes)
                 {
-                    if (errorCode == VerificationErrorCode.InvalidAddress || errorCode == VerificationErrorCode.ProductKeyError || errorCode == VerificationErrorCode.ProviderURLError
-                    || errorCode == VerificationErrorCode.ProviderServiceError || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError || errorCode == VerificationErrorCode.NonSupportedCountry
-                    || errorCode == VerificationErrorCode.UnknownStatus || errorCode == VerificationErrorCode.EmailError)
+                    if (errorCode == VerificationErrorCode.InvalidAddress
+                        || errorCode == VerificationErrorCode.ProductKeyError
+                        || errorCode == VerificationErrorCode.ProviderURLError
+                        || errorCode == VerificationErrorCode.ProviderServiceError
+                        || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError
+                        || errorCode == VerificationErrorCode.NonSupportedCountry
+                        || errorCode == VerificationErrorCode.UnknownStatus
+                        || errorCode == VerificationErrorCode.EmailError)
                     {
                         isEnabled = false;
                     }

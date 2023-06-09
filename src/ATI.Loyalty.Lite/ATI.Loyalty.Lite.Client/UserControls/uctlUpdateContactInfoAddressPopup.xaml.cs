@@ -97,8 +97,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _address.City = txtCity.Text;
             var state = (StateDetails)StateComboBox.SelectedItem;
             _address.StateCodeID = state != null ? state.StateCodeId : 0;
-            _address.StateCode = state != null ? state.StateCode : String.Empty;
-            _address.State = state != null ? state.StateCodeDesc : String.Empty;
+            _address.StateCode = state != null && state.StateCodeId != 0 ? state.StateCode : String.Empty;
+            _address.State = state != null && state.StateCodeId != 0 ? state.StateCodeDesc : String.Empty;
 
             _address.ZipCode = txtZipCode.Text;
             _address.ZipPlusFour = txtZipCodePlus4.Text;
@@ -605,7 +605,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsChangeDetected()
         {
             bool isChanged = false;
-            if (Action == "ADD") 
+            if (Action == "ADD")
             {
                 isChanged = true;
             }
