@@ -355,7 +355,6 @@
     <Compile Include="CardRangeType.cs" />
     <Compile Include="Carrier.cs" />
     <Compile Include="ContactVerification.cs" />
-    <Compile Include="ContactVerificationResponse.cs" />
     <Compile Include="ContactVerificationStatus.cs" />
     <Compile Include="Enums\ContactVerificationStatusEnum.cs" />
     <Compile Include="GroupBalanceUIModel.cs" />

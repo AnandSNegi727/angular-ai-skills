@@ -23,6 +23,7 @@ using ATI.Loyalty.WebApp.Business.DAL;
 using ATI.Loyalty.WebApp.Entity.Enums;
 using ATI.EAPI.Entities.Verification.Constants;
 using ATI.Loyalty.Common.Data.Models;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -236,7 +237,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     var verifiedContact = VerificationResponses.Where(v => v.VerificationResponse.RefrenceNumber != null && v.VerificationResponse.RefrenceNumber.Contains(referenceNumber))?.FirstOrDefault();
                     if(verifiedContact != null)
                     {
-                        if(!verifiedContact.Sucess)
+                        if(!verifiedContact.Success)
                         {
                             row.Cells[4].Text = string.IsNullOrWhiteSpace(verifiedContact.ErrorMessage) ? string.Empty : verifiedContact.ErrorMessage;
                             row.Cells[4].ForeColor = Color.Red;
@@ -517,7 +518,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             verificationResponse = eAPIResultModel.Result.Single.FirstOrDefault();
                             if (verificationResponse != null)
                             {
-                                contactVerificationResponse.Sucess = eAPIResultModel.Success;
+                                contactVerificationResponse.Success = eAPIResultModel.Success;
                                 contactVerificationResponse.VerificationResponse = verificationResponse;                                
                             }
                         }
