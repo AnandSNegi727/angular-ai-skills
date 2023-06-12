@@ -3268,7 +3268,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
 
-                if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+                if (!StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
                     return isEnabled;
 
                 List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
