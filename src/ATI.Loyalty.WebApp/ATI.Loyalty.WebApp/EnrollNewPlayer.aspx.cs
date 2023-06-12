@@ -3267,6 +3267,10 @@ namespace ATI.Loyalty.WebApp
             bool isEnabled = false;
             try
             {
+
+                if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+                    return isEnabled;
+
                 List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
                 List<PlayerEmail> playerEmails = new List<PlayerEmail>();                
 
@@ -3336,9 +3340,8 @@ namespace ATI.Loyalty.WebApp
                         }
                     }                        
                 }
-
-                var enableContactVerification = StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION;
-                if (enableContactVerification && (playerAddresses.Count > 0 || playerEmails.Count > 0))
+                
+                if (playerAddresses.Count > 0 || playerEmails.Count > 0)
                 {
                     Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.ENROLL;
                     uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
@@ -3351,7 +3354,9 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(ENROLL, ENROLLNEWPLAYER, ex.Message);
             }
             return isEnabled;
-        }       
+        }     
+        
+        private void Get
 
         /// <summary>
         /// This method is used for adding Account Status to Duplicate Account Details Dataset.

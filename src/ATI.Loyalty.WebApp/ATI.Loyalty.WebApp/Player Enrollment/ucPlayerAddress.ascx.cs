@@ -589,18 +589,15 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             bool isChanged = false;
             try
             {
-                if(objAddress != null)
-                {
-                    if(objAddress.Address1.Trim() != txtAddressLine1.Text.Trim()
+                if (objAddress != null && (objAddress.Address1.Trim() != txtAddressLine1.Text.Trim()
                         || objAddress.Address2.Trim() != txtAddressLine2.Text.Trim()
                         || objAddress.City.Trim() != txtCity.Text.Trim()
                         || objAddress.CountryCodeID != Convert.ToInt32(ddlCountry.SelectedValue)
                         || objAddress.StateCodeID != Convert.ToInt32(ddlState.SelectedValue)
                         || objAddress.ZipCode.Trim() != txtZipPostalCode.Text.Trim()
-                        || objAddress.ZipPlusFour != txtZipPlusFour.Text.Trim())
-                    {
-                        isChanged = true;
-                    }
+                        || objAddress.ZipPlusFour != txtZipPlusFour.Text.Trim()))
+                {
+                    isChanged = true;
                 }
             }
             catch(Exception ex)

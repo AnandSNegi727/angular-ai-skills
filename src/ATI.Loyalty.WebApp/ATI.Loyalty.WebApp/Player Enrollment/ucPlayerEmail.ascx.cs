@@ -338,12 +338,9 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             bool isChanged = false;
             try
             {
-                if (playerEmail != null)
+                if (playerEmail != null && (playerEmail.EmailAddress.Trim() != txtEmailAddress.Text.Trim()))
                 {
-                    if (playerEmail.EmailAddress.Trim() != txtEmailAddress.Text.Trim())                       
-                    {
-                        isChanged = true;
-                    }
+                    isChanged = true;
                 }
             }
             catch (Exception ex)
