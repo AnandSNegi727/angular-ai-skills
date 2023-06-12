@@ -24,6 +24,7 @@ using System.Reflection;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Utility;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using ATI.Loyalty.WebApp.Entity.Enums;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -196,6 +197,45 @@ namespace ATI.Loyalty.WebApp
 
         #region Contact Tabs
 
+        protected void wdgPhysicalAddress_InitializeRow(object sender, RowEventArgs e)
+        {
+            Int64 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
+            List<PlayerAddress> listPlayerAdd = UpdateContactInformationDAL.GetPlayerAddress(playerId);
+            foreach (GridRecord rec in wdgPhysicalAddress.Rows)
+            {
+                var btnVerify = (Button)rec.Items[10].FindControl("btnContactStatusVerified");
+                var btnNotVerify = (Button)rec.Items[10].FindControl("btnContactStatusNotVerified");
+                if (listPlayerAdd[rec.Index].ContactVerificationStatusId == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                {
+                    btnNotVerify.Style.Add("display", "none");
+                    btnVerify.Style.Add("display", "block");
+                }
+                else
+                {
+                    btnVerify.Style.Add("display", "none");
+                    btnNotVerify.Style.Add("display", "block");
+                }
+            }
+        }
+        protected void WdgEmailAddress_InitializeRow(object sender, RowEventArgs e)
+        {
+            List<PlayerEmail> listPlayerEmail = UpdateContactInformationDAL.GetAllEmail(_universalPlayerId);
+            foreach (GridRecord rec in WdgEmailAddress.Rows)
+            {
+                var btnVerify = (Button)rec.Items[5].FindControl("btnContactStatusVerified");
+                var btnNotVerify = (Button)rec.Items[5].FindControl("btnContactStatusNotVerified");
+                if (listPlayerEmail[rec.Index].ContactVerificationStatusId == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                {
+                    btnNotVerify.Style.Add("display", "none");
+                    btnVerify.Style.Add("display", "block");
+                }
+                else
+                {
+                    btnVerify.Style.Add("display", "none");
+                    btnNotVerify.Style.Add("display", "block");
+                }
+            }
+        }
         private void BindPhysicalAddress()
         {
             try

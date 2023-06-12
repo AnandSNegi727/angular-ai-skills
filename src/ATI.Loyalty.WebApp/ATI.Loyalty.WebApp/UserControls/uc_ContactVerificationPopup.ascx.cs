@@ -175,7 +175,18 @@ namespace ATI.Loyalty.WebApp.UserControls
                     var enrollPlayer = (EnrollNewPlayer)this.Page;
                     enrollPlayer.IgnoreAndSave(playerAddresses, playerEmails);
                 }
-                    
+                if (Session[ContactVerificationConstant.ADDRESS] != null &&
+                    Session[ContactVerificationConstant.ADDRESS].ToString().Equals(ContactVerificationConstant.ADDRESS, StringComparison.CurrentCultureIgnoreCase))
+                {
+                    var saveAddress = (UpdateContactInformationMail_PopUp)this.Page;
+                    saveAddress.SaveAddress(playerAddresses);
+                }
+                if (Session[ContactVerificationConstant.EMAIL] != null &&
+                    Session[ContactVerificationConstant.EMAIL].ToString().Equals(ContactVerificationConstant.EMAIL, StringComparison.CurrentCultureIgnoreCase))
+                {
+                    var saveEmail = (UpdateContactInformationEmail_PopUp)this.Page;
+                    saveEmail.SaveEmail(playerEmails);
+                }
             }
             catch(Exception ex)
             {
