@@ -3354,9 +3354,7 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(ENROLL, ENROLLNEWPLAYER, ex.Message);
             }
             return isEnabled;
-        }     
-        
-        private void Get
+        }                    
 
         /// <summary>
         /// This method is used for adding Account Status to Duplicate Account Details Dataset.
