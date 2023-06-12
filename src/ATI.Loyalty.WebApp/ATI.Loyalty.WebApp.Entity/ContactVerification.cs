@@ -13,5 +13,6 @@ namespace ATI.Loyalty.WebApp.Entity
         public string CurrentAddress { get; set; }
         public string SuggestedAddress { get; set; }
         public string Remark { get; set; }
+        public string ResultCode { get; set; }
     }
 }
