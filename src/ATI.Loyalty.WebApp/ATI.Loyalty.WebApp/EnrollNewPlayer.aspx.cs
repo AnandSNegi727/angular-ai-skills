@@ -3277,38 +3277,32 @@ namespace ATI.Loyalty.WebApp
                 if (Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT)
                 {
                     var address = EnrollmentDAL.GetAddress(PlayerId, null);
-                    if(address != null)
+                    foreach (var addr in address)
                     {
-                        foreach (var addr in address)
+                        var addressUserControl = ucPlayerAddresses.Where(x => x.HdnId.Value.Equals(addr.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        if ((addressUserControl.IsAddressChanged(addr) || addr.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
                         {
-                            var addressUserControl = ucPlayerAddresses.Where(x => x.HdnId.Value.Equals(addr.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
-                            if ((addressUserControl.IsAddressChanged(addr) || addr.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
+                            PlayerAddress playerAdd = addressUserControl.GetAddress();
+                            playerAdd.ReferenceNumber = addressUserControl.ID;
+                            if (playerAdd.AddressTypeID != -1)
                             {
-                                PlayerAddress playerAdd = addressUserControl.GetAddress();
-                                playerAdd.ReferenceNumber = addressUserControl.ID;
-                                if (playerAdd.AddressTypeID != -1)
-                                {
-                                    playerAddresses.Add(playerAdd);
-                                }
+                                playerAddresses.Add(playerAdd);
                             }
-
                         }
+
                     }
 
                     var emails = EnrollmentDAL.GetEmail(PlayerId, null);
-                    if(emails != null)
+                    foreach (var email in emails)
                     {
-                        foreach (var email in emails)
+                        var emailUserControl = ucPlayerEmails.Where(x => x.HdnId.Value.Equals(email.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        if ((emailUserControl.IsEmailChanged(email) || email.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
                         {
-                            var emailUserControl = ucPlayerEmails.Where(x => x.HdnId.Value.Equals(email.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
-                            if ((emailUserControl.IsEmailChanged(email) || email.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
+                            PlayerEmail playerEmail = emailUserControl.GetEmail();
+                            if (playerEmail.EmailTypeId != -1)
                             {
-                                PlayerEmail playerEmail = emailUserControl.GetEmail();
-                                if (playerEmail.EmailTypeId != -1)
-                                {
-                                    playerEmail.ReferenceNumber = emailUserControl.ID;
-                                    playerEmails.Add(playerEmail);
-                                }
+                                playerEmail.ReferenceNumber = emailUserControl.ID;
+                                playerEmails.Add(playerEmail);
                             }
                         }
                     }
