@@ -3267,30 +3267,75 @@ namespace ATI.Loyalty.WebApp
             bool isEnabled = false;
             try
             {
+
+                if (!StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+                    return isEnabled;
+
                 List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
+                List<PlayerEmail> playerEmails = new List<PlayerEmail>();                
+
+                if (Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT)
+                {
+                    var address = EnrollmentDAL.GetAddress(PlayerId, null);
+                    foreach (var addr in address)
+                    {
+                        var addressUserControl = ucPlayerAddresses.Where(x => x.HdnId.Value.Equals(addr.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        if ((addressUserControl.IsAddressChanged(addr) || addr.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
+                        {
+                            PlayerAddress playerAdd = addressUserControl.GetAddress();
+                            playerAdd.ReferenceNumber = addressUserControl.ID;
+                            if (playerAdd.AddressTypeID != -1)
+                            {
+                                playerAddresses.Add(playerAdd);
+                            }
+                        }
+
+                    }
+
+                    var emails = EnrollmentDAL.GetEmail(PlayerId, null);
+                    foreach (var email in emails)
+                    {
+                        var emailUserControl = ucPlayerEmails.Where(x => x.HdnId.Value.Equals(email.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        if ((emailUserControl.IsEmailChanged(email) || email.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
+                        {
+                            PlayerEmail playerEmail = emailUserControl.GetEmail();
+                            if (playerEmail.EmailTypeId != -1)
+                            {
+                                playerEmail.ReferenceNumber = emailUserControl.ID;
+                                playerEmails.Add(playerEmail);
+                            }
+                        }
+                    }
+
+                }
+
                 foreach (var address in ucPlayerAddresses)
                 {
-                    PlayerAddress playerAdd = address.GetAddress();
-                    playerAdd.ReferenceNumber = address.ID;
-                    if(playerAdd.AddressTypeID != -1)
+                    if(!playerAddresses.Any(x => x.ReferenceNumber.Equals(address.ID, StringComparison.InvariantCultureIgnoreCase)))
                     {
-                        playerAddresses.Add(playerAdd);
+                        PlayerAddress playerAdd = address.GetAddress();
+                        playerAdd.ReferenceNumber = address.ID;
+                        if (playerAdd.AddressTypeID != -1)
+                        {
+                            playerAddresses.Add(playerAdd);
+                        }
                     }                    
                 }
 
-                List<PlayerEmail> playerEmails = new List<PlayerEmail>();
                 foreach (var ucPlayerEmail in ucPlayerEmails)
                 {
-                    PlayerEmail playerEmail = ucPlayerEmail.GetEmail();
-                    if(playerEmail.EmailTypeId != -1)
+                    if(!playerEmails.Any(x => x.ReferenceNumber.Equals(ucPlayerEmail.ID, StringComparison.InvariantCultureIgnoreCase)))
                     {
-                        playerEmail.ReferenceNumber = ucPlayerEmail.ID;
-                        playerEmails.Add(playerEmail);
-                    }                    
+                        PlayerEmail playerEmail = ucPlayerEmail.GetEmail();
+                        if (playerEmail.EmailTypeId != -1)
+                        {
+                            playerEmail.ReferenceNumber = ucPlayerEmail.ID;
+                            playerEmails.Add(playerEmail);
+                        }
+                    }                        
                 }
-
-                var enableContactVerification = StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION;
-                if (enableContactVerification && (playerAddresses.Count > 0 || playerEmails.Count > 0))
+                
+                if (playerAddresses.Count > 0 || playerEmails.Count > 0)
                 {
                     Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.ENROLL;
                     uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
@@ -3303,8 +3348,7 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(ENROLL, ENROLLNEWPLAYER, ex.Message);
             }
             return isEnabled;
-        }
-
+        }                    
 
         /// <summary>
         /// This method is used for adding Account Status to Duplicate Account Details Dataset.
