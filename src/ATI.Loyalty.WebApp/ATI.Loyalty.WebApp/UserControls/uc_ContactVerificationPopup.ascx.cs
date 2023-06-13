@@ -367,6 +367,11 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private static List<string> GetResultCode(VerificationResponse verifiedContact, string controlName)
         {
+            if(string.IsNullOrEmpty(verifiedContact.ResultCode))
+            {
+                verifiedContact.ResultCode = string.Empty;
+            }
+
             var errorCodes = verifiedContact.ResultCode.Split(',').ToList();
             if (errorCodes.Any(a => a.StartsWith(GENERIC_ERROR_CODE)))
             {
