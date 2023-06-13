@@ -493,6 +493,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (enableContactVerification != null
                 && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase)
                 && _address.AddressTypeID != 0
+                && _address.Active
                 && _address.ContactVerificationStatusID != (byte)ContactVerificationStatusEnum.VERIFIED)
             {
                 ClientManager.PlayerAddresses = new List<PlayerAddress> { _address };
@@ -605,7 +606,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsChangeDetected()
         {
             bool isChanged = false;
-            if (Action == "ADD")
+            if (Action == "ADD") 
             {
                 isChanged = true;
             }
