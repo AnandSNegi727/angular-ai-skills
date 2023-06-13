@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.Windows.Data;
 using ATI.EAPI.Entities.Verification.Constants;
+using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.Converter
 {
@@ -22,7 +23,7 @@ namespace ATI.Loyalty.Lite.Client.Converter
                         || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError
                         || errorCode == VerificationErrorCode.NonSupportedCountry
                         || errorCode == VerificationErrorCode.UnknownStatus
-                        || errorCode == VerificationErrorCode.EmailError
+                        || errorCode == Constants.ContactVerificationConstant.API_ERROR_GENERIC_CODE
                         || errorCode == ((int)System.Net.HttpStatusCode.BadRequest).ToString())
                     {
                         isEnabled = false;
