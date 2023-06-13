@@ -3352,12 +3352,12 @@ namespace ATI.Loyalty.WebApp
             return isEnabled;
         }
 
-        private int GetContactVerificationStatusId(string HdnContactVerificationId)
+        private int GetContactVerificationStatusId(string contactVerificationId)
         {
             int ContactVerificationStatusId = (int)ContactVerificationStatusEnum.NOTVERIFIED;
-            if (!string.IsNullOrEmpty(HdnContactVerificationId))
+            if (!string.IsNullOrEmpty(contactVerificationId))
             {
-                ContactVerificationStatusId = Convert.ToInt32(HdnContactVerificationId);
+                ContactVerificationStatusId = Convert.ToInt32(contactVerificationId);
             }
             return ContactVerificationStatusId;
         }
