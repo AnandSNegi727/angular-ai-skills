@@ -23,6 +23,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string EMAIL_CONTROL_SHORT_NAME = "E";
         private const string ADDRESS_CONTROL_NAME = "uctlPlayerAddress";
         private const string ADDRESS_CONTROL_SHORT_NAME = "A";
+        private const string GENERIC_ERROR_CODE = "G";
 
         private uctlContactVerification Self;
 
@@ -40,11 +41,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         public void BindContactVerificationGrid()
         {
             string remarks = string.Empty;
+            string errorCode = string.Empty;
 
             if (!ClientManager.PlayerAddresses.IsNullOrEmpty()
                 || !ClientManager.PlayerEmails.IsNullOrEmpty())
             {
-                ClientManager.VerificationResponses = GetSugguestedContacts(GetVerificationQueryParams(ClientManager.PlayerAddresses, ClientManager.PlayerEmails));
+                ClientManager.ContactVerificationResponses = clientManager.GetSugguestedContactsFromAPI(GetVerificationQueryParams(ClientManager.PlayerAddresses, ClientManager.PlayerEmails));
             }
 
             List<ContactVerification> contactVerificationList = new List<ContactVerification>();
@@ -58,9 +60,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ReferenceID = address.ControlName,
                         Type = address.AddressType,
                         CurrentAddress = GetCurrentAddress(address).ToString(),
-                        SuggestedAddress = GetSuggestedAddress(address.ControlName, ClientManager.VerificationResponses, out remarks).ToString(),
+                        SuggestedAddress = GetSuggestedAddress(address.ControlName, out remarks, out errorCode).ToString(),
                         Remarks = remarks,
-                        ResultCode = GetResultCode(address.ControlName, ClientManager.VerificationResponses)
+                        ResultCode = errorCode
                     });
                 }
             }
@@ -68,6 +70,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (!ClientManager.PlayerEmails.IsNullOrEmpty()
                 && ClientManager.PlayerEmails.Any(p => !p.EmailTypeDesc.IsNullOrEmpty()))
             {
+                remarks = errorCode = string.Empty;
                 foreach (var email in ClientManager.PlayerEmails)
                 {
                     contactVerificationList.Add(new ContactVerification()
@@ -75,9 +78,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ReferenceID = email.ControlName,
                         Type = email.EmailTypeDesc,
                         CurrentAddress = email.EmailAddress,
-                        SuggestedAddress = GetSuggestedEmail(email.ControlName, ClientManager.VerificationResponses, out remarks),
+                        SuggestedAddress = GetSuggestedEmail(email.ControlName, out remarks, out errorCode),
                         Remarks = remarks,
-                        ResultCode = GetResultCode(email.ControlName, ClientManager.VerificationResponses)
+                        ResultCode = errorCode,
                     });
                 }
             }
@@ -93,24 +96,31 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        private string GetSuggestedEmail(string controlName, List<VerificationResponse> verificationResponses, out string remarks)
+        private string GetSuggestedEmail(string controlName, out string remarks, out string resultCode)
         {
-            remarks = string.Empty;
-            if (!string.IsNullOrWhiteSpace(controlName))
-                controlName = controlName.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
-
             string verifiedEmail = string.Empty;
-            if (verificationResponses.IsNullOrEmpty()) return verifiedEmail;
-            var verifiedContact = verificationResponses.Count > 1 && !string.IsNullOrEmpty(controlName)
-                ? verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName))?.FirstOrDefault()
-                : verificationResponses.FirstOrDefault();
+            remarks = resultCode = string.Empty;
+            StringBuilder contactBuilder = new StringBuilder();
+            if (ClientManager.ContactVerificationResponses.IsNullOrEmpty()) return contactBuilder.ToString();
 
-            if (verifiedContact != null
-                && !string.IsNullOrWhiteSpace(verifiedContact.Email))
+            if (!string.IsNullOrWhiteSpace(controlName)) controlName = controlName.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
+
+            var verifiedContactResponse = ClientManager.ContactVerificationResponses.Count > 1 && !string.IsNullOrEmpty(controlName)
+                                           ? ClientManager.ContactVerificationResponses.FirstOrDefault(v => v.VerificationResponse.RefrenceNumber.Contains(controlName))
+                                           : ClientManager.ContactVerificationResponses.FirstOrDefault();
+
+            if (verifiedContactResponse != null
+                && verifiedContactResponse.Success
+                && !string.IsNullOrWhiteSpace(verifiedContactResponse.VerificationResponse.Email))
             {
-                var errorCodes = verifiedContact.ResultCode.Split(',')?.Where(v => v.StartsWith(EMAIL_CONTROL_SHORT_NAME))?.ToList();
-                verifiedEmail = verifiedContact.Email;
+                List<string> errorCodes = GetResultCode(verifiedContactResponse.VerificationResponse, controlName);
+                verifiedEmail = verifiedContactResponse.VerificationResponse.Email;
                 remarks = GetRemarks(string.Join(",", errorCodes));
+            }
+            else
+            {
+                resultCode = verifiedContactResponse.ErrorCode;
+                remarks = verifiedContactResponse.ErrorMessage;
             }
             return verifiedEmail;
         }
@@ -129,31 +139,58 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return contactBuilder;
         }
 
-        private static StringBuilder GetSuggestedAddress(string controlName, List<VerificationResponse> verificationResponses, out string remarks)
+        private static StringBuilder GetSuggestedAddress(string controlName, out string remarks, out string resultCode)
         {
-            remarks = string.Empty;
+            remarks = resultCode = string.Empty;
+            StringBuilder contactBuilder = new StringBuilder();
+            if (ClientManager.ContactVerificationResponses.IsNullOrEmpty()) return contactBuilder;
+
             if (!string.IsNullOrWhiteSpace(controlName))
                 controlName = controlName.Replace(ADDRESS_CONTROL_NAME, ADDRESS_CONTROL_SHORT_NAME);
 
-            StringBuilder contactBuilder = new StringBuilder();
-            if (verificationResponses.IsNullOrEmpty()) return contactBuilder;
-            var verifiedContact = verificationResponses.Count > 1 && !string.IsNullOrEmpty(controlName)
-                ? verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName))?.FirstOrDefault()
-                : verificationResponses.FirstOrDefault();
+            var verifiedContactResponse = ClientManager.ContactVerificationResponses.Count > 1 && !string.IsNullOrEmpty(controlName)
+                ? ClientManager.ContactVerificationResponses.Where(v => v.VerificationResponse.RefrenceNumber.Contains(controlName))?.FirstOrDefault()
+                : ClientManager.ContactVerificationResponses.FirstOrDefault();
 
-            if (verifiedContact != null)
+            if (verifiedContactResponse != null
+                && verifiedContactResponse.Success
+                && verifiedContactResponse.VerificationResponse.Address != null)
             {
-                var errorCodes = verifiedContact.ResultCode.Split(',')?.Where(v => v.StartsWith(ADDRESS_CONTROL_SHORT_NAME))?.ToList();
-                var address = verifiedContact.Address;
-                if (!string.IsNullOrWhiteSpace(address.Address1)) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
-                if (!string.IsNullOrWhiteSpace(address.Address2)) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
-                if (!string.IsNullOrWhiteSpace(address.City)) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
-                if (!string.IsNullOrWhiteSpace(address.StateFullName)) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
-                if (!string.IsNullOrWhiteSpace(address.Country)) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
-                if (!string.IsNullOrWhiteSpace(address.PostalCode)) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
-                remarks = GetRemarks(string.Join(",", errorCodes));
+                var verifiedContact = verifiedContactResponse?.VerificationResponse;
+                if (verifiedContact != null)
+                {
+                    List<string> errorCodes = GetResultCode(verifiedContact, controlName);
+                    var address = verifiedContact.Address;
+                    if (!string.IsNullOrWhiteSpace(address.Address1)) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
+                    if (!string.IsNullOrWhiteSpace(address.Address2)) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
+                    if (!string.IsNullOrWhiteSpace(address.City)) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
+                    if (!string.IsNullOrWhiteSpace(address.StateFullName)) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
+                    if (!string.IsNullOrWhiteSpace(address.Country)) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
+                    if (!string.IsNullOrWhiteSpace(address.PostalCode)) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
+                    remarks = GetRemarks(string.Join(",", errorCodes));
+                    resultCode = string.Join(",", errorCodes);
+                }
+            }
+            else
+            {
+                remarks = verifiedContactResponse.ErrorMessage;
+                resultCode = verifiedContactResponse.ErrorCode;
             }
             return contactBuilder;
+        }
+
+        private static List<string> GetResultCode(VerificationResponse verifiedContact, string controlName)
+        {
+            var errorCodes = verifiedContact.ResultCode.Split(',').ToList();
+            if (errorCodes.Any(a => a.StartsWith(GENERIC_ERROR_CODE)))
+            {
+                errorCodes = errorCodes.Where(a => a.StartsWith(GENERIC_ERROR_CODE)).ToList();
+            }
+            else if (!string.IsNullOrWhiteSpace(controlName) && errorCodes.Any(a => a.StartsWith(controlName)))
+            {
+                errorCodes = errorCodes?.Where(v => v.StartsWith(controlName))?.ToList();
+            }
+            return errorCodes;
         }
 
         private static string GetRemarks(string resultCode)
@@ -174,35 +211,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return remarkBuilder.ToString();
         }
 
-        private static string GetResultCode(string controlName, List<VerificationResponse> verificationResponses)
-        {
-            string resultCode = string.Empty;
-            string searchTerm = string.Empty;
-            if (controlName != null)
-            {
-                searchTerm = controlName.StartsWith(ADDRESS_CONTROL_NAME) ? ADDRESS_CONTROL_SHORT_NAME : EMAIL_CONTROL_SHORT_NAME;
-            }
-            if (!verificationResponses.IsNullOrEmpty())
-            {
-                var verifiedContact = verificationResponses.Count > 1 && !string.IsNullOrEmpty(controlName)
-                ? verificationResponses.Where(v => v.RefrenceNumber.Contains(controlName))?.FirstOrDefault()
-                : verificationResponses.FirstOrDefault();
-
-                if (verifiedContact != null)
-                {
-                    if (!string.IsNullOrWhiteSpace(searchTerm))
-                    {
-                        var errorCodes = verifiedContact.ResultCode.Split(',')?.Where(v => v.StartsWith(searchTerm))?.ToList();
-                        resultCode = string.Join(",", errorCodes);
-                    }
-                    else
-                    {
-                        return verifiedContact.ResultCode;
-                    }
-                }
-            }
-            return resultCode;
-        }
 
         private void OKandEnrollbutton_Click(object sender, RoutedEventArgs e)
         {
@@ -381,42 +389,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return verificationQueryParamslist;
         }
 
-        private List<VerificationResponse> GetSugguestedContacts(List<VerificationQueryParams> verificationQueryParams)
-        {
-            List<VerificationResponse> verificationResponseList = new List<VerificationResponse>();
-            try
-            {
-                foreach (var verificationQueryParam in verificationQueryParams)
-                {
-                    verificationQueryParam.Address = verificationQueryParam.Address == null ? new Address() : verificationQueryParam.Address;
-                    ClientManager clientManager = new ClientManager();
-                    try
-                    {
-                        VerificationResponse verificationResponse = clientManager.VerifyContactInformation(verificationQueryParam);
-                        if (verificationResponse != null)
-                        {
-                            verificationResponseList.Add(verificationResponse);
-                        }
-                    }
-                    catch (Exception)
-                    {
-                        // TODO : need to handled with proper message
-                        VerificationResponse response = new VerificationResponse()
-                        {
-                            ResultCode = "1001",
-                            RefrenceNumber = verificationQueryParam.ReferenceNumber
-                        };
-                        verificationResponseList.Add(response);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ClientManager.logEvent(LogLevel.ERROR, $"Error in  {nameof(uctlContactVerification)} {nameof(GetSugguestedContacts)} -->" + ex.Message);
-            }
-            return verificationResponseList;
-        }
-
         private List<PlayerAddress> GetVerifiedAddresses(string referenceId, bool isSelected)
         {
             var controlName = referenceId;
@@ -424,35 +396,48 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (!string.IsNullOrWhiteSpace(referenceId))
                 referenceId = referenceId.Replace(ADDRESS_CONTROL_NAME, ADDRESS_CONTROL_SHORT_NAME);
 
-            var apiResponses = ClientManager.VerificationResponses.Where(r => r.RefrenceNumber.Contains(referenceId)).ToList();
+            var verificationResponse = from res in ClientManager.ContactVerificationResponses
+                                       where res.Success
+                                       select res.VerificationResponse;
 
-
-            if (!apiResponses.IsNullOrEmpty() && isSelected)
+            if (!verificationResponse.IsNullOrEmpty())
             {
-                foreach (var response in apiResponses)
+                var apiResponses = verificationResponse.Where(r => r.RefrenceNumber.Contains(referenceId)).ToList();
+                if (!apiResponses.IsNullOrEmpty() && isSelected)
+                {
+                    foreach (var response in apiResponses)
+                    {
+                        address.Add(new PlayerAddress()
+                        {
+                            Address1 = response.Address.Address1,
+                            Address2 = response.Address.Address2,
+                            City = response.Address.City,
+                            State = response.Address.StateFullName,
+                            StateCodeID = GetState(response.Address.StateFullName)?.StateCodeId,
+                            Country = response.Address.Country,
+                            CountryCodeID = GetCountry(response.Address.Country).CountryCodeID,
+                            ZipCode = response.Address.PostalCode,
+                            ControlName = controlName,
+                            ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.VERIFIED
+                        });
+                    }
+                }
+                else if (!apiResponses.IsNullOrEmpty() && !isSelected)
                 {
                     address.Add(new PlayerAddress()
                     {
-                        Address1 = response.Address.Address1,
-                        Address2 = response.Address.Address2,
-                        City = response.Address.City,
-                        State = response.Address.StateFullName,
-                        StateCodeID = GetState(response.Address.StateFullName)?.StateCodeId,
-                        Country = response.Address.Country,
-                        CountryCodeID = GetCountry(response.Address.Country).CountryCodeID,
-                        ZipCode = response.Address.PostalCode,
                         ControlName = controlName,
-                        ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.VERIFIED
+                        ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.IGNORED
                     });
                 }
-            }
-            else if (!apiResponses.IsNullOrEmpty() && !isSelected)
-            {
-                address.Add(new PlayerAddress()
+                else
                 {
-                    ControlName = controlName,
-                    ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.IGNORED
-                });
+                    address.Add(new PlayerAddress()
+                    {
+                        ControlName = controlName,
+                        ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED
+                    });
+                }
             }
             else
             {
@@ -462,35 +447,48 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED
                 });
             }
-
             return address;
         }
 
         private List<PlayerEmail> GetVerifiedEmail(string referenceId, bool isSelected)
         {
             var controlName = referenceId;
+            var playerEmails = new List<PlayerEmail>();
             if (!string.IsNullOrWhiteSpace(referenceId))
                 referenceId = referenceId.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
 
-            var verifiedEmails = ClientManager.VerificationResponses.FirstOrDefault(r => r.RefrenceNumber.Contains(referenceId));
-            var playerEmails = new List<PlayerEmail>();
+            var verificationResponse = from res in ClientManager.ContactVerificationResponses
+                                       where res.Success
+                                       select res.VerificationResponse;
 
-            if (isSelected && verifiedEmails != null)
+            if (!verificationResponse.IsNullOrEmpty())
             {
-                playerEmails.Add(new PlayerEmail()
+                var verifiedEmails = verificationResponse.FirstOrDefault(r => r.RefrenceNumber.Contains(referenceId));
+                if (isSelected && verifiedEmails != null)
                 {
-                    EmailAddress = verifiedEmails.Email,
-                    ControlName = controlName,
-                    ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.VERIFIED
-                });
-            }
-            else if (!isSelected && verifiedEmails != null)
-            {
-                playerEmails.Add(new PlayerEmail()
+                    playerEmails.Add(new PlayerEmail()
+                    {
+                        EmailAddress = verifiedEmails.Email,
+                        ControlName = controlName,
+                        ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.VERIFIED
+                    });
+                }
+                else if (!isSelected && verifiedEmails != null)
                 {
-                    ControlName = controlName,
-                    ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.IGNORED
-                });
+                    playerEmails.Add(new PlayerEmail()
+                    {
+                        ControlName = controlName,
+                        ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.IGNORED
+                    });
+                }
+                else
+                {
+                    playerEmails.Add(new PlayerEmail()
+                    {
+                        ControlName = controlName,
+                        ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED
+                    });
+                }
             }
             else
             {
