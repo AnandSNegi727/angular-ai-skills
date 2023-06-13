@@ -113,7 +113,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 && verifiedContactResponse.Success
                 && !string.IsNullOrWhiteSpace(verifiedContactResponse.VerificationResponse.Email))
             {
-                List<string> errorCodes = GetResultCode(verifiedContactResponse.VerificationResponse, controlName);
+                List<string> errorCodes = GetResultCode(verifiedContactResponse.VerificationResponse, EMAIL_CONTROL_SHORT_NAME);
                 verifiedEmail = verifiedContactResponse.VerificationResponse.Email;
                 remarks = GetRemarks(string.Join(",", errorCodes));
             }
@@ -159,7 +159,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var verifiedContact = verifiedContactResponse?.VerificationResponse;
                 if (verifiedContact != null)
                 {
-                    List<string> errorCodes = GetResultCode(verifiedContact, controlName);
+                    List<string> errorCodes = GetResultCode(verifiedContact, ADDRESS_CONTROL_SHORT_NAME);
                     var address = verifiedContact.Address;
                     if (!string.IsNullOrWhiteSpace(address.Address1)) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
                     if (!string.IsNullOrWhiteSpace(address.Address2)) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
