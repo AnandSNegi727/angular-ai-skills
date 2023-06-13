@@ -1323,7 +1323,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
         public static List<PlayerAddress> PlayerAddresses { get; set; } = new List<PlayerAddress>();
         public static List<PlayerEmail> PlayerEmails { get; set; } = new List<PlayerEmail>();
-        public static List<VerificationResponse> VerificationResponses { get; set; } = new List<VerificationResponse>();
+        public static List<ContactVerificationResponse> ContactVerificationResponses { get; set; } = new List<ContactVerificationResponse>();
 
         #endregion
 
@@ -11393,16 +11393,16 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return result;
         }
 
-        public VerificationResponse VerifyContactInformation(VerificationQueryParams verificationQuery)
+        public List<ContactVerificationResponse> GetSugguestedContactsFromAPI(List<VerificationQueryParams> verificationQueryParams)
         {
-            var response = new VerificationResponse();
+            List<ContactVerificationResponse> response = new List<ContactVerificationResponse>();
             try
             {
-                response = ATILoyaltyLiteService.VerifyContactInformation(LoggedInUserId, verificationQuery)?.FirstOrDefault();
+                response = ATILoyaltyLiteService.GetSugguestedContactsFromAPI(LoggedInUserId, verificationQueryParams)?.ToList();
             }
             catch (Exception ex)
             {
-                logEvent(LogLevel.ERROR, "Error in Client Manager VerifyContactInformation :: " + ex.ToString());
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetSugguestedContactsFromAPI :: " + ex.ToString());
             }
             return response;
         }

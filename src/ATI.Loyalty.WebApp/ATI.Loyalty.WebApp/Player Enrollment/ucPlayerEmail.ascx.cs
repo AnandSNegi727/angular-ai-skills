@@ -333,6 +333,23 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
         }
 
+        public bool IsEmailChanged(PlayerEmail playerEmail)
+        {
+            bool isChanged = false;
+            try
+            {
+                if (playerEmail != null && (playerEmail.EmailAddress.Trim() != txtEmailAddress.Text.Trim()))
+                {
+                    isChanged = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+            return isChanged;
+        }
+
         private byte GetContactVerificationStatusId()
         {
             byte ContactVerificationStatusId = (int)ContactVerificationStatusEnum.NOTVERIFIED; ;

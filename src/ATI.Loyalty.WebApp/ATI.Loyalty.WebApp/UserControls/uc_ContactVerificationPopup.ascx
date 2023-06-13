@@ -27,6 +27,7 @@
                                             <asp:BoundField HeaderText="Current" DataField="CurrentAddress" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="30%" />
                                             <asp:BoundField HeaderText="Suggested" DataField="SuggestedAddress" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="30%" />
                                             <asp:BoundField HeaderText="Remark" DataField="Remark" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="25%"/>
+                                            <asp:BoundField HeaderText="" DataField="ResultCode" HeaderStyle-CssClass="hiddencol" ItemStyle-CssClass="hiddencol" />
                                             <asp:TemplateField HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="Accept">
                                                 <ItemTemplate>
                                                     <asp:CheckBox ID="chkAccept" runat="server" />
@@ -37,7 +38,7 @@
                                 </div>
                             </div>
 
-                            <div class="row">
+                            <div class="text-right mt-3 mr-2">
                                 <div class="col-col-11 col-md-col-11 offset-md-9">
                                     <asp:Button ID="btnCancelContactVerification" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" Font-Size="Small" OnClick="btnCancelContactVerification_Click" />
                                     <asp:Button ID="btnOkContactVerification" runat="server" Text="Ok & Enroll" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnOkContactVerification_Click" />
@@ -45,7 +46,7 @@
                             </div>
 
 
-                            <div class="row" style="margin-top: 15px;">
+                            <div class="text-right mt-3 mr-2" style="margin-top: 15px;">
                                 <div class="col-col-12 col-md-col-12">
                                     <asp:Label ID="lblMessage" ForeColor="Red" runat="server"></asp:Label>
                                 </div>
