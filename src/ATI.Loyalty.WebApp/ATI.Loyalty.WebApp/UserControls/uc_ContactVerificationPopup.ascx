@@ -39,7 +39,7 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-col-11 col-md-col-11 offset-md-9">
+                                <div class="text-right mt-3 mr-2">
                                     <asp:Button ID="btnCancelContactVerification" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" Font-Size="Small" OnClick="btnCancelContactVerification_Click" />
                                     <asp:Button ID="btnOkContactVerification" runat="server" Text="Ok & Enroll" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnOkContactVerification_Click" />
                                 </div>
