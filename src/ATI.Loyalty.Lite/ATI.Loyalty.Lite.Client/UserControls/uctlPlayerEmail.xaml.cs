@@ -321,6 +321,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 NotVerifiedBtn.Visibility = Visibility.Visible;
                                 NotVerifiedLbl.Visibility = Visibility.Visible;
                             }
+                            VerificationStatusId = status.ContactVerificationStatusID;
                         }
                     }
                 }
@@ -427,7 +428,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (!controlName.IsNullOrEmpty()) objPlayerEmail.ControlName = controlName;
             objPlayerEmail.EmailTypeDesc = ((Entity.EmailType)TypeComboBox.SelectedItem).EmailTypeDesc;
             objPlayerEmail.EmailAddress = txtEmailAddress.Text;
+
+            objPlayerEmail.ContactVerificationStatusID = VerificationStatusId;
+            objPlayerEmail.ID = hdnEmailPrimaryID;
             return objPlayerEmail;
+        }
+
+        public bool IsEmailChanged(long playerId)
+        {
+            var playerEmail = clientManager.GetEmail(playerId, hdnEmailPrimaryID)?.FirstOrDefault();
+            if (playerEmail == null) return false;
+            return (playerEmail.EmailAddress != txtEmailAddress.Text);
         }
 
         private void Preferred_PreviewMouseDown(object sender, MouseButtonEventArgs e)

@@ -26,6 +26,8 @@ namespace ATI.Loyalty.Lite.Entity
             public const string ADDRESS = "ADDRESS";
             public const string EMAIL = "EMAIL";
             public const string ENABLECONTACTVERIFICATION = "ENABLECONTACTVERIFICATION";
+            public const string API_ERROR_GENERIC_MSSAGE = "An error has occurred.";
+            public const string API_ERROR_GENERIC_CODE = "G";
         }
 
         public static class AppConstant

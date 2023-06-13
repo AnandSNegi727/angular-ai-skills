@@ -518,6 +518,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             NotVerifiedBtn.Visibility = Visibility.Visible;
                             NotVerifiedLbl.Visibility = Visibility.Visible;
                         }
+                        VerificationStatusId = status.ContactVerificationStatusID;
                     }
                 }
             }
@@ -721,7 +722,30 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             objPlayerAddress.ZipCode = Convert.ToString(txtZip.Text);
             objPlayerAddress.ZipPlusFour = Convert.ToString(txtZipPlusFour.Text);
 
+            objPlayerAddress.ContactVerificationStatusID = VerificationStatusId;
+            objPlayerAddress.ID = hdnAddressPrimaryID;
             return objPlayerAddress;
+        }
+
+
+        public bool IsAddressChanged(long playerId)
+        {
+            bool isChanged = false;
+            var address = clientManager.GetAddress(playerId, hdnAddressPrimaryID)?.FirstOrDefault();
+
+            if (address != null
+                && (address.Address1 != txtAddressLine1.Text
+                || address.Address2 != txtAddressLine2.Text
+                || address.City != txtCity.Text
+                || address.StateCodeID != Convert.ToInt64(ComboState.SelectedValue)
+                || address.CountryCodeID != Convert.ToInt64(CountryComboBox.SelectedValue)
+                || address.ZipCode != txtZip.Text
+                || address.ZipPlusFour != txtZipPlusFour.Text))
+            {
+                isChanged = true;
+                VerificationStatusId = (byte)ContactVerificationStatusEnum.NOTVERIFIED;
+            }
+            return isChanged;
         }
 
         /// <summary>

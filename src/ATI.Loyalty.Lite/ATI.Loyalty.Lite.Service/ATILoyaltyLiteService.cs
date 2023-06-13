@@ -108,7 +108,6 @@ namespace ATI.Loyalty.Lite.Service
         /// </summary>
         public const string SOURCETYPE = "LoyaltyLite";
 
-        public const string API_ERROR_GENERIC_MSSAGE = "An error has occurred.";
         #endregion
 
         #region Constant Declaration
@@ -10994,22 +10993,24 @@ namespace ATI.Loyalty.Lite.Service
                             var eapiError = eAPIResultModel.Errors.FirstOrDefault();
                             if (eapiError != null)
                             {
-                                contactVerificationResponse.ErrorMessage = string.IsNullOrWhiteSpace(eapiError.Message) ? API_ERROR_GENERIC_MSSAGE : eapiError.Message;
+                                contactVerificationResponse.ErrorMessage = string.IsNullOrWhiteSpace(eapiError.Message) ? Constants.ContactVerificationConstant.API_ERROR_GENERIC_MSSAGE : eapiError.Message;
                             }
                             verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
                             contactVerificationResponse.VerificationResponse = verificationResponse;
                         }
                         else
                         {
-                            verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
-                            contactVerificationResponse.ErrorMessage = API_ERROR_GENERIC_MSSAGE;
+                            contactVerificationResponse.VerificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
+                            contactVerificationResponse.ErrorMessage = Constants.ContactVerificationConstant.API_ERROR_GENERIC_MSSAGE;
+                            contactVerificationResponse.ErrorCode = Constants.ContactVerificationConstant.API_ERROR_GENERIC_CODE;
                         }
                         verificationResponseList.Add(contactVerificationResponse);
                     }
                     catch (Exception ex)
                     {
                         verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
-                        contactVerificationResponse.ErrorMessage = API_ERROR_GENERIC_MSSAGE;
+                        contactVerificationResponse.ErrorMessage = Constants.ContactVerificationConstant.API_ERROR_GENERIC_MSSAGE;
+                        contactVerificationResponse.ErrorCode = Constants.ContactVerificationConstant.API_ERROR_GENERIC_CODE;
                         contactVerificationResponse.VerificationResponse = verificationResponse;
                         verificationResponseList.Add(contactVerificationResponse);
 
