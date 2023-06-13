@@ -39,6 +39,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string ADDRESS_ERROR_START_STRING = "A";
         private const string EMAIL_ERROR_START_STRING = "E";
         private const string GENERIC_ERROR_CODE = "G";
+        private const string API_GENERIC_ERROR_CODE = "1001";
 
         #endregion
 
@@ -593,15 +594,18 @@ namespace ATI.Loyalty.WebApp.UserControls
                         }
                         else
                         {
-                            verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
+                            contactVerificationResponse.VerificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
+                            contactVerificationResponse.VerificationResponse.ResultCode = API_GENERIC_ERROR_CODE;
                             contactVerificationResponse.ErrorMessage = API_ERROR_GENERIC_MSSAGE;
                         }
                         verificationResponseList.Add(contactVerificationResponse);
                     }
                     catch(Exception ex)
                     {                        
+
                         verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
-                        contactVerificationResponse.ErrorMessage = API_ERROR_GENERIC_MSSAGE;                        
+                        contactVerificationResponse.ErrorMessage = API_ERROR_GENERIC_MSSAGE;
+                        contactVerificationResponse.VerificationResponse.ResultCode = API_GENERIC_ERROR_CODE;
                         contactVerificationResponse.VerificationResponse = verificationResponse;
                         verificationResponseList.Add(contactVerificationResponse);
                         ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
