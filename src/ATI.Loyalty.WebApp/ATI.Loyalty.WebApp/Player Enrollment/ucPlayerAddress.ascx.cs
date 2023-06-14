@@ -545,18 +545,18 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         }
 
         private void SetConatactVerificationOnPostbackBind()
-        {
-            var enroll = (EnrollNewPlayer)this.Page;
-            string ControlId = ID.Replace("ucPlayerAddress", string.Empty).Replace('_', '-');
-            KeyValuePair<Guid, long> playerAddressId = enroll.AddressIds.Where(x => x.Key.ToString().Equals(ControlId)).FirstOrDefault();
-            var playerAddress = enroll.PlayerAddressesViewState.Where(x => x.ID == playerAddressId.Value).FirstOrDefault();
-            if (playerAddress != null)
-            {
-                hdnContactVerificationId.Value = playerAddress.ContactVerificationStatusId.ToString();
-            }
-
+        {            
             if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
             {
+                var enroll = (EnrollNewPlayer)this.Page;
+                string ControlId = ID.Replace("ucPlayerAddress", string.Empty).Replace('_', '-');
+                KeyValuePair<Guid, long> playerAddressId = enroll.AddressIds.Where(x => x.Key.ToString().Equals(ControlId)).FirstOrDefault();
+                var playerAddress = enroll.PlayerAddressesViewState.Where(x => x.ID == playerAddressId.Value).FirstOrDefault();
+                if (playerAddress != null)
+                {
+                    hdnContactVerificationId.Value = playerAddress.ContactVerificationStatusId.ToString();
+                }
+
                 SetContactVerificationIconAddress();
             }
         }

@@ -424,26 +424,14 @@ namespace ATI.Loyalty.WebApp
 
         public List<PlayerAddress> PlayerAddressesViewState
         {
-            get
-            {
-                return ViewState["PlayerAddressViewState"] != null ? (List<PlayerAddress>)ViewState["PlayerAddressViewState"] : new List<PlayerAddress>();
-            }
-            set
-            {
-                ViewState["PlayerAddressViewState"] = value;
-            }
+            get => ViewState["PlayerAddressViewState"] != null ? (List<PlayerAddress>)ViewState["PlayerAddressViewState"] : new List<PlayerAddress>();
+            set => ViewState["PlayerAddressViewState"] = value;
         }
 
         public List<PlayerEmail> PlayerEmailAddressesViewState
         {
-            get
-            {
-                return ViewState["EmailAddressViewState"] != null ? (List<PlayerEmail>)ViewState["EmailAddressViewState"] : new List<PlayerEmail>();
-            }
-            set
-            {
-                ViewState["EmailAddressViewState"] = value;
-            }
+            get => ViewState["EmailAddressViewState"] != null ? (List<PlayerEmail>)ViewState["EmailAddressViewState"] : new List<PlayerEmail>();
+            set => ViewState["EmailAddressViewState"] = value;
         }
 
         /// <summary>
