@@ -3310,8 +3310,9 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 foreach (var address in ucPlayerAddresses)
-                {
-                    if(!playerAddresses.Any(x => x.ReferenceNumber.Equals(address.ID, StringComparison.InvariantCultureIgnoreCase)))
+                {                    
+                    if(GetContactVerificationStatusId(address.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
+                        && !playerAddresses.Any(x => x.ReferenceNumber.Equals(address.ID, StringComparison.InvariantCultureIgnoreCase)))
                     {
                         PlayerAddress playerAdd = address.GetAddress();
                         playerAdd.ReferenceNumber = address.ID;
@@ -3324,7 +3325,8 @@ namespace ATI.Loyalty.WebApp
 
                 foreach (var ucPlayerEmail in ucPlayerEmails)
                 {
-                    if(!playerEmails.Any(x => x.ReferenceNumber.Equals(ucPlayerEmail.ID, StringComparison.InvariantCultureIgnoreCase)))
+                    if(GetContactVerificationStatusId(ucPlayerEmail.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
+                        && !playerEmails.Any(x => x.ReferenceNumber.Equals(ucPlayerEmail.ID, StringComparison.InvariantCultureIgnoreCase)))
                     {
                         PlayerEmail playerEmail = ucPlayerEmail.GetEmail();
                         if (playerEmail.EmailTypeId != -1)
@@ -3348,7 +3350,17 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(ENROLL, ENROLLNEWPLAYER, ex.Message);
             }
             return isEnabled;
-        }                    
+        }
+
+        private int GetContactVerificationStatusId(string contactVerificationId)
+        {
+            int ContactVerificationStatusId = (int)ContactVerificationStatusEnum.NOTVERIFIED;
+            if (!string.IsNullOrEmpty(contactVerificationId))
+            {
+                ContactVerificationStatusId = Convert.ToInt32(contactVerificationId);
+            }
+            return ContactVerificationStatusId;
+        }
 
         /// <summary>
         /// This method is used for adding Account Status to Duplicate Account Details Dataset.
