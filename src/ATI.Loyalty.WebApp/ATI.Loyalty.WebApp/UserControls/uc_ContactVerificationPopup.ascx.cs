@@ -32,7 +32,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         #region Constants
 
         private const string OKANDENROLL = "Ok & Enroll";
-        private const string OK = "Ok";        
+        private const string OKANDSAVE = "Ok & Save";        
         private const string API_ERROR_GENERIC_MSSAGE = "Some error occured";
         private const string EmailControl = "ucPlayerEmail";
         private const string AddressControl = "ucPlayerAddress";
@@ -104,7 +104,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 else
                 {
-                    btnOkContactVerification.Text = OK;
+                    btnOkContactVerification.Text = OKANDSAVE;
                 }
             }
             catch (Exception ex)
@@ -173,7 +173,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
 
                 if (Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] != null &&
-                    Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE].ToString().Equals(ContactVerificationConstant.ENROLL, StringComparison.CurrentCultureIgnoreCase))
+                    (Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE].ToString().Equals(ContactVerificationConstant.ENROLL, StringComparison.CurrentCultureIgnoreCase)
+                    || Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE].ToString().Equals(ContactVerificationConstant.EDIT, StringComparison.CurrentCultureIgnoreCase)))
                 {
                     var enrollPlayer = (EnrollNewPlayer)this.Page;
                     enrollPlayer.IgnoreAndSave(playerAddresses, playerEmails);

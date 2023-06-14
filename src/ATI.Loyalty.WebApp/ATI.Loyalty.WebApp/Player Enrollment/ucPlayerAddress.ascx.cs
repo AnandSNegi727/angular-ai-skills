@@ -100,7 +100,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     {
                         chkTemporaryAddress.Enabled = false;
                     }
-                }
+                }                
             }
             catch (Exception ex)
             {
@@ -123,16 +123,18 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 BindDropDown(ddlCountry, ds.Tables[0], "CountryCodeID", "CountryName");
                 PlayerAddressFieldVisiblity();
                 var enroll = (EnrollNewPlayer)this.Page;
-                chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
+                chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;                
 
                 if (isEditMode)
                 {
+                    SetConatactVerificationOnPostbackBind();
+
                     BindStateDropDown(ds, USA);
                 }
                 if (Session["PlayerID"] == null) 
                 {
                     BindDefaultsAddress();
-                }
+                }                
             }
             catch (Exception ex)
             {
@@ -542,6 +544,24 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
         }
 
+        private void SetConatactVerificationOnPostbackBind()
+        {
+            var enroll = (EnrollNewPlayer)this.Page;
+            string ControlId = ID.Replace("ucPlayerAddress", string.Empty).Replace('_', '-');
+            KeyValuePair<Guid, long> playerAddressId = enroll.AddressIds.Where(x => x.Key.ToString().Equals(ControlId)).FirstOrDefault();
+            var playerAddress = enroll.PlayerAddressesViewState.Where(x => x.ID == playerAddressId.Value).FirstOrDefault();
+            if (playerAddress != null)
+            {
+                hdnContactVerificationId.Value = playerAddress.ContactVerificationStatusId.ToString();
+            }
+
+            if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+            {
+                SetContactVerificationIconAddress();
+            }
+        }
+
+
         private void SetContactVerificationIconAddress()
         {
             try
@@ -818,7 +838,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     lblPoBoxMsg.Text = $"The {ddlAddressType.SelectedItem.Text} address cannot be a PO Box";
                 else
                     lblPoBoxMsg.Text = "";
-
+                
                 ddlAddressType.Focus();
             }
             catch (Exception ex)
