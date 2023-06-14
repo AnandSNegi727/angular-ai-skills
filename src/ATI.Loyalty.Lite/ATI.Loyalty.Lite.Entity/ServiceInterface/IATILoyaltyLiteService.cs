@@ -1,11 +1,7 @@
 
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Data;
-using System.ServiceModel;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Cache.Limits;
+using Ati.Buckets.Models.BO.CardPrint;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Dcomp;
 using Ati.Buckets.Models.BO.Earnings;
@@ -13,23 +9,26 @@ using Ati.Buckets.Models.BO.Outlet;
 using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.BO.Transactions;
 using Ati.Buckets.Models.SearchOptions;
+using ATI.EAPI.Entities.Verification;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
-using ATI.Loyalty.PlayerPin;
 using ATI.Loyalty.Lite.Entity.Enum;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Data;
+using System.ServiceModel;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using BoTransaction = Ati.Buckets.Models.BO.Transactions;
 using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
-using ATI.Loyalty.Lite.Entity;
-using Ati.Buckets.Models.BO.CardPrint;
-using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 {
@@ -460,7 +459,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="phoneChanged">if set to <c>true</c> [phone changed].</param>
         /// <param name="clubChanged">if set to <c>true</c> [club changed].</param>
         [OperationContract]
-        void SyncPlayerAfterUpdate(long playerId, string universalPlayerId, string transStation, string transEmployee, long propertyId, bool profileChanged, bool addressChanged, bool emailChanged, bool identChanged, bool stopChanged, bool phoneChanged, bool clubChanged,long userId);
+        void SyncPlayerAfterUpdate(long playerId, string universalPlayerId, string transStation, string transEmployee, long propertyId, bool profileChanged, bool addressChanged, bool emailChanged, bool identChanged, bool stopChanged, bool phoneChanged, bool clubChanged, long userId);
 
         /// <summary>
         /// Synchronizes the player pin.
@@ -480,7 +479,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="phoneChanged">if set to <c>true</c> [phone changed].</param>
         /// <param name="clubChanged">if set to <c>true</c> [club changed].</param>
         [OperationContract]
-        void SyncPlayerPin(string PlayerPin, long DefaultPropId, long playerId, string universalPlayerId, string transStation, string transEmployee, long propertyId, bool profileChanged, bool addressChanged, bool emailChanged, bool identChanged, bool stopChanged, bool phoneChanged, bool clubChanged,long userId);
+        void SyncPlayerPin(string PlayerPin, long DefaultPropId, long playerId, string universalPlayerId, string transStation, string transEmployee, long propertyId, bool profileChanged, bool addressChanged, bool emailChanged, bool identChanged, bool stopChanged, bool phoneChanged, bool clubChanged, long userId);
 
         /// <summary>
         /// Gets the push enrollment data.
@@ -818,7 +817,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <returns></returns>
         [OperationContract]
         bool RecordPrintedPickXEntries(long playerId, int promotionId, int entryCount, string action, string loggedInUser);
-		
+
         /// <summary>
         /// Gets the available un assigned promotion events.
         /// </summary>
@@ -2267,7 +2266,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="propertyId">The scan data key.</param>
         /// <returns></returns>
         [OperationContract]
-        DataSet GetScanDataByKey(string ScanDataKey,long propertyId);
+        DataSet GetScanDataByKey(string ScanDataKey, long propertyId);
 
         /// <summary>
         /// Determines whether [is time frame overlap] [the specified player identifier].
@@ -2739,7 +2738,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="encryptionKey">The encryption key.</param>
         /// <returns></returns>
         [OperationContract]
-       ATI.Loyalty.PlayerPin.PlayerPin GetPlayerPin(long playerID, string encryptionKey);
+        ATI.Loyalty.PlayerPin.PlayerPin GetPlayerPin(long playerID, string encryptionKey);
 
         /// <summary>
         /// Gets the pin change configuration.
@@ -2970,7 +2969,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <returns></returns>
         [OperationContract]
         bool ClearPlayerRestrictionCache(long propertyId, string universalPlayerId);
-        
+
         [OperationContract]
         /// <summary>
         /// Synchronizes the player after enrollment.
@@ -2980,7 +2979,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="transEmployee">The trans employee.</param>
         /// <param name="sourceProperty">The source property.</param>
-        void SyncPlayerAfterEnrollment(long playerID, string universalPlayerID, long propertyId,long userId, string transEmployee, long? sourceProperty = null);
+        void SyncPlayerAfterEnrollment(long playerID, string universalPlayerID, long propertyId, long userId, string transEmployee, long? sourceProperty = null);
 
         [OperationContract]
         List<UC_X_Config> LoadAllConfiguration();
@@ -3147,7 +3146,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         [OperationContract]
         List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId);
         [OperationContract]
-         UC_PL_Player GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);
+        UC_PL_Player GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);
 
         [OperationContract]
         long GetContactStatusId(ContactStatusTypeEnum contactStatus);
@@ -3156,11 +3155,17 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         DataSet AssignSameOffertoMultiplePatron(PatronOffer offer);
         [OperationContract]
         DataSet RemoveOfferFromMultiPlePlayers(long? offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId);
-        
+
         [OperationContract]
         DateTimeOffset? GetPropertyTimeZoneDate(string timeZone, DateTime dateTime);
 
         [OperationContract]
         List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate);
+
+        [OperationContract]
+        IEnumerable<ContactVerificationResponse> GetSugguestedContactsFromAPI(int sessionUserId, List<VerificationQueryParams> verificationQuery);
+
+        [OperationContract]
+        List<ContactVerificationStatus> GetContactVerificationStatus();
     }
 }

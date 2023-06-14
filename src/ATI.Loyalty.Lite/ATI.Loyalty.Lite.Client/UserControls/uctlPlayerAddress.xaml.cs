@@ -49,6 +49,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// 
 
         private bool IsOldTempAddress = false;
+        private const string YES = "Y";
+
+        public byte VerificationStatusId { get; set; }
 
         public uctlPlayerAddress()
         {
@@ -497,15 +500,57 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 chkBad.Visibility = Visibility.Visible;
                 chkBad.IsChecked = objAddress.BadAddress;
+                var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
+                if (enableContactVerification != null && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    List<ContactVerificationStatus> contactVerificationStatus = clientManager.GetContactVerificationStatus();
+                    var status = contactVerificationStatus.Where(x => x.ContactVerificationStatusID == objAddress.ContactVerificationStatusID)?.FirstOrDefault();
+
+                    if (status != null)
+                    {
+                        if (status.ContactVerificationStatusID == (int)ContactVerificationStatusEnum.VERIFIED)
+                        {
+                            VerifiedBtn.Visibility = Visibility.Visible;
+                            VerifiedLbl.Visibility = Visibility.Visible;
+                        }
+                        else
+                        {
+                            NotVerifiedBtn.Visibility = Visibility.Visible;
+                            NotVerifiedLbl.Visibility = Visibility.Visible;
+                        }
+                        VerificationStatusId = status.ContactVerificationStatusID;
+                    }
+                }
             }
         }
+
+        public void BindVerifiedAddress(PlayerAddress objAddress)
+        {
+            VerificationStatusId = objAddress.ContactVerificationStatusID;
+            if (VerificationStatusId == (byte)ContactVerificationStatusEnum.VERIFIED)
+            {
+                txtAddressLine1.Text = objAddress.Address1;
+                if (!string.IsNullOrWhiteSpace(objAddress.Address2)) txtAddressLine2.Text = objAddress.Address2;
+                if (!string.IsNullOrWhiteSpace(objAddress.City)) txtCity.Text = objAddress.City;
+                if (objAddress.StateCodeID != 0) { ComboState.SelectedValue = objAddress.StateCodeID; }
+                if (objAddress.CountryCodeID != 0) { CountryComboBox.SelectedValue = objAddress.CountryCodeID; }
+
+                if (!string.IsNullOrWhiteSpace(objAddress.ZipCode))
+                {
+                    var zipcodes = objAddress.ZipCode.Split('-').ToList();
+                    txtZip.Text = (zipcodes != null && zipcodes.Count > 0) ? zipcodes[0] : string.Empty;
+                    txtZipPlusFour.Text = (zipcodes != null && zipcodes.Count > 1) ? zipcodes[1] : string.Empty;
+                }
+            }
+        }
+
 
         /// <summary>
         /// Saves the specified player identifier.
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <returns></returns>
-        public bool Save(long playerId)
+        public bool Save(long playerId, byte verificationStatusId = (byte)ContactVerificationStatusEnum.NOTVERIFIED)
         {
             bool result = false;
             long EnrollmentaddressId = 0;
@@ -531,7 +576,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         Source = ClientManager.Source,
                         UserID = ClientManager.LogedInUser,
                         TransactionDate = DateTime.Now,
-                        AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null
+                        AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null,
+                        ContactVerificationStatusID = verificationStatusId
                     };
 
                     //Primary
@@ -668,7 +714,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             var state = (StateCodeList)ComboState.SelectedItem;
             objPlayerAddress.StateCodeID = state?.StateCodeId;
             objPlayerAddress.StateCode = state?.StateCodeDesc;
-            objPlayerAddress.State = state?.StateCodeDesc;
+            objPlayerAddress.State = state?.StateCodeId != 0 ? state?.StateCodeDesc : string.Empty;
 
             objPlayerAddress.CountryCodeID = Convert.ToInt32(CountryComboBox.SelectedValue);
             objPlayerAddress.Country = objPlayerAddress.CountryCodeID != 0 ? ((CountryCode)CountryComboBox.SelectedItem).CountryName : String.Empty;
@@ -676,7 +722,30 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             objPlayerAddress.ZipCode = Convert.ToString(txtZip.Text);
             objPlayerAddress.ZipPlusFour = Convert.ToString(txtZipPlusFour.Text);
 
+            objPlayerAddress.ContactVerificationStatusID = VerificationStatusId;
+            objPlayerAddress.ID = hdnAddressPrimaryID;
             return objPlayerAddress;
+        }
+
+
+        public bool IsAddressChanged(long playerId)
+        {
+            bool isChanged = false;
+            var address = clientManager.GetAddress(playerId, hdnAddressPrimaryID)?.FirstOrDefault();
+
+            if (address != null
+                && (address.Address1 != txtAddressLine1.Text
+                || address.Address2 != txtAddressLine2.Text
+                || address.City != txtCity.Text
+                || address.StateCodeID != Convert.ToInt64(ComboState.SelectedValue)
+                || address.CountryCodeID != Convert.ToInt64(CountryComboBox.SelectedValue)
+                || address.ZipCode != txtZip.Text
+                || address.ZipPlusFour != txtZipPlusFour.Text))
+            {
+                isChanged = true;
+                VerificationStatusId = (byte)ContactVerificationStatusEnum.NOTVERIFIED;
+            }
+            return isChanged;
         }
 
         /// <summary>

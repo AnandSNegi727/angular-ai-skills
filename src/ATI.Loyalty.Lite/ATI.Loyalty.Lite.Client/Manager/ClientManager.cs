@@ -47,6 +47,7 @@ using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 using Model = ATI.Loyalty.Common.Shared.WPFCommonSupport.Models;
 using PropertyInfo = ATI.Loyalty.Lite.Entity.PropertyInfo;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
+using ATI.EAPI.Entities.Verification;
 
 namespace ATI.Loyalty.Lite.Client.Manager
 {
@@ -1318,9 +1319,13 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
         public static List<PlayerGroupParticipationFlags> PlayerGroupParticipationFlags { get; set; } = new List<PlayerGroupParticipationFlags>();
 
+        #region " Contact Verification "
+
         public static List<PlayerAddress> PlayerAddresses { get; set; } = new List<PlayerAddress>();
         public static List<PlayerEmail> PlayerEmails { get; set; } = new List<PlayerEmail>();
+        public static List<ContactVerificationResponse> ContactVerificationResponses { get; set; } = new List<ContactVerificationResponse>();
 
+        #endregion
 
         #region  // Enum OverRideType 
         /// <summary>
@@ -11387,6 +11392,34 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             return result;
         }
+
+        public List<ContactVerificationResponse> GetSugguestedContactsFromAPI(List<VerificationQueryParams> verificationQueryParams)
+        {
+            List<ContactVerificationResponse> response = new List<ContactVerificationResponse>();
+            try
+            {
+                response = ATILoyaltyLiteService.GetSugguestedContactsFromAPI(LoggedInUserId, verificationQueryParams)?.ToList();
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetSugguestedContactsFromAPI :: " + ex.ToString());
+            }
+            return response;
+        }
+
+        public List<ContactVerificationStatus> GetContactVerificationStatus()
+        {
+            List<ContactVerificationStatus> result = new List<ContactVerificationStatus>();
+            try
+            {
+                result = ATILoyaltyLiteService.GetContactVerificationStatus();
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetContactVerificationStatus :: " + ex.ToString());
+            }
+            return result;
+        }
     }
 
     /// <summary>
@@ -11418,7 +11451,21 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// All
         /// </summary>
         ALL = 6,
-
     };
 
+    public enum ContactVerificationStatusEnum
+    {
+        /// <summary>
+        /// The notverified
+        /// </summary>
+        NOTVERIFIED = 1,
+        /// <summary>
+        /// The verified
+        /// </summary>
+        VERIFIED = 2,
+        /// <summary>
+        /// The ignored
+        /// </summary>
+        IGNORED = 3
+    };
 }

@@ -1656,6 +1656,14 @@ namespace ATI.Loyalty.WebApp
             _tourUpdate.Meals = string.IsNullOrEmpty(lblMealsValue.Text) ? 0 : Convert.ToDecimal(lblMealsValue.Text);
             _tourUpdate.AdCoOp = string.IsNullOrEmpty(txtAdcoopValue.Text) ? 0 : Convert.ToDecimal(txtAdcoopValue.Text);
             _tourUpdate.OtherDebt = string.IsNullOrEmpty(txtOtherDebtsValue.Text) ? 0 : Convert.ToDecimal(txtOtherDebtsValue.Text);
+            int.TryParse(DdlBucket.SelectedValue, out int bucketViewId);
+            _tourUpdate.Benefits = new List<Benefit>
+            {
+                new Benefit
+                {
+                    BucketViewID = bucketViewId
+                }
+            };
 
             return _tourUpdate;
 
@@ -2032,7 +2040,6 @@ namespace ATI.Loyalty.WebApp
 
             table.Columns.Add(Localize("TableColumnDOB"), typeof(string));
             table.Columns.Add(Localize("TableColumnTier"), typeof(string));
-            table.Columns.Add(Localize("TableColumnGroupName"), typeof(string));
 
             table.Columns.Add(Localize("TableColumnAddress"), typeof(string));
             table.Columns.Add(Localize("TableColumnCity"), typeof(string));
@@ -2049,7 +2056,7 @@ namespace ATI.Loyalty.WebApp
             {
                 foreach (TourPlayerDetails row in tour.TourPlayerDetailsList)
                 {
-                    table.Rows.Add(lblDestinationValue.Text, row.UniversalPlayerID, (row.FirstName + row.LastName), row.DOB.ToString("dd/MM/yyyy"), row.Tier, row.GroupName, row.Address, row.City, row.State, row.ZipCode, row.Country, row.CreatedBy, row.CreatedDate);
+                    table.Rows.Add(lblDestinationValue.Text, row.UniversalPlayerID, (row.FirstName + row.LastName), row.DOB.ToString("dd/MM/yyyy"), row.Tier, row.Address, row.City, row.State, row.ZipCode, row.Country, row.CreatedBy, row.CreatedDate);
                 }
             }
             //Notes table
@@ -2729,7 +2736,7 @@ namespace ATI.Loyalty.WebApp
 
                     DataTable dt = ds.Tables[1];
                     PdfPTable table = new PdfPTable(dt.Columns.Count);
-                    float[] widths = new float[] { 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f };
+                    float[] widths = new float[] { 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f, 4f };
 
                     table.SetWidths(widths);
 
@@ -2758,7 +2765,6 @@ namespace ATI.Loyalty.WebApp
                         table.AddCell(new Phrase(r[9].ToString(), font10));
                         table.AddCell(new Phrase(r[10].ToString(), font10));
                         table.AddCell(new Phrase(r[11].ToString(), font10));
-                        table.AddCell(new Phrase(r[12].ToString(), font10));
 
                     }
 
@@ -2881,27 +2887,37 @@ namespace ATI.Loyalty.WebApp
             {
                 DdlBucket.Items.Insert(0, new System.Web.UI.WebControls.ListItem() { Text = Localize("SelectBucketTxt"), Value = "0" });
                 long compItemId = 0;
-                if (tourDetail.Benefits.Any(o => o.BenefitType.Equals('C')))
+                int buketViewId = 0;
+                if (tourDetail.Benefits != null)
                 {
-                    compItemId = tourDetail.Benefits.FirstOrDefault(o => o.BenefitType.Equals('C')).BenefitId;
-                    hdnCompItemId.Value = compItemId.ToString();
-
-                    _scheduleTourDal = new ScheduledTourDAL();
-                    var bucketViewIds = _scheduleTourDal.GetBucketViewIdForCompItems(compItemId);
-                    List<BucketViewInfo> bucketViewInfos = new List<BucketViewInfo>();
-                    if (bucketViewIds.Any())
+                    if (tourDetail.Benefits.Any(o => o.BenefitType.Equals('C')))
                     {
-                        bucketViewIds[compItemId].ForEach(b =>
-                        {
-                            bucketViewInfos.Add(BucketViewCollection.FirstOrDefault(f => f.Id.Equals(b)));
-                        });
+                        compItemId = tourDetail.Benefits.FirstOrDefault(o => o.BenefitType.Equals('C')).BenefitId;
+                        buketViewId = tourDetail.Benefits.FirstOrDefault(o => o.BenefitType.Equals('C')).BucketViewID;
+                        hdnCompItemId.Value = compItemId.ToString();
 
-                        bucketViewInfos = BucketViewsHelper.Instance().FilterOutPointInTimeBucketViews(bucketViewInfos, BucketInfoCollection);
-                        bucketViewInfos = BucketViewsHelper.Instance().FilterBucketViewsWithExpiredRedeemTimeBuckets(bucketViewInfos, BucketInfoCollection);
-                        DdlBucket.DataSource = bucketViewInfos;
-                        DdlBucket.DataTextField = "DisplayName";
-                        DdlBucket.DataValueField = "Id";
-                        DdlBucket.DataBind();
+                        _scheduleTourDal = new ScheduledTourDAL();
+                        var bucketViewIds = _scheduleTourDal.GetBucketViewIdForCompItems(compItemId);
+                        List<BucketViewInfo> bucketViewInfos = new List<BucketViewInfo>();
+                        if (bucketViewIds.Any())
+                        {
+                            bucketViewIds[compItemId].ForEach(b =>
+                            {
+                                bucketViewInfos.Add(BucketViewCollection.FirstOrDefault(f => f.Id.Equals(b)));
+                            });
+
+                            bucketViewInfos = BucketViewsHelper.Instance().FilterOutPointInTimeBucketViews(bucketViewInfos, BucketInfoCollection);
+                            bucketViewInfos = BucketViewsHelper.Instance().FilterBucketViewsWithExpiredRedeemTimeBuckets(bucketViewInfos, BucketInfoCollection);
+                            DdlBucket.DataSource = bucketViewInfos;
+                            if (buketViewId > 0)
+                            {
+                                DdlBucket.SelectedValue = buketViewId.ToString();
+                            }
+
+                            DdlBucket.DataTextField = "DisplayName";
+                            DdlBucket.DataValueField = "Id";
+                            DdlBucket.DataBind();
+                        }
                     }
                 }
             }

@@ -3,9 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:cnvrtr="clr-namespace:ATI.Loyalty.Lite.Client.Converter"
              xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
              mc:Ignorable="d" 
              d:DesignHeight="700" Height="700" d:DesignWidth="680" Width="680">
+    <UserControl.Resources>
+        <cnvrtr:ErrorCodeConverter x:Key="ErrorCodeConverter"/>
+    </UserControl.Resources>
     <Grid>
         <Border Name="DialogPanel" Height="Auto" Width="Auto" Margin="0,100,0,0" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0">
             <StackPanel Width="680" MaxHeight="395" Height="Auto" Margin="0,0,-2,0">
@@ -37,6 +41,12 @@
                                         <Setter Property="FontWeight" Value="Bold"/>
                                     </Style>
                                 </DataGridTextColumn.HeaderStyle>
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding CurrentAddress}" />
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
                             <DataGridTextColumn Header="Suggested" Binding="{Binding Path=SuggestedAddress}" Width="180">
                                 <DataGridTextColumn.HeaderStyle>
@@ -46,6 +56,12 @@
                                         <Setter Property="FontWeight" Value="Bold"/>
                                     </Style>
                                 </DataGridTextColumn.HeaderStyle>
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding SuggestedAddress}" />
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
                             <DataGridTextColumn Header="Remarks" Binding="{Binding Path=Remarks}" Width="180">
                                 <DataGridTextColumn.HeaderStyle>
@@ -53,6 +69,19 @@
                                         <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
                                         <Setter Property="Foreground" Value="White"/>
                                         <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding Remarks}" />
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
+                                
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="ResultCode" Binding="{Binding Path=ResultCode}" Visibility="Hidden">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="ContentControl">
                                     </Style>
                                 </DataGridTextColumn.HeaderStyle>
                             </DataGridTextColumn>
@@ -67,7 +96,7 @@
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel HorizontalAlignment="Center">
-                                            <CheckBox Name="chkAccept" IsChecked="{Binding Path=IsSelected, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+                                            <CheckBox Name="chkAccept" IsChecked="{Binding Path=IsSelected, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" IsEnabled="{Binding Path=ResultCode, Converter={StaticResource ErrorCodeConverter}}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>

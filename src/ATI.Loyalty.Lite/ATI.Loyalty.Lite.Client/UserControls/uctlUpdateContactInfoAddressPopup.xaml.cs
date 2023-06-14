@@ -76,7 +76,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             try
             {
                 this.Visibility = Visibility.Hidden;
-                }
+            }
             catch (Exception ex)
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlUpdateContactInfoAddressPopup CloseButton_Click -->" + ex.Message);
@@ -90,13 +90,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (Action == "Add") _address = new PlayerAddress();
             _address.PlayerId = ClientManager.AccountDetails.PlayerId;
             _address.AddressTypeID = Convert.ToInt64(AddressTypeComboBox.SelectedValue);
+            _address.AddressType = ((Entity.AddressType)AddressTypeComboBox.SelectedItem).AddressTypeName;
+
             _address.Address1 = txtAddress1.Text;
             _address.Address2 = txtAddress2.Text;
             _address.City = txtCity.Text;
             var state = (StateDetails)StateComboBox.SelectedItem;
             _address.StateCodeID = state != null ? state.StateCodeId : 0;
-            _address.StateCode = state != null ? state.StateCode : String.Empty;
-            _address.State = state != null ? state.StateCodeDesc : String.Empty;
+            _address.StateCode = state != null && state.StateCodeId != 0 ? state.StateCode : String.Empty;
+            _address.State = state != null && state.StateCodeId != 0 ? state.StateCodeDesc : String.Empty;
 
             _address.ZipCode = txtZipCode.Text;
             _address.ZipPlusFour = txtZipCodePlus4.Text;
@@ -129,11 +131,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 _address.IsTempAddress = false;
             if (Validate())
             {
-                if (IsContactVerificationEnabled()) return;
+                if ((_address.ContactVerificationStatusID != (byte)ContactVerificationStatusEnum.VERIFIED || IsChangeDetected())
+                    && IsContactVerificationEnabled()) return;
 
                 if (Action == "Add")
                 {
-                    //_address.Primary = _address.OptIn = true;
+                    _address.ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED;
                     _address.CreatedBy = split[0].ToString();
                     _address.CreatedDate = DateTime.Now;
                     clientManager.InsertContactInformationAddress(_address);
@@ -489,7 +492,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
             if (enableContactVerification != null
                 && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase)
-                && _address.AddressTypeID != 0)
+                && _address.AddressTypeID != 0
+                && _address.Active
+                && _address.ContactVerificationStatusID != (byte)ContactVerificationStatusEnum.VERIFIED)
             {
                 ClientManager.PlayerAddresses = new List<PlayerAddress> { _address };
                 ClientManager.PlayerEmails = new List<PlayerEmail>();
@@ -503,20 +508,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return isEnabled;
         }
 
-        public void IgnoreAndSave()
+        public void IgnoreAndSave(PlayerAddress suggestedAddresses = null, byte? contactVerificationStatusID = null)
         {
             string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
             string[] split = cookie.Split(new Char[] { ',' });
             if (Action == "Add") _address = new PlayerAddress();
             _address.PlayerId = ClientManager.AccountDetails.PlayerId;
             _address.AddressTypeID = Convert.ToInt64(AddressTypeComboBox.SelectedValue);
-            _address.Address1 = txtAddress1.Text;
-            _address.Address2 = txtAddress2.Text;
-            _address.City = txtCity.Text;
-            _address.StateCodeID = Convert.ToInt64(StateComboBox.SelectedValue);
-            _address.ZipCode = txtZipCode.Text;
-            _address.ZipPlusFour = txtZipCodePlus4.Text;
-            _address.CountryCodeID = Convert.ToInt64(CountryComboBox.SelectedValue);
+            SetVerifiedAddress(suggestedAddresses, contactVerificationStatusID);
+
             _address.Status = Convert.ToChar(StatusComboBox.SelectedValue);
             _address.GlobalPrefrence = Convert.ToBoolean(chkGlobalPreference.IsChecked);
             _address.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
@@ -527,6 +527,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _address.UserID = ClientManager.LogedInUser;
             _address.TransactionDate = DateTime.Now;
             _address.AuthorizerID = null;
+
+            if (contactVerificationStatusID != null)
+            {
+                _address.ContactVerificationStatusID = contactVerificationStatusID.GetValueOrDefault();
+            }
+
             if (Convert.ToString(StatusComboBox.SelectedValue) == "1")
                 _address.Active = true;
             else
@@ -565,7 +571,68 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 uctlManagePlayerContactInformation.ManageSetAction("PhysicalAddresstxt");
                 UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ManagePlayerContactInformation);
             }
+        }
 
+        private void SetVerifiedAddress(PlayerAddress suggestedAddress, byte? contactVerificationStatusID = null)
+        {
+            if (contactVerificationStatusID != null)
+            {
+                _address.ContactVerificationStatusID = contactVerificationStatusID.GetValueOrDefault();
+            }
+            if (contactVerificationStatusID != null
+                && suggestedAddress != null)
+            {
+                _address.Address1 = suggestedAddress.Address1;
+                _address.Address2 = suggestedAddress.Address2;
+                _address.City = suggestedAddress.City;
+                _address.StateCodeID = suggestedAddress.StateCodeID;
+                var zipCodes = suggestedAddress.ZipCode.Split('-').ToList();
+                _address.ZipCode = zipCodes.Count >= 1 ? zipCodes[0] : "";
+                _address.ZipPlusFour = zipCodes.Count > 1 ? zipCodes[1] : "";
+                _address.CountryCodeID = suggestedAddress.CountryCodeID;
+            }
+            else
+            {
+                _address.Address1 = txtAddress1.Text;
+                _address.Address2 = txtAddress2.Text;
+                _address.City = txtCity.Text;
+                _address.StateCodeID = Convert.ToInt64(StateComboBox.SelectedValue);
+                _address.ZipCode = txtZipCode.Text;
+                _address.ZipPlusFour = txtZipCodePlus4.Text;
+                _address.CountryCodeID = Convert.ToInt64(CountryComboBox.SelectedValue);
+            }
+        }
+
+        private bool IsChangeDetected()
+        {
+            bool isChanged = false;
+            if (Action == "ADD") 
+            {
+                isChanged = true;
+            }
+            else
+            {
+                var playerAddress = clientManager.GetAddress(ClientManager.AccountDetails.PlayerId, _address.ID);
+                foreach (PlayerAddress addr in playerAddress)
+                {
+                    if (txtAddress1.Text != addr.Address1
+                        || txtAddress2.Text != addr.Address2
+                        || txtCity.Text != addr.City
+                        || txtZipCode.Text != addr.ZipCode
+                        || txtZipCodePlus4.Text != addr.ZipPlusFour
+                        || Convert.ToInt64(CountryComboBox.SelectedValue) != addr.CountryCodeID
+                        || Convert.ToInt64(StateComboBox.SelectedValue) != addr.StateCodeID)
+                    {
+                        isChanged = true;
+                        _address.ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.NOTVERIFIED;
+                    }
+                    else
+                    {
+                        isChanged = false;
+                    }
+                }
+            }
+            return isChanged;
         }
     }
 }
