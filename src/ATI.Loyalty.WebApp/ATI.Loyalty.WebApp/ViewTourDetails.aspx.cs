@@ -920,7 +920,7 @@ namespace ATI.Loyalty.WebApp
                     ddlExpiry.SelectedValue = offers.PromoExpiryDays > 0 ? Days : Hours;
                 }
             }
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchOfferPopUp", "LaunchOfferPopUp('Edit Offer');", true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchOfferPopUp", "LaunchOfferPopUp('Edit Benefits');", true);
         }
 
         /// <summary>
