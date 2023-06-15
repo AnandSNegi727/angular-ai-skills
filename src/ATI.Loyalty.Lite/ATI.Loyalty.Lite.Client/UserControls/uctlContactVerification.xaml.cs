@@ -114,8 +114,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 && !string.IsNullOrWhiteSpace(verifiedContactResponse.VerificationResponse.Email))
             {
                 List<string> errorCodes = GetResultCode(verifiedContactResponse.VerificationResponse, EMAIL_CONTROL_SHORT_NAME);
-                verifiedEmail = verifiedContactResponse.VerificationResponse.Email;
+                verifiedEmail = errorCodes.Any(a => a.Equals(VerificationErrorCode.EmailError)) ? verifiedContactResponse.VerificationResponse.Email : string.Empty;
                 remarks = GetRemarks(string.Join(",", errorCodes));
+                resultCode = string.Join(",", errorCodes);
             }
             else
             {
@@ -139,7 +140,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return contactBuilder;
         }
 
-        private static StringBuilder GetSuggestedAddress(string controlName, out string remarks, out string resultCode)
+        private StringBuilder GetSuggestedAddress(string controlName, out string remarks, out string resultCode)
         {
             remarks = resultCode = string.Empty;
             StringBuilder contactBuilder = new StringBuilder();
@@ -160,13 +161,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (verifiedContact != null)
                 {
                     List<string> errorCodes = GetResultCode(verifiedContact, ADDRESS_CONTROL_SHORT_NAME);
-                    var address = verifiedContact.Address;
-                    if (!string.IsNullOrWhiteSpace(address.Address1)) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
-                    if (!string.IsNullOrWhiteSpace(address.Address2)) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
-                    if (!string.IsNullOrWhiteSpace(address.City)) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
-                    if (!string.IsNullOrWhiteSpace(address.StateFullName)) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
-                    if (!string.IsNullOrWhiteSpace(address.Country)) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
-                    if (!string.IsNullOrWhiteSpace(address.PostalCode)) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
+                    if (errorCodes.Any(e => e.Equals(VerificationErrorCode.InvalidAddress)))
+                    {
+                        contactBuilder = new StringBuilder();
+                    }
+                    else
+                    {
+                        var address = verifiedContact.Address;
+                        if (!string.IsNullOrWhiteSpace(address.Address1)) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
+                        if (!string.IsNullOrWhiteSpace(address.Address2)) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
+                        if (!string.IsNullOrWhiteSpace(address.City)) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
+                        if (!string.IsNullOrWhiteSpace(address.StateFullName)) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
+                        if (!string.IsNullOrWhiteSpace(address.Country)) { contactBuilder.Append($"{nameof(address.Country)} - {GetCountry(address.Country).CountryName}").AppendLine(); }
+                        if (!string.IsNullOrWhiteSpace(address.PostalCode)) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
+                    }
                     remarks = GetRemarks(string.Join(",", errorCodes));
                     resultCode = string.Join(",", errorCodes);
                 }
@@ -415,7 +423,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             State = response.Address.StateFullName,
                             StateCodeID = GetState(response.Address.StateFullName)?.StateCodeId,
                             Country = response.Address.Country,
-                            CountryCodeID = GetCountry(response.Address.Country).CountryCodeID,
+                            CountryCodeID = !string.IsNullOrWhiteSpace(response.Address.Country) ? GetCountry(response.Address.Country).CountryCodeID : 0,
                             ZipCode = response.Address.PostalCode,
                             ControlName = controlName,
                             ContactVerificationStatusID = (byte)ContactVerificationStatusEnum.VERIFIED
