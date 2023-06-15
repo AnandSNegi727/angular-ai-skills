@@ -3340,7 +3340,7 @@ namespace ATI.Loyalty.WebApp
 
                 foreach (var ucPlayerEmail in ucPlayerEmails)
                 {
-                    if(GetContactVerificationStatusId(ucPlayerEmail.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
+                    if(!string.IsNullOrWhiteSpace(ucPlayerEmail.EmailAddress.Text) && GetContactVerificationStatusId(ucPlayerEmail.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
                         && !playerEmails.Any(x => x.ReferenceNumber.Equals(ucPlayerEmail.ID, StringComparison.InvariantCultureIgnoreCase)))
                     {
                         PlayerEmail playerEmail = ucPlayerEmail.GetEmail();
