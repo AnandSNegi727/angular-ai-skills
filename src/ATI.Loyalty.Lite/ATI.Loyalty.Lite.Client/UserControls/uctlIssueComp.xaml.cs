@@ -214,6 +214,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// </summary>
         bool discCompModifyPost = false;
         /// <summary>
+        /// The issue cashless comp
+        /// </summary>
+        bool issueCashlessComp = false;
+        /// <summary>
         /// The sc compdatemodifypre
         /// </summary>
         private const string SC_COMPDATEMODIFYPRE = "SC_COMPDATEMODIFYPRE";
@@ -229,6 +233,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// The sc disccompdatemodifypost
         /// </summary>
         private const string SC_DISCCOMPDATEMODIFYPOST = "SC_DISCCOMPDATEMODIFYPOST";
+        /// <summary>
+        /// The sc issuecashlesscomp
+        /// </summary>
+        private const string SC_ISSUECASHLESSCOMP = "SC_ISSUECASHLESSCOMP";
 
         private bool IsBindBucket = true;
         private bool IsBindCompItem = true;
@@ -257,7 +265,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             App.CompValue = 0;
             App.CompItemId = 0;
             App.CompTypeId = 0;
-            App.OutletId = 0; 
+            App.OutletId = 0;
             App.IsChargelessComp = false;
             App.SecondaryUserADGroup = 0;
             App.IsSecondaryAuthorizationRequired = false;
@@ -303,6 +311,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             ADGroupFunctions functionDiscCompModifyPost = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_DISCCOMPDATEMODIFYPOST);
             discCompModifyPost = functionDiscCompModifyPost != null;
 
+            ADGroupFunctions functionIssueChargelessComp = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_ISSUECASHLESSCOMP);
+            issueCashlessComp = functionIssueChargelessComp != null;
+
             if (!issueCompAllowed && !issueDiscCompAllowed)
             {
                 btnIssueComp.IsEnabled = false;
@@ -327,7 +338,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 App.CompValue = 0;
                 App.CompItemId = 0;
                 App.CompTypeId = 0;
-                App.OutletId = 0; 
+                App.OutletId = 0;
                 App.IsChargelessComp = false;
                 App.SecondaryUserADGroup = 0;
                 App.IsSecondaryAuthorizationRequired = false;
@@ -1566,6 +1577,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     isValidComp = false;
                 }
+                //Permission for chargeless comp
+                else if (isChargeLessComp && !issueCashlessComp)
+                {
+                    ClientManager.Message = CHARGELESSCOMP_PERMISSION;
+                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                    isValidComp = false;
+                }
                 else if ((totalCompValue > userRemainingLimit)
                     || (totalCompValue > guestRemainingimit)
                     || (totalCompValue > transactionLimit)
@@ -1781,7 +1799,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (formId != 0 && formId != No_Print)
                     {
                         string currencySymbol = GetCurrencySymbol(bucketInfo);
-                        if(selectedCompItem.CustomerValue.Equals(default(decimal)))
+                        if (selectedCompItem.CustomerValue.Equals(default(decimal)))
                         {
                             formattedValue = ClientManager.GetFormatedBalance(actualCompValue, bucketInfo?.DataPrecision ?? 0, bucketInfo?.ConversionCurrencySymbol ?? bucketInfo?.CurrencySymbol ?? string.Empty);
                         }

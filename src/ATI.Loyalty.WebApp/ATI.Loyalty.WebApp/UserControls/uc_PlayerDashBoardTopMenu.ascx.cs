@@ -1959,6 +1959,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     lblError.Text = NEGATIVE_LIMIT_REACHED;
                 }
+                else if (isChargeless && !objGroupPermission.ISSUECASHLESSCOMP)
+                {
+                    lblError.Text = CHARGELESSCOMP_PERMISSION;
+                }
                 else
                 {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "Dash", "Cancel();", true);

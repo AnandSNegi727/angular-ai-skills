@@ -135,9 +135,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     return;
                 }
                 // password required something entered
-                 if ((PasswordRequiredTextBlock.Visibility == Visibility.Visible ||
-                         // password visible not required something entered (validate)
-                         (PasswordTextBox.Visibility == Visibility.Visible && PasswordTextBox.Password.Trim() != string.Empty)))
+                if ((PasswordRequiredTextBlock.Visibility == Visibility.Visible ||
+                        // password visible not required something entered (validate)
+                        (PasswordTextBox.Visibility == Visibility.Visible && PasswordTextBox.Password.Trim() != string.Empty)))
                 {
                     if (UserIDTextBox.Visibility == Visibility.Visible)
                         ClientManager.SecondaryAuthUser = UserIDTextBox.Text;
@@ -242,7 +242,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     ClientManager.ValidateComments = null;
                 }
 
-               
+
                 bool success = true;
                 if (AuthorizationConfirmed != null)
                 {
@@ -622,6 +622,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 decimal transactionLimit = adgroupCompLimitDetails != null && adgroupCompLimitDetails.Count > 0 ? adgroupCompLimitDetails.Where(item => item.CompDollarLimitOverride == true).OrderByDescending(item => item.CompDollarLimit).FirstOrDefault()?.CompDollarLimit ?? 0 : 0;
                 decimal negativeLimit = adgroupCompLimitDetails != null && adgroupCompLimitDetails.Count > 0 ? adgroupCompLimitDetails.Where(item => item.CompDollarNegativeLimitOverride == true).OrderByDescending(item => item.CompDollarNegativeLimit).FirstOrDefault()?.CompDollarNegativeLimit ?? 0 : 0;
 
+                ADGroupFunctions functionIssueChargelessComp = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ISSUECASHLESSCOMP");
+
                 if (compValue <= transactionLimit && transactionLimit == 0 && App.PerTransactionLimitExhausted)
                 {
                     lblErrors.Text = TRANSACTION_LIMIT_OVERRIDE;
@@ -653,6 +655,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 else if (!isChargelessComp && compAvailable - compValue < (negativeLimit * -1))
                 {
                     lblErrors.Text = NEGATIVE_LIMIT_REACHED;
+                }
+                else if (isChargelessComp && functionIssueChargelessComp == null)
+                {
+                    lblErrors.Text = CHARGELESSCOMP_PERMISSION;
                 }
                 else
                 {
