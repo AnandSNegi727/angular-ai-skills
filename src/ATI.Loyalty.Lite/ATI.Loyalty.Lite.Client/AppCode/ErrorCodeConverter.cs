@@ -23,6 +23,7 @@ namespace ATI.Loyalty.Lite.Client.Converter
                         || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError
                         || errorCode == VerificationErrorCode.NonSupportedCountry
                         || errorCode == VerificationErrorCode.UnknownStatus
+                        || errorCode == VerificationErrorCode.EmailError
                         || errorCode == Constants.ContactVerificationConstant.API_ERROR_GENERIC_CODE
                         || errorCode == ((int)System.Net.HttpStatusCode.BadRequest).ToString())
                     {
