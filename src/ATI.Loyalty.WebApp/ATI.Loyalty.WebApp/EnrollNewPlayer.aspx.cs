@@ -3311,7 +3311,7 @@ namespace ATI.Loyalty.WebApp
                     foreach (var email in emails)
                     {
                         var emailUserControl = ucPlayerEmails.Where(x => x.HdnId.Value.Equals(email.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
-                        if ((emailUserControl.IsEmailChanged(email) || email.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
+                        if (!string.IsNullOrWhiteSpace(emailUserControl.EmailAddress.Text) && (emailUserControl.IsEmailChanged(email) || email.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
                         {
                             PlayerEmail playerEmail = emailUserControl.GetEmail();
                             if (playerEmail.EmailTypeId != -1)
