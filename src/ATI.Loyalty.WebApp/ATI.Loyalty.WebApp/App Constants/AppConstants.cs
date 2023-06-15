@@ -250,6 +250,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         {
             public const string TITLE = "CONTACT VERIFICATION";
             public const string ENROLL = "ENROLL";
+            public const string EDIT = "EDIT";
             public const string ADDRESS = "ADDRESS";
             public const string EMAIL = "EMAIL";
             public const string ENABLECONTACTVERIFICATION = "ENABLECONTACTVERIFICATION";

@@ -644,6 +644,7 @@
     <Content Include="Images\redbadge.png" />
     <Content Include="Images\Rewards\buttonRewards%28.png" />
     <Content Include="Images\Rewards\buttonRewards%29.png" />
+    <Content Include="Images\UnverifiedIcon.png" />
     <Content Include="Images\up.png" />
     <Content Include="BcoBookingType.aspx" />
     <Content Include="BCOProgram.aspx" />
@@ -729,6 +730,7 @@
     </Content>
     <Content Include="Images\ui_icon_left.png" />
     <Content Include="Images\ui_icon_right.png" />
+    <Content Include="Images\VerifiedIcon.png" />
     <Content Include="Images\webapp-loader.gif" />
     <Content Include="JS\Bootstrap\bootstrap-multiselect.js" />
     <Content Include="JS\1.8.3.jquery.min.js" />
