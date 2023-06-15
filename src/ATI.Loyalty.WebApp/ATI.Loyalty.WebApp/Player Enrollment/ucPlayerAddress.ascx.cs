@@ -31,8 +31,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
         private const Int64 USA = 253;
         private const string Validation_Error = "ValidationError";
-        private const string VerifiedIconPath = @"/Images/VerifiedIcon.png";
-        private const string UnVerifedIconPath = @"/Images/UnverifiedIcon.png";
+        private const string VerifiedIconPath = @"~/Images/VerifiedIcon.png";
+        private const string UnVerifedIconPath = @"~/Images/UnverifiedIcon.png";
         private const string UnVerifiedConst = "Not Verified";
 
         private SessionInfo _objSessionInfo = new SessionInfo();

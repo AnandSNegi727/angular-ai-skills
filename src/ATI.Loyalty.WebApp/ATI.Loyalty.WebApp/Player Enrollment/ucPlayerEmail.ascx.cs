@@ -25,8 +25,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
     public partial class ucPlayerEmail : System.Web.UI.UserControl
     {
         private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
-        private const string VerifiedIconPath = @"/Images/VerifiedIcon.png";
-        private const string UnVerifedIconPath = @"/Images/UnverifiedIcon.png";
+        private const string VerifiedIconPath = @"~/Images/VerifiedIcon.png";
+        private const string UnVerifedIconPath = @"~/Images/UnverifiedIcon.png";
         private const string UnVerifiedConst = "Not Verified";
 
         private SessionInfo _objSessionInfo = new SessionInfo();
