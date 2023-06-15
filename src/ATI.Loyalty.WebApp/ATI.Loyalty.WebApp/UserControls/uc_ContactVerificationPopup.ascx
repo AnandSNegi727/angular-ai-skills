@@ -23,12 +23,12 @@
                                         </EmptyDataTemplate>
                                         <Columns>      
                                             <asp:BoundField HeaderText="" DataField="ReferenceNumber" HeaderStyle-CssClass="hiddencol" ItemStyle-CssClass="hiddencol" />
-                                            <asp:BoundField HeaderText="Type" DataField="Type" ItemStyle-CssClass="text-wrap borderright borderleft" ItemStyle-Width="10%" />
-                                            <asp:BoundField HeaderText="Current" DataField="CurrentAddress" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="30%" />
-                                            <asp:BoundField HeaderText="Suggested" DataField="SuggestedAddress" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="30%" />
-                                            <asp:BoundField HeaderText="Remark" DataField="Remark" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="25%"/>
+                                            <asp:BoundField HeaderText="Type" DataField="Type" ItemStyle-CssClass="text-wrap borderright borderleft borderbottom" HeaderStyle-CssClass="borderright borderleft" ItemStyle-Width="10%" />
+                                            <asp:BoundField HeaderText="Current" DataField="CurrentAddress" ItemStyle-CssClass="text-wrap borderright borderbottom" HeaderStyle-CssClass="borderright" ItemStyle-Width="30%" />
+                                            <asp:BoundField HeaderText="Suggested" DataField="SuggestedAddress" ItemStyle-CssClass="text-wrap borderright borderbottom" HeaderStyle-CssClass="borderright" ItemStyle-Width="30%" />
+                                            <asp:BoundField HeaderText="Remark" DataField="Remark" ItemStyle-CssClass="text-wrap borderright borderbottom" HeaderStyle-CssClass="borderright" ItemStyle-Width="25%"/>
                                             <asp:BoundField HeaderText="" DataField="ResultCode" HeaderStyle-CssClass="hiddencol" ItemStyle-CssClass="hiddencol" />
-                                            <asp:TemplateField HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="Accept" ItemStyle-CssClass="borderright">
+                                            <asp:TemplateField HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="Accept" ItemStyle-CssClass="borderright borderbottom" HeaderStyle-CssClass="borderright">
                                                 <ItemTemplate>
                                                     <asp:CheckBox ID="chkAccept" runat="server" />
                                                 </ItemTemplate>
@@ -87,4 +87,9 @@
     .borderleft{
         border-left : 1px solid #dee2e6;
     }
+
+    .borderbottom { 
+        border-bottom: 1px solid #dee2e6;
+    }
+
 </style>
