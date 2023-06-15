@@ -251,7 +251,8 @@
         </asp:ScriptManager>
         <div id="parent">
             <asp:HiddenField runat="server" ID="hdnPlayerMailID" />
-            <div class="modal-body pt-1 scroll-y" style="height: 335px;">
+            <asp:HiddenField runat="server" ID="hdnVerificationStatus" />
+            <div class="modal-body pt-1 scroll-y">
 
                 <div class="row form-group">
                     <div class="col col-md">

@@ -381,7 +381,8 @@ namespace ATI.Loyalty.WebApp.Business
                             TempAddressEndDateTime = DataParser.GetSafeDateTime(dataReader,
                             "ValidTo", DateTime.MinValue),
                             IsTempAddress = (DataParser.GetSafeDateTime(dataReader,
-                                "ValidFrom", DateTime.MinValue) != DateTime.MinValue)
+                                "ValidFrom", DateTime.MinValue) != DateTime.MinValue),
+                            ContactVerificationStatusId = DataParser.GetSafeByte(dataReader, "ContactVerificationStatusID",1),
                         };
 
                         lstPlayerAddressInfo.Add(objPlayerAddressInfo);
@@ -749,7 +750,7 @@ namespace ATI.Loyalty.WebApp.Business
                             "ValidFrom", DateTime.MinValue) != DateTime.MinValue);
                         objPlayerAddressInfo.PlayerId = DataParser.GetSafeLong(dataReader, "PlayerID", 0);
                         objPlayerAddressInfo.UpdatedDate = DataParser.GetSafeDateTime(dataReader, "UpdatedDate", DateTime.Now);
-                        objPlayerAddressInfo.ContactVerificationStatusId = DataParser.GetSafeByte(dataReader, "ContactVerificationStatusId", 0);
+                        objPlayerAddressInfo.ContactVerificationStatusId = DataParser.GetSafeByte(dataReader, "ContactVerificationStatusID", 1);
                         if (objPlayerAddressInfo.Active)
                             lstPlayerAddressInfo.Add(objPlayerAddressInfo);
                     }

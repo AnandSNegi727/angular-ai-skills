@@ -24,6 +24,8 @@ using ATI.Loyalty.WebApp.Utility;
 using PlayerInfoService;
 using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Entity.Enums;
+using System.Diagnostics;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -68,9 +70,6 @@ namespace ATI.Loyalty.WebApp
         private const string ZipCode = "ZipCode";
         private const string CIAddressList = "CIAddressList";
         private const string IDName = "id";
-        private const int WorkAddressType = 1;
-        private const int HomeAddressType = 2;
-        private const int OtherAddressType = 3;
         #endregion
 
         /// <summary>
@@ -193,7 +192,7 @@ namespace ATI.Loyalty.WebApp
                     txtZipCode.Text = _lstPlayerAddress[0].ZipCode;
                     txtZipPlusFour.Text = _lstPlayerAddress[0].ZipPlusFour;
                     ddlCountry.SelectedValue = _lstPlayerAddress[0].CountryCodeID.ToString();
-
+                    hdnVerificationStatus.Value = _lstPlayerAddress[0].ContactVerificationStatusId.ToString();
                     txtFromDate.Enabled = false;
                     txtToDate.Enabled = false;
 
@@ -312,6 +311,7 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
+
         /// <summary>
         /// responsible for bind ddl
         /// </summary>
@@ -347,31 +347,27 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 PlayerAddress address = FillData();
-                if (Convert.ToInt32(address.AddressTypeID) == WorkAddressType)
-                {
-                    address.AddressType = "Work";
-                }
-                else if (Convert.ToInt32(address.AddressTypeID) == HomeAddressType)
-                {
-                    address.AddressType = "Home";
-                }
-                else if (Convert.ToInt32(address.AddressTypeID) == OtherAddressType)
-                {
-                    address.AddressType = "Other";
-                }
-                else
-                {
-                    address.AddressType = "Mail";
-                }
-                address.ReferenceNumber=new Guid().ToString();
-                List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
-                playerAddresses.Add(address);
+                address.ReferenceNumber = new Guid().ToString();
+                List<PlayerAddress> playerAddresses = new List<PlayerAddress>() { address };
+
                 if (ValidateControl())
                 {
-                    Session[ContactVerificationConstant.ADDRESS] = ContactVerificationConstant.ADDRESS;
-                    uc_ContactInformationAddress.BindAddressAndEmailInGrid(playerAddresses, new List<PlayerEmail>());
-                    uc_ContactInformationAddress.ShowContactVerification();
-                    lblErrorMsg.Text = string.Empty;
+                    if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION
+                            && address != null
+                            && address.Active
+                            && IsAddressChanged(address)
+                            && address.ContactVerificationStatusId != (byte)ContactVerificationStatusEnum.VERIFIED)
+                    {
+                        playerAddresses = new List<PlayerAddress>() { address };
+                        Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.CONTACTINFORMATIONADDRESSSOURCE;
+                        uc_ContactInformationAddress.BindAddressAndEmailInGrid(playerAddresses, new List<PlayerEmail>());
+                        uc_ContactInformationAddress.ShowContactVerification();
+                        lblErrorMsg.Text = string.Empty;
+                    }
+                    else
+                    {
+                        SaveAddress(playerAddresses);
+                    }
                 }
             }
             catch (Exception ex)
@@ -805,6 +801,7 @@ namespace ATI.Loyalty.WebApp
             objPlayerAddress.Address1 = txtStreet.Text;
             objPlayerAddress.Address2 = txtStreet2.Text;
             objPlayerAddress.AddressTypeID = Convert.ToInt64(ddlMailType.SelectedValue);
+            objPlayerAddress.AddressType = objPlayerAddress.AddressTypeID > 0 ? ddlMailType.SelectedItem.Text : string.Empty;
             objPlayerAddress.City = txtCity.Text;
             objPlayerAddress.StateCodeID = Convert.ToInt64(ddlState.SelectedValue);
             objPlayerAddress.ZipCode = txtZipCode.Text;
@@ -817,6 +814,8 @@ namespace ATI.Loyalty.WebApp
             objPlayerAddress.UpdatedDate = DateTime.Now;
             objPlayerAddress.CreatedBy = _objSessionInfo.LoginName;
             objPlayerAddress.CreatedDate = DateTime.Now;
+            objPlayerAddress.State = objPlayerAddress.StateCodeID > 0 ? ddlState.SelectedItem.Text : "";
+            objPlayerAddress.Country = objPlayerAddress.CountryCodeID > 0 ? ddlCountry.SelectedItem.Text : "";
             if (chkTemporaryAddress.Checked && !string.IsNullOrEmpty(txtFromDate.Text) && !string.IsNullOrEmpty(txtToDate.Text))
             {
 
@@ -826,6 +825,7 @@ namespace ATI.Loyalty.WebApp
             }
             objPlayerAddress.Bad = chkBadMail.Checked;
             objPlayerAddress.OptIn = ChkOptin.Checked;
+            objPlayerAddress.ContactVerificationStatusId = !string.IsNullOrWhiteSpace(hdnVerificationStatus.Value) ? Convert.ToByte(hdnVerificationStatus.Value) : (byte)ContactVerificationStatusEnum.NOTVERIFIED;
             return objPlayerAddress;
         }
         private PlayerAddress FillAddressData(List<PlayerAddress> playerAddresses)
@@ -1243,6 +1243,33 @@ namespace ATI.Loyalty.WebApp
         {
             txtFromDate.Enabled = txtToDate.Enabled = isChecked;
             if (!isChecked) txtFromDate.Text = txtToDate.Text = string.Empty;
+        }
+
+        private bool IsAddressChanged(PlayerAddress newAddress)
+        {
+            bool isChanged = false;
+            if (Session[LstPlayerAddress] == null) { return true; }
+            PlayerAddress savedAddress = ((List<PlayerAddress>)Session[LstPlayerAddress]).FirstOrDefault();
+
+            try
+            {
+                if (newAddress != null && (savedAddress.Address1.Trim() != newAddress.Address1
+                        || savedAddress.Address2.Trim() != newAddress.Address2
+                        || savedAddress.City.Trim() != newAddress.City
+                        || savedAddress.CountryCodeID != newAddress.CountryCodeID
+                        || savedAddress.StateCodeID != newAddress.StateCodeID
+                        || savedAddress.ZipCode.Trim() != newAddress.ZipCode
+                        || savedAddress.ZipPlusFour != newAddress.ZipPlusFour))
+                {
+                    isChanged = true;
+                    newAddress.ContactVerificationStatusId = (byte)ContactVerificationStatusEnum.NOTVERIFIED;
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+            return isChanged;
         }
     }
 }

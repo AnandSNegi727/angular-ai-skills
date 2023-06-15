@@ -138,6 +138,7 @@
     </asp:ScriptManager>
     <div id="parent">
         <asp:HiddenField runat="server" ID="hdnPlayerEmailID" Visible="false" />
+        <asp:HiddenField runat="server" ID="hdnPlayerEmailVerificationStatus" Visible="false" />
         <div class="modal-body pt-1">
             <div class="row form-group">
                 <div class="col col-md">

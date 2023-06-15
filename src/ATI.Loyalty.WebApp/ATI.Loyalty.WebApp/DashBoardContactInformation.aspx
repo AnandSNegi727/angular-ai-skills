@@ -12,10 +12,10 @@
         }
 
         function ShowUpdateAddressContactPopup(id) {
-            showModelPopupWithSize('Update Contact Information - Address', 'UpdateContactInformationMail_PopUp.aspx?Child=0&id=' + id + '&Tag=ContactInfo', '', '380px', '900px');
+            showModelPopupWithSize('Update Contact Information - Address', 'UpdateContactInformationMail_PopUp.aspx?Child=0&id=' + id + '&Tag=ContactInfo', '', '440px', '900px');
         }
         function ShowUpdateEmailContactPopup(id) {
-            showModelPopupWithSize('Update Contact Information - Email', 'UpdateContactInformationEMail_PopUp.aspx?Child=0&id=' + id + '&Tag=ContactInfo', '', '280px', '900px');
+            showModelPopupWithSize('Update Contact Information - Email', 'UpdateContactInformationEMail_PopUp.aspx?Child=0&id=' + id + '&Tag=ContactInfo', '', '300px', '900px');
         }
         function ShowUpdateTelephoneContactPopup(id) {
             showModelPopup('Update Contact Information - Phone', 'UpdateTelephoneContactInfo_popup.aspx?Child=0&id=' + id + '&Tag=ContactInfo', '', '', '', '255px');
@@ -320,8 +320,7 @@
                                             Width="8%">
                                             <Header Text="Verified"></Header>
                                             <ItemTemplate>
-                                                <asp:Button ID="btnContactStatusVerified" runat="server" CssClass="btn btn-sm btn-success" ToolTip="Verified" Text="✔"/>
-                                            <asp:Button ID="btnContactStatusNotVerified" runat="server" CssClass="btn btn-sm btn-danger" text="X" Tooltip="Not Verified"/>
+                                                <asp:ImageButton id="ContactStatusButton" runat="server" ImageAlign="left" Enabled="false" Width="14px" Height="14px" />
                                             </ItemTemplate>
                                         </ig:TemplateDataField>
                                     </Columns>
@@ -369,8 +368,7 @@
                                             Width="8%">
                                             <Header Text="Verified"></Header>
                                             <ItemTemplate>
-                                                <asp:Button ID="btnContactStatusVerified" runat="server" CssClass="btn btn-sm btn-success" ToolTip="Verified" Text="✔"/>
-                                            <asp:Button ID="btnContactStatusNotVerified" runat="server" CssClass="btn btn-sm btn-danger" text="X" Tooltip="Not Verified"/>
+                                                 <asp:ImageButton id="ContactStatusButton" runat="server" ImageAlign="left" Enabled="false" Width="14px" Height="14px" />
                                             </ItemTemplate>
                                         </ig:TemplateDataField>
                                     </Columns>

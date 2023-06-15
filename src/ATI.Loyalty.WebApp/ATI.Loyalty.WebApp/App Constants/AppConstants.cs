@@ -254,6 +254,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
             public const string EMAIL = "EMAIL";
             public const string ENABLECONTACTVERIFICATION = "ENABLECONTACTVERIFICATION";
             public const string CONTACTVERIFICATIONSOURCE = "CONTACTVERIFICATIONSOURCE";
+            public const string CONTACTINFORMATIONADDRESSSOURCE = "CONTACTADDRESSUPDATE";
         }
 
     }

@@ -81,6 +81,13 @@ namespace ATI.Loyalty.WebApp
                                                                                   { AppConstants.Social,AppConstants.Lnk_Social},
                                                                                   { AppConstants.SMS,AppConstants.Lnk_SMS}
                                                                                  };
+
+        private const string VerifiedIconPath = @"/Images/VerifiedIcon.png";
+        private const string UnVerifedIconPath = @"/Images/UnverifiedIcon.png";
+        private const string VerifedToolTip = "Verified";
+        private const string UnVerifedToolTip = "Not Verified";
+
+
         #endregion
 
         #region Variables & Objects
@@ -203,17 +210,17 @@ namespace ATI.Loyalty.WebApp
             List<PlayerAddress> listPlayerAdd = UpdateContactInformationDAL.GetPlayerAddress(playerId);
             foreach (GridRecord rec in wdgPhysicalAddress.Rows)
             {
-                var btnVerify = (Button)rec.Items[10].FindControl("btnContactStatusVerified");
-                var btnNotVerify = (Button)rec.Items[10].FindControl("btnContactStatusNotVerified");
-                if (listPlayerAdd[rec.Index].ContactVerificationStatusId == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                var contactVerificationStatus = (ImageButton)rec.Items[10].FindControl("ContactStatusButton");
+                if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION && contactVerificationStatus != null
+                    && Convert.ToInt16(listPlayerAdd[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
                 {
-                    btnNotVerify.Style.Add("display", "none");
-                    btnVerify.Style.Add("display", "block");
+                    contactVerificationStatus.ImageUrl = VerifiedIconPath;
+                    contactVerificationStatus.ToolTip = VerifedToolTip;                    
                 }
                 else
                 {
-                    btnVerify.Style.Add("display", "none");
-                    btnNotVerify.Style.Add("display", "block");
+                    contactVerificationStatus.ImageUrl = UnVerifedIconPath;
+                    contactVerificationStatus.ToolTip = UnVerifedToolTip;
                 }
             }
         }
@@ -222,17 +229,17 @@ namespace ATI.Loyalty.WebApp
             List<PlayerEmail> listPlayerEmail = UpdateContactInformationDAL.GetAllEmail(_universalPlayerId);
             foreach (GridRecord rec in WdgEmailAddress.Rows)
             {
-                var btnVerify = (Button)rec.Items[5].FindControl("btnContactStatusVerified");
-                var btnNotVerify = (Button)rec.Items[5].FindControl("btnContactStatusNotVerified");
-                if (listPlayerEmail[rec.Index].ContactVerificationStatusId == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                var contactVerificationStatus = (ImageButton)rec.Items[5].FindControl("ContactStatusButton");
+                if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION && contactVerificationStatus != null
+                    && Convert.ToInt16(listPlayerEmail[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
                 {
-                    btnNotVerify.Style.Add("display", "none");
-                    btnVerify.Style.Add("display", "block");
+                    contactVerificationStatus.ImageUrl = VerifiedIconPath;
+                    contactVerificationStatus.ToolTip = VerifedToolTip;
                 }
                 else
                 {
-                    btnVerify.Style.Add("display", "none");
-                    btnNotVerify.Style.Add("display", "block");
+                    contactVerificationStatus.ImageUrl = UnVerifedIconPath;
+                    contactVerificationStatus.ToolTip = UnVerifedToolTip;
                 }
             }
         }
