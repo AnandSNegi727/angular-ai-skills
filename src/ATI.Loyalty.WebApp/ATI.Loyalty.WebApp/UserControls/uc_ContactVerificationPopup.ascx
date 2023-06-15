@@ -66,10 +66,11 @@
         $("#ContactVerificationPopup").modal({ backdrop: 'static', keyboard: false });
     }
 
-    function HideContactVerificationPopupModal() {        
+    function HideContactVerificationPopupModal() {       
         $('#ContactVerificationPopup').modal('hide');
         $('body').removeClass('modal-open');
-        $('.modal-backdrop').hide();
+        $('body').css('paddingRight', 0);
+        $('.modal-backdrop').remove();
     }
 
 </script>
