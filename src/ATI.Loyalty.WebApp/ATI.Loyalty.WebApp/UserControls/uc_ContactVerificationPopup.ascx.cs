@@ -282,7 +282,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         || errorCode == API_GENERIC_ERROR_CODE
                         || errorCode == ((int)System.Net.HttpStatusCode.BadRequest).ToString())
                     {
-                        isEnabled = false;
+                        isEnabled = false;                        
                     }
                     else
                     {
@@ -360,6 +360,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 List<string> errorCodes = GetResultCode(verifiedContact.VerificationResponse, ADDRESS_ERROR_START_STRING);
                 resultCode = string.Join(",", errorCodes);
+
+                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.InvalidAddress))) { contactBuilder = new StringBuilder(); }
+
                 remarks = GetRemarks(verifiedContact.VerificationResponse.ResultCode, true);
             }            
             return contactBuilder;
@@ -426,6 +429,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 List<string> errorCodes = GetResultCode(verifiedContact.VerificationResponse, EMAIL_ERROR_START_STRING);
                 resultCode = string.Join(",", errorCodes);
+
+                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.EmailError))) { contactBuilder = new StringBuilder(); }
+
                 remarks = GetRemarks(verifiedContact.VerificationResponse.ResultCode, false);
             }
             return contactBuilder;
