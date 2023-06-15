@@ -92,6 +92,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private string _action = string.Empty;
         private long SessionId = 0;
         private bool _archived = false;
+        private bool isChargelessCompPermission = false;
 
         private bool _Dap
         {
@@ -322,17 +323,17 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu SetBucketViewsName start");
                 SetBucketViewsName();
-                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu SetBucketViewsName end and SetPermission start");                
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu SetBucketViewsName end and SetPermission start");
                 SetPermission();
-                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu SetPermission end and InitializeAuthorizeModalPopup start");                
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu SetPermission end and InitializeAuthorizeModalPopup start");
                 InitializeAuthorizeModalPopup();
-                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu InitializeAuthorizeModalPopup end and BindddlAdjustCompEarning start");                
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu InitializeAuthorizeModalPopup end and BindddlAdjustCompEarning start");
                 BindddlAdjustCompEarning();
-                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlAdjustCompEarning end and BindddlTierReason start");                
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlAdjustCompEarning end and BindddlTierReason start");
                 BindddlTierReason();
-                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlTierReason end and BindddlLinkReason start");                
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlTierReason end and BindddlLinkReason start");
                 BindddlLinkReason();
-                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlLinkReason end and ShowAuthorizationPopup start");                
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlLinkReason end and ShowAuthorizationPopup start");
                 ShowAuthorizationPopup();
                 LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu ShowAuthorizationPopup end");
             }
@@ -352,12 +353,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
             }
 
-            
+
             AddNavLinkClassToAllLink(navigatePath);
-            
+
             LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu ShowHideProfitabilityOption start");
             this.ShowHideProfitabilityOption();
-            LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu ShowHideProfitabilityOption end and DisplayOverride start");            
+            LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu ShowHideProfitabilityOption end and DisplayOverride start");
             DisplayOverride();
             LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu DisplayOverride end");
             LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu Page_load end");
@@ -462,7 +463,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 case "21":
                     Redirect("DashboardViewDiscountDetails.aspx");
                     break;
-                
+
 
                 case "23":
                     //ifrContent.Attributes.Add("src", "DashboardPointTransaction.aspx");
@@ -814,7 +815,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 if (Archived || _Dap)
                 {
-                    alnkContactInformation.Attributes.Add("onclick", $"showModelPopup('CONTACT INFORMATION','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");                    
+                    alnkContactInformation.Attributes.Add("onclick", $"showModelPopup('CONTACT INFORMATION','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
                 }
 
                 #endregion
@@ -1520,10 +1521,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                     GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
                     GroupPermissionInfo objGroupPermissionInfo;
                     objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(adsgroup.ToString(), Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+                    isChargelessCompPermission = objGroupPermissionInfo.ISSUECASHLESSCOMP;
                     if (objGroupPermissionInfo != null && (objGroupPermissionInfo.INACTIVEACCOUNTAUTH || (OverRideType)overridetype.OverrideTypeId == OverRideType.IssueComp) && objUserSessionInfo.Userid != objSessionInfoNew.LoginName)
                     {
                         // below are used for secondary authrozation
-
                         if ((OverRideType)overridetype.OverrideTypeId == OverRideType.IssueComp)
                         {
                             // Getting secondary user details
@@ -1920,7 +1921,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 _timeZoneWrapper = new TimeZoneWrapper();
                 long.TryParse(func.CompIssueInfo.PropertyId, out long propertyId);
                 var gamingDate = _timeZoneWrapper.GetPropertyGamingDate(propertyId, DateTimeOffset.Now);
-                var adgroupCompLimitDetails = (new OutletDAL()).GetPlayerCompLimits(playerId, func.CompIssueInfo.SupervisorAdGroupIds, func.CompIssueInfo.BucketViewId, gamingDate, func.CompIssueInfo.SupervisorUserId);
+                var adgroupCompLimitDetails = (new OutletDAL()).GetPlayerCompLimits(playerId, func.CompIssueInfo.SupervisorAdGroupIds, func.CompIssueInfo.BucketViewId, gamingDate, func.CompIssueInfo.SupervisorUserId);                
 
                 decimal userRemainingLimit = adgroupCompLimitDetails != null && adgroupCompLimitDetails.Count > 0 ? adgroupCompLimitDetails.Where(item => item.CompDollarUserLimitOverride == true).OrderByDescending(item => item.CompDollarUserLimit).FirstOrDefault()?.CompDollarUserLimit ?? 0 : 0;
                 decimal guestRemainingimit = adgroupCompLimitDetails != null && adgroupCompLimitDetails.Count > 0 ? adgroupCompLimitDetails.Where(item => item.CompDollarGuestLimitOverride == true).OrderByDescending(item => item.CompDollarGuestLimit).FirstOrDefault()?.CompDollarGuestLimit ?? 0 : 0;
@@ -1959,7 +1960,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     lblError.Text = NEGATIVE_LIMIT_REACHED;
                 }
-                else if (isChargeless && !objGroupPermission.ISSUECASHLESSCOMP)
+                else if (isChargeless && !isChargelessCompPermission)
                 {
                     lblError.Text = CHARGELESSCOMP_PERMISSION;
                 }

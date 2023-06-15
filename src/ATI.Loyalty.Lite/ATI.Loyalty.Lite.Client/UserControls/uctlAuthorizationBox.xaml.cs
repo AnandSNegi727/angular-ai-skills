@@ -115,7 +115,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 ClientManager.SecondaryAuthUser = string.Empty;
                 List<propertyIdDet> allowedProperties;
-                List<ADGroupFunctions> functions;
+                List<ADGroupFunctions> functions = new List<ADGroupFunctions>();
                 List<string> adGroups = new List<string>();
                 int sessionUserId = 0;
                 // password required but nothing entered
@@ -254,7 +254,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         App.CompIssueInfo.SupervisorComments = App.Comment;
                         App.CompIssueInfo.UserId = sessionUserId;
                         //success = IssueComp(App.IsComp, UserIDTextBox.Text, string.Join(",", adGroups), App.CompValue, App.CompAvailable);
-                        success = IssueComp(App.CompValue, App.CompAvailable, App.IsChargelessComp);
+                        var isChargelessPermission = functions?.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ISSUECASHLESSCOMP") != null;
+                        success = IssueComp(App.CompValue, App.CompAvailable, App.IsChargelessComp, isChargelessPermission);
                     }
                     else
                     {
@@ -607,7 +608,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// </summary>
         /// <param name="compValue">The comp value.</param>
         /// <param name="compAvailable">The comp available.</param>
-        private bool IssueComp(decimal compValue, decimal compAvailable, bool isChargelessComp)
+        private bool IssueComp(decimal compValue, decimal compAvailable, bool isChargelessComp, bool isChargelessPermission)
         {
             bool success = false;
             try
@@ -621,8 +622,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 decimal guestRemainingimit = adgroupCompLimitDetails != null && adgroupCompLimitDetails.Count > 0 ? adgroupCompLimitDetails.Where(item => item.CompDollarGuestLimitOverride == true).OrderByDescending(item => item.CompDollarGuestLimit).FirstOrDefault()?.CompDollarGuestLimit ?? 0 : 0;
                 decimal transactionLimit = adgroupCompLimitDetails != null && adgroupCompLimitDetails.Count > 0 ? adgroupCompLimitDetails.Where(item => item.CompDollarLimitOverride == true).OrderByDescending(item => item.CompDollarLimit).FirstOrDefault()?.CompDollarLimit ?? 0 : 0;
                 decimal negativeLimit = adgroupCompLimitDetails != null && adgroupCompLimitDetails.Count > 0 ? adgroupCompLimitDetails.Where(item => item.CompDollarNegativeLimitOverride == true).OrderByDescending(item => item.CompDollarNegativeLimit).FirstOrDefault()?.CompDollarNegativeLimit ?? 0 : 0;
-
-                ADGroupFunctions functionIssueChargelessComp = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ISSUECASHLESSCOMP");
 
                 if (compValue <= transactionLimit && transactionLimit == 0 && App.PerTransactionLimitExhausted)
                 {
@@ -656,7 +655,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     lblErrors.Text = NEGATIVE_LIMIT_REACHED;
                 }
-                else if (isChargelessComp && functionIssueChargelessComp == null)
+                else if (isChargelessComp && !isChargelessPermission)
                 {
                     lblErrors.Text = CHARGELESSCOMP_PERMISSION;
                 }
