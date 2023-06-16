@@ -83,8 +83,8 @@ namespace ATI.Loyalty.WebApp
                                                                                   { AppConstants.SMS,AppConstants.Lnk_SMS}
                                                                                  };
 
-        
 
+        private const string ContactVerifcationColumn = "ContactVerifcationStatusID";
 
         #endregion
 
@@ -205,39 +205,50 @@ namespace ATI.Loyalty.WebApp
         protected void wdgPhysicalAddress_InitializeRow(object sender, RowEventArgs e)
         {
             Int64 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
-            List<PlayerAddress> listPlayerAdd = UpdateContactInformationDAL.GetPlayerAddress(playerId);
-            foreach (GridRecord rec in wdgPhysicalAddress.Rows)
+
+            wdgPhysicalAddress.Columns[ContactVerifcationColumn].Hidden = StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION;
+
+            if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
             {
-                var contactVerificationStatus = (ImageButton)rec.Items[10].FindControl("ContactStatusButton");
-                if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION && contactVerificationStatus != null
-                    && Convert.ToInt16(listPlayerAdd[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                List<PlayerAddress> listPlayerAdd = UpdateContactInformationDAL.GetPlayerAddress(playerId);                
+                foreach (GridRecord rec in wdgPhysicalAddress.Rows)
                 {
-                    contactVerificationStatus.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
-                    contactVerificationStatus.ToolTip = ContactVerificationConstant.VerifedToolTip;                    
-                }
-                else
-                {
-                    contactVerificationStatus.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
-                    contactVerificationStatus.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                    var contactVerificationStatus = (ImageButton)rec.Items[10].FindControl("ContactStatusButton");
+                    if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION && contactVerificationStatus != null
+                        && Convert.ToInt16(listPlayerAdd[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                    {
+                        contactVerificationStatus.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
+                        contactVerificationStatus.ToolTip = ContactVerificationConstant.VerifedToolTip;
+                    }
+                    else
+                    {
+                        contactVerificationStatus.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
+                        contactVerificationStatus.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                    }
                 }
             }
         }
         protected void WdgEmailAddress_InitializeRow(object sender, RowEventArgs e)
         {
-            List<PlayerEmail> listPlayerEmail = UpdateContactInformationDAL.GetAllEmail(_universalPlayerId);
-            foreach (GridRecord rec in WdgEmailAddress.Rows)
+            wdgPhysicalAddress.Columns[ContactVerifcationColumn].Hidden = StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION;
+
+            if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
             {
-                var contactVerificationStatus = (ImageButton)rec.Items[5].FindControl("ContactStatusButton");
-                if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION && contactVerificationStatus != null
-                    && Convert.ToInt16(listPlayerEmail[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                List<PlayerEmail> listPlayerEmail = UpdateContactInformationDAL.GetAllEmail(_universalPlayerId);
+                foreach (GridRecord rec in WdgEmailAddress.Rows)
                 {
-                    contactVerificationStatus.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
-                    contactVerificationStatus.ToolTip = ContactVerificationConstant.VerifedToolTip;
-                }
-                else
-                {
-                    contactVerificationStatus.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
-                    contactVerificationStatus.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                    var contactVerificationStatus = (ImageButton)rec.Items[5].FindControl("ContactStatusButton");
+                    if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION && contactVerificationStatus != null
+                        && Convert.ToInt16(listPlayerEmail[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                    {
+                        contactVerificationStatus.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
+                        contactVerificationStatus.ToolTip = ContactVerificationConstant.VerifedToolTip;
+                    }
+                    else
+                    {
+                        contactVerificationStatus.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
+                        contactVerificationStatus.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                    }
                 }
             }
         }
