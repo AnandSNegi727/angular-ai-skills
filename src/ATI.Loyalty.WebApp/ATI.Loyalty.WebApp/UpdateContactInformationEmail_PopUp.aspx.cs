@@ -17,9 +17,6 @@ using System.Reflection;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
-using ATI.Loyalty.WebApp.UserControls;
-using PlayerInfoService;
-using SubSonic.Extensions;
 using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using ATI.Loyalty.WebApp.Entity.Enums;
 
