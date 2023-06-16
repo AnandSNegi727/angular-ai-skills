@@ -347,24 +347,34 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             if (verifiedContact != null && verifiedContact.VerificationResponse != null)
             {
-                var address = verifiedContact.VerificationResponse.Address;
-                if(address != null)
+                List<string> errorCodes = GetResultCode(verifiedContact.VerificationResponse, ADDRESS_ERROR_START_STRING);
+                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.InvalidAddress)))
                 {
-                    if (!string.IsNullOrWhiteSpace(address.Address1)) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
-                    if (!string.IsNullOrWhiteSpace(address.Address2)) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
-                    if (!string.IsNullOrWhiteSpace(address.City)) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
-                    if (!string.IsNullOrWhiteSpace(address.StateFullName)) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
-                    if (!string.IsNullOrWhiteSpace(address.Country)) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
-                    if (!string.IsNullOrWhiteSpace(address.PostalCode)) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
+                    contactBuilder = new StringBuilder();
+                    errorCodes = errorCodes.Where(e => e.Equals(VerificationErrorCode.InvalidAddress)).ToList();                    
+                }
+                else
+                {
+                    var address = verifiedContact.VerificationResponse.Address;
+                    if (address != null)
+                    {
+                        if (!string.IsNullOrWhiteSpace(address.Address1)) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
+                        if (!string.IsNullOrWhiteSpace(address.Address2)) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
+                        if (!string.IsNullOrWhiteSpace(address.City)) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
+                        if (!string.IsNullOrWhiteSpace(address.StateFullName)) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
+                        if (!string.IsNullOrWhiteSpace(address.Country)) { contactBuilder.Append($"{nameof(address.Country)} - {address.Country}").AppendLine(); }
+                        if (!string.IsNullOrWhiteSpace(address.PostalCode)) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
+                    }
                 }
 
-                List<string> errorCodes = GetResultCode(verifiedContact.VerificationResponse, ADDRESS_ERROR_START_STRING);
+                remarks = GetRemarks(string.Join(",", errorCodes), true);
                 resultCode = string.Join(",", errorCodes);
-
-                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.InvalidAddress))) { contactBuilder = new StringBuilder(); }
-
-                remarks = GetRemarks(verifiedContact.VerificationResponse.ResultCode, true);
-            }            
+            }
+            else
+            {
+                remarks = verifiedContact.ErrorMessage;
+                resultCode = verifiedContact.ErrorCode;
+            }
             return contactBuilder;
         }
 
@@ -420,19 +430,27 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (verificationResponses.IsNullOrEmpty()) return contactBuilder;
             var verifiedContact = verificationResponses.Where(v => v.VerificationResponse.RefrenceNumber != null && v.VerificationResponse.RefrenceNumber.Contains(controlName.Replace(EmailControl, string.Empty)))?.FirstOrDefault();
 
-            if (verifiedContact != null && verifiedContact.VerificationResponse != null)
-            {               
-                if (!verifiedContact.VerificationResponse.Email.IsNullOrEmpty())
+            if (verifiedContact != null && verifiedContact.Success &&
+                verifiedContact.VerificationResponse != null && !string.IsNullOrWhiteSpace(verifiedContact.VerificationResponse.Email))
+            {
+                List<string> errorCodes = GetResultCode(verifiedContact.VerificationResponse, EMAIL_ERROR_START_STRING);
+                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.EmailError) || e.Equals(VerificationErrorCode.EmailNotFound)))
+                {
+                    contactBuilder = new StringBuilder();
+                    errorCodes = errorCodes.Where(e => e.Equals(VerificationErrorCode.EmailError) || e.Equals(VerificationErrorCode.EmailNotFound)).ToList();                    
+                }
+                else
                 {
                     contactBuilder.Append($"{verifiedContact.VerificationResponse.Email}").AppendLine();
                 }
 
-                List<string> errorCodes = GetResultCode(verifiedContact.VerificationResponse, EMAIL_ERROR_START_STRING);
+                remarks = GetRemarks(string.Join(",", errorCodes), false);
                 resultCode = string.Join(",", errorCodes);
-
-                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.EmailError))) { contactBuilder = new StringBuilder(); }
-
-                remarks = GetRemarks(verifiedContact.VerificationResponse.ResultCode, false);
+            }
+            else
+            {
+                resultCode = verifiedContact.ErrorCode;
+                remarks = verifiedContact.ErrorMessage;
             }
             return contactBuilder;
         }
