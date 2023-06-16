@@ -3299,7 +3299,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                 });
 
-                if (playerAddresses.Any(p => !p.AddressType.IsNullOrEmpty())
+                if (playerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !string.IsNullOrEmpty(p.Address1))
                     || playerEmails.Any(e => !e.EmailTypeDesc.IsNullOrEmpty()))
                 {
                     ClientManager.PlayerAddresses = playerAddresses ?? new List<PlayerAddress>();

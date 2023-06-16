@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 
 namespace ATI.Loyalty.Lite.Entity
 {
@@ -26,7 +22,7 @@ namespace ATI.Loyalty.Lite.Entity
             public const string ADDRESS = "ADDRESS";
             public const string EMAIL = "EMAIL";
             public const string ENABLECONTACTVERIFICATION = "ENABLECONTACTVERIFICATION";
-            public const string API_ERROR_GENERIC_MSSAGE = "An error has occurred.";
+            public const string API_ERROR_GENERIC_MSSAGE = "Service Unavailable";
             public const string API_ERROR_GENERIC_CODE = "G";
         }
 

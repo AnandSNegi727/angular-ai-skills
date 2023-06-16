@@ -358,6 +358,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = false;
             long EnrollmentemailId = 0;
+            verificationStatusId = verificationStatusId == 0 ? (byte)ContactVerificationStatusEnum.NOTVERIFIED : verificationStatusId;
+
             try
             {
                 if (Convert.ToString(lblhidnvalue.Content) != "delete")
