@@ -33,7 +33,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private const string OKANDENROLL = "Ok & Enroll";
         private const string OKANDUPDATE = "Ok & Update";        
-        private const string API_ERROR_GENERIC_MSSAGE = "Some error occured";
+        private const string API_ERROR_GENERIC_MSSAGE = "Service Unavailable";
         private const string EmailControl = "ucPlayerEmail";
         private const string AddressControl = "ucPlayerAddress";
         private const string ADDRESS_ERROR_START_STRING = "A";
@@ -277,7 +277,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         || errorCode == VerificationErrorCode.ProviderServiceError
                         || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError
                         || errorCode == VerificationErrorCode.NonSupportedCountry
-                        || errorCode == VerificationErrorCode.UnknownStatus
+                        || errorCode == VerificationErrorCode.EmailNotFound
                         || errorCode == VerificationErrorCode.EmailError
                         || errorCode == API_GENERIC_ERROR_CODE
                         || errorCode == ((int)System.Net.HttpStatusCode.BadRequest).ToString())
