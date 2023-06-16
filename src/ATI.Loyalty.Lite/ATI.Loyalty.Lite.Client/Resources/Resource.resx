@@ -279,4 +279,7 @@
   <data name="VOID_DCOMP_DISABLED" xml:space="preserve">
     <value>User do not have permission to Void  Discretionary Comp.</value>
   </data>
+  <data name="CHARGELESSCOMP_PERMISSION" xml:space="preserve">
+    <value>User doesn't have permission to Issue Cashless Comp.</value>
+  </data>
 </root>
