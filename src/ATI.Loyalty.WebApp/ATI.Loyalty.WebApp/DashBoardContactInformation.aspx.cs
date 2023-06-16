@@ -25,6 +25,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Utility;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using ATI.Loyalty.WebApp.Entity.Enums;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -82,10 +83,7 @@ namespace ATI.Loyalty.WebApp
                                                                                   { AppConstants.SMS,AppConstants.Lnk_SMS}
                                                                                  };
 
-        private const string VerifiedIconPath = @"/Images/VerifiedIcon.png";
-        private const string UnVerifedIconPath = @"/Images/UnverifiedIcon.png";
-        private const string VerifedToolTip = "Verified";
-        private const string UnVerifedToolTip = "Not Verified";
+        
 
 
         #endregion
@@ -214,13 +212,13 @@ namespace ATI.Loyalty.WebApp
                 if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION && contactVerificationStatus != null
                     && Convert.ToInt16(listPlayerAdd[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
                 {
-                    contactVerificationStatus.ImageUrl = VerifiedIconPath;
-                    contactVerificationStatus.ToolTip = VerifedToolTip;                    
+                    contactVerificationStatus.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
+                    contactVerificationStatus.ToolTip = ContactVerificationConstant.VerifedToolTip;                    
                 }
                 else
                 {
-                    contactVerificationStatus.ImageUrl = UnVerifedIconPath;
-                    contactVerificationStatus.ToolTip = UnVerifedToolTip;
+                    contactVerificationStatus.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
+                    contactVerificationStatus.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
                 }
             }
         }
@@ -233,13 +231,13 @@ namespace ATI.Loyalty.WebApp
                 if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION && contactVerificationStatus != null
                     && Convert.ToInt16(listPlayerEmail[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
                 {
-                    contactVerificationStatus.ImageUrl = VerifiedIconPath;
-                    contactVerificationStatus.ToolTip = VerifedToolTip;
+                    contactVerificationStatus.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
+                    contactVerificationStatus.ToolTip = ContactVerificationConstant.VerifedToolTip;
                 }
                 else
                 {
-                    contactVerificationStatus.ImageUrl = UnVerifedIconPath;
-                    contactVerificationStatus.ToolTip = UnVerifedToolTip;
+                    contactVerificationStatus.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
+                    contactVerificationStatus.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
                 }
             }
         }

@@ -23,6 +23,7 @@ using System.Reflection;
 using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.WebApp.Entity.Enums;
 using ATI.Loyalty.WebApp.Business.DAL;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -31,10 +32,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
         private const Int64 USA = 253;
         private const string Validation_Error = "ValidationError";
-        private const string VerifiedIconPath = @"~/Images/VerifiedIcon.png";
-        private const string UnVerifedIconPath = @"~/Images/UnverifiedIcon.png";
-        private const string UnVerifiedConst = "Not Verified";
-
+        
         private SessionInfo _objSessionInfo = new SessionInfo();
         public RadioButton Prefered { get { return rbtPerferred; } }
         public CheckBox OptIn { get { return chkOptIn; } }
@@ -577,15 +575,15 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     switch (status.Id)
                     {
                         case (byte)ContactVerificationStatusEnum.VERIFIED:
-                            ContactStatusButton.ImageUrl = VerifiedIconPath;
+                            ContactStatusButton.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
                             ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
                             ContactStatusLbl.ForeColor = System.Drawing.Color.Green;
                             break;
 
                         default:
-                            ContactStatusButton.ImageUrl = UnVerifedIconPath;
+                            ContactStatusButton.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
                             status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED)).FirstOrDefault();
-                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status != null ? status.StatusDesc : UnVerifiedConst;
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status != null ? status.StatusDesc : ContactVerificationConstant.UnVerifiedToolTip;
                             ContactStatusLbl.ForeColor = System.Drawing.Color.Red;
                             break;
                     }
