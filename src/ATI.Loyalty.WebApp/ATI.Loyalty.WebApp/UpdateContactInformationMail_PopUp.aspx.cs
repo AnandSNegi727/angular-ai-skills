@@ -389,39 +389,8 @@ namespace ATI.Loyalty.WebApp
                 wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                 objPlayerAddress = FillAddressData(playerAddresses);
 
-                if (IsEditMode())
-                {
-                    strMsg = "updated.";
-                    objPlayerAddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
-                    objPlayerAddress.userId = _objSessionInfo.LoginName;
-                    objPlayerAddress.authorizerID = null;
+                strMsg = AddUpdateAddress(objPlayerAddress, count, TotalAddress, ref AddressID, ref PermanetAddress);
 
-                    if ((TotalAddress == 1 && !objPlayerAddress.IsTempAddress) || TotalAddress > 1)
-                    {
-                        AddressID = UpdateContactInformationDAL.UpdateContactInformationMailDefault(objPlayerAddress);
-                    }
-                    else
-                        PermanetAddress = 1;
-                }
-                else
-                {
-                    strMsg = "inserted.";
-                    objPlayerAddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
-                    objPlayerAddress.userId = _objSessionInfo.LoginName;
-                    objPlayerAddress.authorizerID = null;
-                    if (TotalAddress == 0)
-                    {
-                        if (!objPlayerAddress.IsTempAddress)
-                            AddressID = UpdateContactInformationDAL.InsertContactInformationMailDefault(objPlayerAddress);
-                        else
-                            PermanetAddress = 1;
-                    }
-                    else if (count <= TotalAddress)
-                        AddressID = UpdateContactInformationDAL.InsertContactInformationMailDefault(objPlayerAddress);
-                    else
-                        PermanetAddress = 1;
-
-                }
                 if (objPlayerAddress.Bad)
                 {
                     ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(objPlayerAddress.ID, GlobalConstants.ADDRESS, lstPhysicalAddress);
@@ -475,6 +444,58 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
 
+        }
+
+        private string AddUpdateAddress(PlayerAddress objPlayerAddress, int count, int TotalAddress, ref long AddressID, ref long PermanetAddress)
+        {
+            string strMsg;
+
+            if (IsEditMode())
+            {
+                strMsg = UpdateAddress(objPlayerAddress, TotalAddress, ref AddressID, ref PermanetAddress);
+            }
+            else
+            {
+                strMsg = AddAddress(objPlayerAddress, count, TotalAddress, ref AddressID, ref PermanetAddress);
+
+            }
+
+            return strMsg;
+        }
+
+        private string AddAddress(PlayerAddress objPlayerAddress, int count, int TotalAddress, ref long AddressID, ref long PermanetAddress)
+        {
+            string strMsg = "inserted.";
+            objPlayerAddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+            objPlayerAddress.userId = _objSessionInfo.LoginName;
+            objPlayerAddress.authorizerID = null;
+
+            if ((TotalAddress == 0 && !objPlayerAddress.IsTempAddress) || count <= TotalAddress)
+            {
+                AddressID = UpdateContactInformationDAL.InsertContactInformationMailDefault(objPlayerAddress);
+            }
+            else
+            {
+                PermanetAddress = 1;
+            }
+
+            return strMsg;
+        }
+
+        private string UpdateAddress(PlayerAddress objPlayerAddress, int TotalAddress, ref long AddressID, ref long PermanetAddress)
+        {
+            string strMsg = "updated.";
+            objPlayerAddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+            objPlayerAddress.userId = _objSessionInfo.LoginName;
+            objPlayerAddress.authorizerID = null;
+
+            if ((TotalAddress == 1 && !objPlayerAddress.IsTempAddress) || TotalAddress > 1)
+            {
+                AddressID = UpdateContactInformationDAL.UpdateContactInformationMailDefault(objPlayerAddress);
+            }
+            else
+                PermanetAddress = 1;
+            return strMsg;
         }
         #region pop up
 

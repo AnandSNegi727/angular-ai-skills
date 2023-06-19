@@ -316,7 +316,7 @@
                                                 <asp:CheckBox ID="chkBad" runat="server" Checked='<%# Eval("Bad") %>' />
                                             </ItemTemplate>
                                         </ig:TemplateDataField>
-                                        <ig:TemplateDataField Key="ContactVerifcationStatusID"
+                                        <ig:TemplateDataField Key="ContactVerificationStatusID"
                                             Width="8%">
                                             <Header Text="Verified"></Header>
                                             <ItemTemplate>
@@ -364,7 +364,7 @@
                                         <ig:BoundDataField Key="ContactStatusDesc" DataFieldName="ContactStatusDesc" Width="14%">
                                             <Header Text="Contact Status"></Header>
                                         </ig:BoundDataField>
-                                        <ig:TemplateDataField Key="ContactVerifcationStatusID"
+                                        <ig:TemplateDataField Key="ContactVerificationStatusID"
                                             Width="8%">
                                             <Header Text="Verified"></Header>
                                             <ItemTemplate>
