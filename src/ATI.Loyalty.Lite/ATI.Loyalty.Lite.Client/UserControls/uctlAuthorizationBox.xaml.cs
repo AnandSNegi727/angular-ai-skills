@@ -115,7 +115,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 ClientManager.SecondaryAuthUser = string.Empty;
                 List<propertyIdDet> allowedProperties;
-                List<ADGroupFunctions> functions;
+                List<ADGroupFunctions> functions = new List<ADGroupFunctions>();
                 List<string> adGroups = new List<string>();
                 int sessionUserId = 0;
                 // password required but nothing entered
@@ -135,9 +135,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     return;
                 }
                 // password required something entered
-                 if ((PasswordRequiredTextBlock.Visibility == Visibility.Visible ||
-                         // password visible not required something entered (validate)
-                         (PasswordTextBox.Visibility == Visibility.Visible && PasswordTextBox.Password.Trim() != string.Empty)))
+                if ((PasswordRequiredTextBlock.Visibility == Visibility.Visible ||
+                        // password visible not required something entered (validate)
+                        (PasswordTextBox.Visibility == Visibility.Visible && PasswordTextBox.Password.Trim() != string.Empty)))
                 {
                     if (UserIDTextBox.Visibility == Visibility.Visible)
                         ClientManager.SecondaryAuthUser = UserIDTextBox.Text;
@@ -242,7 +242,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     ClientManager.ValidateComments = null;
                 }
 
-               
+
                 bool success = true;
                 if (AuthorizationConfirmed != null)
                 {
@@ -254,7 +254,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         App.CompIssueInfo.SupervisorComments = App.Comment;
                         App.CompIssueInfo.UserId = sessionUserId;
                         //success = IssueComp(App.IsComp, UserIDTextBox.Text, string.Join(",", adGroups), App.CompValue, App.CompAvailable);
-                        success = IssueComp(App.CompValue, App.CompAvailable, App.IsChargelessComp);
+                        var isChargelessPermission = functions?.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ISSUECASHLESSCOMP") != null;
+                        success = IssueComp(App.CompValue, App.CompAvailable, App.IsChargelessComp, isChargelessPermission);
                     }
                     else
                     {
@@ -607,7 +608,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// </summary>
         /// <param name="compValue">The comp value.</param>
         /// <param name="compAvailable">The comp available.</param>
-        private bool IssueComp(decimal compValue, decimal compAvailable, bool isChargelessComp)
+        private bool IssueComp(decimal compValue, decimal compAvailable, bool isChargelessComp, bool isChargelessPermission)
         {
             bool success = false;
             try
@@ -653,6 +654,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 else if (!isChargelessComp && compAvailable - compValue < (negativeLimit * -1))
                 {
                     lblErrors.Text = NEGATIVE_LIMIT_REACHED;
+                }
+                else if (isChargelessComp && !isChargelessPermission)
+                {
+                    lblErrors.Text = CHARGELESSCOMP_PERMISSION;
                 }
                 else
                 {

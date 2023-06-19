@@ -178,6 +178,15 @@ namespace ATI.Loyalty.WebApp.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to User doesn&apos;t have permission to Issue Cashless Comp..
+        /// </summary>
+        internal static string CHARGELESSCOMP_PERMISSION {
+            get {
+                return ResourceManager.GetString("CHARGELESSCOMP_PERMISSION", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Error while saving the Comp/Dcomp Limits..
         /// </summary>
         internal static string COMP_LIMITS_ERROR {

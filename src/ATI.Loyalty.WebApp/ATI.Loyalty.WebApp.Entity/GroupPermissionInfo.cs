@@ -3741,5 +3741,9 @@ namespace ATI.Loyalty.WebApp.Entity
         /// Allow to manage Groups and Rewards
         /// </summary>
         public bool GROUPMANAGEMENT { get; set; }
+        /// <summary>
+        /// Allow to issue chargeless comp
+        /// </summary>
+        public bool ISSUECASHLESSCOMP { get; set; }
     }
 }
