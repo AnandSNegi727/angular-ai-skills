@@ -84,7 +84,7 @@ namespace ATI.Loyalty.WebApp
                                                                                  };
 
 
-        private const string ContactVerificationColumn = "ContactVerificationStatusID";
+        private const string ContactVerificationColumn = "ContactVerificationStatusId";
 
         #endregion
 
@@ -206,7 +206,7 @@ namespace ATI.Loyalty.WebApp
         {
             Int64 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
 
-            wdgPhysicalAddress.Columns[ContactVerificationColumn].Hidden = StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION;
+            wdgPhysicalAddress.Columns[ContactVerificationColumn].Hidden = !StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION;
 
             if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
             {
@@ -237,7 +237,7 @@ namespace ATI.Loyalty.WebApp
         }
         protected void WdgEmailAddress_InitializeRow(object sender, RowEventArgs e)
         {
-            wdgPhysicalAddress.Columns[ContactVerificationColumn].Hidden = StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION;
+            WdgEmailAddress.Columns[ContactVerificationColumn].Hidden = !StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION;
 
             if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
             {
