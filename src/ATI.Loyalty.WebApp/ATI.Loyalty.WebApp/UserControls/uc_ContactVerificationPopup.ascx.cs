@@ -32,7 +32,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         #region Constants
 
         private const string OKANDENROLL = "Ok & Enroll";
-        private const string OK = "Ok";        
+        private const string OKANDUPDATE = "Ok & Update";        
         private const string API_ERROR_GENERIC_MSSAGE = "Some error occured";
         private const string EmailControl = "ucPlayerEmail";
         private const string AddressControl = "ucPlayerAddress";
@@ -104,7 +104,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 else
                 {
-                    btnOkContactVerification.Text = OK;
+                    btnOkContactVerification.Text = OKANDUPDATE;
                 }
             }
             catch (Exception ex)
@@ -173,7 +173,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
 
                 if (Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] != null &&
-                    Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE].ToString().Equals(ContactVerificationConstant.ENROLL, StringComparison.CurrentCultureIgnoreCase))
+                    Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE].ToString().IsIn(ContactVerificationConstant.ENROLL, ContactVerificationConstant.EDIT))
                 {
                     var enrollPlayer = (EnrollNewPlayer)this.Page;
                     enrollPlayer.IgnoreAndSave(playerAddresses, playerEmails);
@@ -282,7 +282,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         || errorCode == API_GENERIC_ERROR_CODE
                         || errorCode == ((int)System.Net.HttpStatusCode.BadRequest).ToString())
                     {
-                        isEnabled = false;
+                        isEnabled = false;                        
                     }
                     else
                     {
@@ -360,6 +360,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 List<string> errorCodes = GetResultCode(verifiedContact.VerificationResponse, ADDRESS_ERROR_START_STRING);
                 resultCode = string.Join(",", errorCodes);
+
+                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.InvalidAddress))) { contactBuilder = new StringBuilder(); }
+
                 remarks = GetRemarks(verifiedContact.VerificationResponse.ResultCode, true);
             }            
             return contactBuilder;
@@ -367,6 +370,8 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private static List<string> GetResultCode(VerificationResponse verifiedContact, string controlName)
         {
+            verifiedContact.ResultCode = string.IsNullOrEmpty(verifiedContact.ResultCode) ? string.Empty : verifiedContact.ResultCode;           
+
             var errorCodes = verifiedContact.ResultCode.Split(',').ToList();
             if (errorCodes.Any(a => a.StartsWith(GENERIC_ERROR_CODE)))
             {
@@ -424,6 +429,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 List<string> errorCodes = GetResultCode(verifiedContact.VerificationResponse, EMAIL_ERROR_START_STRING);
                 resultCode = string.Join(",", errorCodes);
+
+                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.EmailError))) { contactBuilder = new StringBuilder(); }
+
                 remarks = GetRemarks(verifiedContact.VerificationResponse.ResultCode, false);
             }
             return contactBuilder;

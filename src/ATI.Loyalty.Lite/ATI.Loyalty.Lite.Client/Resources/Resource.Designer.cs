@@ -88,6 +88,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cannot be selected as preferred/opt-in/ global preference for bad status.
+        /// </summary>
+        internal static string BAD_STATUS_CANNOT_BE_SELECTED {
+            get {
+                return ResourceManager.GetString("BAD_STATUS_CANNOT_BE_SELECTED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Pin cannot be a combination of month or day or year of player&apos;s Birth-date..
         /// </summary>
         internal static string BDayCombinationPinValidationMsg {
@@ -97,11 +106,11 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cannot be selected as preferred/opt-in/ global preference for bad status.
+        ///   Looks up a localized string similar to User doesn&apos;t have permission to Issue Cashless Comp..
         /// </summary>
-        internal static string BAD_STATUS_CANNOT_BE_SELECTED {
+        internal static string CHARGELESSCOMP_PERMISSION {
             get {
-                return ResourceManager.GetString("BAD_STATUS_CANNOT_BE_SELECTED", resourceCulture);
+                return ResourceManager.GetString("CHARGELESSCOMP_PERMISSION", resourceCulture);
             }
         }
         

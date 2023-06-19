@@ -11,7 +11,7 @@
                     <div class="modal-body">
                         <asp:Panel ID="pnlContactVerification" runat="server" CssClass="pnlEUniversalLimits mt-2">
 
-                            <div class="row" style="width: 810px; max-height:800px;overflow-y:scroll;">
+                            <div class="row" style="width: 810px; max-height:500px;overflow-y:auto;">
                                 <div class="col-12 col-md-12">
                                     <asp:GridView ID="gvContactVerification" runat="server" RowStyle-Wrap="true" GridLines="None" OnRowDataBound="gvContactVerification_RowDataBound"
                                         AutoGenerateColumns="false" CssClass="table table-head-fixed text-nowrap" ShowHeaderWhenEmpty="true">
@@ -23,12 +23,12 @@
                                         </EmptyDataTemplate>
                                         <Columns>      
                                             <asp:BoundField HeaderText="" DataField="ReferenceNumber" HeaderStyle-CssClass="hiddencol" ItemStyle-CssClass="hiddencol" />
-                                            <asp:BoundField HeaderText="Type" DataField="Type" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="10%" />
-                                            <asp:BoundField HeaderText="Current" DataField="CurrentAddress" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="30%" />
-                                            <asp:BoundField HeaderText="Suggested" DataField="SuggestedAddress" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="30%" />
-                                            <asp:BoundField HeaderText="Remark" DataField="Remark" ItemStyle-CssClass="text-wrap borderright" ItemStyle-Width="25%"/>
+                                            <asp:BoundField HeaderText="Type" DataField="Type" ItemStyle-CssClass="text-wrap borderright borderleft borderbottom" HeaderStyle-CssClass="borderright borderleft" ItemStyle-Width="10%" />
+                                            <asp:BoundField HeaderText="Current" DataField="CurrentAddress" ItemStyle-CssClass="text-wrap borderright borderbottom" HeaderStyle-CssClass="borderright" ItemStyle-Width="30%" />
+                                            <asp:BoundField HeaderText="Suggested" DataField="SuggestedAddress" ItemStyle-CssClass="text-wrap borderright borderbottom" HeaderStyle-CssClass="borderright" ItemStyle-Width="30%" />
+                                            <asp:BoundField HeaderText="Remark" DataField="Remark" ItemStyle-CssClass="text-wrap borderright borderbottom" HeaderStyle-CssClass="borderright" ItemStyle-Width="25%"/>
                                             <asp:BoundField HeaderText="" DataField="ResultCode" HeaderStyle-CssClass="hiddencol" ItemStyle-CssClass="hiddencol" />
-                                            <asp:TemplateField HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="Accept">
+                                            <asp:TemplateField HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="Accept" ItemStyle-CssClass="borderright borderbottom" HeaderStyle-CssClass="borderright">
                                                 <ItemTemplate>
                                                     <asp:CheckBox ID="chkAccept" runat="server" />
                                                 </ItemTemplate>
@@ -66,10 +66,11 @@
         $("#ContactVerificationPopup").modal({ backdrop: 'static', keyboard: false });
     }
 
-    function HideContactVerificationPopupModal() {        
+    function HideContactVerificationPopupModal() {       
         $('#ContactVerificationPopup').modal('hide');
         $('body').removeClass('modal-open');
-        $('.modal-backdrop').hide();
+        $('body').css('paddingRight', 0);
+        $('.modal-backdrop').remove();
     }
 
 </script>
@@ -82,4 +83,13 @@
     .borderright{
         border-right: 1px solid #dee2e6;
     }
+
+    .borderleft{
+        border-left : 1px solid #dee2e6;
+    }
+
+    .borderbottom { 
+        border-bottom: 1px solid #dee2e6;
+    }
+
 </style>

@@ -476,7 +476,7 @@
     <value>Reissue</value>
   </data>
   <data name="EmailNotExist" xml:space="preserve">
-    <value>This player does not have an email address</value>
+    <value>This player does not have an email address.</value>
   </data>
   <data name="EmailSuccess" xml:space="preserve">
     <value>E-mail request is received and being processed.</value>

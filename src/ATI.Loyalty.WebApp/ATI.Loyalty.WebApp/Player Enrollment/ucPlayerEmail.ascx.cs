@@ -25,8 +25,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
     public partial class ucPlayerEmail : System.Web.UI.UserControl
     {
         private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
-        private const string VerifiedIconPath = @"/Images/VerifiedIcon.png";
-        private const string UnVerifedIconPath = @"/Images/UnverifiedIcon.png";
+        private const string VerifiedIconPath = @"~/Images/VerifiedIcon.png";
+        private const string UnVerifedIconPath = @"~/Images/UnverifiedIcon.png";
         private const string UnVerifiedConst = "Not Verified";
 
         private SessionInfo _objSessionInfo = new SessionInfo();
@@ -69,6 +69,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 PlayerAddressFieldVisiblity();
                 var enroll = (EnrollNewPlayer)this.Page;
                 chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
+
+                SetContactVerificationOnPostbackBind();
 
                 foreach (ListItem item in ddlStatus.Items)
                 {
@@ -288,6 +290,23 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("BindEmail", "ucPlayerEmail", ex.Message);
+            }
+        }
+
+        private void SetContactVerificationOnPostbackBind()
+        {            
+            if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+            {
+                var enroll = (EnrollNewPlayer)this.Page;
+                string ControlId = ID.Replace("ucPlayerEmail", string.Empty).Replace('_', '-');
+                KeyValuePair<Guid, long> playerEmailAddressId = enroll.EmailIds.Where(x => x.Key.ToString().Equals(ControlId)).FirstOrDefault();
+                var playerEmailAddress = enroll.PlayerEmailAddressesViewState.Where(x => x.ID == playerEmailAddressId.Value).FirstOrDefault();
+                if (playerEmailAddress != null)
+                {
+                    hdnContactVerificationId.Value = playerEmailAddress.ContactVerificationStatusId.ToString();
+                }
+
+                SetContactVerificationIconEmail();
             }
         }
 

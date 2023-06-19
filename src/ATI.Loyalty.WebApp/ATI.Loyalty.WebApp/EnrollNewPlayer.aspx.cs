@@ -422,6 +422,18 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        public List<PlayerAddress> PlayerAddressesViewState
+        {
+            get => ViewState["PlayerAddressViewState"] != null ? (List<PlayerAddress>)ViewState["PlayerAddressViewState"] : new List<PlayerAddress>();
+            set => ViewState["PlayerAddressViewState"] = value;
+        }
+
+        public List<PlayerEmail> PlayerEmailAddressesViewState
+        {
+            get => ViewState["EmailAddressViewState"] != null ? (List<PlayerEmail>)ViewState["EmailAddressViewState"] : new List<PlayerEmail>();
+            set => ViewState["EmailAddressViewState"] = value;
+        }
+
         /// <summary>
         /// Gets or sets the identification list.
         /// </summary>
@@ -1646,6 +1658,7 @@ namespace ATI.Loyalty.WebApp
                             lastKey = Guid.NewGuid();
                             if (pnlAddress.Visible)
                             {
+                                PlayerAddressesViewState = address;
                                 var addressPropertyIDList = new Dictionary<Guid, long>();
                                 foreach (var addr in address)
                                 {
@@ -1998,6 +2011,7 @@ namespace ATI.Loyalty.WebApp
                     if (pnlAddress.Visible)
                     {
                         var addressPropertyIDList = new Dictionary<Guid, long>();
+                        PlayerAddressesViewState = address;
                         foreach (var addr in address)
                         {
                             var userContAdd = new ucPlayerAddress();
@@ -2061,6 +2075,7 @@ namespace ATI.Loyalty.WebApp
                     lastKey = Guid.NewGuid();
                     if (pnlEmail.Visible)
                     {
+                        PlayerEmailAddressesViewState = emails;
                         var emailTypeIds = new Dictionary<Guid, long>();
                         foreach (var email in emails)
                         {
@@ -3296,7 +3311,7 @@ namespace ATI.Loyalty.WebApp
                     foreach (var email in emails)
                     {
                         var emailUserControl = ucPlayerEmails.Where(x => x.HdnId.Value.Equals(email.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
-                        if ((emailUserControl.IsEmailChanged(email) || email.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
+                        if (!string.IsNullOrWhiteSpace(emailUserControl.EmailAddress.Text) && (emailUserControl.IsEmailChanged(email) || email.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
                         {
                             PlayerEmail playerEmail = emailUserControl.GetEmail();
                             if (playerEmail.EmailTypeId != -1)
@@ -3310,8 +3325,9 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 foreach (var address in ucPlayerAddresses)
-                {
-                    if(!playerAddresses.Any(x => x.ReferenceNumber.Equals(address.ID, StringComparison.InvariantCultureIgnoreCase)))
+                {                    
+                    if(GetContactVerificationStatusId(address.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
+                        && !playerAddresses.Any(x => x.ReferenceNumber.Equals(address.ID, StringComparison.InvariantCultureIgnoreCase)))
                     {
                         PlayerAddress playerAdd = address.GetAddress();
                         playerAdd.ReferenceNumber = address.ID;
@@ -3324,7 +3340,8 @@ namespace ATI.Loyalty.WebApp
 
                 foreach (var ucPlayerEmail in ucPlayerEmails)
                 {
-                    if(!playerEmails.Any(x => x.ReferenceNumber.Equals(ucPlayerEmail.ID, StringComparison.InvariantCultureIgnoreCase)))
+                    if(!string.IsNullOrWhiteSpace(ucPlayerEmail.EmailAddress.Text) && GetContactVerificationStatusId(ucPlayerEmail.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
+                        && !playerEmails.Any(x => x.ReferenceNumber.Equals(ucPlayerEmail.ID, StringComparison.InvariantCultureIgnoreCase)))
                     {
                         PlayerEmail playerEmail = ucPlayerEmail.GetEmail();
                         if (playerEmail.EmailTypeId != -1)
@@ -3336,8 +3353,8 @@ namespace ATI.Loyalty.WebApp
                 }
                 
                 if (playerAddresses.Count > 0 || playerEmails.Count > 0)
-                {
-                    Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.ENROLL;
+                {                    
+                    Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT ? ContactVerificationConstant.EDIT : ContactVerificationConstant.ENROLL;
                     uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
                     uc_ContactVerificationPopup.ShowContactVerification();
                     isEnabled = true;
@@ -3348,7 +3365,17 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(ENROLL, ENROLLNEWPLAYER, ex.Message);
             }
             return isEnabled;
-        }                    
+        }
+
+        private int GetContactVerificationStatusId(string contactVerificationId)
+        {
+            int ContactVerificationStatusId = (int)ContactVerificationStatusEnum.NOTVERIFIED;
+            if (!string.IsNullOrEmpty(contactVerificationId))
+            {
+                ContactVerificationStatusId = Convert.ToInt32(contactVerificationId);
+            }
+            return ContactVerificationStatusId;
+        }
 
         /// <summary>
         /// This method is used for adding Account Status to Duplicate Account Details Dataset.
@@ -4409,6 +4436,7 @@ namespace ATI.Loyalty.WebApp
                             lastKey = Guid.NewGuid();
                             if (pnlAddress.Visible)
                             {
+                                PlayerAddressesViewState = address;
                                 var addressPropertyIDList = new Dictionary<Guid, long>();
                                 foreach (var addr in address)
                                 {
@@ -4460,6 +4488,7 @@ namespace ATI.Loyalty.WebApp
                                     AddressIds.Clear();
                                     if (addresses.Count > 0)
                                     {
+                                        PlayerAddressesViewState = addresses;
                                         foreach (var addr in addresses)
                                         {
                                             var userContAdd = new ucPlayerAddress();
@@ -4580,6 +4609,7 @@ namespace ATI.Loyalty.WebApp
                             }
                             if (emails.Count > 0)
                             {
+                                PlayerEmailAddressesViewState = emails;
                                 foreach (var email in emails)
                                 {
                                     tempList = EmailList;
