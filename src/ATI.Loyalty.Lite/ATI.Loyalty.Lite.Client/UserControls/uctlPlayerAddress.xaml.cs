@@ -553,6 +553,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         public bool Save(long playerId, byte verificationStatusId = (byte)ContactVerificationStatusEnum.NOTVERIFIED)
         {
             bool result = false;
+            verificationStatusId = verificationStatusId == 0 ? (byte)ContactVerificationStatusEnum.NOTVERIFIED : verificationStatusId;
             long EnrollmentaddressId = 0;
             try
             {

@@ -100,8 +100,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             string verifiedEmail = string.Empty;
             remarks = resultCode = string.Empty;
-            StringBuilder contactBuilder = new StringBuilder();
-            if (ClientManager.ContactVerificationResponses.IsNullOrEmpty()) return contactBuilder.ToString();
+            if (ClientManager.ContactVerificationResponses.IsNullOrEmpty()) return verifiedEmail;
 
             if (!string.IsNullOrWhiteSpace(controlName)) controlName = controlName.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
 
@@ -114,9 +113,19 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 && !string.IsNullOrWhiteSpace(verifiedContactResponse.VerificationResponse.Email))
             {
                 List<string> errorCodes = GetResultCode(verifiedContactResponse.VerificationResponse, EMAIL_CONTROL_SHORT_NAME);
-                verifiedEmail = errorCodes.Any(a => a.Equals(VerificationErrorCode.EmailError)) ? verifiedContactResponse.VerificationResponse.Email : string.Empty;
-                remarks = GetRemarks(string.Join(",", errorCodes));
-                resultCode = string.Join(",", errorCodes);
+                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.EmailError) || e.Equals(VerificationErrorCode.EmailNotFound)))
+                {
+                    errorCodes = errorCodes.Where(e => e.Equals(VerificationErrorCode.EmailError) || e.Equals(VerificationErrorCode.EmailNotFound)).ToList();
+                    remarks = GetRemarks(string.Join(",", errorCodes));
+                    resultCode = string.Join(",", errorCodes);
+                    verifiedEmail = string.Empty;
+                }
+                else
+                {
+                    verifiedEmail = verifiedContactResponse.VerificationResponse.Email;
+                    remarks = GetRemarks(string.Join(",", errorCodes));
+                    resultCode = string.Join(",", errorCodes);
+                }
             }
             else
             {
@@ -164,6 +173,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (errorCodes.Any(e => e.Equals(VerificationErrorCode.InvalidAddress)))
                     {
                         contactBuilder = new StringBuilder();
+                        errorCodes = errorCodes.Where(e => e.Equals(VerificationErrorCode.InvalidAddress)).ToList();
+
+                        remarks = GetRemarks(string.Join(",", errorCodes));
+                        resultCode = string.Join(",", errorCodes);
                     }
                     else
                     {
@@ -174,9 +187,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         if (!string.IsNullOrWhiteSpace(address.StateFullName)) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
                         if (!string.IsNullOrWhiteSpace(address.Country)) { contactBuilder.Append($"{nameof(address.Country)} - {GetCountry(address.Country).CountryName}").AppendLine(); }
                         if (!string.IsNullOrWhiteSpace(address.PostalCode)) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
+                        remarks = GetRemarks(string.Join(",", errorCodes));
+                        resultCode = string.Join(",", errorCodes);
                     }
-                    remarks = GetRemarks(string.Join(",", errorCodes));
-                    resultCode = string.Join(",", errorCodes);
                 }
             }
             else
