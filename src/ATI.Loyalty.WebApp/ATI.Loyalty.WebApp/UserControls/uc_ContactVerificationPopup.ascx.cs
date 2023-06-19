@@ -33,7 +33,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private const string OKANDENROLL = "Ok & Enroll";
         private const string OKANDUPDATE = "Ok & Update";        
-        private const string API_ERROR_GENERIC_MSSAGE = "Some error occured";
+        private const string API_ERROR_GENERIC_MSSAGE = "Service Unavailable";
         private const string EmailControl = "ucPlayerEmail";
         private const string AddressControl = "ucPlayerAddress";
         private const string ADDRESS_ERROR_START_STRING = "A";
@@ -277,7 +277,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         || errorCode == VerificationErrorCode.ProviderServiceError
                         || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError
                         || errorCode == VerificationErrorCode.NonSupportedCountry
-                        || errorCode == VerificationErrorCode.UnknownStatus
+                        || errorCode == VerificationErrorCode.EmailNotFound
                         || errorCode == VerificationErrorCode.EmailError
                         || errorCode == API_GENERIC_ERROR_CODE
                         || errorCode == ((int)System.Net.HttpStatusCode.BadRequest).ToString())
@@ -345,11 +345,18 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (verificationResponses.IsNullOrEmpty()) return contactBuilder;
             var verifiedContact = verificationResponses.Where(v => v.VerificationResponse.RefrenceNumber != null && v.VerificationResponse.RefrenceNumber.Contains(controlName.Replace(AddressControl, string.Empty)))?.FirstOrDefault();
 
-            if (verifiedContact != null && verifiedContact.VerificationResponse != null)
+            if (verifiedContact != null && verifiedContact.Success 
+                && verifiedContact.VerificationResponse != null && verifiedContact.VerificationResponse.Address != null)
             {
-                var address = verifiedContact.VerificationResponse.Address;
-                if(address != null)
+                List<string> errorCodes = GetResultCode(verifiedContact.VerificationResponse, ADDRESS_ERROR_START_STRING);
+                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.InvalidAddress)))
                 {
+                    contactBuilder = new StringBuilder();
+                    errorCodes = errorCodes.Where(e => e.Equals(VerificationErrorCode.InvalidAddress)).ToList();                    
+                }
+                else
+                {
+                    var address = verifiedContact.VerificationResponse.Address;
                     if (!string.IsNullOrWhiteSpace(address.Address1)) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
                     if (!string.IsNullOrWhiteSpace(address.Address2)) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
                     if (!string.IsNullOrWhiteSpace(address.City)) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
@@ -358,13 +365,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                     if (!string.IsNullOrWhiteSpace(address.PostalCode)) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
                 }
 
-                List<string> errorCodes = GetResultCode(verifiedContact.VerificationResponse, ADDRESS_ERROR_START_STRING);
+                remarks = GetRemarks(string.Join(",", errorCodes), true);
                 resultCode = string.Join(",", errorCodes);
-
-                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.InvalidAddress))) { contactBuilder = new StringBuilder(); }
-
-                remarks = GetRemarks(verifiedContact.VerificationResponse.ResultCode, true);
-            }            
+            }
+            else
+            {
+                remarks = verifiedContact.ErrorMessage;
+                resultCode = verifiedContact.ErrorCode;
+            }
             return contactBuilder;
         }
 
@@ -420,19 +428,27 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (verificationResponses.IsNullOrEmpty()) return contactBuilder;
             var verifiedContact = verificationResponses.Where(v => v.VerificationResponse.RefrenceNumber != null && v.VerificationResponse.RefrenceNumber.Contains(controlName.Replace(EmailControl, string.Empty)))?.FirstOrDefault();
 
-            if (verifiedContact != null && verifiedContact.VerificationResponse != null)
-            {               
-                if (!verifiedContact.VerificationResponse.Email.IsNullOrEmpty())
+            if (verifiedContact != null && verifiedContact.Success &&
+                verifiedContact.VerificationResponse != null && !string.IsNullOrWhiteSpace(verifiedContact.VerificationResponse.Email))
+            {
+                List<string> errorCodes = GetResultCode(verifiedContact.VerificationResponse, EMAIL_ERROR_START_STRING);
+                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.EmailError) || e.Equals(VerificationErrorCode.EmailNotFound)))
+                {
+                    contactBuilder = new StringBuilder();
+                    errorCodes = errorCodes.Where(e => e.Equals(VerificationErrorCode.EmailError) || e.Equals(VerificationErrorCode.EmailNotFound)).ToList();                    
+                }
+                else
                 {
                     contactBuilder.Append($"{verifiedContact.VerificationResponse.Email}").AppendLine();
                 }
 
-                List<string> errorCodes = GetResultCode(verifiedContact.VerificationResponse, EMAIL_ERROR_START_STRING);
+                remarks = GetRemarks(string.Join(",", errorCodes), false);
                 resultCode = string.Join(",", errorCodes);
-
-                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.EmailError))) { contactBuilder = new StringBuilder(); }
-
-                remarks = GetRemarks(verifiedContact.VerificationResponse.ResultCode, false);
+            }
+            else
+            {
+                resultCode = verifiedContact.ErrorCode;
+                remarks = verifiedContact.ErrorMessage;
             }
             return contactBuilder;
         }
