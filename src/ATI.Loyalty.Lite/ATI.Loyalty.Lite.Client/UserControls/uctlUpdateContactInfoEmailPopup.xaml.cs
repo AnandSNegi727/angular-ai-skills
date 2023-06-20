@@ -370,6 +370,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ContactVerificationPopUp.BindContactVerificationGrid();
                 ContactVerificationPopUp.Visibility = Visibility.Visible;
                 isEnabled = true;
+                btnCancel.IsEnabled = false;
+                btnSave.IsEnabled = false;
             }
 
             return isEnabled;
