@@ -328,6 +328,29 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             try
             {
                 this.Visibility = Visibility.Hidden;
+                switch (Source)
+                {
+
+                    case Constants.ContactVerificationConstant.ENROLL:
+                    case Constants.ContactVerificationConstant.EDITPATRON:
+                        var enrollment = ((uctlEnrollPlayer)((Grid)Self.Parent).Parent);
+                        enrollment.btnEnrollOnly.IsEnabled = true;
+                        enrollment.btnEnrollandPrint.IsEnabled = true;
+                        enrollment.btnCancel.IsEnabled = true;
+                        break;
+
+                    case Constants.ContactVerificationConstant.ADDRESS:
+                        var addressPopup = ((uctlUpdateContactInfoAddressPopup)((Grid)Self.Parent).Parent);
+                        addressPopup.btnCancel.IsEnabled = true;
+                        addressPopup.btnSave.IsEnabled = true;
+                        break;
+
+                    case Constants.ContactVerificationConstant.EMAIL:
+                        var emailpopup = ((uctlUpdateContactInfoEmailPopup)((Grid)Self.Parent).Parent);
+                        emailpopup.btnSave.IsEnabled = true;
+                        emailpopup.btnCancel.IsEnabled = true;
+                        break;
+                }
             }
             catch (Exception ex)
             {
@@ -353,7 +376,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             City = string.IsNullOrEmpty(playerAddresses[i].City) ? string.Empty : playerAddresses[i].City,
                             State = string.IsNullOrEmpty(playerAddresses[i].State) ? string.Empty : playerAddresses[i].State,
                             Country = string.IsNullOrEmpty(playerAddresses[i].Country) ? string.Empty : playerAddresses[i].Country,
-                            PostalCode = string.IsNullOrEmpty(playerAddresses[i].ZipCode) ? string.Empty : playerAddresses[i].ZipCode
+                            PostalCode = string.IsNullOrEmpty(playerAddresses[i].ZipCode) ? string.Empty : GetZipCode(playerAddresses[i].ZipCode, playerAddresses[i].ZipPlusFour)
                         },
                         Email = playerEmails.Count <= i ? null : playerEmails[i].EmailAddress
                     };
@@ -386,7 +409,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         City = string.IsNullOrWhiteSpace(playerAddresses[i].City) ? string.Empty : playerAddresses[i].City,
                         State = string.IsNullOrWhiteSpace(playerAddresses[i].State) ? string.Empty : playerAddresses[i].State,
                         Country = string.IsNullOrWhiteSpace(playerAddresses[i].Country) ? string.Empty : playerAddresses[i].Country,
-                        PostalCode = string.IsNullOrWhiteSpace(playerAddresses[i].ZipCode) ? string.Empty : playerAddresses[i].ZipCode
+                        PostalCode = string.IsNullOrWhiteSpace(playerAddresses[i].ZipCode) ? string.Empty : GetZipCode(playerAddresses[i].ZipCode, playerAddresses[i].ZipPlusFour)
                     };
                     verificationQueryParams.Email = string.IsNullOrWhiteSpace(playerEmails[i].EmailAddress) ? string.Empty : playerEmails[i].EmailAddress;
                     if (!(playerAddresses.Count <= i))
@@ -542,6 +565,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 stateCode = stateCodes.Where(c => c.StateCodeDesc.Equals(stateName))?.FirstOrDefault();
             }
             return stateCode;
+        }
+
+        private string GetZipCode(string ZipCode, string ZipPlusFour)
+        {
+            string zipCode = string.Empty;
+            if (!string.IsNullOrWhiteSpace(ZipCode))
+            {
+                zipCode = ZipCode;
+                if (!string.IsNullOrWhiteSpace(ZipPlusFour))
+                {
+                    zipCode = ZipCode + "-" + ZipPlusFour;
+                }
+            }
+            return zipCode;
         }
     }
 }

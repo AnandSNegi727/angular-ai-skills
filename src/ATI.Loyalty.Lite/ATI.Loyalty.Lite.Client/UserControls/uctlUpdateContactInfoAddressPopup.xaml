@@ -81,8 +81,8 @@
                         </Grid>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" Margin="30">
-                        <Button Name="Cancelbutton" Content="Cancel" Click="Cancelbutton_Click" HorizontalAlignment="Right" VerticalAlignment="Center" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Margin="0 0 10 0" Height="25" Width="60"></Button>
-                        <Button Name="Savebutton" Content="Save" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Savebutton_Click" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Margin="0 0 10 0" Height="25" Width="60"></Button>
+                        <Label Name="btnCancel" Content="Cancel" MouseLeftButtonUp="Cancelbutton_Click" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Margin="0 0 10 0" Height="25" Width="60" VerticalAlignment="Center" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"></Label>
+                        <Label Name="btnSave" Content="Save" MouseLeftButtonUp="Savebutton_Click" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Margin="0 0 10 0" Height="25" Width="60" VerticalAlignment="Center" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"></Label>
                     </StackPanel>
                 </Grid>
             </StackPanel>
