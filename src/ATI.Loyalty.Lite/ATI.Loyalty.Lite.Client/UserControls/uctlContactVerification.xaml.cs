@@ -51,7 +51,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             List<ContactVerification> contactVerificationList = new List<ContactVerification>();
             if (!ClientManager.PlayerAddresses.IsNullOrEmpty()
-                && ClientManager.PlayerAddresses.Any(p => !p.AddressType.IsNullOrEmpty()))
+                && ClientManager.PlayerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !string.IsNullOrWhiteSpace(p.Address1)))
             {
                 foreach (var address in ClientManager.PlayerAddresses)
                 {
@@ -113,9 +113,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 && !string.IsNullOrWhiteSpace(verifiedContactResponse.VerificationResponse.Email))
             {
                 List<string> errorCodes = GetResultCode(verifiedContactResponse.VerificationResponse, EMAIL_CONTROL_SHORT_NAME);
-                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.EmailError) || e.Equals(VerificationErrorCode.EmailNotFound)))
+                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.EmailError)))
                 {
-                    errorCodes = errorCodes.Where(e => e.Equals(VerificationErrorCode.EmailError) || e.Equals(VerificationErrorCode.EmailNotFound)).ToList();
+                    errorCodes = errorCodes.Where(e => e.Equals(VerificationErrorCode.EmailError)).ToList();
                     remarks = GetRemarks(string.Join(",", errorCodes));
                     resultCode = string.Join(",", errorCodes);
                     verifiedEmail = string.Empty;
