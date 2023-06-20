@@ -287,8 +287,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         || errorCode == VerificationErrorCode.ProviderURLError
                         || errorCode == VerificationErrorCode.ProviderServiceError
                         || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError
-                        || errorCode == VerificationErrorCode.NonSupportedCountry
-                        || errorCode == VerificationErrorCode.EmailNotFound
+                        || errorCode == VerificationErrorCode.NonSupportedCountry                        
                         || errorCode == VerificationErrorCode.EmailError
                         || errorCode == API_GENERIC_ERROR_CODE
                         || errorCode == ((int)System.Net.HttpStatusCode.BadRequest).ToString())
@@ -443,10 +442,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                 verifiedContact.VerificationResponse != null && !string.IsNullOrWhiteSpace(verifiedContact.VerificationResponse.Email))
             {
                 List<string> errorCodes = GetResultCode(verifiedContact.VerificationResponse, EMAIL_ERROR_START_STRING);
-                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.EmailError) || e.Equals(VerificationErrorCode.EmailNotFound)))
+                if (errorCodes.Any(e => e.Equals(VerificationErrorCode.EmailError)))
                 {
                     contactBuilder = new StringBuilder();
-                    errorCodes = errorCodes.Where(e => e.Equals(VerificationErrorCode.EmailError) || e.Equals(VerificationErrorCode.EmailNotFound)).ToList();                    
+                    errorCodes = errorCodes.Where(e => e.Equals(VerificationErrorCode.EmailError)).ToList();                    
                 }
                 else
                 {
