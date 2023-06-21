@@ -1067,11 +1067,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     info.UniversalPlayerId = ClientManager.EnrollmentnewUniversalPlayerId;
                     var searchPlayer = clientManager.searchPlayer(info);
                     ClientManager.objPlayerSearch = searchPlayer[0];
-                    if (searchPlayer != null && searchPlayer.Count > 0)
+                    if (searchPlayer != null && searchPlayer.Count > 0
+                        && ClientManager.EnrollPrintStatus != "EnrollPrint")
                     {
                         ClientManager.EnrollmentPlayerSearch = "enroll";
                         var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
                         home.DashBoardLoading(searchPlayer[0]);
+                    }
+                    else
+                    {
+                        UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.PrintEnrollPlayerCard);
                     }
                 }
             }
@@ -3266,54 +3271,61 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsContactVerificationEnabled(List<uctlPlayerAddress> addresses, List<uctlPlayerEmail> emails)
         {
             bool isEnabled = false;
-            var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
-            if (enableContactVerification != null
-                && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
+            try
             {
-                List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
-                addresses.ForEach(x =>
+                var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
+                if (enableContactVerification != null
+                    && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
                 {
-                    var isChanged = x.IsAddressChanged(ClientManager.AccountDetails.PlayerId);
-                    var addr = x.GetAddress(x.Name);
-                    var isVerified = addr.ContactVerificationStatusID == (byte)ContactVerificationStatusEnum.VERIFIED;
-
-                    if (x.IsVisible && ((addr != null && !isVerified) || isChanged))
+                    List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
+                    addresses.ForEach(x =>
                     {
-                        playerAddresses.Add(addr);
-                    }
-                });
+                        var isChanged = x.IsAddressChanged(ClientManager.AccountDetails.PlayerId);
+                        var addr = x.GetAddress(x.Name);
+                        var isVerified = addr.ContactVerificationStatusID == (byte)ContactVerificationStatusEnum.VERIFIED;
 
-                List<PlayerEmail> playerEmails = new List<PlayerEmail>();
-                emails.ForEach(x =>
-                {
-                    if (!string.IsNullOrWhiteSpace(x.txtEmailAddress.Text))
-                    {
-                        var isEmailChanged = x.IsEmailChanged(ClientManager.AccountDetails.PlayerId);
-                        var pemail = x.GetPlayerEmail(x.Name);
-                        var isEmailVerified = pemail.ContactVerificationStatusID == (byte)ContactVerificationStatusEnum.VERIFIED;
-
-                        if (x.IsVisible && ((pemail != null && !isEmailVerified) || isEmailChanged))
+                        if (x.IsVisible && !string.IsNullOrWhiteSpace(addr.Address1) && ((addr != null && !isVerified) || isChanged))
                         {
-                            playerEmails.Add(pemail);
+                            playerAddresses.Add(addr);
                         }
-                    }
-                });
+                    });
 
-                if (playerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !string.IsNullOrEmpty(p.Address1))
-                    || playerEmails.Any(e => !e.EmailTypeDesc.IsNullOrEmpty()))
-                {
-                    ClientManager.PlayerAddresses = playerAddresses ?? new List<PlayerAddress>();
-                    ClientManager.PlayerEmails = playerEmails ?? new List<PlayerEmail>();
-                    ContactVerificationPopUp.Source = ClientManager.AccountDetails.PlayerId == 0
-                                                        ? Constants.ContactVerificationConstant.ENROLL
-                                                        : Constants.ContactVerificationConstant.EDITPATRON;
-                    ContactVerificationPopUp.BindContactVerificationGrid();
-                    ContactVerificationPopUp.Visibility = Visibility.Visible;
-                    btnEnrollOnly.IsEnabled = false;
-                    btnEnrollandPrint.IsEnabled = false;
-                    btnCancel.IsEnabled = false;
-                    isEnabled = true;
+                    List<PlayerEmail> playerEmails = new List<PlayerEmail>();
+                    emails.ForEach(x =>
+                    {
+                        if (!string.IsNullOrWhiteSpace(x.txtEmailAddress.Text))
+                        {
+                            var isEmailChanged = x.IsEmailChanged(ClientManager.AccountDetails.PlayerId);
+                            var pemail = x.GetPlayerEmail(x.Name);
+                            var isEmailVerified = pemail.ContactVerificationStatusID == (byte)ContactVerificationStatusEnum.VERIFIED;
+
+                            if (x.IsVisible && ((pemail != null && !isEmailVerified) || isEmailChanged))
+                            {
+                                playerEmails.Add(pemail);
+                            }
+                        }
+                    });
+
+                    if (playerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !string.IsNullOrEmpty(p.Address1))
+                        || playerEmails.Any(e => !e.EmailTypeDesc.IsNullOrEmpty()))
+                    {
+                        ClientManager.PlayerAddresses = playerAddresses ?? new List<PlayerAddress>();
+                        ClientManager.PlayerEmails = playerEmails ?? new List<PlayerEmail>();
+                        ContactVerificationPopUp.Source = ClientManager.AccountDetails.PlayerId == 0
+                                                            ? Constants.ContactVerificationConstant.ENROLL
+                                                            : Constants.ContactVerificationConstant.EDITPATRON;
+                        ContactVerificationPopUp.BindContactVerificationGrid();
+                        ContactVerificationPopUp.Visibility = Visibility.Visible;
+                        btnEnrollOnly.IsEnabled = false;
+                        btnEnrollandPrint.IsEnabled = false;
+                        btnCancel.IsEnabled = false;
+                        isEnabled = true;
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, $"Error in  {nameof(uctlContactVerification)} {nameof(IsContactVerificationEnabled)} -->" + ex.Message);
             }
             return isEnabled;
         }

@@ -361,73 +361,80 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private List<VerificationQueryParams> GetVerificationQueryParams(List<PlayerAddress> playerAddresses, List<PlayerEmail> playerEmails)
         {
             List<VerificationQueryParams> verificationQueryParamslist = new List<VerificationQueryParams>();
-            VerificationQueryParams verificationQueryParams;
-
-            if (playerAddresses.Count > playerEmails.Count)
+            try
             {
-                for (int i = 0; i < playerAddresses.Count; i++)
+                VerificationQueryParams verificationQueryParams;
+
+                if (playerAddresses.Count > playerEmails.Count)
                 {
-                    verificationQueryParams = new VerificationQueryParams
+                    for (int i = 0; i < playerAddresses.Count; i++)
                     {
-                        Address = new Address()
+                        verificationQueryParams = new VerificationQueryParams
                         {
-                            Address1 = string.IsNullOrEmpty(playerAddresses[i].Address1) ? string.Empty : playerAddresses[i].Address1,
-                            Address2 = string.IsNullOrEmpty(playerAddresses[i].Address2) ? string.Empty : playerAddresses[i].Address2,
-                            City = string.IsNullOrEmpty(playerAddresses[i].City) ? string.Empty : playerAddresses[i].City,
-                            State = string.IsNullOrEmpty(playerAddresses[i].State) ? string.Empty : playerAddresses[i].State,
-                            Country = string.IsNullOrEmpty(playerAddresses[i].Country) ? string.Empty : playerAddresses[i].Country,
-                            PostalCode = string.IsNullOrEmpty(playerAddresses[i].ZipCode) ? string.Empty : GetZipCode(playerAddresses[i].ZipCode, playerAddresses[i].ZipPlusFour)
-                        },
-                        Email = playerEmails.Count <= i ? null : playerEmails[i].EmailAddress
-                    };
-                    if (!(playerEmails.Count <= i))
-                    {
-                        verificationQueryParams.ReferenceNumber =
-                            playerAddresses[i].ControlName.Replace(ADDRESS_CONTROL_NAME, ADDRESS_CONTROL_SHORT_NAME)
-                            + "," + playerEmails[i].ControlName.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
-                    }
-                    else
-                    {
-                        if (playerAddresses[i].ControlName != null)
+                            Address = new Address()
+                            {
+                                Address1 = string.IsNullOrEmpty(playerAddresses[i].Address1) ? string.Empty : playerAddresses[i].Address1,
+                                Address2 = string.IsNullOrEmpty(playerAddresses[i].Address2) ? string.Empty : playerAddresses[i].Address2,
+                                City = string.IsNullOrEmpty(playerAddresses[i].City) ? string.Empty : playerAddresses[i].City,
+                                State = string.IsNullOrEmpty(playerAddresses[i].State) ? string.Empty : playerAddresses[i].State,
+                                Country = string.IsNullOrEmpty(playerAddresses[i].Country) ? string.Empty : playerAddresses[i].Country,
+                                PostalCode = string.IsNullOrEmpty(playerAddresses[i].ZipCode) ? string.Empty : GetZipCode(playerAddresses[i].ZipCode, playerAddresses[i].ZipPlusFour)
+                            },
+                            Email = playerEmails.Count <= i ? null : playerEmails[i].EmailAddress
+                        };
+                        if (!(playerEmails.Count <= i))
                         {
-                            verificationQueryParams.ReferenceNumber = playerAddresses[i].ControlName.Replace(ADDRESS_CONTROL_NAME, ADDRESS_CONTROL_SHORT_NAME);
+                            verificationQueryParams.ReferenceNumber =
+                                playerAddresses[i].ControlName.Replace(ADDRESS_CONTROL_NAME, ADDRESS_CONTROL_SHORT_NAME)
+                                + "," + playerEmails[i].ControlName.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
                         }
+                        else
+                        {
+                            if (playerAddresses[i].ControlName != null)
+                            {
+                                verificationQueryParams.ReferenceNumber = playerAddresses[i].ControlName.Replace(ADDRESS_CONTROL_NAME, ADDRESS_CONTROL_SHORT_NAME);
+                            }
+                        }
+                        verificationQueryParams.PropertyCode = ClientManager.CorpProp;
+                        verificationQueryParamslist.Add(verificationQueryParams);
                     }
-                    verificationQueryParams.PropertyCode = ClientManager.CorpProp;
-                    verificationQueryParamslist.Add(verificationQueryParams);
+                }
+                else
+                {
+                    for (int i = 0; i < playerEmails.Count; i++)
+                    {
+                        verificationQueryParams = new VerificationQueryParams();
+                        verificationQueryParams.Address = playerAddresses.Count <= i ? new Address() : new Address()
+                        {
+                            Address1 = string.IsNullOrWhiteSpace(playerAddresses[i].Address1) ? string.Empty : playerAddresses[i].Address1,
+                            Address2 = string.IsNullOrWhiteSpace(playerAddresses[i].Address2) ? string.Empty : playerAddresses[i].Address2,
+                            City = string.IsNullOrWhiteSpace(playerAddresses[i].City) ? string.Empty : playerAddresses[i].City,
+                            State = string.IsNullOrWhiteSpace(playerAddresses[i].State) ? string.Empty : playerAddresses[i].State,
+                            Country = string.IsNullOrWhiteSpace(playerAddresses[i].Country) ? string.Empty : playerAddresses[i].Country,
+                            PostalCode = string.IsNullOrWhiteSpace(playerAddresses[i].ZipCode) ? string.Empty : GetZipCode(playerAddresses[i].ZipCode, playerAddresses[i].ZipPlusFour)
+                        };
+                        verificationQueryParams.Email = string.IsNullOrWhiteSpace(playerEmails[i].EmailAddress) ? string.Empty : playerEmails[i].EmailAddress;
+                        if (!(playerAddresses.Count <= i))
+                        {
+                            verificationQueryParams.ReferenceNumber =
+                                playerAddresses[i].ControlName.Replace(ADDRESS_CONTROL_NAME, ADDRESS_CONTROL_SHORT_NAME)
+                                + "," + playerEmails[i].ControlName.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
+                        }
+                        else
+                        {
+                            if (playerEmails[i].ControlName != null)
+                            {
+                                verificationQueryParams.ReferenceNumber = playerEmails[i].ControlName.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
+                            }
+                        }
+                        verificationQueryParams.PropertyCode = ClientManager.CorpProp;
+                        verificationQueryParamslist.Add(verificationQueryParams);
+                    }
                 }
             }
-            else
+            catch (Exception ex)
             {
-                for (int i = 0; i < playerEmails.Count; i++)
-                {
-                    verificationQueryParams = new VerificationQueryParams();
-                    verificationQueryParams.Address = playerAddresses.Count <= i ? null : new EAPI.Entities.Verification.Address()
-                    {
-                        Address1 = string.IsNullOrWhiteSpace(playerAddresses[i].Address1) ? string.Empty : playerAddresses[i].Address1,
-                        Address2 = string.IsNullOrWhiteSpace(playerAddresses[i].Address2) ? string.Empty : playerAddresses[i].Address2,
-                        City = string.IsNullOrWhiteSpace(playerAddresses[i].City) ? string.Empty : playerAddresses[i].City,
-                        State = string.IsNullOrWhiteSpace(playerAddresses[i].State) ? string.Empty : playerAddresses[i].State,
-                        Country = string.IsNullOrWhiteSpace(playerAddresses[i].Country) ? string.Empty : playerAddresses[i].Country,
-                        PostalCode = string.IsNullOrWhiteSpace(playerAddresses[i].ZipCode) ? string.Empty : GetZipCode(playerAddresses[i].ZipCode, playerAddresses[i].ZipPlusFour)
-                    };
-                    verificationQueryParams.Email = string.IsNullOrWhiteSpace(playerEmails[i].EmailAddress) ? string.Empty : playerEmails[i].EmailAddress;
-                    if (!(playerAddresses.Count <= i))
-                    {
-                        verificationQueryParams.ReferenceNumber =
-                            playerAddresses[i].ControlName.Replace(ADDRESS_CONTROL_NAME, ADDRESS_CONTROL_SHORT_NAME)
-                            + "," + playerEmails[i].ControlName.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
-                    }
-                    else
-                    {
-                        if (playerEmails[i].ControlName != null)
-                        {
-                            verificationQueryParams.ReferenceNumber = playerEmails[i].ControlName.Replace(EMAIL_CONTROL_NAME, EMAIL_CONTROL_SHORT_NAME);
-                        }
-                    }
-                    verificationQueryParams.PropertyCode = ClientManager.CorpProp;
-                    verificationQueryParamslist.Add(verificationQueryParams);
-                }
+                ClientManager.logEvent(LogLevel.ERROR, $"Error in  {nameof(uctlContactVerification)} {nameof(GetVerificationQueryParams)} -->" + ex.Message);
             }
 
             return verificationQueryParamslist;
