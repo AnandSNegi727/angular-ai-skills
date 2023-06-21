@@ -3295,7 +3295,7 @@ namespace ATI.Loyalty.WebApp
                     foreach (var addr in address)
                     {
                         var addressUserControl = ucPlayerAddresses.Where(x => x.HdnId.Value.Equals(addr.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
-                        if ((addressUserControl.IsAddressChanged(addr) || addr.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
+                        if (!string.IsNullOrWhiteSpace(addressUserControl.AddressLine1.Text) && (addressUserControl.IsAddressChanged(addr) || addr.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
                         {
                             PlayerAddress playerAdd = addressUserControl.GetAddress();
                             playerAdd.ReferenceNumber = addressUserControl.ID;
@@ -3326,7 +3326,7 @@ namespace ATI.Loyalty.WebApp
 
                 foreach (var address in ucPlayerAddresses)
                 {                    
-                    if(GetContactVerificationStatusId(address.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
+                    if(!string.IsNullOrWhiteSpace(address.AddressLine1.Text) && GetContactVerificationStatusId(address.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
                         && !playerAddresses.Any(x => x.ReferenceNumber.Equals(address.ID, StringComparison.InvariantCultureIgnoreCase)))
                     {
                         PlayerAddress playerAdd = address.GetAddress();
