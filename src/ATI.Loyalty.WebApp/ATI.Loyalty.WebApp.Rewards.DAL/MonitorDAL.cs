@@ -9,10 +9,7 @@ namespace ATI.Loyalty.Rewards.DAL
 {
     public class ServiceInfo
     {
-        public string Server { set; get; }
         public string Service { set; get; }
-        public int MinThread { set; get; }
-        public int MaxThread { set; get; }
         public bool UpStatus { set; get; }
         public int LastRoundTrip { set; get; }
         public DateTime LastCommunication { set; get; }
@@ -249,10 +246,7 @@ namespace ATI.Loyalty.Rewards.DAL
         private void ReadServiceInfo(IDataReader reader, ServiceInfo data)
         {
             SafeData sd = new SafeData();
-            data.Server = sd.SafeString(reader["ServerName"]);
             data.Service = sd.SafeString(reader["ServiceName"]);
-            data.MinThread = sd.SafeInt(reader["MinThread"], 0);
-            data.MaxThread = sd.SafeInt(reader["MaxThread"], 0);
             data.LastRoundTrip = sd.SafeInt(reader["LastRoundTrip"], 0);
             data.LastCommunication = Convert.ToDateTime(reader["LastCommunication"]);
             data.UpStatus = sd.SafeBool(reader["UpStatus"], false);
