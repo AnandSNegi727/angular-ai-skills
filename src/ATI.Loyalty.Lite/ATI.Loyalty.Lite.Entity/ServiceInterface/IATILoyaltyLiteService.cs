@@ -1944,7 +1944,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="address">The address.</param>
         /// <returns></returns>
         [OperationContract]
-        long InsertAddress(PlayerAddress address, bool enableContactVerification= false);
+        long InsertAddress(PlayerAddress address, bool enableContactVerification);
 
         /// <summary>
         /// Gets the address.
