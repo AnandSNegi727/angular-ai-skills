@@ -20,8 +20,8 @@
                 </StackPanel>
                 <StackPanel>
                     <DataGrid AutoGenerateColumns="False" Height="271" HorizontalAlignment="Center" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled" 
-                                    Margin="0,10,0,0" Name="ContactVerificationDataGrid" Width="678" 
-                                    IsReadOnly="True" RowHeaderWidth="0">
+                                    Margin="0,10,0,0" Name="ContactVerificationDataGrid" Width="675" 
+                                    IsReadOnly="True" RowHeaderWidth="0" ScrollViewer.CanContentScroll="False">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Type" Binding="{Binding Path=Type}" Width="80">
                                 <DataGridTextColumn.HeaderStyle>
@@ -63,7 +63,7 @@
                                     </Style>
                                 </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Remarks" Binding="{Binding Path=Remarks}" Width="180">
+                            <DataGridTextColumn Header="Remarks" Binding="{Binding Path=Remarks}" Width="175">
                                 <DataGridTextColumn.HeaderStyle>
                                     <Style TargetType="ContentControl">
                                         <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
@@ -85,7 +85,7 @@
                                     </Style>
                                 </DataGridTextColumn.HeaderStyle>
                             </DataGridTextColumn>
-                            <DataGridTemplateColumn Header="Accept"  Width="60">
+                            <DataGridTemplateColumn Header="Accept"  Width="40">
                                 <DataGridTemplateColumn.HeaderStyle>
                                     <Style TargetType="ContentControl">
                                         <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
