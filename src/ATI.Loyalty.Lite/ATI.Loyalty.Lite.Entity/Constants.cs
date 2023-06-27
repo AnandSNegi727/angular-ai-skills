@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 
 namespace ATI.Loyalty.Lite.Entity
 {
@@ -17,6 +13,18 @@ namespace ATI.Loyalty.Lite.Entity
 
         public const string AdjustBucketValue = "Adjust Bucket Value";
         public const string AdjustmentValue = "Adjustment Value";
+
+        public static class ContactVerificationConstant
+        {
+            public const string TITLE = "CONTACT VERIFICATION";
+            public const string ENROLL = "ENROLL";
+            public const string EDITPATRON = "EDITPATRON";
+            public const string ADDRESS = "ADDRESS";
+            public const string EMAIL = "EMAIL";
+            public const string ENABLECONTACTVERIFICATION = "ENABLECONTACTVERIFICATION";
+            public const string API_ERROR_GENERIC_MSSAGE = "Service Unavailable";
+            public const string API_ERROR_GENERIC_CODE = "G";
+        }
 
         public static class AppConstant
         {

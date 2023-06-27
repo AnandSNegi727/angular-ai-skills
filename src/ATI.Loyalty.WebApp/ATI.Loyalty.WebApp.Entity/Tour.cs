@@ -299,7 +299,7 @@ namespace ATI.Loyalty.WebApp.Entity
 
         public Decimal OtherDebt { get; set; }
 
-        public bool TourScheduleStatus { get; set; }
+        public bool TourScheduleStatus { get; set; }     
     }
 
     public class Benefit
@@ -307,5 +307,6 @@ namespace ATI.Loyalty.WebApp.Entity
         public long BenefitId { get; set; }
         public char BenefitType { get; set; }
         public string BenefitName { get; set; }
+        public int BucketViewID { get; set; }
     }
 }

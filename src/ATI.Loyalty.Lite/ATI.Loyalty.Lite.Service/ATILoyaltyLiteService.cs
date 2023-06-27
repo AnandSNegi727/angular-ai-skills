@@ -12,6 +12,7 @@ using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.Messages;
 using Ati.Buckets.Models.Messages.Request;
 using Ati.Buckets.Models.SearchOptions;
+using ATI.EAPI.Entities.Verification;
 using ATI.Loyalty.Common.Bus;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
@@ -22,13 +23,15 @@ using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Data.Models;
+using ATI.Loyalty.Common.Data.VerificationAPIHelper;
+using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
-using ATI.Loyalty.Common.Shared.Helpers;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Utility.Utilities;
 using ATI.Loyalty.Lite.Business;
@@ -36,15 +39,16 @@ using ATI.Loyalty.Lite.Business.Interface;
 using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Lite.Entity.Enum;
 using ATI.Loyalty.Lite.Entity.ServiceInterface;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Net;
 using System.Data;
 using System.Linq;
+using System.Net;
 using System.ServiceModel;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using System.ServiceModel.Channels;
 using BalaceExp = Ati.Buckets.Models.BO.BalanceExpiration;
 using BoTransaction = Ati.Buckets.Models.BO.Transactions;
 using BucketType = ATI.Loyalty.Common.Shared.CoreCommonEnums.BucketType;
@@ -57,12 +61,7 @@ using ExpirationRuleInfo = ATI.Loyalty.Common.Shared.Entity.ExpirationRuleInfo;
 using reflection = System.Reflection;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
-using ATI.Loyalty.Common.Business.Utilities;
-using ATI.Loyalty.Models.Enums.Player.ContactInformation;
-using ATI.Loyalty.Common.Data2.Helper;
 using UnityContainer = ATI.Loyalty.Common.Container.Unity;
-using System.ServiceModel.Channels;
-
 
 namespace ATI.Loyalty.Lite.Service
 {
@@ -108,6 +107,7 @@ namespace ATI.Loyalty.Lite.Service
         /// Source type name
         /// </summary>
         public const string SOURCETYPE = "LoyaltyLite";
+
         #endregion
 
         #region Constant Declaration
@@ -7341,7 +7341,7 @@ namespace ATI.Loyalty.Lite.Service
             DataSet ds = new DataSet();
             try
             {
-                ds = ATILoyaltyLiteDataAccess.GetIndentificationValidationCheck(playerId);
+                ds = _dataAccessLayer.GetIndentificationValidationCheck(playerId);
 
             }
             catch (Exception ex)
@@ -7367,7 +7367,7 @@ namespace ATI.Loyalty.Lite.Service
             bool result = false;
             try
             {
-                result = ATILoyaltyLiteDataAccess.CheckTempAccount(PlayerID);
+                result = _dataAccessLayer.CheckTempAccount(PlayerID);
             }
             catch (Exception ex)
             {
@@ -7392,7 +7392,7 @@ namespace ATI.Loyalty.Lite.Service
             bool result = false;
             try
             {
-                result = ATILoyaltyLiteDataAccess.CheckTempAddressFlag(PlayerID);
+                result = _dataAccessLayer.CheckTempAddressFlag(PlayerID);
             }
             catch (Exception ex)
             {
@@ -7423,7 +7423,7 @@ namespace ATI.Loyalty.Lite.Service
             DataSet returnValue = new DataSet();
             try
             {
-                returnValue = ATILoyaltyLiteDataAccess.GetScanDataByKey(ScanDataKey, propertyId);
+                returnValue = _dataAccessLayer.GetScanDataByKey(ScanDataKey, propertyId);
             }
             catch (Exception ex)
             {
@@ -7453,7 +7453,7 @@ namespace ATI.Loyalty.Lite.Service
             bool _return = true;
             try
             {
-                _return = ATILoyaltyLiteDataAccess.IsTimeFrameOverlap(playerId, playerAddrId, startDate, endDate);
+                _return = _dataAccessLayer.IsTimeFrameOverlap(playerId, playerAddrId, startDate, endDate);
             }
             catch (Exception ex)
             {
@@ -8032,7 +8032,7 @@ namespace ATI.Loyalty.Lite.Service
         [OperationBehavior]
         public List<ConfigDetailValues> GetConfigDetailsListById(long configID)
         {
-            return ATILoyaltyLiteDataAccess.GetConfigDetailsListById(configID);
+            return _dataAccessLayer.GetConfigDetailsListById(configID);
         }
 
         [OperationBehavior]
@@ -10957,6 +10957,108 @@ namespace ATI.Loyalty.Lite.Service
             }
 
             return ds;
+        }
+        #endregion
+
+
+        #region " Contact Verification Service "
+
+        [OperationBehavior]
+        public IEnumerable<ContactVerificationResponse> GetSugguestedContactsFromAPI(int sessionUserId, List<VerificationQueryParams> verificationQueryParams)
+        {
+            List<ContactVerificationResponse> verificationResponseList = new List<ContactVerificationResponse>();
+            try
+            {
+                foreach (var verificationQueryParam in verificationQueryParams)
+                {
+                    ContactVerificationResponse contactVerificationResponse = new ContactVerificationResponse();
+                    VerificationResponse verificationResponse = new VerificationResponse();
+                    try
+                    {
+                        EAPIResultModel<IEnumerable<VerificationResponse>> eAPIResultModel
+                            = AtiVerificationApiHelper.AccessApi(sessionUserId).VerifyAddressAndEmail(verificationQueryParam);
+
+                        if (eAPIResultModel != null && eAPIResultModel.Success)
+                        {
+                            verificationResponse = eAPIResultModel.Result.Single.FirstOrDefault();
+                            if (verificationResponse != null)
+                            {
+                                contactVerificationResponse.Success = eAPIResultModel.Success;
+                                contactVerificationResponse.VerificationResponse = verificationResponse;
+                            }
+                        }
+                        else if (eAPIResultModel != null && !eAPIResultModel.Success)
+                        {
+                            contactVerificationResponse.ErrorCode = eAPIResultModel.HttpStatusForResponse;
+                            var eapiError = eAPIResultModel.Errors.FirstOrDefault();
+                            if (eapiError != null)
+                            {
+                                contactVerificationResponse.ErrorMessage = string.IsNullOrWhiteSpace(eapiError.Message) ? Constants.ContactVerificationConstant.API_ERROR_GENERIC_MSSAGE : eapiError.Message;
+                            }
+                            verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
+                            contactVerificationResponse.VerificationResponse = verificationResponse;
+                        }
+                        else
+                        {
+                            contactVerificationResponse.VerificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
+                            contactVerificationResponse.ErrorMessage = Constants.ContactVerificationConstant.API_ERROR_GENERIC_MSSAGE;
+                            contactVerificationResponse.ErrorCode = Constants.ContactVerificationConstant.API_ERROR_GENERIC_CODE;
+                        }
+                        verificationResponseList.Add(contactVerificationResponse);
+                    }
+                    catch (Exception ex)
+                    {
+                        verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
+                        contactVerificationResponse.ErrorMessage = Constants.ContactVerificationConstant.API_ERROR_GENERIC_MSSAGE;
+                        contactVerificationResponse.ErrorCode = Constants.ContactVerificationConstant.API_ERROR_GENERIC_CODE;
+                        contactVerificationResponse.VerificationResponse = verificationResponse;
+                        verificationResponseList.Add(contactVerificationResponse);
+
+                        ErrorLogInfo objErr = new ErrorLogInfo
+                        {
+                            Active = true,
+                            LogDate = DateTime.Now,
+                            LogMessage = ex.ToString(),
+                            LogType = reflection.MethodBase.GetCurrentMethod().Name,
+                            SourceType = SOURCETYPE
+                        };
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+
+            return verificationResponseList;
+        }
+
+        [OperationBehavior]
+        public List<ContactVerificationStatus> GetContactVerificationStatus()
+        {
+            List<ContactVerificationStatus> output = new List<ContactVerificationStatus>();
+            try
+            {
+                output = ATILoyaltyLiteDataAccess.GetContactVerificationStatus();
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return output;
         }
         #endregion
     }

@@ -42,7 +42,7 @@ namespace ATI.Loyalty.Lite.Entity
         [DataMember]
         public string TypeOwner { get; set; }
 
-        
+
         public string CommentPreview
         {
             get
@@ -64,15 +64,15 @@ namespace ATI.Loyalty.Lite.Entity
             {
                 if (Edited)
                 {
-                    return string.Format("Edited by {0} on {1}", User, UpdatedDate);
+                    return string.Format("Edited by {0} on {1}", UpdatedBy, UpdatedDate);
                 }
                 else if (IsOriginalComment)
                 {
-                    return string.Format("Added by {0} on {1}", User, CreatedDate);
+                    return string.Format("Added by {0} on {1}", CreatedBy, CreatedDate);
                 }
                 else
                 {
-                    return string.Format("Reply by {0} on {1}", User, CreatedDate);
+                    return string.Format("Reply by {0} on {1}", CreatedBy, CreatedDate);
                 }
             }
         }
@@ -85,16 +85,16 @@ namespace ATI.Loyalty.Lite.Entity
 
                 if (IsOriginalComment)
                 {
-                    sb.AppendFormat("Added by {0} on {1}{2}", User, CreatedDate, Environment.NewLine);
+                    sb.AppendFormat("Added by {0} on {1}{2}", CreatedBy, CreatedDate, Environment.NewLine);
                 }
                 else
                 {
-                    sb.AppendFormat("Reply by {0} on {1}{2}", User, CreatedDate, Environment.NewLine);
+                    sb.AppendFormat("Reply by {0} on {1}{2}", CreatedBy, CreatedDate, Environment.NewLine);
                 }
 
                 if (Edited)
                 {
-                    sb.AppendFormat("Edited by {0} on {1}", User, UpdatedDate);
+                    sb.AppendFormat("Edited by {0} on {1}", UpdatedBy, UpdatedDate);
                 }
 
                 return sb.ToString();

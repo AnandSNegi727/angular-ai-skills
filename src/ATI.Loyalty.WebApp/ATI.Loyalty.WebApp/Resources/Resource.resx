@@ -534,4 +534,7 @@
   <data name="BAD_STATUS_CANNOT_BE_SELECTED" xml:space="preserve">
     <value>Cannot be selected as preferred/opt-in/ global preference for bad status</value>
   </data>
+  <data name="CHARGELESSCOMP_PERMISSION" xml:space="preserve">
+    <value>User doesn't have permission to Issue Cashless Comp.</value>
+  </data>
 </root>

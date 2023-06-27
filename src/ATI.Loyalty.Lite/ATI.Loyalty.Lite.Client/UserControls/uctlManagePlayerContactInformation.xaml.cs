@@ -34,6 +34,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// The dap player deny
         /// </summary>
         private const string DAP_PLAYER_DENY = "DAPPlDeny";
+        private const string YES = "Y";
         #endregion
 
         #region Variable Declaration
@@ -262,6 +263,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 AddressxamGrid.ItemsSource = objplayeraddress;
                 AddressxamGrid.Visibility = Visibility.Visible;
+                var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
+                if (enableContactVerification != null && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddressxamGrid.Columns["ContactVerificationStatusID"].Visibility = Visibility.Visible;
+                }
                 lblMessage.Content = "";
             }
             else
@@ -269,15 +275,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ClientManager.Message = "No Player Address Found";
                 AddressxamGrid.Visibility = Visibility.Collapsed;
             }
+
             if (!CreditOrLimited_Block)
             {
                 Addbutton.IsEnabled = true;
                 lblMessageCredit.Visibility = Visibility.Collapsed;
                 Savebutton.IsEnabled = SC_EDITCONTACTINFORMATION != null ? true : false;
             }
+
             Deletebutton.Visibility = Visibility.Collapsed;
             ValidateAndEnableControlsBasedOnPermissions();
         }
+
         private void bindPlayerEmail()
         {
             List<PlayerEmail> objplayeremail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
@@ -285,6 +294,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 EmailxamGrid.ItemsSource = objplayeremail;
                 EmailxamGrid.Visibility = Visibility.Visible;
+                var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
+                if (enableContactVerification != null && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    EmailxamGrid.Columns["ContactVerificationStatusID"].Visibility = Visibility.Visible;
+                }
                 lblMessage.Content = String.Empty;
             }
             else

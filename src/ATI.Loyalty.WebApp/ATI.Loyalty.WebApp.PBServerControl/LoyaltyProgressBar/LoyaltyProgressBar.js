@@ -61,10 +61,10 @@ ATI.Loyalty.WebApp.PBServerControl.LoyaltyProgressBar.prototype = {
         innerHtml.push("            </div>");
         innerHtml.push("        </div>");
         if (navigator.userAgent.match(/mozilla/i)) {
-            innerHtml.push("        <div id=\"" + controlId + "ProgressText\" class=\"w-progress-text w-progress-text-back\" style=\"top:16px;z-index: 10;\">");
+            innerHtml.push("<br/>        <div id=\"" + controlId + "ProgressText\" class=\"w-progress-text w-progress-text-back\" style=\"position:static!important; text-align: center!important;z-index: 10;\">");
         }
         else {
-            innerHtml.push("        <div id=\"" + controlId + "ProgressText\" class=\"w-progress-text w-progress-text-back\" >");
+            innerHtml.push("<br/>        <div id=\"" + controlId + "ProgressText\" class=\"w-progress-text w-progress-text-back\" style=\"position:static!important; text-align: center!important;z-index: 10;\">");
         }
         innerHtml.push("            <div id=\"" + controlId + "ProgressTextInner\" style=\"margin-bottom:0px; vertical-align:middle;height:" + this.get_Height() + "px;line-height:" + this.get_Height() + "px;width:" + (this.get_Width() - 2) + "px;z-index: 100;\">");
         innerHtml.push("            </div>");

@@ -1,6 +1,7 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="UpdateContactInformationMail_PopUp.aspx.cs"
     Inherits="ATI.Loyalty.WebApp.UpdateContactInformationMail_PopUp" %>
 
+<%@ Register Src="~/UserControls/uc_ContactVerificationPopup.ascx" TagPrefix="uc1" TagName="uc_ContactInformation" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ige" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
@@ -250,7 +251,8 @@
         </asp:ScriptManager>
         <div id="parent">
             <asp:HiddenField runat="server" ID="hdnPlayerMailID" />
-            <div class="modal-body pt-1 scroll-y" style="height: 335px;">
+            <asp:HiddenField runat="server" ID="hdnVerificationStatus" />
+            <div class="modal-body pt-1 scroll-y">
 
                 <div class="row form-group">
                     <div class="col col-md">
@@ -407,7 +409,9 @@
             <AutoPostBackFlags WindowStateChange="On" />
             <AutoPostBackFlags WindowStateChange="On"></AutoPostBackFlags>
         </ig:WebDialogWindow>
-
+        <div class="col-11 col-md-11">
+            <uc1:uc_ContactInformation runat="server" ID="uc_ContactInformationAddress" />
+        </div>
         <ig:WebDialogWindow ID="wdgDiscardPopup" runat="server" Modal="True"
             Width="90%" WindowState="Normal" InitialLocation="Centered" CssClass="">
             <ContentPane>

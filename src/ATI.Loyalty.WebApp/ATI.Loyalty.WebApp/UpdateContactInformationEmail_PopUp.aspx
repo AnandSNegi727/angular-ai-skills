@@ -1,6 +1,7 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="UpdateContactInformationEmail_PopUp.aspx.cs"
     Inherits="ATI.Loyalty.WebApp.UpdateContactInformationEmail_PopUp" %>
 
+<%@ Register Src="~/UserControls/uc_ContactVerificationPopup.ascx" TagPrefix="uc1" TagName="uc_ContactInformation" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -137,6 +138,7 @@
     </asp:ScriptManager>
     <div id="parent">
         <asp:HiddenField runat="server" ID="hdnPlayerEmailID" Visible="false" />
+        <asp:HiddenField runat="server" ID="hdnPlayerEmailVerificationStatus" Visible="false" />
         <div class="modal-body pt-1">
             <div class="row form-group">
                 <div class="col col-md">
@@ -226,7 +228,10 @@
             <AutoPostBackFlags WindowStateChange="On" />
             <AutoPostBackFlags WindowStateChange="On"></AutoPostBackFlags>
         </ig:WebDialogWindow>
-
+        <div class="col-11 col-md-11">
+                <uc1:uc_ContactInformation runat="server" ID="uc_ContactInformationEmail" />
+            </div>   
+        
         <ig:WebDialogWindow ID="wdgDiscardPopup" runat="server" Height="100px" Modal="True"
             Width="90%" WindowState="Hidden" InitialLocation="Centered" CssClass="">
             <ContentPane>

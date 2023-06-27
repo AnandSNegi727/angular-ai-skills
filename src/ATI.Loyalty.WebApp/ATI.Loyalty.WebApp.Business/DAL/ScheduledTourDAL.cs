@@ -164,7 +164,7 @@ namespace BUSINESS.DAL
                         tour.OperatorAddress = dtTourDetails.Rows[0]["OperatorAddress"] == DBNull.Value ? string.Empty : dtTourDetails.Rows[0]["OperatorAddress"].ToString();
                         tour.CarrierAddress = dtTourDetails.Rows[0]["CarrierAddress"] == DBNull.Value ? string.Empty : dtTourDetails.Rows[0]["CarrierAddress"].ToString();
                         tour.TourScheduleStatus = dtTourDetails.Rows[0]["TourScheduleStatus"] == DBNull.Value ? true : Convert.ToBoolean(dtTourDetails.Rows[0]["TourScheduleStatus"]);
-
+                        
                         tour.ConfirmationNumber = tourID;
                         if (dsTourDetails.Tables.Count > 1)
                         {
@@ -179,7 +179,8 @@ namespace BUSINESS.DAL
                                         BenefitId = row["BenefitID"] == DBNull.Value ? 0 : (long)row["BenefitID"],
                                         BenefitType = Convert.ToChar(row["BenefitType"]),
                                         BenefitName = row["BenefitName"] == DBNull.Value ? string.Empty : row["BenefitName"].ToString(),
-                                    });
+                                        BucketViewID = row["BucketViewID"] == DBNull.Value ? 0 : int.Parse(row["BucketViewID"].ToString())
+                                });
                                 }
                             }
                         }
@@ -241,6 +242,7 @@ namespace BUSINESS.DAL
             db.AddInParameter(dbCommand, "@AdCoOp", DbType.Decimal, tour.AdCoOp);
             db.AddInParameter(dbCommand, "@Meals", DbType.Decimal, tour.Meals);
             db.AddInParameter(dbCommand, "@OtherDebt", DbType.Decimal, tour.OtherDebt);
+            db.AddInParameter(dbCommand, "@BucketViewID", DbType.Int32, tour.Benefits[0].BucketViewID);
 
 
             try

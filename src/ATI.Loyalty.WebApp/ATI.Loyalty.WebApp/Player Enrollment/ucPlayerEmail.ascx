@@ -4,6 +4,9 @@
     <div class="card-header">
         <h5 class="card-title m-0">Email Address</h5>
         <div class="card-tools">
+            <asp:ImageButton id="ContactStatusButton" Visible="false" runat="server" ImageAlign="left" Enabled="false" Width="25px" Height="25px" />
+            <asp:Label ID="ContactStatusLbl" Text="Not Verified" Visible="false" runat="server" Font-Bold="true" ForeColor="Red" CssClass="ml-1 mr-3"></asp:Label>
+
             <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false">
                 <i class="fas fa-trash"></i>
             </button>
@@ -13,7 +16,7 @@
     <div class="card-body">
         <asp:Panel ID="pnlAddress" runat="server">
             <asp:HiddenField runat="server" ID="hdnId" />
-
+            <asp:HiddenField runat="server" ID="hdnContactVerificationId" />
             <div class="form-group row">
                 <div class="col-3 col-md-3" id="dvOptInPerferred" runat="server">
                     <asp:CheckBox ID="chkOptIn" runat="server" Text="Opt-In" Checked="true" />

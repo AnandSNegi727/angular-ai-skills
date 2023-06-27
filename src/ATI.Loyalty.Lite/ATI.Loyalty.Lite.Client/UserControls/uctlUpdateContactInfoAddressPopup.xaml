@@ -3,11 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:acv="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
              mc:Ignorable="d" 
-              Height="550" d:DesignHeight="500"  d:DesignWidth="500" Width="500">
+              Height="700" d:DesignHeight="700"  d:DesignWidth="710" Width="710">
     <Grid>
         <Border Name="DialogPanel" Height="auto" Width="auto" Margin="0,62,0,0" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0">
-            <StackPanel Width="500" Height="Auto">
+            <StackPanel Width="710" Height="Auto">
                 <StackPanel>
                     <Grid Background="{DynamicResource TitleBackGroundColor}">
                         <TextBlock Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="5,0,0,0" FontWeight="Bold" ></TextBlock>
@@ -80,12 +81,13 @@
                         </Grid>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" Margin="30">
-                        <Button Name="Cancelbutton" Content="Cancel" Click="Cancelbutton_Click" HorizontalAlignment="Right" VerticalAlignment="Center" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Margin="0 0 10 0" Height="25" Width="60"></Button>
-                        <Button Name="Savebutton" Content="Save" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Savebutton_Click" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Margin="0 0 10 0" Height="25" Width="60"></Button>
+                        <Label Name="btnCancel" Content="Cancel" MouseLeftButtonUp="Cancelbutton_Click" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Margin="0 0 10 0" Height="25" Width="60" VerticalAlignment="Center" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"></Label>
+                        <Label Name="btnSave" Content="Save" MouseLeftButtonUp="Savebutton_Click" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Margin="0 0 10 0" Height="25" Width="60" VerticalAlignment="Center" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"></Label>
                     </StackPanel>
                 </Grid>
             </StackPanel>
         </Border>
-        
+
+        <acv:uctlContactVerification x:Name="ContactVerificationPopUp" Visibility="Hidden"/>
     </Grid>
 </UserControl>

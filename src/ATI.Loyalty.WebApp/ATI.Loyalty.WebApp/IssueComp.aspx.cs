@@ -790,7 +790,7 @@ namespace ATI.Loyalty.WebApp
                         string currencySymbol = GetCurrencySymbol(bucketInfo);
                         if (selectedCompItem.CustomerValue.Equals(default(decimal)))
                         {
-                            formattedValue = formattedValue = GetFormatedBalance(bucketInfo?.CurrencySymbol ?? bucketInfo?.ConversionCurrencySymbol??String.Empty, selectedCompItem.InternalValue * compIssueInfo.CompCount, bucketInfo.DataPrecision);
+                            formattedValue = formattedValue = GetFormatedBalance(bucketInfo?.CurrencySymbol ?? bucketInfo?.ConversionCurrencySymbol ?? String.Empty, selectedCompItem.InternalValue * compIssueInfo.CompCount, bucketInfo.DataPrecision);
                         }
                         string amt = formattedValue.Replace(currencySymbol, string.Empty);
                         PrintComp(transactionId, objSessionInfo.LoginName, strAutheriser, compMessage, formId, isDcomp, compIssueInfo.CompCount, outletId, currencySymbol, amt);
@@ -1038,6 +1038,13 @@ namespace ATI.Loyalty.WebApp
                         rdoDiscretionaryComp.Checked && !propPlayManager.ValidatePropertyConfig(loginProperties.ToString(), PlayerId, groupPermission.FNISSUEDISCOMPNEG.ToString()))
                 {
                     lblStatus.Text = PLAYER_PROPERTY_RELATION_ERROR;
+                    lblStatus.ForeColor = Color.Red;
+                    isValidComp = false;
+                }
+                //Permission for chargeless comp
+                else if (isChargeLessComp && !groupPermission.ISSUECASHLESSCOMP)
+                {
+                    lblStatus.Text = CHARGELESSCOMP_PERMISSION;
                     lblStatus.ForeColor = Color.Red;
                     isValidComp = false;
                 }
