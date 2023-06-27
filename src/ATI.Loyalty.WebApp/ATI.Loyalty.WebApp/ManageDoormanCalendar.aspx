@@ -970,10 +970,10 @@
                                             </div>
                                             <div class="row form-group">
                                                 <div class="col-8">
-                                                    <uc_CDL:uc_CustomDataList runat="server" id="ddlGroups" Visible="false" DeleteVisible="true" RepeatColumns="3" ControlHeight="100px" OnDeleting="uc_CustomDataList_Deleting"/>
+                                                    <uc_CDL:uc_CustomDataList runat="server" id="ddlGroups" DeleteVisible="true" RepeatColumns="3" ControlHeight="100px" OnDeleting="uc_CustomDataList_Deleting"/>
                                                 </div>
                                                 <div class="col-3">
-                                                    <asp:Button ID="btnAddGroup" runat="server" Visible="false" CssClass="btn btn-sm btn-secondary" style="width: 140px;" Text="<%$Resources:btnAddGroup %>" OnClick="btnAddGroup_Click" />
+                                                    <asp:Button ID="btnAddGroup" runat="server" CssClass="btn btn-sm btn-secondary" style="width: 140px;" Text="<%$Resources:btnAddGroup %>" OnClick="btnAddGroup_Click" />
                                                 </div>
                                             </div>
 

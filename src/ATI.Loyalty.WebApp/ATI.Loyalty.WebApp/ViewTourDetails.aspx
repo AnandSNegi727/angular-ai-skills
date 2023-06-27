@@ -705,9 +705,9 @@
                                                 <ig:BoundDataField DataFieldName="Tier" Key="Tier">
                                                     <Header Text="<%$ Resources: GrdHeaderTierTxt %>"></Header>
                                                 </ig:BoundDataField>
-                                                <%--<ig:BoundDataField DataFieldName="GroupName" Key="GroupName">
+                                                <ig:BoundDataField DataFieldName="GroupName" Key="GroupName">
                                                     <Header Text="<%$ Resources: GrdHeaderGroupNameTxt %>"></Header>
-                                                </ig:BoundDataField>--%>
+                                                </ig:BoundDataField>
                                                 <ig:TemplateDataField Key="Remove">
                                                     <ItemTemplate>
                                                         <asp:ImageButton ID="btnRemove" runat="server" ImageUrl="~/Images/buttonDeleteGrid.png"
@@ -754,7 +754,7 @@
 
                     <div class="card-footer text-right">
                         <asp:Panel runat="server" ID="Panel1">
-                            <asp:Button ID="btnAddRemoveGroup" runat="server" CssClass="btn btn-sm btn-info" Text="<%$Resources:btnAddGroup %>" OnClick="btnAddRemoveGroup_Click" Visible="false" />
+                            <asp:Button ID="btnAddRemoveGroup" runat="server" CssClass="btn btn-sm btn-info" Text="<%$Resources:btnAddGroup %>" OnClick="btnAddRemoveGroup_Click" />
                             <asp:Button ID="btnAdd" runat="server" CssClass="btn btn-sm btn-info" Text="<%$Resources:btnAddTxt %>" OnClick="btnAdd_Click" />
                             <asp:Button ID="btnImport" runat="server" CssClass="btn btn-sm btn-success" Text="<%$Resources:btnImportTxt %>" OnClick="btnImport_Click" />
                             <asp:Button ID="btnExportPDF" OnClick="btnExportPDF_Click" runat="server" CssClass="btn btn-sm btn-primary"
