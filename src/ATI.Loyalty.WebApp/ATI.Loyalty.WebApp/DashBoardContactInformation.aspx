@@ -12,10 +12,10 @@
         }
 
         function ShowUpdateAddressContactPopup(id) {
-            showModelPopup('Update Contact Information - Address', 'UpdateContactInformationMail_PopUp.aspx?Child=0&id=' + id + '&Tag=ContactInfo', '', '', '', '380px');
+            showModelPopupWithSize('Update Contact Information - Address', 'UpdateContactInformationMail_PopUp.aspx?Child=0&id=' + id + '&Tag=ContactInfo', '', '440px', '900px');
         }
         function ShowUpdateEmailContactPopup(id) {
-            showModelPopup('Update Contact Information - Email', 'UpdateContactInformationEMail_PopUp.aspx?Child=0&id=' + id + '&Tag=ContactInfo', '', '', '', '255px');
+            showModelPopupWithSize('Update Contact Information - Email', 'UpdateContactInformationEMail_PopUp.aspx?Child=0&id=' + id + '&Tag=ContactInfo', '', '300px', '900px');
         }
         function ShowUpdateTelephoneContactPopup(id) {
             showModelPopup('Update Contact Information - Phone', 'UpdateTelephoneContactInfo_popup.aspx?Child=0&id=' + id + '&Tag=ContactInfo', '', '', '', '255px');
@@ -268,7 +268,7 @@
                             <div class="col col-md">
                                 <ig:WebDataGrid ID="wdgPhysicalAddress" runat="server" Width="100%" Border="0" CellPadding="0"
                                     StyleSetName="Default" InitialDataBindDepth="-1" AutoGenerateBands="False" AutoGenerateColumns="False"
-                                    EnableDataViewState="True" DataKeyFields="ID" Height="200px" OnRowSelectionChanged="wdgPhysicalAddress_RowSelectionChanged">
+                                    EnableDataViewState="True" DataKeyFields="ID" Height="200px" OnRowSelectionChanged="wdgPhysicalAddress_RowSelectionChanged" OnInitializeRow="wdgPhysicalAddress_InitializeRow">
                                     <Columns>
                                         <ig:BoundDataField DataFieldName="AddressType" Key="AddressType" Width="7%">
                                             <Header Text="Type"></Header>
@@ -316,7 +316,13 @@
                                                 <asp:CheckBox ID="chkBad" runat="server" Checked='<%# Eval("Bad") %>' />
                                             </ItemTemplate>
                                         </ig:TemplateDataField>
-
+                                        <ig:TemplateDataField Key="ContactVerificationStatusId"
+                                            Width="8%">
+                                            <Header Text="Verified"></Header>
+                                            <ItemTemplate>
+                                                <asp:ImageButton id="ContactStatusButton" runat="server" ImageAlign="left" Enabled="false" Width="14px" Height="14px" />
+                                            </ItemTemplate>
+                                        </ig:TemplateDataField>
                                     </Columns>
                                     <Behaviors>
                                         <ig:Activation Enabled="true" />
@@ -335,7 +341,7 @@
                             <div class="col col-md">
                                 <ig:WebDataGrid ID="WdgEmailAddress" runat="server" Width="100%" Border="0" CellPadding="0" Height="200px"
                                     StyleSetName="Default" InitialDataBindDepth="-1" AutoGenerateBands="False" AutoGenerateColumns="False"
-                                    EnableDataViewState="True" DataKeyFields="ID" OnRowSelectionChanged="WdgEmailAddress_RowSelectionChanged">
+                                    EnableDataViewState="True" DataKeyFields="ID" OnRowSelectionChanged="WdgEmailAddress_RowSelectionChanged" OnInitializeRow="WdgEmailAddress_InitializeRow">
                                     <Columns>
                                         <ig:BoundDataField DataFieldName="EmailTypeDesc" Key="EmailTypeDesc" Width="10%">
                                             <Header Text="Type"></Header>
@@ -358,6 +364,13 @@
                                         <ig:BoundDataField Key="ContactStatusDesc" DataFieldName="ContactStatusDesc" Width="14%">
                                             <Header Text="Contact Status"></Header>
                                         </ig:BoundDataField>
+                                        <ig:TemplateDataField Key="ContactVerificationStatusId"
+                                            Width="8%">
+                                            <Header Text="Verified"></Header>
+                                            <ItemTemplate>
+                                                 <asp:ImageButton id="ContactStatusButton" runat="server" ImageAlign="left" Enabled="false" Width="14px" Height="14px" />
+                                            </ItemTemplate>
+                                        </ig:TemplateDataField>
                                     </Columns>
                                     <Behaviors>
                                         <ig:Activation Enabled="true" />

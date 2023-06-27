@@ -45,6 +45,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string DISPLAYCAPTUREIDIMAGE = "DISPLAYCAPTUREIDIMAGE";
         private const string DUMMYBAS64VALUE = "0xFF";
         private const string DOBDOESNOTMATCH = ",DOB does not match.";
+        private const string YES = "Y";
         #region Variable
         public bool IsCreditOrLimited { get; set; } = false;
         private string ScandataKey = string.Empty;
@@ -668,6 +669,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     sms.ForEach(x => x.ValidateControlsToRed());
                     return false;
                 }
+
+                #region " Addres/Email Verification Started "
+
+                if (IsContactVerificationEnabled(address, emails)) return false;
+
+                #endregion
+
                 if (stkpnlIdentification.IsVisible)
                     identifications.ForEach(x => x.Save(PlayerId));
 
@@ -723,11 +731,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (!UIHelper.ValidatePlayerRestriction(Restrictions.EditContactPreferences, this.Parent, showError: false))
                 {
                     if (stkpnlAddress.IsVisible)
-                        address.ForEach(x => x.Save(PlayerId));
+                        address.ForEach(x => x.Save(PlayerId, x.VerificationStatusId));
                     if (stkpnlTelephone.IsVisible)
                         telephones.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
                     if (stkpnlEmailAddress.IsVisible)
-                        emails.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
+                        emails.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId, x.VerificationStatusId));
                     if (stkpnlSocialNetwork.IsVisible)
                         socials.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
                     if (stkpnlSMS.IsVisible)
@@ -920,16 +928,19 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         }
         #endregion
 
-        public void IgnoreAndSave()
+        public void IgnoreAndSave(List<PlayerAddress> verifiedAddress = null, List<PlayerEmail> verifiedEmail = null)
         {
             Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
             PlayerPossibleDuplicateAccount.Visibility = Visibility.Hidden;
             if (ClientManager.IsEnrollClicked)
             {
+                SetVerifiedAddressAndEmail(verifiedAddress, verifiedEmail);
+
                 bool IsUpdate = false;
                 List<IdentificationType> identificationType = new List<IdentificationType>();
                 var identifications = stkpnlIdentification.Children.OfType<uctlPlayerIdentification>().ToList();
                 var address = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();
+
                 var telephones = stkpnlTelephone.Children.OfType<uctlPlayerTelephone>().ToList();
                 var emails = stkpnlEmailAddress.Children.OfType<uctlPlayerEmail>().ToList();
                 var socials = stkpnlSocialNetwork.Children.OfType<uctlPlayerSocial>().ToList();
@@ -1021,11 +1032,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     #endregion
                     if (stkpnlAddress.IsVisible)
-                        address.ForEach(x => x.Save(PlayerId));
+                        address.ForEach(x => x.Save(PlayerId, x.VerificationStatusId));
                     if (stkpnlTelephone.IsVisible)
                         telephones.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
                     if (stkpnlEmailAddress.IsVisible)
-                        emails.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
+                        emails.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId, x.VerificationStatusId));
                     if (stkpnlSocialNetwork.IsVisible)
                         socials.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
                     if (stkpnlSMS.IsVisible)
@@ -1056,15 +1067,51 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     info.UniversalPlayerId = ClientManager.EnrollmentnewUniversalPlayerId;
                     var searchPlayer = clientManager.searchPlayer(info);
                     ClientManager.objPlayerSearch = searchPlayer[0];
-                    if (searchPlayer != null && searchPlayer.Count > 0)
+                    if (searchPlayer != null && searchPlayer.Count > 0
+                        && ClientManager.EnrollPrintStatus != "EnrollPrint")
                     {
                         ClientManager.EnrollmentPlayerSearch = "enroll";
                         var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
                         home.DashBoardLoading(searchPlayer[0]);
                     }
+                    else
+                    {
+                        UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.PrintEnrollPlayerCard);
+                    }
                 }
             }
             Mouse.OverrideCursor = System.Windows.Input.Cursors.Arrow;
+        }
+
+        private void SetVerifiedAddressAndEmail(List<PlayerAddress> verifiedAddress, List<PlayerEmail> verifiedEmail)
+        {
+            var ucAddress = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();
+            ucAddress.ForEach(addr =>
+            {
+                if (!verifiedAddress.IsNullOrEmpty()
+                     && verifiedAddress.Any(a => a.ControlName.Equals(addr.Name)))
+                {
+                    var addres = verifiedAddress.FirstOrDefault(v => v.ControlName.Equals(addr.Name));
+                    if (addres != null)
+                    {
+                        addr.BindVerifiedAddress(addres);
+                    }
+                }
+            });
+
+            var ucEmails = stkpnlEmailAddress.Children.OfType<uctlPlayerEmail>().ToList();
+            ucEmails.ForEach(em =>
+            {
+                if (!verifiedEmail.IsNullOrEmpty()
+                     && verifiedEmail.Any(a => a.ControlName.Equals(em.Name)))
+                {
+                    var email = verifiedEmail.FirstOrDefault(v => v.ControlName.Equals(em.Name));
+                    if (email != null)
+                    {
+                        em.BindVerifiedEmail(email);
+                    }
+                }
+            });
         }
 
         public EnrollmentSpyder Save(long playerId, out bool IsUpdate)
@@ -2131,7 +2178,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     var userContAdd = new uctlPlayerAddress();
                     tempList = AddressList;
-                    tempList[lastKey] = "ucPlayerAddress" + lastKey;
+                    tempList[lastKey] = "uctlPlayerAddress" + lastKey;
                     AddressList = tempList;
                     userContAdd.Name = AddressList[lastKey];
                     userContAdd.BindData();
@@ -2179,7 +2226,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     var userContEmail = new uctlPlayerEmail();
                     tempList = EmailList;
-                    tempList[lastKey] = "ucPlayerEmail" + lastKey;
+                    tempList[lastKey] = "uctlPlayerEmail" + lastKey;
                     EmailList = tempList;
                     userContEmail.Name = EmailList[lastKey];
                     userContEmail.BindData();
@@ -3218,6 +3265,69 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             ImagePopup.messageTextCaptureImage.Text = String.Empty;
 
             ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 60);
+        }
+
+
+        private bool IsContactVerificationEnabled(List<uctlPlayerAddress> addresses, List<uctlPlayerEmail> emails)
+        {
+            bool isEnabled = false;
+            try
+            {
+                var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
+                if (enableContactVerification != null
+                    && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
+                    addresses.ForEach(x =>
+                    {
+                        var isChanged = x.IsAddressChanged(ClientManager.AccountDetails.PlayerId);
+                        var addr = x.GetAddress(x.Name);
+                        var isVerified = addr.ContactVerificationStatusID == (byte)ContactVerificationStatusEnum.VERIFIED;
+
+                        if (x.IsVisible && !string.IsNullOrWhiteSpace(addr.Address1) && ((addr != null && !isVerified) || isChanged))
+                        {
+                            playerAddresses.Add(addr);
+                        }
+                    });
+
+                    List<PlayerEmail> playerEmails = new List<PlayerEmail>();
+                    emails.ForEach(x =>
+                    {
+                        if (!string.IsNullOrWhiteSpace(x.txtEmailAddress.Text))
+                        {
+                            var isEmailChanged = x.IsEmailChanged(ClientManager.AccountDetails.PlayerId);
+                            var pemail = x.GetPlayerEmail(x.Name);
+                            var isEmailVerified = pemail.ContactVerificationStatusID == (byte)ContactVerificationStatusEnum.VERIFIED;
+
+                            if (x.IsVisible && ((pemail != null && !isEmailVerified) || isEmailChanged))
+                            {
+                                playerEmails.Add(pemail);
+                            }
+                        }
+                    });
+
+                    if (playerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !string.IsNullOrEmpty(p.Address1))
+                        || playerEmails.Any(e => !e.EmailTypeDesc.IsNullOrEmpty()))
+                    {
+                        ClientManager.PlayerAddresses = playerAddresses ?? new List<PlayerAddress>();
+                        ClientManager.PlayerEmails = playerEmails ?? new List<PlayerEmail>();
+                        ContactVerificationPopUp.Source = ClientManager.AccountDetails.PlayerId == 0
+                                                            ? Constants.ContactVerificationConstant.ENROLL
+                                                            : Constants.ContactVerificationConstant.EDITPATRON;
+                        ContactVerificationPopUp.BindContactVerificationGrid();
+                        ContactVerificationPopUp.Visibility = Visibility.Visible;
+                        btnEnrollOnly.IsEnabled = false;
+                        btnEnrollandPrint.IsEnabled = false;
+                        btnCancel.IsEnabled = false;
+                        isEnabled = true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, $"Error in  {nameof(uctlContactVerification)} {nameof(IsContactVerificationEnabled)} -->" + ex.Message);
+            }
+            return isEnabled;
         }
     }
 }

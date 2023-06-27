@@ -51,6 +51,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.HiddenField hdnPlayerMailID;
 
         /// <summary>
+        /// hdnVerificationStatus control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnVerificationStatus;
+
+        /// <summary>
         /// lblmailType control.
         /// </summary>
         /// <remarks>
@@ -364,6 +373,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnProceed;
+
+        /// <summary>
+        /// uc_ContactInformationAddress control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_ContactVerificationPopup uc_ContactInformationAddress;
 
         /// <summary>
         /// wdgDiscardPopup control.

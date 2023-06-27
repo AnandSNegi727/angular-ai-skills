@@ -25,6 +25,7 @@
         .setHeight {
             height: 35px !important;
         }
+
         .input-group-text {
             font-size: .875rem !important;
             z-index: 0 !important;
@@ -684,37 +685,38 @@
                                                             <span>Import Players</span>
                                                             <asp:FileUpload runat="server" ID="fuAddAccessList" CssClass="form-control  form-control-sm setHeight" />
                                                         </div>
-
                                                         <div class="col col-md mt-4">
                                                             <asp:LinkButton ID="lbDownloadSampleXls" runat="server" Font-Underline="true" OnClick="lbDownloadSampleXls_Click" Text="<%$Resources:DOWNLOAD_SAMPLE %>"></asp:LinkButton>
                                                         </div>
                                                     </div>
-                                                    
-                                                        <div class="row">
-                                                            <div class="form-group col-6 col-md-6">
-                                                                <span>Add Players</span>
-                                                                <asp:TextBox runat="server" ID="txtPlayerId" CssClass="form-control form-control-sm" Text="" PlaceHolder="Player Id" AutoCompleteType="Disabled" />
-                                                            </div>
+                                                    <div class="row">
+                                                        <div class="form-group col-6 col-md-6">
+                                                            <span>Add Players</span>
+                                                            <asp:TextBox runat="server" ID="txtPlayerId" CssClass="form-control form-control-sm" Text="" PlaceHolder="Player Id" AutoCompleteType="Disabled" />
+                                                        </div>
 
-                                                            <div class="form-group col-3 col-md-3 mt-3 pt-1">
-                                                                <asp:Button ID="imgBtnAddPlayerSave" OnClick="imgBtnAddPlayerSave_OnClick" runat="server"
-                                                                    Text="Add Player" CssClass="btn btn-sm btn-primary sameBtnSize" />
-                                                            </div>
+                                                        <div class="form-group col-3 col-md-3 mt-3 pt-1">
+                                                            <asp:Button ID="imgBtnAddPlayerSave" OnClick="imgBtnAddPlayerSave_OnClick" runat="server"
+                                                                Text="Add Player" CssClass="btn btn-sm btn-primary sameBtnSize" />
                                                         </div>
-                                                       
-                                                        <div class="row form-group align-items-center" id="divAddRemoveGroups" runat="server">
-                                                            <div class="form-group col-6 col-md-6">
-                                                                <uc:ucCustom runat="server" ID="ucGroups"
-                                                                    DeleteVisible="true"
-                                                                    RepeatColumns="5" OnDeleting="ucGroups_Deleting" />
-                                                            </div>
-                                                            <div class="form-group col-6 col-md-6">
-                                                                <asp:Button ID="btnAddRemoveGroups" OnClick="btnAddRemoveGroups_Click" runat="server"
-                                                                    Text="<%$Resources:Global, ADD_REMOVE_GROUPS %>" CssClass="btn btn-sm btn-primary" style="white-space: pre-line;"/>
-                                                            </div>
+                                                    </div>
+
+                                                    <div class="row form-group align-items-center" id="divAddRemoveGroups" runat="server">
+                                                        <div class="form-group col-6 col-md-6">
+                                                            <uc:ucCustom runat="server" ID="ucGroups"
+                                                                DeleteVisible="true"
+                                                                RepeatColumns="5" OnDeleting="ucGroups_Deleting" />
                                                         </div>
+                                                        <div class="form-group col-6 col-md-6">
+                                                            <asp:Button ID="btnAddRemoveGroups" OnClick="btnAddRemoveGroups_Click" runat="server"
+                                                                Text="<%$Resources:Global, ADD_REMOVE_GROUPS %>" CssClass="btn btn-sm btn-primary" Style="white-space: pre-line;" />
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </ContentTemplate>
+                                            <Triggers>
+                                                <asp:PostBackTrigger ControlID="lbDownloadSampleXls" />
+                                            </Triggers>
                                         </asp:UpdatePanel>
                                     </asp:Panel>
 
@@ -741,7 +743,7 @@
                                                 <div class="row">
                                                     <div class="col-12">
                                                         <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" CheckBoxVisible="true" PageSize="5" DisableStartDate="true" DisableEndDate="true"
-                                                            PositiveActionVisible="false" StatusVisible="true" StatusEnabled="false" StatusDataColumnVisible="false" DownloadVisible="false" IsLandingPage="false"/>
+                                                            PositiveActionVisible="false" StatusVisible="true" StatusEnabled="false" StatusDataColumnVisible="false" DownloadVisible="false" IsLandingPage="false" />
                                                     </div>
                                                 </div>
                                                 <div class="row">

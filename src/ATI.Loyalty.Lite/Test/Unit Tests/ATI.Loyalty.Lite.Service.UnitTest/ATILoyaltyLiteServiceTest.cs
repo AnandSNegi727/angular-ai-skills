@@ -750,7 +750,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.GetPlayerCashBackPointPromoBalance(playerID);
 
             //Assert
-            Assert.AreEqual(1,result);
+            Assert.AreEqual(1, result);
         }
         [TestMethod]
         public void GetPlayerCashBackPointPromoBalance_Error()
@@ -763,7 +763,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.GetPlayerCashBackPointPromoBalance(playerID);
 
             //Assert
-            Assert.AreEqual(0,result);
+            Assert.AreEqual(0, result);
         }
         [TestMethod]
         public void GetPlayerCashBackPointBonusBalance_Success()
@@ -776,7 +776,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.GetPlayerCashBackPointBonusBalance(playerID);
 
             //Assert
-            Assert.AreEqual(1,result);
+            Assert.AreEqual(1, result);
         }
         [TestMethod]
         public void GetPlayerCashBackPointBonusBalance_Error()
@@ -789,7 +789,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.GetPlayerCashBackPointBonusBalance(playerID);
 
             //Assert
-            Assert.AreEqual(0,result);
+            Assert.AreEqual(0, result);
         }
         [TestMethod]
         public void GetPlayerCashBackPointBaseBalance_Success()
@@ -802,7 +802,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.GetPlayerCashBackPointBaseBalance(playerID);
 
             //Assert
-            Assert.AreEqual(1,result);
+            Assert.AreEqual(1, result);
         }
         [TestMethod]
         public void GetPlayerCashBackPointBaseBalance_Error()
@@ -815,7 +815,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.GetPlayerCashBackPointBaseBalance(playerID);
 
             //Assert
-            Assert.AreEqual(0,result);
+            Assert.AreEqual(0, result);
         }
         [TestMethod]
         public void GetPlayerCompPromoBalance_Success()
@@ -828,7 +828,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.GetPlayerCompPromoBalance(playerID);
 
             //Assert
-            Assert.AreEqual(1,result);
+            Assert.AreEqual(1, result);
         }
         [TestMethod]
         public void GetPlayerCompPromoBalance_Error()
@@ -841,7 +841,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.GetPlayerCompPromoBalance(playerID);
 
             //Assert
-            Assert.AreEqual(0,result);
+            Assert.AreEqual(0, result);
         }
         [TestMethod]
         public void GetPlayerCompBonusBalance_Success()
@@ -854,7 +854,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.GetPlayerCompBonusBalance(playerID);
 
             //Assert
-            Assert.AreEqual(1,result);
+            Assert.AreEqual(1, result);
         }
         [TestMethod]
         public void GetPlayerCompBonusBalance_Error()
@@ -867,7 +867,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.GetPlayerCompBonusBalance(playerID);
 
             //Assert
-            Assert.AreEqual(0,result);
+            Assert.AreEqual(0, result);
         }
         [TestMethod]
         public void GetPlayerCompBaseBalance_Success()
@@ -880,7 +880,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.GetPlayerCompBaseBalance(playerID);
 
             //Assert
-            Assert.AreEqual(1,result);
+            Assert.AreEqual(1, result);
         }
         [TestMethod]
         public void GetPlayerCompBaseBalance_Error()
@@ -893,7 +893,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.GetPlayerCompBaseBalance(playerID);
 
             //Assert
-            Assert.AreEqual(0,result);
+            Assert.AreEqual(0, result);
         }
         [TestMethod]
         public void GetPlayerProfitabilityData_Success()
@@ -914,10 +914,10 @@ namespace ATI.Loyalty.Test.Lite.Service
         {
             //Set Up
             var playerID = 2147483716;
-            _expenseRevenueDAL.Setup(fake => fake.GetPlayerProfitabilityData(It.IsAny<long>(),It.IsAny<string>(),It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<DateTime?>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<long>>(), It.IsAny<bool>())).Throws(new SystemException());
+            _expenseRevenueDAL.Setup(fake => fake.GetPlayerProfitabilityData(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<DateTime?>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<long>>(), It.IsAny<bool>())).Throws(new SystemException());
 
             //Act
-            var result = _sideCarService.GetPlayerProfitabilityData(playerID,string.Empty,DateTime.Now, DateTime.Now, DateTime.Now, 0, 0, new List<long>(), false);
+            var result = _sideCarService.GetPlayerProfitabilityData(playerID, string.Empty, DateTime.Now, DateTime.Now, DateTime.Now, 0, 0, new List<long>(), false);
 
             //Assert
             Assert.IsNull(result);
@@ -941,21 +941,21 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.CheckDuplicateEncoreID(string.Empty, long.MinValue, string.Empty);
 
             //Assert
-            Assert.AreEqual(1,result.Tables.Count);
+            Assert.AreEqual(1, result.Tables.Count);
             Assert.IsNotNull(result.Tables[0]);
-            Assert.AreEqual(1,result.Tables[0].Rows.Count);
+            Assert.AreEqual(1, result.Tables[0].Rows.Count);
         }
         [TestMethod]
         public void CheckDuplicateEncoreID_Error()
         {
             //Set Up
-            _dataAccessLayer.Setup(fake => fake.CheckDuplicateEncoreID(It.IsAny<string>(),It.IsAny<long>(),It.IsAny<string>())).Throws(new SystemException());
+            _dataAccessLayer.Setup(fake => fake.CheckDuplicateEncoreID(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new SystemException());
 
             //Act
             var result = _sideCarService.CheckDuplicateEncoreID(string.Empty, long.MinValue, string.Empty);
 
             //Assert
-            Assert.AreEqual(0,result.Tables.Count);
+            Assert.AreEqual(0, result.Tables.Count);
         }
         [TestMethod]
         public void GetUniversalPlayerByEncoreID_Success()
@@ -970,7 +970,7 @@ namespace ATI.Loyalty.Test.Lite.Service
 
             //Assert
             Assert.IsFalse(string.IsNullOrEmpty(result));
-            Assert.AreEqual(res,result);
+            Assert.AreEqual(res, result);
         }
         [TestMethod]
         public void GetUniversalPlayerByEncoreID_Error()
@@ -984,7 +984,7 @@ namespace ATI.Loyalty.Test.Lite.Service
 
             //Assert
             Assert.IsTrue(string.IsNullOrEmpty(result));
-            Assert.AreNotEqual(res,result);
+            Assert.AreNotEqual(res, result);
         }
         [TestMethod]
         public void InsertCardTrackData_Success()
@@ -1138,6 +1138,196 @@ namespace ATI.Loyalty.Test.Lite.Service
             //Assert
             Assert.IsNotNull(result);
             Assert.AreEqual(false, result);
+        }
+
+        /// <summary>
+        /// Inserts the player access log success.
+        /// </summary>
+        [TestMethod]
+        public void IsTimeFrameOverlap_Success()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.IsTimeFrameOverlap(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<DateTime>())).Returns(true);
+
+            //Act
+            bool result = _sideCarService.IsTimeFrameOverlap(1, 1, DateTime.Now, DateTime.Now);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(true, result);
+        }
+
+        /// <summary>
+        /// Inserts the player access log error.
+        /// </summary>
+        [TestMethod]
+        public void IsTimeFrameOverlap_Error()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.IsTimeFrameOverlap(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<DateTime>())).Throws(new SystemException());
+
+            //Act
+            bool result = _sideCarService.IsTimeFrameOverlap(1, 1, DateTime.Now, DateTime.Now);
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+
+        /// <summary>
+        /// Inserts the player access log success.
+        /// </summary>
+        [TestMethod]
+        public void GetScanDataByKey_Success()
+        {
+            //Set Up
+            DataSet ret = new DataSet();
+            ret.Tables.Add(new DataTable());
+            _dataAccessLayer.Setup(fake => fake.GetScanDataByKey(It.IsAny<string>(), It.IsAny<long>())).Returns(ret);
+
+            //Act
+            var result = _sideCarService.GetScanDataByKey("test", 1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Tables.Count > 0);
+        }
+
+        /// <summary>
+        /// Inserts the player access log error.
+        /// </summary>
+        [TestMethod]
+        public void GetScanDataByKey_Error()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.GetScanDataByKey(It.IsAny<string>(), It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetScanDataByKey("test", 1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result.Tables.Count > 0);
+        }
+
+        /// <summary>
+        /// Inserts the player access log success.
+        /// </summary>
+        [TestMethod]
+        public void GetIndentificationValidationCheck_Success()
+        {
+            //Set Up
+            DataSet ret = new DataSet();
+            ret.Tables.Add(new DataTable());
+            _dataAccessLayer.Setup(fake => fake.GetIndentificationValidationCheck(It.IsAny<long>())).Returns(ret);
+
+            //Act
+            var result = _sideCarService.GetIndentificationValidationCheck(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Tables.Count > 0);
+        }
+
+        /// <summary>
+        /// Inserts the player access log error.
+        /// </summary>
+        [TestMethod]
+        public void GetIndentificationValidationCheck_Error()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.GetIndentificationValidationCheck(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetIndentificationValidationCheck(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result.Tables.Count > 0);
+        }
+
+        /// <summary>
+        /// Inserts the player access log success.
+        /// </summary>
+        [TestMethod]
+        public void CheckTempAccount_Success()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.CheckTempAccount(It.IsAny<long>())).Returns(true);
+
+            //Act
+            var result = _sideCarService.CheckTempAccount(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result);
+        }
+
+        /// <summary>
+        /// Inserts the player access log error.
+        /// </summary>
+        [TestMethod]
+        public void CheckTempAccount_Error()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.CheckTempAccount(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.CheckTempAccount(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result);
+        }
+
+        /// <summary>
+        /// Inserts the player access log success.
+        /// </summary>
+        [TestMethod]
+        public void CheckTempAddressFlag_Success()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.CheckTempAddressFlag(It.IsAny<long>())).Returns(true);
+
+            //Act
+            var result = _sideCarService.CheckTempAddressFlag(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result);
+        }
+
+        /// <summary>
+        /// Inserts the player access log error.
+        /// </summary>
+        [TestMethod]
+        public void CheckTempAddressFlag_Error()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.CheckTempAddressFlag(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.CheckTempAddressFlag(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result);
+        }
+
+        /// <summary>
+        /// GetConfigDetailsListById Test
+        /// </summary>
+        [TestMethod]
+        public void GetConfigDetailsListById_Success()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.GetConfigDetailsListById(It.IsAny<long>())).Returns(new List<ConfigDetailValues>() { new ConfigDetailValues() });
+
+            //Act
+            var result = _sideCarService.GetConfigDetailsListById(1234);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Count > 0);
         }
 
         /// <summary>
@@ -1710,7 +1900,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             _dataAccessLayer.Setup(x => x.GetPlayer_ValidatePlayerFlagType(It.IsAny<long>(), It.IsAny<PlayerFlagType>())).Returns(true);
 
             //Act
-            var result = _sideCarService.GetPlayer_ValidatePlayerFlagType(1,PlayerFlagType.Wallet);
+            var result = _sideCarService.GetPlayer_ValidatePlayerFlagType(1, PlayerFlagType.Wallet);
 
             //Assert
             Assert.IsNotNull(result);
@@ -1741,7 +1931,7 @@ namespace ATI.Loyalty.Test.Lite.Service
         public void Test_GetPlayer_GetPlayerExternalFlags_Validate()
         {
             //Arrange
-            _dataAccessLayer.Setup(x => x.GetPlayerExternalFlags(It.IsAny<long>())).Returns(new List<string>() { PlayerFlagType.Frozen.GetDescription()});
+            _dataAccessLayer.Setup(x => x.GetPlayerExternalFlags(It.IsAny<long>())).Returns(new List<string>() { PlayerFlagType.Frozen.GetDescription() });
 
             //Act
             var result = _sideCarService.GetPlayerExternalFlags(1);
@@ -1788,7 +1978,7 @@ namespace ATI.Loyalty.Test.Lite.Service
         public void Test_GetPlayer_GetEarningHotelRatingById_Validate()
         {
             //Arrange
-            _dataAccessLayer.Setup(x => x.GetEarningHotelRatingById(It.IsAny<long>())).Returns(new List<EarningHotelRating>() { new EarningHotelRating()});
+            _dataAccessLayer.Setup(x => x.GetEarningHotelRatingById(It.IsAny<long>())).Returns(new List<EarningHotelRating>() { new EarningHotelRating() });
             //Act
             var result = _sideCarService.GetEarningHotelRatingById(1);
 
@@ -1807,7 +1997,7 @@ namespace ATI.Loyalty.Test.Lite.Service
                 new Ati.Buckets.Models.TVParameters.UserTransactionLogDetail(){ FieldName = "From", From = "0", To="1", LogDetailId = 102, PlayerId = 1},
             };
             _dataAccessLayer.Setup(x => x.AddUserPlayerTransactionLog(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<int>(), userTransactionLogDetail, It.IsAny<string>())).Verifiable();
-            
+
             // Act
             _sideCarService.AddUserPlayerTransactionLog(1, 1, 1, userTransactionLogDetail, "UTTest");
 
@@ -1943,7 +2133,7 @@ namespace ATI.Loyalty.Test.Lite.Service
         public void Test_GetRules_ValidInputs_ValidResult()
         {
             // Arrange
-            List<SharedEntity.Rule> rules = new List<RestrictionNamespace.Rule>() 
+            List<SharedEntity.Rule> rules = new List<RestrictionNamespace.Rule>()
             {
                 new RestrictionNamespace.Rule(){ RuleName = "Rule1", RuleID=1 },
             };
@@ -1951,7 +2141,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
 
             // Act
-            var result = _sideCarService.GetRules(true,true,true, 1, 1);
+            var result = _sideCarService.GetRules(true, true, true, 1, 1);
 
             // Assert
             _dataAccessLayer.Verify(x => x.GetRules(It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<int>(), It.IsAny<int>()), Times.Once);
@@ -1976,7 +2166,7 @@ namespace ATI.Loyalty.Test.Lite.Service
         public void Test_GetBucketBalancePopupProperties_ValidInputs_ValidResult()
         {
             // Arrange
-            List<UC_X_Property> properties = new List<UC_X_Property>() 
+            List<UC_X_Property> properties = new List<UC_X_Property>()
             {
                 new UC_X_Property(){ PropertyName = "Prop1", PropertyID = 1, PBTPromoMethod = "U"},
                 new UC_X_Property(){ PropertyName = "Prop2", PropertyID = 2, PBTPromoMethod = "L"},
@@ -2020,7 +2210,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
 
             // Act
-            var response = _sideCarService.GetAllBucketViewAdGroups(new List<long>() { 1,2,3}, true);
+            var response = _sideCarService.GetAllBucketViewAdGroups(new List<long>() { 1, 2, 3 }, true);
 
             // Assert
             Assert.AreEqual(bucketViewAdGroups, response);
@@ -2051,7 +2241,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
 
             // Act
-            var response = _sideCarService.GetPlayerEarnedTodayBalance(1, 1, DateTime.Now,1,1, new List<int>() { 1,2},true);
+            var response = _sideCarService.GetPlayerEarnedTodayBalance(1, 1, DateTime.Now, 1, 1, new List<int>() { 1, 2 }, true);
 
             // Assert
             Assert.AreEqual(dsResults, response);
@@ -2076,7 +2266,7 @@ namespace ATI.Loyalty.Test.Lite.Service
         public void Test_GetPlayerBucketBalances_ValidInputs_ValidResult()
         {
             // Arrange
-            List<PlayerBucketBalanceInfo> playerBucketBalanceInfos = new List<PlayerBucketBalanceInfo>() 
+            List<PlayerBucketBalanceInfo> playerBucketBalanceInfos = new List<PlayerBucketBalanceInfo>()
             {
                 new PlayerBucketBalanceInfo() { BucketAwardBalance = 23m, BucketBalance = 12m, BucketId=1, BucketOfferBalance = 45m, UniversalPromoAwardBalance = 44m}
             };
@@ -2180,10 +2370,10 @@ namespace ATI.Loyalty.Test.Lite.Service
         public void Test_GetScheduledToursByPlayerId_Success()
         {
             //Arrange
-            _dataAccessLayer.Setup(x => x.GetScheduledToursByPlayerId(It.IsAny<long>(), It.IsAny<bool>())).Returns(new List<Tour>() { new Tour()});
+            _dataAccessLayer.Setup(x => x.GetScheduledToursByPlayerId(It.IsAny<long>(), It.IsAny<bool>())).Returns(new List<Tour>() { new Tour() });
 
             //Act
-            var result = _sideCarService.GetScheduledToursByPlayerId(1,true);
+            var result = _sideCarService.GetScheduledToursByPlayerId(1, true);
 
             //Assert
             Assert.IsNotNull(result);
@@ -2223,14 +2413,14 @@ namespace ATI.Loyalty.Test.Lite.Service
         {
             var preferenceEntity = new PreferenceEntity { PlayerID = 1 };
             //Arrange
-            _dataAccessLayer.Setup(x => x.Create_Preference(It.IsAny<PreferenceEntity>(),It.IsAny<string>(),It.IsAny<string>())).Throws(new SystemException());
+            _dataAccessLayer.Setup(x => x.Create_Preference(It.IsAny<PreferenceEntity>(), It.IsAny<string>(), It.IsAny<string>())).Throws(new SystemException());
 
             //Act
-            var result = _sideCarService.Create_Preference(preferenceEntity,string.Empty,string.Empty);
+            var result = _sideCarService.Create_Preference(preferenceEntity, string.Empty, string.Empty);
 
             //Assert
             Assert.IsNotNull(result);
-            Assert.AreEqual(0L,result);
+            Assert.AreEqual(0L, result);
         }
 
         [TestMethod]
@@ -2280,10 +2470,10 @@ namespace ATI.Loyalty.Test.Lite.Service
         public void Test_Update_Preference_ExceptionThrown_ErrorInResult()
         {
             //Arrange
-            _dataAccessLayer.Setup(x => x.Update_Preference(It.IsAny<CurrentPreferenceDetails>(),It.IsAny<long?>(),It.IsAny<bool>())).Throws(new SystemException());
+            _dataAccessLayer.Setup(x => x.Update_Preference(It.IsAny<CurrentPreferenceDetails>(), It.IsAny<long?>(), It.IsAny<bool>())).Throws(new SystemException());
 
             //Act
-            var result = _sideCarService.Update_Preference(new CurrentPreferenceDetails(),1L,true);
+            var result = _sideCarService.Update_Preference(new CurrentPreferenceDetails(), 1L, true);
 
             //Assert
             Assert.IsNotNull(result);
@@ -2324,7 +2514,7 @@ namespace ATI.Loyalty.Test.Lite.Service
         public void Test_GetPlayerCardsByPlayerId_ValidInputs_ValidResult()
         {
             // Arrange
-            List<UC_PL_Card> playerCards = new List<UC_PL_Card>() { new UC_PL_Card() {PlayerCardID = 1122, PlayerID = 3344} };
+            List<UC_PL_Card> playerCards = new List<UC_PL_Card>() { new UC_PL_Card() { PlayerCardID = 1122, PlayerID = 3344 } };
             _dataAccessLayer.Setup(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>())).Returns(playerCards);
 
             // Act
@@ -2345,7 +2535,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var flags = _sideCarService.GetPlayerCardsByPlayerId(1);
 
             // Assert
-            _dataAccessLayer.Verify(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>()), Times.Once); 
+            _dataAccessLayer.Verify(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>()), Times.Once);
             _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
         }
 
@@ -2377,7 +2567,7 @@ namespace ATI.Loyalty.Test.Lite.Service
         public void Test_PlayerCardSeedsGetAll_ValidInputs_ValidResult()
         {
             // Arrange
-            List<PlayerCardSeeds> playerCardSeeds = new List<PlayerCardSeeds>() { new PlayerCardSeeds() { PlayerID = 3344, CardPrefixID =1, CardSeedValue= "112233445", OCRNumber= "AB061FC95E" } };
+            List<PlayerCardSeeds> playerCardSeeds = new List<PlayerCardSeeds>() { new PlayerCardSeeds() { PlayerID = 3344, CardPrefixID = 1, CardSeedValue = "112233445", OCRNumber = "AB061FC95E" } };
             _dataAccessLayer.Setup(x => x.PlayerCardSeedsGetAll(It.IsAny<long>())).Returns(playerCardSeeds);
 
             // Act

@@ -246,5 +246,22 @@ namespace ATI.Loyalty.WebApp.App_Constants
 
         #endregion
 
+        public static class ContactVerificationConstant
+        {
+            public const string TITLE = "CONTACT VERIFICATION";
+            public const string ENROLL = "ENROLL";
+            public const string EDIT = "EDIT";
+            public const string ADDRESS = "ADDRESS";
+            public const string EMAIL = "EMAIL";
+            public const string ENABLECONTACTVERIFICATION = "ENABLECONTACTVERIFICATION";
+            public const string CONTACTVERIFICATIONSOURCE = "CONTACTVERIFICATIONSOURCE";
+            public const string CONTACTINFORMATIONADDRESSSOURCE = "CONTACTADDRESSUPDATE";
+
+            public const string VerifiedIconPath = @"/Images/VerifiedIcon.png";
+            public const string UnVerifiedIconPath = @"/Images/UnverifiedIcon.png";
+            public const string VerifedToolTip = "Verified";
+            public const string UnVerifiedToolTip = "Not Verified";
+        }
+
     }
 }

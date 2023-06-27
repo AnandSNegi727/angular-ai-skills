@@ -9,9 +9,12 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Rewards.DAL.Utilities;
 using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Business.DAL;
 using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity.Enums;
 using ATI.Loyalty.WebApp.Player_Enrollment;
 using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.WebApp.Utitlity;
@@ -28,12 +31,14 @@ using System.Configuration;
 using System.Data;
 using System.Globalization;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Web;
 using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
 using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
@@ -417,6 +422,18 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        public List<PlayerAddress> PlayerAddressesViewState
+        {
+            get => ViewState["PlayerAddressViewState"] != null ? (List<PlayerAddress>)ViewState["PlayerAddressViewState"] : new List<PlayerAddress>();
+            set => ViewState["PlayerAddressViewState"] = value;
+        }
+
+        public List<PlayerEmail> PlayerEmailAddressesViewState
+        {
+            get => ViewState["EmailAddressViewState"] != null ? (List<PlayerEmail>)ViewState["EmailAddressViewState"] : new List<PlayerEmail>();
+            set => ViewState["EmailAddressViewState"] = value;
+        }
+
         /// <summary>
         /// Gets or sets the identification list.
         /// </summary>
@@ -539,7 +556,8 @@ namespace ATI.Loyalty.WebApp
 
         CultureInfo CultureInfo => new CultureInfo(HttpContext.Current.Request.UserLanguages[0]);
 
-        string CultureDateFormat => CultureInfo?.DateTimeFormat?.ShortDatePattern;
+        string CultureDateFormat => CultureInfo?.DateTimeFormat?.ShortDatePattern;        
+
 
         #endregion
 
@@ -1640,6 +1658,7 @@ namespace ATI.Loyalty.WebApp
                             lastKey = Guid.NewGuid();
                             if (pnlAddress.Visible)
                             {
+                                PlayerAddressesViewState = address;
                                 var addressPropertyIDList = new Dictionary<Guid, long>();
                                 foreach (var addr in address)
                                 {
@@ -1992,6 +2011,7 @@ namespace ATI.Loyalty.WebApp
                     if (pnlAddress.Visible)
                     {
                         var addressPropertyIDList = new Dictionary<Guid, long>();
+                        PlayerAddressesViewState = address;
                         foreach (var addr in address)
                         {
                             var userContAdd = new ucPlayerAddress();
@@ -2055,6 +2075,7 @@ namespace ATI.Loyalty.WebApp
                     lastKey = Guid.NewGuid();
                     if (pnlEmail.Visible)
                     {
+                        PlayerEmailAddressesViewState = emails;
                         var emailTypeIds = new Dictionary<Guid, long>();
                         foreach (var email in emails)
                         {
@@ -3040,14 +3061,21 @@ namespace ATI.Loyalty.WebApp
                     errorMessages += ValidateGlobalPreference();
 
                 #endregion
-
+                
                 if (string.IsNullOrEmpty(errorMessages))
                 {
                     pnlDuplicate.Visible = false;
                     CheckDuplicateCriteria();
+
                     #region ""      Enroll Or Save Player       ""
                     if (!pnlDuplicate.Visible)
                     {
+                        #region " Addres/Email Verification Started "
+
+                        if (OpenContactVerificationPopup(address, emails)) return false;
+
+                        #endregion
+
                         string universalPlayerId = string.Empty;
 
                         objEnrollmentDto = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);
@@ -3249,6 +3277,105 @@ namespace ATI.Loyalty.WebApp
             return result;
         }
 
+        private bool OpenContactVerificationPopup(List<ucPlayerAddress> ucPlayerAddresses, List<ucPlayerEmail> ucPlayerEmails)
+        {
+            bool isEnabled = false;
+            try
+            {
+
+                if (!StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+                    return isEnabled;
+
+                List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
+                List<PlayerEmail> playerEmails = new List<PlayerEmail>();                
+
+                if (Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT)
+                {
+                    var address = EnrollmentDAL.GetAddress(PlayerId, null);
+                    foreach (var addr in address)
+                    {
+                        var addressUserControl = ucPlayerAddresses.Where(x => x.HdnId.Value.Equals(addr.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        if (!string.IsNullOrWhiteSpace(addressUserControl.AddressLine1.Text) && (addressUserControl.IsAddressChanged(addr) || addr.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
+                        {
+                            PlayerAddress playerAdd = addressUserControl.GetAddress();
+                            playerAdd.ReferenceNumber = addressUserControl.ID;
+                            if (playerAdd.AddressTypeID != -1)
+                            {
+                                playerAddresses.Add(playerAdd);
+                            }
+                        }
+
+                    }
+
+                    var emails = EnrollmentDAL.GetEmail(PlayerId, null);
+                    foreach (var email in emails)
+                    {
+                        var emailUserControl = ucPlayerEmails.Where(x => x.HdnId.Value.Equals(email.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        if (!string.IsNullOrWhiteSpace(emailUserControl.EmailAddress.Text) && (emailUserControl.IsEmailChanged(email) || email.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
+                        {
+                            PlayerEmail playerEmail = emailUserControl.GetEmail();
+                            if (playerEmail.EmailTypeId != -1)
+                            {
+                                playerEmail.ReferenceNumber = emailUserControl.ID;
+                                playerEmails.Add(playerEmail);
+                            }
+                        }
+                    }
+
+                }
+
+                foreach (var address in ucPlayerAddresses)
+                {                    
+                    if(!string.IsNullOrWhiteSpace(address.AddressLine1.Text) && GetContactVerificationStatusId(address.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
+                        && !playerAddresses.Any(x => x.ReferenceNumber.Equals(address.ID, StringComparison.InvariantCultureIgnoreCase)))
+                    {
+                        PlayerAddress playerAdd = address.GetAddress();
+                        playerAdd.ReferenceNumber = address.ID;
+                        if (playerAdd.AddressTypeID != -1)
+                        {
+                            playerAddresses.Add(playerAdd);
+                        }
+                    }                    
+                }
+
+                foreach (var ucPlayerEmail in ucPlayerEmails)
+                {
+                    if(!string.IsNullOrWhiteSpace(ucPlayerEmail.EmailAddress.Text) && GetContactVerificationStatusId(ucPlayerEmail.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
+                        && !playerEmails.Any(x => x.ReferenceNumber.Equals(ucPlayerEmail.ID, StringComparison.InvariantCultureIgnoreCase)))
+                    {
+                        PlayerEmail playerEmail = ucPlayerEmail.GetEmail();
+                        if (playerEmail.EmailTypeId != -1)
+                        {
+                            playerEmail.ReferenceNumber = ucPlayerEmail.ID;
+                            playerEmails.Add(playerEmail);
+                        }
+                    }                        
+                }
+                
+                if (playerAddresses.Count > 0 || playerEmails.Count > 0)
+                {                    
+                    Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT ? ContactVerificationConstant.EDIT : ContactVerificationConstant.ENROLL;
+                    uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
+                    uc_ContactVerificationPopup.ShowContactVerification();
+                    isEnabled = true;
+                }                                
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(ENROLL, ENROLLNEWPLAYER, ex.Message);
+            }
+            return isEnabled;
+        }
+
+        private int GetContactVerificationStatusId(string contactVerificationId)
+        {
+            int ContactVerificationStatusId = (int)ContactVerificationStatusEnum.NOTVERIFIED;
+            if (!string.IsNullOrEmpty(contactVerificationId))
+            {
+                ContactVerificationStatusId = Convert.ToInt32(contactVerificationId);
+            }
+            return ContactVerificationStatusId;
+        }
 
         /// <summary>
         /// This method is used for adding Account Status to Duplicate Account Details Dataset.
@@ -3871,7 +3998,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// Ignores the and save.
         /// </summary>
-        public void IgnoreAndSave()
+        public void IgnoreAndSave(List<PlayerAddress> playerAddresses = null, List<PlayerEmail> playerEmails = null)
         {
             try
             {
@@ -3879,6 +4006,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (Session["IsEnroll"] != null && Session["IsEnroll"].ToString() == "True")
                 {
+                    SetUserControlData(playerAddresses, playerEmails);
                     bool isUpdate = false;
                     SessionInfo _objSessionInfo;
                     string universalPlayerId = string.Empty;
@@ -4069,6 +4197,60 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        private void SetUserControlData(List<PlayerAddress> playerAddresses = null, List<PlayerEmail> playerEmails = null)
+        {
+            try
+            {
+                ContactVerificationStatusDAL contactVerificationStatusDAL = new ContactVerificationStatusDAL();
+                List<ContactVerificationStatus> contactVerificationStatuses = contactVerificationStatusDAL.GetAllContactVerificationStatus();
+                var contactVerificationStatus = contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.VERIFIED).FirstOrDefault();
+
+                var addresses = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
+                if(addresses != null && addresses.Count > 0 && playerAddresses != null)
+                {
+                    foreach(var playerAddress in playerAddresses)
+                    {
+                        var addressUserControl = addresses.Where(x => x.ID.Equals(playerAddress.ReferenceNumber, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        if(addressUserControl != null)
+                        {                            
+                            if (playerAddress.ContactVerificationStatusId == contactVerificationStatus.Id)
+                            {
+                                addressUserControl.AddressLine1.Text = playerAddress.Address1;
+                                addressUserControl.AddressLine2.Text = playerAddress.Address2;
+                                addressUserControl.City.Text = playerAddress.City;
+                                addressUserControl.ZipCode.Text = playerAddress.ZipCode;
+                                addressUserControl.ZipPlusFour.Text = playerAddress.ZipPlusFour;
+                                addressUserControl.State.SelectedValue = playerAddress.StateCodeID.ToString();
+                                addressUserControl.Country.SelectedValue = playerAddress.CountryCodeID.ToString();
+                            }
+                            addressUserControl.HdnContactVerificationId.Value = playerAddress.ContactVerificationStatusId.ToString();
+                        }
+                    }
+                }
+
+                var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
+                if (emails != null && emails.Count > 0 && playerEmails != null)
+                {
+                    foreach (var playerEmail in playerEmails)
+                    {                        
+                        var emailUserControl = emails.Where(x => x.ID.Equals(playerEmail.ReferenceNumber, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        if (emailUserControl != null)
+                        {
+                            if(playerEmail.ContactVerificationStatusId == contactVerificationStatus.Id)
+                            {
+                                emailUserControl.EmailAddress.Text = playerEmail.EmailAddress;
+                            }
+                            emailUserControl.HdnContactVerificationId.Value = playerEmail.ContactVerificationStatusId.ToString();
+                        }
+                    }
+                }
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
         /// <summary>
         /// Views the patron account.
         /// </summary>
@@ -4254,6 +4436,7 @@ namespace ATI.Loyalty.WebApp
                             lastKey = Guid.NewGuid();
                             if (pnlAddress.Visible)
                             {
+                                PlayerAddressesViewState = address;
                                 var addressPropertyIDList = new Dictionary<Guid, long>();
                                 foreach (var addr in address)
                                 {
@@ -4305,6 +4488,7 @@ namespace ATI.Loyalty.WebApp
                                     AddressIds.Clear();
                                     if (addresses.Count > 0)
                                     {
+                                        PlayerAddressesViewState = addresses;
                                         foreach (var addr in addresses)
                                         {
                                             var userContAdd = new ucPlayerAddress();
@@ -4425,6 +4609,7 @@ namespace ATI.Loyalty.WebApp
                             }
                             if (emails.Count > 0)
                             {
+                                PlayerEmailAddressesViewState = emails;
                                 foreach (var email in emails)
                                 {
                                     tempList = EmailList;
@@ -5424,8 +5609,8 @@ namespace ATI.Loyalty.WebApp
             LoggingManager.WriteInfo("Entered to check the duplicate criteria.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
             CheckDuplicateCriteria();
             LoggingManager.WriteInfo("Duplicate criteria check finished.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
-        }
+        }        
 
-    }
+    }    
 }
 

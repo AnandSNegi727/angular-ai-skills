@@ -357,6 +357,7 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool DisplayCaptureIdImage { get; set; }
 
         public int BatchSizeGroupPatronUpload { get; set; }
+        public bool ENABLECONTACTVERIFICATION { get; set; }
 
         #endregion
     }

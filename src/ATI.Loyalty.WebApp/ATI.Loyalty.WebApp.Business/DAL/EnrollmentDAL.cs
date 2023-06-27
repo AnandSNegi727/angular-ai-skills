@@ -402,7 +402,7 @@ namespace ATI.Loyalty.WebApp.Business
                         if (playerInfo.Suffix != "-1")
                             db.AddInParameter(dbCommand, "@Suffix", DbType.String, playerInfo.Suffix);
                         db.AddInParameter(dbCommand, "@PreferredName", DbType.String, playerInfo.Preffered);
-                        db.AddInParameter(dbCommand, "@FullName", DbType.String, playerInfo.DisplayName);
+                        db.AddInParameter(dbCommand, "@FullName", DbType.String, playerInfo.FullName);
                         db.AddInParameter(dbCommand, "@PlayerVIP", DbType.Boolean, playerInfo.IsPlayerVIP);
                         db.AddInParameter(dbCommand, "@Hosted", DbType.Boolean, playerInfo.IsHosted);
                         db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, playerInfo.UpdatedBy);
@@ -794,6 +794,7 @@ namespace ATI.Loyalty.WebApp.Business
             db.AddInParameter(dbCommand, "@userId", DbType.String, address.userId);
             db.AddInParameter(dbCommand, "@authorizerID", DbType.String, address.authorizerID);
             db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusId);
 
             if (address.IsTempAddress)
             {
@@ -848,6 +849,7 @@ namespace ATI.Loyalty.WebApp.Business
             db.AddInParameter(dbCommand, "@userId", DbType.String, address.userId);
             db.AddInParameter(dbCommand, "@authorizerID", DbType.String, address.authorizerID);
             db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusId);
 
             try
             {
@@ -915,7 +917,8 @@ namespace ATI.Loyalty.WebApp.Business
                             Preferred = DataParser.GetSafeBool(dataReader, "Preferred", false),
                             TempAddressStartDateTime = DataParser.GetSafeDateTime(dataReader, "ValidFrom", DateTime.MinValue),
                             TempAddressEndDateTime = DataParser.GetSafeDateTime(dataReader, "ValidTo", DateTime.MinValue),
-                            PropertyId = DataParser.GetSafeLong(dataReader, "PropertyID", 0)
+                            PropertyId = DataParser.GetSafeLong(dataReader, "PropertyID", 0),
+                            ContactVerificationStatusId = DataParser.GetSafeByte(dataReader, "ContactVerificationStatusID", 1)
                         };
                         lstPlayerAddressInfo.Add(objPlayerAddressInfo);
                     }
@@ -981,6 +984,7 @@ namespace ATI.Loyalty.WebApp.Business
             db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
             if (email.ContactStatusTypeID != 0)
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusId);
             try
             {
                 emailId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
@@ -1016,6 +1020,7 @@ namespace ATI.Loyalty.WebApp.Business
             db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
             if (email.ContactStatusTypeID != 0)
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusId);
             try
             {
                 emailId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
@@ -1079,7 +1084,8 @@ namespace ATI.Loyalty.WebApp.Business
                             OptIn = DataParser.GetSafeBool(dataReader, "OptIn", false),
                             Preferred = DataParser.GetSafeBool(dataReader, "Preferred", false),
                             ContactStatusTypeID = DataParser.GetSafeLong(dataReader, "ContactStatusTypeID", 0),
-                            PropertyId = DataParser.GetSafeLong(dataReader, "PropertyID", 0)
+                            PropertyId = DataParser.GetSafeLong(dataReader, "PropertyID", 0),
+                            ContactVerificationStatusId = DataParser.GetSafeByte(dataReader, "ContactVerificationStatusID", 1)
                         };
 
                         lstPlayerEmailInfo.Add(objPlayerEmailInfo);

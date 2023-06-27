@@ -16,17 +16,22 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using System.Reflection;
+using ATI.Loyalty.WebApp.Entity.Enums;
+using ATI.Loyalty.WebApp.Business.DAL;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucPlayerEmail : System.Web.UI.UserControl
     {
-        private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
+        private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";        
 
         private SessionInfo _objSessionInfo = new SessionInfo();
         public RadioButton Prefered { get { return rbtPerferred; } }
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
+        public HiddenField HdnContactVerificationId { get { return hdnContactVerificationId; } }
         public DropDownList DropDownType { get { return ddlEmailType; } }
         public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox EmailAddress { get { return txtEmailAddress; } }
@@ -62,6 +67,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 PlayerAddressFieldVisiblity();
                 var enroll = (EnrollNewPlayer)this.Page;
                 chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
+
+                SetContactVerificationOnPostbackBind();
 
                 foreach (ListItem item in ddlStatus.Items)
                 {
@@ -266,6 +273,11 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         {
             try
             {
+                hdnContactVerificationId.Value = objEmail.ContactVerificationStatusId.ToString();
+                if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+                {
+                    SetContactVerificationIconEmail();
+                }                    
                 hdnId.Value = Convert.ToString(objEmail.ID);
                 chkOptIn.Checked = objEmail.OptIn;
                 rbtPerferred.Checked = Convert.ToBoolean(objEmail.Preferred);
@@ -277,6 +289,92 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 ErrorLoggerDAL.ErrorLog("BindEmail", "ucPlayerEmail", ex.Message);
             }
+        }
+
+        private void SetContactVerificationOnPostbackBind()
+        {            
+            if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+            {
+                var enroll = (EnrollNewPlayer)this.Page;
+                string ControlId = ID.Replace("ucPlayerEmail", string.Empty).Replace('_', '-');
+                KeyValuePair<Guid, long> playerEmailAddressId = enroll.EmailIds.Where(x => x.Key.ToString().Equals(ControlId)).FirstOrDefault();
+                var playerEmailAddress = enroll.PlayerEmailAddressesViewState.Where(x => x.ID == playerEmailAddressId.Value).FirstOrDefault();
+                if (playerEmailAddress != null)
+                {
+                    hdnContactVerificationId.Value = playerEmailAddress.ContactVerificationStatusId.ToString();
+                }
+
+                SetContactVerificationIconEmail();
+            }
+        }
+
+        private void SetContactVerificationIconEmail()
+        {
+            try
+            {
+                ContactVerificationStatusDAL contactVerificationStatusDAL = new ContactVerificationStatusDAL();
+                List<ContactVerificationStatus> contactVerificationStatuses = contactVerificationStatusDAL.GetAllContactVerificationStatus();
+                var status  = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(hdnContactVerificationId.Value))?.FirstOrDefault();
+                
+                if (status != null)
+                {
+                    ContactStatusButton.Visible = true;
+                    ContactStatusLbl.Visible = true;
+                    switch (status.Id)
+                    {
+                        case (byte)ContactVerificationStatusEnum.VERIFIED:
+                            ContactStatusButton.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
+                            ContactStatusLbl.ForeColor = System.Drawing.Color.Green;
+                            break;
+                        
+                        default:
+                            ContactStatusButton.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
+                            status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED)).FirstOrDefault();
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status != null ? status.StatusDesc : ContactVerificationConstant.UnVerifiedToolTip;
+                            ContactStatusLbl.ForeColor = System.Drawing.Color.Red;
+                            break;
+                    }                                        
+                }
+                else
+                {
+                    ContactStatusButton.Visible = false;
+                    ContactStatusLbl.Visible = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                ContactStatusButton.Visible = false;
+                ContactStatusLbl.Visible = false;
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
+        public bool IsEmailChanged(PlayerEmail playerEmail)
+        {
+            bool isChanged = false;
+            try
+            {
+                if (playerEmail != null && (playerEmail.EmailAddress.Trim() != txtEmailAddress.Text.Trim()))
+                {
+                    isChanged = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+            return isChanged;
+        }
+
+        private byte GetContactVerificationStatusId()
+        {
+            byte ContactVerificationStatusId = (int)ContactVerificationStatusEnum.NOTVERIFIED; ;
+            if (!string.IsNullOrEmpty(hdnContactVerificationId.Value))
+            {
+                ContactVerificationStatusId = Convert.ToByte(hdnContactVerificationId.Value);
+            }
+            return ContactVerificationStatusId;
         }
 
         public long Save(long playerId)
@@ -291,6 +389,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 playerEmail.Active = true;
                 playerEmail.ContactStatusTypeID = Convert.ToInt64(ddlStatus.SelectedValue);
                 playerEmail.Primary = true;
+                playerEmail.ContactVerificationStatusId = GetContactVerificationStatusId();                   
                 playerEmail.authorizerID = Session[SECONDARY_AUTH_CONFIG_CODE] != null ? Session[SECONDARY_AUTH_CONFIG_CODE].ToString() : _objSessionInfo.LoginName;
                 playerEmail.ExcludeEmail = ddlStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), StringComparison.OrdinalIgnoreCase);
                 playerEmail.BadEmail = ddlStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.OrdinalIgnoreCase);
@@ -409,5 +508,27 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 }
             }
         }
+
+
+        public PlayerEmail GetEmail()
+        {
+            PlayerEmail objPlayerEmail = new PlayerEmail();
+            try
+            {
+                objPlayerEmail.ID = string.IsNullOrEmpty(hdnId.Value) ? 0 : Convert.ToInt64(hdnId.Value);
+                objPlayerEmail.OptIn = chkOptIn.Checked;
+                objPlayerEmail.Preferred = rbtPerferred.Checked;
+                objPlayerEmail.EmailTypeId = Convert.ToInt64(ddlEmailType.SelectedValue);
+                objPlayerEmail.EmailTypeDesc = ddlEmailType.SelectedItem.Text;
+                objPlayerEmail.EmailAddress = txtEmailAddress.Text;
+                objPlayerEmail.ContactStatusTypeID = Convert.ToInt64(ddlStatus.SelectedValue);               
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+            return objPlayerEmail;
+        }
+
     }
 }

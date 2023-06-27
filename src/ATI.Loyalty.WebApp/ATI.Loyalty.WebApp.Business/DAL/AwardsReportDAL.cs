@@ -125,33 +125,6 @@ namespace BUSINESS.DAL
         }
 
         /// <summary>
-        /// Get Prize Drop Ship Address
-        /// </summary>
-        /// <param name="prizeId"></param>
-        /// <param name="playerId"></param>
-        /// <param name="eventDefinitionId"></param>
-        /// <returns>DataSet</returns>
-        public DataSet GetPrizeDropShipAddress(Int64 prizeId, Int64 playerId, Int64 eventDefinitionId)
-        {
-            var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            try
-            {
-                DbCommand dbCommand = db.GetStoredProcCommand("AWA.Report_PrizeDropShipAddress");
-                db.AddInParameter(dbCommand, "@PrizeID", DbType.Int64, prizeId);
-                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
-                db.AddInParameter(dbCommand, "@eventDefinitionID", DbType.Int64, eventDefinitionId);
-                ds = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                _logger.InsertLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex);
-            }
-            return ds;
-        }
-
-        /// <summary>
         /// Get Redeemable Prizes
         /// </summary>
         /// <param name="playerId"></param>
@@ -164,29 +137,6 @@ namespace BUSINESS.DAL
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("AWA.Report_RedeemablePrizes");
-                db.AddInParameter(dbCommand, "@PlayerID", DbType.AnsiString, playerId);
-                ds = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                _logger.InsertLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex);
-            }
-            return ds;
-        }
-
-        /// <summary>
-        /// Get Returable Prizes
-        /// </summary>
-        /// <param name="playerId"></param>
-        /// <returns>DataSet</returns>
-        public DataSet GetReturablePrizes(string playerId)
-        {
-            var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            try
-            {
-                DbCommand dbCommand = db.GetStoredProcCommand("AWA.Report_ReturablePrizes");
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.AnsiString, playerId);
                 ds = db.ExecuteDataSet(dbCommand);
             }
