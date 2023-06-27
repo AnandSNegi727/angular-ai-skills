@@ -365,7 +365,6 @@
     <Compile Include="DAL\ADGroupLocationDAL.cs" />
     <Compile Include="DAL\AdministrationReportDAL.cs" />
     <Compile Include="DAL\AgreementOfferDAL.cs" />
-    <Compile Include="DAL\AgreementScheduleDAL.cs" />
     <Compile Include="DAL\AgreementsDAL.cs" />
     <Compile Include="DAL\AssetGroupDAL.cs" />
     <Compile Include="DAL\AuthorizeNetworkDAL.cs" />
