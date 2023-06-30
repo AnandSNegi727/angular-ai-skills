@@ -5397,12 +5397,12 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="address">The address.</param>
         /// <returns>System.Int64.</returns>
         [OperationBehavior]
-        public long UpdateContactInformationAddress(PlayerAddress address)
+        public long UpdateContactInformationAddress(PlayerAddress address, bool enableContactVerification)
         {
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteDataAccess.UpdateContactInformationAddress(address);
+                result = ATILoyaltyLiteDataAccess.UpdateContactInformationAddress(address, enableContactVerification);
             }
             catch (Exception ex)
             {
@@ -5424,12 +5424,12 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="address">The address.</param>
         /// <returns>System.Int64.</returns>
         [OperationBehavior]
-        public long InsertContactInformationAddress(PlayerAddress address)
+        public long InsertContactInformationAddress(PlayerAddress address, bool enableContactVerification)
         {
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteDataAccess.InsertContactInformationAddress(address);
+                result = ATILoyaltyLiteDataAccess.InsertContactInformationAddress(address, enableContactVerification);
             }
             catch (Exception ex)
             {
@@ -5443,7 +5443,7 @@ namespace ATI.Loyalty.Lite.Service
             }
 
             return result;
-        }
+        }        
 
         /// <summary>
         /// Updates the contact information email.
@@ -5451,12 +5451,12 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="email">The email.</param>
         /// <returns>System.Int64.</returns>
         [OperationBehavior]
-        public long UpdateContactInformationEmail(PlayerEmail email)
+        public long UpdateContactInformationEmail(PlayerEmail email, bool enableContactVerification)
         {
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteDataAccess.UpdateContactInformationEmail(email);
+                result = ATILoyaltyLiteDataAccess.UpdateContactInformationEmail(email, enableContactVerification);
             }
             catch (Exception ex)
             {
@@ -5478,12 +5478,12 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="Email">The email.</param>
         /// <returns>System.Int64.</returns>
         [OperationBehavior]
-        public long InsertContactInformationEmail(PlayerEmail Email)
+        public long InsertContactInformationEmail(PlayerEmail Email, bool enableContactVerification)
         {
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteDataAccess.InsertContactInformationEmail(Email);
+                result = ATILoyaltyLiteDataAccess.InsertContactInformationEmail(Email, enableContactVerification);
             }
             catch (Exception ex)
             {
@@ -6422,12 +6422,12 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="address">The address.</param>
         /// <returns>System.Int64.</returns>
         [OperationBehavior]
-        public long UpdateAddress(PlayerAddress address)
+        public long UpdateAddress(PlayerAddress address, bool enableContactVerification)
         {
             long addressId = 0;
             try
             {
-                addressId = ATILoyaltyLiteDataAccess.UpdateAddress(address);
+                addressId = ATILoyaltyLiteDataAccess.UpdateAddress(address, enableContactVerification);
             }
             catch (Exception ex)
             {
@@ -6447,12 +6447,12 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="address">The address.</param>
         /// <returns>System.Int64.</returns>
         [OperationBehavior]
-        public long InsertAddress(PlayerAddress address)
+        public long InsertAddress(PlayerAddress address, bool enableContactVerification)
         {
             long addressId = 0;
             try
             {
-                addressId = ATILoyaltyLiteDataAccess.InsertAddress(address);
+                addressId = ATILoyaltyLiteDataAccess.InsertAddress(address, enableContactVerification);
             }
             catch (Exception ex)
             {
@@ -6634,12 +6634,12 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="email">The email.</param>
         /// <returns>System.Int64.</returns>
         [OperationBehavior]
-        public long UpdateEmail(PlayerEmail email)
+        public long UpdateEmail(PlayerEmail email, bool enableContactVerification)
         {
             long emailId = 0;
             try
             {
-                emailId = ATILoyaltyLiteDataAccess.UpdateEmail(email);
+                emailId = ATILoyaltyLiteDataAccess.UpdateEmail(email, enableContactVerification);
             }
             catch (Exception ex)
             {
@@ -6659,12 +6659,12 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="email">The email.</param>
         /// <returns>System.Int64.</returns>
         [OperationBehavior]
-        public long InsertEmail(PlayerEmail email)
+        public long InsertEmail(PlayerEmail email, bool enableContactVerification)
         {
             long emailId = 0;
             try
             {
-                emailId = ATILoyaltyLiteDataAccess.InsertEmail(email);
+                emailId = ATILoyaltyLiteDataAccess.InsertEmail(email, enableContactVerification);
             }
             catch (Exception ex)
             {
