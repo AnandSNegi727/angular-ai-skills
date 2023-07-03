@@ -576,7 +576,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     {
                         case (byte)ContactVerificationStatusEnum.VERIFIED:
                             ContactStatusButton.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
-                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
+                            ContactStatusLbl.Text = status.StatusDesc;
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactVerificationConstant.VerifedToolTip;
                             ContactStatusLbl.ForeColor = System.Drawing.Color.Green;
                             break;
 

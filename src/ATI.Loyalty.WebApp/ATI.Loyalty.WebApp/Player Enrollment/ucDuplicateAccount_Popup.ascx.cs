@@ -58,9 +58,9 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             try
             {
                 this.btnIgnore.Enabled = false;                
-                var enrollPlayer = (EnrollNewPlayer)this.Page;  
-                
-                if (enrollPlayer.OpenContactVerificationPopup()) return;
+                var enrollPlayer = (EnrollNewPlayer)this.Page;
+               
+                if (Session["IsEnroll"] != null && Session["IsEnroll"].ToString() == "True" && enrollPlayer.OpenContactVerificationPopup()) return;
 
                 enrollPlayer.IgnoreAndSave();
             }
