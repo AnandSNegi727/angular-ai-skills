@@ -31,8 +31,8 @@ namespace ATI.Loyalty.WebApp.UserControls
     {
         #region Constants
 
-        private const string OKANDENROLL = "Ok & Enroll";
-        private const string OKANDUPDATE = "Ok & Update";        
+        private const string OKANDENROLL = "Ok and Enroll";
+        private const string OKANDUPDATE = "Ok and Update";        
         private const string API_ERROR_GENERIC_MSSAGE = "Service Unavailable";
         private const string EmailControl = "ucPlayerEmail";
         private const string AddressControl = "ucPlayerAddress";

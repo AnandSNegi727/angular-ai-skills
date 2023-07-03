@@ -3072,7 +3072,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         #region " Addres/Email Verification Started "
 
-                        if (OpenContactVerificationPopup(address, emails)) return false;
+                        if (OpenContactVerificationPopup()) return false;
 
                         #endregion
 
@@ -3277,7 +3277,7 @@ namespace ATI.Loyalty.WebApp
             return result;
         }
 
-        private bool OpenContactVerificationPopup(List<ucPlayerAddress> ucPlayerAddresses, List<ucPlayerEmail> ucPlayerEmails)
+        public bool OpenContactVerificationPopup()
         {
             bool isEnabled = false;
             try
@@ -3285,6 +3285,9 @@ namespace ATI.Loyalty.WebApp
 
                 if (!StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
                     return isEnabled;
+
+                var ucPlayerAddresses = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList().OrderBy(i => i.Prefered.Checked).ToList();                
+                var ucPlayerEmails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList().OrderBy(i => i.Prefered.Checked).ToList();
 
                 List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
                 List<PlayerEmail> playerEmails = new List<PlayerEmail>();                
@@ -3358,6 +3361,7 @@ namespace ATI.Loyalty.WebApp
                     uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
                     uc_ContactVerificationPopup.ShowContactVerification();
                     isEnabled = true;
+                    wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                 }                                
             }
             catch(Exception ex)

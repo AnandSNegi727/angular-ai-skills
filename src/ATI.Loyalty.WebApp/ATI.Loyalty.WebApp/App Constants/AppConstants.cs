@@ -259,7 +259,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
 
             public const string VerifiedIconPath = @"/Images/VerifiedIcon.png";
             public const string UnVerifiedIconPath = @"/Images/UnverifiedIcon.png";
-            public const string VerifedToolTip = "Verified";
+            public const string VerifedToolTip = "Verified by external provider";
             public const string UnVerifiedToolTip = "Not Verified";
         }
 
