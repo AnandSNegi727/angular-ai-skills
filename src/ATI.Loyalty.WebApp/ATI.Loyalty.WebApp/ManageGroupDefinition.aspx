@@ -206,7 +206,8 @@
                                                                 <asp:TextBox ID="txtWebsite" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-1 col-md-1 form-check mt-4  ">
-                                                                <asp:CheckBox ID="chkActive" Checked="true" runat="server" Text="<%$Resources:ACTIVE %>" />
+                                                                <asp:CheckBox ID="chkActive" Checked="true" runat="server"  />
+                                                                <asp:Label Text="<%$Resources:ACTIVE %>" runat="server"></asp:Label>
                                                             </div>
                                                         </div>
                                                         <div class="row">
