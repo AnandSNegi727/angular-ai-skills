@@ -92,8 +92,7 @@
                                         <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
                                         <Setter Property="Foreground" Value="White"/>
                                         <Setter Property="FontWeight" Value="Bold"/>
-                                        <Setter Property="Margin" Value="0,0,2,0"/>
-                                        <Setter Property="Padding" Value="0,0,0,4" />
+                                        <Setter Property="Padding" Value="0,0,4,0" />
                                     </Style>
                                 </DataGridTemplateColumn.HeaderStyle>
                                 <DataGridTemplateColumn.CellTemplate>
