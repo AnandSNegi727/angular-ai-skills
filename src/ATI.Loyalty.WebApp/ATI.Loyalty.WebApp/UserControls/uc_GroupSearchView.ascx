@@ -83,7 +83,7 @@
                                 <div class="row align-items-center p-1">
                                     <div class="col-2 col-md-2 col-sm-2 text-left">
                                         <asp:Label runat="server" Text="<%$Resources:GroupName %>" Visible="true" />
-                                        <asp:TextBox ID="txtGroupName" runat="server" CssClass="form-control form-control-sm" placeholder="<%$Resources:GroupName %>" ToolTip="<%$Resources:GroupName %>" TextMode="Search" autocomplete="off"></asp:TextBox>
+                                        <asp:TextBox ID="txtGroupName" runat="server" CssClass="form-control form-control-sm" placeholder="<%$Resources:GroupName %>" ToolTip="<%$Resources:GroupName %>" TextMode="Search" autocomplete="off" onkeypress="return SearchGroups(event);" ></asp:TextBox>
                                     </div>
                                     <div class="col-2 col-md-2 col-sm-2 text-left">
                                         <asp:Label runat="server" Text="<%$Resources:GroupType %>" Visible="true" />
@@ -289,5 +289,18 @@
         var id = checkBox.children[0].id;
         $('#' + id).closest("tr").find("[id*=lnkActive]")[0].click();
         ShowProgress();
+    }
+
+
+    function SearchGroups(e)
+    {
+        if (e.keyCode == 13)
+        {
+            //On Enter press, groups will be searched based on Entered Group Name in the filter
+            e.preventDefault();
+            document.getElementById("<%=btnSearchResult.ClientID%>").focus();
+            document.getElementById("<%=btnSearchResult.ClientID%>").click();
+            return true;
+        }
     }
 </script>

@@ -347,14 +347,13 @@ namespace ATI.Loyalty.WebApp
             txtMaxEarning.Enabled = bFlag;
             chkByTier.Enabled = bFlag;
             chkByGame.Enabled = bFlag;
-            chkByUserGroup.Enabled = bFlag;
             ddlEarningTimeframe.Enabled = bFlag;
             chkByAssetGroup.Enabled = bFlag;
             chkAge.Enabled = bFlag;
             chkGender.Enabled = bFlag;
             ddlBaseBucket.Enabled = bFlag;
             ddlTargetBucket.Enabled = bFlag;
-            btnAddRemoveGroup.Enabled = bFlag;
+            btnAddRemoveGroup.Enabled = chkByUserGroup.Checked;
             if (!bFlag)
             {
                 EnableDisableTiersInnerControls(false, false);
@@ -1060,8 +1059,8 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 //User Group
-                chkByUserGroup.Checked = multiplier.IsUserGroupFilterEnabled;  //ToDo check if we need  clear list there
-                btnAddRemoveGroup.Enabled = multiplier.IsUserGroupFilterEnabled;
+                multiplier.IsUserGroupFilterEnabled = !string.IsNullOrWhiteSpace(multiplier.UserGroupID);
+                chkByUserGroup.Checked = btnAddRemoveGroup.Enabled = multiplier.IsUserGroupFilterEnabled;
                 if (multiplier.IsUserGroupFilterEnabled)
                 {
                     hdnSelectedGroups.Value = multiplier.UserGroupID;
@@ -1149,7 +1148,7 @@ namespace ATI.Loyalty.WebApp
 
             if ((pnlMultiplierTab.Visible && !IsMultiplierPristine()) || (pnlScheduleTab.Visible && !IsSchedulePristine()))
             {
-            
+
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
             }
             else
@@ -1164,8 +1163,6 @@ namespace ATI.Loyalty.WebApp
 
                     UpdateSelectedGroup(multiplierId);
                     DisplayMultiplier(Convert.ToInt64(lstBox.SelectedValue));
-
-                    Dal.BucketEarningMultiplierDAL dal = new Dal.BucketEarningMultiplierDAL();
                     UpdateGroupDDL();
                     uc_GroupSearchView.GroupMasterIds = _selectedGroupModels?.Select(x => x.GroupMasterID).ToList();
 
@@ -2352,7 +2349,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (_selectedGroupModels != null)
             {
-                ddlGroups.DataSource = _selectedGroupModels.Where(x => x.Active).ToList();
+                ddlGroups.DataSource = chkByUserGroup.Checked ? _selectedGroupModels.Where(x => x.Active).ToList() : new List<GroupModel>();
                 ddlGroups.DisplayFieldName = "GroupName";
                 ddlGroups.DataKeyName = "GroupMasterID";
                 ddlGroups.DataBind();

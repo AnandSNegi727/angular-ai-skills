@@ -115,7 +115,7 @@
                                             </ul>
                                         </div>
                                         <div class="col-1 col-md-1 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
-                                            <asp:LinkButton ID="btnAddGroup" OnClick="btnAddGroup_Click" runat="server" Visible="false" CssClass="btn btn-tool bg-info" ToolTip="<%$Resources:AddGroup %>">
+                                            <asp:LinkButton ID="btnAddGroup" OnClick="btnAddGroup_Click" runat="server" Visible="false" CssClass="btn bg-info" ToolTip="<%$Resources:AddGroup %>">
                                                         <i class="fa fa-plus"></i>     
                                             </asp:LinkButton>
                                         </div>

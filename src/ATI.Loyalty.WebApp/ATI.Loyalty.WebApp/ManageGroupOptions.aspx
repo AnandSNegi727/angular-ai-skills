@@ -57,7 +57,7 @@
                                                         <div class="row">
                                                             <div class="col-12 col-md-12">
                                                                 <div class="card">
-                                                                    <div class="p-2 scroll-y-auto" style="height: 400px; overflow-y: auto">
+                                                                    <div class="p-2 scroll-y-auto" style="max-height:550px; overflow-y: auto">
 
                                                                         <div class="row pb-2 align-items-center">
                                                                             <div class="col-1 font-weight-bold">
