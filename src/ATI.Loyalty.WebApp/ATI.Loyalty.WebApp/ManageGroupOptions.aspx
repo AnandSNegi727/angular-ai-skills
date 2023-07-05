@@ -125,15 +125,13 @@
                                                                             <div class="col-2">
                                                                                 <asp:Label ID="lblEventBlocksHeader" runat="server" Text='<%$Resources:EVENTBLOCK%>'></asp:Label>
                                                                             </div>
-                                                                            <div class="col-3">
-                                                                                <asp:DropDownList ID="ddlEvent" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlEvent_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                                                                            <div class="col-1">
+                                                                                <asp:Button ID="btnEventConfigureBenefits" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnEventConfigureBenefits_Click" />                                                                             
                                                                             </div>
-                                                                            <div class="col-3">
-                                                                                <asp:DropDownList ID="ddlEBSchedule" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlEBSchedule_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                                                                            <div class="col-0">
+                                                                                 <asp:Label runat="server" ID="lblEventBlockStatus" />
                                                                             </div>
-                                                                            <div class="col-3">
-                                                                                <asp:DropDownList ID="ddlBlock" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
-                                                                            </div>
+                                                                           
                                                                         </div>
 
                                                                         <div class="row pt-3 align-items-center" id="divGroupMultiplier" runat="server" visible="false">
@@ -242,7 +240,7 @@
                     <div class="modal-content">
                         <div class="modal-header alert-info">
                             <h4 class="modal-title"></h4>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <button type="button" class="close" onclick="Refresh();" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
@@ -345,7 +343,7 @@
                     <div class="modal-content">
                         <div class="modal-header alert-info">
                             <h4 class="modal-title"></h4>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <button type="button" class="close" onclick="Refresh();" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
@@ -440,7 +438,7 @@
                     <div class="modal-content">
                         <div class="modal-header alert-info">
                             <h4 class="modal-title"></h4>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <button type="button" class="close" onclick="Refresh();" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
@@ -535,7 +533,68 @@
         </div>
     </div>
 
+     <div class="bootstrap-iso">
+        <div class="container-fluid">
+            <%--Modal for View Detail button DComp modal-dialog-scrollable--%>
+            <div id="ConfigureEventBlockPopUp" class="modal fade">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header alert-info">
+                            <h4 class="modal-title"></h4>
+                            <button type="button" class="close" onclick="Refresh();" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <asp:UpdatePanel runat="server" ID="updEventBlock" UpdateMode="Conditional">
+                            <ContentTemplate>
+                                <div class="modal-body">
+                                    <asp:Panel ID="Panel5" runat="server" CssClass="pnlEUniversalLimits">
+                                        <div class="row">
+                                            <div class="col-md-4 col-sm-4 text-left">
+                                                <asp:Label runat="server" Text="Event Name" Visible="true" />
+                                                <asp:DropDownList ID="ddlEvent" runat="server" OnSelectedIndexChanged="ddlEvent_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                            </div>
+                                            <div class="col-md-4 col-sm-4 text-left">
+                                                <asp:Label runat="server" Text="Schedule" Visible="true" />
+                                                <asp:DropDownList ID="ddlSchedule" runat="server" OnSelectedIndexChanged="ddlEBSchedule_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                            </div>
+                                             <div class="col-md-4 col-sm-4 text-left">
+                                                <asp:Label runat="server" Text="Block" Visible="true" />
+                                                <asp:DropDownList ID="ddlBlock" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                            </div>
 
+                                        </div>
+                                        <div class="row p-1">
+                                            <div class="col-md-6 col-sm-6 text-right">
+                                            </div>
+                                            <div class="col-md-6 col-sm-6 text-right">
+                                               <asp:Button ID="btnCancelEventBlock" OnClick="btnCancelEventBlock_Click" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" />
+                                                <asp:Button ID="btnAddEventBlock" OnClick="btnAddEventBlock_Click" runat="server" Text="Add" CssClass="btn btn-sm btn-info m-1"></asp:Button>
+                                            </div>
+                                        </div>
+                                    </asp:Panel>
+                                    <asp:Panel ID="Panel6" runat="server" CssClass="pnlEUniversalLimits mt-2">
+                                        <div class="row">
+                                            <div class="col-md-12 col-sm-col-12 text-left">
+                                                <div id="dvEventBlock" class="p-1">
+                                                    <uc2:uc_CustomGridview ID="EventBlockGrid" PageSize="11" OnPageIndexChanging="EventBlockGrid_PageIndexChanging" runat="server" OnRowDataBound="EventBlockGrid_RowDataBound" OnSelectedIndexChanged="EventBlockGrid_SelectedIndexChanged" OnDeleting="EventBlockGrid_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-sm-12">
+                                                <asp:Label ID="lblEventBlockError" ForeColor="Red" runat="server"></asp:Label>
+                                            </div>
+                                        </div>
+                                    </asp:Panel>
+                                </div>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <%-- Offer Search model popup --%>
     <div id="divAdvanceOfferSearchPopup" class="modal fade">
@@ -607,7 +666,7 @@
                             <div class="modal-content">
                                 <div class="modal-header alert-info">
                                     <h4 class="modal-title"></h4>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <button type="button" class="close" onclick="Refresh();" data-dismiss="modal" aria-label="Close">
                                         <span aria-hidden="true">&times;</span>
                                     </button>
                                 </div>
@@ -874,11 +933,16 @@
             $("#ConfigureRewardMatrixPopUp .modal-title").html(title);
             $("#ConfigureRewardMatrixPopUp").modal({ backdrop: 'static', keyboard: false });
         }
+        function ShowEventBlockModal(title) {
+            $("#ConfigureEventBlockPopUp .modal-title").html(title);
+            $("#ConfigureEventBlockPopUp").modal({ backdrop: 'static', keyboard: false });
+        }
         function HideModal() {
             $('#ConfigureCateringPopUp').modal('hide');
             $('#ConfigureTransportationPopUp').modal('hide');
             $('#ConfigureOtherNShowsPopUp').modal('hide');
             $('#ConfigureRewardMatrixPopUp').modal('hide');
+            $('#ConfigureEventBlockPopUp').modal('hide');
 
         }
 
@@ -965,6 +1029,10 @@
                 document.getElementById("<%=txtStartTime.ClientID%>").value = output;
             }
         };
+        function Refresh() {
+            var id = "<%=btnAdd.ClientID%>";
+            $('#' + id).click();
+        }
 
         $(document).on('click', '#transportationStartTime', function () {
             $(this).timepicker().on('changeTime', startTimeChanged2);
