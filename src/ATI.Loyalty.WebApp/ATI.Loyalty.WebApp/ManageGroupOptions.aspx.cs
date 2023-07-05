@@ -1267,13 +1267,12 @@ namespace ATI.Loyalty.WebApp
 
         private void ToggleStatusForEventBlock()
         {
-
+            lblEventBlockStatus.CssClass = String.Empty;
             IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
             selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == 8).ToList();
             if (selectedBenfits?.Any() == true && selectedBenfits?.Any(x => x.OtherBenefitTypeID.HasValue == true) == true)
             {
                 lblEventBlockStatus.AddCssClass("btn-circle btn-sm bg-green");
-
             }
             else
             {
