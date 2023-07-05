@@ -3284,7 +3284,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         var addr = x.GetAddress(x.Name);
                         var isVerified = addr.ContactVerificationStatusID == (byte)ContactVerificationStatusEnum.VERIFIED;
 
-                        if (x.IsVisible && !string.IsNullOrWhiteSpace(addr.Address1) && ((addr != null && !isVerified) || isChanged))
+                        if (x.IsVisible && !(string.IsNullOrWhiteSpace(addr.Address1) && string.IsNullOrWhiteSpace(addr.Address2)) && ((addr != null && !isVerified) || isChanged))
                         {
                             playerAddresses.Add(addr);
                         }
@@ -3306,7 +3306,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                     });
 
-                    if (playerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !string.IsNullOrEmpty(p.Address1))
+                    if (playerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !(string.IsNullOrEmpty(p.Address1) && string.IsNullOrWhiteSpace(p.Address2)))
                         || playerEmails.Any(e => !e.EmailTypeDesc.IsNullOrEmpty()))
                     {
                         ClientManager.PlayerAddresses = playerAddresses ?? new List<PlayerAddress>();
