@@ -90,7 +90,7 @@
 
                                                                 <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%">
                                                                     <HeaderTemplate>
-                                                                        <asp:LinkButton ID="lnkDownload" runat="server" ToolTip="<%$Resources:DOWNLOAD %>" OnClick="lnkDownload_Click">
+                                                                        <asp:LinkButton ID="lnkDownload" runat="server" CssClass="linkButtonDisabled" ToolTip="<%$Resources:DOWNLOAD %>"  OnClick="lnkDownload_Click">
                                                                         <i class="fa fa-solid fa-download"></i>
                                                                         </asp:LinkButton>
                                                                     </HeaderTemplate>
@@ -145,7 +145,12 @@
         document.getElementById("<%=SearchBtn.ClientID%>").style.display = "none";
     }
     </script>
-
+    <style type="text/css">
+    .linkButtonDisabled[disabled="disabled"]:hover
+    {
+        cursor: default;
+    }
+</style>
 
 </asp:Content>
 

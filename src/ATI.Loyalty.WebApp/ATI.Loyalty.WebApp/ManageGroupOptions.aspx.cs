@@ -1396,6 +1396,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     else
                     {
+                        Session["GroupRewardBenefitId"] = null;
                         balanceRunDownButton.Visible = false;
                     }
 

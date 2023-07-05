@@ -61,7 +61,7 @@
                                                         <asp:Label ID="lblContactPerson" Text="<%$Resources:INDIVIDUAL %>" Font-Bold="true" runat="server"></asp:Label>
                                                     </div>
                                                     <div class="col-1 col-md-1" style="margin-top: 5px; position: relative; text-align: right;">
-                                                        <asp:LinkButton ID="btnAddContactPerson" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%$Resources:ADD_POINT_OF_CONTACT %>" OnClick="btnAddContactPerson_Click">
+                                                        <asp:LinkButton ID="btnAddContactPerson" runat="server" CssClass="btn bg-info" ToolTip="<%$Resources:ADD_POINT_OF_CONTACT %>" OnClick="btnAddContactPerson_Click">
                                                             <i class="fa fa-plus"></i>
                                                         </asp:LinkButton>
                                                     </div>
@@ -185,7 +185,7 @@
                                             <div class="col-md-3 col-sm-3 text-left">
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-right">
-                                                <asp:Button ID="btnCancel" Text="<%$Resources:CANCEL %>" runat="server" OnClick="btnCancel_Click"  CssClass="btn btn-sm btn-info" Width="125px"/>
+                                                <asp:Button ID="btnCancel" Text="<%$Resources:CANCEL %>" runat="server" OnClick="btnCancel_Click"  CssClass="btn btn-sm btn-secondary" Width="125px"/>
                                             </div>
                                             <div class="col-md-3 col-sm-3">
                                                      <asp:Button ID="btnAddUpdate" Style="margin-left:20px;" OnClick="btnAddUpdate_Click" CssClass="btn btn-sm btn-info" Width="150px" Text="<%$Resources:ADD_UPDATE %>" runat="server"></asp:Button>

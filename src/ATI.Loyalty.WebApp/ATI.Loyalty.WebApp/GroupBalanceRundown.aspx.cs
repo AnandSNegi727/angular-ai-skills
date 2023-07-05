@@ -541,6 +541,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
                     lblMessageGroup.Text = Localize(ADJUSTMENTSUCCESS);
+                    txtAdjustmentAmount.Text = string.Empty;
                 }
                 else if (!string.IsNullOrEmpty(errorCode))
                 {
