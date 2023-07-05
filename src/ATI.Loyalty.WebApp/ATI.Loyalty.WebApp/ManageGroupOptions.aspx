@@ -57,7 +57,7 @@
                                                         <div class="row">
                                                             <div class="col-12 col-md-12">
                                                                 <div class="card">
-                                                                    <div class="p-2 scroll-y-auto" style="max-height:550px; overflow-y: auto">
+                                                                    <div class="p-2 scroll-y-auto" style="max-height:550px;min-height:400px;overflow-y: auto">
 
                                                                         <div class="row pb-2 align-items-center">
                                                                             <div class="col-1 font-weight-bold">
@@ -130,8 +130,7 @@
                                                                             </div>
                                                                             <div class="col-0">
                                                                                  <asp:Label runat="server" ID="lblEventBlockStatus" />
-                                                                            </div>
-                                                                           
+                                                                            </div>                                                          
                                                                         </div>
 
                                                                         <div class="row pt-3 align-items-center" id="divGroupMultiplier" runat="server" visible="false">
@@ -366,7 +365,7 @@
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:DATETIME%>' Visible="true" />
                                                 <div class="input-group date datepicker" id="transportationStartDate">
-                                                    <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtTransportationStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
+                                                    <asp:TextBox CssClass="form-control form-control-sm dateStyle" Style="margin-left:-4px;" runat="server" ID="txtTransportationStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
                                                     <span class="input-group-addon cal">
                                                         <em class="fa fa-calendar p-2"></em>
                                                     </span>

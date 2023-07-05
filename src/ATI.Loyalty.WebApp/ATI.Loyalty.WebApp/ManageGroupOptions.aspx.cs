@@ -428,24 +428,6 @@ namespace ATI.Loyalty.WebApp
                             }
                         }
 
-                        //if (benefit.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
-                        //{
-                        //    List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(selectedBenefit.OtherBenefitTypeID.Value);
-                        //    long? EventScheduleId = lstBlockDetails?.FirstOrDefault().EventScheduleID;
-                        //   List<EventScheduleOneTime> lsteventSchedule = new EventManagementDal().GetOneTimeEventSchedule(EventScheduleId);
-                        //    long? eventMasterId = lsteventSchedule.FirstOrDefault().MasterEventID;
-                        //    if (eventMasterId != null)
-                        //    {
-                        //        if (!(eventMasterId.Value.ToString() == ddlEvent.SelectedItem.Value)
-                        //        || !(EventScheduleId.Value.ToString() == ddlEBSchedule.SelectedItem.Value)
-                        //        || !(selectedBenefit.OtherBenefitTypeID == Convert.ToInt64(ddlBlock.SelectedItem.Value))
-                        //        )
-                        //        {
-                        //            isChanged = true;
-                        //        }
-                        //    }
-                        //}
-
                         if (benefit.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()))
                         {
                             if (!(selectedBenefit.OtherBenefitTypeID == Convert.ToInt64(ddlRewards.SelectedItem.Value)))
@@ -1192,7 +1174,7 @@ namespace ATI.Loyalty.WebApp
                             divDiscounts.Visible = true;
                             BindDiscounts();
                         }
-                        else if (item.Text.IsIn(FixedBenefits.EventBlock.GetDisplayName()) && ddlEvent.SelectedItem == null)
+                        else if (item.Text.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
                         {
                             divEventBlocks.Visible = true;
                             ToggleStatusForEventBlock();
@@ -1358,9 +1340,18 @@ namespace ATI.Loyalty.WebApp
                         //Add Evnt block
                         else if (item.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
                         {
-                            if (ddlBlock.SelectedValue != GlobalConstants.NEGONE)
+                            IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+                            selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == 8).ToList();
+                            if (selectedBenfits?.Any() == true && selectedBenfits?.Any(x => x.OtherBenefitTypeID.HasValue == true) == true)
                             {
-                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(ddlBlock.SelectedValue) });
+                                foreach (var benefit in selectedBenfits)
+                                {
+                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = benefit.OtherBenefitTypeID });
+                                }
+                            }
+                            else
+                            {
+                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
                             }
 
                         }//Add GroupMultiplier
@@ -1726,7 +1717,7 @@ namespace ATI.Loyalty.WebApp
                     if (!string.IsNullOrEmpty(e.CommandArgument.ToString()))
                     {
                         int benefitId = Convert.ToInt32(e.CommandArgument);
-
+                        GroupBenefitID = 0;
                         IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(masterGroupId);
                         if (selectedBenfits != null && selectedBenfits.Any(x => x.BenefitID == benefitId))
                             GroupBenefitID = selectedBenfits.FirstOrDefault(x => x.BenefitID == benefitId).GroupBenefitID;
@@ -3611,10 +3602,17 @@ namespace ATI.Loyalty.WebApp
             {
                 if (item.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
                 {
-                    foreach (var eventBlockDetail in EventBlockDetails)
+                    if(EventBlockDetails?.Count() == 0)
                     {
-                        groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = eventBlockDetail.EventScheduleBlockID });
+                        groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
                     }
+                    else
+                    {
+                        foreach (var eventBlockDetail in EventBlockDetails)
+                        {
+                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = eventBlockDetail.EventScheduleBlockID });
+                        }
+                    }                    
                     break;
                 }
             }
@@ -3684,7 +3682,7 @@ namespace ATI.Loyalty.WebApp
             DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
             HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
             int.TryParse(hdnRowIndex.Value, out int rowIndex);
-            if (EventBlockDetails?.Any() == true && EventBlockDetails?.Count() > 1)
+            if (EventBlockDetails?.Any() == true)
             {
                 var deletedEventBlockDetail = EventBlockDetails[rowIndex - 1];
                 EventBlockDetails.RemoveAt(rowIndex - 1);
@@ -3692,11 +3690,7 @@ namespace ATI.Loyalty.WebApp
                 //Put the data
                 DoAddUpdateEventBlock(true);
             }
-            if (EventBlockDetails?.Count() == 1)
-            {
-                lblEventBlockError.Text = "There should be atleast one event block configured for the benefit.";
-                lblEventBlockError.ForeColor = System.Drawing.Color.Red;
-            }
+           
         }
 
         protected void btnEventConfigureBenefits_Click(object sender, EventArgs e)
