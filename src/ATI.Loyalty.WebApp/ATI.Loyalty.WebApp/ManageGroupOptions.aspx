@@ -377,7 +377,7 @@
                                         <div class="row p-1">
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:DATETIME%>' Visible="true" />
-                                                <div class="input-group date datepicker" id="transportationStartDate">
+                                                <div class="input-group date datepicker" style="margin-top:-5px;" id="transportationStartDate">
                                                     <asp:TextBox CssClass="form-control form-control-sm dateStyle" Style="margin-left: -4px;" runat="server" ID="txtTransportationStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
                                                     <span class="input-group-addon cal">
                                                         <em class="fa fa-calendar p-2"></em>
@@ -477,7 +477,7 @@
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:DATETIME%>' Visible="true" />
                                                 <div class="input-group date datepicker" id="otherStartDate">
-                                                    <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtOtherStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
+                                                    <asp:TextBox CssClass="form-control form-control-sm dateStyle" Style="margin-left:-6px;" runat="server" ID="txtOtherStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
                                                     <span class="input-group-addon cal">
                                                         <em class="fa fa-calendar p-2"></em>
                                                     </span>
@@ -547,7 +547,7 @@
 
     <div class="bootstrap-iso">
         <div class="container-fluid">
-            <%--Modal for View Detail button DComp modal-dialog-scrollable--%>
+            <%--Modal for Transportation Management modal-dialog-scrollable--%>
             <div id="ConfigureEventBlockPopUp" class="modal fade">
                 <div class="modal-dialog modal-lg">
                     <div class="modal-content">
@@ -610,7 +610,7 @@
 
     <div class="bootstrap-iso">
         <div class="container-fluid">
-            <%--Modal for View Detail button DComp modal-dialog-scrollable--%>
+            <%--Modal for Transportation Management modal-dialog-scrollable--%>
             <div id="ConfigureTransportationManagementPopUp" class="modal fade">
                 <div class="modal-dialog modal-lg">
                     <div class="modal-content">

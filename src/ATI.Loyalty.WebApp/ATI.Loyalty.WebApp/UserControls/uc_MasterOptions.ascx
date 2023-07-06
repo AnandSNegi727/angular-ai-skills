@@ -82,7 +82,7 @@
                                                         </asp:DropDownList>
                                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism()" onsearch="SearchMechanism()" runat="server" placeholder="Search"
                                                             CssClass="form-control form-control-sm mt-1"></asp:TextBox>
-                                                        <asp:ListBox ID="lstData" OnSelectedIndexChanged="lstData_SelectedIndexChanged" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
+                                                        <asp:ListBox ID="lstData" OnSelectedIndexChanged="lstData_SelectedIndexChanged"  runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
                                                             Style="height: 430px; border-top: none;"></asp:ListBox>
                                                     </div>
                                                     <div class="col-9">
@@ -113,8 +113,8 @@
                                         </asp:Panel>
                                     </div>
                                     <div class="card-footer text-right">
-                                        <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:CANCEL %>" OnClick="btnCancel_Click" CssClass="btn btn-sm btn-secondary" />
-                                        <asp:Button ID="btnSave" runat="server" Text="<%$Resources:SAVE %>" OnClick="btnSave_Click" ValidationGroup="Save" CssClass="btn btn-sm btn-info" />
+                                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" OnClick="btnCancel_Click" CssClass="btn btn-sm btn-secondary" />
+                                        <asp:Button ID="btnSave" runat="server" Text="Save" OnClick="btnSave_Click" ValidationGroup="Save" CssClass="btn btn-sm btn-info" />
                                     </div>
                                 </div>
                             </div>

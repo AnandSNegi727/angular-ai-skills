@@ -719,40 +719,48 @@ namespace BUSINESS.DAL
         {
             List<EventBlockDetailsEntity> blockDetails = new List<EventBlockDetailsEntity>();
             string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-            using (TransactionScope scope = new TransactionScope())
+            try
             {
-                using (var objSqlCon = new SqlConnection(strConnectionString))
+                using (TransactionScope scope = new TransactionScope())
                 {
-                    SqlCommand sqlCommand = new SqlCommand("EVT.usp_UC_X_ScheduleBlock_sel", objSqlCon, null);
-                    sqlCommand.CommandType = CommandType.StoredProcedure;
-                    DataTable tvpBlockScheduleIds = new DataTable();
-                    tvpBlockScheduleIds.Columns.Add("EventBlockScheduleID", typeof(long));
-                    foreach (var id in scheduleBlockIds)
+                    using (var objSqlCon = new SqlConnection(strConnectionString))
                     {
-                        tvpBlockScheduleIds.Rows.Add(id);
-                    }
-                    SqlParameter tvpPlayerParam = sqlCommand.Parameters.AddWithValue("@tEventScheduleBlockID", tvpBlockScheduleIds);
-                    tvpPlayerParam.SqlDbType = SqlDbType.Structured;
-
-                    if (objSqlCon.State != ConnectionState.Open)
-                        objSqlCon.Open();
-                    using (var reader = sqlCommand.ExecuteReader())
-                    {
-                        while (reader.Read())
+                        SqlCommand sqlCommand = new SqlCommand("EVT.usp_UC_X_ScheduleBlock_sel", objSqlCon, null);
+                        sqlCommand.CommandType = CommandType.StoredProcedure;
+                        DataTable tvpBlockScheduleIds = new DataTable();
+                        tvpBlockScheduleIds.Columns.Add("EventBlockScheduleID", typeof(long));
+                        foreach (var id in scheduleBlockIds)
                         {
-                            EventBlockDetailsEntity data = new EventBlockDetailsEntity
-                            {
-                                ScheduleBlockName = DataParser.GetSafeString(reader, "BlockName", String.Empty),
-                                MasterEventName = DataParser.GetSafeString(reader, "MasterEventName", String.Empty),
-                                ScheduleEventName = DataParser.GetSafeString(reader, "EventName", String.Empty),
-                                EventScheduleBlockID = DataParser.GetSafeLong(reader, "EventScheduleBlockID", 0),
-                            };
-                            blockDetails.Add(data);
+                            tvpBlockScheduleIds.Rows.Add(id);
                         }
-                    }
+                        SqlParameter tvpPlayerParam = sqlCommand.Parameters.AddWithValue("@tEventScheduleBlockID", tvpBlockScheduleIds);
+                        tvpPlayerParam.SqlDbType = SqlDbType.Structured;
+
+                        if (objSqlCon.State != ConnectionState.Open)
+                            objSqlCon.Open();
+                        using (var reader = sqlCommand.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                EventBlockDetailsEntity data = new EventBlockDetailsEntity
+                                {
+                                    ScheduleBlockName = DataParser.GetSafeString(reader, "BlockName", String.Empty),
+                                    MasterEventName = DataParser.GetSafeString(reader, "MasterEventName", String.Empty),
+                                    ScheduleEventName = DataParser.GetSafeString(reader, "EventName", String.Empty),
+                                    EventScheduleBlockID = DataParser.GetSafeLong(reader, "EventScheduleBlockID", 0),
+                                };
+                                blockDetails.Add(data);
+                            }
+                        }
                         scope.Complete();
+                    }
                 }
-            }         
+            }
+            catch(Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString(), "GetEventBlockDetailsByBlockIds");
+            }
+                
             return blockDetails;
         }
         /// <summary>
