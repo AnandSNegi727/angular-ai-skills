@@ -159,4 +159,7 @@
 	<data name="GROUP_GAMING_STATISTICS" xml:space="preserve">
     <value>Gaming Statistics</value>
   </data>
+  <data name="GROUP_PROFITABILITY" xml:space="preserve">
+    <value>Group Profitability</value>
+  </data>
 </root>

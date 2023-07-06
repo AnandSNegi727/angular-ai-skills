@@ -34,6 +34,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string BtnGroupBalanceRundown = "btnGroupBalanceRundown";
         private const string BtnGroupGamingStatistics = "btnGroupGamingStatistics";
         private const string BtnBacktoGroupManagement = "btnBacktoGroupManagement";
+        private const string BtnGroupProfitability = "btnGroupProfitability";
 
         #endregion
 
@@ -47,6 +48,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             Patrons = 4,
             BalanceRunDown = 5,
             GamingStatistics = 6,
+            GroupProfitabilty = 7
         }
 
         #endregion
@@ -93,6 +95,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case 6:
                     btnGroupGamingStatistics.AddCssClass("active");
+                    break;
+
+                case 7:
+                    btnGroupProfitability.AddCssClass("active");
                     break;
             }
         }
@@ -188,6 +194,19 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 GroupGamingStatistics groupGamingStatistics = this.Page as GroupGamingStatistics;
                 if (groupGamingStatistics != null && !groupGamingStatistics.IsGroupSaved())
+                {
+                    Group_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
+            }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/GroupProfitability.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                GroupProfitability groupProfitability = this.Page as GroupProfitability;
+                if (groupProfitability != null && !groupProfitability.IsGroupSaved())
                 {
                     Group_Action = selected.ID;
                     ShowWarningModal();
@@ -300,6 +319,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                     Response.Redirect($"GroupManagement.aspx", true);
                 }
             }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/GroupProfitability.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                GroupProfitability groupProfitability = this.Page as GroupProfitability;
+                if (groupProfitability != null && !groupProfitability.IsGroupSaved())
+                {
+                    Group_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    Response.Redirect($"GroupManagement.aspx", true);
+                }
+            }
             else
             {
                 Response.Redirect($"GroupManagement.aspx", true);
@@ -346,6 +378,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     Response.Redirect($"GroupGamingStatistics.aspx?tab={(int)GroupTabEnum.GamingStatistics}", false);
                     break;
 
+                case BtnGroupProfitability:
+                    btnGroupProfitability.AddCssClass("active");
+                    Response.Redirect($"GroupProfitability.aspx?tab={(int)GroupTabEnum.GroupProfitabilty}", false);
+                    break;
+
             }
         }
 
@@ -379,6 +416,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnBacktoGroupManagement:
                     Response.Redirect($"GroupManagement.aspx", true);
+                    break;
+
+                case BtnGroupProfitability:
+                    Response.Redirect($"GroupProfitability.aspx?tab={(int)GroupTabEnum.GroupProfitabilty}");
                     break;
             }
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);

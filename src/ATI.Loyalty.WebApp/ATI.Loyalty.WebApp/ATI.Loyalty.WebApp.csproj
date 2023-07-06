@@ -610,6 +610,7 @@
     <Content Include="DashboardProfitability.aspx" />
     <Content Include="ExcessiveCoinInRating.aspx" />
     <Content Include="FoFlagPopUp.aspx" />
+    <Content Include="GroupProfitability.aspx" />
     <Content Include="GroupGamingStatistics.aspx" />
     <Content Include="GroupManagement.aspx" />
     <Content Include="Images\bucket\ExclusiveBucket.jpg" />
@@ -4132,6 +4133,13 @@
     </Compile>
     <Compile Include="FoFlagPopUp.aspx.designer.cs">
       <DependentUpon>FoFlagPopUp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GroupProfitability.aspx.cs">
+      <DependentUpon>GroupProfitability.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GroupProfitability.aspx.designer.cs">
+      <DependentUpon>GroupProfitability.aspx</DependentUpon>
     </Compile>
     <Compile Include="GroupGamingStatistics.aspx.cs">
       <DependentUpon>GroupGamingStatistics.aspx</DependentUpon>
@@ -8607,6 +8615,9 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\GroupGamingStatistics.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\GroupProfitability.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
     <EmbeddedResource Include="Resources\Resource.resx">
