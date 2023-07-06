@@ -648,16 +648,19 @@ namespace ATI.Loyalty.WebApp
                             }
                         }
 
+                        if ((bool)!Benefits.First(b => b.BenefitID == Convert.ToInt32(lstBenefits.Items[i].Value)).IsConfigurable)
+                        {
+                            lstBenefits.Items[i].Attributes.Add("class", "disabled");
+                        }
                     }
                     GroupSelectedBenefit = previousSelectedBenefit;
                     btnAdd_Click(null, null);
-                    IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
 
                     var benefitOffers = new List<SearchOffer>();
                     var benefitAwards = new List<SearchAward>();
                     foreach (var selectedBenefit in selectedBenfits)
                     {
-                        var benefit = benefits.FirstOrDefault(B => B.BenefitID == selectedBenefit.BenefitID);
+                        var benefit = Benefits.FirstOrDefault(B => B.BenefitID == selectedBenefit.BenefitID);
                         if (benefit != null)
                         {
                             if (benefit.BenefitName.IsIn(FixedBenefits.Discounts.GetDisplayName()))

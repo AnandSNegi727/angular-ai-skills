@@ -130,6 +130,22 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        //private Group CheckGroupEndDate(Group group)
+        //{
+        //    bool groupExpired = true;
+        //    foreach (var propertyId in group.GroupProperties)
+        //    {
+        //        var propertyCurrentDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
+                
+        //        if (propertyCurrentDateTime.Date < group.EndDate.Value.Date )
+        //        {
+        //            groupExpired = false;
+        //            break;
+        //        }
+        //    }
+        //    return group;
+        //}
+
         public bool IsGroupSaved()
         {
             return (Session["GroupMasterId"] != null && Convert.ToInt32(Session["GroupMasterId"]) > 0);
