@@ -249,6 +249,13 @@ namespace ATI.Loyalty.WebApp.Business
             return objList;
         }
 
+        public List<EventBlockDetailsEntity> GetEventBlockDetailsByBlockIds(List<long> blockscheduleIds)
+        {
+            _ = new List<EventBlockDetailsEntity>();
+            List<EventBlockDetailsEntity> objList = _eventBlockDal.GetEventBlockDetailsByBlockIds(blockscheduleIds);
+            return objList;
+        }
+
         /// <summary>
         /// Updates the event block.
         /// </summary>
