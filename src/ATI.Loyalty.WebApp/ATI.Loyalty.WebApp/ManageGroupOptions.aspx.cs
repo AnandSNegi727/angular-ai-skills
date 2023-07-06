@@ -742,23 +742,6 @@ namespace ATI.Loyalty.WebApp
                             {
                                 ddlRewards.SelectedIndex = ddlRewards.Items.IndexOf(ddlRewards.Items.FindByValue(selectedBenefit.OtherBenefitTypeID.Value.ToString()));
                             }
-                            //else if (benefit.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
-                            //{
-
-                            //List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(selectedBenefit.OtherBenefitTypeID.Value);
-                            // long? EventScheduleId = lstBlockDetails?.FirstOrDefault().EventScheduleID;
-                            // List<EventScheduleOneTime> lsteventSchedule = new EventManagementDal().GetOneTimeEventSchedule(EventScheduleId);
-                            //    long? eventMasterId = lsteventSchedule.FirstOrDefault().MasterEventID;
-                            //    if (eventMasterId != null)
-                            //    {
-                            //        BindEvents();
-                            //        ddlEvent.SelectedIndex = ddlEvent.Items.IndexOf(ddlEvent.Items.FindByValue(eventMasterId.Value.ToString()));
-                            //        BindEventSchedules(eventMasterId.Value);
-                            //        ddlEBSchedule.SelectedIndex = ddlEBSchedule.Items.IndexOf(ddlEBSchedule.Items.FindByValue(EventScheduleId.Value.ToString()));
-                            //        BindEventBlocks(EventScheduleId.GetValueOrDefault());
-                            //        ddlBlock.SelectedIndex = ddlBlock.Items.IndexOf(ddlBlock.Items.FindByValue(selectedBenefit.OtherBenefitTypeID.Value.ToString()));
-                            //    }
-                            //}
                             else if (benefit.IsConfigurable)
                             {
                                 dtConfigureBenefits.Rows.Add(benefit.BenefitID, benefit.BenefitName, selectedBenefit.IsConfigured);
@@ -1006,7 +989,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ddlPeriodicMultiplier.Items.Clear();
                 var objBucketEarningMultiplierDAL = new BucketEarningMultiplierDAL();
-                var lstPeriodicMultipliers = objBucketEarningMultiplierDAL.GetAllMultipliers()?.FindAll(x => x.StatusID != 4).ToList();
+                var lstPeriodicMultipliers = objBucketEarningMultiplierDAL.GetAllMultipliers()?.FindAll(x => x.StatusID != 4).ToList();// all statuses except inactive
                 if (lstPeriodicMultipliers != null)
                 {
                     UIUtility.BindListBox(ddlPeriodicMultiplier, lstPeriodicMultipliers.OrderBy(x => x.Name), FIELD_NAME, FIELD_ID);
@@ -1224,7 +1207,7 @@ namespace ATI.Loyalty.WebApp
                             }
                             ToggleStatusForEventBlock();
                         }
-                        else if (item.Text.IsIn("Transportation Management"))
+                        else if (item.Text.IsIn(FixedBenefits.TransportationManagement.GetDisplayName()))
                         {
                             divTransportationManagement.Visible = true;
                             if (TourIdsToAdd == null)
@@ -1277,7 +1260,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             divEventBlocks.Visible = false;
                         }
-                        else if (item.Text.IsIn("Transportation Management"))
+                        else if (item.Text.IsIn(FixedBenefits.TransportationManagement.GetDisplayName()))
                         {
                             divTransportationManagement.Visible = false;
                         }
@@ -1424,7 +1407,7 @@ namespace ATI.Loyalty.WebApp
                                 }
                         }
                         //Add
-                        else if (item.BenefitName.IsIn("Transportation Management"))
+                        else if (item.BenefitName.IsIn(FixedBenefits.TransportationManagement.GetDisplayName()))
                         {
                                 if (TourIdsToAdd?.Count() == 0)
                                 {
@@ -3632,19 +3615,19 @@ namespace ATI.Loyalty.WebApp
 
         private bool ValidateEventBlockControls()
         {
-            if (ddlEvent.SelectedValue == "0")
+            if (ddlEvent.SelectedValue == "-1")
             {
                 lblEventBlockError.Text = "Kindly select Master Event";
                 lblEventBlockError.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
-            if (ddlSchedule.SelectedValue == "0")
+            if (ddlSchedule.SelectedValue == "-1")
             {
                 lblEventBlockError.Text = "Kindly select Schedule";
                 lblEventBlockError.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
-            if (ddlBlock.SelectedValue == "0")
+            if (ddlBlock.SelectedValue == "-1")
             {
                 lblEventBlockError.Text = "Kindly select Block";
                 lblEventBlockError.ForeColor = System.Drawing.Color.Red;
@@ -3722,7 +3705,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)EventBlockRowIndex.EventName].Text = e.Row.Cells[(int)EventBlockRowIndex.EventName].Text.Length > 20 ? e.Row.Cells[(int)EventBlockRowIndex.EventName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)EventBlockRowIndex.EventName].Text;
                 e.Row.Cells[(int)EventBlockRowIndex.ScheduleName].ToolTip = e.Row.Cells[(int)EventBlockRowIndex.ScheduleName].Text;
                 e.Row.Cells[(int)EventBlockRowIndex.ScheduleName].Text = e.Row.Cells[(int)EventBlockRowIndex.ScheduleName].Text.Length > 20 ? e.Row.Cells[(int)EventBlockRowIndex.ScheduleName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)EventBlockRowIndex.ScheduleName].Text;
-                e.Row.Cells[(int)EventBlockRowIndex.BlockName].Text = e.Row.Cells[(int)EventBlockRowIndex.BlockName].Text;
+                e.Row.Cells[(int)EventBlockRowIndex.BlockName].ToolTip = e.Row.Cells[(int)EventBlockRowIndex.BlockName].Text;
                 e.Row.Cells[(int)EventBlockRowIndex.BlockName].Text = e.Row.Cells[(int)EventBlockRowIndex.BlockName].Text.Length > 20 ? e.Row.Cells[(int)EventBlockRowIndex.BlockName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)EventBlockRowIndex.BlockName].Text;
             }
         }
@@ -3785,7 +3768,7 @@ namespace ATI.Loyalty.WebApp
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureTransportationManagement", "ShowTransportationManagement('" + header + "');", true);
                 lblTransportationErrorMessage.Text = String.Empty;
                 IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-                selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == 22).ToList();
+                selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == 22).ToList();//this is for transportation management
                 List<TourDetailsEntity> scheduledTours = new List<TourDetailsEntity>();
                 DataTable dt = new ScheduledTourDAL().GeScheduledTourSummary(new TourSearchCriteria { StartDate = GroupStartDate, EndDate = GroupEndDate });
                 if (dt != null && dt.Rows.Count > 0)

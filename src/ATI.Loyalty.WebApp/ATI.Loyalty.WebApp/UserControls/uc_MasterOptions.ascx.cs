@@ -138,6 +138,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             lstData.DataTextField = textValue;
             lstData.DataValueField = dataValue;
             lstData.DataBind();
+            UIUtility.AddTooltipOnListboxItems(lstData);
         }
 
         private void ResetControls()
