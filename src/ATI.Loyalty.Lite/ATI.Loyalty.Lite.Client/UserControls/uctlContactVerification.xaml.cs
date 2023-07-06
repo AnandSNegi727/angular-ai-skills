@@ -51,7 +51,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             List<ContactVerification> contactVerificationList = new List<ContactVerification>();
             if (!ClientManager.PlayerAddresses.IsNullOrEmpty()
-                && ClientManager.PlayerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !string.IsNullOrWhiteSpace(p.Address1)))
+                && ClientManager.PlayerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !(string.IsNullOrWhiteSpace(p.Address1) && string.IsNullOrWhiteSpace(p.Address2))))
             {
                 foreach (var address in ClientManager.PlayerAddresses)
                 {
