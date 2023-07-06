@@ -279,7 +279,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             bool isEnabled = false;
             if (!string.IsNullOrEmpty(resultCode))
             {
-                string[] errorCodes = resultCode.Split(',');
+                IEnumerable<string> errorCodes = resultCode.Split(',').ToList().Distinct();                
                 foreach (string errorCode in errorCodes)
                 {
                     if (errorCode == VerificationErrorCode.InvalidAddress
@@ -390,7 +390,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             verifiedContact.ResultCode = string.IsNullOrEmpty(verifiedContact.ResultCode) ? string.Empty : verifiedContact.ResultCode;
 
-            var errorCodes = verifiedContact.ResultCode.Split(',').ToList();
+            var errorCodes = verifiedContact.ResultCode.Split(',').ToList().Distinct();
             if (errorCodes.Any(a => a.StartsWith(GENERIC_ERROR_CODE)))
             {
                 errorCodes = errorCodes.Where(a => a.StartsWith(GENERIC_ERROR_CODE)).ToList();
@@ -399,7 +399,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 errorCodes = errorCodes?.Where(v => v.StartsWith(controlName))?.ToList();
             }
-            return errorCodes;
+            return errorCodes.ToList();
         }
 
         private static string GetRemarks(string resultCode, bool AddressRemark)
@@ -407,7 +407,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             StringBuilder remarkBuilder = new StringBuilder();
             if (!string.IsNullOrWhiteSpace(resultCode))
             {
-                var remarksCodeList = resultCode.Split(',').ToList();
+                var remarksCodeList = resultCode.Split(',').ToList().Distinct();
                 if (remarksCodeList != null)
                 {
                     if (AddressRemark)

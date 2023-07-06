@@ -51,7 +51,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             List<ContactVerification> contactVerificationList = new List<ContactVerification>();
             if (!ClientManager.PlayerAddresses.IsNullOrEmpty()
-                && ClientManager.PlayerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !string.IsNullOrWhiteSpace(p.Address1)))
+                && ClientManager.PlayerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !(string.IsNullOrWhiteSpace(p.Address1) && string.IsNullOrWhiteSpace(p.Address2))))
             {
                 foreach (var address in ClientManager.PlayerAddresses)
                 {
@@ -202,7 +202,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private static List<string> GetResultCode(VerificationResponse verifiedContact, string controlName)
         {
-            var errorCodes = verifiedContact.ResultCode.Split(',').ToList();
+            var errorCodes = verifiedContact.ResultCode.Split(',').ToList().Distinct();
             if (errorCodes.Any(a => a.StartsWith(GENERIC_ERROR_CODE)))
             {
                 errorCodes = errorCodes.Where(a => a.StartsWith(GENERIC_ERROR_CODE)).ToList();
@@ -211,7 +211,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 errorCodes = errorCodes?.Where(v => v.StartsWith(controlName))?.ToList();
             }
-            return errorCodes;
+            return errorCodes.ToList();
         }
 
         private static string GetRemarks(string resultCode)
@@ -219,7 +219,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             StringBuilder remarkBuilder = new StringBuilder();
             if (!string.IsNullOrWhiteSpace(resultCode))
             {
-                var remarksCodeList = resultCode.Split(',').ToList();
+                var remarksCodeList = resultCode.Split(',').ToList().Distinct();
                 foreach (var code in remarksCodeList)
                 {
                     var message = VerificationErrorCode.LoyaltyResultCodeMessages.Where(x => x.Key.Equals(code)).FirstOrDefault().Value;

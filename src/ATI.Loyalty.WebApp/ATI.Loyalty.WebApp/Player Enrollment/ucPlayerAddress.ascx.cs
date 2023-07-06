@@ -617,6 +617,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         || objAddress.ZipPlusFour != txtZipPlusFour.Text.Trim()))
                 {
                     isChanged = true;
+                    hdnContactVerificationId.Value = Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED).ToString();
                 }
             }
             catch(Exception ex)
