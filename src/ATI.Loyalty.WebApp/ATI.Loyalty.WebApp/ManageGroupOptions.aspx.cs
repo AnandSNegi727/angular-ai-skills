@@ -1152,13 +1152,13 @@ namespace ATI.Loyalty.WebApp
         protected void ddlEvent_SelectedIndexChanged(object sender, EventArgs e)
         {
             BindEventSchedules(Convert.ToInt64(ddlEvent.SelectedValue));
-            BindEventBlockGrid(ToDataTable(EventBlockDetails,false));
+            BindEventBlockGrid(ToDataTable(EventBlockDetails, false));
         }
 
         protected void ddlEBSchedule_SelectedIndexChanged(object sender, EventArgs e)
         {
             BindEventBlocks(Convert.ToInt64(ddlSchedule.SelectedValue));
-            BindEventBlockGrid(ToDataTable(EventBlockDetails,false));
+            BindEventBlockGrid(ToDataTable(EventBlockDetails, false));
         }
 
         /// <summary>
@@ -1210,11 +1210,28 @@ namespace ATI.Loyalty.WebApp
                         else if (item.Text.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
                         {
                             divEventBlocks.Visible = true;
+                            if(EventBlockDetails == null)
+                            {
+                                var selectedEvents = selectedBenfits?.Where(x => x.BenefitID == Convert.ToInt32(item.Value));
+                                if (selectedEvents?.Any() == true && selectedEvents?.Any(x => x.OtherBenefitTypeID.HasValue == true) == true)
+                                {
+                                    List<long> scheduleBlockIds = selectedEvents.Select(x => x.OtherBenefitTypeID.Value).ToList();
+                                    EventBlockDetails = _eventBlockManager.GetEventBlockDetailsByBlockIds(scheduleBlockIds);
+                                }
+                            }
                             ToggleStatusForEventBlock();
                         }
                         else if (item.Text.IsIn("Transportation Management"))
                         {
                             divTransportationManagement.Visible = true;
+                            if (TourIdsToAdd == null)
+                            {
+                                var selectedEvents = selectedBenfits?.Where(x => x.BenefitID == Convert.ToInt32(item.Value));
+                                if (selectedEvents?.Any() == true && selectedEvents?.Any(x => x.OtherBenefitTypeID.HasValue == true) == true)
+                                {
+                                    TourIdsToAdd = selectedEvents.Select(x => x.OtherBenefitTypeID.Value).ToList();
+                                }
+                            }
                             ToggleStatusForTransportationManagement();
                         }
                         else if (item.Text.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()) && txtGroupMultiplier.Text.IsNullOrEmpty())
@@ -1309,9 +1326,7 @@ namespace ATI.Loyalty.WebApp
         private void ToggleStatusForEventBlock()
         {
             lblEventBlockStatus.CssClass = String.Empty;
-            IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-            selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == 8).ToList();
-            if (selectedBenfits?.Any() == true && selectedBenfits?.Any(x => x.OtherBenefitTypeID.HasValue == true) == true)
+            if (EventBlockDetails?.Any() == true)
             {
                 lblEventBlockStatus.AddCssClass("btn-circle btn-sm bg-green");
             }
@@ -1325,18 +1340,14 @@ namespace ATI.Loyalty.WebApp
         private void ToggleStatusForTransportationManagement()
         {
             lblTransportationStatus.CssClass = String.Empty;
-            IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-            selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == 22).ToList();
-            if (selectedBenfits?.Any() == true && selectedBenfits?.Any(x => x.OtherBenefitTypeID.HasValue == true) == true)
+            if (TourIdsToAdd?.Any() == true)
             {
                 lblTransportationStatus.AddCssClass("btn-circle btn-sm bg-green");
             }
             else
             {
                 lblTransportationStatus.AddCssClass("btn-circle btn-sm bg-danger");
-
             }
-
         }
 
         protected void btnSave_Click(object sender, EventArgs e)
@@ -1396,38 +1407,33 @@ namespace ATI.Loyalty.WebApp
                         //Add Evnt block
                         else if (item.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
                         {
-                            IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-                            selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == 8).ToList();
-                            if (selectedBenfits?.Any() == true && selectedBenfits?.Any(x => x.OtherBenefitTypeID.HasValue == true) == true)
-                            {
-                                foreach (var benefit in selectedBenfits)
-                                {
-                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = benefit.OtherBenefitTypeID });
-                                }
-                            }
-                            else
-                            {
-                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
-                            }
 
+                                if (EventBlockDetails == null || EventBlockDetails?.Count() == 0)
+                                {
+                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
+                                }
+                                else
+                                {
+                                    foreach (var eventBlockDetail in EventBlockDetails)
+                                    {
+                                        groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = eventBlockDetail.EventScheduleBlockID });
+                                    }
+                                }
                         }
-                        //Add Evnt block
+                        //Add
                         else if (item.BenefitName.IsIn("Transportation Management"))
                         {
-                            IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-                            selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == item.BenefitID).ToList();
-                            if (selectedBenfits?.Any() == true && selectedBenfits?.Any(x => x.OtherBenefitTypeID.HasValue == true) == true)
-                            {
-                                foreach (var benefit in selectedBenfits)
+                                if (TourIdsToAdd?.Count() == 0)
                                 {
-                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = benefit.OtherBenefitTypeID });
+                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
                                 }
-                            }
-                            else
-                            {
-                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
-                            }
-
+                                else
+                                {
+                                    foreach (var tourId in TourIdsToAdd)
+                                    {
+                                        groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = tourId });
+                                    }
+                                }                           
                         }
                         //Add GroupMultiplier
                         else if (item.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()) && !string.IsNullOrWhiteSpace(txtGroupMultiplier.Text))
@@ -3665,48 +3671,12 @@ namespace ATI.Loyalty.WebApp
                     ScheduleBlockName = ddlBlock.SelectedItem.Text,
                     ScheduleEventName = ddlSchedule.SelectedItem.Text
                 });
-                DoAddUpdateEventBlock();
+                ResetEventBlockControls();
+                ToggleStatusForEventBlock();
             }
-            else
-            {
-                BindEventBlockGrid(ToDataTable(EventBlockDetails,false));
-            }
+            BindEventBlockGrid(ToDataTable(EventBlockDetails, false));
         }
 
-        private void DoAddUpdateEventBlock(bool isDelete = false)
-        {
-            GroupOptionBenefitRequest groupOptionBenefitRequest = new GroupOptionBenefitRequest();
-            groupOptionBenefitRequest.BenefitDateTime = DateTime.Now;
-            groupOptionBenefitRequest.GroupBenefits = new List<GroupBenefit>();
-            IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
-
-            foreach (GroupMasterBenefits item in SelectedBenefits)
-            {
-                if (item.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
-                {
-                    if(EventBlockDetails?.Count() == 0)
-                    {
-                        groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
-                    }
-                    else
-                    {
-                        foreach (var eventBlockDetail in EventBlockDetails)
-                        {
-                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = eventBlockDetail.EventScheduleBlockID });
-                        }
-                    }                    
-                    break;
-                }
-            }
-            groupOptionBenefitRequest.GroupMasterIDs = new List<int>() { group.GroupMasterID };
-            groupOptionBenefitRequest.IsMultiGroupAllowed = false;
-            var res = ApiHelper.RestApiAccess.AddGroupOptionBenefits(groupOptionBenefitRequest);
-            lblEventBlockError.Text = isDelete ? "Deleted successfully." : Localize("SAVE_MESSAGE");
-            lblEventBlockError.ForeColor = System.Drawing.Color.Green;
-            ResetEventBlockControls();
-            ToggleStatusForEventBlock();
-            BindEventBlockGrid(ToDataTable(EventBlockDetails,false));
-        }
 
         private void ResetEventBlockControls()
         {
@@ -3717,12 +3687,12 @@ namespace ATI.Loyalty.WebApp
         protected void btnCancelEventBlock_Click(object sender, EventArgs e)
         {
             ResetEventBlockControls();
-            BindEventBlockGrid(ToDataTable(EventBlockDetails,false));
+            BindEventBlockGrid(ToDataTable(EventBlockDetails, false));
         }
 
         protected void EventBlockGrid_PageIndexChanging(object sender, GridViewPageEventArgs e)
         {
-            BindEventBlockGrid(ToDataTable(EventBlockDetails,false));
+            BindEventBlockGrid(ToDataTable(EventBlockDetails, false));
         }
 
         protected void EventBlockGrid_RowDataBound(object sender, GridViewRowEventArgs e)
@@ -3756,7 +3726,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void EventBlockGrid_SelectedIndexChanged(object sender, EventArgs e)
         {
-            BindEventBlockGrid(ToDataTable(EventBlockDetails,false));
+            BindEventBlockGrid(ToDataTable(EventBlockDetails, false));
         }
 
         protected void EventBlockGrid_Deleting(object sender, EventArgs e)
@@ -3770,9 +3740,11 @@ namespace ATI.Loyalty.WebApp
                 EventBlockDetails.RemoveAt(rowIndex - 1);
 
                 //Put the data
-                DoAddUpdateEventBlock(true);
+                ResetEventBlockControls();
+                ToggleStatusForEventBlock();
+                BindEventBlockGrid(ToDataTable(EventBlockDetails));
             }
-           
+
         }
 
         protected void btnEventConfigureBenefits_Click(object sender, EventArgs e)
@@ -3813,24 +3785,36 @@ namespace ATI.Loyalty.WebApp
                 selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == 22).ToList();
                 List<TourDetailsEntity> scheduledTours = new List<TourDetailsEntity>();
                 DataTable dt = new ScheduledTourDAL().GeScheduledTourSummary(new TourSearchCriteria { StartDate = GroupStartDate, EndDate = GroupEndDate });
-                if(dt != null && dt.Rows.Count > 0)
+                if (dt != null && dt.Rows.Count > 0)
                 {
                     scheduledTours = (from DataRow dr in dt.Rows
-                                   select new TourDetailsEntity()
-                                   {
-                                       ID = Convert.ToInt64(dr["ID"]),
-                                       StartDate = Convert.ToDateTime(dr["StartDate"]).ToShortDateString(),
-                                       EndDate = Convert.ToDateTime(dr["EndDate"]).ToShortDateString(),
-                                       ArrivalTime = Convert.ToDateTime(dr["ArrivalTime"]).TimeOfDay,
-                                       DepartTime = Convert.ToDateTime(dr["DepartTime"]).TimeOfDay,
-                                       Confirm = Convert.ToInt64(dr["CONFIRM"]),
-                                       Carrier = Convert.ToString(dr["Carrier"]),
-                                       Operator = Convert.ToString(dr["Operator"]),
-                                       Manifest = Convert.ToInt64(dr["Manifest"]),
-                                       Status = Convert.ToString(dr["Status"])
-                                   }).ToList();
+                                      select new TourDetailsEntity()
+                                      {
+                                          ID = Convert.ToInt64(dr["ID"]),
+                                          StartDate = Convert.ToDateTime(dr["StartDate"]).ToShortDateString(),
+                                          EndDate = Convert.ToDateTime(dr["EndDate"]).ToShortDateString(),
+                                          ArrivalTime = Convert.ToDateTime(dr["ArrivalTime"]).TimeOfDay,
+                                          DepartTime = Convert.ToDateTime(dr["DepartTime"]).TimeOfDay,
+                                          Confirm = Convert.ToInt64(dr["CONFIRM"]),
+                                          Carrier = Convert.ToString(dr["Carrier"]),
+                                          Operator = Convert.ToString(dr["Operator"]),
+                                          Manifest = Convert.ToInt64(dr["Manifest"]),
+                                          Status = Convert.ToString(dr["Status"])
+                                      }).ToList();
                 }
-                BindTransportationManagementGrid(ToDataTable(scheduledTours,false));
+                if (selectedBenfits?.Any() == true)
+                {
+                    if (TourIdsToAdd == null)
+                    {
+                        TourIdsToAdd = new List<long>();
+                    }
+                    foreach (var benefit in selectedBenfits)
+                    {
+                        if (benefit.OtherBenefitTypeID != null && benefit.OtherBenefitTypeID.HasValue)
+                            TourIdsToAdd.Add(benefit.OtherBenefitTypeID.Value);
+                    }
+                }
+                BindTransportationManagementGrid(ToDataTable(scheduledTours, false));
                 TourDetails = scheduledTours;
                 updTransportationManagement.Update();
             }
@@ -3840,48 +3824,23 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        protected void btnTransportationCancel_Click(object sender, EventArgs e)
-        {
-            BindTransportationManagementGrid(ToDataTable(TourDetails,false));
-        }
 
         protected void btnTransportationSave_Click(object sender, EventArgs e)
         {
-            GroupOptionBenefitRequest groupOptionBenefitRequest = new GroupOptionBenefitRequest();
-            groupOptionBenefitRequest.BenefitDateTime = DateTime.Now;
-            groupOptionBenefitRequest.GroupBenefits = new List<GroupBenefit>();
-            IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
-
-            foreach (GroupMasterBenefits item in SelectedBenefits)
+            try
             {
-                if (item.BenefitName.IsIn("Transportation Management"))
-                {
-                    if (TourDetails?.Count() == 0)
-                    {
-                        groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
-                    }
-                    else
-                    {
-                        foreach (var scheduledTour in TourDetails)
-                        {
-                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = scheduledTour.ID });
-                        }
-                    }
-                    break;
-                }
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "TransportationManagement", "HideModal('TRANSPORTATIONMANAGEMENT');", true);
+                ToggleStatusForTransportationManagement();
             }
-            groupOptionBenefitRequest.GroupMasterIDs = new List<int>() { group.GroupMasterID };
-            groupOptionBenefitRequest.IsMultiGroupAllowed = false;
-            var res = ApiHelper.RestApiAccess.AddGroupOptionBenefits(groupOptionBenefitRequest);
-            lblTransportationErrorMessage.Text =  Localize("SAVE_MESSAGE");
-            lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Green;
-            ToggleStatusForTransportationManagement();
-            BindTransportationManagementGrid(ToDataTable(TourDetails,false));
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError($"{ex.ToString()}");
+            }
         }
 
         protected void TransportationManagementGrid_PageIndexChanging(object sender, GridViewPageEventArgs e)
         {
-            BindTransportationManagementGrid(ToDataTable(TourDetails,false));
+            BindTransportationManagementGrid(ToDataTable(TourDetails, false));
         }
 
         protected void TransportationManagementGrid_RowDataBound(object sender, GridViewRowEventArgs e)
@@ -3930,7 +3889,7 @@ namespace ATI.Loyalty.WebApp
             var row = gridView.SelectedRow;
             var rowIndex = gridView.SelectedIndex;
             hdnRowIndex.Value = rowIndex.ToString();
-            BindTransportationManagementGrid(ToDataTable(TourDetails,false));
+            BindTransportationManagementGrid(ToDataTable(TourDetails, false));
         }
 
         protected void TransportationManagementGrid_CheckedChanged(object sender, EventArgs e)
@@ -3960,7 +3919,7 @@ namespace ATI.Loyalty.WebApp
                     }
 
                 }
-                BindTransportationManagementGrid(ToDataTable(TourDetails,false));
+                BindTransportationManagementGrid(ToDataTable(TourDetails, false));
             }
             catch (Exception ex)
             {

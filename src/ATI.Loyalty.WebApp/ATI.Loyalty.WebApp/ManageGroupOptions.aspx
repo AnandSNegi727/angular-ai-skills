@@ -635,13 +635,12 @@
                                             <div class="col-md-6 col-sm-6 text-right">
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-right">
-                                                <asp:Button ID="btnTransportationCancel" OnClick="btnTransportationCancel_Click" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" />
-                                                <asp:Button ID="btnTransportationSave" OnClick="btnTransportationSave_Click" runat="server" Text="Add" CssClass="btn btn-sm btn-info m-1"></asp:Button>
+                                              <asp:Button ID="btnTransportationSave" OnClick="btnTransportationSave_Click" runat="server" Text="Select" CssClass="btn btn-sm btn-info m-1"></asp:Button>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-md-12 col-sm-12">
-                                                <asp:Label ID="lblTransportationError" ForeColor="Red" runat="server"></asp:Label>
+                                                <asp:Label ID="lblTransportationManagementError" ForeColor="Red" runat="server"></asp:Label>
                                             </div>
                                         </div>
                                     </asp:Panel>
@@ -1006,7 +1005,7 @@
             $('#ConfigureOtherNShowsPopUp').modal('hide');
             $('#ConfigureRewardMatrixPopUp').modal('hide');
             $('#ConfigureEventBlockPopUp').modal('hide');
-
+            $("#ConfigureTransportationManagementPopUp").modal('hide');
         }
         function OnCheckChanged(checkBox) {
             var id = checkBox.children[0].id;

@@ -1005,15 +1005,6 @@ namespace ATI.Loyalty.WebApp
         protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomGridview TransportationManagementGrid;
 
         /// <summary>
-        /// btnTransportationCancel control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnTransportationCancel;
-
-        /// <summary>
         /// btnTransportationSave control.
         /// </summary>
         /// <remarks>
@@ -1023,13 +1014,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnTransportationSave;
 
         /// <summary>
-        /// lblTransportationError control.
+        /// lblTransportationManagementError control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblTransportationError;
+        protected global::System.Web.UI.WebControls.Label lblTransportationManagementError;
 
         /// <summary>
         /// updPnlOfferSearch control.
