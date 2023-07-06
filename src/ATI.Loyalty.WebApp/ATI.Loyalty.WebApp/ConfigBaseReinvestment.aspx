@@ -331,7 +331,7 @@
                                             </div>
 
                                             <div class="col-10 col-md-10">
-                                                <div style="width: 700px; overflow-x: scroll;">
+                                                <div style="width: 700px;">
                                                     <div id="dvHeader" style="width: 1000px;">
                                                         <table>
                                                             <tr>

@@ -357,6 +357,7 @@
     <Compile Include="ContactVerification.cs" />
     <Compile Include="ContactVerificationStatus.cs" />
     <Compile Include="Enums\ContactVerificationStatusEnum.cs" />
+    <Compile Include="EventBlockDetailsEntity.cs" />
     <Compile Include="GroupBalanceUIModel.cs" />
     <Compile Include="CommentAuditLogEntity.cs" />
     <Compile Include="CommentEntity.cs" />
@@ -473,6 +474,7 @@
     <Compile Include="SoftwareVersion.cs" />
     <Compile Include="SpendEarningLog.cs" />
     <Compile Include="StaggingBulkAsset.cs" />
+    <Compile Include="TourDetailsEntity.cs" />
     <Compile Include="TransactionTypeEntity.cs" />
     <Compile Include="Status.cs" />
     <Compile Include="Terminal.cs" />
