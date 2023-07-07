@@ -33,24 +33,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.UpdatePanel updDashTier;
 
         /// <summary>
-        /// lblProperty control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblProperty;
-
-        /// <summary>
-        /// lstProperty control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox lstProperty;
-
-        /// <summary>
         /// lblUniversalPlayerId control.
         /// </summary>
         /// <remarks>
@@ -114,22 +96,22 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtExpense;
 
         /// <summary>
-        /// lblPlayerProfitability control.
+        /// lblGroupProfitability control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblPlayerProfitability;
+        protected global::System.Web.UI.WebControls.Label lblGroupProfitability;
 
         /// <summary>
-        /// txtPlayerProfitability control.
+        /// txtGroupProfitability control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPlayerProfitability;
+        protected global::System.Web.UI.WebControls.TextBox txtGroupProfitability;
 
         /// <summary>
         /// lblRevenueOnGrid control.
