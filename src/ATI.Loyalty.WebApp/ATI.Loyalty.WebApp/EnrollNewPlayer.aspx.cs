@@ -3357,12 +3357,15 @@ namespace ATI.Loyalty.WebApp
                 }
                 
                 if (playerAddresses.Count > 0 || playerEmails.Count > 0)
-                {                    
-                    Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT ? ContactVerificationConstant.EDIT : ContactVerificationConstant.ENROLL;
+                {                                        
                     uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
-                    uc_ContactVerificationPopup.ShowContactVerification();
-                    isEnabled = true;
-                    wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+                    if(uc_ContactVerificationPopup.ContactVerifications.Count() > 0 )
+                    {
+                        Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT ? ContactVerificationConstant.EDIT : ContactVerificationConstant.ENROLL;
+                        uc_ContactVerificationPopup.ShowContactVerification();
+                        isEnabled = true;
+                        wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+                    }                    
                 }                                
             }
             catch(Exception ex)
