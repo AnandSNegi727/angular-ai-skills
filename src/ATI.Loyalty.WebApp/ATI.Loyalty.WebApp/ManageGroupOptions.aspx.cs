@@ -820,13 +820,6 @@ namespace ATI.Loyalty.WebApp
             {
                 if (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true))
                 {
-                    //for (int i = 0; i < lstBenefits.Items.Count; i++)
-                    //{
-                    //    if ((bool)!Benefits.First(b => b.BenefitID == Convert.ToInt32(lstBenefits.Items[i].Value)).IsConfigurable)
-                    //    {
-                    //        lstBenefits.Items[i].Attributes.Add("class", "disabled");
-                    //    }
-                    //}
                     foreach (ListItem listBoxItem in lstBenefits.Items)
                     {
                         if ((bool)!Benefits.First(b => b.BenefitID == Convert.ToInt32(listBoxItem.Value)).IsConfigurable)
@@ -834,10 +827,6 @@ namespace ATI.Loyalty.WebApp
                             listBoxItem.Attributes.Add("class", "disabled");
                         }
                     }
-
-                    btnAddAward.Enabled = uc_CustomDataListAward.DeleteVisible = txtGroupMultiplier.Enabled = btnAddOffer.Enabled =
-                    TransportationManagementGrid.CheckBoxEnabled = btnTransportationSave.Enabled = btnAddEventBlock.Enabled = EventBlockGrid.ActionEnabled = 
-                    uc_CustomDataListOffer.DeleteVisible = ddlRewards.Enabled = btnRewardsMatrix.Enabled = false;
 
                     foreach (ListItem listBoxItem in lstDiscounts.Items)
                     {
@@ -851,7 +840,10 @@ namespace ATI.Loyalty.WebApp
                     {
                         listBoxItem.Attributes.Add("class", "disabled");
                     }
-                    
+
+                    btnAddAward.Enabled = uc_CustomDataListAward.DeleteVisible = txtGroupMultiplier.Enabled = btnAddOffer.Enabled =
+                    TransportationManagementGrid.CheckBoxEnabled = btnTransportationSave.Enabled = btnAddEventBlock.Enabled = 
+                    EventBlockGrid.ActionEnabled = uc_CustomDataListOffer.DeleteVisible = ddlRewards.Enabled = btnRewardsMatrix.Enabled = false;
                     divNonConfiguredControls.Disabled = true;
                 }
 
