@@ -3318,11 +3318,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                                             ? Constants.ContactVerificationConstant.ENROLL
                                                             : Constants.ContactVerificationConstant.EDITPATRON;
                         ContactVerificationPopUp.BindContactVerificationGrid();
-                        ContactVerificationPopUp.Visibility = Visibility.Visible;
-                        btnEnrollOnly.IsEnabled = false;
-                        btnEnrollandPrint.IsEnabled = false;
-                        btnCancel.IsEnabled = false;
-                        isEnabled = true;
+                        if(ContactVerificationPopUp.ContactVerificationDataGrid.Items.Count > 0)
+                        {
+                            ContactVerificationPopUp.Visibility = Visibility.Visible;
+                            btnEnrollOnly.IsEnabled = false;
+                            btnEnrollandPrint.IsEnabled = false;
+                            btnCancel.IsEnabled = false;
+                            isEnabled = true;
+                        }                        
                     }
                 }
             }
