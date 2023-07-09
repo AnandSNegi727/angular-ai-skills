@@ -93,7 +93,7 @@
                                                                                 </asp:Repeater>
                                                                             </div>
                                                                         </div>
-
+                                                                        <div id="divNonConfiguredControls" runat="server">
                                                                         <div class="row align-items-center" id="divAwards" runat="server" visible="false">
                                                                             <div class="col-1"></div>
                                                                             <div class="col-2">
@@ -127,8 +127,6 @@
                                                                             </div>
                                                                             <div class="col-1">
                                                                                 <asp:Button ID="btnEventConfigureBenefits" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnEventConfigureBenefits_Click" />
-                                                                            </div>
-                                                                            <div class="col-0">
                                                                                 <asp:Label runat="server" ID="lblEventBlockStatus" />
                                                                             </div>
                                                                         </div>
@@ -140,8 +138,6 @@
                                                                             </div>
                                                                             <div class="col-1">
                                                                                 <asp:Button ID="btnTransportationManagementConfigure" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnTransportationManagementConfigure_Click" />
-                                                                            </div>
-                                                                            <div class="col-0">
                                                                                 <asp:Label runat="server" ID="lblTransportationStatus" />
                                                                             </div>
                                                                         </div>
@@ -206,7 +202,7 @@
                                                                                 <asp:Label runat="server" ID="LblRewardMatrixStatus" CssClass="btn-circle btn-sm bg-danger ml-3" />
                                                                             </div>
                                                                         </div>
-
+                                                                        </div>            
                                                                     </div>
                                                                 </div>
                                                             </div>

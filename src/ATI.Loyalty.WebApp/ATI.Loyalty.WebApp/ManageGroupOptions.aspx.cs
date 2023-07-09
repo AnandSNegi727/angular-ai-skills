@@ -401,7 +401,7 @@ namespace ATI.Loyalty.WebApp
                         btnCancel.Enabled = false;
                         AddBenefitPermission = false;
                     }
-
+                    DisableNonConfigurableControls();
                     if (!IsPostBack)
                     {
                         masterGroupId = group.GroupMasterID;
@@ -416,6 +416,7 @@ namespace ATI.Loyalty.WebApp
                         populateBenefits(selectedBenfits);
                         if (selectedBenfits.Any(x => x.BenefitID == 4))
                             rewardMatrixStatus(selectedBenfits);
+                        DisableNonConfigurableControls();
                     }
 
                 }
@@ -684,11 +685,6 @@ namespace ATI.Loyalty.WebApp
                                 previousSelectedBenefit.Add(data);
                             }
                         }
-
-                        if ((bool)!Benefits.First(b => b.BenefitID == Convert.ToInt32(lstBenefits.Items[i].Value)).IsConfigurable)
-                        {
-                            lstBenefits.Items[i].Attributes.Add("class", "disabled");
-                        }
                     }
                     GroupSelectedBenefit = previousSelectedBenefit;
                     btnAdd_Click(null, null);
@@ -807,6 +803,58 @@ namespace ATI.Loyalty.WebApp
                     UIUtility.BindListBox(lstBenefits, benefits.OrderByDescending(x => x.IsConfigurable).ThenBy(y => y.BenefitName), BENEFITNAME, BENEFITID);
                     Benefits = benefits;
                 }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+
+        /// <summary>
+        /// Disable Non Configurable Controls
+        /// </summary>        
+        private void DisableNonConfigurableControls()
+        {
+            try
+            {
+                if (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true))
+                {
+                    //for (int i = 0; i < lstBenefits.Items.Count; i++)
+                    //{
+                    //    if ((bool)!Benefits.First(b => b.BenefitID == Convert.ToInt32(lstBenefits.Items[i].Value)).IsConfigurable)
+                    //    {
+                    //        lstBenefits.Items[i].Attributes.Add("class", "disabled");
+                    //    }
+                    //}
+                    foreach (ListItem listBoxItem in lstBenefits.Items)
+                    {
+                        if ((bool)!Benefits.First(b => b.BenefitID == Convert.ToInt32(listBoxItem.Value)).IsConfigurable)
+                        {
+                            listBoxItem.Attributes.Add("class", "disabled");
+                        }
+                    }
+
+                    btnAddAward.Enabled = uc_CustomDataListAward.DeleteVisible = txtGroupMultiplier.Enabled = btnAddOffer.Enabled =
+                    TransportationManagementGrid.CheckBoxEnabled = btnTransportationSave.Enabled = btnAddEventBlock.Enabled = EventBlockGrid.ActionEnabled = 
+                    uc_CustomDataListOffer.DeleteVisible = ddlRewards.Enabled = btnRewardsMatrix.Enabled = false;
+
+                    foreach (ListItem listBoxItem in lstDiscounts.Items)
+                    {
+                        listBoxItem.Attributes.Add("class", "disabled");
+                    }
+                    foreach (ListItem listBoxItem in lbPrizeEvent.Items)
+                    {
+                        listBoxItem.Attributes.Add("class", "disabled");
+                    }
+                    foreach (ListItem listBoxItem in ddlPeriodicMultiplier.Items)
+                    {
+                        listBoxItem.Attributes.Add("class", "disabled");
+                    }
+                    
+                    divNonConfiguredControls.Disabled = true;
+                }
+
             }
             catch (Exception ex)
             {
@@ -1314,11 +1362,11 @@ namespace ATI.Loyalty.WebApp
             lblEventBlockStatus.CssClass = String.Empty;
             if (EventBlockDetails?.Any() == true)
             {
-                lblEventBlockStatus.AddCssClass("btn-circle btn-sm bg-green");
+                lblEventBlockStatus.AddCssClass("btn-circle btn-sm bg-green ml-3");
             }
             else
             {
-                lblEventBlockStatus.AddCssClass("btn-circle btn-sm bg-danger");
+                lblEventBlockStatus.AddCssClass("btn-circle btn-sm bg-danger ml-3");
 
             }
         }
@@ -1328,11 +1376,11 @@ namespace ATI.Loyalty.WebApp
             lblTransportationStatus.CssClass = String.Empty;
             if (TourIdsToAdd?.Any() == true)
             {
-                lblTransportationStatus.AddCssClass("btn-circle btn-sm bg-green");
+                lblTransportationStatus.AddCssClass("btn-circle btn-sm bg-green ml-3");
             }
             else
             {
-                lblTransportationStatus.AddCssClass("btn-circle btn-sm bg-danger");
+                lblTransportationStatus.AddCssClass("btn-circle btn-sm bg-danger ml-3");
             }
         }
 
