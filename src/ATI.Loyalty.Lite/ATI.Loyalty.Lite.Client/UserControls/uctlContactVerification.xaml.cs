@@ -55,7 +55,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 foreach (var address in ClientManager.PlayerAddresses)
                 {
-                    contactVerificationList.Add(new ContactVerification()
+                    var contactVerification = new ContactVerification()
                     {
                         ReferenceID = address.ControlName,
                         Type = address.AddressType,
@@ -63,7 +63,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         SuggestedAddress = GetSuggestedAddress(address.ControlName, out remarks, out errorCode).ToString(),
                         Remarks = remarks,
                         ResultCode = errorCode
-                    });
+                    };
+                    if (!(errorCode.Contains(VerificationErrorCode.NonSupportedCountry) && ClientManager.PlayerEmails.IsNullOrEmpty()))
+                    {
+                        contactVerificationList.Add(contactVerification);
+                    }                    
                 }
             }
 

@@ -368,10 +368,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 ContactVerificationPopUp.Source = Constants.ContactVerificationConstant.EMAIL;
                 ContactVerificationPopUp.BindContactVerificationGrid();
-                ContactVerificationPopUp.Visibility = Visibility.Visible;
-                isEnabled = true;
-                btnCancel.IsEnabled = false;
-                btnSave.IsEnabled = false;
+                if (ContactVerificationPopUp.ContactVerificationDataGrid.Items.Count > 0)
+                {
+                    ContactVerificationPopUp.Visibility = Visibility.Visible;
+                    isEnabled = true;
+                    btnCancel.IsEnabled = false;
+                    btnSave.IsEnabled = false;
+                }                    
             }
 
             return isEnabled;

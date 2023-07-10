@@ -501,10 +501,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 ContactVerificationPopUp.Source = Constants.ContactVerificationConstant.ADDRESS;
                 ContactVerificationPopUp.BindContactVerificationGrid();
-                ContactVerificationPopUp.Visibility = Visibility.Visible;
-                isEnabled = true;
-                btnSave.IsEnabled = false;
-                btnCancel.IsEnabled = false;
+                if (ContactVerificationPopUp.ContactVerificationDataGrid.Items.Count > 0)
+                {
+                    ContactVerificationPopUp.Visibility = Visibility.Visible;
+                    isEnabled = true;
+                    btnSave.IsEnabled = false;
+                    btnCancel.IsEnabled = false;
+                }                    
             }
 
             return isEnabled;

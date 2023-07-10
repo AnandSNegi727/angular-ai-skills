@@ -672,7 +672,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 #region " Addres/Email Verification Started "
 
-                if (IsContactVerificationEnabled(address, emails)) return false;
+                if (IsContactVerificationEnabled()) return false;
 
                 #endregion
 
@@ -3268,7 +3268,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         }
 
 
-        private bool IsContactVerificationEnabled(List<uctlPlayerAddress> addresses, List<uctlPlayerEmail> emails)
+        public bool IsContactVerificationEnabled()
         {
             bool isEnabled = false;
             try
@@ -3277,6 +3277,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (enableContactVerification != null
                     && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
                 {
+                    var addresses = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();                    
+                    var emails = stkpnlEmailAddress.Children.OfType<uctlPlayerEmail>().ToList();
+
                     List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
                     addresses.ForEach(x =>
                     {
@@ -3315,11 +3318,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                                             ? Constants.ContactVerificationConstant.ENROLL
                                                             : Constants.ContactVerificationConstant.EDITPATRON;
                         ContactVerificationPopUp.BindContactVerificationGrid();
-                        ContactVerificationPopUp.Visibility = Visibility.Visible;
-                        btnEnrollOnly.IsEnabled = false;
-                        btnEnrollandPrint.IsEnabled = false;
-                        btnCancel.IsEnabled = false;
-                        isEnabled = true;
+                        if(ContactVerificationPopUp.ContactVerificationDataGrid.Items.Count > 0)
+                        {
+                            ContactVerificationPopUp.Visibility = Visibility.Visible;
+                            btnEnrollOnly.IsEnabled = false;
+                            btnEnrollandPrint.IsEnabled = false;
+                            btnCancel.IsEnabled = false;
+                            isEnabled = true;
+                        }                        
                     }
                 }
             }

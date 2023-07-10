@@ -359,10 +359,17 @@ namespace ATI.Loyalty.WebApp
                             && address.ContactVerificationStatusId != (byte)ContactVerificationStatusEnum.VERIFIED)
                     {
                         playerAddresses = new List<PlayerAddress>() { address };
-                        Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.CONTACTINFORMATIONADDRESSSOURCE;
                         uc_ContactInformationAddress.BindAddressAndEmailInGrid(playerAddresses, new List<PlayerEmail>());
-                        uc_ContactInformationAddress.ShowContactVerification();
-                        lblErrorMsg.Text = string.Empty;
+                        if (uc_ContactInformationAddress.ContactVerifications.Count() > 0 )
+                        {
+                            Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.CONTACTINFORMATIONADDRESSSOURCE;                            
+                            uc_ContactInformationAddress.ShowContactVerification();
+                            lblErrorMsg.Text = string.Empty;
+                        }
+                        else
+                        {
+                            SaveAddress(playerAddresses);
+                        }
                     }
                     else
                     {

@@ -63,6 +63,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             set => ViewState["ContactVerificationResponse"] = value;
         }
 
+        public IEnumerable<ContactVerification> ContactVerifications
+        {
+            get => (ViewState["ContactVerifications"] != null) ? (IEnumerable<ContactVerification>)ViewState["ContactVerifications"] : new List<ContactVerification>();
+            set => ViewState["ContactVerifications"] = value;
+        }
+
         #endregion
 
         protected void Page_Load(object sender, EventArgs e)
@@ -91,9 +97,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 this.PlayerAddresses = playerAddresses;
                 this.PlayerEmails = playerEmails;
 
-                var contactVerifications = GetContactVerifications(playerAddresses, playerEmails, verificationResponse);
+                ContactVerifications = GetContactVerifications(playerAddresses, playerEmails, verificationResponse);
 
-                gvContactVerification.DataSource = contactVerifications;
+                gvContactVerification.DataSource = ContactVerifications;
                 gvContactVerification.DataBind();
                 upContactVerification.Update();
 
@@ -267,8 +273,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 else
                 {
-                    row.Cells[4].Text = string.IsNullOrWhiteSpace(verifiedContact.ErrorMessage) ? string.Empty : verifiedContact.ErrorMessage;
-                    row.Cells[4].ForeColor = Color.Red;
+                    row.Cells[4].Text = string.IsNullOrWhiteSpace(verifiedContact.ErrorMessage) ? string.Empty : verifiedContact.ErrorMessage;                    
                     chkAccept.Enabled = false;
                 }
             }
@@ -288,7 +293,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         || errorCode == VerificationErrorCode.ProviderServiceError
                         || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError
                         || errorCode == VerificationErrorCode.NonSupportedCountry                        
-                        || errorCode == VerificationErrorCode.EmailError
+                        || errorCode == VerificationErrorCode.EmailError                        
                         || errorCode == API_GENERIC_ERROR_CODE
                         || errorCode == ((int)System.Net.HttpStatusCode.BadRequest).ToString())
                     {
@@ -316,7 +321,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                 contactVerification.SuggestedAddress = GetSuggestedAddress(playerAddress.ReferenceNumber, verificationResponses, out string remarks, out string errorCode).ToString();
                 contactVerification.Remark = remarks;
                 contactVerification.ResultCode = errorCode;
-                contactVerifications.Add(contactVerification);
+                if(!(errorCode.Contains(VerificationErrorCode.NonSupportedCountry) && playerEmails.Count == 0))
+                {
+                    contactVerifications.Add(contactVerification);
+                }                
             }
 
             foreach (var playerEmail in playerEmails)
@@ -621,7 +629,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             contactVerificationResponse.ErrorCode = eAPIResultModel.HttpStatusForResponse;
                             var eapiError = eAPIResultModel.Errors.FirstOrDefault();
                             if (eapiError != null)
-                            {
+                            {                                
                                 contactVerificationResponse.ErrorMessage = string.IsNullOrWhiteSpace(eapiError.Message) ? API_ERROR_GENERIC_MSSAGE : eapiError.Message;
                             }
                             verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
