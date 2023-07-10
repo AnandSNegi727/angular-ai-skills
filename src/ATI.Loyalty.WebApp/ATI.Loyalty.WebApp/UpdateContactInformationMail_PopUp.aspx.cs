@@ -366,7 +366,10 @@ namespace ATI.Loyalty.WebApp
                             uc_ContactInformationAddress.ShowContactVerification();
                             lblErrorMsg.Text = string.Empty;
                         }
-                        
+                        else
+                        {
+                            SaveAddress(playerAddresses);
+                        }
                     }
                     else
                     {

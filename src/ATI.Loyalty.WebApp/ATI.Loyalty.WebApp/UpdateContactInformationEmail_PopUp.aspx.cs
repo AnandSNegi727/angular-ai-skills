@@ -220,7 +220,11 @@ namespace ATI.Loyalty.WebApp
                         {
                             uc_ContactInformationEmail.ShowContactVerification();
                             Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.EMAIL;
-                        }                        
+                        }
+                        else
+                        {
+                            SaveEmail(playerEmail);
+                        }
                     }
                     else
                     {
