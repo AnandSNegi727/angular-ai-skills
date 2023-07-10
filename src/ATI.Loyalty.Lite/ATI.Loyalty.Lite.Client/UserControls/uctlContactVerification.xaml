@@ -48,6 +48,11 @@
                                         <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
                                     </Style>
                                 </DataGridTextColumn.CellStyle>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style>
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
                             <DataGridTextColumn Header="Suggested" Binding="{Binding Path=SuggestedAddress}" Width="180">
                                 <DataGridTextColumn.HeaderStyle>
@@ -63,6 +68,11 @@
                                         <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
                                     </Style>
                                 </DataGridTextColumn.CellStyle>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style>
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
                             <DataGridTextColumn Header="Remarks" Binding="{Binding Path=Remarks}" Width="175">
                                 <DataGridTextColumn.HeaderStyle>
@@ -78,7 +88,11 @@
                                         <Setter Property="ToolTip" Value="{Binding Remarks}" />
                                     </Style>
                                 </DataGridTextColumn.CellStyle>
-                                
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style>
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
                             <DataGridTextColumn Header="ResultCode" Binding="{Binding Path=ResultCode}" Visibility="Hidden">
                                 <DataGridTextColumn.HeaderStyle>
@@ -86,7 +100,7 @@
                                     </Style>
                                 </DataGridTextColumn.HeaderStyle>
                             </DataGridTextColumn>
-                            <DataGridTemplateColumn Header="Accept"  Width="70">
+                            <DataGridTemplateColumn Header="Accept"  Width="50">
                                 <DataGridTemplateColumn.HeaderStyle>
                                     <Style TargetType="ContentControl">
                                         <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
