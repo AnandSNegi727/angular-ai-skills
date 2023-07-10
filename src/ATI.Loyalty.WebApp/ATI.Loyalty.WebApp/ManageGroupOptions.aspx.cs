@@ -1303,7 +1303,7 @@ namespace ATI.Loyalty.WebApp
                             {
                                 item.Selected = true;
                                 giveWarningMessageForRewards = true;
-                                lblErrorMessage.Text = "You can not remove Rewards as benefit since there are transaction(s) associated with this group.";
+                                lblErrorMessage.Text = "Rewards benefit cannot be removed as there are transaction(s) associated.";
                                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                             }
                             else
