@@ -737,6 +737,16 @@ namespace ATI.Loyalty.WebApp
                             else if (benefit.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()))
                             {
                                 ddlRewards.SelectedIndex = ddlRewards.Items.IndexOf(ddlRewards.Items.FindByValue(selectedBenefit.OtherBenefitTypeID.Value.ToString()));
+                                IEnumerable<GroupBalance> groupBalances = BucketApiHandler.ApiAccess.GetGroupBalance(new Models.BO.Group.GroupBalanceRequest()
+                                {
+                                    TransactionTypeName = String.Empty,
+                                    GroupMasterID = group.GroupMasterID,
+                                    UniversalPlayerID = String.Empty
+                                });
+                                if (groupBalances?.Any() == true)
+                                {
+                                    ddlRewards.Enabled = false;
+                                }
                             }
                             else if (benefit.IsConfigurable)
                             {
@@ -1205,6 +1215,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                bool giveWarningMessageForRewards = false;
                 var dtConfigureBenefits = new DataTable();
                 dtConfigureBenefits.Columns.Add(BENEFITID);
                 dtConfigureBenefits.Columns.Add(BENEFITNAME);
@@ -1236,7 +1247,7 @@ namespace ATI.Loyalty.WebApp
                         else if (item.Text.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
                         {
                             divEventBlocks.Visible = true;
-                            if(EventBlockDetails == null)
+                            if (EventBlockDetails == null)
                             {
                                 var selectedEvents = selectedBenfits?.Where(x => x.BenefitID == Convert.ToInt32(item.Value));
                                 if (selectedEvents?.Any() == true && selectedEvents?.Any(x => x.OtherBenefitTypeID.HasValue == true) == true)
@@ -1324,9 +1335,26 @@ namespace ATI.Loyalty.WebApp
                             divPrizeEvent.Visible = false;
                         }
                         else if (item.Text.IsIn(FixedBenefits.Rewards.GetDisplayName()))
-                        {
-                            ddlRewards.ClearSelection();
-                            divRewards.Visible = false;
+                        { 
+                            IEnumerable<GroupBalance> groupBalances = BucketApiHandler.ApiAccess.GetGroupBalance(new Models.BO.Group.GroupBalanceRequest()
+                            {
+                                TransactionTypeName = String.Empty,
+                                GroupMasterID = group.GroupMasterID,
+                                UniversalPlayerID = String.Empty
+                            });
+                            if(groupBalances?.Any() == true)
+                            {
+                                item.Selected = true;
+                                giveWarningMessageForRewards = true;
+                                lblErrorMessage.Text = "Rewards benefit cannot be removed as there are transaction(s) associated.";
+                                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                            }
+                            else
+                            {
+                                ddlRewards.ClearSelection();
+                                divRewards.Visible = false;
+                            }
+                           
                         }
                     }
                     if (selectedCount == 0)
@@ -1335,7 +1363,10 @@ namespace ATI.Loyalty.WebApp
                     }
                     else
                     {
-                        lblErrorMessage.Text = string.Empty;
+                        if(!giveWarningMessageForRewards)
+                        {
+                            lblErrorMessage.Text = string.Empty;
+                        }                       
                         if (AddBenefitPermission)
                             btnSave.Enabled = true;
                     }
@@ -1382,6 +1413,7 @@ namespace ATI.Loyalty.WebApp
             {
                 List<int> previousBenfits = this.GroupSelectedBenefit;
                 GroupOptionBenefitRequest groupOptionBenefitRequestRemove = new GroupOptionBenefitRequest();
+                IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
                 if (SelectedBenefits.Count > 0)
                 {
                     GroupOptionBenefitRequest groupOptionBenefitRequest = new GroupOptionBenefitRequest();
@@ -1396,9 +1428,6 @@ namespace ATI.Loyalty.WebApp
                     {
                         SelectedBenefitAwards = uc_AdvanceAwardSearch.SelectedAwards;
                     }
-
-                    IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
-
                     foreach (GroupMasterBenefits item in SelectedBenefits)
                     {
                         //Add awards to request object
@@ -1434,32 +1463,32 @@ namespace ATI.Loyalty.WebApp
                         else if (item.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
                         {
 
-                                if (EventBlockDetails == null || EventBlockDetails?.Count() == 0)
+                            if (EventBlockDetails == null || EventBlockDetails?.Count() == 0)
+                            {
+                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
+                            }
+                            else
+                            {
+                                foreach (var eventBlockDetail in EventBlockDetails)
                                 {
-                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
+                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = eventBlockDetail.EventScheduleBlockID });
                                 }
-                                else
-                                {
-                                    foreach (var eventBlockDetail in EventBlockDetails)
-                                    {
-                                        groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = eventBlockDetail.EventScheduleBlockID });
-                                    }
-                                }
+                            }
                         }
                         //Add
                         else if (item.BenefitName.IsIn(FixedBenefits.TransportationManagement.GetDisplayName()))
                         {
-                                if (TourIdsToAdd?.Count() == 0)
+                            if (TourIdsToAdd?.Count() == 0)
+                            {
+                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
+                            }
+                            else
+                            {
+                                foreach (var tourId in TourIdsToAdd)
                                 {
-                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
+                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = tourId });
                                 }
-                                else
-                                {
-                                    foreach (var tourId in TourIdsToAdd)
-                                    {
-                                        groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = tourId });
-                                    }
-                                }                           
+                            }
                         }
                         //Add GroupMultiplier
                         else if (item.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()) && !string.IsNullOrWhiteSpace(txtGroupMultiplier.Text))
@@ -1543,6 +1572,7 @@ namespace ATI.Loyalty.WebApp
                             }
                         }
                     }
+
                     if (groupOptionBenefitRequestRemove != null && groupOptionBenefitRequestRemove.GroupBenefits != null && groupOptionBenefitRequestRemove.GroupBenefits.Count > 0)
                     {
 
