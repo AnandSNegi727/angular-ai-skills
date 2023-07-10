@@ -569,7 +569,10 @@ namespace ATI.Loyalty.WebApp
                     e.Row.Cells[(int)RowIndex.Redeemer].Enabled = false;
                     e.Row.Cells[(int)RowIndex.Action].Enabled = false;
                 }
-
+                if (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true))
+                {
+                    e.Row.Cells[(int)RowIndex.Action].Enabled = false;
+                }
                 e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvPlayers, "Select$" + e.Row.RowIndex);
 
                 if (e.Row.RowIndex == -1)

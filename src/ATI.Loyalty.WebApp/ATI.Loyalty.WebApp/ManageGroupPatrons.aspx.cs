@@ -144,6 +144,10 @@ namespace ATI.Loyalty.WebApp
             }
             RenderControls();
             lblErrorMsg.Text = String.Empty;
+            if (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true))
+            {
+                rblActionType.Enabled = uploadPatronFile.Enabled = btnSave.Enabled = false;
+            }
         }
 
         protected void LbDownloadSampleXls_Click(object sender, EventArgs e)
