@@ -1530,22 +1530,6 @@ namespace ATI.Loyalty.WebApp
                         }
                     }
 
-                    //if(groupOptionBenefitRequestRemove.GroupBenefits?.Any(x => x.BenefitID == benefits.Where(y => String.Equals(y.BenefitName,FixedBenefits.Rewards.GetDisplayName(),StringComparison.InvariantCultureIgnoreCase))?.FirstOrDefault()?.BenefitID) == true)
-                    //{
-                    //    IEnumerable<GroupBalance> groupBalances = BucketApiHandler.ApiAccess.GetGroupBalance(new Models.BO.Group.GroupBalanceRequest()
-                    //    {
-                    //        TransactionTypeName = String.Empty,
-                    //        GroupMasterID = group.GroupMasterID,
-                    //        UniversalPlayerID = String.Empty
-                    //    });
-                    //    if(groupBalances?.Any() == true)
-                    //    {
-                    //        lblErrorMessage.Text = "You can not remove Rewards as benefit since there are transcation(s) associated with this group reward.";
-                    //        lblErrorMessage.ForeColor = System.Drawing.Color.Red;
-                    //        return;
-                    //    }
-                    //}
-
                     if (groupOptionBenefitRequestRemove != null && groupOptionBenefitRequestRemove.GroupBenefits != null && groupOptionBenefitRequestRemove.GroupBenefits.Count > 0)
                     {
 
