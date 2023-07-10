@@ -2027,13 +2027,11 @@ namespace ATI.Loyalty.WebApp
             {
                 if (DateTime.Now > GroupStartDate)
                 {
-                    txtNoOfGuests.Enabled = false;
                     ddlCateringType.Enabled = false;
                     ddlVenue.Enabled = false;
                     ddlLocation.Enabled = false;
                     txtStartDate.Enabled = false;
                     txtStartTime.Enabled = false;
-                    txtNotes.Enabled = false;
                 }
             }
             GroupCateringIdToUpdate = Convert.ToInt32(row.Cells[(int)RowIndex.GroupCateringBenefitID].Text);
@@ -2141,13 +2139,11 @@ namespace ATI.Loyalty.WebApp
             txtNoOfGuests.Text = string.Empty;
             txtCompAmount.Text = string.Empty;
             txtTotalCost.Text = string.Empty;
-            txtNoOfGuests.Enabled = true;
             ddlCateringType.Enabled = true;
             ddlVenue.Enabled = true;
             ddlLocation.Enabled = true;
             txtStartDate.Enabled = true;
             txtStartTime.Enabled = true;
-            txtNotes.Enabled = true;
             GroupCateringIdToUpdate = 0;
             ResetFileAttachmentViewState();
             SetAttachmentButtonText();
