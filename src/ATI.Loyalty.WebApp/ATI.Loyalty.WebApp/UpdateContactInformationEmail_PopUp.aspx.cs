@@ -215,9 +215,12 @@ namespace ATI.Loyalty.WebApp
                             && email.ContactVerificationStatusId != (byte)ContactVerificationStatusEnum.VERIFIED)
                     {
                         playerEmail = new List<PlayerEmail> { email };
-                        Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.EMAIL;
                         uc_ContactInformationEmail.BindAddressAndEmailInGrid(new List<PlayerAddress>(), playerEmail);
-                        uc_ContactInformationEmail.ShowContactVerification();
+                        if (uc_ContactInformationEmail.ContactVerifications.Count() > 0 )
+                        {
+                            uc_ContactInformationEmail.ShowContactVerification();
+                            Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = ContactVerificationConstant.EMAIL;
+                        }                        
                     }
                     else
                     {

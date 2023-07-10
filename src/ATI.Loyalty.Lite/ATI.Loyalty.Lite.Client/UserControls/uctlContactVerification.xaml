@@ -6,13 +6,13 @@
              xmlns:cnvrtr="clr-namespace:ATI.Loyalty.Lite.Client.Converter"
              xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
              mc:Ignorable="d" 
-             d:DesignHeight="700" Height="700" d:DesignWidth="680" Width="680">
+             d:DesignHeight="700" Height="700" d:DesignWidth="690" Width="690">
     <UserControl.Resources>
         <cnvrtr:ErrorCodeConverter x:Key="ErrorCodeConverter"/>
     </UserControl.Resources>
     <Grid>
         <Border Name="DialogPanel" Height="Auto" Width="Auto" Margin="0,100,0,0" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0">
-            <StackPanel Width="680" MaxHeight="395" Height="Auto" Margin="0,0,-2,0">
+            <StackPanel Width="690" MaxHeight="395" Height="Auto" Margin="0,0,-2,0">
                 <StackPanel>
                     <Grid Background="{DynamicResource TitleBackGroundColor}" Height="25">
                         <TextBlock Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="0,0,0,0" FontWeight="Bold" ></TextBlock>
@@ -20,7 +20,7 @@
                 </StackPanel>
                 <StackPanel>
                     <DataGrid AutoGenerateColumns="False" Height="271" HorizontalAlignment="Center" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled" 
-                                    Margin="0,10,0,0" Name="ContactVerificationDataGrid" Width="678" 
+                                    Margin="0,10,0,0" Name="ContactVerificationDataGrid" Width="688" 
                                     IsReadOnly="True" RowHeaderWidth="0">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Type" Binding="{Binding Path=Type}" Width="80">
@@ -86,19 +86,18 @@
                                     </Style>
                                 </DataGridTextColumn.HeaderStyle>
                             </DataGridTextColumn>
-                            <DataGridTemplateColumn Header="Accept"  Width="60">
+                            <DataGridTemplateColumn Header="Accept"  Width="70">
                                 <DataGridTemplateColumn.HeaderStyle>
                                     <Style TargetType="ContentControl">
                                         <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
                                         <Setter Property="Foreground" Value="White"/>
                                         <Setter Property="FontWeight" Value="Bold"/>
-                                        <Setter Property="Padding" Value="0,0,4,0" />
                                     </Style>
                                 </DataGridTemplateColumn.HeaderStyle>
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel HorizontalAlignment="Center">
-                                            <CheckBox Name="chkAccept" IsChecked="{Binding Path=IsSelected, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" IsEnabled="{Binding Path=ResultCode, Converter={StaticResource ErrorCodeConverter}}" />
+                                            <CheckBox Name="chkAccept" IsChecked="{Binding Path=IsSelected, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" IsEnabled="{Binding Path=ResultCode, Converter={StaticResource ErrorCodeConverter}}" Margin="0,0,15,0" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
