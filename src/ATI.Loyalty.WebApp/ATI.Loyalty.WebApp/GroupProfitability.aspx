@@ -14,56 +14,7 @@
             margin-left: -2% !important;
         }
     </style>
-
-    <script type="text/javascript">
-        function RenderMultiSelectDropDown() {
-            $('#<%=lstProperty.ClientID%>').multiselect({
-                buttonClass: 'form-control form-control-sm text-left',
-                buttonWidth: '100%',
-                numberDisplayed: 1,
-                includeSelectAllOption: true,
-                nonSelectedText: '<%= Globalize("NoneSelected")%>',
-                nSelectedText: '<%= Globalize("Selected")%>',
-                allSelectedText: '<%= Globalize("AllSelected")%>',
-                selectAllText: '<%= Globalize("SelectAll")%>'
-            });
-        }
-
-        function ShowWaitAnimation() {
-            document.getElementById("pageSpinner").style.display = "block";
-        }
-
-        function DateRange_OnChange() {
-            $("#ctl00_ContentPlaceHolder1_ddlTimeFrame").change(function () {
-                $('#ctl00_ContentPlaceHolder1_txtStartDate').val('');
-                $('#ctl00_ContentPlaceHolder1_txtEndDate').val('');
-                $('#ctl00_ContentPlaceHolder1_dvFromDate').hide();
-                $('#ctl00_ContentPlaceHolder1_dvToDate').hide();
-                ShowCustomDateRange();
-            });
-        }
-
-        function ShowCustomDateRange() {
-            var selectedText = $.trim($("#ctl00_ContentPlaceHolder1_ddlTimeFrame option:selected").text());
-            if (selectedText != null && selectedText == 'Custom') {
-                $('#ctl00_ContentPlaceHolder1_dvFromDate').show();
-                $('#ctl00_ContentPlaceHolder1_dvToDate').show();
-            }
-        }
-
-        $(document).ready(function () {
-            RenderMultiSelectDropDown();
-            DateRange_OnChange();
-            var prm = Sys.WebForms.PageRequestManager.getInstance();
-            prm.add_endRequest(function () {
-                RenderMultiSelectDropDown();
-                DateRange_OnChange();
-            })
-        });
-    </script>
 </asp:Content>
-
-
 <asp:Content ID="Content3" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="row grp-ptrn">
         <div class="col-12 col-md-12 col-sm-12">
@@ -76,7 +27,6 @@
                         </button>
                     </div>
                 </div>
-
                 <div class="card-body" id="expandCard">
                     <div class="row">
                         <div class="col-12 col-md-12s">
@@ -94,23 +44,14 @@
                                     <asp:UpdatePanel ID="updDashTier" runat="server" UpdateMode="Conditional">
                                         <ContentTemplate>
                                             <div class="row form-group p-1">
-                                                <div class="col-3 col-md-3">
-                                                    <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:Property %>"></asp:Label>
-                                                    <asp:ListBox runat="server" ID="lstProperty" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%"></asp:ListBox>
-                                                </div>
-
                                                 <div class="form-group col-3 col-md-3">
                                                     <asp:Label ID="lblUniversalPlayerId" runat="server" Text='<%$Resources:UNIVERSALID%>'></asp:Label>
-                                                    <asp:TextBox ID="txtUniversalPlayerId" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
+                                                    <asp:TextBox ID="txtUniversalPlayerId" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                 </div>
-                                            </div>
-
-                                            <div class="row pt-1 justify-content-center">
-                                                <div class="col-1 d-flex justify-content-center text-center">
+                                                <div class="form-group col-3 col-md-3 mt-3 pt-1 ">
                                                     <asp:Button runat="server" CssClass="btn btn-info h-auto w-auto" Text="<%$Resources:GetResult%>" UseSubmitBehavior="false" ID="btnGetResult" OnClick="btnGetResult_Click" data-dismiss="modal" OnClientClick="ShowWaitAnimation();" />
                                                 </div>
                                             </div>
-
                                             <div class="row pt-3 justify-content-around">
                                                 <div class="col-1 d-flex justify-content-center text-center">
                                                     <div class="col-12 col-md-12 text-left text-info align-content-center" id="pageSpinner" style="display: none">
@@ -118,7 +59,6 @@
                                                     </div>
                                                 </div>
                                             </div>
-
                                             <div class="row pt-3 justify-content-center">
                                                 <div class="col-3 d-flex justify-content-center text-center">
                                                     <h3 class="card-title font-weight-bold align-content-center"><u><%= Localize("ProfitabilityDetail") %></u></h3>
@@ -128,7 +68,6 @@
                                                 <div class="span6">
                                                 </div>
                                             </div>
-
                                             <div class="row form-group justify-content-around">
                                                 <div class="col-3 col-md-3">
                                                     <asp:Label ID="lblRevenue" runat="server" Text="<%$Resources:Revenue%>"></asp:Label>
@@ -139,8 +78,8 @@
                                                     <asp:TextBox class="form-control form-control-sm" ID="txtExpense" runat="server" Width="100%" ReadOnly="true" placeholder="$XXX.XX"></asp:TextBox>
                                                 </div>
                                                 <div class="col-3 col-md-3">
-                                                    <asp:Label ID="lblPlayerProfitability" runat="server" Text="<%$Resources:PlayerProfitability%>"></asp:Label>
-                                                    <asp:TextBox class="form-control form-control-sm" Width="100%" ID="txtPlayerProfitability" ReadOnly="true" runat="server" placeholder="$XXX.XX"></asp:TextBox>
+                                                    <asp:Label ID="lblGroupProfitability" runat="server" Text="<%$Resources:GroupProfitability%>"></asp:Label>
+                                                    <asp:TextBox class="form-control form-control-sm" Width="100%" ID="txtGroupProfitability" ReadOnly="true" runat="server" placeholder="$XXX.XX"></asp:TextBox>
                                                 </div>
                                             </div>
 
