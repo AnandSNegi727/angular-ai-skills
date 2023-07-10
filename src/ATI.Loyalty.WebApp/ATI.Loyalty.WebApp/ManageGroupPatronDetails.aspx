@@ -81,7 +81,7 @@
                                                                     <ItemTemplate>
                                                                         <div class="py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">
-                                                                                <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='<%$Resources:DELETE %>' OnClick="btnDelete_Click" />
+                                                                                <asp:Button ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='<%$Resources:DELETE %>' OnClick="btnDelete_Click" />
                                                                             </div>
                                                                         </div>
                                                                         <asp:HiddenField ID="hdnRowIndex" runat="server" Value='<%# Container.DataItemIndex + 1 %>' />

@@ -842,7 +842,7 @@ namespace ATI.Loyalty.WebApp
                     }
 
                     btnAddAward.Enabled = uc_CustomDataListAward.DeleteVisible = txtGroupMultiplier.Enabled = btnAddOffer.Enabled =
-                    TransportationManagementGrid.CheckBoxEnabled = btnTransportationSave.Enabled = btnAddEventBlock.Enabled = 
+                    TransportationManagementGrid.CheckBoxEnabled = btnTransportationSave.Enabled = btnAddEventBlock.Enabled = EventBlockGrid.ActionVisible =
                     EventBlockGrid.ActionEnabled = uc_CustomDataListOffer.DeleteVisible = ddlRewards.Enabled = btnRewardsMatrix.Enabled = false;
                     divNonConfiguredControls.Disabled = true;
                 }
@@ -1638,20 +1638,7 @@ namespace ATI.Loyalty.WebApp
         #region Transportation Type
         private void BindTransportationGrid(DataTable dt)
         {
-            bool result = true;
-            if (GroupStartDate != null)
-            {
-                if (DateTime.Now > GroupStartDate)
-                {
-                    result = false;
-                }
-            }
-
-            uc_TransportationTypesGrid.ActionVisible = result;
-            if (result)
-            {
-                uc_TransportationTypesGrid.ActionText = Localize("DELETE");
-            }
+            uc_TransportationTypesGrid.ActionText = Localize("DELETE");
             uc_TransportationTypesGrid.DataSource = null;
             uc_TransportationTypesGrid.DataSource = dt;
             uc_TransportationTypesGrid.DataKeyNames = new string[] { "GroupTransportationBenefitID" };
@@ -1728,18 +1715,6 @@ namespace ATI.Loyalty.WebApp
             txtTransportationStartDate.Text = row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text).Date.ToShortDateString();
             txtTransportationStartTime.Text = row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text).TimeOfDay.ToString();
             txtNotesTransportation.Text = row.Cells[(int)TransportationRowIndex.Notes].Text == "&nbsp;" ? String.Empty : row.Cells[(int)TransportationRowIndex.Notes].ToolTip;
-            if (GroupStartDate != null)
-            {
-                if (DateTime.Now > GroupStartDate)
-                {
-                    txtNoOfUnits.Enabled = false;
-                    ddlTransportationType.Enabled = false;
-                    ddlVendor.Enabled = false;
-                    txtTransportationStartDate.Enabled = false;
-                    txtTransportationStartTime.Enabled = false;
-                    txtNotesTransportation.Enabled = false;
-                }
-            }
             GroupTransportationIdToUpdate = Convert.ToInt32(row.Cells[(int)TransportationRowIndex.GroupTransportationBenefitID].Text);
             GroupBenefitID = Convert.ToInt16(row.Cells[(int)TransportationRowIndex.GroupBenefitID].Text);
             var groupTransportationBenefits = (GroupTransportationBenefits)GroupTransportationBenefits.Where(x => x.GroupTransportationBenefitID == GroupTransportationIdToUpdate).FirstOrDefault();
@@ -1894,20 +1869,7 @@ namespace ATI.Loyalty.WebApp
         #region Catering Events
         private void BindCateringGrid(DataTable dt)
         {
-            bool result = true;
-            if (GroupStartDate != null)
-            {
-                if (DateTime.Now > GroupStartDate)
-                {
-                    result = false;
-                }
-            }
-            CateringTypesGrid.ActionVisible = result;
-            CateringTypesGrid.ActionText = String.Empty;
-            if (result)
-            {
-                CateringTypesGrid.ActionText = Localize("DELETE");
-            }
+            CateringTypesGrid.ActionText = Localize("DELETE");
             CateringTypesGrid.DataSource = null;
             CateringTypesGrid.DataSource = dt;
             CateringTypesGrid.DataKeyNames = new string[] { "GroupCateringBenefitID" };
@@ -1915,21 +1877,8 @@ namespace ATI.Loyalty.WebApp
         }
 
         private void BindEventBlockGrid(DataTable dt)
-        {
-            bool result = true;
-            if (GroupEndDate != null)
-            {
-                if (DateTime.Now > GroupEndDate)
-                {
-                    result = false;
-                }
-            }
-            EventBlockGrid.ActionVisible = result;
-            EventBlockGrid.ActionText = String.Empty;
-            if (result)
-            {
-                EventBlockGrid.ActionText = Localize("DELETE");
-            }
+        {           
+            EventBlockGrid.ActionText = Localize("DELETE");
             EventBlockGrid.DataSource = null;
             EventBlockGrid.DataSource = dt;
             EventBlockGrid.DataKeyNames = new string[] { "EventScheduleBlockID" };
@@ -2023,17 +1972,6 @@ namespace ATI.Loyalty.WebApp
             txtStartTime.Text = row.Cells[(int)RowIndex.CateringDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)RowIndex.CateringDateTime].Text).TimeOfDay.ToString();
             txtNotes.Text = row.Cells[(int)RowIndex.Notes].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.Notes].ToolTip;
             btnAttachment.Visible = true;
-            if (GroupStartDate != null)
-            {
-                if (DateTime.Now > GroupStartDate)
-                {
-                    ddlCateringType.Enabled = false;
-                    ddlVenue.Enabled = false;
-                    ddlLocation.Enabled = false;
-                    txtStartDate.Enabled = false;
-                    txtStartTime.Enabled = false;
-                }
-            }
             GroupCateringIdToUpdate = Convert.ToInt32(row.Cells[(int)RowIndex.GroupCateringBenefitID].Text);
             GroupBenefitID = Convert.ToInt16(row.Cells[(int)RowIndex.GroupBenefitID].Text);
             var groupCateringBenefits = (GroupCateringBenefits)GroupCateringBenefits.Where(x => x.GroupCateringBenefitID == GroupCateringIdToUpdate).FirstOrDefault();
@@ -2139,11 +2077,6 @@ namespace ATI.Loyalty.WebApp
             txtNoOfGuests.Text = string.Empty;
             txtCompAmount.Text = string.Empty;
             txtTotalCost.Text = string.Empty;
-            ddlCateringType.Enabled = true;
-            ddlVenue.Enabled = true;
-            ddlLocation.Enabled = true;
-            txtStartDate.Enabled = true;
-            txtStartTime.Enabled = true;
             GroupCateringIdToUpdate = 0;
             ResetFileAttachmentViewState();
             SetAttachmentButtonText();
@@ -2369,12 +2302,6 @@ namespace ATI.Loyalty.WebApp
             txtNotesTransportation.Text = string.Empty;
             txtNoOfUnits.Text = string.Empty;
             txtTotalCostTransportation.Text = string.Empty;
-            txtNoOfUnits.Enabled = true;
-            ddlTransportationType.Enabled = true;
-            ddlVendor.Enabled = true;
-            txtTransportationStartDate.Enabled = true;
-            txtTransportationStartTime.Enabled = true;
-            txtNotesTransportation.Enabled = true;
             GroupTransportationIdToUpdate = 0;
             ResetFileAttachmentViewState();
             SetAttachmentButtonText();
@@ -2660,13 +2587,6 @@ namespace ATI.Loyalty.WebApp
             txtOtherCompAmount.Text = string.Empty;
             txtIOtherTotalCost.Text = string.Empty;
             txtEventActivities.Text = string.Empty;
-            txtOtherNoOfGuests.Enabled = true;
-            ddlOtherVenue.Enabled = true;
-            ddlOtheLocation.Enabled = true;
-            txtOtherStartDate.Enabled = true;
-            txtOtherStartTime.Enabled = true;
-            txtOtherNotes.Enabled = true;
-            txtEventActivities.Enabled = true;
             GroupOtherBenefitIdToUpdate = 0;
             ResetFileAttachmentViewState();
             SetAttachmentButtonText();
@@ -2709,20 +2629,7 @@ namespace ATI.Loyalty.WebApp
         }
         private void BindOtherNShowsGrid(DataTable dt)
         {
-            bool result = true;
-            if (GroupStartDate != null)
-            {
-                if (DateTime.Now > GroupStartDate)
-                {
-                    result = false;
-                }
-            }
-            OtherNShowsGrid.ActionVisible = result;
-            OtherNShowsGrid.ActionText = String.Empty;
-            if (result)
-            {
-                OtherNShowsGrid.ActionText = Localize("DELETE");
-            }
+            OtherNShowsGrid.ActionText = Localize("DELETE");
             OtherNShowsGrid.DataSource = null;
             OtherNShowsGrid.DataSource = dt;
             OtherNShowsGrid.DataKeyNames = new string[] { "GroupOtherConfigurableBenefitID" };
@@ -2890,19 +2797,6 @@ namespace ATI.Loyalty.WebApp
             txtOtherNotes.Text = row.Cells[(int)OtherBenefitsRowIndex.Notes].Text == "&nbsp;" ? String.Empty : row.Cells[(int)OtherBenefitsRowIndex.Notes].ToolTip;
             txtEventActivities.Text = row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].ToolTip == "&nbsp;" ? String.Empty : row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].ToolTip;
             txtOtherCompAmount.Text = row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text == "&nbsp;" ? String.Empty : row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text;
-            if (GroupStartDate != null)
-            {
-                if (DateTime.Now > GroupStartDate)
-                {
-                    txtOtherNoOfGuests.Enabled = false;
-                    ddlOtherVenue.Enabled = false;
-                    ddlOtheLocation.Enabled = false;
-                    txtOtherStartDate.Enabled = false;
-                    txtOtherStartTime.Enabled = false;
-                    txtOtherNotes.Enabled = false;
-                    txtEventActivities.Enabled = false;
-                }
-            }
             GroupOtherBenefitIdToUpdate = Convert.ToInt32(row.Cells[(int)OtherBenefitsRowIndex.GroupOtherConfigurableBenefitID].Text);
             GroupBenefitID = Convert.ToInt16(row.Cells[(int)OtherBenefitsRowIndex.GroupBenefitID].Text);
             var groupOtherBenefits = (GroupOtherBenefits)GroupOtherBenefits.Where(x => x.GroupOtherConfigurableBenefitID == GroupOtherBenefitIdToUpdate).FirstOrDefault();

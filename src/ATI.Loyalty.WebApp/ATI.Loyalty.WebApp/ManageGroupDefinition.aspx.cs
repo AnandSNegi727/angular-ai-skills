@@ -138,7 +138,7 @@ namespace ATI.Loyalty.WebApp
             {
                 var propertyCurrentDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
 
-                if (propertyCurrentDateTime.Date < group.EndDate.Value.Date)
+                if (propertyCurrentDateTime.Date < group.EndDate.Value.Date.AddDays(1))
                 {
                     groupExpired = false;
                     break;
