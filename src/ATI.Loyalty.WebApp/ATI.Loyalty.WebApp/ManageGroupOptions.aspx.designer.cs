@@ -96,6 +96,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Repeater rptConfigureBenefits;
 
         /// <summary>
+        /// divNonConfiguredControls control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divNonConfiguredControls;
+
+        /// <summary>
         /// divAwards control.
         /// </summary>
         /// <remarks>

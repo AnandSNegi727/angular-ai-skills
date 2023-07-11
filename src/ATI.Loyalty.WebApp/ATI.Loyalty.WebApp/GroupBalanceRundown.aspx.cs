@@ -127,7 +127,7 @@ namespace ATI.Loyalty.WebApp
 
             if (groupPermission != null && (groupPermission.GROUPMANAGEMENT || groupPermission.VIEWGROUPMANAGEMENT))
             {
-                if (!groupPermission.GROUPMANAGEMENT)
+                if (!groupPermission.GROUPMANAGEMENT || (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true)))
                 {
                     btnAdjustGroupBalance.Enabled = false;
                 }

@@ -27,9 +27,12 @@
         <li class="nav-item">
             <asp:LinkButton ID="btnGroupGamingStatistics" runat="server" CssClass="nav-link" Text="<%$Resources:GROUP_GAMING_STATISTICS %>" ToolTip="<%$Resources:GROUP_GAMING_STATISTICS %>" OnClick="btnGroup_Click" />
         </li>
+        <li class="nav-item">
+            <asp:LinkButton ID="btnGroupProfitability" runat="server" CssClass="nav-link" Text="<%$Resources:GROUP_PROFITABILITY%>" ToolTip="<%$Resources:GROUP_PROFITABILITY%>" OnClick="btnGroup_Click" />
+        </li>
         <li class="nav-item backbutton">
             <asp:LinkButton ID="btnBacktoGroupManagement" runat="server" CssClass="nav-link active" Text="Back" ToolTip="<%$Resources:BACK_TO_GROUP_MANAGEMENT %>" OnClick="btnBacktoGroupManagement_Click" />
-        </li>
+        </li>         
     </ul>
 </div>
 

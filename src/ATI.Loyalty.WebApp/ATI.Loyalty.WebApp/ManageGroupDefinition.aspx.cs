@@ -116,6 +116,7 @@ namespace ATI.Loyalty.WebApp
                 var groupId = GroupEditId = Convert.ToInt32(Session["GroupMasterId"]);
 
                 groupForEdit = ApiHelper.RestApiAccess.GetGroupById(groupId);
+                groupForEdit = CheckGroupEndDate(groupForEdit);
                 Session["GroupInfo"] = groupForEdit;
                 RestoreControlsState(groupForEdit);
 
@@ -128,6 +129,23 @@ namespace ATI.Loyalty.WebApp
                     Session["GroupRewardBenefitId"] = selectedBenfits.Where(b => b.BenefitID == rewardBenefit.BenefitID)?.FirstOrDefault()?.OtherBenefitTypeID;                    
                 }
             }
+        }
+
+        private Group CheckGroupEndDate(Group group)
+        {
+            bool groupExpired = true;
+            foreach (var propertyId in group.GroupProperties)
+            {
+                var propertyCurrentDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
+
+                if (propertyCurrentDateTime.Date < group.EndDate.Value.Date.AddDays(1))
+                {
+                    groupExpired = false;
+                    break;
+                }
+            }
+            group.GroupExpired = groupExpired;
+            return group;
         }
 
         public bool IsGroupSaved()
@@ -758,6 +776,7 @@ namespace ATI.Loyalty.WebApp
 
                     groupForCreation.GroupMasterID = Convert.ToInt32(res);
                     Session["GroupMasterId"] = groupForCreation.GroupMasterID;
+                    groupForCreation = CheckGroupEndDate(groupForCreation);
                     Session["GroupInfo"] = groupForCreation;                    
                 }
                 catch (Exception ex)
