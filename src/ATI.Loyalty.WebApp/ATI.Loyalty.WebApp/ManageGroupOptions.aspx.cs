@@ -3729,10 +3729,12 @@ namespace ATI.Loyalty.WebApp
                 string header = "CONFIGURE TRANSPORTATION MANAGEMENT";
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureTransportationManagement", "ShowTransportationManagement('" + header + "');", true);
                 lblTransportationErrorMessage.Text = String.Empty;
+                TransportationManagementGrid.ResetPageIndex();
                 IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
                 selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == Benefits?.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.TransportationManagement.GetDisplayName())).BenefitID).ToList();
                 List<TourDetailsEntity> scheduledTours = new List<TourDetailsEntity>();
-                DataTable dt = new ScheduledTourDAL().GeScheduledTourSummary(new TourSearchCriteria { StartDate = GroupStartDate, EndDate = GroupEndDate });
+                DataTable dt = new ScheduledTourDAL().GetScheduledTourSummaryForGroups(new TourSearchCriteria { StartDate = GroupStartDate.Value.Date.AddHours(0).AddMinutes(0).AddSeconds(0), EndDate = GroupEndDate.Value.Date.AddHours(23).AddMinutes(59).AddSeconds(59)
+            });
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     scheduledTours = (from DataRow dr in dt.Rows

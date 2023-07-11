@@ -46,6 +46,37 @@ namespace BUSINESS.DAL
 
         }
 
+        public DataTable GetScheduledTourSummaryForGroups(TourSearchCriteria criteria)
+        {
+            DataSet dsScheduledTourSummary = null;
+            DataTable dt = null;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            var dbCommand = db.GetStoredProcCommand("BUS.usp_UC_X_GetAllScheduledTourForGroup");
+            if (criteria.StartDate != null && criteria.StartDate != DateTime.MinValue)
+            {
+                db.AddInParameter(dbCommand, "@FromDate", DbType.DateTime, criteria.StartDate);
+            }
+            if (criteria.EndDate != null && criteria.EndDate != DateTime.MinValue)
+            {
+                db.AddInParameter(dbCommand, "@ToDate", DbType.DateTime, criteria.EndDate);
+            }
+            try
+            {
+                dsScheduledTourSummary = db.ExecuteDataSet(dbCommand);
+                if (dsScheduledTourSummary != null && dsScheduledTourSummary.Tables != null && dsScheduledTourSummary.Tables.Count > 0)
+                {
+                    dt = dsScheduledTourSummary.Tables[0];
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetScheduledTourSummaryForGroups", "ScheduledTourDAL", ex.Message);
+            }
+            return dt;
+        }
+
         /// <summary>
         /// Ges the scheduled tour summary.
         /// </summary>
