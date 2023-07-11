@@ -3223,11 +3223,8 @@
     <Content Include="SystemHealthMonitor.aspx" />
     <Content Include="TempHostImages\ReadMe.txt" />
     <Content Include="ucAVCriteria.ascx" />
-    <Content Include="UCConfig\ucExchangeMatchPlay.ascx" />
-    <Content Include="UCConfig\ucExchangeComp.ascx" />
     <Content Include="UCConfig\ucExchangeDefinition.ascx" />
     <Content Include="UCConfig\ucExchangeFreeTableBet.ascx" />
-    <Content Include="UCConfig\ucExchangeSlotPlay.ascx" />
     <Content Include="ucDashboardAchiever.ascx" />
     <Content Include="ucDiscretionartyCompMatrixTier.ascx" />
     <Content Include="UnlinkPlayer_Popup.aspx" />
@@ -5416,25 +5413,11 @@
     <Compile Include="ucAVCriteria.ascx.designer.cs">
       <DependentUpon>ucAVCriteria.ascx</DependentUpon>
     </Compile>
-    <Compile Include="UCConfig\ucExchangeMatchPlay.ascx.cs">
-      <DependentUpon>ucExchangeMatchPlay.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeMatchPlay.ascx.designer.cs">
-      <DependentUpon>ucExchangeMatchPlay.ascx</DependentUpon>
-    </Compile>
     <Compile Include="UCConfig\pngOffViewer.ashx.cs">
       <DependentUpon>pngOffViewer.ashx</DependentUpon>
     </Compile>
     <Compile Include="UCConfig\pngOnViewer.ashx.cs">
       <DependentUpon>pngOnViewer.ashx</DependentUpon>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeComp.ascx.cs">
-      <DependentUpon>ucExchangeComp.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeComp.ascx.designer.cs">
-      <DependentUpon>ucExchangeComp.ascx</DependentUpon>
     </Compile>
     <Compile Include="UCConfig\ucExchangeDefinition.ascx.cs">
       <DependentUpon>ucExchangeDefinition.ascx</DependentUpon>
@@ -5449,13 +5432,6 @@
     </Compile>
     <Compile Include="UCConfig\ucExchangeFreeTableBet.ascx.designer.cs">
       <DependentUpon>ucExchangeFreeTableBet.ascx</DependentUpon>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeSlotPlay.ascx.cs">
-      <DependentUpon>ucExchangeSlotPlay.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeSlotPlay.ascx.designer.cs">
-      <DependentUpon>ucExchangeSlotPlay.ascx</DependentUpon>
     </Compile>
     <Compile Include="ucDashboardAchiever.ascx.cs">
       <DependentUpon>ucDashboardAchiever.ascx</DependentUpon>
