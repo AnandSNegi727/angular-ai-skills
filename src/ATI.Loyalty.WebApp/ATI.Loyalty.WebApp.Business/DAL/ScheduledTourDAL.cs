@@ -52,7 +52,7 @@ namespace BUSINESS.DAL
             DataTable dt = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            var dbCommand = db.GetStoredProcCommand("BUS.usp_UC_X_GetAllScheduledTourForGroup");
+            var dbCommand = db.GetStoredProcCommand("BUS.usp_UC_X_ScheduledTourForGroup_sel");
             if (criteria.StartDate != null && criteria.StartDate != DateTime.MinValue)
             {
                 db.AddInParameter(dbCommand, "@FromDate", DbType.DateTime, criteria.StartDate);
