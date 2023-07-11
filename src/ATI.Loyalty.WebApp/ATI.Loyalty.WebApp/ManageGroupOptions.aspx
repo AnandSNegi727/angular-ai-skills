@@ -131,20 +131,7 @@
                                                                             <div class="col-0">
                                                                                 <asp:Label runat="server" ID="lblEventBlockStatus" />
                                                                             </div>
-                                                                        </div>
-
-                                                                        <div class="row pt-3 align-items-center" id="divTransportationManagement" runat="server" visible="false">
-                                                                            <div class="col-1"></div>
-                                                                            <div class="col-2">
-                                                                                <asp:Label ID="Label1" runat="server" Text="Transportation Management"></asp:Label>
-                                                                            </div>
-                                                                            <div class="col-1">
-                                                                                <asp:Button ID="btnTransportationManagementConfigure" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnTransportationManagementConfigure_Click" />
-                                                                            </div>
-                                                                            <div class="col-0">
-                                                                                <asp:Label runat="server" ID="lblTransportationStatus" />
-                                                                            </div>
-                                                                        </div>
+                                                                        </div>                                               
 
                                                                         <div class="row pt-3 align-items-center" id="divGroupMultiplier" runat="server" visible="false">
                                                                             <div class="col-1"></div>
@@ -204,6 +191,18 @@
                                                                             <div class="col-3">
                                                                                 <asp:Button ID="btnRewardsMatrix" runat="server" CssClass="btn btn-sm btn-info" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' OnClick="btnRewardsMatrix_Click" Text='<%$Resources:CONFIGURE_REWARD_MATRIX%>' />
                                                                                 <asp:Label runat="server" ID="LblRewardMatrixStatus" CssClass="btn-circle btn-sm bg-danger ml-3" />
+                                                                            </div>
+                                                                        </div>
+                                                                         <div class="row pt-3 align-items-center" id="divTransportationManagement" runat="server" visible="false">
+                                                                            <div class="col-1"></div>
+                                                                            <div class="col-2">
+                                                                                <asp:Label ID="Label1" runat="server" Text="Transportation Management"></asp:Label>
+                                                                            </div>
+                                                                            <div class="col-1">
+                                                                                <asp:Button ID="btnTransportationManagementConfigure" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnTransportationManagementConfigure_Click" />
+                                                                            </div>
+                                                                            <div class="col-0">
+                                                                                <asp:Label runat="server" ID="lblTransportationStatus" />
                                                                             </div>
                                                                         </div>
 
