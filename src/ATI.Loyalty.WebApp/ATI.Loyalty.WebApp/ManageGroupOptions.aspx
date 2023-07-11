@@ -94,104 +94,114 @@
                                                                             </div>
                                                                         </div>
                                                                         <div id="divNonConfiguredControls" runat="server">
-                                                                        <div class="row align-items-center" id="divAwards" runat="server" visible="false">
-                                                                            <div class="col-1"></div>
-                                                                            <div class="col-2">
-                                                                                <asp:Label ID="lblAwardsHeader" runat="server" Text='<%$Resources:AWARDS%>'></asp:Label>
+                                                                            <div class="row align-items-center" id="divAwards" runat="server" visible="false">
+                                                                                <div class="col-1"></div>
+                                                                                <div class="col-2">
+                                                                                    <asp:Label ID="lblAwardsHeader" runat="server" Text='<%$Resources:AWARDS%>'></asp:Label>
+                                                                                </div>
+                                                                                <div class="col-7">
+                                                                                    <ucCDLAward:uc_CustomDataListAward runat="server" ID="uc_CustomDataListAward"
+                                                                                        DeleteVisible="true"
+                                                                                        RepeatColumns="4"
+                                                                                        OnDeleting="uc_CustomDataListAward_Deleting" />
+                                                                                </div>
+                                                                                <div class="col-2">
+                                                                                    <asp:Button ID="btnAddAward" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_UPDATE_AWARD%>' OnClick="btnAddAward_Click" />
+                                                                                </div>
                                                                             </div>
-                                                                            <div class="col-7">
-                                                                                <ucCDLAward:uc_CustomDataListAward runat="server" ID="uc_CustomDataListAward"
-                                                                                    DeleteVisible="true"
-                                                                                    RepeatColumns="4"
-                                                                                    OnDeleting="uc_CustomDataListAward_Deleting" />
-                                                                            </div>
-                                                                            <div class="col-2">
-                                                                                <asp:Button ID="btnAddAward" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_UPDATE_AWARD%>' OnClick="btnAddAward_Click" />
-                                                                            </div>
-                                                                        </div>
 
-                                                                        <div class="row pt-3 align-items-center" id="divDiscounts" runat="server" visible="false">
-                                                                            <div class="col-1"></div>
-                                                                            <div class="col-2">
-                                                                                <asp:Label ID="lblDiscountsHeader" runat="server" Text='<%$Resources:DISCOUNTS%>'></asp:Label>
+                                                                            <div class="row pt-3 align-items-center" id="divDiscounts" runat="server" visible="false">
+                                                                                <div class="col-1"></div>
+                                                                                <div class="col-2">
+                                                                                    <asp:Label ID="lblDiscountsHeader" runat="server" Text='<%$Resources:DISCOUNTS%>'></asp:Label>
+                                                                                </div>
+                                                                                <div class="col-9">
+                                                                                    <asp:ListBox runat="server" ID="lstDiscounts" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                                </div>
                                                                             </div>
-                                                                            <div class="col-9">
-                                                                                <asp:ListBox runat="server" ID="lstDiscounts" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
-                                                                            </div>
-                                                                        </div>
 
-                                                                        <div class="row pt-3 align-items-center" id="divEventBlocks" runat="server" visible="false">
-                                                                            <div class="col-1"></div>
-                                                                            <div class="col-2">
-                                                                                <asp:Label ID="lblEventBlocksHeader" runat="server" Text='<%$Resources:EVENTBLOCK%>'></asp:Label>
+                                                                            <div class="row pt-3 align-items-center" id="divEventBlocks" runat="server" visible="false">
+                                                                                <div class="col-1"></div>
+                                                                                <div class="col-2">
+                                                                                    <asp:Label ID="lblEventBlocksHeader" runat="server" Text='<%$Resources:EVENTBLOCK%>'></asp:Label>
+                                                                                </div>
+                                                                                <div class="col-1">
+                                                                                    <asp:Button ID="btnEventConfigureBenefits" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnEventConfigureBenefits_Click" />
+                                                                                    <asp:Label runat="server" ID="lblEventBlockStatus" />
+                                                                                </div>
                                                                             </div>
-                                                                            <div class="col-1">
-                                                                                <asp:Button ID="btnEventConfigureBenefits" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnEventConfigureBenefits_Click" />
-                                                                                <asp:Label runat="server" ID="lblEventBlockStatus" />
-                                                                            </div>
-                                                                        </div>                                               
 
-                                                                        <div class="row pt-3 align-items-center" id="divGroupMultiplier" runat="server" visible="false">
-                                                                            <div class="col-1"></div>
-                                                                            <div class="col-2">
-                                                                                <asp:Label ID="lblGroupMultiplierHeader" runat="server" Text='<%$Resources:GROUPMULTIPLIER%>'></asp:Label>
+                                                                            <div class="row pt-3 align-items-center" id="divGroupMultiplier" runat="server" visible="false">
+                                                                                <div class="col-1"></div>
+                                                                                <div class="col-2">
+                                                                                    <asp:Label ID="lblGroupMultiplierHeader" runat="server" Text='<%$Resources:GROUPMULTIPLIER%>'></asp:Label>
+                                                                                </div>
+                                                                                <div class="col-2">
+                                                                                    <asp:TextBox ID="txtGroupMultiplier" MaxLength="7" onfocusout="return DefaultValueMultiplier(this,event);" onpaste="return isValidDecimal(event);"
+                                                                                        onkeypress="return allowOnlyDecimal(this,event);" runat="server" CssClass="form-control form-control-sm lvTier" />
+                                                                                </div>
+                                                                                <div class="col-7">
+                                                                                </div>
                                                                             </div>
-                                                                            <div class="col-2">
-                                                                                <asp:TextBox ID="txtGroupMultiplier" MaxLength="7" onfocusout="return DefaultValueMultiplier(this,event);" onpaste="return isValidDecimal(event);"
-                                                                                    onkeypress="return allowOnlyDecimal(this,event);" runat="server" CssClass="form-control form-control-sm lvTier" />
-                                                                            </div>
-                                                                            <div class="col-7">
-                                                                            </div>
-                                                                        </div>
 
-                                                                        <div class="row pt-3 align-items-center" id="divOffers" runat="server" visible="false">
-                                                                            <div class="col-1"></div>
-                                                                            <div class="col-2">
-                                                                                <asp:Label ID="lblOffersHeader" runat="server" Text='<%$Resources:OFFERS%>'></asp:Label>
+                                                                            <div class="row pt-3 align-items-center" id="divOffers" runat="server" visible="false">
+                                                                                <div class="col-1"></div>
+                                                                                <div class="col-2">
+                                                                                    <asp:Label ID="lblOffersHeader" runat="server" Text='<%$Resources:OFFERS%>'></asp:Label>
+                                                                                </div>
+                                                                                <div class="col-7">
+                                                                                    <ucCDLOffer:uc_CustomDataListOffer runat="server" ID="uc_CustomDataListOffer"
+                                                                                        DeleteVisible="true"
+                                                                                        RepeatColumns="4"
+                                                                                        OnDeleting="uc_CustomDataListOffer_Deleting" />
+                                                                                </div>
+                                                                                <div class="col-2">
+                                                                                    <asp:Button ID="btnAddOffer" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_UPDATE_OFFER%>' OnClick="btnAddOffer_Click" />
+                                                                                </div>
                                                                             </div>
-                                                                            <div class="col-7">
-                                                                                <ucCDLOffer:uc_CustomDataListOffer runat="server" ID="uc_CustomDataListOffer"
-                                                                                    DeleteVisible="true"
-                                                                                    RepeatColumns="4"
-                                                                                    OnDeleting="uc_CustomDataListOffer_Deleting" />
-                                                                            </div>
-                                                                            <div class="col-2">
-                                                                                <asp:Button ID="btnAddOffer" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:ADD_UPDATE_OFFER%>' OnClick="btnAddOffer_Click" />
-                                                                            </div>
-                                                                        </div>
 
-                                                                        <div class="row pt-3 align-items-center" id="divPeriodicMultiplier" runat="server" visible="false">
-                                                                            <div class="col-1"></div>
-                                                                            <div class="col-2">
-                                                                                <asp:Label ID="lblPeriodicMultiplierHeader" runat="server" Text='<%$Resources:PERIODICMULTIPLIER%>'></asp:Label>
+                                                                            <div class="row pt-3 align-items-center" id="divPeriodicMultiplier" runat="server" visible="false">
+                                                                                <div class="col-1"></div>
+                                                                                <div class="col-2">
+                                                                                    <asp:Label ID="lblPeriodicMultiplierHeader" runat="server" Text='<%$Resources:PERIODICMULTIPLIER%>'></asp:Label>
+                                                                                </div>
+                                                                                <div class="col-9">
+                                                                                    <asp:ListBox ID="ddlPeriodicMultiplier" runat="server" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                                </div>
                                                                             </div>
-                                                                            <div class="col-9">
-                                                                                <asp:ListBox ID="ddlPeriodicMultiplier" runat="server" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                            <div class="row pt-3 align-items-center" id="divPrizeEvent" runat="server" visible="false">
+                                                                                <div class="col-1"></div>
+                                                                                <div class="col-2">
+                                                                                    <asp:Label ID="lblPrizeEventHeader" runat="server" Text='<%$Resources:PRIZE_EVENT%>'></asp:Label>
+                                                                                </div>
+                                                                                <div class="col-9">
+                                                                                    <asp:ListBox runat="server" ID="lbPrizeEvent" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="row pt-3 align-items-center" id="divRewards" runat="server" visible="false">
+                                                                                <div class="col-1"></div>
+                                                                                <div class="col-2">
+                                                                                    <asp:Label ID="lblRewardsHeader" runat="server" Text='<%$Resources:REWARDS%>'></asp:Label>
+                                                                                </div>
+                                                                                <div class="col-3">
+                                                                                    <asp:DropDownList ID="ddlRewards" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlRewards_SelectedIndexChanged" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                                                                </div>
+                                                                                <div class="col-3">
+                                                                                    <asp:Button ID="btnRewardsMatrix" runat="server" CssClass="btn btn-sm btn-info" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' OnClick="btnRewardsMatrix_Click" Text='<%$Resources:CONFIGURE_REWARD_MATRIX%>' />
+                                                                                    <asp:Label runat="server" ID="LblRewardMatrixStatus" CssClass="btn-circle btn-sm bg-danger ml-3" />
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="row pt-3 align-items-center" id="divTransportationManagement" runat="server" visible="false">
+                                                                                <div class="col-1"></div>
+                                                                                <div class="col-2">
+                                                                                    <asp:Label ID="Label1" runat="server" Text="Transportation Management"></asp:Label>
+                                                                                </div>
+                                                                                <div class="col-1">
+                                                                                    <asp:Button ID="btnTransportationManagementConfigure" runat="server" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnTransportationManagementConfigure_Click" />
+                                                                                    <asp:Label runat="server" ID="lblTransportationStatus" />
+                                                                                </div>
                                                                             </div>
                                                                         </div>
-                                                                        <div class="row pt-3 align-items-center" id="divPrizeEvent" runat="server" visible="false">
-                                                                            <div class="col-1"></div>
-                                                                            <div class="col-2">
-                                                                                <asp:Label ID="lblPrizeEventHeader" runat="server" Text='<%$Resources:PRIZE_EVENT%>'></asp:Label>
-                                                                            </div>
-                                                                            <div class="col-9">
-                                                                                <asp:ListBox runat="server" ID="lbPrizeEvent" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="row pt-3 align-items-center" id="divRewards" runat="server" visible="false">
-                                                                            <div class="col-1"></div>
-                                                                            <div class="col-2">
-                                                                                <asp:Label ID="lblRewardsHeader" runat="server" Text='<%$Resources:REWARDS%>'></asp:Label>
-                                                                            </div>
-                                                                            <div class="col-3">
-                                                                                <asp:DropDownList ID="ddlRewards" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlRewards_SelectedIndexChanged" CssClass="form-control form-control-sm"></asp:DropDownList>
-                                                                            </div>
-                                                                            <div class="col-3">
-                                                                                <asp:Button ID="btnRewardsMatrix" runat="server" CssClass="btn btn-sm btn-info" Enabled='<%# Convert.ToBoolean(AddBenefitPermission)? true :false %>' OnClick="btnRewardsMatrix_Click" Text='<%$Resources:CONFIGURE_REWARD_MATRIX%>' />
-                                                                                <asp:Label runat="server" ID="LblRewardMatrixStatus" CssClass="btn-circle btn-sm bg-danger ml-3" />
-                                                                            </div>
-                                                                        </div>
-
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -362,7 +372,7 @@
                                         <div class="row p-1">
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:DATETIME%>' Visible="true" />
-                                                <div class="input-group date datepicker" style="margin-top:-5px;" id="transportationStartDate">
+                                                <div class="input-group date datepicker" style="margin-top: -5px;" id="transportationStartDate">
                                                     <asp:TextBox CssClass="form-control form-control-sm dateStyle" Style="margin-left: -4px;" runat="server" ID="txtTransportationStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
                                                     <span class="input-group-addon cal">
                                                         <em class="fa fa-calendar p-2"></em>
@@ -462,7 +472,7 @@
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:DATETIME%>' Visible="true" />
                                                 <div class="input-group date datepicker" id="otherStartDate">
-                                                    <asp:TextBox CssClass="form-control form-control-sm dateStyle" Style="margin-left:-6px;" runat="server" ID="txtOtherStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
+                                                    <asp:TextBox CssClass="form-control form-control-sm dateStyle" Style="margin-left: -6px;" runat="server" ID="txtOtherStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
                                                     <span class="input-group-addon cal">
                                                         <em class="fa fa-calendar p-2"></em>
                                                     </span>
@@ -620,7 +630,7 @@
                                             <div class="col-md-6 col-sm-6 text-right">
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-right">
-                                              <asp:Button ID="btnTransportationSave" OnClick="btnTransportationSave_Click" runat="server" Text="Select" CssClass="btn btn-sm btn-info m-1"></asp:Button>
+                                                <asp:Button ID="btnTransportationSave" OnClick="btnTransportationSave_Click" runat="server" Text="Select" CssClass="btn btn-sm btn-info m-1"></asp:Button>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -747,6 +757,7 @@
                                                 </ItemTemplate>
                                                 <FooterTemplate>
                                                     </table>
+                                               
                                                 </FooterTemplate>
                                             </asp:Repeater>
                                             <table class="table table-head-fixed text-nowrap">
@@ -980,10 +991,10 @@
             $("#ConfigureEventBlockPopUp").modal({ backdrop: 'static', keyboard: false });
         }
 
-         function ShowTransportationManagement(title){
+        function ShowTransportationManagement(title) {
             $("#ConfigureTransportationManagementPopUp .modal-title").html(title);
             $("#ConfigureTransportationManagementPopUp").modal({ backdrop: 'static', keyboard: false });
-         }
+        }
         function HideModal() {
             $('#ConfigureCateringPopUp').modal('hide');
             $('#ConfigureTransportationPopUp').modal('hide');
