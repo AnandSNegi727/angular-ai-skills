@@ -1478,7 +1478,7 @@ namespace ATI.Loyalty.WebApp
                         //Add
                         else if (item.BenefitName.IsIn(FixedBenefits.TransportationManagement.GetDisplayName()))
                         {
-                            if (TourIdsToAdd?.Count() == 0)
+                            if (TourIdsToAdd == null || TourIdsToAdd?.Count() == 0)
                             {
                                 groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
                             }
@@ -1593,6 +1593,8 @@ namespace ATI.Loyalty.WebApp
                     }
 
                 }
+                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+                GroupSelectedBenefit = selectedBenfits?.Select(x => x.BenefitID).ToList();
             }
         }
 
@@ -3727,10 +3729,12 @@ namespace ATI.Loyalty.WebApp
                 string header = "CONFIGURE TRANSPORTATION MANAGEMENT";
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureTransportationManagement", "ShowTransportationManagement('" + header + "');", true);
                 lblTransportationErrorMessage.Text = String.Empty;
+                TransportationManagementGrid.ResetPageIndex();
                 IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
                 selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == Benefits?.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.TransportationManagement.GetDisplayName())).BenefitID).ToList();
                 List<TourDetailsEntity> scheduledTours = new List<TourDetailsEntity>();
-                DataTable dt = new ScheduledTourDAL().GeScheduledTourSummary(new TourSearchCriteria { StartDate = GroupStartDate, EndDate = GroupEndDate });
+                DataTable dt = new ScheduledTourDAL().GetScheduledTourSummaryForGroups(new TourSearchCriteria { StartDate = GroupStartDate.Value.Date.AddHours(0).AddMinutes(0).AddSeconds(0), EndDate = GroupEndDate.Value.Date.AddHours(23).AddMinutes(59).AddSeconds(59)
+            });
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     scheduledTours = (from DataRow dr in dt.Rows
@@ -3739,8 +3743,8 @@ namespace ATI.Loyalty.WebApp
                                           ID = Convert.ToInt64(dr["ID"]),
                                           StartDate = Convert.ToDateTime(dr["StartDate"]).ToShortDateString(),
                                           EndDate = Convert.ToDateTime(dr["EndDate"]).ToShortDateString(),
-                                          ArrivalTime = Convert.ToDateTime(dr["ArrivalTime"]).TimeOfDay,
-                                          DepartTime = Convert.ToDateTime(dr["DepartTime"]).TimeOfDay,
+                                          ArrivalTime = Convert.ToDateTime(dr["StartDate"]).TimeOfDay,
+                                          DepartTime = Convert.ToDateTime(dr["EndDate"]).TimeOfDay,
                                           Confirm = Convert.ToInt64(dr["CONFIRM"]),
                                           Carrier = Convert.ToString(dr["Carrier"]),
                                           Operator = Convert.ToString(dr["Operator"]),
