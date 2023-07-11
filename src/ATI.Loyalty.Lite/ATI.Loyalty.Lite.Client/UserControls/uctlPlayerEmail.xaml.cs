@@ -34,6 +34,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string YES = "Y";
 
         public byte VerificationStatusId { get; set; }
+        public long HdnEmailPrimaryID { get => hdnEmailPrimaryID; }
 
         public uctlPlayerEmail()
         {

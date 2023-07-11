@@ -3283,11 +3283,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
                     addresses.ForEach(x =>
                     {
-                        var isChanged = x.IsAddressChanged(ClientManager.AccountDetails.PlayerId);
-                        var addr = x.GetAddress(x.Name);
-                        var isVerified = addr.ContactVerificationStatusID == (byte)ContactVerificationStatusEnum.VERIFIED;
+                        var isChanged = true;
+                        if(ClientManager.EnrollmentMode == EditMode && x.HdnAddressPrimaryID > 0)
+                            isChanged = x.IsAddressChanged(ClientManager.AccountDetails.PlayerId);
+                        var addr = x.GetAddress(x.Name);                        
 
-                        if (x.IsVisible && !(string.IsNullOrWhiteSpace(addr.Address1) && string.IsNullOrWhiteSpace(addr.Address2)) && ((addr != null && !isVerified) || isChanged))
+                        if (x.IsVisible && !(string.IsNullOrWhiteSpace(addr.Address1) && string.IsNullOrWhiteSpace(addr.Address2)) && isChanged)
                         {
                             playerAddresses.Add(addr);
                         }
@@ -3298,11 +3299,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         if (!string.IsNullOrWhiteSpace(x.txtEmailAddress.Text))
                         {
-                            var isEmailChanged = x.IsEmailChanged(ClientManager.AccountDetails.PlayerId);
-                            var pemail = x.GetPlayerEmail(x.Name);
-                            var isEmailVerified = pemail.ContactVerificationStatusID == (byte)ContactVerificationStatusEnum.VERIFIED;
+                            var isEmailChanged = true;
+                            if (ClientManager.EnrollmentMode == EditMode && x.HdnEmailPrimaryID > 0)
+                                isEmailChanged = x.IsEmailChanged(ClientManager.AccountDetails.PlayerId);
+                            var pemail = x.GetPlayerEmail(x.Name);                            
 
-                            if (x.IsVisible && ((pemail != null && !isEmailVerified) || isEmailChanged))
+                            if (x.IsVisible && isEmailChanged)
                             {
                                 playerEmails.Add(pemail);
                             }
