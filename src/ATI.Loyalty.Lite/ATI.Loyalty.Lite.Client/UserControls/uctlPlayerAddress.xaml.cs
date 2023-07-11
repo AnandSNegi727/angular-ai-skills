@@ -52,6 +52,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string YES = "Y";
 
         public byte VerificationStatusId { get; set; }
+        public long HdnAddressPrimaryID { get => hdnAddressPrimaryID; }
 
         public uctlPlayerAddress()
         {
@@ -738,7 +739,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 && (address.Address1 != txtAddressLine1.Text
                 || address.Address2 != txtAddressLine2.Text
                 || address.City != txtCity.Text
-                || address.StateCodeID != Convert.ToInt64(ComboState.SelectedValue)
+                || address.StateCodeID != (ComboState.SelectedValue == null ? -1 : Convert.ToInt64(ComboState.SelectedValue))
                 || address.CountryCodeID != Convert.ToInt64(CountryComboBox.SelectedValue)
                 || address.ZipCode != txtZip.Text
                 || address.ZipPlusFour != txtZipPlusFour.Text))
