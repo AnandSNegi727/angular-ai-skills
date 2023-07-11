@@ -476,7 +476,7 @@ namespace ATI.Loyalty.WebApp
 
                 List<long?> selectedDiscounts = (from benefit in benefits
                                                  join benefitTypeId in benefitTypeIds on benefit.BenefitID equals benefitTypeId.BenefitID
-                                                 where benefit.BenefitName.IsIn(FixedBenefits.PrizeEvent.GetDisplayName())
+                                                 where benefit.BenefitName.IsIn(FixedBenefits.Discounts.GetDisplayName())
                                                  select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
 
                 List<long?> selectedPrizeEvents = (from benefit in benefits
@@ -1171,7 +1171,7 @@ namespace ATI.Loyalty.WebApp
                 lblErrorMessage.Text = string.Empty;
                 return true;
             }
-            else if (GroupSelectedBenefit.Count > 0)
+            else if (GroupSelectedBenefit?.Count > 0)
             {
                 lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                 lblErrorMessage.Text = string.Empty;
@@ -1409,9 +1409,9 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
+            List<int> previousBenfits = this.GroupSelectedBenefit;
             if (ValidateControls())
-            {
-                List<int> previousBenfits = this.GroupSelectedBenefit;
+            {             
                 GroupOptionBenefitRequest groupOptionBenefitRequestRemove = new GroupOptionBenefitRequest();
                 IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
                 if (SelectedBenefits.Count > 0)
@@ -3728,7 +3728,7 @@ namespace ATI.Loyalty.WebApp
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureTransportationManagement", "ShowTransportationManagement('" + header + "');", true);
                 lblTransportationErrorMessage.Text = String.Empty;
                 IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-                selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == 22).ToList();//this is for transportation management
+                selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == Benefits?.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.TransportationManagement.GetDisplayName())).BenefitID).ToList();
                 List<TourDetailsEntity> scheduledTours = new List<TourDetailsEntity>();
                 DataTable dt = new ScheduledTourDAL().GeScheduledTourSummary(new TourSearchCriteria { StartDate = GroupStartDate, EndDate = GroupEndDate });
                 if (dt != null && dt.Rows.Count > 0)
