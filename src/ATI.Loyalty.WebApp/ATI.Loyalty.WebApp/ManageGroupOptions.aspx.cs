@@ -1478,7 +1478,7 @@ namespace ATI.Loyalty.WebApp
                         //Add
                         else if (item.BenefitName.IsIn(FixedBenefits.TransportationManagement.GetDisplayName()))
                         {
-                            if (TourIdsToAdd?.Count() == 0)
+                            if (TourIdsToAdd == null || TourIdsToAdd?.Count() == 0)
                             {
                                 groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
                             }
@@ -1593,6 +1593,8 @@ namespace ATI.Loyalty.WebApp
                     }
 
                 }
+                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+                GroupSelectedBenefit = selectedBenfits?.Select(x => x.BenefitID).ToList();
             }
         }
 
