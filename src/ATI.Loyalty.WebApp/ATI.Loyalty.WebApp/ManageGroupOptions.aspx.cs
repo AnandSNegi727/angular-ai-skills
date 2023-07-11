@@ -475,7 +475,7 @@ namespace ATI.Loyalty.WebApp
 
                 List<long?> selectedDiscounts = (from benefit in benefits
                                                  join benefitTypeId in benefitTypeIds on benefit.BenefitID equals benefitTypeId.BenefitID
-                                                 where benefit.BenefitName.IsIn(FixedBenefits.PrizeEvent.GetDisplayName())
+                                                 where benefit.BenefitName.IsIn(FixedBenefits.Discounts.GetDisplayName())
                                                  select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
 
                 List<long?> selectedPrizeEvents = (from benefit in benefits
@@ -1128,7 +1128,7 @@ namespace ATI.Loyalty.WebApp
                 lblErrorMessage.Text = string.Empty;
                 return true;
             }
-            else if (GroupSelectedBenefit.Count > 0)
+            else if (GroupSelectedBenefit?.Count > 0)
             {
                 lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                 lblErrorMessage.Text = string.Empty;
@@ -1366,9 +1366,9 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
+            List<int> previousBenfits = this.GroupSelectedBenefit;
             if (ValidateControls())
-            {
-                List<int> previousBenfits = this.GroupSelectedBenefit;
+            {             
                 GroupOptionBenefitRequest groupOptionBenefitRequestRemove = new GroupOptionBenefitRequest();
                 IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
                 if (SelectedBenefits.Count > 0)
