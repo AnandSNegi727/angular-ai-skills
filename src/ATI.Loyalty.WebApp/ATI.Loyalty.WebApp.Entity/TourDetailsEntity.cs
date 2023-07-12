@@ -67,7 +67,7 @@ namespace ATI.Loyalty.WebApp.Entity
         /// <value> 
         /// The manifest. 
         /// </value> 
-        public long Manifest { get; set; }
+        public string Manifest { get; set; }
         /// <summary> 
         /// Gets or sets the offer. 
         /// </summary> 

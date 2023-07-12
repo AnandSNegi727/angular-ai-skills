@@ -1595,6 +1595,8 @@ namespace ATI.Loyalty.WebApp
                 }
                 IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
                 GroupSelectedBenefit = selectedBenfits?.Select(x => x.BenefitID).ToList();
+                TourIdsToAdd = null;
+                EventBlockDetails = null;
             }
         }
 
@@ -3748,7 +3750,7 @@ namespace ATI.Loyalty.WebApp
                                           Confirm = Convert.ToInt64(dr["CONFIRM"]),
                                           Carrier = Convert.ToString(dr["Carrier"]),
                                           Operator = Convert.ToString(dr["Operator"]),
-                                          Manifest = Convert.ToInt64(dr["Manifest"]),
+                                          Manifest = dr["Manifest"] != DBNull.Value ? Convert.ToString(dr["Manifest"]) : String.Empty,
                                           Status = Convert.ToString(dr["Status"])
                                       }).ToList();
                 }
