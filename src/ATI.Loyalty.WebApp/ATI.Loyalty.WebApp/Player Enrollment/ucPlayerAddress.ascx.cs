@@ -584,8 +584,9 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         default:
                             ContactStatusButton.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
                             status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED)).FirstOrDefault();
-                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status != null ? status.StatusDesc : ContactVerificationConstant.UnVerifiedToolTip;
-                            ContactStatusLbl.ForeColor = System.Drawing.Color.Red;
+                            ContactStatusLbl.Text = status != null ? status.StatusDesc : ContactVerificationConstant.NotVerifed;
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                            ContactStatusLbl.ForeColor = System.Drawing.ColorTranslator.FromHtml("#dc3545");
                             break;
                     }
                 }

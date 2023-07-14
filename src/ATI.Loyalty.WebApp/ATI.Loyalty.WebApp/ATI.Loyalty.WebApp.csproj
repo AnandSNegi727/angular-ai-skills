@@ -618,6 +618,7 @@
     <Content Include="Images\bucket\NotVisibleToUser.jpg" />
     <Content Include="Images\bucket\TierPointBucket.jpg" />
     <Content Include="Images\CardArtImage\Default.png" />
+    <Content Include="Images\cross2.png" />
     <Content Include="Images\DefaultTiers\Copper_small.png" />
     <Content Include="Images\DefaultTiers\Copper.png" />
     <Content Include="Images\DefaultTiers\Diamond_small.png" />
