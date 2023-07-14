@@ -512,15 +512,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         if (status.ContactVerificationStatusID == (int)ContactVerificationStatusEnum.VERIFIED)
                         {
-                            VerifiedBtn.Visibility = Visibility.Visible;
+                            NotVerifiedImg.Visibility = Visibility.Hidden;
+                            VerifiedImg.Visibility = Visibility.Visible;
                             VerifiedLbl.Visibility = Visibility.Visible;
-                            VerifiedBtn.ToolTip = VerifiedLbl.ToolTip = ContactVerificationConstant.VerifedToolTip;
+                            VerifiedImg.ToolTip = VerifiedLbl.ToolTip = ContactVerificationConstant.VerifedToolTip;
                         }
                         else
                         {
-                            NotVerifiedBtn.Visibility = Visibility.Visible;
+                            VerifiedImg.Visibility = Visibility.Hidden;
+                            NotVerifiedImg.Visibility = Visibility.Visible;
                             NotVerifiedLbl.Visibility = Visibility.Visible;
-                            NotVerifiedBtn.ToolTip = NotVerifiedLbl.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                            NotVerifiedImg.ToolTip = NotVerifiedLbl.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
                         }
                         VerificationStatusId = status.ContactVerificationStatusID;
                     }
