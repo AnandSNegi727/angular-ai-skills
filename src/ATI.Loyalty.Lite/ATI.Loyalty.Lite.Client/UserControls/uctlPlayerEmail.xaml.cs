@@ -17,6 +17,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using static ATI.Loyalty.Lite.Entity.Constants;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -316,11 +317,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 VerifiedBtn.Visibility = Visibility.Visible;
                                 VerifiedLbl.Visibility = Visibility.Visible;
+                                VerifiedBtn.ToolTip = VerifiedLbl.ToolTip = ContactVerificationConstant.VerifedToolTip;
                             }
                             else
                             {
                                 NotVerifiedBtn.Visibility = Visibility.Visible;
                                 NotVerifiedLbl.Visibility = Visibility.Visible;
+                                NotVerifiedBtn.ToolTip = NotVerifiedLbl.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
                             }
                             VerificationStatusId = status.ContactVerificationStatusID;
                         }
