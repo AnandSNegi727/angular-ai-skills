@@ -180,7 +180,7 @@
                                                                                     <ImageBrush Stretch="UniformToFill" ImageSource="/ATI.Loyalty.Lite.Client;component/Images/verifiedbtn.png"/>
                                                                                 </Setter.Value>
                                                                             </Setter>
-                                                                            <Setter Property="ToolTip" Value="Verified"/>
+                                                                            <Setter Property="ToolTip" Value="Verified by external provider"/>
                                                                         </DataTrigger>
                                                                         <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="3">
                                                                             <Setter Property="Background">
@@ -188,7 +188,7 @@
                                                                                     <ImageBrush Stretch="UniformToFill" ImageSource="/ATI.Loyalty.Lite.Client;component/Images/unverifiedbtn.png"/>
                                                                                 </Setter.Value>
                                                                             </Setter>
-                                                                            <Setter Property="ToolTip" Value="Not Verified"/>
+                                                                            <Setter Property="ToolTip" Value="Not verified by external provider"/>
                                                                         </DataTrigger>
                                                                         <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="1">
                                                                             <Setter Property="Background">
@@ -196,7 +196,7 @@
                                                                                     <ImageBrush Stretch="UniformToFill" ImageSource="/ATI.Loyalty.Lite.Client;component/Images/unverifiedbtn.png"/>
                                                                                 </Setter.Value>
                                                                             </Setter>
-                                                                            <Setter Property="ToolTip" Value="Not Verified"/>
+                                                                            <Setter Property="ToolTip" Value="Not verified by external provider"/>
                                                                         </DataTrigger>
                                                                     </Style.Triggers>
                                                                 </Style>
