@@ -170,38 +170,26 @@
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
                                                     <Grid>
-                                                        <Button Name="VerifiedBtn" Margin="0 0 0 0" Height="20" Width="20" Foreground="White">
-                                                            <Button.Style>
-                                                                <Style TargetType="{x:Type Button}">
+                                                        <Image Name="VerifiedBtn" Margin="0 0 0 0" Height="20" Width="20">
+                                                            <Image.Style>
+                                                                <Style TargetType="{x:Type Image}">
                                                                     <Style.Triggers>
                                                                         <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="2">
-                                                                            <Setter Property="Background">
-                                                                                <Setter.Value>
-                                                                                    <ImageBrush Stretch="UniformToFill" ImageSource="/ATI.Loyalty.Lite.Client;component/Images/verifiedbtn.png"/>
-                                                                                </Setter.Value>
-                                                                            </Setter>
+                                                                            <Setter Property="Source" Value="/ATI.Loyalty.Lite.Client;component/Images/tick.png" />
                                                                             <Setter Property="ToolTip" Value="Verified by external provider"/>
                                                                         </DataTrigger>
                                                                         <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="3">
-                                                                            <Setter Property="Background">
-                                                                                <Setter.Value>
-                                                                                    <ImageBrush Stretch="UniformToFill" ImageSource="/ATI.Loyalty.Lite.Client;component/Images/unverifiedbtn.png"/>
-                                                                                </Setter.Value>
-                                                                            </Setter>
+                                                                            <Setter Property="Source" Value="/ATI.Loyalty.Lite.Client;component/Images/cross2.png" />
                                                                             <Setter Property="ToolTip" Value="Not verified by external provider"/>
                                                                         </DataTrigger>
                                                                         <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="1">
-                                                                            <Setter Property="Background">
-                                                                                <Setter.Value>
-                                                                                    <ImageBrush Stretch="UniformToFill" ImageSource="/ATI.Loyalty.Lite.Client;component/Images/unverifiedbtn.png"/>
-                                                                                </Setter.Value>
-                                                                            </Setter>
+                                                                            <Setter Property="Source" Value="/ATI.Loyalty.Lite.Client;component/Images/cross2.png" />
                                                                             <Setter Property="ToolTip" Value="Not verified by external provider"/>
                                                                         </DataTrigger>
                                                                     </Style.Triggers>
                                                                 </Style>
-                                                            </Button.Style>
-                                                        </Button>
+                                                            </Image.Style>
+                                                        </Image>
                                                     </Grid>
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
@@ -295,38 +283,26 @@
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
                                                     <Grid>
-                                                        <Button Name="VerifiedBtn" Margin="0 0 0 0" Height="20" Width="20" Foreground="White">
-                                                            <Button.Style>
-                                                                <Style TargetType="{x:Type Button}">
+                                                        <Image Name="VerifiedBtn" Margin="0 0 0 0" Height="20" Width="20">
+                                                            <Image.Style>
+                                                                <Style TargetType="{x:Type Image}">
                                                                     <Style.Triggers>
                                                                         <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="2">
-                                                                            <Setter Property="Background">
-                                                                                <Setter.Value>
-                                                                                    <ImageBrush Stretch="UniformToFill" ImageSource="/ATI.Loyalty.Lite.Client;component/Images/verifiedbtn.png"/>
-                                                                                </Setter.Value>
-                                                                            </Setter>
-                                                                            <Setter Property="ToolTip" Value="Verified"/>
+                                                                            <Setter Property="Source" Value="/ATI.Loyalty.Lite.Client;component/Images/tick.png" />
+                                                                            <Setter Property="ToolTip" Value="Verified by external provider"/>
                                                                         </DataTrigger>
                                                                         <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="3">
-                                                                            <Setter Property="Background">
-                                                                                <Setter.Value>
-                                                                                    <ImageBrush Stretch="UniformToFill" ImageSource="/ATI.Loyalty.Lite.Client;component/Images/unverifiedbtn.png"/>
-                                                                                </Setter.Value>
-                                                                            </Setter>
-                                                                            <Setter Property="ToolTip" Value="Not Verified"/>
+                                                                            <Setter Property="Source" Value="/ATI.Loyalty.Lite.Client;component/Images/cross2.png" />
+                                                                            <Setter Property="ToolTip" Value="Not verified by external provider"/>
                                                                         </DataTrigger>
                                                                         <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="1">
-                                                                            <Setter Property="Background">
-                                                                                <Setter.Value>
-                                                                                    <ImageBrush Stretch="UniformToFill" ImageSource="/ATI.Loyalty.Lite.Client;component/Images/unverifiedbtn.png"/>
-                                                                                </Setter.Value>
-                                                                            </Setter>
-                                                                            <Setter Property="ToolTip" Value="Not Verified"/>
+                                                                            <Setter Property="Source" Value="/ATI.Loyalty.Lite.Client;component/Images/cross2.png" />
+                                                                            <Setter Property="ToolTip" Value="Not verified by external provider"/>
                                                                         </DataTrigger>
                                                                     </Style.Triggers>
                                                                 </Style>
-                                                            </Button.Style>
-                                                        </Button>
+                                                            </Image.Style>
+                                                        </Image>
                                                     </Grid>
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
