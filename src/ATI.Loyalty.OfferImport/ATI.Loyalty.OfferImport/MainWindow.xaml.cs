@@ -10,6 +10,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Threading;
 using System.Windows;
+using System;
 
 namespace ATI.Loyalty.OfferImport
 {
@@ -108,8 +109,9 @@ namespace ATI.Loyalty.OfferImport
                     collection.SetValue(settings, true);
                     areValuesSet = true;
                 }
-                catch
+                catch(Exception ex)
                 {
+                    LoggingManager.WriteError(ex);
                     areValuesSet = false;
                 }
                 
