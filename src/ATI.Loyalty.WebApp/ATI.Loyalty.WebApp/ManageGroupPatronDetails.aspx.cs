@@ -109,7 +109,7 @@ namespace ATI.Loyalty.WebApp
                     ResetControls();
                     GroupPatrons = new List<GroupPlayer>();
                     LoadPlayers();
-                    if (!_objGroupPermission.GROUPMANAGEMENT || !IsRewardGroup)
+                    if (!_objGroupPermission.GROUPMANAGEMENT || !IsRewardGroup || (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true)))
                     {
                         SaveBtn.Enabled = false;
                     }
@@ -563,14 +563,10 @@ namespace ATI.Loyalty.WebApp
         {
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                if (!_objGroupPermission.GROUPMANAGEMENT)
+                if (!_objGroupPermission.GROUPMANAGEMENT || (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true)))
                 {
                     e.Row.Cells[(int)RowIndex.Earner].Enabled = false;
                     e.Row.Cells[(int)RowIndex.Redeemer].Enabled = false;
-                    e.Row.Cells[(int)RowIndex.Action].Enabled = false;
-                }
-                if (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true))
-                {
                     e.Row.Cells[(int)RowIndex.Action].Enabled = false;
                 }
                 e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvPlayers, "Select$" + e.Row.RowIndex);

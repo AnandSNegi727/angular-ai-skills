@@ -146,7 +146,7 @@ namespace ATI.Loyalty.WebApp
             lblErrorMsg.Text = String.Empty;
             if (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true))
             {
-                rblActionType.Enabled = uploadPatronFile.Enabled = btnSave.Enabled = false;
+                rblActionType.Enabled = uploadPatronFile.Enabled = btnSave.Enabled = ddlPlayerAction.Enabled = false;
             }
         }
 

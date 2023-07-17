@@ -14,6 +14,11 @@
             margin-left: -2% !important;
         }
     </style>
+     <script type="text/javascript">        
+        function ShowWaitAnimation() {
+            document.getElementById("pageSpinner").style.display = "block";
+        }                
+     </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="row grp-ptrn">
