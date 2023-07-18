@@ -3384,6 +3384,30 @@ namespace ATI.Loyalty.WebApp
                 int.TryParse(hdnRowIndex.Value, out int rowIndex);
                 var selectedAttachmentToDownload = groupFileAttachments[rowIndex - 1];
 
+                List<GroupFileAttachment> _groupAttachmentToDownload = new List<GroupFileAttachment>();
+                if (selectedAttachmentToDownload.FileID > 0)
+                {
+                    int entityId = 0;
+                    if (CommandArgumentsId == CATERING_BENEFIT_ID)
+                    {
+                        entityId = GroupCateringIdToUpdate;
+                    }
+                    else if (CommandArgumentsId == TRANSPORTATION_BENEFIT_ID)
+                    {
+                        entityId = GroupTransportationIdToUpdate;
+                    }
+                    else
+                    {
+                        entityId = GroupOtherBenefitIdToUpdate;
+                    }
+                    _groupAttachmentToDownload = GetGroupFileAttachments(GroupBenefitID, entityId, selectedAttachmentToDownload.FileID);
+
+                    if (_groupAttachmentToDownload != null && _groupAttachmentToDownload.Count > 0)
+                    {
+                        selectedAttachmentToDownload = _groupAttachmentToDownload.FirstOrDefault();
+                    }
+                }                
+
                 byte[] bytes = selectedAttachmentToDownload.FileBinary;
                 var fileName = selectedAttachmentToDownload.FileName;
                 var contentType = MimeMapping.GetMimeMapping(fileName);
@@ -3477,14 +3501,14 @@ namespace ATI.Loyalty.WebApp
             ScriptManager.RegisterStartupScript(this.Page, GetType(), key, "ShowAttachmentModal('ADD Attachment');", true);
         }
 
-        private List<GroupFileAttachment> GetGroupFileAttachments(int groupBenefitId, int entityId)
+        private List<GroupFileAttachment> GetGroupFileAttachments(int groupBenefitId, int entityId, long? fileId = null)
         {
             List<GroupFileAttachment> groupAttachments = new List<GroupFileAttachment>();
             try
             {
                 if (groupBenefitId > 0 && entityId > 0)
                 {
-                    var groupAttachmentslist = ApiHelper.RestApiAccess.GetGroupFileAttachments(groupBenefitId, entityId);
+                    var groupAttachmentslist = ApiHelper.RestApiAccess.GetGroupFileAttachments(groupBenefitId, entityId, fileId);
                     if (groupAttachmentslist != null && groupAttachmentslist.Any())
                     {
                         groupAttachments = groupAttachmentslist.ToList();
