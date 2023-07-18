@@ -74,7 +74,7 @@ namespace OasisLoyalty.UniMergeService.ConsoleHost
 
             if (!UnityContainer.Unity.IsRegistered<IRepositoryHelper>())
                 UnityContainer.Unity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
-
+            UnityContainer.Unity.CheckRegistered<ATI.Loyalty.Common.Data2.DAL.Abstractions.ISystemSettingsDal>(new ATI.Loyalty.Common.Data2.DAL.Repositories.SystemSettingsDal(connectionString));
             if (!UnityContainer.Unity.IsRegistered<IBusServiceCollection>())
                 UnityContainer.Unity.RegisterInstance<IBusServiceCollection>(new BusServiceCollection());
             if (!UnityContainer.Unity.IsRegistered<ISystemSettingsDal>())
