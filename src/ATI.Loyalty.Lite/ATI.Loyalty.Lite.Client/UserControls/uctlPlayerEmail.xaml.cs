@@ -17,6 +17,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using static ATI.Loyalty.Lite.Entity.Constants;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -34,6 +35,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string YES = "Y";
 
         public byte VerificationStatusId { get; set; }
+        public long HdnEmailPrimaryID { get => hdnEmailPrimaryID; }
 
         public uctlPlayerEmail()
         {
@@ -313,13 +315,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             if (status.ContactVerificationStatusID == (int)ContactVerificationStatusEnum.VERIFIED)
                             {
-                                VerifiedBtn.Visibility = Visibility.Visible;
+                                NotVerifiedImg.Visibility = Visibility.Hidden;
+                                VerifiedImg.Visibility = Visibility.Visible;
                                 VerifiedLbl.Visibility = Visibility.Visible;
+                                VerifiedImg.ToolTip = VerifiedLbl.ToolTip = ContactVerificationConstant.VerifedToolTip;
                             }
                             else
-                            {
-                                NotVerifiedBtn.Visibility = Visibility.Visible;
+                            {                                
+                                VerifiedImg.Visibility = Visibility.Hidden;
+                                NotVerifiedImg.Visibility = Visibility.Visible;
                                 NotVerifiedLbl.Visibility = Visibility.Visible;
+                                NotVerifiedImg.ToolTip = NotVerifiedLbl.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
                             }
                             VerificationStatusId = status.ContactVerificationStatusID;
                         }

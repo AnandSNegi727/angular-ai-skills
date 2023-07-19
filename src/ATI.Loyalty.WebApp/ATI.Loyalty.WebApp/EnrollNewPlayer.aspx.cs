@@ -3299,7 +3299,7 @@ namespace ATI.Loyalty.WebApp
                     {                        
                         var addressUserControl = ucPlayerAddresses.Where(x => x.HdnId.Value.Equals(addr.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
                         var isChanged = addressUserControl.IsAddressChanged(addr);
-                        if (!(string.IsNullOrWhiteSpace(addressUserControl.AddressLine1.Text) && string.IsNullOrWhiteSpace(addressUserControl.AddressLine2.Text)) && (isChanged || addr.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
+                        if (!(string.IsNullOrWhiteSpace(addressUserControl.AddressLine1.Text) && string.IsNullOrWhiteSpace(addressUserControl.AddressLine2.Text)) && isChanged)
                         {
                             PlayerAddress playerAdd = addressUserControl.GetAddress();
                             playerAdd.ReferenceNumber = addressUserControl.ID;
@@ -3315,7 +3315,7 @@ namespace ATI.Loyalty.WebApp
                     foreach (var email in emails)
                     {
                         var emailUserControl = ucPlayerEmails.Where(x => x.HdnId.Value.Equals(email.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
-                        if (!string.IsNullOrWhiteSpace(emailUserControl.EmailAddress.Text) && (emailUserControl.IsEmailChanged(email) || email.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
+                        if (!string.IsNullOrWhiteSpace(emailUserControl.EmailAddress.Text) && emailUserControl.IsEmailChanged(email))
                         {
                             PlayerEmail playerEmail = emailUserControl.GetEmail();
                             if (playerEmail.EmailTypeId != -1)
@@ -3330,7 +3330,7 @@ namespace ATI.Loyalty.WebApp
 
                 foreach (var address in ucPlayerAddresses)
                 {                    
-                    if(!(string.IsNullOrWhiteSpace(address.AddressLine1.Text) && string.IsNullOrWhiteSpace(address.AddressLine2.Text)) && GetContactVerificationStatusId(address.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
+                    if(!(string.IsNullOrWhiteSpace(address.AddressLine1.Text) && string.IsNullOrWhiteSpace(address.AddressLine2.Text)) && string.IsNullOrWhiteSpace(address.HdnContactVerificationId.Value)
                         && !playerAddresses.Any(x => x.ReferenceNumber.Equals(address.ID, StringComparison.InvariantCultureIgnoreCase)))
                     {
                         PlayerAddress playerAdd = address.GetAddress();
@@ -3344,7 +3344,7 @@ namespace ATI.Loyalty.WebApp
 
                 foreach (var ucPlayerEmail in ucPlayerEmails)
                 {
-                    if(!string.IsNullOrWhiteSpace(ucPlayerEmail.EmailAddress.Text) && GetContactVerificationStatusId(ucPlayerEmail.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
+                    if(!string.IsNullOrWhiteSpace(ucPlayerEmail.EmailAddress.Text) && string.IsNullOrWhiteSpace(ucPlayerEmail.HdnContactVerificationId.Value)
                         && !playerEmails.Any(x => x.ReferenceNumber.Equals(ucPlayerEmail.ID, StringComparison.InvariantCultureIgnoreCase)))
                     {
                         PlayerEmail playerEmail = ucPlayerEmail.GetEmail();

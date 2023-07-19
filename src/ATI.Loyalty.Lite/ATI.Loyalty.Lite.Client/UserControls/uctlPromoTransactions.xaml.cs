@@ -212,7 +212,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         promo.ExpirationDateTime = null;
                     }
 
-                    if (promo.TransactionTypeName.IsIn(BucketTransactionType.NCEPIn.Description(),BucketTransactionType.NCEPOut.Description(),BucketTransactionType.Reward.ToString()))
+                    if (promo.TransactionTypeName.IsIn(BucketTransactionType.NCEPIn.Description(),BucketTransactionType.NCEPOut.Description(),BucketTransactionType.Reward.ToString(),BucketTransactionType.Void.ToString()))
                     {
                         if (promo.MachineID != null)
                         {

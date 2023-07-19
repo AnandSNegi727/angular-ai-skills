@@ -6,6 +6,9 @@ using Lookup.Logging;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Data2.Helper;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
+using lookupCommon = Lookup.Common;
 
 namespace Lookup
 {
@@ -14,13 +17,17 @@ namespace Lookup
     /// </summary>
     public partial class App : Application
     {
-        static IConfigurationBLL _configurationBll = new ConfigurationBLL();
+        static IConfigurationBLL _configurationBll = null;
         private static Mutex _mutex = null;
+        static string connectionString = ConfigurationManager.ConnectionStrings[lookupCommon.Constants.LoyaltyDb].ToString();        
 
         public static string DecryptedPassword
         {
             get
             {
+                if (!ContainerUnity.IsRegistered<IRepositoryHelper>())
+                    ContainerUnity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
+                _configurationBll = new ConfigurationBLL();
                 string authorzationcode = ConfigurationManager.AppSettings["AuthorizationKey"].ToString();
                 var keyConfig = _configurationBll.LoadCachedConfigurationByName(ConfigSectionNames.PIN_ENCRYPTION_KEY);
                 if (keyConfig != null && !string.IsNullOrWhiteSpace(keyConfig.ConfigValue1) && !string.IsNullOrWhiteSpace(authorzationcode))
@@ -39,7 +46,7 @@ namespace Lookup
 
         private void Application_Startup(object sender, StartupEventArgs e)
         {
-            bool created = false;
+            bool created = false;            
             _mutex = new Mutex(true, "ATI.Loyalty.Lookup-ATI", out created);
             if (!created)
             {
