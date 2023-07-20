@@ -25,6 +25,7 @@ using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using Ati.Buckets.Models.BO.BucketStore;
 using System.Drawing;
 using Ati.Buckets.Models.BO.Earnings;
+using System.Globalization;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -675,7 +676,7 @@ namespace ATI.Loyalty.WebApp
                     var playerEarningTransactions = new List<PlayerEarningTransactions>()
                     {
                         new PlayerEarningTransactions()
-                        { 
+                        {
                           TransactionDTO = row.TransactionDTO,
                           Property = row.PropertyName,
                           Bucket = row.Bucket,
@@ -683,19 +684,44 @@ namespace ATI.Loyalty.WebApp
                           GamingDate = row.GamingDate,
                           RatingID = row.RatingID,
                           TransactionInitiator = row.TransactionInitiatorName
-                        } 
+                        }
                     };
-                    uc_EarningTransactionPopup.BindEarningsAndShowPopup(playerEarningTransactions);                    
+                    uc_EarningTransactionPopup.BindEarningsAndShowPopup(playerEarningTransactions);
                 }
                 else
                 {
                     //TODO : Add adjustment popup
-                    //gvAdjustmentDetails.DataSource = new List<PlayerEarningTransactions>() { row };
-                    //gvAdjustmentDetails.DataBind();
-                    //BindAdjustmentDetails();
+                    AdjustmentTransactionUIModel adjustmentTransactionUIModel = new AdjustmentTransactionUIModel
+                    {
+                        TransactionDateTime = GetTransactionDateTime(row.TransactionDTO),
+                        TransactionType = row.TransactionType,
+                        GamingDate = row.GamingDate,
+                        PropertyName = row.PropertyName,
+                        Bucket = row.Bucket                       
+                    };
+                    uc_AdjustmentTransactionPopup.BindNonCompModalAndShowPopup(new AdjustmentTransactionUIModel());
                 }
             }
-        }        
+        }    
+        
+        private DateTime GetTransactionDateTime(DateTimeOffset TransactionDTO)
+        {
+            DateTime TransactionDateTime = DateTime.Now;
+            TimeZoneInfo localZone = null;
+            if (base.Session["TimeZone"] != null)
+            {
+                localZone = TimeZoneInfo.FindSystemTimeZoneById(base.Session["TimeZone"].ToString());
+            }
+            if (localZone != null)
+            {
+                TransactionDateTime = TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(TransactionDTO.UtcDateTime), localZone);
+            }
+            else
+            {
+                TransactionDateTime = TransactionDTO.UtcDateTime.ToLocalTime();
+            }
+            return TransactionDateTime;
+        }
 
         #endregion
     }

@@ -1,0 +1,41 @@
+using System;
+using System.Web.UI;
+using ATI.Loyalty.WebApp.Entity;
+
+namespace ATI.Loyalty.WebApp.UserControls
+{
+    public partial class uc_AdjustmentTransactionPopup : BaseUserControl
+    {               
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+            }
+        }
+
+        #region Adjustment popup 
+
+        public void BindNonCompModalAndShowPopup(AdjustmentTransactionUIModel adjustmentTransactionUIModel)
+        {
+            txtTransactionType.Text = adjustmentTransactionUIModel.TransactionType;
+            txtTransactionDate.Text = adjustmentTransactionUIModel.TransactionDateTime.ToString();
+            txtAmount.Text = adjustmentTransactionUIModel.Amount;
+            txtOutlet.Text = adjustmentTransactionUIModel.Outlet ?? string.Empty;
+            txtGamingDate.Text = adjustmentTransactionUIModel.GamingDate.ToShortDateString();
+            txtProperty.Text = adjustmentTransactionUIModel.PropertyName;
+            txtBucketView.Text = adjustmentTransactionUIModel.Bucket;
+            txtReason.Text = adjustmentTransactionUIModel.Reson;
+            txtExternalUser.Text = adjustmentTransactionUIModel.ExternalUser ?? string.Empty;
+            txtComment.Text = adjustmentTransactionUIModel.Comment;
+            txtComment.ToolTip = adjustmentTransactionUIModel.Comment;
+
+            string header = Localize("VIEW_DETAIL_HEADER");
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowNonCompModal('" + header + "');", true);
+            upNonCompModal.Update();
+        }
+
+        #endregion
+
+    }
+
+}

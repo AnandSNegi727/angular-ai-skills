@@ -996,6 +996,7 @@
     <Content Include="UserControls\App_LocalResources\uc_AdvanceOfferSearch.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_AdvanceAwardSearch.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_EarningTransactionPopup.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_AdjustmentTransactionPopup.ascx.resx" />
     <None Include="packages.config" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />
@@ -3264,6 +3265,7 @@
     <Content Include="UserControls\uc_AddEditCorporateReward.ascx" />
     <Content Include="UserControls\uc_AdvanceAwardSearch.ascx" />
     <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
+    <Content Include="UserControls\uc_AdjustmentTransactionPopup.ascx" />
     <Content Include="UserControls\uc_EarningTransactionPopup.ascx" />
     <Content Include="UserControls\uc_CustomDataList.ascx" />
     <Content Include="UserControls\uc_ContactVerificationPopup.ascx" />
@@ -5790,6 +5792,13 @@
     </Compile>
     <Compile Include="UserControls\uc_AdvanceOfferSearch.ascx.designer.cs">
       <DependentUpon>uc_AdvanceOfferSearch.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_AdjustmentTransactionPopup.ascx.cs">
+      <DependentUpon>uc_AdjustmentTransactionPopup.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_AdjustmentTransactionPopup.ascx.designer.cs">
+      <DependentUpon>uc_AdjustmentTransactionPopup.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_EarningTransactionPopup.ascx.cs">
       <DependentUpon>uc_EarningTransactionPopup.ascx</DependentUpon>

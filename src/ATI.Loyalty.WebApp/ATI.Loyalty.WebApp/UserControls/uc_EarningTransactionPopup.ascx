@@ -101,6 +101,7 @@
         </div>
     </div>
 </div>
+<asp:HiddenField ID="hidDateFormat" runat="server" Value="en-US" />
 
 
 <script type="text/javascript">

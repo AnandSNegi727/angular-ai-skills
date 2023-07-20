@@ -11,6 +11,7 @@ using Ati.Buckets.Models.BO.Earnings;
 using System.Drawing;
 using System.Text.RegularExpressions;
 using System.Globalization;
+using System.Web;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -39,6 +40,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             if (!IsPostBack)
             {
+                hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
             }
         }               
 
@@ -71,11 +73,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (localZone != null)
             {
                 var newdateTime = TimeZoneInfo.ConvertTimeFromUtc((DateTimeOffset.Parse(dto.ToString())).UtcDateTime, localZone);
-                return newdateTime.ToString(new CultureInfo(""));
+                return newdateTime.ToString(new CultureInfo(hidDateFormat.Value));
             }
             else
             {
-                return Convert.ToDateTime(dto).ToString(new CultureInfo(""));
+                return Convert.ToDateTime(dto).ToString(new CultureInfo(hidDateFormat.Value));
             }
         }
 
