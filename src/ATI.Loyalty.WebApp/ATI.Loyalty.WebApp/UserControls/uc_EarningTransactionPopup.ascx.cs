@@ -33,8 +33,21 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string TypeOther = "OTHER";
         private const string ErrorMsg = "Error";
         private const string INSIDE_PARENTHESIS_REGEX = @"\(([^)]+)\)";
+        private const string DATAPRECISION = "DataPrecision";
+        private const string CURRENCYSYMBOL = "CurrencySymbol";
 
-        #endregion        
+        #endregion
+
+        private short DataPrecision
+        {
+            get => (ViewState[DATAPRECISION] != null) ? (short)ViewState[DATAPRECISION] : (short)0;
+            set => ViewState[DATAPRECISION] = value;
+        }
+        private string CurrencySymbol
+        {
+            get => (ViewState[CURRENCYSYMBOL] != null) ? (string)ViewState[CURRENCYSYMBOL] : string.Empty;
+            set => ViewState[CURRENCYSYMBOL] = value;
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -54,8 +67,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         #region Adjustment and Earning popup 
 
-        public void BindEarningsAndShowPopup(List<PlayerEarningTransactions> playerEarningTransactions)
+        public void BindEarningsAndShowPopup(List<PlayerEarningTransactions> playerEarningTransactions, short dataPrecision, string currencySymbol)
         {
+            DataPrecision = dataPrecision;
+            CurrencySymbol = currencySymbol;
             gvEarningDetails.DataSource = playerEarningTransactions;
             gvEarningDetails.DataBind();
             var playerEarningTransaction = playerEarningTransactions.FirstOrDefault();
@@ -84,10 +99,9 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected string FormatAmount(object amount, object symbol, object precision, object gamingDate = null)
         {
             if (gamingDate != null)
-            {
-                //var parentValue = GroupBalances.Find(x => x.GamingDate == Convert.ToDateTime(gamingDate));
-                //symbol = parentValue.CurrencySymbol;
-                //precision = parentValue.DataPrecision;
+            {                
+                symbol = CurrencySymbol;
+                precision = DataPrecision;
             }
             string formattedAmount = string.Empty;
             decimal value = Convert.ToDecimal(amount);

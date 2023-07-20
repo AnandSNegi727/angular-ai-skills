@@ -686,7 +686,7 @@ namespace ATI.Loyalty.WebApp
                           TransactionInitiator = row.TransactionInitiatorName
                         }
                     };
-                    uc_EarningTransactionPopup.BindEarningsAndShowPopup(playerEarningTransactions);
+                    uc_EarningTransactionPopup.BindEarningsAndShowPopup(playerEarningTransactions, DataPrecision, CurrencySymbol);
                 }
                 else
                 {
@@ -697,7 +697,7 @@ namespace ATI.Loyalty.WebApp
                         TransactionType = row.TransactionType,
                         GamingDate = row.GamingDate,
                         PropertyName = row.PropertyName,
-                        Bucket = row.Bucket                       
+                        Bucket = row.Bucket                        
                     };
                     uc_AdjustmentTransactionPopup.BindNonCompModalAndShowPopup(new AdjustmentTransactionUIModel());
                 }
