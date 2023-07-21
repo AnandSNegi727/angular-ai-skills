@@ -17,43 +17,29 @@ namespace ATI.Loyalty.WebApp.Entity
         /// The agreement identifier. 
         /// </value> 
 
-        public string StartDate { get; set; }
+        public string StartDateTime { get; set; }
         /// <summary> 
         /// Gets or sets the end date. 
         /// </summary> 
         /// <value> 
         /// The end date. 
         /// </value> 
-        public string EndDate { get; set; }
+        public string EndDateTime { get; set; }
         /// <summary> 
         /// Gets or sets the arrival time. 
         /// </summary> 
         /// <value> 
         /// The arrival time. 
         /// </value> 
-        public TimeSpan ArrivalTime { get; set; }
-        /// <summary> 
-        /// Gets or sets the depart time. 
-        /// </summary> 
-        /// <value> 
-        /// The depart time. 
-        /// </value> 
-        public TimeSpan DepartTime { get; set; }
-        /// <summary> 
-        /// Gets or sets the carrier. 
-        /// </summary> 
-        /// <value> 
-        /// The carrier. 
-        /// </value> 
         public long Confirm { get; set; }
-        public string Carrier { get; set; }
+        public string Agreement { get; set; }
         /// <summary> 
         /// Gets or sets the notes. 
         /// </summary> 
         /// <value> 
         /// The notes. 
         /// </value> 
-        public string Operator { get; set; }
+        public string Schedule { get; set; }
         /// <summary> 
         /// Gets or sets the confirm. 
         /// </summary> 
