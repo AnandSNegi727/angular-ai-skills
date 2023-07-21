@@ -268,23 +268,29 @@ namespace ATI.Loyalty.WebApp.UserControls
                 CheckBox chkAccept = (CheckBox)row.FindControl("chkAccept");
                 if (verifiedContact.Success)
                 {
-                    bool isEnabled = SetAcceptEnableDisable(row.Cells[5].Text);
+                    bool isEnabled, isChecked = false;
+
+                    (isEnabled, isChecked) = SetAcceptEnableDisable(row.Cells[5].Text);
+
                     chkAccept.Enabled = isEnabled;
+                    chkAccept.Checked = isChecked;
                 }
                 else
                 {
                     row.Cells[4].Text = string.IsNullOrWhiteSpace(verifiedContact.ErrorMessage) ? string.Empty : verifiedContact.ErrorMessage;                    
                     chkAccept.Enabled = false;
+                    chkAccept.Checked = false;
                 }
             }
         }
 
-        private bool SetAcceptEnableDisable(string resultCode)
+        private (bool,bool) SetAcceptEnableDisable(string resultCode)
         {
             bool isEnabled = false;
+            bool isChecked = false;
             if (!string.IsNullOrEmpty(resultCode))
             {
-                IEnumerable<string> errorCodes = resultCode.Split(',').ToList().Distinct();                
+                IEnumerable<string> errorCodes = resultCode.Split(',').ToList().Distinct();
                 foreach (string errorCode in errorCodes)
                 {
                     if (errorCode == VerificationErrorCode.InvalidAddress
@@ -292,20 +298,33 @@ namespace ATI.Loyalty.WebApp.UserControls
                         || errorCode == VerificationErrorCode.ProviderURLError
                         || errorCode == VerificationErrorCode.ProviderServiceError
                         || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError
-                        || errorCode == VerificationErrorCode.NonSupportedCountry                        
-                        || errorCode == VerificationErrorCode.EmailError                        
+                        || errorCode == VerificationErrorCode.NonSupportedCountry
+                        || errorCode == VerificationErrorCode.EmailError
                         || errorCode == API_GENERIC_ERROR_CODE
                         || errorCode == ((int)System.Net.HttpStatusCode.BadRequest).ToString())
                     {
-                        isEnabled = false;                        
+                        isEnabled = false;
                     }
                     else
                     {
                         isEnabled = true;
                     }
                 }
+                //Below code will assure that submitted Address/Email is verified 
+                //In this case we will default check the accept check box
+                if (errorCodes != null 
+                    && errorCodes.Count() == 1 
+                    && errorCodes.Any(x => x.Equals(VerificationErrorCode.AddressSuccess) 
+                    || x.Equals(VerificationErrorCode.EmailSuccess)))
+                {
+                    isChecked = true;
+                }
+                else
+                {
+                    isChecked = false;
+                }
             }
-            return isEnabled;
+            return (isEnabled,isChecked);
         }
 
         private List<ContactVerification> GetContactVerifications(List<PlayerAddress> playerAddresses, List<PlayerEmail> playerEmails, List<ContactVerificationResponse> verificationResponses)
