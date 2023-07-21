@@ -321,14 +321,12 @@ namespace ATI.Loyalty.WebApp
             ID = 1,
             StartDate = 2,
             EndDate = 3,
-            ArrivalTime = 4,
-            DepartTime = 5,
-            Confirm = 6,
-            Carrier = 7,
-            Operator = 8,
-            Manifest = 9,
-            Status = 10,
-            Active = 11
+            Confirm = 4,
+            Agreement = 5,
+            Schedule= 6,
+            Manifest = 7,
+            Status = 8,
+            Active = 9
         }
 
         enum TransportationRowIndex
@@ -3767,13 +3765,11 @@ namespace ATI.Loyalty.WebApp
                                       select new TourDetailsEntity()
                                       {
                                           ID = Convert.ToInt64(dr["ID"]),
-                                          StartDate = Convert.ToDateTime(dr["StartDate"]).ToShortDateString(),
-                                          EndDate = Convert.ToDateTime(dr["EndDate"]).ToShortDateString(),
-                                          ArrivalTime = Convert.ToDateTime(dr["StartDate"]).TimeOfDay,
-                                          DepartTime = Convert.ToDateTime(dr["EndDate"]).TimeOfDay,
+                                          StartDateTime = Convert.ToDateTime(dr["StartDate"]).ToString(),
+                                          EndDateTime = Convert.ToDateTime(dr["EndDate"]).ToString(),
                                           Confirm = Convert.ToInt64(dr["CONFIRM"]),
-                                          Carrier = Convert.ToString(dr["Carrier"]),
-                                          Operator = Convert.ToString(dr["Operator"]),
+                                          Agreement = Convert.ToString(dr["AgreementName"]),
+                                          Schedule = Convert.ToString(dr["ScheduleName"]),
                                           Manifest = dr["Manifest"] != DBNull.Value ? Convert.ToString(dr["Manifest"]) : String.Empty,
                                           Status = Convert.ToString(dr["Status"])
                                       }).ToList();
@@ -3789,9 +3785,32 @@ namespace ATI.Loyalty.WebApp
                         if (benefit.OtherBenefitTypeID != null && benefit.OtherBenefitTypeID.HasValue)
                             TourIdsToAdd.Add(benefit.OtherBenefitTypeID.Value);
                     }
+                     TourIdsToAdd = TourIdsToAdd.Distinct().ToList();
                 }
-                BindTransportationManagementGrid(ToDataTable(scheduledTours, false));
-                TourDetails = scheduledTours;
+                var sortedTours = new List<TourDetailsEntity>();
+                
+                if(TourIdsToAdd?.Any() == true)
+                {
+                    foreach (var plan in TourIdsToAdd)
+                    {
+                        var selectedDetails = scheduledTours.Where(x => x.ID == plan).ToList();
+
+                        if (selectedDetails.Any())
+                        {
+                            sortedTours.AddRange(selectedDetails);
+                            scheduledTours.RemoveAll(x => x.ID == plan);
+
+                        }
+                    }
+                    sortedTours.AddRange(scheduledTours);
+
+                }
+                else
+                {
+                    sortedTours = scheduledTours;
+                }
+                BindTransportationManagementGrid(ToDataTable(sortedTours, false));
+                TourDetails = sortedTours;
                 updTransportationManagement.Update();
             }
             catch (Exception ex)
@@ -3824,14 +3843,12 @@ namespace ATI.Loyalty.WebApp
             if (e.Row.RowType == DataControlRowType.Header)
             {
                 e.Row.Cells[(int)TransportationManagementRowIndex.ID].Visible = false;
-                e.Row.Cells[(int)TransportationManagementRowIndex.StartDate].Text = "Start Date";
-                e.Row.Cells[(int)TransportationManagementRowIndex.EndDate].Text = "End Date";
-                e.Row.Cells[(int)TransportationManagementRowIndex.ArrivalTime].Text = "Arrival Time";
-                e.Row.Cells[(int)TransportationManagementRowIndex.DepartTime].Text = "Depart Time";
+                e.Row.Cells[(int)TransportationManagementRowIndex.StartDate].Text = "Start DateTime";
+                e.Row.Cells[(int)TransportationManagementRowIndex.EndDate].Text = "End DateTime";
                 e.Row.Cells[(int)TransportationManagementRowIndex.Confirm].Text = "Confirm #";
                 e.Row.Cells[(int)TransportationManagementRowIndex.Manifest].Text = "Manifest";
-                e.Row.Cells[(int)TransportationManagementRowIndex.Operator].Text = "Operator";
-                e.Row.Cells[(int)TransportationManagementRowIndex.Carrier].Text = "Carrier";
+                e.Row.Cells[(int)TransportationManagementRowIndex.Agreement].Text = "Agreement";
+                e.Row.Cells[(int)TransportationManagementRowIndex.Schedule].Text = "Schedule";
                 e.Row.Cells[(int)TransportationManagementRowIndex.Status].Text = "Status";
                 e.Row.Cells[(int)TransportationManagementRowIndex.Active].Visible = false;
             }
@@ -3845,12 +3862,10 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)TransportationManagementRowIndex.ID].Visible = false;
                 e.Row.Cells[(int)TransportationManagementRowIndex.StartDate].Text = e.Row.Cells[(int)TransportationManagementRowIndex.StartDate].Text;
                 e.Row.Cells[(int)TransportationManagementRowIndex.EndDate].Text = e.Row.Cells[(int)TransportationManagementRowIndex.EndDate].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.ArrivalTime].Text = e.Row.Cells[(int)TransportationManagementRowIndex.ArrivalTime].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.DepartTime].Text = e.Row.Cells[(int)TransportationManagementRowIndex.DepartTime].Text;
                 e.Row.Cells[(int)TransportationManagementRowIndex.Confirm].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Confirm].Text;
                 e.Row.Cells[(int)TransportationManagementRowIndex.Status].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Status].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.Carrier].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Carrier].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.Operator].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Operator].Text;
+                e.Row.Cells[(int)TransportationManagementRowIndex.Agreement].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Agreement].Text;
+                e.Row.Cells[(int)TransportationManagementRowIndex.Schedule].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Schedule].Text;
                 e.Row.Cells[(int)TransportationManagementRowIndex.Manifest].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Manifest].Text;
                 e.Row.Cells[(int)TransportationManagementRowIndex.ID].Text = e.Row.Cells[(int)TransportationManagementRowIndex.ID].Text;
                 e.Row.Cells[(int)TransportationManagementRowIndex.Active].Visible = false;
@@ -3901,6 +3916,28 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+
+        protected void btnTransportationCancel_Click(object sender, EventArgs e)
+        {
+            TourIdsToAdd = new List<long>();
+            IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+            selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == Benefits?.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.TransportationManagement.GetDisplayName())).BenefitID).ToList();
+            if (selectedBenfits?.Any() == true)
+            {
+                if (TourIdsToAdd == null)
+                {
+                    TourIdsToAdd = new List<long>();
+                }
+                foreach (var benefit in selectedBenfits)
+                {
+                    if (benefit.OtherBenefitTypeID != null && benefit.OtherBenefitTypeID.HasValue)
+                        TourIdsToAdd.Add(benefit.OtherBenefitTypeID.Value);
+                }
+                TourIdsToAdd = TourIdsToAdd.Distinct().ToList();
+            }
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "TransportationManagement", "HideModal('TRANSPORTATIONMANAGEMENT');", true);
+            ToggleStatusForTransportationManagement();
         }
 
         protected void rptRewardMatrix_ItemDataBound(object sender, RepeaterItemEventArgs e)

@@ -608,12 +608,9 @@
             <%--Modal for Transportation Management modal-dialog-scrollable--%>
             <div id="ConfigureTransportationManagementPopUp" class="modal fade">
                 <div class="modal-dialog modal-lg">
-                    <div class="modal-content">
+                    <div class="modal-content" style="width:1000px;">
                         <div class="modal-header alert-info">
                             <h4 class="modal-title"></h4>
-                            <button type="button" class="close" onclick="Refresh();" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
                         </div>
                         <asp:UpdatePanel runat="server" ID="updTransportationManagement" UpdateMode="Conditional">
                             <ContentTemplate>
@@ -628,8 +625,9 @@
                                         </div>
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-right">
-                                            </div>
+                                           </div>
                                             <div class="col-md-6 col-sm-6 text-right">
+                                               <asp:Button ID="btnTransportationCancel" OnClick="btnTransportationCancel_Click" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary m-1"></asp:Button>
                                                 <asp:Button ID="btnTransportationSave" OnClick="btnTransportationSave_Click" runat="server" Text="Select" CssClass="btn btn-sm btn-info m-1"></asp:Button>
                                             </div>
                                         </div>
