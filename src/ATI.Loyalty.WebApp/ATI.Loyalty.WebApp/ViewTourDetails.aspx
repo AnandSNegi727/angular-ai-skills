@@ -1165,12 +1165,12 @@
                         <div class="row">
                             <div class="col-12">
                                 <uc2:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" CheckBoxVisible="true" PageSize="5" DisableStartDate="true" DisableEndDate="true"
-                                    PositiveActionVisible="false" StatusVisible="true" StatusEnabled="false" StatusDataColumnVisible="false" DownloadVisible="false" />
+                                    PositiveActionVisible="false" StatusVisible="true" StatusEnabled="false" StatusDataColumnVisible="false" DownloadVisible="false" IsLandingPage ="false" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-12 text-right">
-                                <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CancelTxt %>" ToolTip="<%$Resources:CancelTxt %>" />
+                                <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:CancelTxt %>" ToolTip="<%$Resources:CancelTxt %>" />
                                 <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClick="btnSelect_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SelectTxt %>" ToolTip="<%$Resources:SelectTxt %>" />
                             </div>
                         </div>
