@@ -12,7 +12,7 @@ namespace ATI.Loyalty.WebApp.Entity
         public DateTime GamingDate { get; set; }
         public string PropertyName { get; set; }
         public string Bucket { get; set; }
-        public string Reson { get; set; }
+        public string Reason { get; set; }
         public string ExternalUser { get; set; }
         public string Comment { get; set; }
     }

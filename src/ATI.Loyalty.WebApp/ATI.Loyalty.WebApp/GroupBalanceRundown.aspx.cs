@@ -26,6 +26,8 @@ using Ati.Buckets.Models.BO.BucketStore;
 using System.Drawing;
 using Ati.Buckets.Models.BO.Earnings;
 using System.Globalization;
+using Ati.Buckets.Models.BO;
+using Newtonsoft.Json;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -672,7 +674,7 @@ namespace ATI.Loyalty.WebApp
                 var transId = Convert.ToInt64(selectedRow.Cells[10].Text);
                 var row = GroupBalances?.Find(x => x.TransactionID == transId);
                 if (string.Equals("Earning", row.TransactionType, StringComparison.InvariantCultureIgnoreCase))
-                {
+                {                    
                     var playerEarningTransactions = new List<PlayerEarningTransactions>()
                     {
                         new PlayerEarningTransactions()
@@ -683,23 +685,29 @@ namespace ATI.Loyalty.WebApp
                           TransactionType = row.TransactionType,
                           GamingDate = row.GamingDate,
                           RatingID = row.RatingID,
-                          TransactionInitiator = row.TransactionInitiatorName
+                          TransactionInitiator = row.TransactionInitiatorName,
+                          Amount = row.BucketAmount                          
                         }
                     };
                     uc_EarningTransactionPopup.BindEarningsAndShowPopup(playerEarningTransactions, DataPrecision, CurrencySymbol);
                 }
                 else
-                {
-                    //TODO : Add adjustment popup
+                {                    
+                    object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, false, true, (long)OverRideType.AdjustCorporateRewardBalance);
+                    List<PlayerNonCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerNonCompTransactionDetail>>(playerTransactionDetail.ToString());
+                    GetFormatedBalance(row.BucketAmount, out string transactionTooltip, out string formatedTransactionAmount);
                     AdjustmentTransactionUIModel adjustmentTransactionUIModel = new AdjustmentTransactionUIModel
                     {
                         TransactionDateTime = GetTransactionDateTime(row.TransactionDTO),
                         TransactionType = row.TransactionType,
                         GamingDate = row.GamingDate,
                         PropertyName = row.PropertyName,
-                        Bucket = row.Bucket                        
-                    };
-                    uc_AdjustmentTransactionPopup.BindNonCompModalAndShowPopup(new AdjustmentTransactionUIModel());
+                        Bucket = row.Bucket,
+                        Amount = formatedTransactionAmount,
+                        Reason = detail.IsNullOrEmpty()? string.Empty : detail[0].Reason,
+                        Comment = detail.IsNullOrEmpty() ? string.Empty : detail[0].Comment                        
+                    };                                       
+                    uc_AdjustmentTransactionPopup.BindNonCompModalAndShowPopup(adjustmentTransactionUIModel);
                 }
             }
         }    

@@ -1152,7 +1152,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 .Select(datarow => new OverrideReason
                 {
                     Reason = datarow.Field<string>(OVERRIDE_REASON),
-                    TypeId = datarow.Field<long>("OverrideTypeId")
+                    TypeId = datarow.Field<long>("OverrideTypeId"),
+                    ID = datarow.Field<long>("ID")
                 }).ToList();
 
             BindOverRideReasons(ddlAdjustGift, OverRideType.AdjustBucketBalance, overridereasonsList);
@@ -1204,7 +1205,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 var reasons = overrideReasons.Where(x => x.TypeId == (long)overRideType);
                 dropDownList.DataSource = reasons;
                 dropDownList.DataTextField = "Reason";
-                dropDownList.DataValueField = "TypeId";
+                dropDownList.DataValueField = "ID";
                 dropDownList.DataBind();
                 dropDownList.Items.Insert(0, new ListItem(SELECT_REASON, GlobalConstants.ZERO));
             }

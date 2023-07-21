@@ -5,7 +5,8 @@ using ATI.Loyalty.WebApp.Entity;
 namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_AdjustmentTransactionPopup : BaseUserControl
-    {               
+    {
+        private const string NotAvailable = "N/A";
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -20,12 +21,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             txtTransactionType.Text = adjustmentTransactionUIModel.TransactionType;
             txtTransactionDate.Text = adjustmentTransactionUIModel.TransactionDateTime.ToString();
             txtAmount.Text = adjustmentTransactionUIModel.Amount;
-            txtOutlet.Text = adjustmentTransactionUIModel.Outlet ?? string.Empty;
+            txtOutlet.Text = adjustmentTransactionUIModel.Outlet ?? NotAvailable;
             txtGamingDate.Text = adjustmentTransactionUIModel.GamingDate.ToShortDateString();
             txtProperty.Text = adjustmentTransactionUIModel.PropertyName;
             txtBucketView.Text = adjustmentTransactionUIModel.Bucket;
-            txtReason.Text = adjustmentTransactionUIModel.Reson;
-            txtExternalUser.Text = adjustmentTransactionUIModel.ExternalUser ?? string.Empty;
+            txtReason.Text = adjustmentTransactionUIModel.Reason;
+            txtExternalUser.Text = adjustmentTransactionUIModel.ExternalUser ?? NotAvailable;
             txtComment.Text = adjustmentTransactionUIModel.Comment;
             txtComment.ToolTip = adjustmentTransactionUIModel.Comment;
 
