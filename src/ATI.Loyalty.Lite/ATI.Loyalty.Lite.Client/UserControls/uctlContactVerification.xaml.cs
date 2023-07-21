@@ -42,6 +42,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             string remarks = string.Empty;
             string errorCode = string.Empty;
+            bool isSelected = false;
 
             if (!ClientManager.PlayerAddresses.IsNullOrEmpty()
                 || !ClientManager.PlayerEmails.IsNullOrEmpty())
@@ -60,9 +61,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ReferenceID = address.ControlName,
                         Type = address.AddressType,
                         CurrentAddress = GetCurrentAddress(address).ToString(),
-                        SuggestedAddress = GetSuggestedAddress(address.ControlName, out remarks, out errorCode).ToString(),
+                        SuggestedAddress = GetSuggestedAddress(address.ControlName, out remarks, out errorCode, out isSelected).ToString(),
                         Remarks = remarks,
-                        ResultCode = errorCode
+                        ResultCode = errorCode,
+                        IsSelected = isSelected
                     };
                     if (!(errorCode.Contains(VerificationErrorCode.NonSupportedCountry) && ClientManager.PlayerEmails.IsNullOrEmpty()))
                     {
@@ -82,9 +84,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ReferenceID = email.ControlName,
                         Type = email.EmailTypeDesc,
                         CurrentAddress = email.EmailAddress,
-                        SuggestedAddress = GetSuggestedEmail(email.ControlName, out remarks, out errorCode),
+                        SuggestedAddress = GetSuggestedEmail(email.ControlName, out remarks, out errorCode, out isSelected),
                         Remarks = remarks,
                         ResultCode = errorCode,
+                        IsSelected = isSelected
                     });
                 }
             }
@@ -100,8 +103,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        private string GetSuggestedEmail(string controlName, out string remarks, out string resultCode)
+        private string GetSuggestedEmail(string controlName, out string remarks, out string resultCode, out bool isSelected)
         {
+            isSelected = false;
             string verifiedEmail = string.Empty;
             remarks = resultCode = string.Empty;
             if (ClientManager.ContactVerificationResponses.IsNullOrEmpty()) return verifiedEmail;
@@ -129,6 +133,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     verifiedEmail = verifiedContactResponse.VerificationResponse.Email;
                     remarks = GetRemarks(string.Join(",", errorCodes));
                     resultCode = string.Join(",", errorCodes);
+                    isSelected = CheckBoxSelection(errorCodes);
                 }
             }
             else
@@ -153,8 +158,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return contactBuilder;
         }
 
-        private StringBuilder GetSuggestedAddress(string controlName, out string remarks, out string resultCode)
+        private StringBuilder GetSuggestedAddress(string controlName, out string remarks, out string resultCode, out bool isSelected)
         {
+            isSelected = false;
             remarks = resultCode = string.Empty;
             StringBuilder contactBuilder = new StringBuilder();
             if (ClientManager.ContactVerificationResponses.IsNullOrEmpty()) return contactBuilder;
@@ -197,6 +203,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     remarks = GetRemarks(string.Join(",", errorCodes));
                     resultCode = string.Join(",", errorCodes);
+                    isSelected = CheckBoxSelection(errorCodes);
                 }
             }
             else
@@ -593,6 +600,25 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
             return zipCode;
+        }
+
+        private bool CheckBoxSelection(List<string> errorCodes)
+        {
+            bool isSelected = false;
+            //Below code will assure that submitted Address/Email is verified 
+            //In this case we will default check the accept check box
+            if (errorCodes != null
+                && errorCodes.Count == 1
+                && errorCodes.Any(x => x.Equals(VerificationErrorCode.AddressSuccess)
+                || x.Equals(VerificationErrorCode.EmailSuccess)))
+            {
+                isSelected = true;
+            }
+            else
+            {
+                isSelected = false;
+            }
+            return isSelected;
         }
     }
 }
