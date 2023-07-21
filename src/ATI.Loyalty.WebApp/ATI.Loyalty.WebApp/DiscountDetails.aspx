@@ -775,7 +775,7 @@
                                                         </td>
                                                         <td>
                                                             <asp:LinkButton ID="ImageButton2" runat="server" CssClass="btn btn-tool bg-danger" CommandName="Delete" CommandArgument='<%#Eval("CriteriaID") %>' ToolTip="Delete">
-                                                                        <i class="fa fa-trash"></i>     
+                                                                        <em class="fa fa-trash"></em>     
                                                             </asp:LinkButton>
                                                         </td>
                                                     </tr>

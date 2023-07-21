@@ -14,7 +14,7 @@
                     <h3 class="card-title"><%=Localize("MANAGE_GROUP_PATRONS") %></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize" onclick="ToggleCard('false');" id="toggleButton">
-                            <i class="fas fa-expand"></i>
+                            <em class="fas fa-expand"></em>
                         </button>
                     </div>
                 </div>
@@ -75,7 +75,7 @@
                                                             </div>
                                                             <div class="col-1 col-md-1">
                                                                 <asp:LinkButton runat="server" ID="lbDownloadSampleXls" class="btn h-auto w-auto pull-right pt-1" ToolTip='<%$Resources:DOWNLOAD_SAMPLE_LIST %>' OnClick="LbDownloadSampleXls_Click">
-                                                                            <i class="fa fa-2x fa-download text-primary"></i>
+                                                                            <em class="fa fa-2x fa-download text-primary"></em>
                                                                 </asp:LinkButton>
                                                             </div>
 

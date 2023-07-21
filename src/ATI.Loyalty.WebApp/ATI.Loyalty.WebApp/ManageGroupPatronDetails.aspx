@@ -12,7 +12,7 @@
                     <h3 class="card-title"><%=Localize("VIEW_LIST")%></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize" id="toggleButton">
-                            <i class="fas fa-expand"></i>
+                            <em class="fas fa-expand"></em>
                         </button>
                     </div>
                 </div>
@@ -91,7 +91,7 @@
                                                                 <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%">
                                                                     <HeaderTemplate>
                                                                         <asp:LinkButton ID="lnkDownload" runat="server" ToolTip="<%$Resources:DOWNLOAD %>" OnClick="lnkDownload_Click">
-                                                                        <i class="fa fa-solid fa-download"></i>
+                                                                        <em class="fa fa-solid fa-download"></em>
                                                                         </asp:LinkButton>
                                                                     </HeaderTemplate>
                                                                 </asp:TemplateField>
