@@ -114,7 +114,7 @@
                     <h3 class="card-title"><%= Localize("MANAGEGROUPDEFINITION")%></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize" onclick="ToggleCard('false');" id="toggleButton">
-                            <i class="fas fa-expand"></i>
+                            <em class="fas fa-expand"></em>
                         </button>
                     </div>
                 </div>
@@ -151,7 +151,7 @@
                                                                 <div class="input-group date datePicker" id="startDate" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtGroupStartDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate" />
                                                                     <div class="input-group-append" data-target="#startDate" data-toggle="datetimepicker">
-                                                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                                                        <div class="input-group-text"><em class="fa fa-calendar"></em></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -161,7 +161,7 @@
                                                                 <div class="input-group date datePicker" id="endDate" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtGroupEndDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate" />
                                                                     <div class="input-group-append" data-target="#endDate" data-toggle="datetimepicker">
-                                                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                                                        <div class="input-group-text"><em class="fa fa-calendar"></em></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -220,21 +220,21 @@
                                                             <div class="col-1 col-md-1 pt-4">
                                                                 <div class="form-group text-center">
                                                                     <asp:LinkButton ID="btnAddOneProperty" CommandArgument="TripProperty" OnCommand="btnAddOneProperty_Command" runat="server" CssClass="btn btn-sm">
-                                                            <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
+                                                            <em class="fa fa-2x fa-angle-right text-info"></em> </asp:LinkButton>
                                                                 </div>
                                                                 <div class="form-group text-center">
                                                                     <asp:LinkButton ID="btnAddAllProperty" runat="server" CommandArgument="TripProperty" OnCommand="btnAddAllProperty_Command" CssClass="btn btn-sm">
-                                                            <i class="fa fa-2x fa-angle-double-right text-info"></i>        
+                                                            <em class="fa fa-2x fa-angle-double-right text-info"></em>        
                                                                     </asp:LinkButton>
                                                                 </div>
                                                                 <div class="form-group text-center">
                                                                     <asp:LinkButton ID="btnRemoveAllProperty" runat="server" CommandArgument="TripProperty" OnCommand="btnRemoveAllProperty_Command" CssClass="btn btn-sm">
-                                                            <i class="fa fa-2x fa-angle-double-left text-info"></i>
+                                                            <em class="fa fa-2x fa-angle-double-left text-info"></em>
                                                                     </asp:LinkButton>
                                                                 </div>
                                                                 <div class="form-group text-center">
                                                                     <asp:LinkButton ID="btnRemoveOneProperty" runat="server" CommandArgument="TripProperty" OnCommand="btnRemoveOneProperty_Command" CssClass="btn btn-sm">
-                                                             <i class="fa fa-2x fa-angle-left text-info"></i>
+                                                             <em class="fa fa-2x fa-angle-left text-info"></em>
                                                                     </asp:LinkButton>
                                                                 </div>
                                                             </div>

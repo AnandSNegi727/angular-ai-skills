@@ -30,7 +30,7 @@
                     <h3 class="card-title"><%=Localize("MANAGEGROUPOPTIONS") %></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize" onclick="ToggleCard('false');" id="toggleButton">
-                            <i class="fas fa-expand"></i>
+                            <em class="fas fa-expand"></em>
                         </button>
                     </div>
                 </div>
@@ -269,7 +269,7 @@
                                                 <div class="input-group date timePicker" id="startTime" data-target-input="nearest">
                                                     <asp:TextBox ID="txtStartTime" CssClass="form-control form-control-sm datetimepicker-input timepicker" runat="server" data-target="#startTime"></asp:TextBox>
                                                     <div class="input-group-append" data-target="#startTime" data-toggle="datetimepicker">
-                                                        <div class="input-group-text"><i class="far fa-clock"></i></div>
+                                                        <div class="input-group-text"><em class="far fa-clock"></em></div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -379,7 +379,7 @@
                                                 <div class="input-group date timePicker" id="transportationStartTime" data-target-input="nearest">
                                                     <asp:TextBox ID="txtTransportationStartTime" CssClass="form-control form-control-sm datetimepicker-input timepicker" runat="server" data-target="#transportationStartTime"></asp:TextBox>
                                                     <div class="input-group-append" data-target="#transportationStartTime" data-toggle="datetimepicker">
-                                                        <div class="input-group-text"><i class="far fa-clock"></i></div>
+                                                        <div class="input-group-text"><em class="far fa-clock"></em></div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -478,7 +478,7 @@
                                                 <div class="input-group date timePicker" id="otherStartTime" data-target-input="nearest">
                                                     <asp:TextBox ID="txtOtherStartTime" CssClass="form-control form-control-sm datetimepicker-input timepicker" runat="server" data-target="#otherStartTime"></asp:TextBox>
                                                     <div class="input-group-append" data-target="#otherStartTime" data-toggle="datetimepicker">
-                                                        <div class="input-group-text"><i class="far fa-clock"></i></div>
+                                                        <div class="input-group-text"><em class="far fa-clock"></em></div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -618,10 +618,10 @@
                                                 <HeaderTemplate>
                                                     <table id="tblRewardMatrix" class="table table-head-fixed text-nowrap">
                                                         <tr>
-                                                            <th style="width: 25%;"><%=Localize("RATING_TYPE_LABEL") %></th>
-                                                            <th style="width: 25%;"><%=Localize("EARNING_SOURCE_LABEL") %></th>
-                                                            <th style="width: 25%;"><%=Localize("MULTIPLIER") %></th>
-                                                            <th style="width: 25%;"><%=Localize("ACTIVE") %></th>
+                                                            <th id ="thRatingType" style="width: 25%;"><%=Localize("RATING_TYPE_LABEL") %></th>
+                                                            <th id ="thEarningSource" style="width: 25%;"><%=Localize("EARNING_SOURCE_LABEL") %></th>
+                                                            <th id ="thMultiplier" style="width: 25%;"><%=Localize("MULTIPLIER") %></th>
+                                                            <th id ="thActive" style="width: 25%;"><%=Localize("ACTIVE") %></th>
                                                         </tr>
                                                 </HeaderTemplate>
                                                 <ItemTemplate>
@@ -739,13 +739,13 @@
 
                                                                                 <div>
                                                                                     <asp:LinkButton ID="btnDownload" runat="server" ToolTip="<%$Resources:DOWNLOAD%>" OnClick="btnDownload_Click" CommandArgument='<%# Container.DataItemIndex %>'>
-                                                                                      <i class="fa fa-solid fa-download"></i>
+                                                                                      <em class="fa fa-solid fa-download"></em>
                                                                                     </asp:LinkButton>
                                                                                 </div>
 
                                                                                 <div class="col-2 col-md-2 col-sm-2 text-right">
                                                                                     <asp:LinkButton ID="btnDelete" runat="server" ToolTip="<%$Resources:DELETE%>" CssClass="btn btn-tool bg-danger" CommandArgument='<%# Container.DataItemIndex %>' OnClick="btnDeleteAttachment_Click">
-                                                                                      <i class="fa fa-trash"></i>     
+                                                                                      <em class="fa fa-trash"></em>     
                                                                                     </asp:LinkButton>
                                                                                 </div>
 
