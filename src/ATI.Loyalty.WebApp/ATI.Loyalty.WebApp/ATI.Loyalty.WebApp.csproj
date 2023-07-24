@@ -79,7 +79,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-99-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-201-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-202-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-80-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
@@ -91,7 +91,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-25-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-188-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-200-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-23-Daily\lib\netstandard2.0\ATI.Loyalty.PlayerPin.dll</HintPath>
@@ -995,6 +995,8 @@
     <Content Include="UserControls\App_LocalResources\uc_MasterOptions.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_AdvanceOfferSearch.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_AdvanceAwardSearch.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_EarningTransactionPopup.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_AdjustmentTransactionPopup.ascx.resx" />
     <None Include="packages.config" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />
@@ -3263,6 +3265,8 @@
     <Content Include="UserControls\uc_AddEditCorporateReward.ascx" />
     <Content Include="UserControls\uc_AdvanceAwardSearch.ascx" />
     <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
+    <Content Include="UserControls\uc_AdjustmentTransactionPopup.ascx" />
+    <Content Include="UserControls\uc_EarningTransactionPopup.ascx" />
     <Content Include="UserControls\uc_CustomDataList.ascx" />
     <Content Include="UserControls\uc_ContactVerificationPopup.ascx" />
     <Content Include="UserControls\uc_CustomGridview.ascx" />
@@ -5788,6 +5792,20 @@
     </Compile>
     <Compile Include="UserControls\uc_AdvanceOfferSearch.ascx.designer.cs">
       <DependentUpon>uc_AdvanceOfferSearch.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_AdjustmentTransactionPopup.ascx.cs">
+      <DependentUpon>uc_AdjustmentTransactionPopup.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_AdjustmentTransactionPopup.ascx.designer.cs">
+      <DependentUpon>uc_AdjustmentTransactionPopup.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_EarningTransactionPopup.ascx.cs">
+      <DependentUpon>uc_EarningTransactionPopup.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_EarningTransactionPopup.ascx.designer.cs">
+      <DependentUpon>uc_EarningTransactionPopup.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_CustomDataList.ascx.cs">
       <DependentUpon>uc_CustomDataList.ascx</DependentUpon>

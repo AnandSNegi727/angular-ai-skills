@@ -159,6 +159,24 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Label lblMessageGroup;
 
         /// <summary>
+        /// uc_EarningTransactionPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_EarningTransactionPopup uc_EarningTransactionPopup;
+
+        /// <summary>
+        /// uc_AdjustmentTransactionPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_AdjustmentTransactionPopup uc_AdjustmentTransactionPopup;
+
+        /// <summary>
         /// hidID control.
         /// </summary>
         /// <remarks>
