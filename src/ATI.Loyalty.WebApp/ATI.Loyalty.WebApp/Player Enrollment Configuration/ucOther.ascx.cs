@@ -67,7 +67,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
         private void ResetControl()
         {
             chkDefaultOptIn.Checked = false;
-            chkEnableContactPreference.Checked = false;            
+            chkEnableContactPreference.Checked = false;
             rblPrintOption1.Checked = false;
             rblPrintOption2.Checked = false;
             txtPrintOption1.Text = string.Empty;
@@ -97,7 +97,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                 rblPrintOption2.Checked = otherCriteria.PromptUserDefined;
                 if (rblPrintOption1.Checked)
                     txtPrintOption1.Text = otherCriteria.DefaultCount.ToString();
-                
+
                 txtPrintOption1.Enabled = rblPrintOption1.Checked;
                 chkDefaultOptIn.Checked = otherCriteria.DefaultOptIn;
 
@@ -190,7 +190,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                     EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
                     OtherCriteria otherCriteria = new OtherCriteria();
                     otherCriteria.EnrollmentOtherCriteriaID = Convert.ToInt64(hdnEnrollmentOtherCriteriaID.Value);
-                    otherCriteria.EnableContactPreference = chkEnableContactPreference.Checked;                    
+                    otherCriteria.EnableContactPreference = chkEnableContactPreference.Checked;
                     otherCriteria.DefaultOptIn = chkDefaultOptIn.Checked;
                     otherCriteria.PromptDefault = rblPrintOption1.Checked;
                     otherCriteria.PromptUserDefined = rblPrintOption2.Checked;

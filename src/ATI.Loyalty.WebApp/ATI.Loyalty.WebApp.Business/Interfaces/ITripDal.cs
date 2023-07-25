@@ -13,23 +13,7 @@ namespace BUSINESS.Interfaces
     /// 
     /// </summary>
     public interface ITripDal
-    {
-        /// <summary>
-        /// Usps the uc pl trip history trips.
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <returns></returns>
-        DataSet USP_UC_PL_TripHistory_Trips(long playerID, DateTime? fromDate, DateTime? toDate);
-
-        DataSet GetAllTripHistoryWithBuckets(long playerID, DateTime? tripStartDate, DateTime? tripEndDate, List<BucketIds> buckets, List<short> profitabilityBucketViewIds);
-
-        /// <summary>
-        /// Usps the uc pl trip history trip rating.
-        /// </summary>
-        /// <param name="ratingid">The ratingid.</param>
-        /// <returns></returns>
-        DataSet USP_UC_PL_TripHistory_TripRating(long ratingid);
-
+    {       
         /// <summary>
         /// Usps the uc pl trip history trip rating list.
         /// </summary>
