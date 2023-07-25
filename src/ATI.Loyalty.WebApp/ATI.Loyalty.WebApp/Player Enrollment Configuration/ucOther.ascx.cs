@@ -7,6 +7,7 @@ using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.UserControls;
 using BUSINESS.Manager;
@@ -22,6 +23,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
         readonly EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
         private SessionInfo objSessionInfo = null;
         private const string MenuName = "PLAYERENROLLMENTCONFIGURATION";
+        private const string EnrollmentConfiguration = "-EnrollmentConfiguration";
+        private const string PlayerInfo = "PlayerInfo";
         #endregion
 
         #region Page Events
@@ -225,6 +228,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                         lblRequiredMSG.Visible = false;
                         lblErrorException.ForeColor = Color.Green;
                         lblErrorException.Text = "Other type updated successfully";
+                        InvalidateEnrollmentAgeCache();
                     }
                 }
             }
@@ -275,6 +279,32 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                 return false;
             }
             return true;
+        }
+
+        private void InvalidateEnrollmentAgeCache()
+        {
+            if (Session["GetExceptionProperties"] != null)
+            {
+                var properties = (List<ExceptionProperty>)Session["GetExceptionProperties"];
+                List<string> cacheKeys = new List<string>();
+                foreach (ExceptionProperty property in properties)
+                {
+                    cacheKeys.Add(property.PropertyID + EnrollmentConfiguration);
+                }
+
+                if (cacheKeys != null && cacheKeys.Count > 0)
+                {
+                    try
+                    {
+                        ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PlayerInfo);
+                    }
+                    catch (Exception ex)
+                    {
+                        LoggingManager.WriteError(ex);
+                    }
+
+                }
+            }
         }
 
         protected void btnSave_Click(object sender, EventArgs e)
