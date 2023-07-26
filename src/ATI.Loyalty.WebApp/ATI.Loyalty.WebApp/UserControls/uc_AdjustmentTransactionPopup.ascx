@@ -13,7 +13,7 @@
 
             <asp:UpdatePanel runat="server" ID="upNonCompModal" UpdateMode="Conditional">
                 <ContentTemplate>
-                    <div class="modal-body">
+                    <div class="modal-body" style="max-height:440px;overflow-y:auto;">
                         <div class="row">
                             <div class="col-md-6 col-sm-6 text-left">
                                 <div class="form-group">
@@ -38,8 +38,8 @@
                             </div>
                             <div class="col-md-6 col-sm-6 text-left">
                                 <div class="form-group">
-                                    <asp:Label ID="Label2" runat="server" Text="<%$Resources:OUTLET_EGM_COLON %>"></asp:Label>
-                                    <asp:TextBox ID="txtOutlet" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                    <asp:Label ID="lblBucketView" runat="server" Text="<%$Resources:BUCKET_COLON %>"></asp:Label>
+                                    <asp:TextBox ID="txtBucketView" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                 </div>
                             </div>
                         </div>
@@ -60,14 +60,14 @@
                             </div>
                         </div>
 
-                        <div class="row">
-                            <div class="col-md-6 col-sm-6 text-left">
+                        <div class="row">                            
+                            <div class="col-md-6 col-sm-6 text-left" runat="server" id="outletDiv">
                                 <div class="form-group">
-                                    <asp:Label ID="lblBucketView" runat="server" Text="<%$Resources:BUCKET_COLON %>"></asp:Label>
-                                    <asp:TextBox ID="txtBucketView" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                    <asp:Label ID="Label2" runat="server" Text="<%$Resources:OUTLET_EGM_COLON %>"></asp:Label>
+                                    <asp:TextBox ID="txtOutlet" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                 </div>
                             </div>
-                            <div class="col-md-6 col-sm-6 text-left">
+                            <div class="col-md-6 col-sm-6 text-left" runat="server" id="externalUserDiv">
                                 <div class="form-group">
                                     <asp:Label ID="lblExternalUser" runat="server" Text="<%$Resources:ExternalUser %>"></asp:Label>
                                     <asp:TextBox ID="txtExternalUser" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>

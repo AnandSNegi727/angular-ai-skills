@@ -546,13 +546,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtNotes;
 
         /// <summary>
-        /// btnAttachment control.
+        /// upAttachmentCatering control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnAttachment;
+        protected global::System.Web.UI.UpdatePanel upAttachmentCatering;
 
         /// <summary>
         /// btnCancelSave control.
@@ -571,6 +571,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnAddUpdate;
+
+        /// <summary>
+        /// btnAttachment control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAttachment;
 
         /// <summary>
         /// pnlCateringBenefits control.
@@ -690,13 +699,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtNotesTransportation;
 
         /// <summary>
-        /// btnAttachmentTransportation control.
+        /// upAttachmentTransportation control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnAttachmentTransportation;
+        protected global::System.Web.UI.UpdatePanel upAttachmentTransportation;
 
         /// <summary>
         /// btnCancelTransportation control.
@@ -715,6 +724,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSaveTransportation;
+
+        /// <summary>
+        /// btnAttachmentTransportation control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAttachmentTransportation;
 
         /// <summary>
         /// Panel2 control.
@@ -843,13 +861,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtOtherNotes;
 
         /// <summary>
-        /// btnAttachmentOther control.
+        /// upOtherAttachment control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnAttachmentOther;
+        protected global::System.Web.UI.UpdatePanel upOtherAttachment;
 
         /// <summary>
         /// btnCancelOther control.
@@ -868,6 +886,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSaveOther;
+
+        /// <summary>
+        /// btnAttachmentOther control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAttachmentOther;
 
         /// <summary>
         /// Panel4 control.

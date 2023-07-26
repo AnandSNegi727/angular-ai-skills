@@ -21,6 +21,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             txtTransactionType.Text = adjustmentTransactionUIModel.TransactionType;
             txtTransactionDate.Text = adjustmentTransactionUIModel.TransactionDateTime.ToString();
             txtAmount.Text = adjustmentTransactionUIModel.Amount;
+            outletDiv.Visible = false;
+            externalUserDiv.Visible = false;
             txtOutlet.Text = adjustmentTransactionUIModel.Outlet ?? NotAvailable;
             txtGamingDate.Text = adjustmentTransactionUIModel.GamingDate.ToShortDateString();
             txtProperty.Text = adjustmentTransactionUIModel.PropertyName;
