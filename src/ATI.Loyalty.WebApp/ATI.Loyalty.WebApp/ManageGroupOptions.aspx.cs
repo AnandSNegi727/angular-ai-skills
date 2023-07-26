@@ -3367,7 +3367,8 @@ namespace ATI.Loyalty.WebApp
             }
             finally
             {
-                GetPopUpAfterpostBack(CommandArgumentsId);
+                SetAttachmentButtonText();
+                GetPopUpAfterpostBack(CommandArgumentsId);                
                 ShowAttachmentPopup(ADD_ATTACHMENT);
             }
         }
@@ -3577,14 +3578,20 @@ namespace ATI.Loyalty.WebApp
             {
                 case CATERING_BENEFIT_ID:
                     btnAttachment.Text = ButtonText;
+                    upAttachmentCatering.UpdateMode = UpdatePanelUpdateMode.Conditional;
+                    upAttachmentCatering.Update();
                     break;
                 case TRANSPORTATION_BENEFIT_ID:
-                    btnAttachmentTransportation.Text = ButtonText;
+                     btnAttachmentTransportation.Text = ButtonText;
+                    upAttachmentTransportation.UpdateMode = UpdatePanelUpdateMode.Conditional;
+                    upAttachmentTransportation.Update();
                     break;
                 default:
                     if (!string.IsNullOrEmpty(CommandArgumentsId))
                     {
                         btnAttachmentOther.Text = ButtonText;
+                        upOtherAttachment.UpdateMode = UpdatePanelUpdateMode.Conditional;
+                        upOtherAttachment.Update();
                         break;
                     }
                     break;
