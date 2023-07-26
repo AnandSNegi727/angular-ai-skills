@@ -78,22 +78,22 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.TextBox txtAmount;
 
         /// <summary>
-        /// Label2 control.
+        /// lblBucketView control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label Label2;
+        protected global::System.Web.UI.WebControls.Label lblBucketView;
 
         /// <summary>
-        /// txtOutlet control.
+        /// txtBucketView control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtOutlet;
+        protected global::System.Web.UI.WebControls.TextBox txtBucketView;
 
         /// <summary>
         /// Label3 control.
@@ -132,22 +132,40 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.TextBox txtProperty;
 
         /// <summary>
-        /// lblBucketView control.
+        /// outletDiv control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblBucketView;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl outletDiv;
 
         /// <summary>
-        /// txtBucketView control.
+        /// Label2 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtBucketView;
+        protected global::System.Web.UI.WebControls.Label Label2;
+
+        /// <summary>
+        /// txtOutlet control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtOutlet;
+
+        /// <summary>
+        /// externalUserDiv control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl externalUserDiv;
 
         /// <summary>
         /// lblExternalUser control.
