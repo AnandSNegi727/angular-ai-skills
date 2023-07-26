@@ -85,6 +85,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             get => (ViewState["SelectedGroupMasterId"] != null) ? (int)ViewState["SelectedGroupMasterId"] : 0;
             set { ViewState["SelectedGroupMasterId"] = value; }
         }
+        public DateTime SelectedStartDate
+        {
+            get => (ViewState["SelectedStartDate"] != null) ? (DateTime)ViewState["SelectedStartDate"] : DateTime.MinValue;
+            set { ViewState["SelectedStartDate"] = value; }
+        }
         public bool IncludeExpiredGroups
         {
             get => (ViewState["IncludeExpiredGroups"] != null) ? (bool)ViewState["IncludeExpiredGroups"] : true;
@@ -193,6 +198,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 var rowIndex = gridView.SelectedIndex;
                 BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
                 SelectedGroupMasterId = Convert.ToInt32(gridView.SelectedRow.Cells[(int)RowIndex.GroupMasterID].Text);
+                SelectedStartDate = Convert.ToDateTime(gridView.SelectedRow.Cells[(int)RowIndex.StartDate].Text);
                 SelectedIndexChanged?.Invoke(sender, e);
             }
             catch (Exception ex)

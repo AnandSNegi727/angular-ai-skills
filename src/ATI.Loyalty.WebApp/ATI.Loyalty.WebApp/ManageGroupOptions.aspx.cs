@@ -2,6 +2,7 @@
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.Enums;
+using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
@@ -256,6 +257,16 @@ namespace ATI.Loyalty.WebApp
         {
             get => (ViewState["SelectedBenefitAwards"] != null) ? (List<SearchAward>)ViewState["SelectedBenefitAwards"] : new List<SearchAward>();
             set => ViewState["SelectedBenefitAwards"] = value;
+        }
+        private List<SearchOffer> SelectedOffersInDB
+        {
+            get => (ViewState["SelectedOffersInDB"] != null) ? (List<SearchOffer>)ViewState["SelectedOffersInDB"] : new List<SearchOffer>();
+            set => ViewState["SelectedOffersInDB"] = value;
+        }
+        private List<SearchAward> SelectedAwardsInDB
+        {
+            get => (ViewState["SelectedAwardsInDB"] != null) ? (List<SearchAward>)ViewState["SelectedAwardsInDB"] : new List<SearchAward>();
+            set => ViewState["SelectedAwardsInDB"] = value;
         }
 
         public int GroupAttachmentFileSize
@@ -755,12 +766,12 @@ namespace ATI.Loyalty.WebApp
                     }
                     if (benefitOffers != null && benefitOffers.Count > 0)
                     {
-                        uc_AdvanceOfferSearch.SelectedOffers = SelectedBenefitOffers = benefitOffers.OrderBy(x => x.OfferName).ToList();
+                        uc_AdvanceOfferSearch.SelectedOffers = SelectedOffersInDB = SelectedBenefitOffers = benefitOffers.OrderBy(x => x.OfferName).ToList();
                         BindSelectedOffers(ToDataTable(uc_AdvanceOfferSearch.SelectedOffers));
                     }
                     if (benefitAwards != null && benefitAwards.Count > 0)
                     {
-                        uc_AdvanceAwardSearch.SelectedAwards = SelectedBenefitAwards = benefitAwards.OrderBy(x => x.AwardName).ToList();
+                        uc_AdvanceAwardSearch.SelectedAwards = SelectedAwardsInDB = SelectedBenefitAwards = benefitAwards.OrderBy(x => x.AwardName).ToList();
                         BindSelectedAwards(ToDataTable(uc_AdvanceAwardSearch.SelectedAwards));
                     }
                     rptConfigureBenefits.DataSource = dtConfigureBenefits;
@@ -1333,7 +1344,7 @@ namespace ATI.Loyalty.WebApp
                             divPrizeEvent.Visible = false;
                         }
                         else if (item.Text.IsIn(FixedBenefits.Rewards.GetDisplayName()))
-                        { 
+                        {
                             IEnumerable<GroupBalance> groupBalances = BucketApiHandler.ApiAccess.GetGroupBalance(new Models.BO.Group.GroupBalanceRequest()
                             {
                                 TransactionTypeName = String.Empty,
@@ -1352,7 +1363,7 @@ namespace ATI.Loyalty.WebApp
                                 ddlRewards.ClearSelection();
                                 divRewards.Visible = false;
                             }
-                           
+
                         }
                     }
                     if (selectedCount == 0)
@@ -1364,7 +1375,7 @@ namespace ATI.Loyalty.WebApp
                         if(!giveWarningMessageForRewards)
                         {
                             lblErrorMessage.Text = string.Empty;
-                        }                       
+                        }
                         if (AddBenefitPermission)
                             btnSave.Enabled = true;
                     }
@@ -1408,8 +1419,9 @@ namespace ATI.Loyalty.WebApp
         protected void btnSave_Click(object sender, EventArgs e)
         {
             List<int> previousBenfits = this.GroupSelectedBenefit;
+            DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
             if (ValidateControls())
-            {             
+            {
                 GroupOptionBenefitRequest groupOptionBenefitRequestRemove = new GroupOptionBenefitRequest();
                 IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
                 if (SelectedBenefits.Count > 0)
@@ -1435,6 +1447,19 @@ namespace ATI.Loyalty.WebApp
                             {
                                 groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(award.AwardId) });
                             }
+                            if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                            {
+                                var removedAwards = SelectedAwardsInDB?.Where(p => !SelectedBenefitAwards.Any(c => c.AwardId == p.AwardId)).ToList();
+                                if (removedAwards?.Count > 0)
+                                {
+                                    //Set a bool to call api later
+                                }
+                                var addedAwards = SelectedBenefitAwards?.Where(p => !SelectedAwardsInDB.Any(c => c.AwardId == p.AwardId)).ToList();
+                                if (addedAwards?.Count > 0)
+                                {
+                                    //Set a bool to call api later
+                                }
+                            }
                         }
                         //Add Discount
                         else if (item.BenefitName.IsIn(FixedBenefits.Discounts.GetDisplayName()) && lstDiscounts.SelectedItem != null)
@@ -1455,8 +1480,20 @@ namespace ATI.Loyalty.WebApp
                             {
                                 groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(offer.OfferMasterId) });
                             }
+                            if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                            {
+                                var removedOffers = SelectedOffersInDB?.Where(p => !SelectedBenefitOffers.Any(c => c.OfferMasterId == p.OfferMasterId)).ToList();
+                                if (removedOffers?.Count > 0)
+                                {
+                                    //Set a bool to call api later
+                                }
+                                var addedOffers = SelectedBenefitOffers?.Where(p => !SelectedOffersInDB.Any(c => c.OfferMasterId == p.OfferMasterId)).ToList();
+                                if (addedOffers?.Count > 0)
+                                {
+                                    //Set a bool to call api later
+                                }
+                            }
                         }
-
                         //Add Evnt block
                         else if (item.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
                         {
@@ -1534,6 +1571,8 @@ namespace ATI.Loyalty.WebApp
                     groupOptionBenefitRequest.GroupMasterIDs = new List<int>() { group.GroupMasterID };
                     groupOptionBenefitRequest.IsMultiGroupAllowed = false;
                     var res = ApiHelper.RestApiAccess.AddGroupOptionBenefits(groupOptionBenefitRequest);
+                    SelectedAwardsInDB = SelectedBenefitAwards;
+                    SelectedOffersInDB = SelectedBenefitOffers;
                     lblErrorMessage.Text = Localize("SAVE_MESSAGE");
                     lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                     //This will be used to Show/Hide GroupBalanceRundown tab 
@@ -1577,6 +1616,10 @@ namespace ATI.Loyalty.WebApp
                         bool isRemoved = ApiHelper.RestApiAccess.RemoveGroupOptionBenefits(group.GroupMasterID, String.Join(",", groupOptionBenefitRequestRemove.GroupBenefits.Select(x => x.BenefitID).ToList()), out string errorMessage);
                         if (isRemoved)
                         {
+                            if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                            {
+                                //RemoveAPI
+                            }
                             lblErrorMessage.Text = Localize("SAVE_MESSAGE");
                             lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                         }
@@ -1597,7 +1640,12 @@ namespace ATI.Loyalty.WebApp
                 EventBlockDetails = null;
             }
         }
-
+        private DateTime GetCurrentDefaultPropertyDateTime()
+        {
+            long propID = Convert.ToInt64(Session["DefaultProp"]);
+            var currentPropertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
+            return currentPropertyDateTime;
+        }
         protected void btnConfigureBenefits_Click(object sender, EventArgs e)
         {
         }
@@ -1909,7 +1957,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         private void BindEventBlockGrid(DataTable dt)
-        {           
+        {
             EventBlockGrid.ActionText = Localize("DELETE");
             EventBlockGrid.DataSource = null;
             EventBlockGrid.DataSource = dt;
@@ -3404,7 +3452,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         selectedAttachmentToDownload = _groupAttachmentToDownload.FirstOrDefault();
                     }
-                }                
+                }
 
                 byte[] bytes = selectedAttachmentToDownload.FileBinary;
                 var fileName = selectedAttachmentToDownload.FileName;
@@ -3757,8 +3805,11 @@ namespace ATI.Loyalty.WebApp
                 IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
                 selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == Benefits?.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.TransportationManagement.GetDisplayName())).BenefitID).ToList();
                 List<TourDetailsEntity> scheduledTours = new List<TourDetailsEntity>();
-                DataTable dt = new ScheduledTourDAL().GetScheduledTourSummaryForGroups(new TourSearchCriteria { StartDate = GroupStartDate.Value.Date.AddHours(0).AddMinutes(0).AddSeconds(0), EndDate = GroupEndDate.Value.Date.AddHours(23).AddMinutes(59).AddSeconds(59)
-            });
+                DataTable dt = new ScheduledTourDAL().GetScheduledTourSummaryForGroups(new TourSearchCriteria
+                {
+                    StartDate = GroupStartDate.Value.Date.AddHours(0).AddMinutes(0).AddSeconds(0),
+                    EndDate = GroupEndDate.Value.Date.AddHours(23).AddMinutes(59).AddSeconds(59)
+                });
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     scheduledTours = (from DataRow dr in dt.Rows
@@ -3785,10 +3836,10 @@ namespace ATI.Loyalty.WebApp
                         if (benefit.OtherBenefitTypeID != null && benefit.OtherBenefitTypeID.HasValue)
                             TourIdsToAdd.Add(benefit.OtherBenefitTypeID.Value);
                     }
-                     TourIdsToAdd = TourIdsToAdd.Distinct().ToList();
+                    TourIdsToAdd = TourIdsToAdd.Distinct().ToList();
                 }
                 var sortedTours = new List<TourDetailsEntity>();
-                
+
                 if(TourIdsToAdd?.Any() == true)
                 {
                     foreach (var plan in TourIdsToAdd)

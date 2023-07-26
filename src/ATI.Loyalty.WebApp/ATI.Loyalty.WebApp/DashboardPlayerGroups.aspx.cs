@@ -7,12 +7,14 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Ati.Buckets.Models.Messages;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
@@ -29,7 +31,13 @@ namespace ATI.Loyalty.WebApp
         private readonly GroupManager _objManager = new GroupManager();
         private GroupPermissionInfo _objGroupPermission;
         private SessionInfo _objSessionInfo;
+        private const string GroupBenefits = "tx.groupbenefits";
         long playerId = 0;
+        private DateTime GridSelectedDateTime
+        {
+            get => (DateTime)ViewState["GridSelectedDateTime"];
+            set => ViewState["GridSelectedDateTime"] = value;
+        }
         #endregion Variables, Properties & Objects
 
         protected void Page_Load(object sender, EventArgs e)
@@ -100,6 +108,19 @@ namespace ATI.Loyalty.WebApp
                 };
                 var patrons = new List<Patron>() { patron };
                 bool result = ApiHelper.RestApiAccess.AddPlayersToGroup(uc_GroupSearchView.SelectedGroupMasterId, patrons, out errorMessage);
+                if (uc_GroupSearchView.SelectedStartDate != DateTime.MinValue  && uc_GroupSearchView.SelectedStartDate <= currentPropertyDateTime.Date)
+                {
+                    LoggingManager.WriteInfo("Starting process for for sending request for assigning group benefits to player");
+                    GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
+                    benefitsAssignmentRequest.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                    benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+                    benefitsAssignmentRequest.CurrentDate = currentPropertyDateTime;
+                    benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+                    benefitsAssignmentRequest.GroupMasterID = uc_GroupSearchView.SelectedGroupMasterId;
+                    benefitsAssignmentRequest.RemoveGroupBenefits = false;
+                    ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
+                    LoggingManager.WriteInfo("Finished process for sending request for assigning group benefits to player");
+                }
                 ShowActionMessage(isAdd: true, result: result, message: errorMessage);
                 ShowActiveGroups();
                 upDashboardGroup.Update();
@@ -230,6 +251,7 @@ namespace ATI.Loyalty.WebApp
                 var row = gridView.SelectedRow;
                 var rowIndex = gridView.SelectedIndex;
                 hdnSelectedGroupId.Value = row.Cells[(int)PlayerGroupRowIndex.GroupMasterID].Text;
+                GridSelectedDateTime = Convert.ToDateTime(row.Cells[(int)PlayerGroupRowIndex.StartDate].Text);
                 if (row.RowIndex == rowIndex)
                 {
                     row.BackColor = ColorTranslator.FromHtml("#A1DCF2");
@@ -411,6 +433,20 @@ namespace ATI.Loyalty.WebApp
         {
             string errorMessage;
             bool result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(Convert.ToInt32(hdnSelectedGroupId.Value), Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]), out errorMessage);
+            DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]));
+            if (GridSelectedDateTime != null && GridSelectedDateTime <= currentPropertyDateTime.Date)
+            {
+                LoggingManager.WriteInfo("Starting process for for sending request for removing group benefits from player");
+                GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
+                benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+                benefitsAssignmentRequest.CurrentDate = currentPropertyDateTime;
+                benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+                benefitsAssignmentRequest.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                benefitsAssignmentRequest.GroupMasterID = Convert.ToInt32(hdnSelectedGroupId.Value);
+                benefitsAssignmentRequest.RemoveGroupBenefits = true;
+                ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
+                LoggingManager.WriteInfo("Finished process for for sending request for removing group benefits from player");
+            }
             ShowActionMessage(isAdd: false,result: result,message: errorMessage);
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ManagePlayerGroups", "HideWarningModalPatron();", true);
             BindPlayerAssociatedGroups(isResetErrorMessage: false);
