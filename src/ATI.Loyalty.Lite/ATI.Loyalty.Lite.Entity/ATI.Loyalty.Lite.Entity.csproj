@@ -301,6 +301,7 @@
     <Compile Include="EarningRatingOtherDetail.cs" />
     <Compile Include="Enum\OverRideType.cs" />
     <Compile Include="Enum\TransactionType.cs" />
+	<Compile Include="GroupModel.cs" />
     <Compile Include="IEarningRatingDetail.cs" />
     <Compile Include="EarningRatingSlotDetail.cs" />
     <Compile Include="EarningRatingTableDetail.cs" />

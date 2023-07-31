@@ -11065,8 +11065,21 @@ namespace ATI.Loyalty.Lite.Service
         {
             bool result = false;
             errorMessage = string.Empty;
-            RestApiHelper restApiAccessLayer = AtiBackendApiHelper.AccessApi(sessionUserId);
-            restApiAccessLayer.DeletePlayerFromGroup(groupMasterId, playerIds, out errorMessage);
+            try
+            {
+                RestApiHelper restApiAccessLayer = AtiBackendApiHelper.AccessApi(sessionUserId);
+                result = restApiAccessLayer.DeletePlayerFromGroup(groupMasterId, playerIds, out errorMessage);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }                        
             return result;
         }
         #endregion
