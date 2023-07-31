@@ -3160,12 +3160,15 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         DateTimeOffset? GetPropertyTimeZoneDate(string timeZone, DateTime dateTime);
 
         [OperationContract]
-        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate);
+        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool active);
 
         [OperationContract]
         IEnumerable<ContactVerificationResponse> GetSugguestedContactsFromAPI(int sessionUserId, List<VerificationQueryParams> verificationQuery);
 
         [OperationContract]
         List<ContactVerificationStatus> GetContactVerificationStatus();
+
+        [OperationContract]
+        bool DeletePlayerFromGroup(int groupMasterId, string playerIds, long sessionUserId, out string errorMessage);
     }
 }

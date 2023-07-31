@@ -11379,12 +11379,12 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return ds;
         }
 
-        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool active)
         {
             List<PlayerGroupParticipationFlags> result = new List<PlayerGroupParticipationFlags>();
             try
             {
-                result = ATILoyaltyLiteService.GetPlayerGroupParticipationFlags(playerId, todayDate);
+                result = ATILoyaltyLiteService.GetPlayerGroupParticipationFlags(playerId, todayDate, active);
             }
             catch (Exception ex)
             {
@@ -11413,6 +11413,21 @@ namespace ATI.Loyalty.Lite.Client.Manager
             try
             {
                 result = ATILoyaltyLiteService.GetContactVerificationStatus();
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetContactVerificationStatus :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        public bool DeletePlayerFromGroup(int groupMasterId, string playerIds, out string errorMessage)
+        {
+            bool result = false;
+            errorMessage = string.Empty;
+            try
+            {
+                result = ATILoyaltyLiteService.DeletePlayerFromGroup(groupMasterId, playerIds, LoggedInUserId, out errorMessage);
             }
             catch (Exception ex)
             {

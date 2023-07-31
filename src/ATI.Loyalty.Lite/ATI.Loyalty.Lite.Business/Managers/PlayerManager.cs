@@ -21,9 +21,9 @@ namespace ATI.Loyalty.Lite.Business
             return _playerDal.AdjustPlayerTier(playerID, tierID, reasonID, locktypeID, txtdate, strUserName, sourcePropertyID, userId, authorizerID, propCode);
         }
 
-        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool active)
         {
-            return _playerDal.GetPlayerGroupParticipationFlags(playerId, todayDate);
+            return _playerDal.GetPlayerGroupParticipationFlags(playerId, todayDate, active);
         }
     }
 }

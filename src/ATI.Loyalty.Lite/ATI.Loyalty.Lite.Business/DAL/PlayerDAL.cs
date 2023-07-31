@@ -88,7 +88,7 @@ namespace ATI.Loyalty.Lite.Business.DAL
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <returns></returns>
-        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool active)
         {
             List<PlayerGroupParticipationFlags> lstPlayerGroupFlags = new List<PlayerGroupParticipationFlags>();
 
@@ -100,7 +100,7 @@ namespace ATI.Loyalty.Lite.Business.DAL
                     {
                         command.Parameters.AddWithValue("@PlayerID", playerId);
                         command.Parameters.AddWithValue("@EndDate", todayDate);
-                        command.Parameters.AddWithValue("@Active", true);
+                        command.Parameters.AddWithValue("@Active", active);
                         command.Connection = conn;
                         command.Connection.Open();
                         command.CommandText = "Player.usp_GroupMasterByPlayer_sel";

@@ -4,16 +4,157 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
+             xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <Border Name="DialogPanel" Width="700" Height="500" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="1" Background="#FFD0D0D0" Grid.Column="0">
+        <Grid.Resources>
+            <Style x:Key="ColumnColor" TargetType="ContentControl">
+                <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+            </Style>
+        </Grid.Resources>
+        <Border Name="DialogPanel" Width="700" Height="600" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="1" Background="#FFD0D0D0" Grid.Column="0">
             <StackPanel>
                 <Grid Background="{DynamicResource TitleBackGroundColor}">
-                    <TextBlock Name="DialogPlayerIDLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="10,0,0,0" FontWeight="Bold" >PLAYER GROUPS //Page under Development</TextBlock>
+                    <TextBlock Name="DialogPlayerIDLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="10,0,0,0" FontWeight="Bold" >PLAYER GROUPS</TextBlock>
                     <Button Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click"  Grid.Column="1" Style="{StaticResource CloseButtonStyle}">
                     </Button>
                 </Grid>
+
+                <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="1 1 1 1" Background="GhostWhite">
+                    <CheckBox Name="ActiveCheckBox" Content="Active" VerticalAlignment="Center" Margin="5 0 0 0" Click="ActiveCheckBox_Click" IsChecked="True"/>
+                    <!--<CheckBox x:Name="ActiveCheckBox" Width="103" FontSize="9" VerticalContentAlignment="Center" FontWeight="Black" Margin="4,3,0,0" Content="Active" Checked="ActiveCheckBox_Checked" HorizontalAlignment="Left" />-->
+                    <Button x:Name="AddActiveGroupBtn" Content="Add Active Group" Click="AddActiveGroupBtn_Click"  Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Height="25" Width="100" HorizontalAlignment="Right" Margin="530 3 30 10"/>
+                </StackPanel>
+
+                <!--<StackPanel>
+                    <DataGrid AutoGenerateColumns="False" Height="271" HorizontalAlignment="Center" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled" 
+                                    Margin="0,10,0,0" Name="PlayerGroupDataGrid" Width="600" 
+                                    IsReadOnly="True" RowHeaderWidth="0" ScrollViewer.CanContentScroll="False" >
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="GroupMasterID" Binding="{Binding Path=GroupMasterID}" Visibility="Hidden">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="ContentControl">
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Group Name" Binding="{Binding Path=GroupName}" Width="155">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="Margin" Value="0,0,0,0"/>
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding GroupName}" />
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Group Type" Binding="{Binding Path=GroupTypeName}" Width="120">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding GroupTypeName}" />
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Start Date" Binding="{Binding Path=StartDate}" Width="110">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding StartDate}" />
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="End Date" Binding="{Binding Path=EndDate}" Width="110">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding EndDate}" />
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
+
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Status" Binding="{Binding Path=Status}" Width="105">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding Status}" />
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
+
+                            </DataGridTextColumn>
+
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>-->
+
+                <StackPanel x:Name="PlayerGroupSp">
+
+                    <ig:XamGrid  Background="GhostWhite" x:Name="PlayerGroupDataGrid"
+                  SelectedRowsCollectionChanged="PlayerGroupDataGrid_SelectedRowsCollectionChanged" Margin="0,0,0,0"
+                  Height="460" VerticalAlignment="Top" Width="700"   AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="40" >
+
+                        <ig:XamGrid.SelectionSettings>
+                            <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
+                        </ig:XamGrid.SelectionSettings>
+                        <ig:XamGrid.Columns>
+                            <ig:TextColumn Key="GroupMasterID" HeaderText="GroupMasterID" Visibility="Hidden" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="GroupName" HeaderText="Group Name" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="GroupTypeName" HeaderText="Group Type" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="StartDate" HeaderText="Start Date" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="EndDate" HeaderText="End Date" IsReadOnly="True" Width="55" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="Status" HeaderText="Status" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                        </ig:XamGrid.Columns>
+                        <!--<ig:XamGrid.EditingSettings>
+                            <ig:EditingSettings AllowEditing="Cell" IsMouseActionEditingEnabled="DoubleClick" IsEnterKeyEditingEnabled="True" IsF2EditingEnabled="True" IsOnCellActiveEditingEnabled="False" />
+                        </ig:XamGrid.EditingSettings>-->
+                        <ig:XamGrid.PagerSettings>
+                            <ig:PagerSettings AllowPaging="Bottom" PageSize="10"  />
+                        </ig:XamGrid.PagerSettings>
+                        <ig:XamGrid.SortingSettings>
+                            <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                        </ig:XamGrid.SortingSettings>
+                    </ig:XamGrid>
+
+                    <Button x:Name="DeletePlayerGroupBtn" Content="Delete Player Group" Click="DeletePlayerGroupBtn_Click"  Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Height="25" Width="120" HorizontalAlignment="Right" Margin="500 3 30 10"/>
+                </StackPanel>
+
             </StackPanel>
         </Border>
     </Grid>

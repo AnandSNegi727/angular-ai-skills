@@ -19673,6 +19673,6 @@ namespace ATI.Loyalty.Lite.Business
                 LogError(objErr);
             }
             return lstObjContactVerificationStatus;
-        }
+        }        
     }
 }

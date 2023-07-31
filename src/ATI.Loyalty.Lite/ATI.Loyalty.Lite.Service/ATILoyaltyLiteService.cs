@@ -10880,12 +10880,12 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         [OperationBehavior]
-        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool active)
         {
             List<PlayerGroupParticipationFlags> output = new List<PlayerGroupParticipationFlags>();
             try
             {
-                output = _playerManager.GetPlayerGroupParticipationFlags(playerId, todayDate);
+                output = _playerManager.GetPlayerGroupParticipationFlags(playerId, todayDate, active);
             }
             catch (Exception ex)
             {
@@ -11059,6 +11059,15 @@ namespace ATI.Loyalty.Lite.Service
                 ATILoyaltyLiteDataAccess.LogError(objErr);
             }
             return output;
+        }
+
+        public bool DeletePlayerFromGroup(int groupMasterId, string playerIds, long sessionUserId, out string errorMessage)
+        {
+            bool result = false;
+            errorMessage = string.Empty;
+            RestApiHelper restApiAccessLayer = AtiBackendApiHelper.AccessApi(sessionUserId);
+            restApiAccessLayer.DeletePlayerFromGroup(groupMasterId, playerIds, out errorMessage);
+            return result;
         }
         #endregion
     }
