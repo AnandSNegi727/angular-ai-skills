@@ -14750,7 +14750,7 @@ namespace ATI.Loyalty.Lite.Business
             try
             {
                 var objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
-                objPin.connectionString = System.Configuration.ConfigurationManager.ConnectionStrings[Constants.SIDECAR_DATABASE_CONNECTION_KEY].ConnectionString;
+                objPin.ConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings[Constants.SIDECAR_DATABASE_CONNECTION_KEY].ConnectionString;
                 objPin.PlayerID = PlayerId;
                 objPin.EncryptionKey = EncryptionKey;
                 objPin.PropertyID = DefaultProprtyId;
@@ -17585,7 +17585,7 @@ namespace ATI.Loyalty.Lite.Business
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
-                objPin.connectionString = db.ConnectionString;
+                objPin.ConnectionString = db.ConnectionString;
                 objPin.PlayerID = playerID;
                 objPin.EncryptionKey = encryptionKey;
                 objPin.GetPin();

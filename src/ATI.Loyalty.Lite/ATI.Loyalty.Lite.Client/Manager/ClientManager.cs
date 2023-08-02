@@ -48,6 +48,8 @@ using Model = ATI.Loyalty.Common.Shared.WPFCommonSupport.Models;
 using PropertyInfo = ATI.Loyalty.Lite.Entity.PropertyInfo;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using ATI.EAPI.Entities.Verification;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.Models.BO.Filter.Group;
 
 namespace ATI.Loyalty.Lite.Client.Manager
 {
@@ -1472,6 +1474,8 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public static bool IsIdImageScanEnabled { get; set; } = false;
 
         public static List<Offer> allOffer { get; set; }
+
+        public static List<GroupModel> allGroup { get; set; }
 
         /// <summary>
         /// Initializes the <see cref="ClientManager" /> class.
@@ -11435,6 +11439,49 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             return result;
         }
+
+        public List<Group> GetGroups(GroupFilter groupFilter)
+        {
+            List<Group> result = new List<Group>();
+            try
+            {
+                result = ATILoyaltyLiteService.GetGroups(groupFilter, LoggedInUserId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerGroupParticipationFlags :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        public List<GroupType> GetGroupTypes(GroupTypeFilter groupTypeFilter)
+        {
+            List<GroupType> result = new List<GroupType>();
+            try
+            {
+                result = ATILoyaltyLiteService.GetGroupTypes(groupTypeFilter, LoggedInUserId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerGroupParticipationFlags :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        public PlayerValid IsPlayerValid(long? PlayerId, string UniversalPlayerId)
+        {
+            PlayerValid validResult = null;
+            try
+            {
+                validResult = ATILoyaltyLiteService.IsPlayerValid(PlayerId, UniversalPlayerId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerGroupParticipationFlags :: " + ex.ToString());
+            }
+            return validResult;
+        }
+
     }
 
     /// <summary>

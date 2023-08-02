@@ -1,3 +1,4 @@
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Lite.Business.DAL;
 using ATI.Loyalty.Lite.Business.DAL.Interfaces;
 using ATI.Loyalty.Lite.Business.Interface;
@@ -24,6 +25,11 @@ namespace ATI.Loyalty.Lite.Business
         public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool active)
         {
             return _playerDal.GetPlayerGroupParticipationFlags(playerId, todayDate, active);
+        }
+
+        public PlayerValid IsPlayerValid(long? PlayerId, string UniversalPlayerId)
+        {
+            return _playerDal.usp_playerValid_sel(PlayerId, UniversalPlayerId);
         }
     }
 }
