@@ -328,7 +328,7 @@
                                         <ig:TextColumn Key="RedemptionDateTime" HeaderText="Redemption DateTime" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                         <ig:TextColumn Key="RedemptionAmountPresentation" HeaderText="Redemption Amount" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                         <ig:TextColumn Key="PropertyName" HeaderText="Redeem Property" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                        <ig:TextColumn Key="OutletName" HeaderText="Outlet Name/EGM ID" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                        <ig:TextColumn Key="OutletName" HeaderText="Outlet Name/Asset Number" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                         <ig:TextColumn Key="Voided" HeaderText="Void" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                     </ig:ColumnLayout.Columns>
                                 </ig:ColumnLayout>
