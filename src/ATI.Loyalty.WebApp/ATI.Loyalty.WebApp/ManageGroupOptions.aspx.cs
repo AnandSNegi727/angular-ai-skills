@@ -2,6 +2,7 @@
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.Enums;
+using Ati.Buckets.Models.Messages;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
@@ -41,6 +42,7 @@ namespace ATI.Loyalty.WebApp
     public partial class ManageGroupOptions : BasePage
     {
         #region CommonConstants
+        private const string GroupBenefits = "tx.groupbenefits";
         private const string CONFIGURE = "Configure";
         private const string FIELD_ID = "ID";
         private const string FIELD_NAME = "Name";
@@ -1418,6 +1420,14 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
+            DataTable dtAddBenefits = new DataTable();
+            dtAddBenefits.Columns.Add("BenefitID", typeof(int));
+            dtAddBenefits.Columns.Add("OtherBenefitTypeID", typeof(long));
+            dtAddBenefits.Columns.Add("GroupMultiplier", typeof(decimal));
+            DataTable dtRemoveBenefits = new DataTable();
+            dtRemoveBenefits.Columns.Add("BenefitID", typeof(int));
+            dtRemoveBenefits.Columns.Add("OtherBenefitTypeID", typeof(long));
+            dtRemoveBenefits.Columns.Add("GroupMultiplier", typeof(decimal));
             List<int> previousBenfits = this.GroupSelectedBenefit;
             DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
             if (ValidateControls())
@@ -1452,12 +1462,13 @@ namespace ATI.Loyalty.WebApp
                                 var removedAwards = SelectedAwardsInDB?.Where(p => !SelectedBenefitAwards.Any(c => c.AwardId == p.AwardId)).ToList();
                                 if (removedAwards?.Count > 0)
                                 {
-                                    //Set a bool to call api later
+
+                                    dtRemoveBenefits = BuildDataTableForRemovalAndAssignment(dtRemoveBenefits,removedAwards.Select(x => x.AwardId).ToList(), item.BenefitID);
                                 }
                                 var addedAwards = SelectedBenefitAwards?.Where(p => !SelectedAwardsInDB.Any(c => c.AwardId == p.AwardId)).ToList();
                                 if (addedAwards?.Count > 0)
                                 {
-                                    //Set a bool to call api later
+                                    dtAddBenefits = BuildDataTableForRemovalAndAssignment(dtAddBenefits,addedAwards.Select(x => x.AwardId).ToList(), item.BenefitID);
                                 }
                             }
                         }
@@ -1485,12 +1496,12 @@ namespace ATI.Loyalty.WebApp
                                 var removedOffers = SelectedOffersInDB?.Where(p => !SelectedBenefitOffers.Any(c => c.OfferMasterId == p.OfferMasterId)).ToList();
                                 if (removedOffers?.Count > 0)
                                 {
-                                    //Set a bool to call api later
+                                    dtRemoveBenefits = BuildDataTableForRemovalAndAssignment(dtRemoveBenefits,removedOffers.Select(x => x.OfferMasterId).ToList(), item.BenefitID);
                                 }
                                 var addedOffers = SelectedBenefitOffers?.Where(p => !SelectedOffersInDB.Any(c => c.OfferMasterId == p.OfferMasterId)).ToList();
                                 if (addedOffers?.Count > 0)
                                 {
-                                    //Set a bool to call api later
+                                    dtAddBenefits = BuildDataTableForRemovalAndAssignment(dtAddBenefits,addedOffers.Select(x => x.OfferMasterId).ToList(), item.BenefitID);
                                 }
                             }
                         }
@@ -1571,6 +1582,15 @@ namespace ATI.Loyalty.WebApp
                     groupOptionBenefitRequest.GroupMasterIDs = new List<int>() { group.GroupMasterID };
                     groupOptionBenefitRequest.IsMultiGroupAllowed = false;
                     var res = ApiHelper.RestApiAccess.AddGroupOptionBenefits(groupOptionBenefitRequest);
+              
+                    if (dtAddBenefits != null && dtAddBenefits.Rows.Count > 0)
+                    {
+                        GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, dtAddBenefits);
+                    }
+                    if (dtRemoveBenefits != null && dtRemoveBenefits.Rows.Count > 0)
+                    {
+                        GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, dtAddBenefits,true);
+                    }
                     SelectedAwardsInDB = SelectedBenefitAwards;
                     SelectedOffersInDB = SelectedBenefitOffers;
                     lblErrorMessage.Text = Localize("SAVE_MESSAGE");
@@ -1618,7 +1638,18 @@ namespace ATI.Loyalty.WebApp
                         {
                             if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
                             {
-                                //RemoveAPI
+                                DataTable dt = new DataTable();
+                                dt.Columns.Add("BenefitID", typeof(int));
+                                dt.Columns.Add("OtherBenefitTypeID", typeof(long));
+                                dt.Columns.Add("GroupMultiplier", typeof(decimal));
+                                foreach(var benefitId in groupOptionBenefitRequestRemove?.GroupBenefits?.Select(x => x.BenefitID).ToList())
+                                {
+                                    dt.Rows.Add(benefitId, null, null);
+                                }
+                                if(dt.Rows.Count > 0)
+                                {
+                                    GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, dt, true);
+                                }
                             }
                             lblErrorMessage.Text = Localize("SAVE_MESSAGE");
                             lblErrorMessage.ForeColor = System.Drawing.Color.Green;
@@ -1639,6 +1670,29 @@ namespace ATI.Loyalty.WebApp
                 TourIdsToAdd = null;
                 EventBlockDetails = null;
             }
+        }
+        private void GroupBenefitsAssignRemove(DateTime currentDate, int groupMasterId, DataTable dt, bool isRemove = false)
+        {
+            LoggingManager.WriteInfo($"Starting process for for sending request for assign/remove");
+            GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
+            benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+            benefitsAssignmentRequest.CurrentDate = currentDate;
+            benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+            benefitsAssignmentRequest.GroupMasterID = groupMasterId;
+            benefitsAssignmentRequest.RemoveGroupBenefits = isRemove;
+            benefitsAssignmentRequest.BenefitsEntity = dt;
+            ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
+            LoggingManager.WriteInfo("Finished process for for sending request for assigning group offers");
+
+        }
+
+        private DataTable BuildDataTableForRemovalAndAssignment(DataTable dt, List<long> entityIds, int benefitId)
+        {          
+            foreach(var entityId in entityIds)
+            {
+                dt.Rows.Add(benefitId, entityId, null);
+            }
+            return dt;
         }
         private DateTime GetCurrentDefaultPropertyDateTime()
         {
