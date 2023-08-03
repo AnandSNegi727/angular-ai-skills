@@ -700,13 +700,13 @@
                                                                     <asp:TemplateField>
                                                                         <HeaderTemplate>
                                                                             <div class="row">
-                                                                                <div class="col text-center">
+                                                                                <div class="col text-center" title="<%= Globalize("AssetNumberMessage") %>">
                                                                                     <%= Localize("REDEEMED_OUTLET") %>
                                                                                 </div>
                                                                             </div>
                                                                         </HeaderTemplate>
                                                                         <ItemTemplate>
-                                                                            <asp:Label ID="lblOutletName" runat="server" Text='<%# Eval("OutletName").ToString()%>'>
+                                                                            <asp:Label ID="lblOutletName"  runat="server" Text='<%# Eval("OutletName").ToString()%>'>
                                                                         <%# Eval("OutletName").ToString()%>
                                                                             </asp:Label>
                                                                         </ItemTemplate>
