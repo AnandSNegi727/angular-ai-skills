@@ -149,7 +149,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         private static List<EbBucketView.BucketViewInfo> _allBucketViews;
         private static List<EbBucketView.BucketViewInfo> _dCompBucketViews;
         private static List<BO.Transactions.PlayerFrozenBucket> _frozenBuckets;
-
+        private static List<GroupType> _groupTypes;
 
         public static void ResetCache()
         {
@@ -163,6 +163,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             _compLimits = null;
             _outlets = null;
             _frozenBuckets = null;
+            _groupTypes = null;
         }
 
         /// <summary>
@@ -1476,6 +1477,18 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public static List<Offer> allOffer { get; set; }
 
         public static List<GroupModel> allGroup { get; set; }
+
+        public static List<GroupType> groupTypes {
+            get
+            {
+                if (_groupTypes.IsNullOrEmpty())
+                {
+                    ClientManager clientManager = new ClientManager();
+                    _groupTypes = clientManager.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active = true });                    
+                }
+                return _groupTypes;
+            }
+        }
 
         /// <summary>
         /// Initializes the <see cref="ClientManager" /> class.
