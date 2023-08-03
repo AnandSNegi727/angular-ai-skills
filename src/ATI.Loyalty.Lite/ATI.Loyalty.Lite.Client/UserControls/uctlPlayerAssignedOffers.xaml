@@ -328,7 +328,16 @@
                                         <ig:TextColumn Key="RedemptionDateTime" HeaderText="Redemption DateTime" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                         <ig:TextColumn Key="RedemptionAmountPresentation" HeaderText="Redemption Amount" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                         <ig:TextColumn Key="PropertyName" HeaderText="Redeem Property" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                        <ig:TextColumn Key="OutletName" HeaderText="Outlet Name/Asset Number" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                        <ig:TextColumn Key="OutletName" HeaderText="Outlet Name/Asset Number" IsReadOnly="True">
+                                            <ig:TextColumn.HeaderStyle>
+                                                <Style TargetType="ContentControl">
+                                                    <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                    <Setter Property="ToolTip" Value="For Oasis Versions below 15.1 Asset Number will display SlotMastID"/>
+                                                </Style>
+                                            </ig:TextColumn.HeaderStyle>
+                                        </ig:TextColumn>
                                         <ig:TextColumn Key="Voided" HeaderText="Void" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                     </ig:ColumnLayout.Columns>
                                 </ig:ColumnLayout>
