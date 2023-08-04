@@ -343,8 +343,8 @@ namespace ATI.Loyalty.WebApp
 
             if (!lstBlockDetails.IsNullOrEmpty())
             {
-                uc_GroupSearchView.StartDate = lstBlockDetails[0].ScheduleStartTime.ToString("d", CultureInfo.InvariantCulture);
-                uc_GroupSearchView.EndDate = lstBlockDetails[0].ScheduleEndTime.ToString("d", CultureInfo.InvariantCulture);
+                uc_GroupSearchView.StartDate = lstBlockDetails?[0].ScheduleStartTime.ToString("d", CultureInfo.InvariantCulture);
+                uc_GroupSearchView.EndDate = lstBlockDetails?[0].ScheduleEndTime.ToString("d", CultureInfo.InvariantCulture);
             }
 
             BindWaitingList();
