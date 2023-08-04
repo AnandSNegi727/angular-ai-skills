@@ -156,8 +156,8 @@ namespace ATI.Loyalty.WebApp
                         var buckets = BucketApiHandler.ApiAccess.GetAllExtendedBuckets(true);
                         var bucketInfo = BucketInfo = buckets?.FirstOrDefault(y => y.ID == bucket.Id);
 
-                        DataPrecision = bucketInfo?.DataPrecision;
-                        CurrencySymbol = bucketInfo?.CurrencySymbol;
+                        DataPrecision = bucketInfo!= null ? bucketInfo.DataPrecision : (short)0;
+                        CurrencySymbol = bucketInfo !=null ? bucketInfo.CurrencySymbol : String.Empty;
 
                     }
 
