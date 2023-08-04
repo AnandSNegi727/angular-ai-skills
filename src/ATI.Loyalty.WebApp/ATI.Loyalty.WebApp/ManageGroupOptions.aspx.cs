@@ -1589,7 +1589,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     if (dtRemoveBenefits != null && dtRemoveBenefits.Rows.Count > 0)
                     {
-                        GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, dtAddBenefits,true);
+                        GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, dtRemoveBenefits, true);
                     }
                     SelectedAwardsInDB = SelectedBenefitAwards;
                     SelectedOffersInDB = SelectedBenefitOffers;
