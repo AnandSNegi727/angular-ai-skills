@@ -3406,7 +3406,7 @@ namespace ATI.Loyalty.WebApp
             {
                 if (groupBenefitId > 0 && entityId > 0)
                 {
-                    var groupAttachmentslist = ApiHelper.RestApiAccess.GetGroupFileAttachments(groupBenefitId, entityId);
+                    var groupAttachmentslist = ApiHelper.RestApiAccess.GetGroupFileAttachments(groupBenefitId, entityId,null);
                     if (groupAttachmentslist != null && groupAttachmentslist.Any())
                     {
                         groupAttachments = groupAttachmentslist.ToList();
