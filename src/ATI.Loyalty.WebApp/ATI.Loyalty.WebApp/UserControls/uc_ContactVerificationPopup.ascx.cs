@@ -410,8 +410,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else
             {
-                remarks = verifiedContact.ErrorMessage;
-                resultCode = verifiedContact.ErrorCode;
+                remarks = verifiedContact?.ErrorMessage;
+                resultCode = verifiedContact?.ErrorCode;
             }
             return contactBuilder;
         }
@@ -449,14 +449,18 @@ namespace ATI.Loyalty.WebApp.UserControls
                         remarksCodeList = remarksCodeList.Where(x => !x.StartsWith(ADDRESS_ERROR_START_STRING)).ToList();
                     }
                 }
-                foreach (var code in remarksCodeList)
+                if(remarksCodeList != null && remarksCodeList.Any())
                 {
-                    var message = VerificationErrorCode.LoyaltyResultCodeMessages.Where(x => x.Key.Equals(code)).FirstOrDefault().Value;
-                    if (!string.IsNullOrWhiteSpace(message))
+                    foreach (var code in remarksCodeList)
                     {
-                        remarkBuilder.Append(message).AppendLine();
+                        var message = VerificationErrorCode.LoyaltyResultCodeMessages.Where(x => x.Key.Equals(code)).FirstOrDefault().Value;
+                        if (!string.IsNullOrWhiteSpace(message))
+                        {
+                            remarkBuilder.Append(message).AppendLine();
+                        }
                     }
                 }
+                
             }
             return remarkBuilder.ToString();
         }
@@ -487,8 +491,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else
             {
-                resultCode = verifiedContact.ErrorCode;
-                remarks = verifiedContact.ErrorMessage;
+                resultCode = verifiedContact?.ErrorCode;
+                remarks = verifiedContact?.ErrorMessage;
             }
             return contactBuilder;
         }
@@ -667,8 +671,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     catch (Exception ex)
                     {
-
-                        verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
+                        if(verificationResponse != null)
+                        {
+                            verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
+                        }                       
                         contactVerificationResponse.ErrorMessage = API_ERROR_GENERIC_MSSAGE;
                         contactVerificationResponse.VerificationResponse.ResultCode = API_GENERIC_ERROR_CODE;
                         contactVerificationResponse.VerificationResponse = verificationResponse;

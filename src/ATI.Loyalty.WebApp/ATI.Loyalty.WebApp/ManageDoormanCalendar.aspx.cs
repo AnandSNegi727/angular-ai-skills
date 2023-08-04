@@ -2280,7 +2280,6 @@ namespace ATI.Loyalty.WebApp
                 uc_GroupSearchView.GroupMasterIds.Remove(groupId);
                 uc_GroupSearchView.btnSearchResult_Click(null, null);
                 _selectedGroupModels.RemoveAll(x=> x.GroupMasterID.Equals(groupId));
-                _selectedGroupModels = _selectedGroupModels;
                 UpdateGroupDDL();
             }
             catch (Exception ex)
