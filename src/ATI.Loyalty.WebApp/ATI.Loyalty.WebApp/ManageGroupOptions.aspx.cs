@@ -415,7 +415,7 @@ namespace ATI.Loyalty.WebApp
                             if (eventMasterId != null)
                             {
                                 if (!(eventMasterId.Value.ToString() == ddlEvent.SelectedItem.Value)
-                                || !(EventScheduleId.Value.ToString() == ddlEBSchedule.SelectedItem.Value)
+                                || (EventScheduleId != null && !(EventScheduleId.Value.ToString() == ddlEBSchedule.SelectedItem.Value))
                                 || !(selectedBenefit.OtherBenefitTypeID == Convert.ToInt64(ddlBlock.SelectedItem.Value))
                                 )
                                 {
