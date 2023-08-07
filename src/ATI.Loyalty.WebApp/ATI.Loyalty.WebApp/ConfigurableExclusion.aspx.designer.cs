@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
-    
-    
-    public partial class ConfigurableExclusion {
-        
+namespace ATI.Loyalty.WebApp.ConfigurableExclusion
+{
+
+
+    public partial class ConfigurableExclusion
+    {
+
         /// <summary>
         /// lblConfigurableExclusion control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblConfigurableExclusion;
-        
+
         /// <summary>
         /// upExclusionGrid control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upExclusionGrid;
-        
+
         /// <summary>
         /// configuredExclusionGrid control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView configuredExclusionGrid;
-        
+
         /// <summary>
         /// gridSuccessMessage control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl gridSuccessMessage;
-        
+
         /// <summary>
         /// lblGridSuccessMessage control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblGridSuccessMessage;
-        
+
         /// <summary>
         /// gridWarningMessage control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl gridWarningMessage;
-        
+
         /// <summary>
         /// lblGridWarningMessage control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblGridWarningMessage;
-        
+
         /// <summary>
         /// gridErrorMessage control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl gridErrorMessage;
-        
+
         /// <summary>
         /// lblGridErrorMessage control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblGridErrorMessage;
-        
+
         /// <summary>
         /// upExclusionModal control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upExclusionModal;
-        
+
         /// <summary>
         /// lblExclusionName control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblExclusionName;
-        
+
         /// <summary>
         /// txtPlanName control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPlanName;
-        
+
         /// <summary>
         /// hdnTxtPlanName control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hdnTxtPlanName;
-        
+
         /// <summary>
         /// lblProperty control.
         /// </summary>
@@ -137,7 +139,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblProperty;
-        
+
         /// <summary>
         /// lstProperty control.
         /// </summary>
@@ -146,7 +148,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ListBox lstProperty;
-        
+
         /// <summary>
         /// lblDescription control.
         /// </summary>
@@ -155,7 +157,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblDescription;
-        
+
         /// <summary>
         /// txtDescription control.
         /// </summary>
@@ -164,7 +166,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtDescription;
-        
+
         /// <summary>
         /// lblExpiration control.
         /// </summary>
@@ -173,7 +175,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblExpiration;
-        
+
         /// <summary>
         /// lblTimeFrame control.
         /// </summary>
@@ -182,7 +184,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTimeFrame;
-        
+
         /// <summary>
         /// ddlTimeFrame control.
         /// </summary>
@@ -191,7 +193,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlTimeFrame;
-        
+
         /// <summary>
         /// lblTimeFrameValue control.
         /// </summary>
@@ -200,7 +202,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTimeFrameValue;
-        
+
         /// <summary>
         /// txtTimeFrameValue control.
         /// </summary>
@@ -209,7 +211,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtTimeFrameValue;
-        
+
         /// <summary>
         /// chkPurgeBalance control.
         /// </summary>
@@ -218,7 +220,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkPurgeBalance;
-        
+
         /// <summary>
         /// lblPurgeBalances control.
         /// </summary>
@@ -227,7 +229,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblPurgeBalances;
-        
+
         /// <summary>
         /// chkFlag control.
         /// </summary>
@@ -236,7 +238,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkFlag;
-        
+
         /// <summary>
         /// lblFlag control.
         /// </summary>
@@ -245,7 +247,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblFlag;
-        
+
         /// <summary>
         /// chkActive control.
         /// </summary>
@@ -254,7 +256,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkActive;
-        
+
         /// <summary>
         /// lblActive control.
         /// </summary>
@@ -263,7 +265,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblActive;
-        
+
         /// <summary>
         /// hdnExclusionIdentity control.
         /// </summary>
@@ -272,7 +274,16 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hdnExclusionIdentity;
-        
+
+        /// <summary>
+        /// hdnConfigurableExclusion control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnConfigurableExclusion;
+
         /// <summary>
         /// lblExcludedHeader control.
         /// </summary>
@@ -281,7 +292,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblExcludedHeader;
-        
+
         /// <summary>
         /// txtNotIncludedFilter control.
         /// </summary>
@@ -290,7 +301,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtNotIncludedFilter;
-        
+
         /// <summary>
         /// imgExcludedFilter control.
         /// </summary>
@@ -299,7 +310,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton imgExcludedFilter;
-        
+
         /// <summary>
         /// lstEventsNotIncluded control.
         /// </summary>
@@ -308,7 +319,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ListBox lstEventsNotIncluded;
-        
+
         /// <summary>
         /// btnRestrictOne control.
         /// </summary>
@@ -317,7 +328,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnRestrictOne;
-        
+
         /// <summary>
         /// btnRestrictAll control.
         /// </summary>
@@ -326,7 +337,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnRestrictAll;
-        
+
         /// <summary>
         /// btnExcludeAll control.
         /// </summary>
@@ -335,7 +346,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnExcludeAll;
-        
+
         /// <summary>
         /// btnExcludeOne control.
         /// </summary>
@@ -344,7 +355,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnExcludeOne;
-        
+
         /// <summary>
         /// lblIncludedHeader control.
         /// </summary>
@@ -353,7 +364,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblIncludedHeader;
-        
+
         /// <summary>
         /// txtIncludedFilter control.
         /// </summary>
@@ -362,7 +373,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtIncludedFilter;
-        
+
         /// <summary>
         /// imgIncludedFilter control.
         /// </summary>
@@ -371,7 +382,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton imgIncludedFilter;
-        
+
         /// <summary>
         /// lstEventsIncluded control.
         /// </summary>
@@ -380,7 +391,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ListBox lstEventsIncluded;
-        
+
         /// <summary>
         /// warningMessage control.
         /// </summary>
@@ -389,7 +400,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl warningMessage;
-        
+
         /// <summary>
         /// lblWarningMessage control.
         /// </summary>
@@ -398,7 +409,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblWarningMessage;
-        
+
         /// <summary>
         /// errorMessage control.
         /// </summary>
@@ -407,7 +418,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl errorMessage;
-        
+
         /// <summary>
         /// lblErrorMessage control.
         /// </summary>
@@ -416,7 +427,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblErrorMessage;
-        
+
         /// <summary>
         /// btnSuccessProceed control.
         /// </summary>
@@ -425,7 +436,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSuccessProceed;
-        
+
         /// <summary>
         /// btnCloseSuccessModal control.
         /// </summary>
@@ -434,7 +445,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCloseSuccessModal;
-        
+
         /// <summary>
         /// ucMessage control.
         /// </summary>

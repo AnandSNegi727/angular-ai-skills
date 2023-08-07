@@ -23,6 +23,8 @@ namespace ATI.Loyalty.WebApp.Entity
             set;
         }
 
+        public bool VIEWGROUPMANAGEMENT { get; set; }
+
         /// <summary>
         /// Gets or sets the EDITTIERCONFIG
         /// </summary>
@@ -604,38 +606,38 @@ namespace ATI.Loyalty.WebApp.Entity
 
 
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editloungeschedule.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormanschedule.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if editloungeschedule; otherwise, <c>false</c>.
+        ///   <c>true</c> if editdoormanschedule; otherwise, <c>false</c>.
         /// </value>
         public bool EDITLOUNGESCHEDULE { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editloungeoverride.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormanoverride.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if editloungeoverride; otherwise, <c>false</c>.
+        ///   <c>true</c> if editdoormanoverride; otherwise, <c>false</c>.
         /// </value>
         public bool EDITLOUNGEOVERRIDE { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editlounges.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormans.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if editlounges; otherwise, <c>false</c>.
+        ///   <c>true</c> if editdoormans; otherwise, <c>false</c>.
         /// </value>
         public bool EDITLOUNGES { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editloungetier.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormantier.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if editloungetier; otherwise, <c>false</c>.
+        ///   <c>true</c> if editdoormantier; otherwise, <c>false</c>.
         /// </value>
         public bool EDITLOUNGETIER { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editloungelist.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormanlist.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if editloungelist; otherwise, <c>false</c>.
+        ///   <c>true</c> if editdoormanlist; otherwise, <c>false</c>.
         /// </value>
         public bool EDITLOUNGELIST { get; set; }
 
@@ -1713,6 +1715,13 @@ namespace ATI.Loyalty.WebApp.Entity
         ///   <c>true</c> if viewpromotionstab; otherwise, <c>false</c>.
         /// </value>
         public bool VIEWPROMOTIONSTAB { get; set; }
+        /// <summary>
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewplayergroupstab.
+        /// </summary>
+        /// <value>
+        ///   <c>true</c> if viewplayergroupstab; otherwise, <c>false</c>.
+        /// </value>
+        public bool VIEWPLAYERGROUPSTAB { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is addplayeroptins.
@@ -1970,21 +1979,7 @@ namespace ATI.Loyalty.WebApp.Entity
         /// <value>
         ///   <c>true</c> if updatecampaignblackout; otherwise, <c>false</c>.
         /// </value>
-        public bool UPDATECAMPAIGNEXCLUDEDTIMEPERIOD { get; set; }
-        /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is managecampaigndocument.
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if managecampaigndocument; otherwise, <c>false</c>.
-        /// </value>
-        public bool MANAGECAMPAIGNDOCUMENT { get; set; }
-        /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is managecampaignimage.
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if managecampaignimage; otherwise, <c>false</c>.
-        /// </value>
-        public bool MANAGECAMPAIGNIMAGE { get; set; }
+        public bool UPDATECAMPAIGNEXCLUDEDTIMEPERIOD { get; set; }       
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is ecmgmtdeploy.
         /// </summary>
@@ -3202,7 +3197,7 @@ namespace ATI.Loyalty.WebApp.Entity
         /// </value>
         public bool ALLOWPLAYERACCOUNTTYPEUPDATE { get; set; }
 
-        //HALo Pay Plus
+        //Loyalty Pay Plus
         /// <summary>
         /// Gets or sets a value indicating whether [pp viewpayplustab].
         /// </summary>
@@ -3727,7 +3722,7 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool VOIDPRIVATEAWARDBATCHUPLOAD { get; set; }
 
         /// <summary>
-        /// Allow user to view trip summary in webapp.
+        /// Allow user to view trip summary in WebApp.
         /// </summary>
         public bool VIEWTRIPSUMMARY { get; set; }
         /// <summary>
@@ -3742,8 +3737,13 @@ namespace ATI.Loyalty.WebApp.Entity
         /// Allow current year to be present in Annual Activity Report
         /// </summary>
         public bool VIEWCURRENTCALENDERYEARACTIVITYREPORT { get; set; }
-        
-
-
+        /// <summary>
+        /// Allow to manage Groups and Rewards
+        /// </summary>
+        public bool GROUPMANAGEMENT { get; set; }
+        /// <summary>
+        /// Allow to issue chargeless comp
+        /// </summary>
+        public bool ISSUECASHLESSCOMP { get; set; }
     }
 }

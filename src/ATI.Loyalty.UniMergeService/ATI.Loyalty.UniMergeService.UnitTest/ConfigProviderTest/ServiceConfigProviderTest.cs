@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Entities;
 using ATI.Loyalty.Shared.Interfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -29,10 +29,10 @@ namespace OasisLoyalty.UniMergeService.UnitTest.ConfigProviderTest
         [TestInitialize]
         public void Initialise()
         {
-            _uniMergeServiceDal = new Mock<IUniMergeServiceDAL>();            
-            Unity.CheckRegistered<IUniMergeServiceDAL>(_uniMergeServiceDal.Object);
+            _uniMergeServiceDal = new Mock<IUniMergeServiceDAL>();
+            UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_uniMergeServiceDal.Object);
             _logger = new Mock<ILogger>();
-            Unity.CheckRegistered<ILogger>(_logger.Object);         
+            UnityContainer.Unity.CheckRegistered<ILogger>(_logger.Object);         
             _serviceConfigProvider = new ServiceConfigProvider(_uniMergeServiceDal.Object, _logger.Object);
         }
         #endregion

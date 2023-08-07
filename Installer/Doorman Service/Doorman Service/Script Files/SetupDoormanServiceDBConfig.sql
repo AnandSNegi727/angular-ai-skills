@@ -11,7 +11,7 @@ DECLARE @DoormanConfigId bigint,
 
 SELECT @DoormanConfigId = ConfigID 
 FROM dbo.UC_X_Config 
-WHERE ConfigCode = 'LOUNGE_CONFIG';
+WHERE ConfigCode = 'DOORMAN_CONFIG';
 
 SELECT @PropertyId = PropertyID 
 FROM dbo.UC_X_Property 
@@ -20,17 +20,17 @@ WHERE CorpProp = '**PROPERTYCODE**';
 IF @DoormanConfigId IS NOT NULL 
   AND @PropertyId IS NOT NULL
 BEGIN
-  IF EXISTS (SELECT 1 FROM dbo.UC_X_ConfigPropDetail WHERE ConfigID = @DoormanConfigId AND PropertyID = @PropertyId  AND ConfigValue1 = 'LoungeServiceURI')
+  IF EXISTS (SELECT 1 FROM dbo.UC_X_ConfigPropDetail WHERE ConfigID = @DoormanConfigId AND PropertyID = @PropertyId  AND ConfigValue1 = 'DoormanServiceURI')
   BEGIN
   
   UPDATE dbo.UC_X_ConfigPropDetail SET
-    ConfigValue2 = '**Protocol**://**DomainSpecificHostName**:**PORT**/LoungeService',
+    ConfigValue2 = '**Protocol**://**DomainSpecificHostName**:**PORT**/DoormanService',
     ActiveFlag = 1,
     UpdatedBy = 'Install',
     UpdatedDate = GETDATE()
   WHERE ConfigID = @DoormanConfigId 
     AND PropertyID = @PropertyId
-    AND ConfigValue1 = 'LoungeServiceURI';
+    AND ConfigValue1 = 'DoormanServiceURI';
   
   END;
   ELSE
@@ -50,8 +50,8 @@ BEGIN
     @DoormanConfigId, 
     @PropertyId, 
     1, 
-    'LoungeServiceURI', 
-    '**Protocol**://**DomainSpecificHostName**:**PORT**/LoungeService', 
+    'DoormanServiceURI', 
+    '**Protocol**://**DomainSpecificHostName**:**PORT**/DoormanService', 
     'Install', 
     GETDATE();
   

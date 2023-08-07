@@ -16,6 +16,8 @@
     TagName="ucDuplicateAccount_Popup" %>
 <%@ Register Src="~/Player Enrollment/ucPatronAccount.ascx" TagPrefix="uc1" TagName="ucPatronAccount" %>
 
+<%@ Register Src="~/UserControls/uc_ContactVerificationPopup.ascx" TagPrefix="uc1" TagName="uc_ContactVerificationPopup" %>
+
 <asp:Content ID="contentHead" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/enroll-new-player.css" rel="stylesheet" />
     <script type="text/javascript">
@@ -41,7 +43,7 @@
 
                 if ($('#hdnImagease64').val() != '' && $('#hdnImagease64').val() != '0xFF') {
                     document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + $('#hdnImagease64').val() + '');
-                     document.getElementById('<%=imgCard.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + $('#hdnImagease64').val() + '');                    
+                    document.getElementById('<%=imgCard.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + $('#hdnImagease64').val() + '');
                 }
 
             }
@@ -273,8 +275,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             }
         }
 
-        function hideCaptureImageBtn()
-        {
+        function hideCaptureImageBtn() {
             document.getElementById('btnCaptureImage').style.display = "none";
         }
 
@@ -368,7 +369,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                                 <input id="btnClearRescan" type="button" value="Scan / Rescan" onclick="ReScanId()"
                                                     class="btn btn-sm btn-info" />
                                                 <input id="btnCaptureImage" type="button" value="Capture ID Image" onclick="ScanImage('CaptureButtonClick')"
-                                                    class="btn btn-sm btn-info" />                                                
+                                                    class="btn btn-sm btn-info" />
                                             </asp:Panel>
                                         </div>
                                         <div class="col- col-md-4">
@@ -380,8 +381,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                         </div>
 
                                         <div class="col-4 col-md-4 text-center">
-                                            <asp:Panel runat="server" ID="Panel5" CssClass="clear">                                                
-                                                <asp:ImageButton ID="imgCard" ToolTip="Please click to preview the image" ImageUrl="~/Images/NoImageFound.png" OnClientClick="PreviewImagePopUp('Preview Image'); return false;" runat="server" Style="height:80px;width:150px;border-width:0px;"  />
+                                            <asp:Panel runat="server" ID="Panel5" CssClass="clear">
+                                                <asp:ImageButton ID="imgCard" ToolTip="Please click to preview the image" ImageUrl="~/Images/NoImageFound.png" OnClientClick="PreviewImagePopUp('Preview Image'); return false;" runat="server" Style="height: 80px; width: 150px; border-width: 0px;" />
                                             </asp:Panel>
                                         </div>
 
@@ -520,7 +521,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                         </div>
 
                         <div id="dvPnlSubSection" runat="server" class="card-footer" visible="false">
-                            <div class="text-right">
+                            <div class="text-right">                            
                                 <asp:Button runat="server" ID="btnCancel" Text="Cancel" CssClass="btn btn-sm btn-secondary"
                                     OnClick="btnCancel_Click" />
                                 <asp:Button runat="server" ID="btnEnrollPrint" onFocus="callDuplicateCheck(this);" Text="Enroll and Print" CssClass="btn btn-sm btn-info"
@@ -594,8 +595,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 <asp:Button runat="server" CssClass="displayNone" ID="btnDelete" OnClick="btnDelete_Click" />
             </div>
 
-            <div class="ig-dialog openpopup" id="PopUpSpyderDiv" runat="server" style="overflow: auto;">
-                <ig:WebDialogWindow ID="wdwNotificationSpyder" runat="server" Modal="True" Width="600px" Moveable="false"
+            <div class="ig-dialog openpopup" id="PopUpEnrollDiv" runat="server" style="overflow: auto;">
+                <ig:WebDialogWindow ID="wdwNotificationEnroll" runat="server" Modal="True" Width="600px" Moveable="false"
                     WindowState="Hidden" InitialLocation="Centered" CssClass="customHeight" Style="position: fixed !important;">
                     <ContentPane>
                         <Template>
@@ -605,11 +606,11 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                 </div>
                                 <div style="height: 185px; padding-left: 78px; padding-top: 50px;">
                                     <div class="clear" style="height: 110px; width: 430px; border: 1px solid black; overflow: auto; background-color: #fff; text-align: justify">
-                                        <asp:Label ID="lblSpyderMessage" runat="server" Style="padding: 10px; display: block; font-family: Arial;"></asp:Label>
+                                        <asp:Label ID="lblEnrollMessage" runat="server" Style="padding: 10px; display: block; font-family: Arial;"></asp:Label>
                                     </div>
                                 </div>
-                                <asp:Button runat="server" ID="btnOKSypder" CssClass="GoRight btn large-btn" Style="margin-right: 10px;"
-                                    Text="OK" OnClientClick="return HideDialogSpyder();" OnClick="btnOKSypder_Click" />
+                                <asp:Button runat="server" ID="btnOKEnroll" CssClass="GoRight btn large-btn" Style="margin-right: 10px;"
+                                    Text="OK" OnClientClick="return HideDialogEnroll();" OnClick="btnOKSypder_Click" />
                             </asp:Panel>
                         </Template>
                     </ContentPane>
@@ -809,7 +810,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                     <div class="row form-group">
                                         <div class="col col-md text-center">
                                             <asp:Label ID="lblMaxCardPrintException" runat="server" ForeColor="Red"></asp:Label>
-                    <asp:HiddenField ID="hdnMaxCardCount" runat="server"/> 
+                                            <asp:HiddenField ID="hdnMaxCardCount" runat="server" />
                                         </div>
                                     </div>
                                 </div>
@@ -822,13 +823,19 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     </div>
                 </div>
             </div>
-            
-    <!-- jQuery -->
-    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
-    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
-    <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script type="text/javascript" src="Themes/plugins/inputmask/jquery.inputmask.min.js"></script>
-            <script type="text/ecmascript">
+
+            <div class="col-11 col-md-11">
+                <uc1:uc_ContactVerificationPopup runat="server" ID="uc_ContactVerificationPopup" />
+            </div>           
+
+
+            <!-- jQuery -->
+            <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
+            <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+            <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+            <script type="text/javascript" src="Themes/plugins/inputmask/jquery.inputmask.min.js"></script>
+            <script type="text/ecmascript">                
+
                 function ShowPrintCardPopup(title) {
                     $("#divPrintCard .modal-title").html(title);
                     $("#divPrintCard").modal({ backdrop: 'static', keyboard: false });
@@ -900,8 +907,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     return false;
                 }
 
-                function HideDialogSpyder() {
-                    var dialogWindow = $find('<%=wdwNotificationSpyder.ClientID%>');
+                function HideDialogEnroll() {
+                    var dialogWindow = $find('<%=wdwNotificationEnroll.ClientID%>');
                     dialogWindow.hide();
                     return false;
                 }
@@ -924,9 +931,9 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                         $('#<%= wdwNotification.ClientID%>').center();
                     });
 
-                    $('#<%= wdwNotificationSpyder.ClientID%>').center();
+                    $('#<%= wdwNotificationEnroll.ClientID%>').center();
                     $(window).resize(function () {
-                        $('#<%= wdwNotificationSpyder.ClientID%>').center();
+                        $('#<%= wdwNotificationEnroll.ClientID%>').center();
                     });
                 });
 
@@ -956,11 +963,11 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                             data: param,
                             contentType: "application/json; charset=utf-8",
                             dataType: "json",
-                            success: function (data) {                                
-                                if (data.d != '') {                                                                       
-                                    infomationfound = true;                                   
-                                    setTimeout(function () {                                                                                
-                                        processfile(data.d);                                        
+                            success: function (data) {
+                                if (data.d != '') {
+                                    infomationfound = true;
+                                    setTimeout(function () {
+                                        processfile(data.d);
                                         removeTokeWorksCardSwipe();
                                     }, 500);
                                 }
@@ -968,10 +975,10 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                         });
                     }
                     catch (e) {
-                    }                   
+                    }
                 }
 
-                function processfile(data) {                    
+                function processfile(data) {
                     try {
                         $('#btnClearRescan').removeAttr('disabled');
                         //Hide popup
@@ -1004,7 +1011,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                     processIdentity(data);
                                 }
                                 catch (ex) { }
-                                try {                                   
+                                try {
                                     processIdentification(data);
                                 }
                                 catch (ex) { }
@@ -1020,17 +1027,17 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     }
                 }
 
-                function timeout() {                   
+                function timeout() {
                     if (!infomationfound) {
                         setTimeout(function () {
                             checkfile('EnrollNewPlayer.aspx/GetScanData');
                             if ($('#hdnImagease64').val() == '') { CaptureImageWithoutLoop(); }
-                            timeout();                            
+                            timeout();
                         }, 5000);
-                    }                    
+                    }
                 }
 
-                function CaptureImageWithoutLoop() {                   
+                function CaptureImageWithoutLoop() {
                     var serviceUrl = document.getElementById("<%= ServiceURL.ClientID %>").value;
                     getCardSwipeCall = true;
                     $.ajax({
@@ -1043,7 +1050,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                             if (data != undefined && data.childNodes != undefined && data.childNodes.length > 0 && data.childNodes[0].childNodes != undefined && data.childNodes[0].childNodes.length > 0 && data.childNodes[0].childNodes[0].data != undefined) {
                                 var result = data.childNodes[0].childNodes[0].data;
                                 if (result != '0xFF') {
-                                    $('#hdnImagease64').val(result);                                                                      
+                                    $('#hdnImagease64').val(result);
                                 }
                             }
                         }
@@ -1072,7 +1079,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 function ScanId() {
                     var myWindow, success = false;
                     stopIdImageScan = false;
-                    var url = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [S]";                   
+                    var url = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [S]";
 
                     RemoveATILoyaltyAssistIframeElement();   //Check whether iFrameATILoyaltyAssist already exist or not if yes then remove it.
                     var element = document.createElement("iframe"); //Add the iframe element and set src attribute to ATI.Loyalty.Assist Url.
@@ -1089,7 +1096,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                         } catch (ex) {
                             console.log(ex);
                         }
-                        if (success) {                          
+                        if (success) {
                             //myWindow.setTimeout('window.close()', 5000);
                             setTimeout(RemoveATILoyaltyAssistIframeElement, 5000);
                             //window.location.href = url;                            
@@ -1098,8 +1105,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                             RemoveATILoyaltyAssistIframeElement();
                             alert("Protocol not defined");
                         }
-                    }, 5000);                    
-                  
+                    }, 5000);
+
                 }
                 //End Scan ID  
 
@@ -1117,7 +1124,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
 
 
                 //Run Scan & Rescan functionality on single Scan/Rescan button click.
-                function ReScanId() {                    
+                function ReScanId() {
                     if (document.getElementById('<%=rescanButtonClicked.ClientID%>') != null && document.getElementById('<%=rescanButtonClicked.ClientID%>').value == '') {
                         ScanId();
                         document.getElementById('<%=rescanButtonClicked.ClientID%>').value = 'True';
@@ -1176,37 +1183,37 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 var stopIdImageScan = false;
                 function ScanImage(data) {
 
-                    var url = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [SS]";                  
+                    var url = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [SS]";
 
                     RemoveATILoyaltyAssistIframeElement();   //Check whether iFrameATILoyaltyAssist already exist or not if yes then remove it.
                     var element = document.createElement("iframe"); //Add the iframe element and set src attribute to ATI.Loyalty.Assist Url.
                     element.setAttribute('id', 'iFrameATILoyaltyAssist');
                     element.setAttribute('src', url);
                     document.body.appendChild(element);
-                    element.style.display = "none";                 
+                    element.style.display = "none";
 
                     PreviewImagePopUp('Capture Image');
                     stopIdImageScan = false;
                     var scannerOption = document.getElementById('<%= hdnCardImageCapture.ClientID %>').value;
-                    DLCardImageCapture(data, scannerOption);                   
-                }              
+                    DLCardImageCapture(data, scannerOption);
+                }
                 function PreviewImagePopUp(title) {
-                    var lbl = document.getElementById('<%=Label7.ClientID%>');                    
+                    var lbl = document.getElementById('<%=Label7.ClientID%>');
                     lbl.innerText = "";
                     stopIdImageScan = true;
                     $("#captureImageModalPopup .modal-title").html(title);
                     $("#captureImageModalPopup").modal({ backdrop: 'static', keyboard: false });
 
                 }
-                function ClickOk() {                   
+                function ClickOk() {
                     stopIdImageScan = false;
                     removeTokeWorksCardSwipe();
-                    parent.hideModalPopup('captureImageModalPopup');                   
+                    parent.hideModalPopup('captureImageModalPopup');
                 }
 
-                function DLCardImageCapture(dataBtn, scanner) {                    
+                function DLCardImageCapture(dataBtn, scanner) {
                     var lbl = document.getElementById('<%=Label7.ClientID%>');
-                    if (dataBtn === 'CaptureButtonClick' && !stopIdImageScan ) {
+                    if (dataBtn === 'CaptureButtonClick' && !stopIdImageScan) {
                         document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'Images/NoImageFound.png');
                         document.getElementById('<%=imgCard.ClientID%>').setAttribute('src', 'Images/NoImageFound.png');
                         lbl.innerText = "Please wait while we capture identification image....";
@@ -1219,7 +1226,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                         cache: false,
                         async: true,
                         crossDomain: true,
-                        success: function (data) {                            
+                        success: function (data) {
                             if (data != undefined && data.childNodes != undefined && data.childNodes.length > 0 && data.childNodes[0].childNodes != undefined && data.childNodes[0].childNodes.length > 0 && data.childNodes[0].childNodes[0].data != undefined) {
                                 var result = data.childNodes[0].childNodes[0].data;
                                 if (result != '0xFF') {
@@ -1230,11 +1237,11 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                         document.getElementById('<%=imgCard.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + result + '');
                                         removeTokeWorksCardSwipe();
                                         RemoveATILoyaltyAssistIframeElement();
-                                    }                    
-                                }                                
+                                    }
+                                }
                             }
                             else {
-                                setTimeout(function () {                                    
+                                setTimeout(function () {
                                     if (getCardSwipeCall && !stopIdImageScan) {
                                         DLCardImageCapture(dataBtn, scanner);
                                     }
@@ -1242,14 +1249,14 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                             }
                         },
                         error: function (data) {
-                            setTimeout(function () {                                
-                                if (!stopIdImageScan) {                                    
+                            setTimeout(function () {
+                                if (!stopIdImageScan) {
                                     DLCardImageCapture(dataBtn, scanner);
                                 }
                             }, 1000)
                         }
                     });
-                }                
+                }
 
                 function removeTokeWorksCardSwipe() {
                     var serviceUrl = document.getElementById("<%= ServiceURL.ClientID %>").value;
@@ -1266,7 +1273,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                         }
                     });
                 }
-                
+
             </script>
         </ContentTemplate>
 

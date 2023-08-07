@@ -340,7 +340,7 @@
     <value>No record exists</value>
   </data>
   <data name="REDEEMED_OUTLET" xml:space="preserve">
-    <value>Outlet Name/EGM ID</value>
+    <value>Outlet Name/Asset Number</value>
   </data>
   <data name="VOID" xml:space="preserve">
     <value>Void</value>
@@ -375,22 +375,22 @@
   <data name="MSG_SEARCH_INVALID_DATE" xml:space="preserve">
     <value>From Date should not be greater than To Date.</value>
   </data>
-    <data name="IS_PRIVATE" xml:space="preserve">
+  <data name="IS_PRIVATE" xml:space="preserve">
     <value>Private</value>
   </data>
-    <data name="All" xml:space="preserve">
+  <data name="All" xml:space="preserve">
     <value>Select All</value>
   </data>
-    <data name="N" xml:space="preserve">
+  <data name="N" xml:space="preserve">
     <value>N</value>
   </data>
-    <data name="No" xml:space="preserve">
+  <data name="No" xml:space="preserve">
     <value>No</value>
   </data>
-    <data name="Y" xml:space="preserve">
+  <data name="Y" xml:space="preserve">
     <value>Y</value>
   </data>
-    <data name="Yes" xml:space="preserve">
+  <data name="Yes" xml:space="preserve">
     <value>Yes</value>
   </data>
 </root>

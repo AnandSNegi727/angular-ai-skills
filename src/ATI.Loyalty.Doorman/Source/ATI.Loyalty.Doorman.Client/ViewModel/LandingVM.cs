@@ -5,7 +5,7 @@ using System.Text;
 using System.ComponentModel;
 using System.Windows;
 
-namespace HA.HALo.Lounge.Client.ViewModel
+namespace ATI.Loyalty.Doorman.Client.ViewModel
 {
     public class LandingVM : INotifyPropertyChanged
     {   
@@ -75,39 +75,39 @@ namespace HA.HALo.Lounge.Client.ViewModel
             }
         }
 
-        private bool isLastLoungEntryAllowed;
-        public bool IsLastLoungEntryAllowed
+        private bool isLastDoormanEntryAllowed;
+        public bool IsLastDoormanEntryAllowed
         {
              get
             {
-                return isLastLoungEntryAllowed;
+                return isLastDoormanEntryAllowed;
             }
             set
             {
-                isLastLoungEntryAllowed = value;
-                RaisePropertyChanged("IsLastLoungEntryAllowed");
-                RaisePropertyChanged("LastLoungEntryAllowed");
-                RaisePropertyChanged("LastLoungEntryVisibility");
+                isLastDoormanEntryAllowed = value;
+                RaisePropertyChanged("IsLastDoormanEntryAllowed");
+                RaisePropertyChanged("LastDoormanEntryAllowed");
+                RaisePropertyChanged("LastDoormanEntryVisibility");
             }
         }
 
 
-        public Visibility LastLoungEntryVisibility
+        public Visibility LastDoormanEntryVisibility
         {
-            get { return (isLastLoungEntryAllowed ? Visibility.Visible : Visibility.Collapsed); }            
+            get { return (isLastDoormanEntryAllowed ? Visibility.Visible : Visibility.Collapsed); }            
         }
 
-        string lastLoungEntryAllowed;
-        public string LastLoungEntryAllowed
+        string lastDoormanEntryAllowed;
+        public string LastDoormanEntryAllowed
         {
             get
             {
-                return lastLoungEntryAllowed;
+                return lastDoormanEntryAllowed;
             }
             set
             {
-                lastLoungEntryAllowed = value;
-                RaisePropertyChanged("LastLoungEntryAllowed");
+                lastDoormanEntryAllowed = value;
+                RaisePropertyChanged("LastDoormanEntryAllowed");
             }
         }
 

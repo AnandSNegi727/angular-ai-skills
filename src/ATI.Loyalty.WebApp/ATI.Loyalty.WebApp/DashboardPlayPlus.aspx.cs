@@ -1,3 +1,4 @@
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.Entity;
@@ -22,17 +23,21 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-             if (Session["GROUPPERMISSIONS"] != null)
+            if (Session["GROUPPERMISSIONS"] != null)
             {
                 _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
-             if (Session["PlayerId"] != null)
-             {
-                 playerId = Convert.ToInt64(Session["PlayerId"].ToString());
-                 UniversalPlayerID = Session["str_UniversalPlayerID"].ToString();
-                 BindPlayerPlayPlus(playerId);
-             }
-             ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
+            if (Session["PlayerId"] != null)
+            {
+                playerId = Convert.ToInt64(Session["PlayerId"].ToString());
+                UniversalPlayerID = Session["str_UniversalPlayerID"].ToString();
+                BindPlayerPlayPlus(playerId);
+            }
+            else
+            {
+                Response.Redirect("Home.aspx", true);
+            }
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
 
         }
 

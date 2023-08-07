@@ -115,23 +115,6 @@ namespace ATI.Loyalty.WebApp.Business
             }
         }
 
-        public static DataSet LNG_USP_UC_X_ReasonCode_Get()
-        {
-            DataSet ds = new DataSet();
-            try
-            {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-                DbCommand dbCommand = db.GetStoredProcCommand("LNG.USP_UC_X_ReasonCode_Get");
-                ds = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("LNG_USP_UC_X_ReasonCode_Get", "FormDAL", ex.Message);
-            }
-            return ds;
-        }
-
         public static long? longornull(object obj)
         {
             if (obj == null) return null;

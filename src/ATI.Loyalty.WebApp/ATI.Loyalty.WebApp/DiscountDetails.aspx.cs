@@ -639,7 +639,7 @@ namespace ATI.Loyalty.WebApp
                 _discountPromotion.RevenueCentre = string.Join(",", selectedRevenueCentres);
             }
 
-            int response;
+            long response;
             if (!string.IsNullOrEmpty(Convert.ToString(lstDiscounts.SelectedValue)))
             {
                 _discountPromotion.DiscountID = long.TryParse(lstDiscounts.SelectedValue, out tmpLong) ? tmpLong : 0;

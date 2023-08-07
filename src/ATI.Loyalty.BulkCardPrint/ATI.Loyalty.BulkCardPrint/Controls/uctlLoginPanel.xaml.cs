@@ -4,15 +4,15 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Configuration;
-using BatchEnrollCardPrint.DAL;
+using BulkCardPrint.DAL;
 using System.Data;
-using BatchEnrollCardPrint.Common;
-using BatchEnrollCardPrint.Entities;
+using BulkCardPrint.Common;
+using BulkCardPrint.Entities;
 using System.Collections.Generic;
 using System.Net;
 using ATI.Loyalty.Common.Shared;
 
-namespace BatchEnrollCardPrint.Controls
+namespace BulkCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlLoginPanel.xaml
@@ -59,7 +59,7 @@ namespace BatchEnrollCardPrint.Controls
         /// <summary>
         /// The utclloginpanel
         /// </summary>
-        private const string UTCLLOGINPANEL = "BatchEnrollCardPrint.uctlLoginPanel";
+        private const string UTCLLOGINPANEL = "BulkCardPrint.uctlLoginPanel";
 
         /// <summary>
         /// Initializes a new instance of the <see cref="uctlLoginPanel"/> class.
@@ -85,10 +85,14 @@ namespace BatchEnrollCardPrint.Controls
         {
             try
             {
-                HostName = Dns.GetHostName();
-                IpAddress = Dns.GetHostEntry(HostName).AddressList[0].ToString();
-                LoadDomains();
-                txtUserName.Focus();
+                if(App.IsConnectionStringFetched)
+                {
+                    HostName = Dns.GetHostName();
+                    IpAddress = Dns.GetHostEntry(HostName).AddressList[0].ToString();
+                    LoadDomains();
+                    txtUserName.Focus();
+                }
+               
             }
             catch (Exception ex)
             {
@@ -103,7 +107,7 @@ namespace BatchEnrollCardPrint.Controls
         {
             try
             {
-                string connString = ConfigurationManager.ConnectionStrings["HALoCoreDB"].ConnectionString;
+                string connString = ConfigurationManager.ConnectionStrings["LoyaltyDB"].ConnectionString;
                 var domainFactory = new ATI.Loyalty.Common.Authentication.Factory.DomainListFactory(connString);
                 var domainList = domainFactory.Get();
                 if (domainList.Count > 0)

@@ -13,6 +13,7 @@ using ATI.Loyalty.WebApp.Entity;
 using Shared = ATI.Loyalty.Common.Shared;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using BusinessObjects =  Ati.Buckets.Models.BO;
+using ATI.Loyalty.Models.BO.GroupsAndRewards;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -786,6 +787,11 @@ namespace ATI.Loyalty.WebApp.Business
         public KioskUrl GetKioskUrl(string userName, string domainName)
         {
             return _playerDal.GetKioskUrl(userName, domainName);
+        }
+
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool isActive)
+        {
+            return _playerDal.GetPlayerGroupParticipationFlags(playerId,todayDate, isActive);
         }
         #endregion
     }

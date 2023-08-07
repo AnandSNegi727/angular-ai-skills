@@ -3,7 +3,7 @@
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 <asp:Content ID="HeaderContent" runat="server" ContentPlaceHolderID="HeadContent">
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
     <script language="javascript" type="text/javascript">
 
         jQuery.fn.filterByText = function (textbox) {
@@ -74,22 +74,22 @@
 <asp:Content ID="BodyContent" runat="server" ContentPlaceHolderID="MainContent">
     <asp:ScriptManager ID="ScriptManager1" runat="server" />
     <asp:HiddenField ID="hidCurrentMonth" runat="server" />
-    <asp:HiddenField ID="hidLoungeScheduleID" runat="server" />
-    <asp:HiddenField ID="hidLoungeOverrideScheduleID" runat="server" />
-    <asp:HiddenField ID="hidLoungeID" runat="server" />
+    <asp:HiddenField ID="hidDoormanScheduleID" runat="server" />
+    <asp:HiddenField ID="hidDoormanOverrideScheduleID" runat="server" />
+    <asp:HiddenField ID="hidDoormanID" runat="server" />
 
     <div style="width: 753px; height:500px;">
     <div style="height:6px;"></div>
 
      <asp:ImageButton style="float:left; padding-top:16px; padding-right:6px; " 
             ID="btnNormal" runat="server" onclick="btnNormal_Click" 
-            ImageUrl="~/Images/buttonManageLoungeAccessCost.png" />
+            ImageUrl="~/Images/buttonManageDoormanAccessCost.png" />
      <asp:ImageButton style="float:left; padding-top:16px; padding-right:6px; " 
             ID="btnOverride" runat="server" onclick="btnOverride_Click" 
-            ImageUrl="~/Images/buttonManageLoungeAccessCost.png" />
+            ImageUrl="~/Images/buttonManageDoormanAccessCost.png" />
      <asp:ImageButton style="float:left; padding-top:16px; padding-right:6px; " 
-            ID="btnManageLounge" runat="server" onclick="btnManageLounge_Click" 
-            ImageUrl="~/Images/buttonManageLoungeAccessCost.png" />
+            ID="btnManageDoorman" runat="server" onclick="btnManageDoorman_Click" 
+            ImageUrl="~/Images/buttonManageDoormanAccessCost.png" />
 
     <div class="NewLine" style="height:5px;"></div>
     <div class="btncolor" style=" height:25px;"><asp:Label ID="lblSubHeader" CssClass="SubHeader" runat="server" Text="Calendar Control - Override Cost"></asp:Label></div>
@@ -100,9 +100,9 @@
         <asp:DropDownList ID="ddlLocation" CssClass="FieldDDL" style="height:26px;" runat="server" 
             AutoPostBack="True" onselectedindexchanged="ddlLocation_SelectedIndexChanged"></asp:DropDownList>
         <div class="NewLine" style="height:10px;"></div>
-        <asp:Label ID="Label2" Text="Select Lounge" CssClass="FieldCaption NewLine" runat="server"></asp:Label>
-        <asp:DropDownList ID="ddlLounge" CssClass="FieldDDL" style="height:26px;" runat="server" 
-            AutoPostBack="True" onselectedindexchanged="ddlLounge_SelectedIndexChanged"></asp:DropDownList>
+        <asp:Label ID="Label2" Text="Select Doorman" CssClass="FieldCaption NewLine" runat="server"></asp:Label>
+        <asp:DropDownList ID="ddlDoorman" CssClass="FieldDDL" style="height:26px;" runat="server" 
+            AutoPostBack="True" onselectedindexchanged="ddlDoorman_SelectedIndexChanged"></asp:DropDownList>
         <asp:Panel ID="pnlNormal" CssClass="panelNormal NewLine" runat="server" Visible="false">
             <div style="float:left; width:180px; padding-top:20px;">
                 <div style="height:40px;">
@@ -201,41 +201,41 @@
 
     </asp:Panel>
     </asp:Panel>
-    <asp:Panel ID="pnlManageLounge" CssClass="panelManageLounge" runat="server">
+    <asp:Panel ID="pnlManageDoorman" CssClass="panelManageDoorman" runat="server">
         <asp:Label ID="lblLocation2" Text="Select Location" CssClass="FieldCaption NewLine" runat="server"></asp:Label>
         <asp:DropDownList ID="ddlLocation2" CssClass="FieldDDL" style="height:26px;" runat="server" 
             AutoPostBack="True" onselectedindexchanged="ddlLocation2_SelectedIndexChanged"></asp:DropDownList>
             <div class="NewLine"></div>
             <div style="float:left; width:180px; padding-top:20px;">
-                <div class="btncolor" style="height:25px; vertical-align:bottom;"><span class="SubHeader">Lounge List</span></div>
-                <asp:TextBox ID="txtFilterLounge" runat="server" style="width:175px"></asp:TextBox>
-                <asp:ListBox ID="lstLounge" runat="server" CssClass="lstOverride" style="height:260px;" 
+                <div class="btncolor" style="height:25px; vertical-align:bottom;"><span class="SubHeader">Doorman List</span></div>
+                <asp:TextBox ID="txtFilterDoorman" runat="server" style="width:175px"></asp:TextBox>
+                <asp:ListBox ID="lstDoorman" runat="server" CssClass="lstOverride" style="height:260px;" 
                     AutoPostBack="True" 
-                    onselectedindexchanged="lstLounge_SelectedIndexChanged"></asp:ListBox>
+                    onselectedindexchanged="lstDoorman_SelectedIndexChanged"></asp:ListBox>
             </div>
             <div style="float:left; width:480px;  padding-top:20px;">
                 <div class="btncolor" style="height:25px; vertical-align:bottom;">
-                    <asp:ImageButton ID="btnAddLounge" runat="server" style="float:right; "
+                    <asp:ImageButton ID="btnAddDoorman" runat="server" style="float:right; "
                      ImageUrl="~/Images/AddEvent.png" Height="20px" Width="20px" 
-                        onclick="btnAddLounge_Click" /><span class="SubHeader">Lounge Detail</span></div>
+                        onclick="btnAddDoorman_Click" /><span class="SubHeader">Doorman Detail</span></div>
 
                 <div style="padding:10px; border:1px solid black; height:260px;">
-                <div class="FieldCaption NewLine">Lounge Name</div>
-                <div class="NewLine"><asp:TextBox CssClass="FieldText" ID="txtLoungeName" runat="server"></asp:TextBox></div>
+                <div class="FieldCaption NewLine">Doorman Name</div>
+                <div class="NewLine"><asp:TextBox CssClass="FieldText" ID="txtDoormanName" runat="server"></asp:TextBox></div>
                 <div class="FieldCaption NewLine" style="width:160px;">Non Gaming Comp Price</div>
                 <div class="NewLine"><asp:TextBox CssClass="FieldText" ID="txtNonGamingCompPrice" runat="server"></asp:TextBox></div>
                 <div class="FieldCaption NewLine">Revenue Center</div>
                 <div class="NewLine"><asp:TextBox CssClass="FieldText" ID="txtRevenueCenter" 
                         runat="server" MaxLength="3"></asp:TextBox></div>
-                <div class="FieldCaption NewLine">Lounge Description</div>
-                <div class="NewLine"><asp:TextBox CssClass="FieldText NewLine" ID="txtLoungeDescription" runat="server" TextMode="MultiLine" Rows="3" Width="360"></asp:TextBox></div>
+                <div class="FieldCaption NewLine">Doorman Description</div>
+                <div class="NewLine"><asp:TextBox CssClass="FieldText NewLine" ID="txtDoormanDescription" runat="server" TextMode="MultiLine" Rows="3" Width="360"></asp:TextBox></div>
                 <div class="NewLine"></div>
                 <asp:Label ID="lblMessage2" runat="server"></asp:Label>
                 <div class="NewLine" style="height:10px;"></div>
-                <asp:ImageButton style="float:right;  padding-top:16px; padding-right:24px; " ID="btnCancelLounge" runat="server" onclick="btnCancelLounge_Click" ImageUrl="~/Images/buttonCancel.png" />
-                <asp:ImageButton style="float:right;  padding-top:16px; padding-right:24px; " ID="btnSaveLounge" runat="server" onclick="btnSaveLounge_Click" ImageUrl="~/Images/buttonSave.png" />
-                <asp:ImageButton ID="btnDeleteLounge" runat="server" style="float:right;  padding-top:16px; padding-right:24px; "
-                     ImageUrl="~/Images/buttonDelete.png" onclick="btnDeleteLounge_Click" OnClientClick="return confirm('Are you sure you want to delete this lounge?');"
+                <asp:ImageButton style="float:right;  padding-top:16px; padding-right:24px; " ID="btnCancelDoorman" runat="server" onclick="btnCancelDoorman_Click" ImageUrl="~/Images/buttonCancel.png" />
+                <asp:ImageButton style="float:right;  padding-top:16px; padding-right:24px; " ID="btnSaveDoorman" runat="server" onclick="btnSaveDoorman_Click" ImageUrl="~/Images/buttonSave.png" />
+                <asp:ImageButton ID="btnDeleteDoorman" runat="server" style="float:right;  padding-top:16px; padding-right:24px; "
+                     ImageUrl="~/Images/buttonDelete.png" onclick="btnDeleteDoorman_Click" OnClientClick="return confirm('Are you sure you want to delete this doorman?');"
                          />
 
                 </div>

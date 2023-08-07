@@ -418,10 +418,9 @@
 		<row><td>ApplicationConfiguration</td><td>DlgDesc</td><td>Text</td><td>13</td><td>22</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT2_DESCRIPTION##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>308</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>122</td><td>70</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_SERVER</td><td/><td>Edit2</td><td>##NEW_STRING27##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit2</td><td>Edit</td><td>122</td><td>90</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_NAME</td><td/><td>Edit3</td><td>##NEW_STRING28##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit3</td><td>Edit</td><td>122</td><td>110</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_USER</td><td/><td>Edit4</td><td>##NEW_STRING29##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit4</td><td>Edit</td><td>122</td><td>130</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_DB_PASSWORD</td><td/><td>CheckBox1</td><td>##NEW_STRING30##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>122</td><td>70</td><td>230</td><td>15</td><td>7</td><td>EDIT_BACKEND_URL</td><td/><td>Edit2</td><td>##NEW_STRING27##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit2</td><td>Edit</td><td>122</td><td>90</td><td>230</td><td>15</td><td>7</td><td>EDIT_IDSERVER_URL</td><td/><td>Edit3</td><td>##NEW_STRING28##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit3</td><td>Edit</td><td>122</td><td>110</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_CLIENT_SECRET</td><td/><td>CheckBox1</td><td>##NEW_STRING29##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>GroupBox1</td><td>GroupBox</td><td>15</td><td>170</td><td>343</td><td>123</td><td>3</td><td/><td>##NEW_STRING40##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>317</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>OCP_ETX</td><td>Edit</td><td>124</td><td>260</td><td>220</td><td>15</td><td>7</td><td>OCP_ETX</td><td/><td>Next</td><td>##NEW_STRING43##</td><td/><td/><td/><td/></row>
@@ -431,10 +430,9 @@
 		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>18</td><td>71</td><td>75</td><td>15</td><td>65539</td><td/><td>##NEW_STRING8##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text2</td><td>Text</td><td>18</td><td>91</td><td>75</td><td>15</td><td>65539</td><td>NewProperty5</td><td>##NEW_STRING11##</td><td>Text7</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text3</td><td>Text</td><td>18</td><td>112</td><td>75</td><td>15</td><td>65539</td><td>NewProperty7</td><td>##NEW_STRING12##</td><td>Cancel</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text4</td><td>Text</td><td>18</td><td>131</td><td>75</td><td>15</td><td>65539</td><td>NewProperty8</td><td>##NEW_STRING13##</td><td>Text1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text5</td><td>Text</td><td>25</td><td>190</td><td>95</td><td>15</td><td>65539</td><td>NewProperty21</td><td>##NEW_STRING34##</td><td>GroupBox1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text6</td><td>Text</td><td>25</td><td>210</td><td>75</td><td>15</td><td>65539</td><td>NewProperty22</td><td>##NEW_STRING35##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text7</td><td>Text</td><td>24</td><td>230</td><td>75</td><td>21</td><td>65539</td><td>NewProperty23</td><td>##NEW_STRING36##</td><td>Text4</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text7</td><td>Text</td><td>24</td><td>230</td><td>75</td><td>21</td><td>65539</td><td>NewProperty23</td><td>##NEW_STRING36##</td><td>Text1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text8</td><td>Text</td><td>25</td><td>260</td><td>75</td><td>21</td><td>65539</td><td>NewProperty24</td><td>##NEW_STRING42##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Icon</td><td>Icon</td><td>15</td><td>15</td><td>24</td><td>24</td><td>5242881</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary4</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>PushButton</td><td>135</td><td>57</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS__IsCancelDlg_No##</td><td>Yes</td><td/><td>0</td><td/><td/><td/></row>
@@ -916,7 +914,7 @@
 		<row><td>AdminWelcome</td><td>Next</td><td>NewDialog</td><td>AdminNetworkLocation</td><td>1</td><td>0</td></row>
 		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_DB_NAME = "" OR EDIT_DB_USER = "" OR EDIT_DB_PASSWORD = "" OR EDIT_DB_SERVER = ""</td><td>2</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_BACKEND_URL= "" OR EDIT_IDSERVER_URL = "" OR EDIT_CLIENT_SECRET = ""</td><td>2</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>OCP_ENABLED = "1" AND (OCP_HOST = "" OR OCP_PORT = "" OR OCP_STX = "" OR OCP_ETX = "")</td><td>3</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>1</td><td>1</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
@@ -1069,27 +1067,7 @@
 		<col def="S0">Target</col>
 		<col def="I4">ExtendedType</col>
 		<col def="S255">ISComments</col>
-		<row><td>CorrectINSTALLDIR</td><td>38</td><td/><td>Err.clear
-On error resume next
-
-
-Dim CorrectedValue
-
-CorrectedValue = Trim(Session.Property("INSTALLDIR"))
-
-CorrectedValue = Mid(CorrectedValue, 1,Len(CorrectedValue) - 1)
-
-Session.Property("INSTALLDIR_MODIFIED") = CorrectedValue
-
-Dim AppName
-
-AppName = "ATI.Loyalty.BulkCardPrint"
-
-Session.Property("ApplicationName") = AppName
- 
- 
-</td><td>0</td><td/></row>
-		<row><td>EncryptConnectionString</td><td>50</td><td>CMD_PATH</td><td>/C REN "[INSTALLDIR_MODIFIED]\[ApplicationName].exe.config" "Web.config" &amp; %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\aspnet_regiis.exe -pef "connectionStrings" "[INSTALLDIR_MODIFIED]" &amp; REN "[INSTALLDIR_MODIFIED]\Web.config" "[ApplicationName].exe.config" </td><td>0</td><td/></row>
+		<row><td>EncryptClientSecret</td><td>1</td><td>EncryptClientSecret.clr</td><td/><td>0</td><td>EncryptClientSecret</td></row>
 		<row><td>ISPreventDowngrade</td><td>19</td><td/><td>[IS_PREVENT_DOWNGRADE_EXIT]</td><td/><td>Exits install when a newer version of this product is found</td></row>
 		<row><td>ISPrint</td><td>1</td><td>SetAllUsers.dll</td><td>PrintScrollableText</td><td/><td>Prints the contents of a ScrollableText control on a dialog.</td></row>
 		<row><td>ISSearchReplaceCosting</td><td>1</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceCosting</td><td/><td/></row>
@@ -1104,6 +1082,37 @@ Session.Property("ApplicationName") = AppName
 		<row><td>SetARPINSTALLLOCATION</td><td>51</td><td>ARPINSTALLLOCATION</td><td>[INSTALLDIR]</td><td/><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%SystemRoot]\Profiles\All Users</td><td/><td/></row>
 		<row><td>ShowMsiLog</td><td>226</td><td>SystemFolder</td><td>[SystemFolder]notepad.exe "[MsiLogFileLocation]"</td><td/><td>Shows Property-driven MSI Log</td></row>
+		<row><td>UpdateConfigAtFinal</td><td>38</td><td/><td>'Script Purpose : Modify config file for password
+
+Err.Clear
+On error resume next
+
+Dim strFileName
+Dim strText
+Dim strUpdatedText
+
+Session.Property("ApplicationName") = "ATI.Loyalty.BulkCardPrint"
+
+strFileName = Session.Property("INSTALLDIR") &amp; Session.Property("ApplicationName") &amp; ".exe.config"
+
+
+Dim objFSO
+Set objFSO = CreateObject("Scripting.FileSystemObject")
+
+Dim objFile
+Set objFile = objFSO.OpenTextFile(strFileName, 1)
+strText = objFile.ReadAll
+objFile.Close
+
+strUpdatedText=Replace(strText,"**CLIENTSECRET**", Session.Property("ENCRYPTED_CLIENT_SECRET"))
+
+
+Set objFile = objFSO.OpenTextFile(strFileName, 2)
+objFile.Write strUpdatedText
+objFile.Close
+
+Set objFile = nothing
+Set objFSO = nothing</td><td/><td/></row>
 		<row><td>setAllUsersProfile2K</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%ALLUSERSPROFILE]</td><td/><td/></row>
 		<row><td>setUserProfileNT</td><td>51</td><td>USERPROFILE</td><td>[%USERPROFILE]</td><td/><td/></row>
 	</table>
@@ -1926,6 +1935,7 @@ Session.Property("ApplicationName") = AppName
 		<col def="S72">ISComponentSubFolder_</col>
 		<row><td>ati.loyalty.bulkcardprint.ex2</td><td>Executables</td><td>ATILOY~1.EXE|ATI.Loyalty.BulkCardPrint.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.BulkCardPrint.exe</td><td>1</td><td/></row>
 		<row><td>ati.loyalty.bulkcardprint.ex3</td><td>Executables</td><td>ATILOY~1.CON|ATI.Loyalty.BulkCardPrint.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.BulkCardPrint.exe.config</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.common.authentic</td><td>Dlls</td><td>ATILOY~1.DLL|ATI.Loyalty.Common.Authentication.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.Common.Authentication.dll</td><td>1</td><td/></row>
 	</table>
 
 	<table name="FileSFPCatalog">
@@ -1992,6 +2002,12 @@ Session.Property("ApplicationName") = AppName
 		<col key="yes" def="s72">Action_</col>
 		<col key="yes" def="s72">Name</col>
 		<col def="S0">Value</col>
+		<row><td>EncryptClientSecret</td><td>Assembly</td><td>[#ati.loyalty.common.authentic]</td></row>
+		<row><td>EncryptClientSecret</td><td>Class</td><td>ATI.Loyalty.Common.Authentication.Business.TrippleDesEncryptorClass</td></row>
+		<row><td>EncryptClientSecret</td><td>Method</td><td>EncryptString</td></row>
+		<row><td>EncryptClientSecret</td><td>Param1</td><td>[EDIT_CLIENT_SECRET]</td></row>
+		<row><td>EncryptClientSecret</td><td>Return</td><td>ENCRYPTED_CLIENT_SECRET</td></row>
+		<row><td>EncryptClientSecret</td><td>Type</td><td>16</td></row>
 	</table>
 
 	<table name="ISComCatalogAttribute">
@@ -2167,7 +2183,7 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">IncludeFiles</col>
 		<col def="S0">ExcludeFiles</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>Dlls</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;</td><td>4</td><td>*.dll</td><td/><td>0</td></row>
+		<row><td>Dlls</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;</td><td>4</td><td>*.dll</td><td>ATI.Loyalty.Common.Authentication.dll</td><td>0</td></row>
 	</table>
 
 	<table name="ISFeatureDIMReferences">
@@ -2686,10 +2702,8 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">Replace</col>
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
-		<row><td>DBNAME</td><td>ConfigChanges</td><td>**DBNAME**</td><td>[EDIT_DB_NAME]</td><td>3</td><td>2</td></row>
-		<row><td>DBPASSWORD</td><td>ConfigChanges</td><td>**DBPASSWORD**</td><td>[EDIT_DB_PASSWORD]</td><td>3</td><td>4</td></row>
-		<row><td>DBSERVER</td><td>ConfigChanges</td><td>**DBSERVER**</td><td>[EDIT_DB_SERVER]</td><td>3</td><td>1</td></row>
-		<row><td>DBUSER</td><td>ConfigChanges</td><td>**DBUSER**</td><td>[EDIT_DB_USER]</td><td>3</td><td>3</td></row>
+		<row><td>EDIT_BACKEND_URL</td><td>ConfigChanges</td><td>**BACKENDAPIURL**</td><td>[EDIT_BACKEND_URL]</td><td>3</td><td>1</td></row>
+		<row><td>EDIT_IDSERVER_URL</td><td>ConfigChanges</td><td>**IDENTITYSERVERURL**</td><td>[EDIT_IDSERVER_URL]</td><td>3</td><td>2</td></row>
 		<row><td>OCP_ETX</td><td>ConfigChanges</td><td>**ETX_CODE**</td><td>[OCP_ETX]</td><td>1</td><td>8</td></row>
 		<row><td>OCP_IP</td><td>ConfigChanges</td><td>**PRINTER_IP_ADDRESS**</td><td>[OCP_HOST]</td><td>1</td><td>5</td></row>
 		<row><td>OCP_PORT</td><td>ConfigChanges</td><td>**PRINTER_PORT**</td><td>[OCP_PORT]</td><td>1</td><td>6</td></row>
@@ -2901,7 +2915,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>IDS_ACTIONTEXT_Validating</td><td>1033</td><td>Validating install</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_ACTIONTEXT_WritingINI</td><td>1033</td><td>Writing INI file values</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_ACTIONTEXT_WritingRegistry</td><td>1033</td><td>Writing system registry values</td><td>0</td><td/><td>-1038031724</td></row>
-		<row><td>IDS_AppConfiguration_ErrorDlgMsg</td><td>1033</td><td>The application might not work properly because the database or printer details are either invalid or empty. Click OK to enter values again OR click Continue to install the application.</td><td>0</td><td/><td>497702442</td></row>
+		<row><td>IDS_AppConfiguration_ErrorDlgMsg</td><td>1033</td><td>The application might not work properly because the required configuration details are either invalid or empty. Click OK to enter values again OR click Continue to install the application.</td><td>0</td><td/><td>1487658159</td></row>
 		<row><td>IDS_BACK</td><td>1033</td><td>&lt; &amp;Back</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_CANCEL</td><td>1033</td><td>Cancel</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_CANCEL2</td><td>1033</td><td>&amp;Cancel</td><td>0</td><td/><td>-1038031724</td></row>
@@ -6320,8 +6334,8 @@ Session.Property("ApplicationName") = AppName
 		<row><td>IIDS_UITEXT_FeatureUninstalled</td><td>1033</td><td>This feature will remain uninstalled.</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>NEW_STRING1</td><td>1033</td><td>Service User (domain\user)</td><td>0</td><td/><td>2091029616</td></row>
 		<row><td>NEW_STRING10</td><td>1033</td><td/><td>0</td><td/><td>463637970</td></row>
-		<row><td>NEW_STRING11</td><td>1033</td><td>Loyalty DB Name</td><td>0</td><td/><td>-333085686</td></row>
-		<row><td>NEW_STRING12</td><td>1033</td><td>Loyalty DB User</td><td>0</td><td/><td>-333079542</td></row>
+		<row><td>NEW_STRING11</td><td>1033</td><td>Identity Server URL</td><td>0</td><td/><td>1487611023</td></row>
+		<row><td>NEW_STRING12</td><td>1033</td><td>Client Secret</td><td>0</td><td/><td>1487619215</td></row>
 		<row><td>NEW_STRING13</td><td>1033</td><td>Loyalty DB Password</td><td>0</td><td/><td>-333077494</td></row>
 		<row><td>NEW_STRING14</td><td>1033</td><td>No. of Instances</td><td>0</td><td/><td>581278414</td></row>
 		<row><td>NEW_STRING15</td><td>1033</td><td>Service User</td><td>0</td><td/><td>581251822</td></row>
@@ -6339,7 +6353,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>NEW_STRING26</td><td>1033</td><td>Spyderway Service Port</td><td>0</td><td/><td>472194187</td></row>
 		<row><td>NEW_STRING27</td><td>1033</td><td>Loyalty DB Server|</td><td>0</td><td/><td>1017504682</td></row>
 		<row><td>NEW_STRING28</td><td>1033</td><td>Loyalty DB Name|</td><td>0</td><td/><td>1017449418</td></row>
-		<row><td>NEW_STRING29</td><td>1033</td><td>Loyalty DB User|</td><td>0</td><td/><td>1017453514</td></row>
+		<row><td>NEW_STRING29</td><td>1033</td><td>Client Secret|</td><td>0</td><td/><td>-122952599</td></row>
 		<row><td>NEW_STRING3</td><td>1033</td><td>Please enter a valid User ID which will run the service|</td><td>0</td><td/><td>2091029616</td></row>
 		<row><td>NEW_STRING30</td><td>1033</td><td>Loyalty DB Password|</td><td>0</td><td/><td>1017461706</td></row>
 		<row><td>NEW_STRING31</td><td>1033</td><td>Spyderway Service Scheme|</td><td>0</td><td/><td>472219213</td></row>
@@ -6360,7 +6374,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>NEW_STRING5</td><td>1033</td><td>Service User's Password</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING6</td><td>1033</td><td>Please enter the Passowrd of the above user.|</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING7</td><td>1033</td><td/><td>0</td><td/><td>2091031664</td></row>
-		<row><td>NEW_STRING8</td><td>1033</td><td>Loyalty DB Server</td><td>0</td><td/><td>-333087734</td></row>
+		<row><td>NEW_STRING8</td><td>1033</td><td>Backend API URL</td><td>0</td><td/><td>1487604879</td></row>
 		<row><td>NEW_STRING9</td><td>1033</td><td>Configuration Service IP</td><td>0</td><td/><td>-1818094448</td></row>
 		<row><td>TC_TEXT</td><td>1033</td><td>I agree to the License terms and conditions.</td><td>0</td><td/><td>1268937550</td></row>
 	</table>
@@ -7471,14 +7485,13 @@ Session.Property("ApplicationName") = AppName
 		<row><td>AppSearch</td><td/><td>400</td><td>AppSearch</td><td/></row>
 		<row><td>BindImage</td><td/><td>4300</td><td>BindImage</td><td/></row>
 		<row><td>CCPSearch</td><td>CCP_TEST</td><td>500</td><td>CCPSearch</td><td/></row>
-		<row><td>CorrectINSTALLDIR</td><td>NOT REMOVE</td><td>6601</td><td/><td/></row>
 		<row><td>CostFinalize</td><td/><td>1000</td><td>CostFinalize</td><td/></row>
 		<row><td>CostInitialize</td><td/><td>800</td><td>CostInitialize</td><td/></row>
 		<row><td>CreateFolders</td><td/><td>3700</td><td>CreateFolders</td><td/></row>
 		<row><td>CreateShortcuts</td><td/><td>4500</td><td>CreateShortcuts</td><td/></row>
 		<row><td>DeleteServices</td><td>VersionNT</td><td>2000</td><td>DeleteServices</td><td/></row>
 		<row><td>DuplicateFiles</td><td/><td>4210</td><td>DuplicateFiles</td><td/></row>
-		<row><td>EncryptConnectionString</td><td>NOT REMOVE</td><td>6602</td><td/><td/></row>
+		<row><td>EncryptClientSecret</td><td>NOT REMOVE</td><td>6601</td><td/><td/></row>
 		<row><td>FileCost</td><td/><td>900</td><td>FileCost</td><td/></row>
 		<row><td>FindRelatedProducts</td><td>NOT ISSETUPDRIVEN</td><td>420</td><td>FindRelatedProducts</td><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
@@ -7546,6 +7559,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>UnregisterMIMEInfo</td><td/><td>3000</td><td>UnregisterMIMEInfo</td><td/></row>
 		<row><td>UnregisterProgIdInfo</td><td/><td>2900</td><td>UnregisterProgIdInfo</td><td/></row>
 		<row><td>UnregisterTypeLibraries</td><td/><td>2300</td><td>UnregisterTypeLibraries</td><td/></row>
+		<row><td>UpdateConfigAtFinal</td><td>NOT REMOVE</td><td>6602</td><td/><td/></row>
 		<row><td>ValidateProductID</td><td/><td>700</td><td>ValidateProductID</td><td/></row>
 		<row><td>WriteEnvironmentStrings</td><td/><td>5200</td><td>WriteEnvironmentStrings</td><td/></row>
 		<row><td>WriteIniValues</td><td/><td>5100</td><td>WriteIniValues</td><td/></row>
@@ -7891,7 +7905,6 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>AgreeToLicense</td><td>No</td><td/></row>
 		<row><td>ApplicationName</td><td/><td/></row>
 		<row><td>ApplicationUsers</td><td>AllUsers</td><td/></row>
-		<row><td>CMD_PATH</td><td>C:\Windows\System32\cmd.exe</td><td/></row>
 		<row><td>DOTNETVERSIONCHECK</td><td/><td/></row>
 		<row><td>DWUSINTERVAL</td><td>30</td><td/></row>
 		<row><td>DWUSLINK</td><td>CE5C205FBE6B80DF89ACB78FC9DB978FFEFC808FCE1BF7E8CEAB809F9E5CC7C8AE7CF0F889AC</td><td/></row>
@@ -7906,6 +7919,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_ATIDB_PASSWORD</td><td/><td/></row>
 		<row><td>EDIT_ATIDB_SERVER</td><td/><td/></row>
 		<row><td>EDIT_ATIDB_USER</td><td/><td/></row>
+		<row><td>EDIT_BACKEND_URL</td><td/><td/></row>
+		<row><td>EDIT_CLIENT_SECRET</td><td/><td/></row>
 		<row><td>EDIT_CSIP</td><td>http://**CSIP**:8082/ConfigurationService</td><td/></row>
 		<row><td>EDIT_DB_INSTANCES</td><td>0</td><td/></row>
 		<row><td>EDIT_DB_NAME</td><td>LoyaltyDB</td><td/></row>
@@ -7915,6 +7930,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_DB_SERVER</td><td/><td/></row>
 		<row><td>EDIT_DB_USER</td><td/><td/></row>
 		<row><td>EDIT_DB_USER1</td><td>0</td><td/></row>
+		<row><td>EDIT_IDSERVER_URL</td><td/><td/></row>
 		<row><td>EDIT_NUM_INSTANCES</td><td>1</td><td/></row>
 		<row><td>EDIT_SERVICE_PASSWORD</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_USER</td><td/><td/></row>
@@ -8013,7 +8029,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>ReinstallModeText</td><td>omus</td><td/></row>
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;NEW_DIRECTORY1;IISROOTFOLDER;OCP_HOST;OCP_PORT;OCP_STX;DOTNETVERSIONCHECK;OCP_ENABLED;OCP_ETX</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_BACKEND_URL;EDIT_IDSERVER_URL;EDIT_CLIENT_SECRET;NEW_DIRECTORY1;IISROOTFOLDER;OCP_HOST;OCP_PORT;OCP_STX;DOTNETVERSIONCHECK;OCP_ENABLED;OCP_ETX</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>UpgradeCode</td><td>{B10429B4-C762-4DEE-AEFF-FABAA3FFF60B}</td><td/></row>
 		<row><td>_IsMaintenance</td><td>Change</td><td/></row>

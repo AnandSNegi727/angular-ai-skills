@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Threading;
 using ATI.Loyalty.Common.Shared.Constants.Configuration;
-using BatchEnrollCardPrint.DAL;
-using BatchEnrollCardPrint.Entities;
-using BatchEnrollCardPrint.Enum;
+using BulkCardPrint.DAL;
+using BulkCardPrint.Entities;
+using BulkCardPrint.Enum;
 
-namespace BatchEnrollCardPrint
+namespace BulkCardPrint
 {
     /// <summary>
     /// Interaction logic for App.xaml
@@ -47,6 +47,8 @@ namespace BatchEnrollCardPrint
 
         public static bool IsSpyderOn { get; set; }
 
+        public static bool IsConnectionStringFetched { get; set; }
+        public static bool IsClientSecretDecrypted { get; set; }
         public static long CardBatchRunId { get; set; }
         public static bool IsMaxCardEnabled { get; set; }
 

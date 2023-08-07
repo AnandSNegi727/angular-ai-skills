@@ -61,39 +61,42 @@
     <Reference Include="Api.ResponseModel, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Api.ResponseModel.0.0.0-5\lib\netstandard2.0\Api.ResponseModel.dll</HintPath>
     </Reference>
-    <Reference Include="Ati.Buckets.Gateway.Client, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.2.0.0-6\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
+    <Reference Include="Ati.Buckets.Gateway.Client, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-19-Daily\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.2.0.0-6\lib\net462\ATI.Loyalty.Common.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-23-Daily\lib\net462\ATI.Loyalty.Common.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Authentication, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.2.0.0-6\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Authentication, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-8-Daily\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Bus, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.2.0.0-15\lib\net462\ATI.Loyalty.Common.Bus.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Bus, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.1.0.0-45-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Bus.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Business, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Business.2.0.0-7\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Business, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-99-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.CardReader, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.CardReader.2.0.0-5\lib\net462\ATI.Loyalty.Common.CardReader.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.CardReader, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.CardReader.1.0.0-5-Daily\lib\net462\ATI.Loyalty.Common.CardReader.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.2.0.0-9\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-118-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Shared, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.2.0.0-6\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-74-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Utility, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.2.0.0-6\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-71-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Models, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Models.2.0.0-11\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-19-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-65-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="ATI.Loyalty.Utility, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Utility.2.0.0-6\lib\net462\ATI.Loyalty.Utility.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Utility.1.0.0-9-Daily\lib\netstandard2.0\ATI.Loyalty.Utility.dll</HintPath>
     </Reference>
     <Reference Include="Authentication.Module, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Authentication.Module.2.0.0-2\lib\netstandard2.0\Authentication.Module.dll</HintPath>
@@ -364,10 +367,10 @@
     <Compile Include="ctrlTripInfo.xaml.cs">
       <DependentUpon>ctrlTripInfo.xaml</DependentUpon>
     </Compile>
-    <Compile Include="ctrlVoidLounge.xaml.cs">
-      <DependentUpon>ctrlVoidLounge.xaml</DependentUpon>
+    <Compile Include="ctrlVoidDoorman.xaml.cs">
+      <DependentUpon>ctrlVoidDoorman.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Service References\LoungeClient\Reference.cs">
+    <Compile Include="Service References\DoormanService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -386,7 +389,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="ctrlVoidLounge.xaml">
+    <Page Include="ctrlVoidDoorman.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -406,7 +409,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="LoungeAccessPanel.xaml">
+    <Page Include="DoormanAccessPanel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -431,24 +434,24 @@
     <Compile Include="InputOrange.xaml.cs">
       <DependentUpon>InputOrange.xaml</DependentUpon>
     </Compile>
-    <Compile Include="LoungeAccessPanel.xaml.cs">
-      <DependentUpon>LoungeAccessPanel.xaml</DependentUpon>
+    <Compile Include="DoormanAccessPanel.xaml.cs">
+      <DependentUpon>DoormanAccessPanel.xaml</DependentUpon>
     </Compile>
-    <Compile Include="LoungeInstaller.cs">
+    <Compile Include="DoormanInstaller.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="LoungeInstaller.Designer.cs">
-      <DependentUpon>LoungeInstaller.cs</DependentUpon>
+    <Compile Include="DoormanInstaller.Designer.cs">
+      <DependentUpon>DoormanInstaller.cs</DependentUpon>
     </Compile>
     <Compile Include="Model\CardSwipeConfig.cs" />
     <Compile Include="Utility\Utility.cs" />
     <Compile Include="ViewModel\LandingVM.cs" />
-    <Compile Include="Model\LoungeConfiguration.cs" />
-    <Compile Include="Model\LoungeModel.cs" />
+    <Compile Include="Model\DoormanConfiguration.cs" />
+    <Compile Include="Model\DoormanModel.cs" />
     <Compile Include="SplashScreen.xaml.cs">
       <DependentUpon>SplashScreen.xaml</DependentUpon>
     </Compile>
-    <Compile Include="ViewModel\LoungeAccess.cs" />
+    <Compile Include="ViewModel\DoormanAccess.cs" />
     <Compile Include="Landing.xaml.cs">
       <DependentUpon>Landing.xaml</DependentUpon>
     </Compile>
@@ -488,28 +491,31 @@
     </None>
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
+    <!--<None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.ApplicationData.datasource" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.LoginResponse.datasource" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.OverrideInfo.datasource" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse.datasource" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.RedeemResponse.datasource" />-->
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <AppDesigner Include="Properties\" />
-    <None Include="Service References\LoungeClient\HA.HALo.Lounge.Client.LoungeClient.ApplicationData.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
+    <None Include="Service References\DoormanService\DoormanService.wsdl" />
+    <None Include="Service References\DoormanService\DoormanService.xsd">
+      <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\LoungeClient\HA.HALo.Lounge.Client.LoungeClient.BucketType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
+    <None Include="Service References\DoormanService\DoormanService1.xsd">
+      <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\LoungeClient\HA.HALo.Lounge.Client.LoungeClient.LoginResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
+    <None Include="Service References\DoormanService\DoormanService2.xsd">
+      <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\LoungeClient\HA.HALo.Lounge.Client.LoungeClient.OverrideInfo.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
+    <None Include="Service References\DoormanService\DoormanService3.xsd">
+      <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\LoungeClient\HA.HALo.Lounge.Client.LoungeClient.PlayerInfoResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\LoungeClient\HA.HALo.Lounge.Client.LoungeClient.RedeemResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
+    <None Include="Service References\DoormanService\DoormanService4.xsd">
+      <SubType>Designer</SubType>
     </None>
   </ItemGroup>
   <ItemGroup>
@@ -552,52 +558,18 @@
     <Content Include="Assets\buttonUp_on.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <None Include="Service References\LoungeClient\LoungeService.wsdl" />
-    <None Include="Service References\LoungeClient\LoungeService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService12.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService13.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService14.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService628.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService629.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService630.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService631.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService632.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService633.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\Reference.svcmap">
+    <None Include="Service References\DoormanService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Service References\LoungeClient\configuration.svcinfo" />
-    <None Include="Service References\LoungeClient\configuration91.svcinfo" />
+    <None Include="Service References\DoormanService\configuration.svcinfo" />
+    <None Include="Service References\DoormanService\configuration91.svcinfo" />
     <Resource Include="Assets\Void_Off.png" />
     <Resource Include="Assets\Void_On.png" />
     <Resource Include="Assets\ButtonVoidPlay_Off.png" />
     <Resource Include="Assets\ButtonVoidPlay_On.png" />
-    <Resource Include="Assets\buttonVoidLounge_off.png" />
-    <Resource Include="Assets\buttonVoidLounge_on.png" />
+    <Resource Include="Assets\buttonVoidDoorman_off.png" />
+    <Resource Include="Assets\buttonVoidDoorman_on.png" />
     <Content Include="Assets\comboBox.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -759,13 +731,13 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadataStorage Include="Service References\LoungeClient\" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj">
       <Project>{0c5736d6-563e-4032-9465-e887764dda85}</Project>
       <Name>ATI.Loyalty.Doorman.Common</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\DoormanService\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

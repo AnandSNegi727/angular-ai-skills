@@ -1,4 +1,5 @@
-namespace ATI.Loyalty.Lookup.Properties {
+namespace ATI.Loyalty.Lookup.Properties
+{
     
     
     // This class allows you to handle specific events on the settings class:

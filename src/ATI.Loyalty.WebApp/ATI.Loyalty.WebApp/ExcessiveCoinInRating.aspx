@@ -107,7 +107,7 @@
                                                         <span><%= Localize("SELECT_PROP") %></span>
                                                         <asp:DropDownList ID="ddlProperty" runat="server" CssClass="form-control form-control-sm searchable"></asp:DropDownList>
                                                     </div>
-                                                    <div class="col-4 col-md-4">
+                                                    <div class="col-4 col-md-4" title="<%= Globalize("AssetNumberMessage") %>">
                                                         <span><%= Localize("MACHINE_ID") %></span>
                                                         <asp:TextBox ID="txtMachineId" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                     </div>
@@ -228,7 +228,7 @@
                                                                             <asp:TemplateField>
                                                                                 <HeaderTemplate>
                                                                                     <div class="row">
-                                                                                        <div class="col text-center" style="width: 95px">
+                                                                                        <div class="col text-center" style="width: 95px" title="<%= Globalize("AssetNumberMessage") %>">
                                                                                             <%= Localize("MACHINE_ID") %>
                                                                                         </div>
                                                                                     </div>
@@ -380,8 +380,8 @@
                                                 <asp:Label ID="lblratingId" Text="<%$Resources:RATING_ID_COLON %>" runat="server"></asp:Label>
                                                 <asp:TextBox ID="txtRatingId" Text="<% =excessiveCoin[0] %>" runat="server" Enabled="false" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
-                                            <div class="col-4 col-md-4">
-                                                <asp:Label ID="lblmachineId" Text="<%$Resources:MACHINE_ID_COLON %>" runat="server"></asp:Label>
+                                            <div class="col-4 col-md-4" title="<%= Globalize("AssetNumberMessage") %>">
+                                                <asp:Label ID="lblmachineId" Text="<%$Resources:MACHINE_ID_COLON %>" runat="server" ></asp:Label>
                                                 <input type="text" value="<% =excessiveCoin[1] %>" disabled="disabled" class="form-control form-control-sm" />
                                             </div>
                                             <div class="col-4 col-md-4">

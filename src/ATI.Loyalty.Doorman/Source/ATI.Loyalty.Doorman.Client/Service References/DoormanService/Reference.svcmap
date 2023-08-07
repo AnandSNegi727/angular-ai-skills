@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="48477584-3d60-41dd-a0cc-c41cc0b576fa" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:9917/DoormanService?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="DoormanService.xsd" MetadataType="Schema" ID="f4a400e1-9ee3-4745-99e7-f889e884a534" SourceId="1" SourceUrl="http://localhost:9917/DoormanService?xsd=xsd3" />
+    <MetadataFile FileName="DoormanService.wsdl" MetadataType="Wsdl" ID="f903d866-75c9-47bd-8056-019d7b1cdeb9" SourceId="1" SourceUrl="http://localhost:9917/DoormanService?wsdl" />
+    <MetadataFile FileName="DoormanService1.xsd" MetadataType="Schema" ID="759425ca-a72a-454a-ba9f-320ebad7b6a6" SourceId="1" SourceUrl="http://localhost:9917/DoormanService?xsd=xsd4" />
+    <MetadataFile FileName="DoormanService2.xsd" MetadataType="Schema" ID="ab5521a7-3728-43b1-82c5-e44ce1294d72" SourceId="1" SourceUrl="http://localhost:9917/DoormanService?xsd=xsd0" />
+    <MetadataFile FileName="DoormanService3.xsd" MetadataType="Schema" ID="94eb7ade-ca89-41d7-9a0c-693d857a50d4" SourceId="1" SourceUrl="http://localhost:9917/DoormanService?xsd=xsd1" />
+    <MetadataFile FileName="DoormanService4.xsd" MetadataType="Schema" ID="c4be30d3-8f8a-402d-887d-db96d0ea9974" SourceId="1" SourceUrl="http://localhost:9917/DoormanService?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

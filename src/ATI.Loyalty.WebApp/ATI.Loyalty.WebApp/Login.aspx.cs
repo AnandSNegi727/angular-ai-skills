@@ -17,6 +17,8 @@ using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Common.Data2.Helper;
+using Container = ATI.Loyalty.Common.Container;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -400,7 +402,8 @@ namespace ATI.Loyalty.WebApp
         /// <param name="objUserSessionInfo">The object user session information.</param>
         /// <returns></returns>
         private bool GetActiveDirectoryUsers(UserSessionInfo objUserSessionInfo)
-        {
+        {            
+
             string adsgroup = null;
             string AdGroupSites = string.Empty;
             string LoginName = string.Empty;
@@ -689,7 +692,8 @@ namespace ATI.Loyalty.WebApp
             long subnetPropertyID = 0;
             isRestrictTransaction = false;
             bool isValidIP = this.ValidateIPAddress(out subnetPropertyID);
-            NetworkSubnetBLL networkSubnetBll = new NetworkSubnetBLL(connectionStringName: GlobalConstants.LOYALTYCONNSTRING);
+            IConfigurationBLL configBll = new ConfigurationBLL();
+            NetworkSubnetBLL networkSubnetBll = new NetworkSubnetBLL(configBll);
             finalPropertyID = networkSubnetBll.DecideDefaultProperty(adGroupPropertyID, subnetPropertyID, isValidIP, out isRestrictTransaction);
             return finalPropertyID;
         }
@@ -906,7 +910,7 @@ namespace ATI.Loyalty.WebApp
 
             short[] ipAddressOctets = GetVisitorIpAddressOctets();
             //Get Property Network SubnetConfig
-            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.LOYALTYCONNSTRING);
+            IConfigurationBLL configBll = new ConfigurationBLL();
             List<PropertyNetworkSubnetConfig> lstPropertyNetworkSubnetConfig = configBll.GetAllPropertyNetworkSubnetConfig();
 
             foreach (var item in lstPropertyNetworkSubnetConfig)

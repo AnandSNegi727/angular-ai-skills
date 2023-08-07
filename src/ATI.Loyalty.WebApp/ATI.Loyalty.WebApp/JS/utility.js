@@ -143,3 +143,49 @@ function isNumber() {
         return false;
     });
 }
+
+function DefaultValueMultiplier(object, e) {
+    if (object.value == "" || object.value == "." || object.value <= 0) {
+        object.value = "1.0";
+        return true;
+    }
+    if (object.value > 999.99) {
+        object.value = "999.99";
+        return true;
+    }
+    if (object.value.match(/\./g).length > 1) {
+        object.value = "1.0";
+        return true;
+    }
+    object.value = parseFloat(object.value).toFixed(4);
+}
+function allowOnlyDecimal(object, e) {
+    var regex = new RegExp("^[0-9\.]+$");
+    var str = String.fromCharCode(!e.charCode ? e.which : e.charCode);
+    if (regex.test(str)) {
+        return true;
+    }
+    e.preventDefault();
+    return false;
+}
+
+function isValidDecimal(event) {
+    var pastedData = event.clipboardData.getData('text');
+    if (pastedData.match(/^[1-9]\d*(\.\d+)?$/)) {
+        return true;
+    }
+    return false;
+}
+
+function allowOnlyAlphaNumericAndComma(object, e) {
+    var regex = new RegExp("^[a-zA-Z0-9,]*$");
+    var str = String.fromCharCode(!e.charCode ? e.which : e.charCode);
+    if (regex.test(str)) {
+        return true;
+    }
+    if (object.text == "") {
+        return true;
+    }
+    e.preventDefault();
+    return false;
+}

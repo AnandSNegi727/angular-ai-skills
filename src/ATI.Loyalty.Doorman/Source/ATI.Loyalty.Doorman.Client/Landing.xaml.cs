@@ -4,11 +4,11 @@ using ATI.Loyalty.Common.CardReader.Interface;
 using ATI.Loyalty.Common.CardReader.Parser;
 using ATI.Loyalty.Common.CardReader.Serial;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.Lounge.Client.Model;
-using HA.HALo.Lounge.Client.ViewModel;
-using HA.HALo.Lounge.Common.Constants;
-using HA.HALo.Lounge.Common.Entity;
-using HA.HALo.Lounge.Common.Enums;
+using ATI.Loyalty.Doorman.Client.Model;
+using ATI.Loyalty.Doorman.Client.ViewModel;
+using ATI.Loyalty.Doorman.Common.Constants;
+using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Enums;
 using System;
 using System.ServiceModel;
 using System.Threading;
@@ -19,7 +19,7 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using CardReaderHelper = ATI.Loyalty.Common.Business.Utilities.CardReaderHelper;
 
-namespace HA.HALo.Lounge.Client
+namespace ATI.Loyalty.Doorman.Client
 {
 
     /// <summary>
@@ -32,7 +32,7 @@ namespace HA.HALo.Lounge.Client
         private delegate void HandleCardSwipeDelegate(CardTrackParsedEventArgs cardId);
         private HandleCardSwipeDelegate _handleCardSwipe;
         private PlayerInfoResponse playerInfo = null;
-        private bool CloseLoungeAccess = false;
+        private bool CloseDoormanAccess = false;
         private const string DECEASED = "DECEASED";
         private System.Windows.Threading.DispatcherTimer tmr = null;
         private const string CARDREADERSERVICE_CONFIGURATION_NAME = "BasicHttpBinding_ICardService";
@@ -69,7 +69,7 @@ namespace HA.HALo.Lounge.Client
         {
             tmr.Stop();
             LandingVM landingVM = this.DataContext as LandingVM;
-            landingVM.IsLastLoungEntryAllowed = false;
+            landingVM.IsLastDoormanEntryAllowed = false;
         }
 
         void Landing_Loaded(object sender, RoutedEventArgs e)
@@ -93,9 +93,9 @@ namespace HA.HALo.Lounge.Client
 
             LandingVM landingVM = this.DataContext as LandingVM;
             if (landingVM.HasVoidNonPlayTripPermission)
-                TglBtnVoidLounge.Visibility = Visibility.Visible;
+                TglBtnVoidDoorman.Visibility = Visibility.Visible;
             else
-                TglBtnVoidLounge.Visibility = Visibility.Collapsed;
+                TglBtnVoidDoorman.Visibility = Visibility.Collapsed;
 
             try
             {
@@ -173,7 +173,7 @@ namespace HA.HALo.Lounge.Client
             dBox.Message = strMsg;
             if (isSuccess)
             {
-                CloseLoungeAccess = true;
+                CloseDoormanAccess = true;
                 playerInfo = null;
             }
             dBox.Visibility = System.Windows.Visibility.Visible;
@@ -181,10 +181,10 @@ namespace HA.HALo.Lounge.Client
 
         void dBox_OnDialogClose()
         {
-            if (CloseLoungeAccess)
+            if (CloseDoormanAccess)
             {
                 bdrAdmitGuest.Visibility = System.Windows.Visibility.Collapsed;
-                CloseLoungeAccess = false;
+                CloseDoormanAccess = false;
                 brdCard.Visibility = System.Windows.Visibility.Visible;
 
                 if (icrReader != null)
@@ -202,7 +202,7 @@ namespace HA.HALo.Lounge.Client
         {
             if (!string.IsNullOrEmpty(App.UserName))
             {
-                LoungeConfiguration config = LoungeConfiguration.Instance();
+                DoormanConfiguration config = DoormanConfiguration.Instance();
                 config.LogUserLogin(App.UserName, DOORMAN, SUCCESSFULL, App.UserDefaultPropertyID, App.IpAddress, true);
                 App.UserName = null;
             }
@@ -265,7 +265,7 @@ namespace HA.HALo.Lounge.Client
                     try
                     {
                         //string UnivID = Utility.StringModifier.AdjustUniversalPlayerIdLength(universalID);
-                        playerInfo = LoungeModel.GetPlayerInfo(universalID, landingVM.LocationID, landingVM.UserID);
+                        playerInfo = DoormanModel.GetPlayerInfo(universalID, landingVM.LocationID, landingVM.UserID);
 
                         if (playerInfo == null || string.IsNullOrEmpty(universalID))
                         {
@@ -277,7 +277,7 @@ namespace HA.HALo.Lounge.Client
                         {
                             if (!string.IsNullOrEmpty(universalID) && CardSwipeConfig.UseLegacyCard == 1)
                             {
-                                universalID = LoungeModel.GetUniversalIdFromLegacy(universalID);
+                                universalID = DoormanModel.GetUniversalIdFromLegacy(universalID);
                                 LoadPlayer(universalID);
                                 return;
                             }
@@ -287,16 +287,16 @@ namespace HA.HALo.Lounge.Client
                         }
                         else
                         {
-                            if (TglBtnVoidLounge.IsChecked == true)
+                            if (TglBtnVoidDoorman.IsChecked == true)
                             {
-                                LoungeAccess loungeAccessOnject = GetLoungeAccessVM(playerInfo);
-                                CtrlVoidLounge.Show(playerInfo, loungeAccessOnject, landingVM.UserID, landingVM.Domain);
+                                DoormanAccess doormanAccessOnject = GetDoormanAccessVM(playerInfo);
+                                CtrlVoidDoorman.Show(playerInfo, doormanAccessOnject, landingVM.UserID, landingVM.Domain);
                                 txtPlayerID.Text = string.Empty;
                             }
                             else
                             {
-                                #region Proceed to LoungeAccessPanel Screen
-                                LoungeAccess loungeAccessOnject = GetLoungeAccessVM(playerInfo);
+                                #region Proceed to DoormanAccessPanel Screen
+                                DoormanAccess doormanAccessOnject = GetDoormanAccessVM(playerInfo);
 
                                 if (playerInfo != null && playerInfo.IsPlayerArchive)
                                 {
@@ -320,18 +320,18 @@ namespace HA.HALo.Lounge.Client
                                                 icrReader.Enabled = false;
                                             }
 
-                                            if (loungeAccessOnject.DenialReasonCode == DenialReasonCode.DNQ)
+                                            if (doormanAccessOnject.DenialReasonCode == DenialReasonCode.DNQ)
 
                                                 CtrlOverride.Show(playerInfo.ExclusionDescription, landingVM.UserID,
-                                                    landingVM.Domain, loungeAccessOnject, landingVM.LocationID, LoungeConstants.LoungeDNQOverrideTypeID);
+                                                    landingVM.Domain, doormanAccessOnject, landingVM.LocationID, DoormanConstants.DoormanDNQOverrideTypeID);
                                             else
                                                 CtrlOverride.Show(playerInfo.ExclusionDescription, landingVM.UserID,
-                                                    landingVM.Domain, loungeAccessOnject, landingVM.LocationID, LoungeConstants.LoungeExcludedOverrideTypeID);
+                                                    landingVM.Domain, doormanAccessOnject, landingVM.LocationID, DoormanConstants.DoormanExcludedOverrideTypeID);
                                         }
                                         else
                                         {
                                             txtPlayerID.Text = string.Empty;
-                                            dBox.ShowTripInfo(loungeAccessOnject, playerInfo.ExclusionDescription);
+                                            dBox.ShowTripInfo(doormanAccessOnject, playerInfo.ExclusionDescription);
                                             dBox.Visibility = System.Windows.Visibility.Visible;
                                         }
                                     }
@@ -373,20 +373,20 @@ namespace HA.HALo.Lounge.Client
             }
         }
 
-        private LoungeAccess GetLoungeAccessVM(PlayerInfoResponse info)
+        private DoormanAccess GetDoormanAccessVM(PlayerInfoResponse info)
         {
             if (playerInfo != null)
             {
                 LandingVM landingVM = this.DataContext as LandingVM;
 
-                LoungeConfiguration config = LoungeConfiguration.Instance();
+                DoormanConfiguration config = DoormanConfiguration.Instance();
 
                 decimal amount = Convert.ToDecimal(info.BucketBalance);
                 amount = decimal.Round(amount, 2);
 
                 info.BucketBalance = Convert.ToInt64(amount);
 
-                var loungeData = new LoungeAccess
+                var doormanData = new DoormanAccess
                 {
                     PlayerFullName = info.PlayerFullName,
                     PlayerID = info.PlayerID,
@@ -416,9 +416,9 @@ namespace HA.HALo.Lounge.Client
                     BucketViewId = info.BucketViewId,
                     BucketName = info.BucketViewDisplayName
                 };
-                loungeData.SetDefaults();
+                doormanData.SetDefaults();
 
-                return loungeData;
+                return doormanData;
             }
 
             return null;
@@ -426,9 +426,9 @@ namespace HA.HALo.Lounge.Client
 
         private void AdmitGuest(PlayerInfoResponse info, bool addOverrideLog = false)
         {
-            LoungeAccess loungeData = GetLoungeAccessVM(info);
+            DoormanAccess doormanData = GetDoormanAccessVM(info);
 
-            if (loungeData != null)
+            if (doormanData != null)
             {
                 bdrAdmitGuest.Visibility = System.Windows.Visibility.Visible;
 
@@ -436,12 +436,12 @@ namespace HA.HALo.Lounge.Client
 
                 if (addOverrideLog)
                 {
-                    Int64 reasonId = Convert.ToInt64(((LoungeReasonCode)CtrlOverride.cboReasonCode.SelectedItem).ID);
+                    Int64 reasonId = Convert.ToInt64(((DoormanReasonCode)CtrlOverride.cboReasonCode.SelectedItem).ID);
                     LandingVM landingVM = this.DataContext as LandingVM;
 
-                    long overrideTypeId = LoungeConstants.LoungeExcludedOverrideTypeID;
+                    long overrideTypeId = DoormanConstants.DoormanExcludedOverrideTypeID;
                     if (info.DenialReasonCode == DenialReasonCode.DNQ)
-                        overrideTypeId = LoungeConstants.LoungeDNQOverrideTypeID;
+                        overrideTypeId = DoormanConstants.DoormanDNQOverrideTypeID;
 
                     if (landingVM != null)
                     {
@@ -455,22 +455,22 @@ namespace HA.HALo.Lounge.Client
                             OriginalValue = string.Empty,
                             PlayerId = info.PlayerID,
                             PropertyId = 0,
-                            CreatedBy = "LOUNGEAPP",
+                            CreatedBy = "DOORMANAPP",
                             TransactionId = 0,
                             ReasonId = reasonId,
                             PasswordUsed = 1,
                             OverrideTypeId = overrideTypeId
                         };
-                        loungeData.OverrideLogInfos.Add(overrideLogInfo);
+                        doormanData.OverrideLogInfos.Add(overrideLogInfo);
                         txtPlayerID.Text = string.Empty;
                     }
                 }
 
-                LoungeAccessPanel panel = new LoungeAccessPanel();
+                DoormanAccessPanel panel = new DoormanAccessPanel();
                 panel.OnProcesing += new Processing(panel_OnProcesing);
                 panel.OnShowMessage += DisplayMessage;
                 panel.OnShowHome += new ShowHome(panel_OnShowHome);
-                panel.DataContext = loungeData;
+                panel.DataContext = doormanData;
                 brdCard.Visibility = Visibility.Collapsed;
                 bdrAdmitGuest.Child = panel;
                 _cardSwipeEnabled.Cancel();
@@ -493,7 +493,7 @@ namespace HA.HALo.Lounge.Client
         private void CtrlOverride_OnOverride()
         {
             AdmitGuest(playerInfo, true);
-            TglBtnVoidLounge.IsChecked = false;
+            TglBtnVoidDoorman.IsChecked = false;
             txtPlayerID.Text = string.Empty;
         }
 
@@ -501,16 +501,16 @@ namespace HA.HALo.Lounge.Client
         {
             popCardedUser.Visibility = Visibility.Collapsed;
             if (icrReader != null) icrReader.Enabled = true;
-            TglBtnVoidLounge.IsChecked = false;
+            TglBtnVoidDoorman.IsChecked = false;
             txtPlayerID.Text = string.Empty;
             HandleCardSwipeForScanner();
         }
 
-        private void CtrlVoidLounge_OnClose()
+        private void CtrlVoidDoorman_OnClose()
         {
             popCardedUser.Visibility = Visibility.Collapsed;
             if (icrReader != null) icrReader.Enabled = true;
-            TglBtnVoidLounge.IsChecked = false;
+            TglBtnVoidDoorman.IsChecked = false;
             txtPlayerID.Text = string.Empty;
             HandleCardSwipeForScanner();
         }

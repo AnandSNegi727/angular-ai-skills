@@ -15,6 +15,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using static ATI.Loyalty.Lite.Entity.Constants;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -49,6 +50,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// 
 
         private bool IsOldTempAddress = false;
+        private const string YES = "Y";
+
+        public byte VerificationStatusId { get; set; }
+        public long HdnAddressPrimaryID { get => hdnAddressPrimaryID; }
 
         public uctlPlayerAddress()
         {
@@ -138,7 +143,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     CountryComboBox.ItemsSource = lst;
                     CountryComboBox.DisplayMemberPath = "CountryName";
                     CountryComboBox.SelectedValuePath = "CountryCodeID";
-                    
+
                     List<StateCodeList> lststate = new List<StateCodeList>();
                     lststate = clientManager.GetStateCodeList(Convert.ToInt64(CountryComboBox.SelectedValue));
                     if (lststate.Count > 0)
@@ -298,7 +303,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     sb.Append(string.Format("{0}", FormValidator.IsRequired(txtZip, lbl, "Zip / Postal Code") ? ",Zip / Postal Code" : string.Empty));
                     sb.Append(string.Format("{0}", FormValidator.IsDropdownSelected(CountryComboBox, lbl, "Country") ? ",Country" : string.Empty));
                 }
-                if (Convert.ToBoolean(chkTempAddress.IsChecked) && (!IsOldTempAddress) )
+                if (Convert.ToBoolean(chkTempAddress.IsChecked) && (!IsOldTempAddress))
                 {
                     sb.Append(string.Format("{0}", FormValidator.IsRequiredDateTime(txtDOBDate.Text, lbl, "From Date") ? ",From Date" : (FormValidator.IsValidDateTime(txtDOBDate.Text, lbl, "From Date") ? ",From Date" : string.Empty)));
                     sb.Append(string.Format("{0}", FormValidator.IsRequiredDateTime(txtExpiryDate.Text, lbl, "To Date") ? ",To Date" : (FormValidator.IsValidDateTime(txtExpiryDate.Text, lbl, "To Date") ? ",To Date" : string.Empty)));
@@ -486,7 +491,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             else
             {
-                txtDOBDate.Text = Convert.ToDateTime(objAddress.TempAddressStartDateTime).ToString("MM/dd/yyyy");             
+                txtDOBDate.Text = Convert.ToDateTime(objAddress.TempAddressStartDateTime).ToString("MM/dd/yyyy");
                 txtExpiryDate.Text = Convert.ToDateTime(objAddress.TempAddressEndDateTime).ToString("MM/dd/yyyy");
                 chkTempAddress.IsChecked = true;
                 IsOldTempAddress = true;
@@ -497,17 +502,64 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 chkBad.Visibility = Visibility.Visible;
                 chkBad.IsChecked = objAddress.BadAddress;
+                var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
+                if (enableContactVerification != null && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    List<ContactVerificationStatus> contactVerificationStatus = clientManager.GetContactVerificationStatus();
+                    var status = contactVerificationStatus.Where(x => x.ContactVerificationStatusID == objAddress.ContactVerificationStatusID)?.FirstOrDefault();
+
+                    if (status != null)
+                    {
+                        if (status.ContactVerificationStatusID == (int)ContactVerificationStatusEnum.VERIFIED)
+                        {
+                            NotVerifiedImg.Visibility = Visibility.Hidden;
+                            VerifiedImg.Visibility = Visibility.Visible;
+                            VerifiedLbl.Visibility = Visibility.Visible;
+                            VerifiedImg.ToolTip = VerifiedLbl.ToolTip = ContactVerificationConstant.VerifedToolTip;
+                        }
+                        else
+                        {
+                            VerifiedImg.Visibility = Visibility.Hidden;
+                            NotVerifiedImg.Visibility = Visibility.Visible;
+                            NotVerifiedLbl.Visibility = Visibility.Visible;
+                            NotVerifiedImg.ToolTip = NotVerifiedLbl.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                        }
+                        VerificationStatusId = status.ContactVerificationStatusID;
+                    }
+                }
             }
         }
+
+        public void BindVerifiedAddress(PlayerAddress objAddress)
+        {
+            VerificationStatusId = objAddress.ContactVerificationStatusID;
+            if (VerificationStatusId == (byte)ContactVerificationStatusEnum.VERIFIED)
+            {
+                txtAddressLine1.Text = objAddress.Address1;
+                if (!string.IsNullOrWhiteSpace(objAddress.Address2)) txtAddressLine2.Text = objAddress.Address2;
+                if (!string.IsNullOrWhiteSpace(objAddress.City)) txtCity.Text = objAddress.City;
+                if (objAddress.StateCodeID != 0) { ComboState.SelectedValue = objAddress.StateCodeID; }
+                if (objAddress.CountryCodeID != 0) { CountryComboBox.SelectedValue = objAddress.CountryCodeID; }
+
+                if (!string.IsNullOrWhiteSpace(objAddress.ZipCode))
+                {
+                    var zipcodes = objAddress.ZipCode.Split('-').ToList();
+                    txtZip.Text = (zipcodes != null && zipcodes.Count > 0) ? zipcodes[0] : string.Empty;
+                    txtZipPlusFour.Text = (zipcodes != null && zipcodes.Count > 1) ? zipcodes[1] : string.Empty;
+                }
+            }
+        }
+
 
         /// <summary>
         /// Saves the specified player identifier.
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <returns></returns>
-        public bool Save(long playerId)
+        public bool Save(long playerId, byte verificationStatusId = (byte)ContactVerificationStatusEnum.NOTVERIFIED)
         {
             bool result = false;
+            verificationStatusId = verificationStatusId == 0 ? (byte)ContactVerificationStatusEnum.NOTVERIFIED : verificationStatusId;
             long EnrollmentaddressId = 0;
             try
             {
@@ -531,8 +583,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         Source = ClientManager.Source,
                         UserID = ClientManager.LogedInUser,
                         TransactionDate = DateTime.Now,
-                        AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null
-                };
+                        AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null,
+                        ContactVerificationStatusID = verificationStatusId
+                    };
 
                     //Primary
                     //GlobalPrefrence
@@ -654,18 +707,52 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// Gets the address.
         /// </summary>
         /// <returns></returns>
-        public PlayerAddress GetAddress()
+        public PlayerAddress GetAddress(string contorlName = "")
         {
             PlayerAddress objPlayerAddress = new PlayerAddress();
+            if (!string.IsNullOrEmpty(contorlName)) { objPlayerAddress.ControlName = contorlName; }
 
             objPlayerAddress.AddressTypeID = Convert.ToInt64(TypeComboBox.SelectedValue);
+            objPlayerAddress.AddressType = objPlayerAddress.AddressTypeID != 0 ? ((Entity.AddressType)TypeComboBox.SelectedItem).AddressTypeName : String.Empty;
             objPlayerAddress.Address1 = txtAddressLine1.Text;
             objPlayerAddress.Address2 = txtAddressLine2.Text;
             objPlayerAddress.City = txtCity.Text;
-            objPlayerAddress.StateCodeID = Convert.ToInt64(ComboState.SelectedValue);
-            objPlayerAddress.StateCode = Convert.ToString(ComboState.Text);
+
+            var state = (StateCodeList)ComboState.SelectedItem;
+            objPlayerAddress.StateCodeID = state?.StateCodeId;
+            objPlayerAddress.StateCode = state?.StateCodeDesc;
+            objPlayerAddress.State = state?.StateCodeId != 0 ? state?.StateCodeDesc : string.Empty;
+
             objPlayerAddress.CountryCodeID = Convert.ToInt32(CountryComboBox.SelectedValue);
+            objPlayerAddress.Country = objPlayerAddress.CountryCodeID != 0 ? ((CountryCode)CountryComboBox.SelectedItem).CountryName : String.Empty;
+
+            objPlayerAddress.ZipCode = Convert.ToString(txtZip.Text);
+            objPlayerAddress.ZipPlusFour = Convert.ToString(txtZipPlusFour.Text);
+
+            objPlayerAddress.ContactVerificationStatusID = VerificationStatusId;
+            objPlayerAddress.ID = hdnAddressPrimaryID;
             return objPlayerAddress;
+        }
+
+
+        public bool IsAddressChanged(long playerId)
+        {
+            bool isChanged = false;
+            var address = clientManager.GetAddress(playerId, hdnAddressPrimaryID)?.FirstOrDefault();
+
+            if (address != null
+                && (address.Address1 != txtAddressLine1.Text
+                || address.Address2 != txtAddressLine2.Text
+                || address.City != txtCity.Text
+                || address.StateCodeID != (ComboState.SelectedValue == null ? -1 : Convert.ToInt64(ComboState.SelectedValue))
+                || address.CountryCodeID != Convert.ToInt64(CountryComboBox.SelectedValue)
+                || address.ZipCode != txtZip.Text
+                || address.ZipPlusFour != txtZipPlusFour.Text))
+            {
+                isChanged = true;
+                VerificationStatusId = (byte)ContactVerificationStatusEnum.NOTVERIFIED;
+            }
+            return isChanged;
         }
 
         /// <summary>
@@ -732,9 +819,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     ide.AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
 
                     var isPreferred = lstObjPlayerInfo.Any(x => x.ID == ide.ID && x.Preferred == true);
-                    
-                    clientManager.DeleteAddress(ide); 
-                    
+
+                    clientManager.DeleteAddress(ide);
+
                     if (isPreferred)
                     {
                         var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID)?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
@@ -807,7 +894,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
         private void txtBox_LostFocus(object sender, RoutedEventArgs e)
-        {            
+        {
             var home1 = (uctlEnrollPlayer)GetDescendantFromName(App.Current.MainWindow, "uctlEnrollCtrl");
             home1.txtBox_LostFocus(null, null);
         }
@@ -848,9 +935,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         }
 
         private void Preferred_Checked(object sender, RoutedEventArgs e)
-        
+
         {
-            if(ClientManager.IsRescanClicked)
+            if (ClientManager.IsRescanClicked)
             {
                 return;
             }
@@ -864,7 +951,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     return;
                 }
-                    home1.txtBox_LostFocus(null,null);
+                home1.txtBox_LostFocus(null, null);
             }
         }
 
@@ -880,7 +967,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         public bool IsValidAddress()
         {
-            return !Convert.ToString(TypeComboBox.SelectedValue).IsIn("-1","0")
+            return !Convert.ToString(TypeComboBox.SelectedValue).IsIn("-1", "0")
                 || !string.IsNullOrEmpty(txtAddressLine1.Text)
                 || !string.IsNullOrEmpty(txtAddressLine2.Text)
                 || !string.IsNullOrEmpty(txtCity.Text)

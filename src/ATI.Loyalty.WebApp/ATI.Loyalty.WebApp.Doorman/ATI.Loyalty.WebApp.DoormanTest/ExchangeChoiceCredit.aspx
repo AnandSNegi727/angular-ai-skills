@@ -9,7 +9,7 @@
 <%@ Register src="UCConfig/ucExchangeDefinition.ascx" tagname="ucExchangeDefinition" tagprefix="uc4" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
     <link href="CSS/FancyButton.css" rel="stylesheet" type="text/css" />
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -18,23 +18,23 @@
 
      <asp:ImageButton style="float:left; padding-top:16px; padding-right:6px; " 
             ID="btnSlotPlay" runat="server" 
-            ImageUrl="~/Images/buttonManageLoungeAccessCost.png" 
+            ImageUrl="~/Images/buttonManageDoormanAccessCost.png" 
         onclick="btnSlotPlay_Click" />
      <asp:ImageButton style="float:left; padding-top:16px; padding-right:6px; " 
             ID="btnComp" runat="server" 
-            ImageUrl="~/Images/buttonManageLoungeAccessCost.png" 
+            ImageUrl="~/Images/buttonManageDoormanAccessCost.png" 
         onclick="btnComp_Click" />
      <asp:ImageButton style="float:left; padding-top:16px; padding-right:6px; " 
             ID="btnFreeTableBet" runat="server" 
-            ImageUrl="~/Images/buttonManageLoungeAccessCost.png" 
+            ImageUrl="~/Images/buttonManageDoormanAccessCost.png" 
         onclick="btnFreeTableBet_Click" />
      <asp:ImageButton style="float:left; padding-top:16px; padding-right:6px; " 
             ID="btnMatchPlay" runat="server" 
-            ImageUrl="~/Images/buttonManageLoungeAccessCost.png" 
+            ImageUrl="~/Images/buttonManageDoormanAccessCost.png" 
         onclick="btnMatchPlay_Click" />
      <asp:ImageButton style="float:left; padding-top:16px; padding-right:6px; " 
             ID="btnDefinition" runat="server" 
-            ImageUrl="~/Images/buttonManageLoungeAccessCost.png" 
+            ImageUrl="~/Images/buttonManageDoormanAccessCost.png" 
         onclick="btnDefinition_Click" />
     <div class="NewLine" style="height:5px;">
     </div>

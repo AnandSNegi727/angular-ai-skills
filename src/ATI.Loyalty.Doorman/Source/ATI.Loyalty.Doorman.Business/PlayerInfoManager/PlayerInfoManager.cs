@@ -2,18 +2,18 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.HALo.Lounge.Common.Entity;
-using HA.HALo.Lounge.Data;
-using HA.HALo.Lounge.Common.Interfaces;
+using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Doorman.Data;
+using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Loyalty.Common.Container;
-using HA.HALo.Lounge.Common;
-using HA.HALo.Lounge.Common.Enums;
+using ATI.Loyalty.Doorman.Common;
+using ATI.Loyalty.Doorman.Common.Enums;
 
-namespace HA.HALo.Lounge.Business.PlayerInfoManager
+namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
 {
     public abstract class PlayerInfoManager
     {
-        protected HALoLoungeDBDB db = new HALoLoungeDBDB();
+        protected LoyaltyDoormanDBDB db = new LoyaltyDoormanDBDB();
         protected ILogger _logger = null;
 
         public PlayerInfoManager()
@@ -28,16 +28,16 @@ namespace HA.HALo.Lounge.Business.PlayerInfoManager
             {
                 if(!playerInfo.ExclusionDescription.Equals("DECEASED"))
 				{
-                    LoungeMessageType messageType = LoungeMessageType.DontAllowPatron;
+                    DoormanMessageType messageType = DoormanMessageType.DontAllowPatron;
 
-                    //// this value is presumed to be set by the call to usp_UC_PL_LookupLoungePlayer 
+                    //// this value is presumed to be set by the call to usp_UC_PL_LookupDoormanPlayer 
                     //switch (playerInfo.ExclusionType)
                     //{
                     //    case 0:
-                    //        messageType = LoungeMessageType.AccountFrozen;
+                    //        messageType = DoormanMessageType.AccountFrozen;
                     //        break;
                     //    case 1:
-                    //        messageType = LoungeMessageType.DontAllowPatron;
+                    //        messageType = DoormanMessageType.DontAllowPatron;
                     //        break;
                     //}
 
@@ -48,10 +48,10 @@ namespace HA.HALo.Lounge.Business.PlayerInfoManager
             return playerInfo;
         }
 
-        public virtual PlayerInfoResponse GetPlayerInfo(string universalPlayerID, long loungeID, string LoggedInUser = null)
+        public virtual PlayerInfoResponse GetPlayerInfo(string universalPlayerID, long doormanId, string LoggedInUser = null)
         {
             String convertedUniversalPlayerID = universalPlayerID;
-            _logger.LogMessage(LogLevel.Info, String.Format("Get PlayerInfo Called: [{0}]  LoungeId: {1}", universalPlayerID, loungeID));
+            _logger.LogMessage(LogLevel.Info, String.Format("Get PlayerInfo Called: [{0}]  DoormanId: {1}", universalPlayerID, doormanId));
 
             // if single property is enabled, allow universal playerIds of less than 11 digits
             convertedUniversalPlayerID = UniversalPlayerIDConverter.ConvertToUniversalId(universalPlayerID);
@@ -72,72 +72,72 @@ namespace HA.HALo.Lounge.Business.PlayerInfoManager
                 UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
 
                 // lookup player using the converted number                
-                playerInfo = db.usp_UC_PL_LookupLoungePlayer(convertedUniversalPlayerID, objProperty.PropertyID);
+                playerInfo = db.usp_UC_PL_LookupDoormanPlayer(convertedUniversalPlayerID, objProperty.PropertyID);
                 playerInfo.IsAllowOverride = false;
 
                 playerInfo = UpdateExclusionInfo(playerInfo, universalPlayerID);
 
-                // gather list based information for this lounge
-                var access = db.GetLoungeListAccess(loungeID, convertedUniversalPlayerID);
+                // gather list based information for this Doorman
+                var access = db.GetDoormanListAccess(doormanId, convertedUniversalPlayerID);
 
-                // if the player is not currently excluded, verify if this lounge is a list-based lounge and if so, if they are invited
+                // if the player is not currently excluded, verify if this Doorman is a list-based Doorman and if so, if they are invited
                 if (!playerInfo.IsExcluded)
                 {
                     if (access.ListBasedAccess)
                     {
                         if (!access.Invited)
                         {
-                            _logger.LogMessage(LogLevel.Error, String.Format("setting player to excluded; player {0} is not invited to lounge {1}", universalPlayerID, loungeID));
+                            _logger.LogMessage(LogLevel.Error, String.Format("setting player to excluded; player {0} is not invited to Doorman {1}", universalPlayerID, doormanId));
 
                             playerInfo.IsExcluded = true;
                             if (playerInfo.PlayerID > 0)
                             {
                                 playerInfo.IsAllowOverride = true;
-                                playerInfo.ExclusionDescription = db.GetSoftMessage(LoungeMessageType.PlayerNotInvited);
+                                playerInfo.ExclusionDescription = db.GetSoftMessage(DoormanMessageType.PlayerNotInvited);
                             }
                             else
                             {
                                 playerInfo.IsAllowOverride = false;
-                                playerInfo.ExclusionDescription = db.GetSoftMessage(LoungeMessageType.PlayerNotFound);
+                                playerInfo.ExclusionDescription = db.GetSoftMessage(DoormanMessageType.PlayerNotFound);
                             }
                         }
                         else if (access.FreeEntryWithListAccess)
                         {
-                            _logger.LogMessage(LogLevel.Error, String.Format("setting player free entry flag to true; lounge {0} is list-based and allows free entry ", loungeID));
+                            _logger.LogMessage(LogLevel.Error, String.Format("setting player free entry flag to true; Doorman {0} is list-based and allows free entry ", doormanId));
                             playerInfo.FreeEntry = true;
                         }
                     }
                 }
 
-                // return original playerId to lounge
+                // return original playerId to Doorman
                 playerInfo.UniversalPlayerID = universalPlayerID;
 
-                // get lounge entry price
-                playerInfo.EntryPrice = db.usp_UC_X_GetLoungeEntryPrice(loungeID);
+                // get Doorman entry price
+                playerInfo.EntryPrice = db.usp_UC_X_GetDoormanEntryPrice(doormanId);
 
                 if (playerInfo.PlayerID > 0)
                 {
                     playerInfo.Success = true;
-                    _logger.LogMessage(LogLevel.Info, "Get PlayerInfo Successfully", playerInfo.PlayerID, loungeID);
+                    _logger.LogMessage(LogLevel.Info, "Get PlayerInfo Successfully", playerInfo.PlayerID, doormanId);
                 }
                 else
                 {
                     playerInfo.Success = false;
-                    _logger.LogMessage(LogLevel.Info, "Get PlayerInfo Failed", playerInfo.PlayerID, loungeID);
+                    _logger.LogMessage(LogLevel.Info, "Get PlayerInfo Failed", playerInfo.PlayerID, doormanId);
                 }
             }
             catch (Exception ex)
             {
                 playerInfo.Success = false;
-                _logger.LogMessage(LogLevel.Error, ex.Message, playerInfo.PlayerID, loungeID);
+                _logger.LogMessage(LogLevel.Error, ex.Message, playerInfo.PlayerID, doormanId);
             }
 
             return playerInfo;
         }
 
-        public PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long loungeID)
+        public PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long doormanId)
         {
-            _logger.LogMessage(LogLevel.Info, String.Format("Get GuestInfo Called Primary Player: [{0}], Guest Player [{1}]  LoungeId: {2}", primaryUPlayerID, guestUPlayerID, loungeID));
+            _logger.LogMessage(LogLevel.Info, String.Format("Get GuestInfo Called Primary Player: [{0}], Guest Player [{1}]  DoormanId: {2}", primaryUPlayerID, guestUPlayerID, doormanId));
 
             // if single property is enabled, allow universal playerIds of less than 11 digits
             string convertedPrimaryUPlayerID = UniversalPlayerIDConverter.ConvertToUniversalId(primaryUPlayerID);
@@ -150,7 +150,7 @@ namespace HA.HALo.Lounge.Business.PlayerInfoManager
             try
             {
                 // lookup player using the converted number                
-                playerInfo = db.usp_UC_PL_LookupLoungeGuestPlayer(convertedPrimaryUPlayerID, convertedGuestUPlayerID, loungeID);
+                playerInfo = db.usp_UC_PL_LookupDoormanGuestPlayer(convertedPrimaryUPlayerID, convertedGuestUPlayerID, doormanId);
 
                 if (playerInfo != null)
                 {
@@ -159,36 +159,36 @@ namespace HA.HALo.Lounge.Business.PlayerInfoManager
                     if (!playerInfo.IsExcluded || !playerInfo.IsPlayerArchive)
                     {
 
-                        // gather list based information for this lounge
-                        var access = db.GetLoungeListAccess(loungeID, convertedGuestUPlayerID);
+                        // gather list based information for this Doorman
+                        var access = db.GetDoormanListAccess(doormanId, convertedGuestUPlayerID);
 
                         if (access.ListBasedAccess)
                         {
                             if (access.BlackListed)
                             {
                                 playerInfo.IsExcluded = true;                                
-                                var exclusionDescription = db.GetSoftMessage(LoungeMessageType.DontAllowPatron);
+                                var exclusionDescription = db.GetSoftMessage(DoormanMessageType.DontAllowPatron);
                                 playerInfo.ExclusionDescription = string.IsNullOrWhiteSpace(exclusionDescription) ? string.Empty : $"{exclusionDescription.First().ToString().ToUpper()}{exclusionDescription.Substring(1)}";
                             }
                             //else if (!access.Invited)
                             //{
-                            //    _logger.LogMessage(LogLevel.Error, String.Format("setting player to excluded; player {0} is not invited to lounge {1}", convertedGuestUPlayerID, loungeID));
+                            //    _logger.LogMessage(LogLevel.Error, String.Format("setting player to excluded; player {0} is not invited to Doorman {1}", convertedGuestUPlayerID, DoormanID));
 
                             //    playerInfo.IsExcluded = true;
                             //    if (playerInfo.PlayerID > 0)
                             //    {
                             //        playerInfo.IsAllowOverride = true;
-                            //        playerInfo.ExclusionDescription = db.GetSoftMessage(LoungeMessageType.PlayerNotInvited);
+                            //        playerInfo.ExclusionDescription = db.GetSoftMessage(DoormanMessageType.PlayerNotInvited);
                             //    }
                             //    else
                             //    {
                             //        playerInfo.IsAllowOverride = false;
-                            //        playerInfo.ExclusionDescription = db.GetSoftMessage(LoungeMessageType.PlayerNotFound);
+                            //        playerInfo.ExclusionDescription = db.GetSoftMessage(DoormanMessageType.PlayerNotFound);
                             //    }
                             //}
                             //else if (access.FreeEntryWithListAccess)
                             //{
-                            //    _logger.LogMessage(LogLevel.Error, String.Format("setting player free entry flag to true; lounge {0} is list-based and allows free entry ", loungeID));
+                            //    _logger.LogMessage(LogLevel.Error, String.Format("setting player free entry flag to true; Doorman {0} is list-based and allows free entry ", DoormanID));
                             //    playerInfo.FreeEntry = true;
                             //}
                         }
@@ -198,24 +198,24 @@ namespace HA.HALo.Lounge.Business.PlayerInfoManager
 
                 playerInfo = playerInfo ?? new PlayerInfoResponse();
 
-                // return original playerId to lounge
+                // return original playerId to Doorman
                 playerInfo.UniversalPlayerID = convertedGuestUPlayerID;
 
                 if (playerInfo.PlayerID > 0)
                 {
                     playerInfo.Success = true;
-                    _logger.LogMessage(LogLevel.Info, "Get GuestInfo Successfully", playerInfo.PlayerID, loungeID);
+                    _logger.LogMessage(LogLevel.Info, "Get GuestInfo Successfully", playerInfo.PlayerID, doormanId);
                 }
                 else
                 {
                     playerInfo.Success = false;
-                    _logger.LogMessage(LogLevel.Info, "Get GuestInfo Failed", playerInfo.PlayerID, loungeID);
+                    _logger.LogMessage(LogLevel.Info, "Get GuestInfo Failed", playerInfo.PlayerID, doormanId);
                 }
             }
             catch (Exception ex)
             {
                 playerInfo.Success = false;
-                _logger.LogMessage(LogLevel.Error, ex.Message, playerInfo.PlayerID, loungeID);
+                _logger.LogMessage(LogLevel.Error, ex.Message, playerInfo.PlayerID, doormanId);
             }
 
             return playerInfo;
@@ -234,14 +234,14 @@ namespace HA.HALo.Lounge.Business.PlayerInfoManager
             return db.usp_UC_PL_NonPlayTrip_Void(tripNumber, TransactionID);
         }
 
-        public bool DenyLoungeTrip(DeniedLoungeTrip trip)
+        public bool DenyDoormanTrip(DeniedDoormanTrip trip)
         {
-            return db.usp_UC_PL_DeniedLoungeTrip_Ins(trip.LoungeId, trip.PlayerId, trip.Reason, trip.CreatedBy);
+            return db.usp_UC_PL_DeniedDoormanTrip_Ins(trip.DoormanId, trip.PlayerId, trip.Reason, trip.CreatedBy);
         }
 
-        public bool DenyLoungeTrip(long? loungeId, long? playerId, string reason, string createdBy)
+        public bool DenyDoormanTrip(long? doormanId, long? playerId, string reason, string createdBy)
         {
-            return db.usp_UC_PL_DeniedLoungeTrip_Ins(loungeId, playerId, reason, createdBy);
+            return db.usp_UC_PL_DeniedDoormanTrip_Ins(doormanId, playerId, reason, createdBy);
         }
 
     }

@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.ComponentModel;
-using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Entity;
 
-namespace HA.HALo.Lounge.Client.ViewModel
+namespace ATI.Loyalty.Doorman.Client.ViewModel
 {
     public class OverrideVM : INotifyPropertyChanged
     {
@@ -93,8 +93,8 @@ namespace HA.HALo.Lounge.Client.ViewModel
             }
         }
 
-        LoungeReasonCode selectedReasonCode;
-        public LoungeReasonCode SelectedReasonCode
+        DoormanReasonCode selectedReasonCode;
+        public DoormanReasonCode SelectedReasonCode
         {
             get
             {

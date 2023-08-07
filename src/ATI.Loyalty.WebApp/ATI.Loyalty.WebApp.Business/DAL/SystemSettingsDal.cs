@@ -30,7 +30,7 @@ namespace BUSINESS.DAL
 			IDataReader reader = null;
 			_logger.Information("GetSystemSettings executing...");
 
-			using (SqlConnection connection = new SqlConnection(ConnectionString.HaloConnectionString))
+			using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
 			{
 				using (SqlCommand sqlCommand = new SqlCommand { CommandText = "dbo.usp_SystemSettings_sel", CommandType = CommandType.StoredProcedure, Connection = connection })
 				{

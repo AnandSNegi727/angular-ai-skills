@@ -11,9 +11,9 @@ using System.Windows.Threading;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using QuickMerge.Common;
+using UniMerge.Common;
 
-namespace QuickMerge.Controls.UnMerge
+namespace UniMerge.Controls.UnMerge
 {
     /// <summary>
     /// Interaction logic for uctlUnmergeProperty.xaml

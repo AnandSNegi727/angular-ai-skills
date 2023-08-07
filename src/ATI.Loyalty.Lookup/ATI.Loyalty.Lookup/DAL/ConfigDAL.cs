@@ -1,12 +1,12 @@
 using System;
 using System.Data;
 using System.Data.Common;
-using BalanceLookupWidget.Common;
-using BalanceLookupWidget.Entity;
-using BalanceLookupWidget.Logging;
+using Lookup.Common;
+using Lookup.Entity;
+using Lookup.Logging;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
-namespace BalanceLookupWidget.DAL
+namespace Lookup.DAL
 {
     /// <summary>
     /// Configuration Data Access Layer
@@ -22,7 +22,7 @@ namespace BalanceLookupWidget.DAL
         {
             ConfigInfo objInfo = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             if (string.IsNullOrEmpty(strConfigCode) == false)

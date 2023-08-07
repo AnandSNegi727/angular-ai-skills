@@ -181,23 +181,6 @@ namespace ATI.Loyalty.WebApp.Business
         }
 
         /// <summary>
-        /// Gets the specific expiration rules.
-        /// </summary>
-        /// <param name="lExpirationRuleId">The l expiration rule identifier.</param>
-        /// <returns></returns>
-        public DataSet GetSpecificExpirationRules(long lExpirationRuleId)
-        {
-            DataSet dsExpirationRules = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExpirationRule_Get");
-            db.AddInParameter(dbCommand, "@ExpirationRuleID", DbType.Int64, lExpirationRuleId);
-            dsExpirationRules = db.ExecuteDataSet(dbCommand);
-
-            return dsExpirationRules;
-
-        }
-        /// <summary>
         /// Gets the expiration rule transaction types.
         /// </summary>
         /// <param name="l_ExpirationRuleId">The l expiration rule identifier.</param>

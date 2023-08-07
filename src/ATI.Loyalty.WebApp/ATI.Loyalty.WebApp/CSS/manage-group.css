@@ -1,0 +1,65 @@
+﻿
+
+
+
+
+/*Group patron css */
+.grp-ptrn .rblNumeric {
+    margin-right: 10px;
+}
+
+.grp-ptrn .rbSpace {
+    margin-left: 3px;
+}
+
+.grp-ptrn .sameButtonSize {
+    width: 100px;
+}
+
+.bootstrap-iso .text-left {
+    text-align: left !important;
+}
+
+.multiselect-selected-text {
+    font-size: .875rem !important;
+}
+
+.text-left {
+    text-align: left !important;
+}
+
+.btn-circle.btn-sm {
+    border-radius: 15px;
+    font-size: 6px !important;
+    text-align: center;
+}
+.ratingrowalign {
+    font-style: italic !important;
+    padding-left: 40px !important;
+}
+.btn-datalist-delete {
+    line-height: 0.3 !important;
+    padding: 0.275rem 0.275rem !important;
+    margin-top: -10px !important;
+}
+.div-datalist {
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+.div-datalist-item {
+    color: white;
+    background-color: #17a2b8;
+    border-radius: 3px;
+    padding: 2px;
+    height: 25px;
+    margin: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    width: fit-content;
+    float:left !important;
+}
+.my_datalist_cssclass br {
+    display: none;
+    clear: both;
+}

@@ -145,6 +145,7 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
+                                        
                                         <ig:TemplateColumn HeaderText="Preferred" Key="Preferred">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
@@ -154,11 +155,41 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
+                                        
                                         <ig:TemplateColumn HeaderText="Bad" Key="BadAddress">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
                                                     <Grid Width="15">
                                                         <CheckBox Name="chkBoxBadAddress" IsEnabled="true" IsChecked="{Binding BadAddress}" Loaded="GridControl_Loaded"></CheckBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        
+                                        <ig:TemplateColumn HeaderText="Verified" Key="ContactVerificationStatusID" Visibility="Collapsed">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid>
+                                                        <Image Name="VerifiedBtn" Margin="0 0 0 0" Height="20" Width="20">
+                                                            <Image.Style>
+                                                                <Style TargetType="{x:Type Image}">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="2">
+                                                                            <Setter Property="Source" Value="/ATI.Loyalty.Lite.Client;component/Images/tick.png" />
+                                                                            <Setter Property="ToolTip" Value="Verified by external provider"/>
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="3">
+                                                                            <Setter Property="Source" Value="/ATI.Loyalty.Lite.Client;component/Images/cross2.png" />
+                                                                            <Setter Property="ToolTip" Value="Not verified by external provider"/>
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="1">
+                                                                            <Setter Property="Source" Value="/ATI.Loyalty.Lite.Client;component/Images/cross2.png" />
+                                                                            <Setter Property="ToolTip" Value="Not verified by external provider"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Image.Style>
+                                                        </Image>
                                                     </Grid>
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
@@ -187,6 +218,7 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
+                                        
                                         <ig:TemplateColumn Key="EmailAddress" HeaderText="Email Address" IsReadOnly="True">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
@@ -196,6 +228,7 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
+                                        
                                         <ig:TemplateColumn HeaderText="Opt-In" Key="OptIn">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
@@ -205,6 +238,7 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
+                                        
                                         <ig:TemplateColumn HeaderText="Preferred" Key="Preferred">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
@@ -214,6 +248,7 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
+                                        
                                         <ig:TemplateColumn Key="ContactStatusDesc" HeaderText="Contact Status" IsReadOnly="True">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
@@ -223,6 +258,7 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
+                                        
                                         <ig:TemplateColumn HeaderText="Bad" Key="BadEmail" Visibility="Hidden">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
@@ -232,8 +268,8 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
-                                        
-                                        <ig:TemplateColumn HeaderText="ContactStatusTypeID" Key="ContactStatusTypeID" Visibility=" Hidden">
+
+                                        <ig:TemplateColumn HeaderText="ContactStatusTypeID" Key="ContactStatusTypeID" Visibility="Hidden">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
                                                     <Grid Width="60">
@@ -242,8 +278,36 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
-                                    </ig:XamGrid.Columns>
 
+                                        <ig:TemplateColumn HeaderText="Verified" Key="ContactVerificationStatusID" Visibility="Collapsed" Width="60">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid>
+                                                        <Image Name="VerifiedBtn" Margin="0 0 0 0" Height="20" Width="20">
+                                                            <Image.Style>
+                                                                <Style TargetType="{x:Type Image}">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="2">
+                                                                            <Setter Property="Source" Value="/ATI.Loyalty.Lite.Client;component/Images/tick.png" />
+                                                                            <Setter Property="ToolTip" Value="Verified by external provider"/>
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="3">
+                                                                            <Setter Property="Source" Value="/ATI.Loyalty.Lite.Client;component/Images/cross2.png" />
+                                                                            <Setter Property="ToolTip" Value="Not verified by external provider"/>
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding ContactVerificationStatusID}" Value="1">
+                                                                            <Setter Property="Source" Value="/ATI.Loyalty.Lite.Client;component/Images/cross2.png" />
+                                                                            <Setter Property="ToolTip" Value="Not verified by external provider"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Image.Style>
+                                                        </Image>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                    </ig:XamGrid.Columns>
                                     <ig:XamGrid.SortingSettings>
                                         <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
                                     </ig:XamGrid.SortingSettings>

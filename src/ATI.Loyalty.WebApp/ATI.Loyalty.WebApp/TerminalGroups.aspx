@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
     CodeBehind="TerminalGroups.aspx.cs" Inherits="ATI.Loyalty.WebApp.TerminalGroups" %>
 
 <%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
@@ -142,7 +142,7 @@
                                                                     <asp:TextBox ID="txtNotIncludedSearch" runat="server" MaxLength="20" CssClass="form-control form-control-sm" placeholder="Search"></asp:TextBox>
                                                                     <asp:ImageButton ID="btnNotIncludedSearch" Style="display: none" runat="server" AlternateText="Apply Filter" ImageUrl="~/Images/buttonView.png" OnClick="btnNotIncludedSearch_Click" />
 
-                                                                    <asp:ListBox ID="lstLocation1" runat="server" Style="height: 160px;" CssClass="form-control form-control-sm border-top-0" DataTextField="HALoID" DataValueField="TerminalID" SelectionMode="Multiple"></asp:ListBox>
+                                                                    <asp:ListBox ID="lstLocation1" runat="server" Style="height: 160px;" CssClass="form-control form-control-sm border-top-0" DataTextField="LoyaltyID" DataValueField="TerminalID" SelectionMode="Multiple"></asp:ListBox>
 
                                                                 </div>
                                                                 <div class="col-1 col-md-1 text-center pt-4">
@@ -183,7 +183,7 @@
                                                                     <asp:TextBox ID="txtIncludeRoleSearch" runat="server" MaxLength="20" CssClass="form-control form-control-sm" placeholder="Search"></asp:TextBox>
                                                                     <asp:ImageButton ID="btnIncludedSearch" Style="display: none;" runat="server" AlternateText="Apply Filter" ImageUrl="~/Images/buttonView.png" OnClick="btnIncludedSearch_Click" />
 
-                                                                    <asp:ListBox ID="lstLocation2" runat="server" Style="height: 160px;" CssClass="form-control form-control-sm border-top-0" DataTextField="HALoID" DataValueField="TerminalID" SelectionMode="Multiple"></asp:ListBox>
+                                                                    <asp:ListBox ID="lstLocation2" runat="server" Style="height: 160px;" CssClass="form-control form-control-sm border-top-0" DataTextField="LoyaltyID" DataValueField="TerminalID" SelectionMode="Multiple"></asp:ListBox>
                                                                 </div>
                                                             </div>
 

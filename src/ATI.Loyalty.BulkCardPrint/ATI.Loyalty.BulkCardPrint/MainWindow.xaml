@@ -1,7 +1,7 @@
-﻿<Window x:Class="BatchEnrollCardPrint.MainWindow"
+﻿<Window x:Class="BulkCardPrint.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:localControls="clr-namespace:BatchEnrollCardPrint.Controls" WindowStartupLocation="CenterScreen"
+        xmlns:localControls="clr-namespace:BulkCardPrint.Controls" WindowStartupLocation="CenterScreen"
         Title="Batch Enroll And Print" Height="635" Width="920" Background="Transparent" AllowsTransparency="True" 
         Loaded="Window_Loaded" WindowStyle="None" ResizeMode="NoResize" Icon="logo.ico">
     <Grid>
@@ -14,10 +14,14 @@
                 <RowDefinition />
             </Grid.RowDefinitions>
             <Grid>
-                <localControls:uctlHeader x:Name="Header" VerticalAlignment="Top"/>
+                <localControls:uctlHeader x:Name="Header" Width="920" VerticalAlignment="Top"/>
             </Grid>
             <Grid Grid.Row="1" VerticalAlignment="Top" Name="GrdContentPanel">
-                <localControls:uctlLoginPanel x:Name="LoginPanel"></localControls:uctlLoginPanel>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="5*"/>
+                </Grid.ColumnDefinitions>
+                <localControls:uctlLoginPanel x:Name="LoginPanel" Grid.ColumnSpan="2"></localControls:uctlLoginPanel>
             </Grid>
         </Grid>
     </Grid>

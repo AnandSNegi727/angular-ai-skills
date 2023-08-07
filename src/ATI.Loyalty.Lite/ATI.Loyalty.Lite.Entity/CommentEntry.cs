@@ -42,7 +42,7 @@ namespace ATI.Loyalty.Lite.Entity
         [DataMember]
         public string TypeOwner { get; set; }
 
-        
+
         public string CommentPreview
         {
             get

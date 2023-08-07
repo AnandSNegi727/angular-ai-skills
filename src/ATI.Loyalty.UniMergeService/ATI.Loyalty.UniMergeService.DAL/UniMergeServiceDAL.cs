@@ -22,6 +22,10 @@ using ATI.Loyalty.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using ATI.Loyalty.Common.Data.DAL;
 using ATI.Loyalty.Models.BO.Flag;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
+using System.Net;
 
 namespace OasisLoyalty.UniMergeService.DAL
 {
@@ -106,7 +110,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         private const string CASHBACK_POINTS = "Cashback Points";
         private const string CHOICE_CREDITS = "Choice Credits";
         private const string DEFERRED_CASHBACK = "Deferred Cashback";
-        private const string HALO_GIFT_POINTS = "HALo Gift Points";
+        private const string Loyalty_GIFT_POINTS = "Loyalty Gift Points";
         private const string PROMO = "Promo";
         private const string TRANS_ID = "@TransID";
         private const string SURVIVOR = "@Survivor";
@@ -424,7 +428,7 @@ namespace OasisLoyalty.UniMergeService.DAL
                                 bucketNames.DeferredCashback = strDisplayName;
                                 bucketNames.ShowDeferredCashback = showBucket;
                                 break;
-                            case HALO_GIFT_POINTS:
+                            case Loyalty_GIFT_POINTS:
                                 bucketNames.InventoryCash = strDisplayName;
                                 bucketNames.ShowInventoryCash = showBucket;
                                 break;
@@ -2717,7 +2721,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
             catch (Exception ex)
             {
-                ErrorLog("GetPropPlay", "QuickMerge.PropertyDAL", ex.ToString());
+                ErrorLog("GetPropPlay", "UniMerge.PropertyDAL", ex.ToString());
             }
 
             return properties;
@@ -2754,7 +2758,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
             catch (Exception ex)
             {
-                ErrorLog("GetPlayerImage", "QuickMerge.PlayerDAL", ex.ToString());
+                ErrorLog("GetPlayerImage", "UniMerge.PlayerDAL", ex.ToString());
             }
 
             return playerImage;
@@ -2785,7 +2789,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
             catch (Exception ex)
             {
-                ErrorLog("Get", "QuickMerge.ConfigDAL", ex.ToString());
+                ErrorLog("Get", "UniMerge.ConfigDAL", ex.ToString());
             }
             return objInfo;
         }
@@ -3749,7 +3753,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
             catch (Exception ex)
             {
-                ErrorLog("ReaderToList", "QuickMerge.ConfigDAL", ex.ToString());
+                ErrorLog("ReaderToList", "UniMerge.ConfigDAL", ex.ToString());
             }
             return objInfo;
         }
@@ -3794,7 +3798,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
             catch (Exception ex)
             {
-                ErrorLog("ConvertFromNineDigitPlayerID", "QuickMerge.PlayerDAL", ex.Message);
+                ErrorLog("ConvertFromNineDigitPlayerID", "UniMerge.PlayerDAL", ex.Message);
             }
 
             return universalPlayerId;
@@ -3808,13 +3812,27 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <returns></returns>
         public long ValidateDefaultProperty(long userGroupDefaultProperty, out bool isRestrictTransaction)
         {
-            NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(LOYALTY_DB);
+            IConfigurationBLL configBll = new ConfigurationBLL();
+            NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(configBll);
 
             // Get client IP address from Request
-            string ip = NetworkSubnetHelper.GetClientIpAddressAtWcfServer();
+            string ip = GetClientIpAddressAtWcfServer();
             long finalPropertyId = networkSubnetObj.ValidateDefaultProperty(userGroupDefaultProperty, out isRestrictTransaction, ip);
             return finalPropertyId;
         }
+
+        /// <summary>
+        /// Gets the client ip address at WCF server.
+        /// </summary>
+        /// <returns></returns>
+        public static string GetClientIpAddressAtWcfServer()
+        {
+            OperationContext context = OperationContext.Current;
+            MessageProperties prop = context.IncomingMessageProperties;
+            System.ServiceModel.Channels.RemoteEndpointMessageProperty endpoint = prop[System.ServiceModel.Channels.RemoteEndpointMessageProperty.Name] as System.ServiceModel.Channels.RemoteEndpointMessageProperty;
+            return endpoint.Address == "::1" ? Convert.ToString(IPAddress.Loopback) : endpoint.Address;
+        }
+
         /// <summary>
         /// Get player is valid or not
         /// </summary>

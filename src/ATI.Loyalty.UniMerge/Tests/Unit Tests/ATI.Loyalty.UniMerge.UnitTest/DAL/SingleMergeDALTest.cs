@@ -2,8 +2,10 @@
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using QuickMerge.DAL;
+using UniMerge.DAL;
 using System.Data;
+using UniMerge;
+using System.Collections.Generic;
 
 namespace ATI.Loyalty.UniMerge.UnitTest.DAL
 {
@@ -265,7 +267,87 @@ namespace ATI.Loyalty.UniMerge.UnitTest.DAL
 
             // Assert
             Assert.IsTrue(playerDetail.IsSearchFailed);
-        } 
+        }
+        [TestMethod]
+        public void Test_AdjustUniversalPlayerIdLength()
+        {
+            //Arrnge
+            string strUnivPlayerId = "SA000000002";
+            App.ConfigValues = new ConfigInfo { AccountDigitConversion = true};
+
+            //Act
+            string result = singleMergeDAL.AdjustUniversalPlayerIdLength(strUnivPlayerId);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(result, "000000002");
+        }
+        [TestMethod]
+        public void Test_AdjustUniversalPlayerIdLength_When_AccountDigitConversion_False()
+        {
+            //Arrnge
+            string strUnivPlayerId = "SA000000002";
+            App.ConfigValues = new ConfigInfo { AccountDigitConversion = false};
+
+            //Act
+            string result = singleMergeDAL.AdjustUniversalPlayerIdLength(strUnivPlayerId);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(result, "SA000000002");
+        }
+        [TestMethod]
+        public void Test_GetInquiryStatus()
+        {
+            //Arrange
+            DataSet ds = new DataSet();
+            DataTable dt = new DataTable();
+            dt.Columns.Add("PropertyID");
+            dt.Columns.Add("Status");
+            dt.Columns.Add("LongStatus");
+            dt.Rows.Add(new object[] { "342", true, "teststatus" });
+            ds.Tables.Add(dt);
+            _unimergeWebServiceMock.Setup(x => x.GetInquiryStatus(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Returns(ds);
+
+            //Act
+            List<InquiryStatus> result = singleMergeDAL.GetInquiryStatus("Property1", 1, "Test");
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(result.Count, 1);
+        }
+
+        [TestMethod]
+        public void Test_GetInquiryStatus_ThrowException()
+        {
+            //Arrange
+            _unimergeWebServiceMock.Setup(x => x.GetInquiryStatus(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new DataException());
+
+            //Act
+            List<InquiryStatus> result = singleMergeDAL.GetInquiryStatus("Property1", 1, "Test");
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(result.Count, 0);
+        }
+
+        [TestMethod]
+        public void Test_GetUniversalPlayerID()
+        {
+            //Arrange
+            App.ConfigValues = new ConfigInfo { AccountDigitConversion = true };
+            string strUnivPlayerId = "SA000000002";
+            string playerID = string.Empty;
+            _unimergeWebServiceMock.Setup(x => x.ConvertFromNineDigitPlayerID(It.IsAny<string>())).Returns(() => strUnivPlayerId);
+
+            //Act
+            string result = singleMergeDAL.GetUniversalPlayerID("SA421620", out playerID);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(result, "SA000000002");
+        }
+
         #endregion
 
         private DataSet GetPlayerInfoDataSet(int isVictim = 1, string firstName = "TestFirst", string middleName = "TestMiddle", string lastName = "TestLastName", 

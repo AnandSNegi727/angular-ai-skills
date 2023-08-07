@@ -367,7 +367,7 @@ namespace ATI.Loyalty.WebApp
 
                                     bool status = false;
                                     if (statusVal == Convert.ToInt64(AllocationStatus.PickedUp) ||
-                                        statusVal == Convert.ToInt64(AllocationStatus.RSVP) &&
+                                        statusVal == Convert.ToInt64(AllocationStatus.RSVP) ||
                                         statusVal == Convert.ToInt64(AllocationStatus.NoShow))
                                     {
                                         status = true;
@@ -375,7 +375,7 @@ namespace ATI.Loyalty.WebApp
 
                                     if ((Session["EventState"].ToString() == Localize("ViewTxt") && status && objList.EventBlockLimit < AllocationCountVal) || (objList.EventBlockLimit < (AllocationCountVal + objList.BlockAllocated)))
                                     {
-                                        lblerror.Text = Localize("lblRsvpBlockErrMsg");
+                                        lblerror.Text = Localize("lblSeatNotAvailErrMsg");
                                         rsvpValidation = false;
                                         break;
                                     }
@@ -524,12 +524,14 @@ namespace ATI.Loyalty.WebApp
                         }
                         else if (statusWithOffer.Contains(hdnAllocationStatus.Value) && (statusVal == 3 || statusVal == 4 || statusVal == 8))
                         {
-                            List<OfferInsertPlayer> lPlayerIds = new List<OfferInsertPlayer>();
-                            OfferInsertPlayer offerRemovetlayer = new OfferInsertPlayer();
+                            List<OfferRemovePlayer> lPlayerIds = new List<OfferRemovePlayer>();
+                            OfferRemovePlayer offerRemovetlayer = new OfferRemovePlayer();
                             offerRemovetlayer.PlayerId = playerId;
                             lPlayerIds.Add(offerRemovetlayer);
                             DataTable dtPlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
-                            DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(lstBlockDetails[0].OfferID, dtPlayerIds, objSessionInfo.LoginName, defaultPropertyID, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer);
+                            DataTable dtGroupMasterIds = new DataTable();
+                            dtGroupMasterIds.Columns.Add("GroupMasterID", typeof(int));
+                            DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(lstBlockDetails[0].OfferID, dtPlayerIds, objSessionInfo.LoginName, defaultPropertyID, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, lstBlockDetails[0].EventScheduleBlockID, dtGroupMasterIds);
 
                             if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
                                 ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, lstBlockDetails[0].OfferName);
@@ -668,14 +670,14 @@ namespace ATI.Loyalty.WebApp
                                 AllocationCountVal = (!String.IsNullOrEmpty(textbox.Text) && textbox != null) ? Convert.ToInt16(textbox.Text) : 0;
 
                                 bool status = false;
-                                if (statusVal == Convert.ToInt64(AllocationStatus.PickedUp) || statusVal == Convert.ToInt64(AllocationStatus.RSVP) && statusVal == Convert.ToInt64(AllocationStatus.NoShow))
+                                if (statusVal == Convert.ToInt64(AllocationStatus.PickedUp) || statusVal == Convert.ToInt64(AllocationStatus.RSVP) || statusVal == Convert.ToInt64(AllocationStatus.NoShow))
                                 {
                                     status = true;
                                 }
 
                                 if ((Session["EventState"].ToString() == Localize("ViewTxt") && !status && objList.EventBlockLimit < AllocationCountVal) || (status && (objList.EventBlockLimit < (AllocationCountVal + objList.BlockAllocated))))
                                 {
-                                    lblerror.Text = Localize("lblRsvpBlockErrMsg");
+                                    lblerror.Text = Localize("lblSeatNotAvailErrMsg");
                                     rsvpValidation = false;
                                     break;
                                 }

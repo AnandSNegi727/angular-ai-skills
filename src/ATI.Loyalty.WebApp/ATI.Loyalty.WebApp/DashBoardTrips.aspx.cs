@@ -40,6 +40,7 @@ namespace ATI.Loyalty.WebApp
         private const string IGNORED = "Ignored";
         private const string NA = "NA";
         private const string OLD_RATINGID = "OldRatingID";
+        protected const string ASSET_NUMBER = "Asset Number";
 
         #region " Data Point Constant "
 
@@ -121,6 +122,12 @@ namespace ATI.Loyalty.WebApp
             Session["PlayerDashBoard"] = null;
             if (Session["UserSessionData"] == null) Response.Redirect("Login.aspx");
             if (Session["GROUPPERMISSIONS"] == null) { Response.Redirect("Login.aspx"); }
+
+            if (Session["PlayerId"] == null)
+            {
+                Response.Redirect("Home.aspx", true);
+            }
+
             try
             {
                 if (!Page.IsPostBack)
@@ -131,7 +138,6 @@ namespace ATI.Loyalty.WebApp
                     _filterRatingData = null;
 
                     DefaultTripsTab();
-
                     if (dvTripPlayerRatings.Visible)
                     {
                         BindAllDataForTripRatings(true, true);

@@ -47,7 +47,7 @@ namespace ATI.Loyalty.WebApp
                 targetSite = targetSite.Substring(4);
 
             if (connectionstring == null)
-                throw new InstallException("You did not specify a HaloCore database to use!");
+                throw new InstallException("You did not specify a Loyalty database to use!");
             
             RegisterScriptMaps(targetSite, targetVDir);
 

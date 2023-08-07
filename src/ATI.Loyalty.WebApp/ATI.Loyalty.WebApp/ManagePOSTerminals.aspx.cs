@@ -259,7 +259,7 @@ namespace ATI.Loyalty.WebApp
                 long saved = 0;
                 Terminal request = new Terminal()
                 {
-                    HALoID = hdnRevenueCenterName.Value,
+                    LoyaltyID = hdnRevenueCenterName.Value,
                     POSTerminalID = hdnRevenueCenterId.Value
                 };
                 saved = TerminalOfferDAL.DeleteTerminal(request);
@@ -304,7 +304,7 @@ namespace ATI.Loyalty.WebApp
                                 select new
                                 {
                                     TerminalId = terminal.TerminalID,
-                                    HaloId = terminal.HALoID,
+                                    LoyaltyId = terminal.LoyaltyID,
                                     POSTerminalID = terminal.POSTerminalID,
                                     PropertyName = terminal.PropertyName,
                                     Active = terminal.Active,
@@ -399,12 +399,12 @@ namespace ATI.Loyalty.WebApp
             }
 
             List<Terminal> objTerminals = objTerminalOfferManager.GetAllTerminals(Session["AssignedProperties"].ToString());
-            if (terminalID == 0 && objTerminals.Any(x => x.HALoID.Equals(txtLoyaltyID.Text, StringComparison.InvariantCultureIgnoreCase) && x.Active))
+            if (terminalID == 0 && objTerminals.Any(x => x.LoyaltyID.Equals(txtLoyaltyID.Text, StringComparison.InvariantCultureIgnoreCase) && x.Active))
             {
                 SetPopUpMessage(true, false, Localize("DuplicateRevenueCenterName"));
                 return false;
             }
-            else if (terminalID != 0 && objTerminals.Any(x => x.HALoID.Equals(txtLoyaltyID.Text, StringComparison.InvariantCultureIgnoreCase) && x.Active && x.TerminalID != terminalID))
+            else if (terminalID != 0 && objTerminals.Any(x => x.LoyaltyID.Equals(txtLoyaltyID.Text, StringComparison.InvariantCultureIgnoreCase) && x.Active && x.TerminalID != terminalID))
             {
                 SetPopUpMessage(true, false, Localize("DuplicateRevenueCenterName"));
                 return false;
@@ -443,7 +443,7 @@ namespace ATI.Loyalty.WebApp
                 Terminal objTerminal = new Terminal()
                 {
                     TerminalID = terminalId,
-                    HALoID = txtLoyaltyID.Text.Trim(),
+                    LoyaltyID = txtLoyaltyID.Text.Trim(),
                     POSTerminalID = txtPOSTerminalID.Text.Trim(),
                     PropertyID = Convert.ToInt64(ddlPropertyName.SelectedValue),
                     Active = chkIsActive.Checked,

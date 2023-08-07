@@ -2,15 +2,15 @@
 using Moq;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using QuickMerge.Logging;
-using QuickMerge.ViewModel;
+using UniMerge.Logging;
+using UniMerge.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuickMerge.UnitTest.View_Models
+namespace UniMerge.UnitTest.View_Models
 {
     /// <summary>
     /// 

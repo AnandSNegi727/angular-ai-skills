@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
-using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Entity;
 
-namespace HA.HALo.Lounge.Common.Interfaces
+namespace ATI.Loyalty.Doorman.Common.Interfaces
 {
     public interface ILogger
     {
@@ -11,11 +11,11 @@ namespace HA.HALo.Lounge.Common.Interfaces
         /// <param name="logLevel"></param>
         /// <param name="message"></param>
         /// <param name="playerID"></param>
-        /// <param name="loungeID"></param>
+        /// <param name="doormanID"></param>
         /// <param name="callerMethodName"></param>
         /// <param name="FiilePath"></param>
         /// <param name="lineNumber"></param>
-        void LogMessage(LogLevel logLevel, string message, long playerID = 0, long loungeID = 0, [CallerMemberName] string callerMethodName = "",
+        void LogMessage(LogLevel logLevel, string message, long playerID = 0, long doormanID = 0, [CallerMemberName] string callerMethodName = "",
             [CallerFilePath] string FiilePath = "",
             [CallerLineNumber] int lineNumber = 0);
 

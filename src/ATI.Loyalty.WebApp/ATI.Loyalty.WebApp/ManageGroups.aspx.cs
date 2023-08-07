@@ -341,7 +341,6 @@ namespace ATI.Loyalty.WebApp
                                 InvitedPlayers.Add(dr["UniversalPlayerID"].ToString(), new PlayerGroupUpload());
                             }
                         }
-
                         InvalidateCache(InvitedPlayers);
                         #endregion
                         ClearControls();

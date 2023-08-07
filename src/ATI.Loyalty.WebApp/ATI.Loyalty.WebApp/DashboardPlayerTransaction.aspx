@@ -240,7 +240,7 @@
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderStyle-Width="9%">
                                                     <HeaderTemplate>
-                                                        <div class="col text-center">
+                                                        <div class="col text-center" title="<%= Globalize("AssetNumberMessage") %>">
                                                             <%= Localize("OUTLET_EGM") %>
                                                         </div>
                                                     </HeaderTemplate>
@@ -308,12 +308,12 @@
                                     <%# DataBinder.Eval(Container.DataItem, "TransactionType").ToString() ==  DataBinder.Eval(Container.DataItem, "Status").ToString() ? "N/A" : DataBinder.Eval(Container.DataItem, "Status").ToString().Length > 10 ? DataBinder.Eval(Container.DataItem, "Status").ToString().Substring(0,10) + "..." : DataBinder.Eval(Container.DataItem, "Status").ToString()%>
                                                         </asp:Label>
                                                     </ItemTemplate>
-                                                </asp:TemplateField>                                                
+                                                </asp:TemplateField>
                                                 <asp:TemplateField HeaderStyle-Width="9%">
                                                     <HeaderTemplate>
                                                         <div class="row">
                                                             <div class="col text-center">
-                                                               <%= Localize("COMP_VALUE_HEADER") %>
+                                                                <%= Localize("COMP_VALUE_HEADER") %>
                                                             </div>
                                                         </div>
                                                     </HeaderTemplate>
@@ -326,7 +326,6 @@
                                                         <div class="row">
                                                             <div class="col text-center">
                                                                 <%= Localize("BUCKET_AMOUNT") %>
-                                                                
                                                             </div>
                                                         </div>
                                                     </HeaderTemplate>
@@ -447,7 +446,7 @@
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderStyle-Width="9%">
                                                     <HeaderTemplate>
-                                                        <div class="text-center">
+                                                        <div class="text-center" title="<%= Globalize("AssetNumberMessage") %>">
                                                             <%= Localize("OUTLET_EGM") %>
                                                         </div>
                                                     </HeaderTemplate>
@@ -624,7 +623,7 @@
                                                 </div>
                                                 <div class="col-md-6 col-sm-6 text-left">
                                                     <div class="form-group">
-                                                        <asp:Label ID="Label2" runat="server" Text="<%$Resources:OUTLET_EGM_COLON %>"></asp:Label>
+                                                        <asp:Label ID="Label2" runat="server" ToolTip="For Oasis Versions below 15.1 Asset Number will display SlotMastID" Text="<%$Resources:OUTLET_EGM_COLON %>"></asp:Label>
                                                         <asp:TextBox ID="txtOutlet" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                     </div>
                                                 </div>
@@ -658,7 +657,7 @@
                                                         <asp:Label ID="lblExternalUser" runat="server" Text="<%$Resources:ExternalUser %>"></asp:Label>
                                                         <asp:TextBox ID="txtExternalUser" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                     </div>
-                                                </div>                                                
+                                                </div>
                                             </div>
 
                                             <div class="row">
@@ -728,12 +727,12 @@
                                                 <div class="col-md-4 col-sm-4 text-left">
                                                     <div class="form-group">
                                                         <asp:Label ID="lblIssuedAmount" runat="server" Text="<%$Resources:ISSUED_AMOUNT %>"></asp:Label>
-                                                         <div class="input-group">
+                                                        <div class="input-group">
                                                             <div class="input-group-prepend">
                                                                 <asp:Label ID="lblActualIssuedAmount" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
                                                             </div>
                                                             <asp:TextBox ID="txtIssuedAmount" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
-                                                        </div> 
+                                                        </div>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4 col-sm-4 text-left">
@@ -754,10 +753,10 @@
                                                 <div class="col-md-4 col-sm-4 text-left">
                                                     <div class="form-group">
                                                         <asp:Label ID="lblRedeemedAmount" runat="server" Text="<%$Resources:REDEEMED_AMOUNT %>"></asp:Label>
-                                                         <div class="input-group">
+                                                        <div class="input-group">
                                                             <div class="input-group-prepend">
                                                                 <asp:Label ID="lblActualRedeemedAmount" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
-                                                            </div> 
+                                                            </div>
                                                             <asp:TextBox ID="txtRedeemedAmount" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
                                                         </div>
                                                     </div>
@@ -785,7 +784,7 @@
                                                                 <asp:Label ID="lblActualCompRemaining" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
                                                             </div>
                                                             <asp:TextBox ID="txtCompRemaining" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
-                                                        </div> 
+                                                        </div>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4 col-sm-4 text-left">
@@ -817,7 +816,7 @@
                                                                 <asp:Label ID="lblActualCostToPlayer" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
                                                             </div>
                                                             <asp:TextBox ID="txtCostToPlayer" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
-                                                        </div> 
+                                                        </div>
 
                                                     </div>
                                                 </div>
@@ -844,7 +843,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="row">                                                
+                                            <div class="row">
                                                 <div class="col-md-4 col-sm-4 text-left">
                                                     <div class="form-group">
                                                         <asp:Label ID="lblCompNumber" runat="server" Text="<%$Resources:COMP_NUMBER %>"></asp:Label>
@@ -912,17 +911,17 @@
                                                                 <%=Localize("LBL_COST_TO_PLAYER") %>
                                                             </td>
                                                             <td>
-                                                                
+
                                                                 <div class="input-group">
                                                                     <div class="input-group-prepend">
                                                                         <asp:Label ID="lblActualIssueCompValue" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
                                                                     </div>
-                                                                    <asp:TextBox ID="txtrCompValue" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" Enabled="false" ></asp:TextBox>
-                                                                </div> 
+                                                                    <asp:TextBox ID="txtrCompValue" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" Enabled="false"></asp:TextBox>
+                                                                </div>
                                                                 <input type="hidden" id="hdnRedeemCurSymbol" runat="server" />
                                                                 <input type="hidden" id="hdnRedeemDataPrecision" runat="server" />
-                                                                <input type="hidden" id="hdnRedeemCompValue" runat="server" />                                                             
-                                                                <input type="hidden" id="hdnRedeemNumericCurrency" runat="server" />                                                                
+                                                                <input type="hidden" id="hdnRedeemCompValue" runat="server" />
+                                                                <input type="hidden" id="hdnRedeemNumericCurrency" runat="server" />
                                                                 <input type="hidden" id="hdnRedeemCoversionRate" runat="server" />
                                                             </td>
                                                         </tr>
@@ -935,9 +934,9 @@
                                                                     <div class="input-group-prepend">
                                                                         <asp:Label ID="lblActualAmountToRedeem" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
                                                                     </div>
-                                                                    <asp:TextBox ID="txtAmounttoRedeem" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" MaxLength="10" onfocusout="return formatedRedeemAmount(this);" 
-                                                                    onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);" onkeyup="return ValidateDeciamlScale(this);" onchange="return ActualAmountToRedeem(this);" ></asp:TextBox>
-                                                                </div> 
+                                                                    <asp:TextBox ID="txtAmounttoRedeem" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" MaxLength="10" onfocusout="return formatedRedeemAmount(this);"
+                                                                        onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);" onkeyup="return ValidateDeciamlScale(this);" onchange="return ActualAmountToRedeem(this);"></asp:TextBox>
+                                                                </div>
 
                                                             </td>
                                                         </tr>
@@ -1155,7 +1154,7 @@
         }
 
         function RenderMultiSelectDropDown() {
-            $('#<%=lstStatus.ClientID%>').multiselect({                
+            $('#<%=lstStatus.ClientID%>').multiselect({
                 buttonWidth: '100%',
                 maxHeight: 300,
                 numberDisplayed: 1,
@@ -1164,11 +1163,11 @@
                 nonSelectedText: '<%=Localize("NoneSelectedStatus") %>',
                 nSelectedText: '<%= Globalize("Selected") %>',
                 allSelectedText: '<%= Localize("AllStatusSelected") %>',
-                selectAllText: '<%= Globalize("SelectAll") %>'               
+                selectAllText: '<%= Globalize("SelectAll") %>'
             });
-			
-           
-            $('#<%=lstProperty.ClientID%>').multiselect({   
+
+
+            $('#<%=lstProperty.ClientID%>').multiselect({
                 buttonClass: 'form-control form-control-sm text-left property-class',
                 buttonWidth: '100%',
                 maxHeight: 300,
@@ -1203,10 +1202,10 @@
             });
         }
 
-		function SetMultiselectDropdown() {
-			$(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
-			$(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
-		}
+        function SetMultiselectDropdown() {
+            $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+            $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+        }
 
         function ActualAmountToRedeem(e) {
             if ($("#lblActualIssueCompValue").length > 0 && $("#lblActualIssueCompValue").text().length > 0 && e.value.length > 0 && e.value != ".") {
@@ -1237,7 +1236,7 @@
         $(document).ready(function () {
             DateRangeOnChnage();
             RenderMultiSelectDropDown();
-            SetMultiselectDropdown();            
+            SetMultiselectDropdown();
             $("#<%=lstStatus.ClientID%>").multiselect('updateButtonText');
             $("#<%=lstProperty.ClientID%>").multiselect('updateButtonText');
             var prm = Sys.WebForms.PageRequestManager.getInstance();
@@ -1246,7 +1245,7 @@
                 ShowdvDatesForCustomDateRange();
                 RenderMultiSelectDropDown();
                 SetMultiselectDropdown();
-				
+
             });
         });
 

@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.Lounge.Business.ActivityService {
+namespace ATI.Loyalty.Doorman.Business.ActivityService {
     
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -48,7 +48,7 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(Phone[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(History[]))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="responseupdated")]
-        HA.HALo.Lounge.Business.ActivityService.updateActivityResponse1 updateActivity(HA.HALo.Lounge.Business.ActivityService.updateActivity1 request);
+        ATI.Loyalty.Doorman.Business.ActivityService.updateActivityResponse1 updateActivity(ATI.Loyalty.Doorman.Business.ActivityService.updateActivity1 request);
         
         // CODEGEN: Generating message contract since message part namespace (http://services.business.mohegansun.com) does not match the default value (http://services.business.mohegansun.com/v2.0.0/sgi)
         [System.ServiceModel.OperationContractAttribute(Action="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/createUninvitedActivi" +
@@ -84,7 +84,7 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(Phone[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(History[]))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="responseCreated")]
-        HA.HALo.Lounge.Business.ActivityService.createUninvitedActivityResponse1 createUninvitedActivity(HA.HALo.Lounge.Business.ActivityService.createUninvitedActivity1 request);
+        ATI.Loyalty.Doorman.Business.ActivityService.createUninvitedActivityResponse1 createUninvitedActivity(ATI.Loyalty.Doorman.Business.ActivityService.createUninvitedActivity1 request);
         
         // CODEGEN: Generating message contract since message part namespace (http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types) does not match the default value (http://services.business.mohegansun.com/v2.0.0/sgi)
         [System.ServiceModel.OperationContractAttribute(Action="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getFutureActivities", ReplyAction="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getFutureActivitiesRe" +
@@ -119,7 +119,7 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(Phone[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(History[]))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="ActivityLookupResponse")]
-        HA.HALo.Lounge.Business.ActivityService.getFutureActivitiesResponse1 getFutureActivities(HA.HALo.Lounge.Business.ActivityService.getFutureActivities1 request);
+        ATI.Loyalty.Doorman.Business.ActivityService.getFutureActivitiesResponse1 getFutureActivities(ATI.Loyalty.Doorman.Business.ActivityService.getFutureActivities1 request);
         
         // CODEGEN: Generating message contract since message part namespace (http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types) does not match the default value (http://services.business.mohegansun.com/v2.0.0/sgi)
         [System.ServiceModel.OperationContractAttribute(Action="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getUninvitedActivitie" +
@@ -155,7 +155,7 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(Phone[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(History[]))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="ActivityLookupResponse")]
-        HA.HALo.Lounge.Business.ActivityService.getUninvitedActivitiesResponse1 getUninvitedActivities(HA.HALo.Lounge.Business.ActivityService.getUninvitedActivities1 request);
+        ATI.Loyalty.Doorman.Business.ActivityService.getUninvitedActivitiesResponse1 getUninvitedActivities(ATI.Loyalty.Doorman.Business.ActivityService.getUninvitedActivities1 request);
         
         // CODEGEN: Generating message contract since message part namespace (http://services.business.mohegansun.com) does not match the default value (http://services.business.mohegansun.com/v2.0.0/sgi)
         [System.ServiceModel.OperationContractAttribute(Action="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getAcscEnteredBy", ReplyAction="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getAcscEnteredByRespo" +
@@ -190,7 +190,7 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(Phone[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(History[]))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="EnteredBy")]
-        HA.HALo.Lounge.Business.ActivityService.getAcscEnteredByResponse1 getAcscEnteredBy(HA.HALo.Lounge.Business.ActivityService.getAcscEnteredBy1 request);
+        ATI.Loyalty.Doorman.Business.ActivityService.getAcscEnteredByResponse1 getAcscEnteredBy(ATI.Loyalty.Doorman.Business.ActivityService.getAcscEnteredBy1 request);
         
         // CODEGEN: Generating message contract since message part namespace (http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types) does not match the default value (http://services.business.mohegansun.com/v2.0.0/sgi)
         [System.ServiceModel.OperationContractAttribute(Action="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getHistoricalActiviti" +
@@ -226,7 +226,7 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(Phone[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(History[]))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="ActivityLookupResponse")]
-        HA.HALo.Lounge.Business.ActivityService.getHistoricalActivitiesResponse1 getHistoricalActivities(HA.HALo.Lounge.Business.ActivityService.getHistoricalActivities1 request);
+        ATI.Loyalty.Doorman.Business.ActivityService.getHistoricalActivitiesResponse1 getHistoricalActivities(ATI.Loyalty.Doorman.Business.ActivityService.getHistoricalActivities1 request);
         
         // CODEGEN: Generating message contract since message part namespace (http://services.business.mohegansun.com) does not match the default value (http://services.business.mohegansun.com/v2.0.0/sgi)
         [System.ServiceModel.OperationContractAttribute(Action="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/createActivity", ReplyAction="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/createActivityRespons" +
@@ -261,7 +261,7 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(Phone[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(History[]))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="responseCreated")]
-        HA.HALo.Lounge.Business.ActivityService.createActivityResponse1 createActivity(HA.HALo.Lounge.Business.ActivityService.createActivity1 request);
+        ATI.Loyalty.Doorman.Business.ActivityService.createActivityResponse1 createActivity(ATI.Loyalty.Doorman.Business.ActivityService.createActivity1 request);
         
         // CODEGEN: Generating message contract since message part namespace (http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types) does not match the default value (http://services.business.mohegansun.com/v2.0.0/sgi)
         [System.ServiceModel.OperationContractAttribute(Action="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getActivityResponse", ReplyAction="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getActivityResponseRe" +
@@ -296,7 +296,7 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(Phone[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(History[]))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="ActivityLookupResponse")]
-        HA.HALo.Lounge.Business.ActivityService.getActivityResponseResponse1 getActivityResponse(HA.HALo.Lounge.Business.ActivityService.getActivityResponse1 request);
+        ATI.Loyalty.Doorman.Business.ActivityService.getActivityResponseResponse1 getActivityResponse(ATI.Loyalty.Doorman.Business.ActivityService.getActivityResponse1 request);
         
         // CODEGEN: Generating message contract since message part namespace (http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types) does not match the default value (http://services.business.mohegansun.com/v2.0.0/sgi)
         [System.ServiceModel.OperationContractAttribute(Action="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getActivityCompDetail" +
@@ -332,7 +332,7 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(Phone[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(History[]))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="ActivityLookupResponse")]
-        HA.HALo.Lounge.Business.ActivityService.getActivityCompDetailsResponse1 getActivityCompDetails(HA.HALo.Lounge.Business.ActivityService.getActivityCompDetails1 request);
+        ATI.Loyalty.Doorman.Business.ActivityService.getActivityCompDetailsResponse1 getActivityCompDetails(ATI.Loyalty.Doorman.Business.ActivityService.getActivityCompDetails1 request);
     }
     
     /// <remarks/>
@@ -4622,12 +4622,12 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types")]
-        public HA.HALo.Lounge.Business.ActivityService.ActivityRequest ActivityRequest;
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityRequest ActivityRequest;
         
         public updateActivity1() {
         }
         
-        public updateActivity1(HA.HALo.Lounge.Business.ActivityService.ActivityRequest ActivityRequest) {
+        public updateActivity1(ATI.Loyalty.Doorman.Business.ActivityService.ActivityRequest ActivityRequest) {
             this.ActivityRequest = ActivityRequest;
         }
     }
@@ -4658,12 +4658,12 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types")]
-        public HA.HALo.Lounge.Business.ActivityService.ActivityRequest ActivityRequest;
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityRequest ActivityRequest;
         
         public createUninvitedActivity1() {
         }
         
-        public createUninvitedActivity1(HA.HALo.Lounge.Business.ActivityService.ActivityRequest ActivityRequest) {
+        public createUninvitedActivity1(ATI.Loyalty.Doorman.Business.ActivityService.ActivityRequest ActivityRequest) {
             this.ActivityRequest = ActivityRequest;
         }
     }
@@ -4694,12 +4694,12 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types")]
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest;
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest;
         
         public getFutureActivities1() {
         }
         
-        public getFutureActivities1(HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
+        public getFutureActivities1(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
             this.ActivityLookupRequest = ActivityLookupRequest;
         }
     }
@@ -4712,12 +4712,12 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types")]
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse;
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse;
         
         public getFutureActivitiesResponse1() {
         }
         
-        public getFutureActivitiesResponse1(HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse) {
+        public getFutureActivitiesResponse1(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse) {
             this.ActivityLookupResponse = ActivityLookupResponse;
         }
     }
@@ -4730,12 +4730,12 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types")]
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest;
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest;
         
         public getUninvitedActivities1() {
         }
         
-        public getUninvitedActivities1(HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
+        public getUninvitedActivities1(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
             this.ActivityLookupRequest = ActivityLookupRequest;
         }
     }
@@ -4748,12 +4748,12 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types")]
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse;
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse;
         
         public getUninvitedActivitiesResponse1() {
         }
         
-        public getUninvitedActivitiesResponse1(HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse) {
+        public getUninvitedActivitiesResponse1(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse) {
             this.ActivityLookupResponse = ActivityLookupResponse;
         }
     }
@@ -4807,12 +4807,12 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types")]
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest;
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest;
         
         public getHistoricalActivities1() {
         }
         
-        public getHistoricalActivities1(HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
+        public getHistoricalActivities1(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
             this.ActivityLookupRequest = ActivityLookupRequest;
         }
     }
@@ -4825,12 +4825,12 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types")]
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse;
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse;
         
         public getHistoricalActivitiesResponse1() {
         }
         
-        public getHistoricalActivitiesResponse1(HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse) {
+        public getHistoricalActivitiesResponse1(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse) {
             this.ActivityLookupResponse = ActivityLookupResponse;
         }
     }
@@ -4843,12 +4843,12 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types")]
-        public HA.HALo.Lounge.Business.ActivityService.ActivityRequest ActivityRequest;
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityRequest ActivityRequest;
         
         public createActivity1() {
         }
         
-        public createActivity1(HA.HALo.Lounge.Business.ActivityService.ActivityRequest ActivityRequest) {
+        public createActivity1(ATI.Loyalty.Doorman.Business.ActivityService.ActivityRequest ActivityRequest) {
             this.ActivityRequest = ActivityRequest;
         }
     }
@@ -4879,12 +4879,12 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types")]
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest;
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest;
         
         public getActivityResponse1() {
         }
         
-        public getActivityResponse1(HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
+        public getActivityResponse1(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
             this.ActivityLookupRequest = ActivityLookupRequest;
         }
     }
@@ -4897,12 +4897,12 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types")]
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse;
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse;
         
         public getActivityResponseResponse1() {
         }
         
-        public getActivityResponseResponse1(HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse) {
+        public getActivityResponseResponse1(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse) {
             this.ActivityLookupResponse = ActivityLookupResponse;
         }
     }
@@ -4915,12 +4915,12 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types")]
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest;
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest;
         
         public getActivityCompDetails1() {
         }
         
-        public getActivityCompDetails1(HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
+        public getActivityCompDetails1(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
             this.ActivityLookupRequest = ActivityLookupRequest;
         }
     }
@@ -4933,23 +4933,23 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types")]
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse;
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse;
         
         public getActivityCompDetailsResponse1() {
         }
         
-        public getActivityCompDetailsResponse1(HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse) {
+        public getActivityCompDetailsResponse1(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse ActivityLookupResponse) {
             this.ActivityLookupResponse = ActivityLookupResponse;
         }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface ActivityChannel : HA.HALo.Lounge.Business.ActivityService.Activity, System.ServiceModel.IClientChannel {
+    public interface ActivityChannel : ATI.Loyalty.Doorman.Business.ActivityService.Activity, System.ServiceModel.IClientChannel {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class ActivityClient : System.ServiceModel.ClientBase<HA.HALo.Lounge.Business.ActivityService.Activity>, HA.HALo.Lounge.Business.ActivityService.Activity {
+    public partial class ActivityClient : System.ServiceModel.ClientBase<ATI.Loyalty.Doorman.Business.ActivityService.Activity>, ATI.Loyalty.Doorman.Business.ActivityService.Activity {
         
         public ActivityClient() {
         }
@@ -4971,111 +4971,111 @@ namespace HA.HALo.Lounge.Business.ActivityService {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.ActivityService.updateActivityResponse1 HA.HALo.Lounge.Business.ActivityService.Activity.updateActivity(HA.HALo.Lounge.Business.ActivityService.updateActivity1 request) {
+        ATI.Loyalty.Doorman.Business.ActivityService.updateActivityResponse1 ATI.Loyalty.Doorman.Business.ActivityService.Activity.updateActivity(ATI.Loyalty.Doorman.Business.ActivityService.updateActivity1 request) {
             return base.Channel.updateActivity(request);
         }
         
-        public bool updateActivity(HA.HALo.Lounge.Business.ActivityService.ActivityRequest ActivityRequest) {
-            HA.HALo.Lounge.Business.ActivityService.updateActivity1 inValue = new HA.HALo.Lounge.Business.ActivityService.updateActivity1();
+        public bool updateActivity(ATI.Loyalty.Doorman.Business.ActivityService.ActivityRequest ActivityRequest) {
+            ATI.Loyalty.Doorman.Business.ActivityService.updateActivity1 inValue = new ATI.Loyalty.Doorman.Business.ActivityService.updateActivity1();
             inValue.ActivityRequest = ActivityRequest;
-            HA.HALo.Lounge.Business.ActivityService.updateActivityResponse1 retVal = ((HA.HALo.Lounge.Business.ActivityService.Activity)(this)).updateActivity(inValue);
+            ATI.Loyalty.Doorman.Business.ActivityService.updateActivityResponse1 retVal = ((ATI.Loyalty.Doorman.Business.ActivityService.Activity)(this)).updateActivity(inValue);
             return retVal.responseupdated;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.ActivityService.createUninvitedActivityResponse1 HA.HALo.Lounge.Business.ActivityService.Activity.createUninvitedActivity(HA.HALo.Lounge.Business.ActivityService.createUninvitedActivity1 request) {
+        ATI.Loyalty.Doorman.Business.ActivityService.createUninvitedActivityResponse1 ATI.Loyalty.Doorman.Business.ActivityService.Activity.createUninvitedActivity(ATI.Loyalty.Doorman.Business.ActivityService.createUninvitedActivity1 request) {
             return base.Channel.createUninvitedActivity(request);
         }
         
-        public bool createUninvitedActivity(HA.HALo.Lounge.Business.ActivityService.ActivityRequest ActivityRequest) {
-            HA.HALo.Lounge.Business.ActivityService.createUninvitedActivity1 inValue = new HA.HALo.Lounge.Business.ActivityService.createUninvitedActivity1();
+        public bool createUninvitedActivity(ATI.Loyalty.Doorman.Business.ActivityService.ActivityRequest ActivityRequest) {
+            ATI.Loyalty.Doorman.Business.ActivityService.createUninvitedActivity1 inValue = new ATI.Loyalty.Doorman.Business.ActivityService.createUninvitedActivity1();
             inValue.ActivityRequest = ActivityRequest;
-            HA.HALo.Lounge.Business.ActivityService.createUninvitedActivityResponse1 retVal = ((HA.HALo.Lounge.Business.ActivityService.Activity)(this)).createUninvitedActivity(inValue);
+            ATI.Loyalty.Doorman.Business.ActivityService.createUninvitedActivityResponse1 retVal = ((ATI.Loyalty.Doorman.Business.ActivityService.Activity)(this)).createUninvitedActivity(inValue);
             return retVal.responseCreated;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.ActivityService.getFutureActivitiesResponse1 HA.HALo.Lounge.Business.ActivityService.Activity.getFutureActivities(HA.HALo.Lounge.Business.ActivityService.getFutureActivities1 request) {
+        ATI.Loyalty.Doorman.Business.ActivityService.getFutureActivitiesResponse1 ATI.Loyalty.Doorman.Business.ActivityService.Activity.getFutureActivities(ATI.Loyalty.Doorman.Business.ActivityService.getFutureActivities1 request) {
             return base.Channel.getFutureActivities(request);
         }
         
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse getFutureActivities(HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
-            HA.HALo.Lounge.Business.ActivityService.getFutureActivities1 inValue = new HA.HALo.Lounge.Business.ActivityService.getFutureActivities1();
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse getFutureActivities(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
+            ATI.Loyalty.Doorman.Business.ActivityService.getFutureActivities1 inValue = new ATI.Loyalty.Doorman.Business.ActivityService.getFutureActivities1();
             inValue.ActivityLookupRequest = ActivityLookupRequest;
-            HA.HALo.Lounge.Business.ActivityService.getFutureActivitiesResponse1 retVal = ((HA.HALo.Lounge.Business.ActivityService.Activity)(this)).getFutureActivities(inValue);
+            ATI.Loyalty.Doorman.Business.ActivityService.getFutureActivitiesResponse1 retVal = ((ATI.Loyalty.Doorman.Business.ActivityService.Activity)(this)).getFutureActivities(inValue);
             return retVal.ActivityLookupResponse;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.ActivityService.getUninvitedActivitiesResponse1 HA.HALo.Lounge.Business.ActivityService.Activity.getUninvitedActivities(HA.HALo.Lounge.Business.ActivityService.getUninvitedActivities1 request) {
+        ATI.Loyalty.Doorman.Business.ActivityService.getUninvitedActivitiesResponse1 ATI.Loyalty.Doorman.Business.ActivityService.Activity.getUninvitedActivities(ATI.Loyalty.Doorman.Business.ActivityService.getUninvitedActivities1 request) {
             return base.Channel.getUninvitedActivities(request);
         }
         
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse getUninvitedActivities(HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
-            HA.HALo.Lounge.Business.ActivityService.getUninvitedActivities1 inValue = new HA.HALo.Lounge.Business.ActivityService.getUninvitedActivities1();
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse getUninvitedActivities(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
+            ATI.Loyalty.Doorman.Business.ActivityService.getUninvitedActivities1 inValue = new ATI.Loyalty.Doorman.Business.ActivityService.getUninvitedActivities1();
             inValue.ActivityLookupRequest = ActivityLookupRequest;
-            HA.HALo.Lounge.Business.ActivityService.getUninvitedActivitiesResponse1 retVal = ((HA.HALo.Lounge.Business.ActivityService.Activity)(this)).getUninvitedActivities(inValue);
+            ATI.Loyalty.Doorman.Business.ActivityService.getUninvitedActivitiesResponse1 retVal = ((ATI.Loyalty.Doorman.Business.ActivityService.Activity)(this)).getUninvitedActivities(inValue);
             return retVal.ActivityLookupResponse;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.ActivityService.getAcscEnteredByResponse1 HA.HALo.Lounge.Business.ActivityService.Activity.getAcscEnteredBy(HA.HALo.Lounge.Business.ActivityService.getAcscEnteredBy1 request) {
+        ATI.Loyalty.Doorman.Business.ActivityService.getAcscEnteredByResponse1 ATI.Loyalty.Doorman.Business.ActivityService.Activity.getAcscEnteredBy(ATI.Loyalty.Doorman.Business.ActivityService.getAcscEnteredBy1 request) {
             return base.Channel.getAcscEnteredBy(request);
         }
         
         public string getAcscEnteredBy(string PropertyId, int EmployeeNumber) {
-            HA.HALo.Lounge.Business.ActivityService.getAcscEnteredBy1 inValue = new HA.HALo.Lounge.Business.ActivityService.getAcscEnteredBy1();
+            ATI.Loyalty.Doorman.Business.ActivityService.getAcscEnteredBy1 inValue = new ATI.Loyalty.Doorman.Business.ActivityService.getAcscEnteredBy1();
             inValue.PropertyId = PropertyId;
             inValue.EmployeeNumber = EmployeeNumber;
-            HA.HALo.Lounge.Business.ActivityService.getAcscEnteredByResponse1 retVal = ((HA.HALo.Lounge.Business.ActivityService.Activity)(this)).getAcscEnteredBy(inValue);
+            ATI.Loyalty.Doorman.Business.ActivityService.getAcscEnteredByResponse1 retVal = ((ATI.Loyalty.Doorman.Business.ActivityService.Activity)(this)).getAcscEnteredBy(inValue);
             return retVal.EnteredBy;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.ActivityService.getHistoricalActivitiesResponse1 HA.HALo.Lounge.Business.ActivityService.Activity.getHistoricalActivities(HA.HALo.Lounge.Business.ActivityService.getHistoricalActivities1 request) {
+        ATI.Loyalty.Doorman.Business.ActivityService.getHistoricalActivitiesResponse1 ATI.Loyalty.Doorman.Business.ActivityService.Activity.getHistoricalActivities(ATI.Loyalty.Doorman.Business.ActivityService.getHistoricalActivities1 request) {
             return base.Channel.getHistoricalActivities(request);
         }
         
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse getHistoricalActivities(HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
-            HA.HALo.Lounge.Business.ActivityService.getHistoricalActivities1 inValue = new HA.HALo.Lounge.Business.ActivityService.getHistoricalActivities1();
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse getHistoricalActivities(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
+            ATI.Loyalty.Doorman.Business.ActivityService.getHistoricalActivities1 inValue = new ATI.Loyalty.Doorman.Business.ActivityService.getHistoricalActivities1();
             inValue.ActivityLookupRequest = ActivityLookupRequest;
-            HA.HALo.Lounge.Business.ActivityService.getHistoricalActivitiesResponse1 retVal = ((HA.HALo.Lounge.Business.ActivityService.Activity)(this)).getHistoricalActivities(inValue);
+            ATI.Loyalty.Doorman.Business.ActivityService.getHistoricalActivitiesResponse1 retVal = ((ATI.Loyalty.Doorman.Business.ActivityService.Activity)(this)).getHistoricalActivities(inValue);
             return retVal.ActivityLookupResponse;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.ActivityService.createActivityResponse1 HA.HALo.Lounge.Business.ActivityService.Activity.createActivity(HA.HALo.Lounge.Business.ActivityService.createActivity1 request) {
+        ATI.Loyalty.Doorman.Business.ActivityService.createActivityResponse1 ATI.Loyalty.Doorman.Business.ActivityService.Activity.createActivity(ATI.Loyalty.Doorman.Business.ActivityService.createActivity1 request) {
             return base.Channel.createActivity(request);
         }
         
-        public bool createActivity(HA.HALo.Lounge.Business.ActivityService.ActivityRequest ActivityRequest) {
-            HA.HALo.Lounge.Business.ActivityService.createActivity1 inValue = new HA.HALo.Lounge.Business.ActivityService.createActivity1();
+        public bool createActivity(ATI.Loyalty.Doorman.Business.ActivityService.ActivityRequest ActivityRequest) {
+            ATI.Loyalty.Doorman.Business.ActivityService.createActivity1 inValue = new ATI.Loyalty.Doorman.Business.ActivityService.createActivity1();
             inValue.ActivityRequest = ActivityRequest;
-            HA.HALo.Lounge.Business.ActivityService.createActivityResponse1 retVal = ((HA.HALo.Lounge.Business.ActivityService.Activity)(this)).createActivity(inValue);
+            ATI.Loyalty.Doorman.Business.ActivityService.createActivityResponse1 retVal = ((ATI.Loyalty.Doorman.Business.ActivityService.Activity)(this)).createActivity(inValue);
             return retVal.responseCreated;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.ActivityService.getActivityResponseResponse1 HA.HALo.Lounge.Business.ActivityService.Activity.getActivityResponse(HA.HALo.Lounge.Business.ActivityService.getActivityResponse1 request) {
+        ATI.Loyalty.Doorman.Business.ActivityService.getActivityResponseResponse1 ATI.Loyalty.Doorman.Business.ActivityService.Activity.getActivityResponse(ATI.Loyalty.Doorman.Business.ActivityService.getActivityResponse1 request) {
             return base.Channel.getActivityResponse(request);
         }
         
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse getActivityResponse(HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
-            HA.HALo.Lounge.Business.ActivityService.getActivityResponse1 inValue = new HA.HALo.Lounge.Business.ActivityService.getActivityResponse1();
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse getActivityResponse(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
+            ATI.Loyalty.Doorman.Business.ActivityService.getActivityResponse1 inValue = new ATI.Loyalty.Doorman.Business.ActivityService.getActivityResponse1();
             inValue.ActivityLookupRequest = ActivityLookupRequest;
-            HA.HALo.Lounge.Business.ActivityService.getActivityResponseResponse1 retVal = ((HA.HALo.Lounge.Business.ActivityService.Activity)(this)).getActivityResponse(inValue);
+            ATI.Loyalty.Doorman.Business.ActivityService.getActivityResponseResponse1 retVal = ((ATI.Loyalty.Doorman.Business.ActivityService.Activity)(this)).getActivityResponse(inValue);
             return retVal.ActivityLookupResponse;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.ActivityService.getActivityCompDetailsResponse1 HA.HALo.Lounge.Business.ActivityService.Activity.getActivityCompDetails(HA.HALo.Lounge.Business.ActivityService.getActivityCompDetails1 request) {
+        ATI.Loyalty.Doorman.Business.ActivityService.getActivityCompDetailsResponse1 ATI.Loyalty.Doorman.Business.ActivityService.Activity.getActivityCompDetails(ATI.Loyalty.Doorman.Business.ActivityService.getActivityCompDetails1 request) {
             return base.Channel.getActivityCompDetails(request);
         }
         
-        public HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse getActivityCompDetails(HA.HALo.Lounge.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
-            HA.HALo.Lounge.Business.ActivityService.getActivityCompDetails1 inValue = new HA.HALo.Lounge.Business.ActivityService.getActivityCompDetails1();
+        public ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupResponse getActivityCompDetails(ATI.Loyalty.Doorman.Business.ActivityService.ActivityLookupRequest ActivityLookupRequest) {
+            ATI.Loyalty.Doorman.Business.ActivityService.getActivityCompDetails1 inValue = new ATI.Loyalty.Doorman.Business.ActivityService.getActivityCompDetails1();
             inValue.ActivityLookupRequest = ActivityLookupRequest;
-            HA.HALo.Lounge.Business.ActivityService.getActivityCompDetailsResponse1 retVal = ((HA.HALo.Lounge.Business.ActivityService.Activity)(this)).getActivityCompDetails(inValue);
+            ATI.Loyalty.Doorman.Business.ActivityService.getActivityCompDetailsResponse1 retVal = ((ATI.Loyalty.Doorman.Business.ActivityService.Activity)(this)).getActivityCompDetails(inValue);
             return retVal.ActivityLookupResponse;
         }
     }

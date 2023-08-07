@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 
 namespace Entity
 {
@@ -160,6 +158,7 @@ namespace Entity
         public DateTime? CreatedDate { get; set; }
         public string UpdatedBy { get; set; }
         public DateTime? UpdatedDate { get; set; }
+        public int? GroupMasterID { get; set; }
     }
 
     [Serializable]
@@ -179,6 +178,7 @@ namespace Entity
         public string DateWaitList { get; set; }
         public string AllocationStatus { get; set; }
         public bool Check { get; set; }
+        public string GroupName { get; set; }
     }
 
     [Serializable]

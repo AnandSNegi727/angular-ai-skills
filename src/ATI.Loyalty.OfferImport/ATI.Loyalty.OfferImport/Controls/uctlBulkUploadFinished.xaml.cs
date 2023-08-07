@@ -142,7 +142,7 @@ namespace ATI.Loyalty.OfferImport.Controls
 				//BulkUploadUtlity.Redirect(this, Constants.UcViewError);
 				string timeZone = TimeZoneHelper.GetTimeZoneAbbreviationByPropertyId(App.UserDefaultPropId);
 				var cul= CultureInfo.CurrentCulture.Name;
-				System.Diagnostics.Process.Start(objConfig + "/Pages/ReportViewer.aspx?%2fOfferReports%2fOfferUploadErrorReport&TransactionFrom=" + App.BatchStartDate + "&TransactionTo=" + App.BatchEndDate+  "&BatchID=" + App.RunId + "&TZ=" + timeZone + "&CUL=" + cul + "&rs:Command=Render");
+				System.Diagnostics.Process.Start(objConfig + "/Pages/ReportViewer.aspx?%2fUserReports%2fOfferUploadErrorsReport&TransactionFrom=" + App.BatchStartDate + "&TransactionTo=" + App.BatchEndDate+  "&BatchID=" + App.RunId + "&TZ=" + timeZone + "&CUL=" + cul + "&rs:Command=Render");
             }
             catch (Exception ex)
             {

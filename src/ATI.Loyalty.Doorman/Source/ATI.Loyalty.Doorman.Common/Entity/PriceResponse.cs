@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.HALo.Lounge.Common.Entity
+namespace ATI.Loyalty.Doorman.Common.Entity
 {
     public class PriceResponse : BaseResponse
     {
-        public int LoungePrice { get; set; }
+        public int DoormanPrice { get; set; }
     } 
 }

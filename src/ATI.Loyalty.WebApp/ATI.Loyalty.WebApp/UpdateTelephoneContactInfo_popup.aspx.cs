@@ -216,7 +216,7 @@ namespace ATI.Loyalty.WebApp
             if (drpTelephoneStatus.SelectedValue.IsIn("4") && !string.IsNullOrEmpty(txtTelephoneNumber.Text))
             {
                 lblPlayerPhoneMessage.Text = $"{drpTelephoneStatus.SelectedItem.Text} status cannot have Telephone number.";
-                return ;
+                return;
             }
 
             var telephonesList = (List<PlayerPhone>)Session["CIPhoneList"];

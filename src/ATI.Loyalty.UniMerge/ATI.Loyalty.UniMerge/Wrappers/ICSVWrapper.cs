@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuickMerge.Wrappers
+namespace UniMerge.Wrappers
 {
     public interface ICSVWrapper
     {

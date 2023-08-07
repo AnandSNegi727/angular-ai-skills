@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" EnableEventValidation="false" ValidateRequest="false" CodeBehind="ManageHostProgram.aspx.cs"
 	Inherits="ATI.Loyalty.WebApp.ManageHostProgram" %>
 
-<%@ Register Assembly="ATI.Loyalty.WebApp.PBServerControl" Namespace="HALoPBServerControl" TagPrefix="PBControl" %>
+<%@ Register Assembly="ATI.Loyalty.WebApp.PBServerControl" Namespace="ATI.Loyalty.WebApp.PBServerControl" TagPrefix="PBControl" %>
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
 	Namespace="System.Web.UI" TagPrefix="asp" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
@@ -753,7 +753,7 @@
 										<div class="col-6 col-md-5">
 											<span class="text-bold">Browse to and Select Host player Assignment List</span><br />
 											<asp:FileUpload ID="fileUpload" runat="server" />
-											<asp:DropDownList runat="server" ClientIDMode="Static" ID="ddlPreviousAssignments" Style="display: none;" CssClass="form-control form-control-sm" />
+											<asp:DropDownList runat="server" ClientIDMode="Static" ID="ddlPreviousAssignments" Style="display: none;" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlPreviousAssignments_SelectedIndexChanged"/>
 										</div>
 										<div class="col-6 col-md-6">
 											<asp:RadioButton ID="rdbProcessNew" runat="server" GroupName="rdbProcessType" Text="Upload New Assignment List"
@@ -765,7 +765,7 @@
 
 									<div class="row">
 										<div class="col-12 col-md-12 text-center">
-											<PBControl:HALoProgressBar runat="server" ID="WCFProgressBar" Height="20" Visible="true"
+											<PBControl:LoyaltyProgressBar runat="server" ID="WCFProgressBar" Height="20" Visible="true"
 												Width="350" Interval="100" HideProgressBar="false" DefaultEmptyText="" RequestUrl="Handlers/ProgressBarHandler.ashx" />
 										</div>
 									</div>
@@ -794,7 +794,12 @@
 										</asp:Panel>
 									</div>
 								</div>
-
+								
+									<div class="row form-group">
+										<div class="col-12 col-md-12 text-center">
+											<asp:Label ID="lblHostUpload" runat="server" ForeColor="Red"></asp:Label>
+										</div>
+									</div>
 								<div class="card-footer text-right">
 									<asp:Button ID="imgUploadStart" runat="server" CssClass="btn btn-sm btn-info" Text="Upload"
 										OnClick="imgUploadStart_OnClick" />
@@ -901,6 +906,7 @@
 				<asp:HiddenField ID="hidLocationID" runat="server" />
 				<asp:HiddenField ID="hidFlagID" runat="server" />
 				<asp:HiddenField ID="hidHostID" runat="server" />
+				<asp:HiddenField ID="hidPrevAssignedHostUploadID" runat="server" />
 			</div>
 		</div>
 	</div>
@@ -1063,5 +1069,5 @@
 		function HideErrorPopup() {
 			$('#mdlErrorMsg').modal('hide');
 		}
-	</script>
+    </script>
 </asp:Content>

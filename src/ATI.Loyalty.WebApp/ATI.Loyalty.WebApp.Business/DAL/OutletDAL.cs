@@ -211,55 +211,6 @@ namespace ATI.Loyalty.WebApp.Business
             return list;
         }
 
-        public static bool UC_X_ADGroupMaxTierAdjustment_Insert(long ADGroupID, long MaxTierID, bool Active, string UpdatedBy)
-        {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_ADGroupMaxTierAdjustment_Insert");
-            int ret = 0;
-
-            db.AddInParameter(dbCommand, "ADGroupID", DbType.Int64, ADGroupID);
-            db.AddInParameter(dbCommand, "MaxTierID", DbType.Int64, MaxTierID);
-            db.AddInParameter(dbCommand, "Active", DbType.Boolean, Active);
-            db.AddInParameter(dbCommand, "UpdatedBy", DbType.AnsiString, UpdatedBy);
-
-            try
-            {
-                ret = db.ExecuteNonQuery(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                string err = ex.Message;
-            }
-
-            return (ret > 0);
-        }
-
-        public static bool UC_X_ADGroupMaxTierAdjustment_Update(long ID, long ADGroupID, long MaxTierID, bool Active, string UpdatedBy)
-        {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_ADGroupMaxTierAdjustment_Update");
-            int ret = 0;
-
-            db.AddInParameter(dbCommand, "ID", DbType.Int64, ID);
-            db.AddInParameter(dbCommand, "ADGroupID", DbType.Int64, ADGroupID);
-            db.AddInParameter(dbCommand, "MaxTierID", DbType.Int64, MaxTierID);
-            db.AddInParameter(dbCommand, "Active", DbType.Boolean, Active);
-            db.AddInParameter(dbCommand, "UpdatedBy", DbType.AnsiString, UpdatedBy);
-
-            try
-            {
-                ret = db.ExecuteNonQuery(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                string err = ex.Message;
-            }
-
-            return (ret > 0);
-        }
-
         public static bool USP_ADGroupMaxTierAdjustment_Mrg(long ADGroupID, long MaxTierID, bool Active, long userId, long? menuId = null)
         {
             int ret = 0;

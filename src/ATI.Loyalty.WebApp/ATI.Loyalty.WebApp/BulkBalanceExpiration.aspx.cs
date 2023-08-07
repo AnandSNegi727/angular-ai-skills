@@ -127,7 +127,9 @@ namespace ATI.Loyalty.WebApp
                 Response.ContentType = "application/vnd.ms-excel";
                 Response.AppendHeader("Content-Disposition", "attachment; filename=BulkExpiration.xlsx");
                 Response.TransmitFile(Server.MapPath("~/SampleDownloads/Limits/BulkExpiration.xlsx"));
-                Response.End();
+                Response.Flush();
+                Response.Close();
+                return;
             }
             catch (Exception ex)
             {

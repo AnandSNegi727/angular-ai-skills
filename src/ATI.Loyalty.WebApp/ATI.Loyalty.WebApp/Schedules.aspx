@@ -46,16 +46,16 @@
             parent.mask.style.display = 'None';
         }
 
-        function CallPopUp(Title) {
-            switch (Title) {
-                case 'TOURSEARCH':
-                    parent.showModelPopup('Search Schedule', 'TourSearch.aspx?Child=0', '', '', '', '520px');
-                    break;
-                case 'VIEWTOURDETAILS':
-                    parent.showModelPopup('View Tour', 'ViewTourDetails.aspx?Child=0', '', '', '', '550px');
-                    break;
-            }
-        }
+     function CallPopUp(Title) {
+            switch (Title) {
+                case 'TOURSEARCH':
+                    parent.showModelPopupWithSize('Search Schedule', 'TourSearch.aspx?Child=0', '', '520px', '900px');
+                    break;
+                case 'VIEWTOURDETAILS':
+                    parent.showModelPopupWithSize('View Tour', 'ViewTourDetails.aspx?Child=0', '', '550px', '900px');
+                    break;
+            }
+        }
 
     </script>
 </head>
@@ -101,7 +101,7 @@
                                             <Header Text="Manifest"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="Offer" Key="Offer">
-                                            <Header Text="Offer"></Header>
+                                            <Header Text="Benefits"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="Status" Key="Status">
                                             <Header Text="Status"></Header>

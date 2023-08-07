@@ -6,7 +6,7 @@
              xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"      
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
              xmlns:userControls="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
-             xmlns:converter="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
+             xmlns:converter="clr-namespace:ATI.Loyalty.Lite.Client.Converter"
              mc:Ignorable="d" 
              Height="Auto" Width="1032" Background="Transparent" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded">
     <Grid>
@@ -42,6 +42,14 @@
                     <Setter Property="Foreground" Value="White"/>
                     <Setter Property="FontWeight" Value="Bold"/>
                 </Style>
+
+                <Style x:Key="OutletColumn" TargetType="ContentControl">
+                    <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                    <Setter Property="ToolTip" Value="For Oasis Versions below 15.1 Asset Number will display SlotMastID"/>
+                </Style>
+                
             </Grid.Resources>
             <Border Name="DialogPanel" Height="auto" Width="auto"  VerticalAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,0,0,0">
                 <StackPanel >
@@ -131,10 +139,10 @@
                                 <ig:TextColumn Key="Bucket" TextWrapping="Wrap" IsResizable="True"  HeaderText="Bucket" MinimumWidth="85" Width="85" IsReadOnly="True" Visibility="Hidden"  HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="TransactionID" TextWrapping="Wrap" IsResizable="False"  HeaderText="TransactionID" MinimumWidth="0" Width="0" IsReadOnly="True" Visibility="Hidden"  HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="Property" TextWrapping="Wrap" IsResizable="False"  HeaderText="Property" MinimumWidth="85" Width="85" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn Key="Outlet" TextWrapping="Wrap" IsResizable="True"  HeaderText="Outlet/EGM (SlotmastID)" MinimumWidth="100" Width="100" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}">
+                                <ig:TextColumn Key="Outlet" TextWrapping="Wrap" IsResizable="True"  HeaderText="Outlet/Asset Number" MinimumWidth="100" Width="100" IsReadOnly="True" HeaderStyle="{StaticResource OutletColumn}">
                                     <ig:TextColumn.HeaderTemplate >
                                         <DataTemplate>
-                                            <TextBlock Text="Outlet/EGM (SlotmastID)" TextWrapping="Wrap"/>
+                                            <TextBlock Text="Outlet/Asset Number" TextWrapping="Wrap"/>
                                         </DataTemplate>
                                     </ig:TextColumn.HeaderTemplate>
                                 </ig:TextColumn>
@@ -192,7 +200,7 @@
                                 <ig:TextColumn Key="TransactionID" IsResizable="False"  TextWrapping="Wrap" HeaderText="TransactionID" MinimumWidth="25" Width="25" IsReadOnly="True" Visibility="Hidden"  HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="GamingDate" IsResizable="False"  TextWrapping="Wrap" HeaderText="GamingDate" MinimumWidth="25" Width="25" IsReadOnly="True" Visibility="Hidden"  HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="Property" IsResizable="False"  TextWrapping="Wrap" HeaderText="Property" MinimumWidth="100" Width="100" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn Key="Outlet" IsResizable="False"  TextWrapping="Wrap" HeaderText="Outlet/EGM (SlotmastID)" MinimumWidth="182" Width="182" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="Outlet" IsResizable="False"  TextWrapping="Wrap" HeaderText="Outlet/Asset Number" MinimumWidth="182" Width="182" IsReadOnly="True" HeaderStyle="{StaticResource OutletColumn}"></ig:TextColumn>
                                 <ig:TextColumn Key="UserName" IsResizable="False"  TextWrapping="Wrap" HeaderText="User" MinimumWidth="65" Width="65" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="ApprovedBy" TextWrapping="Wrap" IsResizable="true"  HeaderText="Compor ID" MinimumWidth="100" Width="100" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="TransactionType" IsResizable="False" TextWrapping="Wrap"  HeaderText="Transaction Type" IsReadOnly="True" MinimumWidth="127" Width="127" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>

@@ -11,7 +11,7 @@ using System.Windows.Controls;
 using System.Windows.Threading;
 using LoggingManager = ATI.Loyalty.Common.Shared.LoggingManager;
 
-namespace QuickMerge.Controls.SingleMerge
+namespace UniMerge.Controls.SingleMerge
 {
     /// <summary>
     /// Interaction logic for UniverseMergeProgress.xaml

@@ -7,9 +7,8 @@ using System.Windows;
 using System.Windows.Controls;
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
-using BalanceLookupWidget.DAL;
-using BalanceLookupWidget.Entity;
-using BalanceLookupWidget.svcOpen;
+using Lookup.DAL;
+using Lookup.Entity;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
@@ -21,8 +20,9 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.WPFCommonSupport.ViewModels;
 using commonBusinessObject = ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Lookup.Properties;
+using Lookup.svcOpen;
 
-namespace BalanceLookupWidget.UserConrols
+namespace Lookup.UserConrols
 {
     /// <summary>
     /// Interaction logic for uctlPlayerBalanceLookup.xaml
@@ -298,41 +298,15 @@ namespace BalanceLookupWidget.UserConrols
             }
             else
             {
-                int playerid;
-                if (int.TryParse(txtPlayerID.Text, out playerid))
-                {
-                    try
-                    {
-                        List<ExternalIDName> list = ATIDAL.usp_ExternalIDNameByPlayerID_sel(playerid);
-                        if (list.Count() > 0)
-                        {
-                            uPlayerID = list[0].ExternalID;
-                        }
-                        else
-                        {
-                            MessageBox.Show(Settings.Default.MsgPlayerNotFount);
-                            return;
-                        }
-                    }
-                    catch
-                    {
-                        MessageBox.Show(Settings.Default.MsgDatabaseError);
-                        return;
-                    }
-
-                }
-                else
-                {
-                    MessageBox.Show(Settings.Default.MsgInvalidPlayerID);
-                    return;
-                }
+                MessageBox.Show(Settings.Default.MsgInvalidPlayerID);
+                return;
             }
 
             LoggingManager.NewCorrelationId();
             ContextCorrelator.CurrentUniversalPlayerID = uPlayerID;
             try
             {
-                using (OpenGatewayMessageClient client = new svcOpen.OpenGatewayMessageClient())
+                using (OpenGatewayMessageClient client = new OpenGatewayMessageClient())
                 {
                     bool error;
                     string errmsg;

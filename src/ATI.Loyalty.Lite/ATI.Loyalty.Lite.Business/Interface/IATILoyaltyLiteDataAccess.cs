@@ -12,7 +12,7 @@ using System.Collections.ObjectModel;
 using System.Data;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
-
+using DomainInfo = ATI.Loyalty.Lite.Entity.DomainInfo;
 
 namespace ATI.Loyalty.Lite.Business.Interface
 {
@@ -145,7 +145,7 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// System.Int64.
         /// </returns>
         long Update_Preference(CurrentPreferenceDetails Preference, long? PreferenceCategoryID, bool isOriginal);
-        
+
         /// <summary>
         /// Inserts the player access log.
         /// </summary>
@@ -468,5 +468,27 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <returns></returns>
         DataSet PlayerOfferBulkUpdate(long? offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId);
 
+        bool IsAccountDigitConversionEnabled();
+        decimal GetPlayerCashBackPointPromoBalance(long playerID);
+        decimal GetPlayerCashBackPointBonusBalance(long playerID);
+        decimal GetPlayerCashBackPointBaseBalance(long playerID);
+        decimal GetPlayerCompPromoBalance(long playerID);
+        decimal GetPlayerCompBonusBalance(long playerID);
+        decimal GetPlayerCompBaseBalance(long playerID);
+        DataSet CheckDuplicateEncoreID(string EncoreID, long PlayerID, string CardString);
+        List<DomainInfo> getAllDomain();
+        string ChangePassword(string _Username, string _OldPassword, string _NewPassword, string _configdetailcode);
+        string GetUniversalPlayerByEncoreID(string EncoreID);
+        long InsertCardTrackData(string TrackData, long playerID, string strlogin);
+        bool GetSecondaryUserAuthorizationConfig();
+        long DeleteBlockAllocationGuest(long BlockallocationID);
+        long InsertBlockAllocationGuest(long playeid, long BlockallocationID, string CreatedBy);
+        decimal UpdateBlockAllocation(long blockallocationId, long allocationStatusId, int allocationCount, string updatedBy, long? transactionId = null);
+        List<ConfigDetailValues> GetConfigDetailsListById(long configID);
+        bool IsTimeFrameOverlap(long playerId, long playerAddrId, DateTime startDate, DateTime endDate);
+        DataSet GetScanDataByKey(string ScanDataKey, long propertyId);
+        DataSet GetIndentificationValidationCheck(long playerId);
+        bool CheckTempAccount(long PlayerID);
+        bool CheckTempAddressFlag(long PlayerID);
     }
 }

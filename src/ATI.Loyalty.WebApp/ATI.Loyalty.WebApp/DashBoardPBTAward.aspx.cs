@@ -13,6 +13,7 @@ using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.SearchOptions;
 using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.CommonBase;
@@ -34,6 +35,7 @@ namespace ATI.Loyalty.WebApp
 
         private const string DATE_FORMAT = "dd-MM-yyyy";
         public const string INSIDE_PARENTHESIS_REGEX = @"\(([^)]+)\)";
+        public const string ASSET_NUMBER = "Asset Number";
 
         #endregion Private Variables
 
@@ -48,12 +50,18 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                if (Session[GlobalConstants.PLAYERID] == null)
+                {
+                    Response.Redirect("Home.aspx", true);
+                }
+
                 if (!Page.IsPostBack)
                 {
                     Session["PlayerPromoTransactions"] = null;
                     BindMasterData();
                     BindPBTDetails();
                 }
+
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
             }
             catch (Exception ex)
@@ -189,12 +197,13 @@ namespace ATI.Loyalty.WebApp
                     }
                     if (transaction.TransactionTypeName == BucketTransactionType.NCEPIn.Description()
                         || transaction.TransactionTypeName == BucketTransactionType.NCEPOut.Description()
-                        || transaction.TransactionTypeName == BucketTransactionType.Reward.ToString())
+                        || transaction.TransactionTypeName == BucketTransactionType.Reward.ToString()
+                        || transaction.TransactionTypeName == BucketTransactionType.Void.ToString())
                     {
-                        if (transaction.MachineID != null
-                            && !transaction.Property.Contains($"Machine-{transaction.MachineID}"))
+                        if (transaction.MachineID != null 
+                            && !transaction.Property.Contains($"{ASSET_NUMBER}-{transaction.MachineID}"))
                         {
-                            transaction.Property = $"{transaction.Property} Machine-{transaction.MachineID}";
+                            transaction.Property = $"{transaction.Property} {ASSET_NUMBER}-{transaction.MachineID}";
                         }
 
                         transaction.UserName = transaction.TransactionTypeName.IsIn(BucketTransactionType.Reward.ToString()) ? transaction.InterfaceName ?? string.Empty : transaction.UserName;
@@ -390,9 +399,9 @@ namespace ATI.Loyalty.WebApp
                             if (playerPromoTransactions != null && playerPromoTransactions.Any(exp => exp.TransactionID == transactionID))
                             {
                                 PlayerPromoTransactions plPromoTransactions = playerPromoTransactions.FirstOrDefault(exp => exp.TransactionID == transactionID);
-                                if (plPromoTransactions != null && plPromoTransactions.MachineID.HasValue && !playerTransaction.Property.Contains("Machine"))
+                                if (plPromoTransactions != null && plPromoTransactions.MachineID.HasValue && !playerTransaction.Property.Contains(ASSET_NUMBER))
                                 {
-                                    playerTransaction.Property = $"{playerTransaction.Property} Machine-{plPromoTransactions.MachineID}";
+                                    playerTransaction.Property = $"{playerTransaction.Property} {ASSET_NUMBER}-{plPromoTransactions.MachineID}";
                                 }
                             }
                         }

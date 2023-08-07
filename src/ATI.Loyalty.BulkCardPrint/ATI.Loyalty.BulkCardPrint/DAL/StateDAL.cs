@@ -5,10 +5,11 @@ using System.Data;
 using System.Data.Common;
 using ATI.Loyalty.Common.Authentication;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using BatchEnrollCardPrint.Common;
-using BatchEnrollCardPrint.Entities;
+using BulkCardPrint.Common;
+using BulkCardPrint.Entities;
+using System.Reflection;
 
-namespace BatchEnrollCardPrint.DAL
+namespace BulkCardPrint.DAL
 {
     public static class StateDAL
     {
@@ -17,7 +18,7 @@ namespace BatchEnrollCardPrint.DAL
             var result = new List<States>();
             long countryCodeMasterId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CountryCodeMaster_GetAll");
 
             db.AddInParameter(dbCommand, "@CountryCode", DbType.String, "USA");
@@ -55,7 +56,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Get", "BatchEnrollCardPrint.StateDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.StateDAL", ex.Message);
                 return null;
             }
             return result;

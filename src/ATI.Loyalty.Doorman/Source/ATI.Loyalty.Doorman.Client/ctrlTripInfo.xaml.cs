@@ -1,7 +1,7 @@
 using System.Windows.Controls;
-using HA.HALo.Lounge.Client.ViewModel;
+using ATI.Loyalty.Doorman.Client.ViewModel;
 
-namespace HA.HALo.Lounge.Client
+namespace ATI.Loyalty.Doorman.Client
 {
     /// <summary>
     /// Interaction logic for ctrlTripInfo.xaml
@@ -13,12 +13,12 @@ namespace HA.HALo.Lounge.Client
             InitializeComponent();
         }
 
-        public void Show(LoungeAccess loungeData)
+        public void Show(DoormanAccess doormanData)
         {
-            if (loungeData.Trips != null)
+            if (doormanData.Trips != null)
             {
                 this.Visibility = System.Windows.Visibility.Visible;
-                TripInfoGrid.DataContext = loungeData;
+                TripInfoGrid.DataContext = doormanData;
             }
             else
             {

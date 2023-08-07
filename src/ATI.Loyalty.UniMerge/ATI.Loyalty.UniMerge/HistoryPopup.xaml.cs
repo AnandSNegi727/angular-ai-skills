@@ -11,7 +11,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace QuickMerge
+namespace UniMerge
 {
     /// <summary>
     /// Interaction logic for MergeHistory.xaml

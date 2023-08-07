@@ -4,14 +4,14 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using ATI.Loyalty.Lookup.Properties;
-using BalanceLookupWidget.Common;
-using BalanceLookupWidget.DAL;
-using BalanceLookupWidget.Entity;
-using BalanceLookupWidget.Logging;
-using BalanceLookupWidget.svcOpen;
+using Lookup.svcOpen;
+using Lookup.Common;
+using Lookup.DAL;
+using Lookup.Entity;
+using Lookup.Logging;
 using Shared = ATI.Loyalty.Common.Shared;
 
-namespace BalanceLookupWidget.UserControls
+namespace Lookup.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlRedeemBalance.xaml

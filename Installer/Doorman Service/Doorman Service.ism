@@ -995,7 +995,7 @@
 		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>DoAction</td><td>ValidateCertificate</td><td>TRANSPORT=2</td><td>3</td></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_DB_NAME = "" OR EDIT_DB_USER = "" OR EDIT_DB_PASSWORD = "" OR EDIT_NUM_INSTANCES = "" OR EDIT_SERVICE_USER = "" OR EDIT_SERVICE_PASSWORD = "" OR EDIT_DB_SERVER = "" OR SVC_PORT=""</td><td>2</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_DB_NAME = "" OR EDIT_DB_USER = "" OR EDIT_DB_PASSWORD = "" OR EDIT_NUM_INSTANCES = "" OR EDIT_SERVICE_USER = "" OR EDIT_SERVICE_PASSWORD = "" OR EDIT_DB_SERVER = "" OR SVC_PORT="" OR CORP_PROP = ""</td><td>2</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>TRANSPORT=1 OR IS_CERTI_VALID="True"</td><td>1</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>DoAction</td><td>ISSetupFilesCleanup</td><td>1</td><td>200</td></row>
@@ -3123,7 +3123,7 @@ End If</td><td>0</td><td>Validate LogStash Required Fields</td></row>
 		<row><td>Replacement1</td><td>SetupDoormanServiceDBConfig.sql</td><td>**Protocol**</td><td>[EDIT_PROTOCOL]</td><td>0</td></row>
 		<row><td>Replacement2</td><td>SetupDoormanServiceDBConfig.sql</td><td>**DomainSpecificHostName**</td><td>[EDIT_HOST_NAME]</td><td>0</td></row>
 		<row><td>Replacement3</td><td>SetupDoormanServiceDBConfig.sql</td><td>**PORT**</td><td>[SVC_PORT]</td><td>0</td></row>
-		<row><td>Replacement4</td><td>SetupDoormanServiceDBConfig.sql</td><td>**PROPERTYCODE**</td><td>[CORP_PROP]</td><td>11</td></row>
+		<row><td>Replacement4</td><td>SetupDoormanServiceDBConfig.sql</td><td>**PROPERTYCODE**</td><td>[CORP_PROP]</td><td>2</td></row>
 	</table>
 
 	<table name="ISScheduledTasks">

@@ -67,7 +67,7 @@ namespace ATI.Loyalty.WebApp
             List<Terminal> objTerminals = objTerminalOfferManager.GetAllTerminals(Session["AssignedProperties"].ToString());
             if (terminalID == 0)
             {
-                objTerminals = objTerminals.FindAll(x => x.HALoID.ToLower().Equals(txtLoyaltyID.Text.ToLower()) && x.Active.Equals(true));
+                objTerminals = objTerminals.FindAll(x => x.LoyaltyID.ToLower().Equals(txtLoyaltyID.Text.ToLower()) && x.Active.Equals(true));
                 if (objTerminals.Count > 0)
                 {
                     lblStatus.Text = "Revenue Center Name is already exists!";
@@ -75,7 +75,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    objTerminals = objTerminals.FindAll(x => x.HALoID.ToLower().Equals(txtLoyaltyID.Text.ToLower()) && x.Active.Equals(false) && x.PropertyID == Convert.ToInt64(ddlPropertyName.SelectedValue));
+                    objTerminals = objTerminals.FindAll(x => x.LoyaltyID.ToLower().Equals(txtLoyaltyID.Text.ToLower()) && x.Active.Equals(false) && x.PropertyID == Convert.ToInt64(ddlPropertyName.SelectedValue));
                     if (objTerminals.Count > 0)
                     {
                         lblStatus.Text = "Revenue Center Name is already exists!";
@@ -85,7 +85,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                objTerminals = objTerminals.Where(x => x.HALoID.ToLower() == txtLoyaltyID.Text.ToLower() && x.Active.Equals(true) && x.HALoID != hdnLoyalty.Value).ToList();
+                objTerminals = objTerminals.Where(x => x.LoyaltyID.ToLower() == txtLoyaltyID.Text.ToLower() && x.Active.Equals(true) && x.LoyaltyID != hdnLoyalty.Value).ToList();
                 if (objTerminals.Count > 0)
                 {
                     lblStatus.Text = "Revenue Center Name is already exists!";
@@ -93,7 +93,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    objTerminals = objTerminals.FindAll(x => x.HALoID.ToLower().Equals(txtLoyaltyID.Text.ToLower()) && x.Active.Equals(false) && x.PropertyID == Convert.ToInt64(ddlPropertyName.SelectedValue) && x.HALoID != hdnLoyalty.Value).ToList();
+                    objTerminals = objTerminals.FindAll(x => x.LoyaltyID.ToLower().Equals(txtLoyaltyID.Text.ToLower()) && x.Active.Equals(false) && x.PropertyID == Convert.ToInt64(ddlPropertyName.SelectedValue) && x.LoyaltyID != hdnLoyalty.Value).ToList();
                     if (objTerminals.Count > 0)
                     {
                         lblStatus.Text = "Revenue Center Name is already exists!";
@@ -152,7 +152,7 @@ namespace ATI.Loyalty.WebApp
                 Session["TerminalId"] = null;
                 Terminal objTerminal = new Terminal();
                 objTerminal.TerminalID = terminalID;
-                objTerminal.HALoID = Convert.ToString(txtLoyaltyID.Text.Trim());
+                objTerminal.LoyaltyID = Convert.ToString(txtLoyaltyID.Text.Trim());
                 objTerminal.POSTerminalID = Convert.ToString(txtPOSTerminalID.Text.Trim());
                 objTerminal.PropertyID = Convert.ToInt64(ddlPropertyName.SelectedValue);
                 objTerminal.Active = Convert.ToBoolean(chkIsActive.Checked);

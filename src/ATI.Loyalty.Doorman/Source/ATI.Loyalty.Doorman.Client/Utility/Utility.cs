@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Windows.Controls;
 
-namespace HA.HALo.Lounge.Client.Utility
+namespace ATI.Loyalty.Doorman.Client.Utility
 {
     internal class Utility
     {

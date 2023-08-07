@@ -199,6 +199,9 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string OtherRatingType = "Other";
         public const string CardSpendRatingType = "CardSpend";
         public const string Parimutuel = "Parimutuel";
+        public const string Seeding = "Seeding";
+        public const string Hotel = "Hotel";
+        public const string Retail = "Retail";
         public const string RaceAndSports = "Race and Sports";
     
         public const int DetailViewMaxLastTripAllowed = 999;
@@ -242,6 +245,24 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string SameAsPreviousPinValidationMsg = "SameAsPreviousPinValidationMsg";
 
         #endregion
+
+        public static class ContactVerificationConstant
+        {
+            public const string TITLE = "CONTACT VERIFICATION";
+            public const string ENROLL = "ENROLL";
+            public const string EDIT = "EDIT";
+            public const string ADDRESS = "ADDRESS";
+            public const string EMAIL = "EMAIL";
+            public const string ENABLECONTACTVERIFICATION = "ENABLECONTACTVERIFICATION";
+            public const string CONTACTVERIFICATIONSOURCE = "CONTACTVERIFICATIONSOURCE";
+            public const string CONTACTINFORMATIONADDRESSSOURCE = "CONTACTADDRESSUPDATE";
+
+            public const string VerifiedIconPath = @"~/Images/tick.png";
+            public const string UnVerifiedIconPath = @"~/Images/cross2.png";
+            public const string VerifedToolTip = "Verified by external provider";
+            public const string NotVerifed = "Not Verified";
+            public const string UnVerifiedToolTip = "Not verified by external provider";
+        }
 
     }
 }

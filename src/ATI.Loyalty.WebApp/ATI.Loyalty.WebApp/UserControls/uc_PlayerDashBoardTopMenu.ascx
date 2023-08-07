@@ -73,7 +73,9 @@
                     <li class="nav-item">
                         <a id="alnkKioskPromotions" runat="server" class="nav-link linkClr" data-toggle="pill" role="tab" tabindex="0" aria-selected="false"><%=Localize("KioskPromotions") %></a>
                     </li>
-
+                    <li class="nav-item">
+                        <a id="alnkGroups" onclick="LoadTabPage(34,'');" onkeyup="javascript: if (event.keyCode==13) LoadTabPage(34,'');" runat="server" class="nav-link linkClr" tabindex="0" data-toggle="pill" role="tab" aria-selected="false"><%=Localize("Groups") %></a>
+                    </li>
                     
                     <li class="nav-item">
                         <a id="alnkCustomBtn1" onclick="LoadTabPage(25,'');" onkeyup="javascript: if (event.keyCode==13) LoadTabPage(25,'');" runat="server" class="nav-link linkClr" tabindex="0" data-toggle="pill" role="tab" aria-selected="false"></a>
@@ -157,6 +159,7 @@
                                 <asp:DropDownList CssClass="form-control  form-control-sm" ClientIDMode="Static" ID="ddlBucketReason" runat="server"></asp:DropDownList>
                                 <asp:DropDownList CssClass="form-control  form-control-sm" ClientIDMode="Static" ID="ddlAddExclusion" runat="server"></asp:DropDownList>
                                 <asp:DropDownList CssClass="form-control  form-control-sm" ClientIDMode="Static" ID="ddlRemoveExclusion" runat="server"></asp:DropDownList>
+                                <asp:DropDownList CssClass="form-control  form-control-sm" ClientIDMode="Static" ID="ddlAdjustGroupRewardBalanceReason" runat="server"></asp:DropDownList>
                                 <asp:Label ID="reqReason" Text="<%$Resources:Global, Required%>" runat="server" CssClass="error" ClientIDMode="Static"></asp:Label>
                             </asp:Panel>
                             <asp:Panel ID="pnlComment" runat="server" CssClass="col-6 col-md-6 text-left" ClientIDMode="Static">

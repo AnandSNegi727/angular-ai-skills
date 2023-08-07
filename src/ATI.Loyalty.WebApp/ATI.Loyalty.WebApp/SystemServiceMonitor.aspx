@@ -50,12 +50,12 @@
                                                         <td >
                                                             <div style="float: left">
                                                                 <asp:ImageButton ID="btnShowChart" runat="server"
-                                                                    CommandArgument='<%# Eval("Server", "{0}|") + Eval("UpStatus", "{0}|") + Eval("Service", "{0}") %>'
+                                                                    CommandArgument='<%#  Eval("UpStatus", "{0}|") + Eval("Service", "{0}") %>'
                                                                     ImageUrl="~/Images/Monitor/imageSystemUp.png"
                                                                     Visible='<%# ((bool)Eval("UpStatus")) %>'
                                                                     OnCommand="btnShowChart_Command" />
                                                                 <asp:ImageButton ID="btnShowChartDown" runat="server"
-                                                                    CommandArgument='<%# Eval("Server", "{0}|") + Eval("UpStatus", "{0}|") + Eval("Service", "{0}") %>'
+                                                                    CommandArgument='<%# Eval("UpStatus", "{0}|") + Eval("Service", "{0}") %>'
                                                                     ImageUrl="~/Images/Monitor/imageSystemDown.png"
                                                                     Visible='<%# !((bool)Eval("UpStatus")) %>'
                                                                     OnCommand="btnShowChart_Command" />
@@ -72,20 +72,11 @@
                                                 </table>
                                                 <div class="card-footer">
                                                     <ul class="list-group list-group-flush" style="border-radius: 10px">
-                                                        <li class="list-group-item">
-                                                            <b>SERVER</b><br />
-                                                            <asp:Label ID="PropertyNameLabel" runat="server" Text='<%# Eval("Server") %>' CssClass="TextCenter W120 NormalColor" /><br />
-                                                        </li>
                                                         <li class="list-group-item" style="overflow-y:auto;max-height:68px;scroll-behavior: smooth;">
                                                             <b>SERVICE</b><br />
                                                             <div style='word-break:break-word;'>
                                                                 <asp:Label ID="Label1" runat="server" Text='<%# Eval("Service")  %>' CssClass="TextCenter W120 NormalColor H40" /><br />
                                                             </div>
-                                                        </li>
-                                                        <li class="list-group-item">
-                                                            <b>THREADS</b><br />
-                                                            <asp:Label ID="Label2" runat="server" Text='<%# Eval("MinThread") %>' CssClass="TextCenter W60 NormalColor GoLeft" />
-                                                            <asp:Label ID="Label3" runat="server" Text='<%# Eval("MaxThread") %>' CssClass="TextCenter W60 NormalColor GoLeft" Style="margin-left: 20px" /><br />
                                                         </li>
                                                         <li class="list-group-item"><b>Last communication</b><br />
                                                             <div style="background: white; padding: 5px;">

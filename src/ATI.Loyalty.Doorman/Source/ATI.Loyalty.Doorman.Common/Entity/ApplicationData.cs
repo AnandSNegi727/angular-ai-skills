@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using ATI.Loyalty.Common.Utility.Utilities;
 
-namespace HA.HALo.Lounge.Common.Entity
+namespace ATI.Loyalty.Doorman.Common.Entity
 {
     public class ApplicationData : BaseResponse
     {
@@ -28,14 +28,14 @@ namespace HA.HALo.Lounge.Common.Entity
         /// <value>
         /// The reason codes.
         /// </value>
-        public List<LoungeReasonCode> ReasonCodes { get; set; }
+        public List<DoormanReasonCode> ReasonCodes { get; set; }
         /// <summary>
         /// Gets or sets the locations.
         /// </summary>
         /// <value>
         /// The locations.
         /// </value>
-        public List<LoungeLocation> Locations { get; set; }
+        public List<DoormanLocation> Locations { get; set; }
         
         /// <summary>
         /// Gets or sets the tier display text.
@@ -51,7 +51,7 @@ namespace HA.HALo.Lounge.Common.Entity
         /// <value>
         /// The property codes.
         /// </value>
-        public List<LoungeProperty> PropCodes { get; set; }
+        public List<DoormanProperty> PropCodes { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether [nine digit player identifier].
         /// </summary>

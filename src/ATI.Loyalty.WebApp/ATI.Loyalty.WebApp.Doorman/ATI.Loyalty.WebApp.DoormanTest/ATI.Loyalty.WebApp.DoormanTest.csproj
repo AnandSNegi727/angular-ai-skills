@@ -53,26 +53,26 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Ati.Buckets.Gateway.Client, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.2.0.0-6\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
+    <Reference Include="Ati.Buckets.Gateway.Client, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-19-Daily\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.2.0.0-6\lib\net462\ATI.Loyalty.Common.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-29-Daily\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Authentication, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.2.0.0-6\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Authentication, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-8-Daily\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.2.0.0-9\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-203-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Shared, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.2.0.0-6\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-78-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Models, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Models.2.0.0-12\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-176-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Utility, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Utility.2.0.0-6\lib\net462\ATI.Loyalty.Utility.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Utility.1.0.0-8-Daily\lib\net462\ATI.Loyalty.Utility.dll</HintPath>
     </Reference>
     <Reference Include="Authentication.Module, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Authentication.Module.2.0.0-2\lib\netstandard2.0\Authentication.Module.dll</HintPath>
@@ -304,20 +304,14 @@
     <Reference Include="Microsoft.Practices.ObjectBuilder, Version=1.0.51206.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Microsoft.Practices.ObjectBuilder.1.0.5\lib\Microsoft.Practices.ObjectBuilder.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.Unity, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\Unity.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Practices.Unity.Configuration, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\Unity.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.Configuration.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.Practices.Unity.Interception, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\Unity.Interception.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.Interception.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity.Interception.Configuration, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\Unity.Interception.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.Interception.Configuration.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="Prism, Version=7.2.0.1422, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\Prism.Core.7.2.0.1422\lib\net45\Prism.dll</HintPath>
@@ -431,6 +425,12 @@
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Xml.Linq" />
+    <Reference Include="Unity.Abstractions, Version=5.11.6.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\Unity.5.11.9\lib\net46\Unity.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Container, Version=5.11.10.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\Unity.5.11.9\lib\net46\Unity.Container.dll</HintPath>
+    </Reference>
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
@@ -2712,10 +2712,10 @@
     <Content Include="Images\buttonManageBaseEarnings_ON.png" />
     <Content Include="Images\buttonManageCarryover.png" />
     <Content Include="Images\buttonManageCarryover_ON.png" />
-    <Content Include="Images\buttonManageLoungeAccessCost.png" />
-    <Content Include="Images\buttonManageLoungeAccessCost_ON.png" />
-    <Content Include="Images\buttonManageLounges.png" />
-    <Content Include="Images\buttonManageLounges_ON.png" />
+    <Content Include="Images\buttonManageDoormanAccessCost.png" />
+    <Content Include="Images\buttonManageDoormanAccessCost_ON.png" />
+    <Content Include="Images\buttonManageDoormans.png" />
+    <Content Include="Images\buttonManageDoormans_ON.png" />
     <Content Include="Images\buttonManageOverrideCost.png" />
     <Content Include="Images\buttonManageOverrideCost_ON.png" />
     <Content Include="Images\buttonNext.png" />
@@ -2725,7 +2725,7 @@
     <Content Include="Images\buttonYES.png" />
     <Content Include="Images\calendar_icon.png" />
     <Content Include="Images\DeleteEvent.png" />
-    <Content Include="CSS\lounge.css" />
+    <Content Include="CSS\doorman.css" />
     <Content Include="Images\Exchange\buttonComp.png" />
     <Content Include="Images\Exchange\buttonComp_ON.png" />
     <Content Include="Images\Exchange\buttonDefinition.png" />
@@ -2736,66 +2736,65 @@
     <Content Include="Images\Exchange\buttonMatchPlay_ON.png" />
     <Content Include="Images\Exchange\buttonSlotPlay.png" />
     <Content Include="Images\Exchange\buttonSlotPlay_ON.png" />
-    <Content Include="Images\Flex\buttonFlex%28.png" />
-    <Content Include="Images\Flex\buttonFlex%29.png" />
-    <Content Include="Images\Flex\buttonFlexPlus.png" />
-    <Content Include="Images\Flex\buttonFlexMinus.png" />
-    <Content Include="Images\Flex\buttonFlex=.png" />
-    <Content Include="Images\Flex\buttonFlexAnd.png" />
-    <Content Include="Images\Flex\buttonFlexCancel.png" />
-    <Content Include="Images\Flex\buttonFlexDelete.png" />
-    <Content Include="Images\Flex\buttonFlexDown.png" />
-    <Content Include="Images\Flex\buttonFlexF.png" />
-    <Content Include="Images\Flex\buttonFlexF_Active.png" />
-    <Content Include="Images\Flex\buttonFlexF_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexInsert.png" />
-    <Content Include="Images\Flex\buttonFlexLE.png" />
-    <Content Include="Images\Flex\buttonFlexLeft.png" />
-    <Content Include="Images\Flex\buttonFlexLT.png" />
-    <Content Include="Images\Flex\buttonFlexM.png" />
-    <Content Include="Images\Flex\buttonFlexM_Active.png" />
-    <Content Include="Images\Flex\buttonFlexM_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexNot.png" />
-    <Content Include="Images\Flex\buttonFlexOr.png" />
-    <Content Include="Images\Flex\ButtonFlexPostAction.png" />
-    <Content Include="Images\Flex\buttonFlexPostAction_ON.png" />
-    <Content Include="Images\Flex\buttonFlexPreAction.png" />
-    <Content Include="Images\Flex\buttonFlexPreAction_ON.png" />
-    <Content Include="Images\Flex\buttonFlexRefresh.png" />
-    <Content Include="Images\Flex\buttonFlexReturn.png" />
-    <Content Include="Images\Flex\ButtonFlexRule.png" />
-    <Content Include="Images\Flex\buttonFlexRule_ON.png" />
-    <Content Include="Images\Flex\buttonFlexS.png" />
-    <Content Include="Images\Flex\buttonFlexSu.png" />
-    <Content Include="Images\Flex\buttonFlexSu_Active.png" />
-    <Content Include="Images\Flex\buttonFlexSu_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexS_Active.png" />
-    <Content Include="Images\Flex\buttonFlexS_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexT.png" />
-    <Content Include="Images\Flex\ButtonFlexTh.png" />
-    <Content Include="Images\Flex\buttonFlexTh_Active.png" />
-    <Content Include="Images\Flex\buttonFlexTh_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexT_Active.png" />
-    <Content Include="Images\Flex\buttonFlexT_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexUp.png" />
-    <Content Include="Images\Flex\buttonFlexValidate.png" />
-    <Content Include="Images\Flex\buttonFlexW.png" />
-    <Content Include="Images\Flex\buttonFlexW_Active.png" />
-    <Content Include="Images\Flex\buttonFlexW_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexGT.png" />
-    <Content Include="Images\Flex\buttonFlexGE.png" />
-    <Content Include="Images\Flex\buttonFlex_aster.png" />
-    <Content Include="Images\Flex\buttonFlex_divide.png" />
+    <Content Include="Images\Rewards\buttonRewards%28.png" />
+    <Content Include="Images\Rewards\buttonRewards%29.png" />
+    <Content Include="Images\Rewards\buttonRewardsPlus.png" />
+    <Content Include="Images\Rewards\buttonRewardsMinus.png" />
+    <Content Include="Images\Rewards\buttonRewards=.png" />
+    <Content Include="Images\Rewards\buttonRewardsAnd.png" />
+    <Content Include="Images\Rewards\buttonRewardsCancel.png" />
+    <Content Include="Images\Rewards\buttonRewardsDelete.png" />
+    <Content Include="Images\Rewards\buttonRewardsDown.png" />
+    <Content Include="Images\Rewards\buttonRewardsF.png" />
+    <Content Include="Images\Rewards\buttonRewardsF_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsF_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsInsert.png" />
+    <Content Include="Images\Rewards\buttonRewardsLE.png" />
+    <Content Include="Images\Rewards\buttonRewardsLeft.png" />
+    <Content Include="Images\Rewards\buttonRewardsLT.png" />
+    <Content Include="Images\Rewards\buttonRewardsM.png" />
+    <Content Include="Images\Rewards\buttonRewardsM_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsM_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsNot.png" />
+    <Content Include="Images\Rewards\buttonRewardsOr.png" />
+    <Content Include="Images\Rewards\ButtonRewardsPostAction.png" />
+    <Content Include="Images\Rewards\buttonRewardsPostAction_ON.png" />
+    <Content Include="Images\Rewards\buttonRewardsPreAction.png" />
+    <Content Include="Images\Rewards\buttonRewardsPreAction_ON.png" />
+    <Content Include="Images\Rewards\buttonRewardsRefresh.png" />
+    <Content Include="Images\Rewards\buttonRewardsReturn.png" />
+    <Content Include="Images\Rewards\ButtonRewardsRule.png" />
+    <Content Include="Images\Rewards\buttonRewardsRule_ON.png" />
+    <Content Include="Images\Rewards\buttonRewardsS.png" />
+    <Content Include="Images\Rewards\buttonRewardsSu.png" />
+    <Content Include="Images\Rewards\buttonRewardsSu_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsSu_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsS_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsS_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsT.png" />
+    <Content Include="Images\Rewards\ButtonRewardsTh.png" />
+    <Content Include="Images\Rewards\buttonRewardsTh_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsTh_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsT_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsT_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsUp.png" />
+    <Content Include="Images\Rewards\buttonRewardsValidate.png" />
+    <Content Include="Images\Rewards\buttonRewardsW.png" />
+    <Content Include="Images\Rewards\buttonRewardsW_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsW_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsGT.png" />
+    <Content Include="Images\Rewards\buttonRewardsGE.png" />
+    <Content Include="Images\Rewards\buttonRewards_aster.png" />
+    <Content Include="Images\Rewards\buttonRewards_divide.png" />
     <Content Include="Images\NextMonth.png" />
     <Content Include="Images\NoImage.png" />
     <Content Include="Images\PreviousMonth.png" />
     <Content Include="JS\jquery.min.js" />
     <Content Include="ManageAchiever.aspx" />
     <Content Include="ManageAchieverList.aspx" />
-    <Content Include="ManageFlexRule.aspx" />
-    <Content Include="ManageFlexRuleList.aspx" />
-    <Content Include="ManageFlexRuleList1.aspx" />
-    <Content Include="ManageLoungeCalendar.aspx" />
+    <Content Include="ManageRewardsRule.aspx" />
+    <Content Include="ManageRewardsRuleList.aspx" />
+    <Content Include="ManageDoormanCalendar.aspx" />
     <Content Include="ManagePrize.aspx" />
     <Content Include="ProgressTest.aspx" />
     <Content Include="RadioButton.aspx" />
@@ -2958,12 +2957,12 @@
     <Compile Include="FakeLogin.aspx.designer.cs">
       <DependentUpon>FakeLogin.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ManageLoungeCalendar.aspx.cs">
-      <DependentUpon>ManageLoungeCalendar.aspx</DependentUpon>
+    <Compile Include="ManageDoormanCalendar.aspx.cs">
+      <DependentUpon>ManageDoormanCalendar.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManageLoungeCalendar.aspx.designer.cs">
-      <DependentUpon>ManageLoungeCalendar.aspx</DependentUpon>
+    <Compile Include="ManageDoormanCalendar.aspx.designer.cs">
+      <DependentUpon>ManageDoormanCalendar.aspx</DependentUpon>
     </Compile>
     <Compile Include="UCConfig\ucExchangeDefinition.ascx.cs">
       <DependentUpon>ucExchangeDefinition.ascx</DependentUpon>
@@ -3052,26 +3051,19 @@
     <Compile Include="ManageAchieverList.aspx.designer.cs">
       <DependentUpon>ManageAchieverList.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ManageFlexRule.aspx.cs">
-      <DependentUpon>ManageFlexRule.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRule.aspx.cs">
+      <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManageFlexRule.aspx.designer.cs">
-      <DependentUpon>ManageFlexRule.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRule.aspx.designer.cs">
+      <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ManageFlexRuleList.aspx.cs">
-      <DependentUpon>ManageFlexRuleList.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRuleList.aspx.cs">
+      <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManageFlexRuleList.aspx.designer.cs">
-      <DependentUpon>ManageFlexRuleList.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ManageFlexRuleList1.aspx.cs">
-      <DependentUpon>ManageFlexRuleList1.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManageFlexRuleList1.aspx.designer.cs">
-      <DependentUpon>ManageFlexRuleList1.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRuleList.aspx.designer.cs">
+      <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManagePrize.aspx.cs">
       <DependentUpon>ManagePrize.aspx</DependentUpon>
@@ -3133,7 +3125,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Flex\" />
     <Folder Include="UCConfig\Images\" />
   </ItemGroup>
   <ItemGroup>
@@ -3145,14 +3136,14 @@
       <Project>{A36EA930-5365-460D-8458-2AB2B361E17C}</Project>
       <Name>ATI.Loyalty.WebApp.Business</Name>
     </ProjectReference>
-	  <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Entity\ATI.Loyalty.WebApp.Entity.csproj">
-		  <Project>{63088132-CA37-425D-B663-1F830FDD9419}</Project>
-		  <Name>ATI.Loyalty.WebApp.Entity</Name>
-	  </ProjectReference>
-	  <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Rewards.DAL\ATI.Loyalty.WebApp.Rewards.DAL.csproj">
-		  <Project>{EC895CD9-2EFD-49A2-9A3A-33DA57870D8A}</Project>
-		  <Name>ATI.Loyalty.WebApp.Rewards.DAL</Name>
-	  </ProjectReference>
+    <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Entity\ATI.Loyalty.WebApp.Entity.csproj">
+      <Project>{63088132-CA37-425D-B663-1F830FDD9419}</Project>
+      <Name>ATI.Loyalty.WebApp.Entity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Rewards.DAL\ATI.Loyalty.WebApp.Rewards.DAL.csproj">
+      <Project>{EC895CD9-2EFD-49A2-9A3A-33DA57870D8A}</Project>
+      <Name>ATI.Loyalty.WebApp.Rewards.DAL</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Rewards.Data\ATI.Loyalty.WebApp.Rewards.Data.csproj">
       <Project>{47654750-2630-49C7-82C3-AB6B9915C8DE}</Project>
       <Name>ATI.Loyalty.WebApp.Rewards.Data</Name>

@@ -1,9 +1,9 @@
-﻿<UserControl x:Class="HA.HALo.Lounge.Client.CtrlDialogBox"
+<UserControl x:Class="ATI.Loyalty.Doorman.Client.CtrlDialogBox"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:client="clr-namespace:HA.HALo.Lounge.Client"
+             xmlns:client="clr-namespace:ATI.Loyalty.Doorman.Client"
              mc:Ignorable="d" 
              d:DesignHeight="768" d:DesignWidth="1024">
     <Grid>

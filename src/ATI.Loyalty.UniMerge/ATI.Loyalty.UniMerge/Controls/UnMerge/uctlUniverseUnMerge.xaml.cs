@@ -10,7 +10,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
 
-namespace QuickMerge.Controls.UnMerge
+namespace UniMerge.Controls.UnMerge
 {
     /// <summary>
     /// Interaction logic for uctlUniverseUnMerge.xaml

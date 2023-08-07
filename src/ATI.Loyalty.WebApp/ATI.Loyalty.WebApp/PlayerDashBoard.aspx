@@ -11,7 +11,7 @@
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
     <!--stylesheets-->
     <link rel="stylesheet" href="CSS/webapp-playerDashboard.css" type="text/css" />
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
     <script src="Scripts/webapp-playerDashboard.js" type="text/javascript"></script>
     <script type="text/javascript">
         //Hide Progress Bar
@@ -180,9 +180,6 @@
                                             <div id="dvDiscounts" class="btn GoLeft M2" onclick="LoadTabPage(21,'ctl00_ContentPlaceHolder1_dvDiscounts');" runat="server">
                                                 Discounts
                                             </div>
-                                            <div id="dvHALoPayPlus" class="btn GoLeft M2" onclick="LoadTabPage(22,'ctl00_ContentPlaceHolder1_dvHALoPayPlus');" runat="server">
-                                                HALo Pay+
-                                            </div>                                            
                                             <div id="divKioskPromotions" class="btn GoLeft M2" onclick="openKioskManager();" runat="server">
                                                 Kiosk Promotions                                            
                                             </div>
@@ -213,6 +210,9 @@
                                             </div>
                                            <div id="dvProfitability" class="btn GoLeft M2" onclick="LoadTabPage(33,'ctl00_ContentPlaceHolder1_dvProfitability');"  runat="server">
                                                 Profitability
+                                           </div>
+                                           <div id="dvGroups" class="btn GoLeft M2" onclick="LoadTabPage(34,'ctl00_ContentPlaceHolder1_dvGroups');" runat="server">
+                                               Groups                                            
                                            </div>
                                         </td>
                                     </tr>

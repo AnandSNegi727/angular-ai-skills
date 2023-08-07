@@ -1,13 +1,13 @@
-using System;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.WebApp.Business;
+using BUSINESS.Interfaces;
+using Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using BUSINESS.Interfaces;
-using ATI.Loyalty.WebApp.Business;
-using System.Data;
-using BUSINESS.Manager;
+using System;
 using System.Collections.Generic;
-using Entity;
-using ATI.Loyalty.Common.Data;
+using System.Data;
+using System.Data.SqlClient;
 
 namespace WebApp.UnitTest.Manager
 {
@@ -303,7 +303,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetNotAssignedOffer_When_Throws_Exception()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetNotAssignedOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<bool?>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<DateTime>())).Throws(new Exception("SQL Exception"));
+            _dashboardOfferDAL.Setup(x => x.GetNotAssignedOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<bool?>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>())).Throws(new Exception("SQL Exception"));
 
             //Act
             List<MasterOffer> masterOffers = null;
@@ -327,7 +327,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetOfferDetail_When_ValidData()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetOfferDetail(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Returns(new DataSet());
+            _dashboardOfferDAL.Setup(x => x.GetOfferDetail(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<SqlConnection>(), It.IsAny<SqlTransaction>())).Returns(new DataSet());
 
             //Act
             var actual = _dashBoardOfferManager.GetOfferDetail(1, 1, "test");
@@ -344,7 +344,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetOfferDetail_When_Throws_Exception()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetOfferDetail(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception("SQL Exception"));
+            _dashboardOfferDAL.Setup(x => x.GetOfferDetail(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<SqlConnection>(), It.IsAny<SqlTransaction>())).Throws(new Exception("SQL Exception"));
 
             //Act
             DataSet ds = null;

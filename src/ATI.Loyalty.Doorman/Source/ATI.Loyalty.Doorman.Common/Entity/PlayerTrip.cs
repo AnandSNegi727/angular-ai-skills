@@ -5,7 +5,7 @@ using System.Security.Policy;
 using System.Text;
 using System.ComponentModel;
 
-namespace HA.HALo.Lounge.Common.Entity
+namespace ATI.Loyalty.Doorman.Common.Entity
 {
     public class PlayerTrip : INotifyPropertyChanged
     {
@@ -22,15 +22,15 @@ namespace HA.HALo.Lounge.Common.Entity
 
         public int TierPoints { get; set; }
 
-        public bool LoungeVisit { get; set; }
+        public bool DoormanVisit { get; set; }
 
         public bool IsOverride { get; set; }
 
-        public string OveridedLoungeVisit
+        public string OveridedDoormanVisit
         {
             get
             {
-                return string.Format("{0} {1}", LoungeVisit == true ? "Yes" : "No", IsOverride == true ? "(Override)" : "");
+                return string.Format("{0} {1}", DoormanVisit == true ? "Yes" : "No", IsOverride == true ? "(Override)" : "");
             }
         }
 

@@ -8,7 +8,7 @@
 
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
 <asp:Content ID="contentHead" ContentPlaceHolderID="head" runat="server">
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
     <style>
         .openpopup.ig-dialog .igdw_BodyContent, .ig-dialog .igdw_Control {
             height: 420px !important;

@@ -3,6 +3,7 @@ using ATI.Loyalty.Common.Shared;
 using BUSINESS.Interfaces;
 using Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
+using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -28,6 +29,9 @@ namespace ATI.Loyalty.WebApp.Business
         private const string Bucket_Award_Name = "BucketAwardName";
         private const string TBucketViewIDs = "@tBucketViewIDs";
 		private const string TProperties = "tProperties";
+        private const string TBucketAwardTypeID = "tBucketAwardTypeID";
+        private const string IsAssignedFromGroupsOption = "IsAssignedFromGroupsOption";
+        private const string CORP_PROPS = "CorpProps";
         private const string Start_Date = "StartDate";
         private const string End_Date = "EndDate";
         private const string STATUS = "Status";
@@ -40,6 +44,8 @@ namespace ATI.Loyalty.WebApp.Business
         private const string Is_Kiosk = "IsKiosk";
         private const string BucketViewID = "BucketViewID";
         private const string Bucket_Award_Transaction_ID = "BucketAwardTransactionID";
+        private const string START_DATE_PARAM = "StartDate";
+        private const string END_DATE_PARAM = "EndDate";
 
         // Stored Procedures
         private const string USP_UC_X_BucketAwardReason_Get = "dbo.usp_UC_X_BucketAwardReason_Get";
@@ -170,7 +176,9 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="PlayerID">The player identifier.</param>
         /// <param name="status">The status.</param>
         /// <returns>List of bucket wards</returns>
-        public List<BucketAward> GetNotAssignedBucketAward(long PlayerID, string status, int recordSkip, int recordCount, bool? IsPrivate, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        public List<BucketAward> GetNotAssignedBucketAward(long PlayerID, string status, int recordSkip, int recordCount, bool? IsPrivate, List<short> bucketViewId = null, 
+                                                           List<int> propertyIds = null, string bucketAwardName = null, DateTime ? startDate = null, DateTime? endDate = null,
+                                                           List<long> awardIds = null, bool? isKiosk = null, bool isAdvanceSearch = false)
         {
             List<BucketAward> bucketAwards = new List<BucketAward>();
 
@@ -178,18 +186,19 @@ namespace ATI.Loyalty.WebApp.Business
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
                 Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+                SqlDatabase database = new SqlDatabase(db.ConnectionString);
                 DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_BucketAward_Get_NotAssignedByPlayer);
                 if (PlayerID != 0)
-                    db.AddInParameter(dbCommand, GlobalConstants.PLAYER_ID, DbType.Int64, PlayerID);
-                db.AddInParameter(dbCommand, Status_List, DbType.String, status);
-                db.AddInParameter(dbCommand, RecordSeed, DbType.Int32, recordSkip);
-                db.AddInParameter(dbCommand, RecordCount, DbType.Int32, recordCount);
-                db.AddInParameter(dbCommand, SortDesc, DbType.Boolean, 0);
+                    database.AddInParameter(dbCommand, GlobalConstants.PLAYER_ID, DbType.Int64, PlayerID);
+                database.AddInParameter(dbCommand, Status_List, DbType.String, status);
+                database.AddInParameter(dbCommand, RecordSeed, DbType.Int32, recordSkip);
+                database.AddInParameter(dbCommand, RecordCount, DbType.Int32, recordCount);
+                database.AddInParameter(dbCommand, SortDesc, DbType.Boolean, 0);
 
                 if (!string.IsNullOrWhiteSpace(bucketAwardName))
-                    db.AddInParameter(dbCommand, Bucket_Award_Name , DbType.AnsiString, bucketAwardName);
+                    database.AddInParameter(dbCommand, Bucket_Award_Name , DbType.AnsiString, bucketAwardName);
                 if(IsPrivate.HasValue)
-                    db.AddInParameter(dbCommand, Is_Private, DbType.Boolean, IsPrivate);
+                    database.AddInParameter(dbCommand, Is_Private, DbType.Boolean, IsPrivate);
 
                 if (bucketViewId != null && bucketViewId.Count > 0)
                 {
@@ -206,8 +215,24 @@ namespace ATI.Loyalty.WebApp.Business
                     dataPointStatusTvpProp.AddRange(itemsToPassProp);
                     dbCommand.Parameters.Add(dataPointStatusTvpProp.GetInputParameter<PropertyIdDetail>(TProperties, itemsToPassProp));
                 }
-
-                var reader = db.ExecuteReader(dbCommand);
+                if (awardIds != null && awardIds.Count > 0)
+                {
+                    DataTable dtBucketAwardTypes = new DataTable();
+                    dtBucketAwardTypes.Columns.Add(Bucket_Award_Type_ID, typeof(long));
+                    foreach (var awardId in awardIds)
+                    {
+                        dtBucketAwardTypes.Rows.Add(awardId);
+                    }
+                    database.AddInParameter(dbCommand, TBucketAwardTypeID, SqlDbType.Structured, dtBucketAwardTypes);
+                }
+                if (startDate.HasValue)
+                    database.AddInParameter(dbCommand, START_DATE_PARAM, DbType.DateTime, startDate.Value);
+                if (endDate.HasValue)
+                    database.AddInParameter(dbCommand, END_DATE_PARAM, DbType.DateTime, endDate.Value);
+                if (isKiosk.HasValue)
+                    database.AddInParameter(dbCommand, Is_Kiosk, DbType.Boolean, isKiosk.Value);
+                database.AddInParameter(dbCommand, IsAssignedFromGroupsOption, DbType.Boolean, isAdvanceSearch);
+                var reader = database.ExecuteReader(dbCommand);
                 while (reader.Read())
                 {
                     BucketAward award = new BucketAward();
@@ -217,6 +242,10 @@ namespace ATI.Loyalty.WebApp.Business
                     award.EndDate = Convert.ToDateTime(reader[End_Date]);
                     award.Amount = Convert.ToDecimal(reader[AMOUNT]);
                     award.PropertyName = reader[GlobalConstants.PROPERTY_NAME].ToString();
+                    if (isAdvanceSearch)
+                    {
+                        award.CorpProps = Convert.ToString(reader[CORP_PROPS]);
+                    }
                     award.BucketView = reader[BUCKET_VIEW].ToString();
                     if (Convert.ToBoolean(reader[Is_Kiosk]) == true)
                     {

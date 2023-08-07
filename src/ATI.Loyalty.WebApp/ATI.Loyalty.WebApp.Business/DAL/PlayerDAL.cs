@@ -4,12 +4,12 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS;
 using BUSINESS.Interfaces;
-using BUSINESS.SpyderService;
 using Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
@@ -284,150 +284,7 @@ namespace ATI.Loyalty.WebApp.Business
             {
                 return String.Empty;
             }
-        }
-
-        /// <summary>
-        /// Gets the external balance.
-        /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
-        /// <param name="user">The user.</param>
-        /// <param name="propertyId">The property identifier.</param>
-        /// <param name="workstation">The workstation.</param>
-        /// <returns></returns>
-        public static PointBalanceInfo GetExternalBalance(long PlayerID, string user, long propertyId, string workstation)
-        {
-            string UniversalPlayerID = GetUniversalPlayerID(PlayerID);
-            string configValue2URL = ConfigDetailsDAL.GetConfigDetailsByConfigValue("EXTERNAL_SERVICE_URL");
-
-            bool PointBalanceByPropertyEnabled = false;
-            var data = ConfigDetailsDAL.GetConfigInfoByCode("EXTERNAL_BALANCE_ACTIVE");
-            if (data != null && data.Tables[0].Rows.Count > 0)
-                if (data.Tables[0].Rows[0]["ConfigValue2"].ToString().Trim() == "1")
-                    PointBalanceByPropertyEnabled = true;
-
-            string propCode = string.Empty;
-            PropertyDetailDAL propDetailDal = new PropertyDetailDAL();
-            DataSet ds = propDetailDal.GetPropertyByPropID(propertyId);
-            if (ds != null && ds.Tables[0].Rows.Count > 0)
-                propCode = ds.Tables[0].Rows[0]["CorpProp"].ToString();
-
-            PointBalanceInfo pointBalanceInfo = new PointBalanceInfo();
-            try
-            {
-                int intCustomerID;
-                if (int.TryParse(UniversalPlayerID, out intCustomerID))
-                {
-                    SpyderHaloServiceClient client = new SpyderHaloServiceClient("BasicHttpBinding_SpyderHaloService",
-                        configValue2URL);
-
-                    HaloSpyderException resp = new HaloSpyderException();
-                    SpyderResultCode ResultCode = new SpyderResultCode();
-
-                    if (PointBalanceByPropertyEnabled)
-                    {
-                        PointBalanceResponse response = new PointBalanceResponse();
-                        response.ResultCode = new SpyderResultCode();
-                        response.ResultData = new PointBalanceReturn();
-                        response.ResultData.PointBalance = new PointsBalanceData();
-                        response.ErrorDetails = new HaloSpyderException();
-
-                        PointsBalanceReturn BalanceReturn = new PointsBalanceReturn();
-
-                        PointsBalanceRequest request = new PointsBalanceRequest();
-                        request.Parameters = new PointsBalanceNotification();
-                        request.Parameters.CustomerID = intCustomerID;
-                        request.Parameters.Audit = new AuditData();
-                        request.Parameters.Audit.ActivityTimestamp = DateTime.Now;
-                        request.Parameters.Audit.ProgramName = "HALoWebApp";
-                        request.Parameters.Audit.SystemUserID = user;
-                        request.Parameters.Audit.PropertyID = propCode;
-                        request.Parameters.Audit.Workstation = workstation;
-                        request.Parameters.Audit.UserID = user;
-
-                        // request Log
-                        var requestSerialized = Serialize(request);
-                        logger.InsertLog(LogType.Trace, "GETEXTERNALBALANCE()", "REQUEST", requestSerialized);
-
-                        resp = client.GetCustomerCurrentPointsByProperty(request.Parameters, out ResultCode, out BalanceReturn);
-
-                        response.ResultCode = ResultCode;
-                        response.ResultData.CustomerID = intCustomerID;
-
-                        if (SpyderResultCode.SUCCESS == ResultCode)
-                        {
-                            response.ResultData.PointBalance.CardScore = BalanceReturn.PointsBalance.CardScore;
-                            response.ResultData.PointBalance.SlotPoints = BalanceReturn.PointsBalance.SlotPoints;
-                            response.ResultData.PointBalance.TableGamesPoints = BalanceReturn.PointsBalance.TableGamesPoints;
-
-                            pointBalanceInfo.TierPoints = BalanceReturn.PointsBalance.CardScore;
-                            pointBalanceInfo.CashbackPoints = BalanceReturn.PointsBalance.SlotPoints;
-                            pointBalanceInfo.CompPoints = BalanceReturn.PointsBalance.TableGamesPoints;
-                        }
-                        else
-                        {
-                            response.ErrorDetails.InnerException = resp.InnerException.InnerException;
-                            response.ErrorDetails.Message = resp.Message;
-                        }
-
-                        // response Log
-                        var responseSerialized = Serialize(response);
-                        logger.InsertLog(LogType.Trace, "GETEXTERNALBALANCE()", "RESPONSE", responseSerialized);
-                    }
-                    else
-                    {
-                        PointBalanceRequest request = new PointBalanceRequest();
-                        request.Parameters = new PointBalanceNotification();
-                        request.Parameters.CustomerID = intCustomerID;
-
-                        PointBalanceResponse response = new PointBalanceResponse();
-                        response.ResultCode = new SpyderResultCode();
-                        response.ResultData = new PointBalanceReturn();
-                        response.ResultData.PointBalance = new PointsBalanceData();
-                        response.ErrorDetails = new HaloSpyderException();
-                        PointBalanceReturn BalanceReturn = new PointBalanceReturn();
-                        // request Log
-                        var requestSerialized = Serialize(request);
-                        logger.InsertLog(LogType.Trace, "GETEXTERNALBALANCE()", "REQUEST", requestSerialized);
-
-                        resp = client.GetCustomerCurrentPoints(request.Parameters, out ResultCode, out BalanceReturn);
-
-                        response.ResultCode = ResultCode;
-                        response.ResultData.CustomerID = intCustomerID;
-
-                        if (SpyderResultCode.SUCCESS == ResultCode)
-                        {
-                            response.ResultData.PointBalance.CardScore = BalanceReturn.PointBalance.CardScore;
-                            response.ResultData.PointBalance.SlotPoints = BalanceReturn.PointBalance.SlotPoints;
-                            response.ResultData.PointBalance.TableGamesPoints = BalanceReturn.PointBalance.TableGamesPoints;
-
-                            pointBalanceInfo.TierPoints = BalanceReturn.PointBalance.CardScore;
-                            pointBalanceInfo.CashbackPoints = BalanceReturn.PointBalance.SlotPoints;
-                            pointBalanceInfo.CompPoints = BalanceReturn.PointBalance.TableGamesPoints;
-                        }
-                        else
-                        {
-                            response.ErrorDetails.InnerException = resp.InnerException.InnerException;
-                            response.ErrorDetails.Message = resp.Message;
-                        }
-
-                        // response Log
-                        var responseSerialized = Serialize(response);
-                        logger.InsertLog(LogType.Trace, "GETEXTERNALBALANCE()", "RESPONSE", responseSerialized);
-                    }
-                }
-                else
-                {
-                    ErrorLoggerDAL.ErrorLog("GETEXTERNALBALANCE()", "PlayerDAL", String.Format("{0} : Invalid UniversalplayerID", UniversalPlayerID));
-                }
-
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetExternalBalance", "PlayerDAL", ex.Message);
-            }
-
-            return pointBalanceInfo;
-        }
+        }        
 
         /// <summary>
         /// Gets the player information.
@@ -473,6 +330,44 @@ namespace ATI.Loyalty.WebApp.Business
             }
 
             return lstObjPlayerInfo;
+        }
+
+        /// <summary>
+        /// Gets the player information.
+        /// </summary>
+        /// <param name="str_UniversalPlayerID">The string universal player identifier.</param>
+        /// <returns></returns>
+        public static string GetPlayerSSN(string str_UniversalPlayerID)
+        {
+            var ssn = string.Empty;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_RPT_PlayerInformation_sel");
+            if (!string.IsNullOrEmpty(str_UniversalPlayerID))
+            {
+                db.AddInParameter(dbCommand, "@UniversalID", DbType.String, str_UniversalPlayerID);
+            }
+
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    while (dataReader.Read())
+                    {
+                        ssn = DataParser.GetSafeString(dataReader, "SSN", string.Empty);
+                    }
+                }
+                if (!string.IsNullOrEmpty(ssn))
+                {
+                    ssn = Common.Shared.Utilities.EncryptionUtil.Decrypt(ssn, StaticGlobalInfo.objConfigInfo.EncryptionKey);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "PlayerDAL", ex.Message);
+            }
+
+            return ssn;
         }
 
 
@@ -816,17 +711,6 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 ds = db.ExecuteDataSet(dbCommand);
-
-                if (StaticGlobalInfo.objConfigInfo.EXTERNAL_BALANCE_ACTIVE)
-                {
-                    if (HttpContext.Current.Session != null && !Convert.ToBoolean(HttpContext.Current.Session["IsPlayerMerged"].ToString()))
-                    {
-                        PointBalanceInfo pointBalanceInfo = new PointBalanceInfo();
-                        pointBalanceInfo = GetExternalBalance(PlayerID, user, propertyId, workstation);
-                        ds.Tables[0].Rows[0]["TierPointBalance"] = pointBalanceInfo.TierPoints;
-                    }
-                }
-
             }
             catch (Exception ex)
             {
@@ -1006,7 +890,7 @@ namespace ATI.Loyalty.WebApp.Business
                         objPlayerInfo.JoinDate = DataParser.GetSafeDateTime(dataReader, "MemberSince", DateTime.MinValue);
                         objPlayerInfo.DATEOFBIRTH = DataParser.GetSafeDateTime(dataReader, "BirthDate", DateTime.MinValue);
                         objPlayerInfo.IsPlayerMerged = DataParser.GetSafeBool(dataReader, "IsMergedPayer", false);
-                        objPlayerInfo.SurvivorPlayerId = DataParser.GetSafeString(dataReader, "SurvivorPlayerId", string.Empty);
+                        objPlayerInfo.SurvivorPlayerId = DataParser.GetSafeString(dataReader, "SurvivorPlayerId", string.Empty).Trim();
                         objPlayerInfo.IsDiscreet = (dataReader["IsDiscreet"] != DBNull.Value);
                         objPlayerInfo.EnrollmentPropertyId = DataParser.GetSafeLong(dataReader, "EnrollmentPropertyId", 0);
                         objPlayerInfo.EnrollmentTypeId = DataParser.GetSafeLong(dataReader, "EnrollmentTypeId", 0);
@@ -2559,6 +2443,52 @@ namespace ATI.Loyalty.WebApp.Business
         #endregion
 
         /// <summary>
+        /// Gets the player group participation flags.
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <param name="todayDate"></param>
+        /// <param name="isActive"></param>
+        /// <returns></returns>
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool isActive)
+        {
+            List<PlayerGroupParticipationFlags> lstPlayerGroupFlags = new List<PlayerGroupParticipationFlags>();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+
+            DbCommand dbCommand = db.GetStoredProcCommand("Player.usp_GroupMasterByPlayer_sel");
+            db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
+            db.AddInParameter(dbCommand, "@EndDate", DbType.Date, todayDate.Date);
+            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, isActive);
+
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    while (dataReader != null && dataReader.Read())
+                    {
+                        lstPlayerGroupFlags.Add(
+                            new PlayerGroupParticipationFlags()
+                            {
+                                IsEarner = DataParser.GetSafeBool(dataReader, "IsEarner", false),
+                                IsRedeemer = DataParser.GetSafeBool(dataReader, "IsRedeemer", false),
+                                GroupMasterID = DataParser.GetSafeInt(dataReader, "GroupMasterID",-1),
+                                GroupName = DataParser.GetSafeString(dataReader, "GroupName", string.Empty),
+                                GroupStartDate = DataParser.GetSafeDateTime(dataReader, "GroupStartDate", DateTime.MinValue),
+                                GroupEndDate = DataParser.GetSafeDateTime(dataReader, "GroupEndDate", DateTime.MinValue),
+                                GroupTypeName = DataParser.GetSafeString(dataReader, "GroupTypeName",string.Empty),
+                            }
+                         );
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetPlayerGroupParticipationFlags", "PlayerDAL", ex.Message);
+            }
+            return lstPlayerGroupFlags;
+        }
+
+        /// <summary>
         /// Determines whether this instance [can print expire date] the specified ln player identifier.
         /// </summary>
         /// <param name="lnPlayerID">The ln player identifier.</param>
@@ -2593,7 +2523,7 @@ namespace ATI.Loyalty.WebApp.Business
                 }
                 catch (Exception ex)
                 {
-                    ErrorLoggerDAL.ErrorLog("GetPlayerTier", "HAPrint", ex.Message);
+                    ErrorLoggerDAL.ErrorLog("GetPlayerTier", "LoyaltyPrint", ex.ToString());
                 }
                 ds = GetTier(tierId);
 
@@ -2628,7 +2558,7 @@ namespace ATI.Loyalty.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetLowestTier", "HAPrint", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetLowestTier", "LoyaltyPrint", ex.ToString());
             }
             return ds;
         }

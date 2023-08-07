@@ -127,7 +127,8 @@ namespace UnitTests.Manager
         {
             //Arrange
             _dashboardBucketAwardDAL.Setup(x => x.GetNotAssignedBucketAward(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<int>(), 
-                It.IsAny<int>(), It.IsAny<bool?>(), It.IsAny<List<short>>(), It.IsAny<List<int>>(), It.IsAny<string>())).Returns(new List<BucketAward>());
+                It.IsAny<int>(), It.IsAny<bool?>(), It.IsAny<List<short>>(), It.IsAny<List<int>>(), It.IsAny<string>(), 
+                It.IsAny<DateTime?>(), It.IsAny<DateTime?>(),It.IsAny<List<long>>(), It.IsAny<bool?>(), It.IsAny<bool>())).Returns(new List<BucketAward>());
 
             //Act
             var actual = _dashBoardBucketAwardManager.GetNotAssignedBucketAward(1, "", 1, 1,null);
@@ -145,7 +146,8 @@ namespace UnitTests.Manager
         {
             //Arrange
             _dashboardBucketAwardDAL.Setup(x => x.GetNotAssignedBucketAward(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<int>(), 
-                It.IsAny<int>(), It.IsAny<bool?>(), It.IsAny<List<short>>(), It.IsAny<List<int>>(), It.IsAny<string>())).Throws(new Exception("SQL Exception"));
+                It.IsAny<int>(), It.IsAny<bool?>(), It.IsAny<List<short>>(), It.IsAny<List<int>>(), It.IsAny<string>(), It.IsAny<DateTime?>(), 
+                It.IsAny<DateTime?>(), It.IsAny<List<long>>(), It.IsAny<bool?>(), It.IsAny<bool>())).Throws(new Exception("SQL Exception"));
 
             //Act
             List<BucketAward> lst = null;

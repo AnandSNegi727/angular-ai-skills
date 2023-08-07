@@ -489,11 +489,11 @@
   <data name="lblArrivalTimeMsg" xml:space="preserve">
     <value>Arrival Time cannot be empty.</value>
   </data>
-  <data name="lblArrivalTimeTxt" xml:space="preserve">  
+  <data name="lblArrivalTimeTxt" xml:space="preserve">
     <value>Arrival Time</value>
   </data>
   <data name="lblArrivedMessageTxt" xml:space="preserve">
-     <value>Are you sure you want to mark this tour as arrived ? The status of the tour cannot be changed once it has been marked as Arrived.Click OK to process the arrival and issue offers.Click Cancel to return to the previous screen.</value>
+    <value>Are you sure you want to mark this tour as arrived ? The status of the tour cannot be changed once it has been marked as Arrived.Click OK to process the arrival and issue benefits.Click Cancel to return to the previous screen.</value>
   </data>
   <data name="lblCarrierTxt" xml:space="preserve">
     <value>Carrier</value>
@@ -900,5 +900,17 @@
   </data>
   <data name="PrivateOfferAwardPermissionMsg" xml:space="preserve">
     <value>Private {0} will not be assigned to the patrons.</value>
+  </data>
+  <data name="btnAddGroup" xml:space="preserve">
+    <value>Add/Remove Groups</value>
+  </data>
+  <data name="GrdHeaderGroupNameTxt" xml:space="preserve">
+    <value>Group Name</value>
+  </data>
+  <data name="TableColumnGroupName" xml:space="preserve">
+    <value>Group Name</value>
+  </data>
+  <data name="CancelTxt" xml:space="preserve">
+    <value>Cancel</value>
   </data>
 </root>

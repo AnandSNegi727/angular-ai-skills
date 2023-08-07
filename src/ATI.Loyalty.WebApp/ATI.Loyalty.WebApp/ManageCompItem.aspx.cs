@@ -152,7 +152,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 List<CompItem> list = ApiHelper.RestApiAccess.GetCompItems();
-                if (txtFilter.Text != "") list = list.FindAll(x => x.Name.ToLower().Contains(txtFilter.Text.ToLower()));
+                if (txtFilter.Text != "") list = list.FindAll(x => !string.IsNullOrEmpty(x.Name) && x.Name.ToLower().Contains(txtFilter.Text.ToLower()));
                 switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), hidActiveFilter.Value))
                 {
                     case ActiveFilter.Active:

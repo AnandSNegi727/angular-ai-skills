@@ -1,5 +1,6 @@
 using ATI.Loyalty.Common.Authentication.Factory;
 using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Helpers;
 using Microsoft.Practices.EnterpriseLibrary.Data;
@@ -136,7 +137,8 @@ namespace ATI.Loyalty.BulkUpdateUtility.DAL
             DataView dv = dsProperty.Tables[0].DefaultView;
             dv.RowFilter = ROW_FILTER;
             long userDirectoryDefaultPropertyId = Convert.ToInt64(dv.Table.Rows.Count > 0 ? dv[0][0] : dsProperty.Tables[0].Rows[0][0]);
-            NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(DB_CONNECTION_NAME);
+            IConfigurationBLL configBll = new ConfigurationBLL();
+            NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(configBll);
             string ipAddress = NetworkSubnetHelper.GetVisitorIpAddress();
             return networkSubnetObj.ValidateDefaultProperty(userDirectoryDefaultPropertyId, out isRestrictedTransaction, ipAddress);
         }

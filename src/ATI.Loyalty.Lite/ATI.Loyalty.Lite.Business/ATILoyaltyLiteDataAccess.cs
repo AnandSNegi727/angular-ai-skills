@@ -42,6 +42,7 @@ using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Ati.Buckets.Models.BO.CardPrint;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using ATI.Loyalty.Common.Business.System.Configuration;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -78,7 +79,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <summary>
         /// The balance
         /// </summary>
-        private const string BALANCE = "Balance";     
+        private const string BALANCE = "Balance";
         /// <summary>
         /// The usp uc pl compdetail update
         /// </summary>
@@ -842,7 +843,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// A list of domain details
         /// </returns>
-        public static List<ATI.Loyalty.Lite.Entity.DomainInfo> getAllDomain()
+        public List<ATI.Loyalty.Lite.Entity.DomainInfo> getAllDomain()
         {
             List<ATI.Loyalty.Lite.Entity.DomainInfo> objDomaininfo = new List<ATI.Loyalty.Lite.Entity.DomainInfo>();
 
@@ -1254,7 +1255,8 @@ namespace ATI.Loyalty.Lite.Business
 
                                 // Step 2: Get final Default property on the basis of Network Subnet Configuration. Also get if RestrictTransaction need to be used for the finalised default property.
                                 propertyIdDet defaultOfUserGroup = propList.FirstOrDefault<propertyIdDet>(x => x.DefaultFlag);
-                                NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(GlobalConstants.PennDB);
+                                IConfigurationBLL configuration = new ConfigurationBLL();
+                                NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(configuration);
                                 long finalPropertyId = networkSubnetObj.ValidateDefaultProperty(defaultOfUserGroup.PropertyID, out isRestrictTransaction, clientIpAddress);
                                 propList.ForEach(x => x.DefaultFlag = false);
                                 propList.FirstOrDefault(x => x.PropertyID == finalPropertyId).DefaultFlag = true;
@@ -1468,7 +1470,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.String.
         /// </returns>
-        public static string ChangePassword(string _Username, string _OldPassword, string _NewPassword, string _configdetailcode)
+        public string ChangePassword(string _Username, string _OldPassword, string _NewPassword, string _configdetailcode)
         {
             string msg = string.Empty;
             bool PasswordChanged = false;
@@ -2292,9 +2294,9 @@ namespace ATI.Loyalty.Lite.Business
                 objAcc.EnrollmentTypeMasterID = objInf.EnrollmentTypeMasterID;
 
                 var playerFlags = this.GetPlayerExternalFlags(Convert.ToInt64(PlayerId));
-                objAcc.IsCredit = !playerFlags.IsNullOrEmpty() 
+                objAcc.IsCredit = !playerFlags.IsNullOrEmpty()
                     && playerFlags.Any(x => x.Equals(PlayerFlagType.Credit.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
-                objAcc.IsLimited = !playerFlags.IsNullOrEmpty() 
+                objAcc.IsLimited = !playerFlags.IsNullOrEmpty()
                     && playerFlags.Any(x => x.Equals(PlayerFlagType.CreditLimited.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
 
                 #endregion
@@ -2473,9 +2475,9 @@ namespace ATI.Loyalty.Lite.Business
         /// System.Byte[].
         /// </returns>
         private static byte[] getImage(string playerId)
-        {            
+        {
             byte[] img = null;
-            string imageType = "I";          
+            string imageType = "I";
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -3261,7 +3263,7 @@ namespace ATI.Loyalty.Lite.Business
                 Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = null;
                 dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_EnrollmentDuplicateCriteria_GET"); // SP is used same as in WebApp
-             
+
                 using (var reader = db.ExecuteReader(dbCommand))
                 {
 
@@ -3702,16 +3704,16 @@ namespace ATI.Loyalty.Lite.Business
                         db.AddInParameter(dbCommand, "@userId", DbType.String, objLinkinfo.LoggedInUser);
                         db.AddInParameter(dbCommand, "@authorizerID", DbType.String, objLinkinfo.LoggedInUser);
                         db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, objLinkinfo.TransactionDate);
-                        dsPlayersToForward =db.ExecuteDataSet(dbCommand);
+                        dsPlayersToForward = db.ExecuteDataSet(dbCommand);
                     }
 
-                    if(dsPlayersToForward != null && dsPlayersToForward.Tables.Count >0)
+                    if (dsPlayersToForward != null && dsPlayersToForward.Tables.Count > 0)
                     {
                         transactionId = Convert.ToInt64(dsPlayersToForward.Tables[0].Rows[0][0]);
                         if (transactionId > 0)
                         {
                             results = true;
-                        }                       
+                        }
                     }
                     if (results)
                     {
@@ -7214,11 +7216,11 @@ namespace ATI.Loyalty.Lite.Business
                 db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, propertyIds);
                 db.AddInParameter(dbCommand, "@DefaultPropertyID", DbType.Int64, defaultPropertyID);
                 db.AddInParameter(dbCommand, "@StatusList", DbType.String, statusList);
-                if(!string.IsNullOrEmpty(offerName))
+                if (!string.IsNullOrEmpty(offerName))
                     db.AddInParameter(dbCommand, "@OfferName", DbType.String, offerName);
-                if(validFromDate != null)
+                if (validFromDate != null)
                     db.AddInParameter(dbCommand, "@ValidFromDate", DbType.DateTime, validFromDate);
-                 if(validToDate != null)
+                if (validToDate != null)
                     db.AddInParameter(dbCommand, "@ValidToDate", DbType.DateTime, validToDate);
                 using (var reader = db.ExecuteReader(dbCommand))
                 {
@@ -7308,7 +7310,7 @@ namespace ATI.Loyalty.Lite.Business
                 if (defaultPropertyID != 0)
                     db.AddInParameter(dbCommand, "@DefaultPropertyID", DbType.Int64, defaultPropertyID);
                 if (!string.IsNullOrWhiteSpace(offerName))
-                    db.AddInParameter(dbCommand, "@OfferName", DbType.AnsiString, offerName);           
+                    db.AddInParameter(dbCommand, "@OfferName", DbType.AnsiString, offerName);
                 if (fromDate.HasValue)
                     db.AddInParameter(dbCommand, "@ValidFromDate", DbType.DateTime, fromDate.Value);
                 if (toDate.HasValue)
@@ -7448,7 +7450,7 @@ namespace ATI.Loyalty.Lite.Business
                 Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = null;
                 dbCommand = db.GetStoredProcCommand("OFR.USP_UC_PL_Offer_GetByPlayerOfferID");
-                if(playerOfferId > 0)
+                if (playerOfferId > 0)
                     db.AddInParameter(dbCommand, PLAYEROFFERID, DbType.Int64, playerOfferId);
                 db.AddInParameter(dbCommand, "@OfferMasterId", DbType.Int64, OfferMasterId);
                 db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, propertyIDs);
@@ -7897,12 +7899,12 @@ namespace ATI.Loyalty.Lite.Business
                             objPlayeBucketAward.IssuedAmount = SafeDataUtil.SafeDecimal(drow["IssuedAmount"]);
                             objPlayeBucketAward.UserID = SafeDataUtil.SafeString(drow["UserID"]);
                             objPlayeBucketAward.RedeemedAmount = SafeDataUtil.SafeDecimal(drow["RedeemedAmount"]);
-                            objPlayeBucketAward.RedeemedDated = drow["RedeemedDated"] == DBNull.Value ? defaultRedeemedDate : DBUtil.Parse<DateTimeOffset>(drow["RedeemedDated"]); 
+                            objPlayeBucketAward.RedeemedDated = drow["RedeemedDated"] == DBNull.Value ? defaultRedeemedDate : DBUtil.Parse<DateTimeOffset>(drow["RedeemedDated"]);
                             objPlayeBucketAward.RedeemedProperty = SafeDataUtil.SafeString(drow["RedeemedProperty"]);
                             objPlayeBucketAward.RedeemedLocation = SafeDataUtil.SafeString(drow["RedeemedLocation"]);
                             objPlayeBucketAward.AvailableAmount = SafeDataUtil.SafeDecimal(drow["AvailableAmount"]);
                             objPlayeBucketAward.Properties = SafeDataUtil.SafeString(drow["Properties"]);
-                            objPlayeBucketAward.VoidedDate = drow["VoidedDate"] == DBNull.Value ? defaultRedeemedDate : DBUtil.Parse<DateTimeOffset>(drow["VoidedDate"]); 
+                            objPlayeBucketAward.VoidedDate = drow["VoidedDate"] == DBNull.Value ? defaultRedeemedDate : DBUtil.Parse<DateTimeOffset>(drow["VoidedDate"]);
                             objPlayeBucketAward.Memo = SafeDataUtil.SafeString(drow["Memo"]);
                             objPlayeBucketAward.Status = SafeDataUtil.SafeString(drow["Status"]);
                             bucketAwardList.Add(objPlayeBucketAward);
@@ -9032,7 +9034,7 @@ namespace ATI.Loyalty.Lite.Business
                         data.PropertyName = DataParser.GetSafeString(reader, "PropertyName", string.Empty);
                         data.RatingType = DataParser.GetSafeString(reader, "RatingType", string.Empty);
                         data.GameDate = DataParser.GetSafeDateTime(reader, "GameDate", DateTime.MinValue);
-                        data.MachineID = DataParser.GetSafeString(reader, "MachineID", string.Empty);
+                        data.AssetNumber = DataParser.GetSafeString(reader, "AssetNumber", string.Empty);
                         data.GameID = DataParser.GetSafeString(reader, "GameID", string.Empty);
                         data.DenomId = DataParser.GetSafeDecimal(reader, "DenomId", 0);
                         data.TimePlayed = DataParser.GetSafeInt(reader, "TimePlayed", 0);
@@ -9826,6 +9828,7 @@ namespace ATI.Loyalty.Lite.Business
                         objPlayerAddressInfo.UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now);
                         if (objPlayerAddressInfo.Active)
                             lstObjPlayerAddressInfo.Add(objPlayerAddressInfo);
+                        objPlayerAddressInfo.ContactVerificationStatusID = DataParser.GetSafeByte(reader, "ContactVerificationStatusID", 1);
                     }
 
                     reader.Close();
@@ -9881,7 +9884,8 @@ namespace ATI.Loyalty.Lite.Business
                             ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0),
                             ContactStatusDesc = DataParser.GetSafeString(reader, "Description", string.Empty),
                             PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0),
-                            UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now)
+                            UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now),
+                            ContactVerificationStatusID = DataParser.GetSafeByte(reader, "ContactVerificationStatusID", 1)
                         };
                         if (objPlayerEmailInfo.Active)
                             lstObjPlayerEmailInfo.Add(objPlayerEmailInfo);
@@ -10879,7 +10883,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long UpdateContactInformationAddress(PlayerAddress address)
+        public static long UpdateContactInformationAddress(PlayerAddress address, bool enableContactVerification)
         {
             long addressId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -10911,6 +10915,8 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, address.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, address.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, address.TransactionDate);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
             if (address.IsTempAddress)
             {
                 db.AddInParameter(dbCommand, "@IsTemporary", DbType.String, address.IsTempAddress);
@@ -10941,7 +10947,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long InsertContactInformationAddress(PlayerAddress address)
+        public static long InsertContactInformationAddress(PlayerAddress address, bool enableContactVerification)
         {
             long addressId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -10964,6 +10970,8 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@BadAddress", DbType.Boolean, address.BadAddress);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, address.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, address.Preferred);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
             if (address.IsTempAddress)
             {
                 db.AddInParameter(dbCommand, "@IsTemporary", DbType.String, address.IsTempAddress);
@@ -10990,7 +10998,7 @@ namespace ATI.Loyalty.Lite.Business
                 LogError(objErr);
             }
             return addressId;
-        }
+        }        
 
         //private static List<PlayerAddress> ReadAddress(IDataReader dataReader)
         //{
@@ -11038,7 +11046,7 @@ namespace ATI.Loyalty.Lite.Business
         /// System.Int64.
         /// </returns>
 
-        public static long UpdateContactInformationEmail(PlayerEmail email)
+        public static long UpdateContactInformationEmail(PlayerEmail email, bool enableContactVerification)
         {
             long emailId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -11062,7 +11070,10 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, email.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, email.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, email.TransactionDate);
-            if(email.ContactStatusTypeID == 0)
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
+
+            if (email.ContactStatusTypeID == 0)
             {
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, null);
             }
@@ -11094,7 +11105,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long InsertContactInformationEmail(PlayerEmail email)
+        public static long InsertContactInformationEmail(PlayerEmail email, bool enableContactVerification)
         {
             long emailId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -11119,6 +11130,8 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, email.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, email.TransactionDate);
             db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
 
             try
             {
@@ -11281,7 +11294,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, phone.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, phone.AuthorizerId);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, phone.TransactionDate);
-            if(phone.ContactStatusTypeID == 0)
+            if (phone.ContactStatusTypeID == 0)
             {
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, null);
             }
@@ -11385,7 +11398,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, ContactSocial.UpdatedDate);
             db.AddInParameter(dbCommand, "@BadSocial", DbType.String, ContactSocial.BadSocial);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, ContactSocial.OptIn);
-            if(ContactSocial.ContactStatusTypeID == 0)
+            if (ContactSocial.ContactStatusTypeID == 0)
             {
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, null);
             }
@@ -11537,7 +11550,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@BadSMS", DbType.String, ContactSMS.BadSMS);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, ContactSMS.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, ContactSMS.Preferred);
-            if(ContactSMS.ContactStatusTypeID > 0 )                
+            if (ContactSMS.ContactStatusTypeID > 0)
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, ContactSMS.ContactStatusTypeID);
             try
             {
@@ -12213,7 +12226,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// return config detail
         /// </returns>
-        public static List<ConfigDetailValues> GetConfigDetailsListById(long configID)
+        public List<ConfigDetailValues> GetConfigDetailsListById(long configID)
         {
             List<ConfigDetailValues> list = new List<ConfigDetailValues>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -12354,7 +12367,7 @@ namespace ATI.Loyalty.Lite.Business
             return "";
         }
         #region spyder
-       
+
         /// <summary>
         /// Serializes the specified object.
         /// </summary>
@@ -12966,7 +12979,7 @@ namespace ATI.Loyalty.Lite.Business
                     processTierBonusRequest.DefaultPropertyId = playerInfo.EnrollmentPropertyId;
                     processTierBonusRequest.InterfacesEnum = Ati.Buckets.Models.Enums.InterfacesEnum.LoyaltyLite;
                     playerBLL.ProcessTierBonus(processTierBonusRequest);
-                  
+
                     //Generate new OCR based on ENABLEMAXCARD configuration
                     playerBLL.GenerateNewOCR(processTierBonusRequest.PlayerId);
 
@@ -13097,7 +13110,7 @@ namespace ATI.Loyalty.Lite.Business
                         if (playerID > 0)
                         {
                             BUSINESS.SyncPlayer.SyncPlayerData syncPlayer = new BUSINESS.SyncPlayer.SyncPlayerData(playerID, universalPlayerID, "", transEmployee, 0, true, true, true, true, false, true, true);
-                            syncPlayer.EnrollForeignPlayer(propertyId, userId,universalPlayerID, sourceProperty);
+                            syncPlayer.EnrollForeignPlayer(propertyId, userId, universalPlayerID, sourceProperty);
                         }
                     }
                     catch (Exception ex)
@@ -13293,7 +13306,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long UpdateAddress(PlayerAddress address)
+        public static long UpdateAddress(PlayerAddress address, bool enableContactVerification)
         {
             long addressId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -13328,6 +13341,8 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, address.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, address.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, address.TransactionDate);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
             if (address.IsTempAddress)
             {
                 db.AddInParameter(dbCommand, "@IsTemporary", DbType.String, address.IsTempAddress);
@@ -13362,7 +13377,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long InsertAddress(PlayerAddress address)
+        public static long InsertAddress(PlayerAddress address, bool enableContactVerification)
         {
             long addressId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -13398,6 +13413,8 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, address.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, address.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, address.TransactionDate);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
             try
             {
                 addressId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
@@ -13490,6 +13507,7 @@ namespace ATI.Loyalty.Lite.Business
                             Preferred = DataParser.GetSafeBool(dataReader, "Preferred", false),
                             TempAddressStartDateTime = DataParser.GetSafeDateTime(dataReader, "ValidFrom", DateTime.MinValue),
                             TempAddressEndDateTime = DataParser.GetSafeDateTime(dataReader, "ValidTo", DateTime.MinValue),
+                            ContactVerificationStatusID = DataParser.GetSafeByte(dataReader, "ContactVerificationStatusID", 1)
                         };
                         lstPlayerAddressInfo.Add(objPlayerAddressInfo);
                     }
@@ -13817,7 +13835,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long UpdateEmail(PlayerEmail email)
+        public static long UpdateEmail(PlayerEmail email, bool enableContactVerification)
         {
             long emailId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -13842,6 +13860,9 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, email.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, email.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, email.TransactionDate);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
+
             if (email.ContactStatusTypeID != 0)
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
             try
@@ -13868,7 +13889,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long InsertEmail(PlayerEmail email)
+        public static long InsertEmail(PlayerEmail email, bool enableContactVerification)
         {
             long emailId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -13890,6 +13911,8 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, email.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, email.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, email.TransactionDate);
+            db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
             if (email.ContactStatusTypeID != 0)
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
             try
@@ -13977,7 +14000,8 @@ namespace ATI.Loyalty.Lite.Business
                             BadEmail = DataParser.GetSafeBool(dataReader, "BadEmail", false),
                             OptIn = DataParser.GetSafeBool(dataReader, "OptIn", false),
                             Preferred = DataParser.GetSafeBool(dataReader, "Preferred", false),
-                            ContactStatusTypeID = DataParser.GetSafeLong(dataReader, "ContactStatusTypeID", 0)
+                            ContactStatusTypeID = DataParser.GetSafeLong(dataReader, "ContactStatusTypeID", 0),
+                            ContactVerificationStatusID = DataParser.GetSafeByte(dataReader, "ContactVerificationStatusID", 1)
                         };
 
                         lstPlayerEmailInfo.Add(objPlayerEmailInfo);
@@ -14992,7 +15016,7 @@ namespace ATI.Loyalty.Lite.Business
                         otherCriteria.EnrollmentOtherCriteriaID = DataParser.GetSafeLong(reader,
                             "EnrollmentOtherCriteriaID", 0);
                         otherCriteria.EnableContactPreference = DataParser.GetSafeBool(reader, "EnableContactPreference",
-                            false);                        
+                            false);
                         otherCriteria.PromptDefault = DataParser.GetSafeBool(reader, "PromptDefault", false);
                         otherCriteria.DefaultCount = DataParser.GetSafeInt(reader, "DefaultCount", 0);
                         otherCriteria.PromptUserDefined = DataParser.GetSafeBool(reader, "PromptUserDefined", false);
@@ -15117,7 +15141,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// DataSet.
         /// </returns>
-        public static DataSet GetIndentificationValidationCheck(long playerId)
+        public DataSet GetIndentificationValidationCheck(long playerId)
         {
             var ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -15148,7 +15172,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         ///   <c>true</c> if XXXX, <c>false</c> otherwise.
         /// </returns>
-        public static bool CheckTempAccount(long PlayerID)
+        public bool CheckTempAccount(long PlayerID)
         {
             bool result = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -15180,7 +15204,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         ///   <c>true</c> if XXXX, <c>false</c> otherwise.
         /// </returns>
-        public static bool CheckTempAddressFlag(long PlayerID)
+        public bool CheckTempAddressFlag(long PlayerID)
         {
             bool result = false;
             var ds = new DataSet();
@@ -15219,7 +15243,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// DataSet.
         /// </returns>
-        public static DataSet GetScanDataByKey(string ScanDataKey, long propertyId)
+        public DataSet GetScanDataByKey(string ScanDataKey, long propertyId)
         {
             var ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -15254,7 +15278,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         ///   <c>true</c> if [is time frame overlap] [the specified player identifier]; otherwise, <c>false</c>.
         /// </returns>
-        public static bool IsTimeFrameOverlap(long playerId, long playerAddrId, DateTime startDate, DateTime endDate)
+        public bool IsTimeFrameOverlap(long playerId, long playerAddrId, DateTime startDate, DateTime endDate)
         {
             bool _return = true;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -15317,7 +15341,7 @@ namespace ATI.Loyalty.Lite.Business
         /// Gets the secondary user authorization configuration.
         /// </summary>
         /// <returns></returns>
-        public static bool GetSecondaryUserAuthorizationConfig()
+        public bool GetSecondaryUserAuthorizationConfig()
         {
             bool result = false;
             var SecondaryUserAuthorizationConfig = getConfigvalues(SECONDARYUSERAUTHORIZATION);
@@ -15721,7 +15745,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static decimal UpdateBlockAllocation(long blockallocationId, long allocationStatusId, int allocationCount, string updatedBy, long? transactionId = null)
+        public decimal UpdateBlockAllocation(long blockallocationId, long allocationStatusId, int allocationCount, string updatedBy, long? transactionId = null)
         {
             decimal pickedUpAmount = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -15803,7 +15827,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long InsertBlockAllocationGuest(long playeid, long BlockallocationID, string CreatedBy)
+        public long InsertBlockAllocationGuest(long playeid, long BlockallocationID, string CreatedBy)
         {
             long id = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -15911,7 +15935,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long DeleteBlockAllocationGuest(long BlockallocationID)
+        public long DeleteBlockAllocationGuest(long BlockallocationID)
         {
             long id = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -16322,7 +16346,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <param name="playerID">The player identifier.</param>
         /// <param name="strlogin">The strlogin.</param>
         /// <returns></returns>
-        public static long InsertCardTrackData(string TrackData, long playerID, string strlogin)
+        public long InsertCardTrackData(string TrackData, long playerID, string strlogin)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16433,7 +16457,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="EncoreID">The encore identifier.</param>
         /// <returns></returns>
-        public static string GetUniversalPlayerByEncoreID(string EncoreID)
+        public string GetUniversalPlayerByEncoreID(string EncoreID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16472,7 +16496,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <param name="PlayerID">The player identifier.</param>
         /// <param name="CardString">The card string.</param>
         /// <returns></returns>
-        public static DataSet CheckDuplicateEncoreID(string EncoreID, long PlayerID, string CardString)
+        public DataSet CheckDuplicateEncoreID(string EncoreID, long PlayerID, string CardString)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16722,7 +16746,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCompBaseBalance(long playerID)
+        public decimal GetPlayerCompBaseBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16753,7 +16777,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCompBonusBalance(long playerID)
+        public decimal GetPlayerCompBonusBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16784,7 +16808,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCompPromoBalance(long playerID)
+        public decimal GetPlayerCompPromoBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16815,7 +16839,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCashBackPointBaseBalance(long playerID)
+        public decimal GetPlayerCashBackPointBaseBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16845,7 +16869,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCashBackPointBonusBalance(long playerID)
+        public decimal GetPlayerCashBackPointBonusBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16875,7 +16899,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCashBackPointPromoBalance(long playerID)
+        public decimal GetPlayerCashBackPointPromoBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16964,7 +16988,7 @@ namespace ATI.Loyalty.Lite.Business
             database.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, CreatedBy);
             try
             {
-                ds = database.ExecuteDataSet(dbCommand);               
+                ds = database.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
             {
@@ -17032,7 +17056,7 @@ namespace ATI.Loyalty.Lite.Business
             database.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, CreatedBy);
             try
             {
-                 ds = database.ExecuteDataSet(dbCommand);
+                ds = database.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
             {
@@ -17087,7 +17111,7 @@ namespace ATI.Loyalty.Lite.Business
             return propertyList;
         }
 
-        public static bool IsAccountDigitConversionEnabled()
+        public bool IsAccountDigitConversionEnabled()
         {
             bool IsAccountDigitConversion = false;
             SideCar.USP_UC_X_Config_GetDataTable dt = null;
@@ -18029,7 +18053,7 @@ namespace ATI.Loyalty.Lite.Business
             {
                 if (penndb.usp_UC_PL_PropPlay_GetAll(null, pushEnrollmentPropertyID, playerID).Count > 0)
                     return;
-                SyncPlayerAfterEnrollment(playerID, universalPlayerID, pushEnrollmentPropertyID, userID,"");
+                SyncPlayerAfterEnrollment(playerID, universalPlayerID, pushEnrollmentPropertyID, userID, "");
             }
             catch (Exception ex)
             {
@@ -19289,7 +19313,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <param name="isDemoteOnRecalc"></param>
         public void ProcessTierEvaluation(long playerId, long propertyId, int bucketId, bool isDemoteOnRecalc)
         {
-        
+
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.PennDB);
             try
@@ -19301,11 +19325,11 @@ namespace ATI.Loyalty.Lite.Business
                         db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
                         db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, propertyId);
                         db.AddInParameter(dbCommand, "@BucketID", DbType.Int32, bucketId);
-                        db.AddInParameter(dbCommand, "@DemoteOnRecalFlag", DbType.Boolean, isDemoteOnRecalc);                     
+                        db.AddInParameter(dbCommand, "@DemoteOnRecalFlag", DbType.Boolean, isDemoteOnRecalc);
                         db.AddInParameter(dbCommand, "@source", DbType.String, LOYALTY_LITE);
 
                         db.ExecuteScalar(dbCommand);
-                    }                   
+                    }
 
                     scope.Complete();
                 }
@@ -19321,7 +19345,7 @@ namespace ATI.Loyalty.Lite.Business
                 LogError(objErr);
             }
 
-          
+
         }
 
         /// <summary>
@@ -19361,7 +19385,7 @@ namespace ATI.Loyalty.Lite.Business
                 objErr.LogMessage = ex.ToString();
                 objErr.LogType = MethodBase.GetCurrentMethod().Name;
                 objErr.SourceType = LOYALTY_LITE;
-                LogError(objErr);                
+                LogError(objErr);
             }
             return result;
 
@@ -19590,7 +19614,7 @@ namespace ATI.Loyalty.Lite.Business
                     db.AddInParameter(dbCommand, "@PlayerIDs", SqlDbType.Structured, playerIds);
                     db.AddInParameter(dbCommand, "@OfferMasterID", DbType.Int64, offerMasterId);
                     db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, updatedBy);
-                    db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalInfo.StaticGlobalValues._source); 
+                    db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalInfo.StaticGlobalValues._source);
                     db.AddInParameter(dbCommand, "@sourcePropertyId", DbType.Int64, sourcePropertyID);
                     db.AddInParameter(dbCommand, "@userID", DbType.String, updatedBy);
                     db.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerID);
@@ -19620,6 +19644,43 @@ namespace ATI.Loyalty.Lite.Business
                 LogError(objErr);
             }
             return ds;
+        }
+
+        public static List<ContactVerificationStatus> GetContactVerificationStatus()
+        {
+            List<ContactVerificationStatus> lstObjContactVerificationStatus = new List<ContactVerificationStatus>();
+            try
+            {
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.PennDB);
+                DbCommand dbCommand = null;
+                dbCommand = db.GetStoredProcCommand("dbo.usp_ContactVerificationStatus_sel");
+                using (var reader = db.ExecuteReader(dbCommand))
+                {
+                    while (reader.Read())
+                    {
+                        var objContactVerificationStatus = new ContactVerificationStatus
+                        {
+                            ContactVerificationStatusID = DataParser.GetSafeByte(reader, "ContactVerificationStatusID", 1),
+                            ContactVerificationStatusName = DataParser.GetSafeString(reader, "ContactVerificationStatusName", string.Empty),
+                            ContactVerificationStatusDescription = DataParser.GetSafeString(reader, "ContactVerificationStatusDescription", string.Empty)
+                        };
+                        lstObjContactVerificationStatus.Add(objContactVerificationStatus);
+                    }
+                    reader.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+            return lstObjContactVerificationStatus;
         }
     }
 }

@@ -4,10 +4,11 @@ using System.Data;
 using System.Data.Common;
 using ATI.Loyalty.Common.Authentication;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using BatchEnrollCardPrint.Common;
-using BatchEnrollCardPrint.Entities;
+using BulkCardPrint.Common;
+using BulkCardPrint.Entities;
+using System.Reflection;
 
-namespace BatchEnrollCardPrint.DAL
+namespace BulkCardPrint.DAL
 {
     public static class PropertyDAL
     {
@@ -17,7 +18,7 @@ namespace BatchEnrollCardPrint.DAL
             Property property = null;
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_GetActive");
 
             if (propertyId != null)
@@ -44,7 +45,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Get", "BatchEnrollCardPrint.PropertyDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.PropertyDAL", ex.Message);
                 return null;
             }
             return result;

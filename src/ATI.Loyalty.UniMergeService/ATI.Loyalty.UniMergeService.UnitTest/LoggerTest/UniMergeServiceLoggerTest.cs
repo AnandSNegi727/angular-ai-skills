@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Entities;
 using ATI.Loyalty.Shared.Interfaces;
 using Microsoft.Practices.EnterpriseLibrary.Logging;
@@ -28,7 +28,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.LoggerTest
         public void Initialise()
         {
             _unimergeServiceDAL = new Mock<IUniMergeServiceDAL>();
-            Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
 
             _unimergeServiceLogger = new UniMergeServiceLogger();
         }
@@ -47,6 +47,39 @@ namespace OasisLoyalty.UniMergeService.UnitTest.LoggerTest
             {
                 //Act
                 _unimergeServiceLogger.Error(string.Empty, 1);
+            }
+            catch (Exception)
+            {
+                //Assert
+                _unimergeServiceDAL.Verify(x => x.LogToDatabase(It.IsAny<string>(), It.IsAny<MessageType>(), It.IsAny<long?>()), Times.Never);
+            }
+        }
+
+        [TestMethod]
+        public void Execute_Info()
+        {
+            //Arrange
+            _unimergeServiceDAL.Setup(x => x.LogToDatabase(It.IsAny<string>(), It.IsAny<MessageType>(), It.IsAny<long?>()));
+            try
+            {
+                //Act
+                _unimergeServiceLogger.Info(string.Empty, 1);
+            }
+            catch (Exception)
+            {
+                //Assert
+                _unimergeServiceDAL.Verify(x => x.LogToDatabase(It.IsAny<string>(), It.IsAny<MessageType>(), It.IsAny<long?>()), Times.Never);
+            }
+        }
+        [TestMethod]
+        public void Execute_Log()
+        {
+            //Arrange
+            _unimergeServiceDAL.Setup(x => x.LogToDatabase(It.IsAny<string>(), It.IsAny<MessageType>(), It.IsAny<long?>()));
+            try
+            {
+                //Act
+                _unimergeServiceLogger.Log(string.Empty, 1);
             }
             catch (Exception)
             {

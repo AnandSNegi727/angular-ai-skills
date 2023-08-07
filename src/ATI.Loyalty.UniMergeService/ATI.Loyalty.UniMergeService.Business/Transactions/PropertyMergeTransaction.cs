@@ -1,5 +1,5 @@
 ﻿using ATI.Loyalty.Common.Prometheus;
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.Common.Business.System.Configuration.UniMerge;
 using ATI.Loyalty.Common.Business.Utilities;
@@ -23,15 +23,15 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
     /// <summary>
     /// Property Merge Transaction Class
     /// </summary>
-    /// <seealso cref="HA.Common.Shared.Interfaces.ITransaction" />
+    /// <seealso cref="ATI.Common.Shared.Interfaces.ITransaction" />
     public class PropertyMergeTransaction : ITransaction
     {
         #region Private constants 
         private const string PROPERTY_MERGE_TRANSACTION_NOT_VALID = "Property merge transaction not valid.";
         private const char TXT_M = 'M';
         private readonly IOutboundMessagePublisher _publisher;
-        private int _pushEngineTotalPlayerMOD;
-        private int _pushEngineTotalPropertyMOD;
+        private int _deliveryTotalPlayerMOD;
+        private int _deliveryTotalPropertyMOD;
         private readonly IPennUnivDBDB _objPennUnivDBDB;
         private const string REQUEST = "request";
         private const string IN_PROGRESS = "In Progress";
@@ -52,9 +52,9 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         public PropertyMergeTransaction(MergeTransactionDetail data)
         {
             _data = data;
-            _transactionUpdater = Unity.Resolve<ITransactionStatusUpdater>();
-            _uniMergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
-            _logger = Unity.Resolve<ILogger>();
+            _transactionUpdater = UnityContainer.Unity.Resolve<ITransactionStatusUpdater>();
+            _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
+            _logger = UnityContainer.Unity.Resolve<ILogger>();
             _publisher = new OutboundMessagePublisher();
             this._objPennUnivDBDB = new PennUnivDBDB();
 
@@ -103,14 +103,14 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             {
                 try
                 {
-                    UC_X_Config pushEnginePlayerModConfig = ApplicationVariables.PushEnginePlayerModConfig;
-                    UC_X_Config pushEnginePropertyModConfig = ApplicationVariables.PushEnginePropertyModConfig;
+                    UC_X_Config deliveryPlayerModConfig = ApplicationVariables.PushEnginePlayerModConfig;
+                    UC_X_Config deliveryPropertyModConfig = ApplicationVariables.PushEnginePropertyModConfig;
 
-                    if (pushEnginePlayerModConfig != null && pushEnginePropertyModConfig != null)
+                    if (deliveryPlayerModConfig != null && deliveryPropertyModConfig != null)
                     {
-                        _pushEngineTotalPlayerMOD = SafeDataUtil.SafeInt(pushEnginePlayerModConfig.ConfigValue1);
-                        _pushEngineTotalPropertyMOD = SafeDataUtil.SafeInt(pushEnginePropertyModConfig.ConfigValue1);
-                         playerModValue = SafeDataUtil.SafeInt(_data.VictimPlayerId % _pushEngineTotalPlayerMOD);
+                        _deliveryTotalPlayerMOD = SafeDataUtil.SafeInt(deliveryPlayerModConfig.ConfigValue1);
+                        _deliveryTotalPropertyMOD = SafeDataUtil.SafeInt(deliveryPropertyModConfig.ConfigValue1);
+                         playerModValue = SafeDataUtil.SafeInt(_data.VictimPlayerId % _deliveryTotalPlayerMOD);
 
                         //collect incoming Counter
                         if (PrometheusStats.Instance.Incoming != null)
@@ -193,13 +193,13 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             result.s2sBody.playerInfo.mergePlayer.playerMergeReason = GlobalConstants.DUPLICATE_PLAYER;
             result.s2sBody.playerInfo.mergePlayer.playerMergeAction = TXT_M.ToString();
             result.s2sBody.playerInfo.mergePlayer.playerIdVictim = victimPlayerId;
-            result.s2sBody.playerInfo.mergePlayer.playerId = survivorId;
+            result.s2sBody.playerInfo.mergePlayer.playerId = survivorId.Trim();
             return result;
         }
 
         public int PUSHPropertyMODValue(long propertyID)
         {
-            return (int)propertyID % _pushEngineTotalPropertyMOD;
+            return (int)propertyID % _deliveryTotalPropertyMOD;
         }
 
         /// <summary>

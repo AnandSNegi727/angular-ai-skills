@@ -49,7 +49,7 @@ namespace DoormanTest
             {
                 if (Request.QueryString["ID"] == "")
                 {
-                    Response.Redirect("ManagerFlexRuleList.aspx");
+                    Response.Redirect("ManagerRewardsRuleList.aspx");
                     return;
                 }
                 else

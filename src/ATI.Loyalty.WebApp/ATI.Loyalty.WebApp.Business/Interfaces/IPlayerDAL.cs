@@ -7,6 +7,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using Ati.Buckets.Models.BO;
+using ATI.Loyalty.Models.BO.GroupsAndRewards;
 
 namespace BUSINESS.Interfaces
 {
@@ -260,5 +261,14 @@ namespace BUSINESS.Interfaces
         /// <param name="Playerid">The id of player</param>
         /// <param name="userID">The id of user performing the action</param>
         bool UpdatePlayerArchivingRecoverIDVerifiedFlag(long Playerid, string userID);
+
+        /// <summary>
+        /// Gets the player group participation flags.
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <param name="todayDate"></param>
+        /// <param name="isActive"></param>
+        /// <returns></returns>
+        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool isActive);
     }
 }

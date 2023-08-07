@@ -2,17 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.HALo.Lounge.PlayerInfoGatewayClient.Entities;
+using ATI.Loyalty.Doorman.PlayerInfoGatewayClient.Entities;
 using System.Xml;
 using ATI.Loyalty.Common.Container;
-using HA.HALo.Lounge.Common.Interfaces;
-using HA.Gateways.IPlayerInfoGateway;
-using HA.Gateways.IPlayerInfoGateway.Entities;
-using HA.Gateways.IPlayerInfoGateway.Entities.Enums;
-using HA.HALo.Lounge.Common.Data;
-using HA.HALo.Lounge.Common;
+using ATI.Loyalty.Doorman.Common.Interfaces;
+using ATI.Gateways.IPlayerInfoGateway;
+using ATI.Gateways.IPlayerInfoGateway.Entities;
+using ATI.Gateways.IPlayerInfoGateway.Entities.Enums;
+using ATI.Loyalty.Doorman.Common.Data;
+using ATI.Loyalty.Doorman.Common;
 
-namespace HA.HALo.Lounge.PlayerInfoGatewayClient
+namespace ATI.Loyalty.Doorman.PlayerInfoGatewayClient
 {
     public class PlayerInfoGateway : IPlayerInfoGateway
     {
@@ -27,7 +27,7 @@ namespace HA.HALo.Lounge.PlayerInfoGatewayClient
 
         public IPlayerExcludedInfo IsPlayerExcluded(string propertyId, string playerId)
         {
-            _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Info, String.Format("IsPlayerExcluded Called for PlayerID = [{0}], PropertyID = [{1}]", playerId, propertyId));
+            _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Info, String.Format("IsPlayerExcluded Called for PlayerID = [{0}], PropertyID = [{1}]", playerId, propertyId));
 
             PlayerStopList stopInfo = null;
             PlayerExcludedInfo result = new PlayerExcludedInfo();
@@ -41,7 +41,7 @@ namespace HA.HALo.Lounge.PlayerInfoGatewayClient
             }
             catch (Exception ex)
             {
-                _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Error, String.Format("IsPlayerExcluded Exception Retrieving Stop List Exception = '{0}'", ex.ToString()));
+                _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Error, String.Format("IsPlayerExcluded Exception Retrieving Stop List Exception = '{0}'", ex.ToString()));
                 result.ResponseStatus = ResponseStatusType.Error;
             }
 
@@ -50,7 +50,7 @@ namespace HA.HALo.Lounge.PlayerInfoGatewayClient
                 result = (PlayerExcludedInfo)IsPlayerExcluded(stopInfo.StopList);
             }
 
-            _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Info, String.Format("IsPlayerExcluded Complete :: Patron Status = {0} Excluded = {1} (PlayerID = {2}, PropertyID = {3})", result.ResponseStatus, result.IsExcluded, playerId, propertyId));
+            _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Info, String.Format("IsPlayerExcluded Complete :: Patron Status = {0} Excluded = {1} (PlayerID = {2}, PropertyID = {3})", result.ResponseStatus, result.IsExcluded, playerId, propertyId));
 
             return result;
         }
@@ -68,7 +68,7 @@ namespace HA.HALo.Lounge.PlayerInfoGatewayClient
                 var cfg = _config.GetConfigDetailValue(Constants.DontAllowExcluded);
                 if (String.IsNullOrWhiteSpace(cfg) && cfg.ToUpper() != "Y" && cfg.ToUpper() != "N")
                 {
-                    _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Error, String.Format("IsPlayerExcluded Exception Retrieving Exclusion Type Configuration {0} is Missing or Invalid", Constants.DontAllowExcluded));
+                    _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Error, String.Format("IsPlayerExcluded Exception Retrieving Exclusion Type Configuration {0} is Missing or Invalid", Constants.DontAllowExcluded));
                     result.IsExcluded = true; //Exclude all as a safety gap.
                     result.ResponseStatus = ResponseStatusType.Error;
                     return result; 
@@ -82,7 +82,7 @@ namespace HA.HALo.Lounge.PlayerInfoGatewayClient
                 cfg = _config.GetConfigDetailValue(Constants.DontAllowSuspended);
                 if (String.IsNullOrWhiteSpace(cfg) && cfg.ToUpper() != "Y" && cfg.ToUpper() != "N")
                 {
-                    _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Error, String.Format("IsPlayerExcluded Exception Retrieving Exclusion Type Configuration {0} is Missing or Invalid", Constants.DontAllowSuspended));
+                    _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Error, String.Format("IsPlayerExcluded Exception Retrieving Exclusion Type Configuration {0} is Missing or Invalid", Constants.DontAllowSuspended));
                     result.IsExcluded = true; //Exclude all as a safety gap.
                     result.ResponseStatus = ResponseStatusType.Error;
                     return result; 
@@ -96,7 +96,7 @@ namespace HA.HALo.Lounge.PlayerInfoGatewayClient
             }
             catch (Exception ex)
             {
-                _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Error, String.Format("IsPlayerExcluded Exception Retrieving Exclusion Type Configuration Exception = '{0}'", ex.ToString()));
+                _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Error, String.Format("IsPlayerExcluded Exception Retrieving Exclusion Type Configuration Exception = '{0}'", ex.ToString()));
             }
 
             bool excluded = false;
@@ -123,7 +123,7 @@ namespace HA.HALo.Lounge.PlayerInfoGatewayClient
             // If both suspendCredit AND excluded are returned then the patron is excluded.
             //
             // If only suspendCredit is returned then only creditSuspension active. However, currently
-            // we will treat either as an exclusion for Lounge.
+            // we will treat either as an exclusion for Doorman.
 
             if (excludeOnExcluded && !excluded) //DAP takes highest priority
             {
@@ -152,7 +152,7 @@ namespace HA.HALo.Lounge.PlayerInfoGatewayClient
 
         public IPlayerStopList GetPlayerStops(string propertyId, string playerId)
         {
-            _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Info, String.Format("GetPlayerStops Called for PlayerID = [{0}], PropertyID = [{1}]", playerId, propertyId));
+            _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Info, String.Format("GetPlayerStops Called for PlayerID = [{0}], PropertyID = [{1}]", playerId, propertyId));
 
             PlayerStopList result = new PlayerStopList();
             string fullPropertyId = propertyId;
@@ -175,12 +175,12 @@ namespace HA.HALo.Lounge.PlayerInfoGatewayClient
             }
             catch (Exception ex)
             {
-                _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Error, String.Format("GetPlayerStops Exception Retrieving Configuration Exception = '{0}'", ex.ToString()));
+                _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Error, String.Format("GetPlayerStops Exception Retrieving Configuration Exception = '{0}'", ex.ToString()));
             }
 
             if (String.IsNullOrWhiteSpace(playerInfoUrl))
             {
-                _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Error, String.Format("GetPlayerStops Configuration for '{0}' Missing", Constants.PlayerInfoServiceURLConfigName));
+                _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Error, String.Format("GetPlayerStops Configuration for '{0}' Missing", Constants.PlayerInfoServiceURLConfigName));
             }
 
             using (PlayerInfoService.PlayerInfoClient client = new PlayerInfoService.PlayerInfoClient("BasicHttpBinding_PlayerInfo", playerInfoUrl))
@@ -194,7 +194,7 @@ namespace HA.HALo.Lounge.PlayerInfoGatewayClient
                     }
 
                     var acct = UniversalPlayerIDConverter.ConvertFromUniversalId(playerId);
-                    _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Error, String.Format("looking up stop code for account '{0}' (univ player id {1})", acct, playerId));
+                    _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Error, String.Format("looking up stop code for account '{0}' (univ player id {1})", acct, playerId));
 
                     PlayerInfoService.c_getPlayerInfo infoReq = new PlayerInfoService.c_getPlayerInfo();
 
@@ -230,9 +230,9 @@ namespace HA.HALo.Lounge.PlayerInfoGatewayClient
 
                     infoReq.AnyAttr = AnyAttributes.ToArray<XmlAttribute>();
 
-                    _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Info, String.Format("GetPlayerStops Calling HALoLoungeGateway.getPlayerInfo"));
+                    _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Info, String.Format("GetPlayerStops Calling LoyaltyDoormanGateway.getPlayerInfo"));
                     var response = client.getPlayerInfo(infoReq);
-                    _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Info, String.Format("GetPlayerStops Completed HALoLoungeGateway.getPlayerInfo"));
+                    _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Info, String.Format("GetPlayerStops Completed LoyaltyDoormanGateway.getPlayerInfo"));
 
                     if (response != null && response.playerStop != null)
                     {
@@ -244,7 +244,7 @@ namespace HA.HALo.Lounge.PlayerInfoGatewayClient
                             stopInfo.StopType = stopItem.stopType;
                             stopInfo.StopAction = stopItem.stopAction;
 
-                            _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Info, String.Format("GetPlayerStops Stop Found Type = [{0}]", stopItem.stopType));
+                            _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Info, String.Format("GetPlayerStops Stop Found Type = [{0}]", stopItem.stopType));
 
                             stopInfoList.Add(stopInfo);
                         }
@@ -255,24 +255,24 @@ namespace HA.HALo.Lounge.PlayerInfoGatewayClient
                     {
                         if (response == null)
                         {
-                            _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Error, String.Format("GetPlayerStops getPlayerInfo returned null entry, not found."));
+                            _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Error, String.Format("GetPlayerStops getPlayerInfo returned null entry, not found."));
                             result.ResponseStatus = ResponseStatusType.Error;
                         }
                         else
                         {
-                            _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Info, String.Format("GetPlayerStops getPlayerInfo no stops returned"));
+                            _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Info, String.Format("GetPlayerStops getPlayerInfo no stops returned"));
                         }
                     }
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Error, String.Format("GetPlayerStops Exception Retreiving Stops Ex = '{0}'", ex.ToString()));
+                    _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Error, String.Format("GetPlayerStops Exception Retreiving Stops Ex = '{0}'", ex.ToString()));
                     result.ResponseStatus = ResponseStatusType.Error;
                     return result;
                 }
             }
 
-            _logger.LogMessage(HA.HALo.Lounge.Common.Entity.LogLevel.Info, String.Format("GetPlayerStops Complete for PlayerID = [{0}], PropertyID = [{1}]", playerId, propertyId));
+            _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Info, String.Format("GetPlayerStops Complete for PlayerID = [{0}], PropertyID = [{1}]", playerId, propertyId));
             return result;
         }
 

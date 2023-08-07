@@ -1,4 +1,4 @@
-namespace BalanceLookupWidget.Entity
+namespace Lookup.Entity
 {
     public class RedemptionStatus
     {

@@ -310,7 +310,7 @@ namespace GiftPointsRedemptionClient.Controls
                             try
                             {
                                 int userId = 0;
-                                ConfigurationBLL _bll = new ConfigurationBLL(ATI.Loyalty.Common.Shared.GlobalConstants.OasisLoyaltyDB);
+                                ConfigurationBLL _bll = new ConfigurationBLL();
                                 bool userAdded = _bll.MergeUser(string.Empty, App.InventoryCashCheckout);
                                 if (userAdded)
                                 {

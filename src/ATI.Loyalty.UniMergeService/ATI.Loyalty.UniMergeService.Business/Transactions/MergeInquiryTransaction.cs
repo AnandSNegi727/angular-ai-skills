@@ -1,5 +1,5 @@
 ﻿using ATI.Loyalty.Common.Prometheus;
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Shared;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
@@ -16,7 +16,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
     /// <summary>
     /// Merge Inquiry Transaction Class
     /// </summary>
-    /// <seealso cref="HA.Common.Shared.Interfaces.ITransaction" />
+    /// <seealso cref="ATI.Common.Shared.Interfaces.ITransaction" />
     public class MergeInquiryTransaction : ITransaction
     {
         #region Private constants 
@@ -46,9 +46,9 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         public MergeInquiryTransaction(MergeTransactionDetail data)
         {
             _data = data;
-            _transactionUpdater = Unity.Resolve<ITransactionStatusUpdater>();
-            _uniMergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
-            _logger = Unity.Resolve<ILogger>();
+            _transactionUpdater = UnityContainer.Unity.Resolve<ITransactionStatusUpdater>();
+            _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
+            _logger = UnityContainer.Unity.Resolve<ILogger>();
         }
         #endregion
 

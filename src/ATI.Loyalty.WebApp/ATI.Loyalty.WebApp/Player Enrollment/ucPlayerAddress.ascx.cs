@@ -21,6 +21,9 @@ using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using System.Reflection;
 using ATI.Loyalty.WebApp.Resources;
+using ATI.Loyalty.WebApp.Entity.Enums;
+using ATI.Loyalty.WebApp.Business.DAL;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -29,7 +32,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
         private const Int64 USA = 253;
         private const string Validation_Error = "ValidationError";
-
+        
         private SessionInfo _objSessionInfo = new SessionInfo();
         public RadioButton Prefered { get { return rbtPerferred; } }
         public CheckBox OptIn { get { return chkOptIn; } }
@@ -41,6 +44,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         //public HtmlImage imgFrom { get { return img1; } }
         //public HtmlImage imgTo { get { return img2; } }
         public HiddenField HdnId { get { return hdnId; } }
+        public HiddenField HdnContactVerificationId { get { return hdnContactVerificationId; } }
         public DropDownList DropDownType { get { return ddlAddressType; } }
         public TextBox AddressLine1 { get { return txtAddressLine1; } }
         public TextBox AddressLine2 { get { return txtAddressLine2; } }
@@ -94,7 +98,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     {
                         chkTemporaryAddress.Enabled = false;
                     }
-                }
+                }                
             }
             catch (Exception ex)
             {
@@ -117,16 +121,18 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 BindDropDown(ddlCountry, ds.Tables[0], "CountryCodeID", "CountryName");
                 PlayerAddressFieldVisiblity();
                 var enroll = (EnrollNewPlayer)this.Page;
-                chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
+                chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;                
 
                 if (isEditMode)
                 {
+                    SetConatactVerificationOnPostbackBind();
+
                     BindStateDropDown(ds, USA);
                 }
                 if (Session["PlayerID"] == null) 
                 {
                     BindDefaultsAddress();
-                }
+                }                
             }
             catch (Exception ex)
             {
@@ -489,6 +495,12 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 txtCity.Text = objAddress.City;
                 txtZipPostalCode.Text = objAddress.ZipCode;
                 txtZipPlusFour.Text = objAddress.ZipPlusFour;
+                hdnContactVerificationId.Value = objAddress.ContactVerificationStatusId.ToString();
+
+                if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+                {
+                    SetContactVerificationIconAddress();
+                }                    
 
                 DataSet ds = EnrollmentDAL.GetCountryCodeList(null, objAddress.CountryCodeID);
                 ddlCountry.Items.Clear();
@@ -530,12 +542,107 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
         }
 
+        private void SetConatactVerificationOnPostbackBind()
+        {            
+            if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+            {
+                var enroll = (EnrollNewPlayer)this.Page;
+                string ControlId = ID.Replace("ucPlayerAddress", string.Empty).Replace('_', '-');
+                KeyValuePair<Guid, long> playerAddressId = enroll.AddressIds.Where(x => x.Key.ToString().Equals(ControlId)).FirstOrDefault();
+                var playerAddress = enroll.PlayerAddressesViewState.Where(x => x.ID == playerAddressId.Value).FirstOrDefault();
+                if (playerAddress != null)
+                {
+                    hdnContactVerificationId.Value = playerAddress.ContactVerificationStatusId.ToString();
+                }
+
+                SetContactVerificationIconAddress();
+            }
+        }
+
+
+        private void SetContactVerificationIconAddress()
+        {
+            try
+            {
+                ContactVerificationStatusDAL contactVerificationStatusDAL = new ContactVerificationStatusDAL();
+                List<ContactVerificationStatus> contactVerificationStatuses = contactVerificationStatusDAL.GetAllContactVerificationStatus();
+                var status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(hdnContactVerificationId.Value))?.FirstOrDefault();
+
+                if (status != null)
+                {
+                    ContactStatusButton.Visible = true;
+                    ContactStatusLbl.Visible = true;
+                    switch (status.Id)
+                    {
+                        case (byte)ContactVerificationStatusEnum.VERIFIED:
+                            ContactStatusButton.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
+                            ContactStatusLbl.Text = status.StatusDesc;
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactVerificationConstant.VerifedToolTip;
+                            ContactStatusLbl.ForeColor = System.Drawing.Color.Green;
+                            break;
+
+                        default:
+                            ContactStatusButton.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
+                            status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED)).FirstOrDefault();
+                            ContactStatusLbl.Text = status != null ? status.StatusDesc : ContactVerificationConstant.NotVerifed;
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                            ContactStatusLbl.ForeColor = System.Drawing.ColorTranslator.FromHtml("#dc3545");
+                            break;
+                    }
+                }
+                else
+                {
+                    ContactStatusButton.Visible = false;
+                    ContactStatusLbl.Visible = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                ContactStatusButton.Visible = false;
+                ContactStatusLbl.Visible = false;
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
+        public bool IsAddressChanged(PlayerAddress objAddress)
+        {
+            bool isChanged = false;
+            try
+            {
+                if (objAddress != null && (objAddress.Address1.Trim() != txtAddressLine1.Text.Trim()
+                        || objAddress.Address2.Trim() != txtAddressLine2.Text.Trim()
+                        || objAddress.City.Trim() != txtCity.Text.Trim()
+                        || objAddress.CountryCodeID != Convert.ToInt32(ddlCountry.SelectedValue)
+                        || objAddress.StateCodeID != Convert.ToInt32(ddlState.SelectedValue)
+                        || objAddress.ZipCode.Trim() != txtZipPostalCode.Text.Trim()
+                        || objAddress.ZipPlusFour != txtZipPlusFour.Text.Trim()))
+                {
+                    isChanged = true;
+                    hdnContactVerificationId.Value = Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED).ToString();
+                }
+            }
+            catch(Exception ex)
+            {
+               ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+            return isChanged;
+        }
+
+        private byte GetContactVerificationStatusId()
+        {
+            byte ContactVerificationStatusId = (int)ContactVerificationStatusEnum.NOTVERIFIED;
+            if (!string.IsNullOrEmpty(hdnContactVerificationId.Value))
+            {
+                ContactVerificationStatusId = Convert.ToByte(hdnContactVerificationId.Value);
+            }
+            return ContactVerificationStatusId;
+        }
+
         public long Save(long playerId)
         {
             long result = 0;
             try
             {
-
                 var playerAddress = new PlayerAddress
                 {
                     PlayerId = playerId,
@@ -547,6 +654,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     ZipCode = Convert.ToString(txtZipPostalCode.Text),
                     ZipPlusFour = Convert.ToString(txtZipPlusFour.Text),
                     CountryCodeID = Convert.ToInt32(ddlCountry.SelectedValue),
+                    ContactVerificationStatusId = GetContactVerificationStatusId(),
                     Active = true,
                     Primary = true
                 };
@@ -683,12 +791,16 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             try
             {
                 objPlayerAddress.AddressTypeID = Convert.ToInt64(ddlAddressType.SelectedValue);
+                objPlayerAddress.AddressType = ddlAddressType.SelectedItem.Text;
                 objPlayerAddress.Address1 = txtAddressLine1.Text;
                 objPlayerAddress.Address2 = txtAddressLine2.Text;
                 objPlayerAddress.City = txtCity.Text;
                 objPlayerAddress.StateCodeID = Convert.ToInt64(ddlState.SelectedValue);
-                objPlayerAddress.StateCode = ddlState.SelectedItem.Text;
+                objPlayerAddress.State = Convert.ToInt64(ddlState.SelectedValue) != -1 ? ddlState.SelectedItem.Text : string.Empty;
                 objPlayerAddress.CountryCodeID = Convert.ToInt64(ddlCountry.SelectedValue);
+                objPlayerAddress.Country = Convert.ToInt64(ddlCountry.SelectedValue) != -1 ? ddlCountry.SelectedItem.Text : string.Empty;
+                objPlayerAddress.ZipCode = Convert.ToString(txtZipPostalCode.Text);
+                objPlayerAddress.ZipPlusFour = Convert.ToString(txtZipPlusFour.Text);
             }
             catch (Exception ex)
             {
@@ -727,7 +839,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     lblPoBoxMsg.Text = $"The {ddlAddressType.SelectedItem.Text} address cannot be a PO Box";
                 else
                     lblPoBoxMsg.Text = "";
-
+                
                 ddlAddressType.Focus();
             }
             catch (Exception ex)

@@ -396,7 +396,6 @@ namespace ATI.Loyalty.WebApp
         #endregion MemberDeclaration
 
         #region Events
-
         /// <summary>
         /// Handles the Load event of the Page control.
         /// </summary>
@@ -405,6 +404,14 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             LoggingManager.WriteInfo("PlayerDashBoard.aspx load start");
+            if (Session["IsCloseButton"] != null)
+            {
+                if (Convert.ToBoolean(Session["IsCloseButton"]))
+                {
+                    Session["PlayerId"] = null;
+                    Response.Redirect("Home.aspx", true);
+                }
+            }
             if (Session["GROUPPERMISSIONS"] != null)
             {
                 objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
@@ -466,7 +473,7 @@ namespace ATI.Loyalty.WebApp
                 dvEventBlock.Visible = objGroupPermissionInfo.EBM_EVENTBLOCKVIEW;
                 dvPlayPlus.Visible = objGroupPermissionInfo.VIEWPLAYPLUS;
                 dvDiscounts.Visible = objGroupPermissionInfo.VIEWPLAYERDISCOUNTS;
-                dvHALoPayPlus.Visible = objGroupPermissionInfo.PP_VIEWPAYPLUSTAB;
+                dvGroups.Visible = objGroupPermissionInfo.VIEWPLAYERGROUPSTAB;
 
                 SessionInfo objSessionInfoNew = new SessionInfo();
                 objSessionInfoNew = (SessionInfo)Session["UserSessionData"];
@@ -532,6 +539,7 @@ namespace ATI.Loyalty.WebApp
 
                             LoggingManager.WriteInfo("PlayerDashBoard.aspx redirecting again to same page");
                             string externalPlayerID = string.Empty;
+                            Session["IsCloseButton"] = null;
                             Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" +
                                               StringModifier.AdjustUniversalPlayerIdLength(str_UniversalPlayerID, out externalPlayerID) + "&PlayerId=" +
                                               playerInfo.PlayerProfileId.ToString(), true);
@@ -570,7 +578,7 @@ namespace ATI.Loyalty.WebApp
                             Session[IS_CREDIT_OR_LIMITED] = lstPlayerInfo[0].IsCreditOrLimited;
                             Session[IS_CREDIT] = lstPlayerInfo[0].IsCredit;
                             Session[IS_LIMITED] = lstPlayerInfo[0].IsLimited;
-                            ViewState[MERGE_SURVIVOR] = lstPlayerInfo[0].SurvivorPlayerId;
+                            ViewState[MERGE_SURVIVOR] = lstPlayerInfo[0].SurvivorPlayerId.Trim();
                             Label lbl = (Label)Master.FindControl(LBL_CONTENT);
                             string UvPlayerId = lstPlayerInfo[0].IdentificationValue;
 
@@ -852,6 +860,10 @@ namespace ATI.Loyalty.WebApp
                     ErrorLoggerDAL.ErrorLog("Check Temp Address", PLAYER_DASHBOARD, ex.Message);
                 }
                 // }
+            }
+            else
+            {
+                Response.Redirect("~/Home.aspx", true);
             }
             Session["SelectedTheoWinGraphType"] = null;
             Session["TierPointBucketViewId"] = null;
@@ -1136,6 +1148,7 @@ namespace ATI.Loyalty.WebApp
             {
                 Session[PLAYER_ID] = Ln_Flag;
                 string externalPlayerID = string.Empty;
+                Session["IsCloseButton"] = null;
                 Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" + StringModifier.AdjustUniversalPlayerIdLength(Convert.ToString(ViewState[MERGE_SURVIVOR]), out externalPlayerID) + "&PlayerId=" + Ln_Flag, true);
             }
         }

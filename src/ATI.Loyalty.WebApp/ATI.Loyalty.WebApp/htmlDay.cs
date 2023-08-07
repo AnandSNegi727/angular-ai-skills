@@ -54,7 +54,7 @@ namespace ATI.Loyalty.WebApp
         private DateTime _month;
         private List<DayOfWeek> peaktime;
         public List<OverrideScheduleObject> overridelist { get; set; }
-        public List<UC_X_LoungeOverrideTierRule> highvolumelist { get; set; }
+        public List<UC_X_DoormanOverrideTierRule> highvolumelist { get; set; }
         public DateTime month { set { _month = value; } get { return _month; } }
         public void SetSchedule(ScheduleObject one)
         {
@@ -157,7 +157,7 @@ namespace ATI.Loyalty.WebApp
                             ucdayview.content = "";
                             ucdayview.tooltip = "";
                         }
-                    UC_X_LoungeOverrideTierRule highvolumnday = highvolumelist == null ? null : highvolumelist.FirstOrDefault(x => (x.StartTime.Date <= ucdayview.day && x.EndTime.Date >= ucdayview.day));
+                    UC_X_DoormanOverrideTierRule highvolumnday = highvolumelist == null ? null : highvolumelist.FirstOrDefault(x => (x.StartTime.Date <= ucdayview.day && x.EndTime.Date >= ucdayview.day));
                     if (highvolumnday != null)
                     {
                         ucdayview.cssclass = "override";

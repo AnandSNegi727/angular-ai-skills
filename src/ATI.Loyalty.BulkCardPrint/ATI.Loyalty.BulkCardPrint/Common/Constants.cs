@@ -1,9 +1,9 @@
-namespace BatchEnrollCardPrint.Common
+namespace BulkCardPrint.Common
 {
     public static class Constants
     {
         #region Database String
-        public const string HaLoCoreDb = "HALoCoreDB";
+        public const string LoyaltyDb = "LoyaltyDB";
         #endregion
 
         #region User Control       

@@ -1,10 +1,10 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardAchiever_Popup.aspx.cs" Inherits="ATI.Loyalty.WebApp.DashBoardAchiever_Popup" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardAchiever_Popup.aspx.cs" Inherits="ATI.Loyalty.WebApp.DashBoardAchiever_Popup" %>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     
-    <title>HALo Web</title>
+    <title>Loyalty Web</title>
     <!--meta tags-->
     <meta name="keywords" content="" />
     <meta name="description" content="" />
@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="CSS/reset.css" type="text/css" />
     <link rel="stylesheet" href="CSS/PUMAStyles.css" type="text/css" />
     <link rel="stylesheet" href="CSS/layout.css" type="text/css" />
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
 
 <%--<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.2/jquery.min.js"></script>
 --%>

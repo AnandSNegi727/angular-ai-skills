@@ -2,15 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.HALo.Lounge.Service;
+using ATI.Loyalty.Doorman.Service;
 
-namespace LoungeServiceConsoleTester
+namespace DoormanServiceConsoleTester
 {
     public class Program
     {
         static void Main(string[] args)
         {
-            LoungeAppService mhService = new LoungeAppService();
+            DoormanAppService mhService = new DoormanAppService();
             mhService.StartEngine();
 
             Console.WriteLine("Service is host at " + DateTime.Now.ToString());

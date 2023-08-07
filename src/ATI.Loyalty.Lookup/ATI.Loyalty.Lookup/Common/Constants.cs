@@ -1,4 +1,4 @@
-namespace BalanceLookupWidget.Common
+namespace Lookup.Common
 {
     /// <summary>
     /// Application Setting Constants
@@ -6,7 +6,7 @@ namespace BalanceLookupWidget.Common
     public static class Constants
     {
         #region Database String
-        public const string HaLoCoreDb = "HALoCoreDB";
+        public const string LoyaltyDb = "LoyaltyDB";
         #endregion
     }
 

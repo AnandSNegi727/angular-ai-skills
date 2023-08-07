@@ -94,6 +94,63 @@ namespace BUSINESS.DAL
         }
 
         /// <summary>
+        /// Inserts the group discount mapping.
+        /// </summary>
+        /// <param name="DiscountID">The discount identifier.</param>
+        /// <param name="GroupIDs">The group i ds.</param>
+        public void InsertGroupDiscountMapping(long DiscountID, string GroupIDs)
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
+            var dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountGroupMapping_Insert]");
+            db.AddInParameter(dbCommand, DISCOUNTID_PARAM, DbType.Int64, DiscountID);
+            db.AddInParameter(dbCommand, "@GroupIDs", DbType.String, GroupIDs);
+            try
+            {
+                db.ExecuteNonQuery(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("InsertGroupDiscountMapping", "DiscountDal", ex.Message);
+            }
+
+        }
+
+        /// <summary>
+        /// Gets the group discount mapping.
+        /// </summary>
+        /// <param name="DiscountID">The discount identifier.</param>
+        /// <returns></returns>
+        public DataTable GetGroupDiscountMapping(long DiscountID)
+        {
+            DataSet dsGroupDiscountMapping = null;
+            DataTable dt = null;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
+            var dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountGroupMapping_Get]");
+            db.AddInParameter(dbCommand, DISCOUNTID_PARAM, DbType.Int64, DiscountID);
+
+            try
+            {
+                dsGroupDiscountMapping = db.ExecuteDataSet(dbCommand);
+                if (dsGroupDiscountMapping != null && dsGroupDiscountMapping.Tables != null && dsGroupDiscountMapping.Tables.Count > 0)
+                {
+                    dt = dsGroupDiscountMapping.Tables[0];
+                    if (dsGroupDiscountMapping != null && dsGroupDiscountMapping.Tables != null && dsGroupDiscountMapping.Tables.Count > 0)
+                    {
+                        dt = dsGroupDiscountMapping.Tables[0];
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetGroupDiscountMapping", "DiscountsDAL", ex.Message);
+            }
+            return dt;
+        }
+
+        /// <summary>
         /// Gets the alldiscount group.
         /// </summary>
         /// <param name="TerminalGroupID">The terminal group identifier.</param>
@@ -352,6 +409,46 @@ namespace BUSINESS.DAL
                 ErrorLoggerDAL.ErrorLog("GetDiscountPromotionDetail", "DiscountsDAL", ex.Message);
             }
             return discPromotionObj;
+
+        }
+
+
+
+        /// <summary>
+        /// Gets the Discount-Property Mappings for given DiscountID.
+        /// </summary>
+        /// <param name="DiscountID">DiscountID against whom mappings has to be retrieved.</param>
+        /// <returns>
+        /// List of Properties.
+        /// </returns>
+        public static List<Property> USP_UC_X_PropertyDiscountMapping_Get(long DiscountID)
+        {
+            List<Property> lstProperty = new List<Property>();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XcCnnString);
+            DbCommand dbCommand;
+
+            dbCommand = db.GetStoredProcCommand("USP_UC_X_PropertyDiscountMapping_Get");
+            db.AddInParameter(dbCommand, "@CorporateRewardID", DbType.Int64, DiscountID);
+            try
+            {
+                using (IDataReader reader = db.ExecuteReader(dbCommand))
+                {
+                    while (reader.Read())
+                    {
+                        Property propertyDetails = new Property();
+                        propertyDetails.PropertyId = SafeDataUtil.SafeLong(reader["PropertyID"]);
+                        propertyDetails.PropertyName = SafeDataUtil.SafeString(reader["PropertyName"]);
+                        propertyDetails.IsPropertyGroup = SafeDataUtil.SafeBool(reader["IsGroup"].ToString());
+                        lstProperty.Add(propertyDetails);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("USP_UC_X_PropertyDiscountMapping_Get", "DiscountPromotionDal", ex.Message);
+            }
+            return lstProperty;
 
         }
 

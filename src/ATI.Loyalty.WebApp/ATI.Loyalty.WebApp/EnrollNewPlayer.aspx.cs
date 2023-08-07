@@ -9,9 +9,12 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Rewards.DAL.Utilities;
 using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Business.DAL;
 using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity.Enums;
 using ATI.Loyalty.WebApp.Player_Enrollment;
 using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.WebApp.Utitlity;
@@ -28,12 +31,14 @@ using System.Configuration;
 using System.Data;
 using System.Globalization;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Web;
 using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
 using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
@@ -100,10 +105,7 @@ namespace ATI.Loyalty.WebApp
         /// The notpossdupaccnt
         /// </summary>
         private const string NOTPOSSDUPACCNT = "NOTIFICATION - POSSIBLE DUPLICATE ACCOUNT";
-        /// <summary>
-        /// The spyderservice
-        /// </summary>
-        private const string SPYDERSERVICE = "SpyderService";
+        
         /// <summary>
         /// The configva l1
         /// </summary>
@@ -112,10 +114,6 @@ namespace ATI.Loyalty.WebApp
         /// The y
         /// </summary>
         private const string Y = "Y";
-        /// <summary>
-        /// The spyderserviceerror
-        /// </summary>
-        private const string SPYDERSERVICEERROR = "The Spyder service has returned an error. Please  contact IT.";
         /// <summary>
         /// The somethingwentwrong
         /// </summary>
@@ -424,6 +422,18 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        public List<PlayerAddress> PlayerAddressesViewState
+        {
+            get => ViewState["PlayerAddressViewState"] != null ? (List<PlayerAddress>)ViewState["PlayerAddressViewState"] : new List<PlayerAddress>();
+            set => ViewState["PlayerAddressViewState"] = value;
+        }
+
+        public List<PlayerEmail> PlayerEmailAddressesViewState
+        {
+            get => ViewState["EmailAddressViewState"] != null ? (List<PlayerEmail>)ViewState["EmailAddressViewState"] : new List<PlayerEmail>();
+            set => ViewState["EmailAddressViewState"] = value;
+        }
+
         /// <summary>
         /// Gets or sets the identification list.
         /// </summary>
@@ -546,7 +556,8 @@ namespace ATI.Loyalty.WebApp
 
         CultureInfo CultureInfo => new CultureInfo(HttpContext.Current.Request.UserLanguages[0]);
 
-        string CultureDateFormat => CultureInfo?.DateTimeFormat?.ShortDatePattern;
+        string CultureDateFormat => CultureInfo?.DateTimeFormat?.ShortDatePattern;        
+
 
         #endregion
 
@@ -1308,7 +1319,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                wdwNotificationSpyder.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+                wdwNotificationEnroll.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
             }
             catch (Exception ex)
             {
@@ -1336,6 +1347,7 @@ namespace ATI.Loyalty.WebApp
             {
                 btnNUmberOfCard.Enabled = true;
                 ErrorLoggerDAL.ErrorLog("btnNUmberOfCard_Click", ENROLLNEWPLAYER, ex.Message);
+                Session["IsCloseButton"] = null;
                 Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" +
                                              StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out string externalPlayerId) + "&PlayerId=" +
                                              PlayerId, true);
@@ -1646,6 +1658,7 @@ namespace ATI.Loyalty.WebApp
                             lastKey = Guid.NewGuid();
                             if (pnlAddress.Visible)
                             {
+                                PlayerAddressesViewState = address;
                                 var addressPropertyIDList = new Dictionary<Guid, long>();
                                 foreach (var addr in address)
                                 {
@@ -1998,6 +2011,7 @@ namespace ATI.Loyalty.WebApp
                     if (pnlAddress.Visible)
                     {
                         var addressPropertyIDList = new Dictionary<Guid, long>();
+                        PlayerAddressesViewState = address;
                         foreach (var addr in address)
                         {
                             var userContAdd = new ucPlayerAddress();
@@ -2061,6 +2075,7 @@ namespace ATI.Loyalty.WebApp
                     lastKey = Guid.NewGuid();
                     if (pnlEmail.Visible)
                     {
+                        PlayerEmailAddressesViewState = emails;
                         var emailTypeIds = new Dictionary<Guid, long>();
                         foreach (var email in emails)
                         {
@@ -2907,7 +2922,7 @@ namespace ATI.Loyalty.WebApp
 
             bool result = false;
             bool isUpdate = false;
-            var objEnrollmentSpyder = new EnrollmentSpyder();
+            var objEnrollmentDto = new EnrollmentDto();
             try
             {
 
@@ -3046,53 +3061,41 @@ namespace ATI.Loyalty.WebApp
                     errorMessages += ValidateGlobalPreference();
 
                 #endregion
-
+                
                 if (string.IsNullOrEmpty(errorMessages))
                 {
                     pnlDuplicate.Visible = false;
                     CheckDuplicateCriteria();
+
                     #region ""      Enroll Or Save Player       ""
                     if (!pnlDuplicate.Visible)
                     {
+                        #region " Addres/Email Verification Started "
+
+                        if (OpenContactVerificationPopup()) return false;
+
+                        #endregion
+
                         string universalPlayerId = string.Empty;
 
-                        objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);
-                        PlayerId = objEnrollmentSpyder.PlayerId;
+                        objEnrollmentDto = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);
+                        PlayerId = objEnrollmentDto.PlayerId;
 
                         if (string.IsNullOrEmpty(UniversalPlayerId))
-                            UniversalPlayerId = universalPlayerId;
-
-                        bool isSpyderServiceEnabled = false;
-                        DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(SPYDERSERVICE);
-                        if (dsConfig != null && dsConfig.Tables[0].Rows.Count > 0)
-                        {
-                            isSpyderServiceEnabled = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString() == Y ? true : false;
-                            isSpyderServiceEnabled = isSpyderServiceEnabled ? EnrollmentDAL.CheckIfPropertyHasSypderMode(Convert.ToInt64(Session["DefaultProp"])) : isSpyderServiceEnabled;
-                        }
-
+                            UniversalPlayerId = universalPlayerId;                        
 
                         if (PlayerId == 0 && string.IsNullOrEmpty(UniversalPlayerId))
                         {
                             ResetPopupPanel();
-                            if (isSpyderServiceEnabled)
-                            {
-                                errorMessages = objEnrollmentSpyder.ErrorDescription ?? SPYDERSERVICEERROR;
-                                Label3.Text = SPYDERSERVICEERROR + " The error message is: ";
-                            }
-                            else
-                            {
-                                errorMessages = objEnrollmentSpyder.ErrorDescription ?? SOMETHINGWENTWRONG;
-                                Label3.Text = ENROLLMENTERROR_NORMAL;
-                            }
-
+                            errorMessages = objEnrollmentDto.ErrorDescription ?? SOMETHINGWENTWRONG;
+                            Label3.Text = ENROLLMENTERROR_NORMAL;
                             pnlCancelNotify.Visible = lblMissingMessage.Visible = dlMessingField.Visible = btnOk.Visible = true;
                             dlMessingField.DataSource = errorMessages.Split(',').ToList();
                             dlMessingField.DataBind();
-                            lblSpyderMessage.Text = errorMessages;
-
-                            wdwNotificationSpyder.Header.CaptionText = NOTIFICATION;
-                            wdwNotificationSpyder.InitialLocation = DialogWindowPosition.Centered;
-                            wdwNotificationSpyder.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                            lblEnrollMessage.Text = errorMessages;
+                            wdwNotificationEnroll.Header.CaptionText = NOTIFICATION;
+                            wdwNotificationEnroll.InitialLocation = DialogWindowPosition.Centered;
+                            wdwNotificationEnroll.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
 
                             return false;
                         }
@@ -3103,7 +3106,6 @@ namespace ATI.Loyalty.WebApp
                             int propertyId = Session[GlobalConstants.EnrollmentPropertyString] != null ? Convert.ToInt32(Session[GlobalConstants.EnrollmentPropertyString]) : 0;
                             _enrollmentManager.AddPlayerDominantProperty(PlayerId, propertyId, _objSessionInfoPage.LoginName, DateTime.Now, _objSessionInfoPage.LoginName, DateTime.Now);
                         }
-                        //If Spyder returning Universal PlayerID < 9 DIGITS - #9095 - BOYD - WebApp - Enroll New Player: Tier Image is not visible on dashboard
                         if (UniversalPlayerId.Trim().Length < 9)
                         {
                             int count = 9 - UniversalPlayerId.Trim().Length;
@@ -3244,7 +3246,7 @@ namespace ATI.Loyalty.WebApp
                         }
                         else
                         {
-                            SyncPlayerAfterEnrollment(objEnrollmentSpyder);
+                            SyncPlayerAfterEnrollment(objEnrollmentDto);
                         }
                     }                    
                 }
@@ -3275,6 +3277,113 @@ namespace ATI.Loyalty.WebApp
             return result;
         }
 
+        public bool OpenContactVerificationPopup()
+        {
+            bool isEnabled = false;
+            try
+            {
+
+                if (!StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+                    return isEnabled;
+
+                var ucPlayerAddresses = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList().OrderBy(i => i.Prefered.Checked).ToList();                
+                var ucPlayerEmails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList().OrderBy(i => i.Prefered.Checked).ToList();
+
+                List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
+                List<PlayerEmail> playerEmails = new List<PlayerEmail>();                
+
+                if (Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT)
+                {
+                    var address = EnrollmentDAL.GetAddress(PlayerId, null);
+                    foreach (var addr in address)
+                    {                        
+                        var addressUserControl = ucPlayerAddresses.Where(x => x.HdnId.Value.Equals(addr.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        var isChanged = addressUserControl.IsAddressChanged(addr);
+                        if (!(string.IsNullOrWhiteSpace(addressUserControl.AddressLine1.Text) && string.IsNullOrWhiteSpace(addressUserControl.AddressLine2.Text)) && isChanged)
+                        {
+                            PlayerAddress playerAdd = addressUserControl.GetAddress();
+                            playerAdd.ReferenceNumber = addressUserControl.ID;
+                            if (playerAdd.AddressTypeID != -1)
+                            {
+                                playerAddresses.Add(playerAdd);
+                            }
+                        }
+
+                    }
+
+                    var emails = EnrollmentDAL.GetEmail(PlayerId, null);
+                    foreach (var email in emails)
+                    {
+                        var emailUserControl = ucPlayerEmails.Where(x => x.HdnId.Value.Equals(email.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        if (!string.IsNullOrWhiteSpace(emailUserControl.EmailAddress.Text) && emailUserControl.IsEmailChanged(email))
+                        {
+                            PlayerEmail playerEmail = emailUserControl.GetEmail();
+                            if (playerEmail.EmailTypeId != -1)
+                            {
+                                playerEmail.ReferenceNumber = emailUserControl.ID;
+                                playerEmails.Add(playerEmail);
+                            }
+                        }
+                    }
+
+                }
+
+                foreach (var address in ucPlayerAddresses)
+                {                    
+                    if(!(string.IsNullOrWhiteSpace(address.AddressLine1.Text) && string.IsNullOrWhiteSpace(address.AddressLine2.Text)) && string.IsNullOrWhiteSpace(address.HdnContactVerificationId.Value)
+                        && !playerAddresses.Any(x => x.ReferenceNumber.Equals(address.ID, StringComparison.InvariantCultureIgnoreCase)))
+                    {
+                        PlayerAddress playerAdd = address.GetAddress();
+                        playerAdd.ReferenceNumber = address.ID;
+                        if (playerAdd.AddressTypeID != -1)
+                        {
+                            playerAddresses.Add(playerAdd);
+                        }
+                    }                    
+                }
+
+                foreach (var ucPlayerEmail in ucPlayerEmails)
+                {
+                    if(!string.IsNullOrWhiteSpace(ucPlayerEmail.EmailAddress.Text) && string.IsNullOrWhiteSpace(ucPlayerEmail.HdnContactVerificationId.Value)
+                        && !playerEmails.Any(x => x.ReferenceNumber.Equals(ucPlayerEmail.ID, StringComparison.InvariantCultureIgnoreCase)))
+                    {
+                        PlayerEmail playerEmail = ucPlayerEmail.GetEmail();
+                        if (playerEmail.EmailTypeId != -1)
+                        {
+                            playerEmail.ReferenceNumber = ucPlayerEmail.ID;
+                            playerEmails.Add(playerEmail);
+                        }
+                    }                        
+                }
+                
+                if (playerAddresses.Count > 0 || playerEmails.Count > 0)
+                {                                        
+                    uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
+                    if(uc_ContactVerificationPopup.ContactVerifications.Count() > 0 )
+                    {
+                        Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT ? ContactVerificationConstant.EDIT : ContactVerificationConstant.ENROLL;
+                        uc_ContactVerificationPopup.ShowContactVerification();
+                        isEnabled = true;
+                        wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+                    }                    
+                }                                
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(ENROLL, ENROLLNEWPLAYER, ex.Message);
+            }
+            return isEnabled;
+        }
+
+        private int GetContactVerificationStatusId(string contactVerificationId)
+        {
+            int ContactVerificationStatusId = (int)ContactVerificationStatusEnum.NOTVERIFIED;
+            if (!string.IsNullOrEmpty(contactVerificationId))
+            {
+                ContactVerificationStatusId = Convert.ToInt32(contactVerificationId);
+            }
+            return ContactVerificationStatusId;
+        }
 
         /// <summary>
         /// This method is used for adding Account Status to Duplicate Account Details Dataset.
@@ -3320,18 +3429,10 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// Sync player details after new enrollemnt
         /// </summary>
-        /// <param name="objEnrollmentSpyder"></param>
-        private static void SyncPlayerAfterEnrollment(EnrollmentSpyder objEnrollmentSpyder)
+        /// <param name="objEnrollmentDto"></param>
+        private static void SyncPlayerAfterEnrollment(EnrollmentDto objEnrollmentDto)
         {
-            // Sync player details after new enrollment
-            if (objEnrollmentSpyder.IsSpyderServiceEnabled && objEnrollmentSpyder.BorrowedPropertyId != objEnrollmentSpyder.EnrolledPropertyId) // Spyder service is enabled and borrowed property is not same as hybrid property
-            {
-                EnrollmentDAL.SyncPlayerAfterUpdate(objEnrollmentSpyder.PlayerId, objEnrollmentSpyder.UniversalPlayerID, objEnrollmentSpyder.EnrolledPropertyId); //push enrollment for hybrid property
-            }
-            else if (!objEnrollmentSpyder.IsSpyderServiceEnabled)
-            {
-                EnrollmentDAL.SyncPlayerAfterUpdate(objEnrollmentSpyder.PlayerId, objEnrollmentSpyder.UniversalPlayerID, objEnrollmentSpyder.EnrolledPropertyId); //push enrollment for ATI Property
-            }
+            EnrollmentDAL.SyncPlayerAfterUpdate(objEnrollmentDto.PlayerId, objEnrollmentDto.UniversalPlayerID, objEnrollmentDto.EnrolledPropertyId);
         }
 
         /// <summary>
@@ -3905,7 +4006,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// Ignores the and save.
         /// </summary>
-        public void IgnoreAndSave()
+        public void IgnoreAndSave(List<PlayerAddress> playerAddresses = null, List<PlayerEmail> playerEmails = null)
         {
             try
             {
@@ -3913,6 +4014,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (Session["IsEnroll"] != null && Session["IsEnroll"].ToString() == "True")
                 {
+                    SetUserControlData(playerAddresses, playerEmails);
                     bool isUpdate = false;
                     SessionInfo _objSessionInfo;
                     string universalPlayerId = string.Empty;
@@ -3927,8 +4029,8 @@ namespace ATI.Loyalty.WebApp
                     var global = pnlGlobalPreference.Controls.OfType<ucGlobalPreference>().FirstOrDefault();
                     var ds = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session[DEFAULTPROP]));
 
-                    EnrollmentSpyder objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);
-                    PlayerId = objEnrollmentSpyder.PlayerId;
+                    EnrollmentDto objEnrollmentDto = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);
+                    PlayerId = objEnrollmentDto.PlayerId;
 
                     if (!string.IsNullOrEmpty(universalPlayerId))
                         UniversalPlayerId = string.Empty;
@@ -3936,32 +4038,17 @@ namespace ATI.Loyalty.WebApp
                     if (string.IsNullOrEmpty(UniversalPlayerId))
                         UniversalPlayerId = universalPlayerId;
 
-                    bool isSpyderServiceEnabled = false;
-                    DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(SPYDERSERVICE);
-                    if (dsConfig != null && dsConfig.Tables[0].Rows.Count > 0)
-                        isSpyderServiceEnabled = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString() == Y ? true : false;
-
                     if (PlayerId == 0 && string.IsNullOrEmpty(UniversalPlayerId))
                     {
                         string errorMessages = string.Empty;
                         ResetPopupPanel();
-                        if (isSpyderServiceEnabled)
-                        {
-                            errorMessages = objEnrollmentSpyder.ErrorDescription ?? SPYDERSERVICEERROR;
-                            Label3.Text = SPYDERSERVICEERROR + " The error message is: ";
-                        }
-                        else
-                        {
-                            errorMessages = objEnrollmentSpyder.ErrorDescription ?? SOMETHINGWENTWRONG;
-                            Label3.Text = ENROLLMENTERROR_NORMAL;
-                        }
-
+                        errorMessages = objEnrollmentDto.ErrorDescription ?? SOMETHINGWENTWRONG;
+                        Label3.Text = ENROLLMENTERROR_NORMAL;
                         btnEnrollOnly.Focus();
-
-                        lblSpyderMessage.Text = errorMessages;
-                        wdwNotificationSpyder.Header.CaptionText = NOTIFICATION;
-                        wdwNotificationSpyder.InitialLocation = DialogWindowPosition.Centered;
-                        wdwNotificationSpyder.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                        lblEnrollMessage.Text = errorMessages;
+                        wdwNotificationEnroll.Header.CaptionText = NOTIFICATION;
+                        wdwNotificationEnroll.InitialLocation = DialogWindowPosition.Centered;
+                        wdwNotificationEnroll.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
                     }
                     else
                     {
@@ -4076,20 +4163,8 @@ namespace ATI.Loyalty.WebApp
                         }
                         else
                         {
-                            SyncPlayerAfterEnrollment(objEnrollmentSpyder);
+                            SyncPlayerAfterEnrollment(objEnrollmentDto);
                         }
-
-                        //If Spyder returning Universal PlayerID < 9 DIGITS - #9095 - BOYD - WebApp - Enroll New Player: Tier Image is not visible on dashboard
-                        //if (UniversalPlayerId.Trim().Length < 9)
-                        //{
-                        //    int count = 9 - UniversalPlayerId.Trim().Length;
-                        //    int i = 0;
-                        //    while (i < count)
-                        //    {
-                        //        UniversalPlayerId = ZERO + UniversalPlayerId;
-                        //        i++;
-                        //    }
-                        //}
 
                         Session[STRUNIVID] = UniversalPlayerId;
                         Session[PLAYERID] = PlayerId.ToString();
@@ -4127,6 +4202,60 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(IGNORE_SAVE, ENROLLNEWPLAYER, ex.Message);
+            }
+        }
+
+        private void SetUserControlData(List<PlayerAddress> playerAddresses = null, List<PlayerEmail> playerEmails = null)
+        {
+            try
+            {
+                ContactVerificationStatusDAL contactVerificationStatusDAL = new ContactVerificationStatusDAL();
+                List<ContactVerificationStatus> contactVerificationStatuses = contactVerificationStatusDAL.GetAllContactVerificationStatus();
+                var contactVerificationStatus = contactVerificationStatuses.Where(x => x.Id == (int)ContactVerificationStatusEnum.VERIFIED).FirstOrDefault();
+
+                var addresses = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
+                if(addresses != null && addresses.Count > 0 && playerAddresses != null)
+                {
+                    foreach(var playerAddress in playerAddresses)
+                    {
+                        var addressUserControl = addresses.Where(x => x.ID.Equals(playerAddress.ReferenceNumber, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        if(addressUserControl != null)
+                        {                            
+                            if (playerAddress.ContactVerificationStatusId == contactVerificationStatus.Id)
+                            {
+                                addressUserControl.AddressLine1.Text = playerAddress.Address1;
+                                addressUserControl.AddressLine2.Text = playerAddress.Address2;
+                                addressUserControl.City.Text = playerAddress.City;
+                                addressUserControl.ZipCode.Text = playerAddress.ZipCode;
+                                addressUserControl.ZipPlusFour.Text = playerAddress.ZipPlusFour;
+                                addressUserControl.State.SelectedValue = playerAddress.StateCodeID.ToString();
+                                addressUserControl.Country.SelectedValue = playerAddress.CountryCodeID.ToString();
+                            }
+                            addressUserControl.HdnContactVerificationId.Value = playerAddress.ContactVerificationStatusId.ToString();
+                        }
+                    }
+                }
+
+                var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
+                if (emails != null && emails.Count > 0 && playerEmails != null)
+                {
+                    foreach (var playerEmail in playerEmails)
+                    {                        
+                        var emailUserControl = emails.Where(x => x.ID.Equals(playerEmail.ReferenceNumber, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                        if (emailUserControl != null)
+                        {
+                            if(playerEmail.ContactVerificationStatusId == contactVerificationStatus.Id)
+                            {
+                                emailUserControl.EmailAddress.Text = playerEmail.EmailAddress;
+                            }
+                            emailUserControl.HdnContactVerificationId.Value = playerEmail.ContactVerificationStatusId.ToString();
+                        }
+                    }
+                }
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -4315,6 +4444,7 @@ namespace ATI.Loyalty.WebApp
                             lastKey = Guid.NewGuid();
                             if (pnlAddress.Visible)
                             {
+                                PlayerAddressesViewState = address;
                                 var addressPropertyIDList = new Dictionary<Guid, long>();
                                 foreach (var addr in address)
                                 {
@@ -4366,6 +4496,7 @@ namespace ATI.Loyalty.WebApp
                                     AddressIds.Clear();
                                     if (addresses.Count > 0)
                                     {
+                                        PlayerAddressesViewState = addresses;
                                         foreach (var addr in addresses)
                                         {
                                             var userContAdd = new ucPlayerAddress();
@@ -4486,6 +4617,7 @@ namespace ATI.Loyalty.WebApp
                             }
                             if (emails.Count > 0)
                             {
+                                PlayerEmailAddressesViewState = emails;
                                 foreach (var email in emails)
                                 {
                                     tempList = EmailList;
@@ -5485,8 +5617,8 @@ namespace ATI.Loyalty.WebApp
             LoggingManager.WriteInfo("Entered to check the duplicate criteria.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
             CheckDuplicateCriteria();
             LoggingManager.WriteInfo("Duplicate criteria check finished.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
-        }
+        }        
 
-    }
+    }    
 }
 

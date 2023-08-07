@@ -40,12 +40,14 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using CommonAuthentication = ATI.Loyalty.Common.Authentication;
 using BO = Ati.Buckets.Models.BO;
 using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 using Model = ATI.Loyalty.Common.Shared.WPFCommonSupport.Models;
 using PropertyInfo = ATI.Loyalty.Lite.Entity.PropertyInfo;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
+using ATI.EAPI.Entities.Verification;
 
 namespace ATI.Loyalty.Lite.Client.Manager
 {
@@ -136,6 +138,8 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// Not Applicable
         /// </summary>
         private const string NOT_APPLICABLE = "N/A";
+
+        private const string YES = "Y";
         #endregion
 
         private static List<EbBucketStore.Currencies> _currencyCollection;
@@ -1315,6 +1319,16 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
         }
 
+        public static List<PlayerGroupParticipationFlags> PlayerGroupParticipationFlags { get; set; } = new List<PlayerGroupParticipationFlags>();
+
+        #region " Contact Verification "
+
+        public static List<PlayerAddress> PlayerAddresses { get; set; } = new List<PlayerAddress>();
+        public static List<PlayerEmail> PlayerEmails { get; set; } = new List<PlayerEmail>();
+        public static List<ContactVerificationResponse> ContactVerificationResponses { get; set; } = new List<ContactVerificationResponse>();
+
+        #endregion
+
         #region  // Enum OverRideType 
         /// <summary>
         /// Enum OverRideType
@@ -1458,7 +1472,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();
 
         public static bool IsIdImageScanEnabled { get; set; } = false;
-        
+
         public static List<Offer> allOffer { get; set; }
 
         /// <summary>
@@ -6285,7 +6299,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteService.UpdateContactInformationAddress(address);
+                result = ATILoyaltyLiteService.UpdateContactInformationAddress(address, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -6305,7 +6319,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteService.InsertContactInformationAddress(address);
+                result = ATILoyaltyLiteService.InsertContactInformationAddress(address, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -6313,6 +6327,19 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             return result;
         }
+
+        private static bool GetEnableContactVerification()
+        {
+            bool isEnabled = false;
+            var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
+            if (enableContactVerification != null
+                && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
+            {
+                isEnabled = true;
+            }
+            return isEnabled;
+        }
+
         /// <summary>
         /// Updates the contact information email.
         /// </summary>
@@ -6325,7 +6352,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteService.UpdateContactInformationEmail(email);
+                result = ATILoyaltyLiteService.UpdateContactInformationEmail(email, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -6345,7 +6372,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteService.InsertContactInformationEmail(email);
+                result = ATILoyaltyLiteService.InsertContactInformationEmail(email, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -7349,7 +7376,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long addressId = 0;
             try
             {
-                addressId = ATILoyaltyLiteService.UpdateAddress(address);
+                addressId = ATILoyaltyLiteService.UpdateAddress(address, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -7370,7 +7397,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long addressId = 0;
             try
             {
-                addressId = ATILoyaltyLiteService.InsertAddress(address);
+                addressId = ATILoyaltyLiteService.InsertAddress(address, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -7525,7 +7552,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long emailId = 0;
             try
             {
-                emailId = ATILoyaltyLiteService.UpdateEmail(email);
+                emailId = ATILoyaltyLiteService.UpdateEmail(email, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -7546,7 +7573,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long emailId = 0;
             try
             {
-                emailId = ATILoyaltyLiteService.InsertEmail(email);
+                emailId = ATILoyaltyLiteService.InsertEmail(email, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -8248,7 +8275,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// DataSet.
         /// </returns>
-        public DataSet GetScanDataByKey(string ScanDataKey,long propertyId)
+        public DataSet GetScanDataByKey(string ScanDataKey, long propertyId)
         {
             DataSet returnValue = new DataSet();
             try
@@ -10814,7 +10841,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             catch (Exception ex)
             {
-                logEvent(LogLevel.ERROR, $"Error in Client Manager { MethodBase.GetCurrentMethod().Name} :: " + ex);
+                logEvent(LogLevel.ERROR, $"Error in Client Manager {MethodBase.GetCurrentMethod().Name} :: " + ex);
             }
 
             return totalBalance;
@@ -10830,7 +10857,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             catch (Exception ex)
             {
-                logEvent(LogLevel.ERROR, $"Error in Client Manager { MethodBase.GetCurrentMethod().Name} :: " + ex);
+                logEvent(LogLevel.ERROR, $"Error in Client Manager {MethodBase.GetCurrentMethod().Name} :: " + ex);
             }
 
             return bucketViewBalance;
@@ -10854,7 +10881,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return ATILoyaltyLiteService.GetPropertyGamingDate(propertyId, dateTimeOffset);
         }
 
-        public static List<ATI.Loyalty.Common.Authentication.ActiveDirectoryGroupInfo> GetActiveDirectoryGroups()
+        public static List<CommonAuthentication.ActiveDirectoryGroupInfo> GetActiveDirectoryGroups()
         {
             return ATILoyaltyLiteService.GetActiveDirectoryGroups();
         }
@@ -11292,6 +11319,11 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return ATILoyaltyLiteService.GetPropertyTimeZoneInfo(propertyId);
         }
 
+        public DateTimeOffset? GetPropertyTimeZoneDate(string timeZone, DateTime dateTime)
+        {
+            return ATILoyaltyLiteService.GetPropertyTimeZoneDate(timeZone, dateTime);
+        }
+
         public void PublishMessageToOutbound(DataSet ds)
         {
             ATILoyaltyLiteService.PublishMessageToOutbound(ds, LoggedInUserId);
@@ -11352,7 +11384,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             DataSet ds = new DataSet();
             try
             {
-                ds = ATILoyaltyLiteService.RemoveOfferFromMultiPlePlayers(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource, ipAddress, comment,reasonId ,overrideTypeId);
+                ds = ATILoyaltyLiteService.RemoveOfferFromMultiPlePlayers(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource, ipAddress, comment, reasonId, overrideTypeId);
             }
             catch (Exception ex)
             {
@@ -11360,6 +11392,48 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
 
             return ds;
+        }
+
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        {
+            List<PlayerGroupParticipationFlags> result = new List<PlayerGroupParticipationFlags>();
+            try
+            {
+                result = ATILoyaltyLiteService.GetPlayerGroupParticipationFlags(playerId, todayDate);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerGroupParticipationFlags :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        public List<ContactVerificationResponse> GetSugguestedContactsFromAPI(List<VerificationQueryParams> verificationQueryParams)
+        {
+            List<ContactVerificationResponse> response = new List<ContactVerificationResponse>();
+            try
+            {
+                response = ATILoyaltyLiteService.GetSugguestedContactsFromAPI(LoggedInUserId, verificationQueryParams)?.ToList();
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetSugguestedContactsFromAPI :: " + ex.ToString());
+            }
+            return response;
+        }
+
+        public List<ContactVerificationStatus> GetContactVerificationStatus()
+        {
+            List<ContactVerificationStatus> result = new List<ContactVerificationStatus>();
+            try
+            {
+                result = ATILoyaltyLiteService.GetContactVerificationStatus();
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetContactVerificationStatus :: " + ex.ToString());
+            }
+            return result;
         }
     }
 
@@ -11392,7 +11466,21 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// All
         /// </summary>
         ALL = 6,
-
     };
 
+    public enum ContactVerificationStatusEnum
+    {
+        /// <summary>
+        /// The notverified
+        /// </summary>
+        NOTVERIFIED = 1,
+        /// <summary>
+        /// The verified
+        /// </summary>
+        VERIFIED = 2,
+        /// <summary>
+        /// The ignored
+        /// </summary>
+        IGNORED = 3
+    };
 }

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.ComponentModel;
 
-namespace HA.Mohegan.Lounge.ViewModel
+namespace ATI.Mohegan.Doorman.ViewModel
 {
     public class CardedUserVM : INotifyPropertyChanged
     {

@@ -1,4 +1,4 @@
-﻿<Application x:Class="HA.HALo.Lounge.Client.App"
+<Application x:Class="ATI.Loyalty.Doorman.Client.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml" Startup="Application_Startup" Exit="Application_Exit"
@@ -992,7 +992,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        <Style x:Key="stlBtnVoidLoungeVisit" TargetType="Button" BasedOn="{StaticResource stlBtnGlobal}">
+        <Style x:Key="stlBtnVoidDoormanVisit" TargetType="Button" BasedOn="{StaticResource stlBtnGlobal}">
             <Setter Property="Height" Value="40"></Setter>
             <Setter Property="Width" Value="120"></Setter>
             <Setter Property="Margin" Value="5"></Setter>
@@ -1002,10 +1002,10 @@
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Grid x:Name="PinPadCancel" Margin="0">
                             <Grid x:Name="PinPadCancelOff" >
-                                <Image Source="Assets\buttonVoidLounge_off.png" />
+                                <Image Source="Assets\buttonVoidDoorman_off.png" />
                             </Grid>
                             <Grid x:Name="PinPadCancelON">
-                                <Image  Source="Assets\buttonVoidLounge_on.png" />
+                                <Image  Source="Assets\buttonVoidDoorman_on.png" />
                             </Grid>
                             <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
                         </Grid>

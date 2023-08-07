@@ -11,6 +11,10 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
+using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
+using System.Data.OleDb;
+using System.Transactions;
+using System.Windows;
 
 namespace BUSINESS.DAL
 {
@@ -160,7 +164,7 @@ namespace BUSINESS.DAL
                         tour.OperatorAddress = dtTourDetails.Rows[0]["OperatorAddress"] == DBNull.Value ? string.Empty : dtTourDetails.Rows[0]["OperatorAddress"].ToString();
                         tour.CarrierAddress = dtTourDetails.Rows[0]["CarrierAddress"] == DBNull.Value ? string.Empty : dtTourDetails.Rows[0]["CarrierAddress"].ToString();
                         tour.TourScheduleStatus = dtTourDetails.Rows[0]["TourScheduleStatus"] == DBNull.Value ? true : Convert.ToBoolean(dtTourDetails.Rows[0]["TourScheduleStatus"]);
-
+                        
                         tour.ConfirmationNumber = tourID;
                         if (dsTourDetails.Tables.Count > 1)
                         {
@@ -175,7 +179,8 @@ namespace BUSINESS.DAL
                                         BenefitId = row["BenefitID"] == DBNull.Value ? 0 : (long)row["BenefitID"],
                                         BenefitType = Convert.ToChar(row["BenefitType"]),
                                         BenefitName = row["BenefitName"] == DBNull.Value ? string.Empty : row["BenefitName"].ToString(),
-                                    });
+                                        BucketViewID = row["BucketViewID"] == DBNull.Value ? 0 : int.Parse(row["BucketViewID"].ToString())
+                                });
                                 }
                             }
                         }
@@ -196,6 +201,7 @@ namespace BUSINESS.DAL
                                     playerDetails.City = row["City"] == DBNull.Value ? string.Empty : row["City"].ToString();
                                     playerDetails.State = row["State"] == DBNull.Value ? string.Empty : row["State"].ToString();
                                     playerDetails.Tier = row["TierName"] == DBNull.Value ? string.Empty : row["TierName"].ToString();
+                                    playerDetails.GroupName = row["GroupName"] == DBNull.Value ? string.Empty : row["GroupName"].ToString();
                                     playerDetails.CardNumber = row["CardNumber"] == DBNull.Value ? string.Empty : row["CardNumber"].ToString();
                                     playerDetails.ZipCode = row["ZipCode"] == DBNull.Value ? string.Empty : row["ZipCode"].ToString();
                                     playerDetails.Country = row["Country"] == DBNull.Value ? string.Empty : row["Country"].ToString();
@@ -236,6 +242,7 @@ namespace BUSINESS.DAL
             db.AddInParameter(dbCommand, "@AdCoOp", DbType.Decimal, tour.AdCoOp);
             db.AddInParameter(dbCommand, "@Meals", DbType.Decimal, tour.Meals);
             db.AddInParameter(dbCommand, "@OtherDebt", DbType.Decimal, tour.OtherDebt);
+            db.AddInParameter(dbCommand, "@BucketViewID", DbType.Int32, tour.Benefits[0].BucketViewID);
 
 
             try
@@ -669,6 +676,59 @@ namespace BUSINESS.DAL
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return compBucketViewsMapping;
+        }
+        public bool AddGroupsToTour(List<int> groupMasterIds, long tourId, int userId, long? menuId)
+        {
+            int result = -1;
+            List<int> groups = new List<int>();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            SqlDatabase database = new SqlDatabase(db.ConnectionString);
+
+            var dbCommand = db.GetStoredProcCommand("[BUS].[usp_PlayerGroupTour_mrg]");
+            var tGroupMasterID = new DataTable();
+            tGroupMasterID.Columns.Add("GroupMasterID", typeof(int));
+
+            if (groupMasterIds.Any())
+            {
+                foreach (var groupid in groupMasterIds)
+                {
+                    var tGroupMasterIDRow = tGroupMasterID.NewRow();
+                    tGroupMasterIDRow["GroupMasterID"] = groupid;
+                    tGroupMasterID.Rows.Add(tGroupMasterIDRow);
+                }
+            }
+
+            database.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourId);
+            database.AddInParameter(dbCommand, "@UserId", DbType.Int32, userId);
+            if (menuId.HasValue)
+                database.AddInParameter(dbCommand, "@MenuID", DbType.Int64, menuId);
+
+            database.AddInParameter(dbCommand, "@GroupMasterIDs", SqlDbType.Structured, tGroupMasterID);
+
+            try
+            {
+
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    using (dbCommand)
+                    {
+                        result = database.ExecuteNonQuery(dbCommand);
+
+                    }
+
+                    scope.Complete();
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("createFunctionGroup", "ScheduledTourDal", ex.Message);
+            }
+
+            return result > 0;
+
         }
     }
 }

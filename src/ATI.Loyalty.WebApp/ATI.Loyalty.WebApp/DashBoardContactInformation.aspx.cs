@@ -24,6 +24,8 @@ using System.Reflection;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Utility;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using ATI.Loyalty.WebApp.Entity.Enums;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -80,6 +82,10 @@ namespace ATI.Loyalty.WebApp
                                                                                   { AppConstants.Social,AppConstants.Lnk_Social},
                                                                                   { AppConstants.SMS,AppConstants.Lnk_SMS}
                                                                                  };
+
+
+        private const string ContactVerificationColumn = "ContactVerificationStatusId";
+
         #endregion
 
         #region Variables & Objects
@@ -109,6 +115,10 @@ namespace ATI.Loyalty.WebApp
             if (Session[AppConstants.User_SessionData] != null)
             {
                 _objSessionInfo = (SessionInfo)Session[AppConstants.User_SessionData];
+            }
+            if (Session[GlobalConstants.PLAYERID] == null)
+            {
+                Response.Redirect("Home.aspx", true);
             }
             objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(groupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
             if (objGroupPermissionInfo.VIEWCONTACTINFORMATION)
@@ -192,6 +202,76 @@ namespace ATI.Loyalty.WebApp
 
         #region Contact Tabs
 
+        protected void wdgPhysicalAddress_InitializeRow(object sender, RowEventArgs e)
+        {
+            Int64 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
+
+            wdgPhysicalAddress.Columns[ContactVerificationColumn].Hidden = !StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION;
+
+            if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+            {
+                List<PlayerAddress> listPlayerAdd = UpdateContactInformationDAL.GetPlayerAddress(playerId);                
+                foreach (GridRecord rec in wdgPhysicalAddress.Rows)
+                {
+                    try
+                    {
+                        var contactVerificationStatus = (ImageButton)rec.Items[10]?.FindControl("ContactStatusButton");
+                        if (contactVerificationStatus != null) 
+                        {
+                            if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION     
+                                && Convert.ToInt16(listPlayerAdd[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                            {
+                                contactVerificationStatus.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
+                                contactVerificationStatus.ToolTip = ContactVerificationConstant.VerifedToolTip;
+                            }
+                            else
+                            {
+                                contactVerificationStatus.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
+                                contactVerificationStatus.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                    }                    
+                }
+            }
+        }
+        protected void WdgEmailAddress_InitializeRow(object sender, RowEventArgs e)
+        {
+            WdgEmailAddress.Columns[ContactVerificationColumn].Hidden = !StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION;
+
+            if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
+            {
+                List<PlayerEmail> listPlayerEmail = UpdateContactInformationDAL.GetAllEmail(_universalPlayerId);
+                foreach (GridRecord rec in WdgEmailAddress.Rows)
+                {
+                    try
+                    {
+                        var contactVerificationStatus = (ImageButton)rec.Items[5].FindControl("ContactStatusButton");
+                        if (contactVerificationStatus != null)
+                        {
+                            if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION    
+                                && Convert.ToInt16(listPlayerEmail[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                            {
+                                contactVerificationStatus.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
+                                contactVerificationStatus.ToolTip = ContactVerificationConstant.VerifedToolTip;
+                            }
+                            else
+                            {
+                                contactVerificationStatus.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
+                                contactVerificationStatus.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                    }
+            }
+            }
+        }
         private void BindPhysicalAddress()
         {
             try
@@ -1005,6 +1085,7 @@ namespace ATI.Loyalty.WebApp
                 foreach (ListItem li in chkPlayerStatus.Items)
                 {
                     if (li.Text == NEW_FLAGTYPENAME && li.Selected)
+                        Session["IsCloseButton"] = null;
                         Response.Redirect($"PlayerDashBoard.aspx?UPlayerId={Session[GlobalConstants.UniversalPlayerId_Str]}&PlayerId={Session[GlobalConstants.PLAYER_ID]}");
                 }
 

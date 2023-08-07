@@ -6,7 +6,7 @@ using System.ServiceProcess;
 using System.ServiceModel;
 using System.ServiceModel.Description;
 
-namespace HA.HALo.Lounge.Service
+namespace ATI.Loyalty.Doorman.Service
 {
     class Program
     {
@@ -14,7 +14,7 @@ namespace HA.HALo.Lounge.Service
         {
             if (args != null && args.Length > 0 && args[0] == @"/C")
             {
-                LoungeAppService mhService = new LoungeAppService();
+                DoormanAppService mhService = new DoormanAppService();
                 mhService.StartEngine();
 
                 Console.WriteLine("Service is host at " + DateTime.Now.ToString());
@@ -26,7 +26,7 @@ namespace HA.HALo.Lounge.Service
                 ServiceBase[] ServicesToRun;
                 ServicesToRun = new ServiceBase[] 
 			        { 
-				        new LoungeAppService() 
+				        new DoormanAppService() 
 			        };
                 ServiceBase.Run(ServicesToRun);
             }

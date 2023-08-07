@@ -297,27 +297,6 @@ namespace ATI.Loyalty.WebApp
             return returnImage;
         }
 
-        protected void btnShowWebCam_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                var one = DataMagineDAL.GetLastImage(hidEnrollID.Value, DataMagineDAL.DMDocType.webcam, 200);
-                if (one != null)
-                {
-                    hidHead.Value = ATI.Loyalty.Doorman.Common.Utility.Byte2Image(one);
-                    Imgscanpicture.ImageUrl = hidHead.Value;
-                }
-                else
-                {
-                    lblStatus.Text = "Image is not available";
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("btnShowWebCam_Click", "Enroll Player Page", ex.Message);
-            }
-        }
-
         /// <summary>
         /// Method is used to provide if client is connected to secure connection Or Not
         /// </summary>

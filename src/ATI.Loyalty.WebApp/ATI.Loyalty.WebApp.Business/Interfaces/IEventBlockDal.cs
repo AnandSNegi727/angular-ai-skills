@@ -1,7 +1,8 @@
+using ATI.Loyalty.WebApp.Entity;
+using Entity;
 using System;
 using System.Collections.Generic;
-using Entity;
-using ATI.Loyalty.WebApp.Entity;
+using System.Data.SqlClient;
 
 namespace BUSINESS.Interfaces
 {
@@ -23,9 +24,11 @@ namespace BUSINESS.Interfaces
         /// <summary>
         /// Gets the event block detail.
         /// </summary>
-        /// <param name="eventScheduleBlockId">The event schedule block identifier.</param>
+        /// <param name="eventScheduleBlockId"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        List<EventBlockDetail> GetEventBlockDetail(long eventScheduleBlockId);
+        List<EventBlockDetail> GetEventBlockDetail(long eventScheduleBlockId, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null);
         /// <summary>
         /// Updates the event block.
         /// </summary>
@@ -35,22 +38,25 @@ namespace BUSINESS.Interfaces
         /// <summary>
         /// Updates the wait list status.
         /// </summary>
-        /// <param name="eventScheduleId">The event schedule identifier.</param>
-        /// <param name="AllocationStatusID">The allocation status identifier.</param>
-        /// <param name="PlayerIDs">The player i ds.</param>
-        /// <param name="UpdatedBy">The updated by.</param>
-        /// <param name="defaultPropertyID">The default property identifier.</param>
+        /// <param name="eventScheduleId"></param>
+        /// <param name="AllocationStatusID"></param>
+        /// <param name="PlayerIDs"></param>
+        /// <param name="UpdatedBy"></param>
+        /// <param name="transactionId"></param>
+        /// <param name="groupMasterIds"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        decimal UpdateWaitListStatus(long eventScheduleId, long AllocationStatusID, string PlayerIDs, string UpdatedBy, long? transactionId = null);
+        decimal UpdateWaitListStatus(long eventScheduleId, long AllocationStatusID, List<long> PlayerIDs, string UpdatedBy, long? transactionId = null, List<int> groupMasterIds = null, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null);
         /// <summary>
         /// Determines whether [is block allocation seat available] [the specified request count].
         /// </summary>
-        /// <param name="RequestCount">The request count.</param>
-        /// <param name="eventScheduleBlockId">The event schedule block identifier.</param>
-        /// <returns>
-        ///   <c>true</c> if [is block allocation seat available] [the specified request count]; otherwise, <c>false</c>.
-        /// </returns>
-        bool IsBlockAllocationSeatAvailable(int RequestCount, long eventScheduleBlockId);
+        /// <param name="RequestCount"></param>
+        /// <param name="eventScheduleBlockId"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
+        /// <returns></returns>
+        bool IsBlockAllocationSeatAvailable(int RequestCount, long eventScheduleBlockId, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null);
 
         /// <summary>
         /// Get event blocks for player

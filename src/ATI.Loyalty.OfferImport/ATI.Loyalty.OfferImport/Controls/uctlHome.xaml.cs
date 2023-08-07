@@ -71,7 +71,7 @@ namespace ATI.Loyalty.OfferImport.Controls
                 RdPreBulk.IsChecked = false;
                 RdNewBulk.IsChecked = true;
                 LblUpdate.Visibility = CboBatchId.Visibility = StkBulkInformation.Visibility = Visibility.Collapsed;
-                BatchIdTextBox.Visibility = StcNext.Visibility = Visibility.Visible;
+                BatchIdTextBox.Visibility = StcNext.Visibility = Visibility.Visible;             
                 App.IsNewUpload = true;
             }
             catch (Exception ex)
@@ -191,6 +191,7 @@ namespace ATI.Loyalty.OfferImport.Controls
                 LblFilePath.Text = string.Empty;
                 StcNext.Visibility = StkBulkUpdateTypeSelection.Visibility = StkHeader.Visibility = StkBulkInformation.Visibility = Visibility.Visible;
                 StkBulkUpdateTypeSelection.IsHitTestVisible = true;
+                App.RunId = 0;
                 rdNewBulk_Click(null, null);
             }
             catch (Exception ex)

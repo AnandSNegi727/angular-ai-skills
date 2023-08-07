@@ -17,6 +17,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using static ATI.Loyalty.Lite.Entity.Constants;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -31,6 +32,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// The is credit or limited
         /// </summary>
         private bool IsCreditOrLimited = false;
+        private const string YES = "Y";
+
+        public byte VerificationStatusId { get; set; }
+        public long HdnEmailPrimaryID { get => hdnEmailPrimaryID; }
+
         public uctlPlayerEmail()
         {
             InitializeComponent();
@@ -202,7 +208,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 else
                 {
-                    if(!string.IsNullOrEmpty(txtEmailAddress.Text))
+                    if (!string.IsNullOrEmpty(txtEmailAddress.Text))
                     {
                         if (FormValidator.IsDropdownSelected(TypeComboBox, lbl, "Email Type"))
                         {
@@ -237,15 +243,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
 
-            if (StatusComboBox.SelectedItem != null 
-                && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") 
+            if (StatusComboBox.SelectedItem != null
+                && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5")
                 && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
             {
                 var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
                 sb.Append(string.Format("{0}", msg));
             }
-            if (StatusComboBox.SelectedItem != null 
-                && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4") 
+            if (StatusComboBox.SelectedItem != null
+                && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4")
                 && !string.IsNullOrEmpty(txtEmailAddress.Text))
             {
                 sb.Append(string.Format("{0}", $",{StatusComboBox.Text} status cannot have Email account."));
@@ -297,6 +303,34 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 StatusComboBox.SelectedValue = Convert.ToString(objEmail.ContactStatusTypeID);
                 chkOptin.IsChecked = Convert.ToBoolean(objEmail.OptIn);
                 Preferred.IsChecked = Convert.ToBoolean(objEmail.Preferred);
+                if (ClientManager.EnrollmentMode == "edit")
+                {
+                    var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
+                    if (enableContactVerification != null && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        List<ContactVerificationStatus> contactVerificationStatus = clientManager.GetContactVerificationStatus();
+                        var status = contactVerificationStatus.Where(x => x.ContactVerificationStatusID == objEmail.ContactVerificationStatusID)?.FirstOrDefault();
+
+                        if (status != null)
+                        {
+                            if (status.ContactVerificationStatusID == (int)ContactVerificationStatusEnum.VERIFIED)
+                            {
+                                NotVerifiedImg.Visibility = Visibility.Hidden;
+                                VerifiedImg.Visibility = Visibility.Visible;
+                                VerifiedLbl.Visibility = Visibility.Visible;
+                                VerifiedImg.ToolTip = VerifiedLbl.ToolTip = ContactVerificationConstant.VerifedToolTip;
+                            }
+                            else
+                            {                                
+                                VerifiedImg.Visibility = Visibility.Hidden;
+                                NotVerifiedImg.Visibility = Visibility.Visible;
+                                NotVerifiedLbl.Visibility = Visibility.Visible;
+                                NotVerifiedImg.ToolTip = NotVerifiedLbl.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                            }
+                            VerificationStatusId = status.ContactVerificationStatusID;
+                        }
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -304,15 +338,34 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
+        public void BindVerifiedEmail(PlayerEmail objEmail)
+        {
+            try
+            {
+                VerificationStatusId = objEmail.ContactVerificationStatusID;
+                if (VerificationStatusId == (byte)ContactVerificationStatusEnum.VERIFIED)
+                {
+                    txtEmailAddress.Text = Convert.ToString(objEmail.EmailAddress);
+                }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in BindVerifiedEmail. -->" + ex.Message);
+            }
+        }
+
+
         /// <summary>
         /// Saves the specified player identifier.
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <returns></returns>
-        public bool Save(long playerId)
+        public bool Save(long playerId, byte verificationStatusId = (byte)ContactVerificationStatusEnum.NOTVERIFIED)
         {
             bool result = false;
             long EnrollmentemailId = 0;
+            verificationStatusId = verificationStatusId == 0 ? (byte)ContactVerificationStatusEnum.NOTVERIFIED : verificationStatusId;
+
             try
             {
                 if (Convert.ToString(lblhidnvalue.Content) != "delete")
@@ -331,6 +384,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     playerEmail.TransactionDate = DateTime.Now;
                     playerEmail.BadEmail = StatusComboBox.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
                     playerEmail.ExcludeEmail = StatusComboBox.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
+                    playerEmail.ContactVerificationStatusID = verificationStatusId;
                     if (stkOptPreferred.IsVisible)
                     {
                         playerEmail.Preferred = Convert.ToBoolean(Preferred.IsChecked);
@@ -374,6 +428,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             return result;
         }
+
+        public PlayerEmail GetPlayerEmail(string controlName = "")
+        {
+            PlayerEmail objPlayerEmail = new PlayerEmail();
+
+            if (!controlName.IsNullOrEmpty()) objPlayerEmail.ControlName = controlName;
+            objPlayerEmail.EmailTypeDesc = ((Entity.EmailType)TypeComboBox.SelectedItem).EmailTypeDesc;
+            objPlayerEmail.EmailAddress = txtEmailAddress.Text;
+
+            objPlayerEmail.ContactVerificationStatusID = VerificationStatusId;
+            objPlayerEmail.ID = hdnEmailPrimaryID;
+            return objPlayerEmail;
+        }
+
+        public bool IsEmailChanged(long playerId)
+        {
+            var playerEmail = clientManager.GetEmail(playerId, hdnEmailPrimaryID)?.FirstOrDefault();
+            if (playerEmail == null) return false;
+            return (playerEmail.EmailAddress != txtEmailAddress.Text);
+        }
+
         private void Preferred_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
             var radioButton = sender as RadioButton;
@@ -443,11 +518,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     ide.UserID = ClientManager.LogedInUser;
                     ide.AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
                     ide.TransactionDate = DateTime.Now;
-                    
+
                     var isPreferred = lstObjPlayerInfo.Any(x => x.ID == ide.ID && x.Preferred == true);
-                    
+
                     clientManager.DeleteEmail(ide);
-                    
+
                     if (isPreferred)
                     {
                         var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadEmail && !p.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();

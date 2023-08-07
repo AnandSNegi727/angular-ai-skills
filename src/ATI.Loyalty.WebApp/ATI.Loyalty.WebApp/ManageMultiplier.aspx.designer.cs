@@ -267,6 +267,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.CheckBox chkByUserGroup;
 
         /// <summary>
+        /// ddlGroups control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomDataList ddlGroups;
+
+        /// <summary>
         /// ddlUserGroup control.
         /// </summary>
         /// <remarks>
@@ -274,6 +283,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlUserGroup;
+
+        /// <summary>
+        /// btnAddRemoveGroup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAddRemoveGroup;
 
         /// <summary>
         /// lnkManageGroup control.
@@ -787,6 +805,33 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnDialogOK;
+
+        /// <summary>
+        /// uc_GroupSearchView control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_GroupSearchView uc_GroupSearchView;
+
+        /// <summary>
+        /// btnCancelGroupPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnCancelGroupPopup;
+
+        /// <summary>
+        /// btnSelect control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnSelect;
 
         /// <summary>
         /// hidDateFormat control.

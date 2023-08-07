@@ -1,3 +1,4 @@
+using Api.ResponseModel;
 using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
@@ -5,11 +6,14 @@ using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.Enums.Bucket;
 using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Reflection;
 using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp.Utils
@@ -368,6 +372,119 @@ namespace ATI.Loyalty.WebApp.Utils
 
         }
 
+        public static Dictionary<string, List<RatingType>> GamingStatisticsDataPointsAndRatingMapping()
+        {
+            Dictionary<string, List<RatingType>> dataPointsAndRatingMappings = new Dictionary<string, List<RatingType>>();
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.ACTUAL_WIN_LOSS, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race),
+                    RatingTypeName = RatingTypesEnum.Race.ToString()
+                }
+            });
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.THEO, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race),
+                    RatingTypeName = RatingTypesEnum.Race.ToString()
+                }
+            });
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.COIN_IN, new List<RatingType>
+            {
+                 new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
+                }
+            });
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.BUY_IN, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Bingo),
+                    RatingTypeName = RatingTypesEnum.Bingo.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Keno),
+                    RatingTypeName = RatingTypesEnum.Keno.ToString()
+                }
+            });
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.TIME_PLAYED, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Keno),
+                    RatingTypeName = RatingTypesEnum.Keno.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Poker),
+                    RatingTypeName = RatingTypesEnum.Poker.ToString()
+                }
+            });
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.JACKPOT, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
+                }
+            });
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.AVERAGE_BET, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                }
+            });
+
+            return dataPointsAndRatingMappings;
+        }
+
         public static void SetDropdownTitle(this ListBox listBox, IEnumerable<PropertyGroups> propertyGroups)
         {
             foreach (ListItem item in listBox.Items)
@@ -393,6 +510,49 @@ namespace ATI.Loyalty.WebApp.Utils
             });
             return tripPeriodAttributes;
         }
+
+
+        /// <summary>
+        /// Parses errors out of API call responses
+        /// </summary>
+        /// <param name="ExceptionMessage"></param>
+        /// <param name="errorModel"></param>
+        /// <returns></returns>
+        public static bool TryParseHttpResponseExceptionMessage(string ExceptionMessage, out ErrorModel errorModel)
+        {
+            bool parseSucess = false;
+            errorModel = null;
+
+            if (!string.IsNullOrEmpty(ExceptionMessage))
+            {
+                string[] errors = ExceptionMessage.Split(new string[] { Environment.NewLine }, StringSplitOptions.None);
+                if (errors != null && errors.Length == 3)
+                {
+                    var apiResponseModelInstance = JsonConvert.DeserializeObject<ApiResponseModel<string>>(errors[2]);
+                    if (apiResponseModelInstance != null && !apiResponseModelInstance.Success && apiResponseModelInstance.Errors.Count > 0)
+                    {
+                        errorModel = apiResponseModelInstance.Errors[0];
+                        parseSucess = true;
+                    }
+                }
+            }
+
+            return parseSucess;
+        }
+
+
+        /// <summary>
+        /// Helper methods for the lists.
+        /// </summary>
+        public static List<List<T>> GetBatch<T>(this List<T> source, int chunkSize)
+        {
+            return source
+                .Select((x, i) => new { Index = i, Value = x })
+                .GroupBy(x => x.Index / chunkSize)
+                .Select(x => x.Select(v => v.Value).ToList())
+                .ToList();
+        }
+
 
     }
 }

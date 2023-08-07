@@ -25,7 +25,7 @@
 
     <script type="text/javascript">
 
-        function isNumberKey(txt, evt) {
+        function isNumberKeyValidation(txt, evt) {
             var charCode = (evt.which) ? evt.which : evt.keyCode;
             if (charCode == 46) {
                 //Check if the text already contains the . character
@@ -314,7 +314,7 @@
 
                                         <asp:Panel ID="pnlTier" runat="server" CssClass="row">
                                             <div class="col-2 col-md-2 mt-1">
-                                                <span id="tdhdr"><%=Localize("MatrixHeader") %></span>
+                                                <strong> <span id="tdhdr"><%=Localize("MatrixHeader") %></span></strong>
                                                 <asp:ListView ID="LVRowHeader" runat="server">
                                                     <ItemTemplate>
                                                         <div class="form-group">
@@ -323,22 +323,22 @@
                                                     </ItemTemplate>
 
                                                     <LayoutTemplate>
-                                                        <div id="itemPlaceholderContainer" runat="server" class="mt-1">
-                                                            <span runat="server" id="itemPlaceholder" />
-                                                        </div>
+                                                        <strong> <div id="itemPlaceholderContainer" runat="server" class="mt-1">
+                                                                <span runat="server" id="itemPlaceholder" />
+                                                            </div>  </strong>
                                                     </LayoutTemplate>
                                                 </asp:ListView>
                                             </div>
 
                                             <div class="col-10 col-md-10">
-                                                <div style="width: 700px; overflow-x: scroll;">
+                                                <div style="width: 700px;">
                                                     <div id="dvHeader" style="width: 1000px;">
                                                         <table>
                                                             <tr>
                                                                 <asp:ListView ID="LVColHeader" runat="server">
                                                                     <ItemTemplate>
                                                                         <td class="lvheader">
-                                                                            <asp:Label CssClass="" runat="server" Text='<%# Eval("TierName") %>' />
+                                                                            <strong>  <asp:Label CssClass="" runat="server" Text='<%# Eval("TierName") %>' /></strong>
                                                                         </td>
                                                                     </ItemTemplate>
 
@@ -362,9 +362,11 @@
                                                                 <td id="Td10" runat="server" />
                                                             </EmptyItemTemplate>
                                                             <GroupTemplate>
-                                                                <tr id="itemPlaceholderContainer" runat="server">
-                                                                    <td id="itemPlaceholder" runat="server"></td>
-                                                                </tr>
+                                                                <strong>
+                                                                    <tr id="itemPlaceholderContainer" runat="server">
+                                                                        <td id="itemPlaceholder" runat="server"></td>
+                                                                    </tr>
+                                                                </strong>
                                                             </GroupTemplate>
                                                             <ItemTemplate>
                                                                 <td id="Td11" class="lvtieritem" runat="server">
@@ -372,7 +374,7 @@
                                                                     <asp:Label class="displayNone" ID="lblTierID" runat="server" Text='<%# Eval("TierID") %>' />
                                                                     <asp:Label class="displayNone" ID="lblTheoWinRangeID" runat="server" Text='<%# Eval("TheoWinRangeID") %>' />
                                                                     <asp:Label class="displayNone" ID="lblBaseReinvestmentID" runat="server" Text='<%# Eval("BaseReinvestmentID") %>' />
-                                                                    <asp:TextBox ID="txtReinvestmentValue" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(this, event);" MaxLength="10" runat="server" Text='<%# Eval("reinvestmentvalue") %>' />
+                                                                    <asp:TextBox ID="txtReinvestmentValue" CssClass="form-control form-control-sm" onkeypress="return isNumberKeyValidation(this,event);" MaxLength="10" runat="server" Text='<%# Eval("reinvestmentvalue") %>' />
                                                                 </td>
                                                             </ItemTemplate>
                                                             <LayoutTemplate>

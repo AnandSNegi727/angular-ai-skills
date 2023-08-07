@@ -906,7 +906,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         {
                             ObjGroupPermissionInfo.VIEWPLAYPLUS = true;
                         }
-                        else if(dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWTRIPSUMMARY")
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWTRIPSUMMARY")
                         {
                             ObjGroupPermissionInfo.VIEWTRIPSUMMARY = true;
                         }
@@ -954,8 +954,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "UPDATEOFFEREXCLUDEDTIMEPERIOD") { ObjGroupPermissionInfo.UPDATEOFFEREXCLUDEDTIMEPERIOD = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWCAMPAIGNEXCLUDEDTIMEPERIOD") { ObjGroupPermissionInfo.VIEWCAMPAIGNEXCLUDEDTIMEPERIOD = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "UPDATECAMPAIGNEXCLUDEDTIMEPERIOD") { ObjGroupPermissionInfo.UPDATECAMPAIGNEXCLUDEDTIMEPERIOD = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGECAMPAIGNDOCUMENT") { ObjGroupPermissionInfo.MANAGECAMPAIGNDOCUMENT = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGECAMPAIGNIMAGE") { ObjGroupPermissionInfo.MANAGECAMPAIGNIMAGE = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ECMGMTDEPLOY") { ObjGroupPermissionInfo.ECMGMTDEPLOY = true; }
 
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VW_MANAGEPLAYERMESSAGE") { ObjGroupPermissionInfo.VW_MANAGEPLAYERMESSAGE = true; }
@@ -1098,7 +1096,10 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CAMPAIGNDOCUMENTEDIT") { ObjGroupPermissionInfo.CAMPAIGNDOCUMENTEDIT = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CAMPAIGNDOCUMENTVIEW") { ObjGroupPermissionInfo.CAMPAIGNDOCUMENTVIEW = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CAMPAIGNIMAGEEDIT") { ObjGroupPermissionInfo.CAMPAIGNIMAGEEDIT = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CAMPAIGNIMAGEVIEW") { ObjGroupPermissionInfo.CAMPAIGNIMAGEVIEW = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CAMPAIGNIMAGEVIEW") 
+                        { 
+                            ObjGroupPermissionInfo.CAMPAIGNIMAGEVIEW = true; 
+                        }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "REMOVEPLAYER") { ObjGroupPermissionInfo.REMOVEPLAYER = true; }
 
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGETRIPDEFINITION") { ObjGroupPermissionInfo.MANAGETRIPDEFINITION = true; }
@@ -1161,7 +1162,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader["FunctionName"].ToString().ToUpper().Trim() == "ADDVOIDPLAYERRATING") { ObjGroupPermissionInfo.VPR_ADDVOIDPLAYERRATING = true; }
 
 
-                        //HALo Pay Plus
+                        //Loyalty Pay Plus
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "PP_VIEWPAYPLUSTAB") { ObjGroupPermissionInfo.PP_VIEWPAYPLUSTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "PP_VIEWLOGS") { ObjGroupPermissionInfo.PP_VIEWLOGS = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "PP_VIEWPAYPLUSFLAG") { ObjGroupPermissionInfo.PP_VIEWPAYPLUSFLAG = true; }
@@ -1316,6 +1317,11 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "REDEEMPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.REDEEMPLAYERPRIVATEOFFER = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "RESERVEPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.RESERVEPLAYERPRIVATEOFFER = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWCURRENTCALENDERYEARACTIVITYREPORT") { ObjGroupPermissionInfo.VIEWCURRENTCALENDERYEARACTIVITYREPORT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "GROUPMANAGEMENT") { ObjGroupPermissionInfo.GROUPMANAGEMENT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().Equals("VIEWGROUPMANAGEMENT", StringComparison.InvariantCultureIgnoreCase)) { ObjGroupPermissionInfo.VIEWGROUPMANAGEMENT = true; }
+
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPLAYERGROUPSTAB") { ObjGroupPermissionInfo.VIEWPLAYERGROUPSTAB = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ISSUECASHLESSCOMP") { ObjGroupPermissionInfo.ISSUECASHLESSCOMP = true; }
                     }
                 }
             }
@@ -1337,6 +1343,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.ADDTIERCONFIG = false;
             objGroupPermissionInfo.EDITTIERCONFIG = false;
             objGroupPermissionInfo.VIEWTIERCONFIG = false;
+            objGroupPermissionInfo.VIEWGROUPMANAGEMENT = false;
             objGroupPermissionInfo.DELETETIERCONFIG = false;
             objGroupPermissionInfo.ADDMENU = false;
             objGroupPermissionInfo.DELETEMENU = false;
@@ -1491,8 +1498,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.UPDATEOFFEREXCLUDEDTIMEPERIOD = false;
             objGroupPermissionInfo.VIEWCAMPAIGNEXCLUDEDTIMEPERIOD = false;
             objGroupPermissionInfo.UPDATECAMPAIGNEXCLUDEDTIMEPERIOD = false;
-            objGroupPermissionInfo.MANAGECAMPAIGNDOCUMENT = false;
-            objGroupPermissionInfo.MANAGECAMPAIGNIMAGE = false;
             objGroupPermissionInfo.VIEWPENDINGEARN = false;
             objGroupPermissionInfo.PROCESSPENDINGEARN = false;
             objGroupPermissionInfo.VOIDPENDINGEARN = false;
@@ -1739,6 +1744,10 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWTRIPSUMMARY = false;
             objGroupPermissionInfo.REDEEMPLAYERPRIVATEOFFER = false;
             objGroupPermissionInfo.RESERVEPLAYERPRIVATEOFFER = false;
+            
+            objGroupPermissionInfo.GROUPMANAGEMENT = false;
+            objGroupPermissionInfo.VIEWPLAYERGROUPSTAB = false;
+            objGroupPermissionInfo.ISSUECASHLESSCOMP = false;
         }
         #endregion
 

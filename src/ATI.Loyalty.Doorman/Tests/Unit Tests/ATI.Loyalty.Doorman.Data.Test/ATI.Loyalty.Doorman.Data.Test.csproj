@@ -41,11 +41,11 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="ATI.Loyalty.Common, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.2.0.0-6\lib\net462\ATI.Loyalty.Common.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-23-Daily\lib\net462\ATI.Loyalty.Common.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Interfaces, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Interfaces.2.0.0-5\lib\net462\ATI.Loyalty.Common.Interfaces.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Interfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Interfaces.1.0.0-8-Daily\lib\net462\ATI.Loyalty.Common.Interfaces.dll</HintPath>
     </Reference>
     <Reference Include="CommonServiceLocator, Version=2.0.4.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\..\nugetPackages\CommonServiceLocator.2.0.4\lib\net46\CommonServiceLocator.dll</HintPath>
@@ -90,15 +90,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ConsolePlayerInfoServiceTest.cs" />
-    <Compile Include="HALoLoungeDataTest.cs" />
-    <Compile Include="HALoLoungeDBDBTest.cs" />
+    <Compile Include="LoyaltyDoormanDataTest.cs" />
+    <Compile Include="LoyaltyDoormanDBDBTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Source\HA.Gateways.IPlayerInfoGateway\HA.Gateways.IPlayerInfoGateway.csproj">
-      <Project>{7E434333-8724-4691-A62C-D58C48956461}</Project>
-      <Name>HA.Gateways.IPlayerInfoGateway</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\..\Source\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj">
       <Project>{0C5736D6-563E-4032-9465-E887764DDA85}</Project>
       <Name>ATI.Loyalty.Doorman.Common</Name>

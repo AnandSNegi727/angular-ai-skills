@@ -317,7 +317,7 @@ namespace ATI.Loyalty.Rewards.DAL.Utilities
         }
     }
     
-    //This is the encryption Library from HA Common, it should be migrated to use the HA Common version when
+    //This is the encryption Library from ATI Common, it should be migrated to use the ATI Common version when
     //this project is updated to .NET 4
     public class Cryptography
     {

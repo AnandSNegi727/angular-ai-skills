@@ -13,6 +13,8 @@
 <%@ Register Src="~/Event Management/ucManageEventTabs.ascx" TagPrefix="uc1" TagName="ucManageEventTabs" %>
 <%@ Register TagPrefix="uc1" TagName="ucOverride" Src="~/ucOverride.ascx" %>
 <%@ Register Src="~/Event Management/ucEventOfferSearch.ascx" TagPrefix="uc1" TagName="ucEventOfferSearch" %>
+<%@ Register Src="~/UserControls/uc_GroupSearchView.ascx" TagName="uc_GroupSearchView" TagPrefix="uc3" %>
+<%@ Register Src="~/UserControls/uc_CustomDataList.ascx" TagPrefix="uc_CDL" TagName="uc_CustomDataList" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
       <!-- Bootstrap 4 -->
@@ -218,6 +220,10 @@
             isNumber();
         });
 
+        function LaunchGroupSearchPopup(title) {
+            $("#divGroupSearchPopup .modal-title").html(title);
+            $("#divGroupSearchPopup").modal({ backdrop: 'static', keyboard: false });
+        }
 
         function LaunchAddOrImportPopUp(title) {
             $("#divAddOrImportPopup .modal-title").html(title);
@@ -257,6 +263,16 @@
         function TransactionFailModalPopup(title) {
             $("#divFailModalPopup .modal-title").html(title);
             $("#divFailModalPopup").modal({ backdrop: 'static', keyboard: false });
+        }
+
+        function ShowSelectLoadButton() {
+            document.getElementById("authorizingSelect").style.display = "block";
+            document.getElementById("<%=btnSelect.ClientID%>").style.display = "none";
+        }
+
+        function ShowSaveLoadButton() {
+            document.getElementById("authorizingSave").style.display = "block";
+            document.getElementById("<%=btnSaveGroups.ClientID%>").style.display = "none";
         }
 
         function HideModelPopUp(divId) {
@@ -470,8 +486,8 @@
                                             <span>Wait Listed</span>
                                             <asp:TextBox ID="txtWaitListed" CssClass="form-control form-control-sm" runat="server" Enabled="false"></asp:TextBox>
                                         </div>
-                                        <div class="col-1 col-md-1 mt-4 pt-2">
-                                            <asp:LinkButton ID="btnWaitingList" runat="server" Text="Waiting List" CssClass="btn btn-tool bg-success" OnClick="btnWaitingList_Click">
+                                        <div class="col-1 col-md-1  mt-3 pt-1">
+                                            <asp:LinkButton ID="btnWaitingList" runat="server" Text="Waiting List" CssClass="btn btn-sm btn-success" OnClick="btnWaitingList_Click">
                                             </asp:LinkButton>
                                         </div>
                                     </div>
@@ -529,6 +545,9 @@
                                                             <ig:BoundDataField DataFieldName="AllocationStatus" Key="AllocationStatus">
                                                                 <Header Text="Status"></Header>
                                                             </ig:BoundDataField>
+                                                            <%--<ig:BoundDataField DataFieldName="GroupName" Key="GroupName">
+                                                                <Header Text="Group Name"></Header>
+                                                            </ig:BoundDataField>--%>
                                                             <ig:BoundCheckBoxField  Key="Check" Header-Text="<input type='checkbox' Style='margin-left:-5px;' onchange='headerCheckedChangedHandlerPatron(this);'"
                                                                 CssClass="wdgEditBlockCheck" />
                                                            </Columns>
@@ -720,6 +739,31 @@
                             </div>
 
                             <div class="row">
+                                <div class="col-8">
+                                                    <uc_CDL:uc_CustomDataList runat="server" id="ddlGroups" Visible="false" DeleteVisible="true" RepeatColumns="3" ControlHeight="100px" OnDeleting="uc_CustomDataList_Deleting"/>
+                                                </div>
+                                <div class="col-3">
+                                    <div class="row">
+                                        <div class="col-md-3 offset-md-2 mb-1">
+                                            <asp:Button ID="btnAddGroup" OnClick="btnAddGroup_Click" Text="<%$Resources:AddRemoveGroups %>" runat="server" Visible="false" CssClass="btn btn-sm btn-primary" />
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-8 offset-md-2">
+                                            <button class="btn btn-sm btn-success w-auto h-auto pull-right" id="authorizingSave" style="display: none" disabled>
+                                            <span class="spinner-border spinner-border-sm"></span>
+                                            Save
+                                        </button>
+
+                                            <asp:Button ID="btnSaveGroups" OnClientClick="ShowSaveLoadButton();" OnClick="btnSaveGroup_Click" Text="<%$Resources:btnSaveTxt %>" CssClass="btn btn-sm btn-success" runat="server" Visible="false"/>
+                                        </div>
+                                        
+                                    </div>                                    
+                                </div>
+                            </div>
+
+                            <div class="row">
                                 <div class="form-group col-6 col-md-6">
                                     <span><%=Localize("ImportManifestTxt") %></span>
                                     <asp:TextBox ID="txtConfirmationBox" CssClass="form-control form-control-sm numeric" runat="server"></asp:TextBox>
@@ -757,6 +801,35 @@
             </div>
         </div>
     </div>
+
+    <%-- Add/Remove Groups popup --%>
+    <div id="divGroupSearchPopup" class="modal fade">
+           <div class="modal-dialog" style="max-width:2000px">
+                <div class="modal-content">
+                    <div class="modal-header bg-info">
+                        <h4 class="modal-title"><asp:Literal runat="server" Text="<%$Resources:SelectGroups%>" /></h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <uc3:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" CheckBoxVisible="true" PageSize="5" DisableStartDate="true" DisableEndDate="true" 
+                                    PositiveActionVisible="false" StatusVisible="true" StatusEnabled ="false" StatusDataColumnVisible="false" DownloadVisible="false" IncludeExpiredGroups="false" IsLandingPage="false"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 text-right">
+                                <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-secondary" Font-Size="Small" Text="<%$Resources:Global,Cancel %>" ToolTip="<%$Resources:Global,Cancel %>" />
+                                <button class="btn btn-secondary w-auto h-auto pull-right" id="authorizingSelect" style="display: none" disabled>
+                                            <span class="spinner-border spinner-border-sm"></span>
+                                            Select
+                                        </button>
+                                <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClientClick="ShowSelectLoadButton();" OnClick="btnSelectGroup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Global,Select %>" ToolTip="<%$Resources:Global,Select %>" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
       <%-- Alert model popup --%>
         <div id="divSuccessModalPopup" class="modal fade">

@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 
@@ -7,7 +7,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
     /// <summary>
     /// Unknown Transaction Class.
     /// </summary>
-    /// <seealso cref="HA.Common.Shared.Interfaces.ITransaction" />
+    /// <seealso cref="ATI.Common.Shared.Interfaces.ITransaction" />
     public class UnknownTransaction : ITransaction
     {
         #region Private Variables
@@ -23,7 +23,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         public UnknownTransaction(MergeTransactionDetail data)
         {
             _data = data;
-            _transactionUpdater = Unity.Resolve<ITransactionStatusUpdater>();
+            _transactionUpdater = UnityContainer.Unity.Resolve<ITransactionStatusUpdater>();
         } 
         #endregion
 

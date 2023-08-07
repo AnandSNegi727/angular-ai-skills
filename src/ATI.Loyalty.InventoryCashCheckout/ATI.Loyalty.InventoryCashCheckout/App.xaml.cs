@@ -25,6 +25,8 @@ namespace GiftPointsRedemptionClient
         public static long PropertyId { get; set; }
 
 		public const string InventoryCashCheckout = "Inventory Cash Checkout";
+        public static bool  IsConnectionStringFetched { get; set; }
+        public static bool IsClientSecretDecrypted { get; set; }
         #endregion
 
         /// <summary>
@@ -35,9 +37,7 @@ namespace GiftPointsRedemptionClient
         private void App_OnStartup(object sender, StartupEventArgs e)
         {
             AppDomain.CurrentDomain.UnhandledException +=
-                  new UnhandledExceptionEventHandler(CurrentDomain_UnhandledException);
-            ConfigurationBLL configurationBLL = new ConfigurationBLL(Shared.GlobalConstants.OasisLoyaltyDB);
-            PropertyId = configurationBLL.GetPropertyIdFromCode(CardSwipeConfig.CorpProp);
+                  new UnhandledExceptionEventHandler(CurrentDomain_UnhandledException);          
         }
 
         /// <summary>

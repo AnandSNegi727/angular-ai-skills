@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
+using System.Linq;
 using System.Net;
 using System.Windows;
 using System.Windows.Controls;
@@ -37,7 +38,7 @@ namespace ATI.Loyalty.OfferImport.Controls
         /// The successfull
         /// </summary>
         private const string SUCCESSFULL = "Successful";
-        
+
         /// <summary>
         /// The propertyid
         /// </summary>
@@ -75,48 +76,52 @@ namespace ATI.Loyalty.OfferImport.Controls
         /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
         void uctlLoginPanel_Loaded(object sender, RoutedEventArgs e)
         {
-            string packUri = string.Empty;
-            if (App.LogoImage == "Loyalty")
-                packUri = "pack://application:,,,/ATI.Loyalty.OfferImport;component/Images/Loyalty_Header.png";
-            else
-                packUri = "pack://application:,,,/ATI.Loyalty.OfferImport;component/Images/360_Header.png";
-
-            imglogo.Source = new ImageSourceConverter().ConvertFromString(packUri) as ImageSource;
-
-            UsernameTextBox.Text = "";
-            UserPasswordBox.Password = "";
-            try
+            if (App.IsConnectionStringFetched)
             {
-                LoadDomains();
-                if (Properties.Settings.Default.RememberUser)
-                {
-                    UsernameTextBox.Text = Properties.Settings.Default.UserID;
-                    TxtDomainName.Text = Properties.Settings.Default.Domain;
-                    TxtDomainName.Foreground = new SolidColorBrush(Colors.Black);
-                    RememberMeCheckBox.IsChecked = true;
-                    UserPasswordBox.Focus();                  
-                }
+                string packUri = string.Empty;
+                if (App.LogoImage == "Loyalty")
+                    packUri = "pack://application:,,,/ATI.Loyalty.OfferImport;component/Images/Loyalty_Header.png";
                 else
+                    packUri = "pack://application:,,,/ATI.Loyalty.OfferImport;component/Images/360_Header.png";
+
+                imglogo.Source = new ImageSourceConverter().ConvertFromString(packUri) as ImageSource;
+
+                UsernameTextBox.Text = "";
+                UserPasswordBox.Password = "";
+                try
                 {
-                    TxtDomainName.Text = Resource.Domain;
-                    UsernameTextBox.Focus();
-                }
-                DependencyObject myPopupPlacementTarget = this;
-                Window w = Window.GetWindow(myPopupPlacementTarget);
-                if (null != w)
-                {
-                    w.LocationChanged += delegate(object senders, EventArgs args)
+                    LoadDomains();
+                    if (Properties.Settings.Default.RememberUser)
                     {
-                        var offset = pup.HorizontalOffset;
-                        pup.HorizontalOffset = offset + 1;
-                        pup.HorizontalOffset = offset;
-                    };
+                        UsernameTextBox.Text = Properties.Settings.Default.UserID;
+                        TxtDomainName.Text = Properties.Settings.Default.Domain;
+                        TxtDomainName.Foreground = new SolidColorBrush(Colors.Black);
+                        RememberMeCheckBox.IsChecked = true;
+                        UserPasswordBox.Focus();
+                    }
+                    else
+                    {
+                        TxtDomainName.Text = Resource.Domain;
+                        UsernameTextBox.Focus();
+                    }
+                    DependencyObject myPopupPlacementTarget = this;
+                    Window w = Window.GetWindow(myPopupPlacementTarget);
+                    if (null != w)
+                    {
+                        w.LocationChanged += delegate (object senders, EventArgs args)
+                        {
+                            var offset = pup.HorizontalOffset;
+                            pup.HorizontalOffset = offset + 1;
+                            pup.HorizontalOffset = offset;
+                        };
+                    }
+                }
+                catch (Exception ex)
+                {
+                    ErrorLoggerDal.ErrorLog("uctlLoginPanel_Loaded", OFFERUPLOADUTILITY, ex.Message);
                 }
             }
-            catch (Exception ex)
-            {
-                ErrorLoggerDal.ErrorLog("uctlLoginPanel_Loaded", OFFERUPLOADUTILITY, ex.Message);
-            }
+
         }
 
         /// <summary>
@@ -144,6 +149,10 @@ namespace ATI.Loyalty.OfferImport.Controls
                     });
                 }
                 LstDomainName.ItemsSource = domains;
+                if (Properties.Settings.Default.RememberUser && domains != null)
+                {
+                    LstDomainName.SelectedItem = domains.FirstOrDefault(x => x.Name == Properties.Settings.Default.Domain);
+                }
             }
             catch (Exception ex)
             {
@@ -212,7 +221,7 @@ namespace ATI.Loyalty.OfferImport.Controls
                         var ucHeader = (Controls.uctlHeader)parentWindow.FindName(HEADER);
                         string uriString = App.IsRestrictTransaction ? @"/Images/redbadge.png" : @"/Images/greenbadge.png";
                         ucHeader.UserVerificationBadge.Source = new BitmapImage(new Uri(uriString, UriKind.Relative));
-                        IConfigurationBLL configBll = new ConfigurationBLL(Constants.LoyaltyCoreDB);
+                        IConfigurationBLL configBll = new ConfigurationBLL();
                         UC_X_Property propertyDetail = configBll.GetPropertyByPropID(App.UserDefaultPropId);
                         ucHeader.UserVerificationBadge.ToolTip = propertyDetail?.PropertyName;
                         Logging.LoggingManager.WriteInfo(LOGGEDIN_SUCCESSFULLY);
@@ -295,12 +304,12 @@ namespace ATI.Loyalty.OfferImport.Controls
         {
             if (string.IsNullOrEmpty(UserPasswordBox.Password))
             {
-                PasswordHintText.Visibility = System.Windows.Visibility.Visible;                
+                PasswordHintText.Visibility = System.Windows.Visibility.Visible;
             }
             else
             {
                 PasswordHintText.Visibility = System.Windows.Visibility.Collapsed;
-            }            
+            }
         }
     }
 

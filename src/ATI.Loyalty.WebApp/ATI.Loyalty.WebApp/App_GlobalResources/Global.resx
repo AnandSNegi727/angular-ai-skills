@@ -412,6 +412,9 @@
   <data name="PlayerIdentity" xml:space="preserve">
     <value>Player Identity</value>
   </data>
+  <data name="PlayerID" xml:space="preserve">
+    <value>Player ID</value>
+  </data>
   <data name="SMS" xml:space="preserve">
     <value>SMS</value>
   </data>
@@ -473,7 +476,7 @@
     <value>Reissue</value>
   </data>
   <data name="EmailNotExist" xml:space="preserve">
-    <value>E-mail ID doesn't exist for player.</value>
+    <value>This player does not have an email address.</value>
   </data>
   <data name="EmailSuccess" xml:space="preserve">
     <value>E-mail request is received and being processed.</value>
@@ -519,5 +522,26 @@
   </data>
   <data name="OFFER_DATE_FORMAT_CS" xml:space="preserve">
     <value>MM/dd/yyyy</value>
+  </data>
+  <data name="AssetNumberMessage" xml:space="preserve">
+    <value>For Oasis Versions below 15.1 Asset Number will display SlotMastID</value>
+  </data>
+  <data name="EB000501" xml:space="preserve">
+    <value>Transaction limit exceeded for bucketview.</value>
+  </data>
+  <data name="EB000502" xml:space="preserve">
+    <value>Bucket and bucketview mapping doesn't exist.</value>
+  </data>
+  <data name="EB000503" xml:space="preserve">
+    <value>Default bucketview for bucket not found.</value>
+  </data>
+  <data name="EB000504" xml:space="preserve">
+    <value>ADGroup not found.</value>
+  </data>
+  <data name="EB000100" xml:space="preserve">
+    <value>This process did not complete successfully, Please contact IT.</value>
+  </data>
+  <data name="ADD_REMOVE_GROUPS" xml:space="preserve">
+    <value>Add/Remove Groups</value>
   </data>
 </root>

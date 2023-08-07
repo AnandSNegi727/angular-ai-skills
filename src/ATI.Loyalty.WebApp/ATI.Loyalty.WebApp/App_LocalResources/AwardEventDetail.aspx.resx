@@ -252,6 +252,9 @@
   <data name="EVENT_PRIZE_DELETED" xml:space="preserve">
     <value>Event Prize Deleted</value>
   </data>
+  <data name="EVENT_SAVED_SUCCESS_MSG" xml:space="preserve">
+    <value>Event data saved successfully</value>
+  </data>
   <data name="EVENT_SAVE_MSG" xml:space="preserve">
     <value>Event Definition Saved.</value>
   </data>
@@ -411,6 +414,9 @@
   <data name="SCHEDULE" xml:space="preserve">
     <value>Schedule</value>
   </data>
+  <data name="SELECT" xml:space="preserve">
+    <value>Select</value>
+  </data>
   <data name="SELECT_ACCESS_TYPE" xml:space="preserve">
     <value>Please Select An Access Type.</value>
   </data>
@@ -470,6 +476,9 @@
   </data>
   <data name="UPLOAD_SUCCESS_MSG" xml:space="preserve">
     <value>Player Uploaded Successfully</value>
+  </data>
+  <data name="VALIDATION_MESSAGE_ADD_GROUP_WO_EARNINGDATE" xml:space="preserve">
+    <value>Please configure the schedule before proceeding to Add/Remove Groups</value>
   </data>
   <data name="VALUE_IN" xml:space="preserve">
     <value>Value in</value>

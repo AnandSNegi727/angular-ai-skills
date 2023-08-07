@@ -4,11 +4,18 @@ using System.Data;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Entity;
+using System.Linq;
 
 namespace ATI.Loyalty.WebApp.Business
 {
     public class ConfigDetailsManager
     {
+        #region Private Constants
+        
+        private const string BatchSize = "BatchSize";
+        
+        #endregion
+
         #region Public Methods
 
 
@@ -144,15 +151,6 @@ namespace ATI.Loyalty.WebApp.Business
             ConfigDetailsDAL objConfigDetailsDAL = new ConfigDetailsDAL();
             objConfigDetailsDAL.DeleteConfig(configId);
         }
-        /// <summary>
-        /// Deletes the configuration detail.
-        /// </summary>
-        /// <param name="configDetailId">The configuration detail identifier.</param>
-        public void DeleteConfigDetail(long configDetailId)
-        {
-            ConfigDetailsDAL objConfigDetailsDAL = new ConfigDetailsDAL();
-            objConfigDetailsDAL.DeleteConfigDetails(configDetailId);
-        }
         #endregion
 
 
@@ -194,21 +192,17 @@ namespace ATI.Loyalty.WebApp.Business
         }
 
         /// <summary>
-        /// Gets the configuration property detail by configuration and property identifier.
+        /// Gets the size from config details.
         /// </summary>
-        /// <param name="configCode">The configuration code.</param>
-        /// <param name="propertyID">The property identifier.</param>
+        /// <param name="batchSizeConfigName">The configuration identifier.</param>
         /// <returns></returns>
-        public bool GetConfigPropDetailByConfigAndPropID(string configCode, long propertyID)
+        public long GetBatchSize(string batchSizeConfigName)
         {
-            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.LOYALTYCONNSTRING);
-            return configBll.GetConfigPropDetailByConfigAndPropID(configCode, propertyID);
-        }
-
-        public List<UC_X_ConfigPropDetail> GetPropertyConfig(string configCode, long? propertyID)
-        {
-            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.LOYALTYCONNSTRING);
-            return configBll.GetPropertyConfigByCode(configCode, propertyID);
+            long batchSize = 1000;
+            var configDetails = ConfigDetailsDAL.GetConfigDetailsByCode(BatchSize);
+            var configDetail = configDetails?.FirstOrDefault(x => batchSizeConfigName.Equals(x.ConfigValue1, StringComparison.OrdinalIgnoreCase));
+            batchSize = Convert.ToInt64(configDetail?.ConfigValue2);
+            return batchSize;
         }
         #endregion
     }

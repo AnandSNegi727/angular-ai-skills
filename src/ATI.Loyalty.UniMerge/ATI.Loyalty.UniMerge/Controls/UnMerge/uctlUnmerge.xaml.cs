@@ -4,9 +4,9 @@ using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using QuickMerge.Business;
-using QuickMerge.Common;
-using QuickMerge.DAL;
+using UniMerge.Business;
+using UniMerge.Common;
+using UniMerge.DAL;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -15,7 +15,7 @@ using System.ServiceModel;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace QuickMerge.Controls.UnMerge
+namespace UniMerge.Controls.UnMerge
 {
     /// <summary>
     /// Interaction logic for Unmerge.xaml

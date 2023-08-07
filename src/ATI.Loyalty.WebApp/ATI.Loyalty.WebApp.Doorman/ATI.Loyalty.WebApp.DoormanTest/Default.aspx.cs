@@ -30,9 +30,8 @@ namespace DoormanTest
                 objGroupPermission.EDITLOUNGES = true;
 
 
-                string loungecnn = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
-                //"data source=UNIV-MHG-DB1;initial catalog=HaloCoreDB;user id=haadmin;password=House.adv10;";
-                conn = new SqlDbConnectFactory(loungecnn);
+                string doormancnn = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
+                conn = new SqlDbConnectFactory(doormancnn);
                 if (hidCurrentMonth.Value == "")
                 {
                     hidCurrentMonth.Value = DateTime.Now.Date.ToString();
@@ -45,7 +44,7 @@ namespace DoormanTest
                 {
                     BindLocation();
                     ddlLocation_SelectedIndexChanged(null, null);
-                    ddlLounge_SelectedIndexChanged(null, null);
+                    ddlDoorman_SelectedIndexChanged(null, null);
 
                     BindMonth();
                     btnNormal_Click(null, null);
@@ -57,24 +56,24 @@ namespace DoormanTest
                 lblMessage.Text = "";
                 lblMessage2.Text = "";
                 txtFilter.Text = "";
-                txtFilterLounge.Text = "";
+                txtFilterDoorman.Text = "";
             }
             catch (Exception)
             {
-                //ErrorLoggerDAL.ErrorLog("Page_Load", "Manage Lounge Calendar", ex.Message);
+                //ErrorLoggerDAL.ErrorLog("Page_Load", "Manage Doorman Calendar", ex.Message);
             }
         }
 
         #region Tab Menu Event
         protected void btnOverride_Click(object sender, EventArgs e)
         {
-            lblSubHeader.Text = "Lounge Calendar Control - Override Cost";
+            lblSubHeader.Text = "Doorman Calendar Control - Override Cost";
             pnlManageCost.Visible = true;
-            pnlManageLounge.Visible = false;
-            btnNormal.ImageUrl = "Images/buttonManageLoungeAccessCost.png";
-            btnManageLounge.ImageUrl = "Images/buttonManageLounges.png";
+            pnlManageDoorman.Visible = false;
+            btnNormal.ImageUrl = "Images/buttonManageDoormanAccessCost.png";
+            btnManageDoorman.ImageUrl = "Images/buttonManageDoormans.png";
             btnOverride.ImageUrl = "Images/buttonManageOverrideCost_ON.png";
-            if (hidLoungeScheduleID.Value != "")
+            if (hidDoormanScheduleID.Value != "")
             {
                 pnlOverride.Visible = true;
                 pnlNormal.Visible = false;
@@ -83,26 +82,26 @@ namespace DoormanTest
         }
         protected void btnNormal_Click(object sender, EventArgs e)
         {
-            lblSubHeader.Text = "Lounge Calendar Control - Manage Peak and Non-Peak Cost";
+            lblSubHeader.Text = "Doorman Calendar Control - Manage Peak and Non-Peak Cost";
             pnlManageCost.Visible = true;
-            pnlManageLounge.Visible = false;
-            btnNormal.ImageUrl = "Images/buttonManageLoungeAccessCost_ON.png";
-            btnManageLounge.ImageUrl = "Images/buttonManageLounges.png";
+            pnlManageDoorman.Visible = false;
+            btnNormal.ImageUrl = "Images/buttonManageDoormanAccessCost_ON.png";
+            btnManageDoorman.ImageUrl = "Images/buttonManageDoormans.png";
             btnOverride.ImageUrl = "Images/buttonManageOverrideCost.png";
-            if (hidLoungeScheduleID.Value != "")
+            if (hidDoormanScheduleID.Value != "")
             {
                 pnlOverride.Visible = false;
                 pnlNormal.Visible = true;
                 setPermissions();
             }
         }
-        protected void btnManageLounge_Click(object sender, EventArgs e)
+        protected void btnManageDoorman_Click(object sender, EventArgs e)
         {
-            lblSubHeader.Text = "Lounge Calendar Control - Manage Lounge";
-            pnlManageLounge.Visible = true;
+            lblSubHeader.Text = "Doorman Calendar Control - Manage Doorman";
+            pnlManageDoorman.Visible = true;
             pnlManageCost.Visible = false;
-            btnNormal.ImageUrl = "Images/buttonManageLoungeAccessCost.png";
-            btnManageLounge.ImageUrl = "Images/buttonManageLounges_ON.png";
+            btnNormal.ImageUrl = "Images/buttonManageDoormanAccessCost.png";
+            btnManageDoorman.ImageUrl = "Images/buttonManageDoormans_ON.png";
             btnOverride.ImageUrl = "Images/buttonManageOverrideCost.png";
         }
 
@@ -113,10 +112,10 @@ namespace DoormanTest
         {
             month.month = Convert.ToDateTime(hidCurrentMonth.Value);
             DoormanDAL dal = new DoormanDAL(conn);
-            List<ScheduleObject> ones = dal.GetLoungeSchedule(Convert.ToInt64(hidLoungeScheduleID.Value), null);
+            List<ScheduleObject> ones = dal.GetDoormanSchedule(Convert.ToInt64(hidDoormanScheduleID.Value), null);
             ScheduleObject one = ones[0];
             month.SetSchedule(one);
-            List<OverrideScheduleObject> twos = dal.GetLoungeOverrideSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+            List<OverrideScheduleObject> twos = dal.GetDoormanOverrideSchedule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
             month.overridelist = twos;
             Literal1.Text = month.innerHtml();
             lblMonth.Text = string.Format("{0:MMMM yyyy}", month.month).ToUpper();
@@ -141,14 +140,14 @@ namespace DoormanTest
         }
 
 
-        private void BindLounge(long PropertyID)
+        private void BindDoorman(long PropertyID)
         {
             DoormanDAL dal = new DoormanDAL(conn);
-            List<DoormanObject> list = dal.GetLoungeList(null, PropertyID);
-            ddlLounge.DataSource = list;
-            ddlLounge.DataTextField = "Name";
-            ddlLounge.DataValueField = "ID";
-            ddlLounge.DataBind();
+            List<DoormanObject> list = dal.GetDoormanList(null, PropertyID);
+            ddlDoorman.DataSource = list;
+            ddlDoorman.DataTextField = "Name";
+            ddlDoorman.DataValueField = "ID";
+            ddlDoorman.DataBind();
         }
 
         private void BindSchedule(ScheduleObject one)
@@ -162,7 +161,7 @@ namespace DoormanTest
             chkDay5.Checked = one.Friday;
             chkDay6.Checked = one.Saturday;
             chkDay7.Checked = one.Sunday;
-            hidLoungeScheduleID.Value = one.ScheduleID.ToString();
+            hidDoormanScheduleID.Value = one.ScheduleID.ToString();
             //month.SetSchedule(one);
             displaymonth();
         }
@@ -178,7 +177,7 @@ namespace DoormanTest
 
         private void ResetOverride()
         {
-            hidLoungeOverrideScheduleID.Value = "";
+            hidDoormanOverrideScheduleID.Value = "";
             txtEventName.Text = "";
             txtFrom.Text = "";
             txtTo.Text = "";
@@ -186,15 +185,15 @@ namespace DoormanTest
             btnDeleteEvent.Visible = false;
         }
 
-        private void ResetLounge()
+        private void ResetDoorman()
         {
-            hidLoungeID.Value = "";
-            txtLoungeName.Text = "";
-            txtLoungeDescription.Text = "";
+            hidDoormanID.Value = "";
+            txtDoormanName.Text = "";
+            txtDoormanDescription.Text = "";
             txtNonGamingCompPrice.Text = "";
             txtRevenueCenter.Text = "";
             lblMessage2.Text = "";
-            btnDeleteLounge.Visible = false;
+            btnDeleteDoorman.Visible = false;
         }
 
         #endregion
@@ -215,27 +214,27 @@ namespace DoormanTest
 
         protected void ddlLocation_SelectedIndexChanged(object sender, EventArgs e)
         {
-            BindLounge(Convert.ToInt64(ddlLocation.SelectedValue));
-            ddlLounge_SelectedIndexChanged(null, null);
-            if (hidLoungeScheduleID.Value != "")
+            BindDoorman(Convert.ToInt64(ddlLocation.SelectedValue));
+            ddlDoorman_SelectedIndexChanged(null, null);
+            if (hidDoormanScheduleID.Value != "")
             {
                 BindMonth();
                 btnNormal_Click(null, null);
             }
         }
-        protected void ddlLounge_SelectedIndexChanged(object sender, EventArgs e)
+        protected void ddlDoorman_SelectedIndexChanged(object sender, EventArgs e)
         {
-            //if (hidLoungeScheduleID.Value != "")
+            //if (hidDoormanScheduleID.Value != "")
             //{
             DoormanDAL dal = new DoormanDAL(conn);
-            List<ScheduleObject> ones = dal.GetLoungeSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+            List<ScheduleObject> ones = dal.GetDoormanSchedule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
             ScheduleObject one;
             if (ones == null || ones.Count==0 )
             {
                 one = new ScheduleObject();
                 one.ScheduleID = 0;
-                one.LoungeID = Convert.ToInt64(ddlLounge.SelectedValue);
-                one.Name = ddlLounge.SelectedItem.Text;
+                one.DoormanID = Convert.ToInt64(ddlDoorman.SelectedValue);
+                one.Name = ddlDoorman.SelectedItem.Text;
                 one.Description = "Default Schedule";
                 one.Monday = false;
                 one.Tuesday = false;
@@ -247,8 +246,8 @@ namespace DoormanTest
                 one.PeakPrice = 100;
                 one.OffPeakPrice = 50;
                 one.Active = true;
-                one.UpdatedBy = "Lounge";
-                one = dal.InsUpdLoungeSchedule(one);
+                one.UpdatedBy = "Doorman";
+                one = dal.InsUpdDoormanSchedule(one);
                 if (one == null)
                 {
                     return;
@@ -260,13 +259,13 @@ namespace DoormanTest
             }
             BindSchedule(one);
 
-            List<OverrideScheduleObject> twos = dal.GetLoungeOverrideSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+            List<OverrideScheduleObject> twos = dal.GetDoormanOverrideSchedule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
             BindOverrideSchedule(twos);
             pnlRight.Visible = true;
             //}
             //else
             //{
-            //    hidLoungeScheduleID.Value = "";
+            //    hidDoormanScheduleID.Value = "";
             //    pnlNormal.Visible = false;
             //    pnlOverride.Visible = false;
             //    pnlRight.Visible = false;
@@ -274,9 +273,9 @@ namespace DoormanTest
         }
         protected void lstOverrideEvent_SelectedIndexChanged(object sender, EventArgs e)
         {
-            hidLoungeOverrideScheduleID.Value = lstOverrideEvent.SelectedValue;
+            hidDoormanOverrideScheduleID.Value = lstOverrideEvent.SelectedValue;
             DoormanDAL dal = new DoormanDAL(conn);
-            List<OverrideScheduleObject> ones = dal.GetLoungeOverrideSchedule(Convert.ToInt64(hidLoungeOverrideScheduleID.Value), null);
+            List<OverrideScheduleObject> ones = dal.GetDoormanOverrideSchedule(Convert.ToInt64(hidDoormanOverrideScheduleID.Value), null);
             txtEventName.Text = ones[0].Name;
             txtFrom.Text = string.Format("{0:MM/dd/yyyy hh:mm tt}", ones[0].StartTime);
             txtTo.Text = string.Format("{0:MM/dd/yyyy hh:mm tt}", ones[0].EndTime);
@@ -293,11 +292,11 @@ namespace DoormanTest
         {
             DoormanDAL dal = new DoormanDAL(conn);
             OverrideScheduleObject one = new OverrideScheduleObject();
-            one.OverrideScheduleID = Convert.ToInt64(hidLoungeOverrideScheduleID.Value);
-            one.UpdatedBy = "Lounge";
-            if (dal.DelLoungeOverrideSchedule(one))
+            one.OverrideScheduleID = Convert.ToInt64(hidDoormanOverrideScheduleID.Value);
+            one.UpdatedBy = "Doorman";
+            if (dal.DelDoormanOverrideSchedule(one))
             {
-                List<OverrideScheduleObject> twos = dal.GetLoungeOverrideSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+                List<OverrideScheduleObject> twos = dal.GetDoormanOverrideSchedule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
                 BindOverrideSchedule(twos);
                 displaymonth();
                 lblMessage.Text = "Override Event Deleted";
@@ -314,24 +313,24 @@ namespace DoormanTest
                 if (ValidOverrideSchedule())
                 {
                     OverrideScheduleObject one = new OverrideScheduleObject();
-                    if (hidLoungeOverrideScheduleID.Value == "")
+                    if (hidDoormanOverrideScheduleID.Value == "")
                     {
                         one.OverrideScheduleID = 0;
                     }
                     else
                     {
-                        one.OverrideScheduleID = Convert.ToInt64(hidLoungeOverrideScheduleID.Value);
+                        one.OverrideScheduleID = Convert.ToInt64(hidDoormanOverrideScheduleID.Value);
                     }
                     one.Name = txtEventName.Text;
                     one.Description = txtEventName.Text;
-                    one.LoungeID = Convert.ToInt64(ddlLounge.SelectedValue);
+                    one.DoormanID = Convert.ToInt64(ddlDoorman.SelectedValue);
                     one.StartTime = Convert.ToDateTime(txtFrom.Text);
                     one.EndTime = Convert.ToDateTime(txtTo.Text);
                     one.Price = Convert.ToDecimal(txtCost.Text);
                     one.Active = true;
-                    one.UpdatedBy = "Lounge";
-                    dal.InsUpdLoungeOverrideSchedule(one);
-                    List<OverrideScheduleObject> twos = dal.GetLoungeOverrideSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+                    one.UpdatedBy = "Doorman";
+                    dal.InsUpdDoormanOverrideSchedule(one);
+                    List<OverrideScheduleObject> twos = dal.GetDoormanOverrideSchedule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
                     BindOverrideSchedule(twos);
                     displaymonth();
                     lblMessage.Text = "Override Event Saved!";
@@ -343,9 +342,9 @@ namespace DoormanTest
                 {
                     // Save Peak/OffPeak Value
                     ScheduleObject one = new ScheduleObject();
-                    one.ScheduleID = Convert.ToInt64(hidLoungeScheduleID.Value);
-                    one.LoungeID = Convert.ToInt64(ddlLounge.SelectedValue);
-                    one.Name = ddlLounge.SelectedItem.Text;
+                    one.ScheduleID = Convert.ToInt64(hidDoormanScheduleID.Value);
+                    one.DoormanID = Convert.ToInt64(ddlDoorman.SelectedValue);
+                    one.Name = ddlDoorman.SelectedItem.Text;
                     one.Description = one.Name;
                     one.Monday = chkDay1.Checked;
                     one.Tuesday = chkDay2.Checked;
@@ -357,8 +356,8 @@ namespace DoormanTest
                     one.PeakPrice = Convert.ToDecimal(txtPeak.Text);
                     one.OffPeakPrice = Convert.ToDecimal(txtOffPeak.Text);
                     one.Active = true;
-                    one.UpdatedBy = "Lounge";
-                    one = dal.InsUpdLoungeSchedule(one);
+                    one.UpdatedBy = "Doorman";
+                    one = dal.InsUpdDoormanSchedule(one);
                     displaymonth();
                     lblMessage.Text = "Peak and Non-Peak Cost Saved!";
                 }
@@ -366,7 +365,7 @@ namespace DoormanTest
         }
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            ddlLounge_SelectedIndexChanged(null, null);
+            ddlDoorman_SelectedIndexChanged(null, null);
         }
 
         private bool ValidSchedule()
@@ -411,7 +410,7 @@ namespace DoormanTest
             }
 
             DoormanDAL dal = new DoormanDAL(conn);
-            List<OverrideScheduleObject> twos = dal.GetLoungeOverrideSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+            List<OverrideScheduleObject> twos = dal.GetDoormanOverrideSchedule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
             foreach (OverrideScheduleObject two in twos)
             {
                 if (tmpStart > tmpEnd)
@@ -419,7 +418,7 @@ namespace DoormanTest
                     lblMessage.Text = "From Time cannot be after To Time";
                     return false;
                 }
-                if ((hidLoungeOverrideScheduleID.Value == "") || (two.OverrideScheduleID != Convert.ToInt64(hidLoungeOverrideScheduleID.Value)))
+                if ((hidDoormanOverrideScheduleID.Value == "") || (two.OverrideScheduleID != Convert.ToInt64(hidDoormanOverrideScheduleID.Value)))
                 {
                     if (tmpStart.Date <= two.StartTime.Date && tmpEnd.Date >= two.StartTime.Date)
                     {
@@ -452,7 +451,7 @@ namespace DoormanTest
 
         private void setPermissions()
         {
-            btnManageLounge.Visible = objGroupPermission.EDITLOUNGES;
+            btnManageDoorman.Visible = objGroupPermission.EDITLOUNGES;
             if (!pnlOverride.Visible)
             {
                 if (!objGroupPermission.EDITLOUNGESCHEDULE)
@@ -500,91 +499,91 @@ namespace DoormanTest
         }
 
 
-        #region Action for Manage Lounges
+        #region Action for Manage Doormans
         protected void ddlLocation2_SelectedIndexChanged(object sender, EventArgs e)
         {
-            BindManageLounge(Convert.ToInt64(ddlLocation2.SelectedValue));
-            ResetLounge();
+            BindManageDoorman(Convert.ToInt64(ddlLocation2.SelectedValue));
+            ResetDoorman();
         }
-        private void BindManageLounge(long PropertyID)
+        private void BindManageDoorman(long PropertyID)
         {
             DoormanDAL dal = new DoormanDAL(conn);
-            List<DoormanObject> list = dal.GetLoungeList(null, PropertyID);
-            lstLounge.DataSource = list;
-            lstLounge.DataTextField = "Name";
-            lstLounge.DataValueField = "ID";
-            lstLounge.DataBind();
+            List<DoormanObject> list = dal.GetDoormanList(null, PropertyID);
+            lstDoorman.DataSource = list;
+            lstDoorman.DataTextField = "Name";
+            lstDoorman.DataValueField = "ID";
+            lstDoorman.DataBind();
         }
-        protected void lstLounge_SelectedIndexChanged(object sender, EventArgs e)
+        protected void lstDoorman_SelectedIndexChanged(object sender, EventArgs e)
         {
-            hidLoungeID.Value = lstLounge.SelectedValue;
+            hidDoormanID.Value = lstDoorman.SelectedValue;
             DoormanDAL dal = new DoormanDAL(conn);
-            List<DoormanObject> ones = dal.GetLoungeList(Convert.ToInt64(hidLoungeID.Value), null);
-            txtLoungeName.Text = ones[0].Name;
+            List<DoormanObject> ones = dal.GetDoormanList(Convert.ToInt64(hidDoormanID.Value), null);
+            txtDoormanName.Text = ones[0].Name;
             txtNonGamingCompPrice.Text = string.Format("{0}", ones[0].NonGamingCompPrice);
             txtRevenueCenter.Text = ones[0].RevenueCenter;
-            txtLoungeDescription.Text = ones[0].Description;
-            btnDeleteLounge.Visible = true;
+            txtDoormanDescription.Text = ones[0].Description;
+            btnDeleteDoorman.Visible = true;
 
         }
-        protected void btnDeleteLounge_Click(object sender, ImageClickEventArgs e)
+        protected void btnDeleteDoorman_Click(object sender, ImageClickEventArgs e)
         {
             DoormanDAL dal = new DoormanDAL(conn);
 
             DoormanObject one = new DoormanObject();
-            one.ID = Convert.ToInt64(hidLoungeID.Value);
+            one.ID = Convert.ToInt64(hidDoormanID.Value);
             one.Active = false;
-                //one.Name = txtLoungeName.Text;
-                //one.Description = txtLoungeDescription.Text;
+                //one.Name = txtDoormanName.Text;
+                //one.Description = txtDoormanDescription.Text;
                 //one.NonGamingCompPrice = Convert.ToDecimal(txtNonGamingCompPrice.Text);
                 //one.RevenueCenter = txtRevenueCenter.Text;
                 //one.PropertyID = Convert.ToInt64(ddlLocation2.SelectedValue);
-            one.UpdatedBy = "Lounge";
-            dal.InsUpdDelLounge(one);
-            BindManageLounge(Convert.ToInt64(ddlLocation2.SelectedValue));
-            lblMessage2.Text = "Lounge Deleted!";
-            ResetLounge();
+            one.UpdatedBy = "Doorman";
+            dal.InsUpdDelDoorman(one);
+            BindManageDoorman(Convert.ToInt64(ddlLocation2.SelectedValue));
+            lblMessage2.Text = "Doorman Deleted!";
+            ResetDoorman();
 
         }
-        protected void btnSaveLounge_Click(object sender, EventArgs e)
+        protected void btnSaveDoorman_Click(object sender, EventArgs e)
         {
             DoormanDAL dal = new DoormanDAL(conn);
-            if (ValidLounge())
+            if (ValidDoorman())
             {
                 DoormanObject one = new DoormanObject();
-                if (hidLoungeID.Value == "")
+                if (hidDoormanID.Value == "")
                 {
                     one.ID = 0;
                 }
                 else
                 {
-                    one.ID = Convert.ToInt64(hidLoungeID.Value);
+                    one.ID = Convert.ToInt64(hidDoormanID.Value);
                 }
-                one.Name = txtLoungeName.Text;
-                one.Description = txtLoungeDescription.Text;
+                one.Name = txtDoormanName.Text;
+                one.Description = txtDoormanDescription.Text;
                 one.NonGamingCompPrice = Convert.ToDecimal(txtNonGamingCompPrice.Text);
                 one.RevenueCenter = txtRevenueCenter.Text;
                 one.Active = true;
                 one.PropertyID = Convert.ToInt64(ddlLocation2.SelectedValue);
-                one.UpdatedBy = "Lounge";
-                dal.InsUpdDelLounge(one);
-                BindManageLounge(Convert.ToInt64(ddlLocation2.SelectedValue));
-                lblMessage2.Text = "Lounge Saved!";
-                ResetLounge();
+                one.UpdatedBy = "Doorman";
+                dal.InsUpdDelDoorman(one);
+                BindManageDoorman(Convert.ToInt64(ddlLocation2.SelectedValue));
+                lblMessage2.Text = "Doorman Saved!";
+                ResetDoorman();
 
             }
         }
-        protected void btnAddLounge_Click(object sender, ImageClickEventArgs e)
+        protected void btnAddDoorman_Click(object sender, ImageClickEventArgs e)
         {
-            lstLounge.SelectedIndex = -1;
-            ResetLounge();
+            lstDoorman.SelectedIndex = -1;
+            ResetDoorman();
 
         }
-        private bool ValidLounge()
+        private bool ValidDoorman()
         {
-            if (txtLoungeName.Text == "")
+            if (txtDoormanName.Text == "")
             {
-                lblMessage2.Text = "Lounge Name is required";
+                lblMessage2.Text = "Doorman Name is required";
                 return false;
             }
             decimal tmp;
@@ -596,7 +595,7 @@ namespace DoormanTest
             return true;
         }
 
-        protected void btnCancelLounge_Click(object sender, ImageClickEventArgs e)
+        protected void btnCancelDoorman_Click(object sender, ImageClickEventArgs e)
         {
             ddlLocation2_SelectedIndexChanged(null, null);
         }

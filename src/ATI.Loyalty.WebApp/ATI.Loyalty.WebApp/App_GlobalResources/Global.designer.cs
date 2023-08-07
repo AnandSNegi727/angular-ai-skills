@@ -133,6 +133,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add/Remove Groups.
+        /// </summary>
+        internal static string ADD_REMOVE_GROUPS {
+            get {
+                return ResourceManager.GetString("ADD_REMOVE_GROUPS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Alert.
         /// </summary>
         internal static string Alert {
@@ -192,6 +201,15 @@ namespace Resources {
         internal static string ASCSequentialPinValidationMsg {
             get {
                 return ResourceManager.GetString("ASCSequentialPinValidationMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For Oasis Versions below 15.1 Asset Number will display SlotMastID.
+        /// </summary>
+        internal static string AssetNumberMessage {
+            get {
+                return ResourceManager.GetString("AssetNumberMessage", resourceCulture);
             }
         }
         
@@ -399,6 +417,51 @@ namespace Resources {
         internal static string DOB {
             get {
                 return ResourceManager.GetString("DOB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This process did not complete successfully, Please contact IT..
+        /// </summary>
+        internal static string EB000100 {
+            get {
+                return ResourceManager.GetString("EB000100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transaction limit exceeded for bucketview..
+        /// </summary>
+        internal static string EB000501 {
+            get {
+                return ResourceManager.GetString("EB000501", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bucket and bucketview mapping doesn&apos;t exist..
+        /// </summary>
+        internal static string EB000502 {
+            get {
+                return ResourceManager.GetString("EB000502", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default bucketview for bucket not found..
+        /// </summary>
+        internal static string EB000503 {
+            get {
+                return ResourceManager.GetString("EB000503", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ADGroup not found..
+        /// </summary>
+        internal static string EB000504 {
+            get {
+                return ResourceManager.GetString("EB000504", resourceCulture);
             }
         }
         
@@ -813,6 +876,15 @@ namespace Resources {
         internal static string PlayerEmail {
             get {
                 return ResourceManager.GetString("PlayerEmail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Player ID.
+        /// </summary>
+        internal static string PlayerID {
+            get {
+                return ResourceManager.GetString("PlayerID", resourceCulture);
             }
         }
         

@@ -15,6 +15,24 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
     {
 
         /// <summary>
+        /// ContactStatusButton control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ImageButton ContactStatusButton;
+
+        /// <summary>
+        /// ContactStatusLbl control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label ContactStatusLbl;
+
+        /// <summary>
         /// btnDelete control.
         /// </summary>
         /// <remarks>
@@ -58,6 +76,15 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hdnCounter;
+
+        /// <summary>
+        /// hdnContactVerificationId control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnContactVerificationId;
 
         /// <summary>
         /// dvOptInPerferred control.

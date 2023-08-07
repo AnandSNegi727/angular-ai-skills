@@ -1,6 +1,6 @@
 using System;
 
-namespace BalanceLookupWidget.Entity
+namespace Lookup.Entity
 {
     public class RedeemCouponEntity
     {

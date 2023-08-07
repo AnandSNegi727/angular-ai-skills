@@ -1,3 +1,4 @@
+using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
@@ -25,5 +26,7 @@ namespace BUSINESS.Interfaces
         /// </summary>
         /// <param name="isPlayerDeceased">if set to <c>true</c> [is player deceased].</param>
         DataSet AddRemoveDeaceasedFlag(long playerId,bool isPlayerDeceased, string userId);
+
+        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool isActive);
     }
 }

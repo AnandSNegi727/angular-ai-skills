@@ -1,23 +1,16 @@
 using System;
-using System.Linq;
-using System.Windows.Threading;
-using BatchEnrollCardPrint.Common;
 using System.Windows;
 using System.Windows.Controls;
-using BatchEnrollCardPrint.DAL;
+using BulkCardPrint.DAL;
+using System.Reflection;
 
-namespace BatchEnrollCardPrint.Controls
+namespace BulkCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlHeader.xaml
     /// </summary>
     public partial class uctlHeader : UserControl
     {
-        //readonly HistorySideBar _hSideBar = new HistorySideBar();
-        //readonly DispatcherTimer _timer = new DispatcherTimer();
-        //double _originPoint = 0;
-        //double _finalPoint = 0;
-
         public uctlHeader()
         {
             InitializeComponent();
@@ -46,7 +39,7 @@ namespace BatchEnrollCardPrint.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Window_MouseDown", "BatchEnrollCardPrint.MainWindow", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }      
     }

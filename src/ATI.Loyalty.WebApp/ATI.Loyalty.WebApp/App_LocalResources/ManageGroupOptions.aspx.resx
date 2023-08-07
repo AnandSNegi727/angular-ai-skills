@@ -1,0 +1,402 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ADD" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="ADDUPDATE" xml:space="preserve">
+    <value>Add/Update</value>
+  </data>
+  <data name="ADD_UPDATE_OFFER" xml:space="preserve">
+    <value>Add/Update Offer</value>
+  </data>
+  <data name="AWARDS" xml:space="preserve">
+    <value>Awards</value>
+  </data>
+  <data name="BENEFITS" xml:space="preserve">
+    <value>Benefits</value>
+  </data>
+  <data name="BENEFITS_SAVE_SUCCESS" xml:space="preserve">
+    <value>Group benefits saved successfully.</value>
+  </data>
+  <data name="BENEFITS_UPDATE_SUCCESS" xml:space="preserve">
+    <value>Group benefits updated successfully.</value>
+  </data>
+  <data name="CANCEL" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CATERINGTYPE" xml:space="preserve">
+    <value>Catering Type</value>
+  </data>
+  <data name="CATERING_SAVE_SUCCESS" xml:space="preserve">
+    <value>Group catering saved successfully.</value>
+  </data>
+  <data name="CATERING_TYPE_ERROR" xml:space="preserve">
+    <value>Please select the catering type</value>
+  </data>
+  <data name="CATERING_UPDATE_SUCCESS" xml:space="preserve">
+    <value>Group catering updated successfully.</value>
+  </data>
+  <data name="COMPAMOUNT" xml:space="preserve">
+    <value>Internal Cost ($)</value>
+  </data>
+  <data name="CONFIGURE" xml:space="preserve">
+    <value>Configure</value>
+  </data>
+  <data name="CONFIGURE_CATERING_TYPE" xml:space="preserve">
+    <value>Configure Catering Type</value>
+  </data>
+  <data name="CONFIGURE_TRANSPORTATION_TYPE" xml:space="preserve">
+    <value>Configure Transportation Type</value>
+  </data>
+  <data name="COST_ERROR" xml:space="preserve">
+    <value>Please enter internal cost.</value>
+  </data>
+  <data name="REWARD_MATRIX" xml:space="preserve">
+    <value>Reward Matrix</value>
+  </data>
+  <data name="CONFIGURE_REWARD_MATRIX" xml:space="preserve">
+    <value>Configure Reward Matrix</value>
+  </data>
+  <data name="RATING_TYPE_LABEL" xml:space="preserve">
+    <value>Rating Type</value>
+  </data>
+  <data name="EARNING_SOURCE_LABEL" xml:space="preserve">
+    <value>Earning Source</value>
+  </data>
+  <data name="MULTIPLIER" xml:space="preserve">
+    <value>Multiplier</value>
+  </data>
+  <data name="ACTIVE" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="DATETIME" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="DATE_ERROR" xml:space="preserve">
+    <value>Please enter Date.</value>
+  </data>
+  <data name="DATE_TIME" xml:space="preserve">
+    <value>Date/Time</value>
+  </data>
+  <data name="DELETE" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="DISCOUNTS" xml:space="preserve">
+    <value>Discounts</value>
+  </data>
+  <data name="ERROR" xml:space="preserve">
+    <value>Error, see log for more details.</value>
+  </data>
+  <data name="EVENTACTIVITY" xml:space="preserve">
+    <value>Event Activity</value>
+  </data>
+  <data name="EVENTBLOCK" xml:space="preserve">
+    <value>Event Block</value>
+  </data>
+  <data name="EVENT_ERROR" xml:space="preserve">
+    <value>Please provide event activity name.</value>
+  </data>
+  <data name="EVENT_SPECIAL_CHARACTER_ERROR" xml:space="preserve">
+    <value>Event activity name can not contain special character</value>
+  </data>
+  <data name="GROUPMULTIPLIER" xml:space="preserve">
+    <value>Group Multiplier</value>
+  </data>
+  <data name="GUESTS" xml:space="preserve">
+    <value>Guests</value>
+  </data>
+  <data name="GUESTS_ERROR" xml:space="preserve">
+    <value>Please enter the number of guests.</value>
+  </data>
+  <data name="GUESTS_NO_ZERO" xml:space="preserve">
+    <value>Number of guests can not be zero</value>
+  </data>
+  <data name="INVALID_DATETIME" xml:space="preserve">
+    <value>Start Date Time can not be less than current date time</value>
+  </data>
+  <data name="INVALID_GROUPDATETIME" xml:space="preserve">
+    <value>Date can not be less than group's start date</value>
+  </data>
+  <data name="LOCATION" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="LOCATION_ERROR" xml:space="preserve">
+    <value>Please select the location</value>
+  </data>
+  <data name="ManageGroupOptions" xml:space="preserve">
+    <value>Manage Group Options</value>
+  </data>
+  <data name="NOOFGUESTS" xml:space="preserve">
+    <value>Number of Guests</value>
+  </data>
+  <data name="NOOFUNITS" xml:space="preserve">
+    <value>Number of Units</value>
+  </data>
+  <data name="NOTES" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="OFFERS" xml:space="preserve">
+    <value>Offers</value>
+  </data>
+  <data name="OFFER_SEARCH" xml:space="preserve">
+    <value>Offer Search</value>
+  </data>
+  <data name="PERIODICAWARD" xml:space="preserve">
+    <value>Periodic Award</value>
+  </data>
+  <data name="PERIODICMULTIPLIER" xml:space="preserve">
+    <value>Periodic Multiplier</value>
+  </data>
+  <data name="REMOVE_SUCCESS" xml:space="preserve">
+    <value>Removed successfully from group</value>
+  </data>
+  <data name="REWARDS" xml:space="preserve">
+    <value>Rewards</value>
+  </data>
+  <data name="SAVE_MESSAGE" xml:space="preserve">
+    <value>Group benefits saved successfully</value>
+  </data>
+  <data name="SELECT" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="TIME" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="TIME_ERROR" xml:space="preserve">
+    <value>Please enter Time.</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="TOTALCOST" xml:space="preserve">
+    <value>Total Cost ($)</value>
+  </data>
+  <data name="TOTAL_COST_ERROR" xml:space="preserve">
+    <value>Please enter total cost.</value>
+  </data>
+  <data name="TRANSPORTATIONTYPE" xml:space="preserve">
+    <value>Transportation Type</value>
+  </data>
+  <data name="TRANSPORTATION_SAVE_SUCCESS" xml:space="preserve">
+    <value>Group transportation saved successfully.</value>
+  </data>
+  <data name="TRANSPORTATION_TYPE_ERROR" xml:space="preserve">
+    <value>Please select the transportation type</value>
+  </data>
+  <data name="TRANSPORTATION_UPDATE_SUCCESS" xml:space="preserve">
+    <value>Group transportation updated successfully.</value>
+  </data>
+  <data name="UNITS" xml:space="preserve">
+    <value>Units</value>
+  </data>
+  <data name="UNITS_ERROR" xml:space="preserve">
+    <value>Please enter the number of units.</value>
+  </data>
+  <data name="UNITS_NO_ZERO" xml:space="preserve">
+    <value>Number of units can not be zero</value>
+  </data>
+  <data name="VALIDATION_AWARD_SELECTION" xml:space="preserve">
+    <value>Please select atleast one Award</value>
+  </data>
+  <data name="VALIDATION_BENEFIT_SELECTION" xml:space="preserve">
+    <value>Please select atleast one Benefit</value>
+  </data>
+  <data name="VALIDATION_DISCOUNT_SELECTION" xml:space="preserve">
+    <value>Please select atleast one Discount</value>
+  </data>
+  <data name="VALIDATION_EVENT_BLOCK_SELECTION" xml:space="preserve">
+    <value>Please select Event's Block</value>
+  </data>
+  <data name="VALIDATION_EVENT_SCHEDULE_SELECTION" xml:space="preserve">
+    <value>Please select Event's Schedule</value>
+  </data>
+  <data name="VALIDATION_EVENT_SELECTION" xml:space="preserve">
+    <value>Please select Event Name</value>
+  </data>
+  <data name="VALIDATION_GROUP_MULTIPLIER" xml:space="preserve">
+    <value>Please provide Group Multiplier value</value>
+  </data>
+  <data name="VALIDATION_OFFER_SELECTION" xml:space="preserve">
+    <value>Please select atleast one Offer</value>
+  </data>
+  <data name="VALIDATION_PERIODIC_AWARD_SELECTION" xml:space="preserve">
+    <value>Please select Periodic Award</value>
+  </data>
+  <data name="VALIDATION_PERIODIC_MULTIPLIER_SELECTION" xml:space="preserve">
+    <value>Please select Periodic Multiplier</value>
+  </data>
+  <data name="VALIDATION_REWARDS_SELECTION" xml:space="preserve">
+    <value>Please select Reward</value>
+  </data>
+  <data name="VENDOR" xml:space="preserve">
+    <value>Vendor</value>
+  </data>
+  <data name="VENDOR_ERROR" xml:space="preserve">
+    <value>Please select vendor</value>
+  </data>
+  <data name="VENUE" xml:space="preserve">
+    <value>Venue</value>
+  </data>
+  <data name="VENUE_ERROR" xml:space="preserve">
+    <value>Please select the venue</value>
+  </data>
+  <data name="ADD_UPDATE_AWARD" xml:space="preserve">
+    <value>Add/Update Award</value>
+  </data>
+  <data name="AWARD_SEARCH" xml:space="preserve">
+    <value>Award Search</value>
+  </data>
+  <data name="PRIZE_EVENT" xml:space="preserve">
+    <value>Prize Event</value>
+  </data>
+  <data name="VALIDATION_PRIZEEVENT_SELECTION" xml:space="preserve">
+    <value>Please select atleast one Prize Event</value>
+  </data>
+  <data name="ATTACHMENT" xml:space="preserve">
+    <value>Attachment</value>
+  </data>
+  <data name="ERROR_IN_FILE_DELETE" xml:space="preserve">
+    <value>There was an error in deleting the file. Please refer log files.</value>
+  </data>
+  <data name="FILE_DELETE_SUCCESSFULLY" xml:space="preserve">
+    <value>File deleted successfully</value>
+  </data>
+  <data name="PLEASE_CHOOSE_FILE" xml:space="preserve">
+    <value>Please choose a file to upload</value>
+  </data>
+  <data name="COMMENT" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="DOWNLOAD" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="UPLOAD_FILE" xml:space="preserve">
+    <value>Upload File:</value>
+  </data>
+  <data name="NUMBER_OF_FILE_ALLOWED" xml:space="preserve">
+    <value>Number of file attachment allowed : </value>
+  </data>
+  <data name="COMMENT_CANNOT_CONTAIN_SPECIAL_CHARACTERS" xml:space="preserve">
+    <value>Comment cannot contain special characters ( /\(){}[]^&lt;&gt;*&amp;'" )</value>
+  </data>
+  <data name="UNSAVED_CHANGES_SAVE" xml:space="preserve">
+    <value>Please save unsaved changes for attachment</value>
+  </data>
+</root>

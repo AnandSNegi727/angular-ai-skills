@@ -7,7 +7,7 @@ namespace Entity
     {
         public long TerminalID { get; set; }
 
-        public string HALoID { get; set; }
+        public string LoyaltyID { get; set; }
 
         public string POSTerminalID { get; set; }
 

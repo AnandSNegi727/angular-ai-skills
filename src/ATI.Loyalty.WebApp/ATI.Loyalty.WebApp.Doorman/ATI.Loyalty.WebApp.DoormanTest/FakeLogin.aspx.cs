@@ -46,7 +46,7 @@ namespace DoormanTest
             GroupPermissionInfo ObjGroupPermission = objGroupPermissionManager.GetFilteredGroupPermissions(adsgroup, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
             Session["GROUPPERMISSIONS"] = ObjGroupPermission;
 
-            Response.Redirect("ManageLoungeCalendar.aspx");
+            Response.Redirect("ManageDoormanCalendar.aspx");
         }
     }
 }

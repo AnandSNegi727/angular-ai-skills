@@ -73,6 +73,14 @@
         .modal-sm-md {
             max-width: 300px !important;
         }
+
+        .close-dash {
+            color : red !important;
+        }
+
+            .close-dash:hover {
+                color : red !important;
+            }
     </style>
 
 
@@ -83,7 +91,7 @@
     onkeypress="doTimer('ctl00_hidnTimeOutPeriod');" onmouseup="doTimer('ctl00_hidnTimeOutPeriod');"
     class="hold-transition sidebar-mini layout-fixed text-sm">
     <script type="text/javascript">
-        var cntrlIsPressed = false;
+
         var getCardSwipeCall = true;
         var currentLocation = window.location.href;
         var allowedLocation = "EVTManageEvents.aspx,EVTEventScheduleSummary.aspx,EVTEventType.aspx,EVTManageEventsEdit.aspx,EVTViewBlock.aspx";
@@ -105,32 +113,27 @@
                 };
             }
 
-            if (event.which == "17") {
-                cntrlIsPressed = true;
-            }
-            else if (event.which == 81 && cntrlIsPressed) {
-                cntrlIsPressed = false;
+            if (event.which == 81 && event.ctrlKey) {
                 document.getElementById("<%= IsPlayerSearch.ClientID %>").value = true;
-                removeCardSwipe();
-                getCardSwipeCall = true;
-                getCardSwipe();
-                document.getElementById('lblCardSwipeHeader').innerText = 'Player Search';
-                document.getElementById('lblCardSwipeInformation').innerText = 'Waiting for card swipe to load player details.';
-                document.getElementById('playerSearch').style.display = 'block';
-                document.getElementById("<%= lblSwipeMessage.ClientID %>").innerHTML = "";
-                document.getElementById("<%= progressText.ClientID %>").focus();
-                return false;
-            }
-            else if (event.which == 69 && cntrlIsPressed) {
-                cntrlIsPressed = false;
-                var pickUpTickets = false;
-                for (var i = 0; i < locations.length; i++) {
-                    if (currentLocation.includes(locations[i])) {
-                        pickUpTickets = true;
-                    }
-                }
-                if (pickUpTickets) {
-                    document.getElementById("<%= IsPlayerSearch.ClientID %>").value = false;
+                 removeCardSwipe();
+                 getCardSwipeCall = true;
+                 getCardSwipe();
+                 document.getElementById('lblCardSwipeHeader').innerText = 'Player Search';
+                 document.getElementById('lblCardSwipeInformation').innerText = 'Waiting for card swipe to load player details.';
+                 document.getElementById('playerSearch').style.display = 'block';
+                 document.getElementById("<%= lblSwipeMessage.ClientID %>").innerHTML = "";
+                 document.getElementById("<%= progressText.ClientID %>").focus();
+                 return false;
+             }
+             else if (event.which == 69 && event.ctrlKey) {
+                 var pickUpTickets = false;
+                 for (var i = 0; i < locations.length; i++) {
+                     if (currentLocation.includes(locations[i])) {
+                         pickUpTickets = true;
+                     }
+                 }
+                 if (pickUpTickets) {
+                     document.getElementById("<%= IsPlayerSearch.ClientID %>").value = false;
                     removeCardSwipe();
                     getCardSwipeCall = true;
                     getCardSwipe();
@@ -141,12 +144,12 @@
                     document.getElementById('playerSearch').style.display = 'block';
                     document.getElementById("<%= lblSwipeMessage.ClientID %>").innerHTML = "";
                     document.getElementById("<%= progressText.ClientID %>").focus();
-                    return false;
-                }
-            }
-            else if (event.which == 13 && document.getElementById('pickupTickets').style.display == 'block') {
-                document.getElementById("<%= PickUpTicketsError.ClientID %>").innerText = 'Pick Up event tickets in progress.';
-                document.getElementById("<%= PickTickets.ClientID %>").click();
+                     return false;
+                 }
+             }
+             else if (event.which == 13 && document.getElementById('pickupTickets').style.display == 'block') {
+                 document.getElementById("<%= PickUpTicketsError.ClientID %>").innerText = 'Pick Up event tickets in progress.';
+                 document.getElementById("<%= PickTickets.ClientID %>").click();
                 return false;
             }
             else if (event.which == 27) {
@@ -311,7 +314,7 @@
                 </ul>
 
                 <%-- player search  --%>
-                 <asp:Panel ID="pnlSearchPlayer" runat="server" DefaultButton="lnkSearchPlayer" CssClass="row">
+                <asp:Panel ID="pnlSearchPlayer" runat="server" DefaultButton="lnkSearchPlayer" CssClass="row">
                     <div class="col">
                         <asp:TextBox ID="txtPlayerId" CssClass="form-control form-control-sm" onmouseup="onFocusSearchControl(this.id,this.placeholder);"
                             onblur="onOutFocusSearchControl(this.id,this.placeholder);" ToolTip="<%$Resources:Global, PlayerIdNameToolTip %>" placeholder="<%$Resources:Global, PlayerIdName %>" runat="server"></asp:TextBox>
@@ -327,14 +330,14 @@
                             <button type="button" class="btn btn-secondary" onclick="toggleSearchPlayer()">
                                 <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
                             </button>
-                        </div>                            
+                        </div>
                     </div>
-                     
-                     <div class="offset-1 col-4">
-                         <div class="btn-group btn-group-sm">
-                             <asp:LinkButton runat="server" ID="lnkEnrollPlayer" Text="<%$Resources:Global, EnrollPlayerButtonText %>" CssClass="btn btn-info" Visible="false" OnClick="lnkEnrollPlayer_Click" ToolTip="<%$Resources:Global, EnrollPlayerButtonText %>"></asp:LinkButton>
-                         </div>
-                     </div>
+
+                    <div class="offset-1 col-4">
+                        <div class="btn-group btn-group-sm">
+                            <asp:LinkButton runat="server" ID="lnkEnrollPlayer" Text="<%$Resources:Global, EnrollPlayerButtonText %>" CssClass="btn btn-info" Visible="false" OnClick="lnkEnrollPlayer_Click" ToolTip="<%$Resources:Global, EnrollPlayerButtonText %>"></asp:LinkButton>
+                        </div>
+                    </div>
                 </asp:Panel>
                 <!-- Right navbar links -->
                 <ul class="navbar-nav ml-auto">
@@ -370,15 +373,15 @@
             <!-- /.navbar -->
 
             <nav id="divPlayerSearch1" style="display: none;" class="main-header navbar-expand navbar-white">
-               <div class="col-12 col-md-12" style="margin-top: 10px; ">
+                <div class="col-12 col-md-12" style="margin-top: 10px; ">
                     <asp:UpdatePanel ID="updSearch" runat="server">
                         <ContentTemplate>
-                            
-                            <asp:Panel ID="pnlAdvanceSearch" runat="server" DefaultButton="linkPlayerSearch">
-                           
-                            <asp:LinkButton runat="server" ID="linkPlayerSearch" Text="Search" CssClass="btn btn-info displayNone" OnClientClick="return ValidateSearch();" OnClick="ImgSearch_Click"></asp:LinkButton>
 
-                                <div class="form-group row" style="margin-left:37px;"  >
+                            <asp:Panel ID="pnlAdvanceSearch" runat="server" DefaultButton="linkPlayerSearch">
+
+                                <asp:LinkButton runat="server" ID="linkPlayerSearch" Text="Search" CssClass="btn btn-info displayNone" OnClientClick="return ValidateSearch();" OnClick="ImgSearch_Click"></asp:LinkButton>
+
+                                <div class="form-group row" style="margin-left:37px;"  >               
                                     <div class="col">
                                         <div class="input-group date datePickerBDay" id="reservationdate" data-target-input="nearest">
                                             <asp:TextBox ID="txtdob" placeholder="Birthday" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" data-target="#reservationdate"></asp:TextBox>
@@ -402,12 +405,12 @@
                                         </asp:DropDownList>
                                     </div>
 
-                                   
+
 
                                 </div>
 
                                 <div class="form-group row" id="divPlayerSearch2" style="margin-left:37px;" >
-                                 <div class="col">
+                                    <div class="col">
                                         <asp:TextBox CssClass="form-control form-control-sm" ID="txtEmail" MaxLength="320" onmouseup="onFocusSearchControl(this.id,this.placeholder);"
                                             onblur="onOutFocusSearchControl(this.id,this.placeholder);" placeholder="<%$Resources:Global, PlayerEmail %>" runat="server"></asp:TextBox>
                                     </div>
@@ -426,11 +429,11 @@
                                         <asp:Label ID="lblArchivedAccount" runat="server" Text="<%$Resources:Global, PlayerArchive %>"></asp:Label>
                                     </div>
                                 </div>
-                             </asp:Panel>
+                            </asp:Panel>
                         </ContentTemplate>
                     </asp:UpdatePanel>
                 </div>
-                 
+
             </nav>
 
             <!-- Main Sidebar Container -->
@@ -446,6 +449,7 @@
                             <h3 class="card-title">PLAYER SEARCH
                                 <asp:Label ID="lblContent" runat="server"></asp:Label>
                             </h3>
+                            <a class="close close-dash" aria-label="close" title="Close Player Dashboard" onserverclick="lnkCloseDashboard_OnClick" runat="server">&times;</a>
                         </div>
                         <!-- /.card-header -->
                     </div>
@@ -461,11 +465,11 @@
 
             <footer class="main-footer">
                 <div class="float-right d-none d-sm-inline-block">
-                     <strong>Copyright © 2020 OASIS LOYALTY
+                    <strong>Copyright © 2020 OASIS LOYALTY
                          <asp:Label ID="lblAppVersion" runat="server" class="version" style="vertical-align: super;font-size:x-small"></asp:Label>
-                     </strong>
+                    </strong>
                 </div>
-          </footer>
+            </footer>
         </div>
 
         <div style="display: none;">
@@ -812,72 +816,72 @@
                     </div>
                     <asp:UpdatePanel ID="updPickUpTickets" runat="server" UpdateMode="Conditional">
                         <ContentTemplate>
-                    <div class="modal-body">
-                        <div class="row form-group">
-                            <div class="col-6 col-md-6">
-                                <label>Name</label>
-                                <asp:TextBox Text="" ID="lblCardSwipeName" CssClass="form-control form-control-sm" runat="server" Enabled="false" ReadOnly="true"></asp:TextBox>
-                            </div>
-                            <div class="col-6 col-md-6">
-                                <label>Universal PlayerId</label>
-                                <asp:TextBox Text="" ID="lblCardSwipeUid" CssClass="form-control form-control-sm" runat="server" Enabled="false" ReadOnly="true"></asp:TextBox>
-                            </div>
-                        </div>
+                            <div class="modal-body">
+                                <div class="row form-group">
+                                    <div class="col-6 col-md-6">
+                                        <label>Name</label>
+                                        <asp:TextBox Text="" ID="lblCardSwipeName" CssClass="form-control form-control-sm" runat="server" Enabled="false" ReadOnly="true"></asp:TextBox>
+                                    </div>
+                                    <div class="col-6 col-md-6">
+                                        <label>Universal PlayerId</label>
+                                        <asp:TextBox Text="" ID="lblCardSwipeUid" CssClass="form-control form-control-sm" runat="server" Enabled="false" ReadOnly="true"></asp:TextBox>
+                                    </div>
+                                </div>
 
-                        <div class="row form-group">
-                            <div class="col-6 col-md-6">
-                                <label>Event Name</label>
-                                <asp:DropDownList runat="server" ID="ddlEvents" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlEvents_SelectedIndexChanged">
-                                </asp:DropDownList>
+                                <div class="row form-group">
+                                    <div class="col-6 col-md-6">
+                                        <label>Event Name</label>
+                                        <asp:DropDownList runat="server" ID="ddlEvents" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlEvents_SelectedIndexChanged">
+                                        </asp:DropDownList>
 
-                            </div>
-                            <div class="col-6 col-md-6">
-                                <label>Event Block Name</label>
-                                <asp:DropDownList runat="server" ID="ddlBlocks" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlBlocks_SelectedIndexChanged">
-                                </asp:DropDownList>
-                            </div>
-                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-6">
+                                        <label>Event Block Name</label>
+                                        <asp:DropDownList runat="server" ID="ddlBlocks" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlBlocks_SelectedIndexChanged">
+                                        </asp:DropDownList>
+                                    </div>
+                                </div>
 
-                        <div class="row form-group">
-                            <div class="col-6 col-md-6">
-                                <label>Start Date</label>
-                                <asp:TextBox Text="" ID="ReservationStartDate" CssClass="form-control form-control-sm" runat="server" Enabled="false" ReadOnly="true"></asp:TextBox>
-                            </div>
-                            <div class="col-6 col-md-6">
-                                <label>End Date</label>
-                                <asp:TextBox Text="" ID="ReservationEndDate" CssClass="form-control form-control-sm" runat="server" Enabled="false" ReadOnly="true"></asp:TextBox>
-                            </div>
-                        </div>
+                                <div class="row form-group">
+                                    <div class="col-6 col-md-6">
+                                        <label>Start Date</label>
+                                        <asp:TextBox Text="" ID="ReservationStartDate" CssClass="form-control form-control-sm" runat="server" Enabled="false" ReadOnly="true"></asp:TextBox>
+                                    </div>
+                                    <div class="col-6 col-md-6">
+                                        <label>End Date</label>
+                                        <asp:TextBox Text="" ID="ReservationEndDate" CssClass="form-control form-control-sm" runat="server" Enabled="false" ReadOnly="true"></asp:TextBox>
+                                    </div>
+                                </div>
 
-                        <div class="row form-group">
-                            <div class="col-8 col-md-6">
-                                <label>Tickets</label>
-                                <asp:TextBox Text="1" CssClass="form-control form-control-sm" ID="TicketsToPick" runat="server"></asp:TextBox>
-                                <asp:RegularExpressionValidator ID="RegularExpressionValidator"
-                                    ControlToValidate="TicketsToPick" runat="server"
-                                    ErrorMessage="Enter a Valid number."
-                                    ValidationExpression="^([1-9][0-9]*)$">
-                                </asp:RegularExpressionValidator>
-                            </div>
-                        </div>
+                                <div class="row form-group">
+                                    <div class="col-8 col-md-6">
+                                        <label>Tickets</label>
+                                        <asp:TextBox Text="1" CssClass="form-control form-control-sm" ID="TicketsToPick" runat="server"></asp:TextBox>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator"
+                                            ControlToValidate="TicketsToPick" runat="server"
+                                            ErrorMessage="Enter a Valid number."
+                                            ValidationExpression="^([1-9][0-9]*)$">
+                                        </asp:RegularExpressionValidator>
+                                    </div>
+                                </div>
 
-                        <div class="row form-group">
-                            <div class="col-12 col-md-12 text-center">
-                                <asp:Label runat="server" ForeColor="Red" ID="PickUpTicketsError"></asp:Label>
+                                <div class="row form-group">
+                                    <div class="col-12 col-md-12 text-center">
+                                        <asp:Label runat="server" ForeColor="Red" ID="PickUpTicketsError"></asp:Label>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
 
-                    <div class="modal-footer">
-                        <div class="row pt-2">
-                            <div class="col-12">
-                                <asp:Button runat="server" CssClass="btn btn-sm btn-info" Text="Pick Up Tickets" ID="PickTickets" OnClick="PickTickets_Click" />
+                            <div class="modal-footer">
+                                <div class="row pt-2">
+                                    <div class="col-12">
+                                        <asp:Button runat="server" CssClass="btn btn-sm btn-info" Text="Pick Up Tickets" ID="PickTickets" OnClick="PickTickets_Click" />
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </div>                        
-                    <asp:HiddenField ID="PlayerIdentity" Value="0" runat="server" />
-                    <asp:HiddenField ID="EventScheduleBlockID" Value="0" runat="server" />
-                      </ContentTemplate>
+                            <asp:HiddenField ID="PlayerIdentity" Value="0" runat="server" />
+                            <asp:HiddenField ID="EventScheduleBlockID" Value="0" runat="server" />
+                        </ContentTemplate>
                     </asp:UpdatePanel>
                 </div>
             </div>
@@ -1102,7 +1106,7 @@
             $("#progress-modal").modal('hide');
         }
 
-        function showModelPopup(title, url, type, msg, popupModalSize, popupHeight) {          
+        function showModelPopup(title, url, type, msg, popupModalSize, popupHeight) {
             //showProgressModal();
             if (type == '') {
                 if (popupModalSize == 'lg') {
@@ -1115,7 +1119,7 @@
                 loadPopupbody(url, title, popupHeight);
             }
             else if (type == 'warn') {
-             
+
                 if (title != '') {
                     $("#warn-modal-default .modal-title").html(title);
                 }
@@ -1123,12 +1127,12 @@
                 $("#warn-modal-default").modal({ backdrop: 'static', keyboard: false });
 
                 var zIndex = 1050 + (10 * $('.modal:visible').length);
-                $("#warn-modal-default").css('z-index', zIndex);            
+                $("#warn-modal-default").css('z-index', zIndex);
             }
             //hideProgressModal();
         }
 
-        function showModelPopupCustom(title, url, type, msg, popupModalSize, popupHeight) {          
+        function showModelPopupCustom(title, url, type, msg, popupModalSize, popupHeight) {
             //showProgressModal();
             if (type == '') {
                 if (popupModalSize == "sm-md") {
@@ -1141,7 +1145,7 @@
                 loadPopupbody1(url, title, popupHeight);
             }
             else if (type == 'warn') {
-             
+
                 if (title != '') {
                     $("#warn-modal-default .modal-title").html(title);
                 }
@@ -1149,7 +1153,7 @@
                 $("#warn-modal-default").modal({ backdrop: 'static', keyboard: false });
 
                 var zIndex = 1050 + (10 * $('.modal:visible').length);
-                $("#warn-modal-default").css('z-index', zIndex);            
+                $("#warn-modal-default").css('z-index', zIndex);
             }
             //hideProgressModal();
         }
@@ -1283,7 +1287,7 @@
 
             //todo:
             //refreshPopupIframe();
-        }    
+        }
 
         $('.datePicker').datetimepicker({
             format: getLocaleDateString(),
@@ -1314,7 +1318,7 @@
         // Getting called after page postback
         Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
         function EndRequestHandler(sender, args) {
-            
+
             $('.searchable').select2({});
 
             $('.datePicker').datetimepicker({
@@ -1333,6 +1337,27 @@
                 useCurrent: false
             });
 
+        }
+
+        function showModelPopupWithSize(title, url, popupModalSize, popupHeight, popupWidth) {
+            if (popupModalSize == 'lg') {
+                $('#lgCommonModalPopup1 div').first().addClass("modal-lg");
+            }
+            else {
+                $('#lgCommonModalPopup1 div').first().removeClass("modal-lg");
+            }
+            loadPopupbodywithSize(url, title, popupHeight, popupWidth);
+        }
+
+
+
+        function loadPopupbodywithSize(url, title, popupHeight, popupWidth) {
+            $('#ctl00_ifModalContent')[0].src = url;
+            $("#lgCommonModalPopup1 .modal-title").html(title);
+            $("#lgCommonModalPopup1").modal({ backdrop: 'static', keyboard: false });
+            $("#lgCommonModalPopup1 .modal-content").width(popupWidth);
+            var iframe = document.getElementById("ctl00_ifModalContent");
+            iframe.style.height = popupHeight;
         }
 
     </script>

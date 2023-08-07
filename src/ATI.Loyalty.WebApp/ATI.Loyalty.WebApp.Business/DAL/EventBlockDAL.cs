@@ -1,16 +1,20 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using BUSINESS.Interfaces;
+using Entity;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Reflection;
 using System.Transactions;
-using BUSINESS.Interfaces;
-using Entity;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Utitlity;
-using Microsoft.Practices.EnterpriseLibrary.Data;
+using System.Web.Configuration;
 
 namespace BUSINESS.DAL
 {
@@ -628,18 +632,24 @@ namespace BUSINESS.DAL
                             City = DataParser.GetSafeString(reader, "City", string.Empty),
                             State = DataParser.GetSafeString(reader, "StateCodeDesc", string.Empty),
                             PhoneNumber = DataParser.GetSafeString(reader, "PhoneNumber", string.Empty),
-                            Check = false
+                            Check = false,
+                            GroupName = DataParser.GetSafeString(reader, "GroupName", string.Empty)
                         };
-                        objList.Add(data);
+                        objList.Add(data);                        
                     }
                     #endregion
 
-                    reader.Close();
+                    reader.Close();                    
+                }
+
+                if (!objList.IsNullOrEmpty())
+                {
+                    objList = objList.OrderBy(x => x.BlockAllocationID).Reverse().ToList<EventScheduleWaitList>(); 
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetEventBlocksWaitList", "EventBlockDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetEventBlocksWaitList", "EventBlockDAL", ex.ToString());
             }
             return objList;
         }
@@ -674,28 +684,33 @@ namespace BUSINESS.DAL
                         EventScheduleWaitList data = new EventScheduleWaitList
                         {
                             BlockAllocationID = DataParser.GetSafeLong(reader, "BlockAllocationID", 0),
-                            TransactionId = DataParser.GetSafeLong(reader, "TransactionID", 0),
                             Name = DataParser.GetSafeString(reader, "FirstName", string.Empty) + " " + DataParser.GetSafeString(reader, "LastName", string.Empty),
                             PlayerID = DataParser.GetSafeLong(reader, "PlayerID", 0),
                             UniversalPlayerID = DataParser.GetSafeString(reader, "UniversalPlayerID", string.Empty),
                             TierName = DataParser.GetSafeString(reader, "TierName", string.Empty),
-                            AllocationStatus = DataParser.GetSafeString(reader, "AllocationStatus", string.Empty),
                             DateWaitList = DataParser.GetSafeString(reader, "DateWaitList", string.Empty),
+                            AllocationStatus = DataParser.GetSafeString(reader, "AllocationStatus", string.Empty),
                             City = DataParser.GetSafeString(reader, "City", string.Empty),
                             State = DataParser.GetSafeString(reader, "StateCodeDesc", string.Empty),
                             PhoneNumber = DataParser.GetSafeString(reader, "PhoneNumber", string.Empty),
-                            Check = false
+                            GroupName = DataParser.GetSafeString(reader, "GroupName", string.Empty),
+                            Check = false,                            
                         };
                         objList.Add(data);
                     }
                     #endregion
 
-                    reader.Close();
+                    reader.Close();                    
+                }
+
+                if (!objList.IsNullOrEmpty())
+                {
+                    objList = objList.OrderBy(x => x.BlockAllocationID).Reverse().ToList<EventScheduleWaitList>(); 
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetEventBlocksWaitList", "EventBlockDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetEventBlocksWaitList", "EventBlockDAL", ex.ToString());
             }
             return objList;
         }
@@ -703,18 +718,39 @@ namespace BUSINESS.DAL
         /// <summary>
         /// Gets the event block detail.
         /// </summary>
-        /// <param name="eventScheduleBlockId">The event schedule block identifier.</param>
+        /// <param name="eventScheduleBlockId"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        public List<EventBlockDetail> GetEventBlockDetail(long eventScheduleBlockId)
+        public List<EventBlockDetail> GetEventBlockDetail(long eventScheduleBlockId, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null)
         {
             List<EventBlockDetail> objList = new List<EventBlockDetail>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("EVT.usp_UC_X_EventScheduleBlock_sel");
-            db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleBlockId);
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+            if (sqlConnectionObj == null)
+            {
+                using (var objSqlCon = new SqlConnection(strConnectionString))
+                {
+                    GetEventBlockDetailExecute(eventScheduleBlockId, objList, objSqlCon, sqlTransaction);
+                }
+            }
+            else
+            {
+                this.GetEventBlockDetailExecute(eventScheduleBlockId, objList, sqlConnectionObj, sqlTransaction);
+            }
+
+            return objList;
+        }
+
+        private void GetEventBlockDetailExecute(long eventScheduleBlockId, List<EventBlockDetail> objList, SqlConnection objSqlCon, SqlTransaction sqlTransaction)
+        {
+            SqlCommand sqlCommand = new SqlCommand("EVT.usp_UC_X_EventScheduleBlock_sel", objSqlCon, sqlTransaction);
+            sqlCommand.CommandType = CommandType.StoredProcedure;
+            sqlCommand.Parameters.AddWithValue("@EventScheduleBlockID", eventScheduleBlockId);
+            if (objSqlCon.State != ConnectionState.Open)
+                objSqlCon.Open();
             try
             {
-                using (var reader = db.ExecuteReader(dbCommand))
+                using (var reader = sqlCommand.ExecuteReader())
                 {
                     #region Generate List
 
@@ -767,9 +803,8 @@ namespace BUSINESS.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetEventBlocksWaitList", "EventBlockDAL", ex.Message);
+                LoggingManager.WriteError(ex.ToString());
             }
-            return objList;
         }
 
         /// <summary>
@@ -826,66 +861,130 @@ namespace BUSINESS.DAL
         /// <summary>
         /// Updates the wait list status.
         /// </summary>
-        /// <param name="eventScheduleId">The event schedule identifier.</param>
-        /// <param name="allocationStatusID">The allocation status identifier.</param>
-        /// <param name="playerIDs">The player i ds.</param>
-        /// <param name="updatedBy">The updated by.</param>
-        /// <param name="defaultPropertyID">The default property identifier.</param>
+        /// <param name="eventScheduleId"></param>
+        /// <param name="allocationStatusID"></param>
+        /// <param name="playerIDs"></param>
+        /// <param name="updatedBy"></param>
+        /// <param name="transactionId"></param>
+        /// <param name="groupMasterIds"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        public decimal UpdateWaitListStatus(long eventScheduleId, long allocationStatusID, string playerIDs, string updatedBy, long? transactionId = null)
+        public decimal UpdateWaitListStatus(long eventScheduleId, long allocationStatusID, List<long> playerIDs, string updatedBy, long? transactionId = null, List<int> groupMasterIds = null, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null)
         {
+            if (groupMasterIds == null)
+            {
+                groupMasterIds = new List<int>();
+            }
+
             decimal pickedUpAmount = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             try
             {
                 using (TransactionScope scope = new TransactionScope())
                 {
-                    DbCommand dbCommand = db.GetStoredProcCommand("EVT.usp_UCPLBlockAllocationStatusChange_Sel");
-                    db.AddInParameter(dbCommand, "@TransactionID ", DbType.Int64, transactionId);
-                    db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleId);
-                    db.AddInParameter(dbCommand, "@AllocationStatusID", DbType.Int64, allocationStatusID);
-                    db.AddInParameter(dbCommand, "@PlayerIDs", DbType.String, playerIDs);
-                    db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, updatedBy);
-                    string amountVal = db.ExecuteScalar(dbCommand).ToString();
-                    pickedUpAmount = (allocationStatusID.Equals(2) || !string.IsNullOrEmpty(amountVal)) ? Math.Round(Convert.ToDecimal(amountVal), 3) : 0;
-                    scope.Complete();
+                    if (sqlConnectionObj == null)
+                    {
+                        using (var objSqlCon = new SqlConnection(strConnectionString))
+                        {
+                            pickedUpAmount = this.UpdateWaitListStatusExecute(eventScheduleId, allocationStatusID, playerIDs, updatedBy, transactionId, groupMasterIds, scope, objSqlCon, sqlTransaction);
+                        }
+                    }
+                    else
+                    {
+                        pickedUpAmount = this.UpdateWaitListStatusExecute(eventScheduleId, allocationStatusID, playerIDs, updatedBy, transactionId, groupMasterIds, scope, sqlConnectionObj, sqlTransaction);
+                    }
+
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("InsertBlockAllocationGuest", "EventBlockDAL", ex.Message);
+                LoggingManager.WriteError(ex);
             }
+            return pickedUpAmount;
+        }
+
+        private decimal UpdateWaitListStatusExecute(long eventScheduleId, long allocationStatusID, List<long> playerIDs, string updatedBy, long? transactionId, List<int> groupMasterIds, TransactionScope scope, SqlConnection objSqlCon, SqlTransaction sqlTransaction)
+        {
+            decimal pickedUpAmount;
+            SqlCommand sqlCommand = new SqlCommand("EVT.usp_UCPLBlockAllocationStatusChange_Sel", objSqlCon, sqlTransaction);
+            sqlCommand.CommandType = CommandType.StoredProcedure;
+            sqlCommand.Parameters.AddWithValue("@TransactionID", transactionId);
+            sqlCommand.Parameters.AddWithValue("@EventScheduleBlockID", eventScheduleId);
+            sqlCommand.Parameters.AddWithValue("@AllocationStatusID", allocationStatusID);
+            sqlCommand.Parameters.AddWithValue("@UpdatedBy", updatedBy);
+
+            DataTable tvpPlayerDatatable = new DataTable();
+            tvpPlayerDatatable.Columns.Add("PlayerID", typeof(long));
+            foreach (var id in playerIDs)
+            {
+                tvpPlayerDatatable.Rows.Add(id);
+            }
+            SqlParameter tvpPlayerParam = sqlCommand.Parameters.AddWithValue("@PlayerIDs", tvpPlayerDatatable);
+            tvpPlayerParam.SqlDbType = SqlDbType.Structured;
+
+
+            DataTable tvpGroupDatatable = new DataTable();
+            tvpGroupDatatable.Columns.Add("GroupMasterID", typeof(int));
+            foreach (var id in groupMasterIds)
+            {
+                tvpGroupDatatable.Rows.Add(id);
+            }
+            SqlParameter tvpGroupParam = sqlCommand.Parameters.AddWithValue("@GroupMasterIDs", tvpGroupDatatable);
+            tvpGroupParam.SqlDbType = SqlDbType.Structured;
+
+            if (objSqlCon.State != ConnectionState.Open)
+                objSqlCon.Open();
+            string amountVal = sqlCommand.ExecuteScalar().ToString();
+            pickedUpAmount = (allocationStatusID.Equals(2) || !string.IsNullOrEmpty(amountVal)) ? Math.Round(Convert.ToDecimal(amountVal), 3) : 0;
+            scope.Complete();
             return pickedUpAmount;
         }
 
         /// <summary>
         /// Determines whether [is block allocation seat available] [the specified request count].
         /// </summary>
-        /// <param name="RequestCount">The request count.</param>
-        /// <param name="eventScheduleBlockId">The event schedule block identifier.</param>
-        /// <returns>
-        ///   <c>true</c> if [is block allocation seat available] [the specified request count]; otherwise, <c>false</c>.
-        /// </returns>
-        public bool IsBlockAllocationSeatAvailable(int requestCount, long eventScheduleBlockId)
+        /// <param name="requestCount"></param>
+        /// <param name="eventScheduleBlockId"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
+        /// <returns></returns>
+        public bool IsBlockAllocationSeatAvailable(int requestCount, long eventScheduleBlockId, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null)
         {
             bool result = false;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = null;
-            dbCommand = db.GetStoredProcCommand("[EVT].[USP_UC_PL_BlockAllocation_IsSeatAvailable]");
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+            if (sqlConnectionObj == null)
+            {
+                using (var objSqlCon = new SqlConnection(strConnectionString))
+                {
+                    result = this.IsBlockAllocationSeatAvailableExecute(requestCount, eventScheduleBlockId, result, objSqlCon, sqlTransaction);
+                }
+            }
+            else
+            {
+                result = this.IsBlockAllocationSeatAvailableExecute(requestCount, eventScheduleBlockId, result, sqlConnectionObj, sqlTransaction);
+            }
+            return result;
+        }
+
+        private bool IsBlockAllocationSeatAvailableExecute(int requestCount, long eventScheduleBlockId, bool result, SqlConnection objSqlCon, SqlTransaction sqlTransaction)
+        {
             try
             {
-                db.AddInParameter(dbCommand, "@RequestCount", DbType.Int32, requestCount);
-                db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleBlockId);
+                SqlCommand sqlCommand = new SqlCommand("[EVT].[USP_UC_PL_BlockAllocation_IsSeatAvailable]", objSqlCon, sqlTransaction);
+                sqlCommand.CommandType = CommandType.StoredProcedure;
+                sqlCommand.Parameters.AddWithValue("@RequestCount", requestCount);
+                sqlCommand.Parameters.AddWithValue("@EventScheduleBlockID", eventScheduleBlockId);
 
-                result = (bool)db.ExecuteScalar(dbCommand);
+                if (objSqlCon.State != ConnectionState.Open)
+                    objSqlCon.Open();
+                result = (bool)sqlCommand.ExecuteScalar();
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("IsBlockAllocationSeatAvailable", "EventBlockDAL", ex.Message);
-                return result;
+                LoggingManager.WriteError(ex.ToString());
             }
+
             return result;
         }
 

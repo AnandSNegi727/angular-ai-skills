@@ -3,9 +3,11 @@ using ATI.Loyalty.WebApp.Entity;
 using System.Collections.Generic;
 using System.Data;
 using ATI.Loyalty.Common.Shared;
+using System;
+using ATI.Loyalty.WebApp.Entity.BulkApi;
 
 namespace ATI.Loyalty.WebApp.Business
-{    
+{
     public class GroupManager
     {
         #region Private Members
@@ -202,5 +204,16 @@ namespace ATI.Loyalty.WebApp.Business
             return _groupDAL.usp_playerValid_sel(PlayerId, UniversalPlayerId);
         }
         #endregion
+
+
+        public bool InsertBulkReference(Guid bulkId, int groupMasterId, short interfaceId, int userId)
+        {
+            return _groupDAL.InsertBulkReference(bulkId, groupMasterId, interfaceId, userId);
+        }
+
+        public IEnumerable<BulkOperationResponse> GetBulkOperationDetails(int groupMasterId, int userId)
+        {
+            return _groupDAL.GetBulkOperationDetails(groupMasterId, userId);
+        }
     }
 }

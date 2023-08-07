@@ -311,7 +311,7 @@ namespace ATI.Loyalty.WebApp.Entity
         {
             get;set;
         }
-        public long LOUNGE_CONFIG_ID { get; set; }
+        public long DOORMAN_CONFIG_ID { get; set; }
         public string REWARDSACTIVE { get; set; }
 
         public bool SinglePropertyMode { get; set; }
@@ -353,8 +353,12 @@ namespace ATI.Loyalty.WebApp.Entity
 
         public bool UseGamingDateForTrips { get; set; }
 
-
+        
         public bool DisplayCaptureIdImage { get; set; }
+
+        public int BatchSizeGroupPatronUpload { get; set; }
+        public bool ENABLECONTACTVERIFICATION { get; set; }
+
         #endregion
     }
 

@@ -28,6 +28,7 @@ using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -124,6 +125,11 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session[GlobalConstants.PLAYERID] == null)
+            {
+                Response.Redirect("Home.aspx", true);
+            }
+
             if (!IsPostBack)
             {
                 ScriptManager.RegisterStartupScript(Page, GetType(), "StopParent", "StopParent();", true);
@@ -132,7 +138,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
                 }
-                if (Session["PlayerId"] == null || !objGroupPermission.VIEWRUNNINGBALANCESTAB)
+                if (!objGroupPermission.VIEWRUNNINGBALANCESTAB)
                 {
                     Response.Redirect("Home.aspx");
                 }

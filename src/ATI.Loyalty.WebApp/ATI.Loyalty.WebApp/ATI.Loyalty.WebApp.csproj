@@ -60,44 +60,47 @@
     <Reference Include="Api.ResponseModel, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Api.ResponseModel.0.0.0-5\lib\netstandard2.0\Api.ResponseModel.dll</HintPath>
     </Reference>
-    <Reference Include="Ati.Buckets.Gateway.Client, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.2.0.0-6\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
+    <Reference Include="Ati.Buckets.Gateway.Client, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-19-Daily\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.2.0.0-6\lib\net462\ATI.Loyalty.Common.dll</HintPath>
+    <Reference Include="ATI.EAPI.Entities.Verification, Version=0.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.EAPI.Entities.Verification.0.1.0-11-Daily\lib\netstandard2.0\ATI.EAPI.Entities.Verification.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Authentication, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.2.0.0-6\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-29-Daily\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Bus, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.2.0.0-15\lib\net462\ATI.Loyalty.Common.Bus.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Authentication, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-8-Daily\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Business, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.2.0.0-8\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Bus, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.1.0.0-45-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Bus.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.2.0.0-9\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Business, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-99-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Shared, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.2.0.0-6\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-203-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Utility, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.2.0.0-6\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-78-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.External.DataMagine, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.External.DataMagine.2.0.0-6\lib\net462\ATI.Loyalty.External.DataMagine.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-78-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Models, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.2.0.0-12\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-25-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.PlayerPin, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.2.0.0-6\lib\net462\ATI.Loyalty.PlayerPin.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-176-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Shared, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Shared.2.0.0-6\lib\net462\ATI.Loyalty.Shared.dll</HintPath>
+    <Reference Include="ATI.Loyalty.PlayerPin, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-23-Daily\lib\netstandard2.0\ATI.Loyalty.PlayerPin.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Utility, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Utility.2.0.0-6\lib\net462\ATI.Loyalty.Utility.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Shared.1.0.0-10-Daily\lib\net462\ATI.Loyalty.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Utility.1.0.0-9-Daily\lib\netstandard2.0\ATI.Loyalty.Utility.dll</HintPath>
     </Reference>
     <Reference Include="Authentication.Module, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Authentication.Module.2.0.0-2\lib\netstandard2.0\Authentication.Module.dll</HintPath>
@@ -128,6 +131,12 @@
     </Reference>
     <Reference Include="Excel, Version=2.1.2.3, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Excel.2.1.2.3\lib\Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelDataReader, Version=3.6.0.0, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ExcelDataReader.3.6.0\lib\net45\ExcelDataReader.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelDataReader.DataSet, Version=3.6.0.0, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ExcelDataReader.DataSet.3.6.0\lib\net35\ExcelDataReader.DataSet.dll</HintPath>
     </Reference>
     <Reference Include="ExcelNumberFormat, Version=1.0.10.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ExcelNumberFormat.1.0.10\lib\net20\ExcelNumberFormat.dll</HintPath>
@@ -346,12 +355,6 @@
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Logging.6.0.1304.0\lib\NET45\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.Unity, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Unity.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Practices.Unity.Configuration, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Unity.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.Configuration.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.Practices.Unity.Interception, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Unity.Interception.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.Interception.dll</HintPath>
     </Reference>
@@ -367,8 +370,8 @@
     <Reference Include="Microsoft.ReportViewer.WebForms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Microsoft.Report.Viewer.10.0.0.0\lib\net\Microsoft.ReportViewer.WebForms.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="NPOI, Version=2.2.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\NPOI.2.2.1\lib\net40\NPOI.dll</HintPath>
@@ -444,13 +447,15 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Data.OracleClient" />
-    <Reference Include="System.Data.SqlClient, Version=4.6.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\System.Data.SqlClient.4.8.0\lib\net461\System.Data.SqlClient.dll</HintPath>
+    <Reference Include="System.Data.SqlClient, Version=4.6.1.5, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Data.SqlClient.4.8.5\lib\net461\System.Data.SqlClient.dll</HintPath>
     </Reference>
     <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.IdentityModel" />
     <Reference Include="System.IdentityModel.Tokens.Jwt, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\System.IdentityModel.Tokens.Jwt.6.9.0\lib\net461\System.IdentityModel.Tokens.Jwt.dll</HintPath>
     </Reference>
+    <Reference Include="System.IO.Compression, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL" />
     <Reference Include="System.IO.FileSystem.Primitives, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\System.IO.FileSystem.Primitives.4.0.1\lib\net46\System.IO.FileSystem.Primitives.dll</HintPath>
       <Private>True</Private>
@@ -484,10 +489,13 @@
     <Reference Include="System.Security.Permissions, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\System.Security.Permissions.4.7.0\lib\net461\System.Security.Permissions.dll</HintPath>
     </Reference>
-    <Reference Include="System.Security.Principal.Windows, Version=4.1.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\System.Security.Principal.Windows.4.7.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    <Reference Include="System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Security.Principal.Windows.5.0.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
     </Reference>
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Primitives, Version=4.5.0.3, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.ServiceModel.Primitives.4.5.3\lib\net461\System.ServiceModel.Primitives.dll</HintPath>
+    </Reference>
     <Reference Include="System.ServiceProcess" />
     <Reference Include="System.Text.Encodings.Web, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\System.Text.Encodings.Web.4.5.0\lib\netstandard2.0\System.Text.Encodings.Web.dll</HintPath>
@@ -520,6 +528,12 @@
     <Reference Include="System.Web.Mobile" />
     <Reference Include="netstandard" />
     <Reference Include="System.Xml.Linq" />
+    <Reference Include="Unity.Abstractions, Version=5.11.6.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Unity.5.11.9\lib\net46\Unity.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Container, Version=5.11.10.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Unity.5.11.9\lib\net46\Unity.Container.dll</HintPath>
+    </Reference>
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
@@ -537,13 +551,18 @@
     <Content Include="App_LocalResources\BrowseFile.aspx.resx" />
     <Content Include="App_LocalResources\DashBoardContactInformation.aspx.resx" />
     <Content Include="App_LocalResources\EnrollNewPlayer.aspx.resx" />
-    <Content Include="App_LocalResources\DashBoardTrips.aspx.resx" />
+    <Content Include="App_LocalResources\DashBoardTrips.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\SelectPrintCardNumber_Popup.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_LocalResources\DiscountDetails.aspx.resx" />
+    <Content Include="App_LocalResources\DashboardPlayerGroups.aspx.resx" />
     <EmbeddedResource Include="App_LocalResources\Error.aspx.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <Content Include="Authorization_Popup.aspx" />
     <Content Include="AwardDefinition_Popup.aspx" />
@@ -576,11 +595,13 @@
     <Content Include="CSS\enroll-new-player.css" />
     <Content Include="CSS\manage-campaign-edit.css" />
     <Content Include="CSS\manage-campaign-master-offer-edit.css" />
+    <Content Include="CSS\manage-group.css" />
     <Content Include="CSS\ProgressBar.css" />
     <Content Include="CSS\select2.min.css" />
     <Content Include="CustomButtonConfiguration.aspx" />
     <Content Include="CustomContent.aspx" />
     <Content Include="DashboardPlayerEarnings.aspx" />
+    <Content Include="DashboardPlayerGroups.aspx" />
     <Content Include="DashboardPlayerTransaction.aspx" />
     <Content Include="DcompBucketAdtMatrix.aspx" />
     <Content Include="DcompBucketConfiguration.aspx" />
@@ -589,12 +610,15 @@
     <Content Include="DashboardProfitability.aspx" />
     <Content Include="ExcessiveCoinInRating.aspx" />
     <Content Include="FoFlagPopUp.aspx" />
+    <Content Include="GroupGamingStatistics.aspx" />
+    <Content Include="GroupManagement.aspx" />
     <Content Include="Images\bucket\ExclusiveBucket.jpg" />
     <Content Include="Images\bucket\FreeplayBucket.jpg" />
     <Content Include="Images\bucket\frozen.png" />
     <Content Include="Images\bucket\NotVisibleToUser.jpg" />
     <Content Include="Images\bucket\TierPointBucket.jpg" />
     <Content Include="Images\CardArtImage\Default.png" />
+    <Content Include="Images\cross2.png" />
     <Content Include="Images\DefaultTiers\Copper_small.png" />
     <Content Include="Images\DefaultTiers\Copper.png" />
     <Content Include="Images\DefaultTiers\Diamond_small.png" />
@@ -619,6 +643,9 @@
     <Content Include="Images\ProgressBar_Green.gif" />
     <Content Include="Images\Pulse_loading.gif" />
     <Content Include="Images\redbadge.png" />
+    <Content Include="Images\Rewards\buttonRewards%28.png" />
+    <Content Include="Images\Rewards\buttonRewards%29.png" />
+    <Content Include="Images\UnverifiedIcon.png" />
     <Content Include="Images\up.png" />
     <Content Include="BcoBookingType.aspx" />
     <Content Include="BCOProgram.aspx" />
@@ -704,6 +731,7 @@
     </Content>
     <Content Include="Images\ui_icon_left.png" />
     <Content Include="Images\ui_icon_right.png" />
+    <Content Include="Images\VerifiedIcon.png" />
     <Content Include="Images\webapp-loader.gif" />
     <Content Include="JS\Bootstrap\bootstrap-multiselect.js" />
     <Content Include="JS\1.8.3.jquery.min.js" />
@@ -723,6 +751,12 @@
     <Content Include="ManageCampaignDocument.aspx" />
     <Content Include="ManageCampaignMasterOfferEdit.aspx" />
     <Content Include="ManageCampaignPhoto.aspx" />
+    <Content Include="ManageContactPersons.aspx" />
+    <Content Include="GroupBalanceRundown.aspx" />
+    <Content Include="ManageGroupDefinition.aspx" />
+    <Content Include="ManageGroupOptions.aspx" />
+    <Content Include="ManageGroupPatronDetails.aspx" />
+    <Content Include="ManageGroupPatrons.aspx" />
     <Content Include="ManagePeriodicAwards.aspx" />
     <Content Include="ManagePropertyNetworkRange.aspx" />
     <Content Include="ManageMultiplier.aspx" />
@@ -867,7 +901,6 @@
     <Content Include="ManageOfferType.aspx" />
     <Content Include="ManagePreferences.aspx" />
     <Content Include="ManageSocialNetworkType.aspx" />
-    <Content Include="ManualTierExpiration.aspx" />
     <Content Include="ManualTierExpiration_popup.aspx" />
     <Content Include="ManageMasterOfferEdit.aspx" />
     <Content Include="MessageControls\ucMessage.ascx" />
@@ -914,7 +947,6 @@
     <Content Include="RemoveConfiguredExclusion.aspx" />
     <Content Include="Reports.aspx" />
     <Content Include="ReportsConfiguration.aspx" />
-    <Content Include="ReportViewerShoppingList.aspx" />
     <Content Include="CSS\app.css" />
     <Content Include="CSS\bootstrap-datepicker.css" />
     <Content Include="CSS\font-awesome.min.css" />
@@ -955,8 +987,15 @@
     <Content Include="UserControls\App_LocalResources\uc_TripDataPoints.ascx.resx">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="UserControls\App_LocalResources\uc_ManageGroupRewardsTabs.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="UserControls\App_LocalResources\uc_GroupSearchView.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_CustomGridview.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_MasterOptions.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_AdvanceOfferSearch.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_AdvanceAwardSearch.ascx.resx" />
     <None Include="packages.config" />
-    <None Include="Properties\PublishProfiles\DebugLocalDevMachine.pubxml" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />
     <Content Include="SampleDownloads\Limits\Sample_CompLimits.xlsx" />
@@ -966,6 +1005,8 @@
     <Content Include="SampleDownloads\Event\PlayerListSample.xlsx" />
     <Content Include="SampleDownloads\Limits\SeedBucket.xlsx" />
     <Content Include="SampleDownloads\Limits\BulkExpiration.xlsx" />
+    <Content Include="SampleDownloads\Limits\GroupPatrons.xlsx" />
+    <Content Include="SampleDownloads\Limits\RewardGroupPatrons.xlsx" />
     <Content Include="ShoppingList_popup.aspx" />
     <Content Include="TempAccount_Popup.aspx" />
     <Content Include="TerminalGroups.aspx" />
@@ -2900,7 +2941,6 @@
     <Content Include="JS\jquery.limitkeypress.min.js" />
     <Content Include="ManageCountDown.aspx" />
     <Content Include="CSS\demoButtons.css" />
-    <Content Include="EnrollDemo.aspx" />
     <Content Include="HotelReservationHistory.aspx" />
     <Content Include="Images\blank.png" />
     <Content Include="Images\Buttons\buttonBack.png" />
@@ -3063,58 +3103,56 @@
     <Content Include="Images\Achiever\buttonPlayersFind.png" />
     <Content Include="Images\Achiever\indicatorCheckBox.png" />
     <Content Include="Images\iconDelete.png" />
-    <Content Include="Images\Flex\buttonFlex%28.png" />
-    <Content Include="Images\Flex\buttonFlex%29.png" />
-    <Content Include="Images\Flex\buttonFlexPlus.png" />
-    <Content Include="Images\Flex\buttonFlexMinus.png" />
-    <Content Include="Images\Flex\buttonFlex=.png" />
-    <Content Include="Images\Flex\buttonFlexAnd.png" />
-    <Content Include="Images\Flex\buttonFlexCancel.png" />
-    <Content Include="Images\Flex\buttonFlexDelete.png" />
-    <Content Include="Images\Flex\buttonFlexDown.png" />
-    <Content Include="Images\Flex\buttonFlexGE.png" />
-    <Content Include="Images\Flex\buttonFlexGT.png" />
-    <Content Include="Images\Flex\buttonFlexInsert.png" />
-    <Content Include="Images\Flex\buttonFlexLE.png" />
-    <Content Include="Images\Flex\buttonFlexLeft.png" />
-    <Content Include="Images\Flex\buttonFlexLT.png" />
-    <Content Include="Images\Flex\buttonFlexM.png" />
-    <Content Include="Images\Flex\buttonFlexM_Active.png" />
-    <Content Include="Images\Flex\buttonFlexM_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexNot.png" />
-    <Content Include="Images\Flex\buttonFlexOr.png" />
-    <Content Include="Images\Flex\ButtonFlexPostAction.png" />
-    <Content Include="Images\Flex\buttonFlexPostAction_ON.png" />
-    <Content Include="Images\Flex\buttonFlexPreAction.png" />
-    <Content Include="Images\Flex\buttonFlexPreAction_ON.png" />
-    <Content Include="Images\Flex\buttonFlexRefresh.png" />
-    <Content Include="Images\Flex\buttonFlexReturn.png" />
-    <Content Include="Images\Flex\ButtonFlexRule.png" />
-    <Content Include="Images\Flex\buttonFlexRule_ON.png" />
-    <Content Include="Images\Flex\buttonFlexS.png" />
-    <Content Include="Images\Flex\buttonFlexSu.png" />
-    <Content Include="Images\Flex\buttonFlexSu_Active.png" />
-    <Content Include="Images\Flex\buttonFlexSu_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexS_Active.png" />
-    <Content Include="Images\Flex\buttonFlexS_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexT.png" />
-    <Content Include="Images\Flex\ButtonFlexTh.png" />
-    <Content Include="Images\Flex\buttonFlexTh_Active.png" />
-    <Content Include="Images\Flex\buttonFlexTh_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexT_Active.png" />
-    <Content Include="Images\Flex\buttonFlexT_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexUp.png" />
-    <Content Include="Images\Flex\buttonFlexValidate.png" />
-    <Content Include="Images\Flex\buttonFlexW.png" />
-    <Content Include="Images\Flex\buttonFlexW_Active.png" />
-    <Content Include="Images\Flex\buttonFlexW_Selected.png" />
-    <Content Include="Images\Flex\buttonFlex_aster.png" />
-    <Content Include="Images\Flex\buttonFlex_divide.png" />
+    <Content Include="Images\Rewards\buttonRewardsPlus.png" />
+    <Content Include="Images\Rewards\buttonRewardsMinus.png" />
+    <Content Include="Images\Rewards\buttonRewards=.png" />
+    <Content Include="Images\Rewards\buttonRewardsAnd.png" />
+    <Content Include="Images\Rewards\buttonRewardsCancel.png" />
+    <Content Include="Images\Rewards\buttonRewardsDelete.png" />
+    <Content Include="Images\Rewards\buttonRewardsDown.png" />
+    <Content Include="Images\Rewards\buttonRewardsGE.png" />
+    <Content Include="Images\Rewards\buttonRewardsGT.png" />
+    <Content Include="Images\Rewards\buttonRewardsInsert.png" />
+    <Content Include="Images\Rewards\buttonRewardsLE.png" />
+    <Content Include="Images\Rewards\buttonRewardsLeft.png" />
+    <Content Include="Images\Rewards\buttonRewardsLT.png" />
+    <Content Include="Images\Rewards\buttonRewardsM.png" />
+    <Content Include="Images\Rewards\buttonRewardsM_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsM_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsNot.png" />
+    <Content Include="Images\Rewards\buttonRewardsOr.png" />
+    <Content Include="Images\Rewards\ButtonRewardsPostAction.png" />
+    <Content Include="Images\Rewards\buttonRewardsPostAction_ON.png" />
+    <Content Include="Images\Rewards\buttonRewardsPreAction.png" />
+    <Content Include="Images\Rewards\buttonRewardsPreAction_ON.png" />
+    <Content Include="Images\Rewards\buttonRewardsRefresh.png" />
+    <Content Include="Images\Rewards\buttonRewardsReturn.png" />
+    <Content Include="Images\Rewards\ButtonRewardsRule.png" />
+    <Content Include="Images\Rewards\buttonRewardsRule_ON.png" />
+    <Content Include="Images\Rewards\buttonRewardsS.png" />
+    <Content Include="Images\Rewards\buttonRewardsSu.png" />
+    <Content Include="Images\Rewards\buttonRewardsSu_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsSu_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsS_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsS_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsT.png" />
+    <Content Include="Images\Rewards\ButtonRewardsTh.png" />
+    <Content Include="Images\Rewards\buttonRewardsTh_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsTh_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsT_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsT_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsUp.png" />
+    <Content Include="Images\Rewards\buttonRewardsValidate.png" />
+    <Content Include="Images\Rewards\buttonRewardsW.png" />
+    <Content Include="Images\Rewards\buttonRewardsW_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsW_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewards_aster.png" />
+    <Content Include="Images\Rewards\buttonRewards_divide.png" />
     <Content Include="LinkPlayer_Popup.aspx" />
     <Content Include="ManageAchiever.aspx" />
     <Content Include="ManageAchieverList.aspx" />
-    <Content Include="ManageFlexRule.aspx" />
-    <Content Include="ManageFlexRuleList.aspx" />
+    <Content Include="ManageRewardsRule.aspx" />
+    <Content Include="ManageRewardsRuleList.aspx" />
     <Content Include="RuleIcons\AddRecord.gif" />
     <Content Include="RuleIcons\add_new_aft_itm_bt.gif" />
     <Content Include="RuleIcons\And_bt.gif" />
@@ -3186,24 +3224,21 @@
     <Content Include="SystemHealthMonitor.aspx" />
     <Content Include="TempHostImages\ReadMe.txt" />
     <Content Include="ucAVCriteria.ascx" />
-    <Content Include="UCConfig\ucExchangeMatchPlay.ascx" />
-    <Content Include="UCConfig\ucExchangeComp.ascx" />
     <Content Include="UCConfig\ucExchangeDefinition.ascx" />
     <Content Include="UCConfig\ucExchangeFreeTableBet.ascx" />
-    <Content Include="UCConfig\ucExchangeSlotPlay.ascx" />
     <Content Include="ucDashboardAchiever.ascx" />
     <Content Include="ucDiscretionartyCompMatrixTier.ascx" />
     <Content Include="UnlinkPlayer_Popup.aspx" />
     <Content Include="CSS\FancyButton.css" />
-    <Content Include="CSS\lounge.css" />
+    <Content Include="CSS\doorman.css" />
     <Content Include="CSS\PUMAStyles.css" />
     <Content Include="CSS\reset.css" />
     <Content Include="Default.aspx" />
     <Content Include="Images\AddEvent.png" />
     <Content Include="Images\buttonCancel.png" />
     <Content Include="Images\buttonCancel_ON.png" />
-    <Content Include="Images\buttonManageLoungeAccessCost.png" />
-    <Content Include="Images\buttonManageLoungeAccessCost_ON.png" />
+    <Content Include="Images\buttonManageDoormanAccessCost.png" />
+    <Content Include="Images\buttonManageDoormanAccessCost_ON.png" />
     <Content Include="Images\buttonSave.png" />
     <Content Include="Images\buttonSave_ON.png" />
     <Content Include="Images\icon-collapse.png" />
@@ -3212,7 +3247,7 @@
     <Content Include="Images\popoverBurst.jpg" />
     <Content Include="Images\search-btn.jpg" />
     <Content Include="ManageAwardInventory.aspx" />
-    <Content Include="ManageLoungeCalendar.aspx" />
+    <Content Include="ManageDoormanCalendar.aspx" />
     <Content Include="ConfigScreen.aspx" />
     <Content Include="UploadPropertyImage.aspx" />
     <Content Include="Uploads\Campaign\Images\ImageText.txt" />
@@ -3223,10 +3258,17 @@
     <Content Include="UserControls\Filters\uc_SingleDate.ascx" />
     <Content Include="UserControls\Filters\uc_Textbox.ascx" />
     <Content Include="UserControls\uc_AddEditCorporateReward.ascx" />
+    <Content Include="UserControls\uc_AdvanceAwardSearch.ascx" />
     <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
+    <Content Include="UserControls\uc_CustomDataList.ascx" />
+    <Content Include="UserControls\uc_ContactVerificationPopup.ascx" />
     <Content Include="UserControls\uc_CustomGridview.ascx" />
+    <Content Include="UserControls\uc_AdvanceOfferSearch.ascx" />
+    <Content Include="UserControls\uc_GroupSearchView.ascx" />
     <Content Include="UserControls\uc_MainHeaderControl.ascx" />
     <Content Include="UserControls\uc_MainSidebar.ascx" />
+    <Content Include="UserControls\uc_ManageGroupRewardsTabs.ascx" />
+    <Content Include="UserControls\uc_MasterOptions.ascx" />
     <Content Include="UserControls\uc_PlayerChart.ascx" />
     <Content Include="UserControls\uc_PlayerLTDTripSummary.ascx" />
     <Content Include="UserControls\uc_TripSummaryView.ascx" />
@@ -3239,7 +3281,6 @@
     <Content Include="UtFlagPopUp.aspx" />
     <Content Include="EVTViewBlock.aspx" />
     <Content Include="ViewAvailableDiscountDetail.aspx" />
-    <Content Include="ViewChoiceCreditSpendHistory_Popup.aspx" />
     <Content Include="ViewComment_Popup.aspx" />
     <Content Include="ViewConfigurableExclusion_Popup.aspx" />
     <Content Include="ViewDiscountHistoryDetail.aspx" />
@@ -3502,13 +3543,6 @@
     <Compile Include="AdjustPlayerTier_Popup.aspx.designer.cs">
       <DependentUpon>AdjustPlayerTier_Popup.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AdministrationEarningRulesProperties.aspx.cs">
-      <DependentUpon>AdministrationEarningRulesProperties.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AdministrationEarningRulesProperties.aspx.designer.cs">
-      <DependentUpon>AdministrationEarningRulesProperties.aspx</DependentUpon>
-    </Compile>
     <Compile Include="AdministrationReportDynamic.aspx.cs">
       <DependentUpon>AdministrationReportDynamic.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3714,6 +3748,13 @@
     </Compile>
     <Compile Include="DashboardPlayerEarnings.aspx.designer.cs">
       <DependentUpon>DashboardPlayerEarnings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DashboardPlayerGroups.aspx.cs">
+      <DependentUpon>DashboardPlayerGroups.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DashboardPlayerGroups.aspx.designer.cs">
+      <DependentUpon>DashboardPlayerGroups.aspx</DependentUpon>
     </Compile>
     <Compile Include="DashboardPlayerTransaction.aspx.cs">
       <DependentUpon>DashboardPlayerTransaction.aspx</DependentUpon>
@@ -4090,6 +4131,20 @@
     <Compile Include="FoFlagPopUp.aspx.designer.cs">
       <DependentUpon>FoFlagPopUp.aspx</DependentUpon>
     </Compile>
+    <Compile Include="GroupGamingStatistics.aspx.cs">
+      <DependentUpon>GroupGamingStatistics.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GroupGamingStatistics.aspx.designer.cs">
+      <DependentUpon>GroupGamingStatistics.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GroupManagement.aspx.cs">
+      <DependentUpon>GroupManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GroupManagement.aspx.designer.cs">
+      <DependentUpon>GroupManagement.aspx</DependentUpon>
+    </Compile>
     <Compile Include="LinkEncoreAccount_Popup.aspx.cs">
       <DependentUpon>LinkEncoreAccount_Popup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4131,6 +4186,48 @@
     </Compile>
     <Compile Include="ManageCampaignPhoto.aspx.designer.cs">
       <DependentUpon>ManageCampaignPhoto.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageContactPersons.aspx.cs">
+      <DependentUpon>ManageContactPersons.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageContactPersons.aspx.designer.cs">
+      <DependentUpon>ManageContactPersons.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GroupBalanceRundown.aspx.cs">
+      <DependentUpon>GroupBalanceRundown.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GroupBalanceRundown.aspx.designer.cs">
+      <DependentUpon>GroupBalanceRundown.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageGroupDefinition.aspx.cs">
+      <DependentUpon>ManageGroupDefinition.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageGroupDefinition.aspx.designer.cs">
+      <DependentUpon>ManageGroupDefinition.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageGroupOptions.aspx.cs">
+      <DependentUpon>ManageGroupOptions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageGroupOptions.aspx.designer.cs">
+      <DependentUpon>ManageGroupOptions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageGroupPatronDetails.aspx.cs">
+      <DependentUpon>ManageGroupPatronDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageGroupPatronDetails.aspx.designer.cs">
+      <DependentUpon>ManageGroupPatronDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageGroupPatrons.aspx.cs">
+      <DependentUpon>ManageGroupPatrons.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageGroupPatrons.aspx.designer.cs">
+      <DependentUpon>ManageGroupPatrons.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManagePeriodicAwards.aspx.cs">
       <DependentUpon>ManagePeriodicAwards.aspx</DependentUpon>
@@ -4266,13 +4363,6 @@
     <Compile Include="ChangePassword.aspx.designer.cs">
       <DependentUpon>ChangePassword.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ChangePasswordExt.aspx.cs">
-      <DependentUpon>ChangePasswordExt.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ChangePasswordExt.aspx.designer.cs">
-      <DependentUpon>ChangePasswordExt.aspx</DependentUpon>
-    </Compile>
     <Compile Include="CompingGroupPermission.aspx.cs">
       <DependentUpon>CompingGroupPermission.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4300,13 +4390,6 @@
     </Compile>
     <Compile Include="ConfigPointToCash.aspx.designer.cs">
       <DependentUpon>ConfigPointToCash.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ConfigScreenOLD.aspx.cs">
-      <DependentUpon>ConfigScreenOLD.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ConfigScreenOLD.aspx.designer.cs">
-      <DependentUpon>ConfigScreenOLD.aspx</DependentUpon>
     </Compile>
     <Compile Include="ConfigTierExpiration.aspx.cs">
       <DependentUpon>ConfigTierExpiration.aspx</DependentUpon>
@@ -4512,13 +4595,6 @@
     </Compile>
     <Compile Include="ManageSocialNetworkType.aspx.designer.cs">
       <DependentUpon>ManageSocialNetworkType.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ManualTierExpiration.aspx.cs">
-      <DependentUpon>ManualTierExpiration.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManualTierExpiration.aspx.designer.cs">
-      <DependentUpon>ManualTierExpiration.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManualTierExpiration_popup.aspx.cs">
       <DependentUpon>ManualTierExpiration_popup.aspx</DependentUpon>
@@ -4821,13 +4897,6 @@
     <Compile Include="ReportsConfiguration.aspx.designer.cs">
       <DependentUpon>ReportsConfiguration.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ReportViewerShoppingList.aspx.cs">
-      <DependentUpon>ReportViewerShoppingList.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ReportViewerShoppingList.aspx.designer.cs">
-      <DependentUpon>ReportViewerShoppingList.aspx</DependentUpon>
-    </Compile>
     <Compile Include="ManageAuthorizedNetworks.aspx.cs">
       <DependentUpon>ManageAuthorizedNetworks.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5114,13 +5183,6 @@
     <Compile Include="ManageCountDown.aspx.designer.cs">
       <DependentUpon>ManageCountDown.aspx</DependentUpon>
     </Compile>
-    <Compile Include="EnrollDemo.aspx.cs">
-      <DependentUpon>EnrollDemo.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="EnrollDemo.aspx.designer.cs">
-      <DependentUpon>EnrollDemo.aspx</DependentUpon>
-    </Compile>
     <Compile Include="HotelReservationHistory.aspx.cs">
       <DependentUpon>HotelReservationHistory.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5324,19 +5386,19 @@
     <Compile Include="ManageAchieverList.aspx.designer.cs">
       <DependentUpon>ManageAchieverList.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ManageFlexRule.aspx.cs">
-      <DependentUpon>ManageFlexRule.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRule.aspx.cs">
+      <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManageFlexRule.aspx.designer.cs">
-      <DependentUpon>ManageFlexRule.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRule.aspx.designer.cs">
+      <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ManageFlexRuleList.aspx.cs">
-      <DependentUpon>ManageFlexRuleList.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRuleList.aspx.cs">
+      <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManageFlexRuleList.aspx.designer.cs">
-      <DependentUpon>ManageFlexRuleList.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRuleList.aspx.designer.cs">
+      <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
     </Compile>
     <Compile Include="SystemHealthMonitor.aspx.cs">
       <DependentUpon>SystemHealthMonitor.aspx</DependentUpon>
@@ -5352,25 +5414,11 @@
     <Compile Include="ucAVCriteria.ascx.designer.cs">
       <DependentUpon>ucAVCriteria.ascx</DependentUpon>
     </Compile>
-    <Compile Include="UCConfig\ucExchangeMatchPlay.ascx.cs">
-      <DependentUpon>ucExchangeMatchPlay.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeMatchPlay.ascx.designer.cs">
-      <DependentUpon>ucExchangeMatchPlay.ascx</DependentUpon>
-    </Compile>
     <Compile Include="UCConfig\pngOffViewer.ashx.cs">
       <DependentUpon>pngOffViewer.ashx</DependentUpon>
     </Compile>
     <Compile Include="UCConfig\pngOnViewer.ashx.cs">
       <DependentUpon>pngOnViewer.ashx</DependentUpon>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeComp.ascx.cs">
-      <DependentUpon>ucExchangeComp.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeComp.ascx.designer.cs">
-      <DependentUpon>ucExchangeComp.ascx</DependentUpon>
     </Compile>
     <Compile Include="UCConfig\ucExchangeDefinition.ascx.cs">
       <DependentUpon>ucExchangeDefinition.ascx</DependentUpon>
@@ -5385,13 +5433,6 @@
     </Compile>
     <Compile Include="UCConfig\ucExchangeFreeTableBet.ascx.designer.cs">
       <DependentUpon>ucExchangeFreeTableBet.ascx</DependentUpon>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeSlotPlay.ascx.cs">
-      <DependentUpon>ucExchangeSlotPlay.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeSlotPlay.ascx.designer.cs">
-      <DependentUpon>ucExchangeSlotPlay.ascx</DependentUpon>
     </Compile>
     <Compile Include="ucDashboardAchiever.ascx.cs">
       <DependentUpon>ucDashboardAchiever.ascx</DependentUpon>
@@ -5440,12 +5481,12 @@
     <Compile Include="ManageAwardInventory.aspx.designer.cs">
       <DependentUpon>ManageAwardInventory.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ManageLoungeCalendar.aspx.cs">
-      <DependentUpon>ManageLoungeCalendar.aspx</DependentUpon>
+    <Compile Include="ManageDoormanCalendar.aspx.cs">
+      <DependentUpon>ManageDoormanCalendar.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManageLoungeCalendar.aspx.designer.cs">
-      <DependentUpon>ManageLoungeCalendar.aspx</DependentUpon>
+    <Compile Include="ManageDoormanCalendar.aspx.designer.cs">
+      <DependentUpon>ManageDoormanCalendar.aspx</DependentUpon>
     </Compile>
     <Compile Include="PinEntry_Popup.aspx.cs">
       <DependentUpon>PinEntry_Popup.aspx</DependentUpon>
@@ -5492,13 +5533,6 @@
     <Compile Include="PlayerTab.aspx.designer.cs">
       <DependentUpon>PlayerTab.aspx</DependentUpon>
     </Compile>
-    <Compile Include="PrintCompIssued.aspx.cs">
-      <DependentUpon>PrintCompIssued.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="PrintCompIssued.aspx.designer.cs">
-      <DependentUpon>PrintCompIssued.aspx</DependentUpon>
-    </Compile>
     <Compile Include="PushPlayerEnrollment_Popup.aspx.cs">
       <DependentUpon>PushPlayerEnrollment_Popup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5534,47 +5568,12 @@
     <Compile Include="DisplaySoftwareVersions.aspx.designer.cs">
       <DependentUpon>DisplaySoftwareVersions.aspx</DependentUpon>
     </Compile>
-    <Compile Include="EarningRulesRules.aspx.cs">
-      <DependentUpon>EarningRulesRules.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="EarningRulesRules.aspx.designer.cs">
-      <DependentUpon>EarningRulesRules.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="EarningRuleTestAndValidate.aspx.cs">
-      <DependentUpon>EarningRuleTestAndValidate.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="EarningRuleTestAndValidate.aspx.designer.cs">
-      <DependentUpon>EarningRuleTestAndValidate.aspx</DependentUpon>
-    </Compile>
     <Compile Include="EditGroupPermissions.aspx.cs">
       <DependentUpon>EditGroupPermissions.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="EditGroupPermissions.aspx.designer.cs">
       <DependentUpon>EditGroupPermissions.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ExpirationRulesAssociate.aspx.cs">
-      <DependentUpon>ExpirationRulesAssociate.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ExpirationRulesAssociate.aspx.designer.cs">
-      <DependentUpon>ExpirationRulesAssociate.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ExpirationRulesRule.aspx.cs">
-      <DependentUpon>ExpirationRulesRule.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ExpirationRulesRule.aspx.designer.cs">
-      <DependentUpon>ExpirationRulesRule.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ExpirationRuleTestValidate.aspx.cs">
-      <DependentUpon>ExpirationRuleTestValidate.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ExpirationRuleTestValidate.aspx.designer.cs">
-      <DependentUpon>ExpirationRuleTestValidate.aspx</DependentUpon>
     </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -5592,27 +5591,6 @@
     </Compile>
     <Compile Include="Login.aspx.designer.cs">
       <DependentUpon>Login.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="MergeAccounts.aspx.cs">
-      <DependentUpon>MergeAccounts.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="MergeAccounts.aspx.designer.cs">
-      <DependentUpon>MergeAccounts.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="MergeAccountsIDVerification.aspx.cs">
-      <DependentUpon>MergeAccountsIDVerification.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="MergeAccountsIDVerification.aspx.designer.cs">
-      <DependentUpon>MergeAccountsIDVerification.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="MergeInquiry.aspx.cs">
-      <DependentUpon>MergeInquiry.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="MergeInquiry.aspx.designer.cs">
-      <DependentUpon>MergeInquiry.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PropertyPlay_Popup.aspx.cs">
@@ -5684,13 +5662,6 @@
     <Compile Include="SessionOut.aspx.designer.cs">
       <DependentUpon>SessionOut.aspx</DependentUpon>
     </Compile>
-    <Compile Include="SoftMessageTable.aspx.cs">
-      <DependentUpon>SoftMessageTable.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="SoftMessageTable.aspx.designer.cs">
-      <DependentUpon>SoftMessageTable.aspx</DependentUpon>
-    </Compile>
     <Compile Include="TierExpirationRule.aspx.cs">
       <DependentUpon>TierExpirationRule.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5704,13 +5675,6 @@
     </Compile>
     <Compile Include="TierExpirationRuleRules.aspx.designer.cs">
       <DependentUpon>TierExpirationRuleRules.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="TierExpirationTestAndSave.aspx.cs">
-      <DependentUpon>TierExpirationTestAndSave.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="TierExpirationTestAndSave.aspx.designer.cs">
-      <DependentUpon>TierExpirationTestAndSave.aspx</DependentUpon>
     </Compile>
     <Compile Include="ConfigScreen.aspx.cs">
       <DependentUpon>ConfigScreen.aspx</DependentUpon>
@@ -5773,12 +5737,47 @@
     <Compile Include="UserControls\uc_AddEditCorporateReward.ascx.designer.cs">
       <DependentUpon>uc_AddEditCorporateReward.ascx</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\uc_AdvanceAwardSearch.ascx.cs">
+      <DependentUpon>uc_AdvanceAwardSearch.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_AdvanceAwardSearch.ascx.designer.cs">
+      <DependentUpon>uc_AdvanceAwardSearch.ascx</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\uc_ComparisonPeriods.ascx.cs">
       <DependentUpon>uc_ComparisonPeriods.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="UserControls\uc_ComparisonPeriods.ascx.designer.cs">
       <DependentUpon>uc_ComparisonPeriods.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_AdvanceOfferSearch.ascx.cs">
+      <DependentUpon>uc_AdvanceOfferSearch.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_AdvanceOfferSearch.ascx.designer.cs">
+      <DependentUpon>uc_AdvanceOfferSearch.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_CustomDataList.ascx.cs">
+      <DependentUpon>uc_CustomDataList.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_CustomDataList.ascx.designer.cs">
+      <DependentUpon>uc_CustomDataList.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_ContactVerificationPopup.ascx.cs">
+      <DependentUpon>uc_ContactVerificationPopup.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_ContactVerificationPopup.ascx.designer.cs">
+      <DependentUpon>uc_ContactVerificationPopup.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_GroupSearchView.ascx.cs">
+      <DependentUpon>uc_GroupSearchView.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_GroupSearchView.ascx.designer.cs">
+      <DependentUpon>uc_GroupSearchView.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_MainHeaderControl.ascx.cs">
       <DependentUpon>uc_MainHeaderControl.ascx</DependentUpon>
@@ -5793,6 +5792,20 @@
     </Compile>
     <Compile Include="UserControls\uc_MainSidebar.ascx.designer.cs">
       <DependentUpon>uc_MainSidebar.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_ManageGroupRewardsTabs.ascx.cs">
+      <DependentUpon>uc_ManageGroupRewardsTabs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_ManageGroupRewardsTabs.ascx.designer.cs">
+      <DependentUpon>uc_ManageGroupRewardsTabs.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_MasterOptions.ascx.cs">
+      <DependentUpon>uc_MasterOptions.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_MasterOptions.ascx.designer.cs">
+      <DependentUpon>uc_MasterOptions.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_PlayerChart.ascx.cs">
       <DependentUpon>uc_PlayerChart.ascx</DependentUpon>
@@ -5896,13 +5909,6 @@
     <Compile Include="ViewBucketBalances_Popup.aspx.designer.cs">
       <DependentUpon>ViewBucketBalances_Popup.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ViewChoiceCreditSpendHistory_Popup.aspx.cs">
-      <DependentUpon>ViewChoiceCreditSpendHistory_Popup.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ViewChoiceCreditSpendHistory_Popup.aspx.designer.cs">
-      <DependentUpon>ViewChoiceCreditSpendHistory_Popup.aspx</DependentUpon>
-    </Compile>
     <Compile Include="ViewComment_Popup.aspx.cs">
       <DependentUpon>ViewComment_Popup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5990,15 +5996,12 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="AdjustPlayerTier_Popup.aspx" />
-    <Content Include="AdministrationEarningRulesProperties.aspx" />
     <Content Include="AdministrationReport.aspx" />
     <Content Include="AjaxUtility.aspx" />
     <Content Include="Alerts.aspx" />
     <Content Include="CaptureIDImage_Popup.aspx" />
     <Content Include="Certificate.aspx" />
     <Content Include="ChangePassword.aspx" />
-    <Content Include="ChangePasswordExt.aspx" />
-    <Content Include="ConfigScreenOLD.aspx" />
     <Content Include="ConfigurationTiersSlice.aspx" />
     <Content Include="ConfigurationTiersSliceOff.aspx" />
     <Content Include="Images\1-.png" />
@@ -6016,12 +6019,7 @@
     <Content Include="DashBoardTierHistory.aspx" />
     <Content Include="DashBoardTrips.aspx" />
     <Content Include="DisplaySoftwareVersions.aspx" />
-    <Content Include="EarningRulesRules.aspx" />
-    <Content Include="EarningRuleTestAndValidate.aspx" />
     <Content Include="EditGroupPermissions.aspx" />
-    <Content Include="ExpirationRulesAssociate.aspx" />
-    <Content Include="ExpirationRulesRule.aspx" />
-    <Content Include="ExpirationRuleTestValidate.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Home.aspx" />
     <Content Include="ig_res\Default\ig_calendar.css" />
@@ -7643,9 +7641,6 @@
     <Content Include="JS\script.js" />
     <Content Include="JS\utility.js" />
     <Content Include="Login.aspx" />
-    <Content Include="MergeAccounts.aspx" />
-    <Content Include="MergeAccountsIDVerification.aspx" />
-    <Content Include="MergeInquiry.aspx" />
     <Content Include="Popup.htm" />
     <Content Include="PropertyPlay_Popup.aspx" />
     <Content Include="Puma - Administration - Software Versions.html" />
@@ -7655,10 +7650,8 @@
     <Content Include="ReportViewer.aspx" />
     <Content Include="SearchPlayer.aspx" />
     <Content Include="SelectPrinter_Popup.aspx" />
-    <Content Include="SoftMessageTable.aspx" />
     <Content Include="TierExpirationRule.aspx" />
     <Content Include="TierExpirationRuleRules.aspx" />
-    <Content Include="TierExpirationTestAndSave.aspx" />
     <Content Include="ViewBucketBalances_Popup.aspx" />
     <Content Include="ViewTierInformation_Popup.aspx" />
   </ItemGroup>
@@ -7701,7 +7694,6 @@
     <Content Include="JS\IDScan\SDKLicenseKey.js" />
     <Content Include="PlayerAdvDashBoard.aspx" />
     <Content Include="PlayerTab.aspx" />
-    <Content Include="PrintCompIssued.aspx" />
     <Content Include="SelectPrintCardNumber_Popup.aspx" />
   </ItemGroup>
   <ItemGroup>
@@ -8391,12 +8383,16 @@
     <Content Include="App_LocalResources\EditGroupPermissions.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_LocalResources\ConfigEBucketViewException.aspx.resx" />
+    <Content Include="App_LocalResources\ConfigEBucketViewException.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\DashBoardPBTAward.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\OutletPosMapping.aspx.resx" />
-    <Content Include="App_LocalResources\ConfigBaseReinvestment.aspx.resx" />
+    <Content Include="App_LocalResources\ConfigBaseReinvestment.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ManageOutlet.aspx.resx" />
     <Content Include="App_LocalResources\DashBoardBucketAwards.aspx.resx">
       <SubType>Designer</SubType>
@@ -8408,7 +8404,9 @@
     <Content Include="App_LocalResources\LinkPlayer_Popup.aspx.resx" />
     <Content Include="App_LocalResources\DashboardPendingEarning.aspx.resx" />
     <Content Include="App_LocalResources\DashboardOverflowEarnings.aspx.resx" />
-    <Content Include="App_LocalResources\ManageMultiplier.aspx.resx" />
+    <Content Include="App_LocalResources\ManageMultiplier.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ManageLinkInventory.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
@@ -8461,7 +8459,9 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\AwardDefinition_Popup.aspx.resx" />
-    <Content Include="App_LocalResources\AwardAdjustInventory.aspx.resx" />
+    <Content Include="App_LocalResources\AwardAdjustInventory.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\AwardRedeemPrizes.aspx.resx" />
     <Content Include="App_LocalResources\ConfigPlayerArchiveSettings.aspx.resx">
       <SubType>Designer</SubType>
@@ -8471,7 +8471,6 @@
     </Content>
     <Content Include="App_LocalResources\PlayerDashBoardDetails.aspx.resx" />
     <Content Include="App_LocalResources\AwardReturnPrizes.aspx.resx" />
-    <Content Include="App_LocalResources\ManageLoungeCalendar.aspx.resx" />
     <Content Include="App_LocalResources\ConfigBucketView.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
@@ -8494,13 +8493,19 @@
     <Content Include="App_LocalResources\ConfigurableExclusion.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_LocalResources\ViewConfigurableExclusion_Popup.aspx.resx" />
+    <Content Include="App_LocalResources\ViewConfigurableExclusion_Popup.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\DashBoardTierHistory.aspx.resx" />
-    <Content Include="App_LocalResources\AddConfiguredExclusion.aspx.resx" />
+    <Content Include="App_LocalResources\AddConfiguredExclusion.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\RemoveConfiguredExclusion.aspx.resx" />
     <Content Include="App_LocalResources\AwardEventPrizeRedemptionHistory.aspx.resx" />
     <Content Include="App_LocalResources\DashBoardDiscretionaryComps.aspx.resx" />
-    <Content Include="App_LocalResources\DashBoardRunningBalance.aspx.resx" />
+    <Content Include="App_LocalResources\DashBoardRunningBalance.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ManageCompItem.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
@@ -8510,7 +8515,9 @@
     <Content Include="App_LocalResources\ConfigurationProperty.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="UserControls\App_LocalResources\uc_PlayerDashBoardTopMenu.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_PlayerDashBoardTopMenu.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\TerminalGroups.aspx.resx" />
     <Content Include="App_LocalResources\CompTerminalGroupMapping.aspx.resx" />
     <Content Include="App_LocalResources\PageNotFound.aspx.resx" />
@@ -8554,6 +8561,31 @@
     <Content Include="App_LocalResources\UpdateContactInformationMail_PopUp.aspx.resx" />
     <Content Include="App_LocalResources\ManageSocialNetworkType.aspx.resx" />
     <Content Include="Player Enrollment Configuration\App_LocalResources\ucIdentification.ascx.resx" />
+    <Content Include="App_LocalResources\ManageDoormanCalendar.aspx.resx" />
+    <Content Include="App_LocalResources\ManageGroupDefinition.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\ManageContactPersons.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\GroupManagement.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\ManageGroupOptions.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\ManageGroupPatronDetails.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\ManageGroupPatrons.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\GroupBalanceRundown.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\GroupGamingStatistics.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>

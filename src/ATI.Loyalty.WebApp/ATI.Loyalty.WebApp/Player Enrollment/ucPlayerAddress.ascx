@@ -10,13 +10,20 @@
         font-weight: bold;
         color: red;
     }
-</style>
 
+    .imagebuttonStyle {
+    margin-top: 2px;
+}
+    
+</style>
 
 <div class="card">
     <div class="card-header">
         <h5 class="card-title m-0">Address</h5>
-        <div class="card-tools">
+        <div class="card-tools">            
+            <asp:ImageButton id="ContactStatusButton" Visible="false" runat="server" ImageAlign="left" Enabled="false" Width="15px" Height="15px" CssClass="imagebuttonStyle" />
+            <asp:Label ID="ContactStatusLbl" Text="Not Verified" Visible="false" runat="server" Font-Bold="true"  ForeColor="#dc3545" CssClass="ml-1 mr-3" ></asp:Label>
+            
             <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false">
                 <i class="fas fa-trash"></i>
             </button>
@@ -27,6 +34,7 @@
         <asp:Panel ID="pnlAddress" runat="server">
             <asp:HiddenField runat="server" ID="hdnId" />
             <asp:HiddenField runat="server" ID="hdnCounter" />
+            <asp:HiddenField runat="server" ID="hdnContactVerificationId" />
             <div class="form-group row">
                 <div class="col-4 col-md-4" id="dvOptInPerferred" runat="server">
                     <asp:CheckBox ID="chkOptIn" runat="server" Text="Opt-In" Checked="true" />

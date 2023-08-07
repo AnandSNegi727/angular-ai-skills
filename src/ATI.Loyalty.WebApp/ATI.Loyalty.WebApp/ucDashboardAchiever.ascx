@@ -1,5 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucDashboardAchiever.ascx.cs" Inherits="ATI.Loyalty.WebApp.ucDashboardAchiever" %>
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
     <asp:UpdatePanel runat="server" UpdateMode="Conditional">
         <ContentTemplate>
             <asp:Panel ID="pnlAchiever" runat="server" style="width:300px; height:150px; border: 1px solid #333333;">

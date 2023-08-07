@@ -1,17 +1,15 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
+using Entity;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Data.SqlClient;
-using System.Diagnostics;
 using System.Linq;
 using System.Web.Configuration;
-using Entity;
-using ATI.Loyalty.Common.Authentication;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using ATI.Loyalty.Rewards.DAL;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.Common.Shared;
 
 namespace BUSINESS.DAL
 {
@@ -139,55 +137,83 @@ namespace BUSINESS.DAL
         /// Insert Event Invitation (WhiteList / BlackList) update
         /// </summary>
         /// <param name="eventInvitations"></param>
+        /// <param name="sqlConnectionObj"></param>
+        /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        public long InsertEventInvitations(Dictionary<string, BlockAllocation> eventInvitations)
+        public bool InsertEventInvitations(Dictionary<string, BlockAllocation> eventInvitations, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null)
         {
-            long saved;
+            bool saved = false;
             string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-            using (var objSqlCon = new SqlConnection(strConnectionString))
+            if (sqlConnectionObj == null)
+            {                
+                using (var objSqlCon = new SqlConnection(strConnectionString))
+                {
+                    try
+                    {
+                        if (!objSqlCon.State.Equals(ConnectionState.Open))
+                        {
+                            objSqlCon.Open();
+                        }
+                        saved = InsertEventInvitationsExecute(eventInvitations, objSqlCon, sqlTransaction);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.InsertLog("EventPlayerInvitationDAL", "InsertEventInvitations", ex);
+                    }
+                    finally
+                    {
+                        objSqlCon.Close();
+                    }
+                }
+            }
+            else
             {
                 try
                 {
-                    using (var bulkCopy = new SqlBulkCopy(strConnectionString, SqlBulkCopyOptions.FireTriggers))
-                    {
-                        bulkCopy.BatchSize = eventInvitations.Count;
-                        bulkCopy.DestinationTableName = "[EVT].[UC_PL_BlockAllocation]";
-
-                        var table = new DataTable();
-                        var props =
-                            typeof(BlockAllocation).GetProperties().Where(x => x.Name != "ID" && x.Name != "BlockAllocationID").ToList();
-
-                        foreach (var propertyInfo in props)
-                        {
-                            bulkCopy.ColumnMappings.Add(propertyInfo.Name, propertyInfo.Name);
-                            table.Columns.Add(propertyInfo.Name, Nullable.GetUnderlyingType(propertyInfo.PropertyType) ?? propertyInfo.PropertyType);
-                        }
-
-                        var values = new object[props.Count];
-                        foreach (var item in eventInvitations)
-                        {
-                            for (var i = 0; i < values.Length; i++)
-                            {
-                                values[i] = props[i].GetValue(item.Value, null);
-                            }
-
-                            table.Rows.Add(values);
-                        }
-
-                        bulkCopy.WriteToServer(table);
-                        saved = 1;
-                    }
+                    saved = InsertEventInvitationsExecute(eventInvitations, sqlConnectionObj, sqlTransaction);
                 }
                 catch (Exception ex)
                 {
                     _logger.InsertLog("EventPlayerInvitationDAL", "InsertEventInvitations", ex);
-                    return 0;
-                }
-                finally
-                {
-                    objSqlCon.Close();
                 }
             }
+
+            return saved;
+        }
+
+        private bool InsertEventInvitationsExecute(Dictionary<string, BlockAllocation> eventInvitations, SqlConnection connection, SqlTransaction transaction)
+        {
+            bool saved;
+            using (var bulkCopy = new SqlBulkCopy(connection, SqlBulkCopyOptions.FireTriggers, transaction))
+            {
+                bulkCopy.BatchSize = eventInvitations.Count;
+                bulkCopy.DestinationTableName = "[EVT].[UC_PL_BlockAllocation]";
+
+                var table = new DataTable();
+                var props =
+                    typeof(BlockAllocation).GetProperties().Where(x => x.Name != "ID" && x.Name != "BlockAllocationID").ToList();
+
+                foreach (var propertyInfo in props)
+                {
+                    bulkCopy.ColumnMappings.Add(propertyInfo.Name, propertyInfo.Name);
+                    table.Columns.Add(propertyInfo.Name, Nullable.GetUnderlyingType(propertyInfo.PropertyType) ?? propertyInfo.PropertyType);
+                }
+
+                var values = new object[props.Count];
+                foreach (var item in eventInvitations)
+                {
+                    for (var i = 0; i < values.Length; i++)
+                    {
+                        values[i] = props[i].GetValue(item.Value, null);
+                    }
+
+                    table.Rows.Add(values);
+                }
+
+                bulkCopy.WriteToServer(table);
+                saved = true;
+            }
+
             return saved;
         }
 

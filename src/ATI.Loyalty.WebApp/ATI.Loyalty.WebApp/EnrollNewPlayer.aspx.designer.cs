@@ -825,22 +825,22 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnDelete;
 
         /// <summary>
-        /// PopUpSpyderDiv control.
+        /// PopUpEnrollDiv control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl PopUpSpyderDiv;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl PopUpEnrollDiv;
 
         /// <summary>
-        /// wdwNotificationSpyder control.
+        /// wdwNotificationEnroll control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::Infragistics.Web.UI.LayoutControls.WebDialogWindow wdwNotificationSpyder;
+        protected global::Infragistics.Web.UI.LayoutControls.WebDialogWindow wdwNotificationEnroll;
 
         /// <summary>
         /// Panel3 control.
@@ -861,22 +861,22 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Label Label3;
 
         /// <summary>
-        /// lblSpyderMessage control.
+        /// lblEnrollMessage control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblSpyderMessage;
+        protected global::System.Web.UI.WebControls.Label lblEnrollMessage;
 
         /// <summary>
-        /// btnOKSypder control.
+        /// btnOKEnroll control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnOKSypder;
+        protected global::System.Web.UI.WebControls.Button btnOKEnroll;
 
         /// <summary>
         /// divScanData control.
@@ -1255,5 +1255,14 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnNUmberOfCard;
+
+        /// <summary>
+        /// uc_ContactVerificationPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_ContactVerificationPopup uc_ContactVerificationPopup;
     }
 }

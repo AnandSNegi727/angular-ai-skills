@@ -23,11 +23,11 @@ namespace ATI.Loyalty.Doorman.Data
         public bool Active { set; get; }
     }
 
-    public class LoungeTier
+    public class DoormanTier
     {
         public long ID { set; get; }
         public long PropertyID { get; set; }
-        public long LoungeID { get; set; }
+        public long DoormanID { get; set; }
         public long TierID { set; get; }
         public bool FreeEntry { set; get; }
         public int EntriesPerDay { set; get; }

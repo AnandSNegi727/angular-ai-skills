@@ -280,7 +280,7 @@
                                                 <Header Text="Manifest"></Header>
                                             </ig:BoundDataField>
                                             <ig:BoundDataField DataFieldName="Offer" Key="Offer">
-                                                <Header Text="Offer"></Header>
+                                                <Header Text="Benefits"></Header>
                                             </ig:BoundDataField>
                                             <ig:BoundDataField DataFieldName="Status" Key="Status">
                                                 <Header Text="Status"></Header>
