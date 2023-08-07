@@ -31,7 +31,6 @@ namespace ATI.Loyalty.WebApp
         private const string PLAYER_NAME = "Player Name";
         private const string EARNER = "Earner";
         private const string REDEEMER = "Redeemer";
-        private const string GROUP_LIST = "GroupList";
         private const string YES = "Y";
         private const string NO = "N";
         private const string GROUP_LIST_PAGE_INDEX = "GroupListPageIndex";
@@ -47,8 +46,8 @@ namespace ATI.Loyalty.WebApp
 
         private List<GroupPlayer> GroupPatrons
         {
-            get => (ViewState[GROUP_LIST] != null) ? (List<GroupPlayer>)ViewState[GROUP_LIST] : new List<GroupPlayer>();
-            set => ViewState[GROUP_LIST] = value;
+            get => (ViewState[GROUP_PATRONS] != null) ? (List<GroupPlayer>)ViewState[GROUP_PATRONS] : new List<GroupPlayer>();
+            set => ViewState[GROUP_PATRONS] = value;
         }
 
         private int GroupMasterId
