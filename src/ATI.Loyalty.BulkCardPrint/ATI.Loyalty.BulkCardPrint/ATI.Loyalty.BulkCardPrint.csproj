@@ -41,7 +41,7 @@
       <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-19-Daily\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-29-Daily\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-31-Daily\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Authentication, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-8-Daily\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
@@ -50,7 +50,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.1.0.0-45-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Bus.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Business, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-99-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-104-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.CardPrinter, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.CardPrinter.1.0.0-7-Daily\lib\net462\ATI.Loyalty.Common.CardPrinter.dll</HintPath>
