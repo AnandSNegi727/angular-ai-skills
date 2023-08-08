@@ -324,6 +324,7 @@
     <Compile Include="Common\Constants.cs" />
     <Compile Include="Common\EncryptionUtil.cs" />
     <Compile Include="Common\ReaderExtensions.cs" />
+    <Compile Include="Convertors\NegativeNumberSignToBoolConvertor.cs" />
     <Compile Include="DAL\ConfigDAL.cs" />
     <Compile Include="DAL\RedeemCouponDAL.cs" />
     <Compile Include="Entity\ConfigInfo.cs" />
