@@ -366,7 +366,7 @@ namespace ATI.Loyalty.WebApp
                 LinkButton linkRedeem = (e.Row.FindControl("btnPositive") as LinkButton);
                 LinkButton linkVoid = (e.Row.FindControl("btnNegetive") as LinkButton);
 
-                long transactionID = Convert.ToInt64(e.Row.Cells[(int)RowIndex.TransactionID].Text.ToString());
+                long transactionID = Convert.ToInt64(e.Row.Cells[(int)RowIndex.TransactionID].ToolTip.ToString());
                 object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail((transactionID), true);
 
                 PlayerCompTransactionDetail transactionDetail = JsonConvert.DeserializeObject<List<PlayerCompTransactionDetail>>(playerTransactionDetail.ToString())?.FirstOrDefault();
