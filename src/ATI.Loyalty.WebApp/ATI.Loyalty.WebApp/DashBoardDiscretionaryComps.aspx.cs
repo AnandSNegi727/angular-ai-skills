@@ -351,11 +351,7 @@ namespace ATI.Loyalty.WebApp
                     e.Row.Cells[(int)RowIndex.CompAmount].ToolTip = e.Row.Cells[(int)RowIndex.CompAmount].Text;                   
                 }
 
-                SetGridColumnCompValue(e, Convert.ToDecimal(compAmount));
-                if (e.Row.Cells[(int)RowIndex.TransactionID].Text.Length > 10)
-                {
-                    e.Row.Cells[(int)RowIndex.TransactionID].Text = $@"{e.Row.Cells[(int)RowIndex.TransactionID].Text.Substring(0, 8)}..";
-                }
+                SetGridColumnCompValue(e, Convert.ToDecimal(compAmount));                
 
                 if (e.Row.Cells[(int)RowIndex.DataPrecision].Text.Length > 10)
                 {
@@ -366,7 +362,7 @@ namespace ATI.Loyalty.WebApp
                 LinkButton linkRedeem = (e.Row.FindControl("btnPositive") as LinkButton);
                 LinkButton linkVoid = (e.Row.FindControl("btnNegetive") as LinkButton);
 
-                long transactionID = Convert.ToInt64(e.Row.Cells[(int)RowIndex.TransactionID].ToolTip.ToString());
+                long transactionID = Convert.ToInt64(e.Row.Cells[(int)RowIndex.TransactionID].Text.ToString());
                 object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail((transactionID), true);
 
                 PlayerCompTransactionDetail transactionDetail = JsonConvert.DeserializeObject<List<PlayerCompTransactionDetail>>(playerTransactionDetail.ToString())?.FirstOrDefault();
