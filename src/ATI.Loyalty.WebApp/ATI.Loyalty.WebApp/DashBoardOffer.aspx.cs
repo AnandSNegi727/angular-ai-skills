@@ -77,7 +77,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The popmessage end
         /// </summary>
-        private const string POPTITLE ="Warning!";
+        private const string POPTITLE = "Warning!";
         /// <summary>
         /// The playerofferid
         /// </summary>
@@ -1946,10 +1946,14 @@ namespace ATI.Loyalty.WebApp
                 {
                     HiddenField lblPlayerOfferId = viewRow.FindControl("hdnPlayerOfferId") as HiddenField;
                     Label lblOfferStatus = viewRow.FindControl("lblStatus") as Label;
-                    Label lblFromDate = viewRow.FindControl("lblAvailableStartDate") as Label;
                     long playerOfferId = Convert.ToInt64(lblPlayerOfferId.Value);
-                    string format = "MM/dd/yyyy";
-                    DateTime fromDate = DateTime.ParseExact(lblFromDate.Text, format, CultureInfo.InvariantCulture);
+
+                    //Getting offer detail by playerOfferId
+                    DataSet dsOfferDetail = objOffer.GetOfferDetail(playerOfferId, 0, Session[ASSIGNED_PROPERTIES].ToString());
+                    var dataRowOffer = dsOfferDetail.Tables[0].Rows[0];
+
+                    //Getting offer start date after parsing
+                    DateTime offerStartDate = DateTime.Parse(dataRowOffer[3].ToString());
 
                     if (!string.IsNullOrEmpty(lblOfferStatus.Text) && (lblOfferStatus.Text.Equals(ACTIVE, StringComparison.InvariantCultureIgnoreCase) || lblOfferStatus.Text.Equals(RESERVED, StringComparison.InvariantCultureIgnoreCase)))
                     {
@@ -1957,9 +1961,9 @@ namespace ATI.Loyalty.WebApp
                         DateTime propertyNow = objOffer.usp_UC_X_Property_CurrentDatetime(defaultProperty);
 
                         // From Date time comparison to current date time
-                        if (fromDate >= propertyNow)
+                        if (offerStartDate >= propertyNow)
                         {
-                            string message = $"{Localize("REDEEM_OFFER_MSG")} {fromDate.ToString()}";
+                            string message = $"{Localize("REDEEM_OFFER_MSG")} {offerStartDate}";
                             string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, POPTITLE, message);
                             ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
 
