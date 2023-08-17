@@ -77,7 +77,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The popmessage end
         /// </summary>
-        private const string POPTITLE ="Warning!";
+        private const string POPTITLE = "Warning!";
         /// <summary>
         /// The playerofferid
         /// </summary>
@@ -162,7 +162,7 @@ namespace ATI.Loyalty.WebApp
         private const string ASSIGNED_PROPERTIES = "AssignedProperties";
         private const string OFFER_HEADER = "OfferHeader";
         private const string PROMO_CURRENCY_SYMBOL = "PromoCurrencySymbol";
-        private const string NON_PROMO_CURRENCY_SYMBOL = "NonPromoCurrencySymbol";
+        private const string NON_PROMO_CURRENCY_SYMBOL = "NonPromoCurrencySymbol";        
 
         private const int DEFAULTTOPRECORDS = 1000;
 
@@ -1946,10 +1946,16 @@ namespace ATI.Loyalty.WebApp
                 {
                     HiddenField lblPlayerOfferId = viewRow.FindControl("hdnPlayerOfferId") as HiddenField;
                     Label lblOfferStatus = viewRow.FindControl("lblStatus") as Label;
-                    Label lblFromDate = viewRow.FindControl("lblAvailableStartDate") as Label;
                     long playerOfferId = Convert.ToInt64(lblPlayerOfferId.Value);
-                    string format = "MM/dd/yyyy";
-                    DateTime fromDate = DateTime.ParseExact(lblFromDate.Text, format, CultureInfo.InvariantCulture);
+
+                    //Getting offer detail by playerOfferId
+                    DataSet dsOfferDetail = objOffer.GetOfferDetail(playerOfferId, 0, Session[ASSIGNED_PROPERTIES].ToString());
+                    var dataRowOffer = dsOfferDetail.Tables[0].Rows[0];
+
+                    var DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_WITH_TIME");
+
+                    //Getting offer start date after parsing
+                    DateTime offerStartDate = DateTime.ParseExact(dataRowOffer[3].ToString(), DATE_FORMAT, CultureInfo.InvariantCulture);
 
                     if (!string.IsNullOrEmpty(lblOfferStatus.Text) && (lblOfferStatus.Text.Equals(ACTIVE, StringComparison.InvariantCultureIgnoreCase) || lblOfferStatus.Text.Equals(RESERVED, StringComparison.InvariantCultureIgnoreCase)))
                     {
@@ -1957,9 +1963,9 @@ namespace ATI.Loyalty.WebApp
                         DateTime propertyNow = objOffer.usp_UC_X_Property_CurrentDatetime(defaultProperty);
 
                         // From Date time comparison to current date time
-                        if (fromDate >= propertyNow)
+                        if (offerStartDate >= propertyNow)
                         {
-                            string message = $"{Localize("REDEEM_OFFER_MSG")} {fromDate.ToString()}";
+                            string message = $"{Localize("REDEEM_OFFER_MSG")} {offerStartDate}";
                             string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, POPTITLE, message);
                             ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
 
@@ -1973,7 +1979,6 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
             }
-
         }
 
         /// <summary>
