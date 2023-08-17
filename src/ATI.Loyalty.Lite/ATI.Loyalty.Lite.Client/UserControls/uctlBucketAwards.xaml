@@ -347,7 +347,7 @@
                                         <ig:TextColumn Key="Location"  IsReadOnly="True"  Width="3.3*" TextWrapping="Wrap">
                                             <ig:TextColumn.HeaderTemplate >
                                                 <DataTemplate>
-                                                    <TextBlock Text="Location" TextWrapping="Wrap"/>
+                                                    <TextBlock Text="Outlet Name/Asset Number" TextWrapping="Wrap"/>
                                                 </DataTemplate>
                                             </ig:TextColumn.HeaderTemplate>
                                             <ig:TextColumn.HeaderStyle>
