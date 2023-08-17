@@ -162,7 +162,7 @@ namespace ATI.Loyalty.WebApp
         private const string ASSIGNED_PROPERTIES = "AssignedProperties";
         private const string OFFER_HEADER = "OfferHeader";
         private const string PROMO_CURRENCY_SYMBOL = "PromoCurrencySymbol";
-        private const string NON_PROMO_CURRENCY_SYMBOL = "NonPromoCurrencySymbol";
+        private const string NON_PROMO_CURRENCY_SYMBOL = "NonPromoCurrencySymbol";        
 
         private const int DEFAULTTOPRECORDS = 1000;
 
@@ -1952,8 +1952,10 @@ namespace ATI.Loyalty.WebApp
                     DataSet dsOfferDetail = objOffer.GetOfferDetail(playerOfferId, 0, Session[ASSIGNED_PROPERTIES].ToString());
                     var dataRowOffer = dsOfferDetail.Tables[0].Rows[0];
 
+                    var DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_WITH_TIME");
+
                     //Getting offer start date after parsing
-                    DateTime offerStartDate = DateTime.Parse(dataRowOffer[3].ToString());
+                    DateTime offerStartDate = DateTime.ParseExact(dataRowOffer[3].ToString(), DATE_FORMAT, CultureInfo.InvariantCulture);
 
                     if (!string.IsNullOrEmpty(lblOfferStatus.Text) && (lblOfferStatus.Text.Equals(ACTIVE, StringComparison.InvariantCultureIgnoreCase) || lblOfferStatus.Text.Equals(RESERVED, StringComparison.InvariantCultureIgnoreCase)))
                     {
@@ -1977,7 +1979,6 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
             }
-
         }
 
         /// <summary>
