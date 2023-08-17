@@ -39,7 +39,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         public DropDownList ddlType1 { get { return ddlType; } }
         public string gender { get { return ddlGender.SelectedValue; } }
         public bool IsPrimary { get { return chkPrimary.Checked; } }
-
+        
         public DuplicateCriteria DuplicatePermission
         {
             get
@@ -55,7 +55,11 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         protected void Page_Load(object sender, EventArgs e)
         {
             try
-            {
+            { 
+                if(!IsPostBack)
+                {
+                    BindDefaultIdentificationType();
+                }                 
                 _objSessionInfo = new SessionInfo();
 
                 if (Session["UserSessionData"] != null)
@@ -152,11 +156,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         }
                     }
                 }
-                if (Session["PlayerID"] == null)
-                {
-                    BindDefaultIdentificationType();
-                }
             }
+
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("BindData", "ucPlayerIdentification", ex.Message);
@@ -292,35 +293,29 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 var enroll = (EnrollNewPlayer)this.Page;
                 int MinimumAge;
                 // Assign Required field value
-                long IdentificationTypeMasterID = 0;
-                List<IdentificationTypeField> lstIdentificationFieldsIsRequired = new List<IdentificationTypeField>();
-                if (IdentificationList.ContainsKey(Convert.ToInt64(ddlType.SelectedValue)))
+                if (this.ViewState["IdentificationFieldsCryteria"] != null)
                 {
-                    IdentificationTypeMasterID = IdentificationList[Convert.ToInt64(ddlType.SelectedValue)];
-                }
-                if (IdentificationTypeMasterID > 0)
-                {
-                    lstIdentificationFieldsIsRequired = manager.GetIdentificationFields(IdentificationTypeMasterID);
-                }
-                if (lstIdentificationFieldsIsRequired.Count > 0)
-                {
-                    foreach (var FieldItems in lstIdentificationFieldsIsRequired)
+                    List<IdentificationTypeField> lstIdentificationFieldsIsRequired = (List<IdentificationTypeField>)(this.ViewState["IdentificationFieldsCryteria"]);
+                    if (lstIdentificationFieldsIsRequired.Count > 0)
                     {
-                        if (FieldItems.FieldName == "ID Number")
-                            IDNumberIsRequired = FieldItems.IsRequired;
-                        else if (FieldItems.FieldName == "Date of Birth")
-                            DOBIsRequired = FieldItems.IsRequired;
-                        else if (FieldItems.FieldName == "Expiration Date")
-                            ExpiredateIsRequired = FieldItems.IsRequired;
-                        else if (FieldItems.FieldName == "Country")
-                            CountryIsRequired = FieldItems.IsRequired;
-                        else if (FieldItems.FieldName == "State")
-                            StateIsRequired = FieldItems.IsRequired;
-                        else if (FieldItems.FieldName == "Nationality")
-                            NationalityIsRequired = FieldItems.IsRequired;
-                        else if (FieldItems.FieldName == "Gender")
-                            GenderIsRequired = FieldItems.IsRequired;
+                        foreach (var FieldItems in lstIdentificationFieldsIsRequired)
+                        {
+                            if (FieldItems.FieldName == "ID Number")
+                                IDNumberIsRequired = FieldItems.IsRequired;
+                            else if (FieldItems.FieldName == "Date of Birth")
+                                DOBIsRequired = FieldItems.IsRequired;
+                            else if (FieldItems.FieldName == "Expiration Date")
+                                ExpiredateIsRequired = FieldItems.IsRequired;
+                            else if (FieldItems.FieldName == "Country")
+                                CountryIsRequired = FieldItems.IsRequired;
+                            else if (FieldItems.FieldName == "State")
+                                StateIsRequired = FieldItems.IsRequired;
+                            else if (FieldItems.FieldName == "Nationality")
+                                NationalityIsRequired = FieldItems.IsRequired;
+                            else if (FieldItems.FieldName == "Gender")
+                                GenderIsRequired = FieldItems.IsRequired;
 
+                        }
                     }
                 }
                 //}
@@ -796,52 +791,38 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         {
                             if (FieldItems.FieldName == "ID Number")
                             {
-                                if (FieldItems.IsNotVisible)
-                                    IDNumberFieldRow.Visible = !FieldItems.IsNotVisible;
-                                if (FieldItems.IsRequired)
-                                    reqID.Visible = FieldItems.IsRequired;
+                                IDNumberFieldRow.Visible = !FieldItems.IsNotVisible;
+                                reqID.Visible = FieldItems.IsRequired;
                             }
                             else if (FieldItems.FieldName == "Date of Birth")
                             {
-                                if (FieldItems.IsNotVisible)
-                                    DOBFieldRow.Visible = !FieldItems.IsNotVisible;
-                                if (FieldItems.IsRequired)
-                                    reqDOB.Visible = FieldItems.IsRequired;
+                                DOBFieldRow.Visible = !FieldItems.IsNotVisible;
+                                reqDOB.Visible = FieldItems.IsRequired;
                             }
                             else if (FieldItems.FieldName == "Expiration Date")
                             {
-                                if (FieldItems.IsNotVisible)
-                                    ExpireDateFieldRow.Visible = !FieldItems.IsNotVisible;
-                                if (FieldItems.IsRequired)
-                                    reqExpireDate.Visible = FieldItems.IsRequired;
+                                ExpireDateFieldRow.Visible = !FieldItems.IsNotVisible;
+                                reqExpireDate.Visible = FieldItems.IsRequired;
                             }
                             else if (FieldItems.FieldName == "Country")
                             {
-                                if (FieldItems.IsNotVisible)
-                                    CountryFieldRow.Visible = !FieldItems.IsNotVisible;
-                                if (FieldItems.IsRequired)
-                                    reqCountry.Visible = FieldItems.IsRequired;
+                                CountryFieldRow.Visible = !FieldItems.IsNotVisible;
+                                reqCountry.Visible = FieldItems.IsRequired;
                             }
                             else if (FieldItems.FieldName == "State")
                             {
-                                if (FieldItems.IsNotVisible)
-                                    StateFieldRow.Visible = !FieldItems.IsNotVisible;
-                                if (FieldItems.IsRequired)
-                                    reqState.Visible = FieldItems.IsRequired;
+                                StateFieldRow.Visible = !FieldItems.IsNotVisible;
+                                reqState.Visible = FieldItems.IsRequired;
                             }
                             else if (FieldItems.FieldName == "Nationality")
                             {
-                                if (FieldItems.IsNotVisible)
-                                    NationalityFieldRow.Visible = !FieldItems.IsNotVisible;
-                                if (FieldItems.IsRequired)
-                                    reqNationality.Visible = FieldItems.IsRequired;
+                                NationalityFieldRow.Visible = !FieldItems.IsNotVisible;
+                                reqNationality.Visible = FieldItems.IsRequired;
                             }
                             else if (FieldItems.FieldName == "Gender")
                             {
-                                if (FieldItems.IsNotVisible)
-                                    GenderFieldRow.Visible = !FieldItems.IsNotVisible;
-                                if (FieldItems.IsRequired)
-                                    reqGender.Visible = FieldItems.IsRequired;
+                                GenderFieldRow.Visible = !FieldItems.IsNotVisible;
+                                reqGender.Visible = FieldItems.IsRequired;
                             }
                         }
                     }
