@@ -25,6 +25,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
     {
         private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
         private const string IDENTIFICATION_TYPE = "IdentificationType";
+        private const string MODE = "Mode";
+        private const string EDIT = "Edit";
 
         private SessionInfo _objSessionInfo = new SessionInfo();
         readonly EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
@@ -55,11 +57,11 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         protected void Page_Load(object sender, EventArgs e)
         {
             try
-            { 
-                if(!IsPostBack)
+            {   
+                if(!IsPostBack && Request.QueryString[MODE] != EDIT)
                 {
                     BindDefaultIdentificationType();
-                }                 
+                }              
                 _objSessionInfo = new SessionInfo();
 
                 if (Session["UserSessionData"] != null)
@@ -601,7 +603,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 ddlType.SelectedValue = objIdentification.IdentificationTypeId.ToString();
                 txtID.Text = Convert.ToString(!string.IsNullOrEmpty(Originalvalue) ? Originalvalue.Trim().ToUpper() : Originalvalue);
                 txtDOB.Text = objIdentification.BirthDay != DateTime.MinValue ? objIdentification.BirthDay.ToShortDateString() : string.Empty;
-                txtExpireDate.Text = objIdentification.ExpireDate != DateTime.MinValue ? objIdentification.ExpireDate.ToShortDateString() : string.Empty;
+                txtExpireDate.Text = objIdentification.ExpireDate != DateTime.MinValue && objIdentification.ExpireDate != new DateTime(2079, 6, 6) ? objIdentification.ExpireDate.ToShortDateString() : string.Empty;
                 ddlCountry.SelectedValue = objIdentification.CountryCodeId.ToString();
 
                 DataSet ds = EnrollmentDAL.GetStateCodeList(Convert.ToInt64(ddlCountry.SelectedValue));
