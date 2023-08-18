@@ -1954,8 +1954,10 @@ namespace ATI.Loyalty.WebApp
 
                     var DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_WITH_TIME");
 
+                    var availableStartDate = Convert.ToDateTime(dataRowOffer[3].ToString()).ToString(DATE_FORMAT);
+
                     //Getting offer start date after parsing
-                    DateTime offerStartDate = DateTime.ParseExact(dataRowOffer[3].ToString(), DATE_FORMAT, CultureInfo.InvariantCulture);
+                    DateTime offerStartDate = DateTime.ParseExact(availableStartDate, DATE_FORMAT, CultureInfo.InvariantCulture);
 
                     if (!string.IsNullOrEmpty(lblOfferStatus.Text) && (lblOfferStatus.Text.Equals(ACTIVE, StringComparison.InvariantCultureIgnoreCase) || lblOfferStatus.Text.Equals(RESERVED, StringComparison.InvariantCultureIgnoreCase)))
                     {
