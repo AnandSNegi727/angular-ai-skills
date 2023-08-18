@@ -668,6 +668,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         {
                             contactVerificationResponse.VerificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
                             contactVerificationResponse.VerificationResponse.ResultCode = API_GENERIC_ERROR_CODE;
+                            contactVerificationResponse.ErrorCode = API_GENERIC_ERROR_CODE;
                             contactVerificationResponse.ErrorMessage = API_ERROR_GENERIC_MSSAGE;
                         }
                         verificationResponseList.Add(contactVerificationResponse);
@@ -679,7 +680,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
                         }                       
                         contactVerificationResponse.ErrorMessage = API_ERROR_GENERIC_MSSAGE;
-                        contactVerificationResponse.VerificationResponse.ResultCode = API_GENERIC_ERROR_CODE;
+                        contactVerificationResponse.ErrorCode = API_GENERIC_ERROR_CODE;
                         contactVerificationResponse.VerificationResponse = verificationResponse;
                         verificationResponseList.Add(contactVerificationResponse);
                         ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
