@@ -27,6 +27,8 @@ using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.WebApp.Common;
 using System.Reflection;
 using ATI.Loyalty.Common.Shared.Utilities;
+using Ati.Buckets.Models.Messages;
+using ATI.Loyalty.Common.Business.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -91,6 +93,7 @@ namespace ATI.Loyalty.WebApp
         /// The doorman calendar manage whitelist
         /// </summary>
         private const string DOORMAN_CALENDAR_MANAGE_WHITELIST = "Doorman Calendar Control - Manage Included List";
+        private const string GroupBenefits = "tx.groupbenefits";
         #endregion
 
         #region " Private Variables"
@@ -116,6 +119,11 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["SelectedGroupModels"] = value;
         }
 
+        private List<GroupModel> GroupModelsForDoormanInDB
+        {
+            get => (ViewState["GroupModelsForDoormanInDB"] != null) ? (List<GroupModel>)ViewState["GroupModelsForDoormanInDB"] : null;
+            set => ViewState["GroupModelsForDoormanInDB"] = value;
+        }
 
         /// <summary>
         /// The connection
@@ -1648,6 +1656,7 @@ namespace ATI.Loyalty.WebApp
                 rblFreeEntryWithListAccess.SelectedValue = one.FreeEntryWithListAccess ? "1" : "0";
                 chkListBasedAccess.Enabled = true;
                 _selectedGroupModels = one?.GroupModels;
+                GroupModelsForDoormanInDB = one?.GroupModels;
                 SyncGroupModelDDL(_selectedGroupModels);
                 chkListBasedAccess_CheckedChanged(null, null);
                 btnSaveList.Visible = true;
@@ -1722,10 +1731,55 @@ namespace ATI.Loyalty.WebApp
                     var userId = Convert.ToInt32(Session["LoginUserId"]);
                     List<GroupModel> selectedGroups = _selectedGroupModels.Where(x=>x.Active).ToList();
                     dal.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
+
+                    #region Assigning Removing Doorman Benefits from the player
+                    var removedGroups = GroupModelsForDoormanInDB?.Where(p => !selectedGroups.Any(c => c.GroupMasterID == p.GroupMasterID)).ToList();
+                    var addedGroups = selectedGroups?.Where(p => !GroupModelsForDoormanInDB.Any(c => c.GroupMasterID == p.GroupMasterID)).ToList();
+                    DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
+                    foreach (var group in removedGroups)
+                    {
+                        GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, groupOptionBenefitRequest.GroupBenefits?.ToList(), true);
+                    }
+                    foreach (var group in addedGroups)
+                    {
+                        GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, groupOptionBenefitRequest.GroupBenefits?.ToList());
+                    }
+                    GroupModelsForDoormanInDB = selectedGroups;
+                    #endregion
                 }
                 lblMessageList.Text = Localize("DoormanAccessUpdateMsg"); 
                 lblMessageList.ForeColor = System.Drawing.Color.Green;
             }
+        }
+        private DateTime GetCurrentDefaultPropertyDateTime()
+        {
+            long propID = Convert.ToInt64(Session["DefaultProp"]);
+            var currentPropertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
+            return currentPropertyDateTime;
+        }
+        private void GroupBenefitsAssignRemove(DateTime currentDate, int groupMasterId, List<GroupBenefit> groupBenefits, bool isRemove = false)
+        {
+            LoggingManager.WriteInfo($"Starting process for creating datatable for doorman benefits");
+            DataTable dt = new DataTable();
+            dt.Columns.Add("BenefitID", typeof(int));
+            dt.Columns.Add("OtherBenefitTypeID", typeof(long));
+            dt.Columns.Add("GroupMultiplier", typeof(decimal));
+            foreach (var benefit in groupBenefits)
+            {
+                dt.Rows.Add(benefit.BenefitID, benefit.OtherBenefitTypeID, null);
+            }
+            LoggingManager.WriteInfo($"Finished process for creating doorman benefits");
+            LoggingManager.WriteInfo($"Starting process for sending request for assign/remove of doorman benefits");
+            GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
+            benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+            benefitsAssignmentRequest.CurrentDate = currentDate;
+            benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+            benefitsAssignmentRequest.GroupMasterID = groupMasterId;
+            benefitsAssignmentRequest.RemoveGroupBenefits = isRemove;
+            benefitsAssignmentRequest.BenefitsEntity = dt;
+            ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
+            LoggingManager.WriteInfo("Finished process for sending request for assigning doorman benefits.");
+
         }
         /// <summary>
         /// Handles the Click event of the btnCancelList control.
