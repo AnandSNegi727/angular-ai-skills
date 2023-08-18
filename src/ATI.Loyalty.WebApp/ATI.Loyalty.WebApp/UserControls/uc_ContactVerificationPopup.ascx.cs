@@ -40,6 +40,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string EMAIL_ERROR_START_STRING = "E";
         private const string GENERIC_ERROR_CODE = "G";
         private const string API_GENERIC_ERROR_CODE = "1001";
+        private const string EMPTY_CELL_VALUE = "&nbsp;";
 
         #endregion
 
@@ -300,6 +301,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError
                         || errorCode == VerificationErrorCode.NonSupportedCountry
                         || errorCode == VerificationErrorCode.EmailError
+                        || errorCode == VerificationErrorCode.StateORPostalMandatory
+                        || errorCode == EMPTY_CELL_VALUE
                         || errorCode == API_GENERIC_ERROR_CODE
                         || errorCode == ((int)System.Net.HttpStatusCode.BadRequest).ToString())
                     {
