@@ -1281,13 +1281,13 @@ namespace ATI.Loyalty.WebApp
 
             try
             {
-                if (newAddress != null && (savedAddress.Address1.Trim() != newAddress.Address1
-                        || savedAddress.Address2.Trim() != newAddress.Address2
-                        || savedAddress.City.Trim() != newAddress.City
+                if (newAddress != null && (savedAddress.Address1.Trim() != newAddress.Address1.Trim()
+                        || savedAddress.Address2.Trim() != newAddress.Address2.Trim()
+                        || savedAddress.City.Trim() != newAddress.City.Trim()
                         || savedAddress.CountryCodeID != newAddress.CountryCodeID
                         || savedAddress.StateCodeID != newAddress.StateCodeID
-                        || savedAddress.ZipCode.Trim() != newAddress.ZipCode
-                        || savedAddress.ZipPlusFour != newAddress.ZipPlusFour))
+                        || savedAddress.ZipCode.Trim() != newAddress.ZipCode.Trim()
+                        || savedAddress.ZipPlusFour != newAddress.ZipPlusFour.Trim()))
                 {
                     isChanged = true;
                     newAddress.ContactVerificationStatusId = (byte)ContactVerificationStatusEnum.NOTVERIFIED;
