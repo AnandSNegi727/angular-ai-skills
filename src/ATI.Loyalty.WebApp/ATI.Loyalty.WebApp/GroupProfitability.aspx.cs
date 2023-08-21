@@ -15,6 +15,9 @@ using ATI.Loyalty.WebApp.UserControls;
 using ATI.Loyalty.WebApp.Common;
 using System.Text.RegularExpressions;
 using Group = ATI.Loyalty.Models.BO.Group.Group;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.WebApp.Utils;
+using Ati.Buckets.Models.BO.BucketView;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -217,24 +220,33 @@ namespace ATI.Loyalty.WebApp
                 List<ExpenseRevenue> expenses = null;
                 List<ExpenseRevenue> revenues = null;
 
-                // Get Revenues and Expenses                        
-                var groupProfitabilityData = ApiHelper.RestApiAccess.GetGroupProfitability(GroupInfo.GroupMasterID, txtUniversalPlayerId.Text);
+                // Get Revenues and Expenses
+                int.TryParse(Session["LoginUserId"]?.ToString(), out var userId);
+                var propertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"]));
+                List<BucketViewInfo> allValidBucketViewsForProfitability  = new ExpenseRevenueDAL().GetAllValidBucketViewsForProfitability(userId, this.GetAdGroupIds(), propertyDateTime);
+                IEnumerable<int> bucketViewIds = new List<int>();
+                if (!allValidBucketViewsForProfitability.IsNullOrEmpty())
+                {
+                    bucketViewIds = allValidBucketViewsForProfitability.Select(b => b.Id);
+                }
+
+                var groupProfitabilityData = ApiHelper.RestApiAccess.GetGroupProfitability(GroupInfo.GroupMasterID, txtUniversalPlayerId.Text, string.Join<int>(",", bucketViewIds));
                 List<ExpenseRevenue> expenseRevenueList = new List<ExpenseRevenue>();
                 foreach (var groupProfitability in groupProfitabilityData.GroupProfitabilityList)
                 {
                     expenseRevenueList.Add(new ExpenseRevenue()
                     {
                         Name = groupProfitability.DataPoint,
-                        FormattedAmount = groupProfitability.ProfitabilityDataPointAmount.Value.ToString(),
+                        FormattedAmount = FormatUtility.GetFormattedAmount(groupProfitability.ProfitabilityDataPointAmount.HasValue?groupProfitability.ProfitabilityDataPointAmount.Value:0, groupProfitabilityData.Precision, groupProfitabilityData.CurrencySymbol),
                         ProfitabilityType = groupProfitability.ProfitabilityDataPointType
 
                     });
 
                 }
                 // Fill UI
-                txtGroupProfitability.Text = groupProfitabilityData.Profitability.ToString();
-                txtRevenue.Text = groupProfitabilityData.Revenue.ToString();
-                txtExpense.Text = groupProfitabilityData.Expense.ToString();
+                txtGroupProfitability.Text = FormatUtility.GetFormattedAmount(groupProfitabilityData.Profitability.HasValue?groupProfitabilityData.Profitability.Value:0, groupProfitabilityData.Precision, groupProfitabilityData.CurrencySymbol);
+                txtRevenue.Text = FormatUtility.GetFormattedAmount(groupProfitabilityData.Revenue.HasValue?groupProfitabilityData.Revenue.Value:0, groupProfitabilityData.Precision, groupProfitabilityData.CurrencySymbol);
+                txtExpense.Text = FormatUtility.GetFormattedAmount(groupProfitabilityData.Expense.HasValue?groupProfitabilityData.Expense.Value:0, groupProfitabilityData.Precision, groupProfitabilityData.CurrencySymbol);
 
                 this.SetAmountTextBoxStyle(txtGroupProfitability);
                 this.SetAmountTextBoxStyle(txtRevenue);
@@ -331,7 +343,26 @@ namespace ATI.Loyalty.WebApp
         {
             this.BindExpenseRevenues(this.ViewState[EXPENSE_KEY] as List<ExpenseRevenue>, expenseGrid, lblExpenseOnGrid, false);
         }
+        private List<long> GetAdGroupIds()
+        {
+            List<long> adGroupIds = null;
+            try
+            {
+                SessionInfo objSessionInfo = new SessionInfo();
+                objSessionInfo = (SessionInfo)Session["UserSessionData"];
+                if (objSessionInfo != null)
+                {
+                    AccessControlManager objaccesscontrolmanager = new AccessControlManager();
+                    adGroupIds = objaccesscontrolmanager.GetAdGroupList(objSessionInfo.lstActiveDirGrpInfo, objSessionInfo.ADGroups.ToString().Split(',').ToList(), objSessionInfo.GlobalPrivilege);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
 
+            return adGroupIds;
+        }
 
     }
 }
