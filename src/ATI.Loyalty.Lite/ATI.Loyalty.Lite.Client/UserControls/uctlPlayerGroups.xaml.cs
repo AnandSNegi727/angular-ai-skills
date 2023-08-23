@@ -6,6 +6,7 @@ using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Models.BO.Filter.Group;
+using GroupsAndRewards = ATI.Loyalty.Models.BO.GroupsAndRewards;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -22,6 +23,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using ATI.Loyalty.Models.BO.Group;
+using Ati.Buckets.Models.Messages;
+using ATI.Loyalty.Lite.Client.ViewModel;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -39,10 +43,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private List<GroupModel> PlayerGroups = new List<GroupModel>();
         private List<GroupModel> ActiveGroups = new List<GroupModel>();
+        private const string GroupBenefits = "tx.groupbenefits";
 
         public uctlPlayerGroups()
         {
-            InitializeComponent();            
+            InitializeComponent();
+
+            #region Permissions
+
+            var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "GROUPMANAGEMENT");
+
+            if (functionGroupManagement != null)
+            {                
+                AddActiveGroupBtn.IsEnabled = true;
+            }
+            else
+            {                
+                AddActiveGroupBtn.IsEnabled = false;
+            }
+
+            #endregion
+
             BindPlayerAssociatedGroups();
         }        
         
@@ -69,6 +90,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 GroupsSp.Visibility = Visibility.Visible;
                 PlayerGroupsSp.Visibility = Visibility.Collapsed;
+                ResetGroupsGrid();
                 BindUnassignedGroups();
             }
         }
@@ -81,25 +103,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void PlayerGroupDataGrid_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
             GroupModel selectedGroup = (GroupModel)this.PlayerGroupDataGrid.ActiveItem;            
-
             var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "GROUPMANAGEMENT");            
-
             if(functionGroupManagement != null && selectedGroup.Active)
             {
-                DeletePlayerGroupBtn.IsEnabled = true;
-                AddActiveGroupBtn.IsEnabled = true;
+                DeletePlayerGroupBtn.IsEnabled = true;                
             }
             else
             {
-                DeletePlayerGroupBtn.IsEnabled = false;
-                AddActiveGroupBtn.IsEnabled = false;
+                DeletePlayerGroupBtn.IsEnabled = false;                
             }            
         }
 
         private void DeletePlayerGroupBtn_Click(object sender, RoutedEventArgs e)
         {
-            ConfirmBox.DialogTitleLabel.Text = "PLAYER GROUPS";
-            ClientManager.ConfirmVoidUpdateMessage = $"Are you sure want to remove selected group?";
+            ConfirmBox.DialogTitleLabel.Text = "PLAYER GROUPS";            
             ConfirmBox.Visibility = Visibility.Visible;
         }              
 
@@ -107,14 +124,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void Search_Click(object sender, RoutedEventArgs e)
         {
+            ResetGroupsGrid();            
             BindUnassignedGroups();
+        }
+
+        private void ResetGroupsGrid()
+        {
+            GroupDataGrid.ItemsSource = null;
+            GroupDataGrid.PagerSettings.CurrentPageIndex = 1;
         }
 
         private void BindUnassignedGroups(int top = 1000, int skip = 0, bool isPageChanged = false)
         {
             List<GroupModel> lstPlayersActiveGroups = GetUIPlayerGroups(isActive: true);
-            GroupDataGrid.ItemsSource = null;
-            GroupDataGrid.PagerSettings.CurrentPageIndex = 1;
+            
             var groupMasterIds = lstPlayersActiveGroups?.Select(x => x.GroupMasterID).ToList();
 
             if (!string.IsNullOrEmpty(txtStartDate.Text) && !string.IsNullOrEmpty(txtendDate.Text))
@@ -212,31 +235,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         }        
 
         private List<int> GetUIGroupTypes()
-        {
-            List<int> groupTypeIds = new List<int>();
-            var groupTypes = clientManager.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active = true });
-            groupTypeIds = groupTypes.Select(x => x.GroupTypeId).ToList();
-
-            //TODO : change this
-            //var groupTypeSelectionCount = lstGroupTypeSearch.Items.Cast<ListItem>().Where(item => item.Selected).Count();
-            //if (groupTypeSelectionCount > 0)
-            //{
-            //    foreach (ListItem item in lstGroupTypeSearch.Items)
-            //    {
-            //        if (item.Selected)
-            //        {
-            //            groupTypeIds.Add(Convert.ToInt32(item.Value));
-            //        }
-            //    }
-            //}
-            //else
-            //{
-            //    foreach (ListItem item in lstGroupTypeSearch.Items)
-            //    {
-            //        groupTypeIds.Add(Convert.ToInt32(item.Value));
-            //    }
-            //}
-            return groupTypeIds;
+        {            
+            var vm = (MultiSelectSearchFiltersVM)this.DataContext;
+            List<int> groupTypeIds = vm.GroupTypeViewModel.DropDownItems.Where(x => x.IsSelected && x.ItemId > 0).Select(y => Convert.ToInt32(y.ItemId)).ToList();  
+            if(groupTypeIds.Count > 0)
+            {
+                return groupTypeIds;
+            }
+            else
+            {
+                groupTypeIds = vm.GroupTypeViewModel.DropDownItems.Where(x => x.ItemId > 0).Select(y => Convert.ToInt32(y.ItemId)).ToList();
+                return groupTypeIds;
+            }
         }
 
         private bool? GetUIStatuses()
@@ -301,7 +311,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 topRecords = ((pageIndex - pageIndex % pageCount) + pageCount) * pageSize + 1;
             }
 
-            BindUnassignedGroups(0, topRecords, isPageChanged: true);
+            BindUnassignedGroups(topRecords, 0, isPageChanged: true);
         }
 
         #endregion
@@ -314,7 +324,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (isResetErrorMessage)
                 {
-                    //lblRemoveErrorMessage.Text = string.Empty;
+                    NoGroups.Content = string.Empty;
                 }
                 PlayerGroupsSp.Visibility = Visibility.Visible;
                 GroupsSp.Visibility = Visibility.Collapsed;
@@ -407,7 +417,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             ConfirmBox.Visibility = Visibility.Hidden;
             string errorMessage;
+            var selectedGroup = ((GroupModel)PlayerGroupDataGrid.ActiveItem);
+            DateTime currentPropertyDateTime = clientManager.GetPropertyDateTime(ClientManager.PropertyID);
             bool result = clientManager.DeletePlayerFromGroup(Convert.ToInt32(((GroupModel)PlayerGroupDataGrid.ActiveItem).GroupMasterID), Convert.ToString(ClientManager.objPlayerSearch.UniversalPlayerId), out errorMessage);
+            if (Convert.ToDateTime(selectedGroup.StartDate) != null && Convert.ToDateTime(selectedGroup.StartDate) <= currentPropertyDateTime.Date)
+            {
+                LoggingManager.WriteInfo("Starting process for for sending request for removing group benefits from player");
+                GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
+                benefitsAssignmentRequest.PropertyID = Convert.ToInt64(ClientManager.PropertyID);
+                benefitsAssignmentRequest.CurrentDate = currentPropertyDateTime;
+                benefitsAssignmentRequest.UserID = ClientManager.LoggedInUserId;
+                benefitsAssignmentRequest.PlayerID = Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId.ToString());
+                benefitsAssignmentRequest.GroupMasterID = selectedGroup.GroupMasterID;
+                benefitsAssignmentRequest.RemoveGroupBenefits = true;
+                clientManager.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);                
+                LoggingManager.WriteInfo("Finished process for for sending request for removing group benefits from player");
+            }
             BindPlayerAssociatedGroups(isResetErrorMessage: false);
         }
 
@@ -417,6 +442,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (ConfirmBox.Visibility == Visibility.Visible)
                 {
+                    ConfirmBox.UpdateMessageTextBlock.Text = "Are you sure want to remove selected group?";
                     DialogPanel.IsEnabled = false;
                 }
                 else
@@ -433,5 +459,58 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         #endregion
 
+        private void lbAddPlayerToGroup_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                PlayerValid playerValidStatus = PlayerInactiveStatus();
+                if (!string.IsNullOrEmpty(playerValidStatus.ErrorMessage))
+                {
+                    //TODO : show message
+                }
+                else
+                {
+                    DateTime currentPropertyDateTime = clientManager.GetPropertyDateTime(ClientManager.PropertyID);
+                    var selectedGroup = ((GroupModel)(this.GroupDataGrid.ActiveItem));
+                    var SelectedGroupMasterId = ((GroupModel)(this.GroupDataGrid.ActiveItem)).GroupMasterID;
+                    string errorMessage;
+                    var patron = new GroupsAndRewards.Patron()
+                    {
+                        GroupMasterID = SelectedGroupMasterId,
+                        UniversalPlayerID = ClientManager.objPlayerSearch.UniversalPlayerId,
+                        AddedDTO = currentPropertyDateTime,
+                        IsDapOverrideGranted = ClientManager.HasDapOverridePermissionGranted
+                    };
+                    var patrons = new List<GroupsAndRewards.Patron>() { patron };
+                    bool result = clientManager.AddPlayersToGroup(SelectedGroupMasterId, patrons, out errorMessage, GlobalConstants.OasisLoyaltyLiteApp);
+                    if (Convert.ToDateTime(selectedGroup.StartDate) != DateTime.MinValue && Convert.ToDateTime(selectedGroup.StartDate) <= currentPropertyDateTime.Date)
+                    {
+                        LoggingManager.WriteInfo("Starting process for for sending request for assigning group benefits to player");
+                        GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
+                        benefitsAssignmentRequest.PlayerID = Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId.ToString());
+                        benefitsAssignmentRequest.PropertyID = Convert.ToInt64(ClientManager.PropertyID);
+                        benefitsAssignmentRequest.CurrentDate = currentPropertyDateTime;
+                        benefitsAssignmentRequest.UserID = ClientManager.LoggedInUserId;
+                        benefitsAssignmentRequest.GroupMasterID = SelectedGroupMasterId;
+                        benefitsAssignmentRequest.RemoveGroupBenefits = false;
+                        clientManager.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
+                        LoggingManager.WriteInfo("Finished process for sending request for assigning group benefits to player");
+                    }
+                    ResetGroupsGrid();
+                    BindUnassignedGroups();
+                }                               
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlAllOffers UserControl_Loaded -->" + ex.Message);
+            }
+        }
+
+        private void lbCancelAddToPlayerGroup_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            GroupsSp.Visibility = Visibility.Collapsed;
+            PlayerGroupsSp.Visibility = Visibility.Visible;
+            BindPlayerAssociatedGroups();
+        }        
     }
 }

@@ -50,6 +50,7 @@ using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using ATI.EAPI.Entities.Verification;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.Filter.Group;
+using GroupsAndRewards = ATI.Loyalty.Models.BO.GroupsAndRewards;
 
 namespace ATI.Loyalty.Lite.Client.Manager
 {
@@ -11438,6 +11439,21 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return result;
         }
 
+        public bool AddPlayersToGroup(int groupMasterId, List<GroupsAndRewards.Patron> patrons, out string message, string source = "")
+        {
+            bool result = false;
+            message = string.Empty;
+            try
+            {
+                result = ATILoyaltyLiteService.AddPlayersToGroup(groupMasterId, patrons, out message, LoggedInUserId, source);
+            }
+            catch(Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager AddPlayersToGroup :: " + ex.ToString());
+            }
+            return result;
+        }        
+
         public bool DeletePlayerFromGroup(int groupMasterId, string playerIds, out string errorMessage)
         {
             bool result = false;
@@ -11448,7 +11464,21 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             catch (Exception ex)
             {
-                logEvent(LogLevel.ERROR, "Error in Client Manager GetContactVerificationStatus :: " + ex.ToString());
+                logEvent(LogLevel.ERROR, "Error in Client Manager DeletePlayerFromGroup :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        public long PostPublisherMessage(GroupBenefitsAssignmentRemovalRequest data, string routingKey, string messageType)
+        {
+            long result = 0;
+            try
+            {
+                result = ATILoyaltyLiteService.PostPublisherMessage(data, routingKey, messageType, LoggedInUserId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager PostPublisherMessage :: " + ex.ToString());
             }
             return result;
         }
@@ -11462,7 +11492,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             catch (Exception ex)
             {
-                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerGroupParticipationFlags :: " + ex.ToString());
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetGroups :: " + ex.ToString());
             }
             return result;
         }
@@ -11476,7 +11506,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             catch (Exception ex)
             {
-                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerGroupParticipationFlags :: " + ex.ToString());
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetGroupTypes :: " + ex.ToString());
             }
             return result;
         }
@@ -11490,7 +11520,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             catch (Exception ex)
             {
-                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerGroupParticipationFlags :: " + ex.ToString());
+                logEvent(LogLevel.ERROR, "Error in Client Manager IsPlayerValid :: " + ex.ToString());
             }
             return validResult;
         }
