@@ -81,9 +81,9 @@
                             <TextBlock Name="lblGroupName" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"  FontWeight="Bold" Text="Group Name" ></TextBlock>
                             <TextBlock Name="lblGroupTypetxt" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="145,0,0,0"  FontWeight="Bold" Text="Group Type" ></TextBlock>
                             <TextBlock Name="lblContactName" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="325,0,0,0"  FontWeight="Bold" Text="Contact Name" ></TextBlock>
-                            <TextBlock Name="lblStartdate" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="460,0,0,0"  FontWeight="Bold" Text="From Date" ></TextBlock>
-                            <TextBlock Name="lblEnddate" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="625,0,0,0"  FontWeight="Bold" Text="To Date" ></TextBlock>
-                            <TextBlock Name="DialogLabelPrivateOffer" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="790,0,0,0"  FontWeight="Bold" Text="Status" ></TextBlock>
+                            <TextBlock Name="lblStartdate" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="460,0,0,0"  FontWeight="Bold" Text="Start Date" ></TextBlock>
+                            <TextBlock Name="lblEnddate" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="625,0,0,0"  FontWeight="Bold" Text="End Date" ></TextBlock>
+                            <TextBlock Name="lblStatus" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="790,0,0,0"  FontWeight="Bold" Text="Status" ></TextBlock>
 
                             <TextBox Grid.Row="1" Width="130" Name="txtGroupName" HorizontalAlignment="Left" Height="25" Margin="5,5,0,0"></TextBox>
                             <ComboBox Grid.Row="1" HorizontalAlignment="Left" DataContext="{Binding GroupTypeViewModel}" ItemsSource="{Binding DropDownItems}" IsEditable="True" 

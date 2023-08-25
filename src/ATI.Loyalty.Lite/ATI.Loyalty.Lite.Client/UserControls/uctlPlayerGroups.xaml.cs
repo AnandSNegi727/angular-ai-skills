@@ -26,6 +26,7 @@ using System.Windows.Shapes;
 using ATI.Loyalty.Models.BO.Group;
 using Ati.Buckets.Models.Messages;
 using ATI.Loyalty.Lite.Client.ViewModel;
+using Ati.Buckets.Models.Enums;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -551,7 +552,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         IsDapOverrideGranted = ClientManager.HasDapOverridePermissionGranted
                     };
                     var patrons = new List<GroupsAndRewards.Patron>() { patron };
-                    bool result = clientManager.AddPlayersToGroup(SelectedGroupMasterId, patrons, out errorMessage); //GlobalConstants.OasisLoyaltyLiteApp
+                    bool result = clientManager.AddPlayersToGroup(SelectedGroupMasterId, patrons, out errorMessage, InterfacesEnum.LoyaltyLite.ToString()); 
                     if (Convert.ToDateTime(selectedGroup.StartDate) != DateTime.MinValue && Convert.ToDateTime(selectedGroup.StartDate) <= currentPropertyDateTime.Date)
                     {
                         LoggingManager.WriteInfo("Starting process for for sending request for assigning group benefits to player");
