@@ -58,10 +58,10 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-78-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-65-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-199-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.PlayerPin, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-14-Daily\lib\net462\ATI.Loyalty.PlayerPin.dll</HintPath>
+    <Reference Include="ATI.Loyalty.PlayerPin, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-26-Daily\lib\netstandard2.0\ATI.Loyalty.PlayerPin.dll</HintPath>
     </Reference>
     <Reference Include="Authentication.Module, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Authentication.Module.2.0.0-2\lib\netstandard2.0\Authentication.Module.dll</HintPath>
@@ -301,6 +301,7 @@
     <Compile Include="EarningRatingOtherDetail.cs" />
     <Compile Include="Enum\OverRideType.cs" />
     <Compile Include="Enum\TransactionType.cs" />
+    <Compile Include="GroupModel.cs" />
     <Compile Include="IEarningRatingDetail.cs" />
     <Compile Include="EarningRatingSlotDetail.cs" />
     <Compile Include="EarningRatingTableDetail.cs" />

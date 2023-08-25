@@ -17,6 +17,9 @@ using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Lite.Entity.Enum;
+using ATI.Loyalty.Models.BO.Filter.Group;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using System;
 using System.Collections.Generic;
@@ -3160,12 +3163,30 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         DateTimeOffset? GetPropertyTimeZoneDate(string timeZone, DateTime dateTime);
 
         [OperationContract]
-        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate);
+        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool active);
 
         [OperationContract]
         IEnumerable<ContactVerificationResponse> GetSugguestedContactsFromAPI(int sessionUserId, List<VerificationQueryParams> verificationQuery);
 
         [OperationContract]
         List<ContactVerificationStatus> GetContactVerificationStatus();
+
+        [OperationContract]
+        bool AddPlayersToGroup(int groupMasterId, List<Patron> patrons, out string message, long sessionUserId, string source = "");
+
+        [OperationContract]
+        bool DeletePlayerFromGroup(int groupMasterId, string playerIds, long sessionUserId, out string errorMessage);
+
+        [OperationContract]
+        long PostPublisherMessage(GroupBenefitsAssignmentRemovalRequest data, string routingKey, string messageType, long sessionUserId);
+
+        [OperationContract]
+        List<Group> GetGroups(GroupFilter groupFilter, long sessionUserId);
+
+        [OperationContract]
+        List<GroupType> GetGroupTypes(GroupTypeFilter groupTypeFilter, long sessionUserId);
+
+        [OperationContract]
+        PlayerValid IsPlayerValid(long? PlayerId, string UniversalPlayerId);
     }
 }

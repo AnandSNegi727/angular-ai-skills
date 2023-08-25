@@ -5,6 +5,8 @@ using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Models.BO.Filter.Group;
+using ATI.Loyalty.Models.BO.Group;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -131,7 +133,10 @@ namespace ATI.Loyalty.Lite.Client.Manager
         List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId);
         string GenerateNewOCR(long playerId);
         UC_PL_Player GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);
-        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate);
+        List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool active);
         List<ContactVerificationStatus> GetContactVerificationStatus();
+        bool DeletePlayerFromGroup(int groupMasterId, string playerIds, out string errorMessage);
+        List<Group> GetGroups(GroupFilter groupFilter);
+        List<GroupType> GetGroupTypes(GroupTypeFilter groupTypeFilter);
     }
 }

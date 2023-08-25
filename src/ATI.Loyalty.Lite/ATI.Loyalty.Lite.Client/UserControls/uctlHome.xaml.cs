@@ -2701,7 +2701,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 List<PlayerExclusionFlagStatus> playerExclusionStatus = _clientManager.GetPatronExclusionStatus(PlayerID, DateTimeOffset.Now);
 
                 // Player Group Flags
-                _participationFlags = _clientManager.GetPlayerGroupParticipationFlags(PlayerID, DateTime.Now.Date);
+                _participationFlags = _clientManager.GetPlayerGroupParticipationFlags(PlayerID, DateTime.Now.Date, true);
 
                 btnGp.Visibility = _participationFlags.Any(x => x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value) ? Visibility.Visible : Visibility.Collapsed;
                 btnGr.Visibility = _participationFlags.Any(x => x.IsRedeemer.HasValue && x.IsRedeemer.Value) ? Visibility.Visible : Visibility.Collapsed;

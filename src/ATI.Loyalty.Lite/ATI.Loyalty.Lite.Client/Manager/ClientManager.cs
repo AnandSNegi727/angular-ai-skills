@@ -48,6 +48,9 @@ using Model = ATI.Loyalty.Common.Shared.WPFCommonSupport.Models;
 using PropertyInfo = ATI.Loyalty.Lite.Entity.PropertyInfo;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using ATI.EAPI.Entities.Verification;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.Models.BO.Filter.Group;
+using GroupsAndRewards = ATI.Loyalty.Models.BO.GroupsAndRewards;
 
 namespace ATI.Loyalty.Lite.Client.Manager
 {
@@ -147,7 +150,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         private static List<EbBucketView.BucketViewInfo> _allBucketViews;
         private static List<EbBucketView.BucketViewInfo> _dCompBucketViews;
         private static List<BO.Transactions.PlayerFrozenBucket> _frozenBuckets;
-
+        private static List<GroupType> _groupTypes;
 
         public static void ResetCache()
         {
@@ -161,6 +164,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             _compLimits = null;
             _outlets = null;
             _frozenBuckets = null;
+            _groupTypes = null;
         }
 
         /// <summary>
@@ -1472,6 +1476,20 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public static bool IsIdImageScanEnabled { get; set; } = false;
 
         public static List<Offer> allOffer { get; set; }
+
+        public static List<GroupModel> allGroup { get; set; }
+
+        public static List<GroupType> groupTypes {
+            get
+            {
+                if (_groupTypes.IsNullOrEmpty())
+                {
+                    ClientManager clientManager = new ClientManager();
+                    _groupTypes = clientManager.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active = true });                    
+                }
+                return _groupTypes;
+            }
+        }
 
         /// <summary>
         /// Initializes the <see cref="ClientManager" /> class.
@@ -11379,12 +11397,12 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return ds;
         }
 
-        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool active)
         {
             List<PlayerGroupParticipationFlags> result = new List<PlayerGroupParticipationFlags>();
             try
             {
-                result = ATILoyaltyLiteService.GetPlayerGroupParticipationFlags(playerId, todayDate);
+                result = ATILoyaltyLiteService.GetPlayerGroupParticipationFlags(playerId, todayDate, active);
             }
             catch (Exception ex)
             {
@@ -11420,6 +11438,93 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             return result;
         }
+
+        public bool AddPlayersToGroup(int groupMasterId, List<GroupsAndRewards.Patron> patrons, out string message, string source = "")
+        {
+            bool result = false;
+            message = string.Empty;
+            try
+            {
+                result = ATILoyaltyLiteService.AddPlayersToGroup(groupMasterId, patrons, out message, LoggedInUserId, source);
+            }
+            catch(Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager AddPlayersToGroup :: " + ex.ToString());
+            }
+            return result;
+        }        
+
+        public bool DeletePlayerFromGroup(int groupMasterId, string playerIds, out string errorMessage)
+        {
+            bool result = false;
+            errorMessage = string.Empty;
+            try
+            {
+                result = ATILoyaltyLiteService.DeletePlayerFromGroup(groupMasterId, playerIds, LoggedInUserId, out errorMessage);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager DeletePlayerFromGroup :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        public long PostPublisherMessage(GroupBenefitsAssignmentRemovalRequest data, string routingKey, string messageType)
+        {
+            long result = 0;
+            try
+            {
+                result = ATILoyaltyLiteService.PostPublisherMessage(data, routingKey, messageType, LoggedInUserId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager PostPublisherMessage :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        public List<Group> GetGroups(GroupFilter groupFilter)
+        {
+            List<Group> result = new List<Group>();
+            try
+            {
+                result = ATILoyaltyLiteService.GetGroups(groupFilter, LoggedInUserId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetGroups :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        public List<GroupType> GetGroupTypes(GroupTypeFilter groupTypeFilter)
+        {
+            List<GroupType> result = new List<GroupType>();
+            try
+            {
+                result = ATILoyaltyLiteService.GetGroupTypes(groupTypeFilter, LoggedInUserId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetGroupTypes :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        public PlayerValid IsPlayerValid(long? PlayerId, string UniversalPlayerId)
+        {
+            PlayerValid validResult = null;
+            try
+            {
+                validResult = ATILoyaltyLiteService.IsPlayerValid(PlayerId, UniversalPlayerId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager IsPlayerValid :: " + ex.ToString());
+            }
+            return validResult;
+        }
+
     }
 
     /// <summary>
