@@ -320,6 +320,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 PlayerGroupsSp.Visibility = Visibility.Collapsed;
                 lbAddPlayerToGroup.IsEnabled = false;
                 ResetGroupsGrid();
+                ResetGroupGridFilters();
                 BindUnassignedGroups();
             }
         }
@@ -334,6 +335,19 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             grid_GroupList.ItemsSource = null;
             grid_GroupList.PagerSettings.CurrentPageIndex = 1;
+        }
+
+        private void ResetGroupGridFilters()
+        {
+            txtGroupName.Text = string.Empty;
+            txtContactName.Text = string.Empty;
+            txtStartDate.Text = string.Empty;
+            txtendDate.Text = string.Empty;
+            var vm = (MultiSelectSearchFiltersVM)this.DataContext;
+            foreach(var item in vm.GroupTypeViewModel.DropDownItems)
+            {
+                item.IsSelected = true;
+            }            
         }
 
         private void BindUnassignedGroups(int top = 1000, int skip = 0, bool isPageChanged = false)
@@ -403,22 +417,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (groupMasterIds != null)
             {
                 skip = skip + groupMasterIds.Count;
-            }
+            }            
             GroupFilter groupFilter = new GroupFilter()
             {
                 Active = this.GetUIStatuses(),
                 ContactName = this.GetUIContactName(),
-                EndDate = txtendDate.Text,
+                EndDate = txtendDate.SelectedDate.HasValue ? txtendDate.SelectedDate.Value.ToString(ATI.Loyalty.Models.Constants.DateTimeFormats.MM_dd_yyyy, CultureInfo.InvariantCulture) : string.Empty,
                 GroupName = this.GetUIGroupName(),
-                IncludeExpiredGroups = false,
-                StartDate = txtStartDate.Text,
+                IncludeExpiredGroups = false,               
+                StartDate = txtStartDate.SelectedDate.HasValue ? txtStartDate.SelectedDate.Value.ToString(ATI.Loyalty.Models.Constants.DateTimeFormats.MM_dd_yyyy, CultureInfo.InvariantCulture) : string.Empty,
                 Skip = skip,
                 Top = top,
                 GroupTypeIDs = this.GetUIGroupTypes(),
                 GroupMasterIDs = groupMasterIds?.Count > 1 ? groupMasterIds?.Distinct().ToList() : groupMasterIds,
                 IsLandingPage = true
             };
-            LoggingManager.WriteDebug($"GetUIGroups :: Get Groups for filter start date {txtStartDate.Text} end date {txtendDate.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");
+            LoggingManager.WriteDebug($"GetUIGroups :: Get Groups for filter start date {txtStartDate.Text} end date {txtendDate.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");            
             var groupsData = clientManager.GetGroups(groupFilter).ToList<Group>();
             groups = groupsData.Select(x => new GroupModel
             {
