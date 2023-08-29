@@ -40,7 +40,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string VALIDATION = "Validation";
         private const string WARNING = "Warning!";
         private const string PLAYER_GROUPS = "PLAYER GROUPS";
-        private const string NO_ACTIVE_GROUP_EXIST = "No groups found.";
+        private const string NO_ACTIVE_GROUP_EXIST = "No Groups found.";
         private const string NO_PLAYER_GROUP_FOUND = "No Player Groups found.";        
         ClientManager clientManager = new ClientManager();        
         private List<GroupModel> PlayerGroups = new List<GroupModel>();               
