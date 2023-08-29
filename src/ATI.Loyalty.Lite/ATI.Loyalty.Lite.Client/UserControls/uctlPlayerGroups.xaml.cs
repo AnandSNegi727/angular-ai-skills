@@ -322,8 +322,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             else
             {
                 GroupsSp.Visibility = Visibility.Visible;
-                PlayerGroupsSp.Visibility = Visibility.Collapsed;
-                lbAddPlayerToGroup.IsEnabled = false;
+                PlayerGroupsSp.Visibility = Visibility.Collapsed;                
                 ResetGroupsGrid();
                 ResetGroupGridFilters();
                 BindUnassignedGroups();
@@ -357,6 +356,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void BindUnassignedGroups(int top = 1000, int skip = 0, bool isPageChanged = false)
         {
+            lbAddPlayerToGroup.IsEnabled = false;
             List<GroupModel> lstPlayersActiveGroups = GetUIPlayerGroups(isActive: true);
             
             var groupMasterIds = lstPlayersActiveGroups?.Select(x => x.GroupMasterID).ToList();
@@ -536,8 +536,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void grid_GroupList_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
-            lblAddErrorMessage.Content = string.Empty;
-            GroupModel selectedGroup = (GroupModel)this.grid_PlayerGroupList.ActiveItem;
+            lblAddErrorMessage.Content = string.Empty;            
             var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "GROUPMANAGEMENT");
             if (functionGroupManagement != null)
             {
@@ -552,7 +551,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void lbAddPlayerToGroup_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             try
-            {
+            {                
                 PlayerValid playerValidStatus = PlayerInactiveStatus();
                 if (!string.IsNullOrEmpty(playerValidStatus.ErrorMessage))
                 {

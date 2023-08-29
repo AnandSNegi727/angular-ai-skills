@@ -46,8 +46,8 @@
                         </ig:XamGrid.SelectionSettings>
                         <ig:XamGrid.Columns>
                             <ig:TextColumn Key="GroupMasterID" HeaderText="GroupMasterID" Visibility="Hidden" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                            <ig:TextColumn Key="GroupName" HeaderText="Group Name" IsReadOnly="True" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                            <ig:TextColumn Key="GroupTypeName" HeaderText="Group Type" IsReadOnly="True" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="GroupName" HeaderText="Group Name" AllowToolTips="Always" IsReadOnly="True" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="GroupTypeName" HeaderText="Group Type" IsReadOnly="True" AllowToolTips="Always" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="StartDate" HeaderText="Start Date" IsReadOnly="True" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="EndDate" HeaderText="End Date" IsReadOnly="True" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="Status" HeaderText="Status" IsReadOnly="True" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
@@ -126,11 +126,11 @@
                     <Grid Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" >
 
                         <ig:XamGrid  Background="GhostWhite" x:Name="grid_GroupList" Margin="0,5,0,0" PageIndexChanged="grid_GroupList_PageIndexChanged" CellClicked="grid_GroupList_CellClicked"
-                  Height="460" VerticalAlignment="Top" Width="1000" AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="40" >
+                  Height="460" VerticalAlignment="Top" Width="1000" AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="40">
                         <ig:XamGrid.Columns>
                             <ig:TextColumn Key="GroupMasterID" HeaderText="GroupMasterID" Visibility="Hidden" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                            <ig:TextColumn Key="GroupName" HeaderText="Group Name" IsReadOnly="True" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                            <ig:TextColumn Key="GroupTypeName" HeaderText="Group Type" IsReadOnly="True" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="GroupName" HeaderText="Group Name" AllowToolTips="Always"  IsReadOnly="True" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="GroupTypeName" HeaderText="Group Type" IsReadOnly="True" AllowToolTips="Always" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="StartDate" HeaderText="Start Date" IsReadOnly="True" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="EndDate" HeaderText="End Date" IsReadOnly="True" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="Status" HeaderText="Status" IsReadOnly="True" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
