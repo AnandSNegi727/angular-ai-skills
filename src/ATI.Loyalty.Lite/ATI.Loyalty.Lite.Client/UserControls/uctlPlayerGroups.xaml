@@ -37,7 +37,9 @@
                         </Grid>
                     </StackPanel>
 
-                    <ig:XamGrid  Background="GhostWhite" x:Name="grid_PlayerGroupList" Margin="0,0,0,0" CellClicked="grid_PlayerGroupList_CellClicked"
+                    <Grid Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" >
+
+                        <ig:XamGrid  Background="GhostWhite" x:Name="grid_PlayerGroupList" Margin="0,0,0,0" CellClicked="grid_PlayerGroupList_CellClicked"
                      Height="460" VerticalAlignment="Top" Width="1000" AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="40" >
                         <ig:XamGrid.SelectionSettings>
                             <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
@@ -58,6 +60,10 @@
                         </ig:XamGrid.SortingSettings>
                     </ig:XamGrid>
 
+                        <Label Name="lblNoPlayerGroup" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Red" FontSize="14"/>
+
+                    </Grid>
+                    
                     <StackPanel Orientation="Horizontal">
                         <Grid Height="45">
                             <Grid.ColumnDefinitions>
@@ -117,7 +123,9 @@
                         </Grid>
                     </StackPanel>
 
-                    <ig:XamGrid  Background="GhostWhite" x:Name="grid_GroupList" Margin="0,5,0,0" PageIndexChanged="grid_GroupList_PageIndexChanged" CellClicked="grid_GroupList_CellClicked"
+                    <Grid Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" >
+
+                        <ig:XamGrid  Background="GhostWhite" x:Name="grid_GroupList" Margin="0,5,0,0" PageIndexChanged="grid_GroupList_PageIndexChanged" CellClicked="grid_GroupList_CellClicked"
                   Height="460" VerticalAlignment="Top" Width="1000" AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="40" >
                         <ig:XamGrid.Columns>
                             <ig:TextColumn Key="GroupMasterID" HeaderText="GroupMasterID" Visibility="Hidden" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
@@ -137,6 +145,10 @@
                             <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
                         </ig:XamGrid.SortingSettings>
                     </ig:XamGrid>
+                        
+                        <Label Name="lblNoActiveGroup" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Red" FontSize="14"/>
+
+                    </Grid>
 
                     <StackPanel Grid.Row="3" Orientation="Horizontal">
                         <Grid>
