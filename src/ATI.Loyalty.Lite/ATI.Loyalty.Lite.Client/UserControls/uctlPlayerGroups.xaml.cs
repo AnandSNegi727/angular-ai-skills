@@ -41,6 +41,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string WARNING = "Warning!";
         private const string PLAYER_GROUPS = "PLAYER GROUPS";
         private const string NO_ACTIVE_GROUP_EXIST = "No active group exist";
+        private const string NO_PLAYER_GROUP_FOUND = "No Player Group Found";        
         ClientManager clientManager = new ClientManager();
         private List<PlayerGroupParticipationFlags> _participationFlags = new List<PlayerGroupParticipationFlags>();
         private List<GroupModel> PlayerGroups = new List<GroupModel>();
@@ -177,6 +178,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void grid_PlayerGroupList_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
+            lblRemoveErrorMessage.Content = string.Empty;
             GroupModel selectedGroup = (GroupModel)this.grid_PlayerGroupList.ActiveItem;
             var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "GROUPMANAGEMENT");
             if (functionGroupManagement != null && selectedGroup.Active)
@@ -202,6 +204,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                 }
                 grid_PlayerGroupList.ItemsSource = PlayerGroups;
+                if(PlayerGroups.Count == 0)
+                {
+                    lblRemoveErrorMessage.Content = NO_PLAYER_GROUP_FOUND;
+                }
             }
             catch (Exception ex)
             {
@@ -258,7 +264,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             string errorMessage;
             var selectedGroup = ((GroupModel)grid_PlayerGroupList.ActiveItem);
             DateTime currentPropertyDateTime = clientManager.GetPropertyDateTime(ClientManager.PropertyID);
-            bool result = clientManager.DeletePlayerFromGroup(Convert.ToInt32(((GroupModel)grid_PlayerGroupList.ActiveItem).GroupMasterID), Convert.ToString(ClientManager.objPlayerSearch.UniversalPlayerId), out errorMessage);
+            bool result = clientManager.DeletePlayerFromGroup(Convert.ToInt32(((GroupModel)grid_PlayerGroupList.ActiveItem).GroupMasterID), Convert.ToString(ClientManager.objPlayerSearch.UniversalPlayerId), out errorMessage, InterfacesEnum.LoyaltyLite.ToString());
             if (Convert.ToDateTime(selectedGroup.StartDate) != null && Convert.ToDateTime(selectedGroup.StartDate) <= currentPropertyDateTime.Date)
             {
                 LoggingManager.WriteInfo("Starting process for for sending request for removing group benefits from player");
@@ -529,6 +535,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void grid_GroupList_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
+            lblAddErrorMessage.Content = string.Empty;
             GroupModel selectedGroup = (GroupModel)this.grid_PlayerGroupList.ActiveItem;
             var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "GROUPMANAGEMENT");
             if (functionGroupManagement != null)

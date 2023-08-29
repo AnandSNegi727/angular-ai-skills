@@ -11086,14 +11086,14 @@ namespace ATI.Loyalty.Lite.Service
             return result;
         }
 
-        public bool DeletePlayerFromGroup(int groupMasterId, string playerIds, long sessionUserId, out string errorMessage)
+        public bool DeletePlayerFromGroup(int groupMasterId, string playerIds, long sessionUserId, out string errorMessage, string source = "")
         {
             bool result = false;
             errorMessage = string.Empty;
             try
             {
                 RestApiHelper restApiAccessLayer = AtiBackendApiHelper.AccessApi(sessionUserId);
-                result = restApiAccessLayer.DeletePlayerFromGroup(groupMasterId, playerIds, out errorMessage);
+                result = restApiAccessLayer.DeletePlayerFromGroup(groupMasterId, playerIds, out errorMessage, source);
             }
             catch (Exception ex)
             {

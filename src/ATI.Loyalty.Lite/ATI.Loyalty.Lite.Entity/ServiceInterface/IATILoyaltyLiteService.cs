@@ -3175,7 +3175,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         bool AddPlayersToGroup(int groupMasterId, List<Patron> patrons, out string message, long sessionUserId, string source = "");
 
         [OperationContract]
-        bool DeletePlayerFromGroup(int groupMasterId, string playerIds, long sessionUserId, out string errorMessage);
+        bool DeletePlayerFromGroup(int groupMasterId, string playerIds, long sessionUserId, out string errorMessage, string source = "");
 
         [OperationContract]
         long PostPublisherMessage(GroupBenefitsAssignmentRemovalRequest data, string routingKey, string messageType, long sessionUserId);

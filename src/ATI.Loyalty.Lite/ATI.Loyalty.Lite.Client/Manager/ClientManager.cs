@@ -11454,13 +11454,13 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return result;
         }        
 
-        public bool DeletePlayerFromGroup(int groupMasterId, string playerIds, out string errorMessage)
+        public bool DeletePlayerFromGroup(int groupMasterId, string playerIds, out string errorMessage, string source = "")
         {
             bool result = false;
             errorMessage = string.Empty;
             try
             {
-                result = ATILoyaltyLiteService.DeletePlayerFromGroup(groupMasterId, playerIds, LoggedInUserId, out errorMessage);
+                result = ATILoyaltyLiteService.DeletePlayerFromGroup(groupMasterId, playerIds, LoggedInUserId, out errorMessage, source);
             }
             catch (Exception ex)
             {

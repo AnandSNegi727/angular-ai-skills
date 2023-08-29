@@ -135,7 +135,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         UC_PL_Player GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);
         List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool active);
         List<ContactVerificationStatus> GetContactVerificationStatus();
-        bool DeletePlayerFromGroup(int groupMasterId, string playerIds, out string errorMessage);
+        bool DeletePlayerFromGroup(int groupMasterId, string playerIds, out string errorMessage, string source = "");
         List<Group> GetGroups(GroupFilter groupFilter);
         List<GroupType> GetGroupTypes(GroupTypeFilter groupTypeFilter);
     }
