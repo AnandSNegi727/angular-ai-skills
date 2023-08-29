@@ -13,9 +13,6 @@
     <UserControl.DataContext>
         <vm:MultiSelectSearchFiltersVM></vm:MultiSelectSearchFiltersVM>
     </UserControl.DataContext>
-    <UserControl.Resources>
-        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
-    </UserControl.Resources>
     <Grid>
         <Grid.Resources>
             <Style x:Key="ColumnColor" TargetType="ContentControl">
