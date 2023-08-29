@@ -40,12 +40,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string VALIDATION = "Validation";
         private const string WARNING = "Warning!";
         private const string PLAYER_GROUPS = "PLAYER GROUPS";
-        private const string NO_ACTIVE_GROUP_EXIST = "No active group exist";
-        private const string NO_PLAYER_GROUP_FOUND = "No Player Group Found";        
-        ClientManager clientManager = new ClientManager();
-        private List<PlayerGroupParticipationFlags> _participationFlags = new List<PlayerGroupParticipationFlags>();
-        private List<GroupModel> PlayerGroups = new List<GroupModel>();
-        private List<GroupModel> ActiveGroups = new List<GroupModel>();        
+        private const string NO_ACTIVE_GROUP_EXIST = "No groups found.";
+        private const string NO_PLAYER_GROUP_FOUND = "No Player Groups found.";        
+        ClientManager clientManager = new ClientManager();        
+        private List<GroupModel> PlayerGroups = new List<GroupModel>();               
         #endregion
 
         public uctlPlayerGroups()
@@ -132,10 +130,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (result)
                 {
+                    lblAddErrorMessage.Foreground = Brushes.Green;
                     ShowMessage(isAdd: true, isSuccess: true, msg: "Player added successfully in Group.");
                 }
                 else
                 {
+                    lblAddErrorMessage.Foreground = Brushes.Red;
                     ShowMessage(isAdd: true, isSuccess: false, msg: "An error occured while adding player in Group.");
                 }
             }
@@ -143,10 +143,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (result)
                 {
+                    lblRemoveErrorMessage.Foreground = Brushes.Green;
                     ShowMessage(isAdd: false, isSuccess: true, msg: "Player removed successfully from Group.");
                 }
                 else
                 {
+                    lblRemoveErrorMessage.Foreground= Brushes.Red;
                     ShowMessage(isAdd: false, isSuccess: false, msg: "An error occured while removing player from Group.");
                 }
             }
@@ -204,10 +206,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                 }
                 grid_PlayerGroupList.ItemsSource = PlayerGroups;
-                if(PlayerGroups.Count == 0)
-                {
-                    lblRemoveErrorMessage.Content = NO_PLAYER_GROUP_FOUND;
-                }
+                lblNoPlayerGroup.Content = PlayerGroups.IsNullOrEmpty() ? NO_PLAYER_GROUP_FOUND : string.Empty;                
             }
             catch (Exception ex)
             {
@@ -369,6 +368,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (startDate > endDate)
                 {
                     grid_GroupList.ItemsSource = null;
+                    lblAddErrorMessage.Foreground = Brushes.Red;
                     lblAddErrorMessage.Content = "No active group exist";
                     ClientManager.Message = GlobalConstants.INVALID_DATE_RANGE;
                     ClientManager.Title = VALIDATION;
@@ -403,17 +403,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 PlayerGroups = ClientManager.allGroup;
             }
+            lblAddErrorMessage.Content = string.Empty;
             if (PlayerGroups.IsNullOrEmpty())
             {
-                grid_GroupList.ItemsSource = PlayerGroups;                                
-                lblAddErrorMessage.Content = NO_ACTIVE_GROUP_EXIST;
+                grid_GroupList.ItemsSource = PlayerGroups;
+                lblNoActiveGroup.Content = NO_ACTIVE_GROUP_EXIST;                
             }
             else
             {
                 grid_GroupList.ItemsSource = null;
                 grid_GroupList.ItemsSource = PlayerGroups;
-                grid_GroupList.Visibility = Visibility.Visible;
-                lblAddErrorMessage.Content = string.Empty;
+                grid_GroupList.Visibility = Visibility.Visible;                
+                lblNoActiveGroup.Content = string.Empty;
             }
         }
 
