@@ -33,7 +33,7 @@
                     <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="1 1 1 1" >
                         <Grid>
                             <CheckBox Name="ActiveCheckBox" Content="Active" VerticalAlignment="Center" Margin="5 0 0 0" Click="ActiveCheckBox_Click" IsChecked="True"/>
-                            <Button x:Name="AddActiveGroupBtn" Content="Add Active Group" Click="AddActiveGroupBtn_Click"  Background="{DynamicResource TitleBackGroundColor}" Foreground="Gray"  Height="25" Width="105" HorizontalAlignment="Right" Margin="875 3 20 10"/>
+                            <Button x:Name="AddActiveGroupBtn" Content="Add Active Group" Click="AddActiveGroupBtn_Click"  Background="{DynamicResource TitleBackGroundColor}" Foreground="White"  Height="25" Width="105" HorizontalAlignment="Right" Margin="875 3 20 10"/>
                         </Grid>
                     </StackPanel>
 
@@ -71,7 +71,7 @@
                                 <ColumnDefinition Width="*"></ColumnDefinition>
                             </Grid.ColumnDefinitions>
                             <Label x:Name="lblRemoveErrorMessage" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="14"/>
-                            <Button x:Name="btnRemovePlayerGroup" Grid.Column="1" Content="Delete Player Group" Click="btnRemovePlayerGroup_Click" Background="{DynamicResource TitleBackGroundColor}" Foreground="Gray" IsEnabled="True" Height="25" Width="120" HorizontalAlignment="Right" Margin="365 3 20 10"/>
+                            <Button x:Name="btnRemovePlayerGroup" Grid.Column="1" Content="Delete Player Group" Click="btnRemovePlayerGroup_Click" Background="{DynamicResource TitleBackGroundColor}" Foreground="White"  IsEnabled="True" Height="25" Width="120" HorizontalAlignment="Right" Margin="365 3 20 10"/>
                         </Grid>
                     </StackPanel>
                 </StackPanel>
