@@ -312,11 +312,11 @@
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-right">
                                             </div>
-                                            <div class="col-md-6 col-sm-6 text-right">                                                                                                                                              
-                                                <asp:UpdatePanel runat="server" ID="upAttachmentCatering" UpdateMode="Conditional">
-                                                    <ContentTemplate>
-                                                        <asp:Button ID="btnCancelSave" runat="server" OnClick="btnCancelSave_Click" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
-                                                        <asp:Button ID="btnAddUpdate" runat="server" OnClick="btnAddUpdate_Click" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
+                                            <div class="col-md-6 col-sm-6 text-right">   
+                                                <asp:Button ID="btnCancelSave" runat="server" OnClick="btnCancelSave_Click" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
+                                                <asp:Button ID="btnAddUpdate" runat="server" OnClick="btnAddUpdate_Click" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
+                                                <asp:UpdatePanel runat="server" ID="upAttachmentCatering" RenderMode="Inline" UpdateMode="Conditional">
+                                                    <ContentTemplate>                                                        
                                                         <asp:Button ID="btnAttachment" runat="server" OnClick="btnAttachmentCatering_Click" Text="<%$Resources:ATTACHMENT%>" CssClass="btn btn-sm btn-success" />
                                                     </ContentTemplate>
                                                 </asp:UpdatePanel>  
@@ -411,11 +411,11 @@
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-right">
                                             </div>
-                                            <div class="col-md-6 col-sm-6 text-right">                                                                                                
-                                                <asp:UpdatePanel runat="server" ID="upAttachmentTransportation" UpdateMode="Conditional">
-                                                    <ContentTemplate>
-                                                        <asp:Button ID="btnCancelTransportation" OnClick="btnCancelTransportation_Click" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
-                                                        <asp:Button ID="btnSaveTransportation" OnClick="btnSaveTransportation_Click" runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
+                                            <div class="col-md-6 col-sm-6 text-right">
+                                                <asp:Button ID="btnCancelTransportation" OnClick="btnCancelTransportation_Click" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
+                                                <asp:Button ID="btnSaveTransportation" OnClick="btnSaveTransportation_Click" runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
+                                                <asp:UpdatePanel runat="server" ID="upAttachmentTransportation" RenderMode="Inline" UpdateMode="Conditional">
+                                                    <ContentTemplate>                                                        
                                                         <asp:Button ID="btnAttachmentTransportation" runat="server" Text="Attachment" CssClass="btn btn-sm btn-success" OnClick="btnAttachmentTransportation_Click" />                                                       
                                                     </ContentTemplate>
                                                 </asp:UpdatePanel>
@@ -518,11 +518,11 @@
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-right">
                                             </div>
-                                            <div class="col-md-6 col-sm-6 text-right">                                                                                                                                                
-                                                <asp:UpdatePanel runat="server" ID="upOtherAttachment" UpdateMode="Conditional">
-                                                    <ContentTemplate>
-                                                        <asp:Button ID="btnCancelOther" OnClick="btnCancelOther_Click" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
-                                                        <asp:Button ID="btnSaveOther" OnClick="btnSaveOther_Click" runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
+                                            <div class="col-md-6 col-sm-6 text-right">
+                                                <asp:Button ID="btnCancelOther" OnClick="btnCancelOther_Click" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
+                                                <asp:Button ID="btnSaveOther" OnClick="btnSaveOther_Click" runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
+                                                <asp:UpdatePanel runat="server" ID="upOtherAttachment" RenderMode="Inline" UpdateMode="Conditional">
+                                                    <ContentTemplate>                                                        
                                                         <asp:Button ID="btnAttachmentOther" runat="server" Text="Attachment" CssClass="btn btn-sm btn-success" OnClick="btnAttachmentOther_Click" />
                                                     </ContentTemplate>
                                                 </asp:UpdatePanel>
