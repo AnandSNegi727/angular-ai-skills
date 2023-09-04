@@ -580,13 +580,13 @@
                                                                                             <asp:Label ID="lblThId" runat="server" Text="<%$Resources:ID %>"></asp:Label></th>
                                                                                         <th>
                                                                                             <asp:Label ID="lblThTier" runat="server" Text="<%$Resources:TIER %>"></asp:Label></th>
-                                                                                        <th>
+                                                                                        <th id="thValueMultiplier">
                                                                                             <asp:Label ID="Label1" runat="server" Text="<%$Resources:VIEW_VALUE_MULTIPLIER %>"></asp:Label></th>
-                                                                                        <th>
+                                                                                        <th id="thRedemptionTranValue">
                                                                                             <asp:Label ID="Label2" runat="server" Text="<%$Resources:MIN_REDEMPTION_TRAN_VAL %>"></asp:Label></th>
-                                                                                        <th>
+                                                                                        <th id="thMaxRedemptionTranVal">
                                                                                             <asp:Label ID="Label3" runat="server" Text="<%$Resources:MAX_REDEMPTION_TRAN_VAL %>"></asp:Label></th>
-                                                                                        <th>
+                                                                                        <th id="thMaxDailyRedeemVal">
                                                                                             <asp:Label ID="Label4" runat="server" Text="<%$Resources:MAX_DAILY_REDEMPTION_VALUE %>"></asp:Label></th>
                                                                                     </tr>
                                                                                     <div id="itemPlaceholder" runat="server"></div>

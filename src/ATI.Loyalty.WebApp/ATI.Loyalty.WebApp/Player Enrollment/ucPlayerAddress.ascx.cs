@@ -576,15 +576,17 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     {
                         case (byte)ContactVerificationStatusEnum.VERIFIED:
                             ContactStatusButton.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
-                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
+                            ContactStatusLbl.Text = status.StatusDesc;
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactVerificationConstant.VerifedToolTip;
                             ContactStatusLbl.ForeColor = System.Drawing.Color.Green;
                             break;
 
                         default:
                             ContactStatusButton.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
                             status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED)).FirstOrDefault();
-                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status != null ? status.StatusDesc : ContactVerificationConstant.UnVerifiedToolTip;
-                            ContactStatusLbl.ForeColor = System.Drawing.Color.Red;
+                            ContactStatusLbl.Text = status != null ? status.StatusDesc : ContactVerificationConstant.NotVerifed;
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                            ContactStatusLbl.ForeColor = System.Drawing.ColorTranslator.FromHtml("#dc3545");
                             break;
                     }
                 }
@@ -616,6 +618,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         || objAddress.ZipPlusFour != txtZipPlusFour.Text.Trim()))
                 {
                     isChanged = true;
+                    hdnContactVerificationId.Value = Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED).ToString();
                 }
             }
             catch(Exception ex)

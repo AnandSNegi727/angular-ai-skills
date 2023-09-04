@@ -66,7 +66,7 @@
       <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-19-Daily\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
     <Reference Include="ATI.EAPI.Entities.Verification, Version=0.1.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.EAPI.Entities.Verification.0.1.0-10-Daily\lib\netstandard2.0\ATI.EAPI.Entities.Verification.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.EAPI.Entities.Verification.0.1.0-11-Daily\lib\netstandard2.0\ATI.EAPI.Entities.Verification.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-29-Daily\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>

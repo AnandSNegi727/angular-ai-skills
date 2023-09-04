@@ -286,7 +286,7 @@
     <value>GamingDate</value>
   </data>
   <data name="LOCATION" xml:space="preserve">
-    <value>Location</value>
+    <value>Asset Number</value>
   </data>
   <data name="TRANSACTIONDATE" xml:space="preserve">
     <value>Transaction Date</value>

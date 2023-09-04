@@ -59,7 +59,7 @@
       <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-19-Daily\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
     <Reference Include="ATI.EAPI.Entities.Verification, Version=0.1.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.EAPI.Entities.Verification.0.1.0-10-Daily\lib\netstandard2.0\ATI.EAPI.Entities.Verification.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.EAPI.Entities.Verification.0.1.0-11-Daily\lib\netstandard2.0\ATI.EAPI.Entities.Verification.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-29-Daily\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
@@ -80,7 +80,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-211-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-74-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-78-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-78-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
@@ -1805,6 +1805,8 @@
   <ItemGroup>
     <Resource Include="Images\unverifiedbtn.png" />
     <Resource Include="Images\verifiedbtn.png" />
+    <Resource Include="Images\cross2.png" />
+    <Resource Include="Images\tick.png" />
     <Content Include="userdetails.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

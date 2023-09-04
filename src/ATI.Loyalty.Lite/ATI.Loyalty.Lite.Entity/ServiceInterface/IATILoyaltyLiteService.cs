@@ -1622,7 +1622,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="address">The address.</param>
         /// <returns></returns>
         [OperationContract]
-        long UpdateContactInformationAddress(PlayerAddress address);
+        long UpdateContactInformationAddress(PlayerAddress address, bool enableContactVerification);
 
         /// <summary>
         /// Inserts the contact information address.
@@ -1630,7 +1630,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="address">The address.</param>
         /// <returns></returns>
         [OperationContract]
-        long InsertContactInformationAddress(PlayerAddress address);
+        long InsertContactInformationAddress(PlayerAddress address, bool enableContactVerification);
 
         /// <summary>
         /// Updates the contact information email.
@@ -1638,7 +1638,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="email">The email.</param>
         /// <returns></returns>
         [OperationContract]
-        long UpdateContactInformationEmail(PlayerEmail email);
+        long UpdateContactInformationEmail(PlayerEmail email, bool enableContactVerification);
 
         /// <summary>
         /// Inserts the contact information email.
@@ -1646,7 +1646,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="email">The email.</param>
         /// <returns></returns>
         [OperationContract]
-        long InsertContactInformationEmail(PlayerEmail email);
+        long InsertContactInformationEmail(PlayerEmail email, bool enableContactVerification);
 
         /// <summary>
         /// Updates the player phone.
@@ -1939,7 +1939,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="address">The address.</param>
         /// <returns></returns>
         [OperationContract]
-        long UpdateAddress(PlayerAddress address);
+        long UpdateAddress(PlayerAddress address, bool enableContactVerification);
 
         /// <summary>
         /// Inserts the address.
@@ -1947,7 +1947,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="address">The address.</param>
         /// <returns></returns>
         [OperationContract]
-        long InsertAddress(PlayerAddress address);
+        long InsertAddress(PlayerAddress address, bool enableContactVerification);
 
         /// <summary>
         /// Gets the address.
@@ -2008,7 +2008,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="email">The email.</param>
         /// <returns></returns>
         [OperationContract]
-        long UpdateEmail(PlayerEmail email);
+        long UpdateEmail(PlayerEmail email, bool enableContactVerification);
 
         /// <summary>
         /// Inserts the email.
@@ -2016,7 +2016,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="email">The email.</param>
         /// <returns></returns>
         [OperationContract]
-        long InsertEmail(PlayerEmail email);
+        long InsertEmail(PlayerEmail email, bool enableContactVerification);
 
         /// <summary>
         /// Gets the email.

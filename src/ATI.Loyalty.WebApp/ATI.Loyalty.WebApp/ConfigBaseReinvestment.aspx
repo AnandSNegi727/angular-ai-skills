@@ -314,7 +314,7 @@
 
                                         <asp:Panel ID="pnlTier" runat="server" CssClass="row">
                                             <div class="col-2 col-md-2 mt-1">
-                                                <b> <span id="tdhdr"><%=Localize("MatrixHeader") %></span></b>
+                                                <strong> <span id="tdhdr"><%=Localize("MatrixHeader") %></span></strong>
                                                 <asp:ListView ID="LVRowHeader" runat="server">
                                                     <ItemTemplate>
                                                         <div class="form-group">
@@ -323,9 +323,9 @@
                                                     </ItemTemplate>
 
                                                     <LayoutTemplate>
-                                                        <b> <div id="itemPlaceholderContainer" runat="server" class="mt-1">
+                                                        <strong> <div id="itemPlaceholderContainer" runat="server" class="mt-1">
                                                                 <span runat="server" id="itemPlaceholder" />
-                                                            </div>  </b>
+                                                            </div>  </strong>
                                                     </LayoutTemplate>
                                                 </asp:ListView>
                                             </div>
@@ -338,7 +338,7 @@
                                                                 <asp:ListView ID="LVColHeader" runat="server">
                                                                     <ItemTemplate>
                                                                         <td class="lvheader">
-                                                                            <b>  <asp:Label CssClass="" runat="server" Text='<%# Eval("TierName") %>' /></b>
+                                                                            <strong>  <asp:Label CssClass="" runat="server" Text='<%# Eval("TierName") %>' /></strong>
                                                                         </td>
                                                                     </ItemTemplate>
 
@@ -362,11 +362,11 @@
                                                                 <td id="Td10" runat="server" />
                                                             </EmptyItemTemplate>
                                                             <GroupTemplate>
-                                                                <b>
+                                                                <strong>
                                                                     <tr id="itemPlaceholderContainer" runat="server">
                                                                         <td id="itemPlaceholder" runat="server"></td>
                                                                     </tr>
-                                                                </b>
+                                                                </strong>
                                                             </GroupTemplate>
                                                             <ItemTemplate>
                                                                 <td id="Td11" class="lvtieritem" runat="server">

@@ -795,6 +795,7 @@ namespace ATI.Loyalty.WebApp.Business
             db.AddInParameter(dbCommand, "@authorizerID", DbType.String, address.authorizerID);
             db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusId);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION);
 
             if (address.IsTempAddress)
             {
@@ -850,6 +851,7 @@ namespace ATI.Loyalty.WebApp.Business
             db.AddInParameter(dbCommand, "@authorizerID", DbType.String, address.authorizerID);
             db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusId);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION);
 
             try
             {
@@ -985,6 +987,7 @@ namespace ATI.Loyalty.WebApp.Business
             if (email.ContactStatusTypeID != 0)
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusId);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION);
             try
             {
                 emailId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
@@ -1021,6 +1024,7 @@ namespace ATI.Loyalty.WebApp.Business
             if (email.ContactStatusTypeID != 0)
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusId);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION);
             try
             {
                 emailId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
