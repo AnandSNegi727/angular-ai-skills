@@ -41,7 +41,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string WARNING = "Warning!";
         private const string PLAYER_GROUPS = "PLAYER GROUPS";
         private const string NO_ACTIVE_GROUP_EXIST = "No Groups found.";
-        private const string NO_PLAYER_GROUP_FOUND = "No Player Groups found.";        
+        private const string NO_PLAYER_GROUP_FOUND = "No Player Groups found.";
+        private const int PageVisible = 5;
+        private const int PageSize = 10;
         ClientManager clientManager = new ClientManager();        
         private List<GroupModel> PlayerGroups = new List<GroupModel>();               
         #endregion
@@ -325,14 +327,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 PlayerGroupsSp.Visibility = Visibility.Collapsed;                
                 ResetGroupsGrid();
                 ResetGroupGridFilters();
-                BindUnassignedGroups();
+                BindUnassignedGroups((PageVisible * PageSize) + 1, 0);
             }
         }
 
         private void Search_Click(object sender, RoutedEventArgs e)
         {
             ResetGroupsGrid();            
-            BindUnassignedGroups();
+            BindUnassignedGroups((PageVisible * PageSize) + 1, 0);
         }
 
         private void ResetGroupsGrid()
@@ -588,7 +590,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         LoggingManager.WriteInfo("Finished process for sending request for assigning group benefits to player");
                     }                    
                     ResetGroupsGrid();
-                    BindUnassignedGroups();
+                    BindUnassignedGroups((PageVisible * PageSize) + 1, 0);
                     ShowActionMessage(isAdd: true, result: result, message: errorMessage);
                 }
             }
