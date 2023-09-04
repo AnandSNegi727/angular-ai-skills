@@ -3263,6 +3263,7 @@
     <Content Include="UserControls\Filters\uc_SingleDate.ascx" />
     <Content Include="UserControls\Filters\uc_Textbox.ascx" />
     <Content Include="UserControls\uc_AddEditCorporateReward.ascx" />
+    <Content Include="UserControls\uc_RedemptionTransactionPopup.ascx" />
     <Content Include="UserControls\uc_AdvanceAwardSearch.ascx" />
     <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
     <Content Include="UserControls\uc_AdjustmentTransactionPopup.ascx" />
@@ -5771,6 +5772,13 @@
     </Compile>
     <Compile Include="UserControls\uc_AddEditCorporateReward.ascx.designer.cs">
       <DependentUpon>uc_AddEditCorporateReward.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_RedemptionTransactionPopup.ascx.cs">
+      <DependentUpon>uc_RedemptionTransactionPopup.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_RedemptionTransactionPopup.ascx.designer.cs">
+      <DependentUpon>uc_RedemptionTransactionPopup.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_AdvanceAwardSearch.ascx.cs">
       <DependentUpon>uc_AdvanceAwardSearch.ascx</DependentUpon>

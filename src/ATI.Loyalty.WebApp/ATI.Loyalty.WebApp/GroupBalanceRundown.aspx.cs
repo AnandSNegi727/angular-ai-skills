@@ -691,7 +691,7 @@ namespace ATI.Loyalty.WebApp
                     };
                     uc_EarningTransactionPopup.BindEarningsAndShowPopup(playerEarningTransactions, DataPrecision, CurrencySymbol);
                 }
-                else
+                else if(string.Equals("Adjustment", row.TransactionType, StringComparison.CurrentCultureIgnoreCase))
                 {                    
                     object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, false, true, (long)OverRideType.AdjustCorporateRewardBalance);
                     List<PlayerNonCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerNonCompTransactionDetail>>(playerTransactionDetail.ToString());
@@ -708,6 +708,12 @@ namespace ATI.Loyalty.WebApp
                         Comment = detail.IsNullOrEmpty() ? string.Empty : detail[0].Comment                        
                     };                                       
                     uc_AdjustmentTransactionPopup.BindNonCompModalAndShowPopup(adjustmentTransactionUIModel);
+                }
+                else if(string.Equals("Redeem", row.TransactionType, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, true, true, (long)OverRideType.AdjustCorporateRewardBalance);
+                    List<PlayerCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerCompTransactionDetail>>(playerTransactionDetail.ToString());
+                    uc_RedemptionTransactionPopup.BindCompModal(detail[0], DataPrecision.ToString(), CurrencySymbol);
                 }
             }
         }    
