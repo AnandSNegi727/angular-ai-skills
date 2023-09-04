@@ -298,7 +298,7 @@
     <value>Outlet/&lt;br/&gt;Asset Number</value>
   </data>
   <data name="OUTLET_EGM_COLON" xml:space="preserve">
-    <value>Outlet/EGM:</value>
+    <value>Outlet/Asset Number:</value>
   </data>
   <data name="OUTLET_NAME_COLON" xml:space="preserve">
     <value>Outlet Name:</value>

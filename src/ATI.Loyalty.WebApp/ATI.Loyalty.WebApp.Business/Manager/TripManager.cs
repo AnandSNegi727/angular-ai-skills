@@ -41,32 +41,7 @@ namespace ATI.Loyalty.WebApp.Business
         #endregion
 
         #region  GETTRIPHISTORYDETAILS 
-
-        /// <summary>
-        /// Usps the uc pl trip history trips.
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <returns></returns>
-        public DataSet USP_UC_PL_TripHistory_Trips(long playerID, DateTime? fromDate, DateTime? toDate)
-        {
-            return _tripDal.USP_UC_PL_TripHistory_Trips(playerID, fromDate, toDate);
-        }
-        public DataSet GetAllTripHistoryWithBuckets(long playerID, DateTime? tripStartDate, DateTime? tripEndDate, List<BucketIds> buckets, int userId, DateTime currentPropertyDateTime, List<long> adGroupIds)
-        {
-
-            var bucketViews = _expenseRevenueDAL.GetAllValidBucketViewsForProfitability(userId, adGroupIds, currentPropertyDateTime);
-            List<short> bucketViewIds = bucketViews.IsNullOrEmpty() ? new List<short>() : bucketViews.Select(x => (short)x.Id).ToList();
-            return _tripDal.GetAllTripHistoryWithBuckets(playerID, tripStartDate, tripEndDate, buckets, bucketViewIds);
-        }
-        /// <summary>
-        /// Usps the uc pl trip history trip rating.
-        /// </summary>
-        /// <param name="ratingid">The ratingid.</param>
-        /// <returns></returns>
-        public DataSet USP_UC_PL_TripHistory_TripRating(long ratingid)
-        {
-            return _tripDal.USP_UC_PL_TripHistory_TripRating(ratingid);
-        }
+       
         /// <summary>
         /// Usps the uc pl trip history trip rating list.
         /// </summary>
@@ -100,19 +75,6 @@ namespace ATI.Loyalty.WebApp.Business
         public DataSet usp_UC_X_Property_GetByKey(long propertyId)
         {
             return _tripDal.usp_UC_X_Property_GetByKey(propertyId);
-        }
-        /// <summary>
-        /// Usps the uc pl trip history trip.
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="tripnumber">The tripnumber.</param>
-        /// <param name="propertyid">The propertyid.</param>
-        /// <returns></returns>
-        public DataView USP_UC_PL_TripHistory_Trip(long playerID, long tripnumber, long propertyid)
-        {
-            DataView dv = _tripDal.USP_UC_PL_TripHistory_Trips(playerID, null, null).Tables[0].DefaultView;
-            dv.RowFilter = string.Format("trip={0} and propertyid={1}", tripnumber, propertyid);
-            return dv;
         }
         #endregion
 

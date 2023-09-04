@@ -2365,7 +2365,6 @@ namespace ATI.Loyalty.WebApp
                 int.TryParse(hdnDataKeyValue.Value, out var groupId);
                 uc_GroupSearchView.GroupMasterIds.Remove(groupId);
                 _selectedGroupModels.RemoveAll(x => x.GroupMasterID.Equals(groupId));
-                _selectedGroupModels = _selectedGroupModels;
                 UpdateGroupDDL();
 
             }

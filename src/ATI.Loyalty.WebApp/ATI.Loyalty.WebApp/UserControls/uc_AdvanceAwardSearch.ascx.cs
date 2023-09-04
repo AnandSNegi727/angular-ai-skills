@@ -292,7 +292,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (Awards?.Any() == true)
                 {
                     Awards[rowIndex - 1].Active = !Awards[rowIndex - 1].Active;
-                    Awards = Awards;
                     if (!Awards[rowIndex - 1].Active)
                     {
                         SelectedAwards.RemoveAll(r => r.AwardId == Awards[rowIndex - 1].AwardId);
@@ -676,7 +675,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             if (formattedAmount.Contains("-"))
             {
-                formattedAmount.Replace('-', ' ');
+                formattedAmount =  formattedAmount.Replace('-', ' ');
             }
             return formattedAmount;
         }
@@ -711,7 +710,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             var bucket = BucketInfoCollection.FirstOrDefault(b => b.ID.Equals(bucketId));
             var dataPrecision = Convert.ToInt32(bucket?.DataPrecision);
 
-            return new Tuple<int, int>(dataPrecision, bucket.CurrencyID);
+            return new Tuple<int, int>(dataPrecision, bucket != null ? bucket.CurrencyID : 0);
         }
         #endregion Currency Logic 
 

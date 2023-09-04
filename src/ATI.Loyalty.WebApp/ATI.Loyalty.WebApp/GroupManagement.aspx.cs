@@ -164,7 +164,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         groupCopiesLimit = Convert.ToInt32(copiesLimit) > 0 ? Convert.ToInt32(copiesLimit) : groupCopiesLimit;
                     }
-                    var copiedGroups = (List<GroupCopyModel>)Session["CopiedGroups"];
+                    var copiedGroups = Session["CopiedGroups"] != null ? (List<GroupCopyModel>)Session["CopiedGroups"] : new List<GroupCopyModel>();
                     if (numberOfCopies == 0)
                     {
                         lblCopyNumberErrorMessage.Text = "Please enter valid value for number of copies";

@@ -99,8 +99,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             try
             {
-                ((uctlEnrollPlayer)((Grid)Self.Parent).Parent).IgnoreAndSave();
                 this.Visibility = Visibility.Hidden;
+
+                if (ClientManager.IsEnrollClicked && ((uctlEnrollPlayer)((Grid)Self.Parent).Parent).IsContactVerificationEnabled()) return;
+                
+                ((uctlEnrollPlayer)((Grid)Self.Parent).Parent).IgnoreAndSave();                               
             }
             catch (Exception ex)
             {

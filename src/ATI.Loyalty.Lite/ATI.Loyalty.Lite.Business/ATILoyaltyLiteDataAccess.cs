@@ -10883,7 +10883,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long UpdateContactInformationAddress(PlayerAddress address)
+        public static long UpdateContactInformationAddress(PlayerAddress address, bool enableContactVerification)
         {
             long addressId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -10916,6 +10916,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, address.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, address.TransactionDate);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
             if (address.IsTempAddress)
             {
                 db.AddInParameter(dbCommand, "@IsTemporary", DbType.String, address.IsTempAddress);
@@ -10946,7 +10947,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long InsertContactInformationAddress(PlayerAddress address)
+        public static long InsertContactInformationAddress(PlayerAddress address, bool enableContactVerification)
         {
             long addressId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -10970,6 +10971,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, address.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, address.Preferred);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
             if (address.IsTempAddress)
             {
                 db.AddInParameter(dbCommand, "@IsTemporary", DbType.String, address.IsTempAddress);
@@ -10996,7 +10998,7 @@ namespace ATI.Loyalty.Lite.Business
                 LogError(objErr);
             }
             return addressId;
-        }
+        }        
 
         //private static List<PlayerAddress> ReadAddress(IDataReader dataReader)
         //{
@@ -11044,7 +11046,7 @@ namespace ATI.Loyalty.Lite.Business
         /// System.Int64.
         /// </returns>
 
-        public static long UpdateContactInformationEmail(PlayerEmail email)
+        public static long UpdateContactInformationEmail(PlayerEmail email, bool enableContactVerification)
         {
             long emailId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -11069,6 +11071,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, email.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, email.TransactionDate);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
 
             if (email.ContactStatusTypeID == 0)
             {
@@ -11102,7 +11105,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long InsertContactInformationEmail(PlayerEmail email)
+        public static long InsertContactInformationEmail(PlayerEmail email, bool enableContactVerification)
         {
             long emailId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -11128,6 +11131,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, email.TransactionDate);
             db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
 
             try
             {
@@ -13302,7 +13306,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long UpdateAddress(PlayerAddress address)
+        public static long UpdateAddress(PlayerAddress address, bool enableContactVerification)
         {
             long addressId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -13338,6 +13342,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, address.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, address.TransactionDate);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
             if (address.IsTempAddress)
             {
                 db.AddInParameter(dbCommand, "@IsTemporary", DbType.String, address.IsTempAddress);
@@ -13372,7 +13377,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long InsertAddress(PlayerAddress address)
+        public static long InsertAddress(PlayerAddress address, bool enableContactVerification)
         {
             long addressId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -13409,6 +13414,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, address.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, address.TransactionDate);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, address.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
             try
             {
                 addressId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
@@ -13829,7 +13835,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long UpdateEmail(PlayerEmail email)
+        public static long UpdateEmail(PlayerEmail email, bool enableContactVerification)
         {
             long emailId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -13855,7 +13861,8 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, email.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, email.TransactionDate);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusID);
-            
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
+
             if (email.ContactStatusTypeID != 0)
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
             try
@@ -13882,7 +13889,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long InsertEmail(PlayerEmail email)
+        public static long InsertEmail(PlayerEmail email, bool enableContactVerification)
         {
             long emailId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -13905,6 +13912,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, email.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, email.TransactionDate);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusID", DbType.Byte, email.ContactVerificationStatusID);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, enableContactVerification);
             if (email.ContactStatusTypeID != 0)
                 db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
             try
