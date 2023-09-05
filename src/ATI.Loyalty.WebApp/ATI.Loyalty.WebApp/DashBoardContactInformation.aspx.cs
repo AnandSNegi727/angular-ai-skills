@@ -26,6 +26,7 @@ using ATI.Loyalty.WebApp.Utility;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using ATI.Loyalty.WebApp.Entity.Enums;
 using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
+using BUSINESS.Manager;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -97,6 +98,22 @@ namespace ATI.Loyalty.WebApp
         private PlayerStatusFlags objPlayerStatusFlags = new PlayerStatusFlags();
         private GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
         private PlayerManager objPlayerManager = new PlayerManager();
+
+        /// <summary>
+        /// Gets or sets the enrollment type fields.
+        /// </summary>
+        /// <value>The enrollment type fields.</value>
+        private EnrollmentTypeCriteria EnrollmentTypeFields
+        {
+            get
+            {
+                return ViewState["EnrollmentTypeFields"] != null ? (EnrollmentTypeCriteria)ViewState["EnrollmentTypeFields"] : new EnrollmentTypeCriteria();
+            }
+            set
+            {
+                ViewState["EnrollmentTypeFields"] = value;
+            }
+        }
         #endregion
 
         /// <summary>
@@ -135,6 +152,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (_universalPlayerId != string.Empty)
                     {
+                        BindEnrollmentCriteria();
                         BindPerferedContactInfo();
                         BindPlayerFlags();
                         chkPlayerStatus.Enabled = btnEdit.Enabled = btnDelete.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
@@ -441,6 +459,19 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        private void BindEnrollmentCriteria()
+        {
+            if (Session[GlobalConstants.PLAYERID] != null)
+            {
+                var manager = new EnrollmentConfigurationManager();
+                PlayerInfo playerInfo = EnrollmentDAL.GetPlayerInfo(Convert.ToInt64(Session[GlobalConstants.PLAYERID]));
+                if (playerInfo != null && playerInfo.EnrollmentTypeId > 0)
+                {
+                    EnrollmentTypeFields = manager.GetEnrollmentTypeCriteria(playerInfo.EnrollmentTypeId);
+                }
+            }
+        }
+
         private void BindPerferedContactInfo()
         {
             try
@@ -559,6 +590,7 @@ namespace ATI.Loyalty.WebApp
         {
             btnDelete.Visible = false;
             lblMessage.Text = String.Empty;
+            hdnIsContactRequired.Value = String.Empty;
             btnEmailAddress.CssClass =
                 btnPhone.CssClass = btnSocial.CssClass = btnSMS.CssClass = btnPhysicalAddress.CssClass = "btn btn-sm btn-block btn-outline-info";
             switch (buttonId)
@@ -579,6 +611,11 @@ namespace ATI.Loyalty.WebApp
                     }
                     btnEdit.Enabled = false;
                     btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnDelete.Enabled = false;
+                    if (wdgPhysicalAddress.Rows.Count == 1 && EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName.ToUpper() == "ADDRESS").IsRequired)
+                    {
+                        hdnIsContactRequired.Value = "TRUE";
+                    }
                     break;
                 case "lnkEmailAddress":
                 case "btnEmailAddress":
@@ -600,6 +637,10 @@ namespace ATI.Loyalty.WebApp
                     Session["ContactActiveTab"] = "lnkEmailAddress";
                     btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                     btnDelete.Enabled = false;
+                    if (WdgEmailAddress.Rows.Count == 1 && EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName.ToUpper() == "EMAIL ADDRESS").IsRequired)
+                    {
+                        hdnIsContactRequired.Value = "TRUE";
+                    }
                     break;
                 case "lnkPhone":
                 case "btnPhone":
@@ -621,6 +662,10 @@ namespace ATI.Loyalty.WebApp
                     Session["ContactActiveTab"] = "lnkPhone";
                     btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                     btnDelete.Enabled = false;
+                    if (wdgPhone.Rows.Count == 1 && EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName.ToUpper() == "TELEPHONE").IsRequired)
+                    {
+                        hdnIsContactRequired.Value = "TRUE";
+                    }
                     break;
                 case "lnkSocial":
                 case "btnSocial":
@@ -641,6 +686,10 @@ namespace ATI.Loyalty.WebApp
                     }
                     btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                     btnDelete.Enabled = false;
+                    if (wdgSocial.Rows.Count == 1 && EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName.ToUpper() == "SOCIAL NETWORK").IsRequired)
+                    {
+                        hdnIsContactRequired.Value = "TRUE";
+                    }
                     Session["ContactActiveTab"] = "lnkSocial";
                     break;
                 case "lnkSMS":
@@ -662,6 +711,10 @@ namespace ATI.Loyalty.WebApp
                     }
                     btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                     btnDelete.Enabled = false;
+                    if (wdgSMS.Rows.Count == 1 && EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName.ToUpper() == "SMS").IsRequired)
+                    {
+                        hdnIsContactRequired.Value = "TRUE";
+                    }
                     Session["ContactActiveTab"] = "lnkSMS";
                     break;
             }
@@ -1470,7 +1523,6 @@ namespace ATI.Loyalty.WebApp
             }
             btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
             btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-            btnDelete.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
         }
 
         protected void wdgSocial_RowSelectionChanged(object sender, SelectedRowEventArgs e)
