@@ -153,6 +153,10 @@
                 $('#<%= btnEdit.ClientID%>').prop('disabled', true);
                 $('#<%= btnDelete.ClientID%>').prop('disabled', true);
             }
+            var objIsContactRequired = $('#<%=hdnIsContactRequired.ClientID %>').val();
+            if (objIsContactRequired.toUpperCase() == "TRUE") {
+                $('#<%= btnDelete.ClientID%>').prop('disabled', true);
+            }
         }
 
         function Validate() {
@@ -168,6 +172,11 @@
             } else
                 $('#<%= btnEdit.ClientID%>').prop('disabled', false);
                 $('#<%=btnDelete.ClientID%>').prop('disabled', false);
+
+            var objIsContactRequired = $('#<%=hdnIsContactRequired.ClientID %>').val();
+            if (objIsContactRequired.toUpperCase() == "TRUE") {
+                $('#<%= btnDelete.ClientID%>').prop('disabled', true);
+            }
         }
 
         function DeleteConfirmation() {
@@ -228,6 +237,7 @@
     <asp:HiddenField ID="hdnEditContactPermission" runat="server" />
     <asp:HiddenField ID="hdnEditInfoPermission" runat="server" />
     <asp:HiddenField ID="hdnIsCredit" runat="server" />
+    <asp:HiddenField ID="hdnIsContactRequired" runat="server" />
     <div class="row">
         <div class="col-12 col-sm-12">
             <div class="card card-outline card-info">
