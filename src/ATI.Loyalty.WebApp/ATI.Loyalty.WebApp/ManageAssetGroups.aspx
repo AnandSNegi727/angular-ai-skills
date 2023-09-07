@@ -196,10 +196,18 @@
                                         </div>
 
                                         <div class="card-footer text-right">
+                                            <div class="row">
+                                    <div class="col-8 text-left">
+                                        <span id="ctl00_ContentPlaceHolder1_ucIdentification_lblStateWarning" class="text-danger">
+                                            Upload Asset Number for Property version 15.1 and above. 
+                                            For Property version 15.0 and below upload Slot Mast Id.</span>
+                                    </div>
+                                    <div class="col-4 text-right">
                                             <asp:Button ID="btnViewAssetsList" runat="server" CssClass="btn btn-sm btn-primary" OnClick="btnViewAssets_Click" Text="View Assets" />
                                             <asp:Button ID="btnSave" runat="server" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info" Text="Save" />
                                             <asp:Button ID="btnCancel" runat="server" OnClick="btnCancel_Click" CssClass="btn btn-sm btn-secondary" Text="Back" />
                                         </div>
+                                                </div>
                                     </div>
                                 </div>
                             </div>
