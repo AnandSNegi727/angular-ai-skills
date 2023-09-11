@@ -71,7 +71,9 @@ namespace WebApp.UnitTest.Manager
                 {
                     new PlayerInfo()
                     {
-                        UniversalPlayerId = PlayerId1, IsEarner = true, IsRedeemer = false, Active = true, IsActive = true
+                        UniversalPlayerId = PlayerId1, IsEarner = true, IsRedeemer = false, Active = true, IsActive = true,
+                        FIRSTNAME = "A", TITLE = "Mr", Suffix = "Jr"
+                        
                     }
                 }
             };
