@@ -268,6 +268,7 @@
                                                 </asp:Panel>
                                             </div>
                                             <div class="card-footer text-right">
+                                                 <asp:Button ID="btnDeactivateGroup" runat="server" Text="Deactivate Group" CssClass="btn btn-sm btn-danger" OnClick="btnDeactivateGroup_Click" />
                                                 <asp:Button ID="btnCancel" runat="server" Text="<%$ Resources:CANCEL %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
                                                 <asp:Button ID="btnSave" runat="server" Text="<%$ Resources:SAVE %>" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
                                             </div>

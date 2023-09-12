@@ -42,7 +42,7 @@ namespace ATI.Loyalty.WebApp
         private const string HOSTNAME = "HostName";
         private const string GROUPTYPEID = "GroupTypeId";
         private const string GROUPTYPENAME = "GroupTypeName";
-        private const string GROUPEDITID = "GroupEditId";        
+        private const string GROUPEDITID = "GroupEditId";
         #endregion
 
         #region ResxKeys
@@ -76,7 +76,7 @@ namespace ATI.Loyalty.WebApp
         {
             get => (ViewState[GROUPEDITID] != null) ? (int)ViewState[GROUPEDITID] : (int)0;
             set => ViewState[GROUPEDITID] = value;
-        }        
+        }
         private int SessionUserId
         {
             get
@@ -112,7 +112,7 @@ namespace ATI.Loyalty.WebApp
         {
             Session["GroupRewardBenefitId"] = null;
             if (Session["GroupMasterId"] != null && Convert.ToInt32(Session["GroupMasterId"]) > 0)
-            {               
+            {
                 var groupId = GroupEditId = Convert.ToInt32(Session["GroupMasterId"]);
 
                 groupForEdit = ApiHelper.RestApiAccess.GetGroupById(groupId);
@@ -126,7 +126,7 @@ namespace ATI.Loyalty.WebApp
                 var rewardBenefit = benefits?.FirstOrDefault(b => b.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase));
                 if (rewardBenefit != null)
                 {
-                    Session["GroupRewardBenefitId"] = selectedBenfits.Where(b => b.BenefitID == rewardBenefit.BenefitID)?.FirstOrDefault()?.OtherBenefitTypeID;                    
+                    Session["GroupRewardBenefitId"] = selectedBenfits.Where(b => b.BenefitID == rewardBenefit.BenefitID)?.FirstOrDefault()?.OtherBenefitTypeID;
                 }
             }
         }
@@ -249,11 +249,11 @@ namespace ATI.Loyalty.WebApp
             List<long> filterGroupActiveProperties = new List<long>();
             var allProperties = GetAllPropertiesList();
             foreach (var property in allProperties)
-            {                
+            {
                 if (propertyGroupsIds.Contains(property.PropertyID))
                 {
                     filterGroupActiveProperties.Add(property.PropertyID);
-                }                    
+                }
             }
             return filterGroupActiveProperties;
         }
@@ -594,7 +594,7 @@ namespace ATI.Loyalty.WebApp
                     DataTable table = dsProperty.Tables[0];
                     allProperties = ConversionHelper.ConvertDataTableToList<Property>(table);
                     BindListBoxProperties(lstExcludedProperties, allProperties);
-                }                
+                }
             }
             catch (Exception ex)
             {
@@ -609,7 +609,7 @@ namespace ATI.Loyalty.WebApp
             if (ds != null && ds.Tables[0] != null)
             {
                 DataTable table = ds.Tables[0];
-                allProperties = ConversionHelper.ConvertDataTableToList<Property>(table);                
+                allProperties = ConversionHelper.ConvertDataTableToList<Property>(table);
             }
             return allProperties;
         }
@@ -777,7 +777,7 @@ namespace ATI.Loyalty.WebApp
                     groupForCreation.GroupMasterID = Convert.ToInt32(res);
                     Session["GroupMasterId"] = groupForCreation.GroupMasterID;
                     groupForCreation = CheckGroupEndDate(groupForCreation);
-                    Session["GroupInfo"] = groupForCreation;                    
+                    Session["GroupInfo"] = groupForCreation;
                 }
                 catch (Exception ex)
                 {
@@ -836,6 +836,48 @@ namespace ATI.Loyalty.WebApp
         {
             DateTime.TryParse(textDate, out DateTime dateTime);
             return dateTime;
+        }
+
+        protected void btnDeactivateGroup_Click(object sender, EventArgs e)
+        {
+            lblMessageGroup.Text = String.Empty;
+            if(Session["GroupInfo"] !=  null)
+            {
+                Group groupForDeactivation = (Group)Session["GroupInfo"];
+                groupForDeactivation.Active = false;
+                groupForDeactivation.EndDate = GetCurrentDefaultPropertyDateTime();
+
+                try
+                {
+                    var res = ApiHelper.RestApiAccess.CreateOrUpdateGroup(groupForDeactivation);
+                    chkActive.Checked = false;
+                    txtGroupEndDate.Text = groupForDeactivation.EndDate.Value.Date.ToShortDateString();
+                    lblMessageGroup.ForeColor = System.Drawing.Color.Green;
+                    lblMessageGroup.Text = "Group has been deactivated successfully";
+                    groupForDeactivation = CheckGroupEndDate(groupForDeactivation);
+                    Session["GroupInfo"] = groupForDeactivation;
+                }
+                catch (Exception ex)
+                {
+                    LoggingManager.WriteError(ex.ToString());
+                    bool errorParsedSuccessfully = false;
+                    ErrorModel errorModel = null;
+                    try
+                    {
+                        errorParsedSuccessfully = WebAppPageHelper.TryParseHttpResponseExceptionMessage(ex.Message, out errorModel);
+                    }
+                    catch (Exception parsingException)
+                    {
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, parsingException.ToString());
+                    }
+                    lblMessageGroup.Text = Globalize(CONTACTADMINONERROR);
+                }
+            }
+            else
+            {
+                lblMessageGroup.Text = "Kindly go back and select the group you wish to deactivate";
+            }
+           
         }
     }
 }
