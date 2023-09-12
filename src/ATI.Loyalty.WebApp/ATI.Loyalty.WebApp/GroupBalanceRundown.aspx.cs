@@ -60,6 +60,8 @@ namespace ATI.Loyalty.WebApp
         private const string REWARDBUCKETVIEWID = "RewardBucketViewId";
         private const string BUCKETINFOKEY = "BUCKETINFOKEY";
         private const string GROUPBALANCE = "GroupBalance";
+        private const string NUMERIC_BUCKET_CONVERION_RATE = "NumericBucketCoversionRate";
+        private const string NUMERIC_BUCKET_CURRENCY_SYMBOL = "NumericBucketCurrencySymbol";
         #endregion
 
         #region ResxKeys
@@ -75,7 +77,7 @@ namespace ATI.Loyalty.WebApp
         private const string NEGATIVEAMOUNT = "NEGATIVEAMOUNT";
         private const string INVALIDAMOUNT = "INVALIDAMOUNT";
         private const string CONTACTADMINONERROR = "ContactAdminOnError";
-        private const string ADJUSTMENTTRANINITIATORSTATUS = "Group Adjustment";
+        private const string ADJUSTMENTTRANINITIATORSTATUS = "Group Adjustment";        
         #endregion
 
         #region Private Members
@@ -111,9 +113,21 @@ namespace ATI.Loyalty.WebApp
             get => (ViewState[GROUPBALANCE] != null) ? (List<GroupBalance>)ViewState[GROUPBALANCE] : new List<GroupBalance>();
             set => ViewState[GROUPBALANCE] = value;
         }
+
+        private decimal NumericBucketCoversionRate
+        {
+            get => (ViewState[NUMERIC_BUCKET_CONVERION_RATE] != null) ? (decimal)ViewState[NUMERIC_BUCKET_CONVERION_RATE] : 1;
+            set => ViewState[NUMERIC_BUCKET_CONVERION_RATE] = value;
+        }
+        private string NumericBucketCurrencySymbol
+        {
+            get => (ViewState[NUMERIC_BUCKET_CURRENCY_SYMBOL] != null) ? (string)ViewState[NUMERIC_BUCKET_CURRENCY_SYMBOL] : string.Empty;
+            set => ViewState[NUMERIC_BUCKET_CURRENCY_SYMBOL] = value;
+        }
         #endregion
 
         private GroupPermissionInfo groupPermission = null;
+        PlayerManager objPlayerManager = new PlayerManager();
 
         private int SessionUserId
         {
@@ -163,10 +177,16 @@ namespace ATI.Loyalty.WebApp
 
                         var bucket = bucketViewInfo.BucketInfo.Where(y => y.IsPrimaryBucket).FirstOrDefault();
 
-                        IsNumericBucket = bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric;
+                        IsNumericBucket = bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric;                        
 
                         var buckets = BucketApiHandler.ApiAccess.GetAllExtendedBuckets(true);
                         var bucketInfo = BucketInfo = buckets?.FirstOrDefault(y => y.ID == bucket.Id);
+
+                        if (IsNumericBucket)
+                        {
+                            NumericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
+                            NumericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
+                        }
 
                         DataPrecision = bucketInfo.DataPrecision;
                         CurrencySymbol = bucketInfo.CurrencySymbol;
@@ -711,9 +731,15 @@ namespace ATI.Loyalty.WebApp
                 }
                 else if(string.Equals("Redeem", row.TransactionType, StringComparison.InvariantCultureIgnoreCase))
                 {
+                    string InterfaceName = String.Empty;
+                    List<Ati.Buckets.Models.BO.LoyaltyInterface> lstLoyaltyInterface = objPlayerManager.GetLoyaltyInterfaces();
+                    if (lstLoyaltyInterface != null && lstLoyaltyInterface.Any())
+                    {
+                        InterfaceName = lstLoyaltyInterface.Where(x => x.InterfaceId == row.InterfaceId).FirstOrDefault().InterfaceName;
+                    }
                     object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, true, true, (long)OverRideType.AdjustCorporateRewardBalance);
                     List<PlayerCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerCompTransactionDetail>>(playerTransactionDetail.ToString());
-                    uc_RedemptionTransactionPopup.BindCompModal(detail[0], DataPrecision.ToString(), CurrencySymbol);
+                    uc_RedemptionTransactionPopup.BindCompModal(detail[0], DataPrecision, CurrencySymbol, InterfaceName, row.InitiatorStatus, IsNumericBucket, NumericBucketCoversionRate, NumericBucketCurrencySymbol);
                 }
             }
         }    
