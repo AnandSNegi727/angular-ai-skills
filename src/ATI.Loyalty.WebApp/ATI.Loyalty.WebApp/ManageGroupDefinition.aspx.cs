@@ -846,9 +846,13 @@ namespace ATI.Loyalty.WebApp
                 Group groupForDeactivation = (Group)Session["GroupInfo"];
                 groupForDeactivation.Active = false;
                 groupForDeactivation.EndDate = GetCurrentDefaultPropertyDateTime();
+                if(groupForDeactivation.StartDate != null && groupForDeactivation.StartDate > GetCurrentDefaultPropertyDateTime())
+                {
+                    groupForDeactivation.StartDate = GetCurrentDefaultPropertyDateTime();
+                }
 
                 try
-                {
+                { 
                     var res = ApiHelper.RestApiAccess.CreateOrUpdateGroup(groupForDeactivation);
                     chkActive.Checked = false;
                     txtGroupEndDate.Text = groupForDeactivation.EndDate.Value.Date.ToShortDateString();
