@@ -129,6 +129,10 @@ namespace ATI.Loyalty.WebApp
                     Session["GroupRewardBenefitId"] = selectedBenfits.Where(b => b.BenefitID == rewardBenefit.BenefitID)?.FirstOrDefault()?.OtherBenefitTypeID;
                 }
             }
+            else
+            {
+                btnDeactivateGroup.Enabled = false;
+            }
         }
 
         private Group CheckGroupEndDate(Group group)
@@ -778,6 +782,7 @@ namespace ATI.Loyalty.WebApp
                     Session["GroupMasterId"] = groupForCreation.GroupMasterID;
                     groupForCreation = CheckGroupEndDate(groupForCreation);
                     Session["GroupInfo"] = groupForCreation;
+                    btnDeactivateGroup.Enabled = true;
                 }
                 catch (Exception ex)
                 {
@@ -856,6 +861,13 @@ namespace ATI.Loyalty.WebApp
                     var res = ApiHelper.RestApiAccess.CreateOrUpdateGroup(groupForDeactivation);
                     chkActive.Checked = false;
                     txtGroupEndDate.Text = groupForDeactivation.EndDate.Value.Date.ToShortDateString();
+                    if(groupForDeactivation.StartDate == groupForDeactivation.EndDate)
+                    {
+                        txtGroupStartDate.Text = groupForDeactivation.StartDate.Value.Date.ToShortDateString();
+                    }
+                    chkActive.Enabled = false;
+                    txtGroupEndDate.Enabled = false;
+                    txtGroupStartDate.Enabled = false;
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
                     lblMessageGroup.Text = "Group has been deactivated successfully";
                     groupForDeactivation = CheckGroupEndDate(groupForDeactivation);
