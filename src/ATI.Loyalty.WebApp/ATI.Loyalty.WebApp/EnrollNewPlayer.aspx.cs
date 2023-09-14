@@ -3072,7 +3072,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         #region " Addres/Email Verification Started "
 
-                        if (OpenContactVerificationPopup(address, emails)) return false;
+                        if (OpenContactVerificationPopup()) return false;
 
                         #endregion
 
@@ -3277,7 +3277,7 @@ namespace ATI.Loyalty.WebApp
             return result;
         }
 
-        private bool OpenContactVerificationPopup(List<ucPlayerAddress> ucPlayerAddresses, List<ucPlayerEmail> ucPlayerEmails)
+        public bool OpenContactVerificationPopup()
         {
             bool isEnabled = false;
             try
@@ -3286,6 +3286,9 @@ namespace ATI.Loyalty.WebApp
                 if (!StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
                     return isEnabled;
 
+                var ucPlayerAddresses = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList().OrderBy(i => i.Prefered.Checked).ToList();                
+                var ucPlayerEmails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList().OrderBy(i => i.Prefered.Checked).ToList();
+
                 List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
                 List<PlayerEmail> playerEmails = new List<PlayerEmail>();                
 
@@ -3293,9 +3296,10 @@ namespace ATI.Loyalty.WebApp
                 {
                     var address = EnrollmentDAL.GetAddress(PlayerId, null);
                     foreach (var addr in address)
-                    {
+                    {                        
                         var addressUserControl = ucPlayerAddresses.Where(x => x.HdnId.Value.Equals(addr.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
-                        if (!string.IsNullOrWhiteSpace(addressUserControl.AddressLine1.Text) && (addressUserControl.IsAddressChanged(addr) || addr.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
+                        var isChanged = addressUserControl.IsAddressChanged(addr);
+                        if (!(string.IsNullOrWhiteSpace(addressUserControl.AddressLine1.Text) && string.IsNullOrWhiteSpace(addressUserControl.AddressLine2.Text)) && isChanged)
                         {
                             PlayerAddress playerAdd = addressUserControl.GetAddress();
                             playerAdd.ReferenceNumber = addressUserControl.ID;
@@ -3311,7 +3315,7 @@ namespace ATI.Loyalty.WebApp
                     foreach (var email in emails)
                     {
                         var emailUserControl = ucPlayerEmails.Where(x => x.HdnId.Value.Equals(email.ID.ToString(), StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
-                        if (!string.IsNullOrWhiteSpace(emailUserControl.EmailAddress.Text) && (emailUserControl.IsEmailChanged(email) || email.ContactVerificationStatusId != (int)ContactVerificationStatusEnum.VERIFIED))
+                        if (!string.IsNullOrWhiteSpace(emailUserControl.EmailAddress.Text) && emailUserControl.IsEmailChanged(email))
                         {
                             PlayerEmail playerEmail = emailUserControl.GetEmail();
                             if (playerEmail.EmailTypeId != -1)
@@ -3326,7 +3330,7 @@ namespace ATI.Loyalty.WebApp
 
                 foreach (var address in ucPlayerAddresses)
                 {                    
-                    if(!string.IsNullOrWhiteSpace(address.AddressLine1.Text) && GetContactVerificationStatusId(address.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
+                    if(!(string.IsNullOrWhiteSpace(address.AddressLine1.Text) && string.IsNullOrWhiteSpace(address.AddressLine2.Text)) && string.IsNullOrWhiteSpace(address.HdnContactVerificationId.Value)
                         && !playerAddresses.Any(x => x.ReferenceNumber.Equals(address.ID, StringComparison.InvariantCultureIgnoreCase)))
                     {
                         PlayerAddress playerAdd = address.GetAddress();
@@ -3340,7 +3344,7 @@ namespace ATI.Loyalty.WebApp
 
                 foreach (var ucPlayerEmail in ucPlayerEmails)
                 {
-                    if(!string.IsNullOrWhiteSpace(ucPlayerEmail.EmailAddress.Text) && GetContactVerificationStatusId(ucPlayerEmail.HdnContactVerificationId.Value) != (int)ContactVerificationStatusEnum.VERIFIED
+                    if(!string.IsNullOrWhiteSpace(ucPlayerEmail.EmailAddress.Text) && string.IsNullOrWhiteSpace(ucPlayerEmail.HdnContactVerificationId.Value)
                         && !playerEmails.Any(x => x.ReferenceNumber.Equals(ucPlayerEmail.ID, StringComparison.InvariantCultureIgnoreCase)))
                     {
                         PlayerEmail playerEmail = ucPlayerEmail.GetEmail();
@@ -3353,11 +3357,15 @@ namespace ATI.Loyalty.WebApp
                 }
                 
                 if (playerAddresses.Count > 0 || playerEmails.Count > 0)
-                {                    
-                    Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT ? ContactVerificationConstant.EDIT : ContactVerificationConstant.ENROLL;
+                {                                        
                     uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
-                    uc_ContactVerificationPopup.ShowContactVerification();
-                    isEnabled = true;
+                    if(uc_ContactVerificationPopup.ContactVerifications.Count() > 0 )
+                    {
+                        Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT ? ContactVerificationConstant.EDIT : ContactVerificationConstant.ENROLL;
+                        uc_ContactVerificationPopup.ShowContactVerification();
+                        isEnabled = true;
+                        wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+                    }                    
                 }                                
             }
             catch(Exception ex)

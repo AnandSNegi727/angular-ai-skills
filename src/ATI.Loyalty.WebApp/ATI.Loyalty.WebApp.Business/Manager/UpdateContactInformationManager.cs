@@ -12,14 +12,6 @@ namespace ATI.Loyalty.WebApp.Business
     {
         UpdateContactInformationDAL _Dal = new UpdateContactInformationDAL();
 
-        #region  UpdateContactInformation
-
-        //public DataSet GetCompDetails(int playerID, string user)
-        //{
-        //    return CompDAL.GetCompDetails(playerID, user);
-        //}
-        #endregion
-
         #region SMS
         public long UpdateContactInfoSMS(ContactSMS ContactSMS)
         {

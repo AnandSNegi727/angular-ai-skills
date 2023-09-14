@@ -87,8 +87,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (validate())
             {
-                if ((_email.ContactVerificationStatusID != (byte)ContactVerificationStatusEnum.VERIFIED || IsChangeDetected())
-                    && IsContactVerificationEnabled()) return;
+                if (IsChangeDetected() && IsContactVerificationEnabled())
+                    return;
 
                 long ID = 0;
                 if (Action == ADD)
@@ -361,17 +361,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
             if (enableContactVerification != null
                 && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase)
-                && _email.EmailTypeID != 0 && _email.ContactVerificationStatusID != (byte)ContactVerificationStatusEnum.VERIFIED)
+                && _email.EmailTypeID != 0)
             {
                 ClientManager.PlayerAddresses = new List<PlayerAddress>();
                 ClientManager.PlayerEmails = new List<PlayerEmail>() { _email };
 
                 ContactVerificationPopUp.Source = Constants.ContactVerificationConstant.EMAIL;
                 ContactVerificationPopUp.BindContactVerificationGrid();
-                ContactVerificationPopUp.Visibility = Visibility.Visible;
-                isEnabled = true;
-                btnCancel.IsEnabled = false;
-                btnSave.IsEnabled = false;
+                if (ContactVerificationPopUp.ContactVerificationDataGrid.Items.Count > 0)
+                {
+                    ContactVerificationPopUp.Visibility = Visibility.Visible;
+                    isEnabled = true;
+                    btnCancel.IsEnabled = false;
+                    btnSave.IsEnabled = false;
+                }                    
             }
 
             return isEnabled;
@@ -438,7 +441,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsChangeDetected()
         {
             bool isChanged = false;
-            if (Action == "ADD")
+            if (Action == ADD)
             {
                 isChanged = true;
             }

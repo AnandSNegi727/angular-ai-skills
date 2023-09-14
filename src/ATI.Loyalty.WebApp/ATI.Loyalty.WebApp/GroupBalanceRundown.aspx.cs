@@ -175,21 +175,15 @@ namespace ATI.Loyalty.WebApp
                         txtGroupBucketView.Text = bucketViewInfo?.DisplayName;
                         bucketViews.CheckBucketViewPermission(bucketViews, GetAdGroupList());
 
-                        var bucket = bucketViewInfo.BucketInfo.Where(y => y.IsPrimaryBucket).FirstOrDefault();
+                        var bucket = bucketViewInfo?.BucketInfo.Where(y => y.IsPrimaryBucket).FirstOrDefault();
 
-                        IsNumericBucket = bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric;                        
+                        IsNumericBucket = bucketViewInfo?.BucketTypeId == (int)BucketTypeEnum.Numeric;
 
                         var buckets = BucketApiHandler.ApiAccess.GetAllExtendedBuckets(true);
                         var bucketInfo = BucketInfo = buckets?.FirstOrDefault(y => y.ID == bucket.Id);
 
-                        if (IsNumericBucket)
-                        {
-                            NumericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
-                            NumericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
-                        }
-
-                        DataPrecision = bucketInfo.DataPrecision;
-                        CurrencySymbol = bucketInfo.CurrencySymbol;
+                        DataPrecision = bucketInfo!= null ? bucketInfo.DataPrecision : (short)0;
+                        CurrencySymbol = bucketInfo !=null ? bucketInfo.CurrencySymbol : String.Empty;
 
                     }
 
@@ -639,7 +633,7 @@ namespace ATI.Loyalty.WebApp
 
             if (adGroupList != null && adGroupList.Any())
             {
-                List<string> lstADGroups = objSessionInfo.ADGroups.ToString().Split(',').ToList();
+                List<string> lstADGroups = objSessionInfo?.ADGroups.ToString().Split(',').ToList();
                 if (lstADGroups != null && lstADGroups.Any())
                 {
                     foreach (var groupName in lstADGroups)

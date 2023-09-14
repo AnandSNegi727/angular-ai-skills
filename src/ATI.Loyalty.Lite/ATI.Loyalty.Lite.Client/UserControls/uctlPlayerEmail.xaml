@@ -47,18 +47,10 @@
                         <ComboBox Name="StatusComboBox" Grid.Row="3" Grid.Column="1" Height="25" Width="225" Margin="10,5,0,0" Background="White" HorizontalAlignment="Left" VerticalAlignment="Center" DropDownClosed="StatusComboBox_DropDownClosed"></ComboBox>
                         <Label x:Name="lblhidnvalue" Visibility="Hidden"></Label>
                         <Label x:Name="labelDelete" Grid.Row="0" Grid.Column="3" FontSize="10px" FontWeight="Bold" Height="22" Width="80" Content="Delete" Visibility="Visible" HorizontalAlignment="Left" MouseLeftButtonDown="labelDelete_MouseLeftButtonDown" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="Black" Foreground="White"  HorizontalContentAlignment="Center"  />
-                        <Button Name="VerifiedBtn" Grid.Column="2" Visibility="Collapsed" ToolTip="Verified" Margin="85,0,0,0" Height="22" Width="20" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White">
-                            <Button.Background>
-                                <ImageBrush Stretch="UniformToFill" ImageSource="/ATI.Loyalty.Lite.Client;component/Images/verifiedbtn.png"></ImageBrush>
-                            </Button.Background>
-                        </Button>
+                        <Image Name="VerifiedImg" Visibility="Collapsed" Source="/ATI.Loyalty.Lite.Client;component/Images/tick.png"  Grid.Column="2" ToolTip="Verified" Margin="85,0,0,0" Height="22" Width="20" HorizontalAlignment="Left" VerticalAlignment="Center" />
                         <Label x:Name="VerifiedLbl" Grid.Row="0" Grid.Column="2" FontSize="10px" FontWeight="Bold" Margin="105,0,0,0" Height="22" Width="80" Content="Verified" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="Green"/>
-                        <Button Name="NotVerifiedBtn" Grid.Column="2" Visibility="Collapsed" ToolTip ="Not Verified" Margin="85,0,0,0" Height="22" Width="20" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White">
-                            <Button.Background>
-                                <ImageBrush Stretch="UniformToFill" ImageSource="/ATI.Loyalty.Lite.Client;component/Images/unverifiedbtn.png"></ImageBrush>
-                            </Button.Background>
-                        </Button>
-                        <Label x:Name="NotVerifiedLbl" Grid.Row="0" Grid.Column="2" FontSize="10px" FontWeight="Bold" Margin="105,0,0,0" Height="22" Width="80" Content="Not Verified" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="Red"/>
+                        <Image Name="NotVerifiedImg" Visibility="Collapsed" Source="/ATI.Loyalty.Lite.Client;component/Images/cross2.png"  Grid.Column="2" ToolTip="Not Verified" Margin="85,0,0,0" Height="22" Width="20" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                        <Label x:Name="NotVerifiedLbl" Grid.Row="0" Grid.Column="2" FontSize="10px" FontWeight="Bold" Margin="105,0,0,0" Height="22" Width="80" Content="Not Verified" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#dc3545"/>
                         <Label Name="lblTypeRequired" Grid.Row="1" Grid.Column="2" Content="Required" FontWeight="Bold" Foreground="#ff0000" HorizontalAlignment="Left" VerticalAlignment="Center"></Label>
                         <Label Name="lblEmailTypeRequired" Grid.Row="2" Grid.Column="2" Content="Required" FontWeight="Bold" Foreground="#ff0000" HorizontalAlignment="Left" VerticalAlignment="Center"></Label>
                         <Label Name="lblStatusRequired" Grid.Row="3" Grid.Column="2" Content="Required" FontWeight="Bold" Foreground="#ff0000" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="Hidden"></Label>

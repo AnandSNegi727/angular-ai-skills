@@ -324,15 +324,17 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     {
                         case (byte)ContactVerificationStatusEnum.VERIFIED:
                             ContactStatusButton.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
-                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status.StatusDesc;
+                            ContactStatusLbl.Text = status.StatusDesc;
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactVerificationConstant.VerifedToolTip;
                             ContactStatusLbl.ForeColor = System.Drawing.Color.Green;
                             break;
                         
                         default:
                             ContactStatusButton.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
                             status = contactVerificationStatuses.Where(x => x.Id == Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED)).FirstOrDefault();
-                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactStatusLbl.Text = status != null ? status.StatusDesc : ContactVerificationConstant.UnVerifiedToolTip;
-                            ContactStatusLbl.ForeColor = System.Drawing.Color.Red;
+                            ContactStatusLbl.Text = status != null ? status.StatusDesc : ContactVerificationConstant.NotVerifed;
+                            ContactStatusButton.ToolTip = ContactStatusLbl.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                            ContactStatusLbl.ForeColor = System.Drawing.ColorTranslator.FromHtml("#dc3545");
                             break;
                     }                                        
                 }
@@ -519,7 +521,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 objPlayerEmail.OptIn = chkOptIn.Checked;
                 objPlayerEmail.Preferred = rbtPerferred.Checked;
                 objPlayerEmail.EmailTypeId = Convert.ToInt64(ddlEmailType.SelectedValue);
-                objPlayerEmail.EmailTypeDesc = ddlEmailType.SelectedItem.Text;
+                string EmailTypeDesc = GetEmailTypeName(objPlayerEmail.EmailTypeId);
+                objPlayerEmail.EmailTypeDesc = string.IsNullOrWhiteSpace(EmailTypeDesc) ? ddlEmailType.SelectedItem.Text : EmailTypeDesc;
                 objPlayerEmail.EmailAddress = txtEmailAddress.Text;
                 objPlayerEmail.ContactStatusTypeID = Convert.ToInt64(ddlStatus.SelectedValue);               
             }
@@ -528,6 +531,24 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
             return objPlayerEmail;
+        }
+
+        public string GetEmailTypeName(long EmailTypeId)
+        {
+            string EmailTypeDesc = string.Empty;
+            DataSet emailTypeDSet = (DataSet)ViewState[GlobalConstants.EMAIL_TYPE];
+            if (emailTypeDSet.HasData())
+            {
+                var rowCol = emailTypeDSet.Tables[0].AsEnumerable();
+                var SelectedValue = (from r in rowCol
+                                     where r.Field<System.Int64>(GlobalConstants.EMAIL_TYPE_ID) == EmailTypeId
+                                     select r).FirstOrDefault();
+                if (SelectedValue != null)
+                {
+                    EmailTypeDesc = DBUtil.Parse<string>(SelectedValue[GlobalConstants.EMAIL_TYPE_DESC]).ToString();
+                }
+            }
+            return EmailTypeDesc;
         }
 
     }

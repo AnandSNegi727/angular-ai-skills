@@ -197,7 +197,8 @@ namespace ATI.Loyalty.WebApp
                     }
                     if (transaction.TransactionTypeName == BucketTransactionType.NCEPIn.Description()
                         || transaction.TransactionTypeName == BucketTransactionType.NCEPOut.Description()
-                        || transaction.TransactionTypeName == BucketTransactionType.Reward.ToString())
+                        || transaction.TransactionTypeName == BucketTransactionType.Reward.ToString()
+                        || transaction.TransactionTypeName == BucketTransactionType.Void.ToString())
                     {
                         if (transaction.MachineID != null 
                             && !transaction.Property.Contains($"{ASSET_NUMBER}-{transaction.MachineID}"))

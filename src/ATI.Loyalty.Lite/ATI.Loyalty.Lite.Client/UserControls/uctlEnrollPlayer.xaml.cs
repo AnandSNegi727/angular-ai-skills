@@ -672,7 +672,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 #region " Addres/Email Verification Started "
 
-                if (IsContactVerificationEnabled(address, emails)) return false;
+                if (IsContactVerificationEnabled()) return false;
 
                 #endregion
 
@@ -3268,7 +3268,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         }
 
 
-        private bool IsContactVerificationEnabled(List<uctlPlayerAddress> addresses, List<uctlPlayerEmail> emails)
+        public bool IsContactVerificationEnabled()
         {
             bool isEnabled = false;
             try
@@ -3277,14 +3277,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (enableContactVerification != null
                     && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
                 {
+                    var addresses = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();                    
+                    var emails = stkpnlEmailAddress.Children.OfType<uctlPlayerEmail>().ToList();
+
                     List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
                     addresses.ForEach(x =>
                     {
-                        var isChanged = x.IsAddressChanged(ClientManager.AccountDetails.PlayerId);
-                        var addr = x.GetAddress(x.Name);
-                        var isVerified = addr.ContactVerificationStatusID == (byte)ContactVerificationStatusEnum.VERIFIED;
+                        var isChanged = true;
+                        if(ClientManager.EnrollmentMode == EditMode && x.HdnAddressPrimaryID > 0)
+                            isChanged = x.IsAddressChanged(ClientManager.AccountDetails.PlayerId);
+                        var addr = x.GetAddress(x.Name);                        
 
-                        if (x.IsVisible && !string.IsNullOrWhiteSpace(addr.Address1) && ((addr != null && !isVerified) || isChanged))
+                        if (x.IsVisible && !(string.IsNullOrWhiteSpace(addr.Address1) && string.IsNullOrWhiteSpace(addr.Address2)) && isChanged)
                         {
                             playerAddresses.Add(addr);
                         }
@@ -3295,18 +3299,19 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         if (!string.IsNullOrWhiteSpace(x.txtEmailAddress.Text))
                         {
-                            var isEmailChanged = x.IsEmailChanged(ClientManager.AccountDetails.PlayerId);
-                            var pemail = x.GetPlayerEmail(x.Name);
-                            var isEmailVerified = pemail.ContactVerificationStatusID == (byte)ContactVerificationStatusEnum.VERIFIED;
+                            var isEmailChanged = true;
+                            if (ClientManager.EnrollmentMode == EditMode && x.HdnEmailPrimaryID > 0)
+                                isEmailChanged = x.IsEmailChanged(ClientManager.AccountDetails.PlayerId);
+                            var pemail = x.GetPlayerEmail(x.Name);                            
 
-                            if (x.IsVisible && ((pemail != null && !isEmailVerified) || isEmailChanged))
+                            if (x.IsVisible && isEmailChanged)
                             {
                                 playerEmails.Add(pemail);
                             }
                         }
                     });
 
-                    if (playerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !string.IsNullOrEmpty(p.Address1))
+                    if (playerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !(string.IsNullOrEmpty(p.Address1) && string.IsNullOrWhiteSpace(p.Address2)))
                         || playerEmails.Any(e => !e.EmailTypeDesc.IsNullOrEmpty()))
                     {
                         ClientManager.PlayerAddresses = playerAddresses ?? new List<PlayerAddress>();
@@ -3315,11 +3320,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                                             ? Constants.ContactVerificationConstant.ENROLL
                                                             : Constants.ContactVerificationConstant.EDITPATRON;
                         ContactVerificationPopUp.BindContactVerificationGrid();
-                        ContactVerificationPopUp.Visibility = Visibility.Visible;
-                        btnEnrollOnly.IsEnabled = false;
-                        btnEnrollandPrint.IsEnabled = false;
-                        btnCancel.IsEnabled = false;
-                        isEnabled = true;
+                        if(ContactVerificationPopUp.ContactVerificationDataGrid.Items.Count > 0)
+                        {
+                            ContactVerificationPopUp.Visibility = Visibility.Visible;
+                            btnEnrollOnly.IsEnabled = false;
+                            btnEnrollandPrint.IsEnabled = false;
+                            btnCancel.IsEnabled = false;
+                            isEnabled = true;
+                        }                        
                     }
                 }
             }

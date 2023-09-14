@@ -1,5 +1,6 @@
 ﻿using ATI.EAPI.Entities.Verification;
 using ATI.EAPI.Entities.Verification.Constants;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Entity;
@@ -42,6 +43,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             string remarks = string.Empty;
             string errorCode = string.Empty;
+            bool isSelected = false;
 
             if (!ClientManager.PlayerAddresses.IsNullOrEmpty()
                 || !ClientManager.PlayerEmails.IsNullOrEmpty())
@@ -51,19 +53,24 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             List<ContactVerification> contactVerificationList = new List<ContactVerification>();
             if (!ClientManager.PlayerAddresses.IsNullOrEmpty()
-                && ClientManager.PlayerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !string.IsNullOrWhiteSpace(p.Address1)))
+                && ClientManager.PlayerAddresses.Any(p => !p.AddressType.IsNullOrEmpty() && !(string.IsNullOrWhiteSpace(p.Address1) && string.IsNullOrWhiteSpace(p.Address2))))
             {
                 foreach (var address in ClientManager.PlayerAddresses)
                 {
-                    contactVerificationList.Add(new ContactVerification()
+                    var contactVerification = new ContactVerification()
                     {
                         ReferenceID = address.ControlName,
                         Type = address.AddressType,
                         CurrentAddress = GetCurrentAddress(address).ToString(),
-                        SuggestedAddress = GetSuggestedAddress(address.ControlName, out remarks, out errorCode).ToString(),
+                        SuggestedAddress = GetSuggestedAddress(address.ControlName, out remarks, out errorCode, out isSelected).ToString(),
                         Remarks = remarks,
-                        ResultCode = errorCode
-                    });
+                        ResultCode = errorCode,
+                        IsSelected = isSelected
+                    };
+                    if (!(errorCode.Contains(VerificationErrorCode.NonSupportedCountry) && ClientManager.PlayerEmails.IsNullOrEmpty()))
+                    {
+                        contactVerificationList.Add(contactVerification);
+                    }                    
                 }
             }
 
@@ -78,9 +85,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ReferenceID = email.ControlName,
                         Type = email.EmailTypeDesc,
                         CurrentAddress = email.EmailAddress,
-                        SuggestedAddress = GetSuggestedEmail(email.ControlName, out remarks, out errorCode),
+                        SuggestedAddress = GetSuggestedEmail(email.ControlName, out remarks, out errorCode, out isSelected),
                         Remarks = remarks,
                         ResultCode = errorCode,
+                        IsSelected = isSelected
                     });
                 }
             }
@@ -96,8 +104,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        private string GetSuggestedEmail(string controlName, out string remarks, out string resultCode)
+        private string GetSuggestedEmail(string controlName, out string remarks, out string resultCode, out bool isSelected)
         {
+            isSelected = false;
             string verifiedEmail = string.Empty;
             remarks = resultCode = string.Empty;
             if (ClientManager.ContactVerificationResponses.IsNullOrEmpty()) return verifiedEmail;
@@ -107,10 +116,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             var verifiedContactResponse = ClientManager.ContactVerificationResponses.Count > 1 && !string.IsNullOrEmpty(controlName)
                                            ? ClientManager.ContactVerificationResponses.FirstOrDefault(v => v.VerificationResponse.RefrenceNumber.Contains(controlName))
                                            : ClientManager.ContactVerificationResponses.FirstOrDefault();
+            if (verifiedContactResponse != null)
+            {
+                ProcessResponseMessageAndRemark(out remarks, out resultCode, ref isSelected, ref verifiedEmail, verifiedContactResponse);
+            }
+            return verifiedEmail;
+        }
 
-            if (verifiedContactResponse != null
-                && verifiedContactResponse.Success
-                && !string.IsNullOrWhiteSpace(verifiedContactResponse.VerificationResponse.Email))
+        private void ProcessResponseMessageAndRemark(out string remarks, out string resultCode, ref bool isSelected, ref string verifiedEmail, ContactVerificationResponse verifiedContactResponse)
+        {
+            if (verifiedContactResponse.Success
+                                && !string.IsNullOrWhiteSpace(verifiedContactResponse.VerificationResponse.Email))
             {
                 List<string> errorCodes = GetResultCode(verifiedContactResponse.VerificationResponse, EMAIL_CONTROL_SHORT_NAME);
                 if (errorCodes.Any(e => e.Equals(VerificationErrorCode.EmailError)))
@@ -125,6 +141,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     verifiedEmail = verifiedContactResponse.VerificationResponse.Email;
                     remarks = GetRemarks(string.Join(",", errorCodes));
                     resultCode = string.Join(",", errorCodes);
+                    isSelected = CheckBoxSelection(errorCodes);
                 }
             }
             else
@@ -132,7 +149,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 resultCode = verifiedContactResponse.ErrorCode;
                 remarks = verifiedContactResponse.ErrorMessage;
             }
-            return verifiedEmail;
         }
 
         private static StringBuilder GetCurrentAddress(PlayerAddress address)
@@ -149,8 +165,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return contactBuilder;
         }
 
-        private StringBuilder GetSuggestedAddress(string controlName, out string remarks, out string resultCode)
+        private StringBuilder GetSuggestedAddress(string controlName, out string remarks, out string resultCode, out bool isSelected)
         {
+            isSelected = false;
             remarks = resultCode = string.Empty;
             StringBuilder contactBuilder = new StringBuilder();
             if (ClientManager.ContactVerificationResponses.IsNullOrEmpty()) return contactBuilder;
@@ -161,10 +178,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             var verifiedContactResponse = ClientManager.ContactVerificationResponses.Count > 1 && !string.IsNullOrEmpty(controlName)
                 ? ClientManager.ContactVerificationResponses.Where(v => v.VerificationResponse.RefrenceNumber.Contains(controlName))?.FirstOrDefault()
                 : ClientManager.ContactVerificationResponses.FirstOrDefault();
+            if (verifiedContactResponse != null)
+            {
+                ProcessAddressResponseAndRemark(ref remarks, ref resultCode, ref isSelected, ref contactBuilder, verifiedContactResponse);
+            }
+            return contactBuilder;
+        }
 
-            if (verifiedContactResponse != null
-                && verifiedContactResponse.Success
-                && verifiedContactResponse.VerificationResponse.Address != null)
+        private void ProcessAddressResponseAndRemark(ref string remarks, ref string resultCode, ref bool isSelected, ref StringBuilder contactBuilder, ContactVerificationResponse verifiedContactResponse)
+        {
+            if (verifiedContactResponse.Success)
             {
                 var verifiedContact = verifiedContactResponse?.VerificationResponse;
                 if (verifiedContact != null)
@@ -181,15 +204,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     else
                     {
                         var address = verifiedContact.Address;
-                        if (!string.IsNullOrWhiteSpace(address.Address1)) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
-                        if (!string.IsNullOrWhiteSpace(address.Address2)) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
-                        if (!string.IsNullOrWhiteSpace(address.City)) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
-                        if (!string.IsNullOrWhiteSpace(address.StateFullName)) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
-                        if (!string.IsNullOrWhiteSpace(address.Country)) { contactBuilder.Append($"{nameof(address.Country)} - {GetCountry(address.Country).CountryName}").AppendLine(); }
-                        if (!string.IsNullOrWhiteSpace(address.PostalCode)) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
-                        remarks = GetRemarks(string.Join(",", errorCodes));
-                        resultCode = string.Join(",", errorCodes);
+                        if (address != null)
+                        {
+                            if (!string.IsNullOrWhiteSpace(address.Address1)) { contactBuilder.Append($"{nameof(address.Address1)} - {address.Address1}").AppendLine(); }
+                            if (!string.IsNullOrWhiteSpace(address.Address2)) { contactBuilder.Append($"{nameof(address.Address2)} - {address.Address2}").AppendLine(); }
+                            if (!string.IsNullOrWhiteSpace(address.City)) { contactBuilder.Append($"{nameof(address.City)} - {address.City}").AppendLine(); }
+                            if (!string.IsNullOrWhiteSpace(address.StateFullName)) { contactBuilder.Append($"{nameof(address.State)} - {address.StateFullName}").AppendLine(); }
+                            if (!string.IsNullOrWhiteSpace(address.Country)) { contactBuilder.Append($"{nameof(address.Country)} - {GetCountry(address.Country).CountryName}").AppendLine(); }
+                            if (!string.IsNullOrWhiteSpace(address.PostalCode)) { contactBuilder.Append($"ZipCode - {address.PostalCode}").AppendLine(); }
+                        }
                     }
+
+                    remarks = GetRemarks(string.Join(",", errorCodes));
+                    resultCode = string.Join(",", errorCodes);
+                    isSelected = CheckBoxSelection(errorCodes);
                 }
             }
             else
@@ -197,12 +225,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 remarks = verifiedContactResponse.ErrorMessage;
                 resultCode = verifiedContactResponse.ErrorCode;
             }
-            return contactBuilder;
         }
 
         private static List<string> GetResultCode(VerificationResponse verifiedContact, string controlName)
         {
-            var errorCodes = verifiedContact.ResultCode.Split(',').ToList();
+            var errorCodes = verifiedContact.ResultCode.Split(',').ToList().Distinct();
             if (errorCodes.Any(a => a.StartsWith(GENERIC_ERROR_CODE)))
             {
                 errorCodes = errorCodes.Where(a => a.StartsWith(GENERIC_ERROR_CODE)).ToList();
@@ -211,7 +238,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 errorCodes = errorCodes?.Where(v => v.StartsWith(controlName))?.ToList();
             }
-            return errorCodes;
+            return errorCodes.ToList();
         }
 
         private static string GetRemarks(string resultCode)
@@ -219,7 +246,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             StringBuilder remarkBuilder = new StringBuilder();
             if (!string.IsNullOrWhiteSpace(resultCode))
             {
-                var remarksCodeList = resultCode.Split(',').ToList();
+                var remarksCodeList = resultCode.Split(',').ToList().Distinct();
                 foreach (var code in remarksCodeList)
                 {
                     var message = VerificationErrorCode.LoyaltyResultCodeMessages.Where(x => x.Key.Equals(code)).FirstOrDefault().Value;
@@ -586,6 +613,25 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
             return zipCode;
+        }
+
+        private bool CheckBoxSelection(List<string> errorCodes)
+        {
+            bool isSelected = false;
+            //Below code will assure that submitted Address/Email is verified 
+            //In this case we will default check the accept check box
+            if (errorCodes != null
+                && errorCodes.Count == 1
+                && errorCodes.Any(x => x.Equals(VerificationErrorCode.AddressSuccess)
+                || x.Equals(VerificationErrorCode.EmailSuccess)))
+            {
+                isSelected = true;
+            }
+            else
+            {
+                isSelected = false;
+            }
+            return isSelected;
         }
     }
 }

@@ -64,7 +64,7 @@
       <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-19-Daily\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
     <Reference Include="ATI.EAPI.Entities.Verification, Version=0.1.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.EAPI.Entities.Verification.0.1.0-10-Daily\lib\netstandard2.0\ATI.EAPI.Entities.Verification.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.EAPI.Entities.Verification.0.1.0-11-Daily\lib\netstandard2.0\ATI.EAPI.Entities.Verification.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-29-Daily\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
@@ -619,6 +619,7 @@
     <Content Include="Images\bucket\NotVisibleToUser.jpg" />
     <Content Include="Images\bucket\TierPointBucket.jpg" />
     <Content Include="Images\CardArtImage\Default.png" />
+    <Content Include="Images\cross2.png" />
     <Content Include="Images\DefaultTiers\Copper_small.png" />
     <Content Include="Images\DefaultTiers\Copper.png" />
     <Content Include="Images\DefaultTiers\Diamond_small.png" />
@@ -3226,11 +3227,8 @@
     <Content Include="SystemHealthMonitor.aspx" />
     <Content Include="TempHostImages\ReadMe.txt" />
     <Content Include="ucAVCriteria.ascx" />
-    <Content Include="UCConfig\ucExchangeMatchPlay.ascx" />
-    <Content Include="UCConfig\ucExchangeComp.ascx" />
     <Content Include="UCConfig\ucExchangeDefinition.ascx" />
     <Content Include="UCConfig\ucExchangeFreeTableBet.ascx" />
-    <Content Include="UCConfig\ucExchangeSlotPlay.ascx" />
     <Content Include="ucDashboardAchiever.ascx" />
     <Content Include="ucDiscretionartyCompMatrixTier.ascx" />
     <Content Include="UnlinkPlayer_Popup.aspx" />
@@ -5429,25 +5427,11 @@
     <Compile Include="ucAVCriteria.ascx.designer.cs">
       <DependentUpon>ucAVCriteria.ascx</DependentUpon>
     </Compile>
-    <Compile Include="UCConfig\ucExchangeMatchPlay.ascx.cs">
-      <DependentUpon>ucExchangeMatchPlay.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeMatchPlay.ascx.designer.cs">
-      <DependentUpon>ucExchangeMatchPlay.ascx</DependentUpon>
-    </Compile>
     <Compile Include="UCConfig\pngOffViewer.ashx.cs">
       <DependentUpon>pngOffViewer.ashx</DependentUpon>
     </Compile>
     <Compile Include="UCConfig\pngOnViewer.ashx.cs">
       <DependentUpon>pngOnViewer.ashx</DependentUpon>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeComp.ascx.cs">
-      <DependentUpon>ucExchangeComp.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeComp.ascx.designer.cs">
-      <DependentUpon>ucExchangeComp.ascx</DependentUpon>
     </Compile>
     <Compile Include="UCConfig\ucExchangeDefinition.ascx.cs">
       <DependentUpon>ucExchangeDefinition.ascx</DependentUpon>
@@ -5462,13 +5446,6 @@
     </Compile>
     <Compile Include="UCConfig\ucExchangeFreeTableBet.ascx.designer.cs">
       <DependentUpon>ucExchangeFreeTableBet.ascx</DependentUpon>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeSlotPlay.ascx.cs">
-      <DependentUpon>ucExchangeSlotPlay.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UCConfig\ucExchangeSlotPlay.ascx.designer.cs">
-      <DependentUpon>ucExchangeSlotPlay.ascx</DependentUpon>
     </Compile>
     <Compile Include="ucDashboardAchiever.ascx.cs">
       <DependentUpon>ucDashboardAchiever.ascx</DependentUpon>

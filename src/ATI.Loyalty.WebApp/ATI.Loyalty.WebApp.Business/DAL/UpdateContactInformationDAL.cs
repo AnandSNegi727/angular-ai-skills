@@ -49,6 +49,7 @@ namespace ATI.Loyalty.WebApp.Business
             db.AddInParameter(dbCommand, "@authorizerID", DbType.String, email.authorizerID);
             db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusId", DbType.Byte, email.ContactVerificationStatusId);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION);
             try
             {
                 emailId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
@@ -86,7 +87,7 @@ namespace ATI.Loyalty.WebApp.Business
             db.AddInParameter(dbCommand, "@authorizerID", DbType.String, email.authorizerID);
             db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusId", DbType.Byte, email.ContactVerificationStatusId);
-
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION);
             try
             {
                 emailId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
@@ -277,7 +278,7 @@ namespace ATI.Loyalty.WebApp.Business
             db.AddInParameter(dbCommand, "@authorizerID", DbType.String, address.authorizerID);
             db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusId", DbType.Byte, address.ContactVerificationStatusId);
-
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION);
             if (address.IsTempAddress)
             {
                 db.AddInParameter(dbCommand, "@IsTemporary", DbType.String, address.IsTempAddress);
@@ -330,6 +331,7 @@ namespace ATI.Loyalty.WebApp.Business
             db.AddInParameter(dbCommand, "@authorizerID", DbType.String, address.authorizerID);
             db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
             db.AddInParameter(dbCommand, "@ContactVerificationStatusId", DbType.Byte, address.ContactVerificationStatusId);
+            db.AddInParameter(dbCommand, "@EnableContactVerificationFlag", DbType.Boolean, StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION);
 
             if (address.IsTempAddress)
             {

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace ATI.Loyalty.WebApp.Entity
 {
+    [Serializable]
     public class ContactVerification
     {
         public string ReferenceNumber { get; set; }

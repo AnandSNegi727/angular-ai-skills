@@ -18,7 +18,7 @@
                             <h3 class="card-title"><%= Localize("PLAYER_GROUPS") %></h3>
                             <div class="card-tools">
                                 <button type="button" class="btn btn-tool" data-card-widget="maximize">
-                                    <i class="fas fa-expand"></i>
+                                    <em class="fas fa-expand"></em>
                                 </button>
                             </div>
                         </div>

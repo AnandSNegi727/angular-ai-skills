@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Windows.Data;
 using ATI.EAPI.Entities.Verification.Constants;
 using ATI.Loyalty.Lite.Entity;
@@ -13,7 +15,7 @@ namespace ATI.Loyalty.Lite.Client.Converter
             object isEnabled = false;
             if (value != null)
             {
-                string[] errorCodes = value.ToString().Split(',');
+                IEnumerable<string> errorCodes = value.ToString().Split(',').ToList().Distinct();              
                 foreach (string errorCode in errorCodes)
                 {
                     if (errorCode == VerificationErrorCode.InvalidAddress

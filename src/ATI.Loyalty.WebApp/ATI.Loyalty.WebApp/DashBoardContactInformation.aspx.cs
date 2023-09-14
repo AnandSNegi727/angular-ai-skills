@@ -216,16 +216,19 @@ namespace ATI.Loyalty.WebApp
                     try
                     {
                         var contactVerificationStatus = (ImageButton)rec.Items[10]?.FindControl("ContactStatusButton");
-                        if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION && contactVerificationStatus != null
-                            && Convert.ToInt16(listPlayerAdd[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                        if (contactVerificationStatus != null) 
                         {
-                            contactVerificationStatus.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
-                            contactVerificationStatus.ToolTip = ContactVerificationConstant.VerifedToolTip;
-                        }
-                        else
-                        {
-                            contactVerificationStatus.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
-                            contactVerificationStatus.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                            if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION     
+                                && Convert.ToInt16(listPlayerAdd[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                            {
+                                contactVerificationStatus.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
+                                contactVerificationStatus.ToolTip = ContactVerificationConstant.VerifedToolTip;
+                            }
+                            else
+                            {
+                                contactVerificationStatus.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
+                                contactVerificationStatus.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                            }
                         }
                     }
                     catch (Exception ex)
@@ -247,16 +250,19 @@ namespace ATI.Loyalty.WebApp
                     try
                     {
                         var contactVerificationStatus = (ImageButton)rec.Items[5].FindControl("ContactStatusButton");
-                        if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION && contactVerificationStatus != null
-                            && Convert.ToInt16(listPlayerEmail[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                        if (contactVerificationStatus != null)
                         {
-                            contactVerificationStatus.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
-                            contactVerificationStatus.ToolTip = ContactVerificationConstant.VerifedToolTip;
-                        }
-                        else
-                        {
-                            contactVerificationStatus.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
-                            contactVerificationStatus.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                            if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION    
+                                && Convert.ToInt16(listPlayerEmail[rec.Index].ContactVerificationStatusId) == Convert.ToInt16(ContactVerificationStatusEnum.VERIFIED))
+                            {
+                                contactVerificationStatus.ImageUrl = ContactVerificationConstant.VerifiedIconPath;
+                                contactVerificationStatus.ToolTip = ContactVerificationConstant.VerifedToolTip;
+                            }
+                            else
+                            {
+                                contactVerificationStatus.ImageUrl = ContactVerificationConstant.UnVerifiedIconPath;
+                                contactVerificationStatus.ToolTip = ContactVerificationConstant.UnVerifiedToolTip;
+                            }
                         }
                     }
                     catch (Exception ex)

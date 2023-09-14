@@ -141,6 +141,8 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// Not Applicable
         /// </summary>
         private const string NOT_APPLICABLE = "N/A";
+
+        private const string YES = "Y";
         #endregion
 
         private static List<EbBucketStore.Currencies> _currencyCollection;
@@ -6315,7 +6317,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteService.UpdateContactInformationAddress(address);
+                result = ATILoyaltyLiteService.UpdateContactInformationAddress(address, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -6335,7 +6337,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteService.InsertContactInformationAddress(address);
+                result = ATILoyaltyLiteService.InsertContactInformationAddress(address, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -6343,6 +6345,19 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             return result;
         }
+
+        private static bool GetEnableContactVerification()
+        {
+            bool isEnabled = false;
+            var enableContactVerification = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(Constants.ContactVerificationConstant.ENABLECONTACTVERIFICATION));
+            if (enableContactVerification != null
+                && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
+            {
+                isEnabled = true;
+            }
+            return isEnabled;
+        }
+
         /// <summary>
         /// Updates the contact information email.
         /// </summary>
@@ -6355,7 +6370,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteService.UpdateContactInformationEmail(email);
+                result = ATILoyaltyLiteService.UpdateContactInformationEmail(email, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -6375,7 +6390,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteService.InsertContactInformationEmail(email);
+                result = ATILoyaltyLiteService.InsertContactInformationEmail(email, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -7379,7 +7394,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long addressId = 0;
             try
             {
-                addressId = ATILoyaltyLiteService.UpdateAddress(address);
+                addressId = ATILoyaltyLiteService.UpdateAddress(address, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -7400,7 +7415,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long addressId = 0;
             try
             {
-                addressId = ATILoyaltyLiteService.InsertAddress(address);
+                addressId = ATILoyaltyLiteService.InsertAddress(address, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -7555,7 +7570,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long emailId = 0;
             try
             {
-                emailId = ATILoyaltyLiteService.UpdateEmail(email);
+                emailId = ATILoyaltyLiteService.UpdateEmail(email, GetEnableContactVerification());
             }
             catch (Exception ex)
             {
@@ -7576,7 +7591,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             long emailId = 0;
             try
             {
-                emailId = ATILoyaltyLiteService.InsertEmail(email);
+                emailId = ATILoyaltyLiteService.InsertEmail(email, GetEnableContactVerification());
             }
             catch (Exception ex)
             {

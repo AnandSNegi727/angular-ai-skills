@@ -825,6 +825,31 @@
                                                         </td>
                                                     </tr>
                                                 </ItemTemplate>
+
+                                                <AlternatingItemTemplate>
+                                                    <tr>
+                                                        <td>
+                                                            <asp:Label runat="server" ID="CriteriaID" Visible="false" Width="0px"
+                                                                Text='<%# Eval("CriteriaID") %>' />
+
+                                                            <asp:Label runat="server" ID="Label4" 
+                                                                Text='<%# Eval("CriteriaType") %>' />
+                                                        </td>
+                                                        <td>
+                                                            <asp:TextBox runat="server" ID="CriteriaValue" CssClass="form-control form-control-sm"
+                                                                Text='<%# Eval("CriteriaValue") %>' />
+                                                            <asp:DropDownList runat="server" CssClass="form-control form-control-sm searchable" ID="cboCriteria"
+                                                                DataSource='<%# GetOptions( Eval("CriteriaID")) %>' DataTextField="CriteriaValue" DataValueField="CriteriaID">
+                                                            </asp:DropDownList>
+
+                                                        </td>
+                                                        <td>
+                                                            <asp:LinkButton ID="ImageButton2" runat="server" CssClass="btn btn-tool bg-danger" CommandName="Delete" CommandArgument='<%#Eval("CriteriaID") %>' ToolTip="Delete">
+                                                                        <em class="fa fa-trash"></em>     
+                                                            </asp:LinkButton>
+                                                        </td>
+                                                    </tr>
+                                                </AlternatingItemTemplate>
                                                 <FooterTemplate>
                                                     </table>
                                                 </FooterTemplate>

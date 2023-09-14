@@ -305,7 +305,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                         GroupName = Groups[rowIndex - 1].GroupName,
                     });
                     CopiedGroups = copiedGroups.DistinctBy(x => x.GroupMasterID).ToList();
-                    Groups = Groups;
                     if (!Groups[rowIndex - 1].Active)
                     {
                         SelectedGroups.RemoveAll(x => x.GroupMasterID == Groups[rowIndex - 1].GroupMasterID);

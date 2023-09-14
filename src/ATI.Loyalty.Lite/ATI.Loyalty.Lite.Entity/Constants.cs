@@ -24,6 +24,8 @@ namespace ATI.Loyalty.Lite.Entity
             public const string ENABLECONTACTVERIFICATION = "ENABLECONTACTVERIFICATION";
             public const string API_ERROR_GENERIC_MSSAGE = "Service Unavailable";
             public const string API_ERROR_GENERIC_CODE = "G";
+            public const string VerifedToolTip = "Verified by external provider";
+            public const string UnVerifiedToolTip = "Not verified by external provider";
         }
 
         public static class AppConstant
