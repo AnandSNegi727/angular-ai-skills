@@ -733,7 +733,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, true, true, (long)OverRideType.AdjustCorporateRewardBalance);
                     List<PlayerCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerCompTransactionDetail>>(playerTransactionDetail.ToString());
-                    uc_RedemptionTransactionPopup.BindCompModal(detail[0], DataPrecision, CurrencySymbol, InterfaceName, row.InitiatorStatus, IsNumericBucket, NumericBucketCoversionRate, NumericBucketCurrencySymbol);
+                    uc_RedemptionTransactionPopup.BindCompModal(detail[0], DataPrecision, CurrencySymbol, InterfaceName, row.InitiatorStatus, IsNumericBucket, NumericBucketCoversionRate, NumericBucketCurrencySymbol, selectedRow);
                 }
             }
         }    

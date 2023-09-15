@@ -1,5 +1,6 @@
 using System;
 using System.Web.UI;
+using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Shared.Enum;
@@ -41,15 +42,12 @@ namespace ATI.Loyalty.WebApp.UserControls
         }        
 
         protected void Page_Load(object sender, EventArgs e)
-        {
-            if (!IsPostBack)
-            {
-            }
+        {            
         }
 
         #region Redemption popup 
 
-        public void BindCompModal(PlayerCompTransactionDetail detail, short dataPrecision, string currencySymbol, string interfaceName, string initiatorStatus, bool isNumericBucket, decimal numericBucketCoversionRate, string numericBucketCurrencySymbol)
+        public void BindCompModal(PlayerCompTransactionDetail detail, short dataPrecision, string currencySymbol, string interfaceName, string initiatorStatus, bool isNumericBucket, decimal numericBucketCoversionRate, string numericBucketCurrencySymbol, GridViewRow gridViewRow)
         {
             DataPrecision = dataPrecision;
             CurrencySymbol = currencySymbol;
@@ -94,7 +92,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 lblActualIssuedAmount.Visible = lblActualRedeemedAmount.Visible = lblActualCompRemaining.Visible = lblActualCostToPlayer.Visible = true;
                 lblActualIssuedAmount.Text = lblActualRedeemedAmount.Text = lblActualCompRemaining.Text = lblActualCostToPlayer.Text = string.Empty;
-                string formattedIssuedAmount = string.Empty; // (viewRow.FindControl("lblActualCompValue") as Label)?.ToolTip;
+                string formattedIssuedAmount = gridViewRow.Cells[5].Text;
                 if (formattedIssuedAmount == Localize("NotApplicableText"))
                 {
                     lblActualIssuedAmount.Visible = false;
@@ -137,10 +135,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 txtCompValue.AddCssClass("text-align-right");
                 lblActualIssuedAmount.Visible = lblActualRedeemedAmount.Visible = lblActualCompRemaining.Visible = lblActualCostToPlayer.Visible = false;
             }
-
-            GetFormatedBalance(detail.CompValue ?? 0, out string compAmount, out string formatedCompAmount);
+            
             txtIssuedAmount.Text = initiatorStatus.IsIn(TransactionType.Adjustment.ToString(), TransactionInitiatorsEnum.TierBonus.GetDescription())
-                ? compAmount
+                ? gridViewRow.Cells[5].Text
                 : GetFormattedAmount(currencySymbol, Math.Abs(detail.IssuedAmount), dataPrecision);
             txtRedeemedAmount.Text = detail.RedeemedAmount != null ? GetFormattedAmount(currencySymbol, Math.Abs(detail.RedeemedAmount.Value), dataPrecision) : string.Empty;
             txtCompRemaining.Text = GetRemainingComp(detail.TransactionStatus, txtIssuedAmount.Text);
