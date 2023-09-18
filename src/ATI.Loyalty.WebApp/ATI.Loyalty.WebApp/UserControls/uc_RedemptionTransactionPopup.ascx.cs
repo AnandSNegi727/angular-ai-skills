@@ -18,6 +18,22 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string NUMERIC_BUCKET_CONVERION_RATE = "NumericBucketCoversionRate";
         private const string NUMERIC_BUCKET_CURRENCY_SYMBOL = "numericBucketCurrencySymbol";
 
+        enum RowIndex
+        {
+            No = 0,
+            TransactionDateTime = 1,
+            UniversalPlayerID = 2,
+            PropertyName = 3,
+            TransactionType = 4,
+            TransactionAmount = 5,
+            AvailableBalance = 6,
+            Status = 7,
+            TransactionAmountToolTip = 8,
+            AvailableBalanceToolTip = 9,
+            Action = 10,
+            TransactionID = 11
+        };
+
         private short DataPrecision
         {
             get => (ViewState[DATAPRECISION] != null) ? (short)ViewState[DATAPRECISION] : (short)0;
@@ -92,19 +108,19 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 lblActualIssuedAmount.Visible = lblActualRedeemedAmount.Visible = lblActualCompRemaining.Visible = lblActualCostToPlayer.Visible = true;
                 lblActualIssuedAmount.Text = lblActualRedeemedAmount.Text = lblActualCompRemaining.Text = lblActualCostToPlayer.Text = string.Empty;
-                string formattedIssuedAmount = gridViewRow.Cells[5].Text;
+                string formattedIssuedAmount = gridViewRow.Cells[(int)RowIndex.TransactionAmount].Text;
                 if (formattedIssuedAmount == Localize("NotApplicableText"))
                 {
                     lblActualIssuedAmount.Visible = false;
                 }
                 else
                 {
-                    lblActualIssuedAmount.Text = GetFormattedAmount(NumericBucketCurrencySymbol, Math.Abs(detail.IssuedAmount * (isValidInterface ? NumericBucketCoversionRate : 1)), dataPrecision);
+                    lblActualIssuedAmount.Text = FormatUtility.GetFormattedAmount(NumericBucketCurrencySymbol, Math.Abs(detail.IssuedAmount * (isValidInterface ? NumericBucketCoversionRate : 1)), dataPrecision);
                 }
 
                 if (detail.RedeemedAmount != null)
                 {
-                    lblActualRedeemedAmount.Text = GetFormattedAmount(NumericBucketCurrencySymbol, Math.Abs(detail.RedeemedAmount.Value * (isValidInterface ? NumericBucketCoversionRate : 1)), dataPrecision);
+                    lblActualRedeemedAmount.Text = FormatUtility.GetFormattedAmount(NumericBucketCurrencySymbol, Math.Abs(detail.RedeemedAmount.Value * (isValidInterface ? NumericBucketCoversionRate : 1)), dataPrecision);
                 }
                 else
                 {
@@ -137,49 +153,30 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             
             txtIssuedAmount.Text = initiatorStatus.IsIn(TransactionType.Adjustment.ToString(), TransactionInitiatorsEnum.TierBonus.GetDescription())
-                ? gridViewRow.Cells[5].Text
-                : GetFormattedAmount(currencySymbol, Math.Abs(detail.IssuedAmount), dataPrecision);
-            txtRedeemedAmount.Text = detail.RedeemedAmount != null ? GetFormattedAmount(currencySymbol, Math.Abs(detail.RedeemedAmount.Value), dataPrecision) : string.Empty;
+                ? gridViewRow.Cells[(int)RowIndex.TransactionAmount].Text
+                : FormatUtility.GetFormattedAmount(currencySymbol, Math.Abs(detail.IssuedAmount), dataPrecision);
+            txtRedeemedAmount.Text = detail.RedeemedAmount != null ? FormatUtility.GetFormattedAmount(currencySymbol, Math.Abs(detail.RedeemedAmount.Value), dataPrecision) : string.Empty;
             txtCompRemaining.Text = GetRemainingComp(detail.TransactionStatus, txtIssuedAmount.Text);
             txtCostToPlayer.Text = GetCostToPlayerAmount(detail, currencySymbol, dataPrecision);
 
-            txtCompValue.Text = detail.CompValue != null ? GetFormattedAmount(isNumericBucket && isValidInterface ? NumericBucketCurrencySymbol : currencySymbol, Math.Abs(detail.CompValue.Value * detail.CompCount), dataPrecision) : string.Empty;
+            txtCompValue.Text = detail.CompValue != null ? FormatUtility.GetFormattedAmount(isNumericBucket && isValidInterface ? NumericBucketCurrencySymbol : currencySymbol, Math.Abs(detail.CompValue.Value * detail.CompCount), dataPrecision) : string.Empty;
 
             txtIssuedBy.Text = detail.IssuedBy;
             txtRedeemedBy.Text = detail.RedeemedBy;
             txtProperty_Comp.Text = detail.Property;
             txtOutletName_Comp.Text = detail.Outlet;
-            txtExpirationDate.Text = detail.TransactionStatus.Equals("EXPIRED", StringComparison.InvariantCultureIgnoreCase) ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(detail.ExpirationDate.Value.UtcDateTime), localZone).ToString() : string.Empty;
+            txtExpirationDate.Text = detail.TransactionStatus.Equals(TransactionType.Expired.ToString(), StringComparison.InvariantCultureIgnoreCase) ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(detail.ExpirationDate.Value.UtcDateTime), localZone).ToString() : string.Empty;
             txtExpirationDate.Text = detail.ExpirationDate != null ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(detail.ExpirationDate.Value.UtcDateTime), localZone).ToString() : string.Empty;
             txtVoidedBy.Text = detail.VoidedBy;
             txtVoidedDate.Text = detail.VoidedDate != null ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(detail.VoidedDate.Value.UtcDateTime), localZone).ToString() : string.Empty;
 
             txtReason_Comp.Text = detail.Reason;
-            txtComments_Comp.Text = detail.Comment;
-            //txtComment.ToolTip = detail.Comment;
+            txtComments_Comp.Text = detail.Comment;           
 
             string header = Localize("VIEW_DETAIL_HEADER");
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowCompModal('" + header + "');", true);
             upCompModal.Update();
-        }
-
-        private string GetFormattedAmount(string symbol, decimal amount, int precision)
-        {
-            string formattedAmount = string.Empty;
-            decimal value = Convert.ToDecimal(amount);
-            string decimalFormat = $"F{precision}";
-            decimal step = (decimal)Math.Pow(10, Convert.ToDouble(precision));
-            value = (Math.Truncate(step * value)) / step;
-            formattedAmount = string.Format("{0}{1}", symbol?.ToString() ?? string.Empty, value.ToString(decimalFormat));
-            return formattedAmount;
-        }
-
-        private void GetFormatedBalance(decimal balance, out string tooltip, out string formatedBalance)
-        {
-            string formattedValue = FormatUtility.GetFormattedAmount(balance, DataPrecision, CurrencySymbol, IstrimExpected: false);
-            tooltip = formattedValue;
-            formatedBalance = formattedValue.Length > 10 ? formattedValue.Substring(0, 10) + "..." : formattedValue;
-        }
+        }        
 
         private string GetRemainingComp(string transactionStatus, string issuedAmount)
         {
@@ -207,16 +204,16 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (detail.TransactionStatus.ToLower() == TransactionType.Issue.ToString().ToLower()
                 || detail.TransactionStatus.ToLower() == TransactionType.Expired.ToString().ToLower())
             {
-                return GetFormattedAmount(currencySymbol, Math.Abs(detail.IssuedAmount * (isConversionRequired ? NumericBucketCoversionRate : 1)), dataPrecisionValue);
+                return FormatUtility.GetFormattedAmount(currencySymbol, Math.Abs(detail.IssuedAmount * (isConversionRequired ? NumericBucketCoversionRate : 1)), dataPrecisionValue);
             }
             else if (detail.TransactionStatus.ToLower() == TransactionType.Redeem.ToString().ToLower())
             {
-                return GetFormattedAmount(currencySymbol, Math.Abs(detail.RedeemedAmount.Value * (isConversionRequired ? NumericBucketCoversionRate : 1)), dataPrecisionValue);
+                return FormatUtility.GetFormattedAmount(currencySymbol, Math.Abs(detail.RedeemedAmount.Value * (isConversionRequired ? NumericBucketCoversionRate : 1)), dataPrecisionValue);
             }
             else if (detail.TransactionStatus.ToLower() == TransactionType.Void.ToString().ToLower())
             {
                 var amount = detail.RedeemedAmount == null ? detail.IssuedAmount : detail.RedeemedAmount.Value;
-                return GetFormattedAmount(currencySymbol, Math.Abs(amount * (isConversionRequired ? NumericBucketCoversionRate : 1)), dataPrecisionValue);
+                return FormatUtility.GetFormattedAmount(currencySymbol, Math.Abs(amount * (isConversionRequired ? NumericBucketCoversionRate : 1)), dataPrecisionValue);
             }
             else
             {

@@ -687,7 +687,7 @@ namespace ATI.Loyalty.WebApp
             {
                 var transId = Convert.ToInt64(selectedRow.Cells[10].Text);
                 var row = GroupBalances?.Find(x => x.TransactionID == transId);
-                if (string.Equals("Earning", row.TransactionType, StringComparison.InvariantCultureIgnoreCase))
+                if (string.Equals(TransactionTypesEnum.Earning.ToString(), row.TransactionType, StringComparison.InvariantCultureIgnoreCase))
                 {                    
                     var playerEarningTransactions = new List<PlayerEarningTransactions>()
                     {
@@ -705,7 +705,7 @@ namespace ATI.Loyalty.WebApp
                     };
                     uc_EarningTransactionPopup.BindEarningsAndShowPopup(playerEarningTransactions, DataPrecision, CurrencySymbol);
                 }
-                else if(string.Equals("Adjustment", row.TransactionType, StringComparison.CurrentCultureIgnoreCase))
+                else if(string.Equals(TransactionTypesEnum.Adjustment.ToString(), row.TransactionType, StringComparison.CurrentCultureIgnoreCase))
                 {                    
                     object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, false, true, (long)OverRideType.AdjustCorporateRewardBalance);
                     List<PlayerNonCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerNonCompTransactionDetail>>(playerTransactionDetail.ToString());
@@ -723,7 +723,7 @@ namespace ATI.Loyalty.WebApp
                     };                                       
                     uc_AdjustmentTransactionPopup.BindNonCompModalAndShowPopup(adjustmentTransactionUIModel);
                 }
-                else if(string.Equals("Redeem", row.TransactionType, StringComparison.InvariantCultureIgnoreCase))
+                else if(string.Equals(TransactionTypesEnum.Redeem.ToString(), row.TransactionType, StringComparison.InvariantCultureIgnoreCase))
                 {
                     string InterfaceName = String.Empty;
                     List<Ati.Buckets.Models.BO.LoyaltyInterface> lstLoyaltyInterface = objPlayerManager.GetLoyaltyInterfaces();
