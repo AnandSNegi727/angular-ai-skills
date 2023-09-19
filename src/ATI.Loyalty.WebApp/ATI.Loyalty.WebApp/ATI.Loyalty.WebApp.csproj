@@ -91,7 +91,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-25-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-209-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-217-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-23-Daily\lib\netstandard2.0\ATI.Loyalty.PlayerPin.dll</HintPath>
@@ -3261,6 +3261,7 @@
     <Content Include="UserControls\Filters\uc_SingleDate.ascx" />
     <Content Include="UserControls\Filters\uc_Textbox.ascx" />
     <Content Include="UserControls\uc_AddEditCorporateReward.ascx" />
+    <Content Include="UserControls\uc_RedemptionTransactionPopup.ascx" />
     <Content Include="UserControls\uc_AdvanceAwardSearch.ascx" />
     <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
     <Content Include="UserControls\uc_AdjustmentTransactionPopup.ascx" />
@@ -5748,6 +5749,13 @@
     </Compile>
     <Compile Include="UserControls\uc_AddEditCorporateReward.ascx.designer.cs">
       <DependentUpon>uc_AddEditCorporateReward.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_RedemptionTransactionPopup.ascx.cs">
+      <DependentUpon>uc_RedemptionTransactionPopup.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_RedemptionTransactionPopup.ascx.designer.cs">
+      <DependentUpon>uc_RedemptionTransactionPopup.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_AdvanceAwardSearch.ascx.cs">
       <DependentUpon>uc_AdvanceAwardSearch.ascx</DependentUpon>
