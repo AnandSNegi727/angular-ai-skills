@@ -182,13 +182,16 @@ namespace ATI.Loyalty.WebApp
                         dtConfigureBenefits.Columns.Add("GroupName");
                         dtConfigureBenefits.Columns.Add("StartDate");
                         dtConfigureBenefits.Columns.Add("EndDate");
-                        foreach (var group in copiedGroups)
+                        if(copiedGroups != null && copiedGroups.Any())
                         {
-                            for (int i = 0; i < numberOfCopies; i++)
+                            foreach (var group in copiedGroups)
                             {
-                                dtConfigureBenefits.Rows.Add(dtConfigureBenefits.Rows.Count, group.GroupMasterID, group.GroupName + "_" + i.ToString(), string.Empty, string.Empty);
+                                for (int i = 0; i < numberOfCopies; i++)
+                                {
+                                    dtConfigureBenefits.Rows.Add(dtConfigureBenefits.Rows.Count, group.GroupMasterID, group.GroupName + "_" + i.ToString(), string.Empty, string.Empty);
+                                }
                             }
-                        }
+                        }                   
 
                         rptConfigureBenefits.DataSource = dtConfigureBenefits;
                         rptConfigureBenefits.DataBind();

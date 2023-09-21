@@ -1164,6 +1164,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     catch (Exception innerEx)
                     {
+                        Session["IsCloseButton"] = null;
                         Response.Redirect(PLAYERDASHBOARD +
                                            StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out string externalPlayerID) + AMP_PLAYERID +
                                            PlayerId, false);
@@ -1252,6 +1253,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 string externalPlayerID = string.Empty;
+                Session["IsCloseButton"] = null;
                 Response.Redirect(PLAYERDASHBOARD +
                                            StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out externalPlayerID) + AMP_PLAYERID +
                                            PlayerId, false);
@@ -3357,11 +3359,11 @@ namespace ATI.Loyalty.WebApp
                 }
                 
                 if (playerAddresses.Count > 0 || playerEmails.Count > 0)
-                {                                        
+                {
+                    Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT ? ContactVerificationConstant.EDIT : ContactVerificationConstant.ENROLL;
                     uc_ContactVerificationPopup.BindAddressAndEmailInGrid(playerAddresses, playerEmails);
                     if(uc_ContactVerificationPopup.ContactVerifications.Count() > 0 )
-                    {
-                        Session[ContactVerificationConstant.CONTACTVERIFICATIONSOURCE] = Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT ? ContactVerificationConstant.EDIT : ContactVerificationConstant.ENROLL;
+                    {                        
                         uc_ContactVerificationPopup.ShowContactVerification();
                         isEnabled = true;
                         wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
@@ -3620,7 +3622,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         if (isDap())
                             _accessControlManager.insertPlayerAccessLog(DateTime.Now, UniversalPlayerId, (pnlLoginName.Visible && !string.IsNullOrEmpty(txtUserID.Text.Trim())) ? txtUserID.Text : _objSessionInfoPage.LoginName, (pnlLoginName.Visible && !string.IsNullOrEmpty(txtUserID.Text.Trim())) ? SecondaryAuth_DefaultProperty : Convert.ToInt64(Session["DefaultProp"]), "Inactive", false, "Completed : LoyaltyWebApp_EditDappedProfile");
-
+                        Session["IsCloseButton"] = null;
                         Response.Redirect(PLAYERDASHBOARD +
                                                StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out externalPlayerID) + AMP_PLAYERID +
                                                PlayerId, false);
@@ -3893,7 +3895,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (isDap())
                         _accessControlManager.insertPlayerAccessLog(DateTime.Now, UniversalPlayerId, (pnlLoginName.Visible && !string.IsNullOrEmpty(txtUserID.Text.Trim())) ? txtUserID.Text : _objSessionInfoPage.LoginName, (pnlLoginName.Visible && !string.IsNullOrEmpty(txtUserID.Text.Trim())) ? SecondaryAuth_DefaultProperty : Convert.ToInt64(Session["DefaultProp"]), "Inactive", false, "Completed : LoyaltyWebApp_EditDappedProfile");
-
+                    Session["IsCloseButton"] = null;
                     Response.Redirect(PLAYERDASHBOARD +
                                            StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out externalPlayerID) + AMP_PLAYERID +
                                            PlayerId, false);
@@ -4192,6 +4194,7 @@ namespace ATI.Loyalty.WebApp
                         else
                         {
                             string externalPlayerID = string.Empty;
+                            Session["IsCloseButton"] = null;
                             Response.Redirect(PLAYERDASHBOARD +
                                                    StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out externalPlayerID) + AMP_PLAYERID +
                                                    PlayerId, false);
@@ -5264,7 +5267,7 @@ namespace ATI.Loyalty.WebApp
             string externalPlayerID = string.Empty;
             if (Request.QueryString.AllKeys.Contains(MODE))
             {
-
+                Session["IsCloseButton"] = null;
                 Response.Redirect(PLAYERDASHBOARD +
                                                StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out externalPlayerID) + AMP_PLAYERID +
                                                PlayerId, false);

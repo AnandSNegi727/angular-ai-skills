@@ -1738,6 +1738,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD = false;
             objGroupPermissionInfo.DELETEPRIVATEOFFER = false;
             objGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER = false;
+            objGroupPermissionInfo.MANAGEPRIVATEOFFER = false; 
             objGroupPermissionInfo.VOIDPRIVATEAWARD = false;
             objGroupPermissionInfo.VOIDPRIVATEAWARDBATCHUPLOAD = false;
 

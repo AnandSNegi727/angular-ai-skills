@@ -60,6 +60,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// The archived
         /// </summary>
         bool _Archived = false;
+        /// <summary>
+        /// The enrollmentTypeCriteria
+        /// </summary>
+        EnrollmentTypeCriteria enrollmentTypeCriteria = null;
         #endregion
 
         /// <summary>
@@ -83,6 +87,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _Victim = ClientManager.objPlayerSearch.IsPlayerMerged;
             _Deceased = ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId);
             _Archived = ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId);
+            PlayerEnrollmentInfo playerInfo = clientmanager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
+            if (playerInfo.EnrollmentTypeId > 0)
+            {
+                enrollmentTypeCriteria = clientmanager.GetEnrollmentRequiredField(playerInfo.EnrollmentTypeId);
+            }
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
@@ -1017,43 +1026,65 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void AddressxamGrid_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
             Deletebutton.Visibility = Visibility.Collapsed;
-            ValidateAndEnableControlsBasedOnPermissions();
+            ValidateAndEnableControlsBasedOnPermissions(isCellClicked: true);
+            if (AddressxamGrid.Rows.Count == 1 && enrollmentTypeCriteria.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName.ToUpper() == "ADDRESS").IsRequired)
+            {
+                Deletebutton.IsEnabled = false;
+            }
         }
 
         private void EmailxamGrid_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
             Deletebutton.Visibility = Visibility.Visible;
-            ValidateAndEnableControlsBasedOnPermissions();
+            ValidateAndEnableControlsBasedOnPermissions(isCellClicked: true);
+            if (EmailxamGrid.Rows.Count == 1 && enrollmentTypeCriteria.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName.ToUpper() == "EMAIL ADDRESS").IsRequired)
+            {
+                Deletebutton.IsEnabled = false;
+            }
         }
 
         private void PhonexamGrid_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
             Deletebutton.Visibility = Visibility.Visible;
-            ValidateAndEnableControlsBasedOnPermissions();
+            ValidateAndEnableControlsBasedOnPermissions(isCellClicked: true);
+            if (PhonexamGrid.Rows.Count == 1 && enrollmentTypeCriteria.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName.ToUpper() == "TELEPHONE").IsRequired)
+            {
+                Deletebutton.IsEnabled = false;
+            }
         }
 
         private void SocialxamGrid_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
             Deletebutton.Visibility = Visibility.Visible;
-            ValidateAndEnableControlsBasedOnPermissions();
+            ValidateAndEnableControlsBasedOnPermissions(isCellClicked: true);
+            if (SocialxamGrid.Rows.Count == 1 && enrollmentTypeCriteria.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName.ToUpper() == "SOCIAL NETWORK").IsRequired)
+            {
+                Deletebutton.IsEnabled = false;
+            }
         }
 
         private void SMSxamGrid_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
             Deletebutton.Visibility = Visibility.Visible;
-            ValidateAndEnableControlsBasedOnPermissions();
+            ValidateAndEnableControlsBasedOnPermissions(isCellClicked: true);
+            if (SMSxamGrid.Rows.Count == 1 && enrollmentTypeCriteria.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName.ToUpper() == "SMS").IsRequired)
+            {
+                Deletebutton.IsEnabled = false;
+            }
         }
 
-        private void ValidateAndEnableControlsBasedOnPermissions()
+        private void ValidateAndEnableControlsBasedOnPermissions(bool isCellClicked = false)
         {
             ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCONTACTINFORMATION");
             if (function != null && ((CreditOrLimited_Block && SC_EDITCREDITACCOUNT != null) || !CreditOrLimited_Block))
             {
                 Editbutton.Visibility = Deletebutton.Visibility = Addbutton.Visibility = Visibility.Visible;
-                Editbutton.IsEnabled = Deletebutton.IsEnabled = Addbutton.IsEnabled = true;
+                Editbutton.IsEnabled = Addbutton.IsEnabled = true;
+                Deletebutton.IsEnabled = isCellClicked;
             }
             else
             {
+                Deletebutton.Visibility = Visibility.Collapsed;
                 Editbutton.IsEnabled = Deletebutton.IsEnabled = Addbutton.IsEnabled = false;
             }
         }

@@ -13,12 +13,14 @@ using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using System.Transactions;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 
 namespace BUSINESS.DAL
 {
     /// <summary>
     /// CRUD Operation for Event Definition, Schedule, Prize and Criteria Settings and Player WhiteList/BlackList upload
     /// </summary>
+    [ExcludeFromCodeCoverage]
     public class AwardsEventDAL
     {
         #region Variables, Properties & Objects

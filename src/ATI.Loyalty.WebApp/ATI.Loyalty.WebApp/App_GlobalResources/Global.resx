@@ -544,4 +544,7 @@
   <data name="ADD_REMOVE_GROUPS" xml:space="preserve">
     <value>Add/Remove Groups</value>
   </data>
+  <data name="OFFER_DATE_FORMAT_WITH_TIME" xml:space="preserve">
+    <value>MM/dd/yyyy h:mm:ss tt</value>
+  </data>
 </root>

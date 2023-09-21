@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Windows;
 using System.Windows.Threading;
+using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using BulkCardPrint.DAL;
 using BulkCardPrint.Entities;
 using BulkCardPrint.Enum;
-
+using Container = ATI.Loyalty.Common.Container;
 namespace BulkCardPrint
 {
     /// <summary>
@@ -93,13 +95,20 @@ namespace BulkCardPrint
 
                 string spyderServiceUrl;
                 IsSpyderOn = ConfigDAL.GetSpyderConfig(out spyderServiceUrl);
-
+                RegisterDependencies();
             }
             catch (System.Exception)
             {
                 MessageBox.Show("Database not accessible.");
                 App.Current.Shutdown();
             }
+        }
+
+        private static void RegisterDependencies()
+        {
+            string connectionString = ConfigurationManager.ConnectionStrings["LoyaltyDB"].ConnectionString;
+            if (!Container.Unity.IsRegistered<IRepositoryHelper>())
+                Container.Unity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
         }
 
         /// <summary>

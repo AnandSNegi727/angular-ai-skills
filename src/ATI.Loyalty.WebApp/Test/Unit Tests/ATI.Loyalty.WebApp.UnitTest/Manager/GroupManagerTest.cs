@@ -159,7 +159,38 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetGroups_Success()
         {
             //Arrange
-            _dbop.Setup(fake => fake.GetGroups(It.IsAny<GroupDetail>())).Returns(new List<GroupDetail>() { new GroupDetail() {Id = ONE, Name = string.Empty } });
+            _dbop.Setup(fake => fake.GetGroups(It.IsAny<GroupDetail>())).Returns(new List<GroupDetail>() 
+            { 
+                new GroupDetail() 
+                {
+                    Id = ONE, 
+                    Name = string.Empty,
+                    CreatedBy = "User", 
+                    CreatedDate = DateTime.Now, 
+                    UpdatedBy = "User", 
+                    UpdatedDate = DateTime.Now,
+                    Active = true,
+                    GroupDescription = "Group",
+                    PlayerCount = 100,
+                    GroupMultiplier = new GroupMultiplier()
+                    {
+                        ID = 1,
+                        Active = true,
+                        CreatedBy = "User",
+                        CreatedDate = DateTime.Now,
+                        UpdatesBy = "User",
+                        UpdatedDate = DateTime.Now,
+                        Description = "Group",
+                        Basis = 1,
+                        Factor = 1,
+                        Name = "Group"
+                    },
+                    FromDate = DateTime.Now,
+                    PropertyIds = "1",
+                    GroupTypeId = 1, 
+                    ToDate = DateTime.MaxValue
+                } 
+            });
 
             //Act
             List<GroupDetail> groupDetail = _groupManager.GetGroups(new GroupDetail());

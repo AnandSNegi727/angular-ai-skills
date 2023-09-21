@@ -44,6 +44,7 @@ namespace ATI.Loyalty.WebApp
         {
             Session["PlayerSearchSessionData"] = null;
             Session["IsPlayerSearched"] = true;
+            Session["IsCloseButton"] = null;
             Response.Redirect(hdnurl.Value);
         }
         private DataSet ModifySearchResultWithDAPPlan(DataSet ds)
