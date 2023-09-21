@@ -45,7 +45,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_When_GetADGroupLIst_Returns_ValidData()
         {
             //Arrange
-            _dbop.Setup(fake => fake.GetADGroupList(It.IsAny<long>(), It.IsAny<string>())).Returns(new List<ADGroup> { new ADGroup { Name = "Test", ID = 1, Active = true } });
+            _dbop.Setup(fake => fake.GetADGroupList(It.IsAny<long>(), It.IsAny<string>())).Returns(new List<ADGroup> { new ADGroup { Name = "Test", ID = 1, Active = true, CompDollarGuestLimit = 10, CompDollarGuestLimitOverride = true, CompDollarLimit = 10, CompDollarLimitOverride = false, CompDollarNegativeLimit = 10, CompDollarNegativeLimitOverride = false, CompDollarUserLimit = 10, CompDollarUserLimitOverride = false, AdGroupCompLimitXrefID = 1, CompOutlets = new List<OutletInfo>() { new OutletInfo() { ADGroupID = 1, OutletID = 1, OutletName = "Infog"} }, CreatedBy = "User", CreatedDate = DateTime.Now, UpdatedBy = "User", UpdatedDate = DateTime.Now, Global = true } });
             _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
 
             //Act
