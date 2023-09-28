@@ -1043,8 +1043,7 @@ namespace ATI.Loyalty.WebApp
                 string eventName = ViewState[EVENT_NAME].ToString();
                 long propertyID = 0;
                 string propertyName = "";
-                int userid = (int)BucketApiHandler.SessionUserId;
-                int? groupMasterId = null;
+                int userid = (int)BucketApiHandler.SessionUserId;                
                 if (Session[DEFAULT_PROP] != null)
                 {
                     PropertyDetailManager propertyDetailManager = new PropertyDetailManager();
@@ -1079,23 +1078,13 @@ namespace ATI.Loyalty.WebApp
                     ShowAlertMessage(Localize("FULFILLMENT_STATUS") + " " + Localize("UPDATE_SUCCESS"), true);
                 }
                 else if (eventName.Equals(ReturnItems, StringComparison.InvariantCultureIgnoreCase))
-                {
-                    long eventId;
-                    var selectedID = lstEvents.SelectedValue;
-                    Int64.TryParse(selectedID, out eventId);
-                    var ds = _dal.GetPlayerRedeemedEvents(PlayerId);
-                    if (ds != null && ds.Tables.Count > 0)
-                    {
-                        var dataRows = ds.Tables[0].Rows.Cast<DataRow>().FirstOrDefault(x => x.Field<long>(Identity) == eventId);
-                        groupMasterId = dataRows.Field<int>("GroupMasterID");
-                    }
-
+                {                  
                     string _errormessage = string.Empty;
                     _dal.InsertReturnPrize(prizelst, strUserName, propertyName, PlayerId, ref _errormessage);
                     if (string.IsNullOrEmpty(_errormessage))
                     {
                         // Call API for return prize                        
-                        var result = BucketApiHandler.ApiAccess.ReturnPrize(prizelst, PlayerId, propertyID, userid, DateTime.Now, groupMasterId);
+                        var result = BucketApiHandler.ApiAccess.ReturnPrize(prizelst, PlayerId, propertyID, userid, DateTime.Now);
                         if (!string.IsNullOrEmpty(result))
                         {
                             _errormessage = result;
