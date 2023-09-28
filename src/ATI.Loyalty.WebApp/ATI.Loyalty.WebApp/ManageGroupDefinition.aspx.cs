@@ -896,6 +896,7 @@ namespace ATI.Loyalty.WebApp
                     lblMessageGroup.Text = "Group has been deactivated successfully";
                     groupForDeactivation = CheckGroupEndDate(groupForDeactivation);
                     Session["GroupInfo"] = groupForDeactivation;
+                    btnDeactivateGroup.Enabled = false;
                 }
                 catch (Exception ex)
                 {
