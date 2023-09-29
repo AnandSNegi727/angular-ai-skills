@@ -537,6 +537,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.Button btnGe;
 
         /// <summary>
+        /// btnGF control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnGF;
+
+        /// <summary>
         /// btnPinLock control.
         /// </summary>
         /// <remarks>
@@ -1003,6 +1012,42 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnUnfreeze;
+
+        /// <summary>
+        /// UpdateGFModalPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel UpdateGFModalPopup;
+
+        /// <summary>
+        /// gvFrozenGroups control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.GridView gvFrozenGroups;
+
+        /// <summary>
+        /// lblGFMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblGFMessage;
+
+        /// <summary>
+        /// btnGFUnfreeze control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnGFUnfreeze;
 
         /// <summary>
         /// UpdateAlertPopup control.

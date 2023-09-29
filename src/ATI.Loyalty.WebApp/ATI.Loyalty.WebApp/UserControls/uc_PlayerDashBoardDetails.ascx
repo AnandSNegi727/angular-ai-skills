@@ -256,7 +256,8 @@
                                                         <asp:Button ID="btnTempAccountFlag" OnClick="btnTempAccountFlag_Click" Text="TM" Class="btn btn-sm playerFlagTm" Visible="false" runat="server" ToolTip="<%$ Resources: TemporaryAccount %>"/>
                                                         <asp:Button ID="btnGp" Text="GP" OnClick="btnGp_Click" Class="btn btn-sm playerFlagGp" Visible="true" runat="server" ToolTip="<%$ Resources: Participant %>"/>
                                                         <asp:Button ID="btnGr" Text="GR" OnClick="btnGr_Click" Class="btn btn-sm playerFlagGr" Visible="true" runat="server" ToolTip="<%$ Resources: Redeemer %>"/>
-                                                        <asp:Button ID="btnGe" Text="GE" OnClick="btnGe_Click" Class="btn btn-sm playerFlagGe" Visible="true" runat="server" ToolTip="<%$ Resources: Earner %>"/>                                                        
+                                                        <asp:Button ID="btnGe" Text="GE" OnClick="btnGe_Click" Class="btn btn-sm playerFlagGe" Visible="true" runat="server" ToolTip="<%$ Resources: Earner %>"/> 
+                                                        <asp:Button ID="btnGF" Text="GF" OnClick="btnGf_Click" Class="btn btn-sm playerFlagFZ" Visible="true" runat="server" ToolTip="<%$ Resources: GroupFrozen %>"/>                                                          
                                                         <asp:Button ID="btnPinLock" OnClick="btnPinLock_Click" Text="BP" CssClass="btn btn-sm playerFlagBP" Visible="false" runat="server" ToolTip="<%$ Resources: BadPin  %>"  />                                                        
                                                         <asp:Button ID="btnMr" runat="server" CssClass="btn btn-sm playerFlagMR" OnClick="btnMR_Click" Text="MR" ToolTip="<%$ Resources: MergeError  %>"  />
                                                     </div>
@@ -1308,6 +1309,71 @@
     </div>
 </div>
 
+
+<%-- Alert Frozen Groups model popup --%>
+<div id="divGFModalPopup" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h4 class="modal-title"></h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <asp:UpdatePanel runat="server" ID="UpdateGFModalPopup" UpdateMode="Conditional">
+                <ContentTemplate>
+                    <div class="modal-body">
+                        <div class="row" style="height: 250px;overflow-y: auto;">
+                            <div class="form-group col-12 col-md-12">
+                                <asp:GridView runat="server" ID="gvFrozenGroups" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
+                                    DataKeyNames="GroupMasterId" SelectedIndex="-1" Height="100%" Width="100%" GridLines="None"
+                                    HeaderStyle-Height="5%" CssClass="table table-head-fixed text-nowrap" PagerStyle-CssClass="pagination-ys">
+                                    <Columns>
+                                        <asp:TemplateField HeaderStyle-HorizontalAlign="Center" ItemStyle-HorizontalAlign="Center">
+                                            <HeaderTemplate>
+                                                <asp:CheckBox ID="chkGFSelectAll" runat="server" AutoPostBack="true" OnCheckedChanged="ChkGFSelectAll_OnCheckedChanged" />
+                                            </HeaderTemplate>
+                                            <ItemTemplate>
+                                                <asp:CheckBox ID="chkGFSelect" runat="server" AutoPostBack="true" OnCheckedChanged="ChkGFSelect_OnCheckedChanged" />
+                                                <asp:HiddenField runat="server" ID="hdnGroupMasterId"
+                                                    Value='<%# DataBinder.Eval(Container.DataItem, "GroupMasterId") != null ? DataBinder.Eval(Container.DataItem, "GroupMasterId").ToString(): string.Empty %>'></asp:HiddenField>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:BoundField DataField="FrozenDateTime" HeaderText="Frozen Date/Time" HeaderStyle-HorizontalAlign="Center" ItemStyle-HorizontalAlign="Center" />
+                                        <asp:BoundField DataField="GroupName" HeaderText="Group" HeaderStyle-HorizontalAlign="Center" ItemStyle-HorizontalAlign="Center" />
+                                        <asp:BoundField DataField="Property" HeaderText="Property" HeaderStyle-HorizontalAlign="Center" ItemStyle-HorizontalAlign="Center" />
+                                    </Columns>
+                                    <EmptyDataTemplate>
+                                        <div class="row">
+                                            <div class="col">
+                                                <label class="font-weight-bold">No records found.</label>
+                                            </div>
+                                        </div>
+                                    </EmptyDataTemplate>
+                                </asp:GridView>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-3 col-md-3 text-center">
+                                <asp:Label ID="lblGFMessage" runat="server" ForeColor="Red"></asp:Label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <div class="row pt-2">
+                            <div class="col-12">
+                                <asp:Button ID="btnGFUnfreeze" Text="Unfreeze" CssClass="btn btn-sm btn-info" Enabled="false" runat="server" OnClick="btnGFUnfreeze_OnClick" />
+                            </div>
+                        </div>
+                    </div>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+        </div>
+    </div>
+</div>
+
+
 <%-- Alert model popup --%>
 <div id="divAlertModalPopup" class="modal fade">
     <div class="modal-dialog">
@@ -1994,6 +2060,7 @@
         else {
             $("#divModalPopup").hide();
             $("#divAlertModalPopup .modal-title").html(title);
+            $("#lblAlertMessage").text("Bucket unfrozen.");
             $("#divAlertModalPopup").modal({ backdrop: 'static', keyboard: false });
         }
     }
@@ -2010,6 +2077,19 @@
     function showPlayerGroupsModelPopup(title) {
         $("#divPlayerGroupsModelPopup .modal-title").html(title);
         $("#divPlayerGroupsModelPopup").modal({ backdrop: 'static', keyboard: false });
+    }
+    
+    function showPlayerGFModelPopup(type, title) {
+        if (type === 'frozen') {
+            $("#divGFModalPopup .modal-title").html(title); divPlayerGroupsModelPopup
+            $("#divGFModalPopup").modal({ backdrop: 'static', keyboard: false });
+        }
+        else {
+            $("#divGFModalPopup").hide();
+            $("#divAlertModalPopup .modal-title").html(title);
+            $("#lblAlertMessage").text("Group unfrozen.");
+            $("#divAlertModalPopup").modal({ backdrop: 'static', keyboard: false });
+        }
     }
 
     function showCurrentTab(type) {
