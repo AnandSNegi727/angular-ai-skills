@@ -258,6 +258,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     SelectedGroups = groups.Where(x => groupMasterIds.Any(y => y == x.GroupMasterID)).ToList();
                 else
                 {
+                    SelectedGroups = new List<Groups.GroupModel>();
                     SelectedGroups.AddRange(groups.Where(x => groupMasterIds.Any(y => y == x.GroupMasterID)).ToList());
                 }
             }
