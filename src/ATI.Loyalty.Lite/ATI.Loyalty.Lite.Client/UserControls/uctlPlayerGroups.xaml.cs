@@ -170,7 +170,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 PlayerGroupsSp.Visibility = Visibility.Visible;
                 GroupsSp.Visibility = Visibility.Collapsed;
-                btnRemovePlayerGroup.IsEnabled = false;
+                btnRemovePlayerGroup.IsEnabled = false;                
                 grid_PlayerGroupList.ItemsSource = null;
                 BindPlayerGroups(isForceLoad: true);
             }
@@ -191,7 +191,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             else
             {
-                btnRemovePlayerGroup.IsEnabled = false;
+                btnRemovePlayerGroup.IsEnabled = false;                
             }
         }        
 
@@ -221,10 +221,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             var lstPlayerGroups = new List<PlayerGroupParticipationFlags>();
             var lstGroupModel = new List<GroupModel>();
 
-            long PlayerID = Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId);
-            DateTime todaysDate = DateTime.Now;
-            DateTime.TryParseExact(todaysDate.ToString(GlobalConstants.MM_DD_YYYY_DateFormat), GlobalConstants.MM_DD_YYYY_DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out todaysDate);
-            lstPlayerGroups = clientManager.GetPlayerGroupParticipationFlags(PlayerID, DateTime.Now.Date, active: isActive);
+            long PlayerID = Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId);            
+            lstPlayerGroups = clientManager.GetPlayerGroupParticipationFlags(PlayerID, System.Data.SqlTypes.SqlDateTime.MinValue.Value, active: isActive);
 
             if (lstPlayerGroups != null && lstPlayerGroups.Count > 0)
             {
@@ -242,7 +240,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return lstGroupModel?.OrderBy(t => t.GroupName).ToList();
         }
 
-        private void btnRemovePlayerGroup_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        private void btnRemovePlayerGroup_Click(object sender, RoutedEventArgs e)
         {
             BindPlayerGroups(false);
             PlayerValid playerValidStatus = PlayerInactiveStatus();
@@ -310,9 +308,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         #endregion       
 
-        #region Groups
+        #region Groups        
 
-        private void AddActiveGroupBtn_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        private void AddActiveGroupBtn_Click(object sender, RoutedEventArgs e)
         {
             PlayerValid playerValidStatus = PlayerInactiveStatus();
             if (!string.IsNullOrEmpty(playerValidStatus.ErrorMessage))
@@ -607,6 +605,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             BindPlayerAssociatedGroups();
         }
 
-        #endregion        
+        #endregion
+
+        
     }
 }

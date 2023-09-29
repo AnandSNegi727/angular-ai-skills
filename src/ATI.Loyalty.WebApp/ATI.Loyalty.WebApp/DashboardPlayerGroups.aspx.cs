@@ -386,8 +386,8 @@ namespace ATI.Loyalty.WebApp
             var lstPlayerGroups = new List<PlayerGroupParticipationFlags>();
             var lstGroupModel = new List<GroupModel>();
 
-            DateTime todaysDate = DateTime.Now;
-            DateTime.TryParseExact(todaysDate.ToString(GlobalConstants.MM_DD_YYYY_DateFormat), GlobalConstants.MM_DD_YYYY_DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out todaysDate);
+            DateTime todaysDate = System.Data.SqlTypes.SqlDateTime.MinValue.Value;
+            DateTime.TryParseExact(DateTime.Now.ToString(GlobalConstants.MM_DD_YYYY_DateFormat), GlobalConstants.MM_DD_YYYY_DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out todaysDate);
             lstPlayerGroups = objPlayerManager.GetPlayerGroupParticipationFlags(playerId: playerId, todayDate: todaysDate, isActive: isActive);
 
             if (lstPlayerGroups != null && lstPlayerGroups.Count > 0)
