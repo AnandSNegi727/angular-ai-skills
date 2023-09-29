@@ -84,7 +84,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Command.1.0.0-5-Daily\lib\net462\ATI.Loyalty.Common.Command.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-204-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-214-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-83-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
@@ -102,7 +102,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-25-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-217-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-224-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Utility.1.0.0-9-Daily\lib\netstandard2.0\ATI.Loyalty.Utility.dll</HintPath>
