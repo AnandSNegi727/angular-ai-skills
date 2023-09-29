@@ -74,6 +74,12 @@ namespace BulkCardPrint
                         Name = GlobalConstants.PennDB,
                         ProviderName = GlobalConstants.PROVIDER_NAME
                     });
+                    settings.Add(new ConnectionStringSettings
+                    {
+                        ConnectionString = connectionString,
+                        Name = GlobalConstants.HaloCoreDB,
+                        ProviderName = GlobalConstants.PROVIDER_NAME
+                    });
 
                     collection.SetValue(settings, true);
                     areValuesSet = true;

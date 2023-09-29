@@ -347,15 +347,14 @@
                                         <ig:TextColumn Key="Location"  IsReadOnly="True"  Width="3.3*" TextWrapping="Wrap">
                                             <ig:TextColumn.HeaderTemplate >
                                                 <DataTemplate>
-                                                    <TextBlock Text="Asset Number" TextWrapping="Wrap"/>
+                                                    <TextBlock Text="Outlet Name/Asset Number" TextWrapping="Wrap"/>
                                                 </DataTemplate>
                                             </ig:TextColumn.HeaderTemplate>
                                             <ig:TextColumn.HeaderStyle>
                                                 <Style TargetType="ContentControl">
                                                     <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
                                                     <Setter Property="Foreground" Value="White"/>
-                                                    <Setter Property="FontWeight" Value="Bold"/>
-                                                    <Setter Property="ToolTip" Value="For Oasis Versions below 15.1 Asset Number will display SlotMastID"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>                                                    
                                                 </Style>
                                             </ig:TextColumn.HeaderStyle>
                                         </ig:TextColumn>

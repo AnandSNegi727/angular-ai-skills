@@ -45,6 +45,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string DISPLAYCAPTUREIDIMAGE = "DISPLAYCAPTUREIDIMAGE";
         private const string DUMMYBAS64VALUE = "0xFF";
         private const string DOBDOESNOTMATCH = ",DOB does not match.";
+        private const string GENDERDOESNOTMATCH = ",Gender does not match.";
         private const string YES = "Y";
         #region Variable
         public bool IsCreditOrLimited { get; set; } = false;
@@ -628,6 +629,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         errorMessages += DOBDOESNOTMATCH;
                     }
+                    if ((!string.IsNullOrWhiteSpace(id.GenderComboBox.Text) && !string.IsNullOrWhiteSpace(GenderComboBox.Text)) && (!(id.GenderComboBox.Text).Equals(GenderComboBox.Text)))
+                    {
+                        errorMessages += GENDERDOESNOTMATCH;
+                    }
+
                 }
             }
             address.ForEach(x => errorMessages += x.Validate());

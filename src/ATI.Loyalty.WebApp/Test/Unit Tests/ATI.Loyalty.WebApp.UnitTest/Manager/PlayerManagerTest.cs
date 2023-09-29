@@ -493,7 +493,39 @@ namespace WebApp.UnitTest.Manager
                     new PlayerInfo
                     {
                         IsRedeemer = true,
-                        IsEarner = false
+                        IsEarner = false,
+                        Active = true,
+                        ADDRESS1 = string.Empty,
+                        ADDRESS2 = string.Empty,
+                        ADDRESS3 = string.Empty,
+                        Anniversary = DateTime.Now.AddYears(-10),
+                        Addresses = new List<PlayerAddress>()
+                        {
+                            new PlayerAddress()
+                            {
+                                Active = true,
+                                Address1 = "Mansion",
+                                Address2 = "1013",
+                                AddressType = "Home",
+                                Bad = false,
+                                City = "NY",
+                                Country = "United States",
+                                CountryCode = "US",
+                                CreatedBy = "User",
+                                Address3 = "8",
+                                AddressTypeID = 1,
+                                CityId = 1, 
+                                CountryCodeID = 1,
+                                CreatedDate = DateTime.Now,
+                                ID = 1,
+                                OptIn = true,
+                                PlayerId = 1, 
+                                Primary = true,
+                                Preferred = true,
+                                GlobalPrefrence = true,
+                                PropertyId = 1
+                            }
+                        }
                     }
                 }
             };
