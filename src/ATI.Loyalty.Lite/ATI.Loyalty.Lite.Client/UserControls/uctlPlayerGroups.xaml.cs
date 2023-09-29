@@ -58,11 +58,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (functionGroupManagement != null)
             {                
-                AddActiveGroupBtn.IsEnabled = true;
+                AddActiveGroupBtn.IsEnabled = true;               
             }
             else
             {                
-                AddActiveGroupBtn.IsEnabled = false;
+                AddActiveGroupBtn.IsEnabled = false;                
             }
 
             #endregion
@@ -242,7 +242,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return lstGroupModel?.OrderBy(t => t.GroupName).ToList();
         }
 
-        private void btnRemovePlayerGroup_Click(object sender, RoutedEventArgs e)
+        private void btnRemovePlayerGroup_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             BindPlayerGroups(false);
             PlayerValid playerValidStatus = PlayerInactiveStatus();
@@ -257,7 +257,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ConfirmBox.DialogTitleLabel.Text = PLAYER_GROUPS;
                 ConfirmBox.Visibility = Visibility.Visible;
             }
-        }        
+        }
 
         private void ConfirmBox_UserConfirmed()
         {
@@ -312,7 +312,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         #region Groups
 
-        private void AddActiveGroupBtn_Click(object sender, RoutedEventArgs e)
+        private void AddActiveGroupBtn_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             PlayerValid playerValidStatus = PlayerInactiveStatus();
             if (!string.IsNullOrEmpty(playerValidStatus.ErrorMessage))
@@ -324,7 +324,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             else
             {
                 GroupsSp.Visibility = Visibility.Visible;
-                PlayerGroupsSp.Visibility = Visibility.Collapsed;                
+                PlayerGroupsSp.Visibility = Visibility.Collapsed;
                 ResetGroupsGrid();
                 ResetGroupGridFilters();
                 BindUnassignedGroups((PageVisible * PageSize) + 1, 0);
@@ -607,7 +607,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             BindPlayerAssociatedGroups();
         }
 
-        #endregion
-        
+        #endregion        
     }
 }
