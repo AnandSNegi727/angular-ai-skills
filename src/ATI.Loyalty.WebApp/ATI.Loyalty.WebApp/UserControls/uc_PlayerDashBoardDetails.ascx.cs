@@ -1201,7 +1201,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         if (frozenGroups.Any())
                         {
                             btnGF.Visible = true;
-                            Session["FrozenGroups"] = frozenBuckets;
+                            Session["FrozenGroups"] = frozenGroups;
                         }
                         else
                         {
@@ -1351,7 +1351,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void btnGf_Click(object sender, EventArgs e)
         {
             BindGroupFrozenDataGrid();
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "showPlayerGFModelPopup", "showPlayerGFModelPopup('" + Localize("PlayerGroups") + "');", true);
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "showPlayerGFModelPopup", "showPlayerGFModelPopup('frozen','FROZEN GROUP');", true);
             UpdateGFModalPopup.Update();
         }
 
@@ -2493,7 +2493,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 return;
             }
-
             btnGFUnfreeze.Enabled = isCheckAll;
 
             foreach (GridViewRow row in gvFrozenGroups.Rows)
@@ -2505,9 +2504,9 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void ChkGFSelect_OnCheckedChanged(object sender, EventArgs e)
         {
             List<int> selectedGroupMasterIds = GetFreezedGroupMasterIds();
-            btnUnfreeze.Enabled = (selectedGroupMasterIds.Any()) ? true : false;
+            btnGFUnfreeze.Enabled = selectedGroupMasterIds.Count > 0;
             CheckBox chkGFSelectAll = ((CheckBox)gvFrozenGroups.HeaderRow.FindControl("chkGFSelectAll"));
-            chkGFSelectAll.Checked = (gvFrozenBuckets.Rows.Count == selectedGroupMasterIds.Count);
+            chkGFSelectAll.Checked = (gvFrozenGroups.Rows.Count == selectedGroupMasterIds.Count);
         }
 
         protected void btnGFUnfreeze_OnClick(object sender, EventArgs e)
@@ -2523,7 +2522,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 List<int> groupMasterIds = GetFreezedGroupMasterIds();
                 if (!groupMasterIds.Any())
                 {
-                    MessageLabel.Text = "Please select group to unfreeze.";
+                    lblGFMessage.Text = "Please select group to unfreeze.";
                     return;
                 }
                 var groupFrozenBuckets = new List<GroupFrozenBucket>();
@@ -2531,7 +2530,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     groupFrozenBuckets.Add(new GroupFrozenBucket()
                     {
-                        BucketViewID = b,
+                        GroupMasterID = b,
                         FrozenPropertyID = propertyId
                     });
                 });
@@ -2542,14 +2541,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
-                MessageLabel.Text = "Unable to unfreeze Group(s).";
+                lblGFMessage.Text = "Unable to unfreeze Group(s).";
                 isUnFreezed = false;
             }
             finally
             {
                 if (isUnFreezed)
                 {
-                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowModalPopup", "ShowModalPopup('alert','FROZEN GROUP');", true);
+                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowModalPopup", "showPlayerGFModelPopup('alert','FROZEN GROUP');", true);
                     UpdateAlertPopup.Update();
                 }
             }
@@ -2564,9 +2563,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     if ((row.FindControl("chkGFSelect") as CheckBox).Checked)
                     {
-                        if (int.TryParse((row.FindControl("hdnGroupMasterId") as HiddenField).Value, out int bucketviewId))
+                        if (int.TryParse((row.FindControl("hdnGroupMasterId") as HiddenField).Value, out int groupMasterId))
                         {
-                            groupMasterIds.Add(bucketviewId);
+                            groupMasterIds.Add(groupMasterId);
                         }
                     }
                 }

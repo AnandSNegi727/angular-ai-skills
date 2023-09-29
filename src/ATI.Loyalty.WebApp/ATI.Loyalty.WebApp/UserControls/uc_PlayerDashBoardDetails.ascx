@@ -1323,7 +1323,7 @@
             <asp:UpdatePanel runat="server" ID="UpdateGFModalPopup" UpdateMode="Conditional">
                 <ContentTemplate>
                     <div class="modal-body">
-                        <div class="row">
+                        <div class="row" style="height: 250px;overflow-y: auto;">
                             <div class="form-group col-12 col-md-12">
                                 <asp:GridView runat="server" ID="gvFrozenGroups" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
                                     DataKeyNames="GroupMasterId" SelectedIndex="-1" Height="100%" Width="100%" GridLines="None"
@@ -1355,11 +1355,9 @@
                         </div>
                         <div class="row">
                             <div class="form-group col-3 col-md-3 text-center">
-                                <asp:Label ID="LblGFMessage" runat="server" ForeColor="Red"></asp:Label>
+                                <asp:Label ID="lblGFMessage" runat="server" ForeColor="Red"></asp:Label>
                             </div>
                         </div>
-
-
                     </div>
 
                     <div class="modal-footer">
@@ -2062,6 +2060,7 @@
         else {
             $("#divModalPopup").hide();
             $("#divAlertModalPopup .modal-title").html(title);
+            $("#lblAlertMessage").text("Bucket unfrozen.");
             $("#divAlertModalPopup").modal({ backdrop: 'static', keyboard: false });
         }
     }
@@ -2079,9 +2078,18 @@
         $("#divPlayerGroupsModelPopup .modal-title").html(title);
         $("#divPlayerGroupsModelPopup").modal({ backdrop: 'static', keyboard: false });
     }
-    function showPlayerGFModelPopup(title) {
-        $("#divGFModelPopup .modal-title").html(title);
-        $("#divGFModelPopup").modal({ backdrop: 'static', keyboard: false });
+    
+    function showPlayerGFModelPopup(type, title) {
+        if (type === 'frozen') {
+            $("#divGFModalPopup .modal-title").html(title); divPlayerGroupsModelPopup
+            $("#divGFModalPopup").modal({ backdrop: 'static', keyboard: false });
+        }
+        else {
+            $("#divGFModalPopup").hide();
+            $("#divAlertModalPopup .modal-title").html(title);
+            $("#lblAlertMessage").text("Group unfrozen.");
+            $("#divAlertModalPopup").modal({ backdrop: 'static', keyboard: false });
+        }
     }
 
     function showCurrentTab(type) {
