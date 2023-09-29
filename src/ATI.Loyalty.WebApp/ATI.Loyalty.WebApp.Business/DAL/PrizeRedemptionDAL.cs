@@ -37,7 +37,7 @@ namespace BUSINESS.DAL
         private const string AWA_USPUCPLPrintRedeemedPrizesGet = "awa.usp_UC_PL_PrintRedeemedPrizes_Get";
         private const string USP_UCPLPLAYEREXISTS = "dbo.[USP_UC_PL_Player_Exists]";
         private const string USP_UCXOVERRIDEREASONGET = "dbo.usp_UC_X_OverrideReason_Get";
-      
+
 
         #endregion
 
@@ -218,7 +218,7 @@ namespace BUSINESS.DAL
         /// </summary>
         /// <param name="prizeRedemption"></param>
         /// <returns>RedemptionID</returns>
-        public long InsertPrizeRedemptions(PrizeRedemption prizeRedemption, ref Int64 _errorcode, ref string _errormessage, DateTime gameDate,DateTimeOffset propDto)
+        public long InsertPrizeRedemptions(PrizeRedemption prizeRedemption, ref Int64 _errorcode, ref string _errormessage, DateTime gameDate, DateTimeOffset propDto, int? groupMasterId)
         {
             long saved;
             try
@@ -228,7 +228,7 @@ namespace BUSINESS.DAL
                 {
                     using (DbCommand dbCommand = _db.GetStoredProcCommand("AWA.usp_UCPLPrizeRedemption_mrg"))
                     {
-                        PopulatePrizeRedemptionCommand(prizeRedemption, dbCommand,gameDate,propDto);
+                        PopulatePrizeRedemptionCommand(prizeRedemption, dbCommand, gameDate, propDto, groupMasterId);
                         _db.ExecuteNonQuery(dbCommand);
                         string output = _db.GetParameterValue(dbCommand, "@PrizeRedemptionID").ToString();
                         scope.Complete();
@@ -241,12 +241,12 @@ namespace BUSINESS.DAL
             {
                 _errormessage = ex.Message;
                 saved = 0;
-                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "AwardPrizeDetailDAL", ex.ToString());                           
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "AwardPrizeDetailDAL", ex.ToString());
             }
             return saved;
         }
 
-        private void PopulatePrizeRedemptionCommand(PrizeRedemption prizeRedemption, System.Data.Common.DbCommand dbCommand, DateTime gameDate, DateTimeOffset propertyDto)
+        private void PopulatePrizeRedemptionCommand(PrizeRedemption prizeRedemption, System.Data.Common.DbCommand dbCommand, DateTime gameDate, DateTimeOffset propertyDto, int? groupMasterId)
         {
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(_db.ConnectionString);
             database.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, prizeRedemption.PlayerID);
@@ -259,6 +259,8 @@ namespace BUSINESS.DAL
             database.AddInParameter(dbCommand, "@PropCurrentDto", DbType.DateTimeOffset, propertyDto);
             database.AddOutParameter(dbCommand, "@PrizeRedemptionID", DbType.Int64, 0);
             database.AddInParameter(dbCommand, "@PrizeRedeemptionDetail", SqlDbType.Structured, CreateTVP(prizeRedemption));
+            if (groupMasterId.HasValue)
+                database.AddInParameter(dbCommand, "@GroupMasterID", DbType.Int32, groupMasterId.Value);
         }
 
         private DataTable CreateTVP(PrizeRedemption prizeRedemption)
@@ -305,7 +307,7 @@ namespace BUSINESS.DAL
                         dr["Country"] = redemptionDetail.Country;
                         dr["PhoneNumber"] = redemptionDetail.PhoneNumber;
                         dr["Email"] = redemptionDetail.Email;
-                        dr["IsChargable"] = redemptionDetail.RedemptionAmount > 0 ? redemptionDetail.IsChargable : false;                        
+                        dr["IsChargable"] = redemptionDetail.RedemptionAmount > 0 ? redemptionDetail.IsChargable : false;
                         dr["IsDropshipable"] = redemptionDetail.IsDropshipable;
                         dt.Rows.Add(dr);
                     }
@@ -313,7 +315,7 @@ namespace BUSINESS.DAL
 
             }
             return dt;
-        } 
+        }
 
 
         public decimal GetBucketViewAdjustmentLimit(short bucketViewID, List<string> ADGroupNames)

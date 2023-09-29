@@ -825,14 +825,14 @@ namespace ATI.Loyalty.WebApp
                 redeemAmt = quantity * hdnCost;
 
                 if (quantity > 0 && isChargable && redeemAmt > 0)
-                {                    
+                {
                     DataRow dr = dt.NewRow();
                     dr["PrizeName"] = txtPrizeName.Text;
                     dr["BucketViewId"] = bucketViewId;
                     dr["RedeemableAmount"] = redeemAmt;
                     dr["BucketViewName"] = ddlBucketView.SelectedItem.Text;
                     dt.Rows.Add(dr);
-                }                
+                }
             }
 
             if (dt != null && dt.Rows.Count > 0)
@@ -1065,6 +1065,7 @@ namespace ATI.Loyalty.WebApp
                 string _errormessage = string.Empty;
                 Int64 _errorcode = 0;
                 long redemptionId = 0;
+                int? groupMasterId = null;
                 int userid = (int)BucketApiHandler.SessionUserId;
                 // Call API to send the redemption ID 
                 long propertyID = 1;
@@ -1075,12 +1076,24 @@ namespace ATI.Loyalty.WebApp
                 _timeZoneWrapper = new TimeZoneWrapper();
                 DateTimeOffset propDateTime = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyTimeZoneDate(base.Session["TimeZone"].ToString(), DateTime.Now);
                 DateTime gamingDate = _timeZoneWrapper.GetPropertyGamingDate(propertyID, propDateTime);
-                redemptionId = _dal.InsertPrizeRedemptions(PrizeRedemption, ref _errorcode, ref _errormessage, gamingDate, propDateTime);
+
+                //Getting GroupMaster ID
+                long eventId;
+                var selectedID = lstEvents.SelectedValue;
+                var playerEventByUnivId = _dal.GetPlayerEvents(txtPlayerId.Text);
+                Int64.TryParse(selectedID, out eventId);
+                if (playerEventByUnivId != null && playerEventByUnivId.Tables.Count > 0)
+                {
+                    var dataRows = playerEventByUnivId.Tables[0].Rows.Cast<DataRow>().FirstOrDefault(x => x.Field<long>(EVENT_ID) == eventId);
+                    groupMasterId = dataRows.Field<int>("GroupMasterID");
+                }
+                redemptionId = _dal.InsertPrizeRedemptions(PrizeRedemption, ref _errorcode, ref _errormessage, gamingDate, propDateTime, groupMasterId);
                 if (redemptionId > 0 && string.IsNullOrEmpty(_errormessage))
                 {
                     try
                     {
-                        string response = BucketApiHandler.ApiAccess.PrizeRedemptionAdjustment(PrizeRedemption.PlayerID, propertyID, redemptionId, userid, DateTime.Now, EnumHelper.GetEnumDescription(InterfacesEnum.OasisLoyaltyWeb), _objGroupPermission.DAPOVERRIDE);
+                        string response = BucketApiHandler.ApiAccess.PrizeRedemptionAdjustment(PrizeRedemption.PlayerID, propertyID, redemptionId, userid, DateTime.Now,
+                                                                                               EnumHelper.GetEnumDescription(InterfacesEnum.OasisLoyaltyWeb), _objGroupPermission.DAPOVERRIDE, groupMasterId);
                         if (!string.IsNullOrEmpty(response))
                         {
                             _errorcode = -1;
