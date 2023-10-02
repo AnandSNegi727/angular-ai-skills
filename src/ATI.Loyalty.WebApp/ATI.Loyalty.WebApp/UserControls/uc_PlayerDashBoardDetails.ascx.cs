@@ -1350,6 +1350,14 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
         protected void btnGf_Click(object sender, EventArgs e)
         {
+            string _GroupList = string.Empty;
+            if (Session[AD_GROUP_LIST] != null)
+            {
+                _GroupList = Convert.ToString(Session[AD_GROUP_LIST]);
+            }
+            GroupPermissionManager groupPermissionManager = new GroupPermissionManager();
+            GroupPermissionInfo groupPermissionInfo = groupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+            btnGFUnfreeze.Visible = groupPermissionInfo.UNFREEZEACCOUNT;
             BindGroupFrozenDataGrid();
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "showPlayerGFModelPopup", "showPlayerGFModelPopup('frozen','FROZEN GROUP');", true);
             UpdateGFModalPopup.Update();

@@ -581,7 +581,7 @@ namespace ATI.Loyalty.WebApp
                 else if (!string.IsNullOrEmpty(errorCode))
                 {
                     string errorMessageFromResourceFile = Globalize(errorCode);
-                    lblMessageGroup.Text = string.IsNullOrWhiteSpace(errorMessageFromResourceFile) ? errorMessage : Globalize(errorCode);
+                    lblMessageGroup.Text = string.IsNullOrWhiteSpace(errorMessageFromResourceFile) || errorCode == "EB000100" ? errorMessage : Globalize(errorCode);
                 }
                 else
                 {
