@@ -10647,6 +10647,28 @@ namespace ATI.Loyalty.Lite.Service
             return result;
         }
 
+
+        [OperationBehavior]
+        public IEnumerable<BoTransaction.GroupFrozenBucket> GetPlayerFrozenGroups(long playerId, long? sessionUserId)
+        {
+            var result = new List<BoTransaction.GroupFrozenBucket>();
+            try
+            {
+                result = AtiBucketApiHandler.AccessApi(sessionUserId).GetPlayerFrozenGroups(playerId).ToList();
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return result;
+        }
+
         [OperationBehavior]
         public long UnFreezePlayerFrozenBuckets(long playerId, List<PlayerFrozenBucket> frozenBuckets, long? sessionUserId)
         {
@@ -10654,6 +10676,27 @@ namespace ATI.Loyalty.Lite.Service
             try
             {
                 result = AtiBucketApiHandler.AccessApi(sessionUserId).UnFreezePlayerFrozenBuckets(playerId, frozenBuckets);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return result;
+        }
+
+        [OperationBehavior]
+        public long UnFreezePlayerFrozenGroups(long playerId, List<BoTransaction.GroupFrozenBucket> frozenGroups, long? sessionUserId)
+        {
+            long result = 0;
+            try
+            {
+                result = AtiBucketApiHandler.AccessApi(sessionUserId).UnFreezePlayerFrozenGroups(playerId, frozenGroups);
             }
             catch (Exception ex)
             {

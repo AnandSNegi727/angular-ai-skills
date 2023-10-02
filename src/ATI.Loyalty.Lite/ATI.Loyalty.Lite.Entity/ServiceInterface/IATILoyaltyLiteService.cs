@@ -3126,6 +3126,12 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         long UnFreezePlayerFrozenBuckets(long playerId, List<BoTransaction.PlayerFrozenBucket> frozenBuckets, long? sessionUserId);
 
         [OperationContract]
+        IEnumerable<BoTransaction.GroupFrozenBucket> GetPlayerFrozenGroups(long playerId, long? sessionUserId);
+
+        [OperationContract]
+        long UnFreezePlayerFrozenGroups(long playerId, List<BoTransaction.GroupFrozenBucket> frozenGroups, long? sessionUserId);
+
+        [OperationContract]
         long PublishMessageForRedeemption(PointInfo redeemRequestMessage, long? sessionUserId, out string message);
 
         [OperationContract]
