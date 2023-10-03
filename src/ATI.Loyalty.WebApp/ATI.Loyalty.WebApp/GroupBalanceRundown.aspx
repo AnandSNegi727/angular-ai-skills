@@ -7,6 +7,8 @@
 
 <%@ Register Src="~/UserControls/uc_AdjustmentTransactionPopup.ascx" TagPrefix="uc3" TagName="uc_AdjustmentTransactionPopup" %>
 
+<%@ Register Src="~/UserControls/uc_RedemptionTransactionPopup.ascx" TagPrefix="uc4" TagName="uc_RedemptionTransactionPopup" %>
+
 <asp:Content ID="GroupBalanceRundown" ContentPlaceHolderID="head" runat="server">
     <link href="Themes/custom.css" rel="stylesheet" type="text/css" />
     <link href="CSS/bucket-vertical-slice.css" rel="stylesheet" />
@@ -154,6 +156,8 @@
                         <%--Modal for View Detail button Non Comp--%>
                         <uc3:uc_AdjustmentTransactionPopup runat="server" ID="uc_AdjustmentTransactionPopup" />                        
                         
+                        <%--Modal for View Detail button Redemption--%>
+                        <uc4:uc_RedemptionTransactionPopup runat="server" ID="uc_RedemptionTransactionPopup" />
 
                         <asp:HiddenField ID="hidID" runat="server" />
                         <asp:HiddenField ID="hdnScalingLength" runat="server" />

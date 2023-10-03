@@ -180,6 +180,9 @@
   <data name="GroupEndDate" xml:space="preserve">
     <value>Group End Date</value>
   </data>
+  <data name="GroupFrozen" xml:space="preserve">
+    <value>Group Frozen</value>
+  </data>
   <data name="GroupName" xml:space="preserve">
     <value>Group Name</value>
   </data>
