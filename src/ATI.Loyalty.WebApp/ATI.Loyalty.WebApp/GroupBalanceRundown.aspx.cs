@@ -242,7 +242,7 @@ namespace ATI.Loyalty.WebApp
                 updatedGroupTransactions.Add(groupBalanceUIModel);
 
             }
-
+            updatedGroupTransactions = updatedGroupTransactions.OrderByDescending(x => x.TransactionDateTime).ThenByDescending(x => x.TransactionID).ToList();
             return updatedGroupTransactions;
         }
 
