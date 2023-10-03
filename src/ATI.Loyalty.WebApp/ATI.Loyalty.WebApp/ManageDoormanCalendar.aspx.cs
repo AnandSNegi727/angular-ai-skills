@@ -1685,6 +1685,7 @@ namespace ATI.Loyalty.WebApp
 
         private void SyncGroupModelDDL(List<GroupModel> selectedGroupModels)
         {
+            uc_GroupSearchView.SelectedGroups = new List<GroupModel>();
             var selectedMasterIDs = selectedGroupModels?.Select(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.GroupMasterIds = selectedMasterIDs;
             uc_GroupSearchView.btnSearchResult_Click(null,null);
@@ -2318,7 +2319,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnSelect_Click(object sender, EventArgs e)
         {
             ddlLocation.CssClass = ddlLocation.CssClass.Replace("replaceable", "searchable");
-            _selectedGroupModels = uc_GroupSearchView.SelectedGroups.Where(x => x.Active).DistinctBy(x => x.GroupMasterID).ToList(); ;
+            _selectedGroupModels = uc_GroupSearchView.SelectedGroups.Where(x => x.Active).DistinctBy(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.GroupMasterIds = _selectedGroupModels.Select(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.btnSearchResult_Click(null, null);
             UpdateGroupDDL();
