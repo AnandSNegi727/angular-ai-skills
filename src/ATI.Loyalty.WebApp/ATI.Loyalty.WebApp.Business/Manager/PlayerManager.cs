@@ -793,6 +793,11 @@ namespace ATI.Loyalty.WebApp.Business
         {
             return _playerDal.GetPlayerGroupParticipationFlags(playerId,todayDate, isActive);
         }
+
+        public int GetActivePlayersInGroup(int groupMasterId)
+        {
+            return _playerDal.GetActivePlayersInGroup(groupMasterId);
+        }
         #endregion
     }
 }

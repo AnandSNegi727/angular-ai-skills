@@ -311,7 +311,7 @@ namespace ATI.Loyalty.WebApp
                 int? totalPlayerInGroup = 0;
                 int? totalActivePlayerInGroup = 0;
                 var promoBucketInfo = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture));
-
+                var tierPointsInfo = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture));
                 DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
                 DateTime propertyDate = currentDefaultPropertyDateTime;
                 try
