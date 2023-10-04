@@ -15,4 +15,9 @@ namespace Entity
         public long? FrozenPropertyId { get; set; }
         public string Property { get; set; }
     }
+    public class PlayerFrozenGroups : PlayerFrozenBucket
+    {
+        public int GroupMasterId { get; set; }
+        public string GroupName { get; set; }
+    }
 }

@@ -127,6 +127,10 @@ namespace ATI.Loyalty.Lite.Client.Utilities
         /// The player frozen account
         /// </summary>
         public const string PlayerFrozenAccount = @"Usercontrols\uctlPlayerFrozenAccount.xaml";
+        /// <summary>
+        /// The player frozen account
+        /// </summary>
+        public const string PlayerFrozenGroups = @"Usercontrols\uctlPlayerFrozenGroups.xaml";
 
         #region Grid Constants
 

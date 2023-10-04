@@ -77,19 +77,19 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.CardReader.1.0.0-5-Daily\lib\net462\ATI.Loyalty.Common.CardReader.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-214-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-215-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
 	<Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-103-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Shared, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.3.0.0-4\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-90-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.3.0.0-4\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-219-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-224-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.2.0.0-7\lib\net462\ATI.Loyalty.PlayerPin.dll</HintPath>
@@ -578,6 +578,9 @@
     <Compile Include="UserControls\uctlPlayerEmail.xaml.cs">
       <DependentUpon>uctlPlayerEmail.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\uctlPlayerFrozenGroups.xaml.cs">
+      <DependentUpon>uctlPlayerFrozenGroups.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\uctlPlayerFrozenAccount.xaml.cs">
       <DependentUpon>uctlPlayerFrozenAccount.xaml</DependentUpon>
     </Compile>
@@ -1064,6 +1067,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\uctlPlayerEmail.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerFrozenGroups.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

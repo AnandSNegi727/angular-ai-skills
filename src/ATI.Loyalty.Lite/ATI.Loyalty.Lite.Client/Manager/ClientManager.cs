@@ -152,6 +152,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         private static List<EbBucketView.BucketViewInfo> _allBucketViews;
         private static List<EbBucketView.BucketViewInfo> _dCompBucketViews;
         private static List<BO.Transactions.PlayerFrozenBucket> _frozenBuckets;
+        private static List<BO.Transactions.GroupFrozenBucket> _frozenGroups;
         private static List<GroupType> _groupTypes;
 
         public static void ResetCache()
@@ -166,6 +167,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             _compLimits = null;
             _outlets = null;
             _frozenBuckets = null;
+            _frozenGroups = null;
             _groupTypes = null;
         }
 
@@ -175,6 +177,14 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public static void ResetFrozenBuckets()
         {
             _frozenBuckets = null;
+        }
+
+        /// <summary>
+        /// Set _frozenGroups to null value.
+        /// </summary>
+        public static void ResetFrozenGroups()
+        {
+            _frozenGroups = null;
         }
 
         private static List<UC_X_Config> _allConfigs;
@@ -1173,6 +1183,18 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
         }
 
+        public static List<BO.Transactions.GroupFrozenBucket> FrozenGroups
+        {
+            get
+            {
+                if (_frozenGroups.IsNullOrEmpty())
+                {
+                    _frozenGroups = ATILoyaltyLiteService.GetPlayerFrozenGroups(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), LoggedInUserId).ToList();
+                }
+
+                return _frozenGroups;
+            }
+        }
 
         public static List<EbBucketView.BucketViewInfo> BucketViewInfoCollection
         {
@@ -11323,6 +11345,28 @@ namespace ATI.Loyalty.Lite.Client.Manager
             if (result > 0)
             {
                 _frozenBuckets = null;
+            }
+
+            return result;
+        }
+        public long UnFreezePlayerFrozenGroups(long playerId, List<Model.PlayerFrozenGroup> frozenGroups)
+        {
+            var frozenGroupsRequest = new List<GroupFrozenBucket>();
+            frozenGroups.ForEach(b =>
+            {
+                if (b.IsSelected)
+                {
+                    frozenGroupsRequest.Add(new GroupFrozenBucket()
+                    {
+                        GroupMasterID = b.GroupMasterId,
+                        FrozenPropertyID = ClientManager.PropertyID
+                    });
+                }
+            });
+            var result = ATILoyaltyLiteService.UnFreezePlayerFrozenGroups(playerId, frozenGroupsRequest, LoggedInUserId);
+            if (result > 0)
+            {
+                _frozenGroups = null;
             }
 
             return result;

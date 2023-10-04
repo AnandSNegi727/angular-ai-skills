@@ -2438,6 +2438,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 ClientManager.objPlayerSearch.PlayerId = null;
                 ClientManager.ResetFrozenBuckets();
+                ClientManager.ResetFrozenGroups();
                 App.FieldValue = PlayerIDTextBox.Text;
                 DockableControl.IsPlayerSelected = false;
                 if (SearchValid())
@@ -3067,7 +3068,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }));
 
                 //show IsPromoFz if account is Frozen account
-                IsPromoFz.Visibility = ClientManager.FrozenBuckets.Any() ? Visibility.Visible : Visibility.Collapsed;                
+                IsPromoFz.Visibility = ClientManager.FrozenBuckets.Any() ? Visibility.Visible : Visibility.Collapsed;    
+                btnGF.Visibility = ClientManager.FrozenGroups.Any() ? Visibility.Visible : Visibility.Collapsed;
             }
             catch (Exception ex)
             {
@@ -3762,6 +3764,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void IsPromoFz_OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             Show_UserControl(UIHelper.PlayerFrozenAccount);
+        }
+
+        /// <summary>
+        /// Handles the OnMouseLeftButtonUp event of the GF control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="MouseButtonEventArgs"/> instance containing the event data.</param>
+        private void GF_OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            Show_UserControl(UIHelper.PlayerFrozenGroups);
         }
         /// <summary>
         /// Handles the OnMouseLeftButtonUp event of the IsArchived control.

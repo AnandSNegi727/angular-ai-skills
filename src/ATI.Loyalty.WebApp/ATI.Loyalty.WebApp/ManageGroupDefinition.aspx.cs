@@ -9,12 +9,15 @@ using System.Web.UI.WebControls;
 using Api.ResponseModel;
 using Ati.Buckets.Models.BO.TripConfiguration.TripCriteria;
 using Ati.Buckets.Models.Enums;
+using Ati.Buckets.Models.Messages;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.Host;
+using ATI.Loyalty.Models.Constants.Bus;
 using ATI.Loyalty.Models.Enums.GroupsAndRewards;
+using ATI.Loyalty.Models.Messages.Request.Transactions;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.Common;
@@ -43,6 +46,7 @@ namespace ATI.Loyalty.WebApp
         private const string GROUPTYPEID = "GroupTypeId";
         private const string GROUPTYPENAME = "GroupTypeName";
         private const string GROUPEDITID = "GroupEditId";
+        private const string GroupBenefits = "tx.groupbenefits";
         #endregion
 
         #region ResxKeys
@@ -127,6 +131,31 @@ namespace ATI.Loyalty.WebApp
                 if (rewardBenefit != null)
                 {
                     Session["GroupRewardBenefitId"] = selectedBenfits.Where(b => b.BenefitID == rewardBenefit.BenefitID)?.FirstOrDefault()?.OtherBenefitTypeID;
+                }
+                if(groupForEdit != null && groupForEdit?.Active == false)
+                {
+                    btnDeactivateGroup.Enabled = false;
+                    return;
+                }
+                if(groupForEdit != null && groupForEdit.GroupProperties?.Any() == true)
+                {
+                    DateTime dtMinPropertyStartDate = DateTime.MaxValue;
+                    foreach(var propertyId in groupForEdit.GroupProperties)
+                    {
+                        DateTime propertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
+                        if(dtMinPropertyStartDate > propertyDateTime)
+                        {
+                            dtMinPropertyStartDate = propertyDateTime;
+                        }
+                    }
+                    if(dtMinPropertyStartDate != DateTime.MaxValue && dtMinPropertyStartDate.Date >= groupForEdit.StartDate)
+                    {
+                        btnDeactivateGroup.Enabled = true;
+                    }
+                    else
+                    {
+                        btnDeactivateGroup.Enabled=false;
+                    }
                 }
             }
             else
@@ -720,7 +749,6 @@ namespace ATI.Loyalty.WebApp
                 if (startDate.Date > endDate.Date)
                     return DATEVALIDATIONERROR;
             }
-
             return String.Empty;
         }
 
@@ -848,30 +876,34 @@ namespace ATI.Loyalty.WebApp
             lblMessageGroup.Text = String.Empty;
             if(Session["GroupInfo"] !=  null)
             {
+                DateTime currentDateTime = GetCurrentDefaultPropertyDateTime();
                 Group groupForDeactivation = (Group)Session["GroupInfo"];
                 groupForDeactivation.Active = false;
-                groupForDeactivation.EndDate = GetCurrentDefaultPropertyDateTime();
-                if(groupForDeactivation.StartDate != null && groupForDeactivation.StartDate > GetCurrentDefaultPropertyDateTime())
-                {
-                    groupForDeactivation.StartDate = GetCurrentDefaultPropertyDateTime();
-                }
-
+                groupForDeactivation.EndDate = currentDateTime;
                 try
                 { 
                     var res = ApiHelper.RestApiAccess.CreateOrUpdateGroup(groupForDeactivation);
                     chkActive.Checked = false;
-                    txtGroupEndDate.Text = groupForDeactivation.EndDate.Value.Date.ToShortDateString();
-                    if(groupForDeactivation.StartDate == groupForDeactivation.EndDate)
-                    {
-                        txtGroupStartDate.Text = groupForDeactivation.StartDate.Value.Date.ToShortDateString();
-                    }
+                    txtGroupEndDate.Text = groupForDeactivation.EndDate.Value.Date.ToShortDateString();       
                     chkActive.Enabled = false;
-                    txtGroupEndDate.Enabled = false;
-                    txtGroupStartDate.Enabled = false;
+                    txtGroupEndDate.Enabled = false;                   
+                    //Remove Group Benefits
+                    GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
+                    benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+                    benefitsAssignmentRequest.CurrentDate = currentDateTime;
+                    benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+                    benefitsAssignmentRequest.GroupMasterID = groupForDeactivation.GroupMasterID;
+                    benefitsAssignmentRequest.RemoveGroupBenefits = true;
+                    ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);                   
+                    //Expiration process
+                    ExpireGroupTransactionsRequestMessage groupTransactionsRequestMessage = new ExpireGroupTransactionsRequestMessage();
+                    groupTransactionsRequestMessage.UserId = (int)ApiHelper.SessionUserId;
+                    ApiHelper.RestApiAccess.PostPublisherMessage(groupTransactionsRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.ExpireGroupTransactions);
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
                     lblMessageGroup.Text = "Group has been deactivated successfully";
                     groupForDeactivation = CheckGroupEndDate(groupForDeactivation);
                     Session["GroupInfo"] = groupForDeactivation;
+                    btnDeactivateGroup.Enabled = false;
                 }
                 catch (Exception ex)
                 {

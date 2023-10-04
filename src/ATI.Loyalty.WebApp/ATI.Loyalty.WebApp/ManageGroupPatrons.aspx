@@ -104,6 +104,14 @@
                                                                         <asp:TextBox ID="txtTotalPatrons" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
                                                                     </div>
                                                                 </div>
+                                                                 <div class="row form-group">
+                                                                    <div class="col-3 col-md-3">
+                                                                        <span>"Active Players"</span>
+                                                                    </div>
+                                                                    <div class="col-4 col-md-4">
+                                                                        <asp:TextBox ID="txtActivePatrons" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
+                                                                    </div>
+                                                                </div>
                                                             </ContentTemplate>
                                                         </asp:UpdatePanel>
                                                     </div>

@@ -47,6 +47,8 @@ using EProperty = Entity.Property;
 using FrozenBucket = Ati.Buckets.Models.BO.Transactions.PlayerFrozenBucket;
 using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
+using Ati.Buckets.Models.BO.Transactions;
+using PlayerFrozenBucket = Entity.PlayerFrozenBucket;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -1194,10 +1196,21 @@ namespace ATI.Loyalty.WebApp.UserControls
                         {
                             btnBucketFrz.Visible = false;
                         }
+                        var frozenGroups = new List<GroupFrozenBucket>();
+                        frozenGroups = BucketApiHandler.ApiAccess.GetPlayerFrozenGroups(playerID).ToList();
+                        if (frozenGroups.Any())
+                        {
+                            btnGF.Visible = true;
+                            Session["FrozenGroups"] = frozenGroups;
+                        }
+                        else
+                        {
+                            btnGF.Visible = false;
+                        }
                     }
                     else
                     {
-                        btnBucketFrz.Visible = false;
+                        btnBucketFrz.Visible = btnGF.Visible = false;
                     }
 
                     #endregion                                        
@@ -1334,6 +1347,20 @@ namespace ATI.Loyalty.WebApp.UserControls
             repeaterPlayerGroups.DataBind();
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "showPlayerGroupsModelPopup", "showPlayerGroupsModelPopup('"+Localize("PlayerGroups")+"');", true);
             UpdatePanePlayerGroups.Update();
+        }
+        protected void btnGf_Click(object sender, EventArgs e)
+        {
+            string _GroupList = string.Empty;
+            if (Session[AD_GROUP_LIST] != null)
+            {
+                _GroupList = Convert.ToString(Session[AD_GROUP_LIST]);
+            }
+            GroupPermissionManager groupPermissionManager = new GroupPermissionManager();
+            GroupPermissionInfo groupPermissionInfo = groupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+            btnGFUnfreeze.Visible = groupPermissionInfo.UNFREEZEACCOUNT;
+            BindGroupFrozenDataGrid();
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "showPlayerGFModelPopup", "showPlayerGFModelPopup('frozen','FROZEN GROUP');", true);
+            UpdateGFModalPopup.Update();
         }
 
         protected void IB_Click(object sender, System.Web.UI.WebControls.CommandEventArgs e)
@@ -2464,6 +2491,136 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
+
+
+
+        protected void ChkGFSelectAll_OnCheckedChanged(object sender, EventArgs e)
+        {
+            bool isCheckAll = ((CheckBox)gvFrozenGroups.HeaderRow.FindControl("chkGFSelectAll")).Checked;
+            if (gvFrozenGroups == null || gvFrozenGroups.Rows.Count == 0)
+            {
+                return;
+            }
+            btnGFUnfreeze.Enabled = isCheckAll;
+
+            foreach (GridViewRow row in gvFrozenGroups.Rows)
+            {
+                (row.FindControl("chkGFSelect") as CheckBox).Checked = isCheckAll;
+            }
+        }
+
+        protected void ChkGFSelect_OnCheckedChanged(object sender, EventArgs e)
+        {
+            List<int> selectedGroupMasterIds = GetFreezedGroupMasterIds();
+            btnGFUnfreeze.Enabled = selectedGroupMasterIds.Count > 0;
+            CheckBox chkGFSelectAll = ((CheckBox)gvFrozenGroups.HeaderRow.FindControl("chkGFSelectAll"));
+            chkGFSelectAll.Checked = (gvFrozenGroups.Rows.Count == selectedGroupMasterIds.Count);
+        }
+
+        protected void btnGFUnfreeze_OnClick(object sender, EventArgs e)
+        {
+            bool isUnFreezed = false;
+            try
+            {
+                long propertyId = 0;
+                if (Session["DefaultProp"] != null)
+                {
+                    propertyId = Convert.ToInt64(Session["DefaultProp"]);
+                }
+                List<int> groupMasterIds = GetFreezedGroupMasterIds();
+                if (!groupMasterIds.Any())
+                {
+                    lblGFMessage.Text = "Please select group to unfreeze.";
+                    return;
+                }
+                var groupFrozenBuckets = new List<GroupFrozenBucket>();
+                groupMasterIds.ForEach(b =>
+                {
+                    groupFrozenBuckets.Add(new GroupFrozenBucket()
+                    {
+                        GroupMasterID = b,
+                        FrozenPropertyID = propertyId
+                    });
+                });
+
+                BucketApiHandler.ApiAccess.UnFreezePlayerFrozenGroups(playerID, groupFrozenBuckets);
+                isUnFreezed = true;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                lblGFMessage.Text = "Unable to unfreeze Group(s).";
+                isUnFreezed = false;
+            }
+            finally
+            {
+                if (isUnFreezed)
+                {
+                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowModalPopup", "showPlayerGFModelPopup('alert','FROZEN GROUP');", true);
+                    UpdateAlertPopup.Update();
+                }
+            }
+        }
+
+        private List<int> GetFreezedGroupMasterIds()
+        {
+            List<int> groupMasterIds = new List<int>();
+            try
+            {
+                foreach (GridViewRow row in gvFrozenGroups.Rows)
+                {
+                    if ((row.FindControl("chkGFSelect") as CheckBox).Checked)
+                    {
+                        if (int.TryParse((row.FindControl("hdnGroupMasterId") as HiddenField).Value, out int groupMasterId))
+                        {
+                            groupMasterIds.Add(groupMasterId);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return groupMasterIds;
+        }
+
+        private void BindGroupFrozenDataGrid()
+        {
+            try
+            {
+               var playerFrozenGroups = new List<PlayerFrozenGroups>();
+
+                TimeZoneInfo localZone = null;
+                if (base.Session[Time_Zone] != null)
+                {
+                    localZone = TimeZoneInfo.FindSystemTimeZoneById(base.Session[Time_Zone].ToString());
+                }
+
+                if (Session["FrozenGroups"] != null)
+                {
+                    var groupFrozenBuckets = (List<GroupFrozenBucket>)Session["FrozenGroups"];
+                    groupFrozenBuckets?.ForEach(fb =>
+                    {
+                            playerFrozenGroups.Add(new PlayerFrozenGroups()
+                            {
+                                GroupMasterId = fb.GroupMasterID,
+                                GroupName = fb.GroupName,
+                                FrozenPropertyId = fb.FrozenPropertyID,
+                                FrozenDateTime = GetDateTime(fb.FrozenDTO, localZone),
+                                FrozenDTO = fb.FrozenDTO,
+                                Property = GetProperty(fb.FrozenPropertyID),
+                            });
+                    });
+                }
+                gvFrozenGroups.DataSource = playerFrozenGroups;
+                gvFrozenGroups.DataBind();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
         #endregion
 
         #endregion
