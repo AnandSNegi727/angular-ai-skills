@@ -211,7 +211,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {              
                 if (!string.IsNullOrEmpty(Session["PlayerPin"].ToString()))
                 {
-                    var objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
+                    var objPin = new PlayerPin.PlayerPin();
                     objPin.connectionString =
                         ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
                     objPin.PlayerID = playerId;
