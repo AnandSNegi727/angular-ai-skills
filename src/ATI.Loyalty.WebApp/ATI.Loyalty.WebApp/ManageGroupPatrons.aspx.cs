@@ -374,8 +374,10 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                var objPlayerManager = new PlayerManager();
                 IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId, string.Empty, Int32.MaxValue, 0);
-                txtTotalPatrons.Text = result?.Count().ToString();                
+                txtTotalPatrons.Text = result?.Count().ToString();
+                txtActivePatrons.Text = objPlayerManager.GetActivePlayersInGroup(GroupMasterId).ToString();
                 if (IsRewardGroup)
                 {
                     txtTotalEarners.Text = result?.Where(x => x.IsEarner.GetValueOrDefault()).Count().ToString();

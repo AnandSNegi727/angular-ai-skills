@@ -60,6 +60,24 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtPlayerID;
 
         /// <summary>
+        /// txtGroupStartDate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtGroupStartDate;
+
+        /// <summary>
+        /// txtGroupEndDate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtGroupEndDate;
+
+        /// <summary>
         /// btnSearch control.
         /// </summary>
         /// <remarks>
