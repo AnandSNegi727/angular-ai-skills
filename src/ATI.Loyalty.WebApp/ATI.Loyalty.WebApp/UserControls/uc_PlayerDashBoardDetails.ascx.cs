@@ -3963,7 +3963,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             PlayerPin.PlayerPin objPin = new PlayerPin.PlayerPin
             {
-                connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
+                ConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
                 PlayerID = playerID,
                 EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey
             };

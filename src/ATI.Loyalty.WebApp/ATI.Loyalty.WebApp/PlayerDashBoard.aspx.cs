@@ -690,7 +690,7 @@ namespace ATI.Loyalty.WebApp
                                 if (playerID != 0)
                                 {
                                     PlayerPin.PlayerPin objPin = new PlayerPin.PlayerPin();
-                                    objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
+                                    objPin.ConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
                                     objPin.PlayerID = playerID;
                                     objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                     objPin.GetPin();
