@@ -33,7 +33,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             txtComment.ToolTip = adjustmentTransactionUIModel.Comment;
 
             string header = Localize("VIEW_DETAIL_HEADER");
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowNonCompModal('" + header + "');", true);
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowNonCompModal('" + header + "','"+ txtTransactionType.Text + "');", true);
             upNonCompModal.Update();
         }
 
