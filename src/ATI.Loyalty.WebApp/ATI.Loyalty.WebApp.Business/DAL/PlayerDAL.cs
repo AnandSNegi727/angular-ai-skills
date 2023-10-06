@@ -545,7 +545,7 @@ namespace ATI.Loyalty.WebApp.Business
             int activePlayers = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_ConvertToElevenDigitPlayerID"); //@todo: change proc name
+            DbCommand dbCommand = db.GetStoredProcCommand("Groups.usp_GroupActivePlayersCount_sel"); //@todo: change proc name
             db.AddInParameter(dbCommand, "@GroupMasterID", DbType.Int32, groupMasterId);
 
             try
@@ -554,7 +554,7 @@ namespace ATI.Loyalty.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ConvertToElevenDigitPlayerId", "PlayerDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetActivePlayersInGroup", "PlayerDAL", ex.Message);
             }
 
             return activePlayers;
