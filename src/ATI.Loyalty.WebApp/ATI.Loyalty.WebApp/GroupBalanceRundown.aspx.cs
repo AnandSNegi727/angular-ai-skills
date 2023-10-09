@@ -75,6 +75,7 @@ namespace ATI.Loyalty.WebApp
         private const string ADJUSTMENTSUCCESS = "ADJUSTMENTSUCCESS";
         private const string EMPTYAMOUNT = "EMPTYAMOUNT";
         private const string NEGATIVEAMOUNT = "NEGATIVEAMOUNT";
+        private const string ZEROAMOUNT = "ZEROAMOUNT";
         private const string INVALIDAMOUNT = "INVALIDAMOUNT";
         private const string CONTACTADMINONERROR = "ContactAdminOnError";
         private const string ADJUSTMENTTRANINITIATORSTATUS = "Group Adjustment";        
@@ -216,7 +217,7 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private List<GroupBalanceUIModel> TransformGroupTransactions(List<GroupBalance> groupTransactions)
+        private List<GroupBalanceUIModel> TransformGroupTransactions(List<GroupBalance> groupTransactions, bool isDownload = false)
         {
             List<GroupBalanceUIModel> updatedGroupTransactions = new List<GroupBalanceUIModel>();
             GroupBalanceUIModel groupBalanceUIModel = null;
@@ -251,7 +252,10 @@ namespace ATI.Loyalty.WebApp
                 groupBalanceUIModel.TransactionType = groupBalance.TransactionType;
                 groupBalanceUIModel.Status = groupBalance.TransactionType == TransactionTypesEnum.Adjustment.ToString() ?
                                              ADJUSTMENTTRANINITIATORSTATUS : groupBalance.InitiatorStatus;
-                groupBalanceUIModel.TransactionID = groupBalance.TransactionID;
+                if(!isDownload)
+                {
+                    groupBalanceUIModel.TransactionID = groupBalance.TransactionID;
+                }                
 
                 updatedGroupTransactions.Add(groupBalanceUIModel);
 
@@ -460,7 +464,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMessageGroup.Text = Localize(EMPTYAMOUNT);
                 return;
-            }
+            }            
 
             bool isValidAdjustmentAmount = Decimal.TryParse(txtAdjustmentAmount.Text, out decimal adjustmentAmount);
 
@@ -472,6 +476,12 @@ namespace ATI.Loyalty.WebApp
             if (adjustmentAmount < 0)
             {
                 lblMessageGroup.Text = Localize(NEGATIVEAMOUNT);
+                return;
+            }
+
+            if(adjustmentAmount == Decimal.Zero)
+            {
+                lblMessageGroup.Text = Localize(ZEROAMOUNT);
                 return;
             }
 
@@ -657,7 +667,7 @@ namespace ATI.Loyalty.WebApp
         protected void grid_GroupBalance_lnkDownloadClick(object sender, EventArgs e)
         {
             List<GroupBalance> groupTransactions = GetBalanceFromAPI();
-            List<GroupBalanceUIModel> updatedGroupTransactions = TransformGroupTransactions(groupTransactions);
+            List<GroupBalanceUIModel> updatedGroupTransactions = TransformGroupTransactions(groupTransactions, true);
 
             if (updatedGroupTransactions != null && updatedGroupTransactions.Any())
             {
