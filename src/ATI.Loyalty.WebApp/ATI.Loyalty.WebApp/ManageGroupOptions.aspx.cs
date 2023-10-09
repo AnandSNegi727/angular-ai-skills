@@ -1367,6 +1367,8 @@ namespace ATI.Loyalty.WebApp
                             if(groupBalances?.Any() == true)
                             {
                                 item.Selected = true;
+                                divRewards.Visible = true;
+                                SelectedBenefits.Add(new GroupMasterBenefits() { BenefitID = Convert.ToByte(item.Value), BenefitName = item.Text });
                                 giveWarningMessageForRewards = true;
                                 lblErrorMessage.Text = "Rewards benefit cannot be removed as there are transaction(s) associated.";
                                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
