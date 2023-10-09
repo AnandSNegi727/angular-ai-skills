@@ -24,6 +24,8 @@ namespace ATI.Loyalty.Lite.Client.Converter
                         || errorCode == VerificationErrorCode.ProviderServiceError
                         || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError
                         || errorCode == VerificationErrorCode.NonSupportedCountry
+                        || errorCode == VerificationErrorCode.StateORPostalMandatory
+                        || string.IsNullOrWhiteSpace(errorCode)
                         || errorCode == VerificationErrorCode.EmailError
                         || errorCode == Constants.ContactVerificationConstant.API_ERROR_GENERIC_CODE
                         || errorCode == ((int)System.Net.HttpStatusCode.BadRequest).ToString())

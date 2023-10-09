@@ -507,7 +507,7 @@
 																			<asp:TemplateField HeaderStyle-Width="8%">
 																				<HeaderTemplate>
 																					<div class="row">
-																						<div class="col text-center" title="<%= Globalize("AssetNumberMessage") %>">
+																						<div class="col text-center">
 																							<%= Localize("LOCATION") %>
 																						</div>
 																					</div>

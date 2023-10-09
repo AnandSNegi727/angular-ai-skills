@@ -40,6 +40,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string EMAIL_ERROR_START_STRING = "E";
         private const string GENERIC_ERROR_CODE = "G";
         private const string API_GENERIC_ERROR_CODE = "1001";
+        private const string EMPTY_CELL_VALUE = "&nbsp;";
 
         #endregion
 
@@ -300,6 +301,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         || errorCode == VerificationErrorCode.LicenseKeyORIntegrationError
                         || errorCode == VerificationErrorCode.NonSupportedCountry
                         || errorCode == VerificationErrorCode.EmailError
+                        || errorCode == VerificationErrorCode.StateORPostalMandatory
+                        || errorCode == EMPTY_CELL_VALUE
                         || errorCode == API_GENERIC_ERROR_CODE
                         || errorCode == ((int)System.Net.HttpStatusCode.BadRequest).ToString())
                     {
@@ -665,6 +668,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         {
                             contactVerificationResponse.VerificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
                             contactVerificationResponse.VerificationResponse.ResultCode = API_GENERIC_ERROR_CODE;
+                            contactVerificationResponse.ErrorCode = API_GENERIC_ERROR_CODE;
                             contactVerificationResponse.ErrorMessage = API_ERROR_GENERIC_MSSAGE;
                         }
                         verificationResponseList.Add(contactVerificationResponse);
@@ -676,7 +680,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
                         }                       
                         contactVerificationResponse.ErrorMessage = API_ERROR_GENERIC_MSSAGE;
-                        contactVerificationResponse.VerificationResponse.ResultCode = API_GENERIC_ERROR_CODE;
+                        contactVerificationResponse.ErrorCode = API_GENERIC_ERROR_CODE;
                         contactVerificationResponse.VerificationResponse = verificationResponse;
                         verificationResponseList.Add(contactVerificationResponse);
                         ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);

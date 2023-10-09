@@ -10962,7 +10962,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                     {
                         TransactionDate = playerEarning.GamingDate,
                         OverflowEarning = GetFormattedAmount(playerEarning.Amount, playerEarning.DataPrecision, playerEarning.CurrencySymbol),
-                        Transactions = GetPlayerEarningTransactionDetails(playerId, filters.BucketViewID, playerEarning.GamingDate, PropertyID, filters.TransactionInitiatorID, filters.RuleID),
+                        Transactions = GetPlayerEarningTransactionDetails(playerId, filters.BucketViewID, playerEarning.GamingDate, filters.PropertyID, filters.TransactionInitiatorID, filters.RuleID),
                         DataPrecision = playerEarning.DataPrecision,
                         CurrencySymbol = playerEarning.CurrencySymbol
                     });
