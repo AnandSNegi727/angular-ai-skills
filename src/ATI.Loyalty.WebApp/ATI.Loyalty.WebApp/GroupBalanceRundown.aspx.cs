@@ -217,7 +217,7 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private List<GroupBalanceUIModel> TransformGroupTransactions(List<GroupBalance> groupTransactions, bool isDownload = false)
+        private List<GroupBalanceUIModel> TransformGroupTransactions(List<GroupBalance> groupTransactions)
         {
             List<GroupBalanceUIModel> updatedGroupTransactions = new List<GroupBalanceUIModel>();
             GroupBalanceUIModel groupBalanceUIModel = null;
@@ -252,10 +252,7 @@ namespace ATI.Loyalty.WebApp
                 groupBalanceUIModel.TransactionType = groupBalance.TransactionType;
                 groupBalanceUIModel.Status = groupBalance.TransactionType == TransactionTypesEnum.Adjustment.ToString() ?
                                              ADJUSTMENTTRANINITIATORSTATUS : groupBalance.InitiatorStatus;
-                if(!isDownload)
-                {
-                    groupBalanceUIModel.TransactionID = groupBalance.TransactionID;
-                }                
+                groupBalanceUIModel.TransactionID = groupBalance.TransactionID;
 
                 updatedGroupTransactions.Add(groupBalanceUIModel);
 
@@ -667,7 +664,7 @@ namespace ATI.Loyalty.WebApp
         protected void grid_GroupBalance_lnkDownloadClick(object sender, EventArgs e)
         {
             List<GroupBalance> groupTransactions = GetBalanceFromAPI();
-            List<GroupBalanceUIModel> updatedGroupTransactions = TransformGroupTransactions(groupTransactions, true);
+            List<GroupBalanceUIModel> updatedGroupTransactions = TransformGroupTransactions(groupTransactions);
 
             if (updatedGroupTransactions != null && updatedGroupTransactions.Any())
             {
@@ -676,6 +673,7 @@ namespace ATI.Loyalty.WebApp
                 //Removing unnecessary column
                 grid_GroupBalance.DownloadGridData.Columns.Remove(RowIndex.TransactionAmountToolTip.GetDisplayName());
                 grid_GroupBalance.DownloadGridData.Columns.Remove(RowIndex.AvailableBalanceToolTip.GetDisplayName());
+                grid_GroupBalance.DownloadGridData.Columns.Remove(RowIndex.TransactionID.GetDisplayName());
 
                 //Renaming column
                 grid_GroupBalance.DownloadGridData.Columns[RowIndex.UniversalPlayerID.GetDisplayName()].ColumnName = Localize("UNIVERSALID");
