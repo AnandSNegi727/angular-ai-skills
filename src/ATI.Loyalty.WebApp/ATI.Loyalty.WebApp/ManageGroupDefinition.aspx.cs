@@ -797,6 +797,7 @@ namespace ATI.Loyalty.WebApp
                 groupAttribute.Note = string.IsNullOrWhiteSpace(txtNote.Text) ? null : txtNote.Text;
                 groupAttribute.Website = string.IsNullOrWhiteSpace(txtWebsite.Text) ? null : txtWebsite.Text;
                 groupAttribute.Description = string.IsNullOrWhiteSpace(txtGroupDescription.Text) ? null : txtGroupDescription.Text;
+                groupAttribute.Status = "Active";
                 groupForCreation.GroupAttribute = groupAttribute;
                 groupForCreation.InterfaceID = InterfacesEnum.OasisLoyaltyWeb;
 
@@ -880,6 +881,11 @@ namespace ATI.Loyalty.WebApp
                 Group groupForDeactivation = (Group)Session["GroupInfo"];
                 groupForDeactivation.Active = false;
                 groupForDeactivation.EndDate = currentDateTime;
+                if(groupForDeactivation.GroupAttribute == null)
+                {
+                    groupForDeactivation.GroupAttribute = new GroupAttribute();
+                }
+                groupForDeactivation.GroupAttribute.Status = "Deactivate";
                 try
                 { 
                     var res = ApiHelper.RestApiAccess.CreateOrUpdateGroup(groupForDeactivation);
