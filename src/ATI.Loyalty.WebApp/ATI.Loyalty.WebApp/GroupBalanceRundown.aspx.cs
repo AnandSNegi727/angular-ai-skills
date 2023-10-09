@@ -735,6 +735,20 @@ namespace ATI.Loyalty.WebApp
                     List<PlayerCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerCompTransactionDetail>>(playerTransactionDetail.ToString());
                     uc_RedemptionTransactionPopup.BindCompModal(detail[0], DataPrecision, CurrencySymbol, InterfaceName, row.InitiatorStatus, IsNumericBucket, NumericBucketCoversionRate, NumericBucketCurrencySymbol, selectedRow);
                 }
+                else if (row.TransactionType.IsIn(nameof(TransactionTypesEnum.Expired)))
+                {
+                    GetFormatedBalance(row.BucketAmount, out string transactionTooltip, out string formatedTransactionAmount);
+                    AdjustmentTransactionUIModel adjustmentTransactionUIModel = new AdjustmentTransactionUIModel
+                    {
+                        TransactionDateTime = GetTransactionDateTime(row.TransactionDTO),
+                        TransactionType = row.TransactionType,
+                        GamingDate = row.GamingDate,
+                        PropertyName = row.PropertyName,
+                        Bucket = row.Bucket,
+                        Amount = formatedTransactionAmount
+                    };
+                    uc_AdjustmentTransactionPopup.BindNonCompModalAndShowPopup(adjustmentTransactionUIModel);
+                }
             }
         }    
         
