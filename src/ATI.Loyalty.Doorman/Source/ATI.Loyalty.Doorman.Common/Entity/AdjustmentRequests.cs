@@ -17,5 +17,6 @@ namespace ATI.Loyalty.Doorman.Common.Entity
         public string Domain { get; set; }
         public long TripNumber { get; set; }
         public long TransactionId { get; set; }
+        public int? GroupMasterID { get; set; }
     }
 }

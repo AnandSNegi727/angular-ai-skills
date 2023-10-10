@@ -368,7 +368,8 @@ namespace ATI.Loyalty.Doorman.Client
                         BucketViewId = doormanAccess.BucketViewId,
                         UserId = doormanAccess.UserInfo.UserID,
                         Password = doormanAccess.UserInfo.Password,
-                        Domain = doormanAccess.UserInfo.Domain
+                        Domain = doormanAccess.UserInfo.Domain,
+                        GroupMasterID= doormanAccess.GroupMasterID
                     };
                     RedeemResponse response = DoormanModel.RedeemDoormanEntry(request, adjustmentRequest);
 

@@ -80,6 +80,9 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
                 // gather list based information for this Doorman
                 var access = db.GetDoormanListAccess(doormanId, convertedUniversalPlayerID);
 
+                if (access != null)
+                    playerInfo.GroupMasterID = access.GroupMasterID;
+
                 // if the player is not currently excluded, verify if this Doorman is a list-based Doorman and if so, if they are invited
                 if (!playerInfo.IsExcluded)
                 {
