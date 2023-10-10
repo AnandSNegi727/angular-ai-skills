@@ -189,4 +189,7 @@
   <data name="GROUPENDED" xml:space="preserve">
     <value>Adjustment cannot be processed as Group is already ended.</value>
   </data>
+  <data name="ZEROAMOUNT" xml:space="preserve">
+    <value>Zero adjustment amount is not allowed.</value>
+  </data>
 </root>

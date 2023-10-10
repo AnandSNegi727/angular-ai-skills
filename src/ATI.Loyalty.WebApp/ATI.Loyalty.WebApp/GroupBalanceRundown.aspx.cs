@@ -75,6 +75,7 @@ namespace ATI.Loyalty.WebApp
         private const string ADJUSTMENTSUCCESS = "ADJUSTMENTSUCCESS";
         private const string EMPTYAMOUNT = "EMPTYAMOUNT";
         private const string NEGATIVEAMOUNT = "NEGATIVEAMOUNT";
+        private const string ZEROAMOUNT = "ZEROAMOUNT";
         private const string INVALIDAMOUNT = "INVALIDAMOUNT";
         private const string CONTACTADMINONERROR = "ContactAdminOnError";
         private const string ADJUSTMENTTRANINITIATORSTATUS = "Group Adjustment";        
@@ -460,7 +461,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMessageGroup.Text = Localize(EMPTYAMOUNT);
                 return;
-            }
+            }            
 
             bool isValidAdjustmentAmount = Decimal.TryParse(txtAdjustmentAmount.Text, out decimal adjustmentAmount);
 
@@ -472,6 +473,12 @@ namespace ATI.Loyalty.WebApp
             if (adjustmentAmount < 0)
             {
                 lblMessageGroup.Text = Localize(NEGATIVEAMOUNT);
+                return;
+            }
+
+            if(adjustmentAmount == Decimal.Zero)
+            {
+                lblMessageGroup.Text = Localize(ZEROAMOUNT);
                 return;
             }
 
@@ -666,6 +673,7 @@ namespace ATI.Loyalty.WebApp
                 //Removing unnecessary column
                 grid_GroupBalance.DownloadGridData.Columns.Remove(RowIndex.TransactionAmountToolTip.GetDisplayName());
                 grid_GroupBalance.DownloadGridData.Columns.Remove(RowIndex.AvailableBalanceToolTip.GetDisplayName());
+                grid_GroupBalance.DownloadGridData.Columns.Remove(RowIndex.TransactionID.GetDisplayName());
 
                 //Renaming column
                 grid_GroupBalance.DownloadGridData.Columns[RowIndex.UniversalPlayerID.GetDisplayName()].ColumnName = Localize("UNIVERSALID");
