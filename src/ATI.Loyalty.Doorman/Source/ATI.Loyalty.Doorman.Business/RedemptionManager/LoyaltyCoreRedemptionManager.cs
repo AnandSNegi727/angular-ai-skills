@@ -65,11 +65,11 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             long? TransactionId = null;
             try
             {
-                if (!redeemRequest.IsFreeEntry && adjustmentRequest.BucketId>0)
+                if (!redeemRequest.IsFreeEntry && adjustmentRequest.BucketId > 0)
                 {
-                  var response= ReedemBucketEntry(redeemRequest, adjustmentRequest) ;
-                    
-                    if(response == null) { return returnCode = -16; } else { TransactionId = response; }
+                    var response = ReedemBucketEntry(redeemRequest, adjustmentRequest);
+
+                    if (response == null) { return returnCode = -16; } else { TransactionId = response; }
                 }
                 long? refID = 0;
                 if (redeemRequest.ChargedGuest > 0)
@@ -124,8 +124,8 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             return returnCode;
         }
 
-        private Int64? ReedemBucketEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)        {
-
+        private Int64? ReedemBucketEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)
+        {
             var user = db.GetLoginDetails(adjustmentRequest.Domain, adjustmentRequest.UserId);
             var userId = Convert.ToInt64(user.Tables[0].Rows[0]["UserId"]);
 
@@ -149,26 +149,27 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
 
             var totalGuests = redeemRequest.ChargedGuest + (redeemRequest.CompedGuest);
             decimal amount = (redeemRequest.EntryAmount) * totalGuests;
-            
+
             AdjustmentRequestMessage requestMessage = new AdjustmentRequestMessage()
             {
                 PlayerId = adjustmentRequest.PlayerId,
                 BucketId = adjustmentRequest.BucketId,
                 BucketViewId = adjustmentRequest.BucketViewId,
-                Amount = amount*(-1),
+                Amount = amount * (-1),
                 UserId = userId,
                 TransactionTypeId = Ati.Buckets.Models.Enums.TransactionTypesEnum.Redeem,
                 TransactionInitiatorId = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.Doorman,
                 TransactionInitiatorStatusId = Ati.Buckets.Models.Enums.TransactionInitiatorStatusEnum.Redeem,
-                PropertyId = objProperty.PropertyID,               
-                InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.Doorman,               
+                PropertyId = objProperty.PropertyID,
+                InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.Doorman,
                 IsVoid = false,
                 Comments = null as string,
                 PasswordUsed = null,
                 ReasonID = null,
-                AdGroupId = adGroupID ,
+                AdGroupId = adGroupID,
                 DefaultPropertyId = objProperty.PropertyID,
-                PropertyGroupList= objProperty.PropertyID.ToString(),
+                PropertyGroupList = objProperty.PropertyID.ToString(),
+                GroupMasterID = adjustmentRequest.GroupMasterID
             };
 
             BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(db.Provider.ConnectionString, userId, null);
@@ -190,18 +191,18 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
                 Amount = null,
                 BucketViewId = adjustmentRequest.BucketViewId,
                 DefaultPropertyId = objProperty.PropertyID,
-                InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.Doorman,               
+                InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.Doorman,
                 ParentTransactionId = adjustmentRequest.TransactionId,
                 PlayerId = adjustmentRequest.PlayerId,
                 UserId = userId,
-                TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.Doorman
-            };           
+                TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.Doorman,                
+            };
 
             BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString: db.Provider.ConnectionString, sessionUserId: userId, menuId: null);
             var transactionMessage = bucketApiAccessLayer.VoidComp(voidcomp);
 
             Int64? transactionId = null;
-            if (transactionMessage.Item3>0)
+            if (transactionMessage.Item3 > 0)
                 transactionId = Convert.ToInt64(transactionMessage.Item3);
 
             return transactionId;
