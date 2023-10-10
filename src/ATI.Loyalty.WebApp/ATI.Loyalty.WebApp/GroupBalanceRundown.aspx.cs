@@ -733,15 +733,36 @@ namespace ATI.Loyalty.WebApp
                 }
                 else if(string.Equals(TransactionTypesEnum.Redeem.ToString(), row.TransactionType, StringComparison.InvariantCultureIgnoreCase))
                 {
-                    string InterfaceName = String.Empty;
-                    List<Ati.Buckets.Models.BO.LoyaltyInterface> lstLoyaltyInterface = objPlayerManager.GetLoyaltyInterfaces();
-                    if (lstLoyaltyInterface != null && lstLoyaltyInterface.Any())
+                    if(IsNumericBucket)
                     {
-                        InterfaceName = lstLoyaltyInterface.Where(x => x.InterfaceId == row.InterfaceId).FirstOrDefault().InterfaceName;
+                        object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, false, true, (long)OverRideType.AdjustCorporateRewardBalance);
+                        List<PlayerNonCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerNonCompTransactionDetail>>(playerTransactionDetail.ToString());
+                        GetFormatedBalance(row.BucketAmount, out string transactionTooltip, out string formatedTransactionAmount);
+                        AdjustmentTransactionUIModel adjustmentTransactionUIModel = new AdjustmentTransactionUIModel
+                        {
+                            TransactionDateTime = GetTransactionDateTime(row.TransactionDTO),
+                            TransactionType = row.TransactionType,
+                            GamingDate = row.GamingDate,
+                            PropertyName = row.PropertyName,
+                            Bucket = row.Bucket,
+                            Amount = formatedTransactionAmount,
+                            Reason = detail.IsNullOrEmpty() ? string.Empty : detail[0].Reason,
+                            Comment = detail.IsNullOrEmpty() ? string.Empty : detail[0].Comment
+                        };
+                        uc_AdjustmentTransactionPopup.BindNonCompModalAndShowPopup(adjustmentTransactionUIModel, true);
                     }
-                    object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, true, true, (long)OverRideType.AdjustCorporateRewardBalance);
-                    List<PlayerCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerCompTransactionDetail>>(playerTransactionDetail.ToString());
-                    uc_RedemptionTransactionPopup.BindCompModal(detail[0], DataPrecision, CurrencySymbol, InterfaceName, row.InitiatorStatus, IsNumericBucket, NumericBucketCoversionRate, NumericBucketCurrencySymbol, selectedRow);
+                    else
+                    {
+                        string InterfaceName = String.Empty;
+                        List<Ati.Buckets.Models.BO.LoyaltyInterface> lstLoyaltyInterface = objPlayerManager.GetLoyaltyInterfaces();
+                        if (lstLoyaltyInterface != null && lstLoyaltyInterface.Any())
+                        {
+                            InterfaceName = lstLoyaltyInterface.Where(x => x.InterfaceId == row.InterfaceId).FirstOrDefault().InterfaceName;
+                        }
+                        object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, true, true, (long)OverRideType.AdjustCorporateRewardBalance);
+                        List<PlayerCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerCompTransactionDetail>>(playerTransactionDetail.ToString());
+                        uc_RedemptionTransactionPopup.BindCompModal(detail[0], DataPrecision, CurrencySymbol, InterfaceName, row.InitiatorStatus, IsNumericBucket, NumericBucketCoversionRate, NumericBucketCurrencySymbol, selectedRow);
+                    }                    
                 }
                 else if (row.TransactionType.IsIn(nameof(TransactionTypesEnum.Expired)))
                 {
