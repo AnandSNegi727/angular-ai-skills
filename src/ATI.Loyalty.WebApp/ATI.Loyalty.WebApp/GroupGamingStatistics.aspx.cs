@@ -467,7 +467,10 @@ namespace ATI.Loyalty.WebApp
 
                         gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == (int)RatingTypesEnum.Tables
                                                                     || r.Key == (int)RatingTypesEnum.Slots
-                                                                    || r.Key == (int)RatingTypesEnum.Race).ToList();
+                                                                    || r.Key == (int)RatingTypesEnum.Race
+                                                                    || r.Key == (int)RatingTypesEnum.Keno
+                                                                    || r.Key == (int)RatingTypesEnum.Bingo
+                                                                    || r.Key == (int)RatingTypesEnum.Poker).ToList();
                         if (!gamingStatistics.IsNullOrEmpty())
                         {
                             foreach (var stats in gamingStatistics)
@@ -475,13 +478,16 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.PointsEarned);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
+                        result = FormatUtility.GetFormattedAmount(String.Empty, returnValue.Value, PRECISION_VALUE);
                         break;
                     case TripDataPointsConstants.EARNED_TIER_POINTS:
 
                         gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == (int)RatingTypesEnum.Tables
                                                                     || r.Key == (int)RatingTypesEnum.Slots
-                                                                    || r.Key == (int)RatingTypesEnum.Race).ToList();
+                                                                    || r.Key == (int)RatingTypesEnum.Race
+                                                                      || r.Key == (int)RatingTypesEnum.Keno
+                                                                    || r.Key == (int)RatingTypesEnum.Bingo
+                                                                    || r.Key == (int)RatingTypesEnum.Poker).ToList();
                         if (!gamingStatistics.IsNullOrEmpty())
                         {
                             foreach (var stats in gamingStatistics)
@@ -632,7 +638,7 @@ namespace ATI.Loyalty.WebApp
                                 returnValue += stats.Sum(x => x.PointsEarned);
                             }
                         }
-                        result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
+                        result = FormatUtility.GetFormattedAmount(String.Empty, returnValue.Value, PRECISION_VALUE);
                         break;
 
                     case TripDataPointsConstants.TIME_PLAYED:
