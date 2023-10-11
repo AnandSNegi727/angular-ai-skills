@@ -29,7 +29,7 @@ namespace ATI.Loyalty.Doorman.Data
                 _connected = true;
             }
         }
-        
+
         public string GetSoftMessage(DoormanMessageType messageType)
         {
             string message = null;
@@ -91,7 +91,8 @@ namespace ATI.Loyalty.Doorman.Data
                         access.FreeEntryWithListAccess = reader.GetBoolean(1);
                         access.Invited = reader.GetBoolean(2);
                         access.BlackListed = reader.GetBoolean(3);
-                        access.GroupMasterID = reader.GetInt32(4);
+                        if (!reader.IsDBNull(4))
+                            access.GroupMasterID = reader.GetInt32(4);
                     }
                 }
             }
