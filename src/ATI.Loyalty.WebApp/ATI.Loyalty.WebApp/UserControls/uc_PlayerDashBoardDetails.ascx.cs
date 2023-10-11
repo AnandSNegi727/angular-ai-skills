@@ -23,7 +23,6 @@ using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.PlayerPin;
 using BUSINESS.DAL;
 using BUSINESS.Enums;
 using BUSINESS.ExtendedBucketModels;
@@ -644,7 +643,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     if (Session[PLAYER_PIN_INFO] != null)
                     {
-                        ATI.Loyalty.PlayerPin.PlayerPin objPin = (ATI.Loyalty.PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
+                        PlayerPin.PlayerPin objPin = (PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
                         if (!String.IsNullOrWhiteSpace(objPin?.Pin))
                         {
                             if (menuDetailsInfos.Any(m => m.DisplayName.Equals(RESET_PIN, StringComparison.InvariantCultureIgnoreCase) && m.HasAccess.Equals("Y")))
@@ -3962,9 +3961,9 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             #region " Player Pin " 
 
-            ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin
+            PlayerPin.PlayerPin objPin = new PlayerPin.PlayerPin
             {
-                connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
+                ConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
                 PlayerID = playerID,
                 EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey
             };

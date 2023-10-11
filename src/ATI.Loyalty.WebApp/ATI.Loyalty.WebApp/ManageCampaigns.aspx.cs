@@ -144,7 +144,7 @@ namespace ATI.Loyalty.WebApp
             }
 			else
 			{
-                objCampaignSearch.IsPrivate = false;
+                objCampaignSearch.IsPrivate = null;
             }                      
 
             List<Campaign> campaignList;

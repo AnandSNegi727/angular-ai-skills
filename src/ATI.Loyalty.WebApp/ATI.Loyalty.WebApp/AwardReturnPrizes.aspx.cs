@@ -1266,7 +1266,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin()
                 {
-                    connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
+                    ConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
                     PlayerID = PlayerId,
                     EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey
                 };

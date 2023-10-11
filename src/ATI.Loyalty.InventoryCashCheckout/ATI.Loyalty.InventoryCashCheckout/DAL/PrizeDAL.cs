@@ -54,7 +54,9 @@ namespace GiftPointsRedemptionClient.DAL
                     info.IsPrizeLoaded = true;
                     info.Quantity = info.MaxRedeemPerEvent == 0 ? "0" : string.Empty;
                     info.FullFillmentType = Convert.ToInt64(ds.Tables[0].Rows[0]["FulfillmentType"]);
-                    info.IsBarCodeExists = true;                    
+                    info.IsBarCodeExists = true;
+                    if (ds.Tables[0].Rows[0]["GroupMasterID"] != DBNull.Value)
+                        info.GroupMasterId = Convert.ToInt32(ds.Tables[0].Rows[0]["GroupMasterID"]);
                 }                
             }
             catch (Exception ex)
@@ -135,7 +137,7 @@ namespace GiftPointsRedemptionClient.DAL
             return xmlString;
         }
 
-        public static long InsertPrizeRedemptions(PlayerInfo playerInfo, List<PrizeInfo> prizeRedemptionDetail, long eventId, ref Int64 _errorcode, ref string _errormessage)
+        public static long InsertPrizeRedemptions(PlayerInfo playerInfo, List<PrizeInfo> prizeRedemptionDetail, long eventId, ref Int64 _errorcode, ref string _errormessage, int? groupMasterId)
         {
             long saved;
             try
@@ -144,7 +146,7 @@ namespace GiftPointsRedemptionClient.DAL
                 {
                     using (DbCommand dbCommand = Db.GetStoredProcCommand("AWA.usp_UCPLPrizeRedemption_mrg"))
                     {
-                        PopulatePrizeRedemptionCommand(playerInfo,prizeRedemptionDetail, eventId, dbCommand, DateTime.Now, DateTimeOffset.Now);
+                        PopulatePrizeRedemptionCommand(playerInfo,prizeRedemptionDetail, eventId, dbCommand, DateTime.Now, DateTimeOffset.Now, groupMasterId);
                         Db.ExecuteNonQuery(dbCommand);
                         string output = Db.GetParameterValue(dbCommand, "@PrizeRedemptionID").ToString();
                         scope.Complete();
@@ -163,7 +165,7 @@ namespace GiftPointsRedemptionClient.DAL
             return saved;
         }
 
-        private static void PopulatePrizeRedemptionCommand(PlayerInfo playerInfo, List<PrizeInfo> prizeRedemptionDetail, long eventId, System.Data.Common.DbCommand dbCommand, DateTime gameDate, DateTimeOffset propertyDto)
+        private static void PopulatePrizeRedemptionCommand(PlayerInfo playerInfo, List<PrizeInfo> prizeRedemptionDetail, long eventId, System.Data.Common.DbCommand dbCommand, DateTime gameDate, DateTimeOffset propertyDto, int? groupMasterId)
         {
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(Db.ConnectionString);
             database.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerInfo.PlayerId);
@@ -176,6 +178,8 @@ namespace GiftPointsRedemptionClient.DAL
             database.AddInParameter(dbCommand, "@PropCurrentDto", DbType.DateTimeOffset, propertyDto);
             database.AddOutParameter(dbCommand, "@PrizeRedemptionID", DbType.Int64, 0);
             database.AddInParameter(dbCommand, "@PrizeRedeemptionDetail", SqlDbType.Structured, CreateTVP(prizeRedemptionDetail));
+            if (groupMasterId.HasValue)
+                database.AddInParameter(dbCommand, "@GroupMasterID", DbType.Int32, groupMasterId.Value);
         }
 
         private static DataTable CreateTVP(List<PrizeInfo> prizeRedemption)

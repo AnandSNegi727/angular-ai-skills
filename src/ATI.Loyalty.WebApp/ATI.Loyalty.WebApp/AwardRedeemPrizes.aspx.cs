@@ -1066,6 +1066,7 @@ namespace ATI.Loyalty.WebApp
                 Int64 _errorcode = 0;
                 long redemptionId = 0;
                 int? groupMasterId = null;
+                string GroupMasterColumnName = "GroupMasterID";
                 int userid = (int)BucketApiHandler.SessionUserId;
                 // Call API to send the redemption ID 
                 long propertyID = 1;
@@ -1085,7 +1086,8 @@ namespace ATI.Loyalty.WebApp
                 if (playerEventByUnivId != null && playerEventByUnivId.Tables.Count > 0)
                 {
                     var dataRows = playerEventByUnivId.Tables[0].Rows.Cast<DataRow>().FirstOrDefault(x => x.Field<long>(EVENT_ID) == eventId);
-                    groupMasterId = dataRows.Field<int>("GroupMasterID");
+                    if (dataRows[GroupMasterColumnName] != DBNull.Value)
+                        groupMasterId = dataRows.Field<int>(GroupMasterColumnName);
                 }
                 redemptionId = _dal.InsertPrizeRedemptions(PrizeRedemption, ref _errorcode, ref _errormessage, gamingDate, propDateTime, groupMasterId);
                 if (redemptionId > 0 && string.IsNullOrEmpty(_errormessage))
@@ -1588,7 +1590,7 @@ namespace ATI.Loyalty.WebApp
                 lblPinValidation.Text = string.Empty;
                 ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin()
                 {
-                    connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
+                    ConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
                     PlayerID = PlayerId,
                     EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey
                 };

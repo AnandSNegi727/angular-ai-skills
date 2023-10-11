@@ -75,7 +75,7 @@
                             </div>
                         </div>
 
-                        <div class="row">
+                        <div id="dvComment" class="row">
                             <div class="col-md-6 col-sm-6 text-left">
                                 <div class="form-group">
                                     <asp:Label ID="lblComment" runat="server" Text="<%$Resources:COMMENT_COLON %>"></asp:Label>
@@ -98,9 +98,12 @@
 
 
 <script type="text/javascript">
-    function ShowNonCompModal(title) {
+    function ShowNonCompModal(title, transactionType) {
         $("#ViewDetailModalNonComp .modal-title").html(title);
         $("#ViewDetailModalNonComp").modal({ backdrop: 'static', keyboard: false });
+        //Show/Hide comment div based on transactionType
+        if (transactionType == 'Expired') { $("div#dvComment").hide(); }
+        else { $("div#dvComment").show(); }
     }
 
     function HideNonCompModal() {

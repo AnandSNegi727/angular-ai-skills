@@ -669,8 +669,7 @@ namespace ATI.Loyalty.Doorman.Client.ViewModel
         }
         #endregion
 
-        
-
+        public int? GroupMasterID { get; set; }
     }
 
 

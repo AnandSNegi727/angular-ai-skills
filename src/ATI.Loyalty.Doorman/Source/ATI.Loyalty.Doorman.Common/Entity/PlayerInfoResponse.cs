@@ -76,5 +76,6 @@ namespace ATI.Loyalty.Doorman.Common.Entity
         public string BucketViewDisplayName { get; set; }
 
         public bool IsPlayerArchive { get; set; }
+        public int? GroupMasterID { get; set; }
     }
 }

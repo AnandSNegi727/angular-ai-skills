@@ -11,6 +11,7 @@ namespace ATI.Loyalty.Doorman.Common.Entity
         public bool FreeEntryWithListAccess { get; set; }
         public bool Invited { get; set; }
         public bool BlackListed { get; set; }
+        public int? GroupMasterID { get; set; }
 
     }
 }

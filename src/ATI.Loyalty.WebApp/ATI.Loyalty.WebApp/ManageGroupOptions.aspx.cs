@@ -1061,7 +1061,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ddlPeriodicMultiplier.Items.Clear();
                 var objBucketEarningMultiplierDAL = new BucketEarningMultiplierDAL();
-                var lstPeriodicMultipliers = objBucketEarningMultiplierDAL.GetAllMultipliers()?.FindAll(x => x.StatusID != 4).ToList();// all statuses except inactive
+                var lstPeriodicMultipliers = objBucketEarningMultiplierDAL.GetAllMultipliers()?.FindAll(x => x.StatusID != 4 && x.IsUserGroupFilterEnabled).ToList();// all statuses except inactive
                 if (lstPeriodicMultipliers != null)
                 {
                     UIUtility.BindListBox(ddlPeriodicMultiplier, lstPeriodicMultipliers.OrderBy(x => x.Name), FIELD_NAME, FIELD_ID);
@@ -1367,6 +1367,8 @@ namespace ATI.Loyalty.WebApp
                             if(groupBalances?.Any() == true)
                             {
                                 item.Selected = true;
+                                divRewards.Visible = true;
+                                SelectedBenefits.Add(new GroupMasterBenefits() { BenefitID = Convert.ToByte(item.Value), BenefitName = item.Text });
                                 giveWarningMessageForRewards = true;
                                 lblErrorMessage.Text = "Rewards benefit cannot be removed as there are transaction(s) associated.";
                                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
