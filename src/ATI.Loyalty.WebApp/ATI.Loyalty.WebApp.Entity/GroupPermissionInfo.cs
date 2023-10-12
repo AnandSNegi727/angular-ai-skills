@@ -3745,5 +3745,6 @@ namespace ATI.Loyalty.WebApp.Entity
         /// Allow to issue chargeless comp
         /// </summary>
         public bool ISSUECASHLESSCOMP { get; set; }
+        public bool DEACTIVATEGROUP { get; set; }
     }
 }

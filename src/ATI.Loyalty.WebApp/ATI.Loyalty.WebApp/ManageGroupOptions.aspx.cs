@@ -463,8 +463,15 @@ namespace ATI.Loyalty.WebApp
                 masterGroupId = group.GroupMasterID;
 
                 IEnumerable<GroupBenefit> selectedBenefits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(masterGroupId);
-                IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+                IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits();
 
+                int? doormanBenefitID = benefits?.FirstOrDefault(x => x.BenefitName.Equals("Doorman", StringComparison.InvariantCultureIgnoreCase))?.BenefitID;
+                if(doormanBenefitID.HasValue && doormanBenefitID.Value > 0)
+                {
+                    selectedBenefits = selectedBenefits.Where(x => x.BenefitID != doormanBenefitID).ToList();
+                }
+                benefits = benefits?.ToList().FindAll(x => x.Active);
+               
                 foreach (var selectedBenefit in selectedBenefits)
                 {
                     var benefit = benefits.FirstOrDefault(B => B.BenefitID == selectedBenefit.BenefitID);
@@ -516,8 +523,7 @@ namespace ATI.Loyalty.WebApp
                                               where benefit.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName())
                                               select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
 
-                if (selectedBenefits != null && selectedBenefits.GroupBy(x => x.BenefitID).Select(g => g.FirstOrDefault()).Count() != GetSelectedOptions().Count
-                        || GetSelectedOptions().Count() > 0
+                if (selectedBenefits != null && selectedBenefits.GroupBy(x => x.BenefitID).Select(g => g.FirstOrDefault()).Count() != GetSelectedOptions().Count()                     
                         || (selectedBenefits != null && !selectedBenefits.Select(x => x.BenefitID).All(GetSelectedOptions().Select(x => x).Contains)
                         || selectedBenefits != null && !GetSelectedOptions().Select(x => x).All(selectedBenefits.Select(y => y.BenefitID).Contains))
                         || IsDiscountsChanged(selectedDiscounts)

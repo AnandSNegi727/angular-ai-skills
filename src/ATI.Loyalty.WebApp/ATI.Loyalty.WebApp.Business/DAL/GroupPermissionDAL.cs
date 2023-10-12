@@ -1322,6 +1322,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
 
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPLAYERGROUPSTAB") { ObjGroupPermissionInfo.VIEWPLAYERGROUPSTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ISSUECASHLESSCOMP") { ObjGroupPermissionInfo.ISSUECASHLESSCOMP = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "DEACTIVATEGROUP") { ObjGroupPermissionInfo.DEACTIVATEGROUP = true; }
                     }
                 }
             }
@@ -1749,6 +1750,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.GROUPMANAGEMENT = false;
             objGroupPermissionInfo.VIEWPLAYERGROUPSTAB = false;
             objGroupPermissionInfo.ISSUECASHLESSCOMP = false;
+            objGroupPermissionInfo.DEACTIVATEGROUP = false;
         }
         #endregion
 
