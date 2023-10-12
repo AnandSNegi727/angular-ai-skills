@@ -516,8 +516,7 @@ namespace ATI.Loyalty.WebApp
                                               where benefit.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName())
                                               select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
 
-                if (selectedBenefits != null && selectedBenefits.GroupBy(x => x.BenefitID).Select(g => g.FirstOrDefault()).Count() != GetSelectedOptions().Count
-                        || GetSelectedOptions().Count() > 0
+                if (selectedBenefits != null && selectedBenefits.GroupBy(x => x.BenefitID).Select(g => g.FirstOrDefault()).Count() != GetSelectedOptions().Count()                     
                         || (selectedBenefits != null && !selectedBenefits.Select(x => x.BenefitID).All(GetSelectedOptions().Select(x => x).Contains)
                         || selectedBenefits != null && !GetSelectedOptions().Select(x => x).All(selectedBenefits.Select(y => y.BenefitID).Contains))
                         || IsDiscountsChanged(selectedDiscounts)
