@@ -545,8 +545,8 @@
                                                             <ig:BoundDataField DataFieldName="AllocationStatus" Key="AllocationStatus">
                                                                 <Header Text="Status"></Header>
                                                             </ig:BoundDataField>
-                                                            <ig:BoundDataField DataFieldName="GroupName" Key="GroupName">
-                                                                <Header Text="Group Name"></Header>
+                                                            <ig:BoundDataField DataFieldName="GroupName" Key="GroupName" CssClass="displayNone"> 
+                                                                <Header Text="Group Name" CssClass="displayNone"></Header>
                                                             </ig:BoundDataField>
                                                             <ig:BoundCheckBoxField  Key="Check" Header-Text="<input type='checkbox' Style='margin-left:-5px;' onchange='headerCheckedChangedHandlerPatron(this);'"
                                                                 CssClass="wdgEditBlockCheck" />
