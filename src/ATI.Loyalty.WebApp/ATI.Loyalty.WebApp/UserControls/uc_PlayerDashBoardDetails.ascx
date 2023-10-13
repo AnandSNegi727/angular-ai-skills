@@ -1354,7 +1354,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="form-group col-3 col-md-3 text-center">
+                            <div class="form-group col-12 col-md-12 text-center">
                                 <asp:Label ID="lblGFMessage" runat="server" ForeColor="Red"></asp:Label>
                             </div>
                         </div>
