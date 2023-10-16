@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using Ati.Buckets.Models.BO.Transactions;
 
 namespace OasisLoyalty.UniMergeService.UnitTest
 {
@@ -2378,6 +2379,38 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             Assert.IsNotNull(result);
             Assert.IsTrue(string.IsNullOrEmpty(result));
             _logger.Verify(x => x.Error(It.IsAny<string>(), It.IsAny<long?>()), Times.Once);
+        }
+
+        /// <summary>
+        /// Executes Is Player Has Frozen Group success.
+        /// </summary>
+        [TestMethod]
+        public void Exec_IsPlayerHasFrozenGroup_Success()
+        {
+            //Arrange
+            _uniMergeServiceDAL.Setup(x => x.GetGroupsWherePlayerIsRedeemer(It.IsAny<long>())).Returns(new List<int>() { 101 });
+            _uniMergeServiceDAL.Setup(x => x.GetGroupFrozenBuckets(It.IsAny<List<int>>())).Returns(new List<GroupFrozenBucket>() { new GroupFrozenBucket() { GroupMasterID = 101 } });
+            //Act
+            bool isFrozen = unimergeWebService.IsPlayerHasFrozenGroup(201);
+
+            //Assert
+            Assert.AreEqual(true, isFrozen);
+        }
+
+        /// <summary>
+        /// Executes Is Player Has Frozen Group exception.
+        /// </summary>
+        [TestMethod]
+        public void Exec_IsPlayerHasFrozenGroup_Exception()
+        {
+            //Arrange
+            _uniMergeServiceDAL.Setup(x => x.GetGroupsWherePlayerIsRedeemer(It.IsAny<long>())).Throws(new Exception { });
+
+            //Act
+            bool isFrozen = unimergeWebService.IsPlayerHasFrozenGroup(201);
+
+            //Assert
+            Assert.AreEqual(false, isFrozen);
         }
 
         #endregion
