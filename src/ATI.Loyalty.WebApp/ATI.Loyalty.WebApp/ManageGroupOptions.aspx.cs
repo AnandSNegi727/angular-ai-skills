@@ -2205,6 +2205,7 @@ namespace ATI.Loyalty.WebApp
                 GroupBenefitID = GroupCateringBenefits.FirstOrDefault().GroupBenefitID;
             foreach (var group in GroupCateringBenefits)
             {
+                group.GroupMasterID = masterGroupId;
                 group.CateringTypeName = cateringTypes?.FirstOrDefault(x => x.MasterConfigDetailID == group.CateringTypeID)?.OptionName;
                 group.VenueName = venues?.FirstOrDefault(x => x.MasterConfigDetailID == group.VenueID)?.OptionName;
                 group.LocationName = locations?.FirstOrDefault(x => x.MasterConfigDetailID == group.LocationID)?.OptionName;
