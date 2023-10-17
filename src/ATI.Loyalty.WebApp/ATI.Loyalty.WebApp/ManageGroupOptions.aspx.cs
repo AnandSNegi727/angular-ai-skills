@@ -2213,6 +2213,7 @@ namespace ATI.Loyalty.WebApp
                 GroupBenefitID = GroupCateringBenefits.FirstOrDefault().GroupBenefitID;
             foreach (var group in GroupCateringBenefits)
             {
+                group.GroupMasterID = masterGroupId;
                 group.CateringTypeName = cateringTypes?.FirstOrDefault(x => x.MasterConfigDetailID == group.CateringTypeID)?.OptionName;
                 group.VenueName = venues?.FirstOrDefault(x => x.MasterConfigDetailID == group.VenueID)?.OptionName;
                 group.LocationName = locations?.FirstOrDefault(x => x.MasterConfigDetailID == group.LocationID)?.OptionName;
@@ -2449,6 +2450,7 @@ namespace ATI.Loyalty.WebApp
             GroupTransportationBenefits = ApiHelper.RestApiAccess.GetGroupTransportationBenefits(masterGroupId);
             foreach (var group in GroupTransportationBenefits)
             {
+                group.GroupMasterID = masterGroupId;
                 group.TransportationTypeName = transportationTypes?.FirstOrDefault(x => x.MasterConfigDetailID == group.TransportationTypeID)?.OptionName;
                 group.VendorName = vendors?.FirstOrDefault(x => x.MasterConfigDetailID == group.VendorID)?.OptionName;
             }
