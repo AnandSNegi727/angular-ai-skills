@@ -23,6 +23,7 @@ using System.Xml.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using System.Linq;
 using ATI.Loyalty.Models.BO.Flag;
+using Ati.Buckets.Models.BO.Transactions;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -2225,6 +2226,34 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             _logger.Log(string.Format("{0} Response {1}", System.Reflection.MethodBase.GetCurrentMethod().Name, ListToString(playerFlagAttributes)));
             _logger.Info(string.Format("{0} - {1} - End", this.GetType().Name, System.Reflection.MethodBase.GetCurrentMethod().Name));
             return playerFlagAttributes;
+        }
+
+        /// <summary>
+        /// Is Player has Frozen Group
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        public bool IsPlayerHasFrozenGroup(long playerId)
+        {
+            bool isFrozen = false;
+            try
+            {
+                var groupFrozenBuckets = new List<GroupFrozenBucket>();
+                List<int> groupIds =  _uniMergeServiceDAL.GetGroupsWherePlayerIsRedeemer(playerId);
+                if (groupIds.Any())
+                {
+                    groupFrozenBuckets = _uniMergeServiceDAL.GetGroupFrozenBuckets(groupIds);
+                    if (groupFrozenBuckets.Any())
+                    {
+                        isFrozen = true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex.ToString());
+            }
+            return isFrozen;
         }
         #endregion
 

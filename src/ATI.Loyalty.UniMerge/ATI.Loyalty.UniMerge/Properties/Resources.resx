@@ -120,6 +120,9 @@
   <data name="AccountFrozenMessage" xml:space="preserve">
     <value>{0}  is having Frozen Bucket(s).</value>
   </data>
+  <data name="GroupFrozenMessage" xml:space="preserve">
+    <value>{0} is having Frozen Group(s).</value>
+  </data>
   <data name="CreditAndLimitedErrorMessage" xml:space="preserve">
     <value>Merge cannot be performed for Credit/Credit Limited Player</value>
   </data>

@@ -1,11 +1,3 @@
-using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Authentication.Factory;
-using ATI.Loyalty.Common.Business.System.Common;
-using ATI.Loyalty.Common.Data;
-using ATI.Loyalty.Common.Data.Interface;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Helpers;
-using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -13,19 +5,28 @@ using System.Data;
 using System.Data.Common;
 using System.Data.SqlClient;
 using System.Linq;
-using System.Transactions;
-using static ATI.Loyalty.UniMergeService.Shared.Enums.Enums;
-using ATI.Loyalty.UniMergeService.Shared.Entities;
-using ATI.Loyalty.UniMergeService.Shared;
-using ATI.Loyalty.Utility;
-using ATI.Loyalty.Shared.Entities;
-using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using ATI.Loyalty.Common.Data.DAL;
-using ATI.Loyalty.Models.BO.Flag;
-using ATI.Loyalty.Common.Business.System.Configuration;
+using System.Net;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
-using System.Net;
+using System.Transactions;
+using Ati.Buckets.Models.BO.Transactions;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Authentication.Factory;
+using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.DAL;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Flag;
+using ATI.Loyalty.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.Utility;
+using Microsoft.Practices.EnterpriseLibrary.Data;
+using static ATI.Loyalty.UniMergeService.Shared.Enums.Enums;
 
 namespace OasisLoyalty.UniMergeService.DAL
 {
@@ -265,6 +266,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         private const string MERGE_TRANSPORTATION_MANAGEMENT = "MergeTransportationManagement";
         private const string FILTER = "DefaultFlag = 1";
         private const string PARAM_REPROCESSFORUNIVERSALPLAYERID = "@ReprocessForUniversalPlayerID";
+        private const string GroupMasterID = "GroupMasterID";
 
         #endregion
 
@@ -356,6 +358,8 @@ namespace OasisLoyalty.UniMergeService.DAL
         private const string GETLINKEDPLAYERACCOUNTS = "GetLinkedPlayerAccounts";
         private const string USP_RUNNINGBALANCESPLAYERPROPERTYREPROCESS_INS = "EB.usp_RunningBalancesPlayerPropertyReprocess_ins";
         private const string USP_RUNNINGBALANCESAWARDOFFERREPROCESS_INS = "EB.usp_RunningBalancesAwardOfferReprocess_ins";
+        private const string USP_GROUPSWHEREPLAYERISREDEEMER_SEL = "Player.usp_GroupsWherePlayerIsRedeemer_sel";
+        private const string USP_GROUPFROZENBUCKETS_SEL = "Groups.usp_GroupFrozenBuckets_sel";
         #endregion
         public int CommandTimeout { get { return Properties.Settings.Default.USP_UC_PL_PLAYERMERGE_PLAY; } }
         #region IUniMergeServiceDAL Methods     
@@ -4011,6 +4015,82 @@ namespace OasisLoyalty.UniMergeService.DAL
                 ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, UNIMERGE_MERGE_DAL, ex.Message);
             }
             return playerFlagAttributes;
+        }
+
+        /// <summary>
+        /// Get Groups Where Player Is Redeemer
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        public List<int> GetGroupsWherePlayerIsRedeemer(long playerId)
+        {
+            var groupIds = new List<int>();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(LOYALTY_DB);
+            DbCommand dbCommand = db.GetStoredProcCommand(USP_GROUPSWHEREPLAYERISREDEEMER_SEL);
+
+            db.AddInParameter(dbCommand, PLAYER_ID, DbType.Int64, playerId);
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    if (dataReader != null)
+                    {
+                        while (dataReader.Read())
+                        {
+                            groupIds.Add(DataParser.GetSafeInt(dataReader, GroupMasterID, 0));
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, UNIMERGE_MERGE_DAL, ex.ToString());
+            }
+
+            return groupIds;
+        }
+
+        /// <summary>
+        /// Get Group's Frozen Buckets
+        /// </summary>
+        /// <param name="groupMasterIds"></param>
+        /// <returns></returns>
+        public List<GroupFrozenBucket> GetGroupFrozenBuckets(List<int> groupMasterIds)
+        {
+            var lstGroupFrozenBucket = new List<GroupFrozenBucket>();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(LOYALTY_DB);
+            Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
+
+            DbCommand dbCommand = db.GetStoredProcCommand(USP_GROUPFROZENBUCKETS_SEL);
+            DataTable dtGroupMasterIDs = new DataTable { TableName = "GroupMasterIDs" };
+            dtGroupMasterIDs.Columns.Add(new DataColumn("GroupMasterID", typeof(int)));
+            foreach(int groupId in groupMasterIds)
+            {
+                dtGroupMasterIDs.Rows.Add(groupId);
+            }
+            database.AddInParameter(dbCommand, "@tGroupMasterID", SqlDbType.Structured, dtGroupMasterIDs);
+            try
+            {
+                using (IDataReader dataReader = database.ExecuteReader(dbCommand))
+                {
+                    if (dataReader != null)
+                    {
+                        while (dataReader.Read())
+                        {
+                            var groupFrozenBucket = new GroupFrozenBucket();
+                            groupFrozenBucket.GroupMasterID = DataParser.GetSafeInt(dataReader, "GroupMasterID", 0);
+                            lstGroupFrozenBucket.Add(groupFrozenBucket);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, UNIMERGE_MERGE_DAL, ex.ToString());
+            }
+            return lstGroupFrozenBucket;
         }
 
         #endregion
