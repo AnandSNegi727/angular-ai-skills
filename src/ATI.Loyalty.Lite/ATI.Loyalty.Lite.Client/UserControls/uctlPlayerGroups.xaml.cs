@@ -54,7 +54,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             #region Permissions
 
-            var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "GROUPMANAGEMENT");
+            var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ADDPLAYERTOGROUP");
 
             if (functionGroupManagement != null)
             {                
@@ -184,7 +184,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             lblRemoveErrorMessage.Content = string.Empty;
             GroupModel selectedGroup = (GroupModel)this.grid_PlayerGroupList.ActiveItem;
-            var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "GROUPMANAGEMENT");
+            var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERGROUP");
             if (functionGroupManagement != null && selectedGroup.Active)
             {
                 btnRemovePlayerGroup.IsEnabled = true;
@@ -537,7 +537,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void grid_GroupList_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
             lblAddErrorMessage.Content = string.Empty;            
-            var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "GROUPMANAGEMENT");
+            var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ADDPLAYERTOGROUP");
             if (functionGroupManagement != null)
             {
                 lbAddPlayerToGroup.IsEnabled = true;
