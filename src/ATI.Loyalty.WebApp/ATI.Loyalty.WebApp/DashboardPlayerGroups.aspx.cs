@@ -55,7 +55,7 @@ namespace ATI.Loyalty.WebApp
                 ScriptManager.RegisterStartupScript(Page, GetType(), "Groups Disclaimers", "PumaMessage('" + msg + "', 'Groups');", true);
                 return;
             }
-            btnAddActiveGroup.Enabled = _objGroupPermission?.GROUPMANAGEMENT ?? false;
+            btnAddActiveGroup.Enabled = _objGroupPermission?.ADDPLAYERTOGROUP ?? false;
             #endregion
 
             if (Session[GlobalConstants.PLAYERID] != null)
@@ -156,7 +156,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     row.BackColor = ColorTranslator.FromHtml("#ffffff");
                 }
-                btnAddToGroup.Enabled = _objGroupPermission?.GROUPMANAGEMENT ?? false;
+                btnAddToGroup.Enabled = _objGroupPermission?.ADDPLAYERTOGROUP ?? false;
                 lblAddErrorMessage.Text = String.Empty;
                 upDashboardGroup.Update();
             }
@@ -261,7 +261,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     row.BackColor = ColorTranslator.FromHtml("#ffffff");
                 }
-                btnRemovePlayerGroup.Enabled = chkActive.Checked && _objGroupPermission.GROUPMANAGEMENT;
+                btnRemovePlayerGroup.Enabled = chkActive.Checked && _objGroupPermission.DELETEPLAYERGROUP;
                 upDashboardGroup.Update();
             }
             catch (Exception ex)
