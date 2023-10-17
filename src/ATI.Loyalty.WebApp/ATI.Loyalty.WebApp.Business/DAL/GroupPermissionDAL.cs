@@ -1753,6 +1753,8 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWPLAYERGROUPSTAB = false;
             objGroupPermissionInfo.ISSUECASHLESSCOMP = false;
             objGroupPermissionInfo.DEACTIVATEGROUP = false;
+            objGroupPermissionInfo.ADDPLAYERTOGROUP = false;
+            objGroupPermissionInfo.DELETEPLAYERGROUP = false;
         }
         #endregion
 
