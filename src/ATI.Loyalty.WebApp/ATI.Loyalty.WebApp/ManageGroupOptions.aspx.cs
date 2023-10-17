@@ -2442,6 +2442,7 @@ namespace ATI.Loyalty.WebApp
             GroupTransportationBenefits = ApiHelper.RestApiAccess.GetGroupTransportationBenefits(masterGroupId);
             foreach (var group in GroupTransportationBenefits)
             {
+                group.GroupMasterID = masterGroupId;
                 group.TransportationTypeName = transportationTypes?.FirstOrDefault(x => x.MasterConfigDetailID == group.TransportationTypeID)?.OptionName;
                 group.VendorName = vendors?.FirstOrDefault(x => x.MasterConfigDetailID == group.VendorID)?.OptionName;
             }
