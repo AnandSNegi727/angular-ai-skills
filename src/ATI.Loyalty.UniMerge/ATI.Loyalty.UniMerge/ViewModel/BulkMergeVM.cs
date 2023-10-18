@@ -785,6 +785,13 @@ namespace UniMerge.ViewModel
                             }
                             #endregion
 
+                            #region Player Group Frozen
+                            else if (helper.IsPlayerHasFrozenGroup(mergeDetail, out errorMessage))
+                            {
+                                result = false;
+                            }
+                            #endregion
+
                             #region Merge Status
                             else if (helper.IsPlayerMerged(mergeDetail, out errorMessage))
                             {

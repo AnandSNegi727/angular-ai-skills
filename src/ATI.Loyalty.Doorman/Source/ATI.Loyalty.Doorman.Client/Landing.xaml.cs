@@ -414,7 +414,8 @@ namespace ATI.Loyalty.Doorman.Client
                     EntryPrice = info.EntryPrice,
                     BucketId = info.BucketId,
                     BucketViewId = info.BucketViewId,
-                    BucketName = info.BucketViewDisplayName
+                    BucketName = info.BucketViewDisplayName,
+                    GroupMasterID= info.GroupMasterID
                 };
                 doormanData.SetDefaults();
 

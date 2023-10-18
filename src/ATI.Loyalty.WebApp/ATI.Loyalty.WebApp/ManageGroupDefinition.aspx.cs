@@ -132,35 +132,6 @@ namespace ATI.Loyalty.WebApp
                 {
                     Session["GroupRewardBenefitId"] = selectedBenfits.Where(b => b.BenefitID == rewardBenefit.BenefitID)?.FirstOrDefault()?.OtherBenefitTypeID;
                 }
-                if(groupForEdit != null && groupForEdit?.Active == false)
-                {
-                    btnDeactivateGroup.Enabled = false;
-                    return;
-                }
-                if(groupForEdit != null && groupForEdit.GroupProperties?.Any() == true)
-                {
-                    DateTime dtMinPropertyStartDate = DateTime.MaxValue;
-                    foreach(var propertyId in groupForEdit.GroupProperties)
-                    {
-                        DateTime propertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
-                        if(dtMinPropertyStartDate > propertyDateTime)
-                        {
-                            dtMinPropertyStartDate = propertyDateTime;
-                        }
-                    }
-                    if(dtMinPropertyStartDate != DateTime.MaxValue && dtMinPropertyStartDate.Date >= groupForEdit.StartDate)
-                    {
-                        btnDeactivateGroup.Enabled = true;
-                    }
-                    else
-                    {
-                        btnDeactivateGroup.Enabled=false;
-                    }
-                }
-            }
-            else
-            {
-                btnDeactivateGroup.Enabled = false;
             }
         }
 
@@ -374,7 +345,7 @@ namespace ATI.Loyalty.WebApp
             {
                 txtGroupStartDate.Enabled = false;
                 txtGroupEndDate.Enabled = false;
-                chkActive.Enabled = false;
+                chkActive.Enabled = !group.Active.Value ? false : groupPermission.DEACTIVATEGROUP;
                 lstExcludedProperties.Enabled = false;
                 lstPropertiesIncluded.Enabled = false;
                 btnAddAllProperty.Enabled = false;
@@ -761,6 +732,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
+            bool hasGroupStarted = false;
             if (ValidateForm())
             {
                 lblMessageGroup.Text = String.Empty;
@@ -771,6 +743,20 @@ namespace ATI.Loyalty.WebApp
                     groupForCreation.GroupMasterID = GroupEditId;
                     groupForCreation.UpdatedDTO = new DateTimeOffset(GetCurrentDefaultPropertyDateTime());
                     groupForCreation.UpdatedBy = SessionUserId;
+
+                    DateTime dtMinPropertyStartDate = DateTime.MaxValue;
+                    foreach (var propertyId in GetSelectedPropertyIds().ToList())
+                    {
+                        DateTime propertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
+                        if (dtMinPropertyStartDate > propertyDateTime)
+                        {
+                            dtMinPropertyStartDate = propertyDateTime;
+                        }
+                    }
+                    if (dtMinPropertyStartDate != DateTime.MaxValue && dtMinPropertyStartDate.Date >= ConvertToDateTime(txtGroupStartDate.Text))
+                    {
+                        hasGroupStarted = true;
+                    }
                 }
                 else
                 {
@@ -791,18 +777,19 @@ namespace ATI.Loyalty.WebApp
                 groupForCreation.GroupHosts = GetHosts();
                 groupForCreation.GroupProperties = GetSelectedPropertyIds().ToList();
                 groupForCreation.StartDate = ConvertToDateTime(txtGroupStartDate.Text);
-                groupForCreation.EndDate = ConvertToDateTime(txtGroupEndDate.Text);
+                groupForCreation.EndDate = !chkActive.Checked && hasGroupStarted ? GetCurrentDefaultPropertyDateTime() : ConvertToDateTime(txtGroupEndDate.Text);
 
                 GroupAttribute groupAttribute = new GroupAttribute();
                 groupAttribute.Note = string.IsNullOrWhiteSpace(txtNote.Text) ? null : txtNote.Text;
                 groupAttribute.Website = string.IsNullOrWhiteSpace(txtWebsite.Text) ? null : txtWebsite.Text;
                 groupAttribute.Description = string.IsNullOrWhiteSpace(txtGroupDescription.Text) ? null : txtGroupDescription.Text;
-                groupAttribute.Status = "Active";
+                groupAttribute.Status = chkActive.Checked ? "Active" : "Deactivate";
                 groupForCreation.GroupAttribute = groupAttribute;
                 groupForCreation.InterfaceID = InterfacesEnum.OasisLoyaltyWeb;
 
                 try
                 {
+
                     var res = ApiHelper.RestApiAccess.CreateOrUpdateGroup(groupForCreation);
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
                     lblMessageGroup.Text = Localize(GROUPSAVED);
@@ -811,7 +798,23 @@ namespace ATI.Loyalty.WebApp
                     Session["GroupMasterId"] = groupForCreation.GroupMasterID;
                     groupForCreation = CheckGroupEndDate(groupForCreation);
                     Session["GroupInfo"] = groupForCreation;
-                    btnDeactivateGroup.Enabled = true;
+
+                    if (!chkActive.Checked && hasGroupStarted)
+                    {
+                        txtGroupEndDate.Text = groupForCreation.EndDate.Value.Date.ToString();
+                        //Remove Group Benefits
+                        GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
+                        benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+                        benefitsAssignmentRequest.CurrentDate = GetCurrentDefaultPropertyDateTime();
+                        benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+                        benefitsAssignmentRequest.GroupMasterID = groupForCreation.GroupMasterID;
+                        benefitsAssignmentRequest.RemoveGroupBenefits = true;
+                        ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
+                        //Expiration process
+                        ExpireGroupTransactionsRequestMessage groupTransactionsRequestMessage = new ExpireGroupTransactionsRequestMessage();
+                        groupTransactionsRequestMessage.UserId = (int)ApiHelper.SessionUserId;
+                        ApiHelper.RestApiAccess.PostPublisherMessage(groupTransactionsRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.ExpireGroupTransactions);
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -870,68 +873,6 @@ namespace ATI.Loyalty.WebApp
         {
             DateTime.TryParse(textDate, out DateTime dateTime);
             return dateTime;
-        }
-
-        protected void btnDeactivateGroup_Click(object sender, EventArgs e)
-        {
-            lblMessageGroup.Text = String.Empty;
-            if(Session["GroupInfo"] !=  null)
-            {
-                DateTime currentDateTime = GetCurrentDefaultPropertyDateTime();
-                Group groupForDeactivation = (Group)Session["GroupInfo"];
-                groupForDeactivation.Active = false;
-                groupForDeactivation.EndDate = currentDateTime;
-                if(groupForDeactivation.GroupAttribute == null)
-                {
-                    groupForDeactivation.GroupAttribute = new GroupAttribute();
-                }
-                groupForDeactivation.GroupAttribute.Status = "Deactivate";
-                try
-                { 
-                    var res = ApiHelper.RestApiAccess.CreateOrUpdateGroup(groupForDeactivation);
-                    chkActive.Checked = false;
-                    txtGroupEndDate.Text = groupForDeactivation.EndDate.Value.Date.ToShortDateString();       
-                    chkActive.Enabled = false;
-                    txtGroupEndDate.Enabled = false;                   
-                    //Remove Group Benefits
-                    GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
-                    benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
-                    benefitsAssignmentRequest.CurrentDate = currentDateTime;
-                    benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
-                    benefitsAssignmentRequest.GroupMasterID = groupForDeactivation.GroupMasterID;
-                    benefitsAssignmentRequest.RemoveGroupBenefits = true;
-                    ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);                   
-                    //Expiration process
-                    ExpireGroupTransactionsRequestMessage groupTransactionsRequestMessage = new ExpireGroupTransactionsRequestMessage();
-                    groupTransactionsRequestMessage.UserId = (int)ApiHelper.SessionUserId;
-                    ApiHelper.RestApiAccess.PostPublisherMessage(groupTransactionsRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.ExpireGroupTransactions);
-                    lblMessageGroup.ForeColor = System.Drawing.Color.Green;
-                    lblMessageGroup.Text = "Group has been deactivated successfully";
-                    groupForDeactivation = CheckGroupEndDate(groupForDeactivation);
-                    Session["GroupInfo"] = groupForDeactivation;
-                    btnDeactivateGroup.Enabled = false;
-                }
-                catch (Exception ex)
-                {
-                    LoggingManager.WriteError(ex.ToString());
-                    bool errorParsedSuccessfully = false;
-                    ErrorModel errorModel = null;
-                    try
-                    {
-                        errorParsedSuccessfully = WebAppPageHelper.TryParseHttpResponseExceptionMessage(ex.Message, out errorModel);
-                    }
-                    catch (Exception parsingException)
-                    {
-                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, parsingException.ToString());
-                    }
-                    lblMessageGroup.Text = Globalize(CONTACTADMINONERROR);
-                }
-            }
-            else
-            {
-                lblMessageGroup.Text = "Kindly go back and select the group you wish to deactivate";
-            }
-           
         }
     }
 }

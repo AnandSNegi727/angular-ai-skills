@@ -1066,6 +1066,23 @@ namespace GiftPointsRedemptionClient.Entities
                 RaisePropertyChanged("PrizeShippingAddress");
             }
         }
+        /// <summary>
+        /// The _groupMasterId
+        /// </summary>
+        private int? _groupMasterId;
+        /// <summary>
+        /// Gets or sets the GroupMasterId.
+        /// </summary>
+        /// <value>The GroupMasterId.</value>
+        public int? GroupMasterId
+        {
+            get { return _groupMasterId; }
+            set
+            {
+                _groupMasterId = value;
+                RaisePropertyChanged("GroupMasterId");
+            }
+        }
 
         /// <summary>
         /// PropertyChanged Handler

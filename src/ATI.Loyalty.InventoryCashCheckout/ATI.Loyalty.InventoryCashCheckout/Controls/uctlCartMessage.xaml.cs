@@ -304,7 +304,8 @@ namespace GiftPointsRedemptionClient.Controls
                     foreach ( var eventId in eventIds)
                     {
                         var prizes = App.ObjAwardPurchasesDetail.ShoppingCart.Where(X => X.EventDefinitionId == eventId).ToList();
-                        redemptionId = PrizeDal.InsertPrizeRedemptions(App.ObjAwardPurchasesDetail.PlayerInformation,  prizes, eventId, ref errorCode, ref error);
+                        var groupMasterId = prizes?.FirstOrDefault()?.GroupMasterId;
+                        redemptionId = PrizeDal.InsertPrizeRedemptions(App.ObjAwardPurchasesDetail.PlayerInformation,  prizes, eventId, ref errorCode, ref error, groupMasterId);
                         if (redemptionId > 0 && string.IsNullOrEmpty(error))
                         {
                             try
@@ -318,7 +319,7 @@ namespace GiftPointsRedemptionClient.Controls
                                     userId = user == null ? 0 : (int)user.UserID;
                                 }
 
-                                string response = BucketApiHandler.ApiAccess.PrizeRedemptionAdjustment(playerId, propertyID, redemptionId, userId, DateTime.Now, EnumHelper.GetEnumDescription(InterfacesEnum.InventoryCashCheckout));
+                                string response = BucketApiHandler.ApiAccess.PrizeRedemptionAdjustment(playerId, propertyID, redemptionId, userId, DateTime.Now, EnumHelper.GetEnumDescription(InterfacesEnum.InventoryCashCheckout), groupMasterId: groupMasterId);
                                 if (!string.IsNullOrEmpty(response))
                                 {
                                     errorCode = 1;

@@ -398,7 +398,40 @@ namespace ATI.Loyalty.WebApp.Utils
                 new RatingType
                 {
                     RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
                     RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race),
+                    RatingTypeName = RatingTypesEnum.Race.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Bingo),
+                    RatingTypeName = RatingTypesEnum.Bingo.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Keno),
+                    RatingTypeName = RatingTypesEnum.Keno.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Poker),
+                    RatingTypeName = RatingTypesEnum.Poker.ToString()
+                }
+            });
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.POINTS_EARNED, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
                 },
                 new RatingType
                 {
@@ -410,23 +443,21 @@ namespace ATI.Loyalty.WebApp.Utils
                     RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race),
                     RatingTypeName = RatingTypesEnum.Race.ToString()
                 }
-            });
-            dataPointsAndRatingMappings.Add(TripDataPointsConstants.POINTS_EARNED, new List<RatingType>
-            {
-                new RatingType
+                ,
+                    new RatingType
                 {
-                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
-                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Bingo),
+                    RatingTypeName = RatingTypesEnum.Bingo.ToString()
                 },
-                new RatingType
+                    new RatingType
                 {
-                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
-                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Keno),
+                    RatingTypeName = RatingTypesEnum.Keno.ToString()
                 },
-                new RatingType
+                    new RatingType
                 {
-                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race),
-                    RatingTypeName = RatingTypesEnum.Race.ToString()
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Poker),
+                    RatingTypeName = RatingTypesEnum.Poker.ToString()
                 }
             });
             dataPointsAndRatingMappings.Add(TripDataPointsConstants.THEO, new List<RatingType>
