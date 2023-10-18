@@ -1,5 +1,5 @@
-﻿using ATI.Loyalty.Common.Container;
-using ATI.Loyalty.Common.Data;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Data2.DAL.Repositories;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Shared;
@@ -8,6 +8,7 @@ using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using OasisLoyalty.UniMergeService.Business.Transactions;
+using ATI.Loyalty.Common.Data2.Helper;
 
 namespace ATI.Loyalty.UniMergeService.UnitTest.TransactionsTest
 {
@@ -19,17 +20,20 @@ namespace ATI.Loyalty.UniMergeService.UnitTest.TransactionsTest
         private static Mock<ITransactionStatusUpdater> _transactionStatus;
         private static Mock<IUniMergeServiceDAL> _uniMergeService;
         private static Mock<ILogger> _logger;
-        private static Mock<PennUnivDBDB> _pennUnivDB;
+        private static Mock<PennUnivDB> _pennUnivDB;
+        private static Mock<IRepositoryHelper> _repositoryHelper;
         [TestInitialize]
         public void Initialize()
         {
-            _pennUnivDB = new Mock<PennUnivDBDB>();
+            _pennUnivDB = new Mock<PennUnivDB>();
             _logger = new Mock<ILogger>();
             _transactionStatus = new Mock<ITransactionStatusUpdater>();
             _uniMergeService = new Mock<IUniMergeServiceDAL>();
-            Unity.CheckRegistered<ITransactionStatusUpdater>(_transactionStatus.Object);
-            Unity.CheckRegistered<IUniMergeServiceDAL>(_uniMergeService.Object);
-            Unity.CheckRegistered<ILogger>(_logger.Object);
+            _repositoryHelper = new Mock<IRepositoryHelper>();
+            UnityContainer.Unity.CheckRegistered<IRepositoryHelper>(_repositoryHelper.Object);
+            UnityContainer.Unity.CheckRegistered<ITransactionStatusUpdater>(_transactionStatus.Object);
+            UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_uniMergeService.Object);
+            UnityContainer.Unity.CheckRegistered<ILogger>(_logger.Object);
             _propertyUnmergeTransaction = new PropertyUnmergeTransaction(new MergeTransactionDetail { MergeEnquirySessionId = 5});
 
 

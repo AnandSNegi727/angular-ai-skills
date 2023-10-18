@@ -1,9 +1,7 @@
-﻿using ATI.Loyalty.Common.Prometheus;
-using UnityContainer = ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.Common.Business.System.Configuration.UniMerge;
 using ATI.Loyalty.Common.Business.Utilities;
-using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.S2S;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
@@ -17,6 +15,9 @@ using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics;
 using System.Linq;
+using ATI.Loyalty.Common.Data2.DAL.Abstractions;
+using ATI.Loyalty.Common.Data2.DAL.Repositories;
+using ATI.Loyalty.Common.Data2.Helper;
 
 namespace OasisLoyalty.UniMergeService.Business.Transactions
 {
@@ -32,7 +33,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         private readonly IOutboundMessagePublisher _publisher;
         private int _deliveryTotalPlayerMOD;
         private int _deliveryTotalPropertyMOD;
-        private readonly IPennUnivDBDB _objPennUnivDBDB;
+        private readonly IConfig _objConfig;
         private const string REQUEST = "request";
         private const string IN_PROGRESS = "In Progress";
         #endregion
@@ -42,6 +43,15 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         private ITransactionStatusUpdater _transactionUpdater;
         private IUniMergeServiceDAL _uniMergeServiceDAL = null;
         private ILogger _logger = null;
+
+        private static IRepositoryHelper _helper
+        {
+            get
+            {
+                return ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>();
+            }
+        }
+
         #endregion
 
         #region Constructor
@@ -56,7 +66,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
             _logger = UnityContainer.Unity.Resolve<ILogger>();
             _publisher = new OutboundMessagePublisher();
-            this._objPennUnivDBDB = new PennUnivDBDB();
+            this._objConfig = new ConfigDAL(_helper);
 
         }
         #endregion
@@ -110,11 +120,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                     {
                         _deliveryTotalPlayerMOD = SafeDataUtil.SafeInt(deliveryPlayerModConfig.ConfigValue1);
                         _deliveryTotalPropertyMOD = SafeDataUtil.SafeInt(deliveryPropertyModConfig.ConfigValue1);
-                         playerModValue = SafeDataUtil.SafeInt(_data.VictimPlayerId % _deliveryTotalPlayerMOD);
-
-                        //collect incoming Counter
-                        if (PrometheusStats.Instance.Incoming != null)
-                            PrometheusStats.Instance.Incoming.Labels(labelValues: new[] { _data.Action }).Inc();
+                         playerModValue = SafeDataUtil.SafeInt(_data.VictimPlayerId % _deliveryTotalPlayerMOD);                        
 
                         var s2smessage151PlayerMergeInquiryRequest = ToMergePlayerS2SMessage151
                             (_uniMergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId).Trim(), _uniMergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId).Trim(), out messageID, _data.PropertyId);
@@ -127,20 +133,12 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                         _uniMergeServiceDAL.InsertUpdateMergeAction(_data, _data.PropertyId);
                         
                         //stop timer
-                        timer.Stop();
-
-                        //collect Histogram
-                        if (PrometheusStats.Instance.Hist != null)
-                            PrometheusStats.Instance.Hist.Labels(labelValues: new[] { _data.Action }).Observe(timer.Elapsed.Milliseconds);
+                        timer.Stop();                        
                     }
                 }
 
                 catch (Exception ex)
-                {
-                    //log faliure...
-                    if (PrometheusStats.Instance.Failures != null)
-                        PrometheusStats.Instance.Failures.Labels(labelValues: new[] { _data.Action }).Inc();
-
+                {                   
                     _logger.Error($"Property Merge tranasction failed: {ex.ToString()}");
                     result = false;
                 }
@@ -169,8 +167,8 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             // Setting header info          
             result.s2sHeader.fromSystem = SafeDataUtil.SafeString(PropertyUtils.UniversalPropertyOutboundHost(propId));
             result.s2sHeader.toSystem = SafeDataUtil.SafeString(PropertyUtils.PropertyInboundHost(propId));// get to System 
-            result.s2sHeader.messageId = SafeDataUtil.SafeLong(_objPennUnivDBDB.usp_UC_X_GetNewSequenceNumber());          
-            result.s2sHeader.dateTimeSent = TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(propId.ToString());
+            result.s2sHeader.messageId = SafeDataUtil.SafeLong(_objConfig.usp_UC_X_GetNewSequenceNumber());          
+            result.s2sHeader.dateTimeSent = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(propId.ToString());
             messageID = result.s2sHeader.messageId;
 
             // Setting S2S body

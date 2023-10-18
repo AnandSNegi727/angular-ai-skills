@@ -3,7 +3,6 @@ using ATI.Loyalty.Common.Authentication;
 using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.Common.Business.System.Configuration;
-using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
 using ATI.Loyalty.Utility;
@@ -23,6 +22,9 @@ using System.Xml.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using System.Linq;
 using ATI.Loyalty.Models.BO.Flag;
+using ATI.Loyalty.Common.Data2.DAL.Abstractions;
+using Microsoft.AspNetCore.Http;
+using Ati.Buckets.Models.BO.Transactions;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -30,7 +32,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
     /// UniMergeWebService for Get and Post Operation from UniMerge Application.
     /// </summary>
     /// <seealso cref="OasisLoyalty.UniMergeService.Shared.Interfaces.IUniMergeWebService" />
-    public class UniMergeWebService : IUniMergeWebService
+    public partial class UniMergeWebService : IUniMergeWebService
     {
         #region Private constants
         private const string ACTION = "Action";
@@ -1152,7 +1154,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         /// <param name="defaultProperty"></param>
         /// <param name="isRestrictTransaction"></param>
         /// <returns></returns>
-        public bool AuthorizeUser(string userId, string password, string domain, out string groupList, out List<string> permissions, out long defaultProperty, out bool isRestrictTransaction)
+        public bool AuthorizeUser(string userId, string password, string domain, out string groupList, out List<string> permissions, out long defaultProperty, out bool isRestrictTransaction, [CoreWCF.Injected] HttpContext httpContext)
         {
             _logger.Info("UniMergeWebService - AuthorizeUser - Start");
             _logger.Log(string.Format("AuthorizeUser Request UserID = {0}, Password = {1}, Domain = {2}", userId, password, domain));
@@ -1163,7 +1165,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             groupList = null;
             try
             {
-                result = _uniMergeServiceDAL.AuthorizeUser(userId, password, domain, out groupList, out permissions, out defaultProperty, out isRestrictTransaction);
+                result = _uniMergeServiceDAL.AuthorizeUser(userId, password, domain, out groupList, out permissions, out defaultProperty, out isRestrictTransaction, httpContext.Connection.RemoteIpAddress.ToString());
                 ApplicationVariables.UserDefaultProperty = defaultProperty;
                 if (result)
                 {
@@ -2136,7 +2138,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             isRestrictTransaction = false;
             try
             {
-                finalPropertyId = _uniMergeServiceDAL.ValidateDefaultProperty(userGroupDefaultProperty, out isRestrictTransaction);
+                finalPropertyId = _uniMergeServiceDAL.ValidateDefaultProperty(userGroupDefaultProperty, out isRestrictTransaction, string.Empty); //TODO : check this
             }
             catch (Exception ex)
             {
@@ -2226,9 +2228,38 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             _logger.Info(string.Format("{0} - {1} - End", this.GetType().Name, System.Reflection.MethodBase.GetCurrentMethod().Name));
             return playerFlagAttributes;
         }
+
+        /// <summary>
+        /// Is Player has Frozen Group
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        public bool IsPlayerHasFrozenGroup(long playerId)
+        {
+            bool isFrozen = false;
+            try
+            {
+                var groupFrozenBuckets = new List<GroupFrozenBucket>();
+                List<int> groupIds = _uniMergeServiceDAL.GetGroupsWherePlayerIsRedeemer(playerId);
+                if (groupIds.Any())
+                {
+                    groupFrozenBuckets = _uniMergeServiceDAL.GetGroupFrozenBuckets(groupIds);
+                    if (groupFrozenBuckets.Any())
+                    {
+                        isFrozen = true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex.ToString());
+            }
+            return isFrozen;
+        }
+
         #endregion
 
-        #region Private Methods
+        #region Private Methods        
         /// <summary>
         /// Datas the table to string.
         /// </summary>

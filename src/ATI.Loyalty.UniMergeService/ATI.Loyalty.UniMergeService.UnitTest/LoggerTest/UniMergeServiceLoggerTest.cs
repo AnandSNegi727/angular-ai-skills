@@ -1,8 +1,6 @@
 ﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Entities;
 using ATI.Loyalty.Shared.Interfaces;
-using Microsoft.Practices.EnterpriseLibrary.Logging;
-using Microsoft.Practices.Unity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;

@@ -1,5 +1,4 @@
-﻿using ATI.Loyalty.Common.Prometheus;
-using UnityContainer = ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
@@ -74,11 +73,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             bool success = true;
 
             try
-            {
-                //collect incoming Counter
-                if (PrometheusStats.Instance.Incoming != null)
-                    PrometheusStats.Instance.Incoming.Labels(labelValues: new[] { _data.Action }).Inc();
-
+            {                
                 ConfigInfo _configInfo = _uniMergeServiceDAL.Get(string.Empty);
                 if (!_configInfo.UniversalMergeOnly)
                 {
@@ -94,18 +89,10 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                 }
 
                 //stop timer
-                timer.Stop();
-
-                //collect Histogram
-                if (PrometheusStats.Instance.Hist != null)
-                    PrometheusStats.Instance.Hist.Labels(labelValues: new[] { _data.Action }).Observe(timer.Elapsed.Milliseconds);
+                timer.Stop();                
             }
             catch (Exception ex)
-            {
-                //log faliure...
-                if (PrometheusStats.Instance.Failures != null)
-                    PrometheusStats.Instance.Failures.Labels(labelValues: new[] { _data.Action }).Inc();
-
+            {                
                 success = false;
                 _logger.Error(ex.ToString());
             }

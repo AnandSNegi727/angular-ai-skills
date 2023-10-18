@@ -1,5 +1,4 @@
-﻿using ATI.Loyalty.Common.Prometheus;
-using UnityContainer = ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
@@ -94,11 +93,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             if (_data != null && _data.MergeEnquirySessionId != 0)
             {
                 try
-                {
-                    //collect incoming Counter
-                    if (PrometheusStats.Instance.Incoming != null)
-                        PrometheusStats.Instance.Incoming.Labels(labelValues: new[] { _data.Action }).Inc();
-
+                {                    
                     long mergeActionId = _data.MergeActionId;
                     _data.MergeActionId = 0;
                     _data.Status = "Pending";
@@ -129,18 +124,10 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                     _data.MergeActionId = mergeActionId;
 
                     //stop timer
-                    timer.Stop();
-
-                    //collect Histogram
-                    if (PrometheusStats.Instance.Hist != null)
-                        PrometheusStats.Instance.Hist.Labels(labelValues: new[] { _data.Action }).Observe(timer.Elapsed.Milliseconds);
+                    timer.Stop();                    
                 }
                 catch (Exception ex)
-                {
-                    //log faliure...
-                    if (PrometheusStats.Instance.Failures != null)
-                        PrometheusStats.Instance.Failures.Labels(labelValues: new[] { _data.Action }).Inc();
-
+                {                   
                     _logger.Error(ex.ToString());
                     success = false;
                 }

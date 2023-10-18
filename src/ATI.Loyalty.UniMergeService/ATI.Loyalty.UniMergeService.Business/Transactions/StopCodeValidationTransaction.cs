@@ -1,5 +1,4 @@
-﻿using ATI.Loyalty.Common.Prometheus;
-using UnityContainer = ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
@@ -78,11 +77,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             if (_data != null && _data.MergeEnquirySessionId != 0)
             {
                 try
-                {
-                    //collect incoming Counter
-                    if (PrometheusStats.Instance.Incoming != null)
-                        PrometheusStats.Instance.Incoming.Labels(labelValues: new[] { _data.Action }).Inc();
-
+                {                    
                     _uniMergeServiceDAL.InsertMergeSessionValues(SUCCESS,
                                                                 _data.VictimPlayerId,
                                                                 _data.SurvivorPlayerId,
@@ -97,18 +92,10 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
 
                     _logger.Info($"StopCodeValidationTransaction with MergeActionId {_data.MergeActionId} is In process for playerId {_data.VictimPlayerId} and propertyId {_data.PropertyId}");
                     //stop timer
-                    timer.Stop();
-
-                    //collect Histogram
-                    if (PrometheusStats.Instance.Hist != null)
-                        PrometheusStats.Instance.Hist.Labels(labelValues: new[] { _data.Action }).Observe(timer.Elapsed.Milliseconds);
+                    timer.Stop();                    
                 }
                 catch (Exception ex)
-                {
-                    //log faliure...
-                    if (PrometheusStats.Instance.Failures != null)
-                        PrometheusStats.Instance.Failures.Labels(labelValues: new[] { _data.Action }).Inc();
-
+                {                    
                     _logger.Error(ex.ToString());
                     result = false;
                 }

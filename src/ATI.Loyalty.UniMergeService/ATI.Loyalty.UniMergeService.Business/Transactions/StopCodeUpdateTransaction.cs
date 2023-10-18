@@ -1,10 +1,8 @@
-﻿using ATI.Loyalty.Common.Prometheus;
-using UnityContainer = ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration.UniMerge;
 using ATI.Loyalty.Common.Business.Utilities;
-using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.S2S;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
@@ -13,12 +11,8 @@ using ATI.Loyalty.Common.Bus.Publisher;
 using ATI.Loyalty.UniMergeService.Shared;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ATI.Loyalty.Common.Data2.DAL.Abstractions;
 
 namespace OasisLoyalty.UniMergeService.Business.Transactions
 {
@@ -39,7 +33,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         private MergeTransactionDetail _data;
         private ITransactionStatusUpdater _transactionUpdater;
         private IUniMergeServiceDAL _uniMergeServiceDAL = null;
-        private IPennUnivDBDB _objPennUnivDBDB;
+        private IConfig _objCondigDAL;
         private ILogger _logger = null;
         private readonly IOutboundMessagePublisher _publisher;
         private int _deliveryTotalPlayerMOD;
@@ -57,7 +51,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             _transactionUpdater = UnityContainer.Unity.Resolve<ITransactionStatusUpdater>();
             _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
             _logger = UnityContainer.Unity.Resolve<ILogger>();
-            _objPennUnivDBDB = UnityContainer.Unity.Resolve<IPennUnivDBDB>();
+            _objCondigDAL = UnityContainer.Unity.Resolve<IConfig>();
             _publisher = new OutboundMessagePublisher();
             
         }
@@ -103,11 +97,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             if (_data != null && _data.MergeEnquirySessionId != 0)
             {
                 try
-                {
-                    //collect incoming Counter
-                    if (PrometheusStats.Instance.Incoming != null)
-                        PrometheusStats.Instance.Incoming.Labels(labelValues: new[] { _data.Action }).Inc();
-
+                {                    
                     UC_X_Config deliveryPlayerModConfig = ApplicationVariables.PushEnginePlayerModConfig;
                     UC_X_Config deliveryPropertyModConfig = ApplicationVariables.PushEnginePropertyModConfig;
 
@@ -140,19 +130,11 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                     }
                     
                     //stop timer
-                    timer.Stop();
-
-                    //collect Histogram
-                    if (PrometheusStats.Instance.Hist != null)
-                        PrometheusStats.Instance.Hist.Labels(labelValues: new[] { _data.Action }).Observe(timer.Elapsed.Milliseconds);
+                    timer.Stop();                    
                 }
 
                 catch (Exception ex)
-                {
-                    //log faliure...
-                    if (PrometheusStats.Instance.Failures != null)
-                        PrometheusStats.Instance.Failures.Labels(labelValues: new[] { _data.Action }).Inc();
-
+                {                    
                     _logger.Error(ex.ToString());
                     result = false;
                 }
@@ -205,7 +187,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
 
             result.s2sHeader.fromSystem = SafeDataUtil.SafeString(PropertyUtils.UniversalPropertyOutboundHost(mergeTransactionDetail.PropertyId));
             result.s2sHeader.toSystem = SafeDataUtil.SafeString(PropertyUtils.PropertyInboundHost(mergeTransactionDetail.PropertyId));            
-            result.s2sHeader.messageId = SafeDataUtil.SafeLong(_objPennUnivDBDB.usp_UC_X_GetNewSequenceNumber());
+            result.s2sHeader.messageId = SafeDataUtil.SafeLong(_objCondigDAL.usp_UC_X_GetNewSequenceNumber());
             messageID = result.s2sHeader.messageId;                                                                                                                                     //Matching DateTime format with Push Service    
             result.s2sHeader.dateTimeSent = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(mergeTransactionDetail.PropertyId.ToString()).ToString("yyyy-MM-ddTHH:mm:ss.fffffffzzz");
 

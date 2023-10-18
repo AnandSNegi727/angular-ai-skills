@@ -2,7 +2,6 @@
 using ATI.Loyalty.Common.Authentication;
 using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
-using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -14,6 +13,9 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Data2.DAL.Abstractions;
+using Microsoft.AspNetCore.Http;
+using System.Net;
 
 namespace OasisLoyalty.UniMergeService.UnitTest
 {
@@ -1208,10 +1210,11 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             List<string> permissions = null;
             bool isRestrictTransaction = false;
             long defaultProperty = 0;
-            _uniMergeServiceDAL.Setup(x => x.AuthorizeUser(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), out groupList, out permissions, out defaultProperty, out isRestrictTransaction)).Returns(true);
-
+            _uniMergeServiceDAL.Setup(x => x.AuthorizeUser(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), out groupList, out permissions, out defaultProperty, out isRestrictTransaction, It.IsAny<string>())).Returns(true);
+            var httpContext = new Mock<HttpContext>();
+            httpContext.Setup(x => x.Connection.RemoteIpAddress).Returns(new IPAddress(16885952));
             //Act
-            bool authorizeUser = unimergeWebService.AuthorizeUser(string.Empty, string.Empty, string.Empty, out groupList, out permissions, out defaultProperty, out isRestrictTransaction);
+            bool authorizeUser = unimergeWebService.AuthorizeUser(string.Empty, string.Empty, string.Empty, out groupList, out permissions, out defaultProperty, out isRestrictTransaction, httpContext.Object);
 
             //Assert
             Assert.IsNotNull(authorizeUser);
@@ -1229,10 +1232,13 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             List<string> permissions = null;
             bool isRestrictTransaction = false;
             long defaultProperty = 0;
-            _uniMergeServiceDAL.Setup(x => x.AuthorizeUser(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), out groupList, out permissions, out defaultProperty, out isRestrictTransaction)).Throws(new Exception());
+            var httpContext = new Mock<HttpContext>();
+            httpContext.Setup(x => x.Connection.RemoteIpAddress).Returns(new IPAddress(16885952));
+            _uniMergeServiceDAL.Setup(x => x.AuthorizeUser(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), out groupList, out permissions, out defaultProperty, out isRestrictTransaction, It.IsAny<string>())).Throws(new Exception());
+
 
             //Act
-            bool authorizeUser = unimergeWebService.AuthorizeUser(string.Empty, string.Empty, string.Empty, out groupList, out permissions, out defaultProperty, out isRestrictTransaction);
+            bool authorizeUser = unimergeWebService.AuthorizeUser(string.Empty, string.Empty, string.Empty, out groupList, out permissions, out defaultProperty, out isRestrictTransaction, httpContext.Object);
 
             //Assert
             Assert.IsNotNull(authorizeUser);

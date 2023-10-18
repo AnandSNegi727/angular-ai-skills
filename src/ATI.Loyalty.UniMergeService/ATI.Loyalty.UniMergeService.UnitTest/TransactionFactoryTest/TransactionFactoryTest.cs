@@ -1,12 +1,13 @@
 ﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
-using ATI.Loyalty.Common.Data;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using OasisLoyalty.UniMergeService.Business.TransactionFactory;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Business.Interfaces;
+using ATI.Loyalty.Common.Data2.DAL.Abstractions;
+using ATI.Loyalty.Common.Data2.Helper;
 
 namespace OasisLoyalty.UniMergeService.UnitTest.TransactionFactoryTest
 {
@@ -20,9 +21,10 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionFactoryTest
         private Mock<ITransactionStatusUpdater> _transactionStatusUpdater = null;
         private Mock<ILogger> _logger = null;
         private Mock<IUniMergeServiceDAL> _unimergeServiceDAL = null;
-        private Mock<IPennUnivDBDB> _pennUnivDB = null;
+        private Mock<IPennUnivDB> _pennUnivDB = null;
         private Mock<IPlayerMergeS2SMessage151> _playerMergeS2SMessage151 = null;
-
+        private Mock<IRepositoryHelper> _repositroyHelper = null;
+        private Mock<IConfig> _configDAL = null;
         #endregion
 
         #region Private constants
@@ -65,17 +67,20 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionFactoryTest
             _transactionFactory = new TransactionFactory();
             _mergeTransactionDetail = new MergeTransactionDetail();
             _transactionStatusUpdater = new Mock<ITransactionStatusUpdater>();
+            _repositroyHelper = new Mock<IRepositoryHelper>();
+            _configDAL = new Mock<IConfig>();
             UnityContainer.Unity.CheckRegistered<ITransactionStatusUpdater>(_transactionStatusUpdater.Object);
             _logger = new Mock<ILogger>();
             UnityContainer.Unity.CheckRegistered<ILogger>(_logger.Object);
             _unimergeServiceDAL = new Mock<IUniMergeServiceDAL>();
             UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
             UnityContainer.Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
-            _pennUnivDB = new Mock<IPennUnivDBDB>();
-            UnityContainer.Unity.CheckRegistered<IPennUnivDBDB>(_pennUnivDB.Object);
+            _pennUnivDB = new Mock<IPennUnivDB>();
+            UnityContainer.Unity.CheckRegistered<IPennUnivDB>(_pennUnivDB.Object);
             _playerMergeS2SMessage151 = new Mock<IPlayerMergeS2SMessage151>();
             UnityContainer.Unity.CheckRegistered<IPlayerMergeS2SMessage151>(_playerMergeS2SMessage151.Object);
-
+            UnityContainer.Unity.CheckRegistered<IRepositoryHelper>(_repositroyHelper.Object);
+            UnityContainer.Unity.CheckRegistered<IConfig>(_configDAL.Object);
         }
         #endregion
 

@@ -1,11 +1,11 @@
 ﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Entities;
-using ATI.Loyalty.Shared.Interfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using OasisLoyalty.UniMergeService.Business.ConfigProvider;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using System;
+using ILogger = Serilog.ILogger;
+
 namespace OasisLoyalty.UniMergeService.UnitTest.ConfigProviderTest
 {
     [TestClass]
@@ -32,7 +32,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.ConfigProviderTest
             _uniMergeServiceDal = new Mock<IUniMergeServiceDAL>();
             UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_uniMergeServiceDal.Object);
             _logger = new Mock<ILogger>();
-            UnityContainer.Unity.CheckRegistered<ILogger>(_logger.Object);         
+            _logger.Setup(l => l.ForContext<ServiceConfigProvider>()).Returns(_logger.Object);
             _serviceConfigProvider = new ServiceConfigProvider(_uniMergeServiceDal.Object, _logger.Object);
         }
         #endregion

@@ -3,6 +3,7 @@ using ATI.Loyalty.Shared.Entities;
 using System;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using UnityContainer = ATI.Loyalty.Common.Container;
+using ILogger = Serilog.ILogger;
 
 namespace OasisLoyalty.UniMergeService.Business.ConfigProvider
 {
@@ -21,11 +22,12 @@ namespace OasisLoyalty.UniMergeService.Business.ConfigProvider
 		/// <summary>
 		/// Initializes a new instance of the <see cref="ServiceConfigProvider"/> class.
 		/// </summary>
-		public ServiceConfigProvider()
+		public ServiceConfigProvider(ILogger logger)
 		{
 			_uniMergeServiceDal = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
-			_logger = UnityContainer.Unity.Resolve<ILogger>();
-		}
+            _logger = logger.ForContext<ServiceConfigProvider>();
+
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ServiceConfigProvider"/> class.
@@ -35,7 +37,7 @@ namespace OasisLoyalty.UniMergeService.Business.ConfigProvider
         public ServiceConfigProvider(IUniMergeServiceDAL uniMergeServiceDal, ILogger logger)
         {
             _uniMergeServiceDal = uniMergeServiceDal;
-            _logger = logger;
+            _logger = logger.ForContext<ServiceConfigProvider>();
         }
         #endregion
 

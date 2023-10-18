@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.30621.155
+# Visual Studio Version 17
+VisualStudioVersion = 17.1.32421.90
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{A1E71EE1-9AAC-4F3B-8C35-FAC3117D783F}"
 EndProject
@@ -10,15 +10,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		nuget.config = nuget.config
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.UniMergeService.Business", "ATI.Loyalty.UniMergeService.Business\ATI.Loyalty.UniMergeService.Business.csproj", "{1369DA66-3466-4366-BE13-911D21B31718}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.UniMergeService.ServiceHost", "ATI.Loyalty.UniMergeService.ServiceHost\ATI.Loyalty.UniMergeService.ServiceHost.csproj", "{98E32F8E-F9FA-4F48-9F05-99D0C12DE427}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.UniMergeService.ConsoleHost", "ATI.Loyalty.UniMergeService.ConsoleHost\ATI.Loyalty.UniMergeService.ConsoleHost.csproj", "{28C2EA83-2767-41B2-A74A-979FC91FEE69}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.UniMergeService.UnitTest", "ATI.Loyalty.UniMergeService.UnitTest\ATI.Loyalty.UniMergeService.UnitTest.csproj", "{5CCF2352-B9AC-4BB2-82B9-0A51C0BB288A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.UniMergeService.DAL", "ATI.Loyalty.UniMergeService.DAL\ATI.Loyalty.UniMergeService.DAL.csproj", "{8D4D8CB8-38D0-4CB5-AF5C-0F26A269BDB8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.UniMergeService.DAL", "ATI.Loyalty.UniMergeService.DAL\ATI.Loyalty.UniMergeService.DAL.csproj", "{5059E864-5B77-4168-BBF8-D70EBF7D8CD2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.UniMergeService.ServiceHost", "ATI.Loyalty.UniMergeService.ServiceHost\ATI.Loyalty.UniMergeService.ServiceHost.csproj", "{98E32F8E-F9FA-4F48-9F05-99D0C12DE427}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.UniMergeService.UnitTest", "ATI.Loyalty.UniMergeService.UnitTest\ATI.Loyalty.UniMergeService.UnitTest.csproj", "{5CCF2352-B9AC-4BB2-82B9-0A51C0BB288A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.UniMergeService.Business", "ATI.Loyalty.UniMergeService.Business\ATI.Loyalty.UniMergeService.Business.csproj", "{D02AB9C5-A994-4A73-A4EA-18FB1DD72314}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -26,18 +24,6 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{1369DA66-3466-4366-BE13-911D21B31718}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{1369DA66-3466-4366-BE13-911D21B31718}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{1369DA66-3466-4366-BE13-911D21B31718}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{1369DA66-3466-4366-BE13-911D21B31718}.Release|Any CPU.Build.0 = Release|Any CPU
-		{28C2EA83-2767-41B2-A74A-979FC91FEE69}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{28C2EA83-2767-41B2-A74A-979FC91FEE69}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{28C2EA83-2767-41B2-A74A-979FC91FEE69}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{28C2EA83-2767-41B2-A74A-979FC91FEE69}.Release|Any CPU.Build.0 = Release|Any CPU
-		{8D4D8CB8-38D0-4CB5-AF5C-0F26A269BDB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{8D4D8CB8-38D0-4CB5-AF5C-0F26A269BDB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{8D4D8CB8-38D0-4CB5-AF5C-0F26A269BDB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{8D4D8CB8-38D0-4CB5-AF5C-0F26A269BDB8}.Release|Any CPU.Build.0 = Release|Any CPU
 		{98E32F8E-F9FA-4F48-9F05-99D0C12DE427}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{98E32F8E-F9FA-4F48-9F05-99D0C12DE427}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{98E32F8E-F9FA-4F48-9F05-99D0C12DE427}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -46,17 +32,24 @@ Global
 		{5CCF2352-B9AC-4BB2-82B9-0A51C0BB288A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5CCF2352-B9AC-4BB2-82B9-0A51C0BB288A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5CCF2352-B9AC-4BB2-82B9-0A51C0BB288A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5059E864-5B77-4168-BBF8-D70EBF7D8CD2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5059E864-5B77-4168-BBF8-D70EBF7D8CD2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5059E864-5B77-4168-BBF8-D70EBF7D8CD2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5059E864-5B77-4168-BBF8-D70EBF7D8CD2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D02AB9C5-A994-4A73-A4EA-18FB1DD72314}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D02AB9C5-A994-4A73-A4EA-18FB1DD72314}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D02AB9C5-A994-4A73-A4EA-18FB1DD72314}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D02AB9C5-A994-4A73-A4EA-18FB1DD72314}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{28C2EA83-2767-41B2-A74A-979FC91FEE69} = {A1E71EE1-9AAC-4F3B-8C35-FAC3117D783F}
 		{5CCF2352-B9AC-4BB2-82B9-0A51C0BB288A} = {A1E71EE1-9AAC-4F3B-8C35-FAC3117D783F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = .Common.6.0.1304.0\lib\NET45;.Data.6.0.1304.0\lib\NET45;.Logging.6.0.1304.0\lib\NET45;.Logging.Database.6.0.1304.0\lib\NET45
-		SolutionGuid = {C3998FA5-8E46-4925-9FC7-895AACC5354A}
 		EnterpriseLibraryConfigurationToolBinariesPath = n.2.1.505.0\lib\NET35;.Common.5.0.505.0\lib\NET35;.Data.5.0.505.0\lib\NET35;.Logging.5.0.505.0\lib\NET35;;.Logging.Database.5.0.505.0\lib\NET35
+		SolutionGuid = {C3998FA5-8E46-4925-9FC7-895AACC5354A}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = .Common.6.0.1304.0\lib\NET45;.Data.6.0.1304.0\lib\NET45;.Logging.6.0.1304.0\lib\NET45;.Logging.Database.6.0.1304.0\lib\NET45
 	EndGlobalSection
 EndGlobal

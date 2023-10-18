@@ -6,10 +6,11 @@ using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Shared.Foreign_Enrollment;
-using ATI.Loyalty.Common.Data;
 using System;
 using ATI.Loyalty.Common.Shared;
 using System.Collections.Generic;
+using ATI.Loyalty.Common.Data2.DAL.Abstractions;
+using ATI.Loyalty.Common.Data2.DAL.Repositories;
 
 namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
 {
@@ -41,7 +42,8 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
         /// <summary>
         /// The penn
         /// </summary>
-        private Mock<IPennUnivDBDB> _penn = null;
+        private Mock<IConfig> _configDAL = null;
+        private Mock<IPlayerDAL> _playerDAL = null;
 
         #endregion
 
@@ -57,13 +59,15 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _transactionUpdater = new Mock<ITransactionStatusUpdater>();
             _logger = new Mock<ILogger>();
             _unimergeServiceDAL = new Mock<IUniMergeServiceDAL>();
-            _penn = new Mock<IPennUnivDBDB>();
+            _configDAL = new Mock<IConfig>();
+            _playerDAL = new Mock<IPlayerDAL>();
 
             UnityContainer.Unity.CheckRegistered<ILogger>(_logger.Object);
             UnityContainer.Unity.CheckRegistered<ITransactionStatusUpdater>(_transactionUpdater.Object);
             UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
             UnityContainer.Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
-            UnityContainer.Unity.CheckRegistered<IPennUnivDBDB>(_penn.Object);
+            UnityContainer.Unity.CheckRegistered<IConfig>(_configDAL.Object);
+            UnityContainer.Unity.CheckRegistered<IPlayerDAL>(_playerDAL.Object);
 
             _mergeTransactionDetail = new MergeTransactionDetail();
             _mergeTransactionDetail.SurvivorPlayerId = 100000;
@@ -124,16 +128,16 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             //Arrange
             _unimergeServiceDAL.Setup(x => x.GetUniversalPlayerID(It.IsAny<long>())).Returns("A00000007");
             _unimergeServiceDAL.Setup(x => x.InsertUpdateMergeAction(It.IsAny<MergeTransactionDetail>(), It.IsAny<long>())).Returns(1);
-            _penn.Setup(x => x.usp_UC_X_Config_GetFirst(It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>())).Returns(new UC_X_Config { ConfigCode = "test", ConfigValue1 = "1", ConfigValue2 = "2", ConfigID= 1 });
-            _penn.Setup(x => x.usp_UC_X_ConfigDetail_GetAll(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>())).Returns(new List<UC_X_ConfigDetail> { new UC_X_ConfigDetail { ConfigValue1 = "1", ConfigValue2 = "2" } });
-            _penn.Setup(x => x.usp_UC_X_Property_GetPushEnrollmentPropertyDetail(It.IsAny<long?>(), It.IsAny<string>())).Returns(new List<UC_X_Property> { });
-            _penn.Setup(x => x.usp_UC_X_EnrollSource_GetFirst(It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>())).Returns(new UC_X_EnrollSource { });
-            _penn.Setup(x => x.usp_UC_X_EnrollSource_Insert(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>())).Returns(1);
-            _penn.Setup(x => x.usp_UC_PL_EnrollSource_Insert(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>())).Returns(1);
-            _penn.Setup(x => x.usp_UC_PL_PropPlay_Create_Update(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>())).Returns(1);
-            _penn.Setup(x => x.USP_UC_PL_ExternalFlags_Add(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>())).Returns(1);
-            _penn.Setup(x => x.usp_UC_PL_ProcessMessageToOutBoundStage(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>())).Returns(new System.Data.DataSet());
-            _penn.Setup(x => x.usp_UC_PL_PlayerPIN_GetAll(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>())).Returns(new List<UC_PL_PlayerPIN> { });
+            _configDAL.Setup(x => x.usp_UC_X_Config_GetFirst(It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>())).Returns(new UC_X_Config { ConfigCode = "test", ConfigValue1 = "1", ConfigValue2 = "2", ConfigID= 1 });
+            _configDAL.Setup(x => x.usp_UC_X_ConfigDetail_GetAll(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>())).Returns(new List<UC_X_ConfigDetail> { new UC_X_ConfigDetail { ConfigValue1 = "1", ConfigValue2 = "2" } });
+            _configDAL.Setup(x => x.usp_UC_X_Property_GetPushEnrollmentPropertyDetail(It.IsAny<long?>(), It.IsAny<string>())).Returns(new List<UC_X_Property> { });
+            _configDAL.Setup(x => x.usp_UC_X_EnrollSource_GetFirst(It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>())).Returns(new UC_X_EnrollSource { });
+            _configDAL.Setup(x => x.usp_UC_X_EnrollSource_Insert(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>())).Returns(1);
+            _playerDAL.Setup(x => x.usp_UC_PL_EnrollSource_Insert(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>())).Returns(1);
+            _playerDAL.Setup(x => x.usp_UC_PL_PropPlay_Create_Update(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>())).Returns(1);
+            _playerDAL.Setup(x => x.USP_UC_PL_ExternalFlags_Add(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>())).Returns(1);
+            //_playerDAL.Setup(x => x.usp_UC_PL_ProcessMessageToOutBoundStage(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>())).Returns(new System.Data.DataSet());  TODO ; check this
+            _playerDAL.Setup(x => x.usp_UC_PL_PlayerPIN_GetAll(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>())).Returns(new List<UC_PL_PlayerPIN> { });
 
             //Act
             _foreignEnrollmentTransaction = new ForeignEnrollmentTransaction(_mergeTransactionDetail);

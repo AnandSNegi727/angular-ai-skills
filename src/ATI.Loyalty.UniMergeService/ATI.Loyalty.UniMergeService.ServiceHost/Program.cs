@@ -1,38 +1,59 @@
-﻿using System;
-using System.Linq;
-using System.ServiceProcess;
+﻿using ATI.Loyalty.UniMergeService.ServiceHost.Helper;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Serilog;
+using Serilog.Core;
+using System;
+using static ATI.Loyalty.API.Common.Constants;
+using ATI.EAPI.Framework.Configuration.Client.Extensions;
+using ATI.Loyalty.UniMergeService.ServiceHost;
+using ATI.Loyalty.UniMergeService.ServiceHost.Service;
+using Microsoft.AspNetCore.Hosting;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
-    static class Program
+    public class Program
     {
-        /// <summary>
-        /// The main entry point for the application.
-        /// </summary>
-        static void Main(string[] args)
+        static ILogger _logger;
+        static IConfiguration _configuration;
+        static LoggingLevelSwitch loggingLevelSwitch = new LoggingLevelSwitch();
+
+        public static void Main(string[] args)
         {
-            string serviceName = null;
-
-            //Code to get the service name from the installed service. Will give the host name as args[0]. Need to change it during the Installation.
-            if (args != null && args.Length > 0)
-            {
-                //Code copied from PatronLogix. Need to confirm what "/C" means.
-                if (args[0].Equals("/C", StringComparison.InvariantCultureIgnoreCase))
-                {
-                    serviceName = args.Count() > 1 ? args[1] : null;
-                }
-                else
-                {
-                    serviceName = args[0];
-                }
-            }
-
-            ServiceBase[] ServicesToRun;
-            ServicesToRun = new ServiceBase[]
-            {
-                new UniMergeWinService(serviceName)
-            };
-            ServiceBase.Run(ServicesToRun);
+            CreateHostBuilder(args).Build().Run();
         }
-    }
+
+        public static IHostBuilder CreateHostBuilder(string[] args) =>
+            Host.CreateDefaultBuilder(args)
+            .ConfigureServices((hostContext, services) =>
+            {
+                _configuration = hostContext.Configuration;
+                Log.Logger = LoggerHelper.GetLogger(_configuration, loggingLevelSwitch);
+                _logger = Log.Logger.ForContext<Program>();
+                _logger.Information("Program started... ");
+                services.AddSingleton<ILogger>(_logger);
+                services.ConfigureServices(hostContext.Configuration, loggingLevelSwitch, _logger);
+                services.AddHostedService<WorkerService>();
+            })
+            .ConfigureWebHostDefaults(webBuilder =>
+            {
+
+                webBuilder.UseStartup<Startup>();
+#if DEBUG
+                webBuilder.UseUrls("http://localhost:5010", "https://localhost:5011");
+#else
+                webBuilder.UseUrls("https://+;http://+");
+#endif
+            })
+            .ConfigureAppConfiguration((hostingContext, config) =>
+            {
+                config.AddConfiguration(hostingContext, new ServiceSettings().SettingsNeededForStartUp, envtPrefix: LoyaltyStackSettingKeys.LoyaltyEnvtVariablePrefix);                
+                Console.WriteLine($"ATI.Loyalty.UnimergeService running in {hostingContext.HostingEnvironment.EnvironmentName}");
+            })
+            .UseWindowsService()// used for window
+            .UseSystemd() // used for Linux
+            .UseSerilog();
+
+    }    
 }

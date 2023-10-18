@@ -1,6 +1,5 @@
 ﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
-using ATI.Loyalty.Common.Data;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using OasisLoyalty.UniMergeService.Business.Transactions;
@@ -12,6 +11,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ATI.Loyalty.Common.Data2.DAL.Abstractions;
 
 namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
 {
@@ -43,7 +43,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
         /// <summary>
         /// The penn
         /// </summary>
-        private Mock<IPennUnivDBDB> _penn = null;
+        private Mock<IPennUnivDB> _penn = null;
 
         #endregion
 
@@ -68,13 +68,13 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _logger = new Mock<ILogger>();
             _unimergeServiceDAL = new Mock<IUniMergeServiceDAL>();
 
-            _penn = new Mock<IPennUnivDBDB>();
+            _penn = new Mock<IPennUnivDB>();
 
             UnityContainer.Unity.CheckRegistered<ILogger>(_logger.Object);
             UnityContainer.Unity.CheckRegistered<ITransactionStatusUpdater>(_transactionUpdater.Object);
             UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
             UnityContainer.Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
-            UnityContainer.Unity.CheckRegistered<IPennUnivDBDB>(_penn.Object);
+            UnityContainer.Unity.CheckRegistered<IPennUnivDB>(_penn.Object);
 
             _mergeTransactionDetail = new MergeTransactionDetail();
             _mergeTransactionDetail.SurvivorPlayerId = 100000;
