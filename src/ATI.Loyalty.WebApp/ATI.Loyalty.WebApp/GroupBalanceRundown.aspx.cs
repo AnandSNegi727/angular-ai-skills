@@ -125,6 +125,7 @@ namespace ATI.Loyalty.WebApp
             get => (ViewState[NUMERIC_BUCKET_CURRENCY_SYMBOL] != null) ? (string)ViewState[NUMERIC_BUCKET_CURRENCY_SYMBOL] : string.Empty;
             set => ViewState[NUMERIC_BUCKET_CURRENCY_SYMBOL] = value;
         }
+
         #endregion
 
         private GroupPermissionInfo groupPermission = null;
@@ -733,7 +734,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else if(string.Equals(TransactionTypesEnum.Redeem.ToString(), row.TransactionType, StringComparison.InvariantCultureIgnoreCase))
                 {
-                    if(IsNumericBucket)
+                    if(BucketInfo != null && !BucketInfo.IsCompBucket)
                     {
                         object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, false, true, (long)OverRideType.AdjustCorporateRewardBalance);
                         List<PlayerNonCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerNonCompTransactionDetail>>(playerTransactionDetail.ToString());
@@ -745,7 +746,9 @@ namespace ATI.Loyalty.WebApp
                             GamingDate = row.GamingDate,
                             PropertyName = row.PropertyName,
                             Bucket = row.Bucket,
-                            Amount = formatedTransactionAmount,
+                            Amount = formatedTransactionAmount, 
+                            Outlet = detail.IsNullOrEmpty() ? string.Empty : detail[0].Outlet,
+                            ExternalUser = detail.IsNullOrEmpty() ? string.Empty : detail[0].ApprovedBy,
                             Reason = detail.IsNullOrEmpty() ? string.Empty : detail[0].Reason,
                             Comment = detail.IsNullOrEmpty() ? string.Empty : detail[0].Comment
                         };
