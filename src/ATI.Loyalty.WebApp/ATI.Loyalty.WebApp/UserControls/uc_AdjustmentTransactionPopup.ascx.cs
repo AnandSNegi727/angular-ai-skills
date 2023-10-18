@@ -16,13 +16,13 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         #region Adjustment popup 
 
-        public void BindNonCompModalAndShowPopup(AdjustmentTransactionUIModel adjustmentTransactionUIModel)
+        public void BindNonCompModalAndShowPopup(AdjustmentTransactionUIModel adjustmentTransactionUIModel, bool isRedeemNonCompPopup = false)
         {
             txtTransactionType.Text = adjustmentTransactionUIModel.TransactionType;
             txtTransactionDate.Text = adjustmentTransactionUIModel.TransactionDateTime.ToString();
-            txtAmount.Text = adjustmentTransactionUIModel.Amount;
-            outletDiv.Visible = false;
-            externalUserDiv.Visible = false;
+            txtAmount.Text = adjustmentTransactionUIModel.Amount;            
+            outletDiv.Visible = isRedeemNonCompPopup;
+            externalUserDiv.Visible = isRedeemNonCompPopup;
             txtOutlet.Text = adjustmentTransactionUIModel.Outlet ?? NotAvailable;
             txtGamingDate.Text = adjustmentTransactionUIModel.GamingDate.ToShortDateString();
             txtProperty.Text = adjustmentTransactionUIModel.PropertyName;
