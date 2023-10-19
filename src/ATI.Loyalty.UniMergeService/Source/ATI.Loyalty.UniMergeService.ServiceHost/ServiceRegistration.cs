@@ -17,6 +17,7 @@ using Dapper.Plumbing.Extensions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging;
 using OasisLoyalty.UniMergeService.ServiceHost;
 using Serilog;
@@ -39,12 +40,18 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
         {            
             logger.Information("Service Registration started..");
             string conString = configuration.GetConnectionStringWithAppName("ExtendedBucketDB");
+            services.AddSingleton<IHealthCheckPublisher, HealthCheckPublisher>();
+            services.Configure<HealthCheckPublisherOptions>(options =>
+            {
+                options.Delay = TimeSpan.FromSeconds(5);
+                options.Period = TimeSpan.FromSeconds(30);
+            });
             services.AddTransient<ServiceSettings>();
             services.LoadServiceLevelDefaultSettings(configuration, ServiceProviderServiceExtensions.GetService<ServiceSettings>(GetServiceProvider(services)).RawSettingsTobeSeeded);
             var loggerFactory = new LoggerFactory().AddSerilog(Log.Logger);
             services.AddSingleton(loggerFactory.CreateLogger(string.Empty));
-            var applicationName = configuration.GetSection("ApplicationName").Value;
-            string hostName = configuration.GetSection("CommonHostName").Value;            
+            loggerFactory.AddSerilog(Log.Logger, dispose: true);
+            var applicationName = configuration.GetSection("ApplicationName").Value;                       
             ServiceAttributes serviceAttributes = new() { ServiceInstanceName = $"{applicationName}.{Dns.GetHostName().ToLower()}" };            
             services.AddSingleton<IServiceAttributes>(serviceAttributes);            
             services.AddHealthChecks();
@@ -56,8 +63,7 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
 
             #region Add WSDL support
             
-            services.AddSingleton<UniMergeWebService>();
-            //services.AddServiceModelConfigurationManagerFile("App.config");
+            services.AddSingleton<UniMergeWebService>();            
             services.AddServiceModelServices();
             services.AddServiceModelMetadata();
             services.AddSingleton<IServiceBehavior, UseRequestHeadersForMetadataAddressBehavior>();

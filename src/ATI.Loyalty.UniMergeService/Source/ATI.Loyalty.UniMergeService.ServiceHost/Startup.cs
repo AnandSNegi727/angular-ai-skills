@@ -21,17 +21,9 @@ using System.Threading.Tasks;
 namespace ATI.Loyalty.UniMergeService.ServiceHost
 {
     public partial class Startup
-    {
-        private const string UNIVERSAL_GATEWAY_SERVICE = @"/universalgateway.svc";
-        private const string UNIVERSAL_GATEWAY_EX_SERVICE = @"/universalgatewayex.svc";
+    {          
         private const string LOCALHOST_URL_HTTP = @"http://localhost/";
-        private const string LOCALHOST_URL_HTTPS = @"https://localhost/";
-        /// <summary>
-        /// The performancemonitoringenable
-        /// </summary>
-        private const string PERFORMANCEMONITORINGENABLE = "PerformanceMonitoringEnable";
-        private const string PERFORMANCEMONITORINGGATEWAY = "PerformanceMonitoringGateway";
-        private const string SERVICE_VIRTUAL_DIRECTORY_PATH = "ServiceVirtualDirectoryPath";
+        private const string LOCALHOST_URL_HTTPS = @"https://localhost/";       
 
         private readonly IConfiguration _configuration;
         private Serilog.ILogger Logger { get; set; }
@@ -57,17 +49,15 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
                 app.UseHsts();
             }            
 
-            #region Add WCF Services
-
-            var ServiceVirtualDirectoryPath = _configuration.GetSection(SERVICE_VIRTUAL_DIRECTORY_PATH).Value.ToString();
+            #region Add WCF Services           
 
             app.UseServiceModel(serviceBuilder =>
             {
                 serviceBuilder.AddService<UniMergeWebService>((serviceOptions) =>
                 {
-                    serviceOptions.BaseAddresses.Add(new Uri(LOCALHOST_URL_HTTP + ServiceVirtualDirectoryPath + UNIVERSAL_GATEWAY_SERVICE));
-                    serviceOptions.BaseAddresses.Add(new Uri(LOCALHOST_URL_HTTPS + ServiceVirtualDirectoryPath + UNIVERSAL_GATEWAY_SERVICE));
-                });
+                    serviceOptions.BaseAddresses.Add(new Uri(LOCALHOST_URL_HTTP));
+                    serviceOptions.BaseAddresses.Add(new Uri(LOCALHOST_URL_HTTPS));
+                });                               
                 serviceBuilder.AddServiceEndpoint<UniMergeWebService, IUniMergeWebService>(new BasicHttpBinding(BasicHttpSecurityMode.Transport), "");
                 serviceBuilder.AddServiceEndpoint<UniMergeWebService, IUniMergeWebService>(new BasicHttpBinding(BasicHttpSecurityMode.None), "");
                 

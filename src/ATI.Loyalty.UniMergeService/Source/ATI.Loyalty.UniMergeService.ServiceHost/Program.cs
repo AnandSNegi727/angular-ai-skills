@@ -10,6 +10,7 @@ using ATI.EAPI.Framework.Configuration.Client.Extensions;
 using ATI.Loyalty.UniMergeService.ServiceHost;
 using ATI.Loyalty.UniMergeService.ServiceHost.Service;
 using Microsoft.AspNetCore.Hosting;
+using ILogger = Serilog.ILogger;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -41,7 +42,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
 
                 webBuilder.UseStartup<Startup>();
 #if DEBUG
-                webBuilder.UseUrls("http://localhost:5010", "https://localhost:5011");
+                webBuilder.UseUrls("http://localhost:5003", "https://localhost:5004");
 #else
                 webBuilder.UseUrls("https://+;http://+");
 #endif

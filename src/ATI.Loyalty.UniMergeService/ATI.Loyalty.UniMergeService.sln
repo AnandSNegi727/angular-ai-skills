@@ -10,13 +10,15 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		nuget.config = nuget.config
 	EndProjectSection
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.UniMergeService.ServiceHost", "ATI.Loyalty.UniMergeService.ServiceHost\ATI.Loyalty.UniMergeService.ServiceHost.csproj", "{98E32F8E-F9FA-4F48-9F05-99D0C12DE427}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.UniMergeService.UnitTest", "Source\ATI.Loyalty.UniMergeService.UnitTest\ATI.Loyalty.UniMergeService.UnitTest.csproj", "{C7E4D974-3018-4CF9-8F6E-9D470B79BE04}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.UniMergeService.UnitTest", "ATI.Loyalty.UniMergeService.UnitTest\ATI.Loyalty.UniMergeService.UnitTest.csproj", "{5CCF2352-B9AC-4BB2-82B9-0A51C0BB288A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.UniMergeService.Business", "Source\ATI.Loyalty.UniMergeService.Business\ATI.Loyalty.UniMergeService.Business.csproj", "{4C690B06-ACBE-4F71-AEA7-5E224A8FD1B5}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.UniMergeService.DAL", "ATI.Loyalty.UniMergeService.DAL\ATI.Loyalty.UniMergeService.DAL.csproj", "{5059E864-5B77-4168-BBF8-D70EBF7D8CD2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.UniMergeService.DAL", "Source\ATI.Loyalty.UniMergeService.DAL\ATI.Loyalty.UniMergeService.DAL.csproj", "{2C9AF5BF-9161-4D35-8486-E5C2FA41C20C}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.UniMergeService.Business", "ATI.Loyalty.UniMergeService.Business\ATI.Loyalty.UniMergeService.Business.csproj", "{D02AB9C5-A994-4A73-A4EA-18FB1DD72314}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.UniMergeService.ServiceHost", "Source\ATI.Loyalty.UniMergeService.ServiceHost\ATI.Loyalty.UniMergeService.ServiceHost.csproj", "{E17771E4-26D7-46DE-B5F3-1AED28661FB4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Source", "Source", "{808D7D3C-CDD9-49B4-B467-9781D37B3CEE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -24,32 +26,35 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{98E32F8E-F9FA-4F48-9F05-99D0C12DE427}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{98E32F8E-F9FA-4F48-9F05-99D0C12DE427}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{98E32F8E-F9FA-4F48-9F05-99D0C12DE427}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{98E32F8E-F9FA-4F48-9F05-99D0C12DE427}.Release|Any CPU.Build.0 = Release|Any CPU
-		{5CCF2352-B9AC-4BB2-82B9-0A51C0BB288A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5CCF2352-B9AC-4BB2-82B9-0A51C0BB288A}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5CCF2352-B9AC-4BB2-82B9-0A51C0BB288A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5CCF2352-B9AC-4BB2-82B9-0A51C0BB288A}.Release|Any CPU.Build.0 = Release|Any CPU
-		{5059E864-5B77-4168-BBF8-D70EBF7D8CD2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5059E864-5B77-4168-BBF8-D70EBF7D8CD2}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5059E864-5B77-4168-BBF8-D70EBF7D8CD2}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5059E864-5B77-4168-BBF8-D70EBF7D8CD2}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D02AB9C5-A994-4A73-A4EA-18FB1DD72314}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D02AB9C5-A994-4A73-A4EA-18FB1DD72314}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D02AB9C5-A994-4A73-A4EA-18FB1DD72314}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D02AB9C5-A994-4A73-A4EA-18FB1DD72314}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C7E4D974-3018-4CF9-8F6E-9D470B79BE04}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7E4D974-3018-4CF9-8F6E-9D470B79BE04}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7E4D974-3018-4CF9-8F6E-9D470B79BE04}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7E4D974-3018-4CF9-8F6E-9D470B79BE04}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C690B06-ACBE-4F71-AEA7-5E224A8FD1B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C690B06-ACBE-4F71-AEA7-5E224A8FD1B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C690B06-ACBE-4F71-AEA7-5E224A8FD1B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C690B06-ACBE-4F71-AEA7-5E224A8FD1B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C9AF5BF-9161-4D35-8486-E5C2FA41C20C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C9AF5BF-9161-4D35-8486-E5C2FA41C20C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C9AF5BF-9161-4D35-8486-E5C2FA41C20C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C9AF5BF-9161-4D35-8486-E5C2FA41C20C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E17771E4-26D7-46DE-B5F3-1AED28661FB4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E17771E4-26D7-46DE-B5F3-1AED28661FB4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E17771E4-26D7-46DE-B5F3-1AED28661FB4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E17771E4-26D7-46DE-B5F3-1AED28661FB4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{5CCF2352-B9AC-4BB2-82B9-0A51C0BB288A} = {A1E71EE1-9AAC-4F3B-8C35-FAC3117D783F}
+		{C7E4D974-3018-4CF9-8F6E-9D470B79BE04} = {A1E71EE1-9AAC-4F3B-8C35-FAC3117D783F}
+		{4C690B06-ACBE-4F71-AEA7-5E224A8FD1B5} = {808D7D3C-CDD9-49B4-B467-9781D37B3CEE}
+		{2C9AF5BF-9161-4D35-8486-E5C2FA41C20C} = {808D7D3C-CDD9-49B4-B467-9781D37B3CEE}
+		{E17771E4-26D7-46DE-B5F3-1AED28661FB4} = {808D7D3C-CDD9-49B4-B467-9781D37B3CEE}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = n.2.1.505.0\lib\NET35;.Common.5.0.505.0\lib\NET35;.Data.5.0.505.0\lib\NET35;.Logging.5.0.505.0\lib\NET35;;.Logging.Database.5.0.505.0\lib\NET35
-		SolutionGuid = {C3998FA5-8E46-4925-9FC7-895AACC5354A}
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = .Common.6.0.1304.0\lib\NET45;.Data.6.0.1304.0\lib\NET45;.Logging.6.0.1304.0\lib\NET45;.Logging.Database.6.0.1304.0\lib\NET45
+		SolutionGuid = {C3998FA5-8E46-4925-9FC7-895AACC5354A}
+		EnterpriseLibraryConfigurationToolBinariesPath = n.2.1.505.0\lib\NET35;.Common.5.0.505.0\lib\NET35;.Data.5.0.505.0\lib\NET35;.Logging.5.0.505.0\lib\NET35;;.Logging.Database.5.0.505.0\lib\NET35
 	EndGlobalSection
 EndGlobal
