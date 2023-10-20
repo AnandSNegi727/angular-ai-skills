@@ -141,13 +141,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl outletDiv;
 
         /// <summary>
-        /// Label2 control.
+        /// lblOutlet control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label Label2;
+        protected global::System.Web.UI.WebControls.Label lblOutlet;
 
         /// <summary>
         /// txtOutlet control.
@@ -184,6 +184,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtExternalUser;
+
+        /// <summary>
+        /// dvComment control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvComment;
 
         /// <summary>
         /// lblComment control.

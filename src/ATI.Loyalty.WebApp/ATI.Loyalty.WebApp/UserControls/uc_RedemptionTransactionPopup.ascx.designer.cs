@@ -366,24 +366,6 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.TextBox txtVoidedDate;
 
         /// <summary>
-        /// lblReason_Comp control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblReason_Comp;
-
-        /// <summary>
-        /// txtReason_Comp control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtReason_Comp;
-
-        /// <summary>
         /// lblCompNumber control.
         /// </summary>
         /// <remarks>
@@ -436,24 +418,6 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtExternalRedeemedBy;
-
-        /// <summary>
-        /// lblComments_Comp control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblComments_Comp;
-
-        /// <summary>
-        /// txtComments_Comp control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtComments_Comp;
 
         /// <summary>
         /// lblExternalVoidedBy control.

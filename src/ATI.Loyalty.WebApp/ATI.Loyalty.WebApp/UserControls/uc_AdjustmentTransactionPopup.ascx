@@ -63,7 +63,7 @@
                         <div class="row">                            
                             <div class="col-md-6 col-sm-6 text-left" runat="server" id="outletDiv">
                                 <div class="form-group">
-                                    <asp:Label ID="Label2" runat="server" Text="<%$Resources:OUTLET_EGM_COLON %>"></asp:Label>
+                                    <asp:Label ID="lblOutlet" runat="server" Text="<%$Resources:OUTLET_EGM_COLON %>"></asp:Label>
                                     <asp:TextBox ID="txtOutlet" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                 </div>
                             </div>
@@ -75,7 +75,7 @@
                             </div>
                         </div>
 
-                        <div id="dvComment" class="row">
+                        <div id="dvComment" runat="server" class="row">
                             <div class="col-md-6 col-sm-6 text-left">
                                 <div class="form-group">
                                     <asp:Label ID="lblComment" runat="server" Text="<%$Resources:COMMENT_COLON %>"></asp:Label>

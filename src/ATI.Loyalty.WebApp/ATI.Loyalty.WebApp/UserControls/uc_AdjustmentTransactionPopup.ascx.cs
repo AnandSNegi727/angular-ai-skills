@@ -18,6 +18,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         public void BindNonCompModalAndShowPopup(AdjustmentTransactionUIModel adjustmentTransactionUIModel, bool isRedeemNonCompPopup = false)
         {
+            lblOutlet.Text = isRedeemNonCompPopup ? Localize("OUTLET_COLON") : Localize("OUTLET_EGM_COLON");
             txtTransactionType.Text = adjustmentTransactionUIModel.TransactionType;
             txtTransactionDate.Text = adjustmentTransactionUIModel.TransactionDateTime.ToString();
             txtAmount.Text = adjustmentTransactionUIModel.Amount;            
@@ -29,6 +30,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             txtBucketView.Text = adjustmentTransactionUIModel.Bucket;
             txtReason.Text = adjustmentTransactionUIModel.Reason;
             txtExternalUser.Text = adjustmentTransactionUIModel.ExternalUser ?? NotAvailable;
+            dvComment.Visible = !isRedeemNonCompPopup;
             txtComment.Text = adjustmentTransactionUIModel.Comment;
             txtComment.ToolTip = adjustmentTransactionUIModel.Comment;
 

@@ -132,6 +132,9 @@
   <data name="GAMINGDATE_COLON" xml:space="preserve">
     <value>Gaming Date:</value>
   </data>
+  <data name="OUTLET_COLON" xml:space="preserve">
+    <value>Outlet:</value>
+  </data>
   <data name="OUTLET_EGM" xml:space="preserve">
     <value>Outlet/&lt;br/&gt;Asset Number</value>
   </data>

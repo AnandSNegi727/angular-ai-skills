@@ -156,19 +156,13 @@
                             </div>
                             <div class="col-md-4 col-sm-4 text-left">
                                 <div class="form-group">
-                                    <asp:Label ID="lblReason_Comp" runat="server" Text="<%$Resources:REASON_COLON %>"></asp:Label>
-                                    <asp:TextBox ID="txtReason_Comp" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <div class="col-md-4 col-sm-4 text-left">
-                                <div class="form-group">
                                     <asp:Label ID="lblCompNumber" runat="server" Text="<%$Resources:COMP_NUMBER %>"></asp:Label>
                                     <asp:TextBox ID="txtCompNumber" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                 </div>
                             </div>
+                        </div>
+
+                        <div class="row">                            
                             <div class="col-md-4 col-sm-4 text-left">
                                 <div class="form-group">
                                     <asp:Label ID="lblExternalIssuedBy" runat="server" Text="<%$Resources:ExternalIssuedBy %>"></asp:Label>
@@ -181,21 +175,13 @@
                                     <asp:TextBox ID="txtExternalRedeemedBy" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-4 col-sm-4 text-left">
-                                <div class="form-group">
-                                    <asp:Label ID="lblComments_Comp" runat="server" Text="<%$Resources:COMMENT_COLON %>"></asp:Label>
-                                    <asp:TextBox ID="txtComments_Comp" ReadOnly="true" CssClass="form-control form-control-sm" runat="server" TextMode="MultiLine"></asp:TextBox>
-                                </div>
-                            </div>
-                            <div class="col-md-4 col-sm-4 text-left">
+                             <div class="col-md-4 col-sm-4 text-left">
                                 <div class="form-group">
                                     <asp:Label ID="lblExternalVoidedBy" runat="server" Text="<%$Resources:ExternalVoidedBy %>"></asp:Label>
                                     <asp:TextBox ID="txtExternalVoidedBy" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                 </div>
                             </div>
-                        </div>
+                        </div>                       
                     </div>
                 </ContentTemplate>
             </asp:UpdatePanel>
