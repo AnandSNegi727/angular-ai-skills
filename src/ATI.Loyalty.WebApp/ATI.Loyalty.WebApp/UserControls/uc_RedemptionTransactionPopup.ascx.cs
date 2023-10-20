@@ -168,10 +168,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             txtExpirationDate.Text = detail.TransactionStatus.Equals(TransactionType.Expired.ToString(), StringComparison.InvariantCultureIgnoreCase) ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(detail.ExpirationDate.Value.UtcDateTime), localZone).ToString() : string.Empty;
             txtExpirationDate.Text = detail.ExpirationDate != null ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(detail.ExpirationDate.Value.UtcDateTime), localZone).ToString() : string.Empty;
             txtVoidedBy.Text = detail.VoidedBy;
-            txtVoidedDate.Text = detail.VoidedDate != null ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(detail.VoidedDate.Value.UtcDateTime), localZone).ToString() : string.Empty;
-
-            txtReason_Comp.Text = detail.Reason;
-            txtComments_Comp.Text = detail.Comment;           
+            txtVoidedDate.Text = detail.VoidedDate != null ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(detail.VoidedDate.Value.UtcDateTime), localZone).ToString() : string.Empty;                       
 
             string header = Localize("VIEW_DETAIL_HEADER");
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowCompModal('" + header + "');", true);
