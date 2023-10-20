@@ -1,14 +1,12 @@
 ﻿using ATI.Loyalty.API.Common.Factory;
 using ATI.Loyalty.Common.Data2.Helper;
+using ATI.Loyalty.Common.Engine;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using OasisLoyalty.UniMergeService.ServiceHost;
 using RabbitSdk.Interfaces;
 using Serilog;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -25,8 +23,9 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost.Service
         private readonly IHostApplicationLifetime _hostApplicationLifetime;      
         private readonly IRepositoryHelper _repositoryHelper;
         private UniMergeWinService uniMergeWinService;
+        private ATI.Loyalty.Shared.Interfaces.IServiceEngine _engine = null;
 
-        private const string ServiceName = "UniMergeService";
+        private const string ServiceName = "UniMerge_Service_Instance";
 
         /// <summary>
         /// constructor taking service name
@@ -54,7 +53,8 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost.Service
         /// <returns></returns>
         public override async Task StopAsync(CancellationToken cancellationToken)
         {
-            _logger.Information("Stopping:" + ServiceName + "Service");            
+            _logger.Information("Stopping:" + ServiceName + "Service");
+            _engine.Stop();
             _bus?.Dispose();
             _logger.Information("Worker stopped at: {time}", DateTimeOffset.Now);
             await base.StopAsync(cancellationToken).ConfigureAwait(false);
@@ -66,6 +66,8 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost.Service
             {
                 _logger.Information("Worker running at: {time}", DateTimeOffset.Now);
                 uniMergeWinService.startEngine();
+                _engine = new StandardEngine(ServiceName);
+                _engine.Start();
                 _logger.Information("UniMergeService Engine started successfully ");
             }
             catch (Exception ex)
