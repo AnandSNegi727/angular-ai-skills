@@ -1,5 +1,7 @@
 ﻿using Ati.Loyalty.Cache;
 using ATI.EAPI.Framework.Auth.Client.Extensions;
+using ATI.EAPI.Framework.Configuration.Abstractions.Messages;
+using ATI.EAPI.Framework.Configuration.Abstractions.Models;
 using ATI.EAPI.Framework.Configuration.Client.Extensions;
 using ATI.EAPI.Framework.Messaging.MT.Core.Extensions;
 using ATI.EAPI.Framework.Messaging.MT.RabbitMQTransport.Extensions;
@@ -23,6 +25,7 @@ using OasisLoyalty.UniMergeService.ServiceHost;
 using Serilog;
 using Serilog.Core;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using ILogger = Serilog.ILogger;
@@ -97,7 +100,20 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
         private static ServiceProvider GetServiceProvider(IServiceCollection services)
         {
             return services.BuildServiceProvider();
-        }      
-               
+        }
+
+        public static IServiceProvider UseConfiguration(this IServiceProvider applicationServices,
+            IConfiguration configuration,
+            IEnumerable<ConfigurationSetting> managedKeys,
+            Action<ConfigurationUpdatedMessage> onConfigurationUpdated = null)
+        {
+            if (applicationServices == null)
+            {
+                throw new ArgumentNullException("applicationServices");
+            }
+            applicationServices.UseConfiguration(configuration, managedKeys, null, onConfigurationUpdated);
+            return applicationServices;
+        }
+
     }
 }

@@ -11,6 +11,7 @@ using ATI.Loyalty.UniMergeService.ServiceHost;
 using ATI.Loyalty.UniMergeService.ServiceHost.Service;
 using Microsoft.AspNetCore.Hosting;
 using ILogger = Serilog.ILogger;
+using Serilog.Events;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -32,9 +33,18 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
                 _configuration = hostContext.Configuration;
                 Log.Logger = LoggerHelper.GetLogger(_configuration, loggingLevelSwitch);
                 _logger = Log.Logger.ForContext<Program>();
-                _logger.Information("Program started... ");
-                services.AddSingleton<ILogger>(_logger);
+                _logger.Information("Program started... ");                
                 services.ConfigureServices(hostContext.Configuration, loggingLevelSwitch, _logger);
+                services.BuildServiceProvider().UseConfiguration(hostContext.Configuration, new ServiceSettings().SettingsTobeSeeded, message =>
+                {
+                    //This gets executed once a Setting is updated on ConfigurationService UI, Refreshing log level here. 
+                    if (message.Data != null && message.Data.ContainsKey(EAPICommonSettingKeys.SerilogMinimumLevel) &&
+                        string.Equals(message.ServiceName, _configuration.GetSection("ConfigurationSource:ServiceName").Value, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        var isValidLogLevel = Enum.TryParse(_configuration.GetSection(EAPICommonSettingKeys.SerilogMinimumLevel).Value, true, out LogEventLevel configLogLevel);
+                        loggingLevelSwitch.MinimumLevel = isValidLogLevel ? configLogLevel : LogEventLevel.Error;
+                    }
+                });               
                 services.AddHostedService<WorkerService>();
             })
             .ConfigureWebHostDefaults(webBuilder =>
