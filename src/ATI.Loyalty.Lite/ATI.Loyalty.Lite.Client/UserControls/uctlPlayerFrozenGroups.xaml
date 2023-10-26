@@ -65,7 +65,7 @@
                     </Grid>
                 </StackPanel>
                 <StackPanel Grid.Row="3" Name="PlayerUnFrozenAccount" Margin="0 5 5 5" HorizontalAlignment="Right">
-                    <Button Content="Unfreeze" Click="btnUnfrozen_Click" Name="btnUnfrozen" Width="75" Background="{DynamicResource TitleBackGroundColor}" Foreground="DarkGray" IsEnabled="False"/>
+                    <Button Content="Unfreeze" Click="btnUnfrozen_Click" Name="btnUnfrozen" Width="75" Background="{DynamicResource TitleBackGroundColor}" Foreground="DarkGray" Visibility="Collapsed" />
                 </StackPanel>
             </StackPanel>
         </Border>    

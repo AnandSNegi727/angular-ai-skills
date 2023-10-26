@@ -82,6 +82,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 ClientManager.FrozenGroups?.ForEach(fb =>
                 {
+                    if (PlayerFrozenGroups.Where(x => x.GroupMasterId == fb.GroupMasterID).Count() == 0)
+                    {
                         var item = new PlayerFrozenGroup()
                         {
                             GroupMasterId = fb.GroupMasterID,
@@ -93,6 +95,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         };
                         item.PropertyChanged += Item_PropertyChanged;
                         PlayerFrozenGroups.Add(item);
+                    }
                 });
 
                 PlayerUnFrozenGroupXamGrid.ItemsSource = PlayerFrozenGroups;
@@ -113,13 +116,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (PlayerFrozenGroups.Any(p => p.IsSelected) && isUnfrozenEnabled)
                 {
-                    btnUnfrozen.IsEnabled = true;
-                    btnUnfrozen.Foreground = new SolidColorBrush(Colors.White);
+                    btnUnfrozen.Visibility = Visibility.Visible;
                 }
                 else
                 {
-                    btnUnfrozen.IsEnabled = false;
-                    btnUnfrozen.Foreground = new SolidColorBrush(Colors.DarkGray);
+                    btnUnfrozen.Visibility = Visibility.Collapsed;
                 }
             }
         }
@@ -150,8 +151,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             clientManager.UnFreezePlayerFrozenGroups(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), PlayerFrozenGroups);
             BindGrid();
-            btnUnfrozen.IsEnabled = false;
-            btnUnfrozen.Foreground = new SolidColorBrush(Colors.DarkGray);
+            btnUnfrozen.Visibility = Visibility.Collapsed;
 
             var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
             home.DashBoardLoading(ClientManager.objPlayerSearch);

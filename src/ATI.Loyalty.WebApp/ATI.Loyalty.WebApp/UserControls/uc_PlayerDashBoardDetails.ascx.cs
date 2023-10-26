@@ -2601,6 +2601,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     var groupFrozenBuckets = (List<GroupFrozenBucket>)Session["FrozenGroups"];
                     groupFrozenBuckets?.ForEach(fb =>
                     {
+                        if (playerFrozenGroups.Where(x => x.GroupMasterId == fb.GroupMasterID).Count() == 0)
+                        {
                             playerFrozenGroups.Add(new PlayerFrozenGroups()
                             {
                                 GroupMasterId = fb.GroupMasterID,
@@ -2610,6 +2612,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 FrozenDTO = fb.FrozenDTO,
                                 Property = GetProperty(fb.FrozenPropertyID),
                             });
+                        }
                     });
                 }
                 gvFrozenGroups.DataSource = playerFrozenGroups;
