@@ -62,6 +62,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             try
             {
                 BindGrid();
+
+                var isUnfrozenEnabled = false;
+                if (ClientManager.allowedPermissions != null && ClientManager.allowedPermissions.Count > 0)
+                {
+                    ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == UNFREEZE_ACCOUNT);
+                    isUnfrozenEnabled = function != null ? true : false;
+                }
+                if (isUnfrozenEnabled)
+                {
+                    btnUnfrozen.Visibility = Visibility.Visible;
+                    btnUnfrozen.IsEnabled = false;
+                    btnUnfrozen.Foreground = new SolidColorBrush(Colors.DarkGray);
+                }
+                else
+                {
+                    btnUnfrozen.Visibility = Visibility.Collapsed;
+                }
                 ClientManager.logEvent(LogLevel.INFO, "uctlPlayerFrozenGroups.xaml loaded.");
             }
             catch (Exception)
@@ -116,7 +133,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (PlayerFrozenGroups.Any(p => p.IsSelected) && isUnfrozenEnabled)
                 {
-                    btnUnfrozen.Visibility = Visibility.Visible;
+                    btnUnfrozen.IsEnabled = true;
+                    btnUnfrozen.Foreground = new SolidColorBrush(Colors.White);
+                }
+                else if (isUnfrozenEnabled)
+                {
+                    btnUnfrozen.IsEnabled = false;
+                    btnUnfrozen.Foreground = new SolidColorBrush(Colors.DarkGray);
                 }
                 else
                 {
@@ -151,7 +174,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             clientManager.UnFreezePlayerFrozenGroups(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), PlayerFrozenGroups);
             BindGrid();
-            btnUnfrozen.Visibility = Visibility.Collapsed;
+            btnUnfrozen.IsEnabled = false;
+            btnUnfrozen.Foreground = new SolidColorBrush(Colors.DarkGray);
 
             var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
             home.DashBoardLoading(ClientManager.objPlayerSearch);
