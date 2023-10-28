@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Ati.Buckets.Gateway.Client" Version="3.0.0-5" />
     <PackageReference Include="ATI.Loyalty.Common" Version="1.0.0-34-Daily" />
     <PackageReference Include="ATI.Loyalty.Common.Bus" Version="3.0.0-6" />
     <PackageReference Include="ATI.Loyalty.Common.Business" Version="1.0.0-112-Daily" />
@@ -18,6 +19,10 @@
 
   <ItemGroup>       
     <ProjectReference Include="..\ATI.Loyalty.UniMergeService.DAL\ATI.Loyalty.UniMergeService.DAL.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="DeliveryEnrollment\" />
   </ItemGroup>
 
 </Project>

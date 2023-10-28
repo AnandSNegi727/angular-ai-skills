@@ -68,7 +68,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(new UniMergeServiceDAL(_configuration));
             UnityContainer.Unity.CheckRegistered<IProcessThreadFactory>(new ThreadFactory());
             UnityContainer.Unity.CheckRegistered<ITransactionStatusUpdater>(new MergeTransactionStatusUpdater());
-            UnityContainer.Unity.CheckRegistered<IGenericTransactionFactory<MergeTransactionDetail>>(new TransactionFactory());
+            UnityContainer.Unity.CheckRegistered<IGenericTransactionFactory<MergeTransactionDetail>>(new TransactionFactory(_configuration, _busFactory));
             UnityContainer.Unity.CheckRegistered<ATI.Loyalty.Shared.Interfaces.ILogger>(new UniMergeServiceLogger());
             UnityContainer.Unity.CheckRegistered<IServiceConfigProvider>(new ServiceConfigProvider(_logger));
             UnityContainer.Unity.CheckRegistered<ITransactionSource>(new MergeTransactionSource());

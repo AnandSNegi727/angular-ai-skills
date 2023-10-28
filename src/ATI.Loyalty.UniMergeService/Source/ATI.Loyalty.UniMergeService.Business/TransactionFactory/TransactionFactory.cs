@@ -2,6 +2,8 @@
 using ATI.Loyalty.Shared.Interfaces;
 using OasisLoyalty.UniMergeService.Business.Transactions;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
+using Microsoft.Extensions.Configuration;
+using ATI.Loyalty.API.Common.Factory;
 
 namespace OasisLoyalty.UniMergeService.Business.TransactionFactory
 {
@@ -26,6 +28,15 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionFactory
         private const string PROPERTY_UNMERGE_VALIDATION = "PUV";
         #endregion
 
+        private readonly IConfiguration _configuration;
+        private readonly IBusFactory _bus;
+
+        public TransactionFactory(IConfiguration configuration, IBusFactory busFactory)
+        {
+            _configuration = configuration;
+            _bus = busFactory;
+        }
+
         /// <summary>
         /// Generates the specified transaction.
         /// </summary>
@@ -45,7 +56,7 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionFactory
                     return new UniverseMergeTransaction(transaction);
 
                 case PROPERTY_MERGE_TRANSACTION:
-                    return new PropertyMergeTransaction(transaction);
+                    return new PropertyMergeTransaction(transaction, _configuration, _bus);
 
                 case FOREIGN_ENROLLMENT_VALIDATION:
                     return new ForeignEnrollmentValidationTransaction(transaction);
@@ -54,14 +65,14 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionFactory
                     return new PropertyMergeValidationTransaction(transaction);
 
                 case STOP_CODE_TRANSACTION:
-                    return new StopCodeUpdateTransaction(transaction);
+                    return new StopCodeUpdateTransaction(transaction, _configuration, _bus);
 
                 case STOP_CODE_VALIDATION_TRANSACTION:
                     return new StopCodeValidationTransaction(transaction);
                 case UNMERGE_INQUIRY_TRANSACTION:
                     return new InquiryUnmergeTransaction(transaction);
                 case PROPERTY_UNMERGE_TRANSACTION:
-                    return new PropertyUnmergeTransaction(transaction);
+                    return new PropertyUnmergeTransaction(transaction, _configuration, _bus);
                 case UNIVERSAL_UNMERGE_TRANSACTION:
                     return new UniverseUnmergeTransaction(transaction);
                 case PROPERTY_UNMERGE_VALIDATION:

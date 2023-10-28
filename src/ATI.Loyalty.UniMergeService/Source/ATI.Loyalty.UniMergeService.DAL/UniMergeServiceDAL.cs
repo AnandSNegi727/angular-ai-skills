@@ -375,7 +375,7 @@ namespace OasisLoyalty.UniMergeService.DAL
 
         public UniMergeServiceDAL(IConfiguration configuration)
         {
-            CommandTimeout = 30000;// Convert.ToInt32(configuration.GetSection("USP_UC_PL_PLAYERMERGE_PLAY").Value); TODO
+            CommandTimeout = Convert.ToInt32(configuration.GetSection("DBCommandTimeout:USP_UC_PL_PLAYERMERGE_PLAY").Value) == 0 ? 30000 : Convert.ToInt32(configuration.GetSection("DBCommandTimeout:USP_UC_PL_PLAYERMERGE_PLAY").Value);
         }
         
         #region IUniMergeServiceDAL Methods     

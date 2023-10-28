@@ -6,7 +6,6 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.S2S;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
 using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Common.Bus.Publisher;
 using ATI.Loyalty.UniMergeService.Shared;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
@@ -18,6 +17,10 @@ using System.Linq;
 using ATI.Loyalty.Common.Data2.DAL.Abstractions;
 using ATI.Loyalty.Common.Data2.DAL.Repositories;
 using ATI.Loyalty.Common.Data2.Helper;
+using RabbitSdk.Interfaces;
+using ATI.Loyalty.UniMergeService.Business.Publisher;
+using Microsoft.Extensions.Configuration;
+using ATI.Loyalty.API.Common.Factory;
 
 namespace OasisLoyalty.UniMergeService.Business.Transactions
 {
@@ -30,7 +33,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         #region Private constants 
         private const string PROPERTY_MERGE_TRANSACTION_NOT_VALID = "Property merge transaction not valid.";
         private const char TXT_M = 'M';
-        private readonly IOutboundMessagePublisher _publisher;
+        private IOutboundMessagePublisher _publisher;
         private int _deliveryTotalPlayerMOD;
         private int _deliveryTotalPropertyMOD;
         private readonly IConfig _objConfig;
@@ -43,12 +46,26 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         private ITransactionStatusUpdater _transactionUpdater;
         private IUniMergeServiceDAL _uniMergeServiceDAL = null;
         private ILogger _logger = null;
+        private readonly IConfiguration _configuration;
+        private readonly IBusFactory _bus;
 
         private static IRepositoryHelper _helper
         {
             get
             {
                 return ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>();
+            }
+        }
+
+        public IOutboundMessagePublisher OutboundMessagePublisher
+        {
+            get
+            {
+                if (_publisher == null)
+                {
+                    _publisher = new OutboundMessagePublisher(_bus, _configuration);
+                }
+                return _publisher;
             }
         }
 
@@ -59,13 +76,14 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         /// Initializes a new instance of the <see cref="PropertyMergeTransaction"/> class.
         /// </summary>
         /// <param name="data">The data.</param>
-        public PropertyMergeTransaction(MergeTransactionDetail data)
+        public PropertyMergeTransaction(MergeTransactionDetail data, IConfiguration configuration, IBusFactory busFactory)
         {
             _data = data;
+            _configuration = configuration;
+            _bus = busFactory;
             _transactionUpdater = UnityContainer.Unity.Resolve<ITransactionStatusUpdater>();
             _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
-            _logger = UnityContainer.Unity.Resolve<ILogger>();
-            _publisher = new OutboundMessagePublisher();
+            _logger = UnityContainer.Unity.Resolve<ILogger>();            
             this._objConfig = new ConfigDAL(_helper);
 
         }
@@ -128,7 +146,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
 
                         _logger.Info($"PropertyMerge : Message to be sent to Delivery Service : {outBoundMessagePlayerMergeInquiry}");
 
-                        outBoundTransactionID = _publisher.PublishMessage(messageID, _data.PropertyId, _data.SurvivorPlayerId, playerModValue, TransactionType.PlayerMerge.ToInteger(), DateTime.Now, outBoundMessagePlayerMergeInquiry, string.Empty, null, DateTime.Now, "UniMerge Service", null, null, "N", PUSHPropertyMODValue(_data.PropertyId));
+                        outBoundTransactionID = OutboundMessagePublisher.PublishMessage(messageID, _data.PropertyId, _data.SurvivorPlayerId, playerModValue, TransactionType.PlayerMerge.ToInteger(), DateTime.Now, outBoundMessagePlayerMergeInquiry, string.Empty, null, DateTime.Now, "UniMerge Service", null, null, "N", PUSHPropertyMODValue(_data.PropertyId));
                         _data.OutboundTransactionId = outBoundTransactionID;
                         _uniMergeServiceDAL.InsertUpdateMergeAction(_data, _data.PropertyId);
                         

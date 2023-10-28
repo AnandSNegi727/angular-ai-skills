@@ -8,6 +8,8 @@ using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Business.Interfaces;
 using ATI.Loyalty.Common.Data2.DAL.Abstractions;
 using ATI.Loyalty.Common.Data2.Helper;
+using ATI.Loyalty.API.Common.Factory;
+using Microsoft.Extensions.Configuration;
 
 namespace OasisLoyalty.UniMergeService.UnitTest.TransactionFactoryTest
 {
@@ -25,6 +27,8 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionFactoryTest
         private Mock<IPlayerMergeS2SMessage151> _playerMergeS2SMessage151 = null;
         private Mock<IRepositoryHelper> _repositroyHelper = null;
         private Mock<IConfig> _configDAL = null;
+        private static Mock<IBusFactory> _busfactory = null;
+        private static Mock<IConfiguration> _configuration = null;
         #endregion
 
         #region Private constants
@@ -64,7 +68,9 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionFactoryTest
         [TestInitialize]
         public void Initialise()
         {
-            _transactionFactory = new TransactionFactory();
+            _busfactory = new Mock<IBusFactory>();
+            _configuration = new Mock<IConfiguration>();
+            _transactionFactory = new TransactionFactory(_configuration.Object, _busfactory.Object);
             _mergeTransactionDetail = new MergeTransactionDetail();
             _transactionStatusUpdater = new Mock<ITransactionStatusUpdater>();
             _repositroyHelper = new Mock<IRepositoryHelper>();

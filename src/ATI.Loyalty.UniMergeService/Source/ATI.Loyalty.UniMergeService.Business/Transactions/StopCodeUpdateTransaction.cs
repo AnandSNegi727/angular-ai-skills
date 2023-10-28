@@ -7,12 +7,15 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.S2S;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
 using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Common.Bus.Publisher;
 using ATI.Loyalty.UniMergeService.Shared;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.Diagnostics;
 using ATI.Loyalty.Common.Data2.DAL.Abstractions;
+using RabbitSdk.Interfaces;
+using ATI.Loyalty.UniMergeService.Business.Publisher;
+using Microsoft.Extensions.Configuration;
+using ATI.Loyalty.API.Common.Factory;
 
 namespace OasisLoyalty.UniMergeService.Business.Transactions
 {
@@ -35,9 +38,24 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         private IUniMergeServiceDAL _uniMergeServiceDAL = null;
         private IConfig _objCondigDAL;
         private ILogger _logger = null;
-        private readonly IOutboundMessagePublisher _publisher;
+        private IOutboundMessagePublisher _publisher;
         private int _deliveryTotalPlayerMOD;
         private int _deliveryTotalPropertyMOD;
+        private readonly IConfiguration _configuration;
+        private readonly IBusFactory _bus;
+
+        public IOutboundMessagePublisher OutboundMessagePublisher
+        {
+            get
+            {
+                if (_publisher == null)
+                {
+                    _publisher = new OutboundMessagePublisher(_bus, _configuration);
+                }
+                return _publisher;
+            }
+        }
+
         #endregion
 
         #region Constructor
@@ -45,15 +63,15 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         /// Initializes a new instance of the <see cref="StopCodeUpdateTransaction"/> class.
         /// </summary>
         /// <param name="data">The data.</param>
-        public StopCodeUpdateTransaction(MergeTransactionDetail data)
+        public StopCodeUpdateTransaction(MergeTransactionDetail data, IConfiguration configuration, IBusFactory busFactory)
         {
-            _data = data;            
+            _data = data;
+            _configuration = configuration;
+            _bus = busFactory;
             _transactionUpdater = UnityContainer.Unity.Resolve<ITransactionStatusUpdater>();
             _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
             _logger = UnityContainer.Unity.Resolve<ILogger>();
-            _objCondigDAL = UnityContainer.Unity.Resolve<IConfig>();
-            _publisher = new OutboundMessagePublisher();
-            
+            _objCondigDAL = UnityContainer.Unity.Resolve<IConfig>();                        
         }
         #endregion
 
@@ -111,7 +129,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                     string outBoundMessagePatronStop = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIUpdatePatronSTOPRequest.s2sMessage>(updatePatronStop, S2SVersion.S2S126);
 
                     _logger.Info($"Sending PatronStop message to Service Bus for propertyId:{_data.PropertyId}");
-                    outBoundTransactionID = _publisher.PublishMessage(messageID, _data.PropertyId, _data.VictimPlayerId, playerModValue,
+                    outBoundTransactionID = OutboundMessagePublisher.PublishMessage(messageID, _data.PropertyId, _data.VictimPlayerId, playerModValue,
                         TransactionType.RestrictedStopCode.ToInteger(), DateTime.Now, outBoundMessagePatronStop,
                         string.Empty, null, DateTime.Now, "UniMerge Service", DateTime.Now, "UniMerge Service", "N",
                         PUSHPropertyMODValue(_data.PropertyId));

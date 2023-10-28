@@ -9,6 +9,8 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using OasisLoyalty.UniMergeService.Business.Transactions;
 using ATI.Loyalty.Common.Data2.Helper;
+using ATI.Loyalty.API.Common.Factory;
+using Microsoft.Extensions.Configuration;
 
 namespace ATI.Loyalty.UniMergeService.UnitTest.TransactionsTest
 {
@@ -22,6 +24,8 @@ namespace ATI.Loyalty.UniMergeService.UnitTest.TransactionsTest
         private static Mock<ILogger> _logger;
         private static Mock<PennUnivDB> _pennUnivDB;
         private static Mock<IRepositoryHelper> _repositoryHelper;
+        private static Mock<IBusFactory> _busfactory;
+        private static Mock<IConfiguration> _configuration;
         [TestInitialize]
         public void Initialize()
         {
@@ -30,11 +34,13 @@ namespace ATI.Loyalty.UniMergeService.UnitTest.TransactionsTest
             _transactionStatus = new Mock<ITransactionStatusUpdater>();
             _uniMergeService = new Mock<IUniMergeServiceDAL>();
             _repositoryHelper = new Mock<IRepositoryHelper>();
+            _busfactory = new Mock<IBusFactory>();
+            _configuration = new Mock<IConfiguration>();
             UnityContainer.Unity.CheckRegistered<IRepositoryHelper>(_repositoryHelper.Object);
             UnityContainer.Unity.CheckRegistered<ITransactionStatusUpdater>(_transactionStatus.Object);
             UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_uniMergeService.Object);
             UnityContainer.Unity.CheckRegistered<ILogger>(_logger.Object);
-            _propertyUnmergeTransaction = new PropertyUnmergeTransaction(new MergeTransactionDetail { MergeEnquirySessionId = 5});
+            _propertyUnmergeTransaction = new PropertyUnmergeTransaction(new MergeTransactionDetail { MergeEnquirySessionId = 5}, _configuration.Object ,_busfactory.Object);
 
 
         }
