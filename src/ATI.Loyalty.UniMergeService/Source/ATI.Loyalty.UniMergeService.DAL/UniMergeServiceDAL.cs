@@ -2,14 +2,9 @@ using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Authentication.Factory;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Helpers;
-using System;
-using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Data.Common;
 using System.Data.SqlClient;
-using System.Linq;
 using System.Transactions;
 using static ATI.Loyalty.UniMergeService.Shared.Enums.Enums;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
@@ -19,15 +14,14 @@ using ATI.Loyalty.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using ATI.Loyalty.Models.BO.Flag;
 using ATI.Loyalty.Common.Business.System.Configuration;
-using System.Net;
 using ATI.Loyalty.Common.Data2.Helper;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using ATI.Loyalty.Common.Data2.DAL.Repositories;
 using ATI.Loyalty.Common.Data2.DAL.Abstractions;
-using System.ServiceModel;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Practices.EnterpriseLibrary.Data;
 using Ati.Buckets.Models.BO.Transactions;
+using ATI.Loyalty.Shared.Interfaces;
+using ILogger = Serilog.ILogger;
 
 namespace OasisLoyalty.UniMergeService.DAL
 {
@@ -371,10 +365,13 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
         }
 
+        private ILogger _logger = null;
+
         public int CommandTimeout { get; set; }
 
-        public UniMergeServiceDAL(IConfiguration configuration)
+        public UniMergeServiceDAL(IConfiguration configuration, ILogger logger)
         {
+            _logger = logger.ForContext<UniMergeServiceDAL>();
             CommandTimeout = Convert.ToInt32(configuration.GetSection("DBCommandTimeout:USP_UC_PL_PLAYERMERGE_PLAY").Value) == 0 ? 30000 : Convert.ToInt32(configuration.GetSection("DBCommandTimeout:USP_UC_PL_PLAYERMERGE_PLAY").Value);
         }
         
@@ -1369,7 +1366,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <returns></returns>
         public bool AuthorizeUser(string userId, string password, string domain, out string groupList, out List<string> permissions, out long defaultProperty, out bool isRestrictTransaction, string iPAddress)
         {
-            LoggingManager.WriteInfo($"Call {nameof(AuthorizeUser)}");
+            _logger.Information($"Call {nameof(AuthorizeUser)}");
             bool authorized = false;
             string adsgroup = string.Empty;
             permissions = new List<string>();
@@ -1415,7 +1412,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex.ToString());
+                _logger.Error(ex.ToString());
                 ErrorLog(AUTHORISE_USER, UNIMERGE_MERGE_DAL, ex.ToString());
                 authorized = false;
             }
@@ -2220,7 +2217,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <param name="logMessage">The log message.</param>
         public void ErrorLog(string logType, string sourceType, string logMessage)
         {
-            LoggingManager.WriteError($"{logType} | {sourceType} | {logMessage}");
+            _logger.Error($"{logType} | {sourceType} | {logMessage}");
         }
 
         /// <summary>
@@ -2230,7 +2227,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <param name="logMessage">The log message.</param>
         public void ErrorLog(string sourceType, string logMessage)
         {
-            LoggingManager.WriteError($"{sourceType} | {logMessage}");
+            _logger.Error($"{sourceType} | {logMessage}");
         }
 
         /// <summary>
@@ -2241,7 +2238,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <param name="logMessage">The log message.</param>
         public void DebugLog(string logType, string sourceType, string logMessage)
         {
-            LoggingManager.WriteDebug($"{logType} | {sourceType} | {logMessage}");
+            _logger.Debug($"{logType} | {sourceType} | {logMessage}");
         }
 
         /// <summary>
@@ -2251,7 +2248,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <param name="logMessage">The log message.</param>
         public void DebugLog(string sourceType, string logMessage)
         {
-            LoggingManager.WriteDebug($"{sourceType} | {logMessage}");
+            _logger.Debug($"{sourceType} | {logMessage}");
         }
 
         /// <summary>
@@ -2262,7 +2259,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <param name="logMessage">The log message.</param>
         public void InfoLog(string logType, string sourceType, string logMessage)
         {
-            LoggingManager.WriteInfo($"{logType} | {sourceType} | {logMessage}");
+            _logger.Information($"{logType} | {sourceType} | {logMessage}");
         }
 
         /// <summary>
@@ -2272,7 +2269,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <param name="logMessage">The log message.</param>
         public void InfoLog(string sourceType, string logMessage)
         {
-            LoggingManager.WriteInfo($"{sourceType} | {logMessage}");
+            _logger.Information($"{sourceType} | {logMessage}");
         }
 
         /// <summary>
@@ -2304,7 +2301,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <returns></returns>
         public List<DomainInfo> LoadDomains()
         {
-            LoggingManager.WriteInfo($"call {nameof(LoadDomains)}");
+            _logger.Information($"call {nameof(LoadDomains)}");
             List<DomainInfo> lstDomainInfo = new List<DomainInfo>();
             try
             {
@@ -2318,7 +2315,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             {
                 ErrorLog("LoadDomains", UNIMERGE_MERGE_DAL, ex.ToString());
             }
-            LoggingManager.WriteInfo($"Executed {nameof(LoadDomains)}");
+            _logger.Information($"Executed {nameof(LoadDomains)}");
             return lstDomainInfo;
         }
 

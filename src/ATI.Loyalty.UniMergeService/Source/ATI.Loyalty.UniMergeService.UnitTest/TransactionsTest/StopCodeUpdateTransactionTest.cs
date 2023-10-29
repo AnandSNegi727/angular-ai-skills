@@ -38,8 +38,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
         /// The stop code update
         /// </summary>
         private StopCodeUpdateTransaction _stopCodeUpdate = null;
-        private static Mock<IBusFactory> _busfactory;
-        private static Mock<IConfiguration> _configuration;
+        private static Mock<IBusFactory> _busfactory;        
         #endregion
 
         #region Test Initialize
@@ -59,8 +58,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
 
             _logger = new Mock<ILogger>();
 
-            _busfactory = new Mock<IBusFactory>();
-            _configuration = new Mock<IConfiguration>();
+            _busfactory = new Mock<IBusFactory>();           
             UnityContainer.Unity.CheckRegistered<ILogger>(_logger.Object);
             UnityContainer.Unity.RegisterInstance<ILogger>(_logger.Object);
         }
@@ -78,7 +76,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _transactionUpdater.Setup(x => x.SetCompleted(It.IsAny<long>())).Verifiable();
 
             //Act
-            _stopCodeUpdate = new StopCodeUpdateTransaction(_mergeTransactionDetail, _configuration.Object, _busfactory.Object);
+            _stopCodeUpdate = new StopCodeUpdateTransaction(_mergeTransactionDetail, _busfactory.Object);
             _stopCodeUpdate.SetCompleted();
         }
 
@@ -92,7 +90,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _transactionUpdater.Setup(fake => fake.SetError(It.IsAny<long>())).Verifiable();
 
             //Act
-            _stopCodeUpdate = new StopCodeUpdateTransaction(_mergeTransactionDetail, _configuration.Object, _busfactory.Object);
+            _stopCodeUpdate = new StopCodeUpdateTransaction(_mergeTransactionDetail, _busfactory.Object);
             _stopCodeUpdate.SetError();
         }
 
@@ -106,7 +104,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _transactionUpdater.Setup(fake => fake.SetInProcess(It.IsAny<long>())).Verifiable();
 
             //Act
-            _stopCodeUpdate = new StopCodeUpdateTransaction(_mergeTransactionDetail, _configuration.Object, _busfactory.Object);
+            _stopCodeUpdate = new StopCodeUpdateTransaction(_mergeTransactionDetail, _busfactory.Object);
             _stopCodeUpdate.SetInProcess();
         }
 
@@ -120,7 +118,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _uniMergeServiceDAL.Setup(fake => fake.InsertStopCodeForProperty(It.IsAny<MergeTransactionDetail>(), It.IsAny<string>(), It.IsAny<string>())).Returns(1);
 
             //Act
-            _stopCodeUpdate = new StopCodeUpdateTransaction(_mergeTransactionDetail, _configuration.Object, _busfactory.Object);
+            _stopCodeUpdate = new StopCodeUpdateTransaction(_mergeTransactionDetail, _busfactory.Object);
 
             //TODO: It is depedent on ApplicationVariables (static class with cached Data) For this unit test to work, it may require decent code changes: parking it for now.  
             //Funtionality is tested with Dev environment.
@@ -143,7 +141,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _uniMergeServiceDAL.Setup(fake => fake.InsertStopCodeForProperty(It.IsAny<MergeTransactionDetail>(), It.IsAny<string>(), It.IsAny<string>())).Throws(new Exception());
 
             //Act
-            _stopCodeUpdate = new StopCodeUpdateTransaction(_mergeTransactionDetail, _configuration.Object, _busfactory.Object);
+            _stopCodeUpdate = new StopCodeUpdateTransaction(_mergeTransactionDetail, _busfactory.Object);
             bool result = _stopCodeUpdate.Process();
 
             //Assert
@@ -163,7 +161,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _uniMergeServiceDAL.Setup(fake => fake.InsertStopCodeForProperty(It.IsAny<MergeTransactionDetail>(), It.IsAny<string>(), It.IsAny<string>())).Returns(1);
 
             //Act
-            _stopCodeUpdate = new StopCodeUpdateTransaction(_mergeTransactionDetail, _configuration.Object, _busfactory.Object);
+            _stopCodeUpdate = new StopCodeUpdateTransaction(_mergeTransactionDetail, _busfactory.Object);
             bool result = _stopCodeUpdate.Process();
 
             //Assert

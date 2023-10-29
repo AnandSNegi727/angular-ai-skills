@@ -1,11 +1,11 @@
 ﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
-using ATI.Loyalty.UniMergeService.Shared.Foreign_Enrollment;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
 using System.Threading;
 using System.Diagnostics;
+using ATI.Loyalty.UniMergeService.Business.Foreign_Enrollment;
 
 namespace OasisLoyalty.UniMergeService.Business.Transactions
 {

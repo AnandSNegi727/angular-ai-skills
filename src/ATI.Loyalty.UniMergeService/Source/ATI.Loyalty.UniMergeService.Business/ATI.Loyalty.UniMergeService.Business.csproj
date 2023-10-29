@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="DeliveryEnrollment\" />
+    <Folder Include="ForeignEnrollment\" />
   </ItemGroup>
 
 </Project>

@@ -8,11 +8,12 @@ using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Utility.Utilities;
 using ATI.Loyalty.Models.Constants.Bus;
-using Microsoft.Extensions.Configuration;
+using ATI.Loyalty.Shared.Interfaces;
 using Newtonsoft.Json;
 using RabbitSdk.Interfaces;
 using RabbitSdk.Models;
 using System.Xml;
+using Unity;
 using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.UniMergeService.Business.Publisher
@@ -21,7 +22,8 @@ namespace ATI.Loyalty.UniMergeService.Business.Publisher
     {
         private IPublisher _publisher;
         private static IConfigurationDal _configurationDal;
-        private readonly IConfiguration _configuration;
+        private ILogger _logger;
+
         private static IRepositoryHelper _helper
         {
             get
@@ -30,10 +32,10 @@ namespace ATI.Loyalty.UniMergeService.Business.Publisher
             }
         }
 
-        public OutboundMessagePublisher(IBusFactory bus, IConfiguration configuration)
+        public OutboundMessagePublisher(IBusFactory bus)
         {
             _publisher = bus.GetBus().GetPublisher();
-            _configuration = configuration;
+            _logger = ContainerUnity.Resolve<ILogger>();            
         }
 
         private IPublisher Publisher
@@ -175,7 +177,7 @@ namespace ATI.Loyalty.UniMergeService.Business.Publisher
                 {
                     //In case of exclusion message flow,we are sending forceenrollment and playerupdate message in exclusion queue
                     //because of which dap message will be picked after enrollment message in rabbit
-                    LoggingManager.WriteDebug($"Setting routing key of exclusion queue for ForceEnrollment/PlayerUpdate message of TransactionId {transaction.OutboundTransactionID}");
+                    _logger.Log($"Setting routing key of exclusion queue for ForceEnrollment/PlayerUpdate message of TransactionId {transaction.OutboundTransactionID}");
                     routingKey = BusConstant.RoutingKey.ExclusionOutboundMessage + ".property" + transaction.PropertyID.ToString();
                     Priority = 0;
                 }
@@ -186,12 +188,12 @@ namespace ATI.Loyalty.UniMergeService.Business.Publisher
                 MessageEx message = GetMessage(JsonConvert.SerializeObject(transaction), routingKey, Priority);
                 Publisher.Publish(BusConstant.Exchanges.Topic.PushService, message, false, true);
 
-                LoggingManager.WriteInfo($"Outbound message published successfully, TransactionId {transaction.OutboundTransactionID} PlayerId : {transaction.PlayerID}, PropertyId {transaction.PropertyID}, messageId: {transaction.MessageID}, Message: {transaction.TransactionXML}");
+                _logger.Info($"Outbound message published successfully, TransactionId {transaction.OutboundTransactionID} PlayerId : {transaction.PlayerID}, PropertyId {transaction.PropertyID}, messageId: {transaction.MessageID}, Message: {transaction.TransactionXML}");
                 return transactionId;
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError($"Outbound message failed to publish, TransactionId {transaction.OutboundTransactionID} PlayerId : {transaction.PlayerID}, PropertyId {transaction.PropertyID}, messageId: {transaction.MessageID}, error : {ex}");
+                _logger.Error($"Outbound message failed to publish, TransactionId {transaction.OutboundTransactionID} PlayerId : {transaction.PlayerID}, PropertyId {transaction.PropertyID}, messageId: {transaction.MessageID}, error : {ex}");
                 throw;
             }
 
@@ -211,7 +213,7 @@ namespace ATI.Loyalty.UniMergeService.Business.Publisher
                     || outboundTransactionTypeId == (int)TransactionType.PlayerUpdate)
                     && ismergeVictim)
                 {
-                    LoggingManager.WriteInfo($"Outbound transaction not created.  Player is a merge victim. PlayerId : {playerId}, PropertyId {propertyId}");
+                    _logger.Info($"Outbound transaction not created.  Player is a merge victim. PlayerId : {playerId}, PropertyId {propertyId}");
                     return true;
                 }
                 return false;

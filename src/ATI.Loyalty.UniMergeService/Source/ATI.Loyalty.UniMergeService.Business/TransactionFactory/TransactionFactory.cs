@@ -56,7 +56,7 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionFactory
                     return new UniverseMergeTransaction(transaction);
 
                 case PROPERTY_MERGE_TRANSACTION:
-                    return new PropertyMergeTransaction(transaction, _configuration, _bus);
+                    return new PropertyMergeTransaction(transaction, _bus);
 
                 case FOREIGN_ENROLLMENT_VALIDATION:
                     return new ForeignEnrollmentValidationTransaction(transaction);
@@ -65,14 +65,14 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionFactory
                     return new PropertyMergeValidationTransaction(transaction);
 
                 case STOP_CODE_TRANSACTION:
-                    return new StopCodeUpdateTransaction(transaction, _configuration, _bus);
+                    return new StopCodeUpdateTransaction(transaction, _bus);
 
                 case STOP_CODE_VALIDATION_TRANSACTION:
                     return new StopCodeValidationTransaction(transaction);
                 case UNMERGE_INQUIRY_TRANSACTION:
                     return new InquiryUnmergeTransaction(transaction);
                 case PROPERTY_UNMERGE_TRANSACTION:
-                    return new PropertyUnmergeTransaction(transaction, _configuration, _bus);
+                    return new PropertyUnmergeTransaction(transaction, _bus);
                 case UNIVERSAL_UNMERGE_TRANSACTION:
                     return new UniverseUnmergeTransaction(transaction);
                 case PROPERTY_UNMERGE_VALIDATION:

@@ -65,7 +65,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             string connectionString = _configuration.GetConnectionStringWithAppName("ExtendedBucketDB");                        
             if (!UnityContainer.Unity.IsRegistered<ISystemSettingsDal>())
                 UnityContainer.Unity.RegisterInstance<ISystemSettingsDal>(new SystemSettingsDal(connectionString));            
-            UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(new UniMergeServiceDAL(_configuration));
+            UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(new UniMergeServiceDAL(_configuration, _logger));
             UnityContainer.Unity.CheckRegistered<IProcessThreadFactory>(new ThreadFactory());
             UnityContainer.Unity.CheckRegistered<ITransactionStatusUpdater>(new MergeTransactionStatusUpdater());
             UnityContainer.Unity.CheckRegistered<IGenericTransactionFactory<MergeTransactionDetail>>(new TransactionFactory(_configuration, _busFactory));
@@ -80,7 +80,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
 
         private void InitializeCache()
         {
-            IUniMergeServiceDAL uniMergeServiceDAL = new UniMergeServiceDAL(_configuration);
+            IUniMergeServiceDAL uniMergeServiceDAL = new UniMergeServiceDAL(_configuration, _logger);
             ApplicationVariables.PushEnginePlayerModConfig = uniMergeServiceDAL.LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PLAYERMOD);
             ApplicationVariables.PushEnginePropertyModConfig = uniMergeServiceDAL.LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PROPERTYMOD);
         }        

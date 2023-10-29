@@ -5,7 +5,6 @@ WORKDIR /app
 
 FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
 WORKDIR /src
-COPY ["nuget.config", "."]
 COPY ["Source/ATI.Loyalty.UniMergeService.ServiceHost/ATI.Loyalty.UniMergeService.ServiceHost.csproj", "Source/ATI.Loyalty.UniMergeService.ServiceHost/"]
 COPY ["Source/ATI.Loyalty.UniMergeService.Business/ATI.Loyalty.UniMergeService.Business.csproj", "Source/ATI.Loyalty.UniMergeService.Business/"]
 COPY ["Source/ATI.Loyalty.UniMergeService.DAL/ATI.Loyalty.UniMergeService.DAL.csproj", "Source/ATI.Loyalty.UniMergeService.DAL/"]

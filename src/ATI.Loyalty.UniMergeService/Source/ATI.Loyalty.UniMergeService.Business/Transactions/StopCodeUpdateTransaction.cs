@@ -40,8 +40,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         private ILogger _logger = null;
         private IOutboundMessagePublisher _publisher;
         private int _deliveryTotalPlayerMOD;
-        private int _deliveryTotalPropertyMOD;
-        private readonly IConfiguration _configuration;
+        private int _deliveryTotalPropertyMOD;       
         private readonly IBusFactory _bus;
 
         public IOutboundMessagePublisher OutboundMessagePublisher
@@ -50,7 +49,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             {
                 if (_publisher == null)
                 {
-                    _publisher = new OutboundMessagePublisher(_bus, _configuration);
+                    _publisher = new OutboundMessagePublisher(_bus);
                 }
                 return _publisher;
             }
@@ -63,10 +62,9 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         /// Initializes a new instance of the <see cref="StopCodeUpdateTransaction"/> class.
         /// </summary>
         /// <param name="data">The data.</param>
-        public StopCodeUpdateTransaction(MergeTransactionDetail data, IConfiguration configuration, IBusFactory busFactory)
+        public StopCodeUpdateTransaction(MergeTransactionDetail data, IBusFactory busFactory)
         {
-            _data = data;
-            _configuration = configuration;
+            _data = data;            
             _bus = busFactory;
             _transactionUpdater = UnityContainer.Unity.Resolve<ITransactionStatusUpdater>();
             _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();

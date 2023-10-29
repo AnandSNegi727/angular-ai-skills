@@ -41,9 +41,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         int playerModValue;
         long outBoundTransactionID = 0;
         long messageID = 0;
-        string outBoundMessage = string.Empty;
-
-        private readonly IConfiguration _configuration;
+        string outBoundMessage = string.Empty;        
         private readonly IBusFactory _bus;
 
         private static IRepositoryHelper _helper
@@ -63,7 +61,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             {
                 if (_publisher == null)
                 {
-                    _publisher = new OutboundMessagePublisher(_bus, _configuration);
+                    _publisher = new OutboundMessagePublisher(_bus);
                 }
                 return _publisher;
             }
@@ -73,10 +71,9 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         /// Initializes a new instance of the <see cref="PropertyMergeTransaction"/> class.
         /// </summary>
         /// <param name="data">The data.</param>
-        public PropertyUnmergeTransaction(MergeTransactionDetail data, IConfiguration configuration, IBusFactory busFactory)
+        public PropertyUnmergeTransaction(MergeTransactionDetail data, IBusFactory busFactory)
         {
-            _data = data;
-            _configuration = configuration;
+            _data = data;           
             _bus = busFactory;
             _transactionUpdater = UnityContainer.Unity.Resolve<ITransactionStatusUpdater>();
             _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();

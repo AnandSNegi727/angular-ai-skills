@@ -45,8 +45,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         private MergeTransactionDetail _data;
         private ITransactionStatusUpdater _transactionUpdater;
         private IUniMergeServiceDAL _uniMergeServiceDAL = null;
-        private ILogger _logger = null;
-        private readonly IConfiguration _configuration;
+        private ILogger _logger = null;        
         private readonly IBusFactory _bus;
 
         private static IRepositoryHelper _helper
@@ -63,7 +62,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             {
                 if (_publisher == null)
                 {
-                    _publisher = new OutboundMessagePublisher(_bus, _configuration);
+                    _publisher = new OutboundMessagePublisher(_bus);
                 }
                 return _publisher;
             }
@@ -76,10 +75,9 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         /// Initializes a new instance of the <see cref="PropertyMergeTransaction"/> class.
         /// </summary>
         /// <param name="data">The data.</param>
-        public PropertyMergeTransaction(MergeTransactionDetail data, IConfiguration configuration, IBusFactory busFactory)
+        public PropertyMergeTransaction(MergeTransactionDetail data, IBusFactory busFactory)
         {
-            _data = data;
-            _configuration = configuration;
+            _data = data;            
             _bus = busFactory;
             _transactionUpdater = UnityContainer.Unity.Resolve<ITransactionStatusUpdater>();
             _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
