@@ -83,10 +83,10 @@ namespace UniMerge.Controls.SingleMerge
         /// </summary>
         private void BindPorpertiesForForeignEnroll()
         {
-            var mergeDetail = DataContext as SingleMergeDetail;
+            var mergeDetail = DataContext as UniMerge.Entities.SingleMergeDetail;
 
-            List<PropertyInfo> lstProperties = new List<PropertyInfo>();
-            lstProperties = _serviceClient.GetPropertyListForForeignEnrollment(mergeDetail.MergeEnquirySessionId);
+            List<UniMerge.Entities.PropertyInfo> lstProperties = new List<UniMerge.Entities.PropertyInfo>();
+            lstProperties = UniMerge.Entities.PropertyInfo.CastPropertyInfoListToClientInstance(_serviceClient.GetPropertyListForForeignEnrollment(mergeDetail.MergeEnquirySessionId));
 
             if (lstProperties.Any())
             {
@@ -99,7 +99,7 @@ namespace UniMerge.Controls.SingleMerge
                 mergeDetail.SurvivorPlayer.PlayerProperties = lstProperties.Distinct().OrderBy(x => x.PropertyId).ToList();
 
                 mergeDetail.SurvivorPlayer.PlayerProperties.ForEach(x => x.PropertyStatus = FOREIGN_ENROLLMENT_RUNNING);
-                mergeDetail.SurvivorPlayer.PlayerProperties.ForEach(x => x.PropertyStatusType = StatusType.InProgress);
+                mergeDetail.SurvivorPlayer.PlayerProperties.ForEach(x => x.PropertyStatusType = UniMerge.Entities.StatusType.InProgress);
 
                 DoForeignEnrollmentStatusCheckStep2();
             }
@@ -140,7 +140,7 @@ namespace UniMerge.Controls.SingleMerge
         /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
         private void BtnCancel_Click(object sender, RoutedEventArgs e)
         {
-            App.SingleMerge = new SingleMergeDetail();
+            App.SingleMerge = new UniMerge.Entities.SingleMergeDetail();
             StopForeignEnrollmentStatusCheckStep2();
             MergeUtlity.Redirect(this, Constants.UcSingleMergeStep1);
         }
@@ -165,7 +165,7 @@ namespace UniMerge.Controls.SingleMerge
         {
             using (new MergeUtlity.OverrideMergeCursor(Cursors.Wait))
             {
-                var mergeDetail = DataContext as SingleMergeDetail;
+                var mergeDetail = DataContext as UniMerge.Entities.SingleMergeDetail;
                 mergeDetail.CurrentStep = 2;
 
                 if (mergeDetail != null && mergeDetail.SurvivorPlayer.PlayerProperties.Any())
@@ -184,7 +184,7 @@ namespace UniMerge.Controls.SingleMerge
                                     if (status.Status == SUCCESS)
                                     {
                                         property.PropertyStatus = FOREIGN_ENROLLMENT_SUCCESS;
-                                        property.PropertyStatusType = StatusType.Success;
+                                        property.PropertyStatusType = UniMerge.Entities.StatusType.Success;
                                     }
                                     if (status.Status == FAILED)
                                     {
@@ -193,17 +193,17 @@ namespace UniMerge.Controls.SingleMerge
                                             status.ReasonComment = FOREIGN_ENROLLMENT_FAILED;
                                         }
                                         property.PropertyStatus = $"• {status.ReasonComment}";
-                                        property.PropertyStatusType = StatusType.Error;
+                                        property.PropertyStatusType = UniMerge.Entities.StatusType.Error;
                                     }
                                     if (status.Status == IN_PROGRESS)
                                     {
                                         property.PropertyStatus = FOREIGN_ENROLLMENT_RUNNING;
-                                        property.PropertyStatusType = StatusType.InProgress;
+                                        property.PropertyStatusType = UniMerge.Entities.StatusType.InProgress;
                                     }
                                     if (status.Status == PENDING)
                                     {
                                         property.PropertyStatus = FOREIGN_ENROLLMENT_PENDING;
-                                        property.PropertyStatusType = StatusType.InProgress;
+                                        property.PropertyStatusType = UniMerge.Entities.StatusType.InProgress;
                                     }
                                 }
                             }
@@ -252,7 +252,7 @@ namespace UniMerge.Controls.SingleMerge
         /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
         private void BtnAction_Click(object sender, RoutedEventArgs e)
         {
-            var mergeDetail = DataContext as SingleMergeDetail;
+            var mergeDetail = DataContext as UniMerge.Entities.SingleMergeDetail;
 
             if (BtnAction.Content.ToString().Equals(Constants.BtnTextRetry, StringComparison.InvariantCultureIgnoreCase))
             {

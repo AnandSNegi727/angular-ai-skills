@@ -35,7 +35,7 @@ namespace UniMerge.Controls.UnMerge
         {
             InitializeComponent();
             if (!App.IsBack)
-                App.SingleMerge = new SingleMergeDetail();
+                App.SingleMerge = new UniMerge.Entities.SingleMergeDetail();
 
             this.DataContext = App.SingleMerge;
             App.SingleMerge.CurrentStep = 1;
@@ -65,7 +65,7 @@ namespace UniMerge.Controls.UnMerge
             if (!string.IsNullOrEmpty(TxtSurvivorUniversalPlayerId.Text.Trim()) && !App.ConfigValues.AccountDigitConversion && TxtSurvivorUniversalPlayerId.Text.Trim().Length == 11)
             {
                 BtnCancel.Focus();
-                var mergeDetail = this.DataContext as SingleMergeDetail;
+                var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
                 if (mergeDetail.SurvivorPlayer.IsPlayerLoaded) BtnAction.Focus();
                 else
                 {
@@ -76,7 +76,7 @@ namespace UniMerge.Controls.UnMerge
             else if (!string.IsNullOrEmpty(TxtSurvivorUniversalPlayerId.Text.Trim()) && App.ConfigValues.AccountDigitConversion && TxtSurvivorUniversalPlayerId.Text.Trim().Length == 9)
             {
                 BtnCancel.Focus();
-                var mergeDetail = this.DataContext as SingleMergeDetail;
+                var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
                 if (mergeDetail.SurvivorPlayer.IsPlayerLoaded)
                 {
                     BtnAction.Focus();
@@ -98,7 +98,7 @@ namespace UniMerge.Controls.UnMerge
         {
             try
             {
-                var mergeDetail = this.DataContext as SingleMergeDetail;
+                var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
                 SingleMergeDAL singleMergeDAL = new SingleMergeDAL();
 
                 if (mergeDetail != null && !string.IsNullOrEmpty(TxtSurvivorUniversalPlayerId.Text.Trim())
@@ -154,7 +154,7 @@ namespace UniMerge.Controls.UnMerge
         }
         private bool Validate()
         {
-            var mergeDetail = this.DataContext as SingleMergeDetail;
+            var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
             long universalPropertyId = _serviceClient.GetUniversalPropertyId();
             App.universalPropertyId = universalPropertyId;
             string createdBy = App.CurrentUserId;
@@ -257,7 +257,7 @@ namespace UniMerge.Controls.UnMerge
             if (Validate())
             {
                 long totalRecords = 0;
-                var mergeDetail = this.DataContext as SingleMergeDetail;
+                var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
                 if (mergeDetail != null)
                 {
                     try

@@ -122,8 +122,8 @@
     <Reference Include="ATI.Loyalty.Shared, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Shared.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Shared.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.UniMergeService.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.UniMergeService.Shared.1.0.0-14-Daily\lib\net462\ATI.Loyalty.UniMergeService.Shared.dll</HintPath>
+    <Reference Include="ATI.Loyalty.UniMergeService.Shared, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.UniMergeService.Shared.1.0.0-27-Daily\lib\netstandard2.0\ATI.Loyalty.UniMergeService.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Utility, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Utility.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Utility.dll</HintPath>
@@ -321,7 +321,7 @@
     <Reference Include="System.Data.SqlClient, Version=4.6.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\System.Data.SqlClient.4.8.0\lib\net461\System.Data.SqlClient.dll</HintPath>
     </Reference>
-    <Reference Include="System.Drawing" />
+    <Reference Include="System.Drawing" />    
     <Reference Include="System.IdentityModel.Tokens.Jwt, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\System.IdentityModel.Tokens.Jwt.6.9.0\lib\net461\System.IdentityModel.Tokens.Jwt.dll</HintPath>
     </Reference>
@@ -441,11 +441,13 @@
     <Compile Include="Controls\UnMerge\uctlUnmergeProperty.xaml.cs">
       <DependentUpon>uctlUnmergeProperty.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Entities\DisplayNames.cs" />
     <Compile Include="Entities\FilterEnums.cs" />
     <Compile Include="Entities\ExternalFlagTypes.cs" />
     <Compile Include="Controls\SingleMerge\uctlUniverseMerge.xaml.cs">
       <DependentUpon>uctlUniverseMerge.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Entities\SingleMergeDetail.cs" />
     <Compile Include="Logging\ILoggingManagerWrapper.cs" />
     <Compile Include="Logging\LoggingManagerWrapper.cs" />
     <Compile Include="Resources\Resources.Designer.cs">

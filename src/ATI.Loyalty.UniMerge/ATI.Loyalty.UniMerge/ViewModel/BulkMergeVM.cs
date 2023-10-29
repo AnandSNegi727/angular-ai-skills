@@ -684,7 +684,7 @@ namespace UniMerge.ViewModel
         {
             CanInitiateMerge = Visibility.Hidden;
 
-            SingleMergeDetail mergeDetail;
+            UniMerge.Entities.SingleMergeDetail mergeDetail;
             try
             {
                      _mergeUtilityWrapper.ShowMessage(ATI.Loyalty.UniMerge.Resources.Resources.MERGE_INITIATED_FOR_VALID_PLAYERS);
@@ -693,7 +693,7 @@ namespace UniMerge.ViewModel
                         long massMergeID = _serviceClient.GetMassMergeID(0);
                         foreach (DataRow record in RecordsToProcess.Rows)
                         {
-                            mergeDetail = new SingleMergeDetail();
+                            mergeDetail = new UniMerge.Entities.SingleMergeDetail();
                             mergeDetail.SurvivorPlayer.PlayerId = _serviceClient.GetMergePlayerInfo(record[0].ToString());
                             mergeDetail.VictimPlayer.PlayerId = _serviceClient.GetMergePlayerInfo(record[1].ToString());
 
@@ -727,7 +727,7 @@ namespace UniMerge.ViewModel
         {
             bool result;
             string errorMessage;
-            SingleMergeDetail mergeDetail;
+            UniMerge.Entities.SingleMergeDetail mergeDetail;
             ValidationHelper helper = new ValidationHelper();
             List<List<string>> failedData = new List<List<string>>();
 
@@ -739,7 +739,7 @@ namespace UniMerge.ViewModel
                 {
                     foreach (List<string> mergeRecord in mergeDetails)
                     {
-                        mergeDetail = new SingleMergeDetail();
+                        mergeDetail = new UniMerge.Entities.SingleMergeDetail();
                         result = true;
                         errorMessage = string.Empty;
 
