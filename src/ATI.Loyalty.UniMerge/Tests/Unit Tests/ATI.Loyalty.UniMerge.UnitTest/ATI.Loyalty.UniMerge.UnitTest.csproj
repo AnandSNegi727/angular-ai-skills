@@ -80,7 +80,7 @@
       <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Shared.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.UniMergeService.Shared, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.UniMergeService.Shared.1.0.0-27-Daily\lib\netstandard2.0\ATI.Loyalty.UniMergeService.Shared.dll</HintPath>
+      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.UniMergeService.Shared.1.0.0-28-Daily\lib\netstandard2.0\ATI.Loyalty.UniMergeService.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Utility, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Utility.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Utility.dll</HintPath>
