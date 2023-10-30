@@ -56,7 +56,7 @@ ingress:
   hosts:
     - host: loyaltyunimergeservice.local
       paths:
-        - path: /loyalty.deliveryservice
+        - path: /loyalty.unimergeservice
           pathType: Prefix
   tls: 
     - secretName: loyaltyunimergeservice-secret-tls
