@@ -14,7 +14,7 @@
     <PackageReference Include="ATI.Loyalty.Common.Data2" Version="1.0.0-107-Daily" />
     <PackageReference Include="ATI.Loyalty.Models" Version="1.0.0-227-Daily" />	
 	<PackageReference Include="ATI.Loyalty.API.Common" Version="1.0.0-102-Daily" />	
-	<PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="1.0.0-27-Daily" />
+	<PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="1.0.0-28-Daily" />
   </ItemGroup>
 
   <ItemGroup>       
