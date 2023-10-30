@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <DockerfileContext>..\..</DockerfileContext>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ATI.Loyalty.API.Common" Version="1.0.0-102-Daily" />
+    <PackageReference Include="ATI.Loyalty.Common.Engine" Version="1.0.0-12-Daily" />
+    <PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="1.0.0-28-Daily" />
+    <PackageReference Include="ATI.Serilog.Plumbing" Version="3.0.0-4" />
+	<PackageReference Include="ATI.Loyalty.Common.Business" Version="1.0.0-112-Daily" />
+	<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.14.0" />    
+    <PackageReference Include="System.Memory" Version="4.5.5" />
+	<PackageReference Include="CoreWCF.Http" Version="1.3.1" />
+    <PackageReference Include="CoreWCF.Primitives" Version="1.3.1" />
+	<PackageReference Include="System.Runtime.Caching" Version="6.0.0" />
+	<PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="6.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="3.1.8" />
+	<PackageReference Include="Serilog.Settings.AppSettings" Version="2.2.2" />
+	<PackageReference Include="Serilog.Sinks.RollingFileAlternate" Version="2.0.9" />
+	<PackageReference Include="Serilog.AspNetCore" Version="3.4.0" />
+	<PackageReference Include="ATI.EAPI.Framework.Configuration.Abstractions" Version="2.0.0-17" />
+    <PackageReference Include="ATI.EAPI.Framework.Configuration.Client.Extensions" Version="2.0.0-17" />    
+  </ItemGroup>
+  <ItemGroup>	
+    <ProjectReference Include="..\ATI.Loyalty.UniMergeService.Business\ATI.Loyalty.UniMergeService.Business.csproj" />
+  </ItemGroup>
+  <ItemGroup>    
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>    
+    <None Update="ClientConfiguration.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>  
+</Project>
