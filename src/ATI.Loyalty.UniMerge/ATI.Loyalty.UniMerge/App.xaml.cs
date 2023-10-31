@@ -88,7 +88,7 @@ namespace UniMerge
         /// <value>
         /// The single merge.
         /// </value>
-        public static SingleMergeDetail SingleMerge { get; set; }
+        public static UniMerge.Entities.SingleMergeDetail SingleMerge { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether this instance is back.
         /// </summary>

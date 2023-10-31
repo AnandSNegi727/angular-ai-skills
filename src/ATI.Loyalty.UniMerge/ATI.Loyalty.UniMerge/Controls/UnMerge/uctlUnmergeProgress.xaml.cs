@@ -61,7 +61,7 @@ namespace UniMerge.Controls.UnMerge
 
         private void PerformUniversalUnMerge()
         {
-            var mergeDetail = this.DataContext as SingleMergeDetail;
+            var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
             LoggingManager.WriteInfo($"MergeInquirySessionId: {mergeDetail.MergeEnquirySessionId} Victim: {mergeDetail.VictimPlayer.PlayerId} Survivor: {mergeDetail.SurvivorPlayer.PlayerId} - Loading Universe Merge Control");
 
             var progress = new uctlUniverseUnMerge(mergeDetail.MergeEnquirySessionId, mergeDetail.SurvivorPlayer.PlayerId, mergeDetail.VictimPlayer.PlayerId, _serviceClient.GetUniversalPropertyId(), 0);

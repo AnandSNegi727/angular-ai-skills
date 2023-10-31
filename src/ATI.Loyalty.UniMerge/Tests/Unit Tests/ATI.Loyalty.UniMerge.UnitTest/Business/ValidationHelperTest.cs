@@ -7,7 +7,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
-using ATI.Loyalty.UniMergeService.Shared.Entities;
+using UniMerge.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using UniMerge.Business;
 using UniMerge.Common;
@@ -69,7 +69,7 @@ namespace UniMerge.UnitTest.Business
         public void Execute_When_IsSamePlayer_True()
         {
             //Arrange
-            SingleMergeDetail _mergeDetail = new SingleMergeDetail()
+            UniMerge.Entities.SingleMergeDetail _mergeDetail = new UniMerge.Entities.SingleMergeDetail()
             {
                 MergeEnquirySessionId = 1,
                 VictimPlayer = new PlayerInfo
