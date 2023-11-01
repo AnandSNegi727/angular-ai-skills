@@ -44,8 +44,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string NO_PLAYER_GROUP_FOUND = "No Player Groups found.";
         private const int PageVisible = 5;
         private const int PageSize = 10;
-        ClientManager clientManager = new ClientManager();        
-        private List<GroupModel> PlayerGroups = new List<GroupModel>();               
+        ClientManager clientManager = new ClientManager();
+        private List<GroupModel> PlayerGroups = new List<GroupModel>();
         #endregion
 
         public uctlPlayerGroups()
@@ -57,12 +57,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ADDPLAYERTOGROUP");
 
             if (functionGroupManagement != null)
-            {                
-                AddActiveGroupBtn.IsEnabled = true;               
+            {
+                AddActiveGroupBtn.Visibility = Visibility.Visible;
             }
             else
-            {                
-                AddActiveGroupBtn.IsEnabled = false;                
+            {
+                AddActiveGroupBtn.Visibility = Visibility.Collapsed;
             }
 
             #endregion
@@ -113,12 +113,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (isAdd)
             {
-                lblAddErrorMessage.Content = msg;                
+                lblAddErrorMessage.Content = msg;
             }
             else
             {
-                lblRemoveErrorMessage.Content = msg;                
-            }            
+                lblRemoveErrorMessage.Content = msg;
+            }
         }
 
         private void ShowActionMessage(bool isAdd = true, bool result = true, string message = "")
@@ -150,7 +150,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 else
                 {
-                    lblRemoveErrorMessage.Foreground= Brushes.Red;
+                    lblRemoveErrorMessage.Foreground = Brushes.Red;
                     ShowMessage(isAdd: false, isSuccess: false, msg: "An error occured while removing player from Group.");
                 }
             }
@@ -164,13 +164,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             try
             {
+                var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERGROUP");
                 if (isResetErrorMessage)
                 {
                     lblRemoveErrorMessage.Content = string.Empty;
                 }
                 PlayerGroupsSp.Visibility = Visibility.Visible;
                 GroupsSp.Visibility = Visibility.Collapsed;
-                btnRemovePlayerGroup.IsEnabled = false;                
+                btnRemovePlayerGroup.IsEnabled = false;
+                if (functionGroupManagement != null)
+                {
+                    btnRemovePlayerGroup.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    btnRemovePlayerGroup.Visibility = Visibility.Collapsed;
+                }
                 grid_PlayerGroupList.ItemsSource = null;
                 BindPlayerGroups(isForceLoad: true);
             }
@@ -187,13 +196,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERGROUP");
             if (functionGroupManagement != null && selectedGroup.Active)
             {
+                btnRemovePlayerGroup.Visibility = Visibility.Visible;
                 btnRemovePlayerGroup.IsEnabled = true;
             }
             else
             {
-                btnRemovePlayerGroup.IsEnabled = false;                
+                btnRemovePlayerGroup.Visibility = Visibility.Collapsed;
             }
-        }        
+        }
 
         private void BindPlayerGroups(bool isForceLoad)
         {
@@ -208,7 +218,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                 }
                 grid_PlayerGroupList.ItemsSource = PlayerGroups;
-                lblNoPlayerGroup.Content = PlayerGroups.IsNullOrEmpty() ? NO_PLAYER_GROUP_FOUND : string.Empty;                
+                lblNoPlayerGroup.Content = PlayerGroups.IsNullOrEmpty() ? NO_PLAYER_GROUP_FOUND : string.Empty;
             }
             catch (Exception ex)
             {
@@ -221,7 +231,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             var lstPlayerGroups = new List<PlayerGroupParticipationFlags>();
             var lstGroupModel = new List<GroupModel>();
 
-            long PlayerID = Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId);            
+            long PlayerID = Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId);
             lstPlayerGroups = clientManager.GetPlayerGroupParticipationFlags(PlayerID, System.Data.SqlTypes.SqlDateTime.MinValue.Value, active: isActive);
 
             if (lstPlayerGroups != null && lstPlayerGroups.Count > 0)
@@ -278,7 +288,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 LoggingManager.WriteInfo("Finished process for for sending request for removing group benefits from player");
             }
             ShowActionMessage(isAdd: false, result: result, message: errorMessage);
-            BindPlayerAssociatedGroups(isResetErrorMessage: false);            
+            BindPlayerAssociatedGroups(isResetErrorMessage: false);
         }
 
         private void ConfirmBox_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
@@ -331,7 +341,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void Search_Click(object sender, RoutedEventArgs e)
         {
-            ResetGroupsGrid();            
+            ResetGroupsGrid();
             BindUnassignedGroups((PageVisible * PageSize) + 1, 0);
         }
 
@@ -348,17 +358,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             txtStartDate.Text = string.Empty;
             txtendDate.Text = string.Empty;
             var vm = (MultiSelectSearchFiltersVM)this.DataContext;
-            foreach(var item in vm.GroupTypeViewModel.DropDownItems)
+            foreach (var item in vm.GroupTypeViewModel.DropDownItems)
             {
                 item.IsSelected = true;
-            }            
+            }
         }
 
         private void BindUnassignedGroups(int top = 1000, int skip = 0, bool isPageChanged = false)
         {
             lbAddPlayerToGroup.IsEnabled = false;
             List<GroupModel> lstPlayersActiveGroups = GetUIPlayerGroups(isActive: true);
-            
+
             var groupMasterIds = lstPlayersActiveGroups?.Select(x => x.GroupMasterID).ToList();
 
             if (!string.IsNullOrEmpty(txtStartDate.Text) && !string.IsNullOrEmpty(txtendDate.Text))
@@ -407,13 +417,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (PlayerGroups.IsNullOrEmpty())
             {
                 grid_GroupList.ItemsSource = PlayerGroups;
-                lblNoActiveGroup.Content = NO_ACTIVE_GROUP_EXIST;                
+                lblNoActiveGroup.Content = NO_ACTIVE_GROUP_EXIST;
             }
             else
             {
                 grid_GroupList.ItemsSource = null;
                 grid_GroupList.ItemsSource = PlayerGroups;
-                grid_GroupList.Visibility = Visibility.Visible;                
+                grid_GroupList.Visibility = Visibility.Visible;
                 lblNoActiveGroup.Content = string.Empty;
             }
         }
@@ -424,14 +434,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (groupMasterIds != null)
             {
                 skip = skip + groupMasterIds.Count;
-            }            
+            }
             GroupFilter groupFilter = new GroupFilter()
             {
                 Active = this.GetUIStatuses(),
                 ContactName = this.GetUIContactName(),
                 EndDate = txtendDate.SelectedDate.HasValue ? txtendDate.SelectedDate.Value.ToString(ATI.Loyalty.Models.Constants.DateTimeFormats.MM_dd_yyyy, CultureInfo.InvariantCulture) : string.Empty,
                 GroupName = this.GetUIGroupName(),
-                IncludeExpiredGroups = false,               
+                IncludeExpiredGroups = false,
                 StartDate = txtStartDate.SelectedDate.HasValue ? txtStartDate.SelectedDate.Value.ToString(ATI.Loyalty.Models.Constants.DateTimeFormats.MM_dd_yyyy, CultureInfo.InvariantCulture) : string.Empty,
                 Skip = skip,
                 Top = top,
@@ -439,7 +449,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 GroupMasterIDs = groupMasterIds?.Count > 1 ? groupMasterIds?.Distinct().ToList() : groupMasterIds,
                 IsLandingPage = true
             };
-            LoggingManager.WriteDebug($"GetUIGroups :: Get Groups for filter start date {txtStartDate.Text} end date {txtendDate.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");            
+            LoggingManager.WriteDebug($"GetUIGroups :: Get Groups for filter start date {txtStartDate.Text} end date {txtendDate.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");
             var groupsData = clientManager.GetGroups(groupFilter).ToList<Group>();
             groups = groupsData.Select(x => new GroupModel
             {
@@ -453,13 +463,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 Active = (x.IsGroupAdded.HasValue) ? x.IsGroupAdded.Value : false,
             }).ToList();
             return groups;
-        }        
+        }
 
         private List<int> GetUIGroupTypes()
-        {            
+        {
             var vm = (MultiSelectSearchFiltersVM)this.DataContext;
-            List<int> groupTypeIds = vm.GroupTypeViewModel.DropDownItems.Where(x => x.IsSelected && x.ItemId > 0).Select(y => Convert.ToInt32(y.ItemId)).ToList();  
-            if(groupTypeIds.Count > 0)
+            List<int> groupTypeIds = vm.GroupTypeViewModel.DropDownItems.Where(x => x.IsSelected && x.ItemId > 0).Select(y => Convert.ToInt32(y.ItemId)).ToList();
+            if (groupTypeIds.Count > 0)
             {
                 return groupTypeIds;
             }
@@ -536,7 +546,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void grid_GroupList_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
-            lblAddErrorMessage.Content = string.Empty;            
+            lblAddErrorMessage.Content = string.Empty;
             var functionGroupManagement = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ADDPLAYERTOGROUP");
             if (functionGroupManagement != null)
             {
@@ -551,7 +561,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void lbAddPlayerToGroup_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             try
-            {                
+            {
                 PlayerValid playerValidStatus = PlayerInactiveStatus();
                 if (!string.IsNullOrEmpty(playerValidStatus.ErrorMessage))
                 {
@@ -573,7 +583,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         IsDapOverrideGranted = ClientManager.HasDapOverridePermissionGranted
                     };
                     var patrons = new List<GroupsAndRewards.Patron>() { patron };
-                    bool result = clientManager.AddPlayersToGroup(SelectedGroupMasterId, patrons, out errorMessage, InterfacesEnum.LoyaltyLite.ToString()); 
+                    bool result = clientManager.AddPlayersToGroup(SelectedGroupMasterId, patrons, out errorMessage, InterfacesEnum.LoyaltyLite.ToString());
                     if (Convert.ToDateTime(selectedGroup.StartDate) != DateTime.MinValue && Convert.ToDateTime(selectedGroup.StartDate) <= currentPropertyDateTime.Date)
                     {
                         LoggingManager.WriteInfo("Starting process for for sending request for assigning group benefits to player");
@@ -586,7 +596,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         benefitsAssignmentRequest.RemoveGroupBenefits = false;
                         clientManager.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
                         LoggingManager.WriteInfo("Finished process for sending request for assigning group benefits to player");
-                    }                    
+                    }
                     ResetGroupsGrid();
                     BindUnassignedGroups((PageVisible * PageSize) + 1, 0);
                     ShowActionMessage(isAdd: true, result: result, message: errorMessage);
@@ -607,6 +617,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         #endregion
 
-        
+
     }
 }
