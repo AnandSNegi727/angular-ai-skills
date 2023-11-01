@@ -83,9 +83,6 @@
     <Reference Include="ATI.Loyalty.Common.Command, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Command.1.0.0-5-Daily\lib\net462\ATI.Loyalty.Common.Command.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-218-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
-    </Reference>
     <Reference Include="ATI.Loyalty.Common.Data2, Version=15.1.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.15.1.0-1\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
@@ -102,7 +99,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-234-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-236-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Utility, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Utility.3.0.0-3\lib\netstandard2.0\ATI.Loyalty.Utility.dll</HintPath>
@@ -765,6 +762,10 @@
   </Target>
   -->
   <ItemGroup>
+    <ProjectReference Include="..\..\..\..\x\OasisLoyalty.Framework\src\ATI.Loyalty.Framework\ATI.Loyalty.Common.Data\ATI.Loyalty.Common.Data\ATI.Loyalty.Common.Data.csproj">
+      <Project>{23da63d9-9f1b-4106-b02a-36bfc517a0db}</Project>
+      <Name>ATI.Loyalty.Common.Data</Name>
+    </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.WebApp.Entity\ATI.Loyalty.WebApp.Entity.csproj">
       <Project>{63088132-ca37-425d-b663-1f830fdd9419}</Project>
       <Name>ATI.Loyalty.WebApp.Entity</Name>

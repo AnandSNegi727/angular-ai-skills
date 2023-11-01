@@ -53,7 +53,8 @@ namespace ATI.Loyalty.WebApp
             AvailableBalanceToolTip = 9,
             TransactionID = 10,
             PropertyId=11,
-            Action = 12,
+            IsVoid=12,
+            Action = 13,
 
         };
 
@@ -276,6 +277,7 @@ namespace ATI.Loyalty.WebApp
                                              ADJUSTMENTTRANINITIATORSTATUS : groupBalance.InitiatorStatus;
                 groupBalanceUIModel.TransactionID = groupBalance.TransactionID;
                 groupBalanceUIModel.PropertyID = groupBalance.PropertyId;
+                groupBalanceUIModel.IsVoid = groupBalance.IsVoid;
 
                 updatedGroupTransactions.Add(groupBalanceUIModel);
 
@@ -374,6 +376,7 @@ namespace ATI.Loyalty.WebApp
                         e.Row.Cells[(int)RowIndex.Action].Visible = true;
                         e.Row.Cells[(int)RowIndex.TransactionID].Visible = false;
                         e.Row.Cells[(int)RowIndex.PropertyId].Visible = false;
+                        e.Row.Cells[(int)RowIndex.IsVoid].Visible = false;
 
 
                         e.Row.Cells[(int)RowIndex.UniversalPlayerID].Width = Unit.Percentage(13);
@@ -421,6 +424,7 @@ namespace ATI.Loyalty.WebApp
                         e.Row.Cells[(int)RowIndex.Action].Visible = true;
                         e.Row.Cells[(int)RowIndex.TransactionID].Visible = false;
                         e.Row.Cells[(int)RowIndex.PropertyId].Visible = false;
+                        e.Row.Cells[(int)RowIndex.IsVoid].Visible = false;
 
                         e.Row.Cells[(int)RowIndex.UniversalPlayerID].Width = Unit.Percentage(13);
                         e.Row.Cells[(int)RowIndex.PropertyName].Width = Unit.Percentage(11);
@@ -463,7 +467,7 @@ namespace ATI.Loyalty.WebApp
 
                         LinkButton linkVoid = (e.Row.FindControl("btnNegetive") as LinkButton);
 
-                        if (groupPermission.VOIDCOMP && (e.Row.Cells[(int)RowIndex.Status].Text.Equals(TransactionInitiatorStatusEnum.Redeem.ToString(),
+                        if (groupPermission.VOIDCOMP && !(GroupBalances.FirstOrDefault(t=>t.TransactionID== Convert.ToInt64(e.Row.Cells[(int)RowIndex.TransactionID].Text)).IsVoid ) && (e.Row.Cells[(int)RowIndex.Status].Text.Equals(TransactionInitiatorStatusEnum.Redeem.ToString(),
                             StringComparison.InvariantCultureIgnoreCase)
                        || e.Row.Cells[(int)RowIndex.Status].Text.Equals(TransactionInitiatorStatusEnum.Issue.ToString(),
                        StringComparison.InvariantCultureIgnoreCase)))
@@ -960,7 +964,7 @@ namespace ATI.Loyalty.WebApp
 
                 var voidcomp = new CompIssueReversal()
                 {
-                    Amount = (Math.Abs(compValue) > 0) ? (int?)null : 0,
+                    Amount = null,
                     BucketViewId = (int)RewardBucketViewId.Value,
                     DefaultPropertyId = Convert.ToInt64(hdnPropertyId.Value),
                     InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.OasisLoyaltyWeb,
