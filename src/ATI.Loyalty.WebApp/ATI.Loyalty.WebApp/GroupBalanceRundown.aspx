@@ -8,6 +8,7 @@
 <%@ Register Src="~/UserControls/uc_AdjustmentTransactionPopup.ascx" TagPrefix="uc3" TagName="uc_AdjustmentTransactionPopup" %>
 
 <%@ Register Src="~/UserControls/uc_RedemptionTransactionPopup.ascx" TagPrefix="uc4" TagName="uc_RedemptionTransactionPopup" %>
+<%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
 
 <asp:Content ID="GroupBalanceRundown" ContentPlaceHolderID="head" runat="server">
     <link href="Themes/custom.css" rel="stylesheet" type="text/css" />
@@ -61,7 +62,23 @@
                 }
             }
         }
-        
+        function reloadGrpupTransactions() {
+            window.location.reload();
+        }
+
+        function ShowCompModalPopup(popupType, title) {
+            if (popupType == "redeem") {
+                $("#redeemCompModalPopup .modal-title").html(title);
+                $("#redeemCompModalPopup").modal({ backdrop: 'static', keyboard: false });
+            }
+            else if (popupType == "void") {
+                $("#voidCompModalPopup .modal-title").html(title);
+                $("#voidCompModalPopup").modal({ backdrop: 'static', keyboard: false });
+            }
+            else if (popupType == 'alert') {
+                $('#voidCompModalPopup').modal('hide');
+            }
+        }
     </script>
 </asp:Content>
 
@@ -112,7 +129,9 @@
                                                             <div class="col GoLeft">
                                                                 <uc1:uc_CustomGridview ID="grid_GroupBalance" runat="server"
                                                                     ActionVisible="false"
+                                                                    OnNegetiveClicking   ="grid_GroupBalance_NegetiveClicking"
                                                                     OnRowDataBound="grid_GroupBalance_RowDataBound"
+                                                                    PositiveActionVisible="false" NegativeActionVisible="false"
                                                                     OnPageIndexChanging="grid_GroupBalance_OnPageIndexChanging"
                                                                     EmptyDataText="<%$Resources:NOTRANSACTIONSFOUND %>"
                                                                     PageSize="10"
@@ -151,11 +170,11 @@
                         </asp:Panel>
 
                         <%--Modal for View Earning Details--%>
-                        <uc2:uc_EarningTransactionPopup runat="server" ID="uc_EarningTransactionPopup" />                        
+                        <uc2:uc_EarningTransactionPopup runat="server" ID="uc_EarningTransactionPopup" />
 
                         <%--Modal for View Detail button Non Comp--%>
-                        <uc3:uc_AdjustmentTransactionPopup runat="server" ID="uc_AdjustmentTransactionPopup" />                        
-                        
+                        <uc3:uc_AdjustmentTransactionPopup runat="server" ID="uc_AdjustmentTransactionPopup" />
+
                         <%--Modal for View Detail button Redemption--%>
                         <uc4:uc_RedemptionTransactionPopup runat="server" ID="uc_RedemptionTransactionPopup" />
 
@@ -173,6 +192,103 @@
             </div>
         </div>
     </div>
+    <%-- Model for void comp --%>
+    <div id="voidCompModalPopup" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-info">
+                    <h4 class="modal-title"></h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <asp:UpdatePanel runat="server" ID="pnlVoidCompModalPopup" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <div class="modal-body">
+                            <div class="row">
+                                <asp:Panel ID="pnlVoidInfo" runat="server" Width="75%" Style="margin-left: 50px;">
+                                    <table>
+                                        <tr>
+                                            <td>
+                                                <input type="hidden" id="lblTransStatusType" runat="server" />
+                                                <input type="hidden" id="hdnVoidTransactionId" runat="server" />
+                                                <input type="hidden" id="hdnVoidCompValue" runat="server" />
+                                                <input type="hidden" id="hdnNonComp" runat="server" />
+                                                <input type="hidden" id="hdnUniversalPlayerId" runat="server" />
+                                                <input type="hidden" id="hdnPropertyId" runat="server" />
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <asp:Label ID="lblCompDesc" runat="server"></asp:Label>
+                                            </td>
+                                        </tr>
+
+                                    </table>
+                                </asp:Panel>
+                                <asp:Panel ID="pnlPopupValidation" runat="server" Width="100%" Style="margin-left: 50px; margin-top: 20px;" Visible="false">
+                                    <table style="vertical-align: top; margin: 0 auto; width: 100%"
+                                        border="0">
+                                        <tr id="trPassword" runat="server" visible="false">
+                                            <td style="vertical-align: top; min-height: 40px;">
+                                                <%=Localize("LBL_PASSWORD_COLON") %>
+                                            </td>
+                                            <td style="vertical-align: top; min-height: 40px; padding-bottom: 15px;">
+                                                <asp:TextBox ID="TxtAuthorisationPwd" runat="server" Width="300px" TextMode="Password"></asp:TextBox>
+                                                <asp:Label ID="PasswordRequired" runat="server" class="text-danger" Visible="false">*Required</asp:Label>
+                                            </td>
+                                        </tr>
+
+                                        <tr id="trReason" runat="server" visible="false">
+                                            <td style="vertical-align: top; min-height: 40px;">
+                                                <%=Localize("REASON_COLON") %>
+                                            </td>
+                                            <td style="vertical-align: top; min-height: 40px; padding-bottom: 15px;">
+                                                <asp:DropDownList ID="ddlReason" runat="server" Width="300px" Height="28" DataTextField="Reason"
+                                                    DataValueField="ID">
+                                                </asp:DropDownList>
+                                                <asp:Label ID="ReasonRequired" runat="server" class="text-danger" Visible="false">*Required</asp:Label>
+                                            </td>
+                                        </tr>
+
+                                        <tr id="trComment" runat="server" visible="false">
+                                            <td style="vertical-align: top;">
+                                                <%=Localize("COMMENT_COLON") %>
+                                            </td>
+                                            <td style="vertical-align: top; padding-bottom: 15px;">
+                                                <asp:TextBox ID="TxtAuthComment" runat="server" Width="300px" TextMode="MultiLine" Height="70px"></asp:TextBox>
+                                                <asp:Label ID="CommentRequired" runat="server" class="text-danger" Visible="false">*Required</asp:Label>
+                                            </td>
+                                        </tr>
+
+                                    </table>
+                                </asp:Panel>
+                            </div>
+                            <div class="row pt-2" style="padding-left: 40px;">
+                                <div class="col text-danger">
+                                    <asp:Label ID="lblVoidError" runat="server" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <asp:Button ID="btnVoidCancel" CssClass="btn btn-sm btn-secondary" runat="server" Text="<%$Resources:CANCEL %>" data-dismiss="modal" />
+                            <asp:Button ID="btnVoidOK" CssClass="btn btn-sm btn-info" runat="server" OnClick="BtnVoidOK_Click" UseSubmitBehavior="False" Text="<%$Resources:VOID %>" />
+                            <button class="btn btn-success w-auto h-auto" id="authorizing" style="display: none;" disabled>
+                                <span class="spinner-border spinner-border-sm"></span>
+                                <%=Localize("VOID") %>
+                            </button>
+                        </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+            </div>
+        </div>
+    </div>
+
+    <asp:UpdatePanel runat="server" ID="upAlertMessage">
+        <ContentTemplate>
+            <uc1:ucMessage ID="ucAlert" runat="server" OnProceed="ucAlertProceed_Click" />
+        </ContentTemplate>
+    </asp:UpdatePanel>
 
     <%--Modal for Reinstating--%>
     <div class="bootstrap-iso">
