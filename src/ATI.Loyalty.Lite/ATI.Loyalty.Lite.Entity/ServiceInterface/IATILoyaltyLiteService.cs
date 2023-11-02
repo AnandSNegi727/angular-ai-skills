@@ -3194,5 +3194,9 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 
         [OperationContract]
         PlayerValid IsPlayerValid(long? PlayerId, string UniversalPlayerId);
+
+        [OperationContract]
+        long GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID);
+
     }
 }

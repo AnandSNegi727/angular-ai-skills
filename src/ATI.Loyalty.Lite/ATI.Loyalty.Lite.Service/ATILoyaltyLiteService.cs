@@ -10924,7 +10924,7 @@ namespace ATI.Loyalty.Lite.Service
             }
             return output;
         }
-
+     
         [OperationBehavior]
         public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool active)
         {
@@ -11232,6 +11232,28 @@ namespace ATI.Loyalty.Lite.Service
                 ATILoyaltyLiteDataAccess.LogError(objErr);
             }
             return validResult;
+        }
+        [OperationBehavior]
+        long IATILoyaltyLiteService.GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
+        {
+            long output = 0;
+            try
+            {
+                output = _dataAccessLayer.GetTransactionToVoid(GroupTransactionID, EBTransactionID);
+            }
+            catch (Exception ex)
+            {
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = $"{this.GetType().Name}.{System.Reflection.MethodBase.GetCurrentMethod().Name}",
+                    SourceType = SOURCETYPE
+                };
+                _dataAccessLayer.LogError(objErr);
+            }
+            return output;
         }
 
 

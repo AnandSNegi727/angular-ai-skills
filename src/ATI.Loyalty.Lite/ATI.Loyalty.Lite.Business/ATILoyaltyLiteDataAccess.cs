@@ -677,6 +677,9 @@ namespace ATI.Loyalty.Lite.Business
         private const string FLX_UC_PL_RatingHotel_getbyId = "FLX.UC_PL_RatingHotel_getbyId";
         private const string USP_UC_PL_PlayerHostDetail_Primary_Update = "dbo.USP_UC_PL_PlayerHostDetail_Primary_Update";
         private const string USP_PLAYERPINREPEATVALIDATE_SEL = "dbo.usp_PlayerPINRepeatValidate_sel";
+        private const string USP_GroupTransactionToVoid_sel = "[Groups].[usp_GroupTransactionToVoid_sel]";
+        private const string GroupTransactionIDParan = "@GroupTransactionID";
+        private const string EBTransactionIDParam = "@EBTransactionID";
 
         /// <summary>
         /// The allicationlogger
@@ -15958,6 +15961,34 @@ namespace ATI.Loyalty.Lite.Business
             }
             return id;
         }
+
+
+        public long GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
+        {
+            long id = 0;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand(USP_GroupTransactionToVoid_sel);
+            db.AddInParameter(dbCommand, EBTransactionIDParam, DbType.Int64, EBTransactionID);
+            db.AddInParameter(dbCommand, GroupTransactionIDParan, DbType.Int64, GroupTransactionID);
+
+            try
+            {
+                id = Convert.ToInt64(db.ExecuteScalar(dbCommand));
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+            return id;
+        }
+
         #endregion
 
         /// <summary>

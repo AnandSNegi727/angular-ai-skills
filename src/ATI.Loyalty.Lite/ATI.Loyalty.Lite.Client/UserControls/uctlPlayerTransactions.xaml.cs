@@ -483,7 +483,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         RedeemedDate = transactionDetail.RedeemedDate.HasValue ? transactionDetail.RedeemedDate.Value.LocalDateTime.ToShortDateString() : string.Empty,
                         Status = _selectedRow.Status ?? transactionDetail.TransactionStatus,
                         VoidedDate = transactionDetail.VoidedDate.HasValue ? transactionDetail.VoidedDate.Value.LocalDateTime.ToString() : string.Empty,
-                       
+
                         ActualIssuedAmount = _selectedRow.FormattedCompValue == "N/A" ? string.Empty : GetActualIssuedAmount(_selectedRow, Math.Abs(transactionDetail.IssuedAmount)),
                         ActualRedeemedAmount = _selectedRow.FormattedCompValue == "N/A" ? string.Empty : GetActualRedeemAmount(_selectedRow, transactionDetail.RedeemedAmount.HasValue ? Math.Abs(Convert.ToDecimal(transactionDetail.RedeemedAmount)) : transactionDetail.RedeemedAmount),
                         ActualCostToPlayer = _selectedRow.FormattedCompValue == "N/A" ? string.Empty : transactionDetail.RedeemedAmount.HasValue ? GetActualRedeemAmount(_selectedRow, Math.Abs(Convert.ToDecimal(transactionDetail.RedeemedAmount))) : GetActualIssuedAmount(_selectedRow, Math.Abs(transactionDetail.IssuedAmount)),
@@ -905,7 +905,38 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             };
 
             (bool isSuccess, string message, _) = ClientManager.VoidComp(voidcomp);
-            if (isSuccess)
+
+
+            bool isGroupSuccess = true; string GroupMessage = string.Empty;
+
+            long groupTransactioniId = ClientManager.GetTransactionToVoid(null, selectedComps.TransactionID);
+
+            if (groupTransactioniId > 0)
+            {
+
+
+                var voidGroupComp = new CompIssueReversal()
+                {
+                    Amount = null,
+                    BucketViewId = ((BucketViewInfo)CmbBucketType.SelectedValue).Id,
+                    DefaultPropertyId = ClientManager.PropertyID,
+                    InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.LoyaltyLite,
+                    OverrideTypeId = (long)ClientManager.OverRideType.VoidBucketBalance,
+                    ParentTransactionId = groupTransactioniId,
+                    PlayerId = Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId),
+                    UserId = ClientManager.LoggedInUserId,
+                    ReasonId = ClientManager.IsBucketFunctionEnabled ? ClientManager.ConfirmReasonCodeId : (long?)null,
+                    Comments = ClientManager.IsBucketFunctionEnabled ? ClientManager.ValidateComments : string.Empty,
+                    TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem,
+                    GroupTranReversal=true
+                };
+
+                (isGroupSuccess, GroupMessage, _) = ClientManager.VoidComp(voidGroupComp);
+
+            }
+
+
+            if (isSuccess && isGroupSuccess)
             {
                 ConfirmBoxRemove.Visibility = Visibility.Visible;
             }
