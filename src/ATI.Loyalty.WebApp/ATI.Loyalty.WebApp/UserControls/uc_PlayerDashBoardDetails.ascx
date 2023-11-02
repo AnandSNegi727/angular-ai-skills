@@ -1389,7 +1389,7 @@
                     <div class="modal-body" id="div1" runat="server">
                         <div class="row">
                             <div class="col-12 text-center">
-                                <asp:Label ID="lblAlertMessage" runat="server" ForeColor="Green" Text="Bucket unfrozen."></asp:Label>
+                                <b><asp:Label ID="lblAlertMessage" runat="server" Text="Bucket unfrozen."></asp:Label></b>
                             </div>
                         </div>
                         <div class="row pt-2">
