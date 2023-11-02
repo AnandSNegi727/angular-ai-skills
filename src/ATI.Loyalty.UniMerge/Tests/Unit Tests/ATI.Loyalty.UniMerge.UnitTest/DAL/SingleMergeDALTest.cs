@@ -1,11 +1,12 @@
-﻿using ATI.Loyalty.UniMergeService.Shared.Entities;
-using ATI.Loyalty.UniMergeService.Shared.Interfaces;
+﻿using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using UniMerge.DAL;
 using System.Data;
 using UniMerge;
 using System.Collections.Generic;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using UnimergeEntities = UniMerge.Entities;
 
 namespace ATI.Loyalty.UniMerge.UnitTest.DAL
 {
@@ -62,7 +63,7 @@ namespace ATI.Loyalty.UniMerge.UnitTest.DAL
             _unimergeWebServiceMock.Setup(x => x.ErrorLog(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()));
 
             // Act
-            PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
+            UnimergeEntities.PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
 
             // Assert
             Assert.AreEqual(playerDetail.UniversalPlayerId, universalPlayerID);
@@ -85,7 +86,7 @@ namespace ATI.Loyalty.UniMerge.UnitTest.DAL
             _unimergeWebServiceMock.Setup(x => x.ErrorLog(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()));
 
             // Act
-            PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
+            UnimergeEntities.PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
 
             // Assert
             Assert.AreEqual(playerDetail.UniversalPlayerId, universalPlayerID);
@@ -108,7 +109,7 @@ namespace ATI.Loyalty.UniMerge.UnitTest.DAL
             _unimergeWebServiceMock.Setup(x => x.ErrorLog(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()));
 
             // Act
-            PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
+            UnimergeEntities.PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
 
             // Assert
             Assert.AreEqual(playerDetail.UniversalPlayerId, universalPlayerID);
@@ -131,7 +132,7 @@ namespace ATI.Loyalty.UniMerge.UnitTest.DAL
             _unimergeWebServiceMock.Setup(x => x.ErrorLog(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()));
 
             // Act
-            PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
+            UnimergeEntities.PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
 
             // Assert
             Assert.AreEqual(playerDetail.UniversalPlayerId, universalPlayerID);
@@ -154,7 +155,7 @@ namespace ATI.Loyalty.UniMerge.UnitTest.DAL
             _unimergeWebServiceMock.Setup(x => x.ErrorLog(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()));
 
             // Act
-            PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
+            UnimergeEntities.PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
 
             // Assert
             Assert.AreEqual(playerDetail.UniversalPlayerId, universalPlayerID);
@@ -177,7 +178,7 @@ namespace ATI.Loyalty.UniMerge.UnitTest.DAL
             _unimergeWebServiceMock.Setup(x => x.ErrorLog(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()));
 
             // Act
-            PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
+            UnimergeEntities.PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
 
             // Assert
             Assert.AreEqual(playerDetail.UniversalPlayerId, universalPlayerID);
@@ -200,7 +201,7 @@ namespace ATI.Loyalty.UniMerge.UnitTest.DAL
             _unimergeWebServiceMock.Setup(x => x.ErrorLog(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()));
 
             // Act
-            PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
+            UnimergeEntities.PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
 
             // Assert
             Assert.AreEqual(playerDetail.UniversalPlayerId, universalPlayerID);
@@ -223,7 +224,7 @@ namespace ATI.Loyalty.UniMerge.UnitTest.DAL
             _unimergeWebServiceMock.Setup(x => x.ErrorLog(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()));
 
             // Act
-            PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
+            UnimergeEntities.PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
 
             // Assert
             Assert.AreEqual(playerDetail.UniversalPlayerId, universalPlayerID);
@@ -245,7 +246,7 @@ namespace ATI.Loyalty.UniMerge.UnitTest.DAL
             _unimergeWebServiceMock.Setup(x => x.ErrorLog(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()));
 
             // Act
-            PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
+            UnimergeEntities.PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
 
             // Assert
             Assert.AreEqual(playerDetail.UniversalPlayerId, universalPlayerID);
@@ -263,7 +264,7 @@ namespace ATI.Loyalty.UniMerge.UnitTest.DAL
             _unimergeWebServiceMock.Setup(x => x.ErrorLog(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()));
 
             // Act
-            PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
+            UnimergeEntities.PlayerInfo playerDetail = singleMergeDAL.FindPlayer(universalPlayerID);
 
             // Assert
             Assert.IsTrue(playerDetail.IsSearchFailed);

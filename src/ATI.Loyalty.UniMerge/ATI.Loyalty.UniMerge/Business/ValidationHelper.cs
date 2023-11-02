@@ -4,7 +4,6 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.Enums.Flag;
-using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using UniMerge.Common;
 using System;
@@ -13,6 +12,7 @@ using System.Data;
 using System.Linq;
 using System.ServiceModel;
 using System.Text;
+using UniMerge.Entities;
 
 namespace UniMerge.Business
 {
