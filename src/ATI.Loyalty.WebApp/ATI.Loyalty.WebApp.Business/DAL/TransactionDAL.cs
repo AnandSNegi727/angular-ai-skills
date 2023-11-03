@@ -147,5 +147,35 @@ namespace BUSINESS.DAL
             return numSaved;
         }
 
+
+        public long GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
+        {
+            long transactionId = -1;
+            DbCommand dbCommand = db.GetStoredProcCommand("[Groups].[usp_GroupTransactionToVoid_sel]");
+
+            db.AddInParameter(dbCommand, "@GroupTransactionID", DbType.Int64, GroupTransactionID);
+            db.AddInParameter(dbCommand, "@EBTransactionID", DbType.String, EBTransactionID);
+            try
+            {
+                using (IDataReader reader = db.ExecuteReader(dbCommand))
+                {
+                    while (reader.Read())
+                    {
+                        transactionId = reader.GetInt64(reader.GetOrdinal("TransactionID"));
+                    }
+
+                    reader.Close();
+                }
+
+            }
+            catch (Exception ex)
+            {
+                logger.InsertLog("TransactionDAL", "GetTransactionToVoid", ex);
+
+                transactionId = -1;
+            }
+
+            return transactionId;
+        }
     }
 }

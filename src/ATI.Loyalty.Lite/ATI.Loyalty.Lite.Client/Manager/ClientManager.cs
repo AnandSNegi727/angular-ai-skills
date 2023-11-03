@@ -51,6 +51,7 @@ using ATI.EAPI.Entities.Verification;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.Filter.Group;
 using GroupsAndRewards = ATI.Loyalty.Models.BO.GroupsAndRewards;
+using ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyMFBalanceListResponse;
 
 namespace ATI.Loyalty.Lite.Client.Manager
 {
@@ -1503,13 +1504,14 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
         public static List<GroupModel> allGroup { get; set; }
 
-        public static List<GroupType> groupTypes {
+        public static List<GroupType> groupTypes
+        {
             get
             {
                 if (_groupTypes.IsNullOrEmpty())
                 {
                     ClientManager clientManager = new ClientManager();
-                    _groupTypes = clientManager.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active = true });                    
+                    _groupTypes = clientManager.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active = true });
                 }
                 return _groupTypes;
             }
@@ -11506,12 +11508,12 @@ namespace ATI.Loyalty.Lite.Client.Manager
             {
                 result = ATILoyaltyLiteService.AddPlayersToGroup(groupMasterId, patrons, out message, LoggedInUserId, source);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 logEvent(LogLevel.ERROR, "Error in Client Manager AddPlayersToGroup :: " + ex.ToString());
             }
             return result;
-        }        
+        }
 
         public bool DeletePlayerFromGroup(int groupMasterId, string playerIds, out string errorMessage, string source = "")
         {
@@ -11538,6 +11540,20 @@ namespace ATI.Loyalty.Lite.Client.Manager
             catch (Exception ex)
             {
                 logEvent(LogLevel.ERROR, "Error in Client Manager PostPublisherMessage :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        public  static long  GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
+        {
+            long result = 0;
+            try
+            {
+                result = ATILoyaltyLiteService.GetTransactionToVoid(GroupTransactionID,EBTransactionID);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetTransactionToVoid :: " + ex.ToString());
             }
             return result;
         }
