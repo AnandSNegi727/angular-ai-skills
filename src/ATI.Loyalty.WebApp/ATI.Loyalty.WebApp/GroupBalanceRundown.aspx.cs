@@ -28,6 +28,12 @@ using Ati.Buckets.Models.BO.Earnings;
 using System.Globalization;
 using Ati.Buckets.Models.BO;
 using Newtonsoft.Json;
+using System.Reflection;
+using BUSINESS.ExtendedBucketModels;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
+using Ati.Buckets.Models.BO.Comp;
+using BUSINESS.DAL;
+using Infragistics.Win.UltraWinEditors;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -45,8 +51,11 @@ namespace ATI.Loyalty.WebApp
             Status = 7,
             TransactionAmountToolTip = 8,
             AvailableBalanceToolTip = 9,
-            Action = 10,
-            TransactionID = 11
+            TransactionID = 10,
+            PropertyId=11,
+            IsVoid=12,
+            Action = 13,
+
         };
 
         #region CommonConstants
@@ -78,7 +87,7 @@ namespace ATI.Loyalty.WebApp
         private const string ZEROAMOUNT = "ZEROAMOUNT";
         private const string INVALIDAMOUNT = "INVALIDAMOUNT";
         private const string CONTACTADMINONERROR = "ContactAdminOnError";
-        private const string ADJUSTMENTTRANINITIATORSTATUS = "Group Adjustment";        
+        private const string ADJUSTMENTTRANINITIATORSTATUS = "Group Adjustment";
         #endregion
 
         #region Private Members
@@ -146,6 +155,19 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        private Rewards.Data.UC_X_OverrideType _overrideType
+        {
+            get
+            {
+                return (ViewState["overrideType"] != null) ? (Rewards.Data.UC_X_OverrideType)ViewState["overrideType"] : null;
+            }
+            set
+            {
+                ViewState["overrideType"] = value;
+            }
+        }
+        private readonly GroupManager _objManager = new GroupManager();
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Session["GROUPPERMISSIONS"] != null)
@@ -184,8 +206,8 @@ namespace ATI.Loyalty.WebApp
                         var buckets = BucketApiHandler.ApiAccess.GetAllExtendedBuckets(true);
                         var bucketInfo = BucketInfo = buckets?.FirstOrDefault(y => y.ID == bucket.Id);
 
-                        DataPrecision = bucketInfo!= null ? bucketInfo.DataPrecision : (short)0;
-                        CurrencySymbol = bucketInfo !=null ? bucketInfo.CurrencySymbol : String.Empty;
+                        DataPrecision = bucketInfo != null ? bucketInfo.DataPrecision : (short)0;
+                        CurrencySymbol = bucketInfo != null ? bucketInfo.CurrencySymbol : String.Empty;
 
                     }
 
@@ -254,6 +276,8 @@ namespace ATI.Loyalty.WebApp
                 groupBalanceUIModel.Status = groupBalance.TransactionType == TransactionTypesEnum.Adjustment.ToString() ?
                                              ADJUSTMENTTRANINITIATORSTATUS : groupBalance.InitiatorStatus;
                 groupBalanceUIModel.TransactionID = groupBalance.TransactionID;
+                groupBalanceUIModel.PropertyID = groupBalance.PropertyId;
+                groupBalanceUIModel.IsVoid = groupBalance.IsVoid;
 
                 updatedGroupTransactions.Add(groupBalanceUIModel);
 
@@ -349,8 +373,10 @@ namespace ATI.Loyalty.WebApp
                         e.Row.Cells[(int)RowIndex.Status].Visible = true;
                         e.Row.Cells[(int)RowIndex.AvailableBalanceToolTip].Visible = false;
                         e.Row.Cells[(int)RowIndex.TransactionAmountToolTip].Visible = false;
-                        e.Row.Cells[(int)RowIndex.Action].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Action].Visible = true;
                         e.Row.Cells[(int)RowIndex.TransactionID].Visible = false;
+                        e.Row.Cells[(int)RowIndex.PropertyId].Visible = false;
+                        e.Row.Cells[(int)RowIndex.IsVoid].Visible = false;
 
 
                         e.Row.Cells[(int)RowIndex.UniversalPlayerID].Width = Unit.Percentage(13);
@@ -395,8 +421,10 @@ namespace ATI.Loyalty.WebApp
                         e.Row.Cells[(int)RowIndex.Status].Visible = true;
                         e.Row.Cells[(int)RowIndex.AvailableBalanceToolTip].Visible = false;
                         e.Row.Cells[(int)RowIndex.TransactionAmountToolTip].Visible = false;
-                        e.Row.Cells[(int)RowIndex.Action].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Action].Visible = true;
                         e.Row.Cells[(int)RowIndex.TransactionID].Visible = false;
+                        e.Row.Cells[(int)RowIndex.PropertyId].Visible = false;
+                        e.Row.Cells[(int)RowIndex.IsVoid].Visible = false;
 
                         e.Row.Cells[(int)RowIndex.UniversalPlayerID].Width = Unit.Percentage(13);
                         e.Row.Cells[(int)RowIndex.PropertyName].Width = Unit.Percentage(11);
@@ -405,6 +433,7 @@ namespace ATI.Loyalty.WebApp
                         e.Row.Cells[(int)RowIndex.TransactionAmount].Width = Unit.Percentage(13);
                         e.Row.Cells[(int)RowIndex.AvailableBalance].Width = Unit.Percentage(13);
                         e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(10);
 
 
                         e.Row.Cells[(int)RowIndex.UniversalPlayerID].CssClass = "text-left";
@@ -432,6 +461,25 @@ namespace ATI.Loyalty.WebApp
                         linkButton.Text = e.Row.Cells[(int)RowIndex.TransactionDateTime].Text;
                         linkButton.Click += LinkButton_Click;
                         e.Row.Cells[(int)RowIndex.TransactionDateTime].Controls.Add(linkButton);
+                        LinkButton lblPositiveAction = (LinkButton)e.Row.FindControl("btnPositive");
+                        e.Row.Cells[(int)RowIndex.Action].Controls.Remove(lblPositiveAction);
+
+
+                        LinkButton linkVoid = (e.Row.FindControl("btnNegetive") as LinkButton);
+
+                        if (groupPermission.VOIDCOMP && !(GroupBalances.FirstOrDefault(t=>t.TransactionID== Convert.ToInt64(e.Row.Cells[(int)RowIndex.TransactionID].Text)).IsVoid ) && (e.Row.Cells[(int)RowIndex.Status].Text.Equals(TransactionInitiatorStatusEnum.Redeem.ToString(),
+                            StringComparison.InvariantCultureIgnoreCase)
+                       || e.Row.Cells[(int)RowIndex.Status].Text.Equals(TransactionInitiatorStatusEnum.Issue.ToString(),
+                       StringComparison.InvariantCultureIgnoreCase)))
+                        {
+
+                            linkVoid.Visible = true;
+                        }
+                        else
+                        {
+                            linkVoid.Visible = false;
+
+                        }
                     }
                     break;
                 default:
@@ -462,7 +510,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMessageGroup.Text = Localize(EMPTYAMOUNT);
                 return;
-            }            
+            }
 
             bool isValidAdjustmentAmount = Decimal.TryParse(txtAdjustmentAmount.Text, out decimal adjustmentAmount);
 
@@ -477,7 +525,7 @@ namespace ATI.Loyalty.WebApp
                 return;
             }
 
-            if(adjustmentAmount == Decimal.Zero)
+            if (adjustmentAmount == Decimal.Zero)
             {
                 lblMessageGroup.Text = Localize(ZEROAMOUNT);
                 return;
@@ -697,7 +745,7 @@ namespace ATI.Loyalty.WebApp
                 var transId = Convert.ToInt64(selectedRow.Cells[10].Text);
                 var row = GroupBalances?.Find(x => x.TransactionID == transId);
                 if (string.Equals(TransactionTypesEnum.Earning.ToString(), row.TransactionType, StringComparison.InvariantCultureIgnoreCase))
-                {                    
+                {
                     var playerEarningTransactions = new List<PlayerEarningTransactions>()
                     {
                         new PlayerEarningTransactions()
@@ -709,13 +757,13 @@ namespace ATI.Loyalty.WebApp
                           GamingDate = row.GamingDate,
                           RatingID = row.RatingID,
                           TransactionInitiator = row.TransactionInitiatorName,
-                          Amount = row.BucketAmount                          
+                          Amount = row.BucketAmount
                         }
                     };
                     uc_EarningTransactionPopup.BindEarningsAndShowPopup(playerEarningTransactions, DataPrecision, CurrencySymbol);
                 }
-                else if(string.Equals(TransactionTypesEnum.Adjustment.ToString(), row.TransactionType, StringComparison.CurrentCultureIgnoreCase))
-                {                    
+                else if (string.Equals(TransactionTypesEnum.Adjustment.ToString(), row.TransactionType, StringComparison.CurrentCultureIgnoreCase))
+                {
                     object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, false, true, (long)OverRideType.AdjustCorporateRewardBalance);
                     List<PlayerNonCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerNonCompTransactionDetail>>(playerTransactionDetail.ToString());
                     GetFormatedBalance(row.BucketAmount, out string transactionTooltip, out string formatedTransactionAmount);
@@ -727,14 +775,14 @@ namespace ATI.Loyalty.WebApp
                         PropertyName = row.PropertyName,
                         Bucket = row.Bucket,
                         Amount = formatedTransactionAmount,
-                        Reason = detail.IsNullOrEmpty()? string.Empty : detail[0].Reason,
-                        Comment = detail.IsNullOrEmpty() ? string.Empty : detail[0].Comment                        
-                    };                                       
+                        Reason = detail.IsNullOrEmpty() ? string.Empty : detail[0].Reason,
+                        Comment = detail.IsNullOrEmpty() ? string.Empty : detail[0].Comment
+                    };
                     uc_AdjustmentTransactionPopup.BindNonCompModalAndShowPopup(adjustmentTransactionUIModel);
                 }
-                else if(string.Equals(TransactionTypesEnum.Redeem.ToString(), row.TransactionType, StringComparison.InvariantCultureIgnoreCase))
+                else if (string.Equals(TransactionTypesEnum.Redeem.ToString(), row.TransactionType, StringComparison.InvariantCultureIgnoreCase))
                 {
-                    if(BucketInfo != null && !BucketInfo.IsCompBucket)
+                    if (BucketInfo != null && !BucketInfo.IsCompBucket)
                     {
                         object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, false, true, (long)OverRideType.AdjustCorporateRewardBalance);
                         List<PlayerNonCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerNonCompTransactionDetail>>(playerTransactionDetail.ToString());
@@ -746,7 +794,7 @@ namespace ATI.Loyalty.WebApp
                             GamingDate = row.GamingDate,
                             PropertyName = row.PropertyName,
                             Bucket = row.Bucket,
-                            Amount = formatedTransactionAmount, 
+                            Amount = formatedTransactionAmount,
                             Outlet = detail.IsNullOrEmpty() ? string.Empty : detail[0].Outlet,
                             ExternalUser = detail.IsNullOrEmpty() ? string.Empty : detail[0].ApprovedBy,
                             Reason = detail.IsNullOrEmpty() ? string.Empty : detail[0].Reason,
@@ -765,7 +813,7 @@ namespace ATI.Loyalty.WebApp
                         object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, true, true, (long)OverRideType.AdjustCorporateRewardBalance);
                         List<PlayerCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerCompTransactionDetail>>(playerTransactionDetail.ToString());
                         uc_RedemptionTransactionPopup.BindCompModal(detail[0], DataPrecision, CurrencySymbol, InterfaceName, row.InitiatorStatus, IsNumericBucket, NumericBucketCoversionRate, NumericBucketCurrencySymbol, selectedRow);
-                    }                    
+                    }
                 }
                 else if (row.TransactionType.IsIn(nameof(TransactionTypesEnum.Expired)))
                 {
@@ -782,8 +830,8 @@ namespace ATI.Loyalty.WebApp
                     uc_AdjustmentTransactionPopup.BindNonCompModalAndShowPopup(adjustmentTransactionUIModel);
                 }
             }
-        }    
-        
+        }
+
         private DateTime GetTransactionDateTime(DateTimeOffset TransactionDTO)
         {
             DateTime TransactionDateTime = DateTime.Now;
@@ -804,5 +852,204 @@ namespace ATI.Loyalty.WebApp
         }
 
         #endregion
+
+        protected void grid_GroupBalance_NegetiveClicking(object sender, EventArgs e)
+        {
+
+            lblVoidError.Text = string.Empty;
+            LinkButton linkButton = (LinkButton)sender;
+            GridViewRow selectedRow = (GridViewRow)linkButton.NamingContainer;
+            hdnVoidTransactionId.Value = selectedRow.Cells[10].Text;
+            hdnUniversalPlayerId.Value = selectedRow.Cells[2].Text;
+            hdnNonComp.Value = BucketInfo.IsCompBucket.ToString();
+            hdnVoidCompValue.Value = selectedRow.Cells[(int)RowIndex.TransactionAmount].Text;
+            hdnPropertyId.Value= selectedRow.Cells[(int)RowIndex.PropertyId].Text;
+            EnableFunctionAuthControls(OverRideType.VoidBucketBalance);
+            string voidDescription = string.Format(Localize("MSG_VOID_DESCRIPTION"), !BucketInfo.IsCompBucket ? Localize("NON_COMP") : string.Empty, selectedRow.Cells[(int)RowIndex.TransactionAmount].Text.Replace("(", "").Replace(")", ""), string.Empty, selectedRow.Cells[3].Text);
+            lblCompDesc.Text = voidDescription;
+
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowCompModalPopup('void', '" + (!BucketInfo.IsCompBucket ? Localize("VOID_NON_COMP_HEADER") : Localize("VOID_COMP_HEADER")) + "');", true);
+            pnlVoidCompModalPopup.Update();
+        }
+
+        private void EnableFunctionAuthControls(OverRideType overRideType)
+        {
+            try
+            {
+                bool isFunctionEnabled = false;
+                if (overRideType == OverRideType.VoidBucketBalance)
+                {
+                    if (_overrideType == null)
+                    {
+                        _overrideType = CheckFunctionAuthorization(overRideType);
+                    }
+
+                    isFunctionEnabled = (_overrideType.ShowPassword || _overrideType.ShowReason || _overrideType.ShowComment) ? true : false;
+
+                    if (isFunctionEnabled)
+                    {
+                        pnlPopupValidation.Visible = true;
+                        trPassword.Visible = _overrideType.ShowPassword;
+                        PasswordRequired.Visible = _overrideType.RequirePassword;
+
+                        trReason.Visible = _overrideType.ShowReason;
+                        ReasonRequired.Visible = _overrideType.RequireReason;
+
+                        ddlReason.Items.Clear();
+                        if (_overrideType.ShowReason)
+                        {
+                            PlayerManager objPlayerManager = new PlayerManager();
+                            ddlReason.DataSource = objPlayerManager.GetOverrideReasons((long)OverRideType.VoidBucketBalance);
+                            ddlReason.DataTextField = "OverrideReason";
+                            ddlReason.DataValueField = "ID";
+                            ddlReason.DataBind();
+                            ddlReason.Items.Insert(0, new ListItem() { Value = "0", Text = "--Select Reason--" });
+                        }
+
+                        trComment.Visible = _overrideType.ShowComment;
+                        CommentRequired.Visible = _overrideType.RequireComment;
+                    }
+                    else
+                    {
+                        pnlPopupValidation.Visible = false;
+                        _overrideType = new Rewards.Data.UC_X_OverrideType();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("EnableFunctionAuthControls", this.GetType().Name, ex.Message);
+            }
+        }
+
+        private Rewards.Data.UC_X_OverrideType CheckFunctionAuthorization(OverRideType overRideType)
+        {
+            var overrideType = new Rewards.Data.UC_X_OverrideType();
+            try
+            {
+                var overrideTypeList = (new OverrideDAL()).GetUC_X_OverrideTypeList((long)overRideType);
+                overrideType = overrideTypeList != null && overrideTypeList.Count > 0
+                    ? overrideTypeList[0]
+                    : new Rewards.Data.UC_X_OverrideType()
+                    {
+                        ShowComment = true,
+                        ShowPassword = true,
+                        ShowReason = true,
+                        RequireComment = true,
+                        RequirePassword = true,
+                        RequireReason = true
+                    };
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("IsFunctionAuthorizationEnabled", this.GetType().Name, ex.Message);
+            }
+            return overrideType;
+        }
+
+        protected void BtnVoidOK_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                btnVoidOK.Enabled = false;
+                lblVoidError.Text = string.Empty;
+                long playerId = _objManager.GetPlayerId(hdnUniversalPlayerId.Value);
+                decimal compValue = 0;
+
+                bool isGroupSuccess = true; string groupmessage = string.Empty;
+                long.TryParse(hdnVoidTransactionId.Value, out long GroupTransactionId);
+                decimal.TryParse(hdnVoidCompValue.Value, out compValue);
+                bool.TryParse(hdnNonComp.Value, out bool isNonComp);
+                long.TryParse(ddlReason.SelectedValue, out long reasonId);
+
+                var voidcomp = new CompIssueReversal()
+                {
+                    Amount = null,
+                    BucketViewId = (int)RewardBucketViewId.Value,
+                    DefaultPropertyId = Convert.ToInt64(hdnPropertyId.Value),
+                    InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.OasisLoyaltyWeb,
+                    OverrideTypeId = (long)OverRideType.VoidBucketBalance,
+                    ParentTransactionId = GroupTransactionId,
+                    PlayerId = playerId,
+                    UserId = SessionUserId,
+                    ReasonId = reasonId == 0 ? (long?)null : reasonId,
+                    Comments = TxtAuthComment.Text.Trim(),
+                    TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem,
+                    GroupTranReversal = true
+                };
+
+                (bool isSuccess, string message, _) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
+
+                TransactionDAL transactionDAL = new TransactionDAL();
+                long transactionID = transactionDAL.GetTransactionToVoid( GroupTransactionId,null);
+                if (transactionID > 0)
+                {
+                    var groupvoidComp = new CompIssueReversal()
+                    {
+                        Amount = null,
+                        BucketViewId = (int)RewardBucketViewId.Value,
+                        DefaultPropertyId = Convert.ToInt64(hdnPropertyId.Value),
+                        InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.OasisLoyaltyWeb,
+                        OverrideTypeId = (long)OverRideType.VoidBucketBalance,
+                        ParentTransactionId = transactionID,
+                        PlayerId = playerId,
+                        UserId = SessionUserId,
+                        ReasonId = reasonId == 0 ? (long?)null : reasonId,
+                        Comments = TxtAuthComment.Text.Trim(),
+                        TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem,
+                    };
+
+                    (isGroupSuccess, groupmessage, _) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
+                }
+                    if (isSuccess && isGroupSuccess)
+                {
+                    ShowAlert(isNonComp ? string.Format(Localize("MSG_NON_COMP_VOID_SUCCESS"), hdnUniversalPlayerId.Value) : string.Format(Localize("MSG_COMP_VOID_SUCCESS"), hdnUniversalPlayerId.Value), isSuccess, true, isNonComp);
+                }
+                else
+                {
+                    lblVoidError.Text = message.IsNullOrEmpty() ? groupmessage : message;
+                    btnVoidOK.Enabled = true;
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("BtnVoidOK_Click", this.GetType().Name, ex.Message);
+                lblVoidError.Text = Localize("MSG_VOID_ERROR");
+                btnVoidOK.Enabled = true;
+            }
+
+
+
+        }
+
+
+        protected void ucAlertProceed_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "AlertBox", "reloadGrpupTransactions();", true);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private void ShowAlert(string message, bool isSuccess, bool isVoid = false, bool isNonComp = false)
+        {
+            string header = isVoid ? (false ? Localize("VOID_NON_COMP_HEADER") : Localize("VOID_COMP_HEADER")) : Localize("REDEEM_COMP_HEADER");
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "AlertBox", "ShowCompModalPopup('alert', '" + header + "');", true);
+
+            //New Message Box
+            ucAlert.ProceedButtonText = ucAlert.CloseButtonText = Globalize("Ok");
+            ucAlert.ShowProceedButton = isSuccess;
+            ucAlert.ShowCloseButton = !isSuccess;
+            ucAlert.HeaderText = header;
+            ucAlert.ModalType = isSuccess ? Enums.ModalType.Success : Enums.ModalType.Error;
+            ucAlert.BodyText = message;
+            ucAlert.ShowMessageBox_AsyncPostback();
+            //End Message Box
+        }
     }
 }

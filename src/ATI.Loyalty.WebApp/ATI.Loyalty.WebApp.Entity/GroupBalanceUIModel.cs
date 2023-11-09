@@ -18,5 +18,7 @@ namespace ATI.Loyalty.WebApp.Entity
         public string TransactionAmountToolTip { get; set; }
         public string AvailableBalanceToolTip { get; set; }
         public long TransactionID { get; set; }
+        public long PropertyID { get; set; }
+        public bool IsVoid { get; set; }
     }
 }

@@ -1,17 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Drawing;
-using System.Globalization;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using Ati.Buckets.Models.Messages;
+﻿using Ati.Buckets.Models.Messages;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Group;
@@ -21,6 +11,14 @@ using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utils;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Drawing;
+using System.Globalization;
+using System.Linq;
+using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -55,7 +53,7 @@ namespace ATI.Loyalty.WebApp
                 ScriptManager.RegisterStartupScript(Page, GetType(), "Groups Disclaimers", "PumaMessage('" + msg + "', 'Groups');", true);
                 return;
             }
-            btnAddActiveGroup.Enabled = _objGroupPermission?.ADDPLAYERTOGROUP ?? false;
+            btnAddActiveGroup.Visible = _objGroupPermission?.ADDPLAYERTOGROUP ?? false;
             #endregion
 
             if (Session[GlobalConstants.PLAYERID] != null)
@@ -108,7 +106,7 @@ namespace ATI.Loyalty.WebApp
                 };
                 var patrons = new List<Patron>() { patron };
                 bool result = ApiHelper.RestApiAccess.AddPlayersToGroup(uc_GroupSearchView.SelectedGroupMasterId, patrons, out errorMessage);
-                if (uc_GroupSearchView.SelectedStartDate != DateTime.MinValue  && uc_GroupSearchView.SelectedStartDate <= currentPropertyDateTime.Date)
+                if (uc_GroupSearchView.SelectedStartDate != DateTime.MinValue && uc_GroupSearchView.SelectedStartDate <= currentPropertyDateTime.Date)
                 {
                     LoggingManager.WriteInfo("Starting process for for sending request for assigning group benefits to player");
                     GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
@@ -156,7 +154,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     row.BackColor = ColorTranslator.FromHtml("#ffffff");
                 }
-                btnAddToGroup.Enabled = _objGroupPermission?.ADDPLAYERTOGROUP ?? false;
+                btnAddToGroup.Visible = _objGroupPermission?.ADDPLAYERTOGROUP ?? false;
                 lblAddErrorMessage.Text = String.Empty;
                 upDashboardGroup.Update();
             }
@@ -232,6 +230,7 @@ namespace ATI.Loyalty.WebApp
                 pnlPlayerGroup.Visible = true;
                 pnlGroups.Visible = false;
                 btnRemovePlayerGroup.Enabled = false;
+                btnRemovePlayerGroup.Visible = _objGroupPermission.DELETEPLAYERGROUP;
                 grid_PlayerGroupList.ClearDataSource();
                 grid_PlayerGroupList.ResetPageIndex();
                 BindPlayerGroups(isForceLoad: true);
@@ -261,7 +260,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     row.BackColor = ColorTranslator.FromHtml("#ffffff");
                 }
-                btnRemovePlayerGroup.Enabled = chkActive.Checked && _objGroupPermission.DELETEPLAYERGROUP;
+                btnRemovePlayerGroup.Visible = btnRemovePlayerGroup.Enabled = chkActive.Checked && _objGroupPermission.DELETEPLAYERGROUP;
                 upDashboardGroup.Update();
             }
             catch (Exception ex)
@@ -274,6 +273,7 @@ namespace ATI.Loyalty.WebApp
         {
             BindPlayerGroups(isForceLoad: false);
             btnRemovePlayerGroup.Enabled = false;
+            btnRemovePlayerGroup.Visible = _objGroupPermission.DELETEPLAYERGROUP;
         }
 
         private void BindPlayerGroups(bool isForceLoad)
@@ -447,7 +447,7 @@ namespace ATI.Loyalty.WebApp
                 ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
                 LoggingManager.WriteInfo("Finished process for for sending request for removing group benefits from player");
             }
-            ShowActionMessage(isAdd: false,result: result,message: errorMessage);
+            ShowActionMessage(isAdd: false, result: result, message: errorMessage);
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ManagePlayerGroups", "HideWarningModalPatron();", true);
             BindPlayerAssociatedGroups(isResetErrorMessage: false);
         }
@@ -461,7 +461,7 @@ namespace ATI.Loyalty.WebApp
         private PlayerValid PlayerInactiveStatus()
         {
             PlayerValid validResult = _objManager.IsPlayerValid(playerId, string.Empty);
-            
+
             if (Session[GlobalConstants.DEFAULTPROP] != null)
             {
                 _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
@@ -472,7 +472,7 @@ namespace ATI.Loyalty.WebApp
                     validResult.Dap = playerRestriction.IsRestricted;
                     validResult.ErrorMessage = playerRestriction.ExclusionPlan != null && !string.IsNullOrEmpty(playerRestriction.ExclusionPlan.ExclusionPlanName) ? string.Format(Globalize("ConfigurableExclusionMessage"), playerRestriction.ExclusionPlan.ExclusionPlanName) : string.Empty;
                 }
-                if(string.IsNullOrEmpty(validResult.ErrorMessage) && (validResult.Deceased || validResult.Merged || validResult.Archived))
+                if (string.IsNullOrEmpty(validResult.ErrorMessage) && (validResult.Deceased || validResult.Merged || validResult.Archived))
                 {
                     validResult.ErrorMessage = Globalize("NotAllowedAccountStatus");
                 }

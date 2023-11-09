@@ -344,8 +344,7 @@ namespace ATI.Loyalty.WebApp
             if (group.StartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
             {
                 txtGroupStartDate.Enabled = false;
-                txtGroupEndDate.Enabled = false;
-                chkActive.Enabled = !group.Active.Value ? false : groupPermission.DEACTIVATEGROUP;
+                txtGroupEndDate.Enabled = false;            
                 lstExcludedProperties.Enabled = false;
                 lstPropertiesIncluded.Enabled = false;
                 btnAddAllProperty.Enabled = false;
@@ -353,6 +352,7 @@ namespace ATI.Loyalty.WebApp
                 btnAddOneProperty.Enabled = false;
                 btnRemoveOneProperty.Enabled = false;
             }
+            chkActive.Enabled = !group.Active.Value ? false : groupPermission.DEACTIVATEGROUP;
 
         }
 
