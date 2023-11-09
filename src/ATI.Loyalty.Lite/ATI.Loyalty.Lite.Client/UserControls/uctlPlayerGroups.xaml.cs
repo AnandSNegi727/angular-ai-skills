@@ -423,7 +423,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             List<GroupModel> groups = new List<GroupModel>();
             if (groupMasterIds != null)
             {
-                skip = skip + groupMasterIds.Count;
+                top = top + groupMasterIds.Count;
             }            
             GroupFilter groupFilter = new GroupFilter()
             {
@@ -441,6 +441,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             };
             LoggingManager.WriteDebug($"GetUIGroups :: Get Groups for filter start date {txtStartDate.Text} end date {txtendDate.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");            
             var groupsData = clientManager.GetGroups(groupFilter).ToList<Group>();
+            if (groupsData != null && groupMasterIds != null)
+            {
+                groupsData.RemoveAll((x) => groupMasterIds.Contains(x.GroupMasterID));
+            }
             groups = groupsData.Select(x => new GroupModel
             {
                 GroupMasterID = x.GroupMasterID,

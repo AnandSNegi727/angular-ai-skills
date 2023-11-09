@@ -509,7 +509,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             if (SkipRecords > 0)
             {
-                skip = skip + SkipRecords;
+                top = top + SkipRecords;
             }
             List<Groups.GroupModel> groups = new List<Groups.GroupModel>();
             GroupFilter groupFilter = new GroupFilter()
@@ -528,6 +528,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             };
             LoggingManager.WriteDebug($"GetUIGroups :: uc_GroupSearchView :: Get Groups for filter start date {txtStartDateGroup.Text} end date {txtEndDateGroup.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");
             var groupsData = ApiHelper.RestApiAccess.GetGroups(groupFilter).ToList<Group>();
+            if(SkipRecords > 0 && groupsData !=  null && groupMasterIds != null)
+            {
+                groupsData.RemoveAll((x) => groupMasterIds.Contains(x.GroupMasterID));
+            }
             groups = groupsData.Select(x => new Groups.GroupModel
             {
                 GroupMasterID = x.GroupMasterID,
