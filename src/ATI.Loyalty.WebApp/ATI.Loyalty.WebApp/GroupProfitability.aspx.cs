@@ -104,8 +104,8 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 DataView expense = (DataView)expenseGrid.DataSource;
-                DataTable dtExpense = expense.ToTable();
-                if(dtExpense != null)
+                DataTable dtExpense = expense != null ? expense.ToTable() : null;
+                if (dtExpense != null)
                 {
 
                     dtExpense.Columns.Remove(ExpenseRowIndex.Amount.ToString());
@@ -115,9 +115,15 @@ namespace ATI.Loyalty.WebApp
                     dtExpense.Columns[ExpenseRowIndex.Expense.ToString()].SetOrdinal(0);
                     dtExpense.Columns[ExpenseRowIndex.Amount.ToString()].SetOrdinal(1);
                 }
+                else
+                {
+                    dtExpense = new DataTable();
+                    dtExpense.Columns.Add(ExpenseRowIndex.Expense.ToString());
+                    dtExpense.Columns.Add(ExpenseRowIndex.Amount.ToString());
+                }
 
                 DataView revenue = (DataView)revenueGrid.DataSource;
-                DataTable dtrevenue = revenue.ToTable();
+                DataTable dtrevenue = revenue != null ? revenue.ToTable() : null;
                 if (dtrevenue != null)
                 {
                     dtrevenue.Columns.Remove(RevenueRowIndex.Amount.ToString());
@@ -126,6 +132,12 @@ namespace ATI.Loyalty.WebApp
                     dtrevenue.Columns[RevenueRowIndex.CompleteAmount.ToString()].ColumnName = RevenueRowIndex.Amount.ToString();
                     dtrevenue.Columns[RevenueRowIndex.Revenue.ToString()].SetOrdinal(0);
                     dtrevenue.Columns[RevenueRowIndex.Amount.ToString()].SetOrdinal(1);
+                }
+                else
+                {
+                    dtrevenue = new DataTable();
+                    dtrevenue.Columns.Add(RevenueRowIndex.Revenue.ToString());
+                    dtrevenue.Columns.Add(RevenueRowIndex.Amount.ToString());
                 }
 
                 DataSet profitability = new DataSet();
