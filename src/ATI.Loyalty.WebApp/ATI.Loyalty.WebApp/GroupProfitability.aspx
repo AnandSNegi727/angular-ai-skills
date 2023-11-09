@@ -17,7 +17,7 @@
      <script type="text/javascript">        
         function ShowWaitAnimation() {
             document.getElementById("pageSpinner").style.display = "block";
-        }                
+        }
      </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -47,6 +47,9 @@
                                 </div>
                                 <div class="card-body">
                                     <asp:UpdatePanel ID="updDashTier" runat="server" UpdateMode="Conditional">
+                                        <Triggers>
+                                            <asp:PostBackTrigger ControlID="downloadSample" />
+                                        </Triggers>
                                         <ContentTemplate>
                                             <div class="row form-group p-1">
                                                 <div class="form-group col-3 col-md-3">
@@ -55,6 +58,11 @@
                                                 </div>
                                                 <div class="form-group col-3 col-md-3 mt-3 pt-1 ">
                                                     <asp:Button runat="server" CssClass="btn btn-info h-auto w-auto" Text="<%$Resources:GetResult%>" UseSubmitBehavior="false" ID="btnGetResult" OnClick="btnGetResult_Click" data-dismiss="modal" OnClientClick="ShowWaitAnimation();" />
+                                                </div>
+                                                <div class="form-group offset-5 col-1 col-md-1 mt-3 pt-1 ">
+                                                    <asp:LinkButton runat="server" ID="downloadSample" class="btn h-auto w-auto pull-right" ToolTip="<%$Resources:Download %>" OnClick="btnDownload_Click">
+                                                        <i class="fa fa-2x fa-download text-primary"></i>
+                                                    </asp:LinkButton>
                                                 </div>
                                             </div>
                                             <div class="row pt-3 justify-content-around">
@@ -108,7 +116,7 @@
                                                 <div class="col-10 alert alert-danger alert-dismissible" runat="server" visible="false" id="errormessage">
                                                     <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
                                                     <asp:Label ID="lblErrorMessage" runat="server"></asp:Label>
-                                                </div>
+                                                </div>                                                
                                             </div>
                                         </ContentTemplate>
                                     </asp:UpdatePanel>

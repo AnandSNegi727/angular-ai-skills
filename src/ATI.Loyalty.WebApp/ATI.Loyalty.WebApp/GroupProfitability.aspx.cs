@@ -18,6 +18,7 @@ using Group = ATI.Loyalty.Models.BO.Group.Group;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.WebApp.Utils;
 using Ati.Buckets.Models.BO.BucketView;
+using System.IO;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -96,6 +97,54 @@ namespace ATI.Loyalty.WebApp
         protected void btnGetResult_Click(object sender, EventArgs e)
         {                          
             BindDataGrid();            
+        }
+
+        protected void btnDownload_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DataView expense = (DataView)expenseGrid.DataSource;
+                DataTable dtExpense = expense.ToTable();
+                if(dtExpense != null)
+                {
+
+                    dtExpense.Columns.Remove(ExpenseRowIndex.Amount.ToString());
+                    dtExpense.Columns.Remove(ExpenseRowIndex.Expense.ToString());
+                    dtExpense.Columns[ExpenseRowIndex.CompleteName.ToString()].ColumnName = ExpenseRowIndex.Expense.ToString();
+                    dtExpense.Columns[ExpenseRowIndex.CompleteAmount.ToString()].ColumnName = ExpenseRowIndex.Amount.ToString();
+                    dtExpense.Columns[ExpenseRowIndex.Expense.ToString()].SetOrdinal(0);
+                    dtExpense.Columns[ExpenseRowIndex.Amount.ToString()].SetOrdinal(1);
+                }
+
+                DataView revenue = (DataView)revenueGrid.DataSource;
+                DataTable dtrevenue = revenue.ToTable();
+                if (dtrevenue != null)
+                {
+                    dtrevenue.Columns.Remove(RevenueRowIndex.Amount.ToString());
+                    dtrevenue.Columns.Remove(RevenueRowIndex.Revenue.ToString());
+                    dtrevenue.Columns[RevenueRowIndex.CompleteName.ToString()].ColumnName = RevenueRowIndex.Revenue.ToString();
+                    dtrevenue.Columns[RevenueRowIndex.CompleteAmount.ToString()].ColumnName = RevenueRowIndex.Amount.ToString();
+                    dtrevenue.Columns[RevenueRowIndex.Revenue.ToString()].SetOrdinal(0);
+                    dtrevenue.Columns[RevenueRowIndex.Amount.ToString()].SetOrdinal(1);
+                }
+
+                DataSet profitability = new DataSet();
+
+                DataTable grpProfitability = new DataTable();
+                grpProfitability.Columns.Add(Localize("Revenue"));
+                grpProfitability.Columns.Add(Localize("Expense"));
+                grpProfitability.Columns.Add(Localize("GroupProfitability"));
+                grpProfitability.Rows.Add(new Object[] { txtRevenue.Text, txtExpense.Text, txtGroupProfitability.Text });
+                profitability.Tables.Add(grpProfitability);
+                profitability.Tables.Add(dtrevenue);
+                profitability.Tables.Add(dtExpense);
+                ExportDataToExcel(profitability);
+                updDashTier.Update();
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
         }
 
         /// <summary>
@@ -362,6 +411,31 @@ namespace ATI.Loyalty.WebApp
             }
 
             return adGroupIds;
+        }
+        private void ExportDataToExcel(DataSet ds)
+        {
+            Response.ContentType = "application/vnd.ms-excel";
+            Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", "GroupProfitability.xls"));
+            Response.Clear();
+
+            MemoryStream result = null;
+            try
+            {
+                ExcelHandler exclhndlr = new ExcelHandler();
+                result = exclhndlr.ExportMultiDataToExcel(ds);
+                Response.BinaryWrite(result.GetBuffer());
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+            finally
+            {
+                if (result != null)
+                {
+                    result.Dispose();
+                }
+            }
         }
 
     }

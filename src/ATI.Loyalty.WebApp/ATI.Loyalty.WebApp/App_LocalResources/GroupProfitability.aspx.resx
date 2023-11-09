@@ -129,7 +129,6 @@
   <data name="GetResult" xml:space="preserve">
     <value>Get Result</value>
   </data>
-
   <data name="GroupProfitability" xml:space="preserve">
     <value>Group Profitability</value>
   </data>
@@ -145,5 +144,7 @@
   <data name="UNIVERSALID" xml:space="preserve">
     <value>Player ID</value>
   </data>
-
+  <data name="Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
 </root>

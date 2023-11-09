@@ -182,6 +182,7 @@ namespace ATI.Loyalty.WebApp.Utils
                     {
                         cell.CellStyle = style;
                     }
+                    sheet.AutoSizeColumn(rowCounter);
                 }
             }
         }
@@ -201,6 +202,7 @@ namespace ATI.Loyalty.WebApp.Utils
                 var cell = row.CreateCell(columnHeader);
                 cell.SetCellValue(dt.Columns[columnHeader].ColumnName);
                 cell.CellStyle = style;
+                sheet.AutoSizeColumn(columnHeader);
             }
         }
 
@@ -236,5 +238,42 @@ namespace ATI.Loyalty.WebApp.Utils
             }
             return file;
         }
+
+        /// <summary>
+        /// Exports the data to excel.
+        /// </summary>
+        /// <param name="ds">The ds.</param>
+        /// <returns></returns>
+        public MemoryStream ExportMultiDataToExcel(DataSet ds)
+        {
+            MemoryStream file = new MemoryStream();
+            try
+            {
+                HSSFWorkbook hssfworkbook = new HSSFWorkbook();
+                ISheet sheet = hssfworkbook.CreateSheet(SHEET);
+                int counter = 0;
+                foreach(DataTable data in ds.Tables)
+                {
+                    HSSFCellStyle headerCellStyle = (HSSFCellStyle)hssfworkbook.CreateCellStyle();
+                    headerCellStyle.FillForegroundColor = HSSFColor.Grey25Percent.Index;
+                    headerCellStyle.FillPattern = FillPattern.SolidForeground;
+                    headerCellStyle.Alignment = HorizontalAlignment.Center;
+                    HSSFFont boldFont = (HSSFFont)hssfworkbook.CreateFont();
+                    boldFont.IsBold = true;
+                    headerCellStyle.SetFont(boldFont);
+                    CreateExcelHeaderRow(sheet, data, headerCellStyle, counter);
+                    CreateExcelDataRows(sheet, data, data.Rows.Count, data.Columns.Count, counter + 1, null, true);
+                    counter = counter + data.Rows.Count + 2;
+                }
+                
+                hssfworkbook.Write(file);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return file;
+        }
+
     }
 }
