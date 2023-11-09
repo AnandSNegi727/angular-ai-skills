@@ -262,7 +262,6 @@ namespace ATI.Loyalty.WebApp
                 groupBalanceUIModel.TransactionAmountToolTip = transactionTooltip;
 
                 groupBalanceUIModel.PropertyName = groupBalance.PropertyName;
-                groupBalanceUIModel.Status = groupBalance.InitiatorStatus;
                 if (localZone != null)
                 {
                     groupBalanceUIModel.TransactionDateTime = TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(groupBalance.TransactionDTO.UtcDateTime), localZone);
@@ -274,7 +273,7 @@ namespace ATI.Loyalty.WebApp
                 groupBalanceUIModel.UniversalPlayerID = groupBalance.UniversalPlayerID;
                 groupBalanceUIModel.TransactionType = groupBalance.TransactionType;
                 groupBalanceUIModel.Status = groupBalance.TransactionType == TransactionTypesEnum.Adjustment.ToString() ?
-                                             ADJUSTMENTTRANINITIATORSTATUS : groupBalance.InitiatorStatus;
+                                             ADJUSTMENTTRANINITIATORSTATUS : string.IsNullOrEmpty(groupBalance.InitiatorStatus) ? "NA" : groupBalance.InitiatorStatus;
                 groupBalanceUIModel.TransactionID = groupBalance.TransactionID;
                 groupBalanceUIModel.PropertyID = groupBalance.PropertyId;
                 groupBalanceUIModel.IsVoid = groupBalance.IsVoid;
