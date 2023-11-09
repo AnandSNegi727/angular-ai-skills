@@ -528,9 +528,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             };
             LoggingManager.WriteDebug($"GetUIGroups :: uc_GroupSearchView :: Get Groups for filter start date {txtStartDateGroup.Text} end date {txtEndDateGroup.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");
             var groupsData = ApiHelper.RestApiAccess.GetGroups(groupFilter).ToList<Group>();
-            if(SkipRecords > 0 && groupsData !=  null && groupMasterIds != null)
+            if(SkipRecords > 0 && groupsData !=  null && GroupMasterIds != null)
             {
-                groupsData.RemoveAll((x) => groupMasterIds.Contains(x.GroupMasterID));
+                groupsData.RemoveAll((x) => GroupMasterIds.Contains(x.GroupMasterID));
             }
             groups = groupsData.Select(x => new Groups.GroupModel
             {
