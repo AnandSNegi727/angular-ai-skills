@@ -427,7 +427,7 @@ namespace ATI.Loyalty.WebApp
         private void ExportDataToExcel(DataSet ds)
         {
             Response.ContentType = "application/vnd.ms-excel";
-            Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", "GroupProfitability.xls"));
+            Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", $"GroupProfitability-{DateTime.Now}.xls"));
             Response.Clear();
 
             MemoryStream result = null;
@@ -439,7 +439,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             finally
             {
