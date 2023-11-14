@@ -696,6 +696,7 @@ namespace ATI.Loyalty.WebApp
                     dtConfigureBenefits.Columns.Add(BENEFITID);
                     dtConfigureBenefits.Columns.Add(BENEFITNAME);
                     dtConfigureBenefits.Columns.Add(IsConfigured, typeof(bool));
+                    dtConfigureBenefits.DefaultView.Sort = "BenefitName asc";
                     List<int> previousSelectedBenefit = new List<int>();
 
                     for (int i = 0; i < lstBenefits.Items.Count; i++)
