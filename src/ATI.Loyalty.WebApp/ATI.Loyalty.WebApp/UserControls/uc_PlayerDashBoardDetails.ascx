@@ -260,6 +260,7 @@
                                                         <asp:Button ID="btnGF" Text="GF" OnClick="btnGf_Click" Class="btn btn-sm playerFlagFZ" Visible="true" runat="server" ToolTip="<%$ Resources: GroupFrozen %>"/>                                                          
                                                         <asp:Button ID="btnPinLock" OnClick="btnPinLock_Click" Text="BP" CssClass="btn btn-sm playerFlagBP" Visible="false" runat="server" ToolTip="<%$ Resources: BadPin  %>"  />                                                        
                                                         <asp:Button ID="btnMr" runat="server" CssClass="btn btn-sm playerFlagMR" OnClick="btnMR_Click" Text="MR" ToolTip="<%$ Resources: MergeError  %>"  />
+                                                        <asp:Button ID="btnMA" runat="server" CssClass="btn btn-sm playerFlagMA" OnClick="btnMA_Click" Text="MA" ToolTip="<%$ Resources: MobileAccount  %>" Visible="false"  />
                                                     </div>
                                                 </div>
                                             </div>

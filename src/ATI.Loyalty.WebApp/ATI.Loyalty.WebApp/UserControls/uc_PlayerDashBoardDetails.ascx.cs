@@ -105,6 +105,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         #region Constants
         /// <summary>
+        /// MobileAccount flag
+        /// </summary>
+        private const string MobileAccount = "MobileAccount";
+        /// <summary>
         /// The player dashboard
         /// </summary>
         private const string PLAYER_DASHBOARD = "PlayerDashBoard";        
@@ -629,6 +633,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     btnIssueComp.Visible = true;
                     btnIssueCompInactive.Visible = false;
                     btnMerge1.Visible = false;
+                    btnMA.Visible = false;
                     btnMr.Visible = false;
                     btnAR.Visible = false;
                     btnNA.Visible = false;
@@ -3047,6 +3052,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     IPlayerBll playerBll = new PlayerBLL();
                     var flags = playerBll.GetPlayerFlagNames(lstPlayerInfo[0].PlayerId);
                     btnMr.Visible = flags.Any(x => x.Equals(GlobalConstants.MergeErrorFlag, StringComparison.InvariantCultureIgnoreCase));
+                    btnMA.Visible = flags.Any(x => x.Equals(MobileAccount, StringComparison.InvariantCultureIgnoreCase));
                     if (_Deceased || _TempPlayer)
                     {
                         btnIssueComp.Visible = false;
@@ -3811,11 +3817,27 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
+        protected void btnMA_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string popupHeaderTitle = "Mobile Account";
+                string pageName = "MobileAccount";
+                string popupHeight = "100px !important";
+
+                StringBuilder jsScriptBuilder = new StringBuilder();
+                jsScriptBuilder.Append($"showModelPopupCustom('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg-md','{popupHeight}')");
+
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
         protected void btnLt_Click(object sender, EventArgs e)
         {
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('Limited');", true);
-
             string popupHeaderTitle = "Limited";
             string pageName = "LtFlagPopUp";
             string popupHeight = "280px";
