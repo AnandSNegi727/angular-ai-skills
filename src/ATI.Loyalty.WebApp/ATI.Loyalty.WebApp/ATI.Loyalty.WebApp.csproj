@@ -905,6 +905,7 @@
     <Content Include="ManualTierExpiration_popup.aspx" />
     <Content Include="ManageMasterOfferEdit.aspx" />
     <Content Include="MessageControls\ucMessage.ascx" />
+    <Content Include="MobileAccount.aspx" />
     <Content Include="OfferSearch.aspx" />
     <Content Include="Operators.aspx" />
     <Content Include="OutletPosMapping.aspx" />
@@ -4632,6 +4633,13 @@
     </Compile>
     <Compile Include="MessageControls\ucMessage.ascx.designer.cs">
       <DependentUpon>ucMessage.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="MobileAccount.aspx.cs">
+      <DependentUpon>MobileAccount.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MobileAccount.aspx.designer.cs">
+      <DependentUpon>MobileAccount.aspx</DependentUpon>
     </Compile>
     <Compile Include="OfferSearch.aspx.cs">
       <DependentUpon>OfferSearch.aspx</DependentUpon>
@@ -8626,6 +8634,7 @@
     <Content Include="App_LocalResources\GroupProfitability.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_LocalResources\MobileAccount.aspx.resx" />
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>
