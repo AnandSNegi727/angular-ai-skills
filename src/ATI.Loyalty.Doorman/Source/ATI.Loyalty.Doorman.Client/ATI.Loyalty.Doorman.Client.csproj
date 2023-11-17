@@ -64,6 +64,10 @@
     <Reference Include="Ati.Buckets.Gateway.Client, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.3.0.0-5\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
+    <Reference Include="ATI.EAPI.Entities.Verification, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.EAPI.Entities.Verification.1.0.0-1\lib\netstandard2.0\ATI.EAPI.Entities.Verification.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="ATI.Loyalty.Common, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.3.0.0-3\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
     </Reference>
@@ -73,17 +77,20 @@
     <Reference Include="ATI.Loyalty.Common.Bus, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Common.Bus.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Business, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Business.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Business, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Business.2.0.0-8\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.CardReader, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.CardReader.1.0.0-5-Daily\lib\net462\ATI.Loyalty.Common.CardReader.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.3.0.0-5\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-11-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data.dll</HintPath>
+      <Private>True</Private>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data2, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.3.0.0-6\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-110-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.3.0.0-7\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
@@ -92,7 +99,12 @@
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Models.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-241-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Shared.1.0.0-11-Daily\lib\netstandard2.0\ATI.Loyalty.Shared.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="ATI.Loyalty.Utility, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Utility.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Utility.dll</HintPath>
@@ -277,7 +289,7 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Data.OracleClient" />
     <Reference Include="System.Data.SqlClient, Version=4.6.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\System.Data.SqlClient.4.8.0\lib\net461\System.Data.SqlClient.dll</HintPath>
+      <HintPath>..\..\..\..\nugetPackages\System.Data.SqlClient.4.8.5\lib\net461\System.Data.SqlClient.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Drawing" />

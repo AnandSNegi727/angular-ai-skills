@@ -1,33 +1,107 @@
 using System;
-using System.ServiceModel;
-using System.ServiceProcess;
-using ATI.Loyalty.Common.Container;
+using System.Threading;
+using System.Threading.Tasks;
+using ATI.Loyalty.API.Common;
+using ATI.Loyalty.Common.Data2.DAL.Abstractions;
+using ATI.Loyalty.Common.Data2.DAL.Repositories;
+using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Doorman.Business.LoginManager;
 using ATI.Loyalty.Doorman.Business.PlayerInfoManager;
 using ATI.Loyalty.Doorman.Business.RedemptionManager;
-using ATI.Loyalty.Doorman.Common.Constants;
-using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Enums;
 using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Loyalty.Doorman.Data;
+using ATI.Loyalty.Doorman.Data.DAL;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
+using Data2Config = ATI.Loyalty.Common.Data2.DAL.Abstractions;
+using IConfig = ATI.Loyalty.Doorman.Common.Interfaces.IConfig;
+using ILogger = Serilog.ILogger;
 
 namespace ATI.Loyalty.Doorman.Service
 {
-    public partial class DoormanAppService : ServiceBase
+    public partial class DoormanAppService : BackgroundService
     {
-        private ServiceHost _host = null;
+        private readonly ILogger _logger;
+        private IConfiguration _configuration;
+        private readonly IHostApplicationLifetime _hostApplicationLifetime;
+        private readonly IRepositoryHelper _repositoryHelper;
+        private ATI.Loyalty.Shared.Interfaces.IServiceEngine _engine = null;
+
+       // private ServiceHost _host = null;
         private IConfig _config = null;
-        private ILogger _logger = null;
 
-        void InitComponents()
+        private const string ServiceName = "DoormanService";
+
+        /// <summary>
+        /// constructor taking service name
+        /// </summary>
+        /// <param name="serviceName"></param>
+        public DoormanAppService(IConfiguration configiration
+            , ILogger logger,
+            IServiceProvider serviceProvider
+            , IHostApplicationLifetime hostApplicationLifetime
+            , IRepositoryHelper repositoryHelper)
         {
-            if (!Unity.IsRegistered<ILogger>())
-                Unity.RegisterInstance<ILogger>(new Logger());
-            if (!Unity.IsRegistered<IConfig>())
-                Unity.RegisterInstance<IConfig>(new Config());
+            _logger = logger.ForContext<DoormanAppService>();
+            _configuration = configiration;
+            _hostApplicationLifetime = hostApplicationLifetime;
+            _repositoryHelper = repositoryHelper;
+        }
 
-            _config = Unity.Resolve<IConfig>();
-            _logger = Unity.Resolve<ILogger>();
+        /// <summary>
+        /// This is an overridden method that will be called during service stop
+        /// </summary>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        public override async Task StopAsync(CancellationToken cancellationToken)
+        {
+            _logger.Information("Stopping:" + ServiceName + "Service");
+            _engine.Stop();
+            _logger.Information("Worker stopped at: {time}", DateTimeOffset.Now);
+            await base.StopAsync(cancellationToken).ConfigureAwait(false);
+        }
+
+        protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+        {
+            try
+            {
+                _logger.Information("Doorman Service running at: {time}", DateTimeOffset.Now);
+                InitializeDependencies();
+                //_engine = new StandardEngine(ServiceName);
+                //_engine.Start();
+                _logger.Information("Doorman Service Engine started successfully ");
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex, ex.Message);
+                _hostApplicationLifetime.StopApplication();
+            }
+        }
+
+
+        private void InitializeDependencies()
+        {
+
+            string connectionString = _configuration.GetConnectionStringWithAppName("ExtendedBucketDB");
+            if (!ContainerUnity.IsRegistered<ISystemSettingsDal>())
+                ContainerUnity.RegisterInstance<ISystemSettingsDal>(new SystemSettingsDal(connectionString));
+
+            if (!ContainerUnity.IsRegistered<IRepositoryHelper>())
+                ContainerUnity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
+            if (!ContainerUnity.IsRegistered<Data2Config.IConfig>())
+                ContainerUnity.RegisterInstance<Data2Config.IConfig>(new ConfigDAL(ContainerUnity.Resolve<IRepositoryHelper>()));
+            if (!ContainerUnity.IsRegistered<IDoormanDAL>())
+                ContainerUnity.RegisterInstance<IDoormanDAL>(new DoormanDAL());
+
+            if (!ContainerUnity.IsRegistered<ATI.Loyalty.Doorman.Common.Interfaces.ILogger>())
+                ContainerUnity.RegisterInstance<ATI.Loyalty.Doorman.Common.Interfaces.ILogger>(new Logger());
+
+            if (!ContainerUnity.IsRegistered<IConfig>())
+                ContainerUnity.RegisterInstance<IConfig>(new Config());
+
+            _config = ContainerUnity.Resolve<IConfig>();
 
             ILoginManager loginManager = null;
             IPlayerInfoManager playerInfoManager = null;
@@ -44,79 +118,15 @@ namespace ATI.Loyalty.Doorman.Service
                 playerInfoManager = new LoyaltyCorePlayerInfoManager();
                 redemptionManager = new LoyaltyCoreRedemptionManager();
             }
-
-            if (!Unity.IsRegistered<ILoginManager>())
-                Unity.RegisterInstance<ILoginManager>(loginManager);
-            if (!Unity.IsRegistered<IPlayerInfoManager>())
-                Unity.RegisterInstance<IPlayerInfoManager>(playerInfoManager);
-            if (!Unity.IsRegistered<IRedemptionManager>())
-                Unity.RegisterInstance<IRedemptionManager>(redemptionManager);
+            
+            if (!ContainerUnity.IsRegistered<ILoginManager>())
+                ContainerUnity.RegisterInstance<ILoginManager>(loginManager);
+            if (!ContainerUnity.IsRegistered<IPlayerInfoManager>())
+                ContainerUnity.RegisterInstance<IPlayerInfoManager>(playerInfoManager);
+            if (!ContainerUnity.IsRegistered<IRedemptionManager>())
+                ContainerUnity.RegisterInstance<IRedemptionManager>(redemptionManager);
+            
         }
 
-        public DoormanAppService()
-        {
-            InitializeComponent();
-        }
-
-        protected override void OnStart(string[] args)
-        {
-            StartEngine();
-        }
-
-        public bool StartEngine()
-        {
-            try
-            {
-                InitComponents();
-
-                //string hostURL = _config.GetConfigValue(DoormanConstants.DoormanServiceURIConfigName);
-                string hostURL = _config.GetConfigPropDetailValue(DoormanConstants.DoormanServiceURIConfigName);
-                if (!string.IsNullOrWhiteSpace(hostURL))
-                {
-                    if (!Uri.IsWellFormedUriString(hostURL, UriKind.Absolute))
-                    {
-                        _logger.LogMessage(LogLevel.Error, "Unable to start service.  Configured URL is malformed: [" + hostURL + "]");
-                        return false;
-                    }
-
-                    //Create a URI to serve as the base address
-                    Uri httpUrl = new Uri(hostURL);
-                    //Create ServiceHost
-                    _host = new ServiceHost(typeof(DoormanService), httpUrl);
-                    //Start the Service
-                    _host.Open();
-
-                    _logger.LogMessage(LogLevel.Info, "Service started at " + hostURL);
-
-                    return true;
-                }
-                else
-                {
-                    _logger.LogMessage(LogLevel.Error, "Unable to start service.  Configured URL is empty");
-                }
-            }
-            catch (Exception ex)
-            {
-                _logger.LogMessage(LogLevel.Error, "Unable to start service.  Exception: " + ex.Message);
-            }
-
-            return false;
-        }
-
-        protected override void OnStop()
-        {
-            try
-            {
-                if (_host != null)
-                {
-                    _host.Close();
-                    _host = null;
-                }
-            }
-            catch (Exception ex)
-            {
-                _logger.LogMessage(LogLevel.Error, "Unable to stop service.  Exception: " + ex.Message);
-            }
-        }
     }
 }

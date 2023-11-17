@@ -1,24 +1,24 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Data;
 using ATI.Loyalty.Doorman.Common.Interfaces;
-using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Doorman.Common;
 using ATI.Loyalty.Doorman.Common.Enums;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
+using ATI.Loyalty.Doorman.Data.DAL;
 
 namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
 {
     public abstract class PlayerInfoManager
     {
-        protected LoyaltyDoormanDBDB db = new LoyaltyDoormanDBDB();
+        protected IDoormanDAL db = null;
         protected ILogger _logger = null;
 
         public PlayerInfoManager()
         {
-            _logger = Unity.Resolve<ILogger>();
+            _logger = ContainerUnity.Resolve<ILogger>();
+            db = ContainerUnity.Resolve<IDoormanDAL>();
         }
 
         public virtual PlayerInfoResponse UpdateExclusionInfo(PlayerInfoResponse playerInfo, String universalPlayerID)
@@ -79,10 +79,10 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
 
                 // gather list based information for this Doorman
                 var access = db.GetDoormanListAccess(doormanId, convertedUniversalPlayerID);
-
+                
                 if (access != null)
                     playerInfo.GroupMasterID = access.GroupMasterID;
-
+                
                 // if the player is not currently excluded, verify if this Doorman is a list-based Doorman and if so, if they are invited
                 if (!playerInfo.IsExcluded)
                 {

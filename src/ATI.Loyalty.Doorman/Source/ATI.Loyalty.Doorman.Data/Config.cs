@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Utilities;
 using ATI.Loyalty.Doorman.Common.Constants;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Enums;
 using ATI.Loyalty.Doorman.Common.Interfaces;
+using ATI.Loyalty.Doorman.Data.DAL;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.Doorman.Data
 {
@@ -20,7 +22,7 @@ namespace ATI.Loyalty.Doorman.Data
         #endregion
 
         #region Variables
-        static LoyaltyDoormanDBDB db = new LoyaltyDoormanDBDB();
+        IDoormanDAL db = null;
         private ILogger _logger = null;
         private static long? _doormanConfigId = null;
         #endregion
@@ -31,7 +33,8 @@ namespace ATI.Loyalty.Doorman.Data
         /// </summary>
         public Config()
         {
-            _logger = Unity.Resolve<ILogger>();
+            _logger = ContainerUnity.Resolve<ILogger>();
+            db = ContainerUnity.Resolve<IDoormanDAL>();
         }
         #endregion
 
@@ -224,10 +227,10 @@ namespace ATI.Loyalty.Doorman.Data
         public string GetConfigPropDetailValue(string configPropDetailCode)
         {
             string retunValue = string.Empty;
-            UC_X_Property objProperty = GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+            Common.Entity.UC_X_Property objProperty = GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
             if (objProperty != null)
             {
-                List<UC_X_ConfigPropDetail> configPropDetails = db.USP_UC_X_ConfigPropDetail_GetAllByConfigCode(this.GetDoormanConfigID(), objProperty.PropertyID);
+                List<Common.Entity.UC_X_ConfigPropDetail> configPropDetails = db.USP_UC_X_ConfigPropDetail_GetAllByConfigCode(this.GetDoormanConfigID(), objProperty.PropertyID);
                 if (configPropDetails != null && configPropDetails.Count > 0)
                 {
                     var objConfigProp = (from p in configPropDetails where p.ConfigValue1.ToUpper() == configPropDetailCode.ToUpper() select p).FirstOrDefault();
@@ -246,9 +249,9 @@ namespace ATI.Loyalty.Doorman.Data
         /// </summary>
         /// <param name="corpProp">The corp property.</param>
         /// <returns></returns>
-        public UC_X_Property GetPropertyByCorpProp(string corpProp)
+        public Common.Entity.UC_X_Property GetPropertyByCorpProp(string corpProp)
         {
-            List<UC_X_Property> propertyList = db.GetProperties(corpProp);
+            List<Common.Entity.UC_X_Property> propertyList = db.GetProperties(corpProp);
             if (propertyList != null && propertyList.Count > 0)
                 return propertyList.First();
 
@@ -296,7 +299,7 @@ namespace ATI.Loyalty.Doorman.Data
             SafeData data = new SafeData();
             try
             {
-                UC_X_Property objProperty = GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+                Common.Entity.UC_X_Property objProperty = GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
 
                 appData = new ApplicationData
                 {

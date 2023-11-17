@@ -14,7 +14,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
         /// <summary>
         /// COMP_BASED_ENTRY
         /// </summary>
-        private const string COMP_BASED_ENTRY = "Comp Based Entry";
+        private const string COMP_BASED_ENTRY = "Comp Based Entry"; 
 
         public LoyaltyCorePlayerInfoManager()
             : base()
@@ -35,7 +35,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
                 _logger.LogMessage(LogLevel.Info, String.Format("Single Property enabled: universal player id being converted from {0} to {1}", universalPlayerID, convertedUniversalPlayerID));
                 universalPlayerID = convertedUniversalPlayerID;
             }
-
+                
 
             PlayerInfoResponse playerInfo = new PlayerInfoResponse();
 
@@ -71,7 +71,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
 
                     // gather list based information for this Doorman
                     var access = db.GetDoormanListAccess(doormanId, convertedUniversalPlayerID);
-
+                    
                     if (access != null)
                         playerInfo.GroupMasterID = access.GroupMasterID;
 
@@ -147,7 +147,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
                 if (qualifies.Reason.Contains(COMP_BASED_ENTRY))
                 {
                     playerInfo.EntryPrice = db.usp_UC_X_GetDoormanEntryPrice(doormanId);
-                }
+                }        
 
                 if (playerInfo.PlayerID > 0)
                 {

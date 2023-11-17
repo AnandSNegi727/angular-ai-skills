@@ -1,4 +1,4 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.1.32407.343
@@ -18,17 +18,17 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.ServiceConsoleTester", "ATI.Loyalty.Doorman.ServiceConsoleTester\ATI.Loyalty.Doorman.ServiceConsoleTester.csproj", "{6E9F2CA9-95B4-48B0-8CE6-8957BADED217}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Business", "Source\ATI.Loyalty.Doorman.Business\ATI.Loyalty.Doorman.Business.csproj", "{1BB770C1-5E5F-49E2-9CBD-89105F5B2D84}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.Doorman.Business", "Source\ATI.Loyalty.Doorman.Business\ATI.Loyalty.Doorman.Business.csproj", "{1BB770C1-5E5F-49E2-9CBD-89105F5B2D84}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Common", "Source\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj", "{0C5736D6-563E-4032-9465-E887764DDA85}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.Doorman.Common", "Source\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj", "{0C5736D6-563E-4032-9465-E887764DDA85}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Data", "Source\ATI.Loyalty.Doorman.Data\ATI.Loyalty.Doorman.Data.csproj", "{BBB395EE-0B18-495A-AD87-7ED356226FBC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.Doorman.Data", "Source\ATI.Loyalty.Doorman.Data\ATI.Loyalty.Doorman.Data.csproj", "{BBB395EE-0B18-495A-AD87-7ED356226FBC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Gateways.IPlayerInfoGateway", "Source\ATI.Loyalty.Doorman.Gateways.IPlayerInfoGateway\ATI.Loyalty.Doorman.Gateways.IPlayerInfoGateway.csproj", "{D71ED5BB-B309-4CC9-8E87-D577D5421659}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.Doorman.Gateways.IPlayerInfoGateway", "Source\ATI.Loyalty.Doorman.Gateways.IPlayerInfoGateway\ATI.Loyalty.Doorman.Gateways.IPlayerInfoGateway.csproj", "{D71ED5BB-B309-4CC9-8E87-D577D5421659}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.PlayerInfoGatewayClient", "Source\ATI.Loyalty.Doorman.PlayerInfoGatewayClient\ATI.Loyalty.Doorman.PlayerInfoGatewayClient.csproj", "{B84CEC7D-605D-46C4-9B8F-15ECEEB2CDC7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.Doorman.PlayerInfoGatewayClient", "Source\ATI.Loyalty.Doorman.PlayerInfoGatewayClient\ATI.Loyalty.Doorman.PlayerInfoGatewayClient.csproj", "{B84CEC7D-605D-46C4-9B8F-15ECEEB2CDC7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Service", "Source\ATI.Loyalty.Doorman.Service\ATI.Loyalty.Doorman.Service.csproj", "{651C856C-E872-48D3-B95D-204AB86C7F05}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATI.Loyalty.Doorman.Service", "Source\ATI.Loyalty.Doorman.Service\ATI.Loyalty.Doorman.Service.csproj", "{651C856C-E872-48D3-B95D-204AB86C7F05}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.ActivityServiceConsole", "Tests\Functional Tests\ATI.Loyalty.Doorman.ActivityServiceConsole\ATI.Loyalty.Doorman.ActivityServiceConsole.csproj", "{28D77392-5081-4748-8F37-699540FB787B}"
 EndProject

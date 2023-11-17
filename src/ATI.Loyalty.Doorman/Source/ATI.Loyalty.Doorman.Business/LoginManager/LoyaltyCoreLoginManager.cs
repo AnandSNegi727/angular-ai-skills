@@ -1,4 +1,5 @@
 using ATI.Loyalty.Common.Authentication.Factory;
+using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Loyalty.Doorman.Data;
@@ -57,7 +58,13 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         {
             return LoginUser(UserName, Password, Domain, LocationID,IpAddress);
         }
-
+        private static IRepositoryHelper _helper
+        {
+            get
+            {
+                return ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>();
+            }
+        }
         /// <summary>
         /// Logins the user.
         /// </summary>
@@ -82,7 +89,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
                 objProperty = new UC_X_Property { PropertyID = 0 };
 
 
-            ADSHelperFactory factory = new ADSHelperFactory(db.Provider.ConnectionString);
+            ADSHelperFactory factory = new ADSHelperFactory(_helper.DbConnectionString);
             var helper = factory.Create(Domain);
 
             try

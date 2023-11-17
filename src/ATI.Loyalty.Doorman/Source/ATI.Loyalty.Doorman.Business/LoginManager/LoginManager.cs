@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Interfaces;
-using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Authentication.Factory;
 using ATI.Loyalty.Doorman.Data;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Authentication.Interfaces;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
+using ATI.Loyalty.Doorman.Data.DAL;
 
 namespace ATI.Loyalty.Doorman.Business.LoginManager
 {
@@ -25,7 +24,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <summary>
         /// The database
         /// </summary>
-        protected LoyaltyDoormanDBDB db = new LoyaltyDoormanDBDB();
+        protected IDoormanDAL db = null;
         /// <summary>
         /// The Doorman login permission
         /// </summary>
@@ -80,8 +79,9 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// </summary>
         public LoginManager()
         {
-            _logger = Unity.Resolve<ILogger>();
-            _config = Unity.Resolve<IConfig>();
+            _logger = ContainerUnity.Resolve<ILogger>();
+            _config = ContainerUnity.Resolve<IConfig>();
+            db = ContainerUnity.Resolve<IDoormanDAL>();
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
             if (objProperty == null)
                 objProperty = new UC_X_Property { PropertyID = 0 };
 
-            ADSHelperFactory factory = new ADSHelperFactory(db.Provider.ConnectionString);
+            ADSHelperFactory factory = new ADSHelperFactory(db.ConnectionString);
             var helper = factory.Create(Domain);
 
             try
@@ -163,7 +163,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         protected virtual bool ValidatePermission(List<ActiveDirectoryGroupInfo> groups)
         {
             bool success = false;
-            PermissionListFactory permissionFact = new PermissionListFactory(db.Provider.ConnectionString);
+            PermissionListFactory permissionFact = new PermissionListFactory(db.ConnectionString);
             var permissions = permissionFact.GetPermissions(groups);
 
             if (permissions != null)
@@ -183,7 +183,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         protected virtual bool ValidateOverridePermission(List<ActiveDirectoryGroupInfo> groups)
         {
             bool overridePermission = false;
-            PermissionListFactory permissionFact = new PermissionListFactory(db.Provider.ConnectionString);
+            PermissionListFactory permissionFact = new PermissionListFactory(db.ConnectionString);
             var permissions = permissionFact.GetPermissions(groups);
 
             if (permissions != null)
@@ -203,7 +203,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         protected virtual bool ValidateVoidNonPlayTripPermission(List<ActiveDirectoryGroupInfo> groups)
         {
             bool overridePermission = false;
-            PermissionListFactory permissionFact = new PermissionListFactory(db.Provider.ConnectionString);
+            PermissionListFactory permissionFact = new PermissionListFactory(db.ConnectionString);
             var permissions = permissionFact.GetPermissions(groups);
 
             if (permissions != null)

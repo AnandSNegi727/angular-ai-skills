@@ -7,14 +7,13 @@ using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Data;
 using ATI.Loyalty.Doorman.Common.Enums;
 using ATI.Loyalty.Doorman.Common.Constants;
-using ATI.Loyalty.Common.Data.Interface;
-using ATI.Loyalty.Common.Data.BucketsApiHelper;
-using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Authentication.Factory;
 using System.Data;
 using Ati.Buckets.Models.Messages.Request.Transactions;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Hotel;
 using Ati.Buckets.Models.BO.Comp;
+using ATI.Loyalty.Common.Data2.BucketsApiHelper;
+using ATI.Loyalty.Common.Data2.Helper;
 
 namespace ATI.Loyalty.Doorman.Business.RedemptionManager
 {
@@ -24,7 +23,13 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
         {
 
         }
-
+        private static IRepositoryHelper _helper
+        {
+            get
+            {
+                return ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>();
+            }
+        }
         public RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)
         {
             var response = new RedeemResponse { Success = true };
@@ -67,8 +72,8 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             {
                 if (!redeemRequest.IsFreeEntry && adjustmentRequest.BucketId > 0)
                 {
-                    var response = ReedemBucketEntry(redeemRequest, adjustmentRequest);
-
+                  var response = ReedemBucketEntry(redeemRequest, adjustmentRequest);
+                    
                     if (response == null) { return returnCode = -16; } else { TransactionId = response; }
                 }
                 long? refID = 0;
@@ -124,15 +129,15 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             return returnCode;
         }
 
-        private Int64? ReedemBucketEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)
-        {
+        private Int64? ReedemBucketEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)        {
+
             var user = db.GetLoginDetails(adjustmentRequest.Domain, adjustmentRequest.UserId);
             var userId = Convert.ToInt64(user.Tables[0].Rows[0]["UserId"]);
 
             Config objConfig = new Config();
             UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
 
-            ADSHelperFactory factory = new ADSHelperFactory(db.Provider.ConnectionString);
+            ADSHelperFactory factory = new ADSHelperFactory(_helper.DbConnectionString);
             var helper = factory.Create(adjustmentRequest.Domain);
             var groups = helper.GetADUserGroup(adjustmentRequest.UserId, adjustmentRequest.Password);
             string grpname = groups.FirstOrDefault().GroupName;
@@ -149,19 +154,19 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
 
             var totalGuests = redeemRequest.ChargedGuest + (redeemRequest.CompedGuest);
             decimal amount = (redeemRequest.EntryAmount) * totalGuests;
-
+            
             AdjustmentRequestMessage requestMessage = new AdjustmentRequestMessage()
             {
                 PlayerId = adjustmentRequest.PlayerId,
                 BucketId = adjustmentRequest.BucketId,
                 BucketViewId = adjustmentRequest.BucketViewId,
-                Amount = amount * (-1),
+                Amount = amount*(-1),
                 UserId = userId,
                 TransactionTypeId = Ati.Buckets.Models.Enums.TransactionTypesEnum.Redeem,
                 TransactionInitiatorId = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.Doorman,
                 TransactionInitiatorStatusId = Ati.Buckets.Models.Enums.TransactionInitiatorStatusEnum.Redeem,
-                PropertyId = objProperty.PropertyID,
-                InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.Doorman,
+                PropertyId = objProperty.PropertyID,               
+                InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.Doorman,               
                 IsVoid = false,
                 Comments = null as string,
                 PasswordUsed = null,
@@ -172,7 +177,7 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
                 GroupMasterID = adjustmentRequest.GroupMasterID
             };
 
-            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(db.Provider.ConnectionString, userId, null);
+            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(_helper.DbConnectionString, userId, null);
             var response = bucketApiAccessLayer.PostAdjustment(requestMessage.PlayerId, requestMessage);
             Int64? transactionId = response.Item2;
             return transactionId;
@@ -191,14 +196,14 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
                 Amount = null,
                 BucketViewId = adjustmentRequest.BucketViewId,
                 DefaultPropertyId = objProperty.PropertyID,
-                InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.Doorman,
+                InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.Doorman,               
                 ParentTransactionId = adjustmentRequest.TransactionId,
                 PlayerId = adjustmentRequest.PlayerId,
                 UserId = userId,
-                TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.Doorman,                
-            };
+                TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.Doorman,
+            };           
 
-            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString: db.Provider.ConnectionString, sessionUserId: userId, menuId: null);
+            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString: _helper.DbConnectionString, sessionUserId: userId, menuId: null);
             var transactionMessage = bucketApiAccessLayer.VoidComp(voidcomp);
 
             Int64? transactionId = null;

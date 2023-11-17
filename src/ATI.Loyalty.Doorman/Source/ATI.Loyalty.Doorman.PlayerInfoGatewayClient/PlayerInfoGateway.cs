@@ -1,16 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using ATI.Loyalty.Doorman.PlayerInfoGatewayClient.Entities;
 using System.Xml;
-using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Gateways.IPlayerInfoGateway;
 using ATI.Gateways.IPlayerInfoGateway.Entities;
 using ATI.Gateways.IPlayerInfoGateway.Entities.Enums;
 using ATI.Loyalty.Doorman.Common.Data;
 using ATI.Loyalty.Doorman.Common;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.Doorman.PlayerInfoGatewayClient
 {
@@ -21,8 +20,8 @@ namespace ATI.Loyalty.Doorman.PlayerInfoGatewayClient
 
         public PlayerInfoGateway()
         {
-            _config = Unity.Resolve<IConfig>();
-            _logger = Unity.Resolve<ILogger>();
+            _config = ContainerUnity.Resolve<IConfig>();
+            _logger = ContainerUnity.Resolve<ILogger>();
         }
 
         public IPlayerExcludedInfo IsPlayerExcluded(string propertyId, string playerId)

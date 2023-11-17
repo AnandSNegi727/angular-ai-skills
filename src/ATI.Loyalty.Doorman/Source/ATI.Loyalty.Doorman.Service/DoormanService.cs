@@ -5,6 +5,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Loyalty.Doorman.Common.ServiceContract;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.Doorman.Service
 {
@@ -37,11 +38,11 @@ namespace ATI.Loyalty.Doorman.Service
         /// </summary>
         public DoormanService()
         {
-            _logger = Unity.Resolve<ILogger>();
-            _config = Unity.Resolve<IConfig>();
-            _loginManager = Unity.Resolve<ILoginManager>();
-            _playerInfoManager = Unity.Resolve<IPlayerInfoManager>();
-            _redemptionManager = Unity.Resolve<IRedemptionManager>();
+            _logger = ContainerUnity.Resolve<ILogger>();
+            _config = ContainerUnity.Resolve<IConfig>();
+            _loginManager = ContainerUnity.Resolve<ILoginManager>();
+            _playerInfoManager = ContainerUnity.Resolve<IPlayerInfoManager>();
+            _redemptionManager = ContainerUnity.Resolve<IRedemptionManager>();
             LoggingManager.NewCorrelationId();
         }
         /// <summary>

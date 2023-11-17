@@ -1,12 +1,9 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Interfaces;
-using ATI.Loyalty.Common.Container;
-using ATI.Loyalty.Doorman.Common;
 using ATI.Loyalty.Doorman.Data;
+using ATI.Loyalty.Doorman.Data.DAL;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.Doorman.Business.RedemptionManager
 {
@@ -14,12 +11,13 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
     {
         protected ILogger _logger = null;
         protected IConfig _config = null;
-        protected LoyaltyDoormanDBDB db = new LoyaltyDoormanDBDB();
+        protected IDoormanDAL db = null;
 
         public RedemptionManager()
         {
-            _logger = Unity.Resolve<ILogger>();
-            _config = Unity.Resolve<IConfig>();
+            _logger = ContainerUnity.Resolve<ILogger>();
+            _config = ContainerUnity.Resolve<IConfig>();
+            db = ContainerUnity.Resolve<IDoormanDAL>();
         }
 
         public virtual long Redeem(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)
