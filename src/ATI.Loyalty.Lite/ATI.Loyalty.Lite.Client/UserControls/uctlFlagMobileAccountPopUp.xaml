@@ -18,13 +18,13 @@
         </Grid.ColumnDefinitions>
 
 
-        <Border x:Name="DialogPanel" Width="350" Height="200" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Background="#FFD0D0D0" Grid.Column="1" Margin="20,37,30,0" Grid.RowSpan="3">
+        <Border x:Name="DialogPanel" Width="350" Height="160" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Background="#FFD0D0D0" Grid.Column="1" Margin="20,37,30,0" Grid.RowSpan="3">
 
             <StackPanel>
                 <Grid  Height="103" >
                     <StackPanel>
                         <Grid Background="{DynamicResource TitleBackGroundColor}">
-                            <TextBlock x:Name="DialogTitleLabel" Margin="5,0,0,0" FontSize="14" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White"><Run Text="MOBLIE ACCOUNT"/></TextBlock>
+                            <TextBlock x:Name="DialogTitleLabel" Margin="5,0,0,0" FontSize="14" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White"><Run Text="MOBILE ACCOUNT"/></TextBlock>
                             <Button x:Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click"  Grid.Column="1" Style="{StaticResource CloseButtonStyle}"/>
                         </Grid>
                     </StackPanel>
