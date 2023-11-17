@@ -312,6 +312,7 @@
     <Compile Include="PatronOffer.cs" />
     <Compile Include="PlayerAchiveData.cs" />
     <Compile Include="PageInfo.cs" />
+    <Compile Include="PlayerFlag.cs" />
     <Compile Include="PlayerGroupParticipationFlags.cs" />
     <Compile Include="PlayerUnArchive.cs" />
     <Compile Include="PopupManagerInfo.cs" />
