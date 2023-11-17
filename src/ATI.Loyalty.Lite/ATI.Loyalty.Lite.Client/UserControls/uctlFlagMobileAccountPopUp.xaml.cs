@@ -79,17 +79,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ClientManager.logEvent(LogLevel.ERROR, "Error in UserControl_Loaded -->" + ex.Message);
             }
         }
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                UIHelper.RemoveComponent(this.Parent);
-            }
-            catch (Exception ex)
-            {
-                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlFlagMobileAccountPopUp btnCancel_Click -->" + ex.Message);
-            }
-        }
+        
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
             try
