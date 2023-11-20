@@ -18,8 +18,14 @@
 
     <!-- jQuery -->
     <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
-    <!-- jQuery UI 1.11.4 -->
-    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>    
+    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function ()
+        {
+            $("#ctl00_ifModalContent2", window.parent.document).attr('style', 'min-height:100px!important;height:100px!important')
+        });
+    </script>
 </head>
 <body>
     <form id="form1" runat="server">
