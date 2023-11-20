@@ -5725,7 +5725,7 @@ namespace ATI.Loyalty.Lite.Service
             DataSet result = null;
             try
             {
-                result = ATILoyaltyLiteDataAccess.GetPlayerFlagsDetail(playerid, flagTypeId, fetchHistory);
+                result = _dataAccessLayer.GetPlayerFlagsDetail(playerid, flagTypeId, fetchHistory);
             }
             catch (Exception ex)
             {

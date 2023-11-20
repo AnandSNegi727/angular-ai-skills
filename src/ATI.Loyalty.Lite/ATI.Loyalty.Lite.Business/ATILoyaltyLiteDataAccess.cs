@@ -10877,7 +10877,7 @@ namespace ATI.Loyalty.Lite.Business
             return flagTypeId;
         }
 
-        public static DataSet GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory)
+        public DataSet GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory)
         {            
             DataSet dsPlayerFlagDetails = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
