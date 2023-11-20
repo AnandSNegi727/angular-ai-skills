@@ -123,6 +123,7 @@ namespace ATI.Loyalty.Lite.Client.Utilities
         public const string ViewPlayerGroups = @"Usercontrols\uctlPlayerGroups.xaml";
         public const string PlayerGroupsFlagTypePopup = @"Usercontrols\uctlFlagPlayerGroupParticipationTypePopup.xaml";
         public const string ContactVerificationPopup = @"Usercontrols\uctlContactVerification.xaml";
+        public const string MobileAccountPopup =  @"Usercontrols\uctlFlagMobileAccountPopUp.xaml";
         /// <summary>
         /// The player frozen account
         /// </summary>

@@ -10876,6 +10876,34 @@ namespace ATI.Loyalty.Lite.Business
             }
             return flagTypeId;
         }
+
+        public DataSet GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory)
+        {            
+            DataSet dsPlayerFlagDetails = new DataSet();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerFlagType_sel");
+            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerid);
+            db.AddInParameter(dbCommand, "@FlagTypeID", DbType.Int64, flagTypeId);
+            db.AddInParameter(dbCommand, "@PlayerHistoryFlag", DbType.Boolean, fetchHistory);
+            try
+            {
+                dsPlayerFlagDetails = db.ExecuteDataSet(dbCommand);                
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);                
+            }
+            return dsPlayerFlagDetails;
+        }
+
+
         # endregion
 
         #region Address

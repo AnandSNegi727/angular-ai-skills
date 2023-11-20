@@ -491,6 +491,6 @@ namespace ATI.Loyalty.Lite.Business.Interface
         bool CheckTempAccount(long PlayerID);
         bool CheckTempAddressFlag(long PlayerID);
         long GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID);
-
+        DataSet GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory);
     }
 }

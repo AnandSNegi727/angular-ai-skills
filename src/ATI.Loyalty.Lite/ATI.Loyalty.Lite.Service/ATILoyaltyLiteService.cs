@@ -5713,6 +5713,34 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         /// <summary>
+        /// Get the player flag details.
+        /// </summary>
+        /// <param name="playerid"></param>
+        /// <param name="flagTypeId"></param>
+        /// <param name="fetchHistory"></param>
+        /// <returns></returns>
+        [OperationBehavior]
+        public DataSet GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory)
+        {
+            DataSet result = null;
+            try
+            {
+                result = _dataAccessLayer.GetPlayerFlagsDetail(playerid, flagTypeId, fetchHistory);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return result;
+        }
+
+        /// <summary>
         /// Prs the get entry activation fail message.
         /// </summary>
         /// <param name="universalPlayerId">The universal player identifier.</param>

@@ -458,6 +458,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// The view kiosk promotion permission
         /// </summary>
         private const string SC_VIEWPLAYERGROUPSTAB = "SC_VIEWPLAYERGROUPSTAB";
+        /// <summary>
+        /// MobileAccount flag
+        /// </summary>
+        private const string MobileAccount = "MobileAccount";
         #endregion
 
 
@@ -2696,6 +2700,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 btnNA.Visibility = doNotArchived ? Visibility.Visible : Visibility.Collapsed;
                 var flagNames = _clientManager.GetPlayerFlagNames(PlayerID);
                 brdMergeError.Visibility = flagNames.Any(x => x.Equals(GlobalConstants.MergeErrorFlag, StringComparison.InvariantCultureIgnoreCase)) ? Visibility.Visible : Visibility.Collapsed;
+                btnMA.Visibility = flagNames.Any(x => x.Equals(MobileAccount, StringComparison.InvariantCultureIgnoreCase)) ? Visibility.Visible : Visibility.Collapsed;
 
                 DataSet dsPropDap = _clientManager.GetDapPlan(PlayerID);                
                 PlayerEnrollmentInfo lstPlayerInfo = _clientManager.GetPlayerInfo(PlayerID);
@@ -3973,6 +3978,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             ClientManager.PlayerGroupParticipationFlags = _participationFlags.Where(x => x.IsEarner.HasValue && x.IsEarner.Value).ToList();
             Show_UserControl(UIHelper.PlayerGroupsFlagTypePopup);
+        }        
+
+        private void MA_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            Show_UserControl(UIHelper.MobileAccountPopup);
         }
     }
 }
