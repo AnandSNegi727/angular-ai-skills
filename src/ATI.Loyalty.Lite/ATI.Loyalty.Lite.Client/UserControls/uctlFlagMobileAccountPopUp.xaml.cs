@@ -76,7 +76,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }            
             catch (Exception ex)
             {
-                ClientManager.logEvent(LogLevel.ERROR, "Error in UserControl_Loaded -->" + ex.Message);
+                ClientManager.logEvent(LogLevel.ERROR, "Error in UserControl_Loaded -->" + ex.ToString());
             }
         }
         
@@ -88,7 +88,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             catch (Exception ex)
             {
-                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlFlagMobileAccountPopUp CloseButton_Click -->" + ex.Message);
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlFlagMobileAccountPopUp CloseButton_Click -->" + ex.ToString());
             }
         }
     }
