@@ -2360,6 +2360,14 @@ namespace ATI.Loyalty.WebApp
             {
                 if (isValidated)
                 {
+                    if(GroupBenefitID == 0)
+                    {
+                        var cateringBenefits = ApiHelper.RestApiAccess.GetGroupCateringBenefits(masterGroupId);
+                        if(cateringBenefits != null && cateringBenefits.Any() == true)
+                        {
+                            GroupBenefitID = cateringBenefits.FirstOrDefault().GroupBenefitID;
+                        }
+                    }
                     GroupCateringBenefits groupCateringBenefits = new GroupCateringBenefits();
                     groupCateringBenefits.CateringTypeID = Convert.ToInt16(ddlCateringType.SelectedValue);
                     groupCateringBenefits.VenueID = Convert.ToInt16(ddlVenue.SelectedValue);
@@ -2581,6 +2589,14 @@ namespace ATI.Loyalty.WebApp
             {
                 if (isValidated)
                 {
+                    if (GroupBenefitID == 0)
+                    {
+                        var transportationBenefits = ApiHelper.RestApiAccess.GetGroupTransportationBenefits(masterGroupId);
+                        if (transportationBenefits != null && transportationBenefits.Any() == true)
+                        {
+                            GroupBenefitID = transportationBenefits.FirstOrDefault().GroupBenefitID;
+                        }
+                    }
                     GroupTransportationBenefits groupTransportationBenefits = new GroupTransportationBenefits();
                     groupTransportationBenefits.TransportationTypeID = Convert.ToInt16(ddlTransportationType.SelectedValue);
                     groupTransportationBenefits.VendorID = Convert.ToInt16(ddlVendor.SelectedValue);
@@ -2825,6 +2841,14 @@ namespace ATI.Loyalty.WebApp
             {
                 if (isValidated)
                 {
+                    if (GroupBenefitID == 0)
+                    {
+                        var otherBenefits = ApiHelper.RestApiAccess.GetGroupOtherBenefits(masterGroupId, SelectedBenefitId);
+                        if (otherBenefits != null && otherBenefits.Any() == true)
+                        {
+                            GroupBenefitID = otherBenefits.FirstOrDefault().GroupBenefitID;
+                        }
+                    }
                     GroupOtherBenefits groupOtherBenefits = new GroupOtherBenefits();
                     groupOtherBenefits.EventActivityName = txtEventActivities.Text;
                     groupOtherBenefits.BenefitID = SelectedBenefitId;
