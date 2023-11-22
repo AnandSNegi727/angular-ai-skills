@@ -56,7 +56,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <returns></returns>
         public override LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null)
         {
-            return LoginUser(UserName, Password, Domain, LocationID,IpAddress);
+            return LoginUser(UserName, Password, Domain, LocationID, corpProp, IpAddress);
         }
         private static IRepositoryHelper _helper
         {

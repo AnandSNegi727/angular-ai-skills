@@ -55,7 +55,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
             LoginResponse response = new LoginResponse { Success = false };
             try
             {
-                response = LoginUser(UserName, Password, Domain, LocationID,IpAddress);
+                response = LoginUser(UserName, Password, Domain, LocationID, corpProp, IpAddress);
 
                 if (response != null && response.Success)
                 {
