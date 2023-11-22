@@ -6708,6 +6708,30 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             return result;
         }
+
+
+        /// <summary>
+        /// Get the player status flag details.
+        /// </summary>
+        /// <param name="playerid"></param>
+        /// <param name="flagTypeId"></param>
+        /// <param name="fetchHistory"></param>
+        /// <returns></returns>
+        public List<PlayerFlag> GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory)
+        {
+            List<PlayerFlag> flagDetails = new List<PlayerFlag>();
+            try
+            {
+                var respone = ATILoyaltyLiteService.GetPlayerFlagsDetail(playerid, flagTypeId, fetchHistory);
+                flagDetails = ConversionHelper.ConvertDataTableToList<PlayerFlag>(respone.Tables[0]);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerFlagsDetail :: " + ex.ToString());
+            }
+            return flagDetails;
+        }
+
         /// <summary>
         /// Prs the get entry activation fail message.
         /// </summary>

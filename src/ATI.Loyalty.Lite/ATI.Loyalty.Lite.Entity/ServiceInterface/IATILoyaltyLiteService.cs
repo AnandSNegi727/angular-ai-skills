@@ -1713,6 +1713,14 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         long UpdatePlayerStatusFlags(PlayerStatusFlags playerStatusFlag);
 
         /// <summary>
+        /// Get the player flag details.
+        /// </summary>
+        /// <param name="playerStatusFlag">The player status flag.</param>
+        /// <returns></returns>
+        [OperationContract]
+        DataSet GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory);
+
+        /// <summary>
         /// Prs the get entry activation fail message.
         /// </summary>
         /// <param name="universalPlayerId">The universal player identifier.</param>

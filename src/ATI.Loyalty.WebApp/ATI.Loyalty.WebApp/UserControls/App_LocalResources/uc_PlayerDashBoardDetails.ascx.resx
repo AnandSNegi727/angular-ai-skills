@@ -228,6 +228,9 @@
   <data name="MergeErrorFlagMessage" xml:space="preserve">
     <value>Errors were encountered during the Merge/Unmerge, which can be seen in User Transaction/Player Transaction Log.\nYou can retry failed steps from UniMerge Application.</value>
   </data>
+  <data name="MobileAccount" xml:space="preserve">
+    <value>Mobile Account</value>
+  </data>
   <data name="NoContact" xml:space="preserve">
     <value>Do Not Contact</value>
   </data>

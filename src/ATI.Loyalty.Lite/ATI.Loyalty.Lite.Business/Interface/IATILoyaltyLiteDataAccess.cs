@@ -490,6 +490,7 @@ namespace ATI.Loyalty.Lite.Business.Interface
         DataSet GetIndentificationValidationCheck(long playerId);
         bool CheckTempAccount(long PlayerID);
         bool CheckTempAddressFlag(long PlayerID);
+        DataSet GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory);
         (long, decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID);
 
     }

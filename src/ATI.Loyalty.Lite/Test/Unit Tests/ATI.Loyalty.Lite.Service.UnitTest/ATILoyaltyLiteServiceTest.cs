@@ -2727,5 +2727,35 @@ namespace ATI.Loyalty.Test.Lite.Service
             //Assert
             Assert.AreEqual(0, result);
         }
+
+        [TestMethod]
+        public void GetPlayerFlagsDetail_Error()
+        {
+            //Set Up
+            (long, int, bool) param = (long.MaxValue, int.MaxValue, false);
+            _dataAccessLayer.Setup(fake => fake.GetPlayerFlagsDetail(It.IsAny<long>(), It.IsAny<int>(), It.IsAny<bool>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetPlayerFlagsDetail(param.Item1, param.Item2, param.Item3);
+
+            //Assert
+            Assert.IsNull(result);                                   
+        }
+
+        [TestMethod]
+        public void GetPlayerFlagsDetail_Success()
+        {
+            //Set Up
+            DataSet ret = new DataSet();
+            ret.Tables.Add(new DataTable());
+            _dataAccessLayer.Setup(fake => fake.GetPlayerFlagsDetail(It.IsAny<long>(), It.IsAny<int>(), It.IsAny<bool>())).Returns(ret);
+
+            //Act
+            var result = _sideCarService.GetPlayerFlagsDetail(1, 1, false);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Tables.Count > 0);            
+        }
     }
 }

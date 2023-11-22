@@ -12,6 +12,7 @@ using System.Data.Common;
 using ATI.Loyalty.Common.Shared;
 using System.Transactions;
 using ATI.Loyalty.Common.Shared.Utilities;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -36,6 +37,28 @@ namespace ATI.Loyalty.WebApp.Business
 
             return dsSysnc;
 
+        }
+
+        public List<PlayerFlag> GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory)
+        {
+            List<PlayerFlag> flagDetails = new List<PlayerFlag>();
+            DataSet dsPlayerFlagDetails = new DataSet();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerFlagType_sel");
+            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerid);
+            db.AddInParameter(dbCommand, "@FlagTypeID", DbType.Int64, flagTypeId);
+            db.AddInParameter(dbCommand, "@PlayerHistoryFlag", DbType.Boolean, fetchHistory);            
+            try
+            {
+                dsPlayerFlagDetails = db.ExecuteDataSet(dbCommand);
+                flagDetails = ConversionHelper.ConvertDataTableToList<PlayerFlag>(dsPlayerFlagDetails.Tables[0]);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return flagDetails;
         }
 
         public  long UpdatePlayerStatusFlags(PlayerStatusFlags playerStatusFlag)
