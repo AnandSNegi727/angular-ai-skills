@@ -213,13 +213,34 @@
   <data name="VOID" xml:space="preserve">
     <value>Void</value>
   </data>
-	<data name="VOID_COMP_HEADER" xml:space="preserve">
+  <data name="VOID_COMP_HEADER" xml:space="preserve">
     <value>VOID COMP</value>
   </data>
-	<data name="NON_COMP" xml:space="preserve">
+  <data name="NON_COMP" xml:space="preserve">
     <value>Non Comp</value>
   </data>
-	<data name="MSG_NON_COMP_VOID_SUCCESS" xml:space="preserve">
+  <data name="MSG_NON_COMP_VOID_SUCCESS" xml:space="preserve">
     <value>Non Comp voided successfully for Player {0}.</value>
+  </data>
+	<data name="LBL_COST_TO_PLAYER" xml:space="preserve">
+    <value>Cost To Player</value>
+  </data>
+	<data name="LBL_AMOUNT_TO_REDEEM" xml:space="preserve">
+    <value>Amount to Redeem</value>
+  </data>
+	<data name="LBL_REDEEM_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+	<data name="MSG_REDEEM_DESCRIPTION" xml:space="preserve">
+    <value>Do you want to Redeem Comp for Player Id {0}?</value>
+  </data>
+	<data name="NotApplicableText" xml:space="preserve">
+    <value>N/A</value>
+  </data>
+	<data name="REDEEM_COMP_HEADER" xml:space="preserve">
+    <value>REDEEM COMP</value>
+  </data>
+	<data name="MSG_TEMP_PLAYER_NOT_REDEEM" xml:space="preserve">
+    <value>Temporary player can not redeem comp</value>
   </data>
 </root>
