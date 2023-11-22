@@ -43,6 +43,7 @@ using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Ati.Buckets.Models.BO.CardPrint;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Shared.Entities;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -15963,9 +15964,11 @@ namespace ATI.Loyalty.Lite.Business
         }
 
 
-        public long GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
+        public (long, decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
         {
             long id = 0;
+            decimal amount = 0;
+
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand(USP_GroupTransactionToVoid_sel);
@@ -15974,7 +15977,16 @@ namespace ATI.Loyalty.Lite.Business
 
             try
             {
-                id = Convert.ToInt64(db.ExecuteScalar(dbCommand));
+                using (IDataReader reader = db.ExecuteReader(dbCommand))
+                {
+                    while (reader.Read())
+                    {
+                        id = reader.GetInt64(reader.GetOrdinal("TransactionID"));
+                        amount = reader.GetDecimal(reader.GetOrdinal("Amount"));
+                    }
+
+                    reader.Close();
+                }
             }
             catch (Exception ex)
             {
@@ -15986,7 +15998,7 @@ namespace ATI.Loyalty.Lite.Business
                 objErr.SourceType = LOYALTY_LITE;
                 LogError(objErr);
             }
-            return id;
+            return (id,amount);
         }
 
         #endregion

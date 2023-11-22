@@ -11234,12 +11234,14 @@ namespace ATI.Loyalty.Lite.Service
             return validResult;
         }
         [OperationBehavior]
-        long IATILoyaltyLiteService.GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
+        (long, decimal) IATILoyaltyLiteService.GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
         {
             long output = 0;
+            decimal amount = 0;
+
             try
             {
-                output = _dataAccessLayer.GetTransactionToVoid(GroupTransactionID, EBTransactionID);
+              (  output,amount) = _dataAccessLayer.GetTransactionToVoid(GroupTransactionID, EBTransactionID);
             }
             catch (Exception ex)
             {
@@ -11253,7 +11255,7 @@ namespace ATI.Loyalty.Lite.Service
                 };
                 _dataAccessLayer.LogError(objErr);
             }
-            return output;
+            return (output,amount);
         }
 
 

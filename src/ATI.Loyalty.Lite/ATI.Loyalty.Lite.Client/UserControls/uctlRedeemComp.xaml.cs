@@ -56,11 +56,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     return;
                 }
 
-                var totalCompValue = ClientManager.CurrentSelectedCompTransaction.CompAmount;
+                var totalCompValue = ClientManager.CurrentSelectedCompTransaction.CompAmount; //curent comp amount
                 var curSymbol = ClientManager.CurrentSelectedCompTransaction.CurrencySymbol;
-
-
-                decimal amountToRedeem = 0;
+                (long groupTransactioniId, decimal amount) = ClientManager.GetTransactionToVoid(null, ClientManager.CurrentSelectedCompTransaction.TransactionID);
+                amount = Math.Abs(amount);
+                if (groupTransactioniId >= 0)
+                    totalCompValue += amount;
+                decimal amountToRedeem = 0; //value to be redeemed
                 if (!string.IsNullOrEmpty(curSymbol)
                     && RedeemValueTextBox.Text.Contains(curSymbol))
                 {
@@ -71,10 +73,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     decimal.TryParse(RedeemValueTextBox.Text, out amountToRedeem);
                 }
 
-                var remainingCompValue = (totalCompValue - amountToRedeem);
+
+                decimal groupReversalAmount = amount - amountToRedeem > 0 ? amount - amountToRedeem : 0;
+                decimal bucketReversalAmount = 0;
+                if (groupReversalAmount > 0)
+                {
+                    bucketReversalAmount = totalCompValue - amount;
+                }
+                else
+                {
+                    bucketReversalAmount = totalCompValue - amountToRedeem;
+                }
+
+
                 var redeemComp = new CompIssueReversal()
                 {
-                    Amount = remainingCompValue,
+                    Amount = bucketReversalAmount,
                     BucketViewId = ClientManager.CurrentSelectedBucketViewId,
                     DefaultPropertyId = ClientManager.PropertyID,
                     InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.LoyaltyLite,
@@ -86,15 +100,38 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 };
 
                 var result = clientManager.RedeemComp(redeemComp);
-                if (result.Item1)
+
+                bool groupSuccess = true;
+                string groupmessage = string.Empty;
+
+                if (groupTransactioniId > 0)
+                {
+                    var groupredeem = new CompIssueReversal()
+                    {
+                        Amount = groupReversalAmount,
+                        BucketViewId = ClientManager.CurrentSelectedBucketViewId,
+                        DefaultPropertyId = ClientManager.PropertyID,
+                        InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.LoyaltyLite,
+                        OverrideTypeId = null,
+                        ParentTransactionId = groupTransactioniId,
+                        PlayerId = Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId),
+                        UserId = ClientManager.LoggedInUserId,
+                        TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem,
+                        GroupTranReversal = true
+                    };
+                    (groupSuccess, groupmessage) = clientManager.RedeemComp(groupredeem);
+
+                }
+                if (result.Item1 && groupSuccess)
                 {
                     RedeemPanel.Visibility = Visibility.Hidden;
-                    OverrideConfirmTextLabel.Text = string.Format("Comp {0} has been redeemed for {1} for Player Id {2}", compItem, string.IsNullOrWhiteSpace(RedeemActualValueTextBox.Text)?RedeemValueTextBox.Text:RedeemActualValueTextBox.Text, ClientManager.objPlayerSearch.UniversalPlayerId);
+                    OverrideConfirmTextLabel.Text = string.Format("Comp {0} has been redeemed for {1} for Player Id {2}", compItem, string.IsNullOrWhiteSpace(RedeemActualValueTextBox.Text) ? RedeemValueTextBox.Text : RedeemActualValueTextBox.Text, ClientManager.objPlayerSearch.UniversalPlayerId);
                     OverrideConfirmPanel.Visibility = Visibility.Visible;
                 }
                 else
                 {
-                    MessageBox.Show(result.Item2);
+                    string message = string.IsNullOrEmpty(groupmessage) ? (result.Item2) : (groupmessage);
+                    MessageBox.Show(message);
                 }
             }
             catch (Exception ex)
@@ -156,8 +193,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             compItem = playerTransactionDetail.CompItem;
             compValue = Decimal.Round(ClientManager.CurrentSelectedPlayerCompAmount, 2);
             RedeemTextLabel.Text = string.Format("Do you want to Redeem {0} for Player Id {1}?", playerTransactionDetail.CompItem, ClientManager.objPlayerSearch.UniversalPlayerId);
-            OfferValueTextBox.Text = ClientManager.CurrentSelectedCompTransaction.FormattedCompAmount;  //"$" + Decimal.Round(compValue, 2).ToString();
-            RedeemValueTextBox.Text = ClientManager.CurrentSelectedCompTransaction.FormattedCompAmount;  // "$" + Decimal.Round(compValue, 2).ToString();
+
+            if (compValue> ClientManager.CurrentSelectedCompTransaction.CompAmount)
+                RedeemTextLabel.Text += "This aslo includes the comp ammount issued from group shared balance.";
+            OfferValueTextBox.Text = ClientManager.CurrentSelectedCompTransaction.CurrencySymbol + compValue;  //"$" + Decimal.Round(compValue, 2).ToString();
+            RedeemValueTextBox.Text = ClientManager.CurrentSelectedCompTransaction.CurrencySymbol + compValue;  // "$" + Decimal.Round(compValue, 2).ToString();
 
             var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName == ClientManager.CurrentSelectedCompTransaction.Bucket).FirstOrDefault();
             if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric
@@ -275,12 +315,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (ClientManager.CurrentSelectedCompTransaction == null) return false;
             var curSymbol = ClientManager.CurrentSelectedCompTransaction.CurrencySymbol;
             int dataPrecision = ClientManager.CurrentSelectedCompTransaction.DataPrecision;
-            var compValue = ClientManager.CurrentSelectedCompTransaction.CompAmount;
+            var compValue = ClientManager.CurrentSelectedPlayerCompAmount;
             try
             {
 
                 var setPrecision = new NumberFormatInfo() { NumberDecimalDigits = dataPrecision };
-                string lblcompvalueMin = $"{curSymbol}{ Convert.ToDecimal(0.ToString("N", setPrecision)) }";
+                string lblcompvalueMin = $"{curSymbol}{Convert.ToDecimal(0.ToString("N", setPrecision))}";
                 string lblMax = $"{curSymbol}{compValue.ToString("N", setPrecision)}";
                 string errorMsg1 = "Must be a value between " + lblcompvalueMin + " and " + lblMax;
                 string errorMsg2 = string.Empty;
