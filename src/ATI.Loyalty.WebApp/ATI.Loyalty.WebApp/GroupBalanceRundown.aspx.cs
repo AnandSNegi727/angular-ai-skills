@@ -244,6 +244,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         private const string COMP_REDEEM_MSG = "Comp  has been redeemed for {0} for Player Id {1}";
+        private const string playerAmount = " This amount also includes the comp balance issued from player balance.";
 
         private readonly GroupManager _objManager = new GroupManager();
 
@@ -1172,7 +1173,10 @@ namespace ATI.Loyalty.WebApp
             {
 
                 lblRedeemCompItem.Text = string.Format(Localize("MSG_REDEEM_DESCRIPTION"), selectedRow.Cells[(int)RowIndex.UniversalPlayerID].Text);
-
+                if (transactionID > 0)
+                {
+                    lblRedeemCompItem.Text += playerAmount;
+                }
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowCompModalPopup('redeem', '" + Localize("REDEEM_COMP_HEADER") + "');", true);
                 pnlRedeemCompModalPopup.Update();
 

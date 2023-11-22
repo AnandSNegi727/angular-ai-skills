@@ -60,6 +60,7 @@ namespace ATI.Loyalty.WebApp
         private const string DAP = "DAP";
         private const string MERGEPLAYER = "MergePlayer";
         private const string COMP_REDEEM_MSG = "Comp {0} has been redeemed for {1} for Player Id {2}";
+        private const string sharedAmountmsg = " This amount also includes the comp balance issued from group shared balance.";
         private static Dictionary<int, bool> dictBucketViewIsCompMapping = new Dictionary<int, bool>();
         private GroupPermissionInfo objGroupPermission;
         IExclusionManager _exclusionManager;
@@ -812,6 +813,8 @@ namespace ATI.Loyalty.WebApp
                         hdnTransactionID.Value = transactionID.ToString();
                         hdnRedeemCompItem.Value = detail.FirstOrDefault().CompItem;
                         lblRedeemCompItem.Text = string.Format(Localize("MSG_REDEEM_DESCRIPTION"), detail.FirstOrDefault().CompItem, UniversalPlayerID);
+                        if (GroupTransactionId > 0)
+                            lblRedeemCompItem.Text += sharedAmountmsg;
                         txtrCompValue.Text = lblCompValue.ToolTip;
                         txtAmounttoRedeem.Text = lblCompValue.ToolTip;
                         if (_isNumericBucket && lblActualCompValue.ToolTip != Localize("NotApplicableText"))
