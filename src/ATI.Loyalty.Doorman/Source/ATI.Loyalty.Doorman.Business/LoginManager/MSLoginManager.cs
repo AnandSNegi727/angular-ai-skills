@@ -19,7 +19,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <summary>
         /// The employee identifier attribute
         /// </summary>
-        private readonly String _employeeIDAttribute = "employeeID";
+        private string _employeeIDAttribute = "employeeID";
         /// <summary>
         /// The basichttpbinding activity
         /// </summary>
@@ -36,8 +36,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// </summary>
         public MSLoginManager()
         {
-            SafeData data = new SafeData();
-            _employeeIDAttribute = data.SafeString(_config.GetConfigPropDetailValue(DoormanConstants.EmployeeIDAttributeConfigName));
+            
         }
         #endregion
 
@@ -51,7 +50,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="LocationID">The location identifier.</param>
         /// <param name="IpAddress"></param>
         /// <returns></returns>
-        public override LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string IpAddress = null)
+        public override LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null)
         {
             LoginResponse response = new LoginResponse { Success = false };
             try
@@ -62,14 +61,14 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
                 {
                     string aCSCID = string.Empty;
 
-                    string activityURL = _config.GetConfigPropDetailValue(DoormanConstants.PlayerActivityServiceURLConfigName);
+                    string activityURL = _config.GetConfigPropDetailValue(DoormanConstants.PlayerActivityServiceURLConfigName, corpProp);
 
                     using (ActivityService.ActivityClient client = new ActivityService.ActivityClient(BASICHTTPBINDING_ACTIVITY, activityURL))
                     {
-                        if (_config.UserSecurityEnabled())
+                        if (_config.UserSecurityEnabled(corpProp))
                         {
-                            client.ClientCredentials.UserName.UserName = _config.AuthUserName();
-                            client.ClientCredentials.UserName.Password = _config.AuthPassword();
+                            client.ClientCredentials.UserName.UserName = _config.AuthUserName(corpProp);
+                            client.ClientCredentials.UserName.Password = _config.AuthPassword(corpProp);
                         }
 
                         aCSCID = client.getAcscEnteredBy(G1, response.EmployeeNumber);
@@ -95,13 +94,15 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <summary>
         /// Gets the employee number.
         /// </summary>
-        /// <param name="helper">The helper.</param>
-        /// <param name="employeeNumber">The employee number.</param>
+        /// <param name="helper"></param>
+        /// <param name="corpProp"></param>
+        /// <param name="employeeNumber"></param>
         /// <returns></returns>
-        protected override bool GetEmployeeNumber(IADSHelper helper, out int employeeNumber)
+        protected override bool GetEmployeeNumber(IADSHelper helper, string corpProp, out int employeeNumber)
         {
             employeeNumber = 0;
-
+            SafeData data = new SafeData();
+            _employeeIDAttribute = data.SafeString(_config.GetConfigPropDetailValue(DoormanConstants.EmployeeIDAttributeConfigName, corpProp));
             var empStr = helper.GetAttribute(_employeeIDAttribute);
             if (!int.TryParse(empStr, out employeeNumber))
                 return false;

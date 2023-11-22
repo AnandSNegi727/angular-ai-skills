@@ -8,8 +8,8 @@ namespace ATI.Gateways.IPlayerInfoGateway
 {
     public interface IPlayerInfoGateway
     {
-        IPlayerExcludedInfo IsPlayerExcluded(string propertyId, string playerId);
+        IPlayerExcludedInfo IsPlayerExcluded(string propertyId, string playerId, string corpProp);
         IPlayerExcludedInfo IsPlayerExcluded(IPlayerStopInfo[] stopInfo);
-        IPlayerStopList GetPlayerStops(string propertyId, string playerId);
+        IPlayerStopList GetPlayerStops(string propertyId, string playerId, string corpProp);
     }
 }

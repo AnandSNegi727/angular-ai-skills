@@ -30,11 +30,11 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
                 return ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>();
             }
         }
-        public RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)
+        public RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp)
         {
             var response = new RedeemResponse { Success = true };
 
-            long responseCode = Redeem(redeemRequest, adjustmentRequest);
+            long responseCode = Redeem(redeemRequest, adjustmentRequest, corpProp);
 
             if (responseCode == DoormanConstants.SingleTransactionLimitReached)
             {
@@ -62,7 +62,7 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             return response;
         }
 
-        public override long Redeem(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)
+        public override long Redeem(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp)
         {
             _logger.LogMessage(LogLevel.Info, "Redeem Doorman Entry Called", redeemRequest.PlayerId, redeemRequest.DoormanId);
 
@@ -72,7 +72,7 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             {
                 if (!redeemRequest.IsFreeEntry && adjustmentRequest.BucketId > 0)
                 {
-                  var response = ReedemBucketEntry(redeemRequest, adjustmentRequest);
+                  var response = ReedemBucketEntry(redeemRequest, adjustmentRequest, corpProp);
                     
                     if (response == null) { return returnCode = -16; } else { TransactionId = response; }
                 }
@@ -129,13 +129,13 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             return returnCode;
         }
 
-        private Int64? ReedemBucketEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)        {
-
+        private Int64? ReedemBucketEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp)        
+        {
             var user = db.GetLoginDetails(adjustmentRequest.Domain, adjustmentRequest.UserId);
             var userId = Convert.ToInt64(user.Tables[0].Rows[0]["UserId"]);
 
             Config objConfig = new Config();
-            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);
 
             ADSHelperFactory factory = new ADSHelperFactory(_helper.DbConnectionString);
             var helper = factory.Create(adjustmentRequest.Domain);
@@ -183,13 +183,13 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             return transactionId;
         }
 
-        public Int64? VoidDoormanEntry(AdjustmentRequests adjustmentRequest)
+        public Int64? VoidDoormanEntry(AdjustmentRequests adjustmentRequest, string corpProp)
         {
             var user = db.GetLoginDetails(adjustmentRequest.Domain, adjustmentRequest.UserId);
             var userId = Convert.ToInt64(user.Tables[0].Rows[0]["UserId"]);
 
             Config objConfig = new Config();
-            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);
 
             var voidcomp = new CompIssueReversal()
             {

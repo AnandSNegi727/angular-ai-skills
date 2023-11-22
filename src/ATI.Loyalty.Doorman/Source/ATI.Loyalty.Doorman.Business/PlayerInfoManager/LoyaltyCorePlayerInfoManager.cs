@@ -22,7 +22,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
 
         }
 
-        public override PlayerInfoResponse GetPlayerInfo(string universalPlayerID, long doormanId, string LoggedInUser = null)
+        public override PlayerInfoResponse GetPlayerInfo(string universalPlayerID, long doormanId, string corpProp, string LoggedInUser = null)
         {
             String convertedUniversalPlayerID = universalPlayerID;
             _logger.LogMessage(LogLevel.Info, String.Format("Get PlayerInfo Called: [{0}]  DoormanId: {1}", universalPlayerID, doormanId));
@@ -43,13 +43,13 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
             {
                 //Get the property
                 Config objConfig = new Config();
-                UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+                UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);
 
                 // lookup player using the converted number                
                 playerInfo = db.usp_UC_PL_LookupDoormanPlayer(convertedUniversalPlayerID, objProperty.PropertyID, doormanId);
                 playerInfo.IsAllowOverride = false;
 
-                playerInfo = UpdateExclusionInfo(playerInfo, universalPlayerID);
+                playerInfo = UpdateExclusionInfo(playerInfo, universalPlayerID, corpProp);
 
                 //Get count of entries redeemed already
                 playerInfo.EntriesRedeemed = db.usp_UC_PL_EntriesRedeemed_Get(doormanId, playerInfo.PlayerID);

@@ -54,7 +54,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="Domain">The domain.</param>
         /// <param name="LocationID">The location identifier.</param>
         /// <returns></returns>
-        public override LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string IpAddress = null)
+        public override LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null)
         {
             return LoginUser(UserName, Password, Domain, LocationID,IpAddress);
         }
@@ -72,8 +72,9 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="Password">The password.</param>
         /// <param name="Domain">The domain.</param>
         /// <param name="LocationID">The location identifier.</param>
+        /// <param name="corpProp">The corp prop.</param>
         /// <returns></returns>
-        protected override LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string IpAddress = null)
+        protected override LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null)
         {
             _logger.LogMessage(LogLevel.Info, USER_LOGIN_ATTEMPT);
             LoginResponse loginResponse = new LoginResponse();
@@ -84,7 +85,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
             
             //Get the property
             Config objConfig = new Config();
-            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings[CORP_PROP]);
+            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);
             if (objProperty == null)
                 objProperty = new UC_X_Property { PropertyID = 0 };
 
@@ -104,7 +105,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
                         hasOverridePermission = ValidateOverridePermission(groups);
                         hasVoidNonPlayTripPermission = ValidateVoidNonPlayTripPermission(groups);
 
-                        if (!GetEmployeeNumber(helper, out employeeNumber))
+                        if (!GetEmployeeNumber(helper, corpProp, out employeeNumber))
                         {
                             _logger.LogMessage(LogLevel.Info, UNABLE_TO_PARSE);
                             loginSuccess = false;

@@ -20,7 +20,7 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             db = ContainerUnity.Resolve<IDoormanDAL>();
         }
 
-        public virtual long Redeem(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)
+        public virtual long Redeem(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp)
         {
             _logger.LogMessage(LogLevel.Info, "Redeem Doorman Entry Called", redeemRequest.PlayerId, redeemRequest.DoormanId);
 

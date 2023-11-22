@@ -92,7 +92,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="Domain">The domain.</param>
         /// <param name="LocationID">The location identifier.</param>
         /// <returns></returns>
-        public abstract LoginResponse Login(string UserName, string Password, string Domain, long LocationID,string IpAddress = null);
+        public abstract LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null);
 
         /// <summary>
         /// Logins the user.
@@ -103,7 +103,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="LocationID">The location identifier.</param>
         /// <param name="IpAddress">The ip address.</param>
         /// <returns></returns>
-        protected virtual LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string IpAddress = null)
+        protected virtual LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null)
         {
             _logger.LogMessage(LogLevel.Info, USER_LOGIN_ATTEMPT);
             LoginResponse loginResponse = new LoginResponse();
@@ -113,7 +113,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
 
             //Get the property
             Config objConfig = new Config();
-            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);
             if (objProperty == null)
                 objProperty = new UC_X_Property { PropertyID = 0 };
 
@@ -128,7 +128,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
                 {
                     loginSuccess = ValidatePermission(groups);
                     hasOverridePermission = ValidateOverridePermission(groups);
-                    if (!GetEmployeeNumber(helper, out employeeNumber))
+                    if (!GetEmployeeNumber(helper, corpProp, out employeeNumber))
                     {
                         _logger.LogMessage(LogLevel.Info,UNABLE_TO_PARSE);
                         _logger.LogUserLogin(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
@@ -221,7 +221,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="helper">The helper.</param>
         /// <param name="employeeNumber">The employee number.</param>
         /// <returns></returns>
-        protected virtual bool GetEmployeeNumber(IADSHelper helper, out int employeeNumber)
+        protected virtual bool GetEmployeeNumber(IADSHelper helper, string corpProp, out int employeeNumber)
         {
             employeeNumber = 0;
             return true;

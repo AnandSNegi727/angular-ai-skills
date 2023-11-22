@@ -20,9 +20,10 @@ namespace ATI.Loyalty.Doorman.Common.ServiceContract
         /// <summary>
         /// Gets the application data.
         /// </summary>
+        /// <param name="corpProp"></param>
         /// <returns></returns>
         [OperationContract]
-        ApplicationData GetApplicationData();
+        ApplicationData GetApplicationData(string corpProp);
 
         /// <summary>
         /// Determines whether [is nine digit on].
@@ -40,20 +41,22 @@ namespace ATI.Loyalty.Doorman.Common.ServiceContract
         /// <param name="Password">The password.</param>
         /// <param name="Domain">The domain.</param>
         /// <param name="LocationID">The location identifier.</param>
+        /// <param name="corpProp">The Corp Prop</param>
         /// <param name="IpAddress">The ip address.</param>
         /// <returns></returns>
         [OperationContract]
-        LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string IpAddress = null);
+        LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null);
 
         /// <summary>
         /// Gets the player information.
         /// </summary>
         /// <param name="PlayerID">The player identifier.</param>
         /// <param name="doormanID">The Doorman identifier.</param>
+        /// <param name="corpProp">The Corp Prop</param>
         /// <param name="LoggedInUser">The logged in user.</param>
         /// <returns></returns>
         [OperationContract]
-        PlayerInfoResponse GetPlayerInfo(string PlayerID, long doormanID, string LoggedInUser = null);
+        PlayerInfoResponse GetPlayerInfo(string PlayerID, long doormanID, string corpProp, string LoggedInUser = null);
 
         /// <summary>
         /// Gets the guest information.
@@ -61,17 +64,20 @@ namespace ATI.Loyalty.Doorman.Common.ServiceContract
         /// <param name="primaryUPlayerID">The primary u player identifier.</param>
         /// <param name="guestUPlayerID">The guest u player identifier.</param>
         /// <param name="doormanID">The Doorman identifier.</param>
+        /// <param name="corpProp">The Corp Prop</param>
         /// <returns></returns>
         [OperationContract]
-        PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long doormanID);
+        PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long doormanID, string corpProp);
 
         /// <summary>
         /// Redeems the Doorman entry.
         /// </summary>
         /// <param name="RedeemRequest">The redeem request.</param>
+        /// <param name="adjustmentRequest">The adjustment request.</param>
+        /// <param name="corpProp">The Corp Prop</param>
         /// <returns></returns>
         [OperationContract]
-        RedeemResponse RedeemDoormanEntry(RedeemRequest RedeemRequest, AdjustmentRequests adjustmentRequest);
+        RedeemResponse RedeemDoormanEntry(RedeemRequest RedeemRequest, AdjustmentRequests adjustmentRequest, string corpProp);
 
 
         /// <summary>
@@ -130,7 +136,14 @@ namespace ATI.Loyalty.Doorman.Common.ServiceContract
         [OperationContract]
         void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false);
 
+        /// <summary>
+        /// Void Doorman Entry
+        /// </summary>
+        /// <param name="adjustmentRequest">The adjustment request</param>
+        /// <param name="overrideInfo">The override info</param>
+        /// <param name="corpProp">The corp prop</param>
+        /// <returns></returns>
         [OperationContract]
-        bool VoidDoormanEntry(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo);
+        bool VoidDoormanEntry(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo, string corpProp);
     }
 }

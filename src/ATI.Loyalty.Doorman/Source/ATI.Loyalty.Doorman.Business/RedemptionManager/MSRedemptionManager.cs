@@ -19,24 +19,24 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
 
         }
 
-        public RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)
+        public RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp)
         {
             RedeemResponse response = new RedeemResponse { Success = false };
             try
             {
                 _logger.LogMessage(LogLevel.Info, "issuePlayerComp service called.", redeemRequest.PlayerId, redeemRequest.DoormanId);
 
-                string compServiceURL = _config.GetConfigPropDetailValue(DoormanConstants.PlayerCompServiceURLConfigName);
+                string compServiceURL = _config.GetConfigPropDetailValue(DoormanConstants.PlayerCompServiceURLConfigName, corpProp);
                 //string compServiceURL = _config.GetConfigValue(DoormanConstants.PlayerCompServiceURLConfigName);
 
                 if (!string.IsNullOrWhiteSpace(compServiceURL))
                 {
                     using (PlayerCompService.PlayerCompServiceClient client = new PlayerCompService.PlayerCompServiceClient("BasicHttpBinding_PlayerCompService", compServiceURL))
                     {
-                        if (_config.UserSecurityEnabled())
+                        if (_config.UserSecurityEnabled(corpProp))
                         {
-                            client.ClientCredentials.UserName.UserName = _config.AuthUserName();
-                            client.ClientCredentials.UserName.Password = _config.AuthPassword();
+                            client.ClientCredentials.UserName.UserName = _config.AuthUserName(corpProp);
+                            client.ClientCredentials.UserName.Password = _config.AuthPassword(corpProp);
                         }
 
                         List<DoormanLocation> location = _config.GetDoormanDetail(redeemRequest.DoormanId);
@@ -89,7 +89,7 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
                             && compActionResponse.playerCompId != "0")
                         {
                             _logger.LogMessage(LogLevel.Info, "CompAction response Success", redeemRequest.PlayerId, redeemRequest.DoormanId);
-                            response.Success = Redeem(redeemRequest, adjustmentRequest) > 0;
+                            response.Success = Redeem(redeemRequest, adjustmentRequest, corpProp) > 0;
 
                             ATISerializer<c_playerCompAction> responseSerializer = new ATISerializer<c_playerCompAction>();
                             string resString = responseSerializer.Serialize(compActionResponse);
@@ -110,7 +110,7 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             return response;
         }
 
-        public Int64? VoidDoormanEntry(AdjustmentRequests adjustmentRequest)
+        public Int64? VoidDoormanEntry(AdjustmentRequests adjustmentRequest, string corpProp)
         {
             throw new NotImplementedException();
         }
