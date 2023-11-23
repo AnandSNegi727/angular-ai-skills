@@ -195,7 +195,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             RedeemTextLabel.Text = string.Format("Do you want to Redeem {0} for Player Id {1}?", playerTransactionDetail.CompItem, ClientManager.objPlayerSearch.UniversalPlayerId);
 
             if (compValue> ClientManager.CurrentSelectedCompTransaction.CompAmount)
-                RedeemTextLabel.Text += "This aslo includes the comp ammount issued from group shared balance.";
+                RedeemTextLabel.Text += "This aslo includes the comp amount issued from group shared balance.";
             OfferValueTextBox.Text = ClientManager.CurrentSelectedCompTransaction.CurrencySymbol + compValue;  //"$" + Decimal.Round(compValue, 2).ToString();
             RedeemValueTextBox.Text = ClientManager.CurrentSelectedCompTransaction.CurrencySymbol + compValue;  // "$" + Decimal.Round(compValue, 2).ToString();
 
