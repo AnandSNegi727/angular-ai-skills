@@ -71,8 +71,8 @@
     <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-34-Daily\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Authentication, Version=15.1.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.15.1.0-2\lib\netstandard2.0\ATI.Loyalty.Common.Authentication.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Authentication, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-8-Daily\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Bus, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Common.Bus.dll</HintPath>
@@ -498,6 +498,11 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="ATI.Loyalty.Doorman.Common.Entity.ApplicationData.datasource" />
+    <None Include="ATI.Loyalty.Doorman.Common.Entity.LoginResponse.datasource" />
+    <None Include="ATI.Loyalty.Doorman.Common.Entity.OverrideInfo.datasource" />
+    <None Include="ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse.datasource" />
+    <None Include="ATI.Loyalty.Doorman.Common.Entity.RedeemResponse.datasource" />
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <!--<None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.ApplicationData.datasource" />
@@ -510,22 +515,6 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <AppDesigner Include="Properties\" />
-    <None Include="Service References\DoormanService\DoormanService.wsdl" />
-    <None Include="Service References\DoormanService\DoormanService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DoormanService\DoormanService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DoormanService\DoormanService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DoormanService\DoormanService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DoormanService\DoormanService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\background.png">
@@ -567,6 +556,22 @@
     <Content Include="Assets\buttonUp_on.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Include="Service References\DoormanService\DoormanService1.wsdl" />
+    <None Include="Service References\DoormanService\item.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DoormanService\item1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DoormanService\item2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DoormanService\item3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DoormanService\item4.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\DoormanService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>

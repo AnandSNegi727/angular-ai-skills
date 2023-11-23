@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://localhost:9917/DoormanService?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Enums" />
+  <xs:import schemaLocation="http://localhost:5003/?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Enums" />
   <xs:complexType name="ApplicationData">
     <xs:complexContent mixed="false">
       <xs:extension base="tns:BaseResponse">
@@ -119,6 +119,7 @@
           <xs:element minOccurs="0" name="ExclusionType" type="xs:int" />
           <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="FreeEntry" type="xs:boolean" />
+          <xs:element minOccurs="0" name="GroupMasterID" nillable="true" type="xs:int" />
           <xs:element minOccurs="0" name="IsAllowOverride" type="xs:boolean" />
           <xs:element minOccurs="0" name="IsExcluded" type="xs:boolean" />
           <xs:element minOccurs="0" name="IsPlayerArchive" type="xs:boolean" />
@@ -194,6 +195,7 @@
       <xs:element minOccurs="0" name="BucketId" type="xs:int" />
       <xs:element minOccurs="0" name="BucketViewId" type="xs:int" />
       <xs:element minOccurs="0" name="Domain" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GroupMasterID" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PlayerId" type="xs:long" />
       <xs:element minOccurs="0" name="TransactionId" type="xs:long" />
