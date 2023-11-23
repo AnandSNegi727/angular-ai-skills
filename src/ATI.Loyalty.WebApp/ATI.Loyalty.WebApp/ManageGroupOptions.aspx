@@ -464,7 +464,7 @@
                                         <div class="row">
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text="Event Activities" Visible="true" />
-                                                <asp:TextBox ID="txtEventActivities" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtEventActivities" runat="server" CssClass="form-control form-control-sm" MaxLength="128"></asp:TextBox>
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:LOCATION%>' Visible="true" />
