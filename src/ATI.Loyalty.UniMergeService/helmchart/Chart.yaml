@@ -1,0 +1,10 @@
+apiVersion: v2
+name: loyaltyunimergeservice
+description: A Helm chart for loyaltyunimergeservice.
+type: application
+
+# Semantic versioning 2 required
+## MAJOR.MINOR.PATCH
+version: 0.1.0
+
+appVersion: "1.16.0"

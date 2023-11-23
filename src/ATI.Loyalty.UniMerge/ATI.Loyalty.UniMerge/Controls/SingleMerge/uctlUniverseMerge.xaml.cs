@@ -122,14 +122,14 @@ namespace UniMerge.Controls.SingleMerge
 
             this.ShowInTaskbar = false;
 
-            DisplayNames BucketDisplayName = new DisplayNames();
+            UniMerge.Entities.DisplayNames BucketDisplayName = new UniMerge.Entities.DisplayNames();
 
             Dispatcher.Invoke(DispatcherPriority.Normal, (Action)(
                 () =>
                 {
                     try
                     {
-                        BucketDisplayName = _serviceClient.GetBucketDisplayName();
+                        BucketDisplayName = UniMerge.Entities.DisplayNames.CastDisplayNamesToClientInstance(_serviceClient.GetBucketDisplayName());
                     }
                     catch (Exception ex)
                     {

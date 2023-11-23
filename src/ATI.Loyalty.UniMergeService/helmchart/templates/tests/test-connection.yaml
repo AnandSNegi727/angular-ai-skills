@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "loyaltyunimergeservice.fullname" . }}-test-connection"
+  labels:
+    {{- include "loyaltyunimergeservice.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['{{ include "loyaltyunimergeservice.fullname" . }}:{{ .Values.service.port }}']
+  restartPolicy: Never

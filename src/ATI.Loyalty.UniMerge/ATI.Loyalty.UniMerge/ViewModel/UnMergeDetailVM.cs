@@ -750,7 +750,7 @@ namespace UniMerge.ViewModel
             {
                 try
                 {
-                    App.SingleMerge = new SingleMergeDetail();
+                    App.SingleMerge = new UniMerge.Entities.SingleMergeDetail();
                     MergeEnquiryHistory mergeEnquiryHistory = param as MergeEnquiryHistory;
                     App.SingleMerge.MergeEnquirySessionId = mergeEnquiryHistory.MergeEnquirySessionId;
 

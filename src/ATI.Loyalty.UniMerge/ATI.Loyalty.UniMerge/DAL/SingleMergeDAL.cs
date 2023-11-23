@@ -66,9 +66,9 @@ namespace UniMerge.DAL
         /// </summary>
         /// <param name="UniversalPlayerID">The universal player identifier.</param>
         /// <returns></returns>
-        public PlayerInfo FindPlayer(string UniversalPlayerID)
+        public UniMerge.Entities.PlayerInfo FindPlayer(string UniversalPlayerID)
         {
-            PlayerInfo info = new PlayerInfo();
+            UniMerge.Entities.PlayerInfo info = new UniMerge.Entities.PlayerInfo();
             info.UniversalPlayerId = UniversalPlayerID;
             try
             {
