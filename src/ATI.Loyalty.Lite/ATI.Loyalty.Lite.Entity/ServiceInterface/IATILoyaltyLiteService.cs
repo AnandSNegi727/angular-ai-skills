@@ -3204,7 +3204,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         PlayerValid IsPlayerValid(long? PlayerId, string UniversalPlayerId);
 
         [OperationContract]
-        long GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID);
+        (long, decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID);
 
     }
 }

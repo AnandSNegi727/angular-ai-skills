@@ -11568,18 +11568,19 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return result;
         }
 
-        public  static long  GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
+        public  static (long, decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
         {
             long result = 0;
+            decimal amount = 0;
             try
             {
-                result = ATILoyaltyLiteService.GetTransactionToVoid(GroupTransactionID,EBTransactionID);
+                (result,amount) = ATILoyaltyLiteService.GetTransactionToVoid(GroupTransactionID,EBTransactionID);
             }
             catch (Exception ex)
             {
                 logEvent(LogLevel.ERROR, "Error in Client Manager GetTransactionToVoid :: " + ex.ToString());
             }
-            return result;
+            return (result,amount);
         }
 
         public List<Group> GetGroups(GroupFilter groupFilter)

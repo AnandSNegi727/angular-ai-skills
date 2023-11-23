@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using ATI.Loyalty.Rewards.DAL;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Entity;
@@ -148,9 +146,10 @@ namespace BUSINESS.DAL
         }
 
 
-        public long GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
+        public (long,decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
         {
             long transactionId = -1;
+            decimal amount = 0;
             DbCommand dbCommand = db.GetStoredProcCommand("[Groups].[usp_GroupTransactionToVoid_sel]");
 
             db.AddInParameter(dbCommand, "@GroupTransactionID", DbType.Int64, GroupTransactionID);
@@ -162,6 +161,7 @@ namespace BUSINESS.DAL
                     while (reader.Read())
                     {
                         transactionId = reader.GetInt64(reader.GetOrdinal("TransactionID"));
+                        amount = reader.GetDecimal(reader.GetOrdinal("Amount"));
                     }
 
                     reader.Close();
@@ -175,7 +175,7 @@ namespace BUSINESS.DAL
                 transactionId = -1;
             }
 
-            return transactionId;
+            return (transactionId,amount);
         }
     }
 }

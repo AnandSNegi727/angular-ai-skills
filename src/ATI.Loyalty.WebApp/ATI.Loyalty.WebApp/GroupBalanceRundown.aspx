@@ -79,6 +79,47 @@
                 $('#voidCompModalPopup').modal('hide');
             }
         }
+    function allowOnlyDecimal(object, e) {
+            var regex = new RegExp("^[0-9\.]+$");
+            var str = String.fromCharCode(!e.charCode ? e.which : e.charCode);
+            if (regex.test(str)) {
+                return true;
+            }
+            e.preventDefault();
+            return false;
+        }
+    function ActualAmountToRedeem(e) {
+            if ($("#lblActualIssueCompValue").length > 0 && $("#lblActualIssueCompValue").text().length > 0 && e.value.length > 0 && e.value != ".") {
+                var numericCurrencySymbol = $.trim($("#hdnRedeemNumericCurrency").val());
+                var numericDataPrecision = $.trim($("#hdnRedeemDataPrecision").val());
+                var numericCoversionRate = $.trim($("#hdnRedeemCoversionRate").val());
+                var amount = parseFloat(e.value) * parseFloat(numericCoversionRate);
+                var param = "{'currency': '" + numericCurrencySymbol + "','amount': '" + amount + "','precision': '" + numericDataPrecision + "'}";
+                try {
+                    $.ajax({
+                        type: "POST",
+                        url: 'DashboardPlayerTransaction.aspx/GetFormattedAmount',
+                        data: param,
+                        contentType: "application/json; charset=utf-8",
+                        dataType: "json",
+                        success: function (data) {
+                            if (data.d != null) {
+                                $('#lblActualAmountToRedeem').text(data.d);
+                            }
+                        }
+                    });
+                }
+                catch (e) {
+                }
+            }
+        }   
+ function formatedRedeemAmount(object) {
+            var curSymbol = $.trim($("#hdnRedeemCurSymbol").val());
+            if (curSymbol != ""
+                && object.value.indexOf(curSymbol) < 0) {
+                object.value = curSymbol + object.value;
+            }
+        }
     </script>
 </asp:Content>
 
@@ -131,7 +172,8 @@
                                                                     ActionVisible="false"
                                                                     OnNegetiveClicking   ="grid_GroupBalance_NegetiveClicking"
                                                                     OnRowDataBound="grid_GroupBalance_RowDataBound"
-                                                                    PositiveActionVisible="false" NegativeActionVisible="false"
+                                                                    PositiveActionVisible="false"
+                                                                    NegativeActionVisible="false" OnPositiveClicking ="grid_GroupBalance_RedeemClicking"
                                                                     OnPageIndexChanging="grid_GroupBalance_OnPageIndexChanging"
                                                                     EmptyDataText="<%$Resources:NOTRANSACTIONSFOUND %>"
                                                                     PageSize="10"
@@ -283,6 +325,83 @@
             </div>
         </div>
     </div>
+
+                        <%-- Model for redeem comp --%>
+
+                        <div id="redeemCompModalPopup" class="modal fade">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header  bg-info">
+                                    <h4 class="modal-title"></h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <asp:UpdatePanel runat="server" ID="pnlRedeemCompModalPopup" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <asp:Panel ID="redeemcomp" runat="server" Width="75%" Height="100%" Style="margin-left: 50px;">
+                                                    <div>
+                                                        <input type="hidden" id="hdnTransactionID" runat="server" />
+                                                        <input type="hidden" id="hdnRedeemCompItem" runat="server" />
+                                                        <input type="hidden" id="hdnGroupCompValue" runat="server" />
+                                                        <input type="hidden" id="hdnTranPropertyId" runat="server" />
+                                                        <input type="hidden" id="hdnSelectedUniversalPlayerId" runat="server" />
+                                                        <asp:Label ID="lblRedeemCompItem" runat="server"></asp:Label>
+                                                    </div>
+                                                    <table class="grid width-auto" style="margin-top: 30px; width: 100%">
+                                                        <tr>
+                                                            <td style="width: 150px;">
+                                                                <%=Localize("LBL_COST_TO_PLAYER") %>
+                                                            </td>
+                                                            <td>
+
+                                                                <div class="input-group">
+                                                                    <div class="input-group-prepend">
+                                                                        <asp:Label ID="lblActualIssueCompValue" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                                    </div>
+                                                                    <asp:TextBox ID="txtrCompValue" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" Enabled="false"></asp:TextBox>
+                                                                </div>
+                                                                <input type="hidden" id="hdnRedeemCurSymbol" runat="server" />
+                                                                <input type="hidden" id="hdnRedeemDataPrecision" runat="server" />
+                                                                <input type="hidden" id="hdnRedeemCompValue" runat="server" />
+                                                                <input type="hidden" id="hdnRedeemNumericCurrency" runat="server" />
+                                                                <input type="hidden" id="hdnRedeemCoversionRate" runat="server" />
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="width: 150px; padding-top: 20px;">
+                                                                <%=Localize("LBL_AMOUNT_TO_REDEEM") %>
+                                                            </td>
+                                                            <td style="padding-top: 20px;">
+                                                                <div class="input-group">
+                                                                    <div class="input-group-prepend">
+                                                                        <asp:Label ID="lblActualAmountToRedeem" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                                    </div>
+                                                                    <asp:TextBox ID="txtAmounttoRedeem" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" MaxLength="10" onfocusout="return formatedRedeemAmount(this);"
+                                                                        onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);" onkeyup="return ValidateDeciamlScale(this);" onchange="return ActualAmountToRedeem(this);"></asp:TextBox>
+                                                                </div>
+
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    <div align="left" style="padding-top: 5px">
+                                                        <asp:Label ID="lblRedeemError" runat="server" ForeColor="Red">
+                                                        </asp:Label>
+                                                    </div>
+                                                </asp:Panel>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <asp:Button ID="btnRedeemCancel" CssClass="btn btn-sm btn-secondary" runat="server" Text="<%$Resources:CANCEL %>" data-dismiss="modal" />
+                                            <asp:Button ID="btnRedeemOK" CssClass="btn btn-sm btn-info" runat="server" OnClick="btnRedeemOK_Click" Text="<%$Resources:LBL_REDEEM_OK %>" />
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </div>
+                        </div>
+                    </div>
 
     <asp:UpdatePanel runat="server" ID="upAlertMessage">
         <ContentTemplate>

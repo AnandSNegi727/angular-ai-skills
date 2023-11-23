@@ -22,6 +22,8 @@ using ATI.Loyalty.Lite.Client.ViewModel;
 using ATI.Loyalty.Common.Shared.Enum;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using TransactionType = ATI.Loyalty.Lite.Entity.Enums.TransactionType;
+using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
+
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
@@ -682,8 +684,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     return;
                 }
+
                 var selectedComps = (PlayerCompTransaction)this.CompTransactionsxamGrid.ActiveItem;
-                ClientManager.CurrentSelectedPlayerCompAmount = selectedComps.CompAmount;
+                (long groupTransactioniId, decimal amount) = ClientManager.GetTransactionToVoid(null, selectedComps.TransactionID);
+                var totalCompAmount= selectedComps.CompAmount;
+                if (groupTransactioniId > 0)
+                    totalCompAmount += Math.Abs(amount);
+               // ClientManager.CurrentSelectedCompTransaction.CompAmount = totalCompAmount;
+                ClientManager.CurrentSelectedPlayerCompAmount = totalCompAmount;
                 ClientManager.CurrentSelectedCompStatus = selectedComps.Status;
                 ClientManager.CurrentSelectedCompTransaction = selectedComps;
                 ClientManager.CurrentSelectedBucketViewId = ((BucketViewInfo)CmbBucketType.SelectedValue).Id;
@@ -909,7 +917,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             bool isGroupSuccess = true; string GroupMessage = string.Empty;
 
-            long groupTransactioniId = ClientManager.GetTransactionToVoid(null, selectedComps.TransactionID);
+            (long groupTransactioniId, decimal amount) = ClientManager.GetTransactionToVoid(null, selectedComps.TransactionID);
 
             if (groupTransactioniId > 0)
             {
@@ -928,7 +936,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     ReasonId = ClientManager.IsBucketFunctionEnabled ? ClientManager.ConfirmReasonCodeId : (long?)null,
                     Comments = ClientManager.IsBucketFunctionEnabled ? ClientManager.ValidateComments : string.Empty,
                     TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem,
-                    GroupTranReversal=true
+                    GroupTranReversal = true
                 };
 
                 (isGroupSuccess, GroupMessage, _) = ClientManager.VoidComp(voidGroupComp);
