@@ -418,17 +418,20 @@ namespace ATI.Loyalty.Doorman.Data.DAL
         /// <returns></returns>
         public ValidateResponse usp_UC_PL_ValidateDoormanPlayer(long doormanId, string universalPlayerId)
         {
-            ValidateResponse response = new ValidateResponse();
+            var response = new List<ValidateResponse>();
             DynamicParameters dynamicParameters = new DynamicParameters();
             dynamicParameters.Add("LoungeID", doormanId, DbType.Int64);
             dynamicParameters.Add("UniversalPlayerID", universalPlayerId, DbType.AnsiString);
 
             using (IDbConnection connection = _repositoryHelper.CreateDbConnection())
             {
-                response = _repositoryHelper.ExecuteScalar<ValidateResponse>(connection,
-                    "LNG.usp_UC_PL_ValidateLoungePlayer", dynamicParameters, commandType: CommandType.StoredProcedure);
+                response = _repositoryHelper.Query<ValidateResponse>(connection,
+                    "LNG.usp_UC_PL_ValidateLoungePlayer", dynamicParameters, commandType: CommandType.StoredProcedure)?.ToList();
             }
-            return response;
+            if (response.Count > 0)
+                return response[0];
+            else
+                return null;
         }
 
         /// <summary>
