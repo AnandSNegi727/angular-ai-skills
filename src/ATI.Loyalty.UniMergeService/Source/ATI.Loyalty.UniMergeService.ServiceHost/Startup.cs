@@ -23,7 +23,8 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
     public partial class Startup
     {          
         private const string LOCALHOST_URL_HTTP = @"http://localhost/";
-        private const string LOCALHOST_URL_HTTPS = @"https://localhost/";       
+        private const string LOCALHOST_URL_HTTPS = @"https://localhost/";
+        private const string SERVICE_VIRTUAL_DIRECTORY_PATH = "ServiceVirtualDirectoryPath";
 
         private readonly IConfiguration _configuration;
         private Serilog.ILogger Logger { get; set; }
@@ -47,20 +48,20 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
             else if (env.IsProduction())
             {
                 app.UseHsts();
-            }            
+            }
 
-            #region Add WCF Services           
+            #region Add WCF Services 
+
+            var ServiceVirtualDirectoryPath = _configuration.GetSection(SERVICE_VIRTUAL_DIRECTORY_PATH).Value.ToString();
 
             app.UseServiceModel(serviceBuilder =>
             {
+                string ServiceUrl = $"{LOCALHOST_URL_HTTPS}{ServiceVirtualDirectoryPath}/";
                 serviceBuilder.AddService<UniMergeWebService>((serviceOptions) =>
-                {
-                    serviceOptions.BaseAddresses.Add(new Uri(LOCALHOST_URL_HTTP));
-                    serviceOptions.BaseAddresses.Add(new Uri(LOCALHOST_URL_HTTPS));
+                {                    
+                    serviceOptions.BaseAddresses.Add(new Uri(ServiceUrl));
                 });                               
-                serviceBuilder.AddServiceEndpoint<UniMergeWebService, IUniMergeWebService>(new BasicHttpBinding(BasicHttpSecurityMode.Transport), "");
-                serviceBuilder.AddServiceEndpoint<UniMergeWebService, IUniMergeWebService>(new BasicHttpBinding(BasicHttpSecurityMode.None), "");
-                
+                serviceBuilder.AddServiceEndpoint<UniMergeWebService, IUniMergeWebService>(new BasicHttpBinding(BasicHttpSecurityMode.Transport), "");                                
 
                 var serviceMetadataBehavior = app.ApplicationServices.GetRequiredService<ServiceMetadataBehavior>();
                 serviceMetadataBehavior.HttpGetEnabled = true;
