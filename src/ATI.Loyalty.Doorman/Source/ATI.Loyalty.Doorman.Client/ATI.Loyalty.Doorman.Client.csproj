@@ -82,7 +82,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.CardReader, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.CardReader.1.0.0-5-Daily\lib\net462\ATI.Loyalty.Common.CardReader.dll</HintPath>
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.CardReader.1.0.0-16-Daily\lib\netstandard2.0\ATI.Loyalty.Common.CardReader.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-220-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
@@ -373,6 +373,12 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="CardReaderService\CardService.cs" />
+    <Compile Include="CardReaderService\Factory\CardReaderFactory.cs" />
+    <Compile Include="CardReaderService\Interface\ICardReader.cs" />
+    <Compile Include="CardReaderService\Interface\ICardReaderFactory.cs" />
+    <Compile Include="CardReaderService\Serial\SerialCardReader.cs" />
+    <Compile Include="CardReaderService\Serial\SerialConnectionProperties.cs" />
+    <Compile Include="CardReaderService\Wedge\KeyboardWedgeCardReader.cs" />
     <Compile Include="ctrlTripInfo.xaml.cs">
       <DependentUpon>ctrlTripInfo.xaml</DependentUpon>
     </Compile>
@@ -753,6 +759,7 @@
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\DoormanService\" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
