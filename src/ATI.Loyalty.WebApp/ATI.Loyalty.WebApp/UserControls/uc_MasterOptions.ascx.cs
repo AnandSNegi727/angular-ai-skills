@@ -198,7 +198,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private bool ValidateControls()
         {
             bool result = true;
-            if(string.IsNullOrEmpty(txtName.Text))
+            if(string.IsNullOrEmpty(txtName.Text.Trim()))
             {
                 lblErrorMessage.Text = Localize("NAME_NOT_EMPTY");
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
@@ -250,7 +250,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                             masterBenefits.IsConfigurable = selectedMasterbenefit.IsConfigurable;
                             masterBenefits.IsEditable = selectedMasterbenefit.IsEditable;
                             result = ApiHelper.RestApiAccess.UpdateMasterBenefit(masterBenefits, selectedValue);
-                            MasterBenefits.Remove(MasterBenefits.FirstOrDefault(x => x.BenefitID == selectedValue));
                         }
                         else
                         {
@@ -262,7 +261,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             result = ApiHelper.RestApiAccess.CreateMasterBenefit(masterBenefits);
                             masterBenefits.BenefitID = (int)result;
                         }
-                        MasterBenefits.Add(masterBenefits);
+                        MasterBenefits = ApiHelper.RestApiAccess.GetMasterBenefits(forceReload: true);
                         BindListBox(MasterBenefits, "BenefitName", "BenefitID");
                         ResetControls();
                     }
@@ -305,7 +304,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                             groupType.Active = chkActive.Checked;
                             groupType.UpdatedDate = DateTime.Now;
                             result = ApiHelper.RestApiAccess.UpdateGroupType(groupType, selectedValue);
-                            MasterGroupTypes.Remove(MasterGroupTypes.FirstOrDefault(x => x.GroupTypeId == selectedValue));
                         }
                         else
                         {
@@ -316,7 +314,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             result = ApiHelper.RestApiAccess.CreateGroupType(groupType);
                             groupType.GroupTypeId = (int)result;
                         }
-                        MasterGroupTypes.Add(groupType);
+                        MasterGroupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new GroupTypeFilter() { ForceReload = true })?.ToList();
                         BindListBox(MasterGroupTypes, "GroupTypeName", "GroupTypeID");
                         ResetControls();
                     }

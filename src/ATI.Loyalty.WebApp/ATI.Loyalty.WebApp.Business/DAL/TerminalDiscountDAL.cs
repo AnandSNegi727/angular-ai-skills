@@ -162,6 +162,7 @@ namespace BUSINESS.DAL
                         data.ID = reader.GetInt64(reader.GetOrdinal("DiscountId"));
                         data.Name = reader.GetString(reader.GetOrdinal("DiscountName"));
                         data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
+                        data.PropertyIds = !reader.IsDBNull(reader.GetOrdinal("PropertyIDs")) ? reader.GetString(reader.GetOrdinal("PropertyIDs")) : string.Empty;
                         discounts.Add(data);
                     }
                     reader.Close();
