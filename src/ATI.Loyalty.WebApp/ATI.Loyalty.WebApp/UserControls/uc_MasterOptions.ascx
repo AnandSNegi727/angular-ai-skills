@@ -89,6 +89,7 @@
                                                         <div class="row">
                                                             <div class="form-group col-6 col-md-6">
                                                                 <asp:Label ID="lblName" runat="server" Text="<%$Resources:NAME %>"></asp:Label>
+                                                                <span class="error">*</span>
                                                                 <asp:TextBox ID="txtName" MaxLength="50" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-6 col-md-6 mt-4">
