@@ -244,8 +244,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         {
                             var selectedMasterbenefit = MasterBenefits.Where(x => x.BenefitID == selectedValue).FirstOrDefault();
                             masterBenefits.BenefitID = selectedValue;
-                            masterBenefits.BenefitName = txtName.Text;
-                            masterBenefits.BenefitDescription = txtDescription.Text;
+                            masterBenefits.BenefitName = txtName.Text.Trim();
+                            masterBenefits.BenefitDescription = txtDescription.Text.Trim();
                             masterBenefits.Active = chkActive.Checked;
                             masterBenefits.IsConfigurable = selectedMasterbenefit.IsConfigurable;
                             masterBenefits.IsEditable = selectedMasterbenefit.IsEditable;
@@ -253,8 +253,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         }
                         else
                         {
-                            masterBenefits.BenefitName = txtName.Text;
-                            masterBenefits.BenefitDescription = txtDescription.Text;
+                            masterBenefits.BenefitName = txtName.Text.Trim();
+                            masterBenefits.BenefitDescription = txtDescription.Text.Trim();
                             masterBenefits.Active = chkActive.Checked;
                             masterBenefits.IsConfigurable = true;
                             masterBenefits.IsEditable = true;
@@ -273,8 +273,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         {
                             masterConfigurationDetail.MasterConfigDetailID = selectedValue;
                             masterConfigurationDetail.MasterConfigID = Convert.ToInt32(ddlOption.SelectedValue);
-                            masterConfigurationDetail.OptionName = txtName.Text;
-                            masterConfigurationDetail.OptionDescription = txtDescription.Text;
+                            masterConfigurationDetail.OptionName = txtName.Text.Trim();
+                            masterConfigurationDetail.OptionDescription = txtDescription.Text.Trim();
                             masterConfigurationDetail.Active = chkActive.Checked;
                             result = ApiHelper.RestApiAccess.UpdateMasterBenefit(masterConfigurationDetail, selectedValue);
                             MasterConfigurationDetails.Remove(MasterConfigurationDetails.FirstOrDefault(x => x.MasterConfigDetailID == selectedValue));
@@ -282,8 +282,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         else
                         {
                             masterConfigurationDetail.MasterConfigID = Convert.ToInt32(ddlOption.SelectedValue);
-                            masterConfigurationDetail.OptionName = txtName.Text;
-                            masterConfigurationDetail.OptionDescription = txtDescription.Text;
+                            masterConfigurationDetail.OptionName = txtName.Text.Trim();
+                            masterConfigurationDetail.OptionDescription = txtDescription.Text.Trim();
                             masterConfigurationDetail.Active = chkActive.Checked;
                             result = ApiHelper.RestApiAccess.CreateMasterBenefit(masterConfigurationDetail);
                             masterConfigurationDetail.MasterConfigDetailID = (int)result;
@@ -299,16 +299,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                         if (selectedValue > 0)
                         {
                             groupType.GroupTypeId = selectedValue;
-                            groupType.GroupTypeName = txtName.Text;
-                            groupType.GroupTypeDescription = txtDescription.Text;
+                            groupType.GroupTypeName = txtName.Text.Trim();
+                            groupType.GroupTypeDescription = txtDescription.Text.Trim();
                             groupType.Active = chkActive.Checked;
                             groupType.UpdatedDate = DateTime.Now;
                             result = ApiHelper.RestApiAccess.UpdateGroupType(groupType, selectedValue);
                         }
                         else
                         {
-                            groupType.GroupTypeName = txtName.Text;
-                            groupType.GroupTypeDescription = txtDescription.Text;
+                            groupType.GroupTypeName = txtName.Text.Trim();
+                            groupType.GroupTypeDescription = txtDescription.Text.Trim();
                             groupType.Active = chkActive.Checked;
                             groupType.UpdatedDate = DateTime.Now;
                             result = ApiHelper.RestApiAccess.CreateGroupType(groupType);
