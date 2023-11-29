@@ -165,7 +165,7 @@ namespace ATI.Loyalty.WebApp
                 if (group != null)
                 {
                     if (!string.Equals(group.GroupName, txtGroupName.Text.Trim(), StringComparison.OrdinalIgnoreCase)
-                    || !string.Equals(group.GroupTypeID, ddlGroupType.SelectedValue.Trim(), StringComparison.OrdinalIgnoreCase)
+                    || !string.Equals(group.GroupTypeID, ddlGroupType.SelectedValue, StringComparison.OrdinalIgnoreCase)
                     || group.StartDate == null && !string.IsNullOrEmpty(txtGroupStartDate.Text)
                     || group.EndDate == null && !string.IsNullOrEmpty(txtGroupEndDate.Text)
                     || !group.StartDate.Value.Date.ToShortDateString().Equals(txtGroupStartDate.Text)
@@ -198,7 +198,7 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     if (!string.IsNullOrEmpty(txtGroupName.Text.Trim())
-                    || !string.Equals("-1", ddlGroupType.SelectedValue.Trim(), StringComparison.OrdinalIgnoreCase)
+                    || !string.Equals("-1", ddlGroupType.SelectedValue, StringComparison.OrdinalIgnoreCase)
                     || !string.IsNullOrEmpty(txtGroupStartDate.Text)
                     | !string.IsNullOrEmpty(txtGroupEndDate.Text)
                     || !string.IsNullOrEmpty(txtAddress1.Text)
@@ -764,7 +764,7 @@ namespace ATI.Loyalty.WebApp
                     groupForCreation.CreatedBy = SessionUserId;
                 }
 
-                groupForCreation.GroupName = txtGroupName.Text;
+                groupForCreation.GroupName = txtGroupName.Text.Trim();
                 groupForCreation.GroupTypeID = ddlGroupType.SelectedItem.Value;
                 groupForCreation.GroupAddress = new Models.BO.MasterData.Address();
                 groupForCreation.GroupAddress.Address1 = string.IsNullOrWhiteSpace(txtAddress1.Text) ? null : txtAddress1.Text;
