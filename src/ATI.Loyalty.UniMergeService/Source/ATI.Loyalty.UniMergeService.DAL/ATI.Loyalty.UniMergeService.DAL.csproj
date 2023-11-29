@@ -14,6 +14,7 @@
 	<PackageReference Include="EnterpriseLibrary.Data.NetCore" Version="6.3.2" />
 	<PackageReference Include="System.Data.SqlClient" Version="4.8.5" />
 	<PackageReference Include="System.ServiceModel.Primitives" Version="4.10.2" />
+	<PackageReference Include="Novell.Directory.Ldap.NETStandard" Version="3.6.0" />
   </ItemGroup>  
-
+	
 </Project>

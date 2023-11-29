@@ -26,7 +26,8 @@ using ATI.Loyalty.Common.Data2.DAL.Repositories;
 using ATI.Loyalty.Common.Data2.DAL.Abstractions;
 using Microsoft.Extensions.Configuration;
 using ILogger = Serilog.ILogger;
-using Microsoft.Practices.EnterpriseLibrary.Data;
+
+using ATI.Loyalty.Common.Authentication.Interfaces;
 
 namespace OasisLoyalty.UniMergeService.DAL
 {
@@ -1387,13 +1388,16 @@ namespace OasisLoyalty.UniMergeService.DAL
 
                 var adsHelper = adsHelperFactory.Create(domain);
 
-                var groups = adsHelper.GetADUserGroup(userId, password);
+                UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
+                userLoginDataStore.UserName = userId;
 
-                if (groups.Count > 0)
+                List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = GetUserGroups(userLoginDataStore, adsHelper);               
+
+                if (userLoginDataStore.UserGroups.Count > 0)
                 {
-                    for (int i = 0; i < groups.Count; i++)
+                    for (int i = 0; i < userLoginDataStore.UserGroups.Count; i++)
                     {
-                        adsgroup += groups[i].GroupName;
+                        adsgroup += userLoginDataStore.UserGroups[i];
                         adsgroup += ",";
                     }
 
@@ -1407,7 +1411,7 @@ namespace OasisLoyalty.UniMergeService.DAL
                     defaultProperty = this.ValidateDefaultProperty(defaultProperty, out isRestrictTransaction, iPAddress);
 
                     // get Permissions
-                    permissions = permissionsFactory.GetPermissions(groups, isRestrictTransaction);
+                    permissions = permissionsFactory.GetPermissions(activeDirectoryGroupInfos, isRestrictTransaction);
                     if (permissions != null)
                     {
                         //Does the user have merge permissions.
@@ -1425,6 +1429,20 @@ namespace OasisLoyalty.UniMergeService.DAL
             groupList = adsgroup;
 
             return authorized;
+        }
+
+        public List<ActiveDirectoryGroupInfo> GetUserGroups(UserLoginDataStore userLoginDataStore, IADSHelper adsHelper)
+        {
+            ATI.Loyalty.UniMergeService.Business.ADHelper aDHelper = new ATI.Loyalty.UniMergeService.Business.ADHelper(_logger);            
+            aDHelper.ProcessDirectorySearch(userLoginDataStore, adsHelper);
+
+            List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();
+            foreach (var usergroup in userLoginDataStore.UserGroups)
+            {
+                ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
+                activeDirectoryGroupInfos.Add(activeDirectoryGroupInfo);
+            }
+            return activeDirectoryGroupInfos;
         }
 
         /// <summary>
