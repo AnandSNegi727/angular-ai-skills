@@ -415,11 +415,9 @@
 		<row><td>ApplicationConfiguration</td><td>DlgDesc</td><td>Text</td><td>13</td><td>22</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT2_DESCRIPTION##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>275</td><td>325</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>105</td><td>53</td><td>230</td><td>15</td><td>7</td><td>EDIT_IP</td><td/><td>Edit2</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit2</td><td>Edit</td><td>105</td><td>73</td><td>230</td><td>15</td><td>7</td><td>EDIT_PORT</td><td/><td>Back</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>116</td><td>53</td><td>230</td><td>15</td><td>7</td><td>EDIT_IP</td><td/><td>Back</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>20</td><td>55</td><td>75</td><td>15</td><td>65539</td><td/><td>##NEW_STRING8##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text2</td><td>Text</td><td>20</td><td>75</td><td>81</td><td>15</td><td>65539</td><td>NewProperty5</td><td>##NEW_STRING11##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>20</td><td>55</td><td>87</td><td>15</td><td>65539</td><td/><td>##NEW_STRING8##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Icon</td><td>Icon</td><td>15</td><td>15</td><td>24</td><td>24</td><td>5242881</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary4</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>PushButton</td><td>135</td><td>57</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS__IsCancelDlg_No##</td><td>Yes</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Text</td><td>Text</td><td>48</td><td>15</td><td>194</td><td>30</td><td>131075</td><td/><td>##IDS__IsCancelDlg_ConfirmCancel##</td><td/><td/><td>0</td><td/><td/><td/></row>
@@ -903,7 +901,7 @@
 		<row><td>AdminWelcome</td><td>Next</td><td>NewDialog</td><td>AdminNetworkLocation</td><td>1</td><td>0</td></row>
 		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_PORT = "" OR EDIT_IP = "" OR TRANSPORT = ""</td><td>2</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_IP = "" OR TRANSPORT = ""</td><td>2</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>1</td><td>1</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
@@ -2666,8 +2664,8 @@ End If</td><td/><td/></row>
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<row><td>SecurityMode</td><td>Unimerge_Service_URL</td><td>**SECURITY_MODE**</td><td>[SECURITY_MODE]</td><td>1</td><td>2</td></row>
-		<row><td>UpdateURL</td><td>Unimerge_Service_URL</td><td>**UNIMERGE_SERVICE_URL**</td><td>[TRANSPORTSELECT]://[EDIT_IP]:[EDIT_PORT]/</td><td>3</td><td>1</td></row>
-		<row><td>Update_URL</td><td>NoISSearchReplaceSet</td><td>**UNIMERGE_SERVICE_URL**</td><td>http://[EDIT_IP]:[EDIT_PORT]/</td><td>3</td><td>1</td></row>
+		<row><td>UpdateURL</td><td>Unimerge_Service_URL</td><td>**UNIMERGE_SERVICE_URL**</td><td>[TRANSPORTSELECT]://[EDIT_IP]/</td><td>3</td><td>1</td></row>
+		<row><td>Update_URL</td><td>NoISSearchReplaceSet</td><td>**UNIMERGE_SERVICE_URL**</td><td>http://[EDIT_IP]/</td><td>3</td><td>1</td></row>
 	</table>
 
 	<table name="ISSearchReplaceSet">
@@ -4332,7 +4330,7 @@ End If</td><td/><td/></row>
 		<row><td>ID_STRING1445</td><td>1033</td><td>readerQuotas[@maxArrayLength="200000000" and @maxDepth="32" and @maxStringContentLength="200000000"]</td><td>0</td><td/><td>-198795602</td></row>
 		<row><td>ID_STRING1446</td><td>1033</td><td>client</td><td>0</td><td/><td>-198795602</td></row>
 		<row><td>ID_STRING1447</td><td>1033</td><td>address</td><td>0</td><td/><td>-198795602</td></row>
-		<row><td>ID_STRING1448</td><td>1033</td><td>http://[EDIT_IP]:[EDIT_PORT]/</td><td>0</td><td/><td>-198811858</td></row>
+		<row><td>ID_STRING1448</td><td>1033</td><td>http://[EDIT_IP]/</td><td>0</td><td/><td>-198811858</td></row>
 		<row><td>ID_STRING1449</td><td>1033</td><td>binding</td><td>0</td><td/><td>-198795602</td></row>
 		<row><td>ID_STRING145</td><td>1033</td><td>Connector_Service_Instance_3</td><td>0</td><td/><td>581277294</td></row>
 		<row><td>ID_STRING1450</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>-198795602</td></row>
@@ -4503,7 +4501,7 @@ End If</td><td/><td/></row>
 		<row><td>ID_STRING16</td><td>1033</td><td>true</td><td>0</td><td/><td>581280814</td></row>
 		<row><td>ID_STRING160</td><td>1033</td><td>Laws_Service_Instance_2</td><td>0</td><td/><td>1118168394</td></row>
 		<row><td>ID_STRING1600</td><td>1033</td><td>address</td><td>0</td><td/><td>1713792623</td></row>
-		<row><td>ID_STRING1601</td><td>1033</td><td>http://[EDIT_IP]:[EDIT_PORT]/</td><td>0</td><td/><td>1713778351</td></row>
+		<row><td>ID_STRING1601</td><td>1033</td><td>http://[EDIT_IP]/</td><td>0</td><td/><td>1713778351</td></row>
 		<row><td>ID_STRING1602</td><td>1033</td><td>binding</td><td>0</td><td/><td>1713794671</td></row>
 		<row><td>ID_STRING1603</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>1713794671</td></row>
 		<row><td>ID_STRING1604</td><td>1033</td><td>bindingConfiguration</td><td>0</td><td/><td>1713794671</td></row>
@@ -5478,7 +5476,7 @@ End If</td><td/><td/></row>
 		<row><td>NEW_STRING5</td><td>1033</td><td>Service User's Password</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING6</td><td>1033</td><td>Please enter the Passowrd of the above user.|</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING7</td><td>1033</td><td/><td>0</td><td/><td>2091031664</td></row>
-		<row><td>NEW_STRING8</td><td>1033</td><td>UniMerge Service IP</td><td>0</td><td/><td>-198822130</td></row>
+		<row><td>NEW_STRING8</td><td>1033</td><td>UniMerge Service URL</td><td>0</td><td/><td>-978600592</td></row>
 		<row><td>NEW_STRING9</td><td>1033</td><td>Configuration Service IP</td><td>0</td><td/><td>-1818094448</td></row>
 		<row><td>TC_TEXT</td><td>1033</td><td>I agree to the License terms and conditions.</td><td>0</td><td/><td>1268937550</td></row>
 	</table>
@@ -6716,7 +6714,6 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_DB_USER</td><td/><td/></row>
 		<row><td>EDIT_IP</td><td/><td/></row>
 		<row><td>EDIT_NUM_INSTANCES</td><td>1</td><td/></row>
-		<row><td>EDIT_PORT</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_PASSWORD</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_USER</td><td/><td/></row>
 		<row><td>EDIT_SVC_PWD</td><td/><td/></row>
@@ -6805,7 +6802,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
 		<row><td>SECURITY_MODE</td><td/><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_IP;EDIT_PORT;NEW_DIRECTORY1;DOTNETVERSIONCHECK;TRANSPORT</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_IP;NEW_DIRECTORY1;DOTNETVERSIONCHECK;TRANSPORT</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>TRANSPORTSELECT</td><td/><td/></row>
