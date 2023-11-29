@@ -25,7 +25,7 @@
             </asp:TemplateField>
             <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="<%$Resources:Action %>">
                 <ItemTemplate>
-                    <div class="text-right py-0 align-middle">
+                    <div class="text-center py-0 align-middle">
                         <div class="btn-group btn-group-sm">
                             <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='<%$Resources:Delete%>' OnClick="btnDelete_Click" />
                             <asp:LinkButton ID="btnPositive" CssClass="btn btn-info" runat="server" Text='<%$Resources:Redeem %>' OnClick="btnPositive_Click" />
