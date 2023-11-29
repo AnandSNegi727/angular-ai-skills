@@ -898,7 +898,12 @@ namespace ATI.Loyalty.WebApp
                         {
                             InterfaceName = lstLoyaltyInterface.Where(x => x.InterfaceId == row.InterfaceId).FirstOrDefault().InterfaceName;
                         }
-                        object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, true, true, (long)OverRideType.AdjustCorporateRewardBalance);
+                        bool IsVoidTansaction = false;
+                        if(string.Equals(ATI.Loyalty.Common.Shared.Enum.TransactionType.Void.ToString(), row.InitiatorStatus, StringComparison.InvariantCultureIgnoreCase))
+                        {
+                            IsVoidTansaction = true;
+                        }
+                        object playerTransactionDetail = BucketApiHandler.ApiAccess.GetPlayerTransactionDetail(row.TransactionID, true, true, (long)OverRideType.AdjustCorporateRewardBalance, IsVoidTansaction);
                         List<PlayerCompTransactionDetail> detail = JsonConvert.DeserializeObject<List<PlayerCompTransactionDetail>>(playerTransactionDetail.ToString());
                         uc_RedemptionTransactionPopup.BindCompModal(detail[0], DataPrecision, CurrencySymbol, InterfaceName, row.InitiatorStatus, IsNumericBucket, NumericBucketCoversionRate, NumericBucketCurrencySymbol, selectedRow);
                     }
