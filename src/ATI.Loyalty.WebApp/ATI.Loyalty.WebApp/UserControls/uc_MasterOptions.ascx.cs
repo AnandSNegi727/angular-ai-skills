@@ -198,7 +198,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private bool ValidateControls()
         {
             bool result = true;
-            if(string.IsNullOrEmpty(txtName.Text.Trim()))
+            if(string.IsNullOrWhiteSpace(txtName.Text.Trim()))
             {
                 lblErrorMessage.Text = Localize("NAME_NOT_EMPTY");
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
@@ -210,7 +210,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
-            if (!string.IsNullOrEmpty(txtName.Text)
+            if (!string.IsNullOrWhiteSpace(txtName.Text.Trim())
                            && txtName.Text.ContainsSpecificSpecialCharacters())
             {
                 lblErrorMessage.Text = Localize("NO_SPECIAL_CHARACTERS");
@@ -218,7 +218,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 return false;
             }
 
-            if (!string.IsNullOrEmpty(txtDescription.Text)
+            if (!string.IsNullOrWhiteSpace(txtDescription.Text.Trim())
                            && txtDescription.Text.ContainsSpecificSpecialCharacters())
             {
                 lblErrorMessage.Text = Localize("DESC_NO_SPECIAL_CHARACTERS");
