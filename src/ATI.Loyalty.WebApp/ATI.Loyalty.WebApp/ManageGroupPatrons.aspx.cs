@@ -296,8 +296,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            ResetControl();
-            rblActionType.SelectedIndex = 0;
+            ResetControl();            
             ddlPlayerAction.SelectedIndex = 0;
             lblErrorMsg.Text = string.Empty;
         }
