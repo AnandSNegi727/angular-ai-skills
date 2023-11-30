@@ -166,7 +166,7 @@
     <value>Please select a player to update.</value>
   </data>
   <data name="PLAYER_NOT_EARNER_NOT_REDEEMER" xml:space="preserve">
-    <value>Player have been set as not Earner &amp; not Redeemer in group.</value>
+    <value>Player have been set as Neither Earner &amp; nor Redeemer in group.</value>
   </data>
   <data name="CANCEL" xml:space="preserve">
     <value>Cancel</value>
