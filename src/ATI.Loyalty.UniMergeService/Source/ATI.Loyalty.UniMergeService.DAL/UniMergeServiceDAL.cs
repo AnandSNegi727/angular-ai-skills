@@ -28,6 +28,7 @@ using Microsoft.Extensions.Configuration;
 using ILogger = Serilog.ILogger;
 
 using ATI.Loyalty.Common.Authentication.Interfaces;
+using ATI.Loyalty.Common.Authentication.Business;
 
 namespace OasisLoyalty.UniMergeService.DAL
 {
@@ -1433,7 +1434,7 @@ namespace OasisLoyalty.UniMergeService.DAL
 
         public List<ActiveDirectoryGroupInfo> GetUserGroups(UserLoginDataStore userLoginDataStore, IADSHelper adsHelper)
         {
-            ATI.Loyalty.UniMergeService.Business.ADHelper aDHelper = new ATI.Loyalty.UniMergeService.Business.ADHelper(_logger);            
+            ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);            
             aDHelper.ProcessDirectorySearch(userLoginDataStore, adsHelper);
 
             List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();
