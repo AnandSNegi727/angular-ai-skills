@@ -1165,7 +1165,12 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             groupList = null;
             try
             {
-                result = _uniMergeServiceDAL.AuthorizeUser(userId, password, domain, out groupList, out permissions, out defaultProperty, out isRestrictTransaction, httpContext.Connection.RemoteIpAddress.ToString());
+                string remoteIp = httpContext.Connection.RemoteIpAddress.ToString();
+                if (httpContext.Connection.RemoteIpAddress.IsIPv4MappedToIPv6)
+                {
+                    remoteIp = httpContext.Connection.RemoteIpAddress.MapToIPv4().ToString();
+                }
+                result = _uniMergeServiceDAL.AuthorizeUser(userId, password, domain, out groupList, out permissions, out defaultProperty, out isRestrictTransaction, remoteIp);
                 ApplicationVariables.UserDefaultProperty = defaultProperty;
                 if (result)
                 {
