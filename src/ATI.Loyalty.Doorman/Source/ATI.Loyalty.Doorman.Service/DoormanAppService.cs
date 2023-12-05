@@ -108,15 +108,15 @@ namespace ATI.Loyalty.Doorman.Service
             IRedemptionManager redemptionManager = null;
             if (_config.HostMode == HostMode.MOHEGUNSUN)
             {
-                loginManager = new MSLoginManager();
+                loginManager = new MSLoginManager(_logger);
                 playerInfoManager = new MSPlayerInfoManager();
-                redemptionManager = new MSRedemptionManager();
+                redemptionManager = new MSRedemptionManager(_logger);
             }
             else
             {
-                loginManager = new LoyaltyCoreLoginManager();
+                loginManager = new LoyaltyCoreLoginManager(_logger);
                 playerInfoManager = new LoyaltyCorePlayerInfoManager();
-                redemptionManager = new LoyaltyCoreRedemptionManager();
+                redemptionManager = new LoyaltyCoreRedemptionManager(_logger);
             }
             
             if (!ContainerUnity.IsRegistered<ILoginManager>())

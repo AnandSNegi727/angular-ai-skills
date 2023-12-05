@@ -1,9 +1,16 @@
+using ATI.Loyalty.Common.Authentication.Business;
+using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Authentication.Factory;
 using ATI.Loyalty.Common.Data2.Helper;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Loyalty.Doorman.Data;
 using System;
+using System.Collections.Generic;
+using UC_X_Property = ATI.Loyalty.Doorman.Common.Entity.UC_X_Property;
+using Serilog.Core;
+using Serilog.Plumbing;
 
 namespace ATI.Loyalty.Doorman.Business.LoginManager
 {
@@ -46,6 +53,11 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// </summary>
         private const string LOGIN_FAILED = "Login failed: ";
 
+
+        public LoyaltyCoreLoginManager(Serilog.ILogger serilog_Logger) : base(serilog_Logger) 
+        {
+        }
+
         /// <summary>
         /// Logins the specified user name.
         /// </summary>
@@ -65,6 +77,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
                 return ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>();
             }
         }
+
         /// <summary>
         /// Logins the user.
         /// </summary>
@@ -76,7 +89,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <returns></returns>
         protected override LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null)
         {
-            _logger.LogMessage(LogLevel.Info, USER_LOGIN_ATTEMPT);
+            _logger.Information(USER_LOGIN_ATTEMPT);
             LoginResponse loginResponse = new LoginResponse();
             bool loginSuccess = false;
             int employeeNumber = 0;
@@ -97,8 +110,17 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
             {
                 if (helper != null)
                 {
-                    var groups = helper.GetADUserGroup(UserName, Password);
+                    UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
+                    userLoginDataStore.UserName = UserName;
+                    ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);
+                    aDHelper.ProcessDirectorySearch(userLoginDataStore, helper);
 
+                    List<ActiveDirectoryGroupInfo> groups = new List<ActiveDirectoryGroupInfo>();
+                    foreach (var usergroup in userLoginDataStore.UserGroups)
+                    {
+                        ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
+                        groups.Add(activeDirectoryGroupInfo);
+                    }
                     if (groups.Count > 0)
                     {
                         loginSuccess = ValidatePermission(groups);
@@ -107,9 +129,9 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
 
                         if (!GetEmployeeNumber(helper, corpProp, out employeeNumber))
                         {
-                            _logger.LogMessage(LogLevel.Info, UNABLE_TO_PARSE);
+                            _logger.Information(UNABLE_TO_PARSE);
                             loginSuccess = false;
-                            _logger.LogUserLogin(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
+                            db.USP_UC_L_OverrideLog_LoginResult(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
                         }
                     }
 
@@ -121,8 +143,8 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
                     loginResponse.HasVoidNonPlayTripPermission = hasVoidNonPlayTripPermission;
 
 
-                    _logger.LogMessage(LogLevel.Info, String.Format(USER_LOGIN_COMPLETED, loginSuccess), 0, LocationID);
-                    _logger.LogUserLogin(UserName, DOORMAN, SUCCESSFULL, objProperty.PropertyID, IpAddress);
+                    _logger.Information( String.Format(USER_LOGIN_COMPLETED, loginSuccess), 0, LocationID);
+                    db.USP_UC_L_OverrideLog_LoginResult(UserName, DOORMAN, SUCCESSFULL, objProperty.PropertyID, IpAddress);
 
                     if (loginSuccess)
                     {
@@ -133,20 +155,21 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
                 {
                     loginResponse.Success = false;
                     loginResponse.failreason = 1;
-                    _logger.LogMessage(LogLevel.Info, INCORRECT_DOMAIN, 0, LocationID);
-                    _logger.LogUserLogin(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
+                    _logger.Information(INCORRECT_DOMAIN, 0, LocationID);
+                    db.USP_UC_L_OverrideLog_LoginResult(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
                 }
             }
             catch (Exception ex)
             {
                 loginResponse.Success = false;
                 loginResponse.failreason = 0;
-                _logger.LogMessage(LogLevel.Error, LOGIN_FAILED + ex.Message, 0, LocationID);
-                _logger.LogUserLogin(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
+                _logger.Error(LOGIN_FAILED + ex.Message, 0, LocationID);
+                db.USP_UC_L_OverrideLog_LoginResult(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
             }
 
             return loginResponse;
         }
 
     }
+
 }

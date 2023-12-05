@@ -36,8 +36,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Authentication, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-28-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Authentication.dll</HintPath>
-      <Private>True</Private>
+      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-29-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Authentication.dll</HintPath>
     </Reference>
     <Reference Include="CommonServiceLocator, Version=2.0.4.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\..\nugetPackages\CommonServiceLocator.2.0.4\lib\net46\CommonServiceLocator.dll</HintPath>

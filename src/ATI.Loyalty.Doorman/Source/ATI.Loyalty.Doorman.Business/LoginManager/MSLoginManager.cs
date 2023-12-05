@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
+//using System.Linq;
 using System.Text;
 using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Loyalty.Doorman.Common.Entity;
@@ -9,6 +9,8 @@ using ATI.Loyalty.Common.Authentication.Interfaces;
 using ATI.Loyalty.Common.Utilities;
 using ATI.Loyalty.Doorman.Data;
 using ATI.Loyalty.Doorman.Common.Constants;
+using Serilog;
+using ILogger = Serilog.ILogger;
 
 namespace ATI.Loyalty.Doorman.Business.LoginManager
 {
@@ -34,7 +36,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <summary>
         /// Initializes a new instance of the <see cref="MSLoginManager"/> class.
         /// </summary>
-        public MSLoginManager()
+        public MSLoginManager(ILogger logger) : base(logger)
         {
             
         }
@@ -83,7 +85,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
                 {
                     response.Success = false;
                 }
-                _logger.LogMessage(LogLevel.Error, ex.Message, 0, LocationID);
+                _logger.Information(ex.Message, 0, LocationID);
             }
 
             return response;
