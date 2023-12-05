@@ -1066,7 +1066,7 @@ namespace ATI.Loyalty.WebApp
                             GroupTranReversal = true
                         };
 
-                        (isGroupSuccess, groupmessage, _) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
+                        (isGroupSuccess, groupmessage, _) = BucketApiHandler.ApiAccess.VoidComp(groupvoidComp);
                     }
                     if (isSuccess && isGroupSuccess)
                     {
