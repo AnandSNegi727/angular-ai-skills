@@ -64,32 +64,26 @@
     <Reference Include="Ati.Buckets.Gateway.Client, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.3.0.0-5\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.EAPI.Entities.Verification, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.EAPI.Entities.Verification.1.0.0-1\lib\netstandard2.0\ATI.EAPI.Entities.Verification.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="ATI.Loyalty.Common, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.3.0.0-3\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-34-Daily\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
-    </Reference>
-    <Reference Include="ATI.Loyalty.Common.Authentication, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-8-Daily\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Authentication, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Common.Authentication.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Bus, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Common.Bus.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Business, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Business.2.0.0-8\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="ATI.Loyalty.Common.Business, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Business.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.CardReader, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.CardReader.1.0.0-16-Daily\lib\netstandard2.0\ATI.Loyalty.Common.CardReader.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-220-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.3.0.0-5\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-110-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="ATI.Loyalty.Common.Data2, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.3.0.0-6\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.3.0.0-7\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
@@ -97,12 +91,8 @@
     <Reference Include="ATI.Loyalty.Common.Utility, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-241-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
-    </Reference>
-    <Reference Include="ATI.Loyalty.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Shared.1.0.0-11-Daily\lib\netstandard2.0\ATI.Loyalty.Shared.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="ATI.Loyalty.Models, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Models.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Utility, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Utility.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Utility.dll</HintPath>
@@ -286,9 +276,8 @@
     <Reference Include="System.Configuration.Install" />
     <Reference Include="System.Data" />
     <Reference Include="System.Data.OracleClient" />
-    <Reference Include="System.Data.SqlClient, Version=4.6.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+    <Reference Include="System.Data.SqlClient, Version=4.6.1.5, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\System.Data.SqlClient.4.8.5\lib\net461\System.Data.SqlClient.dll</HintPath>
-      <Private>True</Private>
     </Reference>
     <Reference Include="System.Drawing" />
     <Reference Include="System.IdentityModel.Tokens.Jwt, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -325,8 +314,8 @@
     <Reference Include="System.Security.Permissions, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\System.Security.Permissions.4.7.0\lib\net461\System.Security.Permissions.dll</HintPath>
     </Reference>
-    <Reference Include="System.Security.Principal.Windows, Version=4.1.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\System.Security.Principal.Windows.4.7.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    <Reference Include="System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\System.Security.Principal.Windows.5.0.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
     </Reference>
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.ServiceProcess" />
@@ -504,11 +493,6 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="ATI.Loyalty.Doorman.Common.Entity.ApplicationData.datasource" />
-    <None Include="ATI.Loyalty.Doorman.Common.Entity.LoginResponse.datasource" />
-    <None Include="ATI.Loyalty.Doorman.Common.Entity.OverrideInfo.datasource" />
-    <None Include="ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse.datasource" />
-    <None Include="ATI.Loyalty.Doorman.Common.Entity.RedeemResponse.datasource" />
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <!--<None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.ApplicationData.datasource" />
@@ -521,6 +505,22 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <AppDesigner Include="Properties\" />
+    <None Include="Service References\DoormanService\DoormanService.wsdl" />
+    <None Include="Service References\DoormanService\DoormanService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DoormanService\DoormanService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DoormanService\DoormanService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DoormanService\DoormanService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DoormanService\DoormanService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\background.png">
@@ -562,22 +562,6 @@
     <Content Include="Assets\buttonUp_on.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <None Include="Service References\DoormanService\DoormanService1.wsdl" />
-    <None Include="Service References\DoormanService\item.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DoormanService\item1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DoormanService\item2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DoormanService\item3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DoormanService\item4.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\DoormanService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -759,7 +743,6 @@
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\DoormanService\" />
   </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
