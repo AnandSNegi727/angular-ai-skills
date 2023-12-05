@@ -520,6 +520,12 @@ namespace ATI.Loyalty.WebApp
         {
             Regex rx = new Regex(AppConstants.MatchPhonePattern);
             bool result = true;
+            if(string.IsNullOrEmpty(txtContactName.Text.Trim()))
+            {
+                lblErrorMessage.Text = Localize("CONTACT_NAME_CANNOT_EMPTY");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
             if (txtPhone.Text.Length > 0 && txtPhone.Text.Length < 7)
             {
                 lblErrorMessage.Text = Localize("TELEPHONE_SHORT_ERROR");
@@ -544,7 +550,7 @@ namespace ATI.Loyalty.WebApp
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
-            if (!string.IsNullOrEmpty(txtContactName.Text)
+            if (!string.IsNullOrEmpty(txtContactName.Text.Trim())
                 && txtContactName.Text.ContainsSpecificSpecialCharacters())
             {
                 lblErrorMessage.Text = Localize("CONTACT_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER");
