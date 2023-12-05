@@ -1055,7 +1055,7 @@ namespace ATI.Loyalty.WebApp
                 bool.TryParse(hdnNonComp.Value, out bool isNonComp);
                 long.TryParse(ddlReason.SelectedValue, out long reasonId);
 
-                var voidcomp = new CompIssueReversal()
+                var groupvoidComp = new CompIssueReversal()
                 {
                     Amount = null,
                     BucketViewId = (int)RewardBucketViewId.Value,
@@ -1071,13 +1071,13 @@ namespace ATI.Loyalty.WebApp
                     GroupTranReversal = true
                 };
 
-                (bool isSuccess, string message, _) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
+                (bool isSuccess, string message, _) = BucketApiHandler.ApiAccess.VoidComp(groupvoidComp);
 
                 TransactionDAL transactionDAL = new TransactionDAL();
                 (long transactionID, decimal amount) = transactionDAL.GetTransactionToVoid(GroupTransactionId, null);
                 if (transactionID > 0)
                 {
-                    var groupvoidComp = new CompIssueReversal()
+                    var voidcomp = new CompIssueReversal()
                     {
                         Amount = null,
                         BucketViewId = (int)RewardBucketViewId.Value,
