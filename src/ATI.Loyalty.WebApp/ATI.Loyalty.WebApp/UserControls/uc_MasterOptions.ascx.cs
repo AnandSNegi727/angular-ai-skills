@@ -69,18 +69,23 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ViewState["MasterGroupTypes"] = value;
             }
         }
+
+        public ListBox LstData { get { return lstData; } }
+        public TextBox TxtFilter { get { return txtFilter; } }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
-            {
+            {                
                 InitialSetup();
-            }
+            }            
         }
 
         public void InitialSetup()
         {
             radioButton_CheckedChanged(rbBenefits, null);
             FetchListItemsToBind(MasterOptions);
+            ddlStatus.SelectedIndex = 1;
         }
 
         private void BindDropDownOptions()
@@ -477,6 +482,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             try
             {
                 lblErrorMessage.Text = String.Empty;
+                txtFilter.Text = string.Empty;
                 if (rbBenefits.Checked)
                 {
                     int selectedValue = Convert.ToInt32(lstData.SelectedValue);

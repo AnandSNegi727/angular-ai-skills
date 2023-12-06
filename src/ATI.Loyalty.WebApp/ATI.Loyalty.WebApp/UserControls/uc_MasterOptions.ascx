@@ -76,9 +76,9 @@
                                                     <div class="col-3">
                                                         <asp:DropDownList ID="ddlOption" OnSelectedIndexChanged="ddlOption_SelectedIndexChanged" AutoPostBack="true" Visible="false" Style="margin-bottom: 5px;" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                                         <asp:DropDownList ID="ddlStatus" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true" runat="server" CssClass="form-control form-control-sm">
-                                                            <asp:ListItem Text="<%$Resources:ALL %>" Value="All"></asp:ListItem>
-                                                            <asp:ListItem Text="<%$Resources:ACTIVE %>" Value="Active" Selected="true"></asp:ListItem>
-                                                            <asp:ListItem Text="<%$Resources:INACTIVE %>" Value="Inactive"></asp:ListItem>
+                                                            <asp:ListItem Text="<%$Resources:ALL %>" Value="All" Selected="False"></asp:ListItem>
+                                                            <asp:ListItem Text="<%$Resources:ACTIVE %>" Value="Active" Selected="True"></asp:ListItem>
+                                                            <asp:ListItem Text="<%$Resources:INACTIVE %>" Value="Inactive" Selected="False"></asp:ListItem>
                                                         </asp:DropDownList>
                                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism()" onsearch="SearchMechanism()" runat="server" placeholder="Search"
                                                             CssClass="form-control form-control-sm mt-1"></asp:TextBox>
@@ -133,33 +133,4 @@
 <!-- jQuery UI 1.11.4 -->
 <script type="text/javascript" src="../Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
 
-<script language="javascript" type="text/javascript">
 
-    function StopParent() {
-    }
-    function ShowProgress() {
-        var spinner = document.getElementById("page-spinner");
-        spinner.style.display = "block";
-    }
-    function SearchMechanism() {
-        var selectionEl = document.getElementById('<%= lstData.ClientID %>');
-        var tb = document.getElementById('<%= txtFilter.ClientID %>');
-
-        var str = tb.value;
-        str = str.toLowerCase();
-        // cache the jQuery object of the <select> element
-        var $el = $(selectionEl);
-        if (!$el.data("options")) {
-            // cache all the options inside the <select> element for easy recover
-            $el.data("options", $el.find("option").clone());
-        }
-        var newOptions = $el.data("options").filter(function () {
-            var text = $(this).text();
-            $(this).attr('title', text);
-            text = text.toLowerCase();
-            var matchedData = text.indexOf(str) >= 0 ? text : null;
-            return matchedData;
-        });
-        $el.empty().append(newOptions);
-    };
-</script>

@@ -134,12 +134,12 @@
                                         </div>
                                     </asp:Panel>
                                     <div class="row form-group">
-                                        <asp:Panel ID="pnlMasterOptions" Width="100%" runat="server" Visible="false">
-                                            <uc2:uc_MasterOptions runat="server" ID="uc_MasterOption" />
-                                        </asp:Panel>
-                                    </div>
+                                    <asp:Panel ID="pnlMasterOptions" Width="100%" runat="server" Visible="false">
+                                        <uc2:uc_MasterOptions runat="server" ID="uc_MasterOption" />
+                                    </asp:Panel>
                                 </div>
                             </div>
+                          </div>
                         </asp:Panel>
                         <uc:Message runat="server" ID="CommonPopup" OnCancel="CancelGroupManagement" Visible="false" />
                     </ContentTemplate>
@@ -166,7 +166,7 @@
                                 </div>
                             </div>
                         </div>
-    
+
                         <div class="modal-footer">
                             <div class="row pt-2">
                                 <div class="col-12">
@@ -204,13 +204,13 @@
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <asp:TextBox ID="NumberOfCopytxt" oncopy="return false" onpaste="return false" oncut="return false" onkeypress="return isNumberKey(event)" MaxLength="3" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                             </div>
-                                             <div class="col-md-2 col-sm-3 text-right">
+                                            <div class="col-md-2 col-sm-3 text-right">
                                                 <asp:Button ID="Cancel" Text="Cancel" runat="server" OnClick="Cancel_Click" CssClass="btn btn-sm btn-secondary" Width="75px" />
                                             </div>
                                             <div class="col-md-2 col-sm-3 text-left">
                                                 <asp:Button ID="Add" OnClick="Add_Click" CssClass="btn btn-sm btn-info" Width="80px" Text="Configure" runat="server"></asp:Button>
-                                            </div>                                    
-                                        </div>                            
+                                            </div>
+                                        </div>
                                         <div class="row p-1">
                                             <asp:Label ID="lblCopyNumberErrorMessage" ForeColor="Red" runat="server"></asp:Label>
                                         </div>
@@ -297,23 +297,23 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-9 col-md-9">
-                                                 <asp:Label runat="server" ID="lblInfo" ToolTip=
+                                                <asp:Label runat="server" ID="lblInfo" ToolTip=
                                                     "Start Date and End Date can not be empty.
 Start Date can not be greater than end date.
 Group Name can not be empty and must be unique."
-                                                    CssClass="BlackIcon"><i class="fas fa-info-circle" ></i></asp:Label>                                                  
+                                                    CssClass="BlackIcon"><i class="fas fa-info-circle" ></i></asp:Label>
                                             </div>
-                                             <div class="col-1 col-md-1">
+                                            <div class="col-1 col-md-1">
                                                 <asp:Button ID="btnCancelCopyGroup" runat="server" Text="Cancel" Width="75px" CssClass="btn btn-sm btn-secondary" Font-Size="Small" OnClick="btnCancelCopyGroup_Click" />
                                             </div>
                                             <div class="col-1 col-md-1">
                                                 <asp:Button ID="btnCopyRepeaterGroups" runat="server" Text="Save" Width="75px" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnCopyRepeaterGroups_Click" />
-                                            </div>                                           
+                                            </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-md-12">
                                                 <asp:Label ID="lblMessageCopyRepeater" ForeColor="Red" runat="server"></asp:Label>
-                                                </div>
+                                            </div>
                                         </div>
                                     </asp:Panel>
                                 </div>
@@ -419,6 +419,36 @@ Group Name can not be empty and must be unique."
         function HideWarningModal() {
             $('#ViewWarningModal').modal('hide');
             $('.modal-backdrop').hide();
+        };
+
+        function StopParent() {
+       }
+
+        function ShowProgress() {
+            var spinner = document.getElementById("page-spinner");
+            spinner.style.display = "block";
+        }
+
+        function SearchMechanism() {
+            var selectionEl = document.getElementById('<%= uc_MasterOption.LstData.ClientID %>');
+            var tb = document.getElementById('<%= uc_MasterOption.TxtFilter.ClientID %>');
+
+            var str = tb.value;
+            str = str.toLowerCase();
+            // cache the jQuery object of the <select> element
+            var $el = $(selectionEl);
+            if (!$el.data("options")) {
+                // cache all the options inside the <select> element for easy recover
+                $el.data("options", $el.find("option").clone());
+            }
+            var newOptions = $el.data("options").filter(function () {
+                var text = $(this).text();
+                $(this).attr('title', text);
+                text = text.toLowerCase();
+                var matchedData = text.indexOf(str) >= 0 ? text : null;
+                return matchedData;
+            });
+            $el.empty().append(newOptions);
         };
 
     </script>
