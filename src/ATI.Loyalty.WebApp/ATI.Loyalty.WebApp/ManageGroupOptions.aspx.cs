@@ -689,7 +689,6 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                selectedBenfits = selectedBenfits.DistinctBy(p => p.BenefitID);
                 if (selectedBenfits != null && selectedBenfits.Any())
                 {
                     var dtConfigureBenefits = new DataTable();
