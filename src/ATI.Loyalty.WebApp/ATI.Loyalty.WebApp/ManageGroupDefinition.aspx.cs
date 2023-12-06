@@ -344,7 +344,7 @@ namespace ATI.Loyalty.WebApp
             if (group.StartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
             {
                 txtGroupStartDate.Enabled = false;
-                txtGroupEndDate.Enabled = false;            
+                txtGroupEndDate.Enabled = false;
                 lstExcludedProperties.Enabled = false;
                 lstPropertiesIncluded.Enabled = false;
                 btnAddAllProperty.Enabled = false;
@@ -381,7 +381,8 @@ namespace ATI.Loyalty.WebApp
             {
                 foreach (var hostId in groupForEdit.GroupHosts)
                 {
-                    lstBoxHost.Items.FindByValue(hostId.ToString()).Selected = true;
+                    if (lstBoxHost.Items.FindByValue(hostId.ToString()) != null)
+                        lstBoxHost.Items.FindByValue(hostId.ToString()).Selected = true;
                 }
             }
         }
