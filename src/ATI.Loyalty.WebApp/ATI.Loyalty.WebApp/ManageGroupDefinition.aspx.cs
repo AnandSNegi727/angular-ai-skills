@@ -796,6 +796,7 @@ namespace ATI.Loyalty.WebApp
 
                     groupForCreation.GroupMasterID = Convert.ToInt32(res);
                     Session["GroupMasterId"] = groupForCreation.GroupMasterID;
+                    GroupEditId = groupForCreation.GroupMasterID;
                     groupForCreation = CheckGroupEndDate(groupForCreation);
                     Session["GroupInfo"] = groupForCreation;
 
