@@ -306,7 +306,7 @@
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
-                                                <asp:TextBox ID="txtNotes" runat="server" CssClass="form-control form-control-sm" TextMode="MultiLine"></asp:TextBox>
+                                                <asp:TextBox ID="txtNotes" MaxLength="2000" runat="server" CssClass="form-control form-control-sm" TextMode="MultiLine"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="row p-1">
@@ -404,7 +404,7 @@
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
-                                                <asp:TextBox ID="txtNotesTransportation" TextMode="MultiLine" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtNotesTransportation" MaxLength="2000" TextMode="MultiLine" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
 
@@ -511,7 +511,7 @@
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
-                                                <asp:TextBox ID="txtOtherNotes" TextMode="MultiLine" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtOtherNotes" MaxLength="2000" TextMode="MultiLine" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
 
