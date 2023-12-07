@@ -1,8 +1,4 @@
-using ATI.Loyalty.Doorman.Data;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
-using ATI.Loyalty.Doorman.Common.Entity;
-using System.Collections.Generic;
 
 namespace ATI.Test.Loyalty.Doorman.Data
 {
