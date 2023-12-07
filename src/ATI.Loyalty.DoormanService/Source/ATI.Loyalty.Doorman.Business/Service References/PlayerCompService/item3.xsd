@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://www.gamingstandards.com/s2s/schemas/v1.2.6/Ext1" elementFormDefault="qualified" targetNamespace="http://www.gamingstandards.com/s2s/schemas/v1.2.6/Ext1" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="t_creditTypes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="S2S_cashable" />
+      <xs:enumeration value="S2S_promo" />
+      <xs:enumeration value="S2S_nonCash" />
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

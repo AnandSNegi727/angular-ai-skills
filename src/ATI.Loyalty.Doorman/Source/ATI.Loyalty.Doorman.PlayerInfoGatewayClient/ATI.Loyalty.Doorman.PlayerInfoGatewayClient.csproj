@@ -20,10 +20,6 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj" />
-    <ProjectReference Include="..\ATI.Loyalty.Doorman.Gateways.IPlayerInfoGateway\ATI.Loyalty.Doorman.Gateways.IPlayerInfoGateway.csproj" />
-  </ItemGroup>
-  <ItemGroup>
     <Folder Include="Entities\Enums\" />
   </ItemGroup>
   <ItemGroup>

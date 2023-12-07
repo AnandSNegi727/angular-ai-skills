@@ -87,20 +87,6 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\Source\ATI.Loyalty.Doorman.Business\ATI.Loyalty.Doorman.Business.csproj">
-      <Project>{1BB770C1-5E5F-49E2-9CBD-89105F5B2D84}</Project>
-      <Name>ATI.Loyalty.Doorman.Business</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Source\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj">
-      <Project>{0C5736D6-563E-4032-9465-E887764DDA85}</Project>
-      <Name>ATI.Loyalty.Doorman.Common</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Source\ATI.Loyalty.Doorman.Data\ATI.Loyalty.Doorman.Data.csproj">
-      <Project>{BBB395EE-0B18-495A-AD87-7ED356226FBC}</Project>
-      <Name>ATI.Loyalty.Doorman.Data</Name>
-    </ProjectReference>
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

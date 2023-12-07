@@ -95,14 +95,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Source\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj">
-      <Project>{0C5736D6-563E-4032-9465-E887764DDA85}</Project>
-      <Name>ATI.Loyalty.Doorman.Common</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Source\ATI.Loyalty.Doorman.Data\ATI.Loyalty.Doorman.Data.csproj">
-      <Project>{BBB395EE-0B18-495A-AD87-7ED356226FBC}</Project>
-      <Name>ATI.Loyalty.Doorman.Data</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\..\Source\ATI.Loyalty.Doorman.PlayerInfoGatewayClient\ATI.Loyalty.Doorman.PlayerInfoGatewayClient.csproj">
       <Project>{B84CEC7D-605D-46C4-9B8F-15ECEEB2CDC7}</Project>
       <Name>ATI.Loyalty.Doorman.PlayerInfoGatewayClient</Name>

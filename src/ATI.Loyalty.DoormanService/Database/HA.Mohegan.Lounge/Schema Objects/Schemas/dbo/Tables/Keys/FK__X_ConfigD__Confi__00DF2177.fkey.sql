@@ -1,0 +1,3 @@
+﻿ALTER TABLE [dbo].[UC_X_ConfigDetail]
+    ADD CONSTRAINT [FK__X_ConfigD__Confi__00DF2177] FOREIGN KEY ([ConfigID]) REFERENCES [dbo].[UC_X_Config] ([ConfigID]) ON DELETE NO ACTION ON UPDATE NO ACTION;
+
