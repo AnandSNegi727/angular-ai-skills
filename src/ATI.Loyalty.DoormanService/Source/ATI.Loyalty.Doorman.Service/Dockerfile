@@ -16,7 +16,7 @@ COPY ["Source/ATI.Loyalty.Doorman.Gateways.IPlayerInfoGateway/ATI.Loyalty.Doorma
 RUN dotnet nuget add source "https://nexus.systems.aristocrat.com/repository/nuget-all/" -n "ati-nuget-all"
 RUN dotnet restore "./Source/ATI.Loyalty.Doorman.Service/./ATI.Loyalty.Doorman.Service.csproj"
 COPY . .
-WORKDIR "/src/Source/ATI.Loyalty.Doorman.Service"
+WORKDIR "/src/ATI.Loyalty.DoormanService/Source/ATI.Loyalty.Doorman.Service"
 RUN dotnet build "./ATI.Loyalty.Doorman.Service.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
