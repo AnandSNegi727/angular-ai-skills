@@ -450,7 +450,8 @@ namespace UniMerge.Entities
         /// <returns></returns>
         public static DisplayNames CastDisplayNamesToClientInstance(ATI.Loyalty.UniMergeService.Shared.Entities.DisplayNames displayNames)
         {
-            DisplayNames bucketNames = new DisplayNames();
+            DisplayNames bucketNames = new DisplayNames();            
+            bucketNames.Tier = displayNames.Tier;
             bucketNames.TierPoints = displayNames.TierPoints;
             bucketNames.ShowTierPoints = displayNames.ShowTierPoints;
             bucketNames.Comps = displayNames.Comps;
