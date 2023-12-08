@@ -20,7 +20,7 @@
     <PackageReference Include="ATI.Dapper.Plumbing" Version="1.0.1-3" />
     <PackageReference Include="ATI.Loyalty.Common" Version="1.0.0-34-Daily" />
     <PackageReference Include="ATI.Loyalty.Common.Shared" Version="1.0.0-71-Daily" />
-    <PackageReference Include="ATI.Loyalty.Models" Version="1.0.0-243-Daily" />
+    <PackageReference Include="ATI.Loyalty.Models" Version="1.0.0-244-Daily" />
     <PackageReference Include="ATI.Loyalty.Utility" Version="1.0.0-10-Daily" />
     <PackageReference Include="ATI.Systems2.RabbitSdk" Version="1.2.0-10" />
     <PackageReference Include="CommonServiceLocator" Version="2.0.4" />
