@@ -51,7 +51,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
             try
             {
                 DoormanServiceClient client = new DoormanServiceClient();
-                instance.ConfigData = client.GetApplicationData();
+                instance.ConfigData = client.GetApplicationData(App.CorpProp);
                 instance.IsSuccess = instance.ConfigData.Success;
 
                 instance.HostName = Dns.GetHostName();

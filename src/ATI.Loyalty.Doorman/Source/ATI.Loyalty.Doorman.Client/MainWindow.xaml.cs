@@ -69,6 +69,7 @@ namespace ATI.Loyalty.Doorman.Client
             string identityServerUrl = ConfigurationManager.AppSettings[GlobalConstants.IDENTITY_SERVER_URL].ToString();
             string clientSecret = ConfigurationManager.AppSettings[GlobalConstants.CLIENT_SECRET].ToString();
             string clientId = ConfigurationManager.AppSettings[GlobalConstants.CLIENT_ID].ToString();
+            App.CorpProp = ConfigurationManager.AppSettings[GlobalConstants.CORPPROP].ToString();
 
             if (!string.IsNullOrEmpty(backendApiUrl) && !string.IsNullOrEmpty(identityServerUrl) && !string.IsNullOrEmpty(clientSecret))
             {

@@ -5,6 +5,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Loyalty.Doorman.Common.ServiceContract;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.Doorman.Service
 {
@@ -37,20 +38,21 @@ namespace ATI.Loyalty.Doorman.Service
         /// </summary>
         public DoormanService()
         {
-            _logger = Unity.Resolve<ILogger>();
-            _config = Unity.Resolve<IConfig>();
-            _loginManager = Unity.Resolve<ILoginManager>();
-            _playerInfoManager = Unity.Resolve<IPlayerInfoManager>();
-            _redemptionManager = Unity.Resolve<IRedemptionManager>();
+            _logger = ContainerUnity.Resolve<ILogger>();
+            _config = ContainerUnity.Resolve<IConfig>();
+            _loginManager = ContainerUnity.Resolve<ILoginManager>();
+            _playerInfoManager = ContainerUnity.Resolve<IPlayerInfoManager>();
+            _redemptionManager = ContainerUnity.Resolve<IRedemptionManager>();
             LoggingManager.NewCorrelationId();
         }
         /// <summary>
         /// Gets the application data.
         /// </summary>
+        /// <param name="corpProp">The Corp Prop</param>
         /// <returns></returns>
-        public ApplicationData GetApplicationData()
+        public ApplicationData GetApplicationData(string corpProp)
         {
-            return _config.GetApplicationData();
+            return _config.GetApplicationData(corpProp);
         }
 
         /// <summary>
@@ -87,14 +89,15 @@ namespace ATI.Loyalty.Doorman.Service
         /// <param name="Password">The password.</param>
         /// <param name="Domain">The domain.</param>
         /// <param name="LocationID">The location identifier.</param>
+        /// <param name="corpProp">The Corp Prop</param>
         /// <param name="IpAddress">The ip address.</param>
         /// <returns></returns>
-        public LoginResponse Login(string UserName, string Password, string Domain, long LocationID,string IpAddress = null)
+        public LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null)
         {
             LoginResponse response = new LoginResponse { Success = false };
             try
             {
-                response = _loginManager.Login(UserName, Password, Domain, LocationID, IpAddress);
+                response = _loginManager.Login(UserName, Password, Domain, LocationID, corpProp, IpAddress);
             }
             catch (Exception ex)
             {
@@ -112,9 +115,9 @@ namespace ATI.Loyalty.Doorman.Service
         /// <param name="doormanID">The Doorman identifier.</param>
         /// <param name="LoggedInUser">The logged in user.</param>
         /// <returns></returns>
-        public PlayerInfoResponse GetPlayerInfo(string universalPlayerID, long doormanID, string LoggedInUser = null)
+        public PlayerInfoResponse GetPlayerInfo(string universalPlayerID, long doormanID, string corpProp, string LoggedInUser = null)
         {
-            return _playerInfoManager.GetPlayerInfo(universalPlayerID, doormanID, LoggedInUser);
+            return _playerInfoManager.GetPlayerInfo(universalPlayerID, doormanID, corpProp, LoggedInUser);
         }
 
         /// <summary>
@@ -123,10 +126,11 @@ namespace ATI.Loyalty.Doorman.Service
         /// <param name="primaryUPlayerID">The primary u player identifier.</param>
         /// <param name="guestUPlayerID">The guest u player identifier.</param>
         /// <param name="doormanID">The Doorman identifier.</param>
+        /// <param name="corpProp">The Corp Prop</param>
         /// <returns></returns>
-        public PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long doormanID)
+        public PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long doormanID, string corpProp)
         {
-            return _playerInfoManager.GetGuestInfo(primaryUPlayerID, guestUPlayerID, doormanID);
+            return _playerInfoManager.GetGuestInfo(primaryUPlayerID, guestUPlayerID, doormanID, corpProp);
         }
 
         /// <summary>
@@ -156,10 +160,12 @@ namespace ATI.Loyalty.Doorman.Service
         /// Redeems the Doorman entry.
         /// </summary>
         /// <param name="redeemRequest">The redeem request.</param>
+        /// <param name="adjustmentRequest">The adjustment request.</param>
+        /// <param name="corpProp">The Corp Prop</param>
         /// <returns></returns>
-        public RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)
+        public RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp)
         {
-            return _redemptionManager.RedeemDoormanEntry(redeemRequest, adjustmentRequest);
+            return _redemptionManager.RedeemDoormanEntry(redeemRequest, adjustmentRequest, corpProp);
         }
 
         /// <summary>
@@ -214,12 +220,14 @@ namespace ATI.Loyalty.Doorman.Service
         /// <summary>
         /// Void the Doorman entry for buckets.
         /// </summary>
-        /// <param name="redeemRequest">The redeem request.</param>
+        /// <param name="adjustmentRequest">The adjustment request.</param>
+        /// <param name="overrideInfo">The override info</param>
+        /// <param name="corpProp">The Corp Prop</param>
         /// <returns></returns>
-        public bool VoidDoormanEntry(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo)
+        public bool VoidDoormanEntry(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo, string corpProp)
         {          
             long? TransactionId = null;
-            TransactionId = _redemptionManager.VoidDoormanEntry(adjustmentRequest);
+            TransactionId = _redemptionManager.VoidDoormanEntry(adjustmentRequest, corpProp);
             if (!(TransactionId == 0 || TransactionId == null)) {
                 _playerInfoManager.VoidTrip(adjustmentRequest.TripNumber, TransactionId);
                 _playerInfoManager.InsertOverridingLog(string.Empty, overrideInfo.Comments, overrideInfo.SupervisorLogin, overrideInfo.LoginUserName, overrideInfo.NewValue, overrideInfo.OriginalValue, overrideInfo.PlayerId, overrideInfo.PropertyId, overrideInfo.CreatedBy, adjustmentRequest.TripNumber, overrideInfo.ReasonId, overrideInfo.PasswordUsed, overrideInfo.OverrideTypeId);

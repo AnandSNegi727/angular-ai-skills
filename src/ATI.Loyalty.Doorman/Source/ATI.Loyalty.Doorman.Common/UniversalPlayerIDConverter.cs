@@ -1,10 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using ATI.Loyalty.Doorman.Common.Interfaces;
-using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Utilities;
+using ATI.Loyalty.Doorman.Common.Interfaces;
+using System;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.Doorman.Common
 {
@@ -14,7 +11,7 @@ namespace ATI.Loyalty.Doorman.Common
         {
             string LeftPart = string.Empty;
             string RightPart = string.Empty;
-            var cfg = Unity.Resolve<IConfig>();
+            var cfg = ContainerUnity.Resolve<IConfig>();
             SafeData safe = new SafeData();
             String to = safe.SafeString(from);
             if (!string.IsNullOrEmpty(to))
@@ -52,7 +49,7 @@ namespace ATI.Loyalty.Doorman.Common
 
         public static string ConvertFromUniversalId(String from)
         {
-            var cfg = Unity.Resolve<IConfig>();
+            var cfg = ContainerUnity.Resolve<IConfig>();
 
             SafeData safe = new SafeData();
             String to = safe.SafeString(from);
@@ -74,7 +71,7 @@ namespace ATI.Loyalty.Doorman.Common
 
         public static string GetPropertyId(string universalPlayerId)
         {
-            var cfg = Unity.Resolve<IConfig>();
+            var cfg = ContainerUnity.Resolve<IConfig>();
             String propId = cfg.SinglePropertyCorpProp;
 
             if (universalPlayerId != null && universalPlayerId.Length == 11 && !cfg.SingleProperty)

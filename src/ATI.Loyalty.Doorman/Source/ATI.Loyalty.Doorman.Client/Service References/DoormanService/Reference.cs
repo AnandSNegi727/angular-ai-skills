@@ -19,22 +19,22 @@ namespace ATI.Loyalty.Doorman.Client.DoormanService {
         bool IsRegisteredClient();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/GetApplicationData", ReplyAction="http://tempuri.org/IDoormanService/GetApplicationDataResponse")]
-        ATI.Loyalty.Doorman.Common.Entity.ApplicationData GetApplicationData();
+        ATI.Loyalty.Doorman.Common.Entity.ApplicationData GetApplicationData(string corpProp);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/IsNineDigitOn", ReplyAction="http://tempuri.org/IDoormanService/IsNineDigitOnResponse")]
         bool IsNineDigitOn();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/Login", ReplyAction="http://tempuri.org/IDoormanService/LoginResponse")]
-        ATI.Loyalty.Doorman.Common.Entity.LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string IpAddress);
+        ATI.Loyalty.Doorman.Common.Entity.LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/GetPlayerInfo", ReplyAction="http://tempuri.org/IDoormanService/GetPlayerInfoResponse")]
-        ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse GetPlayerInfo(string PlayerID, long doormanID, string LoggedInUser);
+        ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse GetPlayerInfo(string PlayerID, long doormanID, string corpProp, string LoggedInUser);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/GetGuestInfo", ReplyAction="http://tempuri.org/IDoormanService/GetGuestInfoResponse")]
-        ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long doormanID);
+        ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long doormanID, string corpProp);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/RedeemDoormanEntry", ReplyAction="http://tempuri.org/IDoormanService/RedeemDoormanEntryResponse")]
-        ATI.Loyalty.Doorman.Common.Entity.RedeemResponse RedeemDoormanEntry(ATI.Loyalty.Doorman.Common.Entity.RedeemRequest RedeemRequest, ATI.Loyalty.Doorman.Common.Entity.AdjustmentRequests adjustmentRequest);
+        ATI.Loyalty.Doorman.Common.Entity.RedeemResponse RedeemDoormanEntry(ATI.Loyalty.Doorman.Common.Entity.RedeemRequest RedeemRequest, ATI.Loyalty.Doorman.Common.Entity.AdjustmentRequests adjustmentRequest, string corpProp);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/GetOVerrideType", ReplyAction="http://tempuri.org/IDoormanService/GetOVerrideTypeResponse")]
         ATI.Loyalty.Doorman.Common.Entity.OverrideInfo GetOVerrideType(long overrideTypeId);
@@ -52,7 +52,7 @@ namespace ATI.Loyalty.Doorman.Client.DoormanService {
         void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/VoidDoormanEntry", ReplyAction="http://tempuri.org/IDoormanService/VoidDoormanEntryResponse")]
-        bool VoidDoormanEntry(ATI.Loyalty.Doorman.Common.Entity.AdjustmentRequests adjustmentRequest, ATI.Loyalty.Doorman.Common.Entity.OverrideLogInfo overrideInfo);
+        bool VoidDoormanEntry(ATI.Loyalty.Doorman.Common.Entity.AdjustmentRequests adjustmentRequest, ATI.Loyalty.Doorman.Common.Entity.OverrideLogInfo overrideInfo, string corpProp);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -86,28 +86,28 @@ namespace ATI.Loyalty.Doorman.Client.DoormanService {
             return base.Channel.IsRegisteredClient();
         }
         
-        public ATI.Loyalty.Doorman.Common.Entity.ApplicationData GetApplicationData() {
-            return base.Channel.GetApplicationData();
+        public ATI.Loyalty.Doorman.Common.Entity.ApplicationData GetApplicationData(string corpProp) {
+            return base.Channel.GetApplicationData(corpProp);
         }
         
         public bool IsNineDigitOn() {
             return base.Channel.IsNineDigitOn();
         }
         
-        public ATI.Loyalty.Doorman.Common.Entity.LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string IpAddress) {
-            return base.Channel.Login(UserName, Password, Domain, LocationID, IpAddress);
+        public ATI.Loyalty.Doorman.Common.Entity.LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress) {
+            return base.Channel.Login(UserName, Password, Domain, LocationID, corpProp, IpAddress);
         }
         
-        public ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse GetPlayerInfo(string PlayerID, long doormanID, string LoggedInUser) {
-            return base.Channel.GetPlayerInfo(PlayerID, doormanID, LoggedInUser);
+        public ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse GetPlayerInfo(string PlayerID, long doormanID, string corpProp, string LoggedInUser) {
+            return base.Channel.GetPlayerInfo(PlayerID, doormanID, corpProp, LoggedInUser);
         }
         
-        public ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long doormanID) {
-            return base.Channel.GetGuestInfo(primaryUPlayerID, guestUPlayerID, doormanID);
+        public ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long doormanID, string corpProp) {
+            return base.Channel.GetGuestInfo(primaryUPlayerID, guestUPlayerID, doormanID, corpProp);
         }
         
-        public ATI.Loyalty.Doorman.Common.Entity.RedeemResponse RedeemDoormanEntry(ATI.Loyalty.Doorman.Common.Entity.RedeemRequest RedeemRequest, ATI.Loyalty.Doorman.Common.Entity.AdjustmentRequests adjustmentRequest) {
-            return base.Channel.RedeemDoormanEntry(RedeemRequest, adjustmentRequest);
+        public ATI.Loyalty.Doorman.Common.Entity.RedeemResponse RedeemDoormanEntry(ATI.Loyalty.Doorman.Common.Entity.RedeemRequest RedeemRequest, ATI.Loyalty.Doorman.Common.Entity.AdjustmentRequests adjustmentRequest, string corpProp) {
+            return base.Channel.RedeemDoormanEntry(RedeemRequest, adjustmentRequest, corpProp);
         }
         
         public ATI.Loyalty.Doorman.Common.Entity.OverrideInfo GetOVerrideType(long overrideTypeId) {
@@ -130,8 +130,8 @@ namespace ATI.Loyalty.Doorman.Client.DoormanService {
             base.Channel.LogUserLogin(userId, applicationName, result, propertyId, ipAddress, isLogoff);
         }
         
-        public bool VoidDoormanEntry(ATI.Loyalty.Doorman.Common.Entity.AdjustmentRequests adjustmentRequest, ATI.Loyalty.Doorman.Common.Entity.OverrideLogInfo overrideInfo) {
-            return base.Channel.VoidDoormanEntry(adjustmentRequest, overrideInfo);
+        public bool VoidDoormanEntry(ATI.Loyalty.Doorman.Common.Entity.AdjustmentRequests adjustmentRequest, ATI.Loyalty.Doorman.Common.Entity.OverrideLogInfo overrideInfo, string corpProp) {
+            return base.Channel.VoidDoormanEntry(adjustmentRequest, overrideInfo, corpProp);
         }
     }
 }

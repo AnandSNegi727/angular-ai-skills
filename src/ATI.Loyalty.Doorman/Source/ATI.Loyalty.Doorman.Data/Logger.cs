@@ -1,15 +1,18 @@
 using System.Runtime.CompilerServices;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Doorman.Common.Interfaces;
+using ATI.Loyalty.Doorman.Data.DAL;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.Doorman.Data
 {
     public class Logger : ILogger
     {
-        /// <summary>
-        /// The database
-        /// </summary>
-        static LoyaltyDoormanDBDB db = new LoyaltyDoormanDBDB();
+        IDoormanDAL db = null;
+        public Logger()
+        {
+            db = ContainerUnity.Resolve<IDoormanDAL>();
+        }
 
         /// <summary>
         /// Logs the message.
