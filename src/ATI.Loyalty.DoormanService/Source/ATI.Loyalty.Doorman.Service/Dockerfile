@@ -1,11 +1,11 @@
 #See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
-FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS base
+FROM mcr.microsoft.com/dotnet/runtime:6.0 AS base
 WORKDIR /app
 
 FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
 ARG BUILD_CONFIGURATION=Release
-WORKDIR /src/ATI.Loyalty.DoormanService
+WORKDIR /src
 COPY ["nuget.config", "."]
 COPY ["Source/ATI.Loyalty.Doorman.Service/ATI.Loyalty.Doorman.Service.csproj", "Source/ATI.Loyalty.Doorman.Service/"]
 COPY ["Source/ATI.Loyalty.Doorman.Business/ATI.Loyalty.Doorman.Business.csproj", "Source/ATI.Loyalty.Doorman.Business/"]
@@ -16,7 +16,7 @@ COPY ["Source/ATI.Loyalty.Doorman.Gateways.IPlayerInfoGateway/ATI.Loyalty.Doorma
 RUN dotnet nuget add source "https://nexus.systems.aristocrat.com/repository/nuget-all/" -n "ati-nuget-all"
 RUN dotnet restore "./Source/ATI.Loyalty.Doorman.Service/./ATI.Loyalty.Doorman.Service.csproj"
 COPY . .
-WORKDIR "/src/ATI.Loyalty.DoormanService/Source/ATI.Loyalty.Doorman.Service"
+WORKDIR "/src/Source/ATI.Loyalty.Doorman.Service"
 RUN dotnet build "./ATI.Loyalty.Doorman.Service.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
