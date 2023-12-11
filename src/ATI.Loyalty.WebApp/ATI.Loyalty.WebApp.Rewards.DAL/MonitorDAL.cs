@@ -38,7 +38,6 @@ namespace ATI.Loyalty.Rewards.DAL
         public string Name { set; get; }
         public string DisplayName { set; get; }
         public bool Active { get; set; }
-        public string PropertyIds { get; set; }
     }
     public class BucketViewData
     {
