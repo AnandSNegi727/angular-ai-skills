@@ -1165,7 +1165,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             groupList = null;
             try
             {
-                result = _uniMergeServiceDAL.AuthorizeUser(userId, password, domain, out groupList, out permissions, out defaultProperty, out isRestrictTransaction, httpContext.Connection.RemoteIpAddress.ToString());
+                result = _uniMergeServiceDAL.AuthorizeUser(userId, password, domain, out groupList, out permissions, out defaultProperty, out isRestrictTransaction, GetClientIp(httpContext));
                 ApplicationVariables.UserDefaultProperty = defaultProperty;
                 if (result)
                 {
@@ -1187,6 +1187,36 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             _logger.Info("UniMergeWebService - AuthorizeUser - End");
 
             return result;
+        }
+
+        /// <summary>
+        /// Method to get client ip address from header, if client ip is not passed in headers then it takes httpcontext remote ip address property.
+        /// </summary>
+        /// <param name="httpContext"></param>
+        /// <returns></returns>
+        private string GetClientIp(HttpContext httpContext)
+        {
+            string clientIp = string.Empty;
+            try
+            {
+                clientIp = httpContext.Request.Headers["X-Original-Forwarded-For"];
+                _logger.Info("Client Remote Ip - " + clientIp);
+
+                if (string.IsNullOrWhiteSpace(clientIp))
+                {
+                    clientIp = httpContext.Connection.RemoteIpAddress.ToString();
+                    if (httpContext.Connection.RemoteIpAddress.IsIPv4MappedToIPv6)
+                    {
+                        clientIp = httpContext.Connection.RemoteIpAddress.MapToIPv4().ToString();
+                    }
+                    _logger.Info(" Client Ip Address (httpContext.Connection.RemoteIpAddress) -> " + clientIp);
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex.ToString());
+            }
+            return clientIp;
         }
 
         /// <summary>
