@@ -1,16 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using ATI.Loyalty.Doorman.PlayerInfoGatewayClient.Entities;
 using System.Xml;
-using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Gateways.IPlayerInfoGateway;
 using ATI.Gateways.IPlayerInfoGateway.Entities;
 using ATI.Gateways.IPlayerInfoGateway.Entities.Enums;
 using ATI.Loyalty.Doorman.Common.Data;
 using ATI.Loyalty.Doorman.Common;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.Doorman.PlayerInfoGatewayClient
 {
@@ -21,11 +20,11 @@ namespace ATI.Loyalty.Doorman.PlayerInfoGatewayClient
 
         public PlayerInfoGateway()
         {
-            _config = Unity.Resolve<IConfig>();
-            _logger = Unity.Resolve<ILogger>();
+            _config = ContainerUnity.Resolve<IConfig>();
+            _logger = ContainerUnity.Resolve<ILogger>();
         }
 
-        public IPlayerExcludedInfo IsPlayerExcluded(string propertyId, string playerId)
+        public IPlayerExcludedInfo IsPlayerExcluded(string propertyId, string playerId, string corpProp)
         {
             _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Info, String.Format("IsPlayerExcluded Called for PlayerID = [{0}], PropertyID = [{1}]", playerId, propertyId));
 
@@ -37,7 +36,7 @@ namespace ATI.Loyalty.Doorman.PlayerInfoGatewayClient
             try
             {
                 //Retreive Stop Info
-                stopInfo = (PlayerStopList)GetPlayerStops(propertyId, playerId);
+                stopInfo = (PlayerStopList)GetPlayerStops(propertyId, playerId, corpProp);
             }
             catch (Exception ex)
             {
@@ -150,7 +149,7 @@ namespace ATI.Loyalty.Doorman.PlayerInfoGatewayClient
             return result;
         }
 
-        public IPlayerStopList GetPlayerStops(string propertyId, string playerId)
+        public IPlayerStopList GetPlayerStops(string propertyId, string playerId, string corpProp)
         {
             _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Info, String.Format("GetPlayerStops Called for PlayerID = [{0}], PropertyID = [{1}]", playerId, propertyId));
 
@@ -165,12 +164,12 @@ namespace ATI.Loyalty.Doorman.PlayerInfoGatewayClient
             try
             {
                 playerInfoUrl = _config.GetConfigValue(Constants.PlayerInfoServiceURLConfigName);
-                authEnabled = _config.UserSecurityEnabled();
+                authEnabled = _config.UserSecurityEnabled(corpProp);
 
                 if (authEnabled)
                 {
-                    authUser = _config.AuthUserName();
-                    authPassword = _config.AuthPassword();
+                    authUser = _config.AuthUserName(corpProp);
+                    authPassword = _config.AuthPassword(corpProp);
                 }
             }
             catch (Exception ex)

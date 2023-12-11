@@ -9,11 +9,11 @@ namespace ATI.Loyalty.Doorman.Common.Interfaces
     {
         string GetConfigValue(string configCode);
         string GetConfigDetailValue(string configCode);
-        string GetConfigPropDetailValue(string configPropDetailCode);
+        string GetConfigPropDetailValue(string configPropDetailCode, string corpProp);
 
-        bool UserSecurityEnabled();
-        String AuthUserName();
-        String AuthPassword();
+        bool UserSecurityEnabled(string corpProp);
+        String AuthUserName(string corpProp);
+        String AuthPassword(string corpProp);
         bool SingleProperty { get; }
         bool NineDigitPlayerId { get; }
         String SinglePropertyCorpProp { get; }
@@ -22,7 +22,7 @@ namespace ATI.Loyalty.Doorman.Common.Interfaces
         String DoormanEmployeeID { get;  }
         String DoormanDefaultPurposeID { get; }
         List<Entity.DoormanLocation> GetDoormanDetail(long doormanId);
-        ApplicationData GetApplicationData();
+        ApplicationData GetApplicationData(string corpProp);
         OverrideInfo GetOVerrideType(long overrideTypeId);
     }
 }

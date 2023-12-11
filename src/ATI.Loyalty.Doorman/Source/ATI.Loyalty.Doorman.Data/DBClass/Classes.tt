@@ -22,7 +22,7 @@ namespace <#=ModelNamespace#>
 	public partial class <#=tbl.ClassName#>: INotifyPropertyChanging, INotifyPropertyChanged
 	{
         partial void OnLoaded();
-        partial void OnValidate(System.Data.Linq.ChangeAction action);
+        
         partial void OnCreated();
 	    
 	    public <#=tbl.ClassName#>(){

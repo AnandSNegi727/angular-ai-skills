@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://services.business.mohegansun.com/v2.0.0/sgi" elementFormDefault="qualified" targetNamespace="http://services.business.mohegansun.com/v2.0.0/sgi" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:8381/activities/2.0.0/?xsd=xsd1" namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" />
+  <xs:import schemaLocation="http://localhost:8381/activities/2.0.0/?xsd=xsd3" namespace="services.business.mohegansun.com/htng_2008b/ms_v1" />
+  <xs:import schemaLocation="http://localhost:8381/activities/2.0.0/?xsd=xsd4" namespace="http://services.business.mohegansun.com" />
+  <xs:import schemaLocation="http://localhost:8381/activities/2.0.0/?xsd=xsd2" namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" />
+  <xs:element name="updateActivity">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q1:ActivityRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="activityGroupResponse">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" form="unqualified" name="compNumber" type="xs:int" />
+      <xs:element xmlns:q2="services.business.mohegansun.com/htng_2008b/ms_v1" minOccurs="0" maxOccurs="1" form="unqualified" name="groupFunction" type="q2:ActivityGroupFunction" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="groupMaster" type="tns:activityGroupMaster" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="identity" type="tns:activityGroupResponseIdentity" />
+      <xs:element minOccurs="1" maxOccurs="1" form="unqualified" name="previousTicketCount" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" form="unqualified" name="ticketCount" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="activityGroupMaster">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="description" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="endDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="identity" type="tns:activityGroupMasterIdentity" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" form="unqualified" name="instances" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="startDate" type="xs:dateTime" />
+      <xs:element minOccurs="1" maxOccurs="1" form="unqualified" name="ticketLimit" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="activityGroupMasterIdentity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="corporateId" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="groupCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="groupType" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="propertyId" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="activityGroupFunctionIdentity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="corporateId" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="1" form="unqualified" name="functionId" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="groupCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="groupType" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="propertyId" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="activityGroupResponseIdentity">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" form="unqualified" name="functionId" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="groupCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="groupCorporateId" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="groupPropertyId" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="groupType" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="1" form="unqualified" name="patronAccountNumber" type="xs:long" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="patronCorporateId" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" form="unqualified" name="patronPropertyId" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getAcscEnteredBy">
+    <xs:sequence>
+      <xs:element xmlns:q3="http://services.business.mohegansun.com" minOccurs="0" maxOccurs="1" ref="q3:PropertyId" />
+      <xs:element xmlns:q4="http://services.business.mohegansun.com" minOccurs="0" maxOccurs="1" ref="q4:EmployeeNumber" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getAcscEnteredByResponse">
+    <xs:sequence>
+      <xs:element xmlns:q5="http://services.business.mohegansun.com" minOccurs="0" maxOccurs="1" ref="q5:EnteredBy" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getHistoricalActivities">
+    <xs:sequence>
+      <xs:element xmlns:q6="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q6:ActivityLookupRequest" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getHistoricalActivitiesResponse">
+    <xs:sequence>
+      <xs:element xmlns:q7="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q7:ActivityLookupResponse" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="createActivity">
+    <xs:sequence>
+      <xs:element xmlns:q8="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q8:ActivityRequest" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="createActivityResponse">
+    <xs:sequence>
+      <xs:element xmlns:q9="http://services.business.mohegansun.com" minOccurs="0" maxOccurs="1" ref="q9:responseCreated" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getActivityResponse">
+    <xs:sequence>
+      <xs:element xmlns:q10="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q10:ActivityLookupRequest" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getActivityResponseResponse">
+    <xs:sequence>
+      <xs:element xmlns:q11="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q11:ActivityLookupResponse" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getActivityCompDetails">
+    <xs:sequence>
+      <xs:element xmlns:q12="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q12:ActivityLookupRequest" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getActivityCompDetailsResponse">
+    <xs:sequence>
+      <xs:element xmlns:q13="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q13:ActivityLookupResponse" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getUninvitedActivities">
+    <xs:sequence>
+      <xs:element xmlns:q14="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q14:ActivityLookupRequest" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="updateActivity">
+    <xs:sequence>
+      <xs:element xmlns:q15="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q15:ActivityRequest" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="updateActivityResponse">
+    <xs:sequence>
+      <xs:element xmlns:q16="http://services.business.mohegansun.com" minOccurs="0" maxOccurs="1" ref="q16:responseupdated" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="createUninvitedActivityResponse">
+    <xs:sequence>
+      <xs:element xmlns:q17="http://services.business.mohegansun.com" minOccurs="0" maxOccurs="1" ref="q17:responseCreated" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getFutureActivities">
+    <xs:sequence>
+      <xs:element xmlns:q18="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q18:ActivityLookupRequest" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getFutureActivitiesResponse">
+    <xs:sequence>
+      <xs:element xmlns:q19="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q19:ActivityLookupResponse" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getUninvitedActivitiesResponse">
+    <xs:sequence>
+      <xs:element xmlns:q20="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q20:ActivityLookupResponse" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="createUninvitedActivity">
+    <xs:sequence>
+      <xs:element xmlns:q21="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q21:ActivityRequest" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfResource">
+    <xs:sequence>
+      <xs:element xmlns:q22="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="unbounded" name="Resource" nillable="true" type="q22:Resource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfGovernmentID">
+    <xs:sequence>
+      <xs:element xmlns:q23="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="unbounded" name="GovernmentID" nillable="true" type="q23:GovernmentID" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfPreference">
+    <xs:sequence>
+      <xs:element xmlns:q24="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="unbounded" name="Preference" nillable="true" type="q24:Preference" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfPhone">
+    <xs:sequence>
+      <xs:element xmlns:q25="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="unbounded" name="Phone" nillable="true" type="q25:Phone" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfHistory">
+    <xs:sequence>
+      <xs:element xmlns:q26="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="unbounded" name="History" nillable="true" type="q26:History" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="updateActivityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://services.business.mohegansun.com" minOccurs="1" maxOccurs="1" ref="q27:responseupdated" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="createUninvitedActivity">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q28:ActivityRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="createUninvitedActivityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q29="http://services.business.mohegansun.com" minOccurs="1" maxOccurs="1" ref="q29:responseCreated" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getFutureActivities">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q30="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q30:ActivityLookupRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getFutureActivitiesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q31="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q31:ActivityLookupResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getUninvitedActivities">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q32="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q32:ActivityLookupRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getUninvitedActivitiesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q33="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q33:ActivityLookupResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getAcscEnteredBy">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q34="http://services.business.mohegansun.com" minOccurs="0" maxOccurs="1" ref="q34:PropertyId" />
+        <xs:element xmlns:q35="http://services.business.mohegansun.com" minOccurs="1" maxOccurs="1" ref="q35:EmployeeNumber" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getAcscEnteredByResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q36="http://services.business.mohegansun.com" minOccurs="0" maxOccurs="1" ref="q36:EnteredBy" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getHistoricalActivities">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q37="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q37:ActivityLookupRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getHistoricalActivitiesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q38="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q38:ActivityLookupResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="createActivity">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q39="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q39:ActivityRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="createActivityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q40="http://services.business.mohegansun.com" minOccurs="1" maxOccurs="1" ref="q40:responseCreated" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getActivityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q41="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q41:ActivityLookupRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getActivityResponseResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q42="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q42:ActivityLookupResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getActivityCompDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q43="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q43:ActivityLookupRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getActivityCompDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q44="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" minOccurs="0" maxOccurs="1" ref="q44:ActivityLookupResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

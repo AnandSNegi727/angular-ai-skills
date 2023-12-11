@@ -14,7 +14,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
         /// <summary>
         /// COMP_BASED_ENTRY
         /// </summary>
-        private const string COMP_BASED_ENTRY = "Comp Based Entry";
+        private const string COMP_BASED_ENTRY = "Comp Based Entry"; 
 
         public LoyaltyCorePlayerInfoManager()
             : base()
@@ -22,7 +22,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
 
         }
 
-        public override PlayerInfoResponse GetPlayerInfo(string universalPlayerID, long doormanId, string LoggedInUser = null)
+        public override PlayerInfoResponse GetPlayerInfo(string universalPlayerID, long doormanId, string corpProp, string LoggedInUser = null)
         {
             String convertedUniversalPlayerID = universalPlayerID;
             _logger.LogMessage(LogLevel.Info, String.Format("Get PlayerInfo Called: [{0}]  DoormanId: {1}", universalPlayerID, doormanId));
@@ -35,7 +35,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
                 _logger.LogMessage(LogLevel.Info, String.Format("Single Property enabled: universal player id being converted from {0} to {1}", universalPlayerID, convertedUniversalPlayerID));
                 universalPlayerID = convertedUniversalPlayerID;
             }
-
+                
 
             PlayerInfoResponse playerInfo = new PlayerInfoResponse();
 
@@ -43,13 +43,13 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
             {
                 //Get the property
                 Config objConfig = new Config();
-                UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+                UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);
 
                 // lookup player using the converted number                
                 playerInfo = db.usp_UC_PL_LookupDoormanPlayer(convertedUniversalPlayerID, objProperty.PropertyID, doormanId);
                 playerInfo.IsAllowOverride = false;
 
-                playerInfo = UpdateExclusionInfo(playerInfo, universalPlayerID);
+                playerInfo = UpdateExclusionInfo(playerInfo, universalPlayerID, corpProp);
 
                 //Get count of entries redeemed already
                 playerInfo.EntriesRedeemed = db.usp_UC_PL_EntriesRedeemed_Get(doormanId, playerInfo.PlayerID);
@@ -71,7 +71,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
 
                     // gather list based information for this Doorman
                     var access = db.GetDoormanListAccess(doormanId, convertedUniversalPlayerID);
-
+                    
                     if (access != null)
                         playerInfo.GroupMasterID = access.GroupMasterID;
 
@@ -147,7 +147,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
                 if (qualifies.Reason.Contains(COMP_BASED_ENTRY))
                 {
                     playerInfo.EntryPrice = db.usp_UC_X_GetDoormanEntryPrice(doormanId);
-                }
+                }        
 
                 if (playerInfo.PlayerID > 0)
                 {

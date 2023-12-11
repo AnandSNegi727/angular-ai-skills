@@ -15,8 +15,9 @@ namespace ATI.Loyalty.Doorman.Common.Interfaces
         /// <param name="Password">The password.</param>
         /// <param name="Domain">The domain.</param>
         /// <param name="LocationID">The location identifier.</param>
+        /// <param name="corpProp">The corp prop.</param>
         /// <param name="IpAddress">The ip address.</param>
         /// <returns></returns>
-        LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string IpAddress = null);
+        LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null);
     }
 }

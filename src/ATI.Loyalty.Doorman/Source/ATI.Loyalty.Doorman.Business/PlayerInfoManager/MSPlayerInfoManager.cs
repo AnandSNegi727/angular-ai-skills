@@ -20,14 +20,14 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
         {
         }
 
-        public override PlayerInfoResponse UpdateExclusionInfo(PlayerInfoResponse playerInfo, String universalPlayerID)
+        public override PlayerInfoResponse UpdateExclusionInfo(PlayerInfoResponse playerInfo, String universalPlayerID, string corpProp)
         {
             PlayerInfoGateway playerInfoGateway = new PlayerInfoGateway();
             IPlayerExcludedInfo playerExcludedInfo = new PlayerExcludedInfo();
             string propertyId = UniversalPlayerIDConverter.GetPropertyId(universalPlayerID);
     
             //Lookup player exclusion / stop info.
-            playerExcludedInfo = playerInfoGateway.IsPlayerExcluded(propertyId, universalPlayerID);
+            playerExcludedInfo = playerInfoGateway.IsPlayerExcluded(propertyId, universalPlayerID, corpProp);
             if (playerExcludedInfo != null && playerExcludedInfo.ResponseStatus == Gateways.IPlayerInfoGateway.Entities.Enums.ResponseStatusType.Success)
             {
                 playerInfo.IsExcluded = playerExcludedInfo.IsExcluded;
