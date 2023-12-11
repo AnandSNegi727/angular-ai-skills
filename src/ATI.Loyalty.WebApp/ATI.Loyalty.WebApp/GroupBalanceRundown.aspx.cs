@@ -972,7 +972,7 @@ namespace ATI.Loyalty.WebApp
 
             (long transactionID, decimal amount) = transactionDAL.GetTransactionToVoid(GroupTransactionId, null);
             if (transactionID > 0)
-                voidDescription += bucketvoidMsg;
+                voidDescription= voidDescription + " "+ bucketvoidMsg;
 
             lblCompDesc.Text = voidDescription;
 

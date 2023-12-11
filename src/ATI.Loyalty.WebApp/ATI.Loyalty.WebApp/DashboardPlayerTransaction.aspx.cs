@@ -1000,7 +1000,7 @@ namespace ATI.Loyalty.WebApp
                         TransactionDAL transactionDAL = new TransactionDAL();
                         (long groupTransactionId, decimal amount) = transactionDAL.GetTransactionToVoid(null, transactionID);
                         if (groupTransactionId > 0)
-                            voidDescription += msgGroupBalance;
+                            voidDescription= voidDescription +" "+ msgGroupBalance;
 
                         lblTransStatusType.Value = lblTransType;
                         hdnVoidTransactionId.Value = transactionID.ToString();
