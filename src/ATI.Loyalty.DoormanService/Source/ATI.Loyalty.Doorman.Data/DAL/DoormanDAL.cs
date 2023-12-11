@@ -538,6 +538,7 @@ namespace ATI.Loyalty.Doorman.Data.DAL
                 {
                     ret = _repositoryHelper.ExecuteScalar<bool>(connection, "LNG.usp_UC_PL_DeniedLoungeTrip_Ins",
                         dynamicParameters, commandType: CommandType.StoredProcedure);
+                    scope.Complete();
                 }
             }
             return ret;
@@ -622,6 +623,7 @@ namespace ATI.Loyalty.Doorman.Data.DAL
                 {
                     _repositoryHelper.Execute(connection, OVERRIDELOG_INSERT_PROC,
                         dynamicParameters, commandType: CommandType.StoredProcedure);
+                    scope.Complete();
                 }
             }
         }
@@ -649,6 +651,7 @@ namespace ATI.Loyalty.Doorman.Data.DAL
                 {
                     _repositoryHelper.Execute(connection, USERLOGIN_MGR,
                         dynamicParameters, commandType: CommandType.StoredProcedure);
+                    scope.Complete();
                 }
             }
         }
