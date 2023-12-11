@@ -995,6 +995,13 @@ namespace ATI.Loyalty.WebApp
                     if (detail != null && detail.Count > 0)
                     {
                         string voidDescription = string.Format(Localize("MSG_VOID_DESCRIPTION"), isNonComp ? Localize("NON_COMP") : detail.First().CompItem, voidAmount.Replace("(", "").Replace(")", ""), outlet, lblProperty.ToolTip);
+
+                        string msgGroupBalance = Localize("MSG_VOID_GROUPBALANCE");
+                        TransactionDAL transactionDAL = new TransactionDAL();
+                        (long groupTransactionId, decimal amount) = transactionDAL.GetTransactionToVoid(null, transactionID);
+                        if (groupTransactionId > 0)
+                            voidDescription += msgGroupBalance;
+
                         lblTransStatusType.Value = lblTransType;
                         hdnVoidTransactionId.Value = transactionID.ToString();
                         lblCompDesc.Text = voidDescription;

@@ -899,7 +899,7 @@ namespace ATI.Loyalty.WebApp
                             InterfaceName = lstLoyaltyInterface.Where(x => x.InterfaceId == row.InterfaceId).FirstOrDefault().InterfaceName;
                         }
                         bool IsVoidTansaction = false;
-                        if(string.Equals(ATI.Loyalty.Common.Shared.Enum.TransactionType.Void.ToString(), row.InitiatorStatus, StringComparison.InvariantCultureIgnoreCase))
+                        if (string.Equals(ATI.Loyalty.Common.Shared.Enum.TransactionType.Void.ToString(), row.InitiatorStatus, StringComparison.InvariantCultureIgnoreCase))
                         {
                             IsVoidTansaction = true;
                         }
@@ -955,10 +955,25 @@ namespace ATI.Loyalty.WebApp
             hdnVoidTransactionId.Value = selectedRow.Cells[10].Text;
             hdnUniversalPlayerId.Value = selectedRow.Cells[2].Text;
             hdnNonComp.Value = BucketInfo.IsCompBucket.ToString();
+            Session["SelectedPlayerId"] = _objManager.GetPlayerId(selectedRow.Cells[2].Text);
             hdnVoidCompValue.Value = selectedRow.Cells[(int)RowIndex.TransactionAmount].Text;
             hdnPropertyId.Value = selectedRow.Cells[(int)RowIndex.PropertyId].Text;
+            PlayerRestriction playerRestriction = PlayerRestriction(PlayerId, Convert.ToInt64(selectedRow.Cells[(int)RowIndex.PropertyId].Text), Restrictions.VoidBucketTransaction, groupPermission.DAPOVERRIDE);
+            if (playerRestriction.IsRestricted || _Deceased || Merge || Archived)
+            {
+                ShowInactivePlayerModal(playerRestriction, Merge, _Deceased, Archived);
+                return;
+            }
             EnableFunctionAuthControls(OverRideType.VoidBucketBalance);
             string voidDescription = string.Format(Localize("MSG_VOID_DESCRIPTION"), !BucketInfo.IsCompBucket ? Localize("NON_COMP") : string.Empty, selectedRow.Cells[(int)RowIndex.TransactionAmount].Text.Replace("(", "").Replace(")", ""), string.Empty, selectedRow.Cells[3].Text);
+            string bucketvoidMsg = Localize("MSG_BUCKET_VOID");
+            TransactionDAL transactionDAL = new TransactionDAL();
+            long.TryParse(hdnVoidTransactionId.Value, out long GroupTransactionId);
+
+            (long transactionID, decimal amount) = transactionDAL.GetTransactionToVoid(GroupTransactionId, null);
+            if (transactionID > 0)
+                voidDescription += bucketvoidMsg;
+
             lblCompDesc.Text = voidDescription;
 
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowCompModalPopup('void', '" + (!BucketInfo.IsCompBucket ? Localize("VOID_NON_COMP_HEADER") : Localize("VOID_COMP_HEADER")) + "');", true);
@@ -1161,7 +1176,7 @@ namespace ATI.Loyalty.WebApp
             TransactionDAL transactionDAL = new TransactionDAL();
             (transactionID, amount) = transactionDAL.GetTransactionToVoid(GroupTransactionId, null);
             var selectedrecord = GroupBalances.FirstOrDefault(t => t.TransactionID == Convert.ToInt64(selectedRow.Cells[(int)RowIndex.TransactionID].Text));
-            decimal totalCompAmount =Math.Abs( amount )+ Math.Abs(selectedrecord.BucketAmount);
+            decimal totalCompAmount = Math.Abs(amount) + Math.Abs(selectedrecord.BucketAmount);
             hdnGroupCompValue.Value = Math.Abs(selectedrecord.BucketAmount).ToString();
             txtrCompValue.Text = totalCompAmount.ToString();
             txtAmounttoRedeem.Text = totalCompAmount.ToString();
@@ -1260,17 +1275,17 @@ namespace ATI.Loyalty.WebApp
 
                     };
                     (bucketsuccess, bucketMessage) = BucketApiHandler.ApiAccess.RedeemComp(redeem);
-                                    }
+                }
 
                 if (groupResult.Item1 && bucketsuccess)
                 {
                     string message = string.Format(COMP_REDEEM_MSG, amountToRedeem, hdnSelectedUniversalPlayerId.Value);
 
                     ShowAlert(message, true);
-                                    }
+                }
                 else
                 {
-                    lblRedeemError.Text =  string.IsNullOrEmpty( groupResult.Item2) ? bucketMessage : groupResult.Item2;
+                    lblRedeemError.Text = string.IsNullOrEmpty(groupResult.Item2) ? bucketMessage : groupResult.Item2;
                     btnRedeemOK.Enabled = true;
 
                 }

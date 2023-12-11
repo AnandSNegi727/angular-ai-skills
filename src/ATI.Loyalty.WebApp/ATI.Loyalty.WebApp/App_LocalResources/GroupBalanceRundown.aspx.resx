@@ -205,7 +205,10 @@
     <value>Comp voided successfully for Player {0}.</value>
   </data>
   <data name="MSG_VOID_DESCRIPTION" xml:space="preserve">
-    <value>Do you want to Void Comp for {1} on {3}? This will also void the associated player comps if there are any.</value>
+    <value>Do you want to Void Comp for {1} on {3}?</value>
+  </data>  
+	<data name="MSG_BUCKET_VOID" xml:space="preserve">
+    <value>This will also void the associated player comps if there are any.</value>
   </data>
   <data name="REASON_COLON" xml:space="preserve">
     <value>Reason:</value>
