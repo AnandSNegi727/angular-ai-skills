@@ -113,14 +113,17 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
                     UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
                     userLoginDataStore.UserName = UserName;
                     ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);
-                    aDHelper.ProcessDirectorySearch(userLoginDataStore, helper);
+                    aDHelper.ProcessDirectorySearch(userLoginDataStore, helper, Password, Domain);
 
                     List<ActiveDirectoryGroupInfo> groups = new List<ActiveDirectoryGroupInfo>();
-                    foreach (var usergroup in userLoginDataStore.UserGroups)
+                    if(userLoginDataStore.UserGroups != null)
                     {
-                        ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
-                        groups.Add(activeDirectoryGroupInfo);
-                    }
+                        foreach (var usergroup in userLoginDataStore.UserGroups)
+                        {
+                            ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
+                            groups.Add(activeDirectoryGroupInfo);
+                        }
+                    }                    
                     if (groups.Count > 0)
                     {
                         loginSuccess = ValidatePermission(groups);

@@ -1390,11 +1390,11 @@ namespace OasisLoyalty.UniMergeService.DAL
                 var adsHelper = adsHelperFactory.Create(domain);
 
                 UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
-                userLoginDataStore.UserName = userId;
+                userLoginDataStore.UserName = userId;                               
 
-                List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = GetUserGroups(userLoginDataStore, adsHelper);               
+                List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = GetUserGroups(userLoginDataStore, adsHelper, password, domain);               
 
-                if (userLoginDataStore.UserGroups.Count > 0)
+                if (userLoginDataStore.UserGroups != null && userLoginDataStore.UserGroups.Count > 0)
                 {
                     for (int i = 0; i < userLoginDataStore.UserGroups.Count; i++)
                     {
@@ -1432,17 +1432,20 @@ namespace OasisLoyalty.UniMergeService.DAL
             return authorized;
         }
 
-        public List<ActiveDirectoryGroupInfo> GetUserGroups(UserLoginDataStore userLoginDataStore, IADSHelper adsHelper)
+        public List<ActiveDirectoryGroupInfo> GetUserGroups(UserLoginDataStore userLoginDataStore, IADSHelper adsHelper, string password, string domain)
         {
             ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);            
-            aDHelper.ProcessDirectorySearch(userLoginDataStore, adsHelper);
+            aDHelper.ProcessDirectorySearch(userLoginDataStore, adsHelper, password, domain);
 
             List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();
-            foreach (var usergroup in userLoginDataStore.UserGroups)
+            if(userLoginDataStore.UserGroups != null)
             {
-                ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
-                activeDirectoryGroupInfos.Add(activeDirectoryGroupInfo);
-            }
+                foreach (var usergroup in userLoginDataStore.UserGroups)
+                {
+                    ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
+                    activeDirectoryGroupInfos.Add(activeDirectoryGroupInfo);
+                }
+            }            
             return activeDirectoryGroupInfos;
         }
 

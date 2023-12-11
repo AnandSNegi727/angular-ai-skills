@@ -146,9 +146,9 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
             userLoginDataStore.UserName = adjustmentRequest.UserId;
             ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);
-            aDHelper.ProcessDirectorySearch(userLoginDataStore, helper);
+            aDHelper.ProcessDirectorySearch(userLoginDataStore, helper, adjustmentRequest.Password, adjustmentRequest.Domain);
 
-            List<ActiveDirectoryGroupInfo> groups = new List<ActiveDirectoryGroupInfo>();
+            List<ActiveDirectoryGroupInfo> groups = new List<ActiveDirectoryGroupInfo>();            
             foreach (var usergroup in userLoginDataStore.UserGroups)
             {
                 ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
