@@ -212,6 +212,30 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        private long _groupTransactionID
+        {
+            get
+            {
+                return Convert.ToInt64(ViewState["groupTransactionID"]) > 0 ? Convert.ToInt64(ViewState["groupTransactionID"]) : 0;
+            }
+            set
+            {
+                ViewState["groupTransactionID"] = value;
+            }
+        }
+
+        private decimal _groupTransactionAmount
+        {
+            get
+            {
+                return (ViewState["groupTransactionAmount"] != null) ? (decimal)ViewState["groupTransactionAmount"] : 1;
+            }
+            set
+            {
+                ViewState["groupTransactionAmount"] = value;
+            }
+        }
+
         private List<EbBucketInfo> _bucketInfoCollection => BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
         private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
 
@@ -998,8 +1022,8 @@ namespace ATI.Loyalty.WebApp
 
                         string msgGroupBalance = Localize("MSG_VOID_GROUPBALANCE");
                         TransactionDAL transactionDAL = new TransactionDAL();
-                        (long groupTransactionId, decimal amount) = transactionDAL.GetTransactionToVoid(null, transactionID);
-                        if (groupTransactionId > 0)
+                        (_groupTransactionID, _groupTransactionAmount) = transactionDAL.GetTransactionToVoid(null, transactionID);
+                        if (_groupTransactionID > 0)
                             voidDescription= voidDescription +" "+ msgGroupBalance;
 
                         lblTransStatusType.Value = lblTransType;
@@ -1053,9 +1077,8 @@ namespace ATI.Loyalty.WebApp
 
                     (bool isSuccess, string message, _) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
 
-                    TransactionDAL transactionDAL = new TransactionDAL();
-                    (long groupTransactionId, decimal amount) = transactionDAL.GetTransactionToVoid(null, transactionId);
-                    if (groupTransactionId > 0)
+                 
+                    if (_groupTransactionID > 0)
                     {
                         var groupvoidComp = new CompIssueReversal()
                         {
@@ -1064,7 +1087,7 @@ namespace ATI.Loyalty.WebApp
                             DefaultPropertyId = PropertyId,
                             InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.OasisLoyaltyWeb,
                             OverrideTypeId = (long)OverRideType.VoidBucketBalance,
-                            ParentTransactionId = groupTransactionId,
+                            ParentTransactionId = _groupTransactionID,
                             PlayerId = PlayerId,
                             UserId = SessionUserId,
                             ReasonId = reasonId == 0 ? (long?)null : reasonId,

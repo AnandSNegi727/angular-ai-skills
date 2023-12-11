@@ -243,6 +243,30 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+
+        private long _transactionID
+        {
+            get
+            {
+                return Convert.ToInt64(ViewState["TransactionID"]) > 0 ? Convert.ToInt64(ViewState["TransactionID"]) : 0;
+            }
+            set
+            {
+                ViewState["TransactionID"] = value;
+            }
+        }
+
+        private decimal _transactionAmount
+        {
+            get
+            {
+                return (ViewState["TransactionAmount"] != null) ? (decimal)ViewState["TransactionAmount"] : 1;
+            }
+            set
+            {
+                ViewState["TransactionAmount"] = value;
+            }
+        }
         private const string COMP_REDEEM_MSG = "Comp  has been redeemed for {0} for Player Id {1}";
         private const string playerAmount = " This amount also includes the comp balance issued from player balance.";
 
@@ -970,8 +994,8 @@ namespace ATI.Loyalty.WebApp
             TransactionDAL transactionDAL = new TransactionDAL();
             long.TryParse(hdnVoidTransactionId.Value, out long GroupTransactionId);
 
-            (long transactionID, decimal amount) = transactionDAL.GetTransactionToVoid(GroupTransactionId, null);
-            if (transactionID > 0)
+            (_transactionID, _transactionAmount) = transactionDAL.GetTransactionToVoid(GroupTransactionId, null);
+            if (_transactionID > 0)
                 voidDescription= voidDescription + " "+ bucketvoidMsg;
 
             lblCompDesc.Text = voidDescription;
@@ -1088,9 +1112,8 @@ namespace ATI.Loyalty.WebApp
 
                 (bool isSuccess, string message, _) = BucketApiHandler.ApiAccess.VoidComp(groupvoidComp);
 
-                TransactionDAL transactionDAL = new TransactionDAL();
-                (long transactionID, decimal amount) = transactionDAL.GetTransactionToVoid(GroupTransactionId, null);
-                if (transactionID > 0)
+          
+                if (_transactionID > 0)
                 {
                     var voidcomp = new CompIssueReversal()
                     {
@@ -1099,7 +1122,7 @@ namespace ATI.Loyalty.WebApp
                         DefaultPropertyId = Convert.ToInt64(hdnPropertyId.Value),
                         InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.OasisLoyaltyWeb,
                         OverrideTypeId = (long)OverRideType.VoidBucketBalance,
-                        ParentTransactionId = transactionID,
+                        ParentTransactionId = _transactionID,
                         PlayerId = playerId,
                         UserId = SessionUserId,
                         ReasonId = reasonId == 0 ? (long?)null : reasonId,
