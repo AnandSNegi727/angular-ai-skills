@@ -169,7 +169,7 @@
     <value>Add Players</value>
   </data>
   <data name="ADD_REMOVE_PLAYER" xml:space="preserve">
-    <value>Add/Remove player</value>
+    <value>Player ID</value>
   </data>
   <data name="CHOOSE_FILE" xml:space="preserve">
     <value>Choose file</value>
@@ -187,7 +187,7 @@
     <value>Group Type</value>
   </data>
   <data name="MANAGE_GROUP_PATRONS" xml:space="preserve">
-    <value>Manage Group Patrons</value>
+    <value>Manage Group Players</value>
   </data>
   <data name="REMOVE_PLAYER" xml:space="preserve">
     <value>Remove Player</value>
