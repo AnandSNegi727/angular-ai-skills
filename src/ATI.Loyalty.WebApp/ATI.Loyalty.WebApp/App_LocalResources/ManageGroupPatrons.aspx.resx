@@ -253,7 +253,7 @@
     <value>Please enter a valid PlayerId.</value>
   </data>
   <data name="MSG_PLAYERS_UPLOAD" xml:space="preserve">
-    <value>Players uploaded successfully.</value>
+    <value>Player upload in progress, please refresh in a moment.</value>
   </data>
   <data name="MSG_SUCCESS_ADD_PLAYER" xml:space="preserve">
     <value>Player added successfully in Group.</value>
