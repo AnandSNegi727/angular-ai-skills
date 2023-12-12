@@ -99,6 +99,13 @@ AsyncResponsePort: 8792
 configurationSource:
   server: ""
 
+logfileconfiguration:
+  volumeclaimname: "loyaltyunimergeservice-logfile-claim"
+  path: "/var/log"
+  accessmode: "ReadWriteOnce"
+  storage: "100Mi"
+  hostpath: "/var/logs/aristocratlogs"
+
 autoscaling:
   enabled: true
   minReplicas: 1

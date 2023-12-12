@@ -100,6 +100,12 @@ AsyncResponsePort: 8792
 #Configuration Service parameters
 configurationSource:
   server: ""
+logfileconfiguration:
+  volumeclaimname: "loyaltydoormanservice-logfile-claim"
+  path: "/var/log"
+  accessmode: "ReadWriteOnce"
+  storage: "100Mi"
+  hostpath: "/var/logs/aristocratlogs"
 
 autoscaling:
   enabled: true
