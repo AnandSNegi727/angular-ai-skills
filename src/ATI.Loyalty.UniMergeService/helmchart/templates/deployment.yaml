@@ -42,6 +42,8 @@ spec:
               mountPath: /etc/ssl/certs_mount
             - name: root-certificate-mount
               mountPath: /usr/local/share/ca-certificates
+            - name: log-file-mount
+              mountPath: {{ .Values.logfileconfiguration.path }}
       serviceAccountName: {{ include "loyaltyunimergeservice.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
@@ -109,6 +111,8 @@ spec:
               mountPath: /etc/ssl/certs
             - name: certificate-mount
               mountPath: /usr/local/share/ca-certificates
+            - name: log-file-mount
+              mountPath: {{ .Values.logfileconfiguration.path }}
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
@@ -122,6 +126,9 @@ spec:
             secretName: {{ .Release.Name }}-{{ .Values.rootCertificate.secret }}
         - name: shared-certificate-mount
           emptyDir: {}
+        - name: log-file-mount
+          persistentVolumeClaim:
+            claimName: {{ .Values.logfileconfiguration.volumeclaimname | quote }}
       
       {{- with .Values.nodeSelector }}
       nodeSelector:
