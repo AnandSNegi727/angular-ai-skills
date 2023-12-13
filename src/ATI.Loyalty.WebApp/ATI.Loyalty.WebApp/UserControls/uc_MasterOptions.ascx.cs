@@ -390,7 +390,8 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             try
-            {
+            {                
+                txtFilter.Text = string.Empty;
                 switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlStatus.SelectedItem.Text.ToString()))
                 {
                     case ActiveFilter.Active:
@@ -468,7 +469,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             BindListBox(activeOptionDetails, "OptionName", "MasterConfigDetailID");
                         }
                         break;
-                }
+                }                
             }
             catch(Exception ex)
             {
