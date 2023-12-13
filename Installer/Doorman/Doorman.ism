@@ -6447,7 +6447,7 @@ Set objFSO = nothing</td><td/><td/></row>
 		<row><td>NEW_STRING32</td><td>1033</td><td>Identity Server URL</td><td>0</td><td/><td>1621820074</td></row>
 		<row><td>NEW_STRING33</td><td>1033</td><td>Client Secret</td><td>0</td><td/><td>1621826218</td></row>
 		<row><td>NEW_STRING34</td><td>1033</td><td>Loyalty DB Password</td><td>0</td><td/><td>-1809460082</td></row>
-		<row><td>NEW_STRING35</td><td>1033</td><td>Doorman Service Host</td><td>0</td><td/><td>1428847179</td></row>
+		<row><td>NEW_STRING35</td><td>1033</td><td>Doorman Service URL</td><td>0</td><td/><td>1848333131</td></row>
 		<row><td>NEW_STRING36</td><td>1033</td><td>{&amp;MSSansBold8}Transport selection screen</td><td>0</td><td/><td>623557521</td></row>
 		<row><td>NEW_STRING37</td><td>1033</td><td>Please select Http or Https option</td><td>0</td><td/><td>623557521</td></row>
 		<row><td>NEW_STRING38</td><td>1033</td><td>Http</td><td>0</td><td/><td>623557521</td></row>

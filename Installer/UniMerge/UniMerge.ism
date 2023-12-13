@@ -415,7 +415,7 @@
 		<row><td>ApplicationConfiguration</td><td>DlgDesc</td><td>Text</td><td>13</td><td>22</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT2_DESCRIPTION##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>275</td><td>325</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>116</td><td>53</td><td>230</td><td>15</td><td>7</td><td>EDIT_IP</td><td/><td>Back</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>117</td><td>53</td><td>230</td><td>15</td><td>7</td><td>EDIT_IP</td><td/><td>Back</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>20</td><td>55</td><td>87</td><td>15</td><td>65539</td><td/><td>##NEW_STRING8##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Icon</td><td>Icon</td><td>15</td><td>15</td><td>24</td><td>24</td><td>5242881</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary4</td></row>
@@ -2664,7 +2664,7 @@ End If</td><td/><td/></row>
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<row><td>SecurityMode</td><td>Unimerge_Service_URL</td><td>**SECURITY_MODE**</td><td>[SECURITY_MODE]</td><td>1</td><td>2</td></row>
-		<row><td>UpdateURL</td><td>Unimerge_Service_URL</td><td>**UNIMERGE_SERVICE_URL**</td><td>[TRANSPORTSELECT]://[EDIT_IP]/</td><td>3</td><td>1</td></row>
+		<row><td>UpdateURL</td><td>Unimerge_Service_URL</td><td>**UNIMERGE_SERVICE_URL**</td><td>[TRANSPORTSELECT]://[EDIT_IP]</td><td>3</td><td>1</td></row>
 		<row><td>Update_URL</td><td>NoISSearchReplaceSet</td><td>**UNIMERGE_SERVICE_URL**</td><td>http://[EDIT_IP]/</td><td>3</td><td>1</td></row>
 	</table>
 
@@ -5476,7 +5476,7 @@ End If</td><td/><td/></row>
 		<row><td>NEW_STRING5</td><td>1033</td><td>Service User's Password</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING6</td><td>1033</td><td>Please enter the Passowrd of the above user.|</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING7</td><td>1033</td><td/><td>0</td><td/><td>2091031664</td></row>
-		<row><td>NEW_STRING8</td><td>1033</td><td>UniMerge Service URL</td><td>0</td><td/><td>-978600592</td></row>
+		<row><td>NEW_STRING8</td><td>1033</td><td>UniMerge Service URL</td><td>0</td><td/><td>1848350860</td></row>
 		<row><td>NEW_STRING9</td><td>1033</td><td>Configuration Service IP</td><td>0</td><td/><td>-1818094448</td></row>
 		<row><td>TC_TEXT</td><td>1033</td><td>I agree to the License terms and conditions.</td><td>0</td><td/><td>1268937550</td></row>
 	</table>
