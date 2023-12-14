@@ -72,6 +72,7 @@ namespace ATI.Loyalty.WebApp
         private string TransactionIDs = string.Empty;
         private string Status = string.Empty;
         private string AccountStatus = string.Empty;
+        private string MobileAccountStatus = string.Empty;
         private string CreatedBy = string.Empty;
         private string PrizeName = string.Empty;
         private string UserName = string.Empty;
@@ -300,6 +301,10 @@ namespace ATI.Loyalty.WebApp
             if (Request.QueryString["AccountStatus"] != null)
             {
                 AccountStatus = Request.QueryString["AccountStatus"];
+            }
+            if (Request.QueryString["MobileAccountStatus"] != null)
+            {
+                MobileAccountStatus = Request.QueryString["MobileAccountStatus"];
             }
             if (Request.QueryString["CreatedBy"] != null)
             {
@@ -848,6 +853,11 @@ namespace ATI.Loyalty.WebApp
                 if (!string.IsNullOrEmpty(AccountStatus) && rptParameterInfo["AccountStatus"] != null)
                 {
                     parameters[i] = new ReportParameter("AccountStatus", AccountStatus, true);
+                    i += 1;
+                }
+                if (!string.IsNullOrEmpty(MobileAccountStatus) && rptParameterInfo["MobileAccountStatus"] != null)
+                {
+                    parameters[i] = new ReportParameter("MobileAccountStatus", MobileAccountStatus, true);
                     i += 1;
                 }
                 if (!string.IsNullOrEmpty(PrizeName) && rptParameterInfo["PrizeName"] != null)
