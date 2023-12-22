@@ -1068,7 +1068,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ddlPeriodicMultiplier.Items.Clear();
                 var objBucketEarningMultiplierDAL = new BucketEarningMultiplierDAL();
-                var lstPeriodicMultipliers = objBucketEarningMultiplierDAL.GetAllMultipliers()?.FindAll(x => x.StatusID != 4 && x.IsUserGroupFilterEnabled).ToList();// all statuses except inactive
+                var lstPeriodicMultipliers = objBucketEarningMultiplierDAL.GetAllMultipliers()?.FindAll(x => x.StatusID != 4).ToList();// all statuses except inactive
                 if (lstPeriodicMultipliers != null)
                 {
                     UIUtility.BindListBox(ddlPeriodicMultiplier, lstPeriodicMultipliers.OrderBy(x => x.Name), FIELD_NAME, FIELD_ID);

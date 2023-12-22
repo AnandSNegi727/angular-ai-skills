@@ -1059,6 +1059,10 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 //User Group
+                if(_selectedGroupModels != null && _selectedGroupModels.Any() == true)
+                {
+                    multiplier.UserGroupID = String.Join(",", _selectedGroupModels.Select(x => x.GroupMasterID).ToList());
+                }
                 multiplier.IsUserGroupFilterEnabled = !string.IsNullOrWhiteSpace(multiplier.UserGroupID);
                 chkByUserGroup.Checked = btnAddRemoveGroup.Enabled = multiplier.IsUserGroupFilterEnabled;
                 if (multiplier.IsUserGroupFilterEnabled)
