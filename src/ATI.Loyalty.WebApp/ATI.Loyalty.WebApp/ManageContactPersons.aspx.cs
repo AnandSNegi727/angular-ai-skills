@@ -230,6 +230,7 @@ namespace ATI.Loyalty.WebApp
             txtContactName.Text = String.Empty;
             txtEmail.Text = String.Empty;
             txtPhone.Text = String.Empty;
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "txtPhonesetmask", "SetInputMask();", true);
             txExt.Text = String.Empty;
             ddlContactType.SelectedIndex = 0;
             lblErrorMessage.Text = String.Empty;
