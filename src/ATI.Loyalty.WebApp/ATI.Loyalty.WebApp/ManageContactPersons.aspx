@@ -3,10 +3,13 @@
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc2" %>
 <%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
 
+
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
      <link href="Themes/custom.css" rel="stylesheet" type="text/css" />
-    <link href="CSS/bucket-vertical-slice.css" rel="stylesheet" />
+    <link href="CSS/bucket-vertical-slice.css" rel="stylesheet" />    
+    <script type="text/javascript" src="Themes/plugins/inputmask/jquery.inputmask.min.js"></script>
     <script type="text/javascript">
+        
         function OnCheckChanged(checkBox) {
             var id = checkBox.children[0].id;
             $('#' + id).closest("tr").find("[id*=lnkActive]")[0].click();
@@ -14,7 +17,8 @@
         }
         function ShowModal(title) {
             $("#AddContactPersonPopUp .modal-title").html(title);
-            $("#AddContactPersonPopUp").modal({ backdrop: 'static', keyboard: false });
+            $("#AddContactPersonPopUp").modal({ backdrop: 'static', keyboard: false });      
+            SetInputMask();
         }
 
         function HideModal() {
@@ -23,8 +27,18 @@
         function ShowProgress() {
             var spinner = document.getElementById("page-spinner");
             spinner.style.display = "block";
-        }
-     </script>
+        }       
+
+        function SetInputMask() {
+            var phones = [{ "mask": "(###) ###-####" }];
+            $('#<%=txtPhone.ClientID%>').inputmask({
+                mask: phones,
+                greedy: false,
+                definitions: { '#': { validator: "[0-9]", cardinality: 1 } }
+            });
+        }        
+
+    </script>
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -156,7 +170,7 @@
                                                 <asp:Label ID="lblPhone" runat="server" Text="<%$Resources:PHONE_NUMBER %>"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:TextBox ID="txtPhone" MaxLength="14" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                <asp:TextBox ID="txtPhone" MaxLength="14" CssClass="form-control form-control-sm" runat="server"  ></asp:TextBox>
                                             </div>
                                             <div class="col-md-1 col-sm-1 ml-5">
                                                 <asp:Label ID="lblExt" runat="server" Text="<%$Resources:EXT %>"></asp:Label>
