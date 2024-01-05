@@ -952,18 +952,18 @@
                                                     <tbody>
                                                         <tr>
                                                             <th scope="row"> <asp:Label ID="Label2" runat="server" Text="<%$Resources:Label6Txt %>"></asp:Label></th>
-                                                            <td><asp:Button ID="btnWhiteListCount" runat="server" CssClass="btn btn-sm btn-secondary btnWidth" OnClick="btnWhiteListCount_Click" /></td>
-                                                            <td><asp:Button ID="btnBlackListCount" runat="server" CssClass="btn btn-sm btn-secondary btnWidth" OnClick="btnBlackListCount_Click" /></td>                                                           
+                                                            <td><asp:Button ID="btnWhiteListCount" runat="server"  OnClick="btnWhiteListCount_Click" /></td>
+                                                            <td><asp:Button ID="btnBlackListCount" runat="server" OnClick="btnBlackListCount_Click" /></td>                                                           
                                                         </tr>
                                                          <tr>
                                                             <th scope="row"><asp:Label ID="Label7" runat="server" Text="<%$Resources:Label7Txt %>"></asp:Label></th>
-                                                            <td> <asp:Button ID="btnAddList" runat="server" CssClass="btn btn-sm btn-secondary btnWidth" Text="<%$Resources:btnAddList %>" OnClick="btnAddList_Click" /></td>
-                                                            <td> <asp:Button ID="btnClearList" runat="server" CssClass="btn btn-sm btn-secondary btnWidth" Text="<%$Resources:btnClearList %>" OnClick="btnClearList_Click" /></td>                                                           
+                                                            <td> <asp:Button ID="btnAddList" runat="server" Text="<%$Resources:btnAddList %>" OnClick="btnAddList_Click" /></td>
+                                                            <td> <asp:Button ID="btnClearList" runat="server" Text="<%$Resources:btnClearList %>" OnClick="btnClearList_Click" /></td>                                                           
                                                         </tr>
                                                          <tr>
                                                             <th scope="row"> <asp:Label ID="Label8" runat="server" Text="Manage Players:"></asp:Label></th>
-                                                            <td><asp:Button ID="btnAddPlayer" runat="server" CssClass="btn btn-sm btn-secondary btnWidth" Text="<%$Resources:btnAddPlayer %>" OnClick="btnAddPlayer_Click" /></td>
-                                                            <td> <asp:Button ID="btnFindPlayer" runat="server" CssClass="btn btn-sm btn-secondary btnWidth" Text="<%$Resources:btnFindPlayer %>" OnClick="btnFindPlayer_Click" /></td>                                                           
+                                                            <td><asp:Button ID="btnAddPlayer" runat="server" Text="<%$Resources:btnAddPlayer %>" OnClick="btnAddPlayer_Click" /></td>
+                                                            <td> <asp:Button ID="btnFindPlayer" runat="server" Text="<%$Resources:btnFindPlayer %>" OnClick="btnFindPlayer_Click" /></td>                                                           
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -973,7 +973,7 @@
                                                     <uc_CDL:uc_CustomDataList runat="server" id="ddlGroups" DeleteVisible="true" RepeatColumns="3" ControlHeight="100px" OnDeleting="uc_CustomDataList_Deleting"/>
                                                 </div>
                                                 <div class="col-3">
-                                                    <asp:Button ID="btnAddGroup" runat="server" CssClass="btn btn-sm btn-secondary" style="width: 140px;" Text="<%$Resources:btnAddGroup %>" OnClick="btnAddGroup_Click" />
+                                                    <asp:Button ID="btnAddGroup" runat="server" style="width: 140px;" Text="<%$Resources:btnAddGroup %>" OnClick="btnAddGroup_Click" />
                                                 </div>
                                             </div>
 
