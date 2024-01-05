@@ -3098,13 +3098,21 @@ namespace ATI.Loyalty.WebApp
                     var removedGroups = GroupModelsForPrizesInDB?.Where(p => !selectedGroups.Any(c => c.GroupMasterID == p.GroupMasterID)).ToList();
                     var addedGroups = selectedGroups?.Where(p => !GroupModelsForPrizesInDB.Any(c => c.GroupMasterID == p.GroupMasterID)).ToList();
                     DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
-                    foreach (var group in removedGroups)
+
+                    if (removedGroups != null)
                     {
-                        GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, groupOptionBenefitRequest.GroupBenefits?.ToList(), true);
+                        foreach (var group in removedGroups)
+                        {
+                            GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, groupOptionBenefitRequest.GroupBenefits?.ToList(), true);
+                        }
                     }
-                    foreach (var group in addedGroups)
+
+                    if (addedGroups != null)
                     {
-                        GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, groupOptionBenefitRequest.GroupBenefits?.ToList());
+                        foreach (var group in addedGroups)
+                        {
+                            GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, groupOptionBenefitRequest.GroupBenefits?.ToList());
+                        }
                     }
                     GroupModelsForPrizesInDB = selectedGroups;
                     #endregion
