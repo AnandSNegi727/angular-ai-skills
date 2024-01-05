@@ -106,8 +106,6 @@ spec:
                      {{- range .Values.ingress.hosts }}
               value: {{ .host | quote }}
                      {{- end }}
-            - name: LOYALTYENV_PropertyCode
-              value: {{ $.Values.appkeys.PropertyCode | quote}}
           volumeMounts:
             - name: shared-certificate-mount
               mountPath: /etc/ssl/certs
