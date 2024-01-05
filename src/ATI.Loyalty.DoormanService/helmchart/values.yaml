@@ -88,8 +88,6 @@ auth:
      authority: ""
      clientSecret: ""
      
-appkeys:
-  PropertyCode: ""     
 #Timezone
 time:
   zoneinfo: "America/Los_Angeles"
