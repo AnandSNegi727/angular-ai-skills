@@ -1859,9 +1859,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].ToolTip = e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].Text;
                 e.Row.Cells[(int)TransportationRowIndex.VendorName].Text = e.Row.Cells[(int)TransportationRowIndex.VendorName].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.VendorName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.VendorName].Text;
                 e.Row.Cells[(int)TransportationRowIndex.Notes].ToolTip = e.Row.Cells[(int)TransportationRowIndex.Notes].Text;
-                e.Row.Cells[(int)TransportationRowIndex.Notes].Text = e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.Notes].Text;
-                e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text;
-                e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text;
+                e.Row.Cells[(int)TransportationRowIndex.Notes].Text = e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.Notes].Text;             
                 TotalCost += Convert.ToDecimal(e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text);
             }
 
@@ -4027,15 +4025,7 @@ namespace ATI.Loyalty.WebApp
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                e.Row.Cells[(int)TransportationManagementRowIndex.ID].Visible = false;
-                e.Row.Cells[(int)TransportationManagementRowIndex.StartDate].Text = e.Row.Cells[(int)TransportationManagementRowIndex.StartDate].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.EndDate].Text = e.Row.Cells[(int)TransportationManagementRowIndex.EndDate].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.Confirm].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Confirm].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.Status].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Status].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.Agreement].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Agreement].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.Schedule].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Schedule].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.Manifest].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Manifest].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.ID].Text = e.Row.Cells[(int)TransportationManagementRowIndex.ID].Text;
+                e.Row.Cells[(int)TransportationManagementRowIndex.ID].Visible = false;               
                 e.Row.Cells[(int)TransportationManagementRowIndex.Active].Visible = false;
                 CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
                 chkActive.Checked = TourIdsToAdd != null && TourIdsToAdd.Contains(Convert.ToInt32(e.Row.Cells[(int)TransportationManagementRowIndex.ID].Text));
