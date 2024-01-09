@@ -55,6 +55,14 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        protected int TierPointsBucketViewId
+        {
+            get
+            {
+                return _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
+            }
+        }
+
         private int GroupMasterId
         {
             get
@@ -122,13 +130,13 @@ namespace ATI.Loyalty.WebApp
 
         protected void lbDownloadStatistics_Click(object sender, EventArgs e)
         {
-            if (!IsValidPlayerId(out long? playerId, out string message))
+            if (!IsValidData(out long? playerId, out string message, out DateTime? startDate, out DateTime? endDate))
             {
                 ShowMessage(false, message);
                 grdGamingStatistics.Visible = false;
                 return;
             }
-            var gamingStatistics = GetGroupGamingStatistics(playerId);
+            var gamingStatistics = GetGroupGamingStatistics(playerId,startDate,endDate);
 
             Response.ContentType = "application/vnd.ms-excel";
             Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", Localize("FILE_NAME")));
@@ -260,9 +268,9 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 grdGamingStatistics.Visible = true;
-                if (IsValidPlayerId(out long? playerId, out string message))
+                if (IsValidData(out long? playerId, out string message, out DateTime? startDate, out DateTime? endDate))
                 {
-                    var results = GetGroupGamingStatistics(playerId);
+                    var results = GetGroupGamingStatistics(playerId,startDate,endDate);
                     grdGamingStatistics.AutoGenerateColumns = true;
                     grdGamingStatistics.DataSource = results;
                     grdGamingStatistics.DataBind();
@@ -285,9 +293,11 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private bool IsValidPlayerId(out long? playerId, out string message)
+        private bool IsValidData(out long? playerId, out string message, out DateTime? startDate, out DateTime? endDate)
         {
             playerId = null;
+            startDate = null;
+            endDate = null;
             message = string.Empty;
             if (!txtPlayerID.Text.IsNullOrEmpty())
             {
@@ -298,12 +308,42 @@ namespace ATI.Loyalty.WebApp
                     return false;
                 }
                 playerId = lstPlayerInfo.FirstOrDefault().PlayerId;
-                return true;
+            }
+            if (!txtGroupStartDate.Text.IsNullOrEmpty())
+            {
+                if (!DateTime.TryParse(txtGroupStartDate.Text, out DateTime groupStartDate))
+                {
+                    message = "Start Date is invalid";
+                    return false;
+                }
+                else
+                {
+                    startDate = groupStartDate;
+                }
+
+            }
+            if (!txtGroupEndDate.Text.IsNullOrEmpty())
+            {
+                if (!DateTime.TryParse(txtGroupEndDate.Text, out DateTime groupEndDate))
+                {
+                    message = "End Date is invalid";
+                    return false;
+                }
+                else
+                {
+                    endDate = groupEndDate;
+                }
+
+            }
+            if(startDate != null && endDate != null && startDate > endDate)
+            {
+                message = "Start Date can not be greater than end date.";
+                return false;
             }
             return true;
         }
 
-        private IEnumerable<GamingStatisticsEntity> GetGroupGamingStatistics(long? playerId)
+        private IEnumerable<GamingStatisticsEntity> GetGroupGamingStatistics(long? playerId, DateTime? startDate, DateTime? endDate)
         {
             List<GamingStatisticsEntity> gamingStatistics = new List<GamingStatisticsEntity>();
             try
@@ -311,7 +351,7 @@ namespace ATI.Loyalty.WebApp
                 int? totalPlayerInGroup = 0;
                 int? totalActivePlayerInGroup = 0;
                 var promoBucketInfo = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture));
-
+                var tierPointsInfo = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture));
                 DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
                 DateTime propertyDate = currentDefaultPropertyDateTime;
                 try
@@ -330,7 +370,7 @@ namespace ATI.Loyalty.WebApp
                     ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 }
 
-                IEnumerable<GamingStatistics> groupsGamingStatistics = ApiHelper.RestApiAccess.GetGroupGamingStatistics(GroupMasterId, propertyDate, (short)PromoBucketViewId, playerId);
+                IEnumerable<GamingStatistics> groupsGamingStatistics = ApiHelper.RestApiAccess.GetGroupGamingStatistics(GroupMasterId, propertyDate, (short)PromoBucketViewId, (short)TierPointsBucketViewId, startDate, endDate, playerId);
                 totalPlayerInGroup = groupsGamingStatistics.FirstOrDefault(g => g.TotalPlayerCount != null)?.TotalPlayerCount.Value;
                 if (totalPlayerInGroup == 0) { return gamingStatistics; }
 
@@ -422,6 +462,40 @@ namespace ATI.Loyalty.WebApp
                             }
                         }
                         result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
+                        break;
+                    case TripDataPointsConstants.POINTS_EARNED:
+
+                        gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == (int)RatingTypesEnum.Tables
+                                                                    || r.Key == (int)RatingTypesEnum.Slots
+                                                                    || r.Key == (int)RatingTypesEnum.Race
+                                                                    || r.Key == (int)RatingTypesEnum.Keno
+                                                                    || r.Key == (int)RatingTypesEnum.Bingo
+                                                                    || r.Key == (int)RatingTypesEnum.Poker).ToList();
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.PointsEarned);
+                            }
+                        }
+                        result = FormatUtility.GetFormattedAmount(String.Empty, returnValue.Value, PRECISION_VALUE);
+                        break;
+                    case TripDataPointsConstants.EARNED_TIER_POINTS:
+
+                        gamingStatistics = ratingWiseGroupGamingStats.Where(r => r.Key == (int)RatingTypesEnum.Tables
+                                                                    || r.Key == (int)RatingTypesEnum.Slots
+                                                                    || r.Key == (int)RatingTypesEnum.Race
+                                                                      || r.Key == (int)RatingTypesEnum.Keno
+                                                                    || r.Key == (int)RatingTypesEnum.Bingo
+                                                                    || r.Key == (int)RatingTypesEnum.Poker).ToList();
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.TierPointsEarned);
+                            }
+                        }
+                        result = FormatUtility.GetFormattedAmount(String.Empty, returnValue.Value, PRECISION_VALUE);
                         break;
 
                     case TripDataPointsConstants.TIME_PLAYED:
@@ -546,6 +620,26 @@ namespace ATI.Loyalty.WebApp
                         }
                         result = FormatUtility.GetFormattedAmount(Localize("CURRENCY"), returnValue.Value, PRECISION_VALUE);
                         break;
+                    case TripDataPointsConstants.EARNED_TIER_POINTS:
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.TierPointsEarned);
+                            }
+                        }
+                        result = FormatUtility.GetFormattedAmount(String.Empty, returnValue.Value, PRECISION_VALUE);
+                        break;
+                    case TripDataPointsConstants.POINTS_EARNED:
+                        if (!gamingStatistics.IsNullOrEmpty())
+                        {
+                            foreach (var stats in gamingStatistics)
+                            {
+                                returnValue += stats.Sum(x => x.PointsEarned);
+                            }
+                        }
+                        result = FormatUtility.GetFormattedAmount(String.Empty, returnValue.Value, PRECISION_VALUE);
+                        break;
 
                     case TripDataPointsConstants.TIME_PLAYED:
                         double duration = 0;
@@ -656,6 +750,12 @@ namespace ATI.Loyalty.WebApp
 
                 case TripDataPointsConstants.AVERAGE_BET:
                     displayName = "Average Bet";
+                    break;
+                case TripDataPointsConstants.EARNED_TIER_POINTS:
+                    displayName = "Tier Points Earned";
+                    break;
+                case TripDataPointsConstants.POINTS_EARNED:
+                    displayName = "Points Earned";
                     break;
             }
 

@@ -210,5 +210,7 @@
   <data name="GroupName" xml:space="preserve">
     <value>Group Name</value>
   </data>
-  
+  <data name="Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
 </root>

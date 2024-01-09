@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="54881ed2-c762-4cb1-9209-91fc2f9fa973" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:53655/playerCompService/v1.1.0/" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="item.xsd" MetadataType="Schema" ID="fac4b855-20e0-4050-beed-467fc6e722f6" SourceId="1" SourceUrl="http://localhost:53655/playerCompService/v1.1.0/?xsd=xsd1" />
+    <MetadataFile FileName="item1.xsd" MetadataType="Schema" ID="463e0553-242b-47e9-9656-d19532ffb677" SourceId="1" SourceUrl="http://localhost:53655/playerCompService/v1.1.0/?xsd=xsd0" />
+    <MetadataFile FileName="item.wsdl" MetadataType="Wsdl" ID="c7d2178a-6935-40d8-933b-82aa08f6d452" SourceId="1" SourceUrl="http://localhost:53655/playerCompService/v1.1.0/?wsdl=wsdl0" />
+    <MetadataFile FileName="item.disco" MetadataType="Disco" ID="b97080da-42e8-46ee-a844-dd14de547ab4" SourceId="1" SourceUrl="http://localhost:53655/playerCompService/v1.1.0/?disco" />
+    <MetadataFile FileName="item2.xsd" MetadataType="Schema" ID="c65014ff-1330-4c1b-8618-bd37f6436135" SourceId="1" SourceUrl="http://localhost:53655/playerCompService/v1.1.0/?xsd=xsd4" />
+    <MetadataFile FileName="item3.xsd" MetadataType="Schema" ID="071bd454-bf4f-4cad-a45f-4200ecccf2be" SourceId="1" SourceUrl="http://localhost:53655/playerCompService/v1.1.0/?xsd=xsd5" />
+    <MetadataFile FileName="ConsolePlayerCompService.wsdl" MetadataType="Wsdl" ID="17918e78-5dee-4186-91d8-87fd9e0b7d94" SourceId="1" SourceUrl="http://localhost:53655/playerCompService/v1.1.0/?wsdl" />
+    <MetadataFile FileName="item4.xsd" MetadataType="Schema" ID="06915e82-9d96-4776-a1d5-9c7318cf4210" SourceId="1" SourceUrl="http://localhost:53655/playerCompService/v1.1.0/?xsd=xsd3" />
+    <MetadataFile FileName="item5.xsd" MetadataType="Schema" ID="afb5950e-a6c6-4957-895d-37f4a7a9e7e2" SourceId="1" SourceUrl="http://localhost:53655/playerCompService/v1.1.0/?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

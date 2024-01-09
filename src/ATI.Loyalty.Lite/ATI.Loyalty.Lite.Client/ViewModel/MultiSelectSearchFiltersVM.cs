@@ -19,6 +19,7 @@ namespace ATI.Loyalty.Lite.Client.ViewModel
         private MultiSelectComboBoxViewModel statusViewModel;
         private MultiSelectComboBoxViewModel transactionStatusViewModel;
         private MultiSelectComboBoxViewModel propertyViewModel;
+        private MultiSelectComboBoxViewModel groupTypeViewModel;
         private ObservableCollection<Outlet> _outlet = new ObservableCollection<Outlet>();
         private List<long> _selectedPropertyId = new List<long>();       
 
@@ -75,6 +76,16 @@ namespace ATI.Loyalty.Lite.Client.ViewModel
             }
         }  
 
+        public MultiSelectComboBoxViewModel GroupTypeViewModel
+        {
+            get { return this.groupTypeViewModel; }
+            set
+            {
+                this.groupTypeViewModel = value;
+                NotifyPropertyChanged("GroupTypeViewModel");
+            }
+        }
+
         public ObservableCollection<Outlet> OutletVM
         {
             get { return this._outlet; }
@@ -96,6 +107,7 @@ namespace ATI.Loyalty.Lite.Client.ViewModel
             this.PopulateStatus();
             this.BindOutlet();
             this.PopulateTransactionStatus();
+            this.PopulateGroupType();
             foreach (var item in this.PropertyViewModel.DropDownItems)
             {
                 item.PropertyChanged += Item_PropertyChanged;
@@ -211,6 +223,22 @@ namespace ATI.Loyalty.Lite.Client.ViewModel
                     }));
 
             this.TransactionStatusViewModel = new MultiSelectComboBoxViewModel(items);
+        }
+
+        public void PopulateGroupType()
+        {
+            var groupTypes = ClientManager.groupTypes;
+            ObservableCollection<MultiSelectComboBoxItemViewModel> items = new ObservableCollection<MultiSelectComboBoxItemViewModel>();
+            groupTypes.ForEach(x =>
+            items.Add(
+                new MultiSelectComboBoxItemViewModel()
+                {
+                    ItemDisplay = x.GroupTypeName,
+                    ItemId = x.GroupTypeId,
+                    IsSelected = true
+                }));
+
+            this.GroupTypeViewModel = new MultiSelectComboBoxViewModel(items);
         }
 
         public void PopulateProperty()

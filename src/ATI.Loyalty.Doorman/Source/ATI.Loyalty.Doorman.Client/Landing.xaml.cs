@@ -1,9 +1,9 @@
 using ATI.Loyalty.Common.CardReader;
-using ATI.Loyalty.Common.CardReader.Factory;
-using ATI.Loyalty.Common.CardReader.Interface;
 using ATI.Loyalty.Common.CardReader.Parser;
-using ATI.Loyalty.Common.CardReader.Serial;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Doorman.Client.CardReaderService.Factory;
+using ATI.Loyalty.Doorman.Client.CardReaderService.Interface;
+using ATI.Loyalty.Doorman.Client.CardReaderService.Serial;
 using ATI.Loyalty.Doorman.Client.Model;
 using ATI.Loyalty.Doorman.Client.ViewModel;
 using ATI.Loyalty.Doorman.Common.Constants;
@@ -414,7 +414,8 @@ namespace ATI.Loyalty.Doorman.Client
                     EntryPrice = info.EntryPrice,
                     BucketId = info.BucketId,
                     BucketViewId = info.BucketViewId,
-                    BucketName = info.BucketViewDisplayName
+                    BucketName = info.BucketViewDisplayName,
+                    GroupMasterID= info.GroupMasterID
                 };
                 doormanData.SetDefaults();
 

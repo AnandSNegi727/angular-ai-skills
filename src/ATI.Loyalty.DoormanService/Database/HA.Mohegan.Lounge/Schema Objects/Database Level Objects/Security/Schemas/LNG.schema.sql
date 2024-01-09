@@ -1,0 +1,3 @@
+﻿CREATE SCHEMA [LNG]
+    AUTHORIZATION [dbo];
+

@@ -21,6 +21,8 @@ namespace BUSINESS.Interfaces
         /// <param name="Searchtext">The searchtext.</param>
         /// <returns></returns>
         List<EventScheduleWaitList> GetEventBlocksPlayerListSearch(long eventScheduleBlockId, String Searchtext = "");
+
+        List<EventBlockDetailsEntity> GetEventBlockDetailsByBlockIds(List<long> scheduleBlockIds);
         /// <summary>
         /// Gets the event block detail.
         /// </summary>

@@ -9,6 +9,7 @@ using System.Data;
 using System.Drawing;
 using System.Globalization;
 using System.Linq;
+using System.Web;
 using System.Web.UI.WebControls;
 using Groups = ATI.Loyalty.WebApp.Entity;
 
@@ -84,6 +85,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             get => (ViewState["SelectedGroupMasterId"] != null) ? (int)ViewState["SelectedGroupMasterId"] : 0;
             set { ViewState["SelectedGroupMasterId"] = value; }
+        }
+        public DateTime SelectedStartDate
+        {
+            get => (ViewState["SelectedStartDate"] != null) ? (DateTime)ViewState["SelectedStartDate"] : DateTime.MinValue;
+            set { ViewState["SelectedStartDate"] = value; }
         }
         public bool IncludeExpiredGroups
         {
@@ -193,6 +199,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 var rowIndex = gridView.SelectedIndex;
                 BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
                 SelectedGroupMasterId = Convert.ToInt32(gridView.SelectedRow.Cells[(int)RowIndex.GroupMasterID].Text);
+                SelectedStartDate = Convert.ToDateTime(gridView.SelectedRow.Cells[(int)RowIndex.StartDate].Text);
                 SelectedIndexChanged?.Invoke(sender, e);
             }
             catch (Exception ex)
@@ -404,7 +411,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.EndDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
 
-                        e.Row.Cells[(int)RowIndex.GroupName].ToolTip = e.Row.Cells[(int)RowIndex.GroupName].Text;
+                        e.Row.Cells[(int)RowIndex.GroupName].ToolTip = HttpUtility.HtmlDecode(e.Row.Cells[(int)RowIndex.GroupName].Text);
                         e.Row.Cells[(int)RowIndex.GroupTypeName].ToolTip = e.Row.Cells[(int)RowIndex.GroupTypeName].Text;
                         e.Row.Cells[(int)RowIndex.ContactName].ToolTip = string.IsNullOrWhiteSpace(e.Row.Cells[(int)RowIndex.ContactName].Text) ? string.Empty : e.Row.Cells[(int)RowIndex.ContactName].Text;
                         e.Row.Cells[(int)RowIndex.Status].Text = e.Row.Cells[(int)RowIndex.Status].Text.Equals("true", StringComparison.InvariantCultureIgnoreCase) ? Globalize("Active") : Globalize("Inactive");
@@ -502,7 +509,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             if (SkipRecords > 0)
             {
-                skip = skip + SkipRecords;
+                top = top + SkipRecords;
             }
             List<Groups.GroupModel> groups = new List<Groups.GroupModel>();
             GroupFilter groupFilter = new GroupFilter()
@@ -521,6 +528,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             };
             LoggingManager.WriteDebug($"GetUIGroups :: uc_GroupSearchView :: Get Groups for filter start date {txtStartDateGroup.Text} end date {txtEndDateGroup.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");
             var groupsData = ApiHelper.RestApiAccess.GetGroups(groupFilter).ToList<Group>();
+            if(SkipRecords > 0 && groupsData !=  null && GroupMasterIds != null)
+            {
+                groupsData.RemoveAll((x) => GroupMasterIds.Contains(x.GroupMasterID));
+            }
             groups = groupsData.Select(x => new Groups.GroupModel
             {
                 GroupMasterID = x.GroupMasterID,

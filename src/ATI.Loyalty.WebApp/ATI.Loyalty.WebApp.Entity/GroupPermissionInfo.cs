@@ -3745,5 +3745,14 @@ namespace ATI.Loyalty.WebApp.Entity
         /// Allow to issue chargeless comp
         /// </summary>
         public bool ISSUECASHLESSCOMP { get; set; }
+        public bool DEACTIVATEGROUP { get; set; }
+        /// <summary>
+        /// Allow to add group to player account
+        /// </summary>
+        public bool ADDPLAYERTOGROUP { get; set; }
+        /// <summary>
+        /// Allow to delete group from player account
+        /// </summary>
+        public bool DELETEPLAYERGROUP { get; set; }
     }
 }

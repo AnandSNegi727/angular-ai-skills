@@ -27,6 +27,8 @@ using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.WebApp.Common;
 using System.Reflection;
 using ATI.Loyalty.Common.Shared.Utilities;
+using Ati.Buckets.Models.Messages;
+using ATI.Loyalty.Common.Business.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -91,6 +93,11 @@ namespace ATI.Loyalty.WebApp
         /// The doorman calendar manage whitelist
         /// </summary>
         private const string DOORMAN_CALENDAR_MANAGE_WHITELIST = "Doorman Calendar Control - Manage Included List";
+        private const string GroupBenefits = "tx.groupbenefits";
+
+        private const string DEFAULT_CSSCLASS = "btn btn-sm btn-secondary btnWidth";
+        private const string MODIFIED_CSSCLASS = "btn btn-sm btn-primary btnWidth";
+
         #endregion
 
         #region " Private Variables"
@@ -116,6 +123,11 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["SelectedGroupModels"] = value;
         }
 
+        private List<GroupModel> GroupModelsForDoormanInDB
+        {
+            get => (ViewState["GroupModelsForDoormanInDB"] != null) ? (List<GroupModel>)ViewState["GroupModelsForDoormanInDB"] : null;
+            set => ViewState["GroupModelsForDoormanInDB"] = value;
+        }
 
         /// <summary>
         /// The connection
@@ -324,9 +336,25 @@ namespace ATI.Loyalty.WebApp
                     pnlOverride.Visible = false;
                     pnlRight.Visible = false;
                     pnlManageList.Visible = true;
+                    AddCssOfButtons();
                     setPermissions();
                     break;
 
+            }
+        }
+
+        private void AddCssOfButtons()
+        {
+            //Adding default CSS
+            if (lstDoormanList.SelectedIndex < 0 || !chkListBasedAccess.Checked)
+            {
+                btnWhiteListCount.AddCssClass(DEFAULT_CSSCLASS);
+                btnBlackListCount.AddCssClass(DEFAULT_CSSCLASS);
+                btnAddList.AddCssClass(DEFAULT_CSSCLASS);
+                btnClearList.AddCssClass(DEFAULT_CSSCLASS);
+                btnAddPlayer.AddCssClass(DEFAULT_CSSCLASS);
+                btnFindPlayer.AddCssClass(DEFAULT_CSSCLASS);
+                btnAddGroup.AddCssClass(DEFAULT_CSSCLASS);
             }
         }
 
@@ -339,7 +367,7 @@ namespace ATI.Loyalty.WebApp
         {
             ResetTab();
             btnOverride.AddCssClass(Localize("CssClassNavLnkActive"));
-            hidActiveTab.Value = Localize("hdValueOveride");           
+            hidActiveTab.Value = Localize("hdValueOveride");
             ddlDoorman_SelectedIndexChanged(null, null);
             DisplayTab();
         }
@@ -524,7 +552,7 @@ namespace ATI.Loyalty.WebApp
             chkDay6.Checked = one.Saturday;
             chkDay7.Checked = one.Sunday;
             hidDoormanScheduleID.Value = one.ScheduleID.ToString();
-            ddlBuckets.SelectedIndex = ddlBuckets.Items.IndexOf(ddlBuckets.Items.FindByValue(one.BucketViewID.ToString()));           
+            ddlBuckets.SelectedIndex = ddlBuckets.Items.IndexOf(ddlBuckets.Items.FindByValue(one.BucketViewID.ToString()));
             displaymonth();
         }
 
@@ -617,7 +645,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnNext_Click(object sender, EventArgs e)
-        {           
+        {
             hidCurrentMonth.Value = Convert.ToDateTime(hidCurrentMonth.Value).AddMonths(1).ToString();
             displaymonth();
         }
@@ -673,7 +701,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void ddlDoorman_SelectedIndexChanged(object sender, EventArgs e)
-        {           
+        {
             btnSave.Enabled = true;
             if (ddlDoorman.SelectedValue == string.Empty)
             {
@@ -942,13 +970,13 @@ namespace ATI.Loyalty.WebApp
             DateTime tmpStart;
             if (!DateTime.TryParse(txtFrom.Text, out tmpStart))
             {
-                lblMessage.Text = Localize("TierRuleStDateErrMsg"); 
+                lblMessage.Text = Localize("TierRuleStDateErrMsg");
                 return false;
             }
             DateTime tmpEnd;
             if (!DateTime.TryParse(txtTo.Text, out tmpEnd))
             {
-                lblMessage.Text = Localize("TierRuleStEndErrMsg"); 
+                lblMessage.Text = Localize("TierRuleStEndErrMsg");
                 return false;
             }
 
@@ -958,29 +986,29 @@ namespace ATI.Loyalty.WebApp
             {
                 if (tmpStart > tmpEnd)
                 {
-                    lblMessage.Text = Localize("TierRuleStFrmTmErrMsg"); 
+                    lblMessage.Text = Localize("TierRuleStFrmTmErrMsg");
                     return false;
                 }
                 if ((hidDoormanOverrideTierRuleID.Value == "") || (two.ID != Convert.ToInt64(hidDoormanOverrideTierRuleID.Value)))
                 {
                     if (tmpStart.Date <= two.StartTime.Date && tmpEnd.Date >= two.StartTime.Date)
                     {
-                        lblMessage.Text = string.Format(Localize("TierRuleConflictErrMsg") , two.Name); 
+                        lblMessage.Text = string.Format(Localize("TierRuleConflictErrMsg"), two.Name);
                         return false;
                     }
                     if (two.StartTime.Date <= tmpStart.Date && two.EndTime.Date >= tmpStart.Date)
                     {
-                        lblMessage.Text = string.Format(Localize("TierRuleConflictErrMsg"), two.Name); 
+                        lblMessage.Text = string.Format(Localize("TierRuleConflictErrMsg"), two.Name);
                         return false;
                     }
                 }
             }
-            if (Doorman.Common.Utility.IsValidDecimal(txtEarnedPointsO, Localize("EarnedPointsErrMsg"), lblMessage)) return false; 
-            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtEarnedTripsCountO, Localize("TripCountErrMsg"), lblMessage)) return false; 
-            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDecimal(txtLostAmountO, Localize("LoseDollarErrMsg"), lblMessage)) return false; 
-            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtLostInDaysO, Localize("SingleTripDaysErrMsg"), lblMessage)) return false; 
-            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtDisplayPointsForTripsO, Localize("DisplayPointsTripsErrMsg"), lblMessage)) return false; 
-            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtCompanionsPerDayO, Localize("GuestPerVisitErrMsg"), lblMessage)) return false; 
+            if (Doorman.Common.Utility.IsValidDecimal(txtEarnedPointsO, Localize("EarnedPointsErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtEarnedTripsCountO, Localize("TripCountErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDecimal(txtLostAmountO, Localize("LoseDollarErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtLostInDaysO, Localize("SingleTripDaysErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtDisplayPointsForTripsO, Localize("DisplayPointsTripsErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtCompanionsPerDayO, Localize("GuestPerVisitErrMsg"), lblMessage)) return false;
             return true;
         }
         /// <summary>
@@ -1016,7 +1044,7 @@ namespace ATI.Loyalty.WebApp
                     doorman.UpdatedBy = objSessionInfo.LoginName;
                     dal.InsUpdDelDoorman(doorman);
                 }
-                if (hidActiveTab.Value ==  Localize("hdValueOveride"))
+                if (hidActiveTab.Value == Localize("hdValueOveride"))
                 {
                     if (ValidOverrideTierRule())
                     {
@@ -1134,13 +1162,13 @@ namespace ATI.Loyalty.WebApp
                         one = dal.InsUpdDoormanSchedule(one);
                         if (one.ScheduleID <= 0)
                         {
-                            lblMessage.Text = Localize("PeakNonPeakSaveErrMsg"); 
+                            lblMessage.Text = Localize("PeakNonPeakSaveErrMsg");
 
                         }
                         else
                         {
                             displaymonth();
-                            lblMessage.Text = Localize("PeakNonPeakSaveMsg"); 
+                            lblMessage.Text = Localize("PeakNonPeakSaveMsg");
                             lblMessage.ForeColor = System.Drawing.Color.Green;
                         }
 
@@ -1167,12 +1195,12 @@ namespace ATI.Loyalty.WebApp
             decimal tmp;
             if (!Decimal.TryParse(txtPeak.Text, out tmp))
             {
-                lblMessage.Text = Localize("InvalidPeakPriceErrMsg"); 
+                lblMessage.Text = Localize("InvalidPeakPriceErrMsg");
                 return false;
             }
             if (!Decimal.TryParse(txtOffPeak.Text, out tmp))
             {
-                lblMessage.Text = Localize("InvalidOfPeakPriceErrMsg"); 
+                lblMessage.Text = Localize("InvalidOfPeakPriceErrMsg");
                 return false;
             }
             return true;
@@ -1185,25 +1213,25 @@ namespace ATI.Loyalty.WebApp
         {
             if (txtEventName.Text == "")
             {
-                lblMessage.Text = Localize("TierRuleNameErrMsg"); 
+                lblMessage.Text = Localize("TierRuleNameErrMsg");
                 return false;
             }
             decimal tmp;
             if (!Decimal.TryParse(txtCost.Text, out tmp))
             {
-                lblMessage.Text = Localize("InvalidOverridCostErrMSg"); 
+                lblMessage.Text = Localize("InvalidOverridCostErrMSg");
                 return false;
             }
             DateTime tmpStart;
             if (!DateTime.TryParse(txtFrom.Text, out tmpStart))
             {
-                lblMessage.Text = Localize("TierRuleStDateErrMsg"); 
+                lblMessage.Text = Localize("TierRuleStDateErrMsg");
                 return false;
             }
             DateTime tmpEnd;
             if (!DateTime.TryParse(txtTo.Text, out tmpEnd))
             {
-                lblMessage.Text = Localize("TierRuleStEndErrMsg"); 
+                lblMessage.Text = Localize("TierRuleStEndErrMsg");
                 return false;
             }
 
@@ -1213,19 +1241,19 @@ namespace ATI.Loyalty.WebApp
             {
                 if (tmpStart > tmpEnd)
                 {
-                    lblMessage.Text = Localize("TierRuleStFrmTmErrMsg"); 
+                    lblMessage.Text = Localize("TierRuleStFrmTmErrMsg");
                     return false;
                 }
                 if ((hidDoormanOverrideScheduleID.Value == "") || (two.OverrideScheduleID != Convert.ToInt64(hidDoormanOverrideScheduleID.Value)))
                 {
                     if (tmpStart.Date <= two.StartTime.Date && tmpEnd.Date >= two.StartTime.Date)
                     {
-                        lblMessage.Text = string.Format(Localize("TierRuleConflictErrMsg"), two.Name); 
+                        lblMessage.Text = string.Format(Localize("TierRuleConflictErrMsg"), two.Name);
                         return false;
                     }
                     if (two.StartTime.Date <= tmpStart.Date && two.EndTime.Date >= tmpStart.Date)
                     {
-                        lblMessage.Text = string.Format(Localize("TierRuleConflictErrMsg"), two.Name); 
+                        lblMessage.Text = string.Format(Localize("TierRuleConflictErrMsg"), two.Name);
                         return false;
                     }
                 }
@@ -1443,13 +1471,13 @@ namespace ATI.Loyalty.WebApp
         {
             if (txtDoormanName.Text == "")
             {
-                lblMessage2.Text = Localize("DoormanNameReqErrMsg"); 
+                lblMessage2.Text = Localize("DoormanNameReqErrMsg");
                 return false;
             }
             decimal tmp;
             if (!Decimal.TryParse(txtNonGamingCompPrice.Text, out tmp))
             {
-                lblMessage2.Text =Localize("InvalidNonGamingCompPriceErrMSg");
+                lblMessage2.Text = Localize("InvalidNonGamingCompPriceErrMSg");
                 return false;
             }
             return true;
@@ -1501,9 +1529,9 @@ namespace ATI.Loyalty.WebApp
         private bool ValidTier()
         {
             if (txtEntriesPerDay.Text.Trim() == "0") return true;
-            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtEntriesPerDay, Localize("GuestsperDayErrMsg"), lblMessageTier)) return false; 
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtEntriesPerDay, Localize("GuestsperDayErrMsg"), lblMessageTier)) return false;
             if (txtCompanionsPerDay.Text.Trim() == "0") return true;
-            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtCompanionsPerDay, Localize("CompanionGuestsperDayErrMsg"), lblMessageTier)) return false; 
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtCompanionsPerDay, Localize("CompanionGuestsperDayErrMsg"), lblMessageTier)) return false;
             return true;
         }
         /// <summary>
@@ -1527,12 +1555,12 @@ namespace ATI.Loyalty.WebApp
                 DoormanDAL dal = new DoormanDAL(conn);
                 if (dal.UpdDoormanTier(one))
                 {
-                    lblMessageTier.Text = Localize("TierSaveMsg"); 
+                    lblMessageTier.Text = Localize("TierSaveMsg");
                     lblMessageTier.ForeColor = System.Drawing.Color.Green;
                 }
                 else
                 {
-                    lblMessageTier.Text = Localize("TierSaveErrMsg"); 
+                    lblMessageTier.Text = Localize("TierSaveErrMsg");
                 }
             }
         }
@@ -1648,20 +1676,36 @@ namespace ATI.Loyalty.WebApp
                 rblFreeEntryWithListAccess.SelectedValue = one.FreeEntryWithListAccess ? "1" : "0";
                 chkListBasedAccess.Enabled = true;
                 _selectedGroupModels = one?.GroupModels;
+                GroupModelsForDoormanInDB = one?.GroupModels;
                 SyncGroupModelDDL(_selectedGroupModels);
                 chkListBasedAccess_CheckedChanged(null, null);
                 btnSaveList.Visible = true;
                 btnCancelList.Visible = true;
+                ModifyCssOfButtons();
             }
             else
             {
+                AddCssOfButtons();
                 ResetDoormanList();
                 chkListBasedAccess.Enabled = false;
                 pnlWhiteList.Enabled = false;
                 pnlListOrTier.Enabled = false;
                 btnSaveList.Visible = false;
                 btnCancelList.Visible = false;
+                ddlGroups.ClearDataSource();
             }
+        }
+
+        private void ModifyCssOfButtons()
+        {
+            //Modifying CSS
+            btnWhiteListCount.CssClass = btnWhiteListCount.CssClass.Replace(DEFAULT_CSSCLASS, MODIFIED_CSSCLASS);
+            btnBlackListCount.CssClass = btnBlackListCount.CssClass.Replace(DEFAULT_CSSCLASS, MODIFIED_CSSCLASS);
+            btnAddList.CssClass = btnAddList.CssClass.Replace(DEFAULT_CSSCLASS, MODIFIED_CSSCLASS);
+            btnClearList.CssClass = btnClearList.CssClass.Replace(DEFAULT_CSSCLASS, MODIFIED_CSSCLASS);
+            btnAddPlayer.CssClass = btnAddPlayer.CssClass.Replace(DEFAULT_CSSCLASS, MODIFIED_CSSCLASS);
+            btnFindPlayer.CssClass = btnFindPlayer.CssClass.Replace(DEFAULT_CSSCLASS, MODIFIED_CSSCLASS);
+            btnAddGroup.CssClass = btnAddGroup.CssClass.Replace(DEFAULT_CSSCLASS, MODIFIED_CSSCLASS);
         }
 
         private void ResetGroupSearchView()
@@ -1676,15 +1720,16 @@ namespace ATI.Loyalty.WebApp
 
         private void SyncGroupModelDDL(List<GroupModel> selectedGroupModels)
         {
+            uc_GroupSearchView.SelectedGroups = new List<GroupModel>();
             var selectedMasterIDs = selectedGroupModels?.Select(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.GroupMasterIds = selectedMasterIDs;
-            uc_GroupSearchView.btnSearchResult_Click(null,null);
+            uc_GroupSearchView.btnSearchResult_Click(null, null);
             UpdateGroupDDL();
         }
 
         private void UpdateGroupDDL()
         {
-            ddlGroups.DataSource = _selectedGroupModels.Where(x=>x.Active).ToList();
+            ddlGroups.DataSource = _selectedGroupModels.Where(x => x.Active).ToList();
             ddlGroups.DisplayFieldName = "GroupName";
             ddlGroups.DataKeyName = "GroupMasterID";
             ddlGroups.DataBind();
@@ -1718,14 +1763,59 @@ namespace ATI.Loyalty.WebApp
                     {
                         BenefitID = benfitID.Value,
                         OtherBenefitTypeID = DoormanID
-                    }} ;
+                    }};
                     var userId = Convert.ToInt32(Session["LoginUserId"]);
-                    List<GroupModel> selectedGroups = _selectedGroupModels.Where(x=>x.Active).ToList();
+                    List<GroupModel> selectedGroups = _selectedGroupModels.Where(x => x.Active).ToList();
                     dal.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
+
+                    #region Assigning Removing Doorman Benefits from the player
+                    var removedGroups = GroupModelsForDoormanInDB?.Where(p => !selectedGroups.Any(c => c.GroupMasterID == p.GroupMasterID)).ToList();
+                    var addedGroups = selectedGroups?.Where(p => !GroupModelsForDoormanInDB.Any(c => c.GroupMasterID == p.GroupMasterID)).ToList();
+                    DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
+                    foreach (var group in removedGroups)
+                    {
+                        GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, groupOptionBenefitRequest.GroupBenefits?.ToList(), true);
+                    }
+                    foreach (var group in addedGroups)
+                    {
+                        GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, groupOptionBenefitRequest.GroupBenefits?.ToList());
+                    }
+                    GroupModelsForDoormanInDB = selectedGroups;
+                    #endregion
                 }
-                lblMessageList.Text = Localize("DoormanAccessUpdateMsg"); 
+                lblMessageList.Text = Localize("DoormanAccessUpdateMsg");
                 lblMessageList.ForeColor = System.Drawing.Color.Green;
             }
+        }
+        private DateTime GetCurrentDefaultPropertyDateTime()
+        {
+            long propID = Convert.ToInt64(Session["DefaultProp"]);
+            var currentPropertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
+            return currentPropertyDateTime;
+        }
+        private void GroupBenefitsAssignRemove(DateTime currentDate, int groupMasterId, List<GroupBenefit> groupBenefits, bool isRemove = false)
+        {
+            LoggingManager.WriteInfo($"Starting process for creating datatable for doorman benefits");
+            DataTable dt = new DataTable();
+            dt.Columns.Add("BenefitID", typeof(int));
+            dt.Columns.Add("OtherBenefitTypeID", typeof(long));
+            dt.Columns.Add("GroupMultiplier", typeof(decimal));
+            foreach (var benefit in groupBenefits)
+            {
+                dt.Rows.Add(benefit.BenefitID, benefit.OtherBenefitTypeID, null);
+            }
+            LoggingManager.WriteInfo($"Finished process for creating doorman benefits");
+            LoggingManager.WriteInfo($"Starting process for sending request for assign/remove of doorman benefits");
+            GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
+            benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+            benefitsAssignmentRequest.CurrentDate = currentDate;
+            benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+            benefitsAssignmentRequest.GroupMasterID = groupMasterId;
+            benefitsAssignmentRequest.RemoveGroupBenefits = isRemove;
+            benefitsAssignmentRequest.BenefitsEntity = dt;
+            ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
+            LoggingManager.WriteInfo("Finished process for sending request for assigning doorman benefits.");
+
         }
         /// <summary>
         /// Handles the Click event of the btnCancelList control.
@@ -1748,11 +1838,13 @@ namespace ATI.Loyalty.WebApp
             {
                 pnlListOrTier.Enabled = true;
                 pnlWhiteList.Enabled = true;
+                ModifyCssOfButtons();
             }
             else
             {
                 pnlListOrTier.Enabled = false;
                 pnlWhiteList.Enabled = false;
+                AddCssOfButtons();
             }
         }
         #endregion
@@ -1769,7 +1861,7 @@ namespace ATI.Loyalty.WebApp
             {
                 StringBuilder displayString = new StringBuilder();
                 string path = Server.MapPath(@"Uploads");
-                
+
                 //here prefix random to prevent duplicate file
                 string actualFileName = Path.GetFileName(new Random().Next(0, 1000000).ToString("D6") + FileUpload1.PostedFile.FileName);
                 string completeFilePath = Path.Combine(path, actualFileName);
@@ -1782,9 +1874,9 @@ namespace ATI.Loyalty.WebApp
                 {
                     File.Delete(completeFilePath);
                 }
-                catch(Exception) { }
+                catch (Exception) { }
 
-                if (dsFileContent != null && dsFileContent.Tables.Count > 0  && dsFileContent.Tables[0] != null && dsFileContent.Tables[0].Rows.Count > 0)
+                if (dsFileContent != null && dsFileContent.Tables.Count > 0 && dsFileContent.Tables[0] != null && dsFileContent.Tables[0].Rows.Count > 0)
                 {
                     for (int i = 0; i < dsFileContent.Tables[0].Rows.Count; i++)
                     {
@@ -1875,7 +1967,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnAddList_Click(object sender, EventArgs e)
         {
-            FileUpload1.Attributes.Clear();            
+            FileUpload1.Attributes.Clear();
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "Popup", "ShowAddList();", true);
             upnlwdwUpload.Update();
         }
@@ -1884,7 +1976,7 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        
+
         #endregion
 
         #region Clear List
@@ -1893,7 +1985,7 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        
+
         /// <summary>
         /// Handles the Click event of the btnClearYes control.
         /// </summary>
@@ -1912,9 +2004,9 @@ namespace ATI.Loyalty.WebApp
                 txtBrowserWhitelist.Text = btnWhiteListCount.Text;
                 txtBrowserBlacklist.Text = btnBlackListCount.Text;
                 txtFindPlayerWhitelist.Text = btnWhiteListCount.Text;
-                txtFindPlayerBlacklist.Text = btnBlackListCount.Text;        
+                txtFindPlayerBlacklist.Text = btnBlackListCount.Text;
                 ScriptManager.RegisterStartupScript(this.Page, this.Page.GetType(), "Popup", "$('#wdwClear').modal('hide');", true);
-                UpwdwClear.Update();               
+                UpwdwClear.Update();
             }
         }
         /// <summary>
@@ -1924,13 +2016,13 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnClearList_Click(object sender, EventArgs e)
         {
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "Popup", "ShowClearList();", true);            
-            UpwdwClear.Update();            
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "Popup", "ShowClearList();", true);
+            UpwdwClear.Update();
         }
         #endregion
 
         #region Add Player   
-        
+
         /// <summary>
         /// Handles the Click event of the btnAddPlayer control.
         /// </summary>
@@ -1941,10 +2033,10 @@ namespace ATI.Loyalty.WebApp
             txtAddPlayerPlayerID.Text = "";
             imgAddPlayer.Visible = false;
             btnAddPlayerSave.Visible = true;
-            lblAddPlayerMessage.Text = "";            
+            lblAddPlayerMessage.Text = "";
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "Popup", "ShowAddPlayer();", true);
             pnlwdwAddPlayer.Update();
-            
+
         }
         /// <summary>
         /// Handles the Click event of the btnAddPlayerSave control.
@@ -1969,7 +2061,7 @@ namespace ATI.Loyalty.WebApp
                 long playerId = dal.FindPlayerID(one.UniversalPlayerID);
                 if (playerId == 0)
                 {
-                    lblAddPlayerMessage.Text = Localize("PlayerNotFoundErrMsg"); 
+                    lblAddPlayerMessage.Text = Localize("PlayerNotFoundErrMsg");
                     return;
                 }
                 one.BlackListed = chkAddPlayerBlacklist.Checked;
@@ -1985,7 +2077,7 @@ namespace ATI.Loyalty.WebApp
                 imgAddPlayer.ImageUrl = "~/Images/Achiever/indicatorCheckBox.png";
                 lblAddPlayerMessage.Text = Localize("PlayerAddedMsg");
                 lblAddPlayerMessage.ForeColor = System.Drawing.Color.Green;
-                btnAddPlayerSave.Visible = false;              
+                btnAddPlayerSave.Visible = false;
                 txtAddPlayerPlayerID.Text = "";
                 chkAddPlayerBlacklist.Checked = false;
 
@@ -2001,8 +2093,8 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnFindPlayer_Click(object sender, EventArgs e)
         {
-            txtFindPlayerPlayerID.Text = "";           
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "Popup", "ShowFindPlayer();", true);            
+            txtFindPlayerPlayerID.Text = "";
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "Popup", "ShowFindPlayer();", true);
             pnlwdwFindPlayer.Update();
         }
         /// <summary>
@@ -2021,7 +2113,7 @@ namespace ATI.Loyalty.WebApp
                 wdgList.ClearDataSource();
                 wdgList.DataSource = dal.ListPlayerInvitedEvents(Utitlity.StringModifier.AdjustUniversalPlayerIdLength(txtFindPlayerPlayerID.Text, out externalPlayerID), DoormanID, 100, 1);
                 wdgList.DataBind();
-                ScriptManager.RegisterStartupScript(this.Page, GetType(), "Popup", "ShowFindPlayerList();", true);            
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "Popup", "ShowFindPlayerList();", true);
                 UpwdwFindPlayerList.Update();
             }
         }
@@ -2030,7 +2122,7 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        
+
         /// <summary>
         /// Handles the Click event of the btnWhiteListCount control.
         /// </summary>
@@ -2264,7 +2356,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnSelect_Click(object sender, EventArgs e)
         {
             ddlLocation.CssClass = ddlLocation.CssClass.Replace("replaceable", "searchable");
-            _selectedGroupModels = uc_GroupSearchView.SelectedGroups.Where(x => x.Active).DistinctBy(x => x.GroupMasterID).ToList(); ;
+            _selectedGroupModels = uc_GroupSearchView.SelectedGroups.Where(x => x.Active).DistinctBy(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.GroupMasterIds = _selectedGroupModels.Select(x => x.GroupMasterID).ToList();
             uc_GroupSearchView.btnSearchResult_Click(null, null);
             UpdateGroupDDL();
@@ -2279,7 +2371,7 @@ namespace ATI.Loyalty.WebApp
                 int.TryParse(hdnDataKeyValue.Value, out var groupId);
                 uc_GroupSearchView.GroupMasterIds.Remove(groupId);
                 uc_GroupSearchView.btnSearchResult_Click(null, null);
-                _selectedGroupModels.RemoveAll(x=> x.GroupMasterID.Equals(groupId));
+                _selectedGroupModels.RemoveAll(x => x.GroupMasterID.Equals(groupId));
                 UpdateGroupDDL();
             }
             catch (Exception ex)

@@ -10,5 +10,6 @@ namespace Entity
     {
         public string Reason { get; set; }
         public long TypeId { get; set; }
+        public long ID { get; set; }
     }
 }

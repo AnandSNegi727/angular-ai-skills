@@ -4,7 +4,6 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.Enums.Flag;
-using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using UniMerge.Common;
 using System;
@@ -13,6 +12,7 @@ using System.Data;
 using System.Linq;
 using System.ServiceModel;
 using System.Text;
+using UniMerge.Entities;
 
 namespace UniMerge.Business
 {
@@ -158,14 +158,42 @@ namespace UniMerge.Business
         }
 
         /// <summary>
-        /// Determines whether [is player merged] [the specified merge detail].
+        /// Determines whether [is player has frozen group] [the specified merge detail].
         /// </summary>
         /// <param name="mergeDetail">The merge detail.</param>
         /// <param name="errorMessage">The error message.</param>
         /// <returns>
-        ///   <c>true</c> if [is player merged] [the specified merge detail]; otherwise, <c>false</c>.
+        ///   <c>true</c> if [is player has frozen group] [the specified merge detail]; otherwise, <c>false</c>.
         /// </returns>
-        public bool IsPlayerMerged(SingleMergeDetail mergeDetail, out string errorMessage)
+        public bool IsPlayerHasFrozenGroup(SingleMergeDetail mergeDetail, out string errorMessage)
+        {
+            bool IsSurvivorHasFrozenGroup = _serviceClient.IsPlayerHasFrozenGroup(mergeDetail.SurvivorPlayer.PlayerId);
+            bool IsVicitimHasFrozenGroup = _serviceClient.IsPlayerHasFrozenGroup(mergeDetail.VictimPlayer.PlayerId);
+            errorMessage = null;
+            if (IsSurvivorHasFrozenGroup || IsVicitimHasFrozenGroup)
+            {
+                errorMessage = String.Format(ATI.Loyalty.UniMerge.Properties.Resources.GroupFrozenMessage,
+                                             IsSurvivorHasFrozenGroup ? mergeDetail.SurvivorPlayer.UniversalPlayerId : mergeDetail.VictimPlayer.UniversalPlayerId);
+                _serviceClient.InsertMergeFailedForValidation(mergeDetail.VictimPlayer.PlayerId,
+                                                    mergeDetail.SurvivorPlayer.PlayerId,
+                                                    App.CurrentUserId,
+                                                    App.UserDefaultPropId,
+                                                    errorMessage, -1, (Int16)CoreCommonEnums.ApplicationType.UniMerge, "I", (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                return true;
+            }
+            return false;
+        }
+
+
+    /// <summary>
+    /// Determines whether [is player merged] [the specified merge detail].
+    /// </summary>
+    /// <param name="mergeDetail">The merge detail.</param>
+    /// <param name="errorMessage">The error message.</param>
+    /// <returns>
+    ///   <c>true</c> if [is player merged] [the specified merge detail]; otherwise, <c>false</c>.
+    /// </returns>
+    public bool IsPlayerMerged(SingleMergeDetail mergeDetail, out string errorMessage)
         {
             long survivorId = _serviceClient.CheckMergeStatus(mergeDetail.VictimPlayer.PlayerId, mergeDetail.SurvivorPlayer.PlayerId);
             errorMessage = null;

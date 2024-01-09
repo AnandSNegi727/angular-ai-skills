@@ -25,7 +25,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
             {
                 using (DoormanServiceClient client = new DoormanServiceClient())
                 {
-                    return client.Login(userName, password, domain, locationID,IpAddress);
+                    return client.Login(userName, password, domain, locationID, App.CorpProp, IpAddress);
                 }
             }
             catch
@@ -80,7 +80,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
             {
                 using (DoormanServiceClient client = new DoormanServiceClient())
                 {
-                    return client.GetPlayerInfo(playerUniversalID, doormanId, LoggedInUser);
+                    return client.GetPlayerInfo(playerUniversalID, doormanId, App.CorpProp, LoggedInUser);
                 }
             }
             catch
@@ -102,7 +102,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
             {
                 using (DoormanServiceClient client = new DoormanServiceClient())
                 {
-                    return client.GetGuestInfo(primaryUID, guestUID, doormanId);
+                    return client.GetGuestInfo(primaryUID, guestUID, doormanId, App.CorpProp);
                 }
             }
             catch
@@ -122,7 +122,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
             {
                 using (DoormanServiceClient client = new DoormanServiceClient())
                 {
-                    return client.RedeemDoormanEntry(request, adjustmentRequest);
+                    return client.RedeemDoormanEntry(request, adjustmentRequest, App.CorpProp);
                 }
             }
             catch(Exception)
@@ -265,7 +265,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
             {
                 using (DoormanServiceClient client = new DoormanServiceClient())
                 {
-                  return client.VoidDoormanEntry(adjustmentRequest, overrideInfo);
+                  return client.VoidDoormanEntry(adjustmentRequest, overrideInfo, App.CorpProp);
                 }
             }
             catch (Exception)

@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Utilities;
 using ATI.Loyalty.Doorman.Common.Constants;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Enums;
 using ATI.Loyalty.Doorman.Common.Interfaces;
+using ATI.Loyalty.Doorman.Data.DAL;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.Doorman.Data
 {
@@ -20,7 +22,7 @@ namespace ATI.Loyalty.Doorman.Data
         #endregion
 
         #region Variables
-        static LoyaltyDoormanDBDB db = new LoyaltyDoormanDBDB();
+        IDoormanDAL db = null;
         private ILogger _logger = null;
         private static long? _doormanConfigId = null;
         #endregion
@@ -31,7 +33,8 @@ namespace ATI.Loyalty.Doorman.Data
         /// </summary>
         public Config()
         {
-            _logger = Unity.Resolve<ILogger>();
+            _logger = ContainerUnity.Resolve<ILogger>();
+            db = ContainerUnity.Resolve<IDoormanDAL>();
         }
         #endregion
 
@@ -161,10 +164,11 @@ namespace ATI.Loyalty.Doorman.Data
         /// <summary>
         /// Authentications the name of the user.
         /// </summary>
+        /// <param name="corpProp"></param>
         /// <returns></returns>
-        public String AuthUserName()
+        public String AuthUserName(string corpProp)
         {
-            var encUserName = GetConfigPropDetailValue(DoormanConstants.AuthUserName);
+            var encUserName = GetConfigPropDetailValue(DoormanConstants.AuthUserName, corpProp);
             if (!String.IsNullOrEmpty(encUserName))
                 return Cryptography.DecryptString(encUserName);
 
@@ -174,10 +178,11 @@ namespace ATI.Loyalty.Doorman.Data
         /// <summary>
         /// Authentications the password.
         /// </summary>
+        /// <param name="corpProp"></param>
         /// <returns></returns>
-        public String AuthPassword()
+        public String AuthPassword(string corpProp)
         {
-            var encPassword = GetConfigPropDetailValue(DoormanConstants.AuthPassword);
+            var encPassword = GetConfigPropDetailValue(DoormanConstants.AuthPassword, corpProp);
             if (!String.IsNullOrEmpty(encPassword))
                 return Cryptography.DecryptString(encPassword);
 
@@ -217,17 +222,18 @@ namespace ATI.Loyalty.Doorman.Data
         }
 
         /// <summary>
-        /// Gets the configuration property detail value.
+        /// 
         /// </summary>
-        /// <param name="configPropDetailCode">The configuration property detail code.</param>
+        /// <param name="configPropDetailCode"></param>
+        /// <param name="corpProp"></param>
         /// <returns></returns>
-        public string GetConfigPropDetailValue(string configPropDetailCode)
+        public string GetConfigPropDetailValue(string configPropDetailCode, string corpProp)
         {
             string retunValue = string.Empty;
-            UC_X_Property objProperty = GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+            Common.Entity.UC_X_Property objProperty = GetPropertyByCorpProp(corpProp);
             if (objProperty != null)
             {
-                List<UC_X_ConfigPropDetail> configPropDetails = db.USP_UC_X_ConfigPropDetail_GetAllByConfigCode(this.GetDoormanConfigID(), objProperty.PropertyID);
+                List<Common.Entity.UC_X_ConfigPropDetail> configPropDetails = db.USP_UC_X_ConfigPropDetail_GetAllByConfigCode(this.GetDoormanConfigID(), objProperty.PropertyID);
                 if (configPropDetails != null && configPropDetails.Count > 0)
                 {
                     var objConfigProp = (from p in configPropDetails where p.ConfigValue1.ToUpper() == configPropDetailCode.ToUpper() select p).FirstOrDefault();
@@ -246,9 +252,9 @@ namespace ATI.Loyalty.Doorman.Data
         /// </summary>
         /// <param name="corpProp">The corp property.</param>
         /// <returns></returns>
-        public UC_X_Property GetPropertyByCorpProp(string corpProp)
+        public Common.Entity.UC_X_Property GetPropertyByCorpProp(string corpProp)
         {
-            List<UC_X_Property> propertyList = db.GetProperties(corpProp);
+            List<Common.Entity.UC_X_Property> propertyList = db.GetProperties(corpProp);
             if (propertyList != null && propertyList.Count > 0)
                 return propertyList.First();
 
@@ -258,10 +264,11 @@ namespace ATI.Loyalty.Doorman.Data
         /// <summary>
         /// Users the security enabled.
         /// </summary>
+        /// <param name="corpProp"></param>
         /// <returns></returns>
-        public bool UserSecurityEnabled()
+        public bool UserSecurityEnabled(string corpProp)
         {
-            var enabled = GetConfigPropDetailValue(DoormanConstants.UserSecurityEnabled);
+            var enabled = GetConfigPropDetailValue(DoormanConstants.UserSecurityEnabled, corpProp);
             if (enabled.Trim().ToUpper() == "Y")
                 return true;
 
@@ -288,15 +295,16 @@ namespace ATI.Loyalty.Doorman.Data
         /// <summary>
         /// Gets the application data.
         /// </summary>
+        /// <param name="corpProp"></param>
         /// <returns></returns>
-        public ApplicationData GetApplicationData()
+        public ApplicationData GetApplicationData(string corpProp)
         {
             _logger.LogMessage(LogLevel.Info, "Get Application Info Called");
             ApplicationData appData = new ApplicationData();
             SafeData data = new SafeData();
             try
             {
-                UC_X_Property objProperty = GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+                Common.Entity.UC_X_Property objProperty = GetPropertyByCorpProp(corpProp);
 
                 appData = new ApplicationData
                 {
@@ -317,10 +325,10 @@ namespace ATI.Loyalty.Doorman.Data
                     NineDigitPlayerId = true;
                 else
                     NineDigitPlayerId = false;
-                SingleProperty = data.SafeBool(GetConfigPropDetailValue(DoormanConstants.SinglePropertyMode), false);
-                SinglePropertyCorpProp = data.SafeString(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
-                DoormanEmployeeID = data.SafeString(GetConfigPropDetailValue(DoormanConstants.DoormanEmployeeID));
-                DoormanDefaultPurposeID = data.SafeString(GetConfigPropDetailValue(DoormanConstants.DoormanDefaultPurposeID));
+                SingleProperty = data.SafeBool(GetConfigPropDetailValue(DoormanConstants.SinglePropertyMode, corpProp), false);
+                SinglePropertyCorpProp = data.SafeString(corpProp);
+                DoormanEmployeeID = data.SafeString(GetConfigPropDetailValue(DoormanConstants.DoormanEmployeeID, corpProp));
+                DoormanDefaultPurposeID = data.SafeString(GetConfigPropDetailValue(DoormanConstants.DoormanDefaultPurposeID, corpProp));
 
                 StringBuilder logdata = new StringBuilder();
                 logdata.Append("Configuration: ");

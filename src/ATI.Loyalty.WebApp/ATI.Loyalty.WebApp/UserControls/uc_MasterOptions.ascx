@@ -76,19 +76,20 @@
                                                     <div class="col-3">
                                                         <asp:DropDownList ID="ddlOption" OnSelectedIndexChanged="ddlOption_SelectedIndexChanged" AutoPostBack="true" Visible="false" Style="margin-bottom: 5px;" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                                         <asp:DropDownList ID="ddlStatus" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true" runat="server" CssClass="form-control form-control-sm">
-                                                            <asp:ListItem Text="<%$Resources:ALL %>" Value="All"></asp:ListItem>
-                                                            <asp:ListItem Text="<%$Resources:ACTIVE %>" Value="Active" Selected="true"></asp:ListItem>
-                                                            <asp:ListItem Text="<%$Resources:INACTIVE %>" Value="Inactive"></asp:ListItem>
+                                                            <asp:ListItem Text="<%$Resources:ALL %>" Value="All" Selected="False"></asp:ListItem>
+                                                            <asp:ListItem Text="<%$Resources:ACTIVE %>" Value="Active" Selected="True"></asp:ListItem>
+                                                            <asp:ListItem Text="<%$Resources:INACTIVE %>" Value="Inactive" Selected="False"></asp:ListItem>
                                                         </asp:DropDownList>
                                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism()" onsearch="SearchMechanism()" runat="server" placeholder="Search"
                                                             CssClass="form-control form-control-sm mt-1"></asp:TextBox>
-                                                        <asp:ListBox ID="lstData" OnSelectedIndexChanged="lstData_SelectedIndexChanged" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
+                                                        <asp:ListBox ID="lstData" OnSelectedIndexChanged="lstData_SelectedIndexChanged"  runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
                                                             Style="height: 430px; border-top: none;"></asp:ListBox>
                                                     </div>
                                                     <div class="col-9">
                                                         <div class="row">
                                                             <div class="form-group col-6 col-md-6">
                                                                 <asp:Label ID="lblName" runat="server" Text="<%$Resources:NAME %>"></asp:Label>
+                                                                <span class="error">*</span>
                                                                 <asp:TextBox ID="txtName" MaxLength="50" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-6 col-md-6 mt-4">
@@ -113,8 +114,8 @@
                                         </asp:Panel>
                                     </div>
                                     <div class="card-footer text-right">
-                                        <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:CANCEL %>" OnClick="btnCancel_Click" CssClass="btn btn-sm btn-secondary" />
-                                        <asp:Button ID="btnSave" runat="server" Text="<%$Resources:SAVE %>" OnClick="btnSave_Click" ValidationGroup="Save" CssClass="btn btn-sm btn-info" />
+                                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" OnClick="btnCancel_Click" CssClass="btn btn-sm btn-secondary" />
+                                        <asp:Button ID="btnSave" runat="server" Text="Save" OnClick="btnSave_Click" ValidationGroup="Save" CssClass="btn btn-sm btn-info" />
                                     </div>
                                 </div>
                             </div>
@@ -132,33 +133,4 @@
 <!-- jQuery UI 1.11.4 -->
 <script type="text/javascript" src="../Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
 
-<script language="javascript" type="text/javascript">
 
-    function StopParent() {
-    }
-    function ShowProgress() {
-        var spinner = document.getElementById("page-spinner");
-        spinner.style.display = "block";
-    }
-    function SearchMechanism() {
-        var selectionEl = document.getElementById('<%= lstData.ClientID %>');
-        var tb = document.getElementById('<%= txtFilter.ClientID %>');
-
-        var str = tb.value;
-        str = str.toLowerCase();
-        // cache the jQuery object of the <select> element
-        var $el = $(selectionEl);
-        if (!$el.data("options")) {
-            // cache all the options inside the <select> element for easy recover
-            $el.data("options", $el.find("option").clone());
-        }
-        var newOptions = $el.data("options").filter(function () {
-            var text = $(this).text();
-            $(this).attr('title', text);
-            text = text.toLowerCase();
-            var matchedData = text.indexOf(str) >= 0 ? text : null;
-            return matchedData;
-        });
-        $el.empty().append(newOptions);
-    };
-</script>

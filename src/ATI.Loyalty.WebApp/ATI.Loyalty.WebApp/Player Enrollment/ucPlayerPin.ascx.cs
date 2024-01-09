@@ -211,8 +211,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {              
                 if (!string.IsNullOrEmpty(Session["PlayerPin"].ToString()))
                 {
-                    var objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
-                    objPin.connectionString =
+                    var objPin = new PlayerPin.PlayerPin();
+                    objPin.ConnectionString =
                         ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
                     objPin.PlayerID = playerId;
                     objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;

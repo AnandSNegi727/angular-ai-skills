@@ -7,7 +7,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
-using ATI.Loyalty.UniMergeService.Shared.Entities;
+using UniMerge.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using UniMerge.Business;
 using UniMerge.Common;
@@ -69,7 +69,7 @@ namespace UniMerge.UnitTest.Business
         public void Execute_When_IsSamePlayer_True()
         {
             //Arrange
-            SingleMergeDetail _mergeDetail = new SingleMergeDetail()
+            UniMerge.Entities.SingleMergeDetail _mergeDetail = new UniMerge.Entities.SingleMergeDetail()
             {
                 MergeEnquirySessionId = 1,
                 VictimPlayer = new PlayerInfo
@@ -410,6 +410,57 @@ namespace UniMerge.UnitTest.Business
             // Act and Assert
             _validationHelper.IsPlayerAccountFrozen(singleMergeDetail, out string errorMessage);
 
+        }
+
+        [TestMethod]
+        public void Execute_IsPlayerHasFrozenGroup_WhenFrozenAccount_TrueWithProperError()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.IsPlayerHasFrozenGroup(It.IsAny<long>())).Returns(true);
+            
+            SingleMergeDetail singleMergeDetail = new SingleMergeDetail()
+            {
+                CurrentStep = 1,
+                SurvivorPlayer = new PlayerInfo()
+                {
+                    PlayerId = 10,
+                    UniversalPlayerId = "AX000000001"
+                },
+                VictimPlayer = new PlayerInfo()
+                {
+                    PlayerId = 11,
+                    UniversalPlayerId = "AX000000002"
+                }
+            };
+
+            // Act and Assert
+            Assert.IsTrue(_validationHelper.IsPlayerHasFrozenGroup(singleMergeDetail, out string errorMessage));
+            Assert.AreEqual(errorMessage, "AX000000001 is having Frozen Group(s).");
+        }
+
+        [TestMethod]
+        public void Execute_IsPlayerHasFrozenGroup_WhenNoFrozenAccount_FalseWithNoError()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.IsPlayerHasFrozenGroup(It.IsAny<long>())).Returns(false);
+            SingleMergeDetail singleMergeDetail = new SingleMergeDetail()
+            {
+                CurrentStep = 1,
+                SurvivorPlayer = new PlayerInfo()
+                {
+                    PlayerId = 10,
+                    UniversalPlayerId = "AX000000001"
+                },
+                VictimPlayer = new PlayerInfo()
+                {
+                    PlayerId = 11,
+                    UniversalPlayerId = "AX000000002"
+                }
+            };
+
+            // Act and Assert
+            Assert.IsFalse(_validationHelper.IsPlayerHasFrozenGroup(singleMergeDetail, out string errorMessage));
+            Assert.IsNull(errorMessage);
         }
 
         [TestMethod]

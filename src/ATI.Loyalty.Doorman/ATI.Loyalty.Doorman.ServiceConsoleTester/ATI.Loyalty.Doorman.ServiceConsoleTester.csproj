@@ -114,12 +114,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Source\ATI.Loyalty.Doorman.Service\ATI.Loyalty.Doorman.Service.csproj">
-      <Project>{651C856C-E872-48D3-B95D-204AB86C7F05}</Project>
-      <Name>ATI.Loyalty.Doorman.Service</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>

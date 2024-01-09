@@ -1,5 +1,10 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_CustomGridview.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_CustomGridview" %>
-
+<style type="text/css">
+    .linkButtonDisabled[disabled="disabled"]:hover
+    {
+        cursor: default;
+    }
+</style>
 <div id="dvGrid" class="table-responsive p-0 gridview">
     <asp:GridView ID="uc_GridView" runat="server" AllowSorting="true" ShowHeaderWhenEmpty="true"
         AutoGenerateColumns="true" PageSize="6" PagerSettings-Visible="True" PagerSettings-Mode="Numeric"
@@ -20,7 +25,7 @@
             </asp:TemplateField>
             <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="<%$Resources:Action %>">
                 <ItemTemplate>
-                    <div class="text-right py-0 align-middle">
+                    <div class="text-center py-0 align-middle">
                         <div class="btn-group btn-group-sm">
                             <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='<%$Resources:Delete%>' OnClick="btnDelete_Click" />
                             <asp:LinkButton ID="btnPositive" CssClass="btn btn-info" runat="server" Text='<%$Resources:Redeem %>' OnClick="btnPositive_Click" />
@@ -34,7 +39,7 @@
             </asp:TemplateField>
             <asp:TemplateField HeaderStyle-Width="5%" ItemStyle-Width="5%">
                 <HeaderTemplate>
-                            <asp:LinkButton ID="lnkDownload" runat="server" ToolTip="<%$Resources:Download%>" OnClick="lnkDownload_Click">
+                            <asp:LinkButton ID="lnkDownload" CssClass="linkButtonDisabled" runat="server" ToolTip="<%$Resources:Download%>" OnClick="lnkDownload_Click">
                                 <i class="fa fa-solid fa-download"></i>
                             </asp:LinkButton>
                 </HeaderTemplate>

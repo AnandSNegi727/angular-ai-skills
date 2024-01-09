@@ -123,6 +123,9 @@
   <data name="AuthorizerProperty" xml:space="preserve">
     <value>Authorizer Property</value>
   </data>
+  <data name="DominantProperty" xml:space="preserve">
+    <value>Dominant Property</value>
+  </data>
   <data name="ExcludedProperty" xml:space="preserve">
     <value>Excluded Property</value>
   </data>

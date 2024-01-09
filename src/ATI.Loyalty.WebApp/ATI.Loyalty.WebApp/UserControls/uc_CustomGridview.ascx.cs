@@ -46,9 +46,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         #region Properties
         public bool CheckBoxVisible { get; set; } = false;
         public bool CheckBoxChecked { get; set; } = false;
+        public bool CheckBoxEnabled { get; set; } = true;
         public object DataSource { get; set; }
         public string[] DataKeyNames { get; set; }
         public bool ActionVisible { get; set; } = true;
+        public bool ActionEnabled { get; set; } = true;
         public bool ActionHeaderVisible { get; set; } = true;
         public string ActionCss { get; set; } = "btn btn-danger";
         public string ActionText { get; set; } = "Delete";
@@ -172,10 +174,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
                     chkActive.Visible = CheckBoxVisible;
+                    chkActive.Enabled = CheckBoxEnabled;
 
                     LinkButton lblAction = (LinkButton)e.Row.FindControl("btnDelete");
                     lblAction.CssClass = ActionCss;
                     lblAction.Visible = ActionVisible;
+                    lblAction.Enabled = ActionEnabled;
                     lblAction.Text = ActionText;
                     LinkButton lblPositiveAction = (LinkButton)e.Row.FindControl("btnPositive");
                     lblPositiveAction.CssClass = ActionPositiveCss;

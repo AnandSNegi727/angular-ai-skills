@@ -182,16 +182,13 @@ namespace ATI.Loyalty.WebApp
                         dtConfigureBenefits.Columns.Add("GroupName");
                         dtConfigureBenefits.Columns.Add("StartDate");
                         dtConfigureBenefits.Columns.Add("EndDate");
-                        if(copiedGroups != null && copiedGroups.Any())
+                        foreach (var group in copiedGroups)
                         {
-                            foreach (var group in copiedGroups)
+                            for (int i = 0; i < numberOfCopies; i++)
                             {
-                                for (int i = 0; i < numberOfCopies; i++)
-                                {
-                                    dtConfigureBenefits.Rows.Add(dtConfigureBenefits.Rows.Count, group.GroupMasterID, group.GroupName + "_" + i.ToString(), string.Empty, string.Empty);
-                                }
+                                dtConfigureBenefits.Rows.Add(dtConfigureBenefits.Rows.Count, group.GroupMasterID, group.GroupName + "_" + i.ToString(), string.Empty, string.Empty);
                             }
-                        }                   
+                        }
 
                         rptConfigureBenefits.DataSource = dtConfigureBenefits;
                         rptConfigureBenefits.DataBind();
@@ -227,6 +224,7 @@ namespace ATI.Loyalty.WebApp
         {
             lblErrorMessage.Text = string.Empty;
             lblCopyNumberErrorMessage.Text = String.Empty;
+            lblMessageCopyRepeater.Text = string.Empty;
             NumberOfCopytxt.Text = String.Empty;
             upCopyGroupPopupPopUp.Update();
             // uc_GroupSearchView.BindCustomGrid(DBUtil.ListToDataTable<GroupModel>(uc_GroupSearchView.Groups));           
@@ -327,7 +325,7 @@ namespace ATI.Loyalty.WebApp
                                 txtStartDate.AddCssClass("border-danger");
                                 isValidated = false;
                             }
-                            if (configuredCopiedGroups.EndDate.Date < currentPropertyDateTime)
+                            if (configuredCopiedGroups.EndDate.Date < currentPropertyDateTime.Date)
                             {
                                 txtEndDate.AddCssClass("border-danger");
                                 isValidated = false;
@@ -338,6 +336,11 @@ namespace ATI.Loyalty.WebApp
                                 isValidated = false;
                             }
                             if (ConfiguredCopiedGroups.Where(x => x.GroupName == configuredCopiedGroups.GroupName).ToList().Count > 1 || string.IsNullOrEmpty(configuredCopiedGroups.GroupName))
+                            {
+                                txtGroupName.AddCssClass("border-danger");
+                                isValidated = false;
+                            }
+                            if(string.IsNullOrEmpty(txtGroupName.Text))
                             {
                                 txtGroupName.AddCssClass("border-danger");
                                 isValidated = false;
@@ -357,6 +360,7 @@ namespace ATI.Loyalty.WebApp
                         lblErrorMessage.Text = "Groups copied successfully";
                         lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                         ConfiguredCopiedGroups = new List<GroupCopyModel>();
+                        lblMessageCopyRepeater.Text = string.Empty;
                         uc_GroupSearchView.btnSearchResult_Click(null, null);
                         ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowCopyPopupEdit", "HideModal('" + String.Empty + "');", true);
                     }
@@ -390,6 +394,12 @@ namespace ATI.Loyalty.WebApp
                     lblMessageCopyRepeater.ForeColor = System.Drawing.Color.Red;
                 }
 
+            }
+            else
+            {
+                lblMessageCopyRepeater.Text = "No group copies could be found to configure.";
+                lblMessageCopyRepeater.Visible = true;
+                lblMessageCopyRepeater.ForeColor = System.Drawing.Color.Red;
             }
         }
 
@@ -444,6 +454,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancelCopyGroup_Click(object sender, EventArgs e)
         {
+            lblMessageCopyRepeater.Text = string.Empty;
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "CopyEditPopup", "HideModal('" + String.Empty + "');", true);
         }
     }

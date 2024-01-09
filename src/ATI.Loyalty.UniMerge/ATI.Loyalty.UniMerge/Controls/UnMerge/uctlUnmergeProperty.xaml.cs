@@ -61,7 +61,7 @@ namespace UniMerge.Controls.UnMerge
         {
             App.SingleMerge.CurrentStep = 2;
             DataContext = App.SingleMerge;
-            var mergeDetail = this.DataContext as SingleMergeDetail;
+            var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
             mergeDetail.ProgressBar.PlayerNotFoundMsg = string.Empty;
 
 
@@ -112,8 +112,8 @@ namespace UniMerge.Controls.UnMerge
         /// </summary>
         private void BindPropertiesForPropertyMerge()
         {
-            var mergeDetail = DataContext as SingleMergeDetail;
-            List<PropertyInfo> lstProperties = new List<PropertyInfo>();
+            var mergeDetail = DataContext as UniMerge.Entities.SingleMergeDetail;
+            List<UniMerge.Entities.PropertyInfo> lstProperties = new List<UniMerge.Entities.PropertyInfo>();
             DataSet ds = _serviceClient.GetAllActiveProperties();
             if (ds != null && ds.Tables.Count > 0)
             {
@@ -121,7 +121,7 @@ namespace UniMerge.Controls.UnMerge
                 {
                     if (!(row.Field<bool?>(ISNONCASINO) ?? false))
                     {
-                        PropertyInfo pp = new PropertyInfo();
+                        UniMerge.Entities.PropertyInfo pp = new UniMerge.Entities.PropertyInfo();
                         pp.PropertyId = Convert.ToInt64(row[PROPERTY_ID]);
                         pp.PropertyName = Convert.ToString(row[PROPERTY_NAME]);
                         pp.PropertyImage = (row[PROPERTY_IMAGE] != DBNull.Value ? this._imageUtility.GetBitmapImage((byte[])row[PROPERTY_IMAGE]) :
@@ -142,9 +142,9 @@ namespace UniMerge.Controls.UnMerge
             mergeDetail.SurvivorPlayer.PlayerProperties = mergeDetail.VictimPlayer.PlayerProperties = lstProperties.GroupBy(x => x.PropertyId).Select(grp => grp.First()).ToList();
 
             mergeDetail.VictimPlayer.PlayerProperties.ForEach(x => x.PropertyStatus = PROPERTY_UNMERGE_RUNNING);
-            mergeDetail.VictimPlayer.PlayerProperties.ForEach(x => x.PropertyStatusType = StatusType.InProgress);
+            mergeDetail.VictimPlayer.PlayerProperties.ForEach(x => x.PropertyStatusType = UniMerge.Entities.StatusType.InProgress);
             mergeDetail.SurvivorPlayer.PlayerProperties.ForEach(x => x.PropertyStatus = PROPERTY_UNMERGE_RUNNING);
-            mergeDetail.SurvivorPlayer.PlayerProperties.ForEach(x => x.PropertyStatusType = StatusType.InProgress);
+            mergeDetail.SurvivorPlayer.PlayerProperties.ForEach(x => x.PropertyStatusType = UniMerge.Entities.StatusType.InProgress);
 
             DoPropertyMergeStatusCheckStep3();
         }
@@ -182,7 +182,7 @@ namespace UniMerge.Controls.UnMerge
         {
             using (new MergeUtlity.OverrideMergeCursor(Cursors.Wait))
             {
-                var mergeDetail = DataContext as SingleMergeDetail;
+                var mergeDetail = DataContext as UniMerge.Entities.SingleMergeDetail;
 
                 if (mergeDetail != null && mergeDetail.SurvivorPlayer.PlayerProperties.Any())
                 {
@@ -199,7 +199,7 @@ namespace UniMerge.Controls.UnMerge
                                     if (propertyUnMergeStatus.Status.Equals(SUCCESS, StringComparison.InvariantCultureIgnoreCase))
                                     {
                                         property.PropertyStatus = PROPERTY_UNMERGE_SUCCESS;
-                                        property.PropertyStatusType = StatusType.Success;
+                                        property.PropertyStatusType = UniMerge.Entities.StatusType.Success;
                                     }
                                     if (propertyUnMergeStatus.Status.Equals(FAILED, StringComparison.InvariantCultureIgnoreCase))
                                     {
@@ -208,12 +208,12 @@ namespace UniMerge.Controls.UnMerge
                                             propertyUnMergeStatus.LongStatus = PROPERTY_UNMERGE_FAILED;
                                         }
                                         property.PropertyStatus = $"• {propertyUnMergeStatus.LongStatus}";
-                                        property.PropertyStatusType = StatusType.Error;
+                                        property.PropertyStatusType = UniMerge.Entities.StatusType.Error;
                                     }
                                     if (propertyUnMergeStatus.Status.Equals(IN_PROGRESS, StringComparison.InvariantCultureIgnoreCase))
                                     {
                                         property.PropertyStatus = PROPERTY_UNMERGE_RUNNING;
-                                        property.PropertyStatusType = StatusType.InProgress;
+                                        property.PropertyStatusType = UniMerge.Entities.StatusType.InProgress;
                                     }
                                 }
                             }
@@ -225,7 +225,7 @@ namespace UniMerge.Controls.UnMerge
                                     if (propertyUnMergeStatus.Status.Equals(SUCCESS, StringComparison.InvariantCultureIgnoreCase))
                                     {
                                         property.PropertyStatus = PROPERTY_UNMERGE_SUCCESS;
-                                        property.PropertyStatusType = StatusType.Success;
+                                        property.PropertyStatusType = UniMerge.Entities.StatusType.Success;
                                     }
                                     if (propertyUnMergeStatus.Status.Equals(FAILED, StringComparison.InvariantCultureIgnoreCase))
                                     {
@@ -235,12 +235,12 @@ namespace UniMerge.Controls.UnMerge
                                         }
 
                                         property.PropertyStatus = $"• {propertyUnMergeStatus.LongStatus}";
-                                        property.PropertyStatusType = StatusType.Error;
+                                        property.PropertyStatusType = UniMerge.Entities.StatusType.Error;
                                     }
                                     if (propertyUnMergeStatus.Status.Equals(IN_PROGRESS, StringComparison.InvariantCultureIgnoreCase))
                                     {
                                         property.PropertyStatus = PROPERTY_UNMERGE_RUNNING;
-                                        property.PropertyStatusType = StatusType.InProgress;
+                                        property.PropertyStatusType = UniMerge.Entities.StatusType.InProgress;
                                     }
                                 }
                             }

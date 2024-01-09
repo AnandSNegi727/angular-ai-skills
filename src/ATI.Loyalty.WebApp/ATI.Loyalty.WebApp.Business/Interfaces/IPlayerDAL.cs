@@ -270,5 +270,6 @@ namespace BUSINESS.Interfaces
         /// <param name="isActive"></param>
         /// <returns></returns>
         List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool isActive);
+        int GetActivePlayersInGroup(int groupMasterId);
     }
 }

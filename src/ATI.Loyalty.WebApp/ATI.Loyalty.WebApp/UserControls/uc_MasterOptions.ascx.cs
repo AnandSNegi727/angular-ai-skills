@@ -69,18 +69,23 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ViewState["MasterGroupTypes"] = value;
             }
         }
+
+        public ListBox LstData { get { return lstData; } }
+        public TextBox TxtFilter { get { return txtFilter; } }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
-            {
+            {                
                 InitialSetup();
-            }
+            }            
         }
 
         public void InitialSetup()
         {
             radioButton_CheckedChanged(rbBenefits, null);
             FetchListItemsToBind(MasterOptions);
+            ddlStatus.SelectedIndex = 1;
         }
 
         private void BindDropDownOptions()
@@ -138,6 +143,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             lstData.DataTextField = textValue;
             lstData.DataValueField = dataValue;
             lstData.DataBind();
+            UIUtility.AddTooltipOnListboxItems(lstData);
         }
 
         private void ResetControls()
@@ -197,7 +203,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private bool ValidateControls()
         {
             bool result = true;
-            if(string.IsNullOrEmpty(txtName.Text))
+            if(string.IsNullOrWhiteSpace(txtName.Text.Trim()))
             {
                 lblErrorMessage.Text = Localize("NAME_NOT_EMPTY");
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
@@ -209,7 +215,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
-            if (!string.IsNullOrEmpty(txtName.Text)
+            if (!string.IsNullOrWhiteSpace(txtName.Text.Trim())
                            && txtName.Text.ContainsSpecificSpecialCharacters())
             {
                 lblErrorMessage.Text = Localize("NO_SPECIAL_CHARACTERS");
@@ -217,7 +223,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 return false;
             }
 
-            if (!string.IsNullOrEmpty(txtDescription.Text)
+            if (!string.IsNullOrWhiteSpace(txtDescription.Text.Trim())
                            && txtDescription.Text.ContainsSpecificSpecialCharacters())
             {
                 lblErrorMessage.Text = Localize("DESC_NO_SPECIAL_CHARACTERS");
@@ -243,25 +249,24 @@ namespace ATI.Loyalty.WebApp.UserControls
                         {
                             var selectedMasterbenefit = MasterBenefits.Where(x => x.BenefitID == selectedValue).FirstOrDefault();
                             masterBenefits.BenefitID = selectedValue;
-                            masterBenefits.BenefitName = txtName.Text;
-                            masterBenefits.BenefitDescription = txtDescription.Text;
+                            masterBenefits.BenefitName = txtName.Text.Trim();
+                            masterBenefits.BenefitDescription = txtDescription.Text.Trim();
                             masterBenefits.Active = chkActive.Checked;
                             masterBenefits.IsConfigurable = selectedMasterbenefit.IsConfigurable;
                             masterBenefits.IsEditable = selectedMasterbenefit.IsEditable;
                             result = ApiHelper.RestApiAccess.UpdateMasterBenefit(masterBenefits, selectedValue);
-                            MasterBenefits.Remove(MasterBenefits.FirstOrDefault(x => x.BenefitID == selectedValue));
                         }
                         else
                         {
-                            masterBenefits.BenefitName = txtName.Text;
-                            masterBenefits.BenefitDescription = txtDescription.Text;
+                            masterBenefits.BenefitName = txtName.Text.Trim();
+                            masterBenefits.BenefitDescription = txtDescription.Text.Trim();
                             masterBenefits.Active = chkActive.Checked;
                             masterBenefits.IsConfigurable = true;
                             masterBenefits.IsEditable = true;
                             result = ApiHelper.RestApiAccess.CreateMasterBenefit(masterBenefits);
                             masterBenefits.BenefitID = (int)result;
                         }
-                        MasterBenefits.Add(masterBenefits);
+                        MasterBenefits = ApiHelper.RestApiAccess.GetMasterBenefits(forceReload: true);
                         BindListBox(MasterBenefits, "BenefitName", "BenefitID");
                         ResetControls();
                     }
@@ -273,8 +278,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         {
                             masterConfigurationDetail.MasterConfigDetailID = selectedValue;
                             masterConfigurationDetail.MasterConfigID = Convert.ToInt32(ddlOption.SelectedValue);
-                            masterConfigurationDetail.OptionName = txtName.Text;
-                            masterConfigurationDetail.OptionDescription = txtDescription.Text;
+                            masterConfigurationDetail.OptionName = txtName.Text.Trim();
+                            masterConfigurationDetail.OptionDescription = txtDescription.Text.Trim();
                             masterConfigurationDetail.Active = chkActive.Checked;
                             result = ApiHelper.RestApiAccess.UpdateMasterBenefit(masterConfigurationDetail, selectedValue);
                             MasterConfigurationDetails.Remove(MasterConfigurationDetails.FirstOrDefault(x => x.MasterConfigDetailID == selectedValue));
@@ -282,8 +287,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         else
                         {
                             masterConfigurationDetail.MasterConfigID = Convert.ToInt32(ddlOption.SelectedValue);
-                            masterConfigurationDetail.OptionName = txtName.Text;
-                            masterConfigurationDetail.OptionDescription = txtDescription.Text;
+                            masterConfigurationDetail.OptionName = txtName.Text.Trim();
+                            masterConfigurationDetail.OptionDescription = txtDescription.Text.Trim();
                             masterConfigurationDetail.Active = chkActive.Checked;
                             result = ApiHelper.RestApiAccess.CreateMasterBenefit(masterConfigurationDetail);
                             masterConfigurationDetail.MasterConfigDetailID = (int)result;
@@ -299,23 +304,22 @@ namespace ATI.Loyalty.WebApp.UserControls
                         if (selectedValue > 0)
                         {
                             groupType.GroupTypeId = selectedValue;
-                            groupType.GroupTypeName = txtName.Text;
-                            groupType.GroupTypeDescription = txtDescription.Text;
+                            groupType.GroupTypeName = txtName.Text.Trim();
+                            groupType.GroupTypeDescription = txtDescription.Text.Trim();
                             groupType.Active = chkActive.Checked;
                             groupType.UpdatedDate = DateTime.Now;
                             result = ApiHelper.RestApiAccess.UpdateGroupType(groupType, selectedValue);
-                            MasterGroupTypes.Remove(MasterGroupTypes.FirstOrDefault(x => x.GroupTypeId == selectedValue));
                         }
                         else
                         {
-                            groupType.GroupTypeName = txtName.Text;
-                            groupType.GroupTypeDescription = txtDescription.Text;
+                            groupType.GroupTypeName = txtName.Text.Trim();
+                            groupType.GroupTypeDescription = txtDescription.Text.Trim();
                             groupType.Active = chkActive.Checked;
                             groupType.UpdatedDate = DateTime.Now;
                             result = ApiHelper.RestApiAccess.CreateGroupType(groupType);
                             groupType.GroupTypeId = (int)result;
                         }
-                        MasterGroupTypes.Add(groupType);
+                        MasterGroupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new GroupTypeFilter() { ForceReload = true })?.ToList();
                         BindListBox(MasterGroupTypes, "GroupTypeName", "GroupTypeID");
                         ResetControls();
                     }
@@ -386,7 +390,8 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             try
-            {
+            {                
+                txtFilter.Text = string.Empty;
                 switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlStatus.SelectedItem.Text.ToString()))
                 {
                     case ActiveFilter.Active:
@@ -464,7 +469,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             BindListBox(activeOptionDetails, "OptionName", "MasterConfigDetailID");
                         }
                         break;
-                }
+                }                
             }
             catch(Exception ex)
             {
@@ -478,6 +483,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             try
             {
                 lblErrorMessage.Text = String.Empty;
+                txtFilter.Text = string.Empty;
                 if (rbBenefits.Checked)
                 {
                     int selectedValue = Convert.ToInt32(lstData.SelectedValue);

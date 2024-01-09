@@ -107,7 +107,7 @@ namespace UniMerge.Controls.SingleMerge
         {
             using (new MergeUtlity.OverrideMergeCursor(Cursors.Wait))
             {
-                var mergeDetail = DataContext as SingleMergeDetail;
+                var mergeDetail = DataContext as UniMerge.Entities.SingleMergeDetail;
                 string propertyids = string.Empty;
                 if (mergeDetail != null)
                 {
@@ -131,7 +131,7 @@ namespace UniMerge.Controls.SingleMerge
                                 if (status.Status.Equals(PROCESSED, StringComparison.InvariantCultureIgnoreCase))
                                 {
                                     property.PropertyStatus = MERGE_SUCCESS;
-                                    property.PropertyStatusType = StatusType.Success;
+                                    property.PropertyStatusType = UniMerge.Entities.StatusType.Success;
                                 }
                                 if (status.Status.Equals(ERROR, StringComparison.InvariantCultureIgnoreCase))
                                 {
@@ -140,12 +140,12 @@ namespace UniMerge.Controls.SingleMerge
                                         status.LongStatus = MERGE_FAILED;
                                     }
                                     property.PropertyStatus = $"• {status.LongStatus}";
-                                    property.PropertyStatusType = StatusType.Error;
+                                    property.PropertyStatusType = UniMerge.Entities.StatusType.Error;
                                 }
                                 if (status.Status.Equals(WAITING, StringComparison.InvariantCultureIgnoreCase))
                                 {
                                     property.PropertyStatus = MERGE_RUNNING;
-                                    property.PropertyStatusType = StatusType.InProgress;
+                                    property.PropertyStatusType = UniMerge.Entities.StatusType.InProgress;
                                 }
                             }
                         }
@@ -157,7 +157,7 @@ namespace UniMerge.Controls.SingleMerge
                                 if (status.Status.Equals(PROCESSED, StringComparison.InvariantCultureIgnoreCase))
                                 {
                                     property.PropertyStatus = MERGE_SUCCESS;
-                                    property.PropertyStatusType = StatusType.Success;
+                                    property.PropertyStatusType = UniMerge.Entities.StatusType.Success;
                                 }
                                 if (status.Status.Equals(ERROR, StringComparison.InvariantCultureIgnoreCase))
                                 {
@@ -166,12 +166,12 @@ namespace UniMerge.Controls.SingleMerge
                                         status.LongStatus = MERGE_FAILED;
                                     }
                                     property.PropertyStatus = $"• {status.LongStatus}";
-                                    property.PropertyStatusType = StatusType.Error;
+                                    property.PropertyStatusType = UniMerge.Entities.StatusType.Error;
                                 }
                                 if (status.Status.Equals(WAITING, StringComparison.InvariantCultureIgnoreCase))
                                 {
                                     property.PropertyStatus = MERGE_RUNNING;
-                                    property.PropertyStatusType = StatusType.InProgress;
+                                    property.PropertyStatusType = UniMerge.Entities.StatusType.InProgress;
                                 }
                             }
                         }
@@ -222,7 +222,7 @@ namespace UniMerge.Controls.SingleMerge
         /// </summary>
         private void PerformUniversalMerge()
         {
-            var mergeDetail = this.DataContext as SingleMergeDetail;
+            var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
             LoggingManager.WriteInfo($"MergeInquirySessionId: {mergeDetail.MergeEnquirySessionId} Victim: {mergeDetail.VictimPlayer.PlayerId} Survivor: {mergeDetail.SurvivorPlayer.PlayerId} - Loading Universe Merge Control");
 
             var progress = new uctlUniverseMerge(mergeDetail.MergeEnquirySessionId, mergeDetail.SurvivorPlayer.PlayerId, mergeDetail.VictimPlayer.PlayerId, _serviceClient.GetUniversalPropertyId(), 0);

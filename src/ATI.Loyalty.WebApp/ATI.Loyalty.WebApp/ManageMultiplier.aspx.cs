@@ -1,22 +1,3 @@
-using Ati.Buckets.Models.BO.BucketStore;
-using Ati.Buckets.Models.BO.BucketView;
-using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Doorman.DAL;
-using ATI.Loyalty.Models.BO.Filter.Group;
-using ATI.Loyalty.Models.BO.Group;
-using ATI.Loyalty.Models.Enums.GroupsAndRewards;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.Common;
-using ATI.Loyalty.WebApp.CommonBase;
-using ATI.Loyalty.WebApp.CommonHelper;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.UserControls;
-using ATI.Loyalty.WebApp.Utitlity;
-using BUSINESS.Manager;
-using BUSINESS.Utility;
-using Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -28,7 +9,28 @@ using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketView;
+using BUSINESS.Manager;
+using BUSINESS.Utility;
+using Entity;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.Doorman.Common;
 using Dal = BUSINESS.DAL;
+using ATI.Loyalty.WebApp.UserControls;
+using ATI.Loyalty.Doorman.DAL;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.Models.BO.Filter.Group;
+using DocumentFormat.OpenXml.Drawing.Charts;
+using ATI.Loyalty.Models.Enums.GroupsAndRewards;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -149,7 +151,7 @@ namespace ATI.Loyalty.WebApp
                 EnableDisableDays();
             }
             if (pnlMultiplierTab.Visible && lstMultipliers.SelectedIndex != 0)
-                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ReloadGroups", $"UpdateGroups('{hdnSelectedGroups.Value}');", true);
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ReloadGroups", $"SyncGroupModelDDL('{hdnSelectedGroups.Value}');", true);
         }
 
 
@@ -257,7 +259,6 @@ namespace ATI.Loyalty.WebApp
             //Hide the button If user do not have permission 
             btnMultiplier.Visible = _objGroupPermission.VIEWPOINTMULTIPLIER;
             lnkManageAssets.Visible = _objGroupPermission.VIEWMANAGEASSETGROUP;
-            lnkManageGroup.Visible = _objGroupPermission.GROUPSVIEW;
             btnReprocessMultiplier.Visible = _objGroupPermission.REPROCESSPOINTMULTIPLIER;
             btnPeriodicAward.Visible = _objGroupPermission.VIEWPERIODICAWARD;
         }
@@ -346,14 +347,13 @@ namespace ATI.Loyalty.WebApp
             txtMaxEarning.Enabled = bFlag;
             chkByTier.Enabled = bFlag;
             chkByGame.Enabled = bFlag;
-            chkByUserGroup.Enabled = bFlag;
             ddlEarningTimeframe.Enabled = bFlag;
             chkByAssetGroup.Enabled = bFlag;
             chkAge.Enabled = bFlag;
             chkGender.Enabled = bFlag;
             ddlBaseBucket.Enabled = bFlag;
             ddlTargetBucket.Enabled = bFlag;
-            btnAddRemoveGroup.Enabled = bFlag;
+            btnAddRemoveGroup.Enabled = chkByUserGroup.Checked;
             if (!bFlag)
             {
                 EnableDisableTiersInnerControls(false, false);
@@ -453,7 +453,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = (string)GetLocalResourceObject("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -589,7 +589,7 @@ namespace ATI.Loyalty.WebApp
 
             if (chkByUserGroup.Checked)
             {
-                if (IsRequiredField(ddlUserGroup, lblMultiplierErrorMsg, Localize("ValidationUserGroupErrMsg"))) return false;
+                if (IsRequiredField(_selectedGroupModels, lblMultiplierErrorMsg, Localize("ValidationUserGroupErrMsg"))) return false;
             }
 
             if (chkGender.Checked)
@@ -739,7 +739,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -829,7 +829,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -845,17 +845,6 @@ namespace ATI.Loyalty.WebApp
                 Dal.BucketEarningMultiplierDAL dal = new Dal.BucketEarningMultiplierDAL();
                 MultiplierCollection = dal.GetAllMultipliers();
 
-                //User Group
-                GroupDetail objGD = new GroupDetail();
-                DataSet lstGroupDetails = new DataSet();
-                lstGroupDetails = _objManager.GetGroupdetails(objGD);
-                if (lstGroupDetails != null && lstGroupDetails.Tables.Count > 0 && lstGroupDetails.Tables[0] != null)
-                {
-                    ddlUserGroup.DataSource = lstGroupDetails;
-                    ddlUserGroup.DataTextField = "NAME";
-                    ddlUserGroup.DataValueField = "ID";
-                    ddlUserGroup.DataBind();
-                }
 
                 //Asset Group
                 List<AssetGroup> lstAssetGroups = new List<AssetGroup>();
@@ -924,7 +913,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -960,7 +949,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
         /// <summary>
@@ -990,9 +979,6 @@ namespace ATI.Loyalty.WebApp
 
         protected void chkByUserGroup_CheckedChanged(object sender, EventArgs e)
         {
-            ddlUserGroup.ClearSelection();
-            ddlUserGroup.Enabled = ((CheckBox)sender).Checked;
-
             if (_selectedGroupModels != null && _selectedGroupModels.Count > 0)
                 _selectedGroupModels.Clear();
             ddlGroups.Attributes.Add("Disabled", "true");
@@ -1073,14 +1059,17 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 //User Group
-                chkByUserGroup.Checked = multiplier.IsUserGroupFilterEnabled;  //ToDo check if we need  clear list there
-                btnAddRemoveGroup.Enabled = multiplier.IsUserGroupFilterEnabled;
-                ddlUserGroup.Enabled = chkByUserGroup.Checked;
+                if(_selectedGroupModels != null && _selectedGroupModels.Any() == true)
+                {
+                    multiplier.UserGroupID = String.Join(",", _selectedGroupModels.Select(x => x.GroupMasterID).ToList());
+                }
+                multiplier.IsUserGroupFilterEnabled = !string.IsNullOrWhiteSpace(multiplier.UserGroupID);
+                chkByUserGroup.Checked = btnAddRemoveGroup.Enabled = multiplier.IsUserGroupFilterEnabled;
                 if (multiplier.IsUserGroupFilterEnabled)
                 {
                     hdnSelectedGroups.Value = multiplier.UserGroupID;
                 }
-                ScriptManager.RegisterStartupScript(this.Page, GetType(), "UpdateGroups", $"UpdateGroups('{hdnSelectedGroups.Value}');", true);
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "SyncGroupModelDDL", $"SyncGroupModelDDL('{hdnSelectedGroups.Value}');", true);
                 //Gender
                 chkGender.Checked = multiplier.GenderID > 0;
                 ddlGender.Enabled = chkGender.Checked;
@@ -1112,7 +1101,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -1144,7 +1133,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -1163,7 +1152,7 @@ namespace ATI.Loyalty.WebApp
 
             if ((pnlMultiplierTab.Visible && !IsMultiplierPristine()) || (pnlScheduleTab.Visible && !IsSchedulePristine()))
             {
-            
+
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
             }
             else
@@ -1326,10 +1315,8 @@ namespace ATI.Loyalty.WebApp
             txtToAge.Text = string.Empty;
             txtAgeFilter.Text = string.Empty;
             ddlAgeFilter.ClearSelection();
-            ddlUserGroup.ClearSelection();
             hdnSelectedGroups.Value = string.Empty;
             btnAddRemoveGroup.Enabled = false;
-            ddlUserGroup.Enabled = false;
             ddlGender.ClearSelection();
             ddlGender.Enabled = false;
             ddlByAssetGroup.ClearSelection();
@@ -1343,7 +1330,7 @@ namespace ATI.Loyalty.WebApp
 
             SelectedMultiplier = GetMultiplierModel();
             if (pnlMultiplierTab.Visible && lstMultipliers.SelectedIndex != 0)
-                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ClearGroups", $"UpdateGroups('{hdnSelectedGroups.Value}');", true);
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ClearGroups", $"SyncGroupModelDDL('{hdnSelectedGroups.Value}');", true);
         }
 
         private void BindBaseBucketViews()
@@ -1396,7 +1383,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -1453,7 +1440,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
 
                 List<BucketViewInfo> bucketViewList = new List<BucketViewInfo>();
                 ddlTargetBucket.DataSource = bucketViewList;
@@ -1618,7 +1605,7 @@ namespace ATI.Loyalty.WebApp
                 bucketEarningMultiplier.IsGameFilterEnabled = chkByGame.Checked;
                 bucketEarningMultiplier.GameFilterText = chkByGame.Checked ? txtByGame.Text : null;
                 bucketEarningMultiplier.IsUserGroupFilterEnabled = chkByUserGroup.Checked;
-                bucketEarningMultiplier.UserGroupID = chkByUserGroup.Checked ? hdnSelectedGroups.Value : null;
+                bucketEarningMultiplier.UserGroupID = _selectedGroupModels == null ? string.Empty : string.Join(",", _selectedGroupModels?.Select(x => x.GroupMasterID));
 
                 bucketEarningMultiplier.GenderID = chkGender.Checked ? Convert.ToInt64(ddlGender.SelectedValue) : (long?)null;
 
@@ -1642,7 +1629,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
                 return null;
             }
         }
@@ -1741,7 +1728,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblScheduleErrorMessage.ForeColor = Color.Red;
                 lblScheduleErrorMessage.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -1772,7 +1759,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblScheduleErrorMessage.ForeColor = Color.Red;
                 lblScheduleErrorMessage.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetReadOnlyDays", "SetReadOnlyDays();", true);
             }
         }
@@ -1783,7 +1770,7 @@ namespace ATI.Loyalty.WebApp
             {
                 BucketEarningMultiplierSchedule schedule = new BucketEarningMultiplierSchedule();
 
-                schedule.MultiplierID = Convert.ToInt64(Convert.ToString(string.IsNullOrWhiteSpace(lstMultipliers.SelectedValue) ? "-1" : lstMultipliers.SelectedValue));
+                schedule.MultiplierID = Convert.ToInt64(Convert.ToString(lstMultipliers.SelectedValue));
 
                 if (!string.IsNullOrEmpty(txtStartDate.Text))
                 {
@@ -1867,7 +1854,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
                 return null;
             }
         }
@@ -1913,7 +1900,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblScheduleErrorMessage.ForeColor = Color.Red;
                 lblScheduleErrorMessage.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -2256,7 +2243,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMultiplierErrorMsg.ForeColor = Color.Red;
                 lblMultiplierErrorMsg.Text = Localize("ErrorLogMsg");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -2366,7 +2353,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (_selectedGroupModels != null)
             {
-                ddlGroups.DataSource = _selectedGroupModels.Where(x => x.Active).ToList();
+                ddlGroups.DataSource = chkByUserGroup.Checked ? _selectedGroupModels.Where(x => x.Active).ToList() : new List<GroupModel>();
                 ddlGroups.DisplayFieldName = "GroupName";
                 ddlGroups.DataKeyName = "GroupMasterID";
                 ddlGroups.DataBind();

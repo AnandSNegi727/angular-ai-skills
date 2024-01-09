@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ATI.Loyalty.Lite.Entity
 {
+    [ExcludeFromCodeCoverage]
     public class PlayerEnrollmentInfo
     {
         #region Public Properties

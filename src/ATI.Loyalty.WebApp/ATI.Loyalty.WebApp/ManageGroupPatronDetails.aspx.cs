@@ -1,4 +1,5 @@
-﻿using ATI.Loyalty.Common.Shared;
+﻿using Ati.Buckets.Models.Messages;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
@@ -17,6 +18,7 @@ using System.Linq;
 using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using CommonShared = ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -31,11 +33,13 @@ namespace ATI.Loyalty.WebApp
         private const string PLAYER_NAME = "Player Name";
         private const string EARNER = "Earner";
         private const string REDEEMER = "Redeemer";
+        private const string GROUP_LIST = "GroupList";
         private const string YES = "Y";
         private const string NO = "N";
         private const string GROUP_LIST_PAGE_INDEX = "GroupListPageIndex";
         private GroupPermissionInfo _objGroupPermission = null;
-
+        private const string GroupBenefits = "tx.groupbenefits";
+        private readonly GroupManager _objManager = new GroupManager();
         enum RowIndex { ID = 0, UniversalPlayerID = 1, PlayerName = 2, Earner = 3, Redeemer = 4, Action = 5 }
 
         private int PageIndex
@@ -46,8 +50,8 @@ namespace ATI.Loyalty.WebApp
 
         private List<GroupPlayer> GroupPatrons
         {
-            get => (ViewState[GROUP_PATRONS] != null) ? (List<GroupPlayer>)ViewState[GROUP_PATRONS] : new List<GroupPlayer>();
-            set => ViewState[GROUP_PATRONS] = value;
+            get => (ViewState[GROUP_LIST] != null) ? (List<GroupPlayer>)ViewState[GROUP_LIST] : new List<GroupPlayer>();
+            set => ViewState[GROUP_LIST] = value;
         }
 
         private int GroupMasterId
@@ -108,7 +112,7 @@ namespace ATI.Loyalty.WebApp
                     ResetControls();
                     GroupPatrons = new List<GroupPlayer>();
                     LoadPlayers();
-                    if (!_objGroupPermission.GROUPMANAGEMENT || !IsRewardGroup)
+                    if (!_objGroupPermission.GROUPMANAGEMENT || !IsRewardGroup || (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true)))
                     {
                         SaveBtn.Enabled = false;
                     }
@@ -278,11 +282,13 @@ namespace ATI.Loyalty.WebApp
                 DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
                 HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
                 int.TryParse(hdnRowIndex.Value, out int rowIndex);
+                DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[CommonShared.GlobalConstants.DEFAULTPROP]));
                 if (GroupPatrons?.Any() == true)
                 {
                     var deletedGroupContact = GroupPatrons[rowIndex - 1];
                     string errorMessage = string.Empty;
                     var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, deletedGroupContact.UniversalPlayerID, out errorMessage);
+                    GroupBenefitsAssignRemove(currentPropertyDateTime, deletedGroupContact.UniversalPlayerID);
                     //Put the data                
                     if (result)
                     {
@@ -556,19 +562,36 @@ namespace ATI.Loyalty.WebApp
             return players;
         }
 
+        private void GroupBenefitsAssignRemove(DateTime currentDate, string universalPlayerId)
+        {
+            LoggingManager.WriteInfo("Starting process for for sending request for assigning group offers");
+            GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
+            benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+            benefitsAssignmentRequest.CurrentDate = currentDate;
+            benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+            if (!string.IsNullOrEmpty(universalPlayerId))
+            {
+                benefitsAssignmentRequest.PlayerID = _objManager.GetPlayerId(universalPlayerId);
+            }
+            benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
+            benefitsAssignmentRequest.RemoveGroupBenefits = true;
+            ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
+            LoggingManager.WriteInfo("Finished process for for sending request for assigning group offers");
+
+        }
+
         #region Grid event methods
 
         protected void gvPlayers_RowDataBound(object sender, GridViewRowEventArgs e)
         {
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                if (!_objGroupPermission.GROUPMANAGEMENT)
+                if (!_objGroupPermission.GROUPMANAGEMENT || (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true)))
                 {
                     e.Row.Cells[(int)RowIndex.Earner].Enabled = false;
                     e.Row.Cells[(int)RowIndex.Redeemer].Enabled = false;
                     e.Row.Cells[(int)RowIndex.Action].Enabled = false;
                 }
-
                 e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvPlayers, "Select$" + e.Row.RowIndex);
 
                 if (e.Row.RowIndex == -1)

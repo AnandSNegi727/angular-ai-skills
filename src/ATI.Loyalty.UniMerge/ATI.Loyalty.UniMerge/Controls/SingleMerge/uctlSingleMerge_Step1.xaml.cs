@@ -1,6 +1,5 @@
 ﻿using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Enum;
-using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using UniMerge.Business;
 using UniMerge.Common;
@@ -12,6 +11,7 @@ using System.ServiceModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Reflection;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
 
 namespace UniMerge.Controls.SingleMerge
 {
@@ -46,7 +46,7 @@ namespace UniMerge.Controls.SingleMerge
         private void uctlSingleMerge_Step1_Loaded(object sender, RoutedEventArgs e)
         {
             if (!App.IsBack)
-                App.SingleMerge = new SingleMergeDetail();
+                App.SingleMerge = new UniMerge.Entities.SingleMergeDetail();
 
             this.DataContext = App.SingleMerge;
             App.SingleMerge.CurrentStep = 1;
@@ -63,8 +63,8 @@ namespace UniMerge.Controls.SingleMerge
         {
             try
             {
-                var mergeDetail = this.DataContext as SingleMergeDetail;
-                PlayerInfo temp = mergeDetail.SurvivorPlayer;
+                var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
+                UniMerge.Entities.PlayerInfo temp = mergeDetail.SurvivorPlayer;
                 mergeDetail.SurvivorPlayer = mergeDetail.VictimPlayer;
                 mergeDetail.VictimPlayer = temp;
             }
@@ -86,7 +86,7 @@ namespace UniMerge.Controls.SingleMerge
             if (!string.IsNullOrEmpty(TxtVictimUniversalPlayerId.Text.Trim()) && !App.ConfigValues.AccountDigitConversion && TxtVictimUniversalPlayerId.Text.Trim().Length == 11)
             {
                 BtnCancel.Focus();
-                var mergeDetail = this.DataContext as SingleMergeDetail;
+                var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
                 if (mergeDetail.VictimPlayer.IsPlayerLoaded) TxtSurvivorUniversalPlayerId.Focus();
                 else
                 {
@@ -98,7 +98,7 @@ namespace UniMerge.Controls.SingleMerge
             else if (!string.IsNullOrEmpty(TxtVictimUniversalPlayerId.Text.Trim()) && App.ConfigValues.AccountDigitConversion && TxtVictimUniversalPlayerId.Text.Trim().Length == 9)
             {
                 BtnCancel.Focus();
-                var mergeDetail = this.DataContext as SingleMergeDetail;
+                var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
                 if (mergeDetail.VictimPlayer.IsPlayerLoaded) TxtSurvivorUniversalPlayerId.Focus();
                 else
                 {
@@ -127,7 +127,7 @@ namespace UniMerge.Controls.SingleMerge
         {
             try
             {
-                var mergeDetail = this.DataContext as SingleMergeDetail;
+                var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
                 if (mergeDetail != null && !string.IsNullOrEmpty(TxtVictimUniversalPlayerId.Text) &&
                     TxtVictimUniversalPlayerId.Text != mergeDetail.VictimPlayer.UniversalPlayerId)
                 {
@@ -161,7 +161,7 @@ namespace UniMerge.Controls.SingleMerge
             if (!string.IsNullOrEmpty(TxtSurvivorUniversalPlayerId.Text.Trim()) && !App.ConfigValues.AccountDigitConversion && TxtSurvivorUniversalPlayerId.Text.Trim().Length == 11)
             {
                 BtnCancel.Focus();
-                var mergeDetail = this.DataContext as SingleMergeDetail;
+                var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
                 if (mergeDetail.SurvivorPlayer.IsPlayerLoaded) BtnAction.Focus();
                 else
                 {
@@ -172,7 +172,7 @@ namespace UniMerge.Controls.SingleMerge
             else if (!string.IsNullOrEmpty(TxtSurvivorUniversalPlayerId.Text.Trim()) && App.ConfigValues.AccountDigitConversion && TxtSurvivorUniversalPlayerId.Text.Trim().Length == 9)
             {
                 BtnCancel.Focus();
-                var mergeDetail = this.DataContext as SingleMergeDetail;
+                var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
                 if (mergeDetail.SurvivorPlayer.IsPlayerLoaded)
                 {
                     BtnAction.Focus();
@@ -204,7 +204,7 @@ namespace UniMerge.Controls.SingleMerge
         {
             try
             {
-                var mergeDetail = this.DataContext as SingleMergeDetail;
+                var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
                 if (mergeDetail != null && !string.IsNullOrEmpty(TxtSurvivorUniversalPlayerId.Text)
                     && TxtSurvivorUniversalPlayerId.Text != mergeDetail.SurvivorPlayer.UniversalPlayerId)
                 {
@@ -238,7 +238,7 @@ namespace UniMerge.Controls.SingleMerge
             {
                 LoggingManager.WriteInfo($"Validation success.");
 
-                var mergeDetail = this.DataContext as SingleMergeDetail;
+                var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
                 if (mergeDetail != null && mergeDetail.MergeEnquirySessionId == 0)
                 {
                     try
@@ -338,7 +338,7 @@ namespace UniMerge.Controls.SingleMerge
         {
             LoggingManager.WriteInfo($"Call {nameof(ValidateIds)}.");
             //check to see if survivor has pending merge
-            var mergeDetail = this.DataContext as SingleMergeDetail;
+            var mergeDetail = this.DataContext as UniMerge.Entities.SingleMergeDetail;
             long universalPropertyId = _serviceClient.GetUniversalPropertyId();
             App.universalPropertyId = universalPropertyId;
             string createdBy = App.CurrentUserId;
@@ -391,7 +391,16 @@ namespace UniMerge.Controls.SingleMerge
                     MergeUtlity.ShowMessage(errorMessage);
                     return false;
                 }
-                #endregion               
+                #endregion
+
+                #region Player Group Frozen
+                if (helper.IsPlayerHasFrozenGroup(mergeDetail, out errorMessage))
+                {
+                    LoggingManager.WriteError($" {errorMessage}.");
+                    MergeUtlity.ShowMessage(errorMessage);
+                    return false;
+                }
+                #endregion  
 
                 #region Credit or Limited Type
                 // Check is SurvivorPlayer Credit or Limited type                
@@ -481,7 +490,7 @@ namespace UniMerge.Controls.SingleMerge
         /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
         private void BtnCancel_Click(object sender, RoutedEventArgs e)
         {
-            App.SingleMerge = new SingleMergeDetail();
+            App.SingleMerge = new UniMerge.Entities.SingleMergeDetail();
             MergeUtlity.Redirect(this, Constants.UcHome);
         }
         #endregion

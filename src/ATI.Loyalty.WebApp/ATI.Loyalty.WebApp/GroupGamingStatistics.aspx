@@ -5,6 +5,8 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
     <link href="CSS/manage-group.css" rel="stylesheet" />
+    <link href="Themes/custom.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/bucket-vertical-slice.css" rel="stylesheet" />
 
 </asp:Content>
 
@@ -38,16 +40,34 @@
 
                                 <div class="card-body">
                                     <div class="row form-group">
-                                        <div class="col-5 col-md-5">
+                                        <div class="col-2 col-md-2">
                                             <asp:Label ID="lblGroupName" runat="server" Text='<%$Resources:RATING_TYPE %>'></asp:Label>
                                             <asp:ListBox ID="lstRatingType" SelectionMode="Multiple" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" runat="server"></asp:ListBox>
                                         </div>
 
-                                        <div class="col-4 col-md-4">
+                                        <div class="col-2 col-md-2">
                                             <asp:Label ID="lblPlayerID" runat="server" Text="<%$Resources:Global, PlayerID %>"></asp:Label>
                                             <asp:TextBox ID="txtPlayerID" Text="" placeholder="<%$Resources:Global, PlayerID %>" CssClass="form-control form-control-sm" runat="server" />
                                         </div>
 
+                                        <div class="col-2 col-md-2">
+                                             <span>Start Date</span>
+                                                                <div class="input-group date datePicker" id="startDate" data-target-input="nearest">
+                                                                    <asp:TextBox ID="txtGroupStartDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate" />
+                                                                    <div class="input-group-append" data-target="#startDate" data-toggle="datetimepicker">
+                                                                        <div class="input-group-text"><em class="fa fa-calendar"></em></div>
+                                                                    </div>
+                                                                </div>
+                                        </div>
+                                        <div class="col-base02 col-md-2">
+                                             <span>End Date</span>
+                                                                <div class="input-group date datePicker" id="endDate" data-target-input="nearest">
+                                                                    <asp:TextBox ID="txtGroupEndDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate" />
+                                                                    <div class="input-group-append" data-target="#endDate" data-toggle="datetimepicker">
+                                                                        <div class="input-group-text"><em class="fa fa-calendar"></em></div>
+                                                                    </div>
+                                                                </div>
+                                        </div>
                                         <div class="col-2 col-md-2 mt-3 pt-1">
                                             <asp:Button ID="btnSearch" runat="server" Text="<%$Resources:Global, Search %>" CssClass="btn btn-sm btn-info" OnClick="btnSearch_Click" Width="100%" />
                                         </div>

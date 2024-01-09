@@ -224,7 +224,12 @@ namespace ATI.Loyalty.WebApp.Business
                 if (validFrom.HasValue)
                     db.AddInParameter(dbCommand, VALIDATE_FROM_DATE_PARM, DbType.DateTime, validFrom.Value);
                 if (validTo.HasValue)
-                    db.AddInParameter(dbCommand, VALIDATE_TO_DATE_PARM, DbType.DateTime, validTo.Value);
+                {
+                    System.TimeSpan duration = new System.TimeSpan(0, 23, 59, 59);
+                    DateTime toDate = validTo.Value + duration;
+                    db.AddInParameter(dbCommand, VALIDATE_TO_DATE_PARM, DbType.DateTime, toDate);
+                }
+                    
                 if (isPrivate != null)
                     db.AddInParameter(dbCommand, IS_PRIVATE, DbType.Boolean, isPrivate);
                 if (!string.IsNullOrWhiteSpace(campaignCode))

@@ -228,4 +228,10 @@
   <data name="Reason" xml:space="preserve">
     <value>Reason</value>
   </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="MobileAccountStatus" xml:space="preserve">
+    <value>Mobile Account Status</value>
+  </data>
 </root>
