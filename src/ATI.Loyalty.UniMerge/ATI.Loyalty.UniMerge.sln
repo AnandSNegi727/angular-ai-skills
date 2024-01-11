@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.30621.155
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34309.116
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{993F0FDF-3278-46D9-A16F-34E46ABADE78}"
 EndProject
@@ -49,8 +49,8 @@ Global
 		{ADA91C7D-A50C-4269-833F-E99DEAFFDD10} = {EA3042E7-446B-44ED-BDCB-DAC05AA12B9A}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = Library.Common.6.0.1304.0\lib\NET45;Library.Data.6.0.1304.0\lib\NET45;Library.Logging.6.0.1304.0\lib\NET45
-		SolutionGuid = {4C74AB71-5EED-422B-8962-9EC304F68A45}
 		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35;packages\EnterpriseLibrary.Data.5.0.505.0\lib\NET35;505.0\lib\NET35;rception.2.1.505.0\lib\NET35;Library.Common.5.0.505.0\lib\NET35;Library.Data.5.0.505.0\lib\NET35;Library.Logging.5.0.505.0\lib\NET35
+		SolutionGuid = {4C74AB71-5EED-422B-8962-9EC304F68A45}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = Library.Common.6.0.1304.0\lib\NET45;Library.Data.6.0.1304.0\lib\NET45;Library.Logging.6.0.1304.0\lib\NET45
 	EndGlobalSection
 EndGlobal
