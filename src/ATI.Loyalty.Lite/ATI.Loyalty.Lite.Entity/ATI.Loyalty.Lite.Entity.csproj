@@ -45,8 +45,8 @@
     <Reference Include="Ati.Buckets.Gateway.Client, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.3.0.0-5\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.EAPI.Entities.Verification, Version=0.1.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.EAPI.Entities.Verification.0.1.0-13-Daily\lib\netstandard2.0\ATI.EAPI.Entities.Verification.dll</HintPath>
+    <Reference Include="ATI.EAPI.Entities.Verification, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.EAPI.Entities.Verification.1.0.0-3\lib\netstandard2.0\ATI.EAPI.Entities.Verification.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.3.0.0-3\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
@@ -57,11 +57,11 @@
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-90-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-224-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Models, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.4.0.0-2\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-26-Daily\lib\netstandard2.0\ATI.Loyalty.PlayerPin.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.4.0.0-2\lib\netstandard2.0\ATI.Loyalty.PlayerPin.dll</HintPath>
     </Reference>
     <Reference Include="Authentication.Module, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Authentication.Module.2.0.0-2\lib\netstandard2.0\Authentication.Module.dll</HintPath>
