@@ -36,7 +36,6 @@
   <ItemGroup>
     <PackageReference Include="ATI.Authentication.Module" Version="2.0.0-2" />
     <PackageReference Include="Ati.Buckets.Gateway.Client" Version="3.0.0-5" />
-    <PackageReference Include="ATI.DistributedCache.Common" Version="1.0.0-16-Daily" />
     <PackageReference Include="ATI.EAPI.Framework.Configuration.Abstractions" Version="2.0.0-17" />
     <PackageReference Include="ATI.EAPI.Framework.Configuration.Client.Extensions" Version="2.0.0-17" />
     <PackageReference Include="ATI.Loyalty.API.Common" Version="4.0.0-2" />
