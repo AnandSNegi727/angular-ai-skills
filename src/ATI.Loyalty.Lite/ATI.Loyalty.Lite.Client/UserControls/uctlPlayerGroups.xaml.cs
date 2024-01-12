@@ -104,7 +104,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             else
             {
-                validResult.ErrorMessage = "Some error occured while fetching account status";
+                validResult = new PlayerValid
+                {
+                    ErrorMessage = "Some error occured while fetching account status"
+                };
             }
             return validResult;
         }
