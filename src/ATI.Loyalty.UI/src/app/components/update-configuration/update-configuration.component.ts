@@ -1,6 +1,8 @@
 import { Component, Input } from '@angular/core';
 import { IFileUploadConfig } from '@aristocrat/components/molecules/file-uploader';
 import * as XLSX from 'xlsx';
+import { HttpClient } from '@angular/common/http';
+import { CompService } from 'src/app/services/comp.service';
 @Component({
   selector: 'app-update-configuration',
   templateUrl: './update-configuration.component.html',
@@ -21,6 +23,11 @@ uploadedFile:File;
 fileList:any;
 arrayBuffer:any;
 isFileUploading: boolean = false;
+getCompButtonName:string="Get Comps"
+
+constructor(httpClient:HttpClient,private compService:CompService){
+
+}
 
   handleFileUploaderEvents(event:any)
   {
@@ -59,4 +66,14 @@ isFileUploading: boolean = false;
               this.isFileUploading=false;
 }
   }
+getComps()
+{
+  this.compService.getCompItems()
+  .subscribe( (res:any)=> {
+
+    console.log(res);
+
+  });
+}
+
 }

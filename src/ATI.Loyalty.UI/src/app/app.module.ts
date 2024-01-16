@@ -21,13 +21,13 @@ import { HttpRequestInterceptor } from './interceptors/http-request.interceptor'
     BrowserModule,
     AppRoutingModule,
     ATTitleModule,
-   HttpClientModule,
+    HttpClientModule,
     ATFileUploaderModule,
     ATButtonModule,
     MatProgressSpinnerModule
   ],
   providers: [
-    {provide: HTTP_INTERCEPTORS, useClass:HttpRequestInterceptor,multi:true}
+    {provide: HTTP_INTERCEPTORS, useClass: HttpRequestInterceptor,multi:true}
   ],
   bootstrap: [AppComponent]
 })

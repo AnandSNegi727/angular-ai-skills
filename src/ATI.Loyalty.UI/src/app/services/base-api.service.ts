@@ -19,32 +19,11 @@ export abstract class BaseApiService {
   }
 
   /**
-   * Gets full eapi url (hostname and actual api path like GET /api/v1/ConfigurationSettings)
-   */
-  get eapiUrlFull() {
-    return `${environment.web_eapi_url}/api/${environment.web_api_version}/ConfigurationSettings`;
-  }
-
-  /**
    * Gets all items from restfull api like GET /api/samples
    * @returns an array of objects observable
    */
   getAll<T>(path: string = ''): Observable<T[]> {
     return this.http.get(`${this.apiUrlFull}${path}`) as Observable<T[]>;
-  }
-
-  /**
-   * Gets all items from restfull api like GET /api/v1/ConfigurationSettings
-   * @returns an array of objects observable
-   */
-  getAllApplicationSetting<T>(path: string = ''): Observable<T[]> {
-    return this.http.get(`${this.eapiUrlFull}${path}`) as Observable<T[]>;
-  }
-
-  getAllStack<T>(path: string = ''): Observable<T[]> {
-    return this.http.get(`${this.apiUrlFull}${path}`) as Observable<T[]>;
-    //https://localhost:44304/api/v1/Stacks
-
   }
 
   /**
@@ -77,13 +56,5 @@ export abstract class BaseApiService {
    */
   put<T>(obj: T) {
     return this.http.put(`${this.apiUrlFull}`, obj);
-  }
-
-  /**
-   * Updates an object like PUT /api/samples
-   * @returns observable of update result
-   */
-   updateApplicationSetting<T>(obj: T) {
-    return this.http.put(`${this.eapiUrlFull}`, obj);
   }
 }

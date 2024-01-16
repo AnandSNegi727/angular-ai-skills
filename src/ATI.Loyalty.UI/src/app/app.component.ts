@@ -6,4 +6,7 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'ATI.Loyalty.UI';
+  apiUrl:string='Comp'
+
+  
 }
