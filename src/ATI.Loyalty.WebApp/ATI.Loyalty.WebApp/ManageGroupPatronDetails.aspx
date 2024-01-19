@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" CodeBehind="ManageGroupPatronDetails.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupPatronDetails" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" EnableEventValidation="false" ValidateRequest="false" AutoEventWireup="true" CodeBehind="ManageGroupPatronDetails.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupPatronDetails" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -81,7 +81,7 @@
                                                                     <ItemTemplate>
                                                                         <div class="py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">
-                                                                                <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='<%$Resources:DELETE %>' OnClick="btnDelete_Click" />
+                                                                                <asp:Button ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='<%$Resources:DELETE %>' OnClick="btnDelete_Click" />
                                                                             </div>
                                                                         </div>
                                                                         <asp:HiddenField ID="hdnRowIndex" runat="server" Value='<%# Container.DataItemIndex + 1 %>' />
@@ -90,8 +90,8 @@
 
                                                                 <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%">
                                                                     <HeaderTemplate>
-                                                                        <asp:LinkButton ID="lnkDownload" runat="server" ToolTip="<%$Resources:DOWNLOAD %>" OnClick="lnkDownload_Click">
-                                                                        <em class="fa fa-solid fa-download"></em>
+                                                                        <asp:LinkButton ID="lnkDownload" runat="server" CssClass="linkButtonDisabled" ToolTip="<%$Resources:DOWNLOAD %>"  OnClick="lnkDownload_Click">
+                                                                        <i class="fa fa-solid fa-download"></i>
                                                                         </asp:LinkButton>
                                                                     </HeaderTemplate>
                                                                 </asp:TemplateField>
@@ -145,7 +145,12 @@
         document.getElementById("<%=SearchBtn.ClientID%>").style.display = "none";
     }
     </script>
-
+    <style type="text/css">
+    .linkButtonDisabled[disabled="disabled"]:hover
+    {
+        cursor: default;
+    }
+</style>
 
 </asp:Content>
 

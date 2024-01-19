@@ -5,6 +5,10 @@ using ATI.Loyalty.Common.Shared;
 using System.Data;
 using System.Data.Common;
 using System.Data.SqlClient;
+using System.Linq;
+using System.Net;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
 using System.Transactions;
 using static ATI.Loyalty.UniMergeService.Shared.Enums.Enums;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
@@ -12,16 +16,19 @@ using ATI.Loyalty.UniMergeService.Shared;
 using ATI.Loyalty.Utility;
 using ATI.Loyalty.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using ATI.Loyalty.Models.BO.Flag;
+using Ati.Buckets.Models.BO.Transactions;
 using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Flag;
 using ATI.Loyalty.Common.Data2.Helper;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using ATI.Loyalty.Common.Data2.DAL.Repositories;
 using ATI.Loyalty.Common.Data2.DAL.Abstractions;
 using Microsoft.Extensions.Configuration;
-using Ati.Buckets.Models.BO.Transactions;
-using ATI.Loyalty.Shared.Interfaces;
 using ILogger = Serilog.ILogger;
+
+using ATI.Loyalty.Common.Authentication.Interfaces;
+using ATI.Loyalty.Common.Authentication.Business;
 
 namespace OasisLoyalty.UniMergeService.DAL
 {
@@ -1382,13 +1389,16 @@ namespace OasisLoyalty.UniMergeService.DAL
 
                 var adsHelper = adsHelperFactory.Create(domain);
 
-                var groups = adsHelper.GetADUserGroup(userId, password);
+                UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
+                userLoginDataStore.UserName = userId;                               
 
-                if (groups.Count > 0)
+                List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = GetUserGroups(userLoginDataStore, adsHelper, password, domain);               
+
+                if (userLoginDataStore.UserGroups != null && userLoginDataStore.UserGroups.Count > 0)
                 {
-                    for (int i = 0; i < groups.Count; i++)
+                    for (int i = 0; i < userLoginDataStore.UserGroups.Count; i++)
                     {
-                        adsgroup += groups[i].GroupName;
+                        adsgroup += userLoginDataStore.UserGroups[i];
                         adsgroup += ",";
                     }
 
@@ -1402,7 +1412,7 @@ namespace OasisLoyalty.UniMergeService.DAL
                     defaultProperty = this.ValidateDefaultProperty(defaultProperty, out isRestrictTransaction, iPAddress);
 
                     // get Permissions
-                    permissions = permissionsFactory.GetPermissions(groups, isRestrictTransaction);
+                    permissions = permissionsFactory.GetPermissions(activeDirectoryGroupInfos, isRestrictTransaction);
                     if (permissions != null)
                     {
                         //Does the user have merge permissions.
@@ -1420,6 +1430,23 @@ namespace OasisLoyalty.UniMergeService.DAL
             groupList = adsgroup;
 
             return authorized;
+        }
+
+        public List<ActiveDirectoryGroupInfo> GetUserGroups(UserLoginDataStore userLoginDataStore, IADSHelper adsHelper, string password, string domain)
+        {
+            ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);            
+            aDHelper.ProcessDirectorySearch(userLoginDataStore, adsHelper, password, domain);
+
+            List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();
+            if(userLoginDataStore.UserGroups != null)
+            {
+                foreach (var usergroup in userLoginDataStore.UserGroups)
+                {
+                    ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
+                    activeDirectoryGroupInfos.Add(activeDirectoryGroupInfo);
+                }
+            }            
+            return activeDirectoryGroupInfos;
         }
 
         /// <summary>
@@ -4005,8 +4032,7 @@ namespace OasisLoyalty.UniMergeService.DAL
                 ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, UNIMERGE_MERGE_DAL, ex.ToString());
             }
             return lstGroupFrozenBucket;
-        }
-
+        }               
 
         #endregion
     }

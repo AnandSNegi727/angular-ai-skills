@@ -1,27 +1,27 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Data;
 using ATI.Loyalty.Doorman.Common.Interfaces;
-using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Doorman.Common;
 using ATI.Loyalty.Doorman.Common.Enums;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
+using ATI.Loyalty.Doorman.Data.DAL;
 
 namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
 {
     public abstract class PlayerInfoManager
     {
-        protected LoyaltyDoormanDBDB db = new LoyaltyDoormanDBDB();
+        protected IDoormanDAL db = null;
         protected ILogger _logger = null;
 
         public PlayerInfoManager()
         {
-            _logger = Unity.Resolve<ILogger>();
+            _logger = ContainerUnity.Resolve<ILogger>();
+            db = ContainerUnity.Resolve<IDoormanDAL>();
         }
 
-        public virtual PlayerInfoResponse UpdateExclusionInfo(PlayerInfoResponse playerInfo, String universalPlayerID)
+        public virtual PlayerInfoResponse UpdateExclusionInfo(PlayerInfoResponse playerInfo, String universalPlayerID, string corpProp)
         {
             //Lookup Exclusion Message
             if (playerInfo.IsExcluded)
@@ -48,7 +48,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
             return playerInfo;
         }
 
-        public virtual PlayerInfoResponse GetPlayerInfo(string universalPlayerID, long doormanId, string LoggedInUser = null)
+        public virtual PlayerInfoResponse GetPlayerInfo(string universalPlayerID, long doormanId, string corpProp, string LoggedInUser = null)
         {
             String convertedUniversalPlayerID = universalPlayerID;
             _logger.LogMessage(LogLevel.Info, String.Format("Get PlayerInfo Called: [{0}]  DoormanId: {1}", universalPlayerID, doormanId));
@@ -69,17 +69,20 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
             {
                 //Get the property
                 Config objConfig = new Config();
-                UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+                UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);
 
                 // lookup player using the converted number                
                 playerInfo = db.usp_UC_PL_LookupDoormanPlayer(convertedUniversalPlayerID, objProperty.PropertyID);
                 playerInfo.IsAllowOverride = false;
 
-                playerInfo = UpdateExclusionInfo(playerInfo, universalPlayerID);
+                playerInfo = UpdateExclusionInfo(playerInfo, universalPlayerID, corpProp);
 
                 // gather list based information for this Doorman
                 var access = db.GetDoormanListAccess(doormanId, convertedUniversalPlayerID);
-
+                
+                if (access != null)
+                    playerInfo.GroupMasterID = access.GroupMasterID;
+                
                 // if the player is not currently excluded, verify if this Doorman is a list-based Doorman and if so, if they are invited
                 if (!playerInfo.IsExcluded)
                 {
@@ -135,7 +138,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
             return playerInfo;
         }
 
-        public PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long doormanId)
+        public PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long doormanId, string corpProp)
         {
             _logger.LogMessage(LogLevel.Info, String.Format("Get GuestInfo Called Primary Player: [{0}], Guest Player [{1}]  DoormanId: {2}", primaryUPlayerID, guestUPlayerID, doormanId));
 
@@ -154,7 +157,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
 
                 if (playerInfo != null)
                 {
-                    playerInfo = UpdateExclusionInfo(playerInfo, guestUPlayerID);
+                    playerInfo = UpdateExclusionInfo(playerInfo, guestUPlayerID, corpProp);
 
                     if (!playerInfo.IsExcluded || !playerInfo.IsPlayerArchive)
                     {

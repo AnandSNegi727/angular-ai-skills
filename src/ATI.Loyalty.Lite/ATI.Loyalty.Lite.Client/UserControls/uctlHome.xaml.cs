@@ -458,6 +458,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// The view kiosk promotion permission
         /// </summary>
         private const string SC_VIEWPLAYERGROUPSTAB = "SC_VIEWPLAYERGROUPSTAB";
+        /// <summary>
+        /// MobileAccount flag
+        /// </summary>
+        private const string MobileAccount = "MobileAccount";
         #endregion
 
 
@@ -2438,6 +2442,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 ClientManager.objPlayerSearch.PlayerId = null;
                 ClientManager.ResetFrozenBuckets();
+                ClientManager.ResetFrozenGroups();
                 App.FieldValue = PlayerIDTextBox.Text;
                 DockableControl.IsPlayerSelected = false;
                 if (SearchValid())
@@ -2695,13 +2700,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 btnNA.Visibility = doNotArchived ? Visibility.Visible : Visibility.Collapsed;
                 var flagNames = _clientManager.GetPlayerFlagNames(PlayerID);
                 brdMergeError.Visibility = flagNames.Any(x => x.Equals(GlobalConstants.MergeErrorFlag, StringComparison.InvariantCultureIgnoreCase)) ? Visibility.Visible : Visibility.Collapsed;
+                btnMA.Visibility = flagNames.Any(x => x.Equals(MobileAccount, StringComparison.InvariantCultureIgnoreCase)) ? Visibility.Visible : Visibility.Collapsed;
 
                 DataSet dsPropDap = _clientManager.GetDapPlan(PlayerID);                
                 PlayerEnrollmentInfo lstPlayerInfo = _clientManager.GetPlayerInfo(PlayerID);
                 List<PlayerExclusionFlagStatus> playerExclusionStatus = _clientManager.GetPatronExclusionStatus(PlayerID, DateTimeOffset.Now);
 
                 // Player Group Flags
-                _participationFlags = _clientManager.GetPlayerGroupParticipationFlags(PlayerID, DateTime.Now.Date);
+                _participationFlags = _clientManager.GetPlayerGroupParticipationFlags(PlayerID, DateTime.Now.Date, true);
 
                 btnGp.Visibility = _participationFlags.Any(x => x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value) ? Visibility.Visible : Visibility.Collapsed;
                 btnGr.Visibility = _participationFlags.Any(x => x.IsRedeemer.HasValue && x.IsRedeemer.Value) ? Visibility.Visible : Visibility.Collapsed;
@@ -3067,7 +3073,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }));
 
                 //show IsPromoFz if account is Frozen account
-                IsPromoFz.Visibility = ClientManager.FrozenBuckets.Any() ? Visibility.Visible : Visibility.Collapsed;                
+                IsPromoFz.Visibility = ClientManager.FrozenBuckets.Any() ? Visibility.Visible : Visibility.Collapsed;    
+                btnGF.Visibility = ClientManager.FrozenGroups.Any() ? Visibility.Visible : Visibility.Collapsed;
             }
             catch (Exception ex)
             {
@@ -3763,6 +3770,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             Show_UserControl(UIHelper.PlayerFrozenAccount);
         }
+
+        /// <summary>
+        /// Handles the OnMouseLeftButtonUp event of the GF control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="MouseButtonEventArgs"/> instance containing the event data.</param>
+        private void GF_OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            Show_UserControl(UIHelper.PlayerFrozenGroups);
+        }
         /// <summary>
         /// Handles the OnMouseLeftButtonUp event of the IsArchived control.
         /// </summary>
@@ -3961,6 +3978,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             ClientManager.PlayerGroupParticipationFlags = _participationFlags.Where(x => x.IsEarner.HasValue && x.IsEarner.Value).ToList();
             Show_UserControl(UIHelper.PlayerGroupsFlagTypePopup);
+        }        
+
+        private void MA_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            Show_UserControl(UIHelper.MobileAccountPopup);
         }
     }
 }

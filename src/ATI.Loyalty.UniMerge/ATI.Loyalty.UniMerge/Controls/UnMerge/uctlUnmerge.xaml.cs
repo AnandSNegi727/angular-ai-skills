@@ -207,7 +207,23 @@ namespace UniMerge.Controls.UnMerge
                         return false;
                     }
                 }
-                #endregion               
+                #endregion
+
+                #region Player Group Frozen
+                bool IsSurvivorHasFrozenGroup = _serviceClient.IsPlayerHasFrozenGroup(mergeDetail.SurvivorPlayer.PlayerId);
+                errorMessage = null;
+                if (IsSurvivorHasFrozenGroup)
+                {
+                    errorMessage = String.Format(ATI.Loyalty.UniMerge.Properties.Resources.GroupFrozenMessage, mergeDetail.SurvivorPlayer.UniversalPlayerId);
+                    _serviceClient.InsertMergeFailedForValidation(mergeDetail.VictimPlayer.PlayerId,
+                                                        mergeDetail.SurvivorPlayer.PlayerId,
+                                                        App.CurrentUserId,
+                                                        App.UserDefaultPropId,
+                                                        errorMessage, -1, (Int16)CoreCommonEnums.ApplicationType.UniMerge, "I", mergeEnquirySessionID);
+                    MergeUtlity.ShowMessage(errorMessage);
+                    return false;
+                }
+                #endregion      
 
                 #region Credit or Limited Type
                 mergeDetail.SurvivorPlayer.IsCredit = _serviceClient.GetPlayerFlagTypes(mergeDetail.SurvivorPlayer.PlayerId).Contains(PlayerFlagType.Credit.GetDescription());

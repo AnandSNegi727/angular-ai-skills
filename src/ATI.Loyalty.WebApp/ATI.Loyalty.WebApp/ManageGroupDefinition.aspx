@@ -106,7 +106,6 @@
 </asp:Content>
 
 <asp:Content ID="Content2" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
-
     <div class="row">
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
@@ -206,7 +205,8 @@
                                                                 <asp:TextBox ID="txtWebsite" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-1 col-md-1 form-check mt-4  ">
-                                                                <asp:CheckBox ID="chkActive" Checked="true" runat="server" Text="<%$Resources:ACTIVE %>" />
+                                                                <asp:CheckBox ID="chkActive" Checked="true" runat="server"  />
+                                                                <asp:Label Text="<%$Resources:ACTIVE %>" runat="server"></asp:Label>
                                                             </div>
                                                         </div>
                                                         <div class="row">
@@ -267,7 +267,7 @@
                                                 </asp:Panel>
                                             </div>
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="<%$ Resources:CANCEL %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                               <asp:Button ID="btnCancel" runat="server" Text="<%$ Resources:CANCEL %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
                                                 <asp:Button ID="btnSave" runat="server" Text="<%$ Resources:SAVE %>" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
                                             </div>
                                         </div>

@@ -1,14 +1,17 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Authentication.Business;
+using ATI.Loyalty.Common.Authentication.Factory;
+using ATI.Loyalty.Common.Authentication.Interfaces;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Interfaces;
-using ATI.Loyalty.Common.Container;
-using ATI.Loyalty.Common.Authentication.Factory;
 using ATI.Loyalty.Doorman.Data;
-using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Authentication.Interfaces;
+using ATI.Loyalty.Doorman.Data.DAL;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
+using ILogger = Serilog.ILogger;
+using UC_X_Property = ATI.Loyalty.Doorman.Common.Entity.UC_X_Property;
 
 namespace ATI.Loyalty.Doorman.Business.LoginManager
 {
@@ -25,7 +28,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <summary>
         /// The database
         /// </summary>
-        protected LoyaltyDoormanDBDB db = new LoyaltyDoormanDBDB();
+        protected IDoormanDAL db = null;
         /// <summary>
         /// The Doorman login permission
         /// </summary>
@@ -78,10 +81,11 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <summary>
         /// Initializes a new instance of the <see cref="LoginManager"/> class.
         /// </summary>
-        public LoginManager()
+        public LoginManager(ILogger logger)
         {
-            _logger = Unity.Resolve<ILogger>();
-            _config = Unity.Resolve<IConfig>();
+            _logger = logger;
+            _config = ContainerUnity.Resolve<IConfig>();
+            db = ContainerUnity.Resolve<IDoormanDAL>();
         }
 
         /// <summary>
@@ -92,7 +96,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="Domain">The domain.</param>
         /// <param name="LocationID">The location identifier.</param>
         /// <returns></returns>
-        public abstract LoginResponse Login(string UserName, string Password, string Domain, long LocationID,string IpAddress = null);
+        public abstract LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null);
 
         /// <summary>
         /// Logins the user.
@@ -103,9 +107,9 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="LocationID">The location identifier.</param>
         /// <param name="IpAddress">The ip address.</param>
         /// <returns></returns>
-        protected virtual LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string IpAddress = null)
+        protected virtual LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null)
         {
-            _logger.LogMessage(LogLevel.Info, USER_LOGIN_ATTEMPT);
+            _logger.Information(USER_LOGIN_ATTEMPT);
             LoginResponse loginResponse = new LoginResponse();
             bool loginSuccess = false;
             int employeeNumber = 0;
@@ -113,25 +117,35 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
 
             //Get the property
             Config objConfig = new Config();
-            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);
             if (objProperty == null)
                 objProperty = new UC_X_Property { PropertyID = 0 };
 
-            ADSHelperFactory factory = new ADSHelperFactory(db.Provider.ConnectionString);
+            ADSHelperFactory factory = new ADSHelperFactory(db.ConnectionString);
             var helper = factory.Create(Domain);
 
             try
             {
-                var groups = helper.GetADUserGroup(UserName, Password);
+                UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
+                userLoginDataStore.UserName = UserName;
+                ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);
+                aDHelper.ProcessDirectorySearch(userLoginDataStore, helper);
+
+                List<ActiveDirectoryGroupInfo> groups = new List<ActiveDirectoryGroupInfo>();
+                foreach (var usergroup in userLoginDataStore.UserGroups)
+                {
+                    ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
+                    groups.Add(activeDirectoryGroupInfo);
+                }
 
                 if (groups.Count > 0)
                 {
                     loginSuccess = ValidatePermission(groups);
                     hasOverridePermission = ValidateOverridePermission(groups);
-                    if (!GetEmployeeNumber(helper, out employeeNumber))
+                    if (!GetEmployeeNumber(helper, corpProp, out employeeNumber))
                     {
-                        _logger.LogMessage(LogLevel.Info,UNABLE_TO_PARSE);
-                        _logger.LogUserLogin(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
+                        _logger.Information(UNABLE_TO_PARSE);
+                        db.USP_UC_L_OverrideLog_LoginResult(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
                         loginSuccess = false;
                     }
                 }
@@ -142,14 +156,14 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
                 loginResponse.Success = loginSuccess;
                 loginResponse.EmployeeNumber = employeeNumber;
                 loginResponse.HasOverridePermission = hasOverridePermission;
-                _logger.LogUserLogin(UserName, DOORMAN, SUCCESSFULL, objProperty.PropertyID, IpAddress);
-                _logger.LogMessage(LogLevel.Info, String.Format(USER_LOGIN_COMPLETED, loginSuccess), 0, LocationID);
+                db.USP_UC_L_OverrideLog_LoginResult(UserName, DOORMAN, SUCCESSFULL, objProperty.PropertyID, IpAddress);
+                _logger.Information(String.Format(USER_LOGIN_COMPLETED, loginSuccess), 0, LocationID);
             }
             catch (Exception ex)
             {
                 loginResponse.Success = false;
-                _logger.LogMessage(LogLevel.Error,LOGIN_FAILED + ex.Message, 0, LocationID);
-                _logger.LogUserLogin(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
+                _logger.Error(LOGIN_FAILED + ex.Message, 0, LocationID);
+                db.USP_UC_L_OverrideLog_LoginResult(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
             }
 
             return loginResponse;
@@ -163,7 +177,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         protected virtual bool ValidatePermission(List<ActiveDirectoryGroupInfo> groups)
         {
             bool success = false;
-            PermissionListFactory permissionFact = new PermissionListFactory(db.Provider.ConnectionString);
+            PermissionListFactory permissionFact = new PermissionListFactory(db.ConnectionString);
             var permissions = permissionFact.GetPermissions(groups);
 
             if (permissions != null)
@@ -183,7 +197,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         protected virtual bool ValidateOverridePermission(List<ActiveDirectoryGroupInfo> groups)
         {
             bool overridePermission = false;
-            PermissionListFactory permissionFact = new PermissionListFactory(db.Provider.ConnectionString);
+            PermissionListFactory permissionFact = new PermissionListFactory(db.ConnectionString);
             var permissions = permissionFact.GetPermissions(groups);
 
             if (permissions != null)
@@ -203,7 +217,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         protected virtual bool ValidateVoidNonPlayTripPermission(List<ActiveDirectoryGroupInfo> groups)
         {
             bool overridePermission = false;
-            PermissionListFactory permissionFact = new PermissionListFactory(db.Provider.ConnectionString);
+            PermissionListFactory permissionFact = new PermissionListFactory(db.ConnectionString);
             var permissions = permissionFact.GetPermissions(groups);
 
             if (permissions != null)
@@ -221,10 +235,12 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="helper">The helper.</param>
         /// <param name="employeeNumber">The employee number.</param>
         /// <returns></returns>
-        protected virtual bool GetEmployeeNumber(IADSHelper helper, out int employeeNumber)
+        protected virtual bool GetEmployeeNumber(IADSHelper helper, string corpProp, out int employeeNumber)
         {
             employeeNumber = 0;
             return true;
         }
+
+
     }
 }

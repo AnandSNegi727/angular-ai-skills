@@ -35,6 +35,8 @@ using ATI.Loyalty.Doorman.DAL;
 using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Filter.Group;
+using Ati.Buckets.Models.Messages;
+using ATI.Loyalty.Common.Business.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -47,6 +49,7 @@ namespace ATI.Loyalty.WebApp
         long PropertyId { get; set; }
         readonly AwardsEventDAL _dal = new AwardsEventDAL();
         readonly AwardsPrizeDetailDAL _awardsPrizeDetailDal = new AwardsPrizeDetailDAL();
+        private const string GroupBenefits = "tx.groupbenefits";
         //private int Skip = 0;
         //private int Top = 100;
         private const string BUCKET = "BUCKET";
@@ -62,6 +65,11 @@ namespace ATI.Loyalty.WebApp
         {
             get => (ViewState["EventPrizeStore"] != null) ? (List<EventPrizeEntity>)ViewState["EventPrizeStore"] : new List<EventPrizeEntity>();
             set => ViewState["EventPrizeStore"] = value;
+        }
+        private List<GroupModel> GroupModelsForPrizesInDB
+        {
+            get => (ViewState["GroupModelsForPrizesInDB"] != null) ? (List<GroupModel>)ViewState["GroupModelsForPrizesInDB"] : null;
+            set => ViewState["GroupModelsForPrizesInDB"] = value;
         }
 
         private List<GroupModel> _selectedGroups
@@ -2088,6 +2096,7 @@ namespace ATI.Loyalty.WebApp
                     DisplayEventDetail(Convert.ToInt64(eventId));
                     BindInvitedPlayers(Convert.ToInt64(eventId));
                     BindAssociatedGroups(Convert.ToInt64(eventId));
+                    GroupModelsForPrizesInDB = _selectedGroups;
                     btnDefinitionSave.Enabled = true;
                     btnDefinitionCancel.Enabled = true;
                     radBtnAccessType.SelectedValue = "1";
@@ -3085,6 +3094,28 @@ namespace ATI.Loyalty.WebApp
                     var userId = Convert.ToInt32(Session["LoginUserId"]);
                     List<GroupModel> selectedGroups = _selectedGroups.Where(x => x.Active).ToList();
                     doorman.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
+                    #region Assigning Removing Prize Benefits from the player
+                    var removedGroups = GroupModelsForPrizesInDB?.Where(p => !selectedGroups.Any(c => c.GroupMasterID == p.GroupMasterID)).ToList();
+                    var addedGroups = selectedGroups?.Where(p => !GroupModelsForPrizesInDB.Any(c => c.GroupMasterID == p.GroupMasterID)).ToList();
+                    DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
+
+                    if (removedGroups != null)
+                    {
+                        foreach (var group in removedGroups)
+                        {
+                            GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, groupOptionBenefitRequest.GroupBenefits?.ToList(), true);
+                        }
+                    }
+
+                    if (addedGroups != null)
+                    {
+                        foreach (var group in addedGroups)
+                        {
+                            GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, groupOptionBenefitRequest.GroupBenefits?.ToList());
+                        }
+                    }
+                    GroupModelsForPrizesInDB = selectedGroups;
+                    #endregion
                 }
             }
             catch (Exception ex)
@@ -3092,10 +3123,41 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
+        private DateTime GetCurrentDefaultPropertyDateTime()
+        {
+            long propID = Convert.ToInt64(Session["DefaultProp"]);
+            var currentPropertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
+            return currentPropertyDateTime;
+        }
+        private void GroupBenefitsAssignRemove(DateTime currentDate, int groupMasterId, List<GroupBenefit> groupBenefits, bool isRemove = false)
+        {
+            LoggingManager.WriteInfo($"Starting process for creating datatable for prize benefits");
+            DataTable dt = new DataTable();
+            dt.Columns.Add("BenefitID", typeof(int));
+            dt.Columns.Add("OtherBenefitTypeID", typeof(long));
+            dt.Columns.Add("GroupMultiplier", typeof(decimal));
+            foreach (var benefit in groupBenefits)
+            {
+                dt.Rows.Add(benefit.BenefitID, benefit.OtherBenefitTypeID, null);
+            }
+            LoggingManager.WriteInfo($"Finished process for creating prize benefits");
+            LoggingManager.WriteInfo($"Starting process for sending request for assign/remove of prize benefits");
+            GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
+            benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+            benefitsAssignmentRequest.CurrentDate = currentDate;
+            benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+            benefitsAssignmentRequest.GroupMasterID = groupMasterId;
+            benefitsAssignmentRequest.RemoveGroupBenefits = isRemove;
+            benefitsAssignmentRequest.BenefitsEntity = dt;
+            ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
+            LoggingManager.WriteInfo("Finished process for sending request for assigning prize benefits.");
+
+        }
         protected void btnAddRemoveGroups_Click(object sender, EventArgs e)
         {
             try
             {
+                lblErrorMessage.Text = String.Empty;
                 string earningPeriod = Localize("EARNING_PERIOD");
                 string space = " ";
                 if (string.IsNullOrWhiteSpace(txtEarningPeriodFromDate.Text) || string.IsNullOrWhiteSpace(txtEarningPeriodToDate.Text))

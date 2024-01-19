@@ -144,6 +144,10 @@ namespace ATI.Loyalty.WebApp
             }
             RenderControls();
             lblErrorMsg.Text = String.Empty;
+            if (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true))
+            {
+                rblActionType.Enabled = uploadPatronFile.Enabled = btnSave.Enabled = ddlPlayerAction.Enabled = btnClearList.Enabled = false;
+            }
         }
 
         protected void LbDownloadSampleXls_Click(object sender, EventArgs e)
@@ -292,8 +296,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            ResetControl();
-            rblActionType.SelectedIndex = 0;
+            ResetControl();            
             ddlPlayerAction.SelectedIndex = 0;
             lblErrorMsg.Text = string.Empty;
         }
@@ -370,13 +373,15 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                var objPlayerManager = new PlayerManager();
                 IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId, string.Empty, Int32.MaxValue, 0);
-                txtTotalPatrons.Text = result?.Count().ToString();                
+                txtTotalPatrons.Text = result?.Count().ToString();
+                txtActivePatrons.Text = objPlayerManager.GetActivePlayersInGroup(GroupMasterId).ToString();
                 if (IsRewardGroup)
                 {
                     txtTotalEarners.Text = result?.Where(x => x.IsEarner.GetValueOrDefault()).Count().ToString();
                     txtTotalRedeemers.Text = result?.Where(x => x.IsRedeemer.GetValueOrDefault()).Count().ToString();
-                }                
+                }
 
                 updTotalPatron.Update();
                 updEarnerRedeemer.Update();
@@ -388,7 +393,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         private void UploadPlayerList()
-        {           
+        {
             try
             {
                 LoggingManager.WriteInfo("Upload Player Started");
@@ -407,8 +412,8 @@ namespace ATI.Loyalty.WebApp
                 if (File.Exists(path)) File.Delete(path);
 
                 if (players.IsNullOrEmpty()) return;
-                
-                if(ProcessBulkoperation(players))
+
+                if (ProcessBulkoperation(players))
                 {
                     #region Assigning offers immediately after the group has started
                     DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
@@ -422,7 +427,7 @@ namespace ATI.Loyalty.WebApp
                         benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
                         benefitsAssignmentRequest.RemoveGroupBenefits = false;
                         ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
-                        LoggingManager.WriteInfo("Finished process for sending request for assigning group offers");                        
+                        LoggingManager.WriteInfo("Finished process for sending request for assigning group offers");
                     }
                     #endregion                    
                 }
@@ -433,7 +438,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog("UploadPlayerList", "ManageGroupPatrons", ex.Message);
-            }            
+            }
         }
 
         private DateTime GetCurrentDefaultPropertyDateTime()
@@ -484,7 +489,7 @@ namespace ATI.Loyalty.WebApp
                     var result = ApiHelper.RestApiAccess.AddPlayersToGroup(GroupMasterId, patrons, out errorMessage);
                     ShowActionMessage(result, ADD, errorMessage);
                     #region Assign Benefits To Player
-                    
+
                     if (GroupStartDate != null && string.IsNullOrEmpty(errorMessage) && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentPropertyDateTime.Date)
                     {
                         GroupBenefitsAssignRemove(currentPropertyDateTime, patron.UniversalPlayerID, false);
@@ -499,17 +504,17 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private void GroupBenefitsAssignRemove(DateTime currentDate,string universalPlayerId,bool isRemove = false)
+        private void GroupBenefitsAssignRemove(DateTime currentDate, string universalPlayerId, bool isRemove = false)
         {
             LoggingManager.WriteInfo("Starting process for for sending request for assigning group offers");
             GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
             benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
             benefitsAssignmentRequest.CurrentDate = currentDate;
             benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
-            if(!string.IsNullOrEmpty(universalPlayerId))
+            if (!string.IsNullOrEmpty(universalPlayerId))
             {
                 benefitsAssignmentRequest.PlayerID = _objManager.GetPlayerId(universalPlayerId);
-            }         
+            }
             benefitsAssignmentRequest.GroupMasterID = GroupMasterId;
             benefitsAssignmentRequest.RemoveGroupBenefits = isRemove;
             ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
@@ -746,7 +751,7 @@ namespace ATI.Loyalty.WebApp
 
                         if (isSaved)
                         {
-                            ShowMessage(true, Localize("MSG_PLAYERS_UPLOAD"));                            
+                            ShowMessage(true, Localize("MSG_PLAYERS_UPLOAD"));
                             return true;
                         }
                         else

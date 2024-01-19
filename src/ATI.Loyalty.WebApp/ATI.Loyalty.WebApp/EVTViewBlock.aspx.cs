@@ -395,7 +395,7 @@ namespace ATI.Loyalty.WebApp
                             foreach (GridRecord row in grdPatronGrid.Rows)
                             {
                                 string playerID = Convert.ToString(row.Items[0].Value);
-                                bool isSelected = Convert.ToBoolean(row.Items[7].Value);
+                                bool isSelected = Convert.ToBoolean(row.Items[8].Value);
                                 if (isSelected)
                                 {
                                     lstplayerIDs.Add(playerID);
@@ -1610,7 +1610,7 @@ namespace ATI.Loyalty.WebApp
             var status = e.Row.Items[grdPatronGrid.Columns.FromKey("AllocationStatus").Index].Value.ToString();
             if (status == "Picked Up")
             {
-                e.Row.Items[7].CssClass = "chk-disabled";
+                e.Row.Items[8].CssClass = "chk-disabled";
             }
 
         }

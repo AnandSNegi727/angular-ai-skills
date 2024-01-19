@@ -39,6 +39,9 @@ using ATI.Loyalty.Lite.Business.Interface;
 using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Lite.Entity.Enum;
 using ATI.Loyalty.Lite.Entity.ServiceInterface;
+using ATI.Loyalty.Models.BO.Filter.Group;
+using ATI.Loyalty.Models.BO.Group;
+using GroupsAndRewards = ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using Newtonsoft.Json;
 using System;
@@ -5710,6 +5713,34 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         /// <summary>
+        /// Get the player flag details.
+        /// </summary>
+        /// <param name="playerid"></param>
+        /// <param name="flagTypeId"></param>
+        /// <param name="fetchHistory"></param>
+        /// <returns></returns>
+        [OperationBehavior]
+        public DataSet GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory)
+        {
+            DataSet result = null;
+            try
+            {
+                result = _dataAccessLayer.GetPlayerFlagsDetail(playerid, flagTypeId, fetchHistory);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return result;
+        }
+
+        /// <summary>
         /// Prs the get entry activation fail message.
         /// </summary>
         /// <param name="universalPlayerId">The universal player identifier.</param>
@@ -10644,6 +10675,28 @@ namespace ATI.Loyalty.Lite.Service
             return result;
         }
 
+
+        [OperationBehavior]
+        public IEnumerable<BoTransaction.GroupFrozenBucket> GetPlayerFrozenGroups(long playerId, long? sessionUserId)
+        {
+            var result = new List<BoTransaction.GroupFrozenBucket>();
+            try
+            {
+                result = AtiBucketApiHandler.AccessApi(sessionUserId).GetPlayerFrozenGroups(playerId).ToList();
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return result;
+        }
+
         [OperationBehavior]
         public long UnFreezePlayerFrozenBuckets(long playerId, List<PlayerFrozenBucket> frozenBuckets, long? sessionUserId)
         {
@@ -10651,6 +10704,27 @@ namespace ATI.Loyalty.Lite.Service
             try
             {
                 result = AtiBucketApiHandler.AccessApi(sessionUserId).UnFreezePlayerFrozenBuckets(playerId, frozenBuckets);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return result;
+        }
+
+        [OperationBehavior]
+        public long UnFreezePlayerFrozenGroups(long playerId, List<BoTransaction.GroupFrozenBucket> frozenGroups, long? sessionUserId)
+        {
+            long result = 0;
+            try
+            {
+                result = AtiBucketApiHandler.AccessApi(sessionUserId).UnFreezePlayerFrozenGroups(playerId, frozenGroups);
             }
             catch (Exception ex)
             {
@@ -10878,14 +10952,14 @@ namespace ATI.Loyalty.Lite.Service
             }
             return output;
         }
-
+     
         [OperationBehavior]
-        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate)
+        public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool active)
         {
             List<PlayerGroupParticipationFlags> output = new List<PlayerGroupParticipationFlags>();
             try
             {
-                output = _playerManager.GetPlayerGroupParticipationFlags(playerId, todayDate);
+                output = _playerManager.GetPlayerGroupParticipationFlags(playerId, todayDate, active);
             }
             catch (Exception ex)
             {
@@ -11008,10 +11082,13 @@ namespace ATI.Loyalty.Lite.Service
                     }
                     catch (Exception ex)
                     {
-                        verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
+                        if (verificationResponse != null)
+                        {
+                            verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
+                            contactVerificationResponse.VerificationResponse = verificationResponse;
+                        }
                         contactVerificationResponse.ErrorMessage = Constants.ContactVerificationConstant.API_ERROR_GENERIC_MSSAGE;
                         contactVerificationResponse.ErrorCode = Constants.ContactVerificationConstant.API_ERROR_GENERIC_CODE;
-                        contactVerificationResponse.VerificationResponse = verificationResponse;
                         verificationResponseList.Add(contactVerificationResponse);
 
                         ErrorLogInfo objErr = new ErrorLogInfo
@@ -11060,6 +11137,159 @@ namespace ATI.Loyalty.Lite.Service
             }
             return output;
         }
+
+        public bool AddPlayersToGroup(int groupMasterId, List<GroupsAndRewards.Patron> patrons, out string message, long sessionUserId, string source = "")
+        {
+            bool result = false;
+            message = string.Empty;
+            try
+            {
+                RestApiHelper restApiAccessLayer = AtiBackendApiHelper.AccessApi(sessionUserId);
+                result = restApiAccessLayer.AddPlayersToGroup(groupMasterId, patrons, out message, source);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return result;
+        }
+
+        public bool DeletePlayerFromGroup(int groupMasterId, string playerIds, long sessionUserId, out string errorMessage, string source = "")
+        {
+            bool result = false;
+            errorMessage = string.Empty;
+            try
+            {
+                RestApiHelper restApiAccessLayer = AtiBackendApiHelper.AccessApi(sessionUserId);
+                result = restApiAccessLayer.DeletePlayerFromGroup(groupMasterId, playerIds, out errorMessage, source);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }                        
+            return result;
+        }
+
+        public long PostPublisherMessage(GroupBenefitsAssignmentRemovalRequest data, string routingKey, string messageType, long sessionUserId)
+        {
+            long result = 0;            
+            try
+            {
+                RestApiHelper restApiAccessLayer = AtiBackendApiHelper.AccessApi(sessionUserId);
+                result = restApiAccessLayer.PostPublisherMessage(data, routingKey, messageType);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return result;
+        }
+
+        public List<Group> GetGroups(GroupFilter groupFilter, long sessionUserId)
+        {
+            List<Group> result= null;            
+            try
+            {
+                RestApiHelper restApiAccessLayer = AtiBackendApiHelper.AccessApi(sessionUserId);
+                result = restApiAccessLayer.GetGroups(groupFilter).ToList();
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return result;
+        }
+
+        public List<GroupType> GetGroupTypes(GroupTypeFilter groupTypeFilter, long sessionUserId)
+        {
+            List<GroupType> result = null;
+            try
+            {
+                RestApiHelper restApiAccessLayer = AtiBackendApiHelper.AccessApi(sessionUserId);
+                result = restApiAccessLayer.GetGroupTypes(groupTypeFilter).ToList();
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return result;
+        }
+
+        public PlayerValid IsPlayerValid(long? PlayerId, string UniversalPlayerId)
+        {
+            PlayerValid validResult = null;
+            try
+            {
+                validResult = _playerManager.IsPlayerValid(PlayerId, UniversalPlayerId);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return validResult;
+        }
+        [OperationBehavior]
+        (long, decimal) IATILoyaltyLiteService.GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
+        {
+            long output = 0;
+            decimal amount = 0;
+
+            try
+            {
+              (  output,amount) = _dataAccessLayer.GetTransactionToVoid(GroupTransactionID, EBTransactionID);
+            }
+            catch (Exception ex)
+            {
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = $"{this.GetType().Name}.{System.Reflection.MethodBase.GetCurrentMethod().Name}",
+                    SourceType = SOURCETYPE
+                };
+                _dataAccessLayer.LogError(objErr);
+            }
+            return (output,amount);
+        }
+
+
         #endregion
     }
 }

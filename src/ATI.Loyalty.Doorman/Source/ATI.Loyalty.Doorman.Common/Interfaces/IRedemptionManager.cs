@@ -8,7 +8,7 @@ namespace ATI.Loyalty.Doorman.Common.Interfaces
 {
     public interface IRedemptionManager
     {
-        RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest);
-        Int64? VoidDoormanEntry(AdjustmentRequests adjustmentRequest);
+        RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp);
+        Int64? VoidDoormanEntry(AdjustmentRequests adjustmentRequest, string corpProp);
     }
 }

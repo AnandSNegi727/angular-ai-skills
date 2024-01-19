@@ -154,7 +154,7 @@
     <value>Name</value>
   </data>
   <data name="NAME_NOT_EMPTY" xml:space="preserve">
-    <value>Name can not empty.</value>
+    <value>Name is required</value>
   </data>
   <data name="NO_SPECIAL_CHARACTERS" xml:space="preserve">
     <value>Name can not contain special characters ( /\(){}[]^&lt;&gt;*&amp;'" )</value>

@@ -391,7 +391,16 @@ namespace UniMerge.Controls.SingleMerge
                     MergeUtlity.ShowMessage(errorMessage);
                     return false;
                 }
-                #endregion               
+                #endregion
+
+                #region Player Group Frozen
+                if (helper.IsPlayerHasFrozenGroup(mergeDetail, out errorMessage))
+                {
+                    LoggingManager.WriteError($" {errorMessage}.");
+                    MergeUtlity.ShowMessage(errorMessage);
+                    return false;
+                }
+                #endregion  
 
                 #region Credit or Limited Type
                 // Check is SurvivorPlayer Credit or Limited type                

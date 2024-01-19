@@ -43,6 +43,7 @@ using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Ati.Buckets.Models.BO.CardPrint;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Shared.Entities;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -677,6 +678,9 @@ namespace ATI.Loyalty.Lite.Business
         private const string FLX_UC_PL_RatingHotel_getbyId = "FLX.UC_PL_RatingHotel_getbyId";
         private const string USP_UC_PL_PlayerHostDetail_Primary_Update = "dbo.USP_UC_PL_PlayerHostDetail_Primary_Update";
         private const string USP_PLAYERPINREPEATVALIDATE_SEL = "dbo.usp_PlayerPINRepeatValidate_sel";
+        private const string USP_GroupTransactionToVoid_sel = "[Groups].[usp_GroupTransactionToVoid_sel]";
+        private const string GroupTransactionIDParan = "@GroupTransactionID";
+        private const string EBTransactionIDParam = "@EBTransactionID";
 
         /// <summary>
         /// The allicationlogger
@@ -10873,6 +10877,34 @@ namespace ATI.Loyalty.Lite.Business
             }
             return flagTypeId;
         }
+
+        public DataSet GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory)
+        {            
+            DataSet dsPlayerFlagDetails = new DataSet();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerFlagType_sel");
+            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerid);
+            db.AddInParameter(dbCommand, "@FlagTypeID", DbType.Int64, flagTypeId);
+            db.AddInParameter(dbCommand, "@PlayerHistoryFlag", DbType.Boolean, fetchHistory);
+            try
+            {
+                dsPlayerFlagDetails = db.ExecuteDataSet(dbCommand);                
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);                
+            }
+            return dsPlayerFlagDetails;
+        }
+
+
         # endregion
 
         #region Address
@@ -14758,7 +14790,7 @@ namespace ATI.Loyalty.Lite.Business
             try
             {
                 var objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
-                objPin.connectionString = System.Configuration.ConfigurationManager.ConnectionStrings[Constants.SIDECAR_DATABASE_CONNECTION_KEY].ConnectionString;
+                objPin.ConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings[Constants.SIDECAR_DATABASE_CONNECTION_KEY].ConnectionString;
                 objPin.PlayerID = PlayerId;
                 objPin.EncryptionKey = EncryptionKey;
                 objPin.PropertyID = DefaultProprtyId;
@@ -15958,6 +15990,45 @@ namespace ATI.Loyalty.Lite.Business
             }
             return id;
         }
+
+
+        public (long, decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
+        {
+            long id = 0;
+            decimal amount = 0;
+
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand(USP_GroupTransactionToVoid_sel);
+            db.AddInParameter(dbCommand, EBTransactionIDParam, DbType.Int64, EBTransactionID);
+            db.AddInParameter(dbCommand, GroupTransactionIDParan, DbType.Int64, GroupTransactionID);
+
+            try
+            {
+                using (IDataReader reader = db.ExecuteReader(dbCommand))
+                {
+                    while (reader.Read())
+                    {
+                        id = reader.GetInt64(reader.GetOrdinal("TransactionID"));
+                        amount = reader.GetDecimal(reader.GetOrdinal("Amount"));
+                    }
+
+                    reader.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+            return (id,amount);
+        }
+
         #endregion
 
         /// <summary>
@@ -17593,7 +17664,7 @@ namespace ATI.Loyalty.Lite.Business
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
-                objPin.connectionString = db.ConnectionString;
+                objPin.ConnectionString = db.ConnectionString;
                 objPin.PlayerID = playerID;
                 objPin.EncryptionKey = encryptionKey;
                 objPin.GetPin();
@@ -19681,6 +19752,6 @@ namespace ATI.Loyalty.Lite.Business
                 LogError(objErr);
             }
             return lstObjContactVerificationStatus;
-        }
+        }        
     }
 }

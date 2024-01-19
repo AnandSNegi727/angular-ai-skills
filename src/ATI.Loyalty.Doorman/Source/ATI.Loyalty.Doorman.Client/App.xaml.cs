@@ -43,6 +43,8 @@ namespace ATI.Loyalty.Doorman.Client
         /// </value>
         public static long UserDefaultPropertyID { get; set; }
 
+        public static string CorpProp { get; set; }
+
         public static bool IsConnectionStringFetched { get; set; }
         public static bool IsClientSecretDecrypted { get; set; }
         private void Application_Startup(object sender, StartupEventArgs e)

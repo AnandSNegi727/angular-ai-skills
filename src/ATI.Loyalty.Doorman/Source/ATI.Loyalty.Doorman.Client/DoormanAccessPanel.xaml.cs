@@ -1,14 +1,15 @@
 using ATI.Loyalty.Common.CardReader;
-using ATI.Loyalty.Common.CardReader.Factory;
-using ATI.Loyalty.Common.CardReader.Interface;
 using ATI.Loyalty.Common.CardReader.Parser;
-using ATI.Loyalty.Common.CardReader.Serial;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Helpers;
+using ATI.Loyalty.Doorman.Client.CardReaderService.Factory;
+using ATI.Loyalty.Doorman.Client.CardReaderService.Interface;
+using ATI.Loyalty.Doorman.Client.CardReaderService.Serial;
 using ATI.Loyalty.Doorman.Client.Model;
 using ATI.Loyalty.Doorman.Client.ViewModel;
 using ATI.Loyalty.Doorman.Common.Constants;
 using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Common.Data2.Helper;
 using System;
 using System.Linq;
 using System.ServiceModel;
@@ -18,6 +19,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.Doorman.Client
 {
@@ -130,7 +132,7 @@ namespace ATI.Loyalty.Doorman.Client
                     string universalID = atiCardParser.Parse(e.TrackData);
                     if (string.IsNullOrEmpty(universalID) && CardSwipeConfig.UseLegacyCard == 1)
                     {
-                        ATILegacyCardParser atiLegacyCardParser = new ATILegacyCardParser();
+                        ATILegacyCardParser atiLegacyCardParser = new ATILegacyCardParser(ContainerUnity.Resolve<IRepositoryHelper>());
                         universalID = atiLegacyCardParser.Parse(e.TrackData);
                     }
 
@@ -368,7 +370,8 @@ namespace ATI.Loyalty.Doorman.Client
                         BucketViewId = doormanAccess.BucketViewId,
                         UserId = doormanAccess.UserInfo.UserID,
                         Password = doormanAccess.UserInfo.Password,
-                        Domain = doormanAccess.UserInfo.Domain
+                        Domain = doormanAccess.UserInfo.Domain,
+                        GroupMasterID= doormanAccess.GroupMasterID
                     };
                     RedeemResponse response = DoormanModel.RedeemDoormanEntry(request, adjustmentRequest);
 

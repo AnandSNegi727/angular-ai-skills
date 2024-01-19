@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using ATI.Loyalty.Rewards.DAL;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Entity;
@@ -147,5 +145,37 @@ namespace BUSINESS.DAL
             return numSaved;
         }
 
+
+        public (long,decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
+        {
+            long transactionId = -1;
+            decimal amount = 0;
+            DbCommand dbCommand = db.GetStoredProcCommand("[Groups].[usp_GroupTransactionToVoid_sel]");
+
+            db.AddInParameter(dbCommand, "@GroupTransactionID", DbType.Int64, GroupTransactionID);
+            db.AddInParameter(dbCommand, "@EBTransactionID", DbType.String, EBTransactionID);
+            try
+            {
+                using (IDataReader reader = db.ExecuteReader(dbCommand))
+                {
+                    while (reader.Read())
+                    {
+                        transactionId = reader.GetInt64(reader.GetOrdinal("TransactionID"));
+                        amount = reader.GetDecimal(reader.GetOrdinal("Amount"));
+                    }
+
+                    reader.Close();
+                }
+
+            }
+            catch (Exception ex)
+            {
+                logger.InsertLog("TransactionDAL", "GetTransactionToVoid", ex);
+
+                transactionId = -1;
+            }
+
+            return (transactionId,amount);
+        }
     }
 }

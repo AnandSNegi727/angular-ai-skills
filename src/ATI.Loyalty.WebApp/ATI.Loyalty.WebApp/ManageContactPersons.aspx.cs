@@ -230,6 +230,7 @@ namespace ATI.Loyalty.WebApp
             txtContactName.Text = String.Empty;
             txtEmail.Text = String.Empty;
             txtPhone.Text = String.Empty;
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "txtPhonesetmask", "SetInputMask();", true);
             txExt.Text = String.Empty;
             ddlContactType.SelectedIndex = 0;
             lblErrorMessage.Text = String.Empty;
@@ -520,6 +521,12 @@ namespace ATI.Loyalty.WebApp
         {
             Regex rx = new Regex(AppConstants.MatchPhonePattern);
             bool result = true;
+            if(string.IsNullOrEmpty(txtContactName.Text.Trim()))
+            {
+                lblErrorMessage.Text = Localize("CONTACT_NAME_CANNOT_EMPTY");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
             if (txtPhone.Text.Length > 0 && txtPhone.Text.Length < 7)
             {
                 lblErrorMessage.Text = Localize("TELEPHONE_SHORT_ERROR");
@@ -544,7 +551,7 @@ namespace ATI.Loyalty.WebApp
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
-            if (!string.IsNullOrEmpty(txtContactName.Text)
+            if (!string.IsNullOrEmpty(txtContactName.Text.Trim())
                 && txtContactName.Text.ContainsSpecificSpecialCharacters())
             {
                 lblErrorMessage.Text = Localize("CONTACT_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER");

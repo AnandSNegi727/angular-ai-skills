@@ -540,6 +540,26 @@ namespace ATI.Loyalty.WebApp.Business
             return success;
         }
 
+        public int GetActivePlayersInGroup(int groupMasterId)
+        {
+            int activePlayers = 0;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("Groups.usp_GroupActivePlayersCount_sel"); //@todo: change proc name
+            db.AddInParameter(dbCommand, "@GroupMasterID", DbType.Int32, groupMasterId);
+
+            try
+            {
+                activePlayers = Convert.ToInt32(db.ExecuteScalar(dbCommand));
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetActivePlayersInGroup", "PlayerDAL", ex.Message);
+            }
+
+            return activePlayers;
+        }
+
         /// <summary>
         /// Gets the player phone information.
         /// </summary>

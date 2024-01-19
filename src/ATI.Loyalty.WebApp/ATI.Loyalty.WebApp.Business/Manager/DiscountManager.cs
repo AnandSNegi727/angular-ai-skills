@@ -92,30 +92,10 @@ namespace BUSINESS.Manager
         }
 
         /// <summary>
-        /// Inserts the group discount mapping.
-        /// </summary>
-        /// <param name="DiscountID">The discount identifier.</param>
-        /// <param name="GroupIDs">The group i ds.</param>
-        public void InsertGroupDiscountMapping(long DiscountID, string GroupIDs)
-        {
-            _discountPromoDal.InsertGroupDiscountMapping(DiscountID, GroupIDs);
-        }
-
-        /// <summary>
-        /// Gets the group discount mapping.
-        /// </summary>
-        /// <param name="DiscountID">The discount identifier.</param>
-        /// <returns></returns>
-        public DataTable GetGroupDiscountMapping(long DiscountID)
-        {
-            return _discountPromoDal.GetGroupDiscountMapping(DiscountID);
-        }
-
-        /// <summary>
         /// Creates the discount promotion.
         /// </summary>
         /// <param name="objPromo">The object promo.</param>
-        public int CreateDiscountPromotion(DiscountPromotion objPromo)
+        public long CreateDiscountPromotion(DiscountPromotion objPromo)
         {
            return _discountPromoDal.CreateDiscountPromotion(objPromo);
         }
@@ -166,6 +146,11 @@ namespace BUSINESS.Manager
         public DataTable GetDiscountCriteriaByDiscountID(long DiscountID)
         {
             return _discountPromoDal.GetDiscountCriteriByDiscountID(DiscountID);
+        }
+
+        public int CreateUpdateDiscountCriteria(DiscountCriteriaInfo discountCriteriaInfos, long discountId, string createdBy)
+        {
+            return _discountPromoDal.CreateUpdateDiscountCriteria(discountCriteriaInfos, discountId, createdBy);
         }
         #endregion
     }

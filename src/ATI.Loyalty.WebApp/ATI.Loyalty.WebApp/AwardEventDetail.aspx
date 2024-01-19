@@ -705,11 +705,11 @@
                                                         <div class="form-group col-6 col-md-6">
                                                             <uc:ucCustom runat="server" ID="ucGroups"
                                                                 DeleteVisible="true"
-                                                                RepeatColumns="5" OnDeleting="ucGroups_Deleting" Visible="false"/>
+                                                                RepeatColumns="5" OnDeleting="ucGroups_Deleting" />
                                                         </div>
                                                         <div class="form-group col-6 col-md-6">
                                                             <asp:Button ID="btnAddRemoveGroups" OnClick="btnAddRemoveGroups_Click" runat="server"
-                                                                Text="<%$Resources:Global, ADD_REMOVE_GROUPS %>" CssClass="btn btn-sm btn-primary" Style="white-space: pre-line;" Visible="false" />
+                                                                Text="<%$Resources:Global, ADD_REMOVE_GROUPS %>" CssClass="btn btn-sm btn-primary" Style="white-space: pre-line;" />
                                                         </div>
                                                     </div>
                                                 </div>

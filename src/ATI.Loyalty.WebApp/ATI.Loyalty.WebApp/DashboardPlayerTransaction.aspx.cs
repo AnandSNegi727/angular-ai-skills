@@ -44,6 +44,7 @@ using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 using System.Web.Services;
 using BUSINESS.Utitlity;
 using System.Web;
+using ATI.Loyalty.Rewards.DAL.ActivityEvents;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -59,6 +60,7 @@ namespace ATI.Loyalty.WebApp
         private const string DAP = "DAP";
         private const string MERGEPLAYER = "MergePlayer";
         private const string COMP_REDEEM_MSG = "Comp {0} has been redeemed for {1} for Player Id {2}";
+        private const string sharedAmountmsg = " This amount also includes the comp balance issued from group shared balance.";
         private static Dictionary<int, bool> dictBucketViewIsCompMapping = new Dictionary<int, bool>();
         private GroupPermissionInfo objGroupPermission;
         IExclusionManager _exclusionManager;
@@ -207,6 +209,30 @@ namespace ATI.Loyalty.WebApp
             set
             {
                 ViewState["numericBucketCurrencySymbol"] = value;
+            }
+        }
+
+        private long _groupTransactionID
+        {
+            get
+            {
+                return Convert.ToInt64(ViewState["groupTransactionID"]) > 0 ? Convert.ToInt64(ViewState["groupTransactionID"]) : 0;
+            }
+            set
+            {
+                ViewState["groupTransactionID"] = value;
+            }
+        }
+
+        private decimal _groupTransactionAmount
+        {
+            get
+            {
+                return (ViewState["groupTransactionAmount"] != null) ? (decimal)ViewState["groupTransactionAmount"] : 1;
+            }
+            set
+            {
+                ViewState["groupTransactionAmount"] = value;
             }
         }
 
@@ -797,9 +823,22 @@ namespace ATI.Loyalty.WebApp
 
                     if (detail != null)
                     {
+                        decimal totalCompvalue = decimal.Parse(hdnGridCompAmount.Value);
+                        long GroupTransactionId = 0;
+                        decimal amount = 0;
+                        TransactionDAL transactionDAL = new TransactionDAL();
+                        (GroupTransactionId, amount) = transactionDAL.GetTransactionToVoid(null, transactionID);
+                        if (GroupTransactionId > 0)
+                        {
+                            totalCompvalue = decimal.Parse(hdnGridCompAmount.Value) + Math.Abs(amount);
+                            lblCompValue.ToolTip = hdnGridCurrencySymbol.Value + totalCompvalue.ToString();
+
+                        }
                         hdnTransactionID.Value = transactionID.ToString();
                         hdnRedeemCompItem.Value = detail.FirstOrDefault().CompItem;
                         lblRedeemCompItem.Text = string.Format(Localize("MSG_REDEEM_DESCRIPTION"), detail.FirstOrDefault().CompItem, UniversalPlayerID);
+                        if (GroupTransactionId > 0)
+                            lblRedeemCompItem.Text += sharedAmountmsg;
                         txtrCompValue.Text = lblCompValue.ToolTip;
                         txtAmounttoRedeem.Text = lblCompValue.ToolTip;
                         if (_isNumericBucket && lblActualCompValue.ToolTip != Localize("NotApplicableText"))
@@ -814,7 +853,7 @@ namespace ATI.Loyalty.WebApp
                         }
                         hdnRedeemCurSymbol.Value = hdnGridCurrencySymbol.Value;
                         hdnRedeemDataPrecision.Value = hdnGridDataPrecision.Value;
-                        hdnRedeemCompValue.Value = hdnGridCompAmount.Value;
+                        hdnRedeemCompValue.Value = totalCompvalue.ToString();
                         if (!string.IsNullOrWhiteSpace(hdnGridInterfaceName.Value) &&
                                                 hdnGridInterfaceName.Value.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(),
                                                 InterfacesEnum.LoyaltyLite.GetDescription(),
@@ -849,6 +888,13 @@ namespace ATI.Loyalty.WebApp
 
                 if (IsValidRedeemComp())
                 {
+                    long GroupTransactionId = 0;
+                    decimal groupCompValue = 0;
+                    TransactionDAL transactionDAL = new TransactionDAL();
+                    (GroupTransactionId, groupCompValue) = transactionDAL.GetTransactionToVoid(null, transactionId);
+
+                    groupCompValue = Math.Abs(groupCompValue);
+
                     btnRedeemOK.Enabled = false;
                     decimal.TryParse(hdnRedeemCompValue.Value, out decimal totalCompValue);
                     decimal amountToRedeem = 0;
@@ -861,11 +907,20 @@ namespace ATI.Loyalty.WebApp
                     {
                         decimal.TryParse(txtAmounttoRedeem.Text, out amountToRedeem);
                     }
-                    var remainingCompValue = (totalCompValue - amountToRedeem);
+                    decimal groupReversalAmount = groupCompValue - amountToRedeem > 0 ? groupCompValue - amountToRedeem : 0;
+                    decimal bucketReversalAmount = 0;
+                    if (groupReversalAmount > 0)
+                    {
+                        bucketReversalAmount = totalCompValue - groupCompValue;
+                    }
+                    else
+                    {
+                        bucketReversalAmount = totalCompValue - amountToRedeem;
+                    }
 
                     var redeem = new CompIssueReversal()
                     {
-                        Amount = remainingCompValue,
+                        Amount = bucketReversalAmount,
                         BucketViewId = bucketViewId,
                         DefaultPropertyId = PropertyId,
                         InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.OasisLoyaltyWeb,
@@ -877,7 +932,30 @@ namespace ATI.Loyalty.WebApp
                     };
 
                     var result = BucketApiHandler.ApiAccess.RedeemComp(redeem);
-                    if (result.Item1)
+
+
+                    bool groupSuccess = true;
+                    string groupmessage = string.Empty;
+
+                    if (GroupTransactionId > 0)
+                    {
+                        var groupredeem = new CompIssueReversal()
+                        {
+                            Amount = groupReversalAmount,
+                            BucketViewId = bucketViewId,
+                            DefaultPropertyId = PropertyId,
+                            InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.OasisLoyaltyWeb,
+                            OverrideTypeId = null,
+                            ParentTransactionId = GroupTransactionId,
+                            PlayerId = PlayerId,
+                            UserId = SessionUserId,
+                            TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem,
+                            GroupTranReversal = true
+                        };
+                        (groupSuccess, groupmessage) = BucketApiHandler.ApiAccess.RedeemComp(groupredeem);
+
+                    }
+                    if (result.Item1 && groupSuccess)
                     {
                         string redeemAmount = Session["RedeemedAmount"] != null ? Convert.ToString(Session["RedeemedAmount"]) : lblActualAmountToRedeem.Text;
                         string message = string.Format(COMP_REDEEM_MSG, hdnRedeemCompItem.Value, (_isNumericBucket && !string.IsNullOrEmpty(lblActualIssueCompValue.Text) ? redeemAmount : txtAmounttoRedeem.Text), UniversalPlayerID);
@@ -885,7 +963,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     else
                     {
-                        lblRedeemError.Text = result.Item2;
+                        lblRedeemError.Text = string.IsNullOrEmpty(result.Item2) ? groupmessage : result.Item2;
                         btnRedeemOK.Enabled = true;
                     }
                 }
@@ -920,7 +998,7 @@ namespace ATI.Loyalty.WebApp
                     Label lblCompValue = viewRow.FindControl("lblCompValue") as Label;
                     Label lblActualCompValue = (viewRow.FindControl("lblActualCompValue") ?? viewRow.FindControl("lblAmount")) as Label;
                     string voidAmount = string.Empty;
-                    if(!isNonComp && lblActualCompValue.ToolTip == Localize("NotApplicableText"))
+                    if (!isNonComp && lblActualCompValue.ToolTip == Localize("NotApplicableText"))
                     {
                         voidAmount = lblCompValue.ToolTip;
                     }
@@ -941,6 +1019,13 @@ namespace ATI.Loyalty.WebApp
                     if (detail != null && detail.Count > 0)
                     {
                         string voidDescription = string.Format(Localize("MSG_VOID_DESCRIPTION"), isNonComp ? Localize("NON_COMP") : detail.First().CompItem, voidAmount.Replace("(", "").Replace(")", ""), outlet, lblProperty.ToolTip);
+
+                        string msgGroupBalance = Localize("MSG_VOID_GROUPBALANCE");
+                        TransactionDAL transactionDAL = new TransactionDAL();
+                        (_groupTransactionID, _groupTransactionAmount) = transactionDAL.GetTransactionToVoid(null, transactionID);
+                        if (_groupTransactionID > 0)
+                            voidDescription= voidDescription +" "+ msgGroupBalance;
+
                         lblTransStatusType.Value = lblTransType;
                         hdnVoidTransactionId.Value = transactionID.ToString();
                         lblCompDesc.Text = voidDescription;
@@ -967,6 +1052,8 @@ namespace ATI.Loyalty.WebApp
                 if (IsValidVoidComp(out bool isFunctionAuthEnabled))
                 {
                     decimal compValue = 0;
+
+                    bool isGroupSuccess = true; string groupmessage = string.Empty;
                     int.TryParse(ddlBucketType.SelectedValue, out int bucketViewId);
                     long.TryParse(hdnVoidTransactionId.Value, out long transactionId);
                     decimal.TryParse(hdnVoidCompValue.Value, out compValue);
@@ -989,14 +1076,36 @@ namespace ATI.Loyalty.WebApp
                     };
 
                     (bool isSuccess, string message, _) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
-                    if (isSuccess)
+
+                 
+                    if (_groupTransactionID > 0)
+                    {
+                        var groupvoidComp = new CompIssueReversal()
+                        {
+                            Amount = null,
+                            BucketViewId = bucketViewId,
+                            DefaultPropertyId = PropertyId,
+                            InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.OasisLoyaltyWeb,
+                            OverrideTypeId = (long)OverRideType.VoidBucketBalance,
+                            ParentTransactionId = _groupTransactionID,
+                            PlayerId = PlayerId,
+                            UserId = SessionUserId,
+                            ReasonId = reasonId == 0 ? (long?)null : reasonId,
+                            Comments = TxtAuthComment.Text.Trim(),
+                            TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem,
+                            GroupTranReversal = true
+                        };
+
+                        (isGroupSuccess, groupmessage, _) = BucketApiHandler.ApiAccess.VoidComp(groupvoidComp);
+                    }
+                    if (isSuccess && isGroupSuccess)
                     {
                         string universaPlayerId = Request.QueryString["UPlayerId"];
                         ShowAlert(isNonComp ? string.Format(Localize("MSG_NON_COMP_VOID_SUCCESS"), universaPlayerId) : string.Format(Localize("MSG_COMP_VOID_SUCCESS"), universaPlayerId), isSuccess, true, isNonComp);
                     }
                     else
                     {
-                        lblVoidError.Text = message;
+                        lblVoidError.Text = message.IsNullOrEmpty() ? groupmessage : message;
                         btnVoidOK.Enabled = true;
                     }
                 }
@@ -1446,7 +1555,7 @@ namespace ATI.Loyalty.WebApp
                                                   InterfacesEnum.MassImport.GetDescription());
             if (_isNumericBucket && isValidInterface)
             {
-                
+
                 lblActualIssuedAmount.Visible = lblActualRedeemedAmount.Visible = lblActualCompRemaining.Visible = lblActualCostToPlayer.Visible = true;
                 lblActualIssuedAmount.Text = lblActualRedeemedAmount.Text = lblActualCompRemaining.Text = lblActualCostToPlayer.Text = string.Empty;
                 string formattedIssuedAmount = (viewRow.FindControl("lblActualCompValue") as Label)?.ToolTip;
@@ -2066,7 +2175,7 @@ namespace ATI.Loyalty.WebApp
                 var curSymbol = hdnRedeemCurSymbol.Value;
                 int.TryParse(hdnRedeemDataPrecision.Value, out int dataPrecision);
                 var setPrecision = new NumberFormatInfo() { NumberDecimalDigits = dataPrecision };
-                string lblcompvalueMin = $"{curSymbol}{ Convert.ToDecimal(0.ToString("N", setPrecision)) }";
+                string lblcompvalueMin = $"{curSymbol}{Convert.ToDecimal(0.ToString("N", setPrecision))}";
                 string lblMax = $"{curSymbol}{Convert.ToDecimal(hdnRedeemCompValue.Value).ToString("N", setPrecision)}";
                 string errorMsg1 = "Must be a value between " + lblcompvalueMin + " and " + lblMax;
                 string errorMsg2 = string.Empty;

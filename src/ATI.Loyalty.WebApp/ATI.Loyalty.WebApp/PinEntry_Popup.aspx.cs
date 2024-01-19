@@ -18,7 +18,7 @@ namespace ATI.Loyalty.WebApp
     public partial class PinEntry : BasePage
     {
         #region Private Members
-        private ATI.Loyalty.PlayerPin.PlayerPin _objPin;
+        private PlayerPin.PlayerPin _objPin;
         private long PinEntryMode
         {
             get { return (long)ViewState["PinEntryMode"]; }
@@ -44,8 +44,8 @@ namespace ATI.Loyalty.WebApp
                 PlayerID = Convert.ToInt64(Session["PlayerId"]);
                 if (PlayerID != 0)
                 {
-                    _objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
-                    _objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
+                    _objPin = new PlayerPin.PlayerPin();
+                    _objPin.ConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
                     _objPin.PlayerID = PlayerID;
                     _objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                     _objPin.GetPin();
@@ -169,7 +169,7 @@ namespace ATI.Loyalty.WebApp
                             if (StrPinValidMsg == "")
                             {
                                 _objPin.PropertyID = PropId;
-                                _objPin.Pin = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
+                                _objPin.Pin = PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
                                 _objPin.TransStation = Request.UserHostAddress;
                                 _objPin.TransEmployee = objSessionInfo.LoginName;
                                 _objPin.ModifiedBy = objSessionInfo.LoginName;
@@ -217,7 +217,7 @@ namespace ATI.Loyalty.WebApp
                         if (StrPinValidMsg == "")
                         {
                             _objPin.PropertyID = PropId;
-                            _objPin.Pin = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
+                            _objPin.Pin = PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
                             _objPin.TransStation = Request.UserHostAddress;
                             _objPin.TransEmployee = objSessionInfo.LoginName;
                             _objPin.ModifiedBy = objSessionInfo.LoginName;
@@ -264,7 +264,7 @@ namespace ATI.Loyalty.WebApp
                         if (StrPinValidMsg == "")
                         {
                             _objPin.PropertyID = PropId;
-                            _objPin.Pin = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
+                            _objPin.Pin = PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
                             _objPin.TransStation = Request.UserHostAddress;
                             _objPin.TransEmployee = objSessionInfo.LoginName;
                             _objPin.ModifiedBy = objSessionInfo.LoginName;
@@ -332,7 +332,7 @@ namespace ATI.Loyalty.WebApp
                     if (string.IsNullOrWhiteSpace(strMessage) && PlayerID != 0)
                     {
                         string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                        string _encryptedPIN = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
+                        string _encryptedPIN = PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
                         bool isPlayerPinValid = PlayerPinDAL.ProcessPINRepeatValidate(PlayerID, _encryptedPIN);
                         if (!isPlayerPinValid)
                         {

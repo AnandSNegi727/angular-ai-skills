@@ -3061,7 +3061,7 @@ namespace ATI.Loyalty.WebApp
                 List<GroupModel> selectedGroups = uc_GroupSearchView.SelectedGroups.Where(x => x.Active).DistinctBy(x => x.GroupMasterID).ToList();
                 dal.UpdateDoormanGroups(groupOptionBenefitRequest, selectedGroups, userId);
                 var selectedGroupIds = selectedGroups.Select(x => x.GroupMasterID).ToList();
-                AddGroupsToTour(selectedGroupIds, _tourId, userId, null);
+                AddGroupsToTour(selectedGroupIds, _tourId, userId, null, groupPermission.DAPOVERRIDE);
                 InitializePage();
 
             }
@@ -3069,10 +3069,10 @@ namespace ATI.Loyalty.WebApp
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divGroupSearchPopup');", true);
 
         }
-        private bool AddGroupsToTour(List<int> groupMasterIds, long tourId, int userId, long? menuId)
+        private bool AddGroupsToTour(List<int> groupMasterIds, long tourId, int userId, long? menuId, bool hasDapOverridePermission)
         {
             _scheduleTourDal = new ScheduledTourDAL();
-            return _scheduleTourDal.AddGroupsToTour(groupMasterIds, tourId, userId, menuId);
+            return _scheduleTourDal.AddGroupsToTour(groupMasterIds, tourId, userId, menuId, hasDapOverridePermission);
 
         }
     }

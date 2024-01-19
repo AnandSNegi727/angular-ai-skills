@@ -369,6 +369,12 @@
                                                     <Border Height="25" Width="25" Background="#3333CC" Margin="5" Name="btnGp" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="GP"  FontWeight="Bold" ToolTip="Group Participant" MouseLeftButtonUp="GP_MouseLeftButtonUp"/>
                                                     </Border>
+                                                    <Border Height="25" Width="25" Background="#FB8C00" Margin="5" Name="btnGF" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="GF" FontWeight="Bold" ToolTip="Frozen Group" MouseLeftButtonUp="GF_OnMouseLeftButtonUp"></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#aed6f1" Margin="5" Name="btnMA" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="MA" FontWeight="Bold" ToolTip="Mobile Account" MouseLeftButtonUp="MA_MouseLeftButtonUp"></TextBlock>
+                                                    </Border>
                                                 </StackPanel>
                                                 <Grid >
                                                     <Grid.ColumnDefinitions>
