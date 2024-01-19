@@ -25,7 +25,7 @@ export class ExcelService {
   private Getheader(data: any): any[][] {
     if (data[0].OutletType != null) {
       this.header = [
-        ['Outletype', 'Description', 'Active', 'External', 'Freeplay','Add/Update']
+        ['Id','Outletype', 'Description', 'Active', 'External', 'Freeplay','Add/Update']
       ];
     }
     return this.header;
