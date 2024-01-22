@@ -271,7 +271,7 @@
     <value>Do you want to Void {0} for {1} at the {2} on the {3}?</value>
   </data>
 	<data name="MSG_VOID_GROUPBALANCE" xml:space="preserve">
-    <value>This will also void the associated group shared comps if there are any.</value>
+    <value>This amount also includes the comp balance issued from group shared balance.</value>
   </data>
   <data name="MSG_VOID_ERROR" xml:space="preserve">
     <value>Unable to void comp</value>
