@@ -1,10 +1,89 @@
 /* You can add global styles to this file, and also import other style files */
 /* @import "../node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css"; */
 /* @import "~@angular/material/prebuilt-themes/deeppurple-amber.css"; */
-@import '~@angular/material/prebuilt-themes/indigo-pink.css';
+/* @import '~@angular/material/prebuilt-themes/indigo-pink.css'; */
 
 @import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
 
-@import '~@angular/material/prebuilt-themes/pink-bluegrey.css';
+/* @import '~@angular/material/prebuilt-themes/pink-bluegrey.css';
 
-@import '~@angular/material/prebuilt-themes/purple-green.css';
+@import '~@angular/material/prebuilt-themes/purple-green.css'; */
+
+
+.mat-card {
+  text-align: -webkit-center;
+}
+
+.demo-toolbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.demo-form {
+  min-width: 150px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.demo-full-width {
+  width: 100%;
+}
+
+.gfg {
+  border-collapse:separate;
+  border-spacing:0 15px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th {
+  background-color:green;
+  Color:white;
+}
+th, td {
+  width:650px;
+  text-align:center;
+  border:1px solid black;
+  padding:5px
+
+}
+.geeks {
+  border-right:hidden;
+}
+
+.traligh{
+  text-align: center;
+
+}
+
+h1 {
+  color:green;
+}
+/* body {
+  margin: 0;
+  font-family: Roboto, sans-serif;
+}
+
+mat-card {
+  max-width: 80%;
+  margin: 2em auto;
+  text-align: center;
+}
+
+mat-toolbar-row {
+  justify-content: space-between;
+}
+
+.done {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  color: white;
+}
+
+.content-center {
+  text-align: -webkit-center;
+} */

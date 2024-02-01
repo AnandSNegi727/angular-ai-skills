@@ -7,4 +7,5 @@ export class OutletType {
   Active: boolean;
   External: boolean;
   Freeplay: boolean;
+  IsEdit:boolean=false;
 }
