@@ -1,13 +1,11 @@
-import { Injectable, getNgModuleById } from '@angular/core';
+import { Injectable } from '@angular/core';
 import * as XLSX from 'xlsx';
 import { BulkOperationRequest, BulkRequest, HttpMethod } from '../models/bulk-request';
 import { BulkOperationService } from './bulk-operation.service';
-import { Extension, Property } from '../models/property';
+import { Property } from '../models/property';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-
-//import * as Excel from 'exceljs';
-
+import { environment } from 'src/environments/environment';
 const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
 const EXCEL_EXTENSION = '.xlsx';
 
@@ -17,14 +15,14 @@ const EXCEL_EXTENSION = '.xlsx';
 export class ExcelService {
   header: any[][] = [];
   FinalErrorList: any = [];
-  PropertyErrorList: any = [];
-  PrinterErrorCollection: any = [];
+  propertyErrorList: any = [];
+  printerErrorList: any = [];
   requestbody: any[] = [];
   bulkRequest: BulkRequest = new BulkRequest();
-  bulkOperationRe: BulkOperationRequest[] = [];
-  ImportdataProcess: any = [];
+  bulkOperationRequest: BulkOperationRequest[] = [];
+  importdataProcess: any = [];
 
-  constructor(private bulkService: BulkOperationService, private http: HttpClient) { }
+  constructor(private bulkOperationService: BulkOperationService, private http: HttpClient) { }
 
   ExportExcel(json: any[], excelFileName: string, IsErrorExist: boolean): void {
     const workbook = XLSX.utils.book_new();
@@ -42,7 +40,6 @@ export class ExcelService {
       //Starting in the second row to avoid overriding and skipping headers
       XLSX.utils.sheet_add_json(outboundWorksheet, json, { origin: 'A2', skipHeader: true });
       XLSX.utils.book_append_sheet(workbook, outboundWorksheet, 'Sheet1');//TODO
-
     }
     const excelBuffer: any = XLSX.writeFile(workbook, excelFileName + '_filename.xlsx');
   }
@@ -57,7 +54,6 @@ export class ExcelService {
         sheetName = 'Printer'
       }
     })
-
     return sheetName + this.ErrorExistText(json[index]);
   }
 
@@ -71,23 +67,23 @@ export class ExcelService {
     console.log('Request list ' + JSON.stringify(this.bulkRequest.Requests));
     for (let index = 0; index < json.length; index++) {
       let a1: any = json[index].RequestCoorelationid;
-      for (let index2 = 0; index2 < this.ImportdataProcess.length; index2++) {
-        let element = this.ImportdataProcess[index2];
+      for (let index2 = 0; index2 < this.importdataProcess.length; index2++) {
+        let element = this.importdataProcess[index2];
         for (let index3 = 0; index3 < element.length; index3++) {
           let element2 = element[index3];
           if (element2.CorrelationId == a1) {
             element2.CorrelationId = null;
-            this.ImportdataProcess[index2][index3]['Exception'] = json[index].exception
+            this.importdataProcess[index2][index3]['Exception'] = json[index].exception
           }
         }
       }
     }
-    this.ImportdataProcess.forEach((element: any) => {
+    this.importdataProcess.forEach((element: any) => {
       element.forEach((a1: any) => { delete a1.CorrelationId })
     });
-    console.log(this.ImportdataProcess);
-    if (this.ImportdataProcess.length > 0) {
-      this.ExportExcel(this.ImportdataProcess, 'ErrorList', true);
+    console.log(this.importdataProcess);
+    if (this.importdataProcess.length > 0) {
+      this.ExportExcel(this.importdataProcess, 'ErrorList', true);
     }
   }
 
@@ -131,9 +127,9 @@ export class ExcelService {
 
   //TODO(Need to apply condtion for bulk request)
   BulkOperationProcess(bulkData: any[]): Observable<any> {
-    this.ImportdataProcess = bulkData;
-    this.bulkOperationRe = [];
-    this.bulkRequest.Requests = this.bulkOperationRe;
+    this.importdataProcess = bulkData;
+    this.bulkOperationRequest = [];
+    this.bulkRequest.Requests = this.bulkOperationRequest;
     for (let index = 0; index < bulkData.length; index++) {
       let propertyData = bulkData[index][0]['Child Property'];
 
@@ -144,32 +140,30 @@ export class ExcelService {
           v1.Id = guid;
           v1.Headers = { 'UserId': '1' };
           v1.Method = HttpMethod[HttpMethod.Post];
-          v1.Url = 'https://localhost:53856/api/v1/propertyInfo';//'https://loyalty.dev15v2.dev.local/loyalty.propertyinfoapi';// 'https://localhost:53856/api/v1/propertyInfo'//TODO
+          v1.Url ='https://loyalty.dev15v2.dev.local/loyalty.propertyinfoapi/api/v1/propertyInfo';//TODO
           v1.Body = this.GetDataPropertyBody(bulkData[index][index1], guid);
-          this.ImportdataProcess[index][index1]['CorrelationId'] = guid;
+          this.importdataProcess[index][index1]['CorrelationId'] = guid;
           this.bulkRequest.Requests.push(v1);
         }
       }
     }
 
     //Creating Printer bulk request
-    this.bulkRequest.Requests = this.bulkOperationRe;
+    this.bulkRequest.Requests = this.bulkOperationRequest;
     let v1 = new BulkOperationRequest();
     const guid = crypto.randomUUID();
     v1.Id = guid;
     v1.Headers = { 'UserId': '1' };
     v1.Method = HttpMethod[HttpMethod.Post];
-    v1.Url = 'https://localhost:53848/api/v1/Printer'//TODO
+    v1.Url = 'https://loyalty.dev15v2.dev.local/loyalty.backendapiapi/v1/Printer'//TODO
     v1.Body = this.GetDataBody(bulkData[1], guid);
-    this.ImportdataProcess[1]['CorrelationId'] = guid;
+    this.importdataProcess[1]['CorrelationId'] = guid;
     this.bulkRequest.Requests.push(v1);
     console.log(this.bulkRequest);
 
-
     //Sending to Management API
-    console.debug('Data which will import' + JSON.stringify(this.ImportdataProcess));
 
-    return this.bulkService.BulkOperationProcess(this.bulkRequest);
+    return this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
   }
 
   GetDataPropertyBody(data: any, guildid: string): Property | undefined {

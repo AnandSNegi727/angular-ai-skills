@@ -1,41 +1,3 @@
-<!-- <div>
-  <at-file-uploader id="ate-fileuploader-config" [config]="fileUploaderConfig"
-    (handleEvents)="handleFileUploaderEvents($event)">
-  </at-file-uploader>
-  <mat-spinner class="loading-indicator" id="spinner" *ngIf="isFileUploading"></mat-spinner>
-  <br>
-  <br>
-  <at-button type="raised" color="primary" (handleClick)="ExportData()" id="btnGetComps">Export</at-button>
-  <br>
-  <br>
-  <at-button type="raised" color="primary" (handleClick)="ImportData()" id="btnGetComps">Import</at-button>
-  <br>
-  <div>
-
-
-
-   <span *ngIf="isFileUploading1">{{loadPercentage}}</span>
-  <mat-progress-bar *ngIf="isFileUploading1"  mode="determinate" [value]="loadPercentage" (animationEnd)="ProgressLoad()" color="accent">
-  </mat-progress-bar>
-
-    <mat-spinner class="loading-indicator" id="spinner2" *ngIf="isFileUploading1"></mat-spinner>
-
-  </div>
-  <br>
-  <br>
-  <at-button type="raised" color="primary" (handleClick)="clearl()" id="btnGetComps">Clearinterval</at-button>
-
-  <br>
-
-  <at-button type="raised" color="primary" *ngIf="IsErrorExist" (handleClick)="DownloadError()"
-    id="btnGetComps">Download Error</at-button>
-</div>
-
-
-<br>
-<br> -->
-
-
 <div>
   <table class="demo-full-width gfg">
     <tr>
@@ -44,11 +6,10 @@
       <mat-select multiple (selectionChange)="EventFired($event)">
         <mat-option  value="Property">Property</mat-option>
         <mat-option  value="Printer">Printer</mat-option>
-
       </mat-select>
       </td>
       <td >
-        <at-button type="raised" color="primary" (handleClick)="ExportData()" id="btnGetComps">Export</at-button>
+        <at-button type="raised" color="primary" (handleClick)="ExportData()" id="btnExport">Export</at-button>
         <mat-spinner class="loading-indicator" id="spinner" *ngIf="isExportDone"></mat-spinner>
       </td>
     </tr>
@@ -60,21 +21,17 @@
         <mat-spinner class="loading-indicator" id="spinner" *ngIf="isFileUploading"></mat-spinner>
       </td>
       <td >
-        <at-button type="raised" color="primary" (handleClick)="ImportData()" id="btnGetComps">Import</at-button>
+        <at-button type="raised" color="primary" (handleClick)="ImportData()" id="btnImport">Import</at-button>
       </td>
     </tr>
 
     <tr>
-      <mat-spinner class="loading-indicator" id="spinner2" *ngIf="isFileUploading1"></mat-spinner>
+      <mat-spinner class="loading-indicator" id="spinner2" *ngIf="isFileImportDone"></mat-spinner>
     </tr>
 
     <tr class="traligh">
-      <at-button type="raised" color="primary" *ngIf="IsErrorExist" (handleClick)="DownloadError()"
-      id="btnGetComps">Download Error</at-button>
+      <at-button type="raised" color="primary" *ngIf="isErrorExist" (handleClick)="DownloadError()"
+      id="btnDownloadError">Download Error</at-button>
     </tr>
   </table>
-
 </div>
-
-
-
