@@ -1,16 +1,18 @@
 <div>
-  <table class="table-full-width tableborder">
+
+  <mat-spinner class="loading-indicator" id="spinner" *ngIf="!showUI"></mat-spinner>
+
+  <table *ngIf="showUI" class="table-full-width tableborder">
     <tr>
       <td>
-      <mat-label>Configuration</mat-label>
-      <mat-select multiple (selectionChange)="EventFired($event)">
-        <mat-option  value="Property">Property</mat-option>
-        <mat-option  value="Printer">Printer</mat-option>
-      </mat-select>
+      <at-dropdown
+      id="select-location"
+      (handleEvents)="handleLocationChange($event)"
+      [config]="locationDropdownConfig"></at-dropdown>
       </td>
       <td >
         <at-button type="raised" color="primary" (handleClick)="ExportData()" id="btnExport">Export</at-button>
-        <mat-spinner class="loading-indicator" id="spinner" *ngIf="isExportDone"></mat-spinner>
+        <mat-spinner class="loading-indicator" id="spinnerexport" *ngIf="isExportDone"></mat-spinner>
       </td>
     </tr>
     <tr>
@@ -18,7 +20,7 @@
         <at-file-uploader id="ate-fileuploader-config" [config]="fileUploaderConfig"
           (handleEvents)="HandleFileUploaderEvents($event)">
         </at-file-uploader>
-        <mat-spinner class="loading-indicator" id="spinner" *ngIf="isFileUploading"></mat-spinner>
+        <mat-spinner class="loading-indicator" id="spinnerupload" *ngIf="isFileUploading"></mat-spinner>
       </td>
       <td >
         <at-button type="raised" color="primary" (handleClick)="ImportData()" id="btnImport">Import</at-button>
@@ -26,7 +28,7 @@
     </tr>
 
     <tr>
-      <mat-spinner class="loading-indicator" id="spinner2" *ngIf="isFileImportDone"></mat-spinner>
+      <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="isFileImportDone"></mat-spinner>
     </tr>
 
     <tr class="traligh">

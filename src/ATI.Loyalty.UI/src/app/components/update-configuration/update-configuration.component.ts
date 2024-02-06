@@ -1,14 +1,17 @@
 import { Component } from '@angular/core';
 import { IFileUploadConfig } from '@aristocrat/components/molecules/file-uploader';
 import * as XLSX from 'xlsx';
-import { CompService } from 'src/app/services/comp.service';
 import { ExcelService } from 'src/app/services/excel.service';
 import { PrinterService } from 'src/app/services/printer.service';
 import { lastValueFrom } from 'rxjs';
 import { PropertyService } from 'src/app/services/property.service';
 import { BulkOperationService } from 'src/app/services/bulk-operation.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
+import { HttpErrorResponse} from '@angular/common/http';
+
+import * as jsonConfigListData from 'src/assets/configurationlist.json'
+import * as jsonfiluploadConfigData from 'src/assets/fileuploadconfig.json'
+import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dropdown';
 
 @Component({
   selector: 'app-update-configuration',
@@ -16,7 +19,13 @@ import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
   styleUrls: ['./update-configuration.component.css']
 })
 export class UpdateConfigurationComponent {
-
+locationDropdownConfig: IDropdownConfig;
+handleLocationChange(event: IDropdownEvent) {
+this.configureselection = [];
+this.configureselection.push(event.data.value);
+}
+  confgiList: any = jsonConfigListData;
+  ddlconfgiList: any = jsonfiluploadConfigData;
   configureselection: any[] = [];
   isExportDone: boolean = false;
   isFileImportDone: boolean = false;
@@ -24,16 +33,7 @@ export class UpdateConfigurationComponent {
   uploadedFile: File;
   arrayBuffer: any;
   isFileUploading: boolean = false;
-  fileUploaderConfig: IFileUploadConfig = {
-    backgroundColor: "#17a2b8",
-    fileUploadText: "Select",
-    seperatorText: "",
-    supportedFiles: ".xlsx",
-    supportedFileText: "Excel File(.xlsx)",
-    uploadBtnText: "Upload",
-    borderColor: "#17a2b8",
-    isExtended: true
-  };
+  fileUploaderConfig: IFileUploadConfig;
   UploadedFileData: any[] = [];
   ExportedData: any[] = [];
   errorList: any[] = [];
@@ -41,39 +41,56 @@ export class UpdateConfigurationComponent {
   messagetodisplay: string;
   progresscount: number = 0;
   isErrorExist: boolean = false;
+  showUI: boolean = false;
+  configurationName: any[] = []
 
-  EventFired(datachnage: any) {
-    this.configureselection = [];
-    this.configureselection.push(datachnage.value);
-    console.log(this.configureselection);
-  }
-
-  constructor(private compService: CompService,
-    private excelService: ExcelService,
+  constructor(private excelService: ExcelService,
     private printerService: PrinterService,
     private propertyService: PropertyService,
     private bulkOperationService: BulkOperationService,
     private snackbar: MatSnackBar) {
   }
 
+
+  public ngOnInit(): void {
+    this.locationDropdownConfig={
+      placeholder: 'Configuration',
+      valueSelector: {
+        viewValue: 'name',
+        value: 'value'
+      },
+      list: this.confgiList.configurations,
+      multiple:true
+    }
+    this.fileUploaderConfig = {
+      backgroundColor: this.ddlconfgiList.backgroundColor,
+      fileUploadText: this.ddlconfgiList.fileUploadText,
+      seperatorText: "",
+      supportedFiles: this.ddlconfgiList.supportedFiles,
+      supportedFileText: this.ddlconfgiList.supportedFileText,
+      uploadBtnText: this.ddlconfgiList.uploadBtnText,
+      borderColor: this.ddlconfgiList.borderColor,
+      isExtended: true
+    }
+    for (let index = 0; index < this.confgiList.configurations.length; index++) {
+      let config: any = { Name: this.confgiList.configurations[index].name, Value: this.confgiList.configurations[index].value };
+      this.configurationName.push(config);
+    }
+    this.showUI = true;
+  }
+
   ProgressLoad(): void {
     if (this.loadPercentage == 100) {
-      console.log('Item loaded');
-
-      this.isFileImportDone = false;
+            this.isFileImportDone = false;
     }
     else {
-      //console.log('Loading' + this.loadPercentage + '% completed');
+      //TODO
     }
   }
 
   HandleFileUploaderEvents(event: any) {
     this.isFileUploading = true;
-    console.log(this.isFileUploading);
-    console.log('before setting file');
     this.uploadedFile = event[0];
-    console.log('after setting file');
-    console.log(this.isFileUploading);
     if (this.uploadedFile) {
       this.ReadFile();
     }
@@ -95,45 +112,32 @@ export class UpdateConfigurationComponent {
       for (let index = 0; index < workbook.SheetNames.length; index++) {
         var first_sheet_name = workbook.SheetNames[index];
         var worksheet = workbook.Sheets[first_sheet_name];
-        //console.log(XLSX.utils.sheet_to_json(worksheet, { raw: true }));
         this.UploadedFileData.push(XLSX.utils.sheet_to_json(worksheet, { raw: true }));
         console.debug(this.UploadedFileData);
         this.isFileUploading = false;
       }
     }
   }
-  getComps() {
-    this.compService.getCompItems()
-      .subscribe((res: any) => {
-        console.log(res);
-      });
-  }
-
 
   async ExportData() {
     this.snackbar.dismiss();
     this.isExportDone = true;
     this.ExportedData = [];
-    console.log(this.configureselection)
     if (this.configureselection[0] != undefined && this.configureselection[0] != null && this.configureselection[0].length > 0) {
       for (let index = 0; index < this.configureselection[0].length; index++) {
         let element = this.configureselection[0][index];
-        console.log(element)
         switch (element) {
           case 'Property':
             const propertyData = this.propertyService.GetAllProperty();
             const getAllProp = await lastValueFrom(propertyData).catch((error: HttpErrorResponse) => {
-              console.log('Error:' + error.message);
               this.isExportDone = false;
             });
-            console.log(getAllProp);
             let propertyResult: any = this.MapAPIResponse(getAllProp.result.single);
             this.ExportedData.push(propertyResult);
             break;
           case 'Printer':
             const printerData = await this.printerService.GetAllPrinter();
             const getallPrinter = await lastValueFrom(printerData).catch((error: HttpErrorResponse) => {
-              console.log('Error:' + error.message);
               this.isExportDone = false;
             });;
             let output: any = this.MapAPIResponse(getallPrinter.Result);
@@ -153,7 +157,6 @@ export class UpdateConfigurationComponent {
       this.snackbar.open('Please select Configuration', 'Close');
       this.isExportDone = false;
     }
-    console.log(this.ExportedData);
   }
 
 
@@ -216,14 +219,12 @@ export class UpdateConfigurationComponent {
         .subscribe
         (
           (res) => {
-            console.log(res.result.single.responses[0].body);
             let bulkidprocess: string = res.result.single.responses[0].body.bulkId;
             if (bulkidprocess != null) {
               this.CallGetBulkOperation(bulkidprocess);
             }
-          }, (error:HttpErrorResponse) => { this.isFileImportDone = false; console.log('Somthing went wrong: ' +error.message) });
+          }, (error: HttpErrorResponse) => { this.isFileImportDone = false; console.log('Somthing went wrong: ' + error.message) });
     }
-
   }
 
 
@@ -236,8 +237,6 @@ export class UpdateConfigurationComponent {
             this.bulkOperationService.GetBulkOperationDetail(bulkidprocess)
               .subscribe(
                 (r1: any) => {
-                  console.log('Bulk id response ' + JSON.stringify(r1.result.single.responses)
-                  );
 
                   if (r1.result.single.responses[0].body.BulkStatus == 'Done') {
                     this.isFileImportDone = false;
