@@ -29,7 +29,7 @@ export const environment = {
   isSideNav: true,
   language: localStorage.getItem('language') || 'en-US',
   token:'',
-  web_api_url:'https://loyalty.dev15v2.dev.local/loyalty.backendapi',
+  web_api_url:'https://loyalty.dev15v2.dev.local',
   web_api_version:'v1',
   web_eapi_url:''
 };

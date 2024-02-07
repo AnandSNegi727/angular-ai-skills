@@ -15,4 +15,5 @@ export class OutletTypeService extends BaseApiService {
     return this.getAll<OutletType[]>();
   }
 
+
 }

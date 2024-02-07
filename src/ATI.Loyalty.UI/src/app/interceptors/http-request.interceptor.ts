@@ -24,8 +24,6 @@ export class HttpRequestInterceptor implements HttpInterceptor {
       headers: request.headers.set('Authorization', `Bearer ${this.userToken}`)
     });
     return next.handle(modifiedReq).pipe(catchError((error: HttpErrorResponse) => {
-
-      debugger;
       if (isDevMode()) {
         let errorMsg = '';
         if (error.error instanceof ErrorEvent) {
@@ -39,6 +37,5 @@ export class HttpRequestInterceptor implements HttpInterceptor {
       }
       return throwError(error);
     }));
-    
   }
 }

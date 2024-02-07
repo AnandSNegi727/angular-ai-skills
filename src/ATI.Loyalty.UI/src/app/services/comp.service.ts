@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 export class CompService extends BaseApiService{
 
   constructor(private httpClient: HttpClient) {
-    super('Comp', httpClient);
+    super('Comp','loyalty.backendapi', httpClient);
   }
 
   getCompItems():Observable<any>{

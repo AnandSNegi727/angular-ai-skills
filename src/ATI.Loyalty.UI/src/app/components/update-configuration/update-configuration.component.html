@@ -1,8 +1,39 @@
 <div>
-  <at-file-uploader id="ate-fileuploader-config" [config]="fileUploaderConfig" (handleEvents)="handleFileUploaderEvents($event)">
-  </at-file-uploader>
-  <mat-spinner class="loading-indicator" id="spinner" *ngIf="isFileUploading"></mat-spinner>
 
-  <at-button type="raised" color="primary" (handleClick)="getComps()" id="btnGetComps">{{getCompButtonName}}</at-button>
+  <mat-spinner class="loading-indicator" id="spinner" *ngIf="!showUI"></mat-spinner>
+
+  <table *ngIf="showUI" class="table-full-width tableborder">
+    <tr>
+      <td>
+      <at-dropdown
+      id="select-location"
+      (handleEvents)="handleLocationChange($event)"
+      [config]="locationDropdownConfig"></at-dropdown>
+      </td>
+      <td >
+        <at-button type="raised" color="primary" (handleClick)="ExportData()" id="btnExport">Export</at-button>
+        <mat-spinner class="loading-indicator" id="spinnerexport" *ngIf="isExportDone"></mat-spinner>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <at-file-uploader id="ate-fileuploader-config" [config]="fileUploaderConfig"
+          (handleEvents)="HandleFileUploaderEvents($event)">
+        </at-file-uploader>
+        <mat-spinner class="loading-indicator" id="spinnerupload" *ngIf="isFileUploading"></mat-spinner>
+      </td>
+      <td >
+        <at-button type="raised" color="primary" (handleClick)="ImportData()" id="btnImport">Import</at-button>
+      </td>
+    </tr>
+
+    <tr>
+      <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="isFileImportDone"></mat-spinner>
+    </tr>
+
+    <tr class="traligh">
+      <at-button type="raised" color="primary" *ngIf="isErrorExist" (handleClick)="DownloadError()"
+      id="btnDownloadError">Download Error</at-button>
+    </tr>
+  </table>
 </div>
-  
