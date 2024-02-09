@@ -44,7 +44,7 @@ this.configureselection.push(event.data.value);
   showUI: boolean = false;
   configurationName: any[] = []
 
-  constructor(private excelService: ExcelService,
+  constructor(public excelService: ExcelService,
     private printerService: PrinterService,
     private propertyService: PropertyService,
     private bulkOperationService: BulkOperationService,
@@ -110,13 +110,21 @@ this.configureselection.push(event.data.value);
       var bstr = arr.join("");
       var workbook = XLSX.read(bstr, { type: "binary" });
       for (let index = 0; index < workbook.SheetNames.length; index++) {
-        var first_sheet_name = workbook.SheetNames[index];
-        var worksheet = workbook.Sheets[first_sheet_name];
-        this.UploadedFileData.push(XLSX.utils.sheet_to_json(worksheet, { raw: true }));
+        var sheetname = workbook.SheetNames[index];
+        var worksheet = workbook.Sheets[sheetname];
+        let sheettojsondata: any = XLSX.utils.sheet_to_json(worksheet, { raw: true});
+        this.UploadedFileData.push({ 'Data': sheettojsondata, 'DataCount': sheettojsondata.length, 'Order': this.GetOrderFromData(sheetname) });
         console.debug(this.UploadedFileData);
         this.isFileUploading = false;
       }
     }
+  }
+  GetOrderFromData(sheetname: string): number {
+    let orderdetail: any = this.confgiList.configurations.find((x: any) => x.sheetname == sheetname);
+    if (orderdetail != undefined && orderdetail != null) {
+      return orderdetail.order;
+    }
+    return 1;
   }
 
   async ExportData() {
@@ -214,63 +222,12 @@ this.configureselection.push(event.data.value);
       this.snackbar.open('Please choose file to import', 'Close', { duration: 3000 })
     }
     else {
-      this.isFileImportDone = true;
-      this.excelService.BulkOperationProcess(this.UploadedFileData)
-        .subscribe
-        (
-          (res) => {
-            let bulkidprocess: string = res.result.single.responses[0].body.bulkId;
-            if (bulkidprocess != null) {
-              this.CallGetBulkOperation(bulkidprocess);
-            }
-          }, (error: HttpErrorResponse) => { this.isFileImportDone = false; console.log('Somthing went wrong: ' + error.message) });
-    }
-  }
-
-
-  private CallGetBulkOperation(bulkidprocess: string) {
-    if (this.isFileImportDone) {
-      if (!this.intervalid) {
-        this.intervalid = setInterval(() => {
-
-          if (this.loadPercentage < 100) {
-            this.bulkOperationService.GetBulkOperationDetail(bulkidprocess)
-              .subscribe(
-                (r1: any) => {
-
-                  if (r1.result.single.responses[0].body.BulkStatus == 'Done') {
-                    this.isFileImportDone = false;
-                    clearInterval(this.intervalid);
-
-                    for (let index = 0; index < r1.result.single.responses.length; index++) {
-                      let element = r1.result.single.responses[index];
-                      if (element.body.errors != null && element.body.errors.length > 0) {
-                        this.isErrorExist = true;
-                        this.messagetodisplay = 'Saved successfully with errors!'
-
-                        this.errorList.push({ RequestCoorelationid: element.id, exception: element.body.errors[0].message == null ? element.body.errors[0].detail : element.body.errors[0].message })
-                      }
-                      else if (element.body.success == true) {
-                        this.messagetodisplay = this.messagetodisplay == '' ? 'Saved successfully!' : this.messagetodisplay;
-                      }
-                    }
-                    this.snackbar.open(this.messagetodisplay, 'close');
-                  }
-
-                }
-              );
-          }
-          else {
-            clearInterval(this.intervalid);
-          }
-        }, 5000);
-      }
+      this.excelService.showloader = true;
+      this.excelService.BulkOperationProcess(this.UploadedFileData);
     }
   }
 
   DownloadError() {
-    console.info('Download error logic comes here');
     this.excelService.ExportErrorExcel(this.errorList);
-
   }
 }

@@ -16,8 +16,9 @@ table {
 th, td {
   width:650px;
   text-align:center;
-  border:1px solid black;
+  border:1px solid;
   padding:5px
-
 }
-
+.example-card {
+  max-width: 800px;
+}
