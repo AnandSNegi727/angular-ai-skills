@@ -2,11 +2,27 @@
     "configurations": [
       {
         "name":"Property",
-        "value": "Property"
+        "value": "Property",
+        "sheetname":"Configure Property",
+        "order":1
       },
       {
         "name":"Printer",
-        "value": "Printer"
+        "value": "Printer",
+        "sheetname":"Printer",
+        "order":2
+      },
+      {
+        "name":"Outlet",
+        "value": "Outlet",
+        "sheetname":"Outlet",
+        "order":3
+      },
+      {
+        "name":"Outlet Type",
+        "value": "Outlet Type",
+        "sheetname":"Outlet types",
+        "order":1
       }
     ]
   }

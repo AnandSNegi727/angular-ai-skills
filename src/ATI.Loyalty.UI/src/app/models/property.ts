@@ -29,10 +29,5 @@ export class Property {
   correlationid?:string;
   ErrorMessage?:string;
   IsEdit?:boolean
-}
-
-export class Extension
-{
-  Name:string;
-  Value:string;
+  Extensions:any[]=[];
 }

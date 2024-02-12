@@ -3,9 +3,10 @@ import * as XLSX from 'xlsx';
 import { BulkOperationRequest, BulkRequest, HttpMethod } from '../models/bulk-request';
 import { BulkOperationService } from './bulk-operation.service';
 import { Property } from '../models/property';
-import { Observable } from 'rxjs';
+import { Observable, lastValueFrom } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
+import { MatSnackBar } from '@angular/material/snack-bar';
 const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
 const EXCEL_EXTENSION = '.xlsx';
 
@@ -20,9 +21,14 @@ export class ExcelService {
   requestbody: any[] = [];
   bulkRequest: BulkRequest = new BulkRequest();
   bulkOperationRequest: BulkOperationRequest[] = [];
-  importdataProcess: any = [];
+  showloader: boolean = false;
+  IsErrorExist: boolean = false;
+  intervalid: any;
+  iscorelationuse: boolean = true;//TODO
+  errorList: any[] = [];
+  ImportdataProcess: any = [];
 
-  constructor(private bulkOperationService: BulkOperationService, private http: HttpClient) { }
+  constructor(private bulkOperationService: BulkOperationService, private http: HttpClient,private _snackBar: MatSnackBar) { }
 
   ExportExcel(json: any[], excelFileName: string, IsErrorExist: boolean): void {
     const workbook = XLSX.utils.book_new();
@@ -67,23 +73,23 @@ export class ExcelService {
     console.log('Request list ' + JSON.stringify(this.bulkRequest.Requests));
     for (let index = 0; index < json.length; index++) {
       let a1: any = json[index].RequestCoorelationid;
-      for (let index2 = 0; index2 < this.importdataProcess.length; index2++) {
-        let element = this.importdataProcess[index2];
+      for (let index2 = 0; index2 < this.ImportdataProcess.length; index2++) {
+        let element = this.ImportdataProcess[index2];
         for (let index3 = 0; index3 < element.length; index3++) {
           let element2 = element[index3];
           if (element2.CorrelationId == a1) {
             element2.CorrelationId = null;
-            this.importdataProcess[index2][index3]['Exception'] = json[index].exception
+            this.ImportdataProcess[index2][index3]['Exception'] = json[index].exception
           }
         }
       }
     }
-    this.importdataProcess.forEach((element: any) => {
+    this.ImportdataProcess.forEach((element: any) => {
       element.forEach((a1: any) => { delete a1.CorrelationId })
     });
-    console.log(this.importdataProcess);
-    if (this.importdataProcess.length > 0) {
-      this.ExportExcel(this.importdataProcess, 'ErrorList', true);
+    console.log(this.ImportdataProcess);
+    if (this.ImportdataProcess.length > 0) {
+      this.ExportExcel(this.ImportdataProcess, 'ErrorList', true);
     }
   }
 
@@ -126,46 +132,166 @@ export class ExcelService {
   }
 
   //TODO(Need to apply condtion for bulk request)
-  BulkOperationProcess(bulkData: any[]): Observable<any> {
-    this.importdataProcess = bulkData;
+  BulkOperationProcess(bulkData: any[]) {
+    this.ImportdataProcess = bulkData;
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = this.bulkOperationRequest;
-    for (let index = 0; index < bulkData.length; index++) {
-      let propertyData = bulkData[index][0]['Child Property'];
 
-      if (propertyData != null) {//Creating Property bulk Request
-        for (let index1 = 0; index1 < bulkData[index].length; index1++) {
-          let v1 = new BulkOperationRequest();
-          const guid = crypto.randomUUID();
-          v1.Id = guid;
-          v1.Headers = { 'UserId': '1' };
-          v1.Method = HttpMethod[HttpMethod.Post];
-          v1.Url ='https://loyalty.dev15v2.dev.local/loyalty.propertyinfoapi/api/v1/propertyInfo';//TODO
-          v1.Body = this.GetDataPropertyBody(bulkData[index][index1], guid);
-          this.importdataProcess[index][index1]['CorrelationId'] = guid;
-          this.bulkRequest.Requests.push(v1);
+    //Order bulk data
+    bulkData.sort((a, b) => a.Order - b.Order);
+
+    if (bulkData.filter((x: any) => x.Order == 1).length > 0)//Process order 1 data
+    {
+      this.ProcessFirstOrderData(bulkData);
+    }
+    else if (bulkData.filter((x: any) => x.Order == 2).length > 0)//Process order 2 data
+    {
+      this.ProcessSecondOrderData(bulkData);
+    }
+    else if (bulkData.filter((x: any) => x.Order == 3).length > 0)//Process order 3 data
+    {
+      this.ProcessThirdOrderData(bulkData);
+    }
+    else if (bulkData.filter((x: any) => x.Order == 4).length > 0)//Process order 4 data
+    {
+      this.ProcessFourthOrderData(bulkData);
+    }
+    else if (bulkData.filter((x: any) => x.Order == 5).length > 0)//Process order 5 data
+    {
+      this.ProcessFifthOrderData(bulkData);
+    }
+  }
+
+  GetDataBody(data: any, guildidnew: string): object | undefined {
+    let d2: any = this.CustomMap(data, (r1: any) => ({
+      PrinterPath: r1['Printer Path'],
+      PropertyID: r1['Property ID'],
+      propertyCode: 'PS'
+    }));
+    return d2;
+  }
+
+  //Custom Mapper
+  CustomMap<T, K>(array: T[], transform: (item: T) => K): K[] {
+    const result: K[] = [];
+    for (const item of array) {
+      const transformedItem = transform(item);
+      if (transformedItem !== null && transformedItem !== undefined) {
+        result.push(transformedItem);
+      }
+    }
+    return result;
+  }
+
+  async ProcessFirstOrderData(bulkData: any[]) {
+    let filterOrderFirstData = bulkData.filter((x: any) => x.Order == 1);
+    if (filterOrderFirstData.length > 0) {
+      for (let index = 0; index < filterOrderFirstData.length; index++) {
+        let propertyData = filterOrderFirstData[index].Data.find((x: any) => x['Child Property'] != undefined);//Property Post/Put/Delete
+        if (propertyData != undefined && propertyData != null) {
+          for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {
+            if (filterOrderFirstData[index].Data[index1]['Add/Update'] != '' && filterOrderFirstData[index].Data[index1]['Add/Update'] == true) {
+              let v1 = new BulkOperationRequest();
+              const guid = crypto.randomUUID();
+              v1.Id = guid;
+              v1.Headers = { 'UserId': '1' };
+              v1.Method = filterOrderFirstData[index].Data[index1].Id == undefined || filterOrderFirstData[index].Data[index1].Id === '' ? HttpMethod[HttpMethod.Post] : HttpMethod[HttpMethod.Put];
+              v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyInfo`;
+              v1.Body = this.GetDataPropertyBody(filterOrderFirstData[index].Data[index1], guid);
+              if (this.ImportdataProcess[index] != undefined) { this.ImportdataProcess[index].Data[index1]['CorrelationId'] = guid; }
+              this.bulkRequest.Requests.push(v1);
+            }
+          }
+        }
+        else if (filterOrderFirstData[index].Data.find((x: any) => x['Outlet Type'] != undefined)) { //Outlet type Post/Put/Delete
+          for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {
+            if (filterOrderFirstData[index].Data[index1]['Add/Update'] == true) {
+              let v1 = new BulkOperationRequest();
+              const guid = crypto.randomUUID();
+              v1.Id = guid;
+              v1.Headers = { 'UserId': '1' };
+              v1.Method = filterOrderFirstData[index].Data[index1].ID == undefined || filterOrderFirstData[index].Data[index1].ID === '' ? HttpMethod[HttpMethod.Post] : HttpMethod[HttpMethod.Put];
+              v1.Url = v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}outlettype`;
+              v1.Body = this.GetOutletType(filterOrderFirstData[index].Data[index1], guid);
+              if (this.ImportdataProcess[index] != undefined) { this.ImportdataProcess[index].Data[index1]['CorrelationId'] = guid; }
+              this.bulkRequest.Requests.push(v1);
+            }
+          }
+        }
+        else if (filterOrderFirstData[index].Data.find((x: any) => x['Function Name'] != undefined)){
+          //TODO-Func Auth code goes here
+        }
+        else if (filterOrderFirstData[index].Data.find((x: any) => x['Tier Name'] != undefined)){
+          //TODO -Configure Tier code goes here
+        }
+        else if (filterOrderFirstData[index].Data.find((x: any) => x['ConfigCode'] != undefined)){
+          //TODO -ConfigCode code goes here
+        }
+        else if (filterOrderFirstData[index].Data.find((x: any) => x['Configure Enrollment Defaults'] != undefined)){
+          //TODO -Configure Enrollment Defaults code goes here
+        }
+        else if (filterOrderFirstData[index].Data.find((x: any) => x['Configure Duplicate Criteria'] != undefined)){
+          //TODO -Configure Duplicate Criteria code goes here
+        }
+        else if (filterOrderFirstData[index].Data.find((x: any) => x['Identification Type'] != undefined)){
+          //TODO -Configure Identification code goes here
         }
       }
     }
 
-    //Creating Printer bulk request
-    this.bulkRequest.Requests = this.bulkOperationRequest;
-    let v1 = new BulkOperationRequest();
-    const guid = crypto.randomUUID();
-    v1.Id = guid;
-    v1.Headers = { 'UserId': '1' };
-    v1.Method = HttpMethod[HttpMethod.Post];
-    v1.Url = 'https://loyalty.dev15v2.dev.local/loyalty.backendapiapi/v1/Printer'//TODO
-    v1.Body = this.GetDataBody(bulkData[1], guid);
-    this.importdataProcess[1]['CorrelationId'] = guid;
-    this.bulkRequest.Requests.push(v1);
-    console.log(this.bulkRequest);
+    const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
+    const bulkResult = await lastValueFrom(bulkProcessDataResponse);
+    let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
+    this.intervalid = setInterval((x: any) => {
+      this.CheckFirstOrderDataProgress(bulkidprocess, bulkData);
+    }, 5000);
 
-    //Sending to Management API
+  }
+  private async CheckFirstOrderDataProgress(bulkidprocess: string, data: any) {
+    const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
+    const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail);
+    if (bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
+      clearInterval(this.intervalid);
+      this.SeedErrorData(bulkOpDetailResult);
+      if (data.find((x: any) => x.Order == 2) != undefined) {
+        this.ProcessSecondOrderData(data)
+      }
+      else if (data.find((x: any) => x.Order == 3) != undefined) {
+        this.ProcessThirdOrderData(data)
+      }
+      else if (data.find((x: any) => x.Order == 4) != undefined) {
+        this.ProcessFourthOrderData(data)
+      }
+      else if (data.find((x: any) => x.Order == 5) != undefined) {
+        this.ProcessFifthOrderData(data)
+      }
+      else {
+        this.showloader = false;
+        if (this.errorList.length > 0) {
+          console.log(this.errorList)
+          this.IsErrorExist = true;
+          this._snackBar.open('Saved successfully with error', 'Close', { duration: 3000 })
 
-    return this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
+        }
+        else {
+          this._snackBar.open('Saved successfully', 'Close', { duration: 3000 })
+        }
+      }
+    }
   }
 
+  ProcessSecondOrderData(bulkData: any[]) {
+    //TODO
+  }
+  ProcessThirdOrderData(bulkData: any[]) {
+    //TODO
+  }
+  ProcessFourthOrderData(bulkData: any[]) {
+    //TODO
+  }
+  ProcessFifthOrderData(bulkData: any[]) {
+    //TODO
+  }
   GetDataPropertyBody(data: any, guildid: string): Property | undefined {
     console.info('Property request Mapping')
     let propertyInstance: Property = new Property();
@@ -194,29 +320,37 @@ export class ExcelService {
     propertyInstance.DayLightSavingEnabled = data['Enable Daylight Savings'];
     propertyInstance.TimeZoneDiff = data.TimeZoneDiff;
     propertyInstance.UniversalPromoMethod = data.UniversalPromoMethod
-    propertyInstance.correlationid = guildid;
+    propertyInstance.Extensions = [{ "name": "UniqueIdentifier", "type": "stringType", "value": guildid }]
     return propertyInstance;
   }
-
-
-  GetDataBody(data: any, guildidnew: string): object | undefined {
-    let d2: any = this.CustomMap(data, (r1: any) => ({
-      PrinterPath: r1['Printer Path'],
-      PropertyID: r1['Property ID'],
-      propertyCode: 'PS'
-    }));
+  GetOutletType(data: any, guildid: string) {
+    let d2: any = {
+      OutletType: data['Outlet Type'],
+      OutletTypeDesc: data['Description'],
+      Active: data['Active'],
+      External: data['External'],
+      Freeplay: data['Freeplay'],
+      Extensions: [{ "name": "UniqueIdentifier", "type": "stringType", "value": guildid }]
+    }
     return d2;
   }
-
-  //Custom Mapper
-  CustomMap<T, K>(array: T[], transform: (item: T) => K): K[] {
-    const result: K[] = [];
-    for (const item of array) {
-      const transformedItem = transform(item);
-      if (transformedItem !== null && transformedItem !== undefined) {
-        result.push(transformedItem);
+  SeedErrorData(errorData: any) {
+    for (let index = 0; index < errorData.result.single.responses.length; index++) {
+      let element = errorData.result.single.responses[index];
+      if (element.body.errors != null && element.body.errors.length > 0) {
+        if (this.iscorelationuse) {
+          this.errorList.push({
+            RequestCoorelationid: element.id, exception:
+              element.body.errors[0].message == null ?
+                element.body.errors[0].detail : element.body.errors[0].message
+          })
+        }
+        else {
+          this.errorList.push({ RequestCoorelationid: element.body.errors[0].detail, exception: element.body.errors[0].message })
+        }
+      }
+      else if (element.body.success == true) {
       }
     }
-    return result;
   }
 }

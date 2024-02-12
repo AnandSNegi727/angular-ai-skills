@@ -1,8 +1,8 @@
 {
-      "backgroundColor":"#17a2b8",
-      "fileUploadText": "Select",
-      "supportedFiles": ".xlsx",
-      "supportedFileText":"Excel File(.xlsx)",
-      "uploadBtnText":"Upload",
-      "borderColor":"#17a2b8"
+  "backgroundColor":"",
+  "fileUploadText": "",
+  "supportedFiles": ".xlsx",
+  "supportedFileText":"Supported file type(.xlsx)",
+  "uploadBtnText":"Choose file",
+  "borderColor":"white"
 }

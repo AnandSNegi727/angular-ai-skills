@@ -31,7 +31,8 @@ export const environment = {
   token:'',
   web_api_url:'https://loyalty.dev15v2.dev.local',
   web_api_version:'v1',
-  web_eapi_url:''
+  web_propertyeapi_url:'/loyalty.propertyinfoapi/api/v1/',
+  web_backendeapi_url:'/loyalty.backendapi/api/v1/'
 };
 
 /*
