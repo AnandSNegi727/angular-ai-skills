@@ -7,10 +7,13 @@ import { Observable } from 'rxjs';
 })
 export class PropertyService extends BaseApiService {
     constructor(private httpClient: HttpClient) {
-      super("propertyinfo","loyalty.propertyinfoapi",httpClient);
+      super("","loyalty.propertyinfoapi",httpClient);
   }
 
   GetAllProperty(): Observable<any> {
-    return this.getAll();
+    return this.getAll("/propertyinfo");
+  }
+  GetAllOutlet(): Observable<any> {
+    return this.getAll("/outlet");
   }
 }

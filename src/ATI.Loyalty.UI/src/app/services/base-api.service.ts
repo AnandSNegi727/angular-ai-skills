@@ -4,12 +4,12 @@ import { environment } from 'src/environments/environment';
 
 export abstract class BaseApiService {
   readonly apiUrl: string;
-  readonly apiName:string;
+  readonly apiName: string;
   private readonly http: HttpClient;
 
-  constructor(apiUrl: string,apiname:string, httpClient: HttpClient) {
+  constructor(apiUrl: string, apiname: string, httpClient: HttpClient) {
     this.apiUrl = apiUrl;
-    this.apiName=apiname;
+    this.apiName = apiname;
     this.http = httpClient;
   }
 
@@ -17,7 +17,14 @@ export abstract class BaseApiService {
    * Gets full api url (hostname and actual api path like GET /api/samples)
    */
   get apiUrlFull() {
-    return `${environment.web_api_url}/${this.apiName}/api/${environment.web_api_version}/${this.apiUrl}`;
+    let url: string = '';
+    if (this.apiUrl != '') {
+      url = `${environment.web_api_url}/${this.apiName}/api/${environment.web_api_version}/${this.apiUrl}`
+    }
+    else {
+      url = `${environment.web_api_url}/${this.apiName}/api/${environment.web_api_version}`
+    }
+    return url;
   }
 
   /**

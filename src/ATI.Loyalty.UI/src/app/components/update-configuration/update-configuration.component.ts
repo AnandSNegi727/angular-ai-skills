@@ -36,11 +36,7 @@ this.configureselection.push(event.data.value);
   fileUploaderConfig: IFileUploadConfig;
   UploadedFileData: any[] = [];
   ExportedData: any[] = [];
-  errorList: any[] = [];
-  intervalid: any;
-  messagetodisplay: string;
   progresscount: number = 0;
-  isErrorExist: boolean = false;
   showUI: boolean = false;
   configurationName: any[] = []
 
@@ -151,13 +147,28 @@ this.configureselection.push(event.data.value);
             let output: any = this.MapAPIResponse(getallPrinter.Result);
             this.ExportedData.push(output);
             break;
+            case 'Outlet':
+              const outletData = await this.propertyService.GetAllOutlet();
+              const getalloutlet = await lastValueFrom(outletData).catch((error: HttpErrorResponse) => {
+                this.isExportDone = false;
+              });;
+              let result: any = this.MapAPIResponse(getalloutlet.result.single);
+              this.ExportedData.push(result);
+              break;
+            case 'Outlet Type':
+              const outlettypeData = await this.printerService.GetAllOutletType();
+              const getalloutlettype = await lastValueFrom(outlettypeData).catch((error: HttpErrorResponse) => {
+                this.isExportDone = false;
+              });;
+              let outlettyperesult: any = this.MapAPIResponse(getalloutlettype.Result);
+              this.ExportedData.push(outlettyperesult);
+              break;
           default:
             break;
         }
       }
       if (this.ExportedData.length > 0) {
         this.isExportDone = false;
-
         this.excelService.ExportExcel(this.ExportedData, 'ExportedData', false);
       }
     }
@@ -213,6 +224,37 @@ this.configureselection.push(event.data.value);
         IsEdit: false
       }))
     }
+    else if (dataJson.find((x: any) => x.posid != null))//Outlet Response
+    {
+      output = this.excelService.CustomMap(dataJson, (r1: any) => ({
+        Id: r1.id,
+        OutletName: r1.name,
+        OutletDesc: r1.description,
+        Posid: r1.posid,
+        Form: 'CompSlip',//TODO
+        Corpprop: r1.corpProp,
+        Printer: r1.printerPath,
+        Outlettype: r1.outletType,
+        Autosettlecomp: r1.autoSettle,
+        Active: r1.active,
+        IsEdit: false
+      }))
+    }
+    else if (dataJson.find((x: any) => x.OutletType != null))//Outlet type Response
+    {
+      output = this.excelService.CustomMap(dataJson, (r1: any) => ({
+        Id: r1.OutletTypeId,
+        OutletType: r1.OutletType,
+        OutletTypeDesc: r1.OutletTypeDesc,
+        External: r1.External,
+        Freeplay: r1.Freeplay,
+        Active: r1.Active,
+        IsEdit: false
+      }))
+    }
+    else {
+      //TODO
+    }
     return output;
   }
 
@@ -228,6 +270,6 @@ this.configureselection.push(event.data.value);
   }
 
   DownloadError() {
-    this.excelService.ExportErrorExcel(this.errorList);
+    this.excelService.ExportErrorExcel();
   }
 }

@@ -8,9 +8,12 @@ import { Observable } from 'rxjs';
 })
 export class PrinterService extends BaseApiService {
   constructor(private httpClient: HttpClient) {
-    super("Printer","loyalty.backendapi", httpClient);
+    super("","loyalty.backendapi", httpClient);
   }
   GetAllPrinter(): Observable<any> {
-    return this.getAll();
+    return this.getAll("/Printer");
+  }
+  GetAllOutletType(): Observable<any> {
+    return this.getAll("/OutletType");
   }
 }
