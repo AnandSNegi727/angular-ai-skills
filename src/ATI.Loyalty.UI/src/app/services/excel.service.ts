@@ -32,13 +32,13 @@ export class ExcelService {
 
   ExportExcel(json: any[], excelFileName: string, IsErrorExist: boolean): void {
     const workbook = XLSX.utils.book_new();
-    if (json.length > 0 && json[0].length != null && json[0].length != undefined) {
+    if (json.length > 0) {
       for (let index = 0; index < json.length; index++) {
-        const outboundWorksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(json[index]);
-        XLSX.utils.sheet_add_aoa(outboundWorksheet, this.Getheader(json[index], IsErrorExist));//TODO
+        const outboundWorksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(json[index].Data);
+        XLSX.utils.sheet_add_aoa(outboundWorksheet, this.Getheader(json[index].Data, IsErrorExist));//TODO
         //Starting in the second row to avoid overriding and skipping headers
-        XLSX.utils.sheet_add_json(outboundWorksheet, json[index], { origin: 'A2', skipHeader: true });
-        XLSX.utils.book_append_sheet(workbook, outboundWorksheet, this.GetSheetName(json, index));//TODO
+        XLSX.utils.sheet_add_json(outboundWorksheet, json[index].Data, { origin: 'A2', skipHeader: true });
+        XLSX.utils.book_append_sheet(workbook, outboundWorksheet,this.GetSheetName(json[index].Data,json[index].SheetName));
       }
     }
     else {
@@ -50,26 +50,8 @@ export class ExcelService {
     const excelBuffer: any = XLSX.writeFile(workbook, excelFileName + '_filename.xlsx');
   }
 
-  private GetSheetName(json: any[], index: number): string | undefined {
-    let sheetName: string = '';
-    json[index].forEach((x: any) => {
-      if (x['Corp Prop ID'] != null || x.CorpPropID != null) {
-        sheetName = 'Configure Property'
-      }
-      else if (x.PrinterID != undefined) {
-        sheetName = 'Printer'
-      }
-      else if (x.Posid != undefined) {
-        sheetName = 'Outlet'
-      }
-      else if (x.OutletType != undefined) {
-        sheetName = 'Outlet types'
-      }
-      else {
-        sheetName = 'Sheet' + index;
-      }
-    })
-    return sheetName + this.ErrorExistText(json[index]);
+  private GetSheetName(json: any[], sheet:string): string | undefined {
+    return sheet + this.ErrorExistText(json);
   }
 
   private ErrorExistText(data1: any) {
@@ -78,7 +60,7 @@ export class ExcelService {
   }
 
   ExportErrorExcel() {
-    let jsonData:any[] = this.errorList;
+    let jsonData: any[] = this.errorList;
     for (let index = 0; index < jsonData.length; index++) {
       let a1: any = jsonData[index].RequestCoorelationid;
       for (let index2 = 0; index2 < this.ImportdataProcess.length; index2++) {
@@ -95,9 +77,8 @@ export class ExcelService {
     this.ImportdataProcess.forEach((element: any) => {
       element.Data.forEach((a1: any) => { if (a1.CorrelationId != undefined) { delete a1.CorrelationId } })
     });
-    if (this.ImportdataProcess.length > 0) {
-      let dataToExport = this.ImportdataProcess.map((x: any) => x.Data);
-      this.ExportExcel(dataToExport, 'ErrorList', true);
+    if (this.ImportdataProcess.length > 0) {      
+      this.ExportExcel(this.ImportdataProcess, 'ErrorList', true);
     }
   }
 
@@ -173,15 +154,6 @@ export class ExcelService {
     {
       this.ProcessFifthOrderData(bulkData);
     }
-  }
-
-  GetDataBody(data: any, guildidnew: string): object | undefined {
-    let d2: any = this.CustomMap(data, (r1: any) => ({
-      PrinterPath: r1['Printer Path'],
-      PropertyID: r1['Property ID'],
-      propertyCode: 'PS'
-    }));
-    return d2;
   }
 
   //Custom Mapper
@@ -269,6 +241,9 @@ export class ExcelService {
         this.CheckFirstOrderDataProgress(bulkidprocess, bulkData);
       }, 5000);
     }
+    else {
+      this.ProcessSecondOrderData(bulkData);
+    }
 
   }
   private async CheckFirstOrderDataProgress(bulkidprocess: string, data: any) {
@@ -307,6 +282,12 @@ export class ExcelService {
     this.bulkRequest.Requests = [];
     //TODO
 
+    if (this.bulkRequest.Requests.length !=undefined  && this.bulkRequest.Requests.length > 0) {
+      //TODO
+    }
+    else {
+      this.ProcessThirdOrderData(bulkData);
+    }
   }
   async ProcessThirdOrderData(bulkData: any[]) {
     this.bulkOperationRequest = [];
@@ -338,7 +319,7 @@ export class ExcelService {
           v1.Id = guid;
           v1.Headers = { 'UserId': '1' };
           v1.Method = HttpMethod[HttpMethod.Patch];
-          v1.Url = v1.Url = v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}outlet`;
+          v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}outlet`;
           v1.Body = outletbody;
           this.bulkRequest.Requests.push(v1);
         }
@@ -348,13 +329,16 @@ export class ExcelService {
       }
     }
 
-    if (this.bulkRequest.Requests.length > 0) {
+    if (this.bulkRequest.Requests.length !=undefined  && this.bulkRequest.Requests.length > 0) {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse);
       let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
       this.intervalid = setInterval((x: any) => {
         this.CheckThirdOrderDataProgress(bulkidprocess, bulkData);
       }, 5000);
+    }
+    else{
+      this.ProcessFourthOrderData(bulkData);
     }
   }
   async CheckThirdOrderDataProgress(bulkidprocess: string, data: any[]) {
@@ -383,9 +367,19 @@ export class ExcelService {
     }
   }
   ProcessFourthOrderData(bulkData: any[]) {
+    this.bulkOperationRequest = [];
+    this.bulkRequest.Requests = [];
     //TODO
+
+    if (this.bulkRequest.Requests.length !=undefined  && this.bulkRequest.Requests.length > 0) {
+    }
+    else {
+      this.ProcessFifthOrderData(bulkData);
+    }
   }
   ProcessFifthOrderData(bulkData: any[]) {
+    this.bulkOperationRequest = [];
+    this.bulkRequest.Requests = [];
     //TODO
   }
   GetDataPropertyBody(data: any, guildid: string): Property | undefined {

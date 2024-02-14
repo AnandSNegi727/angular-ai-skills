@@ -109,8 +109,7 @@ this.configureselection.push(event.data.value);
         var sheetname = workbook.SheetNames[index];
         var worksheet = workbook.Sheets[sheetname];
         let sheettojsondata: any = XLSX.utils.sheet_to_json(worksheet, { raw: true});
-        this.UploadedFileData.push({ 'Data': sheettojsondata, 'DataCount': sheettojsondata.length, 'Order': this.GetOrderFromData(sheetname) });
-        console.debug(this.UploadedFileData);
+        this.UploadedFileData.push({ 'Data': sheettojsondata, 'DataCount': sheettojsondata.length, 'Order': this.GetOrderFromData(sheetname),'SheetName':sheetname });
         this.isFileUploading = false;
       }
     }
@@ -137,7 +136,8 @@ this.configureselection.push(event.data.value);
               this.isExportDone = false;
             });
             let propertyResult: any = this.MapAPIResponse(getAllProp.result.single);
-            this.ExportedData.push(propertyResult);
+            let propertysheetname=this.confgiList.configurations.find((x:any)=>x.name===element);
+            this.ExportedData.push({Data:propertyResult,SheetName:propertysheetname.sheetname});
             break;
           case 'Printer':
             const printerData = await this.printerService.GetAllPrinter();
@@ -145,7 +145,8 @@ this.configureselection.push(event.data.value);
               this.isExportDone = false;
             });;
             let output: any = this.MapAPIResponse(getallPrinter.Result);
-            this.ExportedData.push(output);
+            let printersheetname=this.confgiList.configurations.find((x:any)=>x.name===element);
+            this.ExportedData.push({Data:output,SheetName:printersheetname.sheetname});
             break;
             case 'Outlet':
               const outletData = await this.propertyService.GetAllOutlet();
@@ -153,7 +154,8 @@ this.configureselection.push(event.data.value);
                 this.isExportDone = false;
               });;
               let result: any = this.MapAPIResponse(getalloutlet.result.single);
-              this.ExportedData.push(result);
+              let outletsheetname=this.confgiList.configurations.find((x:any)=>x.name===element);
+              this.ExportedData.push({Data:result,SheetName:outletsheetname.sheetname});
               break;
             case 'Outlet Type':
               const outlettypeData = await this.printerService.GetAllOutletType();
@@ -161,7 +163,8 @@ this.configureselection.push(event.data.value);
                 this.isExportDone = false;
               });;
               let outlettyperesult: any = this.MapAPIResponse(getalloutlettype.Result);
-              this.ExportedData.push(outlettyperesult);
+              let outlettypesheetname=this.confgiList.configurations.find((x:any)=>x.name===element);
+              this.ExportedData.push({Data:outlettyperesult,SheetName:outlettypesheetname.sheetname});
               break;
           default:
             break;
