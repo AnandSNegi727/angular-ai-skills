@@ -37,7 +37,7 @@
                                 <ig:TextColumn Key="Name" IsReadOnly="True" TextWrapping="Wrap" Width="200"  >
                                     <ig:TextColumn.HeaderTemplate >
                                         <DataTemplate>
-                                            <TextBlock Text="BLACKOUT NAME" TextWrapping="Wrap"/>
+                                            <TextBlock Text="EXCLUSION NAME" TextWrapping="Wrap"/>
                                         </DataTemplate>
                                     </ig:TextColumn.HeaderTemplate>
                                     <ig:TextColumn.HeaderStyle>
