@@ -5,18 +5,10 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
-export class PropertyService extends BaseApiService {
+export class ExternalService extends BaseApiService {
     constructor(private httpClient: HttpClient) {
       super("","loyalty.propertyinfoapi",httpClient);
   }
-
-  GetAllProperty(): Observable<any> {
-    return this.getAll("/propertyinfo");
-  }
-  GetAllOutlet(): Observable<any> {
-    return this.getAll("/outlet");
-  }
-
   GetAllData(apiurl:string):Observable<any>{
     return this.getAll(apiurl);
   }

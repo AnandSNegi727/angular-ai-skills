@@ -2,9 +2,8 @@ import { Component } from '@angular/core';
 import { IFileUploadConfig } from '@aristocrat/components/molecules/file-uploader';
 import * as XLSX from 'xlsx';
 import { ExcelService } from 'src/app/services/excel.service';
-import { PrinterService } from 'src/app/services/printer.service';
 import { lastValueFrom } from 'rxjs';
-import { PropertyService } from 'src/app/services/property.service';
+import { ExternalService } from 'src/app/services/external.service';
 import { BulkOperationService } from 'src/app/services/bulk-operation.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -41,9 +40,7 @@ export class UpdateConfigurationComponent {
   configurationName: any[] = []
 
   constructor(public excelService: ExcelService,
-    private printerService: PrinterService,
-    private propertyService: PropertyService,
-    private bulkOperationService: BulkOperationService,
+    private externalService: ExternalService,
     private snackbar: MatSnackBar) {
   }
 
@@ -130,7 +127,7 @@ export class UpdateConfigurationComponent {
       for (let index = 0; index < this.configureselection[0].length; index++) {
         let element = this.configureselection[0][index];
         const resultData = this.confgiList.configurations.find((x: any) => x.name === element);
-        const responsedata = this.propertyService.GetAllData(resultData.apiurl);
+        const responsedata = this.externalService.GetAllData(resultData.apiurl);
         const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {
           this.isExportDone = false;
         });
