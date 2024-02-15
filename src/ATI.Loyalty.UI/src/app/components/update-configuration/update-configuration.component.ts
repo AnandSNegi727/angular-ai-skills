@@ -7,7 +7,7 @@ import { lastValueFrom } from 'rxjs';
 import { PropertyService } from 'src/app/services/property.service';
 import { BulkOperationService } from 'src/app/services/bulk-operation.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { HttpErrorResponse} from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 
 import * as jsonConfigListData from 'src/assets/configurationlist.json'
 import * as jsonfiluploadConfigData from 'src/assets/fileuploadconfig.json'
@@ -19,11 +19,11 @@ import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dr
   styleUrls: ['./update-configuration.component.css']
 })
 export class UpdateConfigurationComponent {
-locationDropdownConfig: IDropdownConfig;
-handleLocationChange(event: IDropdownEvent) {
-this.configureselection = [];
-this.configureselection.push(event.data.value);
-}
+  locationDropdownConfig: IDropdownConfig;
+  handleLocationChange(event: IDropdownEvent) {
+    this.configureselection = [];
+    this.configureselection.push(event.data.value);
+  }
   confgiList: any = jsonConfigListData;
   ddlconfgiList: any = jsonfiluploadConfigData;
   configureselection: any[] = [];
@@ -49,14 +49,14 @@ this.configureselection.push(event.data.value);
 
 
   public ngOnInit(): void {
-    this.locationDropdownConfig={
+    this.locationDropdownConfig = {
       placeholder: 'Configuration',
       valueSelector: {
         viewValue: 'name',
         value: 'value'
       },
       list: this.confgiList.configurations,
-      multiple:true
+      multiple: true
     }
     this.fileUploaderConfig = {
       backgroundColor: this.ddlconfgiList.backgroundColor,
@@ -77,7 +77,7 @@ this.configureselection.push(event.data.value);
 
   ProgressLoad(): void {
     if (this.loadPercentage == 100) {
-            this.isFileImportDone = false;
+      this.isFileImportDone = false;
     }
     else {
       //TODO
@@ -108,8 +108,8 @@ this.configureselection.push(event.data.value);
       for (let index = 0; index < workbook.SheetNames.length; index++) {
         var sheetname = workbook.SheetNames[index];
         var worksheet = workbook.Sheets[sheetname];
-        let sheettojsondata: any = XLSX.utils.sheet_to_json(worksheet, { raw: true});
-        this.UploadedFileData.push({ 'Data': sheettojsondata, 'DataCount': sheettojsondata.length, 'Order': this.GetOrderFromData(sheetname),'SheetName':sheetname });
+        let sheettojsondata: any = XLSX.utils.sheet_to_json(worksheet, { raw: true });
+        this.UploadedFileData.push({ 'Data': sheettojsondata, 'DataCount': sheettojsondata.length, 'Order': this.GetOrderFromData(sheetname), 'SheetName': sheetname });
         this.isFileUploading = false;
       }
     }
@@ -129,46 +129,14 @@ this.configureselection.push(event.data.value);
     if (this.configureselection[0] != undefined && this.configureselection[0] != null && this.configureselection[0].length > 0) {
       for (let index = 0; index < this.configureselection[0].length; index++) {
         let element = this.configureselection[0][index];
-        switch (element) {
-          case 'Property':
-            const propertyData = this.propertyService.GetAllProperty();
-            const getAllProp = await lastValueFrom(propertyData).catch((error: HttpErrorResponse) => {
-              this.isExportDone = false;
-            });
-            let propertyResult: any = this.MapAPIResponse(getAllProp.result.single);
-            let propertysheetname=this.confgiList.configurations.find((x:any)=>x.name===element);
-            this.ExportedData.push({Data:propertyResult,SheetName:propertysheetname.sheetname});
-            break;
-          case 'Printer':
-            const printerData = await this.printerService.GetAllPrinter();
-            const getallPrinter = await lastValueFrom(printerData).catch((error: HttpErrorResponse) => {
-              this.isExportDone = false;
-            });;
-            let output: any = this.MapAPIResponse(getallPrinter.Result);
-            let printersheetname=this.confgiList.configurations.find((x:any)=>x.name===element);
-            this.ExportedData.push({Data:output,SheetName:printersheetname.sheetname});
-            break;
-            case 'Outlet':
-              const outletData = await this.propertyService.GetAllOutlet();
-              const getalloutlet = await lastValueFrom(outletData).catch((error: HttpErrorResponse) => {
-                this.isExportDone = false;
-              });;
-              let result: any = this.MapAPIResponse(getalloutlet.result.single);
-              let outletsheetname=this.confgiList.configurations.find((x:any)=>x.name===element);
-              this.ExportedData.push({Data:result,SheetName:outletsheetname.sheetname});
-              break;
-            case 'Outlet Type':
-              const outlettypeData = await this.printerService.GetAllOutletType();
-              const getalloutlettype = await lastValueFrom(outlettypeData).catch((error: HttpErrorResponse) => {
-                this.isExportDone = false;
-              });;
-              let outlettyperesult: any = this.MapAPIResponse(getalloutlettype.Result);
-              let outlettypesheetname=this.confgiList.configurations.find((x:any)=>x.name===element);
-              this.ExportedData.push({Data:outlettyperesult,SheetName:outlettypesheetname.sheetname});
-              break;
-          default:
-            break;
-        }
+        const resultData = this.confgiList.configurations.find((x: any) => x.name === element);
+        const responsedata = this.propertyService.GetAllData(resultData.apiurl);
+        const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {
+          this.isExportDone = false;
+        });
+        let param:any=getallResponse.result==undefined?getallResponse.Result:getallResponse.result.single;
+        const propertyResult: any = this.MapAPIResponse(param);
+        this.ExportedData.push({ Data: propertyResult, SheetName: resultData.sheetname });
       }
       if (this.ExportedData.length > 0) {
         this.isExportDone = false;

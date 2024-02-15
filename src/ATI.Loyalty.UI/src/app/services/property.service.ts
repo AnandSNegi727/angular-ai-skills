@@ -16,4 +16,8 @@ export class PropertyService extends BaseApiService {
   GetAllOutlet(): Observable<any> {
     return this.getAll("/outlet");
   }
+
+  GetAllData(apiurl:string):Observable<any>{
+    return this.getAll(apiurl);
+  }
 }

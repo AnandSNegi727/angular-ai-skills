@@ -22,7 +22,7 @@ export abstract class BaseApiService {
       url = `${environment.web_api_url}/${this.apiName}/api/${environment.web_api_version}/${this.apiUrl}`
     }
     else {
-      url = `${environment.web_api_url}/${this.apiName}/api/${environment.web_api_version}`
+      url = `${environment.web_api_url}`
     }
     return url;
   }
