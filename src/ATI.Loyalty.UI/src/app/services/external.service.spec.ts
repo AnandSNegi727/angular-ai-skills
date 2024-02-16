@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { OutletTypeService } from './outlet-type.service';
+import { ExternalService } from './external.service';
 
-describe('OutletTypeService', () => {
-  let service: OutletTypeService;
+describe('PropertyService', () => {
+  let service: ExternalService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(OutletTypeService);
+    service = TestBed.inject(ExternalService);
   });
 
   it('should be created', () => {

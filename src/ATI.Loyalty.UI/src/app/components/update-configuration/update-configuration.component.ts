@@ -2,12 +2,11 @@ import { Component } from '@angular/core';
 import { IFileUploadConfig } from '@aristocrat/components/molecules/file-uploader';
 import * as XLSX from 'xlsx';
 import { ExcelService } from 'src/app/services/excel.service';
-import { PrinterService } from 'src/app/services/printer.service';
 import { lastValueFrom } from 'rxjs';
-import { PropertyService } from 'src/app/services/property.service';
+import { ExternalService } from 'src/app/services/external.service';
 import { BulkOperationService } from 'src/app/services/bulk-operation.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { HttpErrorResponse} from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 
 import * as jsonConfigListData from 'src/assets/configurationlist.json'
 import * as jsonfiluploadConfigData from 'src/assets/fileuploadconfig.json'
@@ -19,11 +18,11 @@ import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dr
   styleUrls: ['./update-configuration.component.css']
 })
 export class UpdateConfigurationComponent {
-locationDropdownConfig: IDropdownConfig;
-handleLocationChange(event: IDropdownEvent) {
-this.configureselection = [];
-this.configureselection.push(event.data.value);
-}
+  locationDropdownConfig: IDropdownConfig;
+  handleLocationChange(event: IDropdownEvent) {
+    this.configureselection = [];
+    this.configureselection.push(event.data.value);
+  }
   confgiList: any = jsonConfigListData;
   ddlconfgiList: any = jsonfiluploadConfigData;
   configureselection: any[] = [];
@@ -36,31 +35,25 @@ this.configureselection.push(event.data.value);
   fileUploaderConfig: IFileUploadConfig;
   UploadedFileData: any[] = [];
   ExportedData: any[] = [];
-  errorList: any[] = [];
-  intervalid: any;
-  messagetodisplay: string;
   progresscount: number = 0;
-  isErrorExist: boolean = false;
   showUI: boolean = false;
   configurationName: any[] = []
 
   constructor(public excelService: ExcelService,
-    private printerService: PrinterService,
-    private propertyService: PropertyService,
-    private bulkOperationService: BulkOperationService,
+    private externalService: ExternalService,
     private snackbar: MatSnackBar) {
   }
 
 
   public ngOnInit(): void {
-    this.locationDropdownConfig={
+    this.locationDropdownConfig = {
       placeholder: 'Configuration',
       valueSelector: {
         viewValue: 'name',
         value: 'value'
       },
       list: this.confgiList.configurations,
-      multiple:true
+      multiple: true
     }
     this.fileUploaderConfig = {
       backgroundColor: this.ddlconfgiList.backgroundColor,
@@ -81,7 +74,7 @@ this.configureselection.push(event.data.value);
 
   ProgressLoad(): void {
     if (this.loadPercentage == 100) {
-            this.isFileImportDone = false;
+      this.isFileImportDone = false;
     }
     else {
       //TODO
@@ -112,9 +105,8 @@ this.configureselection.push(event.data.value);
       for (let index = 0; index < workbook.SheetNames.length; index++) {
         var sheetname = workbook.SheetNames[index];
         var worksheet = workbook.Sheets[sheetname];
-        let sheettojsondata: any = XLSX.utils.sheet_to_json(worksheet, { raw: true});
-        this.UploadedFileData.push({ 'Data': sheettojsondata, 'DataCount': sheettojsondata.length, 'Order': this.GetOrderFromData(sheetname) });
-        console.debug(this.UploadedFileData);
+        let sheettojsondata: any = XLSX.utils.sheet_to_json(worksheet, { raw: true });
+        this.UploadedFileData.push({ 'Data': sheettojsondata, 'DataCount': sheettojsondata.length, 'Order': this.GetOrderFromData(sheetname), 'SheetName': sheetname });
         this.isFileUploading = false;
       }
     }
@@ -134,30 +126,17 @@ this.configureselection.push(event.data.value);
     if (this.configureselection[0] != undefined && this.configureselection[0] != null && this.configureselection[0].length > 0) {
       for (let index = 0; index < this.configureselection[0].length; index++) {
         let element = this.configureselection[0][index];
-        switch (element) {
-          case 'Property':
-            const propertyData = this.propertyService.GetAllProperty();
-            const getAllProp = await lastValueFrom(propertyData).catch((error: HttpErrorResponse) => {
-              this.isExportDone = false;
-            });
-            let propertyResult: any = this.MapAPIResponse(getAllProp.result.single);
-            this.ExportedData.push(propertyResult);
-            break;
-          case 'Printer':
-            const printerData = await this.printerService.GetAllPrinter();
-            const getallPrinter = await lastValueFrom(printerData).catch((error: HttpErrorResponse) => {
-              this.isExportDone = false;
-            });;
-            let output: any = this.MapAPIResponse(getallPrinter.Result);
-            this.ExportedData.push(output);
-            break;
-          default:
-            break;
-        }
+        const resultData = this.confgiList.configurations.find((x: any) => x.name === element);
+        const responsedata = this.externalService.GetAllData(resultData.apiurl);
+        const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {
+          this.isExportDone = false;
+        });
+        let param:any=getallResponse.result==undefined?getallResponse.Result:getallResponse.result.single;
+        const propertyResult: any = this.MapAPIResponse(param);
+        this.ExportedData.push({ Data: propertyResult, SheetName: resultData.sheetname });
       }
       if (this.ExportedData.length > 0) {
         this.isExportDone = false;
-
         this.excelService.ExportExcel(this.ExportedData, 'ExportedData', false);
       }
     }
@@ -213,6 +192,37 @@ this.configureselection.push(event.data.value);
         IsEdit: false
       }))
     }
+    else if (dataJson.find((x: any) => x.posid != null))//Outlet Response
+    {
+      output = this.excelService.CustomMap(dataJson, (r1: any) => ({
+        Id: r1.id,
+        OutletName: r1.name,
+        OutletDesc: r1.description,
+        Posid: r1.posid,
+        Form: 'CompSlip',//TODO
+        Corpprop: r1.corpProp,
+        Printer: r1.printerPath,
+        Outlettype: r1.outletType,
+        Autosettlecomp: r1.autoSettle,
+        Active: r1.active,
+        IsEdit: false
+      }))
+    }
+    else if (dataJson.find((x: any) => x.OutletType != null))//Outlet type Response
+    {
+      output = this.excelService.CustomMap(dataJson, (r1: any) => ({
+        Id: r1.OutletTypeId,
+        OutletType: r1.OutletType,
+        OutletTypeDesc: r1.OutletTypeDesc,
+        External: r1.External,
+        Freeplay: r1.Freeplay,
+        Active: r1.Active,
+        IsEdit: false
+      }))
+    }
+    else {
+      //TODO
+    }
     return output;
   }
 
@@ -228,6 +238,6 @@ this.configureselection.push(event.data.value);
   }
 
   DownloadError() {
-    this.excelService.ExportErrorExcel(this.errorList);
+    this.excelService.ExportErrorExcel();
   }
 }

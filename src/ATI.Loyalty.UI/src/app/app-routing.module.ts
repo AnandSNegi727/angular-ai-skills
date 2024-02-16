@@ -4,7 +4,8 @@ import { UpdateConfigurationComponent } from './components/update-configuration/
 import { AppComponent } from './app.component';
 
 const routes: Routes = [
-  {path:'updateconfiguration',component:UpdateConfigurationComponent},
+  {path: '', redirectTo: 'updateconfiguration', pathMatch: 'full'},
+  {path:'updateconfiguration',component:UpdateConfigurationComponent}
 ];
 
 @NgModule({
