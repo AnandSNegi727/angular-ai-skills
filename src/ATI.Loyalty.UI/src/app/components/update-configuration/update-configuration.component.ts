@@ -52,7 +52,7 @@ export class UpdateConfigurationComponent {
         viewValue: 'name',
         value: 'value'
       },
-      list: this.confgiList.configurations,
+      list: this.confgiList.configurations.sort((a:any, b:any) => a.order - b.order),
       multiple: true
     }
     this.fileUploaderConfig = {
@@ -130,6 +130,7 @@ export class UpdateConfigurationComponent {
         const responsedata = this.externalService.GetAllData(resultData.apiurl);
         const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {
           this.isExportDone = false;
+          this.snackbar.open('Error occured!', 'Close',{duration:3000});
         });
         let param:any=getallResponse.result==undefined?getallResponse.Result:getallResponse.result.single;
         const propertyResult: any = this.MapAPIResponse(param);
@@ -137,11 +138,11 @@ export class UpdateConfigurationComponent {
       }
       if (this.ExportedData.length > 0) {
         this.isExportDone = false;
-        this.excelService.ExportExcel(this.ExportedData, 'ExportedData', false);
+        this.excelService.ExportExcelUsingLib(this.ExportedData,false);
       }
     }
     else {
-      this.snackbar.open('Please select Configuration', 'Close');
+      this.snackbar.open('Please select Configuration', 'Close',{duration:3000});
       this.isExportDone = false;
     }
   }
@@ -199,7 +200,7 @@ export class UpdateConfigurationComponent {
         OutletName: r1.name,
         OutletDesc: r1.description,
         Posid: r1.posid,
-        Form: 'CompSlip',//TODO
+        Form: r1.formType,
         Corpprop: r1.corpProp,
         Printer: r1.printerPath,
         Outlettype: r1.outletType,
@@ -227,7 +228,6 @@ export class UpdateConfigurationComponent {
   }
 
   ImportData(): void {
-    console.info('Import Called');
     if (this.UploadedFileData.length == 0) {
       this.snackbar.open('Please choose file to import', 'Close', { duration: 3000 })
     }

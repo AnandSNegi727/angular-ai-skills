@@ -1,21 +1,7 @@
 {
     "configurations": [
       {
-        "name":"Property",
-        "value": "Property",
-        "sheetname":"Configure Property",
-        "order":1,
-        "apiurl":"/loyalty.propertyinfoapi/api/v1/propertyinfo"
-      },
-      {
-        "name":"Printer",
-        "value": "Printer",
-        "sheetname":"Printer",
-        "order":2,
-        "apiurl":"/loyalty.backendapi/api/v1/Printer"
-      },
-      {
-        "name":"Outlet",
+        "name": "Outlet",
         "value": "Outlet",
         "sheetname":"Outlet",
         "order":3,
