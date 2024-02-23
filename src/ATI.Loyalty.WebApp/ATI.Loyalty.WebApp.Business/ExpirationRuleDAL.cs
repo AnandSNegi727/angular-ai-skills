@@ -216,7 +216,8 @@ namespace BUSINESS
                     if (expirationRule.ExpirationBucketSeeding != null) 
                     {
                         expirationRule.ExpirationBucketSeeding.BalanceExpirationRuleID = balanceRuleExpirationId;
-                        short resultId = objExpirationRulesBucketManager.InsertExpirationBucketSeeding(expirationRule.ExpirationBucketSeeding, userId, menuId, IsUpdate);
+                        short resultId = objExpirationRulesBucketManager.InsertExpirationBucketSeeding(expirationRule.ExpirationBucketSeeding, userId, menuId
+                            , expirationRule.ExpirationBucketSeeding.BucketSeedingID > 0);
 
                         if (expirationRule.ExpirationBucketSeeding.ConfigureExpirationRange.Count > 0)
                         {
