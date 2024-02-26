@@ -30,7 +30,7 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost.Helper
                     .AddDataType(DataType.Lookup)
                     .AddDatabaseValidation(new DatabaseValidation {DataType="Varchar", AllowEmpty=true, AllowNull=true})
                     .SetValueSource(ValueSourcePriority.Service)
-                    .SetDefaultValue("Error"),
+                    .SetDefaultValue("Warning"),
                 new ConfigurationSetting("DBCommandTimeout:USP_UC_PL_PLAYERMERGE_PLAY", "DBCommandTimeout", "DBCommandTimeout")
                     .AssignGroupIndex(5)
                     .AssignTitleIndex(1)
