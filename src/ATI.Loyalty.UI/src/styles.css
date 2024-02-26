@@ -1,24 +1,26 @@
 @import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
-
-.table-full-width {
-  width: 100%;
-}
-
-.tableborder {
-  border-collapse:separate;
-  border-spacing:0 15px;
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-}
-th, td {
-  width:650px;
-  text-align:center;
-  border:1px solid;
-  padding:5px
-}
 .example-card {
   max-width: 800px;
+}
+.fileupload.d-flex.justify-content-center
+{
+  border: 1px solid #ced4da!important;
+  padding: 0% !important;
+  border-radius: .25rem !important;
+}
+
+.mat-flat-button.mat-primary, .mat-raised-button.mat-primary, .mat-fab.mat-primary, .mat-mini-fab.mat-primary {
+  background-color: #17a2b8 !important;
+}
+.at-dropdown.ng-star-inserted
+{
+  border: 1px solid #ced4da!important;
+  padding: 1px !important;
+  border-radius: .25rem !important;
+}
+#ate-upload-btn
+{
+  color: black;
+  font-weight: normal;
+  background-color: #ced4da !important;
 }

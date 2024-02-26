@@ -2,7 +2,7 @@
   "backgroundColor":"",
   "fileUploadText": "",
   "supportedFiles": ".xlsx",
-  "supportedFileText":"Supported file type(.xlsx)",
-  "uploadBtnText":"Choose file",
+  "supportedFileText":"",
+  "uploadBtnText":"Browse",
   "borderColor":"white"
 }
