@@ -14,7 +14,7 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost.Helper
         {
             _serviceSettings = new List<ConfigurationSetting>
             {                 
-                new ConfigurationSetting("Serilog:MinimumLevel", "UniMergeService", "LogLevel")
+                new ConfigurationSetting("Serilog:MinimumLevel", "Serilog", "LogLevel")
                     .AssignGroupIndex(1)
                     .AssignTitleIndex(1)
                     .Required()
@@ -30,8 +30,8 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost.Helper
                     .AddDataType(DataType.Lookup)
                     .AddDatabaseValidation(new DatabaseValidation {DataType="Varchar", AllowEmpty=true, AllowNull=true})
                     .SetValueSource(ValueSourcePriority.Service)
-                    .SetDefaultValue("Error"),
-                new ConfigurationSetting("DBCommandTimeout:USP_UC_PL_PLAYERMERGE_PLAY", "UniMergeService", "DBCommandTimeout")
+                    .SetDefaultValue("Warning"),
+                new ConfigurationSetting("DBCommandTimeout:USP_UC_PL_PLAYERMERGE_PLAY", "DBCommandTimeout", "DBCommandTimeout")
                     .AssignGroupIndex(5)
                     .AssignTitleIndex(1)
                     .Required()

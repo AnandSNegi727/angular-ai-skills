@@ -14,7 +14,7 @@ namespace ATI.Loyalty.Doorman.Service.Helper
         {
             _serviceSettings = new List<ConfigurationSetting>
             {
-                new ConfigurationSetting("Serilog:MinimumLevel", "DoormanService", "LogLevel")
+                new ConfigurationSetting("Serilog:MinimumLevel", "Serilog", "LogLevel")
                     .AssignGroupIndex(1)
                     .AssignTitleIndex(1)
                     .Required()
@@ -30,7 +30,7 @@ namespace ATI.Loyalty.Doorman.Service.Helper
                     .AddDataType(DataType.Lookup)
                     .AddDatabaseValidation(new DatabaseValidation {DataType="Varchar", AllowEmpty=true, AllowNull=true})
                     .SetValueSource(ValueSourcePriority.Service)
-                    .SetDefaultValue("Error")
+                    .SetDefaultValue("Warning")
             };
             _settingNeededForStartUp = new List<string>()
             {
