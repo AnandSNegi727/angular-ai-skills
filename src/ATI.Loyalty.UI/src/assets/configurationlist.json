@@ -13,6 +13,20 @@
         "sheetname":"Outlet types",
         "order":1,
         "apiurl":"/loyalty.backendapi/api/v1/OutletType"
+      },
+      {
+        "name":"Property",
+        "value": "Property",
+        "sheetname":"Property",
+        "order":1,
+        "apiurl":"/loyalty.propertyinfoapi/api/v1/propertyinfo"
+      },
+      {
+        "name":"Printer",
+        "value": "Printer",
+        "sheetname":"Printer",
+        "order":2,
+        "apiurl":"/loyalty.backendapi/api/v1/Printer"
       }
     ]
   }

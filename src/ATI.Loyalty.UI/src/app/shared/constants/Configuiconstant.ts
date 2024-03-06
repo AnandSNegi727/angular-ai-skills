@@ -1,0 +1,21 @@
+
+export const Configuiconstant =
+{
+  OUTLET:'Outlet',
+  OUTLETTYPE:'Outlet types',
+  CONFIG:'Config',
+  CONFIGDETAIL:'Config Detail',
+  CONFIGPROPDETAIL:'Config Prop Detail',
+  PROPERTY:'Property',
+  PRINTER:'Printer',
+  EXCELFIRSTCOLNAME:'Add/Update',
+  FIRSTORDER:1,
+  SECONDORDER:2,
+  THIRDORDER:3,
+  FOURTHORDER:4,
+  FIFTHORDER:5,
+  SIXTHORDER:6,
+  SNACKBARDEFAULTDURATION:3000,
+  VALIDEXCELNAME:'Configuration.xlsx',
+  ERROREXCELNAME:'Configuration_Error.xlsx'
+}
