@@ -11,6 +11,7 @@ const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.
 const EXCEL_EXTENSION = '.xlsx';
 import * as Excel from 'exceljs';
 import * as FileSaver from 'file-saver';
+import { Configuiconstant } from '../shared/constants/Configuiconstant';
 
 @Injectable({
   providedIn: 'root'
@@ -206,7 +207,7 @@ export class ExcelService {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
-        this._snackBar.open('Error occured!', 'Close',{duration:3000});
+        this._snackBar.open('Error occured!', 'Close', { duration: 3000 });
       });
       let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
       this.intervalid = setInterval((x: any) => {
@@ -262,7 +263,7 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this._snackBar.open('Error occured!', 'Close',{duration:3000});
+      this._snackBar.open('Error occured!', 'Close', { duration: 3000 });
     })
     if (bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
@@ -292,13 +293,55 @@ export class ExcelService {
       }
     }
   }
-  ProcessSecondOrderData(bulkData: any[]) {
+  async ProcessSecondOrderData(bulkData: any[]) {
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = [];
-    //TODO
+    let filterThirdOrderData = bulkData.filter((x: any) => x.Order == 2);
+    let printeRequestBody: any[] = [];
+    if (filterThirdOrderData.length > 0) {
+      for (let index = 0; index < filterThirdOrderData.length; index++) {
+        let result = filterThirdOrderData[index].SheetName;
+        if (result != undefined && result != null && result==Configuiconstant.PRINTER) {
+          for (let index1 = 0; index1 < filterThirdOrderData[index].Data.length; index1++) {
+            if (filterThirdOrderData[index].Data[index1]['Add/Update'] != '' && filterThirdOrderData[index].Data[index1]['Add/Update'] == true) {
+              const isLargeNumber = (element1: any) => element1.Data.find((y: any) => y['Printer Path'] != undefined);
+              let indexget = bulkData.findIndex(isLargeNumber);
+              let d1 = filterThirdOrderData[index].Data[index1];
+              let d2 = crypto.randomUUID();
+              let printerBodySend: any = {
+                PrinterID: d1.Id == '' ? null : d1.Id,
+                PrinterPath: d1['Printer Path'], PropertyCode: d1['Property Code'],
+                extensions: [{ "name": "UniqueIdentifier", "value": d2 }]
+              };
+              if (this.ImportdataProcess[indexget] != undefined) { this.ImportdataProcess[indexget].Data[index1]['CorrelationId'] = d2; }
+              printeRequestBody.push(printerBodySend);
+            }
+          }
+          let v1 = new BulkOperationRequest();
+          const guid = crypto.randomUUID();
+          v1.Id = guid;
+          v1.Headers = { 'UserId': '1' };
+          v1.Method = HttpMethod[HttpMethod.Put];
+          v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
+          v1.Body = printeRequestBody;
+          this.bulkRequest.Requests.push(v1);
+        }
+        else {
+          //TODO
+        }
+      }
+    }
 
-    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {
-      //TODO
+    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {     
+      const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
+      const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
+        this.showloader = false;
+        this._snackBar.open('Error occured!', 'Close', { duration: 3000 });
+      });;
+      let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
+      this.intervalid = setInterval((x: any) => {
+        this.CheckSecondOrderDataProgress(bulkidprocess, bulkData);
+      }, 5000);
     }
     else {
       this.ProcessThirdOrderData(bulkData);
@@ -325,7 +368,7 @@ export class ExcelService {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
-        this._snackBar.open('Error occured!', 'Close',{duration:3000});
+        this._snackBar.open('Error occured!', 'Close', { duration: 3000 });
       });;
       let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
       this.intervalid = setInterval((x: any) => {
@@ -359,7 +402,7 @@ export class ExcelService {
     v1.Id = guid;
     v1.Headers = { 'UserId': '1' };
     v1.Method = HttpMethod[HttpMethod.Patch];
-    v1.Url =`${environment.web_api_url}${environment.web_propertyeapi_url}outlet`;
+    v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}outlet`;
     v1.Body = outletbody;
     this.bulkRequest.Requests.push(v1);
   }
@@ -368,7 +411,7 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this._snackBar.open('Error occured!', 'Close',{duration:3000});
+      this._snackBar.open('Error occured!', 'Close', { duration: 3000 });
     });;
     if (bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
@@ -392,6 +435,41 @@ export class ExcelService {
       }
     }
   }
+
+  async CheckSecondOrderDataProgress(bulkidprocess: string, data: any[]) {
+    const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
+    const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
+      this.showloader = false;
+      this._snackBar.open('Error occured!', 'Close', { duration: 3000 });
+    });;
+    if (bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
+      clearInterval(this.intervalid);
+      this.SeedErrorData(bulkOpDetailResult);
+      if (data.find((x: any) => x.Order == 3) != undefined) {
+        this.ProcessThirdOrderData(data)
+      }
+      else if (data.find((x: any) => x.Order == 4) != undefined) {
+        this.ProcessFourthOrderData(data)
+      }
+      else if (data.find((x: any) => x.Order == 5) != undefined) {
+        this.ProcessFifthOrderData(data)
+      }
+      else {
+        this.showloader = false;
+        if (this.errorList.length > 0) {
+          this.IsErrorExist = true;
+          this._snackBar.open('Saved successfully with error', 'Close', { duration: 3000 })
+
+        }
+        else {
+          this._snackBar.open('Saved successfully', 'Close', { duration: 3000 })
+        }
+      }
+    }
+  }
+
+
+
   ProcessFourthOrderData(bulkData: any[]) {
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = [];
@@ -409,7 +487,6 @@ export class ExcelService {
     //TODO
   }
   GetDataPropertyBody(data: any, guildid: string): Property | undefined {
-    console.info('Property request Mapping')
     let propertyInstance: Property = new Property();
     propertyInstance.PropertyName = data.Name;
     propertyInstance.PropertyDesc = data.Description;
@@ -434,9 +511,10 @@ export class ExcelService {
     propertyInstance.CompXchContributeForeign = data['Comp Exchange Foreign Contribution'];
     propertyInstance.CompXchLevel = data['Comps Exchange Level'];
     propertyInstance.DayLightSavingEnabled = data['Enable Daylight Savings'];
-    propertyInstance.TimeZoneDiff = data.TimeZoneDiff;
+    propertyInstance.TimeZoneDiff = data.Offset;
     propertyInstance.UniversalPromoMethod = data.UniversalPromoMethod
-    propertyInstance.Extensions = [{ "name": "UniqueIdentifier", "type": "stringType", "value": guildid }]
+    propertyInstance.Extensions = [{ "name": "UniqueIdentifier", "value": guildid }]
+    propertyInstance.Active=data.Active;
     return propertyInstance;
   }
   GetOutletType(data: any, guildid: string) {
@@ -449,7 +527,7 @@ export class ExcelService {
       Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
     }
     return d2;
-  }
+  } 
   SeedErrorData(errorData: any) {
     for (let index = 0; index < errorData.result.single.responses.length; index++) {
       let element = errorData.result.single.responses[index];
@@ -486,16 +564,32 @@ export class ExcelService {
       }
       // Add the data to the worksheet
       switch (dataJson[index].SheetName) {
-        case 'Outlet types':
+        case Configuiconstant.OUTLETTYPE:
           this.AddOutletTypeColumns(iserror, worksheet);
           break;
-        case 'Outlet':
+        case Configuiconstant.OUTLET:
           this.AddOutletColumns(iserror, worksheet);
+          break;
+        case Configuiconstant.CONFIG:
+          this.AddConfigColumns(iserror, worksheet);
+          break;
+        case Configuiconstant.CONFIGDETAIL:
+          this.AddConfigDetailColumns(iserror, worksheet);
+          break;
+        case Configuiconstant.CONFIGPROPDETAIL:
+          this.AddConfigPropDetailColumns(iserror, worksheet);
+          break;
+        case Configuiconstant.PRINTER:
+          this.AddPrinterColumns(iserror, worksheet);
+          break;
+        case Configuiconstant.PROPERTY:
+          this.AddPropertyColumns(iserror, worksheet);
           break;
         default:
           break;
       }
       worksheet.addRows(element);
+      worksheet.getRow(1).font={bold:true};
       if (iserror)
         this.ApplyRowColor(iserror, worksheet);//Adding color if error occured
       worksheet.getColumn(1).hidden = true; //Hiding id column in excel
@@ -504,6 +598,95 @@ export class ExcelService {
     workbook.xlsx.writeBuffer()
       .then(buffer => FileSaver.saveAs(new Blob([buffer]), filename))
       .catch(err => console.log('Error writing excel export', err));
+  }
+
+  AddPropertyColumns(iserror: boolean, worksheet: Excel.Worksheet) {
+    if (!iserror) {
+      worksheet.columns = [
+        { header: 'Id', key: 'Id' },
+        { header: 'Add/Update', key: 'IsEdit' },
+        { header: 'Name', key: 'Name' },
+        { header: 'Description', key: 'Description' },
+        { header: 'Active', key: 'Active' },
+        { header: 'Region', key: 'Region' },
+        { header: 'Zipcode', key: 'Zipcode' },
+        { header: 'Prop Code', key: 'PropCode' },
+        { header: 'Corp Prop ID', key: 'CorpPropID' },
+        { header: 'Corp Prop Message', key: 'CorpPropMessage' },
+        { header: 'Timezone', key: 'TimeZone' },
+        { header: 'Offset', key: 'TimeZoneDiff' },
+        { header: 'Comps Exchange Level', key: 'CompExchangeLevel' },
+        { header: 'Casino Code', key: 'CasinoCode' },
+        { header: 'Parent Property Name', key: 'ParentProperty' },
+        { header: 'Child Property', key: 'ChildProperty' },
+        { header: 'Calc Comps', key: 'CalcComp' },
+        { header: 'Calc Points', key: 'CalPoint' },
+        { header: 'Calc Tier Points', key: 'CalTierPoint' },
+        { header: 'Non Casino', key: 'NonCasino' },
+        { header: 'Include Free Play', key: 'IncludeFreePlay' },
+        { header: 'Comps on DAP', key: 'CompOnDap' },
+        { header: 'Comp Exchange Foreign Contribution', key: 'CompExchnageForein' },
+        { header: 'Enable Daylight Savings', key: 'EnableDayLightSaving' },
+        { header: 'Discretionary Comps', key: 'DiscComp' },
+        { header: 'Include Promo Played', key: 'IncludePromoPlayed' },
+        { header: 'UniversalPromoMethod', key: 'UniversalPromoMethod' },
+        { header: 'S2sClientURL', key: 'S2sClientURL' },
+        { header: 'ListenerServiceURL', key: 'ListenerServiceURL' }
+      ];
+    }
+    else {
+      worksheet.columns = [
+        { header: 'Id', key: 'Id' },
+        { header: 'Add/Update', key: 'Add/Update' },
+        { header: 'Name', key: 'Name' },
+        { header: 'Description', key: 'Description' },
+        { header: 'Active', key: 'Active' },
+        { header: 'Region', key: 'Region' },
+        { header: 'Zipcode', key: 'Zipcode' },
+        { header: 'Prop Code', key: 'Prop Code' },
+        { header: 'Corp Prop ID', key: 'Corp Prop ID' },
+        { header: 'Corp Prop Message', key: 'Corp Prop Message' },
+        { header: 'Timezone', key: 'Timezone' },
+        { header: 'Offset', key: 'Offset' },
+        { header: 'Comps Exchange Level', key: 'Comps Exchange Level' },
+        { header: 'Casino Code', key: 'Casino Code' },
+        { header: 'Parent Property Name', key: 'Parent Property Name' },
+        { header: 'Child Property', key: 'Child Property' },
+        { header: 'Calc Comps', key: 'Calc Comps' },
+        { header: 'Calc Points', key: 'Calc Points' },
+        { header: 'Calc Tier Points', key: 'Calc Tier Points' },
+        { header: 'Non Casino', key: 'Non Casino' },
+        { header: 'Include Free Play', key: 'Include Free Play' },
+        { header: 'Comps on DAP', key: 'Comps on DAP' },
+        { header: 'Comp Exchange Foreign Contribution', key: 'Comp Exchange Foreign Contribution' },
+        { header: 'Enable Daylight Savings', key: 'Enable Daylight Savings' },
+        { header: 'Discretionary Comps', key: 'Discretionary Comps' },
+        { header: 'Include Promo Played', key: 'Include Promo Played' },
+        { header: 'UniversalPromoMethod', key: 'UniversalPromoMethod' },
+        { header: 'S2sClientURL', key: 'S2sClientURL' },
+        { header: 'ListenerServiceURL', key: 'ListenerServiceURL' },
+        { header: 'Error', key: 'Error' }
+      ];
+    }
+  }
+  AddPrinterColumns(iserror: boolean, worksheet: Excel.Worksheet) {
+    if (!iserror) {
+      worksheet.columns = [
+        { header: 'Id', key: 'Id' },
+        { header: 'Add/Update', key: 'IsEdit' },
+        { header: 'Printer Path', key: 'PrinterPath' },
+        { header: 'Property Code', key: 'PropertyCode' }
+      ];
+    }
+    else {
+      worksheet.columns = [
+        { header: 'Id', key: 'Id' },
+        { header: 'Add/Update', key: 'Add/Update' },
+        { header: 'Printer Path', key: 'Printer Path' },
+        { header: 'Property Code', key: 'Property Code' },
+        { header: 'Error', key: 'Error' }
+      ];
+    }
   }
 
   private AddOutletTypeColumns(iserror: boolean, worksheet: Excel.Worksheet) {
@@ -561,6 +744,102 @@ export class ExcelService {
         { header: 'Outlet Type', key: 'Outlet Type' },
         { header: 'Auto Settle comps', key: 'Auto Settle comps' },
         { header: 'Active', key: 'Active' },
+        { header: 'Error', key: 'Error' }
+      ];
+    }
+  }
+
+  private AddConfigColumns(iserror: boolean, worksheet: Excel.Worksheet) {
+    if (!iserror) {
+      worksheet.columns = [
+        { header: 'Id', key: 'Id' },
+        { header: 'Add/Update', key: 'IsEdit' },
+        { header: 'Config Code', key: 'ConfigCode' },
+        { header: 'Description', key: 'ConfigDescription' },
+        { header: 'ConfigValue1', key: 'ConfigValue1' },
+        { header: 'ConfigValue2', key: 'ConfigValue2' },
+        { header: 'GroupFlag', key: 'GroupFlag' },
+        { header: 'GroupDictionary', key: 'GroupDictionary' }
+      ];
+    }
+    else {
+      worksheet.columns = [
+        { header: 'Id', key: 'Id' },
+        { header: 'Add/Update', key: 'Add/Update' },
+        { header: 'Config Code', key: 'Config Code' },
+        { header: 'Description', key: 'Description' },
+        { header: 'ConfigValue1', key: 'ConfigValue1' },
+        { header: 'ConfigValue2', key: 'ConfigValue2' },
+        { header: 'GroupFlag', key: 'GroupFlag' },
+        { header: 'GroupDictionary', key: 'GroupDictionary' },
+        { header: 'Error', key: 'Error' }
+      ];
+    }
+  }
+
+  private AddConfigDetailColumns(iserror: boolean, worksheet: Excel.Worksheet) {
+    if (!iserror) {
+      worksheet.columns = [
+        { header: 'Id', key: 'Id' },
+        { header: 'Add/Update', key: 'IsEdit' },
+        { header: 'Config Code', key: 'ConfigCode' },
+        { header: 'ConfigValue1', key: 'ConfigValue1' },
+        { header: 'ConfigValue2', key: 'ConfigValue2' },
+        { header: 'ConfigValue3', key: 'ConfigValue3' },
+        { header: 'ConfigValue4', key: 'ConfigValue4' },
+        { header: 'ConfigValue5', key: 'ConfigValue5' },
+        { header: 'ConfigValue6', key: 'ConfigValue6' },
+        { header: 'ActiveFlag', key: 'ActiveFlag' }
+      ];
+    }
+    else {
+      worksheet.columns = [
+        { header: 'Id', key: 'Id' },
+        { header: 'Add/Update', key: 'Add/Update' },
+        { header: 'Config Code', key: 'Config Code' },
+        { header: 'Description', key: 'Description' },
+        { header: 'ConfigValue1', key: 'ConfigValue1' },
+        { header: 'ConfigValue2', key: 'ConfigValue2' },
+        { header: 'ConfigValue3', key: 'ConfigValue3' },
+        { header: 'ConfigValue4', key: 'ConfigValue4' },
+        { header: 'ConfigValue5', key: 'ConfigValue5' },
+        { header: 'ConfigValue6', key: 'ConfigValue6' },
+        { header: 'ActiveFlag', key: 'ActiveFlag' },
+        { header: 'Error', key: 'Error' }
+      ];
+    }
+  }
+
+  private AddConfigPropDetailColumns(iserror: boolean, worksheet: Excel.Worksheet) {
+    if (!iserror) {
+      worksheet.columns = [
+        { header: 'Id', key: 'Id' },
+        { header: 'Add/Update', key: 'IsEdit' },
+        { header: 'Config Code', key: 'ConfigCode' },
+        { header: 'CorpProp', key: 'CorpProp' },
+        { header: 'ActiveFlag', key: 'ActiveFlag' },
+        { header: 'ConfigValue1', key: 'ConfigValue1' },
+        { header: 'ConfigValue2', key: 'ConfigValue2' },
+        { header: 'ConfigValue3', key: 'ConfigValue3' },
+        { header: 'ConfigValue4', key: 'ConfigValue4' },
+        { header: 'ConfigValue5', key: 'ConfigValue5' },
+        { header: 'ConfigValue6', key: 'ConfigValue6' }
+
+      ];
+    }
+    else {
+      worksheet.columns = [
+        { header: 'Id', key: 'Id' },
+        { header: 'Add/Update', key: 'Add/Update' },
+        { header: 'Config Code', key: 'Config Code' },
+        { header: 'CorpProp', key: 'CorpProp' },
+        { header: 'ActiveFlag', key: 'ActiveFlag' },
+        { header: 'ConfigValue1', key: 'ConfigValue1' },
+        { header: 'ConfigValue2', key: 'ConfigValue2' },
+        { header: 'ConfigValue3', key: 'ConfigValue3' },
+        { header: 'ConfigValue4', key: 'ConfigValue4' },
+        { header: 'ConfigValue5', key: 'ConfigValue5' },
+        { header: 'ConfigValue6', key: 'ConfigValue6' },
         { header: 'Error', key: 'Error' }
       ];
     }
