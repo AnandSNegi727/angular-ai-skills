@@ -33,35 +33,6 @@ export class ExcelService {
 
   constructor(private bulkOperationService: BulkOperationService, private http: HttpClient, private _snackBar: MatSnackBar) { }
 
-  ExportExcel(json: any[], excelFileName: string, IsErrorExist: boolean): void {
-    const workbook = XLSX.utils.book_new();
-    if (json.length > 0) {
-      for (let index = 0; index < json.length; index++) {
-        const outboundWorksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(json[index].Data);
-        XLSX.utils.sheet_add_aoa(outboundWorksheet, this.Getheader(json[index].Data, IsErrorExist));//TODO
-        //Starting in the second row to avoid overriding and skipping headers
-        XLSX.utils.sheet_add_json(outboundWorksheet, json[index].Data, { origin: 'A2', skipHeader: true });
-        XLSX.utils.book_append_sheet(workbook, outboundWorksheet, this.GetSheetName(json[index].Data, json[index].SheetName));
-      }
-    }
-    else {
-      const outboundWorksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(json);
-      //Starting in the second row to avoid overriding and skipping headers
-      XLSX.utils.sheet_add_json(outboundWorksheet, json, { origin: 'A2', skipHeader: true });
-      XLSX.utils.book_append_sheet(workbook, outboundWorksheet, 'Sheet1');//TODO
-    }
-    const excelBuffer: any = XLSX.writeFile(workbook, excelFileName + '.xlsx');
-  }
-
-  private GetSheetName(json: any[], sheet: string): string | undefined {
-    return sheet + this.ErrorExistText(json);
-  }
-
-  private ErrorExistText(data1: any) {
-    let returndata: string = '' + data1.find((x: any) => x.Error) == undefined || data1.find((x: any) => x.Error) == null ? '' : '(E)' + ''
-    return returndata;
-  }
-
   ExportErrorExcel() {
     let jsonData: any[] = this.errorList;
     for (let index = 0; index < jsonData.length; index++) {
@@ -84,49 +55,6 @@ export class ExcelService {
     }
   }
 
-
-  //TODO:
-  private Getheader(data: any, errorOccured: boolean): any[][] {
-    if (data[0].OutletType != null) {
-      this.header = [
-        ['Id', 'Outlet Type', 'Description', 'Active', 'External', 'Freeplay', 'Add/Update']
-      ];
-    }
-    else if (data[0].Posid != null) {
-      this.header = [
-        ['Id', 'Outlet Name', 'Outlet Description', 'POS Id', 'Form', 'CorpProp', 'Printer', 'Outlet Type', 'Auto Settle Comps', 'Active', 'Add/Update']
-      ];
-    }
-    else if (data[0].PrinterID != null) {
-      this.header = [
-        ['PrinterID', 'Printer Path', 'Property Code', 'Add/Update']
-      ];
-    }
-    else if (data[0].CorpPropID != null && errorOccured) {
-      this.header = [
-        ['Id', 'Name', 'Description', 'Region', 'Zipcode', 'Prop Code', 'Corp Prop ID',
-          'Corp Prop Message', 'Timezone', 'Offset', 'Comps Exchange Level', 'Casino Code',
-          'Parent Property Name', 'Child Property', 'Calc Comps', 'Calc Points', 'Calc Tier Points', 'Non Casino',
-          'Include Free Play', 'Comps on DAP', 'Comp Exchange Foreign Contribution', 'Enable Daylight Savings',
-          'Discretionary Comps', 'Include Promo Played',
-          'TimeZoneDiff', 'UniversalPromoMethod', 'S2sClientURL', 'ListenerServiceURL',
-          'Add/Update', 'Exception']
-      ];
-    }
-    else if (data[0].CorpPropID != null && !errorOccured) {
-      this.header = [
-        ['Id', 'Name', 'Description', 'Region', 'Zipcode', 'Prop Code', 'Corp Prop ID',
-          'Corp Prop Message', 'Timezone', 'Offset', 'Comps Exchange Level', 'Casino Code',
-          'Parent Property Name', 'Child Property', 'Calc Comps', 'Calc Points', 'Calc Tier Points', 'Non Casino',
-          'Include Free Play', 'Comps on DAP', 'Comp Exchange Foreign Contribution', 'Enable Daylight Savings',
-          'Discretionary Comps', 'Include Promo Played',
-          'TimeZoneDiff', 'UniversalPromoMethod', 'S2sClientURL', 'ListenerServiceURL',
-          'Add/Update']
-      ];
-    }
-    return this.header;
-  }
-
   //TODO(Need to apply condtion for bulk request)
   BulkOperationProcess(bulkData: any[]) {
     this.ImportdataProcess = bulkData;
@@ -136,23 +64,23 @@ export class ExcelService {
     //Order bulk data
     bulkData.sort((a, b) => a.Order - b.Order);
 
-    if (bulkData.filter((x: any) => x.Order == 1).length > 0)//Process order 1 data
+    if (bulkData.filter((x: any) => x.Order == Configuiconstant.FIRSTORDER).length > 0)//Process order 1 data
     {
       this.ProcessFirstOrderData(bulkData);
     }
-    else if (bulkData.filter((x: any) => x.Order == 2).length > 0)//Process order 2 data
+    else if (bulkData.filter((x: any) => x.Order == Configuiconstant.SECONDORDER).length > 0)//Process order 2 data
     {
       this.ProcessSecondOrderData(bulkData);
     }
-    else if (bulkData.filter((x: any) => x.Order == 3).length > 0)//Process order 3 data
+    else if (bulkData.filter((x: any) => x.Order == Configuiconstant.THIRDORDER).length > 0)//Process order 3 data
     {
       this.ProcessThirdOrderData(bulkData);
     }
-    else if (bulkData.filter((x: any) => x.Order == 4).length > 0)//Process order 4 data
+    else if (bulkData.filter((x: any) => x.Order == Configuiconstant.FOURTHORDER).length > 0)//Process order 4 data
     {
       this.ProcessFourthOrderData(bulkData);
     }
-    else if (bulkData.filter((x: any) => x.Order == 5).length > 0)//Process order 5 data
+    else if (bulkData.filter((x: any) => x.Order == Configuiconstant.FIFTHORDER).length > 0)//Process order 5 data
     {
       this.ProcessFifthOrderData(bulkData);
     }
@@ -170,7 +98,7 @@ export class ExcelService {
     return result;
   }
 
-  async ProcessFirstOrderData(bulkData: any[]) {
+  private async ProcessFirstOrderData(bulkData: any[]) {
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = [];
     let filterOrderFirstData = bulkData.filter((x: any) => x.Order == 1);
@@ -217,7 +145,6 @@ export class ExcelService {
     else {
       this.ProcessSecondOrderData(bulkData);
     }
-
   }
   private ProcessOutletTypeData(filterOrderFirstData: any[], index: number, bulkData: any[]) {
     for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {
@@ -240,7 +167,6 @@ export class ExcelService {
       }
     }
   }
-
   private ProcessPropertyData(filterOrderFirstData: any[], index: number, bulkData: any[]) {
     for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {
       if (filterOrderFirstData[index].Data[index1]['Add/Update'] != '' && filterOrderFirstData[index].Data[index1]['Add/Update'] == true) {
@@ -258,7 +184,6 @@ export class ExcelService {
       }
     }
   }
-
   private async CheckFirstOrderDataProgress(bulkidprocess: string, data: any) {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
@@ -268,27 +193,27 @@ export class ExcelService {
     if (bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
       this.SeedErrorData(bulkOpDetailResult);
-      if (data.find((x: any) => x.Order == 2) != undefined) {
+      if (data.find((x: any) => x.Order == Configuiconstant.SECONDORDER) != undefined) {
         this.ProcessSecondOrderData(data)
       }
-      else if (data.find((x: any) => x.Order == 3) != undefined) {
+      else if (data.find((x: any) => x.Order == Configuiconstant.THIRDORDER) != undefined) {
         this.ProcessThirdOrderData(data)
       }
-      else if (data.find((x: any) => x.Order == 4) != undefined) {
+      else if (data.find((x: any) => x.Order == Configuiconstant.FOURTHORDER) != undefined) {
         this.ProcessFourthOrderData(data)
       }
-      else if (data.find((x: any) => x.Order == 5) != undefined) {
+      else if (data.find((x: any) => x.Order == Configuiconstant.FIFTHORDER) != undefined) {
         this.ProcessFifthOrderData(data)
       }
       else {
         this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
-          this._snackBar.open('Saved successfully with error', 'Close', { duration: 3000 })
+          this._snackBar.open('Saved successfully with error', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION })
 
         }
         else {
-          this._snackBar.open('Saved successfully', 'Close', { duration: 3000 })
+          this._snackBar.open('Saved successfully', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION })
         }
       }
     }
@@ -303,7 +228,7 @@ export class ExcelService {
         let result = filterThirdOrderData[index].SheetName;
         if (result != undefined && result != null && result==Configuiconstant.PRINTER) {
           for (let index1 = 0; index1 < filterThirdOrderData[index].Data.length; index1++) {
-            if (filterThirdOrderData[index].Data[index1]['Add/Update'] != '' && filterThirdOrderData[index].Data[index1]['Add/Update'] == true) {
+            if (filterThirdOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] != '' && filterThirdOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
               const isLargeNumber = (element1: any) => element1.Data.find((y: any) => y['Printer Path'] != undefined);
               let indexget = bulkData.findIndex(isLargeNumber);
               let d1 = filterThirdOrderData[index].Data[index1];
@@ -332,11 +257,11 @@ export class ExcelService {
       }
     }
 
-    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {     
+    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
-        this._snackBar.open('Error occured!', 'Close', { duration: 3000 });
+        this._snackBar.open('Error occured!', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION });
       });;
       let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
       this.intervalid = setInterval((x: any) => {
@@ -368,7 +293,7 @@ export class ExcelService {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
-        this._snackBar.open('Error occured!', 'Close', { duration: 3000 });
+        this._snackBar.open('Error occured!', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION });
       });;
       let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
       this.intervalid = setInterval((x: any) => {
@@ -381,7 +306,7 @@ export class ExcelService {
   }
   private ProcessOutletData(filterThirdOrderData: any[], index: number, bulkData: any[], outletbody: any[]) {
     for (let index1 = 0; index1 < filterThirdOrderData[index].Data.length; index1++) {
-      if (filterThirdOrderData[index].Data[index1]['Add/Update'] != '' && filterThirdOrderData[index].Data[index1]['Add/Update'] == true) {
+      if (filterThirdOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] != '' && filterThirdOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
         const isLargeNumber = (element1: any) => element1.Data.find((y: any) => y['POS Id'] != undefined);
         let indexget = bulkData.findIndex(isLargeNumber);
         let d1 = filterThirdOrderData[index].Data[index1];
@@ -411,26 +336,26 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this._snackBar.open('Error occured!', 'Close', { duration: 3000 });
+      this._snackBar.open('Error occured!', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION });
     });;
     if (bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
       this.SeedErrorData(bulkOpDetailResult);
-      if (data.find((x: any) => x.Order == 4) != undefined) {
+      if (data.find((x: any) => x.Order == Configuiconstant.FOURTHORDER) != undefined) {
         this.ProcessFourthOrderData(data)
       }
-      else if (data.find((x: any) => x.Order == 5) != undefined) {
+      else if (data.find((x: any) => x.Order == Configuiconstant.FIFTHORDER) != undefined) {
         this.ProcessFifthOrderData(data)
       }
       else {
         this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
-          this._snackBar.open('Saved successfully with error', 'Close', { duration: 3000 })
+          this._snackBar.open('Saved successfully with error', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION })
 
         }
         else {
-          this._snackBar.open('Saved successfully', 'Close', { duration: 3000 })
+          this._snackBar.open('Saved successfully', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION })
         }
       }
     }
@@ -440,36 +365,33 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this._snackBar.open('Error occured!', 'Close', { duration: 3000 });
+      this._snackBar.open('Error occured!', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION  });
     });;
     if (bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
       this.SeedErrorData(bulkOpDetailResult);
-      if (data.find((x: any) => x.Order == 3) != undefined) {
+      if (data.find((x: any) => x.Order == Configuiconstant.THIRDORDER ) != undefined) {
         this.ProcessThirdOrderData(data)
       }
-      else if (data.find((x: any) => x.Order == 4) != undefined) {
+      else if (data.find((x: any) => x.Order == Configuiconstant.FOURTHORDER ) != undefined) {
         this.ProcessFourthOrderData(data)
       }
-      else if (data.find((x: any) => x.Order == 5) != undefined) {
+      else if (data.find((x: any) => x.Order == Configuiconstant.FIFTHORDER ) != undefined) {
         this.ProcessFifthOrderData(data)
       }
       else {
         this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
-          this._snackBar.open('Saved successfully with error', 'Close', { duration: 3000 })
+          this._snackBar.open('Saved successfully with error', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION  })
 
         }
         else {
-          this._snackBar.open('Saved successfully', 'Close', { duration: 3000 })
+          this._snackBar.open('Saved successfully', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION  })
         }
       }
     }
   }
-
-
-
   ProcessFourthOrderData(bulkData: any[]) {
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = [];
@@ -527,7 +449,7 @@ export class ExcelService {
       Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
     }
     return d2;
-  } 
+  }
   SeedErrorData(errorData: any) {
     for (let index = 0; index < errorData.result.single.responses.length; index++) {
       let element = errorData.result.single.responses[index];
@@ -594,13 +516,13 @@ export class ExcelService {
         this.ApplyRowColor(iserror, worksheet);//Adding color if error occured
       worksheet.getColumn(1).hidden = true; //Hiding id column in excel
     }
-    const filename: string = iserror ? 'Configuration_Error.xlsx' : 'Configuration.xlsx';
+    const filename: string = iserror ? Configuiconstant.ERROREXCELNAME: Configuiconstant.VALIDEXCELNAME;
     workbook.xlsx.writeBuffer()
       .then(buffer => FileSaver.saveAs(new Blob([buffer]), filename))
       .catch(err => console.log('Error writing excel export', err));
   }
 
-  AddPropertyColumns(iserror: boolean, worksheet: Excel.Worksheet) {
+  private AddPropertyColumns(iserror: boolean, worksheet: Excel.Worksheet) {
     if (!iserror) {
       worksheet.columns = [
         { header: 'Id', key: 'Id' },
@@ -669,7 +591,7 @@ export class ExcelService {
       ];
     }
   }
-  AddPrinterColumns(iserror: boolean, worksheet: Excel.Worksheet) {
+ private AddPrinterColumns(iserror: boolean, worksheet: Excel.Worksheet) {
     if (!iserror) {
       worksheet.columns = [
         { header: 'Id', key: 'Id' },
@@ -688,7 +610,6 @@ export class ExcelService {
       ];
     }
   }
-
   private AddOutletTypeColumns(iserror: boolean, worksheet: Excel.Worksheet) {
     if (!iserror) {
       worksheet.columns = [
@@ -714,7 +635,6 @@ export class ExcelService {
       ];
     }
   }
-
   private AddOutletColumns(iserror: boolean, worksheet: Excel.Worksheet) {
     if (!iserror) {
       worksheet.columns = [
@@ -748,7 +668,6 @@ export class ExcelService {
       ];
     }
   }
-
   private AddConfigColumns(iserror: boolean, worksheet: Excel.Worksheet) {
     if (!iserror) {
       worksheet.columns = [
@@ -776,7 +695,6 @@ export class ExcelService {
       ];
     }
   }
-
   private AddConfigDetailColumns(iserror: boolean, worksheet: Excel.Worksheet) {
     if (!iserror) {
       worksheet.columns = [
@@ -809,7 +727,6 @@ export class ExcelService {
       ];
     }
   }
-
   private AddConfigPropDetailColumns(iserror: boolean, worksheet: Excel.Worksheet) {
     if (!iserror) {
       worksheet.columns = [
@@ -844,7 +761,6 @@ export class ExcelService {
       ];
     }
   }
-
   private ApplyRowColor(iserror: boolean, worksheet: Excel.Worksheet) {
     if (iserror) {
       worksheet.eachRow((row, rowNumber) => {

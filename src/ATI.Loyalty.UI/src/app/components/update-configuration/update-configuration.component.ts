@@ -141,7 +141,7 @@ export class UpdateConfigurationComponent {
         this.ExportedData.push({ Data: propertyResult, SheetName: resultData.sheetname });
       }
       if (this.ExportedData.length > 0) {
-        this.isExportDone = false;        
+        this.isExportDone = false;
         this.excelService.ExportExcelUsingLib(this.ExportedData, false);
       }
     }
@@ -156,39 +156,19 @@ export class UpdateConfigurationComponent {
     let output: any = [];
     switch (sheetname) {
       case Configuiconstant.OUTLET:
-        output = this.excelService.CustomMap(dataJson, (r1: any) => ({
-          Id: r1.id,
-          OutletName: r1.name,
-          OutletDesc: r1.description,
-          Posid: r1.posid,
-          Form: r1.formType,
-          Corpprop: r1.corpProp,
-          Printer: r1.printerPath,
-          Outlettype: r1.outletType,
-          Autosettlecomp: r1.autoSettle,
-          Active: r1.active,
-          IsEdit: false
-        }))
+        output = this.GetOutletResponse(dataJson);
         break;
       case Configuiconstant.OUTLETTYPE:
-        output = this.excelService.CustomMap(dataJson, (r1: any) => ({
-          Id: r1.OutletTypeId,
-          OutletType: r1.OutletType,
-          OutletTypeDesc: r1.OutletTypeDesc,
-          External: r1.External,
-          Freeplay: r1.Freeplay,
-          Active: r1.Active,
-          IsEdit: false
-        }))
+        output = this.GetOutletTypeMethod(dataJson);
         break;
       case Configuiconstant.CONFIG:
-        output = this.GetConfigResponse(dataJson)
+        output = this.GetConfigResponse(dataJson);
         break;
       case Configuiconstant.CONFIGDETAIL:
         output = this.GetConfigDetailResponse(dataJson);
         break;
       case Configuiconstant.CONFIGPROPDETAIL:
-        output = this.GetConfgiPropDetailResponse(dataJson)
+        output = this.GetConfgiPropDetailResponse(dataJson);
         break;
       case Configuiconstant.PRINTER:
         output = this.excelService.CustomMap(dataJson, (r1: any) => ({
@@ -199,43 +179,75 @@ export class UpdateConfigurationComponent {
         }))
         break;
       case Configuiconstant.PROPERTY:
-        output = this.excelService.CustomMap(dataJson, (f1: any) => ({
-          Id: f1.extensions[1].value,
-          Name: f1.propertyProfile.propertyName,
-          Description: f1.propertyProfile.propertyDesc,
-          Active:f1.propertyProfile.propertyActive,
-          Region: f1.propertyProfile.region,
-          Zipcode: f1.propertyProfile.zipcode,
-          PropCode: f1.extensions[0].value,
-          CorpPropID: f1.extensions[0].value,
-          CorpPropMessage: f1.propertyProfile.corpPropMsg,
-          TimeZone: f1.propertyProfile.timeZone,
-          CompExchangeLevel: f1.propertyProfile.compXchLevel,
-          CasinoCode: f1.propertyProfile.oasisCasinoCode,
-          ParentProperty: f1.propertyProfile.parentPropertyName,
-          ChildProperty: f1.propertyProfile.childProperty,
-          CalcComp: f1.propertyProfile.calcComps,
-          CalPoint: f1.propertyProfile.calcPoints,
-          CalTierPoint: f1.propertyProfile.calcTierPoints,
-          NonCasino: f1.propertyProfile.isNonCasino,
-          IncludeFreePlay: f1.propertyProfile.includeFreePlay,
-          CompOnDap: f1.propertyProfile.compOnDAP,
-          CompExchnageForein: f1.propertyProfile.compXchContributeForeign,
-          EnableDayLightSaving: f1.propertyProfile.dayLightSavingEnabled,
-          DiscComp: f1.propertyProfile.discretionaryCompsEnabled,
-          IncludePromoPlayed: f1.propertyProfile.includePromoPlayed,
-          TimeZoneDiff: f1.propertyProfile.timeZoneDiff,
-          UniversalPromoMethod: f1.propertyProfile.universalPromoMethod,
-          S2sClientURL: f1.propertyProfile.s2sClientURL,
-          ListenerServiceURL: f1.propertyProfile.listenerServiceURL,
-          IsEdit: false
-        }));
+        output = this.GetPropertyResponse(dataJson);
         break;
 
       default:
         break;
-    }    
+    }
     return output;
+  }
+
+  private GetPropertyResponse(dataJson: any): any {
+    return this.excelService.CustomMap(dataJson, (f1: any) => ({
+      Id: f1.extensions[1].value,
+      Name: f1.propertyProfile.propertyName,
+      Description: f1.propertyProfile.propertyDesc,
+      Active: f1.propertyProfile.propertyActive,
+      Region: f1.propertyProfile.region,
+      Zipcode: f1.propertyProfile.zipcode,
+      PropCode: f1.extensions[0].value,
+      CorpPropID: f1.extensions[0].value,
+      CorpPropMessage: f1.propertyProfile.corpPropMsg,
+      TimeZone: f1.propertyProfile.timeZone,
+      CompExchangeLevel: f1.propertyProfile.compXchLevel,
+      CasinoCode: f1.propertyProfile.oasisCasinoCode,
+      ParentProperty: f1.propertyProfile.parentPropertyName,
+      ChildProperty: f1.propertyProfile.childProperty,
+      CalcComp: f1.propertyProfile.calcComps,
+      CalPoint: f1.propertyProfile.calcPoints,
+      CalTierPoint: f1.propertyProfile.calcTierPoints,
+      NonCasino: f1.propertyProfile.isNonCasino,
+      IncludeFreePlay: f1.propertyProfile.includeFreePlay,
+      CompOnDap: f1.propertyProfile.compOnDAP,
+      CompExchnageForein: f1.propertyProfile.compXchContributeForeign,
+      EnableDayLightSaving: f1.propertyProfile.dayLightSavingEnabled,
+      DiscComp: f1.propertyProfile.discretionaryCompsEnabled,
+      IncludePromoPlayed: f1.propertyProfile.includePromoPlayed,
+      TimeZoneDiff: f1.propertyProfile.timeZoneDiff,
+      UniversalPromoMethod: f1.propertyProfile.universalPromoMethod,
+      S2sClientURL: f1.propertyProfile.s2sClientURL,
+      ListenerServiceURL: f1.propertyProfile.listenerServiceURL,
+      IsEdit: false
+    }));
+  }
+
+  private GetOutletTypeMethod(dataJson: any): any {
+    return this.excelService.CustomMap(dataJson, (r1: any) => ({
+      Id: r1.OutletTypeId,
+      OutletType: r1.OutletType,
+      OutletTypeDesc: r1.OutletTypeDesc,
+      External: r1.External,
+      Freeplay: r1.Freeplay,
+      Active: r1.Active,
+      IsEdit: false
+    }));
+  }
+
+  private GetOutletResponse(dataJson: any): any {
+    return this.excelService.CustomMap(dataJson, (r1: any) => ({
+      Id: r1.id,
+      OutletName: r1.name,
+      OutletDesc: r1.description,
+      Posid: r1.posid,
+      Form: r1.formType,
+      Corpprop: r1.corpProp,
+      Printer: r1.printerPath,
+      Outlettype: r1.outletType,
+      Autosettlecomp: r1.autoSettle,
+      Active: r1.active,
+      IsEdit: false
+    }));
   }
 
   private GetConfigDetailResponse(dataJson: any): any {
@@ -286,10 +298,10 @@ export class UpdateConfigurationComponent {
 
   ImportData(): void {
     if (this.UploadedFileData.length == 0) {
-      this.snackbar.open('Please choose file to import', 'Close', { duration: 3000 })
+      this.snackbar.open('Please choose file to import', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION })
     }
     else {
-      this.excelService.showloader = true;     
+      this.excelService.showloader = true;
       this.excelService.BulkOperationProcess(this.UploadedFileData);
     }
   }
