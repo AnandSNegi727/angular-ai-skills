@@ -12,11 +12,13 @@ const EXCEL_EXTENSION = '.xlsx';
 import * as Excel from 'exceljs';
 import * as FileSaver from 'file-saver';
 import { Configuiconstant } from '../shared/constants/Configuiconstant';
+import * as jsonConfigListData from 'src/assets/configurationlist.json'
 
 @Injectable({
   providedIn: 'root'
 })
 export class ExcelService {
+  confgiList: any = jsonConfigListData;
   header: any[][] = [];
   FinalErrorList: any = [];
   propertyErrorList: any = [];
@@ -30,8 +32,9 @@ export class ExcelService {
   iscorelationuse: boolean = false;//TODO
   errorList: any[] = [];
   ImportdataProcess: any = [];
+  constructor(private bulkOperationService: BulkOperationService, private http: HttpClient, private _snackBar: MatSnackBar) {
+  }
 
-  constructor(private bulkOperationService: BulkOperationService, private http: HttpClient, private _snackBar: MatSnackBar) { }
 
   ExportErrorExcel() {
     let jsonData: any[] = this.errorList;
@@ -101,10 +104,10 @@ export class ExcelService {
   private async ProcessFirstOrderData(bulkData: any[]) {
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = [];
-    let filterOrderFirstData = bulkData.filter((x: any) => x.Order == 1);
+    let filterOrderFirstData = bulkData.filter((x: any) => x.Order == Configuiconstant.FIRSTORDER);
     if (filterOrderFirstData.length > 0) {
       for (let index = 0; index < filterOrderFirstData.length; index++) {
-        let propertyData = filterOrderFirstData[index].Data.find((x: any) => x['Child Property'] != undefined);//Property Post/Put/Delete
+        let propertyData = filterOrderFirstData.find((x: any) => x.SheetName == Configuiconstant.PROPERTY);//Property Post/Put/Delete
         if (propertyData != undefined && propertyData != null) {
           this.ProcessPropertyData(filterOrderFirstData, index, bulkData);
         }
@@ -135,7 +138,7 @@ export class ExcelService {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
-        this._snackBar.open('Error occured!', 'Close', { duration: 3000 });
+        this._snackBar.open('Error occured!', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION });
       });
       let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
       this.intervalid = setInterval((x: any) => {
@@ -188,7 +191,7 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this._snackBar.open('Error occured!', 'Close', { duration: 3000 });
+      this._snackBar.open('Error occured!', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION });
     })
     if (bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
@@ -221,35 +224,59 @@ export class ExcelService {
   async ProcessSecondOrderData(bulkData: any[]) {
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = [];
-    let filterThirdOrderData = bulkData.filter((x: any) => x.Order == 2);
-    let printeRequestBody: any[] = [];
-    if (filterThirdOrderData.length > 0) {
-      for (let index = 0; index < filterThirdOrderData.length; index++) {
-        let result = filterThirdOrderData[index].SheetName;
-        if (result != undefined && result != null && result==Configuiconstant.PRINTER) {
-          for (let index1 = 0; index1 < filterThirdOrderData[index].Data.length; index1++) {
-            if (filterThirdOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] != '' && filterThirdOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+    let filterSecondOrderData = bulkData.filter((x: any) => x.Order == Configuiconstant.SECONDORDER);
+    let printerAddRequestBody: any[] = [];
+    let printerUpdateRequestBody: any[] = [];
+    if (filterSecondOrderData.length > 0) {
+      for (let index = 0; index < filterSecondOrderData.length; index++) {
+        let result = filterSecondOrderData[index].SheetName;
+        if (result != undefined && result != null && result == Configuiconstant.PRINTER) {
+          for (let index1 = 0; index1 < filterSecondOrderData[index].Data.length; index1++) {
+            if (filterSecondOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] != '' && filterSecondOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
               const isLargeNumber = (element1: any) => element1.Data.find((y: any) => y['Printer Path'] != undefined);
               let indexget = bulkData.findIndex(isLargeNumber);
-              let d1 = filterThirdOrderData[index].Data[index1];
+              let d1 = filterSecondOrderData[index].Data[index1];
               let d2 = crypto.randomUUID();
-              let printerBodySend: any = {
-                PrinterID: d1.Id == '' ? null : d1.Id,
-                PrinterPath: d1['Printer Path'], PropertyCode: d1['Property Code'],
-                extensions: [{ "name": "UniqueIdentifier", "value": d2 }]
-              };
-              if (this.ImportdataProcess[indexget] != undefined) { this.ImportdataProcess[indexget].Data[index1]['CorrelationId'] = d2; }
-              printeRequestBody.push(printerBodySend);
+              if (d1.Id == undefined) {
+                let printerAddBodySend: any = {
+                  PrinterPath: d1['Printer Path'], PropertyCode: d1['Property Code'],
+                  extensions: [{ "name": "UniqueIdentifier", "value": d2 }]
+                };
+                if (this.ImportdataProcess[indexget] != undefined) { this.ImportdataProcess[indexget].Data[index1]['CorrelationId'] = d2; }
+                printerAddRequestBody.push(printerAddBodySend);
+              }
+              else {
+                let printerEditBodySend: any = {
+                  PrinterID: d1.Id,
+                  PrinterPath: d1['Printer Path'], PropertyCode: d1['Property Code'],
+                  extensions: [{ "name": "UniqueIdentifier", "value": d2 }]
+                };
+                if (this.ImportdataProcess[indexget] != undefined) { this.ImportdataProcess[indexget].Data[index1]['CorrelationId'] = d2; }
+                printerUpdateRequestBody.push(printerEditBodySend);
+              }
             }
           }
-          let v1 = new BulkOperationRequest();
-          const guid = crypto.randomUUID();
-          v1.Id = guid;
-          v1.Headers = { 'UserId': '1' };
-          v1.Method = HttpMethod[HttpMethod.Put];
-          v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
-          v1.Body = printeRequestBody;
-          this.bulkRequest.Requests.push(v1);
+          if (printerAddRequestBody.length > 0) {
+            let v1 = new BulkOperationRequest();
+            const guid = crypto.randomUUID();
+            v1.Id = guid;
+            v1.Headers = { 'UserId': '1' };
+            v1.Method = HttpMethod[HttpMethod.Post];
+            v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
+            v1.Body = printerAddRequestBody
+            this.bulkRequest.Requests.push(v1);
+          }
+
+          if (printerUpdateRequestBody.length > 0) {
+            let v2 = new BulkOperationRequest();
+            const guid1 = crypto.randomUUID();
+            v2.Id = guid1;
+            v2.Headers = { 'UserId': '1' };
+            v2.Method = HttpMethod[HttpMethod.Put];
+            v2.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
+            v2.Body = printerUpdateRequestBody
+            this.bulkRequest.Requests.push(v2);
+          }
         }
         else {
           //TODO
@@ -257,7 +284,7 @@ export class ExcelService {
       }
     }
 
-    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {
+    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {      
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
@@ -276,7 +303,7 @@ export class ExcelService {
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = [];
     let outletbody: any[] = [];
-    let filterThirdOrderData = bulkData.filter((x: any) => x.Order == 3);
+    let filterThirdOrderData = bulkData.filter((x: any) => x.Order == Configuiconstant.THIRDORDER);
     if (filterThirdOrderData.length > 0) {
       for (let index = 0; index < filterThirdOrderData.length; index++) {
         let result = filterThirdOrderData[index].Data.find((x: any) => x['POS Id'] != undefined);//Property Post/Put/Delete
@@ -365,29 +392,29 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this._snackBar.open('Error occured!', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION  });
+      this._snackBar.open('Error occured!', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION });
     });;
     if (bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
       this.SeedErrorData(bulkOpDetailResult);
-      if (data.find((x: any) => x.Order == Configuiconstant.THIRDORDER ) != undefined) {
+      if (data.find((x: any) => x.Order == Configuiconstant.THIRDORDER) != undefined) {
         this.ProcessThirdOrderData(data)
       }
-      else if (data.find((x: any) => x.Order == Configuiconstant.FOURTHORDER ) != undefined) {
+      else if (data.find((x: any) => x.Order == Configuiconstant.FOURTHORDER) != undefined) {
         this.ProcessFourthOrderData(data)
       }
-      else if (data.find((x: any) => x.Order == Configuiconstant.FIFTHORDER ) != undefined) {
+      else if (data.find((x: any) => x.Order == Configuiconstant.FIFTHORDER) != undefined) {
         this.ProcessFifthOrderData(data)
       }
       else {
         this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
-          this._snackBar.open('Saved successfully with error', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION  })
+          this._snackBar.open('Saved successfully with error', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION })
 
         }
         else {
-          this._snackBar.open('Saved successfully', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION  })
+          this._snackBar.open('Saved successfully', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION })
         }
       }
     }
@@ -396,7 +423,6 @@ export class ExcelService {
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = [];
     //TODO
-
     if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {
     }
     else {
@@ -407,6 +433,19 @@ export class ExcelService {
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = [];
     //TODO
+    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {
+    }
+    else {
+      this.showloader = false;
+      if (this.errorList.length > 0) {
+        this.IsErrorExist = true;
+        this._snackBar.open('Saved successfully with error', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION })
+
+      }
+      else {
+        this._snackBar.open('Saved successfully', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION })
+      }
+    }
   }
   GetDataPropertyBody(data: any, guildid: string): Property | undefined {
     let propertyInstance: Property = new Property();
@@ -436,7 +475,7 @@ export class ExcelService {
     propertyInstance.TimeZoneDiff = data.Offset;
     propertyInstance.UniversalPromoMethod = data.UniversalPromoMethod
     propertyInstance.Extensions = [{ "name": "UniqueIdentifier", "value": guildid }]
-    propertyInstance.Active=data.Active;
+    propertyInstance.Active = data.Active;
     return propertyInstance;
   }
   GetOutletType(data: any, guildid: string) {
@@ -511,162 +550,39 @@ export class ExcelService {
           break;
       }
       worksheet.addRows(element);
-      worksheet.getRow(1).font={bold:true};
+      worksheet.getRow(1).font = { bold: true };
+      worksheet.eachColumnKey((x: Excel.Column, ind: number) => {
+        x.width = 15;
+      });
       if (iserror)
         this.ApplyRowColor(iserror, worksheet);//Adding color if error occured
       worksheet.getColumn(1).hidden = true; //Hiding id column in excel
     }
-    const filename: string = iserror ? Configuiconstant.ERROREXCELNAME: Configuiconstant.VALIDEXCELNAME;
+    const filename: string = iserror ? Configuiconstant.ERROREXCELNAME : Configuiconstant.VALIDEXCELNAME;
     workbook.xlsx.writeBuffer()
       .then(buffer => FileSaver.saveAs(new Blob([buffer]), filename))
       .catch(err => console.log('Error writing excel export', err));
   }
 
   private AddPropertyColumns(iserror: boolean, worksheet: Excel.Worksheet) {
-    if (!iserror) {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'IsEdit' },
-        { header: 'Name', key: 'Name' },
-        { header: 'Description', key: 'Description' },
-        { header: 'Active', key: 'Active' },
-        { header: 'Region', key: 'Region' },
-        { header: 'Zipcode', key: 'Zipcode' },
-        { header: 'Prop Code', key: 'PropCode' },
-        { header: 'Corp Prop ID', key: 'CorpPropID' },
-        { header: 'Corp Prop Message', key: 'CorpPropMessage' },
-        { header: 'Timezone', key: 'TimeZone' },
-        { header: 'Offset', key: 'TimeZoneDiff' },
-        { header: 'Comps Exchange Level', key: 'CompExchangeLevel' },
-        { header: 'Casino Code', key: 'CasinoCode' },
-        { header: 'Parent Property Name', key: 'ParentProperty' },
-        { header: 'Child Property', key: 'ChildProperty' },
-        { header: 'Calc Comps', key: 'CalcComp' },
-        { header: 'Calc Points', key: 'CalPoint' },
-        { header: 'Calc Tier Points', key: 'CalTierPoint' },
-        { header: 'Non Casino', key: 'NonCasino' },
-        { header: 'Include Free Play', key: 'IncludeFreePlay' },
-        { header: 'Comps on DAP', key: 'CompOnDap' },
-        { header: 'Comp Exchange Foreign Contribution', key: 'CompExchnageForein' },
-        { header: 'Enable Daylight Savings', key: 'EnableDayLightSaving' },
-        { header: 'Discretionary Comps', key: 'DiscComp' },
-        { header: 'Include Promo Played', key: 'IncludePromoPlayed' },
-        { header: 'UniversalPromoMethod', key: 'UniversalPromoMethod' },
-        { header: 'S2sClientURL', key: 'S2sClientURL' },
-        { header: 'ListenerServiceURL', key: 'ListenerServiceURL' }
-      ];
-    }
-    else {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'Add/Update' },
-        { header: 'Name', key: 'Name' },
-        { header: 'Description', key: 'Description' },
-        { header: 'Active', key: 'Active' },
-        { header: 'Region', key: 'Region' },
-        { header: 'Zipcode', key: 'Zipcode' },
-        { header: 'Prop Code', key: 'Prop Code' },
-        { header: 'Corp Prop ID', key: 'Corp Prop ID' },
-        { header: 'Corp Prop Message', key: 'Corp Prop Message' },
-        { header: 'Timezone', key: 'Timezone' },
-        { header: 'Offset', key: 'Offset' },
-        { header: 'Comps Exchange Level', key: 'Comps Exchange Level' },
-        { header: 'Casino Code', key: 'Casino Code' },
-        { header: 'Parent Property Name', key: 'Parent Property Name' },
-        { header: 'Child Property', key: 'Child Property' },
-        { header: 'Calc Comps', key: 'Calc Comps' },
-        { header: 'Calc Points', key: 'Calc Points' },
-        { header: 'Calc Tier Points', key: 'Calc Tier Points' },
-        { header: 'Non Casino', key: 'Non Casino' },
-        { header: 'Include Free Play', key: 'Include Free Play' },
-        { header: 'Comps on DAP', key: 'Comps on DAP' },
-        { header: 'Comp Exchange Foreign Contribution', key: 'Comp Exchange Foreign Contribution' },
-        { header: 'Enable Daylight Savings', key: 'Enable Daylight Savings' },
-        { header: 'Discretionary Comps', key: 'Discretionary Comps' },
-        { header: 'Include Promo Played', key: 'Include Promo Played' },
-        { header: 'UniversalPromoMethod', key: 'UniversalPromoMethod' },
-        { header: 'S2sClientURL', key: 'S2sClientURL' },
-        { header: 'ListenerServiceURL', key: 'ListenerServiceURL' },
-        { header: 'Error', key: 'Error' }
-      ];
-    }
+    worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.PROPERTY).excelheader;
+    if (!iserror)
+      worksheet.getColumnKey('Error').hidden = true;
   }
- private AddPrinterColumns(iserror: boolean, worksheet: Excel.Worksheet) {
-    if (!iserror) {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'IsEdit' },
-        { header: 'Printer Path', key: 'PrinterPath' },
-        { header: 'Property Code', key: 'PropertyCode' }
-      ];
-    }
-    else {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'Add/Update' },
-        { header: 'Printer Path', key: 'Printer Path' },
-        { header: 'Property Code', key: 'Property Code' },
-        { header: 'Error', key: 'Error' }
-      ];
-    }
+  private AddPrinterColumns(iserror: boolean, worksheet: Excel.Worksheet) {
+    worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.PRINTER).excelheader;
+    if (!iserror)
+      worksheet.getColumnKey('Error').hidden = true;
   }
   private AddOutletTypeColumns(iserror: boolean, worksheet: Excel.Worksheet) {
-    if (!iserror) {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'IsEdit' },
-        { header: 'Outlet Type', key: 'OutletType' },
-        { header: 'Description', key: 'OutletTypeDesc' },
-        { header: 'Active', key: 'Active' },
-        { header: 'External', key: 'External' },
-        { header: 'Freeplay', key: 'Freeplay' }
-      ];
-    }
-    else {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'Add/Update' },
-        { header: 'Outlet Type', key: 'Outlet Type' },
-        { header: 'Description', key: 'Description' },
-        { header: 'Active', key: 'Active' },
-        { header: 'External', key: 'External' },
-        { header: 'Freeplay', key: 'Freeplay' },
-        { header: 'Error', key: 'Error' }
-      ];
-    }
+    worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.OUTLETTYPE).excelheader;
+    if (!iserror)
+      worksheet.getColumnKey('Error').hidden = true;
   }
   private AddOutletColumns(iserror: boolean, worksheet: Excel.Worksheet) {
-    if (!iserror) {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'IsEdit' },
-        { header: 'Outlet Name', key: 'OutletName' },
-        { header: 'Outlet Description', key: 'OutletDesc' },
-        { header: 'POS Id', key: 'Posid' },
-        { header: 'Form', key: 'Form' },
-        { header: 'CorpProp', key: 'Corpprop' },
-        { header: 'Printer', key: 'Printer' },
-        { header: 'Outlet Type', key: 'Outlettype' },
-        { header: 'Auto Settle comps', key: 'Autosettlecomp' },
-        { header: 'Active', key: 'Active' }
-      ];
-    }
-    else {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'Add/Update' },
-        { header: 'Outlet Name', key: 'Outlet Name' },
-        { header: 'Outlet Description', key: 'Outlet Description' },
-        { header: 'POS Id', key: 'POS Id' },
-        { header: 'Form', key: 'Form' },
-        { header: 'CorpProp', key: 'CorpProp' },
-        { header: 'Printer', key: 'Printer' },
-        { header: 'Outlet Type', key: 'Outlet Type' },
-        { header: 'Auto Settle comps', key: 'Auto Settle comps' },
-        { header: 'Active', key: 'Active' },
-        { header: 'Error', key: 'Error' }
-      ];
-    }
+    worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.OUTLET).excelheader;
+    if (!iserror)
+      worksheet.getColumnKey('Error').hidden = true;
   }
   private AddConfigColumns(iserror: boolean, worksheet: Excel.Worksheet) {
     if (!iserror) {

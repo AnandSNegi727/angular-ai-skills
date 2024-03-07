@@ -172,10 +172,10 @@ export class UpdateConfigurationComponent {
         break;
       case Configuiconstant.PRINTER:
         output = this.excelService.CustomMap(dataJson, (r1: any) => ({
-          Id: r1.PrinterID,
-          PrinterPath: r1.PrinterPath,
-          PropertyCode: r1.PropertyCode,
-          IsEdit: false
+          'Id': r1.PrinterID,
+          'Printer Path': r1.PrinterPath,
+          'Property Code': r1.PropertyCode,
+          'Add/Update': false
         }))
         break;
       case Configuiconstant.PROPERTY:
@@ -194,59 +194,59 @@ export class UpdateConfigurationComponent {
       Name: f1.propertyProfile.propertyName,
       Description: f1.propertyProfile.propertyDesc,
       Active: f1.propertyProfile.propertyActive,
-      Region: f1.propertyProfile.region,
-      Zipcode: f1.propertyProfile.zipcode,
-      PropCode: f1.extensions[0].value,
-      CorpPropID: f1.extensions[0].value,
-      CorpPropMessage: f1.propertyProfile.corpPropMsg,
-      TimeZone: f1.propertyProfile.timeZone,
-      CompExchangeLevel: f1.propertyProfile.compXchLevel,
-      CasinoCode: f1.propertyProfile.oasisCasinoCode,
-      ParentProperty: f1.propertyProfile.parentPropertyName,
-      ChildProperty: f1.propertyProfile.childProperty,
-      CalcComp: f1.propertyProfile.calcComps,
-      CalPoint: f1.propertyProfile.calcPoints,
-      CalTierPoint: f1.propertyProfile.calcTierPoints,
-      NonCasino: f1.propertyProfile.isNonCasino,
-      IncludeFreePlay: f1.propertyProfile.includeFreePlay,
-      CompOnDap: f1.propertyProfile.compOnDAP,
-      CompExchnageForein: f1.propertyProfile.compXchContributeForeign,
-      EnableDayLightSaving: f1.propertyProfile.dayLightSavingEnabled,
-      DiscComp: f1.propertyProfile.discretionaryCompsEnabled,
-      IncludePromoPlayed: f1.propertyProfile.includePromoPlayed,
-      TimeZoneDiff: f1.propertyProfile.timeZoneDiff,
-      UniversalPromoMethod: f1.propertyProfile.universalPromoMethod,
-      S2sClientURL: f1.propertyProfile.s2sClientURL,
-      ListenerServiceURL: f1.propertyProfile.listenerServiceURL,
-      IsEdit: false
+      'Region': f1.propertyProfile.region,
+      'Zipcode': f1.propertyProfile.zipCode,
+      'Prop Code': f1.extensions[0].value,
+      'Corp Prop ID': f1.extensions[0].value,
+      'Corp Prop Message': f1.propertyProfile.corpPropMsg,
+      'Timezone': f1.propertyProfile.timeZone,
+      'Comps Exchange Level': f1.propertyProfile.compXchLevel,
+      'Casino Code': f1.propertyProfile.oasisCasinoCode,
+      'Parent Property Name': f1.propertyProfile.parentPropertyName,
+      'Child Property': f1.propertyProfile.childProperty,
+      'Calc Comps': f1.propertyProfile.calcComps,
+      'Calc Points': f1.propertyProfile.calcPoints,
+      'Calc Tier Points': f1.propertyProfile.calcTierPoints,
+      'Non Casino': f1.propertyProfile.isNonCasino,
+      'Include Free Play': f1.propertyProfile.includeFreePlay,
+      'Comps on DAP': f1.propertyProfile.compOnDAP,
+      'Comp Exchange Foreign Contribution': f1.propertyProfile.compXchContributeForeign,
+      'Enable Daylight Savings': f1.propertyProfile.dayLightSavingEnabled,
+      'Discretionary Comps': f1.propertyProfile.discretionaryCompsEnabled,
+      'Include Promo Played': f1.propertyProfile.includePromoPlayed,
+      'Offset': f1.propertyProfile.timeZoneDiff,
+      'UniversalPromoMethod': f1.propertyProfile.universalPromoMethod,
+      'S2sClientURL': f1.propertyProfile.s2sClientURL,
+      'ListenerServiceURL': f1.propertyProfile.listenerServiceURL,
+      'Add/Update': false
     }));
   }
 
   private GetOutletTypeMethod(dataJson: any): any {
     return this.excelService.CustomMap(dataJson, (r1: any) => ({
-      Id: r1.OutletTypeId,
-      OutletType: r1.OutletType,
-      OutletTypeDesc: r1.OutletTypeDesc,
-      External: r1.External,
-      Freeplay: r1.Freeplay,
-      Active: r1.Active,
-      IsEdit: false
+      'Id': r1.OutletTypeId,
+      'Outlet Type': r1.OutletType,
+      'Description': r1.OutletTypeDesc,
+      'External': r1.External,
+      'Freeplay': r1.Freeplay,
+      'Active': r1.Active,
+      'Add/Update': false
     }));
   }
 
   private GetOutletResponse(dataJson: any): any {
     return this.excelService.CustomMap(dataJson, (r1: any) => ({
       Id: r1.id,
-      OutletName: r1.name,
-      OutletDesc: r1.description,
-      Posid: r1.posid,
-      Form: r1.formType,
-      Corpprop: r1.corpProp,
+      'Outlet Name': r1.name,
+      'Outlet Description': r1.description,
+      'POS Id': r1.posid,
+      'Form': r1.formType,
+      'CorpProp': r1.corpProp,
       Printer: r1.printerPath,
-      Outlettype: r1.outletType,
-      Autosettlecomp: r1.autoSettle,
-      Active: r1.active,
-      IsEdit: false
+      'Outlet Type': r1.outletType,
+      'Auto Settle comps': r1.autoSettle,
+      'Active': r1.active,
+      'Add/Update': false
     }));
   }
 
