@@ -30,5 +30,5 @@ export class Property {
   ErrorMessage?:string;
   IsEdit?:boolean
   Extensions:any[]=[];
-  Active:boolean;
+  PropertyActive:boolean;
 }

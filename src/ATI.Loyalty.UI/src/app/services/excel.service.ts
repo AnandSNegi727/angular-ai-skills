@@ -284,7 +284,7 @@ export class ExcelService {
       }
     }
 
-    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {      
+    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
@@ -475,7 +475,7 @@ export class ExcelService {
     propertyInstance.TimeZoneDiff = data.Offset;
     propertyInstance.UniversalPromoMethod = data.UniversalPromoMethod
     propertyInstance.Extensions = [{ "name": "UniqueIdentifier", "value": guildid }]
-    propertyInstance.Active = data.Active;
+    propertyInstance.PropertyActive = data.Active;
     return propertyInstance;
   }
   GetOutletType(data: any, guildid: string) {

@@ -43,7 +43,7 @@
         "value": "Property",
         "sheetname":"Property",
         "order":1,
-        "apiurl":"/loyalty.propertyinfoapi/api/v1/propertyinfo",
+        "apiurl":"/loyalty.propertyinfoapi/api/v1/propertyinfo?$search=IncludeInactive=true",
         "excelheader":[
           { "header": "Id", "key": "Id" },
           { "header": "Add/Update", "key": "Add/Update" },
