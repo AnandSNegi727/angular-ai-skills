@@ -13,6 +13,7 @@ import * as Excel from 'exceljs';
 import * as FileSaver from 'file-saver';
 import { Configuiconstant } from '../shared/constants/Configuiconstant';
 import * as jsonConfigListData from 'src/assets/configurationlist.json'
+import { ExcelDataValidationHelper } from '../helpers/ExcelDataValidationHelper';
 
 @Injectable({
   providedIn: 'root'
@@ -180,7 +181,7 @@ export class ExcelService {
         v1.Id = guid;
         v1.Headers = { 'UserId': '1' };
         v1.Method = filterOrderFirstData[index].Data[index1].Id == undefined || filterOrderFirstData[index].Data[index1].Id === '' ? HttpMethod[HttpMethod.Post] : HttpMethod[HttpMethod.Put];
-        v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyInfo`;
+        v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyInfo`;        
         v1.Body = this.GetDataPropertyBody(filterOrderFirstData[index].Data[index1], guid);
         if (this.ImportdataProcess[indexget] != undefined) { this.ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         this.bulkRequest.Requests.push(v1);
@@ -262,7 +263,7 @@ export class ExcelService {
             v1.Id = guid;
             v1.Headers = { 'UserId': '1' };
             v1.Method = HttpMethod[HttpMethod.Post];
-            v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
+            v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;            
             v1.Body = printerAddRequestBody
             this.bulkRequest.Requests.push(v1);
           }
@@ -273,7 +274,7 @@ export class ExcelService {
             v2.Id = guid1;
             v2.Headers = { 'UserId': '1' };
             v2.Method = HttpMethod[HttpMethod.Put];
-            v2.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
+            v2.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;            
             v2.Body = printerUpdateRequestBody
             this.bulkRequest.Requests.push(v2);
           }
@@ -514,6 +515,7 @@ export class ExcelService {
   //TODO-Below logic will be changed accordingly if required once POC of excel completed
   ExportExcelUsingLib(dataJson: any[], iserror: boolean) {
     const workbook = new Excel.Workbook();
+    let exhelper:ExcelDataValidationHelper=new ExcelDataValidationHelper();
     for (let index = 0; index < dataJson.length; index++) {
       const element = dataJson[index].Data;
       let worksheet: Excel.Worksheet;
@@ -527,12 +529,15 @@ export class ExcelService {
       switch (dataJson[index].SheetName) {
         case Configuiconstant.OUTLETTYPE:
           this.AddOutletTypeColumns(iserror, worksheet);
+          worksheet.addRows(element);
           break;
         case Configuiconstant.OUTLET:
           this.AddOutletColumns(iserror, worksheet);
+          worksheet.addRows(element);
           break;
         case Configuiconstant.CONFIG:
           this.AddConfigColumns(iserror, worksheet);
+          worksheet.addRows(element);
           break;
         case Configuiconstant.CONFIGDETAIL:
           this.AddConfigDetailColumns(iserror, worksheet);
@@ -542,14 +547,43 @@ export class ExcelService {
           break;
         case Configuiconstant.PRINTER:
           this.AddPrinterColumns(iserror, worksheet);
+          worksheet.addRows(element);
           break;
         case Configuiconstant.PROPERTY:
           this.AddPropertyColumns(iserror, worksheet);
+          worksheet.addRows(element);
+          //Need to add blank row so that we can duplicate the same to desired number of blank row
+          worksheet.addRow({
+            Id: '','Add/Update':'', Name: '', Description: '','Active':'', Region: '', Zipcode: '', 'Prop Code': '', 'Corp Prop ID': '', 'Corp Prop Message': '', 'Timezone': '', Offset: '', 'Comps Exchange Level': '',
+            'Casino Code': '', 'Parent Property Name': '', 'Child Property': '', 'Calc Comps': '', 'Calc Points': '', 'Calc Tier Points': '', 'Non Casino': '', 'Include Free Play': '', 'Comps on DAP': '',
+            'Comp Exchange Foreign Contribution': '', 'Enable Daylight Savings': '', 'Discretionary Comps': '', 'Include Promo Played': '', 'UniversalPromoMethod': '', 'S2sClientURL': '',
+            'ListenerServiceURL': ''
+          });
+          let num: any = worksheet.lastRow?.number
+          worksheet.duplicateRow(num, 100, true);
+          //Adding data validation
+          exhelper.ApplyDataValidation(worksheet,'textLength',[2],'Max length is 2','Casino Code','lessThanOrEqual');
+          exhelper.ApplyDataValidation(worksheet,'textLength',[4],'Max length is 4','Prop Code','lessThanOrEqual');
+          exhelper.ApplyDataValidation(worksheet,'textLength',[1],'Max length is 1','Comps Exchange Level','equal');
+          exhelper.ApplyDataValidation(worksheet,'textLength',[5],'Max length is 5','Zipcode','lessThanOrEqual');
+          exhelper.ApplyDataValidation(worksheet,'list',['"U,L,N"'],Configuiconstant.LISTDATAVALIDATIONERROR,'UniversalPromoMethod','equal');
+          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Active','equal');
+          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Child Property','equal');
+          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Calc Comps','equal');
+          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Calc Points','equal');
+          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Calc Tier Points','equal');
+          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Non Casino','equal');
+          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Include Free Play','equal');
+          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Comps on DAP','equal');
+          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Comp Exchange Foreign Contribution','equal');
+          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Enable Daylight Savings','equal');
+          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Discretionary Comps','equal');
+          exhelper.ApplyDataValidation(worksheet,'list', exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Include Promo Played','equal');
           break;
         default:
           break;
       }
-      worksheet.addRows(element);
+
       worksheet.getRow(1).font = { bold: true };
       worksheet.eachColumnKey((x: Excel.Column, ind: number) => {
         x.width = 15;
