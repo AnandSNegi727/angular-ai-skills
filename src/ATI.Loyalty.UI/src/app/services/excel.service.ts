@@ -13,6 +13,7 @@ import * as Excel from 'exceljs';
 import * as FileSaver from 'file-saver';
 import { Configuiconstant } from '../shared/constants/Configuiconstant';
 import * as jsonConfigListData from 'src/assets/configurationlist.json'
+import { ExcelDataValidationHelper } from '../helpers/ExcelDataValidationHelper';
 
 @Injectable({
   providedIn: 'root'
@@ -107,11 +108,10 @@ export class ExcelService {
     let filterOrderFirstData = bulkData.filter((x: any) => x.Order == Configuiconstant.FIRSTORDER);
     if (filterOrderFirstData.length > 0) {
       for (let index = 0; index < filterOrderFirstData.length; index++) {
-        let propertyData = filterOrderFirstData.find((x: any) => x.SheetName == Configuiconstant.PROPERTY);//Property Post/Put/Delete
-        if (propertyData != undefined && propertyData != null) {
+        if (filterOrderFirstData[index].SheetName == Configuiconstant.PROPERTY) {
           this.ProcessPropertyData(filterOrderFirstData, index, bulkData);
         }
-        else if (filterOrderFirstData[index].Data.find((x: any) => x['Outlet Type'] != undefined)) { //Outlet type Post/Put/Delete
+        else if (filterOrderFirstData[index].SheetName == Configuiconstant.OUTLETTYPE) {
           this.ProcessOutletTypeData(filterOrderFirstData, index, bulkData);
         }
         else if (filterOrderFirstData[index].Data.find((x: any) => x['Function Name'] != undefined)) {
@@ -514,6 +514,7 @@ export class ExcelService {
   //TODO-Below logic will be changed accordingly if required once POC of excel completed
   ExportExcelUsingLib(dataJson: any[], iserror: boolean) {
     const workbook = new Excel.Workbook();
+    let exhelper:ExcelDataValidationHelper=new ExcelDataValidationHelper();
     for (let index = 0; index < dataJson.length; index++) {
       const element = dataJson[index].Data;
       let worksheet: Excel.Worksheet;
@@ -527,12 +528,15 @@ export class ExcelService {
       switch (dataJson[index].SheetName) {
         case Configuiconstant.OUTLETTYPE:
           this.AddOutletTypeColumns(iserror, worksheet);
+          worksheet.addRows(element);
           break;
         case Configuiconstant.OUTLET:
           this.AddOutletColumns(iserror, worksheet);
+          worksheet.addRows(element);
           break;
         case Configuiconstant.CONFIG:
           this.AddConfigColumns(iserror, worksheet);
+          worksheet.addRows(element);
           break;
         case Configuiconstant.CONFIGDETAIL:
           this.AddConfigDetailColumns(iserror, worksheet);
@@ -542,14 +546,27 @@ export class ExcelService {
           break;
         case Configuiconstant.PRINTER:
           this.AddPrinterColumns(iserror, worksheet);
+          worksheet.addRows(element);
           break;
         case Configuiconstant.PROPERTY:
           this.AddPropertyColumns(iserror, worksheet);
+          worksheet.addRows(element);
+          //Need to add blank row so that we can duplicate the same to desired number of blank row
+          worksheet.addRow({
+            Id: '','Add/Update':'', Name: '', Description: '','Active':'', Region: '', Zipcode: '', 'Prop Code': '', 'Corp Prop ID': '', 'Corp Prop Message': '', 'Timezone': '', Offset: '', 'Comps Exchange Level': '',
+            'Casino Code': '', 'Parent Property Name': '', 'Child Property': '', 'Calc Comps': '', 'Calc Points': '', 'Calc Tier Points': '', 'Non Casino': '', 'Include Free Play': '', 'Comps on DAP': '',
+            'Comp Exchange Foreign Contribution': '', 'Enable Daylight Savings': '', 'Discretionary Comps': '', 'Include Promo Played': '', 'UniversalPromoMethod': '', 'S2sClientURL': '',
+            'ListenerServiceURL': ''
+          });
+          let num: any = worksheet.lastRow?.number
+          worksheet.duplicateRow(num, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
+          //Adding data validation
+          exhelper.AddValidationInPropertySheet(worksheet);
           break;
         default:
           break;
       }
-      worksheet.addRows(element);
+
       worksheet.getRow(1).font = { bold: true };
       worksheet.eachColumnKey((x: Excel.Column, ind: number) => {
         x.width = 15;

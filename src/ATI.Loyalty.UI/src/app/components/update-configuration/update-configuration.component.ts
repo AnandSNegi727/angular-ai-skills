@@ -109,12 +109,24 @@ export class UpdateConfigurationComponent {
       for (let index = 0; index < workbook.SheetNames.length; index++) {
         var sheetname = workbook.SheetNames[index];
         var worksheet = workbook.Sheets[sheetname];
-        let sheettojsondata: any = XLSX.utils.sheet_to_json(worksheet, { raw: true });
+        let sheettojsondata:any = XLSX.utils.sheet_to_json(worksheet, { raw: true });
+        sheettojsondata=sheettojsondata.filter(this.filterAddUpdateCol);
         this.UploadedFileData.push({ 'Data': sheettojsondata, 'DataCount': sheettojsondata.length, 'Order': this.GetOrderFromData(sheetname), 'SheetName': sheetname });
         this.isFileUploading = false;
       }
     }
   }
+
+
+  filterAddUpdateCol(item: any) {
+    let invalidEntries = 0;
+    if (item[Configuiconstant.EXCELFIRSTCOLNAME].length == 0) {
+      invalidEntries++;
+      return false;
+    }
+    return true;
+  }
+
   GetOrderFromData(sheetname: string): number {
     let orderdetail: any = this.confgiList.configurations.find((x: any) => x.sheetname == sheetname);
     if (orderdetail != undefined && orderdetail != null) {
