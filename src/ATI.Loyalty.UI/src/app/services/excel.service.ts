@@ -108,11 +108,10 @@ export class ExcelService {
     let filterOrderFirstData = bulkData.filter((x: any) => x.Order == Configuiconstant.FIRSTORDER);
     if (filterOrderFirstData.length > 0) {
       for (let index = 0; index < filterOrderFirstData.length; index++) {
-        let propertyData = filterOrderFirstData.find((x: any) => x.SheetName == Configuiconstant.PROPERTY);//Property Post/Put/Delete
-        if (propertyData != undefined && propertyData != null) {
+        if (filterOrderFirstData[index].SheetName == Configuiconstant.PROPERTY) {
           this.ProcessPropertyData(filterOrderFirstData, index, bulkData);
         }
-        else if (filterOrderFirstData[index].Data.find((x: any) => x['Outlet Type'] != undefined)) { //Outlet type Post/Put/Delete
+        else if (filterOrderFirstData[index].SheetName == Configuiconstant.OUTLETTYPE) {
           this.ProcessOutletTypeData(filterOrderFirstData, index, bulkData);
         }
         else if (filterOrderFirstData[index].Data.find((x: any) => x['Function Name'] != undefined)) {
