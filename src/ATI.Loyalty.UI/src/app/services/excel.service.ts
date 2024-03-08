@@ -181,7 +181,7 @@ export class ExcelService {
         v1.Id = guid;
         v1.Headers = { 'UserId': '1' };
         v1.Method = filterOrderFirstData[index].Data[index1].Id == undefined || filterOrderFirstData[index].Data[index1].Id === '' ? HttpMethod[HttpMethod.Post] : HttpMethod[HttpMethod.Put];
-        v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyInfo`;        
+        v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyInfo`;
         v1.Body = this.GetDataPropertyBody(filterOrderFirstData[index].Data[index1], guid);
         if (this.ImportdataProcess[indexget] != undefined) { this.ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         this.bulkRequest.Requests.push(v1);
@@ -263,7 +263,7 @@ export class ExcelService {
             v1.Id = guid;
             v1.Headers = { 'UserId': '1' };
             v1.Method = HttpMethod[HttpMethod.Post];
-            v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;            
+            v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
             v1.Body = printerAddRequestBody
             this.bulkRequest.Requests.push(v1);
           }
@@ -274,7 +274,7 @@ export class ExcelService {
             v2.Id = guid1;
             v2.Headers = { 'UserId': '1' };
             v2.Method = HttpMethod[HttpMethod.Put];
-            v2.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;            
+            v2.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
             v2.Body = printerUpdateRequestBody
             this.bulkRequest.Requests.push(v2);
           }
@@ -560,25 +560,9 @@ export class ExcelService {
             'ListenerServiceURL': ''
           });
           let num: any = worksheet.lastRow?.number
-          worksheet.duplicateRow(num, 100, true);
+          worksheet.duplicateRow(num, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
           //Adding data validation
-          exhelper.ApplyDataValidation(worksheet,'textLength',[2],'Max length is 2','Casino Code','lessThanOrEqual');
-          exhelper.ApplyDataValidation(worksheet,'textLength',[4],'Max length is 4','Prop Code','lessThanOrEqual');
-          exhelper.ApplyDataValidation(worksheet,'textLength',[1],'Max length is 1','Comps Exchange Level','equal');
-          exhelper.ApplyDataValidation(worksheet,'textLength',[5],'Max length is 5','Zipcode','lessThanOrEqual');
-          exhelper.ApplyDataValidation(worksheet,'list',['"U,L,N"'],Configuiconstant.LISTDATAVALIDATIONERROR,'UniversalPromoMethod','equal');
-          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Active','equal');
-          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Child Property','equal');
-          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Calc Comps','equal');
-          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Calc Points','equal');
-          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Calc Tier Points','equal');
-          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Non Casino','equal');
-          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Include Free Play','equal');
-          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Comps on DAP','equal');
-          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Comp Exchange Foreign Contribution','equal');
-          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Enable Daylight Savings','equal');
-          exhelper.ApplyDataValidation(worksheet,'list',exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Discretionary Comps','equal');
-          exhelper.ApplyDataValidation(worksheet,'list', exhelper.GetTrueFalseFormula(),Configuiconstant.LISTDATAVALIDATIONERROR,'Include Promo Played','equal');
+          exhelper.AddValidationInPropertySheet(worksheet);
           break;
         default:
           break;
