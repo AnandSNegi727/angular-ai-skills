@@ -46,7 +46,7 @@ export class ExcelService {
         for (let index3 = 0; index3 < element.length; index3++) {
           let element2 = element[index3];
           if (element2.CorrelationId != undefined && element2.CorrelationId == a1) {
-            this.ImportdataProcess[index2].Data[index3]['Error'] = jsonData[index].exception
+            this.ImportdataProcess[index2].Data[index3][Configuiconstant.EXCELERRORCOLUMN] = jsonData[index].exception
           }
         }
       }
@@ -120,8 +120,8 @@ export class ExcelService {
         else if (filterOrderFirstData[index].Data.find((x: any) => x['Tier Name'] != undefined)) {
           //TODO -Configure Tier code goes here
         }
-        else if (filterOrderFirstData[index].Data.find((x: any) => x['ConfigCode'] != undefined)) {
-          //TODO -ConfigCode code goes here
+        else if (filterOrderFirstData[index].SheetName == Configuiconstant.CONFIG) {
+          this.ProcessConfigData(filterOrderFirstData, index, bulkData);
         }
         else if (filterOrderFirstData[index].Data.find((x: any) => x['Configure Enrollment Defaults'] != undefined)) {
           //TODO -Configure Enrollment Defaults code goes here
@@ -148,6 +148,37 @@ export class ExcelService {
     else {
       this.ProcessSecondOrderData(bulkData);
     }
+  }
+  ProcessConfigData(filterOrderFirstData: any[], index: number, bulkData: any[]) {
+    for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {
+      if (filterOrderFirstData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+        const isLargeNumber = (element1: any) => bulkData.find((y: any) => y.SheetName == Configuiconstant.CONFIG);
+        let indexget = bulkData.findIndex(isLargeNumber);
+        let v1 = new BulkOperationRequest();
+        const guid = crypto.randomUUID();
+        v1.Id = guid;
+        v1.Headers = { 'UserId': '1' };
+        v1.Method = HttpMethod[HttpMethod.Patch];
+        v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}configData`;
+        v1.Body = this.GetConfigData(filterOrderFirstData[index].Data[index1], guid);
+        if (this.ImportdataProcess[indexget] != undefined) { this.ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
+        this.bulkRequest.Requests.push(v1);
+      }
+    }
+  }
+  GetConfigData(data: any, guid: string): object | undefined {
+    let configBody: any = {
+      Config: {
+        ConfigID: data['Id'], ConfigCode: data['ConfigCode'], ConfigDescription: data['ConfigDescription'],
+        ConfigValue1: data.ConfigValue1 != undefined ? data.ConfigValue1 : '',
+        ConfigValue2: data.ConfigValue2 != undefined ? data.ConfigValue2 : '',
+        GroupFlag: data['GroupFlag'], GroupDictionary: data['GroupDictionary']
+      },
+      ConfigDetails: [],
+      ConfigPropDetails: [],
+      Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
+    }
+    return configBody;
   }
   private ProcessOutletTypeData(filterOrderFirstData: any[], index: number, bulkData: any[]) {
     for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {
@@ -278,6 +309,12 @@ export class ExcelService {
             this.bulkRequest.Requests.push(v2);
           }
         }
+        else if (result != undefined && result != null && result == Configuiconstant.CONFIGDETAIL) {
+          this.ProcessConfigDetailData(filterSecondOrderData, index, bulkData);
+        }
+        else if (result != undefined && result != null && result == Configuiconstant.CONFIGPROPDETAIL) {
+          this.ProcessConfigPropDetailData(filterSecondOrderData, index, bulkData);
+        }
         else {
           //TODO
         }
@@ -299,6 +336,84 @@ export class ExcelService {
       this.ProcessThirdOrderData(bulkData);
     }
   }
+  ProcessConfigPropDetailData(filterSecondOrderData: any[], index: number, bulkData: any[]) {
+    let configpropdetailData: any[] = [];
+    for (let index1 = 0; index1 < filterSecondOrderData[index].Data.length; index1++) {
+      if (filterSecondOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] != '' && filterSecondOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+        const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.CONFIGPROPDETAIL;
+        let indexget = bulkData.findIndex(isLargeNumber);
+        let d1 = filterSecondOrderData[index].Data[index1];
+        let d2 = crypto.randomUUID();
+        configpropdetailData.push({
+          ConfigPropDetailID: d1.Id == undefined ? 0 : d1.Id, ConfigId: d1.ConfigId,ConfigCode: d1.ConfigCode, ActiveFlag: d1.ActiveFlag, CorpProp: d1.CorpProp,
+          ConfigValue1: d1.ConfigValue1 != undefined ? d1.ConfigValue1.toString() : '',
+          ConfigValue2: d1.ConfigValue2 != undefined ? d1.ConfigValue2.toString() : '',
+          ConfigValue3: d1.ConfigValue3 != undefined ? d1.ConfigValue3.toString() : '',
+          ConfigValue4: d1.ConfigValue4 != undefined ? d1.ConfigValue4.toString() : '',
+          ConfigValue5: d1.ConfigValue5 != undefined ? d1.ConfigValue5.toString() : '',
+          ConfigValue6: d1.ConfigValue6 != undefined ? d1.ConfigValue6.toString() : '',
+          Extensions: [{ "name": "UniqueIdentifier", "value": d2 }]
+        });
+        if (this.ImportdataProcess[indexget] != undefined) { this.ImportdataProcess[indexget].Data[index1]['CorrelationId'] = d2; }
+      }
+    }
+    if (configpropdetailData.length > 0) {
+      let bulkRequestToSend = new BulkOperationRequest();
+      const guid = crypto.randomUUID();
+      bulkRequestToSend.Id = guid;
+      bulkRequestToSend.Headers = { 'UserId': '1' };
+      bulkRequestToSend.Method = HttpMethod[HttpMethod.Patch];
+      bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}configData`;
+      bulkRequestToSend.Body = {
+        Config: null,
+        ConfigDetails: null,
+        ConfigPropDetails: configpropdetailData,
+        Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
+      }
+      this.bulkRequest.Requests.push(bulkRequestToSend);
+    }
+  }
+
+  ProcessConfigDetailData(filterOrderFirstData: any[], index: number, bulkData: any[]) {
+    let configdetailData: any[] = [];
+    for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {
+      if (filterOrderFirstData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] != '' && filterOrderFirstData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+        const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.CONFIGDETAIL;
+        let indexget = bulkData.findIndex(isLargeNumber);
+        let d1 = filterOrderFirstData[index].Data[index1];
+        let d2 = crypto.randomUUID();
+        configdetailData.push({
+          ConfigDetailID: d1.Id, ConfigID: d1.ConfigId,
+          ConfigValue1: d1.ConfigValue1 != undefined ? d1.ConfigValue1.toString() : '',
+          ConfigValue2: d1.ConfigValue2 != undefined ? d1.ConfigValue2.toString() : '',
+          ConfigValue3: d1.ConfigValue3 != undefined ? d1.ConfigValue3.toString() : '',
+          ConfigValue4: d1.ConfigValue4 != undefined ? d1.ConfigValue4.toString() : '',
+          ConfigValue5: d1.ConfigValue5 != undefined ? d1.ConfigValue5.toString() : '',
+          ConfigValue6: d1.ConfigValue6 != undefined ? d1.ConfigValue6.toString() : '',
+          Extensions: [{ "name": "UniqueIdentifier", "value": d2 }]
+        });
+        if (this.ImportdataProcess[indexget] != undefined) { this.ImportdataProcess[indexget].Data[index1]['CorrelationId'] = d2; }
+      }
+    }
+    if (configdetailData.length > 0) {
+      let bulkRequestToSend = new BulkOperationRequest();
+      const guid = crypto.randomUUID();
+      bulkRequestToSend.Id = guid;
+      bulkRequestToSend.Headers = { 'UserId': '1' };
+      bulkRequestToSend.Method = HttpMethod[HttpMethod.Patch];
+      bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}configData`;
+      bulkRequestToSend.Body =
+      {
+        Config: null,
+        ConfigDetails: configdetailData,
+        ConfigPropDetails: [],
+        Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
+      }
+
+      this.bulkRequest.Requests.push(bulkRequestToSend);
+    }
+  }
+
   async ProcessThirdOrderData(bulkData: any[]) {
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = [];
@@ -513,8 +628,9 @@ export class ExcelService {
 
   //TODO-Below logic will be changed accordingly if required once POC of excel completed
   ExportExcelUsingLib(dataJson: any[], iserror: boolean) {
+    dataJson = this.SortExcelDataByOrderThenSheetName(dataJson);
     const workbook = new Excel.Workbook();
-    let exhelper:ExcelDataValidationHelper=new ExcelDataValidationHelper();
+    let exhelper: ExcelDataValidationHelper = new ExcelDataValidationHelper();
     for (let index = 0; index < dataJson.length; index++) {
       const element = dataJson[index].Data;
       let worksheet: Excel.Worksheet;
@@ -540,9 +656,13 @@ export class ExcelService {
           break;
         case Configuiconstant.CONFIGDETAIL:
           this.AddConfigDetailColumns(iserror, worksheet);
+          worksheet.addRows(element);
+          worksheet.getColumnKey('ConfigId').hidden = true; //Hiding id column in excel
           break;
         case Configuiconstant.CONFIGPROPDETAIL:
           this.AddConfigPropDetailColumns(iserror, worksheet);
+          worksheet.addRows(element);
+          worksheet.getColumnKey('ConfigId').hidden = true; //Hiding id column in excel
           break;
         case Configuiconstant.PRINTER:
           this.AddPrinterColumns(iserror, worksheet);
@@ -553,7 +673,7 @@ export class ExcelService {
           worksheet.addRows(element);
           //Need to add blank row so that we can duplicate the same to desired number of blank row
           worksheet.addRow({
-            Id: '','Add/Update':'', Name: '', Description: '','Active':'', Region: '', Zipcode: '', 'Prop Code': '', 'Corp Prop ID': '', 'Corp Prop Message': '', 'Timezone': '', Offset: '', 'Comps Exchange Level': '',
+            Id: '', 'Add/Update': '', Name: '', Description: '', 'Active': '', Region: '', Zipcode: '', 'Prop Code': '', 'Corp Prop ID': '', 'Corp Prop Message': '', 'Timezone': '', Offset: '', 'Comps Exchange Level': '',
             'Casino Code': '', 'Parent Property Name': '', 'Child Property': '', 'Calc Comps': '', 'Calc Points': '', 'Calc Tier Points': '', 'Non Casino': '', 'Include Free Play': '', 'Comps on DAP': '',
             'Comp Exchange Foreign Contribution': '', 'Enable Daylight Savings': '', 'Discretionary Comps': '', 'Include Promo Played': '', 'UniversalPromoMethod': '', 'S2sClientURL': '',
             'ListenerServiceURL': ''
@@ -570,10 +690,20 @@ export class ExcelService {
       worksheet.getRow(1).font = { bold: true };
       worksheet.eachColumnKey((x: Excel.Column, ind: number) => {
         x.width = 15;
+        x.alignment = { horizontal: 'left' }
       });
-      if (iserror)
-        this.ApplyRowColor(iserror, worksheet);//Adding color if error occured
+
       worksheet.getColumn(1).hidden = true; //Hiding id column in excel
+
+      if (iserror && element.find((x: any) => x.Error != undefined && x.Error != ''))
+        this.ApplyRowColor(iserror, worksheet);//Adding color if error occured
+
+      if (iserror && element.find((x: any) => x.Error != undefined && x.Error != '')) {
+        worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = false;
+      }
+      else {
+        worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
+      }
     }
     const filename: string = iserror ? Configuiconstant.ERROREXCELNAME : Configuiconstant.VALIDEXCELNAME;
     workbook.xlsx.writeBuffer()
@@ -584,120 +714,42 @@ export class ExcelService {
   private AddPropertyColumns(iserror: boolean, worksheet: Excel.Worksheet) {
     worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.PROPERTY).excelheader;
     if (!iserror)
-      worksheet.getColumnKey('Error').hidden = true;
+      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
   }
   private AddPrinterColumns(iserror: boolean, worksheet: Excel.Worksheet) {
     worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.PRINTER).excelheader;
     if (!iserror)
-      worksheet.getColumnKey('Error').hidden = true;
+      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
   }
   private AddOutletTypeColumns(iserror: boolean, worksheet: Excel.Worksheet) {
     worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.OUTLETTYPE).excelheader;
     if (!iserror)
-      worksheet.getColumnKey('Error').hidden = true;
+      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
   }
   private AddOutletColumns(iserror: boolean, worksheet: Excel.Worksheet) {
     worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.OUTLET).excelheader;
     if (!iserror)
-      worksheet.getColumnKey('Error').hidden = true;
+      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
   }
   private AddConfigColumns(iserror: boolean, worksheet: Excel.Worksheet) {
-    if (!iserror) {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'IsEdit' },
-        { header: 'Config Code', key: 'ConfigCode' },
-        { header: 'Description', key: 'ConfigDescription' },
-        { header: 'ConfigValue1', key: 'ConfigValue1' },
-        { header: 'ConfigValue2', key: 'ConfigValue2' },
-        { header: 'GroupFlag', key: 'GroupFlag' },
-        { header: 'GroupDictionary', key: 'GroupDictionary' }
-      ];
-    }
-    else {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'Add/Update' },
-        { header: 'Config Code', key: 'Config Code' },
-        { header: 'Description', key: 'Description' },
-        { header: 'ConfigValue1', key: 'ConfigValue1' },
-        { header: 'ConfigValue2', key: 'ConfigValue2' },
-        { header: 'GroupFlag', key: 'GroupFlag' },
-        { header: 'GroupDictionary', key: 'GroupDictionary' },
-        { header: 'Error', key: 'Error' }
-      ];
-    }
+    worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.CONFIG).excelheader;
+    if (!iserror)
+      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
   }
   private AddConfigDetailColumns(iserror: boolean, worksheet: Excel.Worksheet) {
-    if (!iserror) {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'IsEdit' },
-        { header: 'Config Code', key: 'ConfigCode' },
-        { header: 'ConfigValue1', key: 'ConfigValue1' },
-        { header: 'ConfigValue2', key: 'ConfigValue2' },
-        { header: 'ConfigValue3', key: 'ConfigValue3' },
-        { header: 'ConfigValue4', key: 'ConfigValue4' },
-        { header: 'ConfigValue5', key: 'ConfigValue5' },
-        { header: 'ConfigValue6', key: 'ConfigValue6' },
-        { header: 'ActiveFlag', key: 'ActiveFlag' }
-      ];
-    }
-    else {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'Add/Update' },
-        { header: 'Config Code', key: 'Config Code' },
-        { header: 'Description', key: 'Description' },
-        { header: 'ConfigValue1', key: 'ConfigValue1' },
-        { header: 'ConfigValue2', key: 'ConfigValue2' },
-        { header: 'ConfigValue3', key: 'ConfigValue3' },
-        { header: 'ConfigValue4', key: 'ConfigValue4' },
-        { header: 'ConfigValue5', key: 'ConfigValue5' },
-        { header: 'ConfigValue6', key: 'ConfigValue6' },
-        { header: 'ActiveFlag', key: 'ActiveFlag' },
-        { header: 'Error', key: 'Error' }
-      ];
-    }
+    worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.CONFIGDETAIL).excelheader;
+    if (!iserror)
+      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
   }
   private AddConfigPropDetailColumns(iserror: boolean, worksheet: Excel.Worksheet) {
-    if (!iserror) {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'IsEdit' },
-        { header: 'Config Code', key: 'ConfigCode' },
-        { header: 'CorpProp', key: 'CorpProp' },
-        { header: 'ActiveFlag', key: 'ActiveFlag' },
-        { header: 'ConfigValue1', key: 'ConfigValue1' },
-        { header: 'ConfigValue2', key: 'ConfigValue2' },
-        { header: 'ConfigValue3', key: 'ConfigValue3' },
-        { header: 'ConfigValue4', key: 'ConfigValue4' },
-        { header: 'ConfigValue5', key: 'ConfigValue5' },
-        { header: 'ConfigValue6', key: 'ConfigValue6' }
-
-      ];
-    }
-    else {
-      worksheet.columns = [
-        { header: 'Id', key: 'Id' },
-        { header: 'Add/Update', key: 'Add/Update' },
-        { header: 'Config Code', key: 'Config Code' },
-        { header: 'CorpProp', key: 'CorpProp' },
-        { header: 'ActiveFlag', key: 'ActiveFlag' },
-        { header: 'ConfigValue1', key: 'ConfigValue1' },
-        { header: 'ConfigValue2', key: 'ConfigValue2' },
-        { header: 'ConfigValue3', key: 'ConfigValue3' },
-        { header: 'ConfigValue4', key: 'ConfigValue4' },
-        { header: 'ConfigValue5', key: 'ConfigValue5' },
-        { header: 'ConfigValue6', key: 'ConfigValue6' },
-        { header: 'Error', key: 'Error' }
-      ];
-    }
+    worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.CONFIGPROPDETAIL).excelheader;
+    if (!iserror)
+      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
   }
   private ApplyRowColor(iserror: boolean, worksheet: Excel.Worksheet) {
     if (iserror) {
       worksheet.eachRow((row, rowNumber) => {
-        if (row.getCell('Error').value != undefined && row.getCell('Error').value != null && row.getCell('Error').value != 'Error') {
+        if (row.getCell(Configuiconstant.EXCELERRORCOLUMN).value != undefined && row.getCell(Configuiconstant.EXCELERRORCOLUMN).value != null && row.getCell(Configuiconstant.EXCELERRORCOLUMN).value != Configuiconstant.EXCELERRORCOLUMN) {
           row.fill = {
             type: 'pattern',
             pattern: 'solid',
@@ -706,5 +758,19 @@ export class ExcelService {
         }
       });
     }
+  }
+  SortExcelDataByOrderThenSheetName(datajson: any): any[] {
+    return datajson.sort((a: any, b: any) => a.Order - b.Order).sort((a: any, b: any) => {
+      const nameA = a.SheetName.toUpperCase(); // ignore upper and lowercase
+      const nameB = b.SheetName.toUpperCase(); // ignore upper and lowercase
+      if (nameA < nameB) {
+        return -1;
+      }
+      if (nameA > nameB) {
+        return 1;
+      }
+      // names must be equal
+      return 0;
+    });
   }
 }

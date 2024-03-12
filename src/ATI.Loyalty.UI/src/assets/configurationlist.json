@@ -91,6 +91,66 @@
           {"header":"Property Code","key":"Property Code"},
           {"header":"Error","key":"Error"}
         ]
+      },
+      {
+        "name":"Config Detail",
+        "value": "Config Detail",
+        "sheetname":"Config Detail",
+        "order":2,
+        "apiurl":"/loyalty.backendapi/api/v1/configData",
+        "excelheader": [
+          {"header":"Id","key":"Id" },
+          {"header":"ConfigId","key":"ConfigId"},
+          {"header":"Add/Update","key":"Add/Update"},
+          {"header":"ConfigCode","key":"ConfigCode" },
+          {"header":"ConfigValue1","key":"ConfigValue1"},
+          {"header":"ConfigValue2","key":"ConfigValue2"},
+          {"header":"ConfigValue3","key":"ConfigValue3"},
+          {"header":"ConfigValue4","key":"ConfigValue4"},
+          {"header":"ConfigValue5","key":"ConfigValue5"},
+          {"header":"ConfigValue6","key":"ConfigValue6"},
+          {"header":"Error","key":"Error"}
+        ]
+      },
+      {
+        "name":"Config Prop Detail",
+        "value": "Config Prop Detail",
+        "sheetname":"Config Prop Detail",
+        "order":2,
+        "apiurl":"/loyalty.backendapi/api/v1/configData",
+        "excelheader": [
+          {"header":"Id","key":"Id" },
+          {"header":"ConfigId","key":"ConfigId"},
+          {"header":"Add/Update","key":"Add/Update"},
+          {"header":"ConfigCode","key":"ConfigCode" },
+          {"header":"CorpProp","key":"CorpProp" },
+          {"header":"ActiveFlag","key":"ActiveFlag"},
+          {"header":"ConfigValue1","key":"ConfigValue1"},
+          {"header":"ConfigValue2","key":"ConfigValue2"},
+          {"header":"ConfigValue3","key":"ConfigValue3"},
+          {"header":"ConfigValue4","key":"ConfigValue4"},
+          {"header":"ConfigValue5","key":"ConfigValue5"},
+          {"header":"ConfigValue6","key":"ConfigValue6"},
+          {"header":"Error","key":"Error"}
+        ]
+      },
+      {
+        "name":"Config",
+        "value": "Config",
+        "sheetname":"Config",
+        "order":1,
+        "apiurl":"/loyalty.backendapi/api/v1/configData",
+        "excelheader": [
+          {"header":"Id","key":"Id" },
+          {"header":"Add/Update","key":"Add/Update"},
+          {"header":"ConfigCode","key":"ConfigCode" },
+          {"header":"ConfigDescription","key":"ConfigDescription" },
+          {"header":"ConfigValue1","key":"ConfigValue1"},
+          {"header":"ConfigValue2","key":"ConfigValue2"},
+          {"header":"GroupFlag","key":"GroupFlag"},
+          {"header":"GroupDictionary","key":"GroupDictionary"},
+          {"header":"Error","key":"Error"}
+        ]
       }
     ]
   }
