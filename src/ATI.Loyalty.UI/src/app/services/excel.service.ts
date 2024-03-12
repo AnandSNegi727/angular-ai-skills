@@ -628,6 +628,7 @@ export class ExcelService {
 
   //TODO-Below logic will be changed accordingly if required once POC of excel completed
   ExportExcelUsingLib(dataJson: any[], iserror: boolean) {
+    dataJson = this.SortExcelDataByOrderThenSheetName(dataJson);
     const workbook = new Excel.Workbook();
     let exhelper: ExcelDataValidationHelper = new ExcelDataValidationHelper();
     for (let index = 0; index < dataJson.length; index++) {
@@ -757,5 +758,19 @@ export class ExcelService {
         }
       });
     }
+  }
+  SortExcelDataByOrderThenSheetName(datajson: any): any[] {
+    return datajson.sort((a: any, b: any) => a.Order - b.Order).sort((a: any, b: any) => {
+      const nameA = a.SheetName.toUpperCase(); // ignore upper and lowercase
+      const nameB = b.SheetName.toUpperCase(); // ignore upper and lowercase
+      if (nameA < nameB) {
+        return -1;
+      }
+      if (nameA > nameB) {
+        return 1;
+      }
+      // names must be equal
+      return 0;
+    });
   }
 }
