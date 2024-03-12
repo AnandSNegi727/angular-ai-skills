@@ -15,6 +15,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using static ATI.Loyalty.Lite.Entity.Constants;
@@ -321,7 +322,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 VerifiedImg.ToolTip = VerifiedLbl.ToolTip = ContactVerificationConstant.VerifedToolTip;
                             }
                             else
-                            {                                
+                            {
                                 VerifiedImg.Visibility = Visibility.Hidden;
                                 NotVerifiedImg.Visibility = Visibility.Visible;
                                 NotVerifiedLbl.Visibility = Visibility.Visible;
@@ -528,6 +529,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadEmail && !p.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
+
+                            var parentObj = (uctlEnrollPlayer)UIHelper.GetDescendantFromName(App.Current.MainWindow, "uctlEnrollCtrl");
+                            parentObj.updatePreferredEmail (newPreferredInfo.ID);
+
                             newPreferredInfo.Preferred = true;
                             newPreferredInfo.TransactionDate = DateTime.Now;
                             newPreferredInfo.UpdatedDate = DateTime.Now;
@@ -556,6 +561,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
         }
+
 
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {

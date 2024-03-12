@@ -1,16 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
@@ -23,6 +26,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
     {
         ClientManager clientManager = new ClientManager();
         private long hdnTelephonePrimaryID = 0;
+
+        public long TelephonePrimaryID { get { return hdnTelephonePrimaryID; } }
         /// <summary>
         /// The is credit or limited
         /// </summary>
@@ -131,7 +136,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void bindStatus()
         {
-            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus().OrderBy(ph=>ph.ID).ToList();
+            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus().OrderBy(ph => ph.ID).ToList();
             if (lst.Count > 0)
             {
                 lst.Insert(0, new TelephoneStatus { Description = "-- Select One --" });
@@ -159,7 +164,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     sb.Append(string.Format("{0}", FormValidator.IsDropdownSelected(TypeComboBox, lbl, "Telephone Type") ? ",Telephone Type" : string.Empty));
                     sb.Append(string.Format("{0}", !(StatusComboBox.Text.ToLower() == "refused" || StatusComboBox.Text.ToLower() == "none provided") && FormValidator.IsRequired(txtTelephoneNumber, lbl, "Telephone Number")
-                        ? ",Telephone Number" : (txtTelephoneNumber.Text.Length > 0) && FormValidator.IsValidLong(txtTelephoneNumber.Text, lbl, "Telephone Number")
+                        ? ",Telephone Number" : (txtTelephoneNumber.Text.Length > 0) && FormValidator.IsValidLong(removeTelephoneMasking(txtTelephoneNumber.Text), lbl, "Telephone Number")
                         ? ",Telephone Number is Invalid" : string.Empty));
                 }
                 else
@@ -217,7 +222,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _out = sb.ToString();
             return _out;
         }
-
+        private string removeTelephoneMasking(string phone)
+        {
+            return phone.Replace("(", "").Replace(")", "").Replace("-", "").Replace(" ", "");
+        }
         #region Validate Telephone Controls Border Color
         public void ValidateControlsToRed()
         {
@@ -449,7 +457,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (tagvalue != null)
                 {
                     var lstObjPlayerInfo = clientManager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
-                    
+
                     Tag = tagvalue.ToString();
                     PlayerPhone ide = new PlayerPhone();
                     ide.ID = Convert.ToInt64(Tag);
@@ -459,16 +467,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     ide.UserID = ClientManager.LogedInUser;
                     ide.AuthorizerId = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
                     ide.TransactionDate = DateTime.Now;
-                    
+
                     var isPreferred = lstObjPlayerInfo.Any(x => x.ID == ide.ID && x.Preferred == true);
-                    
+
                     clientManager.DeletePhone(ide);
-                    
+
                     if (isPreferred)
                     {
                         var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadPhone && !p.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
+                            var parentObj = (uctlEnrollPlayer)UIHelper.GetDescendantFromName(App.Current.MainWindow, "uctlEnrollCtrl");
+                            parentObj.updatePreferredPhone(newPreferredInfo.ID);
                             newPreferredInfo.Preferred = true;
                             newPreferredInfo.TransactionDate = DateTime.Now;
                             newPreferredInfo.UpdatedDate = DateTime.Now;
