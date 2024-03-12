@@ -56,7 +56,7 @@ export class UpdateConfigurationComponent {
         viewValue: 'name',
         value: 'value'
       },
-      list: this.confgiList.configurations.sort((a: any, b: any) => a.order - b.order),
+      list: this.SortConfigByOrderThenSheetName(),
       multiple: true
     }
     this.fileUploaderConfig = {
@@ -74,6 +74,21 @@ export class UpdateConfigurationComponent {
       this.configurationName.push(config);
     }
     this.showUI = true;
+  }
+
+  private SortConfigByOrderThenSheetName(): any[] | null {
+    return this.confgiList.configurations.sort((a: any, b: any) => a.order - b.order).sort((a: any, b: any) => {
+      const nameA = a.sheetname.toUpperCase(); // ignore upper and lowercase
+      const nameB = b.sheetname.toUpperCase(); // ignore upper and lowercase
+      if (nameA < nameB) {
+        return -1;
+      }
+      if (nameA > nameB) {
+        return 1;
+      }
+      // names must be equal
+      return 0;
+    });
   }
 
   ProgressLoad(): void {
@@ -109,8 +124,8 @@ export class UpdateConfigurationComponent {
       for (let index = 0; index < workbook.SheetNames.length; index++) {
         var sheetname = workbook.SheetNames[index];
         var worksheet = workbook.Sheets[sheetname];
-        let sheettojsondata:any = XLSX.utils.sheet_to_json(worksheet, { raw: true });
-        sheettojsondata=sheettojsondata.filter(this.filterAddUpdateCol);
+        let sheettojsondata: any = XLSX.utils.sheet_to_json(worksheet, { raw: true });
+        sheettojsondata = sheettojsondata.filter(this.filterAddUpdateCol);
         this.UploadedFileData.push({ 'Data': sheettojsondata, 'DataCount': sheettojsondata.length, 'Order': this.GetOrderFromData(sheetname), 'SheetName': sheetname });
         this.isFileUploading = false;
       }
@@ -166,6 +181,9 @@ export class UpdateConfigurationComponent {
 
   MapAPIResponse(dataJson: any, sheetname: string): any {
     let output: any = [];
+    let config: any = [];
+    if (dataJson.find((x: any) => x.Config) != undefined)
+      config = dataJson.map((x: any) => x.Config);
     switch (sheetname) {
       case Configuiconstant.OUTLET:
         output = this.GetOutletResponse(dataJson);
@@ -177,10 +195,28 @@ export class UpdateConfigurationComponent {
         output = this.GetConfigResponse(dataJson);
         break;
       case Configuiconstant.CONFIGDETAIL:
-        output = this.GetConfigDetailResponse(dataJson);
+        const configdetaildatajson = dataJson.map((x: any) => x.ConfigDetails).filter((y: any) => y.length > 0);
+        let result: any[] = [];
+        for (let index = 0; index < configdetaildatajson.length; index++) {
+          const element = configdetaildatajson[index];
+          for (let index1 = 0; index1 < element.length; index1++) {
+            const element1 = element[index1];
+            result.push(element1)
+          }
+        }
+        output = this.GetConfigDetailResponse(result, config);
         break;
       case Configuiconstant.CONFIGPROPDETAIL:
-        output = this.GetConfgiPropDetailResponse(dataJson);
+        const configpropdetaildatajson = dataJson.map((x: any) => x.ConfigPropDetails).filter((y: any) => y.length > 0);        
+        let resultconfigprop: any[] = [];
+        for (let index = 0; index < configpropdetaildatajson.length; index++) {
+          const element = configpropdetaildatajson[index];
+          for (let index1 = 0; index1 < element.length; index1++) {
+            const element1 = element[index1];
+            resultconfigprop.push(element1)
+          }
+        }
+        output = this.GetConfgiPropDetailResponse(resultconfigprop, config);
         break;
       case Configuiconstant.PRINTER:
         output = this.excelService.CustomMap(dataJson, (r1: any) => ({
@@ -262,10 +298,11 @@ export class UpdateConfigurationComponent {
     }));
   }
 
-  private GetConfigDetailResponse(dataJson: any): any {
-    return this.excelService.CustomMap(dataJson.ConfigDetails, (r1: any) => ({
+  private GetConfigDetailResponse(dataJson: any, config: any): any {
+    return this.excelService.CustomMap(dataJson, (r1: any) => ({
       Id: r1.ConfigDetailID,
-      ConfigCode: r1.ConfigCode,
+      ConfigId: r1.ConfigID,
+      ConfigCode: config.find((x: any) => x.ConfigID == r1.ConfigID).ConfigCode,
       ConfigValue1: r1.ConfigValue1,
       ConfigValue2: r1.ConfigValue2,
       ConfigValue3: r1.ConfigValue3,
@@ -273,15 +310,15 @@ export class UpdateConfigurationComponent {
       ConfigValue5: r1.ConfigValue5,
       ConfigValue6: r1.ConfigValue6,
       ActiveFlag: r1.ActiveFlag,
-      IsEdit: false
+      'Add/Update': false
     }));
   }
 
-  private GetConfgiPropDetailResponse(dataJson: any): any {
+  private GetConfgiPropDetailResponse(dataJson: any, config: any): any {
     return this.excelService.CustomMap(dataJson, (r1: any) => ({
       Id: r1.ConfigPropDetailID,
       ConfigId: r1.ConfigID,
-      ConfigCode: r1.ConfigCode,
+      ConfigCode: config.find((x: any) => x.ConfigID == r1.ConfigID).ConfigCode,
       PropertyID: r1.PropertyID,
       CorpProp: r1.CorpProp,
       ConfigValue1: r1.ConfigValue1,
@@ -291,7 +328,7 @@ export class UpdateConfigurationComponent {
       ConfigValue5: r1.ConfigValue5,
       ConfigValue6: r1.ConfigValue6,
       ActiveFlag: r1.ActiveFlag,
-      IsEdit: false
+      'Add/Update': false
     }));
   }
 
@@ -304,7 +341,7 @@ export class UpdateConfigurationComponent {
       ConfigValue2: r1.Config.ConfigValue2,
       GroupFlag: r1.Config.GroupFlag,
       GroupDictionary: r1.Config.GroupDictionary,
-      IsEdit: false
+      'Add/Update': false
     }));
   }
 

@@ -19,5 +19,6 @@ export const Configuiconstant =
   VALIDEXCELNAME:'Configuration.xlsx',
   ERROREXCELNAME:'Configuration_Error.xlsx',
   LISTDATAVALIDATIONERROR:'Please select valid value from dropdown',
-  DEFAULTBLANKROWCOUNT:100
+  DEFAULTBLANKROWCOUNT:100,
+  EXCELERRORCOLUMN:'Error'
 }
