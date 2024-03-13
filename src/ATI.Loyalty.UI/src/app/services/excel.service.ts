@@ -134,7 +134,7 @@ export class ExcelService {
         }
       }
     }
-    if (this.bulkRequest.Requests.length > 0) {
+    if (this.bulkRequest.Requests.length > 0) {     
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
@@ -662,6 +662,16 @@ export class ExcelService {
         case Configuiconstant.CONFIGPROPDETAIL:
           this.AddConfigPropDetailColumns(iserror, worksheet);
           worksheet.addRows(element);
+            //Need to add blank row so that we can duplicate the same to desired number of blank row
+            worksheet.addRow({
+              Id: '',ConfigId: '', 'Add/Update': '', ConfigCode: '', CorpProp: '', ActiveFlag: '',
+              ConfigValue1: '', ConfigValue2: '', ConfigValue3: '',
+              ConfigValue4: '', ConfigValue5: '', ConfigValue6: ''
+            });
+            let num1: any = worksheet.lastRow?.number
+            worksheet.duplicateRow(num1, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
+            //Adding data validation
+            exhelper.AddValidationInConfigPropSheet(worksheet);
           worksheet.getColumnKey('ConfigId').hidden = true; //Hiding id column in excel
           break;
         case Configuiconstant.PRINTER:
