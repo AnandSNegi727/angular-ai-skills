@@ -56,6 +56,15 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Include Promo Played');
     this.ApplyDataValidation(worksheet, 'list', this.GetRegionFormaula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Region');
   }
+  AddValidationInConfigSheet(worksheet: Excel.Worksheet)
+  {
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'GroupFlag');
+  }
+  AddValidationInConfigPropSheet(worksheet: Excel.Worksheet)
+  {
+    this.ApplyDataValidation(worksheet, 'textLength', [2], 'Corp prop should be of 2 char length', 'CorpProp', 'equal');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'ActiveFlag');
+  }
   GetTrueFalseFormula(): any[] {
     return ['"TRUE,FALSE"'];
   }

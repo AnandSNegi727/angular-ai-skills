@@ -6,12 +6,14 @@ import { lastValueFrom } from 'rxjs';
 import { ExternalService } from 'src/app/services/external.service';
 import { BulkOperationService } from 'src/app/services/bulk-operation.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 
 import * as jsonConfigListData from 'src/assets/configurationlist.json'
 import * as jsonfiluploadConfigData from 'src/assets/fileuploadconfig.json'
 import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dropdown';
 import { Configuiconstant } from 'src/app/shared/constants/Configuiconstant';
+import { LocationStrategy } from '@angular/common';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-update-configuration',
@@ -45,7 +47,8 @@ export class UpdateConfigurationComponent {
 
   constructor(public excelService: ExcelService,
     private externalService: ExternalService,
-    private snackbar: MatSnackBar) {
+    private snackbar: MatSnackBar,private httpClient: HttpClient,
+    private locationStrategy: LocationStrategy) {
   }
 
 
@@ -73,7 +76,17 @@ export class UpdateConfigurationComponent {
       let config: any = { Name: this.confgiList.configurations[index].name, Value: this.confgiList.configurations[index].value };
       this.configurationName.push(config);
     }
+    this.SetEnvToken();
     this.showUI = true;
+  }
+
+  //Below Code will be removed once single sign on part implemented
+  private async SetEnvToken() {
+    const responsedata = this.httpClient.get('' + this.locationStrategy.getBaseHref() + 'assets/temptokenfile.json')
+        const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {});
+        let param: any = getallResponse;
+        environment.token=param.authtoken
+        environment.web_api_url=param.singlednsname
   }
 
   private SortConfigByOrderThenSheetName(): any[] | null {
@@ -207,7 +220,7 @@ export class UpdateConfigurationComponent {
         output = this.GetConfigDetailResponse(result, config);
         break;
       case Configuiconstant.CONFIGPROPDETAIL:
-        const configpropdetaildatajson = dataJson.map((x: any) => x.ConfigPropDetails).filter((y: any) => y.length > 0);        
+        const configpropdetaildatajson = dataJson.map((x: any) => x.ConfigPropDetails).filter((y: any) => y.length > 0);
         let resultconfigprop: any[] = [];
         for (let index = 0; index < configpropdetaildatajson.length; index++) {
           const element = configpropdetaildatajson[index];
@@ -244,8 +257,8 @@ export class UpdateConfigurationComponent {
       Active: f1.propertyProfile.propertyActive,
       'Region': f1.propertyProfile.region,
       'Zipcode': f1.propertyProfile.zipCode,
-      'Prop Code': f1.extensions[0].value,
-      'Corp Prop ID': f1.extensions[0].value,
+      'Prop Code': f1.propertyProfile.propCode,
+      'Corp Prop ID': f1.propertyProfile.corpProp,
       'Corp Prop Message': f1.propertyProfile.corpPropMsg,
       'Timezone': f1.propertyProfile.timeZone,
       'Comps Exchange Level': f1.propertyProfile.compXchLevel,
