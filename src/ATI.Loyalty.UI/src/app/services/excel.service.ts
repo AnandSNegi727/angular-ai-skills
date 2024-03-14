@@ -346,7 +346,9 @@ export class ExcelService {
         let d1 = filterSecondOrderData[index].Data[index1];
         let d2 = crypto.randomUUID();
         configpropdetailData.push({
-          ConfigPropDetailID: d1.Id == undefined ? 0 : d1.Id, ConfigId: d1.ConfigId,ConfigCode: d1.ConfigCode, ActiveFlag: d1.ActiveFlag, CorpProp: d1.CorpProp,
+          ConfigPropDetailID: this.isEmpty(d1.Id)? 0 : d1.Id,
+          ConfigId: this.isEmpty(d1.ConfigId)? 0 : d1.ConfigId,
+          ConfigCode: d1.ConfigCode, ActiveFlag: d1.ActiveFlag, CorpProp: d1.CorpProp,
           ConfigValue1: d1.ConfigValue1 != undefined ? d1.ConfigValue1.toString() : '',
           ConfigValue2: d1.ConfigValue2 != undefined ? d1.ConfigValue2.toString() : '',
           ConfigValue3: d1.ConfigValue3 != undefined ? d1.ConfigValue3.toString() : '',
@@ -373,6 +375,9 @@ export class ExcelService {
       }
       this.bulkRequest.Requests.push(bulkRequestToSend);
     }
+  }
+  isEmpty(val: any) {
+    return (val === undefined || val == null || val.length <= 0) ? true : false;
   }
 
   ProcessConfigDetailData(filterOrderFirstData: any[], index: number, bulkData: any[]) {
