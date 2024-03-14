@@ -124,6 +124,7 @@ export class UpdateConfigurationComponent {
   }
 
   private ReadFile() {
+    this.UploadedFileData=[];
     this.fileUploaderConfig.fileUploadText = this.uploadedFile.name;
     let fileReader = new FileReader();
     fileReader.readAsArrayBuffer(this.uploadedFile);
