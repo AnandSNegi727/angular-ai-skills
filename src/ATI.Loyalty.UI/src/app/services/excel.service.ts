@@ -61,6 +61,7 @@ export class ExcelService {
 
   //TODO(Need to apply condtion for bulk request)
   BulkOperationProcess(bulkData: any[]) {
+    this.ImportdataProcess=[];
     this.ImportdataProcess = bulkData;
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = this.bulkOperationRequest;
@@ -134,7 +135,7 @@ export class ExcelService {
         }
       }
     }
-    if (this.bulkRequest.Requests.length > 0) {     
+    if (this.bulkRequest.Requests.length > 0) {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
