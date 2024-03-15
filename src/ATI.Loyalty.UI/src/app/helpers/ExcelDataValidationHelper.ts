@@ -56,15 +56,30 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Include Promo Played');
     this.ApplyDataValidation(worksheet, 'list', this.GetRegionFormaula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Region');
   }
-  AddValidationInConfigSheet(worksheet: Excel.Worksheet)
-  {
+  AddValidationInConfigSheet(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'GroupFlag');
+    this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigDescription', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue1', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue2', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'GroupDictionary', 'lessThanOrEqual');
   }
-  AddValidationInConfigPropSheet(worksheet: Excel.Worksheet)
-  {
+  AddValidationInConfigPropSheet(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'textLength', [2], 'Corp prop should be of 2 char length', 'CorpProp', 'equal');
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'ActiveFlag');
+    this.AddConfigValueMaxLengthValidation(worksheet);
   }
+  AddValidationInConfigDetailSheet(worksheet: Excel.Worksheet) {
+    this.AddConfigValueMaxLengthValidation(worksheet);
+  }
+  private AddConfigValueMaxLengthValidation(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue1', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue2', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue3', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue4', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue5', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue6', 'lessThanOrEqual');
+  }
+
   GetTrueFalseFormula(): any[] {
     return ['"TRUE,FALSE"'];
   }
