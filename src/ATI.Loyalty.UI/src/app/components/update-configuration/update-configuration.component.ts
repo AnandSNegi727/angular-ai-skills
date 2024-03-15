@@ -83,10 +83,10 @@ export class UpdateConfigurationComponent {
   //Below Code will be removed once single sign on part implemented
   private async SetEnvToken() {
     const responsedata = this.httpClient.get('' + this.locationStrategy.getBaseHref() + 'assets/temptokenfile.json')
-        const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {});
-        let param: any = getallResponse;
-        environment.token=param.authtoken
-        environment.web_api_url=param.singlednsname
+    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {});
+    let param: any = getallResponse;
+    environment.token=param.authtoken
+    environment.web_api_url=param.singlednsname
   }
 
   private SortConfigByOrderThenSheetName(): any[] | null {
@@ -117,7 +117,14 @@ export class UpdateConfigurationComponent {
     this.isFileUploading = true;
     this.uploadedFile = event[0];
     if (this.uploadedFile) {
-      this.ReadFile();
+      if (event[0].name.split('.')[1] === 'xlsx') {
+        this.ReadFile();
+      }
+      else {
+        event = [];
+        this.snackbar.open('Please select only xlsx file', 'Close', { duration: 3000 });
+        this.isFileUploading = false;
+      }
     }
     else
       this.isFileUploading = false;

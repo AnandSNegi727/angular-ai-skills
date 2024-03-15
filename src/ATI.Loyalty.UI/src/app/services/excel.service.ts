@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import * as XLSX from 'xlsx';
 import { BulkOperationRequest, BulkRequest, HttpMethod } from '../models/bulk-request';
 import { BulkOperationService } from './bulk-operation.service';
 import { Property } from '../models/property';
@@ -659,25 +658,39 @@ export class ExcelService {
         case Configuiconstant.CONFIG:
           this.AddConfigColumns(iserror, worksheet);
           worksheet.addRows(element);
+          //Need to add blank row so that we can duplicate the same to desired number of blank row
+          worksheet.addRow({Id: '', ConfigId: '', 'Add/Update': '', ConfigCode: '', ConfigDescription: '', ConfigValue1: '',ConfigValue2: '', GroupFlag: '', GroupDictionary: ''});
+          let lastrowdata: any = worksheet.lastRow?.number
+          worksheet.duplicateRow(lastrowdata, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
+          //Adding data validation
+          exhelper.AddValidationInConfigSheet(worksheet);
           break;
         case Configuiconstant.CONFIGDETAIL:
           this.AddConfigDetailColumns(iserror, worksheet);
           worksheet.addRows(element);
+          //Need to add blank row so that we can duplicate the same to desired number of blank row
+          worksheet.addRow({
+            Id: '', ConfigId: '', 'Add/Update': '', ConfigCode: '',ConfigValue1: '',ConfigValue2: '',ConfigValue3: '',ConfigValue4: '',ConfigValue5: '',ConfigValue6: ''
+          });
+          let lastrowdataconfig: any = worksheet.lastRow?.number
+          worksheet.duplicateRow(lastrowdataconfig, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
+          //Adding data validation
+          exhelper.AddValidationInConfigDetailSheet(worksheet);
           worksheet.getColumnKey('ConfigId').hidden = true; //Hiding id column in excel
           break;
         case Configuiconstant.CONFIGPROPDETAIL:
           this.AddConfigPropDetailColumns(iserror, worksheet);
           worksheet.addRows(element);
-            //Need to add blank row so that we can duplicate the same to desired number of blank row
-            worksheet.addRow({
-              Id: '',ConfigId: '', 'Add/Update': '', ConfigCode: '', CorpProp: '', ActiveFlag: '',
-              ConfigValue1: '', ConfigValue2: '', ConfigValue3: '',
-              ConfigValue4: '', ConfigValue5: '', ConfigValue6: ''
-            });
-            let num1: any = worksheet.lastRow?.number
-            worksheet.duplicateRow(num1, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
-            //Adding data validation
-            exhelper.AddValidationInConfigPropSheet(worksheet);
+          //Need to add blank row so that we can duplicate the same to desired number of blank row
+          worksheet.addRow({
+            Id: '',ConfigId: '', 'Add/Update': '', ConfigCode: '', CorpProp: '', ActiveFlag: '',
+            ConfigValue1: '', ConfigValue2: '', ConfigValue3: '',
+            ConfigValue4: '', ConfigValue5: '', ConfigValue6: ''
+          });
+          let num1: any = worksheet.lastRow?.number
+          worksheet.duplicateRow(num1, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
+          //Adding data validation
+          exhelper.AddValidationInConfigPropSheet(worksheet);
           worksheet.getColumnKey('ConfigId').hidden = true; //Hiding id column in excel
           break;
         case Configuiconstant.PRINTER:
