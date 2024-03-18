@@ -60,6 +60,7 @@ export class ExcelService {
 
   //TODO(Need to apply condtion for bulk request)
   BulkOperationProcess(bulkData: any[]) {
+    this.errorList=[];
     this.ImportdataProcess=[];
     this.ImportdataProcess = bulkData;
     this.bulkOperationRequest = [];
