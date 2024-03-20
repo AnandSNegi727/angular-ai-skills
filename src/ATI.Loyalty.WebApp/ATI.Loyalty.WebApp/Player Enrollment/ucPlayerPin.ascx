@@ -16,6 +16,7 @@
                
                 </div>
         </div>
+         <asp:HiddenField runat="server" ID="hdnPinAgain" Value="" />
         <div class="col-4">
             <div class="form-group">
                <%-- <label>Enter PIN Again</label>--%>
@@ -38,13 +39,14 @@
             var string1 = document.getElementById('<%=txtEnterPIN.ClientID%>').value;
             var string2 = document.getElementById('<%=txtEnterPINAgain.ClientID%>').value;
 
-           
+            document.getElementById('<%=hdnPin.ClientID%>').value = $('#<%= txtEnterPIN.ClientID %>').val();
+            document.getElementById('<%=hdnPinAgain.ClientID%>').value = $('#<%= txtEnterPINAgain.ClientID %>').val();
+
             if (string1 != string2) {
                 document.getElementById('<%=lblErrorMsg.ClientID%>').innerText = "Pins Do Not Match";
             }
             else {
                 document.getElementById('<%=lblErrorMsg.ClientID%>').innerText = "";
-                document.getElementById('<%=hdnPin.ClientID%>').value = $('#<%= txtEnterPIN.ClientID %>').val();
          }
         });
         $('#<%= txtEnterPIN.ClientID %>').focusout(function (e) {
@@ -76,5 +78,6 @@
         document.getElementById('<%=txtEnterPIN.ClientID%>').value = '';
         document.getElementById('<%=txtEnterPINAgain.ClientID%>').value = '';
         document.getElementById('<%=hdnPin.ClientID%>').value = $('#<%= txtEnterPIN.ClientID %>').val();
+        document.getElementById('<%=hdnPinAgain.ClientID%>').value = $('#<%= txtEnterPINAgain.ClientID %>').val();
     }
 </script>
