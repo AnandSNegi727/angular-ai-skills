@@ -60,9 +60,9 @@ export class ExcelService {
 
   //TODO(Need to apply condtion for bulk request)
   BulkOperationProcess(bulkData: any[]) {
-    this.errorList=[];
-    this.IsErrorExist=false;
-    this.ImportdataProcess=[];
+    this.errorList = [];
+    this.IsErrorExist = false;
+    this.ImportdataProcess = [];
     this.ImportdataProcess = bulkData;
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = this.bulkOperationRequest;
@@ -116,8 +116,8 @@ export class ExcelService {
         else if (filterOrderFirstData[index].SheetName == Configuiconstant.OUTLETTYPE) {
           this.ProcessOutletTypeData(filterOrderFirstData, index, bulkData);
         }
-        else if (filterOrderFirstData[index].Data.find((x: any) => x['Function Name'] != undefined)) {
-          //TODO-Func Auth code goes here
+        else if (filterOrderFirstData[index].SheetName == Configuiconstant.FUNCAUTH) {
+          this.ProcessFunAuthData(filterOrderFirstData, index, bulkData);
         }
         else if (filterOrderFirstData[index].Data.find((x: any) => x['Tier Name'] != undefined)) {
           //TODO -Configure Tier code goes here
@@ -149,6 +149,27 @@ export class ExcelService {
     }
     else {
       this.ProcessSecondOrderData(bulkData);
+    }
+  }
+  ProcessFunAuthData(filterOrderFirstData: any[], index: number, bulkData: any[]) {
+    for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {
+      if (filterOrderFirstData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+        const isLargeNumber = (element1: any) => bulkData.find((y: any) => y.SheetName == Configuiconstant.FUNCAUTH);
+        let indexget = bulkData.findIndex(isLargeNumber);
+        let v1 = new BulkOperationRequest();
+        const guid = crypto.randomUUID();
+        v1.Id = guid;
+        v1.Headers = { 'UserId': '1' };
+        v1.Method = HttpMethod[HttpMethod.Put];
+        let urlextension: string = '';
+        if (filterOrderFirstData[index].Data[index1].Id !== undefined) {
+          urlextension = `/${filterOrderFirstData[index].Data[index1].Id}`;
+        }
+        v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}FunctionAuthorization${urlextension}`;
+        v1.Body = this.GetFuncAuthData(filterOrderFirstData[index].Data[index1], guid);
+        if (this.ImportdataProcess[indexget] != undefined) { this.ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
+        this.bulkRequest.Requests.push(v1);
+      }
     }
   }
   ProcessConfigData(filterOrderFirstData: any[], index: number, bulkData: any[]) {
@@ -317,6 +338,9 @@ export class ExcelService {
         else if (result != undefined && result != null && result == Configuiconstant.CONFIGPROPDETAIL) {
           this.ProcessConfigPropDetailData(filterSecondOrderData, index, bulkData);
         }
+        else if (result != undefined && result != null && result == Configuiconstant.FUNCAUTHREASON) {
+          this.ProcessFuncAuthReasonData(filterSecondOrderData, index, bulkData);
+        }
         else {
           //TODO
         }
@@ -336,6 +360,41 @@ export class ExcelService {
     }
     else {
       this.ProcessThirdOrderData(bulkData);
+    }
+  }
+  ProcessFuncAuthReasonData(filterOrderSecondData: any[], index: number, bulkData: any[]) {
+    let configdetailData: any[] = [];
+    for (let index1 = 0; index1 < filterOrderSecondData[index].Data.length; index1++) {
+      if (filterOrderSecondData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] != '' && filterOrderSecondData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+        const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.FUNCAUTHREASON;
+        let indexget = bulkData.findIndex(isLargeNumber);
+        let d1 = filterOrderSecondData[index].Data[index1];
+        let d2 = crypto.randomUUID();
+        configdetailData.push({
+          ReasonID: this.isEmpty(d1.Id) ? 0 : d1.Id,
+          Reason: d1.Reason,
+          Active: d1.Active,
+          FunctionName: d1['Function Name'],
+          Extensions: [{ "name": "UniqueIdentifier", "value": d2 }]
+        });
+        if (this.ImportdataProcess[indexget] != undefined) { this.ImportdataProcess[indexget].Data[index1]['CorrelationId'] = d2; }
+      }
+    }
+    if (configdetailData.length > 0) {
+      let bulkRequestToSend = new BulkOperationRequest();
+      const guid = crypto.randomUUID();
+      bulkRequestToSend.Id = guid;
+      bulkRequestToSend.Headers = { 'UserId': '1' };
+      bulkRequestToSend.Method = HttpMethod[HttpMethod.Put];
+      bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}FunctionAuthorization/1`;
+      bulkRequestToSend.Body =
+      {
+        IsUpdated: true,
+        IsFunctionAuthorizationUpdateRequired: false,
+        Reasons: configdetailData,
+        Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
+      }
+      this.bulkRequest.Requests.push(bulkRequestToSend);
     }
   }
   ProcessConfigPropDetailData(filterSecondOrderData: any[], index: number, bulkData: any[]) {
@@ -611,6 +670,24 @@ export class ExcelService {
     }
     return d2;
   }
+  GetFuncAuthData(data: any, guildid: string) {
+    let d2: any = {
+      FuctionId: data['Id'],
+      FunctionName: data['Function Name'],
+      PasswordRequired: data['PasswordRequired'],
+      ReasonRequired: data['ReasonRequired'],
+      CommentRequired: data['CommentRequired'],
+      PasswordVisible: data['PasswordVisible'],
+      ReasonVisible: data['ReasonVisible'],
+      CommentVisible: data['CommentVisible'],
+      SecondaryUserAuthorization: data['Secondary User Authorization'],
+      SecondaryUserAuthorizationVisible: data['Secondary User Authorization'],
+      Reasons: null,
+      IsUpdated: true,
+      Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
+    }
+    return d2;
+  }
   SeedErrorData(errorData: any) {
     for (let index = 0; index < errorData.result.single.responses.length; index++) {
       let element = errorData.result.single.responses[index];
@@ -714,6 +791,51 @@ export class ExcelService {
           //Adding data validation
           exhelper.AddValidationInPropertySheet(worksheet);
           break;
+        case Configuiconstant.FUNCAUTH:
+          this.AddFuncAuthColumns(iserror, worksheet);
+          worksheet.addRows(element);
+          //Need to add blank row so that we can duplicate the same to desired number of blank row
+          worksheet.addRow({
+            Id: '', 'Add/Update': '', 'Function Name': '', 'PasswordRequired': '', 'ReasonRequired': '',
+            'CommentRequired': '', 'PasswordVisible': '', ReasonVisible: '',
+            'CommentVisible': '', 'Secondary User Authorization': ''
+          });
+          let num2: any = worksheet.lastRow?.number
+          worksheet.duplicateRow(num2, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
+          worksheet.eachColumnKey((x: Excel.Column) => {
+            if (x.key != 'Id' && x.key != 'Function Name') {
+              x.protection = { locked: false }
+              if (x.key != 'Error')
+                exhelper.AddValidationInFuncAuthSheet(worksheet, x.key);
+            }
+          })
+          worksheet.protect('', {});
+          worksheet.views = [
+            { state: 'frozen', ySplit: 1 }
+          ];
+          break;
+        case Configuiconstant.FUNCAUTHREASON:
+          this.AddFuncAuthReasonColumns(iserror, worksheet);
+          worksheet.addRows(element);
+          //Need to add blank row so that we can duplicate the same to desired number of blank row
+          worksheet.addRow({
+            Id: '', 'Add/Update': '', 'Function Name': '', 'Reason': '', 'Active': ''
+          });
+          let num3: any = worksheet.lastRow?.number
+          worksheet.duplicateRow(num3, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
+          worksheet.eachColumnKey((x: Excel.Column) => {
+            if (x.key != 'Id') {
+              x.protection = { locked: false }
+              if (x.key != 'Function Name' && x.key != 'Error') {
+                exhelper.AddValidationInFuncAuthSheet(worksheet, x.key);
+              }
+            }
+          })
+          worksheet.protect('', {});
+          worksheet.views = [
+            { state: 'frozen', ySplit: 1 }
+          ];
+          break;
         default:
           break;
       }
@@ -740,6 +862,16 @@ export class ExcelService {
     workbook.xlsx.writeBuffer()
       .then(buffer => FileSaver.saveAs(new Blob([buffer]), filename))
       .catch(err => console.log('Error writing excel export', err));
+  }
+  AddFuncAuthReasonColumns(iserror: boolean, worksheet: Excel.Worksheet) {
+    worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.FUNCAUTHCONCATENATESHEETNAME).excelheaderreason;
+    if (!iserror)
+      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
+  }
+  AddFuncAuthColumns(iserror: boolean, worksheet: Excel.Worksheet) {
+    worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.FUNCAUTHCONCATENATESHEETNAME).excelheader;
+    if (!iserror)
+      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
   }
 
   private AddPropertyColumns(iserror: boolean, worksheet: Excel.Worksheet) {

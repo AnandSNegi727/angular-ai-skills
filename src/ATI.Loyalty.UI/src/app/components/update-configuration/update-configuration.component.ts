@@ -168,6 +168,12 @@ export class UpdateConfigurationComponent {
     if (orderdetail != undefined && orderdetail != null) {
       return orderdetail.order;
     }
+    else if (sheetname === Configuiconstant.FUNCAUTH) {
+      return Configuiconstant.FIRSTORDER;
+    }
+    else if (sheetname === Configuiconstant.FUNCAUTHREASON) {
+      return Configuiconstant.SECONDORDER;
+    }
     return 1;
   }
 
@@ -185,8 +191,18 @@ export class UpdateConfigurationComponent {
           this.snackbar.open('Error occured!', 'Close', { duration: 3000 });
         });
         let param: any = getallResponse.result == undefined ? getallResponse.Result : getallResponse.result.single;
-        const propertyResult: any = this.MapAPIResponse(param, resultData.sheetname);
-        this.ExportedData.push({ Data: propertyResult, SheetName: resultData.sheetname });
+        const sheetnameData = resultData.sheetname.split('/');
+        if (sheetnameData.length > 0) {
+          for (let index = 0; index < sheetnameData.length; index++) {
+            const element = sheetnameData[index];
+            const propertyResult: any = this.MapAPIResponse(param, this.GetSheetname(element));
+            this.ExportedData.push({ Data: propertyResult, SheetName: this.GetSheetname(element) });
+          }
+        }
+        else {
+          const propertyResult: any = this.MapAPIResponse(param, resultData.sheetname);
+          this.ExportedData.push({ Data: propertyResult, SheetName: resultData.sheetname });
+        }
       }
       if (this.ExportedData.length > 0) {
         this.isExportDone = false;
@@ -197,6 +213,18 @@ export class UpdateConfigurationComponent {
       this.snackbar.open('Please select Configuration', 'Close', { duration: 3000 });
       this.isExportDone = false;
     }
+  }
+
+  GetSheetname(element: any): string {
+    let sheet: string = element;
+    switch (element) {
+      case Configuiconstant.REASON:
+        sheet = Configuiconstant.FUNCAUTHREASON
+        break;
+      default:
+        break;
+    }
+    return sheet;
   }
 
 
@@ -250,11 +278,51 @@ export class UpdateConfigurationComponent {
       case Configuiconstant.PROPERTY:
         output = this.GetPropertyResponse(dataJson);
         break;
+      case Configuiconstant.FUNCAUTH:
+        output = this.GetFuncAuthResponse(dataJson);
+        break;
+      case Configuiconstant.FUNCAUTHREASON:
+        const functauthreasjson = dataJson.map((x: any) => x.Reasons).filter((y: any) => y.length > 0);
+        let result1: any[] = [];
+        for (let index = 0; index < functauthreasjson.length; index++) {
+          const element = functauthreasjson[index];
+          for (let index1 = 0; index1 < element.length; index1++) {
+            const element1 = element[index1];
+            result1.push(element1)
+          }
+        }
+        output = this.GetFuncAuthReasonResponse(result1);
+        break;
 
       default:
         break;
     }
     return output;
+  }
+  GetFuncAuthReasonResponse(dataJson: any): any {
+    return this.excelService.CustomMap(dataJson, (r1: any) => ({
+      'Id': r1.ReasonID,
+      'Function Name': r1.FunctionName,
+      'Reason': r1.Reason,
+      'Active': r1.Active,
+      'IsUpdated': r1.IsUpdated,
+      'Add/Update': false
+    }));
+  }
+  GetFuncAuthResponse(dataJson: any): any {
+    return this.excelService.CustomMap(dataJson, (r1: any) => ({
+      'Id': r1.FuctionId,
+      'Function Name': r1.FunctionName,
+      'PasswordRequired': r1.PasswordRequired,
+      'ReasonRequired': r1.ReasonRequired,
+      'CommentRequired': r1.CommentRequired,
+      'PasswordVisible': r1.PasswordVisible,
+      'ReasonVisible': r1.ReasonVisible,
+      'CommentVisible': r1.CommentVisible,
+      'Secondary User Authorization': r1.SecondaryUserAuthorization,
+      'Secondary User Authorization Visible':r1.SecondaryUserAuthorizationVisible,
+      'Add/Update': false
+    }));
   }
 
   private GetPropertyResponse(dataJson: any): any {

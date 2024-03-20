@@ -71,6 +71,12 @@ export class ExcelDataValidationHelper {
   AddValidationInConfigDetailSheet(worksheet: Excel.Worksheet) {
     this.AddConfigValueMaxLengthValidation(worksheet);
   }
+  AddValidationInFuncAuthSheet(worksheet: Excel.Worksheet, columnKey: string | undefined) {
+    if (columnKey != undefined && columnKey != 'Reason')
+      this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, columnKey);
+    else
+      this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'Reason', 'lessThanOrEqual');
+  }
   private AddConfigValueMaxLengthValidation(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue1', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue2', 'lessThanOrEqual');
