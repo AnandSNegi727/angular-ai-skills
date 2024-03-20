@@ -151,6 +151,85 @@
           {"header":"GroupDictionary","key":"GroupDictionary"},
           {"header":"Error","key":"Error"}
         ]
+      },
+      {
+        "name": "Function Authorization/Reasons",
+        "value": "Function Authorization/Reasons",
+        "sheetname": "FunctionAuthorization/Reasons",
+        "order": 1,
+        "apiurl": "/loyalty.backendapi/api/v1/FunctionAuthorization",
+        "excelheader": [
+          {
+            "header": "Id",
+            "key": "Id"
+          },
+          {
+            "header": "Add/Update",
+            "key": "Add/Update"
+          },
+          {
+            "header": "Function Name",
+            "key": "Function Name"
+          },
+          {
+            "header": "PasswordRequired",
+            "key": "PasswordRequired"
+          },
+          {
+            "header": "ReasonRequired",
+            "key": "ReasonRequired"
+          },
+          {
+            "header": "CommentRequired",
+            "key": "CommentRequired"
+          },
+          {
+            "header": "PasswordVisible",
+            "key": "PasswordVisible"
+          },
+          {
+            "header": "ReasonVisible",
+            "key": "ReasonVisible"
+          },
+          {
+            "header": "CommentVisible",
+            "key": "CommentVisible"
+          },
+          {
+            "header": "Secondary User Authorization",
+            "key": "Secondary User Authorization"
+          },
+          {
+            "header": "Error",
+            "key": "Error"
+          }
+        ],
+        "excelheaderreason": [
+          {
+            "header": "Id",
+            "key": "Id"
+          },
+          {
+            "header": "Add/Update",
+            "key": "Add/Update"
+          },
+          {
+            "header": "Function Name",
+            "key": "Function Name"
+          },
+          {
+            "header": "Reason",
+            "key": "Reason"
+          },
+          {
+            "header": "Active",
+            "key": "Active"
+          },
+          {
+            "header": "Error",
+            "key": "Error"
+          }
+        ]
       }
     ]
   }

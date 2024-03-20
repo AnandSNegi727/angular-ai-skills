@@ -8,6 +8,8 @@ export const Configuiconstant =
   CONFIGPROPDETAIL:'Config Prop Detail',
   PROPERTY:'Property',
   PRINTER:'Printer',
+  FUNCAUTH:'FunctionAuthorization',
+  FUNCAUTHREASON:'FunctionAuthorization Reason',
   EXCELFIRSTCOLNAME:'Add/Update',
   FIRSTORDER:1,
   SECONDORDER:2,
@@ -20,5 +22,7 @@ export const Configuiconstant =
   ERROREXCELNAME:'Configuration_Error.xlsx',
   LISTDATAVALIDATIONERROR:'Please select valid value from dropdown',
   DEFAULTBLANKROWCOUNT:100,
-  EXCELERRORCOLUMN:'Error'
+  EXCELERRORCOLUMN:'Error',
+  REASON:'Reasons',
+  FUNCAUTHCONCATENATESHEETNAME:'FunctionAuthorization/Reasons'
 }
