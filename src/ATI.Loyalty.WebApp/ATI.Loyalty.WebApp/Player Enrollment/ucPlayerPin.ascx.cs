@@ -22,7 +22,15 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         public string PlayerPin
         {
             get { return hdnPin.Value.Trim(); }
-            set { txtEnterPIN.Text = value; txtEnterPINAgain.Text = value; }
+            set { txtEnterPIN.Text = value; }
+
+        }
+
+        public string PlayerPinAgain
+        {
+            get { return hdnPinAgain.Value.Trim(); }
+            set { txtEnterPINAgain.Text = value; }
+
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -73,7 +81,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     //Due to OnFocus property on TxtEnterPin, value is non persistent sometimes.
                     //Set hidden Pin to PIN
                     txtEnterPIN.Text = PlayerPin.Trim();
-                    txtEnterPINAgain.Text = PlayerPin.Trim();
+                    txtEnterPINAgain.Text = PlayerPinAgain.Trim();
                 }
                 if (playerPin)
                 {
@@ -177,7 +185,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
                     if (sb.ToString() == "")
                     {
-                        if (txtEnterPIN.Text.Trim() != txtEnterPINAgain.Text.Trim())
+                        if (txtEnterPIN.Text.Trim() != txtEnterPINAgain.Text.Trim()) 
                         {
                             sb.Append(string.Format("{0}", ",PINs Do Not Match"));
                             txtEnterPINAgain.CssClass += " ValidationError";
@@ -277,6 +285,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 txtEnterPIN.Text = string.Empty;
                 txtEnterPINAgain.Text = string.Empty;
                 hdnPin.Value = string.Empty;
+                hdnPinAgain.Value = string.Empty;
             }
             catch (Exception ex)
             {
