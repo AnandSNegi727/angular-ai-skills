@@ -55,3 +55,7 @@ td {
   width: 850px;
   padding-left: 67px;
 }
+.downloaderrorlink{
+  color: red;
+  font-size: medium;
+}

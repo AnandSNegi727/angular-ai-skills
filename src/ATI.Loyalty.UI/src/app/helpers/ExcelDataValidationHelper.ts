@@ -1,6 +1,7 @@
 import * as Excel from 'exceljs';
 import { DataValidationOperator } from 'exceljs';
 import { Configuiconstant } from '../shared/constants/Configuiconstant';
+import { MatSnackBar } from '@angular/material/snack-bar';
 export class ExcelDataValidationHelper {
   constructor() {
   }
@@ -77,6 +78,48 @@ export class ExcelDataValidationHelper {
     else
       this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'Reason', 'lessThanOrEqual');
   }
+  ApplyCommonFunctionaltyInSheet(worksheet: Excel.Worksheet, iserror: boolean, element: any) {
+    worksheet.getRow(1).font = { bold: true };
+    worksheet.eachColumnKey((x: Excel.Column, ind: number) => {
+      x.width = 15;
+      x.alignment = { horizontal: 'left' };
+    });
+    //Hiding id column in excel
+    worksheet.getColumn(1).hidden = true;
+
+    //Setting header fixed for all worksheet
+    worksheet.views = [
+      { state: 'frozen', ySplit: 1 }
+    ];
+
+     //Adding color if error occured
+    if (iserror && element.find((x: any) => x.Error != undefined && x.Error != ''))
+      this.ApplyRowColor(iserror, worksheet);
+
+    //Hiding error column if no error
+    if (iserror && element.find((x: any) => x.Error != undefined && x.Error != '')) {
+      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = false;
+    }
+    else {
+      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
+    }
+  }
+  SnackbarOpen(snbar:MatSnackBar,snbarMessage:string) {
+    snbar.open(snbarMessage, 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION, verticalPosition: 'top', horizontalPosition: 'center', panelClass: 'my-custom-snackbar' });
+  }
+  private ApplyRowColor(iserror: boolean, worksheet: Excel.Worksheet) {
+    if (iserror) {
+      worksheet.eachRow((row, rowNumber) => {
+        if (row.getCell(Configuiconstant.EXCELERRORCOLUMN).value != undefined && row.getCell(Configuiconstant.EXCELERRORCOLUMN).value != null && row.getCell(Configuiconstant.EXCELERRORCOLUMN).value != Configuiconstant.EXCELERRORCOLUMN) {
+          row.fill = {
+            type: 'pattern',
+            pattern: 'solid',
+            fgColor: { argb: 'FFC0000' },
+          };
+        }
+      });
+    }
+  }
   private AddConfigValueMaxLengthValidation(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue1', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue2', 'lessThanOrEqual');
@@ -86,11 +129,11 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue6', 'lessThanOrEqual');
   }
 
-  GetTrueFalseFormula(): any[] {
+  private GetTrueFalseFormula(): any[] {
     return ['"TRUE,FALSE"'];
   }
   //If required we can move below data in json file
-  GetRegionFormaula(): any[] {
+  private GetRegionFormaula(): any[] {
     return ['"Midwest,Southern,NorthEast,Western,Eastern"'];
   }
 }

@@ -14,6 +14,7 @@ import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dr
 import { Configuiconstant } from 'src/app/shared/constants/Configuiconstant';
 import { LocationStrategy } from '@angular/common';
 import { environment } from 'src/environments/environment';
+import { ExcelDataValidationHelper } from 'src/app/helpers/ExcelDataValidationHelper';
 
 @Component({
   selector: 'app-update-configuration',
@@ -43,11 +44,11 @@ export class UpdateConfigurationComponent {
   ExportedData: any[] = [];
   progresscount: number = 0;
   showUI: boolean = false;
-  configurationName: any[] = []
-
+  configurationName: any[] = [];
+  exhelper: ExcelDataValidationHelper = new ExcelDataValidationHelper();
   constructor(public excelService: ExcelService,
     private externalService: ExternalService,
-    private snackbar: MatSnackBar,private httpClient: HttpClient,
+    private snackbar: MatSnackBar, private httpClient: HttpClient,
     private locationStrategy: LocationStrategy) {
   }
 
@@ -122,7 +123,7 @@ export class UpdateConfigurationComponent {
       }
       else {
         event = [];
-        this.snackbar.open('Please select only xlsx file', 'Close', { duration: 3000 });
+        this.SnackbarOpen(this.snackbar, 'Please select only xlsx file');
         this.isFileUploading = false;
       }
     }
@@ -188,20 +189,22 @@ export class UpdateConfigurationComponent {
         const responsedata = this.externalService.GetAllData(resultData.apiurl);
         const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {
           this.isExportDone = false;
-          this.snackbar.open('Error occured!', 'Close', { duration: 3000 });
+          this.SnackbarOpen(this.snackbar, 'Error occured!');
         });
-        let param: any = getallResponse.result == undefined ? getallResponse.Result : getallResponse.result.single;
-        const sheetnameData = resultData.sheetname.split('/');
-        if (sheetnameData.length > 0) {
-          for (let index = 0; index < sheetnameData.length; index++) {
-            const element = sheetnameData[index];
-            const propertyResult: any = this.MapAPIResponse(param, this.GetSheetname(element));
-            this.ExportedData.push({ Data: propertyResult, SheetName: this.GetSheetname(element) });
+        if (getallResponse != undefined) {
+          let param: any = getallResponse.result == undefined ? getallResponse.Result : getallResponse.result.single;
+          const sheetnameData = resultData.sheetname.split('/');
+          if (sheetnameData.length > 0) {
+            for (let index = 0; index < sheetnameData.length; index++) {
+              const element = sheetnameData[index];
+              const propertyResult: any = this.MapAPIResponse(param, this.GetSheetname(element));
+              this.ExportedData.push({ Data: propertyResult, SheetName: this.GetSheetname(element) });
+            }
           }
-        }
-        else {
-          const propertyResult: any = this.MapAPIResponse(param, resultData.sheetname);
-          this.ExportedData.push({ Data: propertyResult, SheetName: resultData.sheetname });
+          else {
+            const propertyResult: any = this.MapAPIResponse(param, resultData.sheetname);
+            this.ExportedData.push({ Data: propertyResult, SheetName: resultData.sheetname });
+          }
         }
       }
       if (this.ExportedData.length > 0) {
@@ -210,9 +213,13 @@ export class UpdateConfigurationComponent {
       }
     }
     else {
-      this.snackbar.open('Please select Configuration', 'Close', { duration: 3000 });
+      this.SnackbarOpen(this.snackbar, 'Please select Configuration');
       this.isExportDone = false;
     }
+  }
+
+  private SnackbarOpen(snbar: MatSnackBar, snbarMessage: string) {
+    this.exhelper.SnackbarOpen(snbar, snbarMessage);
   }
 
   GetSheetname(element: any): string {
@@ -436,7 +443,7 @@ export class UpdateConfigurationComponent {
 
   ImportData(): void {
     if (this.UploadedFileData.length == 0) {
-      this.snackbar.open('Please choose file to import', 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION })
+      this.SnackbarOpen(this.snackbar, 'Please choose file to import');
     }
     else {
       this.excelService.showloader = true;

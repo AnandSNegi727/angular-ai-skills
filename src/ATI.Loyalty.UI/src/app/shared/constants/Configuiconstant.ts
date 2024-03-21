@@ -17,7 +17,7 @@ export const Configuiconstant =
   FOURTHORDER:4,
   FIFTHORDER:5,
   SIXTHORDER:6,
-  SNACKBARDEFAULTDURATION:3000,
+  SNACKBARDEFAULTDURATION:5000,
   VALIDEXCELNAME:'Configuration.xlsx',
   ERROREXCELNAME:'Configuration_Error.xlsx',
   LISTDATAVALIDATIONERROR:'Please select valid value from dropdown',
