@@ -30,7 +30,6 @@
     </div>
   </mat-card-content>
   <mat-card-actions style="text-align: center;">
-    <at-button type="raised" color="primary" *ngIf="excelService.IsErrorExist" (handleClick)="DownloadError()"
-      id="btnDownloadError">Download Error</at-button>
+      <a [routerLink]="['']" id="btnDownloadError" class="downloaderrorlink" *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>
   </mat-card-actions>
 </mat-card>
