@@ -137,7 +137,7 @@ export class ExcelService {
         }
       }
     }
-    if (this.bulkRequest.Requests.length > 0) {
+    if (this.bulkRequest.Requests.length > 0) {      
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
@@ -157,7 +157,7 @@ export class ExcelService {
   ProcessFunAuthData(filterOrderFirstData: any[], index: number, bulkData: any[]) {
     for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {
       if (filterOrderFirstData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
-        const isLargeNumber = (element1: any) => bulkData.find((y: any) => y.SheetName == Configuiconstant.FUNCAUTH);
+        const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.FUNCAUTH;
         let indexget = bulkData.findIndex(isLargeNumber);
         let v1 = new BulkOperationRequest();
         const guid = crypto.randomUUID();
@@ -178,7 +178,7 @@ export class ExcelService {
   ProcessConfigData(filterOrderFirstData: any[], index: number, bulkData: any[]) {
     for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {
       if (filterOrderFirstData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
-        const isLargeNumber = (element1: any) => bulkData.find((y: any) => y.SheetName == Configuiconstant.CONFIG);
+        const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.CONFIG;
         let indexget = bulkData.findIndex(isLargeNumber);
         let v1 = new BulkOperationRequest();
         const guid = crypto.randomUUID();
@@ -269,10 +269,10 @@ export class ExcelService {
         this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!');
+          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!','success-with-error-snackbar');
         }
         else {
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully');
+          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully','success-snackbar');
         }
       }
     }
@@ -390,7 +390,7 @@ export class ExcelService {
       bulkRequestToSend.Id = guid;
       bulkRequestToSend.Headers = { 'UserId': '1' };
       bulkRequestToSend.Method = HttpMethod[HttpMethod.Put];
-      bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}FunctionAuthorization/1`;
+      bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}FunctionAuthorization/1`;      
       bulkRequestToSend.Body =
       {
         IsUpdated: true,
@@ -565,10 +565,10 @@ export class ExcelService {
         this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error');
+          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!','success-with-error-snackbar');
         }
         else {
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully');
+          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully','success-snackbar');
         }
       }
     }
@@ -596,10 +596,10 @@ export class ExcelService {
         this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error');
+          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!','success-with-error-snackbar');
         }
         else {
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully');
+          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully','success-snackbar');
         }
       }
     }
@@ -624,10 +624,10 @@ export class ExcelService {
       this.showloader = false;
       if (this.errorList.length > 0) {
         this.IsErrorExist = true;
-        this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error');
+        this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!','success-with-error-snackbar');
       }
       else {
-        this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully');
+        this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully','success-snackbar');
       }
     }
   }
