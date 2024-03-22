@@ -104,8 +104,8 @@ export class ExcelDataValidationHelper {
       worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
     }
   }
-  SnackbarOpen(snbar:MatSnackBar,snbarMessage:string) {
-    snbar.open(snbarMessage, 'Close', { duration: Configuiconstant.SNACKBARDEFAULTDURATION, verticalPosition: 'top', horizontalPosition: 'center', panelClass: 'my-custom-snackbar' });
+  SnackbarOpen(snbar:MatSnackBar,snbarMessage:string,cssclassname:string='custom-snackbar') {
+    snbar.open(snbarMessage, 'X', { duration: Configuiconstant.SNACKBARDEFAULTDURATION, verticalPosition: 'top', horizontalPosition: 'center', panelClass: cssclassname });
   }
   private ApplyRowColor(iserror: boolean, worksheet: Excel.Worksheet) {
     if (iserror) {

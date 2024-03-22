@@ -52,7 +52,6 @@ export class UpdateConfigurationComponent {
     private locationStrategy: LocationStrategy) {
   }
 
-
   public ngOnInit(): void {
     this.locationDropdownConfig = {
       placeholder: 'Configuration',
@@ -144,24 +143,36 @@ export class UpdateConfigurationComponent {
       var bstr = arr.join("");
       var workbook = XLSX.read(bstr, { type: "binary" });
       for (let index = 0; index < workbook.SheetNames.length; index++) {
-        var sheetname = workbook.SheetNames[index];
-        var worksheet = workbook.Sheets[sheetname];
-        let sheettojsondata: any = XLSX.utils.sheet_to_json(worksheet, { raw: true });
-        sheettojsondata = sheettojsondata.filter(this.filterAddUpdateCol);
-        this.UploadedFileData.push({ 'Data': sheettojsondata, 'DataCount': sheettojsondata.length, 'Order': this.GetOrderFromData(sheetname), 'SheetName': sheetname });
-        this.isFileUploading = false;
+        try {
+          var sheetname = workbook.SheetNames[index];
+          var worksheet = workbook.Sheets[sheetname];
+          let sheettojsondata: any = XLSX.utils.sheet_to_json(worksheet, { raw: true });
+          sheettojsondata = sheettojsondata.filter(this.filterAddUpdateCol);
+          if (sheettojsondata.length == 0)
+            throw "Invalid excel!.. Please upload valid excel file.";
+          this.UploadedFileData.push({ 'Data': sheettojsondata, 'DataCount': sheettojsondata.length, 'Order': this.GetOrderFromData(sheetname), 'SheetName': sheetname });
+          this.isFileUploading = false;
+        }
+        catch (error: any) {
+          this.SnackbarOpen(this.snackbar, error);
+          this.isFileUploading = false;
+        }
       }
     }
   }
 
-
   filterAddUpdateCol(item: any) {
-    let invalidEntries = 0;
-    if (item[Configuiconstant.EXCELFIRSTCOLNAME].length == 0) {
-      invalidEntries++;
+    try {
+      let invalidEntries = 0;
+      if (item[Configuiconstant.EXCELFIRSTCOLNAME].length == 0) {
+        invalidEntries++;
+        return false;
+      }
+      return true;
+    } catch (error) {
       return false;
     }
-    return true;
+
   }
 
   GetOrderFromData(sheetname: string): number {
@@ -188,8 +199,6 @@ export class UpdateConfigurationComponent {
         const resultData = this.confgiList.configurations.find((x: any) => x.name === element);
         const responsedata = this.externalService.GetAllData(resultData.apiurl);
         const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {
-          this.isExportDone = false;
-          this.SnackbarOpen(this.snackbar, 'Error occured!');
         });
         if (getallResponse != undefined) {
           let param: any = getallResponse.result == undefined ? getallResponse.Result : getallResponse.result.single;
@@ -210,6 +219,10 @@ export class UpdateConfigurationComponent {
       if (this.ExportedData.length > 0) {
         this.isExportDone = false;
         this.excelService.ExportExcelUsingLib(this.ExportedData, false);
+      }
+      else {
+        this.isExportDone = false;
+        this.SnackbarOpen(this.snackbar, 'Error occured!');
       }
     }
     else {
