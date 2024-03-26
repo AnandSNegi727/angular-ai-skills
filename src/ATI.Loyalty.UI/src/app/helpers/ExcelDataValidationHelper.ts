@@ -10,28 +10,32 @@ export class ExcelDataValidationHelper {
     switch (type) {
       case 'list':
         worksheet.getColumnKey(columnKey).eachCell((x: Excel.Cell, ron: number) => {
-          x.dataValidation = {
-            type: type,
-            allowBlank: false,
-            formulae: formula,
-            error: error,
-            showErrorMessage: true,
-          };
+          if (ron > 1) {
+            x.dataValidation = {
+              type: type,
+              allowBlank: false,
+              formulae: formula,
+              error: error,
+              showErrorMessage: true,
+            };
+          }
         })
         break;
       case 'textLength':
+      case 'decimal':
         worksheet.getColumnKey(columnKey).eachCell((x: Excel.Cell, ron: number) => {
-          x.dataValidation = {
-            type: type,
-            operator: datavalidOperator,
-            allowBlank: false,
-            formulae: formula,
-            error: error,
-            showErrorMessage: true,
-          };
+          if (ron > 1) {
+            x.dataValidation = {
+              type: type,
+              operator: datavalidOperator,
+              allowBlank: false,
+              formulae: formula,
+              error: error,
+              showErrorMessage: true,
+            };
+          }
         })
-        break
-
+        break;
       default:
         break;
     }
@@ -92,7 +96,7 @@ export class ExcelDataValidationHelper {
       { state: 'frozen', ySplit: 1 }
     ];
 
-     //Adding color if error occured
+    //Adding color if error occured
     if (iserror && element.find((x: any) => x.Error != undefined && x.Error != ''))
       this.ApplyRowColor(iserror, worksheet);
 
@@ -104,9 +108,24 @@ export class ExcelDataValidationHelper {
       worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
     }
   }
-  SnackbarOpen(snbar:MatSnackBar,snbarMessage:string,cssclassname:string='custom-snackbar') {
+  SnackbarOpen(snbar: MatSnackBar, snbarMessage: string, cssclassname: string = 'custom-snackbar') {
     snbar.open(snbarMessage, 'X', { duration: Configuiconstant.SNACKBARDEFAULTDURATION, verticalPosition: 'top', horizontalPosition: 'center', panelClass: cssclassname });
   }
+
+  AddValidationInSCountdownsheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, Configuiconstant.EXCELFIRSTCOLNAME);
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
+
+    //Decimal validation
+    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Balance Earned is invalid', 'Balance Earned', 'between');
+    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Meter Denom is invalid', 'Meter Denom', 'between');
+    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Subgame Denom is invalid', 'Subgame Denom', 'between');
+    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Coin In is invalid', 'Coin In', 'between');
+  }
+  GetDecimalFormula(): any[] {
+    return [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER]
+  }
+
   private ApplyRowColor(iserror: boolean, worksheet: Excel.Worksheet) {
     if (iserror) {
       worksheet.eachRow((row, rowNumber) => {

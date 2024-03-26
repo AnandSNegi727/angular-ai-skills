@@ -13,6 +13,7 @@ import * as FileSaver from 'file-saver';
 import { Configuiconstant } from '../shared/constants/Configuiconstant';
 import * as jsonConfigListData from 'src/assets/configurationlist.json'
 import { ExcelDataValidationHelper } from '../helpers/ExcelDataValidationHelper';
+import { Countdownsheet } from '../models/countdownsheet';
 
 @Injectable({
   providedIn: 'root'
@@ -33,7 +34,8 @@ export class ExcelService {
   errorList: any[] = [];
   ImportdataProcess: any = [];
   exhelper: ExcelDataValidationHelper = new ExcelDataValidationHelper();
-  constructor(private bulkOperationService: BulkOperationService, private http: HttpClient, private _snackBar: MatSnackBar) {
+  countdwnsheet: Countdownsheet = new Countdownsheet();
+  constructor(private bulkOperationService: BulkOperationService, private _snackBar: MatSnackBar) {
   }
 
 
@@ -137,7 +139,7 @@ export class ExcelService {
         }
       }
     }
-    if (this.bulkRequest.Requests.length > 0) {      
+    if (this.bulkRequest.Requests.length > 0) {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
@@ -168,7 +170,7 @@ export class ExcelService {
         if (filterOrderFirstData[index].Data[index1].Id !== undefined) {
           urlextension = `/${filterOrderFirstData[index].Data[index1].Id}`;
         }
-        v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}FunctionAuthorization${urlextension}`;        
+        v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}FunctionAuthorization${urlextension}`;
         v1.Body = this.GetFuncAuthData(filterOrderFirstData[index].Data[index1], guid);
         if (this.ImportdataProcess[indexget] != undefined) { this.ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         this.bulkRequest.Requests.push(v1);
@@ -343,13 +345,16 @@ export class ExcelService {
         else if (result != undefined && result != null && result == Configuiconstant.FUNCAUTHREASON) {
           this.ProcessFuncAuthReasonData(filterSecondOrderData, index, bulkData);
         }
+        else if (result != undefined && result != null && result == Configuiconstant.COUNTDOWNSHEETNAME) {
+          this.countdwnsheet.ProcessData(filterSecondOrderData, index, bulkData,this.ImportdataProcess,this.bulkRequest) ;//.ProcessFuncAuthReasonData(filterSecondOrderData, index, bulkData);
+        }
         else {
           //TODO
         }
       }
     }
 
-    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {
+    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {      
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
@@ -390,7 +395,7 @@ export class ExcelService {
       bulkRequestToSend.Id = guid;
       bulkRequestToSend.Headers = { 'UserId': '1' };
       bulkRequestToSend.Method = HttpMethod[HttpMethod.Put];
-      bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}FunctionAuthorization/1`;      
+      bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}FunctionAuthorization/1`;
       bulkRequestToSend.Body =
       {
         IsUpdated: true,
@@ -832,6 +837,27 @@ export class ExcelService {
           })
           worksheet.protect('', {});
           break;
+        case Configuiconstant.COUNTDOWNSHEETNAME:
+          this.AddCountdownColumns(iserror, worksheet);
+          this.countdwnsheet.AddSheet(iserror, worksheet, this.confgiList)
+          worksheet.addRows(element);
+          //Need to add blank row so that we can duplicate the same to desired number of blank row
+          worksheet.addRow({
+            Id: '', 'Add/Update': '', 'PropertyCode': '', 'Tier': '', 'Game Type': '',
+            'Subgame Type': '','Meter Denom': '','Subgame Denom': '','Coin In': '','Balance Earned': '',
+            'AccountId':'',Active:''
+          });
+          let num4: any = worksheet.lastRow?.number
+          worksheet.duplicateRow(num4, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
+          worksheet.eachColumnKey((x: Excel.Column, index: number) => {
+            console.log(x.number)
+            if (x.key != 'Id') {
+              x.protection = { locked: false }
+              this.exhelper.AddValidationInSCountdownsheet(worksheet)
+            }
+          })
+          worksheet.protect('', {});
+          break;
         default:
           break;
       }
@@ -886,6 +912,11 @@ export class ExcelService {
   }
   private AddConfigPropDetailColumns(iserror: boolean, worksheet: Excel.Worksheet) {
     worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.CONFIGPROPDETAIL).excelheader;
+    if (!iserror)
+      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
+  }
+  private AddCountdownColumns(iserror: boolean, worksheet: Excel.Worksheet) {
+    worksheet.columns = this.confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.COUNTDOWNSHEETNAME).excelheader;
     if (!iserror)
       worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
   }

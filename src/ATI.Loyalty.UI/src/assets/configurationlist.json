@@ -230,6 +230,28 @@
             "key": "Error"
           }
         ]
+      },
+      {
+        "name":"Countdown",
+        "value": "Countdown",
+        "sheetname":"Countdown",
+        "order":2,
+        "apiurl":"/loyalty.backendapi/api/v1/CountDown",
+        "excelheader":[
+          { "header": "Id", "key": "Id" },
+          { "header": "Add/Update", "key": "Add/Update" },
+          { "header": "PropertyCode", "key": "PropertyCode" },
+          { "header": "Tier", "key": "Tier" },
+          { "header": "Game Type", "key": "Game Type" },
+          { "header": "Subgame Type", "key": "Subgame Type" },
+          { "header": "Meter Denom", "key": "Meter Denom" },
+          { "header": "Subgame Denom", "key": "Subgame Denom" },
+          { "header": "Coin In", "key": "Coin In" },
+          { "header": "Balance Earned", "key": "Balance Earned" },
+          { "header": "AccountId", "key": "AccountId" },
+          { "header": "Active", "key": "Active" },
+          { "header": "Error", "key": "Error" }
+        ]
       }
     ]
   }
