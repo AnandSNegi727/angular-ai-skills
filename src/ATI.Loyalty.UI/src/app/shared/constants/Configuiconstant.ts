@@ -24,5 +24,6 @@ export const Configuiconstant =
   DEFAULTBLANKROWCOUNT:100,
   EXCELERRORCOLUMN:'Error',
   REASON:'Reasons',
-  FUNCAUTHCONCATENATESHEETNAME:'FunctionAuthorization/Reasons'
+  FUNCAUTHCONCATENATESHEETNAME:'FunctionAuthorization/Reasons',
+  COUNTDOWNSHEETNAME:'Countdown'
 }

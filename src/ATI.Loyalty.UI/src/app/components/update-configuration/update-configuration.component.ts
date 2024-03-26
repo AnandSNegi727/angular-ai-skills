@@ -313,11 +313,29 @@ export class UpdateConfigurationComponent {
         }
         output = this.GetFuncAuthReasonResponse(result1);
         break;
-
+       case Configuiconstant.COUNTDOWNSHEETNAME:
+        output = this.GetCountdownResponse(dataJson);
+        break;
       default:
         break;
     }
     return output;
+  }
+  GetCountdownResponse(dataJson: any): any {
+    return this.excelService.CustomMap(dataJson, (r1: any) => ({
+      'Id': r1.ID,
+      'PropertyCode': this.excelService.isEmpty(r1.CorpProp)?r1.PropertyName:r1.CorpProp,
+      'Tier': r1.Tier,
+      'Game Type': r1.GameType,
+      'Subgame Type': r1.SubGameType,
+      'Meter Denom': r1.MeterDenom,
+      'Subgame Denom': r1.SubGameDenom,
+      'Coin In': r1.CoinIn,
+      'Balance Earned': r1.BalanceEarned,
+      'AccountId': r1.Bucket,
+      'Active': r1.Active,
+      'Add/Update': false
+    }));
   }
   GetFuncAuthReasonResponse(dataJson: any): any {
     return this.excelService.CustomMap(dataJson, (r1: any) => ({
