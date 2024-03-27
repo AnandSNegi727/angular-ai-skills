@@ -20,10 +20,11 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('ATI.Loyalty.UI');
   });
 
-  it('should render title', () => {
+  it('ChildNodeExist', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('ATI.Loyalty.UI app is running!');
+    const result:any= compiled.querySelector('.content nav')?.hasChildNodes();
+    expect(result).toBeTrue()
   });
 });
