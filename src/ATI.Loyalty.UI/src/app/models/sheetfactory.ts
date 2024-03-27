@@ -1,0 +1,48 @@
+import { Configuiconstant } from "../shared/constants/Configuiconstant";
+import { Countdownsheet } from "../configurationsheet/countdownsheet";
+import { Sheet } from "../abstraction/sheet";
+import { Funcauthorization } from "../configurationsheet/funcauthorization";
+import { Funcauthorizationreason } from "../configurationsheet/funcauthorizationreason";
+import { Printer } from "../configurationsheet/printer";
+import { Outlettypesheet } from "../configurationsheet/outlettypesheet";
+import { Outletsheet } from "../configurationsheet/outletsheet";
+import { Configsheet } from "../configurationsheet/configsheet";
+import { Configdetailsheet } from "../configurationsheet/configdetailsheet";
+import { Configpropdetailsheet } from "../configurationsheet/configpropdetailsheet";
+import { Propertysheet } from "../configurationsheet/propertysheet";
+
+export class Sheetfactory {
+  CresteSheetInstance(sheetname: string): Sheet {
+    if (sheetname === Configuiconstant.COUNTDOWNSHEETNAME) {
+      return new Countdownsheet();
+    }
+    else if (sheetname === Configuiconstant.FUNCAUTH) {
+      return new Funcauthorization();
+    }
+    else if (sheetname === Configuiconstant.FUNCAUTHREASON) {
+      return new Funcauthorizationreason();
+    }
+    else if (sheetname === Configuiconstant.PRINTER) {
+      return new Printer();
+    }
+    else if (sheetname === Configuiconstant.OUTLETTYPE) {
+      return new Outlettypesheet();
+    }
+    else if (sheetname === Configuiconstant.OUTLET) {
+      return new Outletsheet();
+    }
+    else if (sheetname === Configuiconstant.CONFIG) {
+      return new Configsheet();
+    }
+    else if (sheetname === Configuiconstant.CONFIGDETAIL) {
+      return new Configdetailsheet();
+    }
+    else if (sheetname === Configuiconstant.CONFIGPROPDETAIL) {
+      return new Configpropdetailsheet();
+    }
+    else if (sheetname === Configuiconstant.PROPERTY) {
+      return new Propertysheet();
+    }
+    throw new Error('Invalid sheet type');
+  }
+}
