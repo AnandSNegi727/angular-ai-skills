@@ -1,13 +1,29 @@
 import * as Excel from 'exceljs';
 import { Configuiconstant } from '../shared/constants/Configuiconstant';
 import { environment } from 'src/environments/environment';
-import { BulkOperationRequest, BulkRequest, HttpMethod } from './bulk-request';
-export class Countdownsheet {
+import { BulkOperationRequest, BulkRequest, HttpMethod } from '../models/bulk-request';
+import { Sheet } from '../abstraction/sheet';
+import { ExcelDataValidationHelper } from '../helpers/ExcelDataValidationHelper';
+export class Countdownsheet extends Sheet {
 
-  AddSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any) {
-    worksheet.columns = confgiList.configurations.find((x: any) => x.sheetname == Configuiconstant.COUNTDOWNSHEETNAME).excelheader;
-    if (!iserror)
-      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
+  ApplyValidation(worksheet: Excel.Worksheet): void {
+    worksheet.eachColumnKey((x: Excel.Column, index: number) => {
+      if (x.key != 'Id') {
+        x.protection = { locked: false }
+        this.exhelper.AddValidationInSCountdownsheet(worksheet)
+      }
+    })
+    worksheet.protect('', {});
+  }
+  AddBlankRow(worksheet: Excel.Worksheet,datajson:any): void {
+    worksheet.addRows(datajson);
+    worksheet.addRow({
+      Id: '', 'Add/Update': '', 'PropertyCode': '', 'Tier': '', 'Game Type': '',
+      'Subgame Type': '','Meter Denom': '','Subgame Denom': '','Coin In': '','Balance Earned': '',
+      'AccountId':'',Active:''
+    });
+    const lastRow: any = worksheet.lastRow?.number
+    worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
   }
   ProcessData(filterSecondOrderData: any[], index: number, bulkData: any[],ImportdataProcess: any ,bulkRequest: BulkRequest) {
     for (let index1 = 0; index1 < filterSecondOrderData[index].Data.length; index1++) {
@@ -30,27 +46,24 @@ export class Countdownsheet {
       }
     }
   }
+
   private GetCountData(data: any, guildid: string) {
     let result: any = {
-      Id: this.isEmpty(data.Id) ? 0 : data.Id,
-      corpProp: this.isEmpty(data['PropertyCode'])?'':data['PropertyCode'].toString(),
-      tier: this.isEmpty(data['Tier'])?'':data['Tier'].toString(),
-      bucket: this.isEmpty(data['AccountId'])?'':data['AccountId'].toString(),
-      balanceEarned:this.isEmpty(data['Balance Earned'])?0:data['Balance Earned'],
-      coinIn: this.isEmpty(data['Coin In'])?0:data['Coin In'],
-      meterDenom: this.isEmpty(data['Meter Denom'])?0:data['Meter Denom'],
-      subGameDenom: this.isEmpty(data['Subgame Denom'])?0:data['Subgame Denom'],
-      gameType: this.isEmpty(data['Game Type'])?'':data['Game Type'].toString(),
-      subGameType: this.isEmpty(data['Subgame Type'])?'':data['Subgame Type'].toString(),
+      Id: this.IsEmptyData(data.Id) ? 0 : data.Id,
+      corpProp: this.IsEmptyData(data['PropertyCode'])?'':data['PropertyCode'].toString(),
+      tier: this.IsEmptyData(data['Tier'])?'':data['Tier'].toString(),
+      bucket: this.IsEmptyData(data['AccountId'])?'':data['AccountId'].toString(),
+      balanceEarned:this.IsEmptyData(data['Balance Earned'])?0:data['Balance Earned'],
+      coinIn: this.IsEmptyData(data['Coin In'])?0:data['Coin In'],
+      meterDenom: this.IsEmptyData(data['Meter Denom'])?0:data['Meter Denom'],
+      subGameDenom: this.IsEmptyData(data['Subgame Denom'])?0:data['Subgame Denom'],
+      gameType: this.IsEmptyData(data['Game Type'])?'':data['Game Type'].toString(),
+      subGameType: this.IsEmptyData(data['Subgame Type'])?'':data['Subgame Type'].toString(),
       active:data['Active'],
       name:'CountDown Rule',
       description:'CountDown Rule Desc',
       Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
     }
     return result;
-  }
-
-  private isEmpty(val: any) {
-    return (val === undefined || val == null || val.length <= 0) ? true : false;
   }
 }
