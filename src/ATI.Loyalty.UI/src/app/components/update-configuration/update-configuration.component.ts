@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
 import { IFileUploadConfig } from '@aristocrat/components/molecules/file-uploader';
-import * as XLSX from 'xlsx';
 import { ExcelService } from 'src/app/services/excel.service';
 import { lastValueFrom } from 'rxjs';
 import { ExternalService } from 'src/app/services/external.service';
-import { BulkOperationService } from 'src/app/services/bulk-operation.service';
+import * as Excel from 'exceljs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 
@@ -135,29 +134,38 @@ export class UpdateConfigurationComponent {
     this.fileUploaderConfig.fileUploadText = this.uploadedFile.name;
     let fileReader = new FileReader();
     fileReader.readAsArrayBuffer(this.uploadedFile);
-    fileReader.onload = (e) => {
+    fileReader.onload = async (e) => {
       this.arrayBuffer = fileReader.result;
-      var data = new Uint8Array(this.arrayBuffer);
-      var arr = new Array();
-      for (var i = 0; i != data.length; ++i) arr[i] = String.fromCharCode(data[i]);
-      var bstr = arr.join("");
-      var workbook = XLSX.read(bstr, { type: "binary" });
-      for (let index = 0; index < workbook.SheetNames.length; index++) {
+      const workbook1 = new Excel.Workbook();
+      await workbook1.xlsx.load(this.arrayBuffer);
+      workbook1.worksheets.forEach((sheet) => {
         try {
-          var sheetname = workbook.SheetNames[index];
-          var worksheet = workbook.Sheets[sheetname];
-          let sheettojsondata: any = XLSX.utils.sheet_to_json(worksheet, { raw: true });
-          sheettojsondata = sheettojsondata.filter(this.filterAddUpdateCol);
-          if (sheettojsondata.length == 0)
+          // read first row as data keys
+          let jsonData: any[] = [];
+          let sname = sheet.name;
+          let firstRow = sheet.getRow(1);
+          if (!firstRow.cellCount) return;
+          let keys: any = firstRow.values;
+          sheet.eachRow((row, rowNumber) => {
+            if (rowNumber == 1) return;
+            let values: any = row.values
+            let obj: any = {};
+            for (let i = 1; i < keys.length; i++) {
+              obj[keys[i]] = values[i];
+            }
+            jsonData.push(obj);
+          })
+          jsonData = jsonData.filter(this.filterAddUpdateCol);
+          if (jsonData.length == 0)
             throw "Invalid excel!.. Please upload valid excel file.";
-          this.UploadedFileData.push({ 'Data': sheettojsondata, 'DataCount': sheettojsondata.length, 'Order': this.GetOrderFromData(sheetname), 'SheetName': sheetname });
-          this.isFileUploading = false;
+          this.UploadedFileData.push({ 'Data': jsonData, 'DataCount': jsonData.length, 'Order': this.GetOrderFromData(sname), 'SheetName': sname });
         }
         catch (error: any) {
           this.SnackbarOpen(this.snackbar, error);
           this.isFileUploading = false;
         }
-      }
+      });
+      this.isFileUploading = false;
     }
   }
 
