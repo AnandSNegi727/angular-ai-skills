@@ -111,33 +111,10 @@ export class ExcelService {
       for (let index = 0; index < filterOrderFirstData.length; index++) {
         sheetinstance=this.sheetclass.CresteSheetInstance(filterOrderFirstData[index].SheetName);
 
-        if (filterOrderFirstData[index].SheetName == Configuiconstant.PROPERTY) {
-          sheetinstance.ProcessData(filterOrderFirstData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
-        }
-        else if (filterOrderFirstData[index].SheetName == Configuiconstant.OUTLETTYPE) {
-          sheetinstance.ProcessData(filterOrderFirstData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
-        }
-        else if (filterOrderFirstData[index].SheetName == Configuiconstant.FUNCAUTH) {
-          sheetinstance.ProcessData(filterOrderFirstData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
-        }
-        else if (filterOrderFirstData[index].Data.find((x: any) => x['Tier Name'] != undefined)) {
-          //TODO -Configure Tier code goes here
-        }
-        else if (filterOrderFirstData[index].SheetName == Configuiconstant.CONFIG) {
-          sheetinstance.ProcessData(filterOrderFirstData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
-        }
-        else if (filterOrderFirstData[index].Data.find((x: any) => x['Configure Enrollment Defaults'] != undefined)) {
-          //TODO -Configure Enrollment Defaults code goes here
-        }
-        else if (filterOrderFirstData[index].Data.find((x: any) => x['Configure Duplicate Criteria'] != undefined)) {
-          //TODO -Configure Duplicate Criteria code goes here
-        }
-        else if (filterOrderFirstData[index].Data.find((x: any) => x['Identification Type'] != undefined)) {
-          //TODO -Configure Identification code goes here
-        }
+        sheetinstance.ProcessData(filterOrderFirstData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
       }
     }
-    if (this.bulkRequest.Requests.length > 0) {
+    if (this.bulkRequest.Requests.length > 0) {      
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
@@ -330,14 +307,56 @@ export class ExcelService {
       }
     }
   }
-  ProcessFourthOrderData(bulkData: any[]) {
+  async ProcessFourthOrderData(bulkData: any[]) {
     this.bulkOperationRequest = [];
     this.bulkRequest.Requests = [];
-    //TODO
-    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {
+    let sheetinstance:Sheet;
+    let filterOrderFourthData = bulkData.filter((x: any) => x.Order == Configuiconstant.FOURTHORDER);
+    if (filterOrderFourthData.length > 0) {
+      for (let index = 0; index < filterOrderFourthData.length; index++) {
+        sheetinstance=this.sheetclass.CresteSheetInstance(filterOrderFourthData[index].SheetName);
+        sheetinstance.ProcessData(filterOrderFourthData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
+      }
+    }
+    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {      
+      const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
+      const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
+        this.showloader = false;
+        this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!');
+      });
+      if (bulkResult != undefined) {
+        let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
+        this.intervalid = setInterval((x: any) => {
+          this.CheckFourthOrderDataProgress(bulkidprocess, bulkData);
+        }, 5000);
+      }
     }
     else {
       this.ProcessFifthOrderData(bulkData);
+    }
+  }
+  async CheckFourthOrderDataProgress(bulkidprocess: string, bulkData: any[]) {
+    const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
+    const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
+      this.showloader = false;
+      this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!');
+    });;
+    if (bulkOpDetailResult !=undefined && bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
+      clearInterval(this.intervalid);
+      this.SeedErrorData(bulkOpDetailResult);
+      if (bulkData.find((x: any) => x.Order == Configuiconstant.FIFTHORDER) != undefined) {
+        this.ProcessFifthOrderData(bulkData)
+      }
+      else {
+        this.showloader = false;
+        if (this.errorList.length > 0) {
+          this.IsErrorExist = true;
+          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!','success-with-error-snackbar');
+        }
+        else {
+          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully','success-snackbar');
+        }
+      }
     }
   }
   ProcessFifthOrderData(bulkData: any[]) {
@@ -417,6 +436,9 @@ export class ExcelService {
           sheetinstance.ApplyValidation(worksheet);
           break;
         default:
+          sheetinstance.AddColumnInSheet(iserror, worksheet,this.confgiList,dataJson[index].SheetName);
+          sheetinstance.AddBlankRow(worksheet,element)
+          sheetinstance.ApplyValidation(worksheet);
           break;
       }
       this.exhelper.ApplyCommonFunctionaltyInSheet(worksheet, iserror, element);

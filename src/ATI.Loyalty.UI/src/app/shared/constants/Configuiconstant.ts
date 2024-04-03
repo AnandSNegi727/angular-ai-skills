@@ -25,5 +25,8 @@ export const Configuiconstant =
   EXCELERRORCOLUMN:'Error',
   REASON:'Reasons',
   FUNCAUTHCONCATENATESHEETNAME:'FunctionAuthorization/Reasons',
-  COUNTDOWNSHEETNAME:'Countdown'
+  COUNTDOWNSHEETNAME:'Countdown',
+  PAYMENTMETHODSHEETNAME:'PaymentMethods',
+  OUTLETPAYMENTMETHODSHEETNAME:'Outlet Payment Method',
+  PAYMENTOUTLETCONCATENATE:'PaymentMethods/Outlet Payment'
 }

@@ -252,6 +252,99 @@
           { "header": "Active", "key": "Active" },
           { "header": "Error", "key": "Error" }
         ]
+      },
+      {
+        "name": "PaymentMethods",
+        "value": "PaymentMethods",
+        "sheetname": "PaymentMethods",
+        "order": 1,
+        "apiurl": "/loyalty.propertyinfoapi/api/v1/paymentmethod",
+        "excelheader": [
+          {
+            "header": "Id",
+            "key": "Id"
+          },
+          {
+            "header": "Add/Update",
+            "key": "Add/Update"
+          },
+          {
+            "header": "Payment Method",
+            "key": "Payment Method"
+          },
+          {
+            "header": "Client",
+            "key": "Client"
+          },
+          {
+            "header": "AccountId",
+            "key": "AccountId"
+          },
+          {
+            "header": "Ratio",
+            "key": "Ratio"
+          },
+          {
+            "header": "Error",
+            "key": "Error"
+          }
+        ]
+
+      },
+
+      {
+        "name": "Outlet Payment Method",
+        "value": "Outlet Payment Method",
+        "sheetname": "Outlet Payment Method",
+        "order": 4,
+        "apiurl": "/loyalty.propertyinfoapi/api/v1/paymentmethod/outlet",
+        "excelheader": [
+          {
+            "header": "Id",
+            "key": "Id"
+          },
+          {
+            "header": "Add/Update",
+            "key": "Add/Update"
+          },
+          {
+            "header": "Outlet Name",
+            "key": "Outlet Name"
+          },
+          {
+            "header": "PaymentMethod",
+            "key": "PaymentMethod"
+          },
+          {
+            "header": "Client Name",
+            "key": "Client Name"
+          },
+          {
+            "header": "AccountId",
+            "key": "AccountId"
+          },
+          {
+            "header": "Ratio",
+            "key": "Ratio"
+          },
+          {
+            "header": "Active",
+            "key": "Active"
+          },
+          {
+            "header": "PaymentMethodID",
+            "key": "PaymentMethodID"
+          },
+          {
+            "header": "OutletId",
+            "key": "OutletId"
+          },
+          {
+            "header": "Error",
+            "key": "Error"
+          }
+        ]
       }
+
     ]
   }
