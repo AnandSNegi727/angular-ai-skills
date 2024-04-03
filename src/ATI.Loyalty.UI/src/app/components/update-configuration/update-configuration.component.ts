@@ -211,7 +211,7 @@ export class UpdateConfigurationComponent {
         if (getallResponse != undefined) {
           let param: any = getallResponse.result == undefined ? getallResponse.Result : getallResponse.result.single;
           const sheetnameData = resultData.sheetname.split('/');
-          if (sheetnameData.length > 0) {
+          if (resultData.sheetname.indexOf('/')>0 && sheetnameData.length > 0) {
             for (let index = 0; index < sheetnameData.length; index++) {
               const element = sheetnameData[index];
               const propertyResult: any = this.MapAPIResponse(param, this.GetSheetname(element));
@@ -248,6 +248,9 @@ export class UpdateConfigurationComponent {
     switch (element) {
       case Configuiconstant.REASON:
         sheet = Configuiconstant.FUNCAUTHREASON
+        break;
+      case Configuiconstant.OUTLETPAYMENTMETHODSHEETNAME:
+        sheet = Configuiconstant.OUTLETPAYMENTMETHODSHEETNAME
         break;
       default:
         break;
@@ -324,10 +327,40 @@ export class UpdateConfigurationComponent {
       case Configuiconstant.COUNTDOWNSHEETNAME:
         output = this.GetCountdownResponse(dataJson);
         break;
+      case Configuiconstant.PAYMENTMETHODSHEETNAME:
+          output = this.GetPaymentResponse(dataJson);
+          break;
+      case Configuiconstant.OUTLETPAYMENTMETHODSHEETNAME:
+        output = this.GetOutletPaymentResponse(dataJson);
+        break;
       default:
         break;
     }
     return output;
+  }
+  GetOutletPaymentResponse(dataJson: any): any {
+    return this.excelService.CustomMap(dataJson, (r1: any) => ({
+      'Id': r1.outletPaymentMethodsMappingID,
+      'PaymentMethod': r1.methodID,
+      'Outlet Name': r1.outletName,
+      'Client Name': r1.clientName,
+      'Ratio': r1.ratio,
+      'AccountId': r1.accountId,
+      'Active': r1.active,
+      'PaymentMethodID': r1.paymentMethodID,
+      'OutletId': r1.outletId,
+      'Add/Update': false
+    }));
+  }
+  GetPaymentResponse(dataJson: any): any {
+    return this.excelService.CustomMap(dataJson, (r1: any) => ({
+      'Id': r1.paymentMethodID,
+      'Payment Method': r1.methodID,
+      'Client': r1.clientName,
+      'Ratio': r1.ratio,
+      'AccountId': r1.accountId,
+      'Add/Update': false
+    }));
   }
   GetCountdownResponse(dataJson: any): any {
     return this.excelService.CustomMap(dataJson, (r1: any) => ({

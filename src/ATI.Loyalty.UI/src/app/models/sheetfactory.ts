@@ -10,6 +10,8 @@ import { Configsheet } from "../configurationsheet/configsheet";
 import { Configdetailsheet } from "../configurationsheet/configdetailsheet";
 import { Configpropdetailsheet } from "../configurationsheet/configpropdetailsheet";
 import { Propertysheet } from "../configurationsheet/propertysheet";
+import { Paymentmethod } from "../configurationsheet/paymentmethod";
+import { Outletpaymentmethod } from "../configurationsheet/outletpaymentmethod";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
@@ -42,6 +44,12 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.PROPERTY) {
       return new Propertysheet();
+    }
+    else if (sheetname === Configuiconstant.PAYMENTMETHODSHEETNAME) {
+      return new Paymentmethod();
+    }
+    else if (sheetname === Configuiconstant.OUTLETPAYMENTMETHODSHEETNAME) {
+      return new Outletpaymentmethod();
     }
     throw new Error('Invalid sheet type');
   }
