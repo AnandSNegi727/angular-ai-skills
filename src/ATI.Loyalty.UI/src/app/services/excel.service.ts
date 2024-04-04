@@ -110,7 +110,6 @@ export class ExcelService {
     if (filterOrderFirstData.length > 0) {
       for (let index = 0; index < filterOrderFirstData.length; index++) {
         sheetinstance=this.sheetclass.CresteSheetInstance(filterOrderFirstData[index].SheetName);
-
         sheetinstance.ProcessData(filterOrderFirstData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
       }
     }
@@ -318,7 +317,7 @@ export class ExcelService {
         sheetinstance.ProcessData(filterOrderFourthData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
       }
     }
-    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {      
+    if (this.bulkRequest.Requests.length != undefined && this.bulkRequest.Requests.length > 0) {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
@@ -412,35 +411,11 @@ export class ExcelService {
       else {
         worksheet = workbook.addWorksheet(dataJson[index].SheetName);
       }
-
       sheetinstance= this.sheetclass.CresteSheetInstance(dataJson[index].SheetName);
-
       // Add the data to the worksheet
-      switch (dataJson[index].SheetName) {
-        case Configuiconstant.OUTLETTYPE:
-        case Configuiconstant.PRINTER:
-        case Configuiconstant.COUNTDOWNSHEETNAME:
-        case Configuiconstant.OUTLET:
-        case Configuiconstant.CONFIG:
-        case Configuiconstant.CONFIGDETAIL:
-        case Configuiconstant.CONFIGPROPDETAIL:
-        case Configuiconstant.PROPERTY:
-          sheetinstance.AddColumnInSheet(iserror, worksheet,this.confgiList,dataJson[index].SheetName);
-          sheetinstance.AddBlankRow(worksheet,element)
-          sheetinstance.ApplyValidation(worksheet);
-          break;
-        case Configuiconstant.FUNCAUTH:
-        case Configuiconstant.FUNCAUTHREASON:
-          sheetinstance.AddColumnInSheet(iserror, worksheet, this.confgiList, Configuiconstant.FUNCAUTHCONCATENATESHEETNAME)
-          sheetinstance.AddBlankRow(worksheet, element);
-          sheetinstance.ApplyValidation(worksheet);
-          break;
-        default:
-          sheetinstance.AddColumnInSheet(iserror, worksheet,this.confgiList,dataJson[index].SheetName);
-          sheetinstance.AddBlankRow(worksheet,element)
-          sheetinstance.ApplyValidation(worksheet);
-          break;
-      }
+      sheetinstance.AddColumnInSheet(iserror, worksheet,this.confgiList,dataJson[index].SheetName);
+      sheetinstance.AddBlankRow(worksheet,element)
+      sheetinstance.ApplyValidation(worksheet);
       this.exhelper.ApplyCommonFunctionaltyInSheet(worksheet, iserror, element);
     }
     const filename: string = iserror ? Configuiconstant.ERROREXCELNAME : Configuiconstant.VALIDEXCELNAME;
@@ -449,17 +424,15 @@ export class ExcelService {
       .catch(err => console.log('Error writing excel export', err));
   }
   SortExcelDataByOrderThenSheetName(datajson: any): any[] {
-    return datajson.sort((a: any, b: any) => a.Order - b.Order).sort((a: any, b: any) => {
-      const nameA = a.SheetName.toUpperCase(); // ignore upper and lowercase
-      const nameB = b.SheetName.toUpperCase(); // ignore upper and lowercase
-      if (nameA < nameB) {
+    return datajson.sort((a: any, b: any) => {
+      if (a.Order < b.Order) {
         return -1;
-      }
-      if (nameA > nameB) {
+      } else if (a.Order > b.Order) {
         return 1;
+      } else {
+        // If the orders are equal, sort by name
+        return a.SheetName.localeCompare(b.SheetName);
       }
-      // names must be equal
-      return 0;
     });
   }
 }

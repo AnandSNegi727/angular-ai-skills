@@ -194,6 +194,12 @@ export class UpdateConfigurationComponent {
     else if (sheetname === Configuiconstant.FUNCAUTHREASON) {
       return Configuiconstant.SECONDORDER;
     }
+    else if (sheetname === Configuiconstant.PAYMENTMETHODSHEETNAME) {
+      return Configuiconstant.FIRSTORDER;
+    }
+    else if (sheetname === Configuiconstant.OUTLETPAYMENTMETHODSHEETNAME) {
+      return Configuiconstant.FOURTHORDER;
+    }
     return 1;
   }
 
@@ -205,22 +211,35 @@ export class UpdateConfigurationComponent {
       for (let index = 0; index < this.configureselection[0].length; index++) {
         let element = this.configureselection[0][index];
         const resultData = this.confgiList.configurations.find((x: any) => x.name === element);
-        const responsedata = this.externalService.GetAllData(resultData.apiurl);
-        const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {
-        });
-        if (getallResponse != undefined) {
-          let param: any = getallResponse.result == undefined ? getallResponse.Result : getallResponse.result.single;
-          const sheetnameData = resultData.sheetname.split('/');
-          if (resultData.sheetname.indexOf('/')>0 && sheetnameData.length > 0) {
-            for (let index = 0; index < sheetnameData.length; index++) {
-              const element = sheetnameData[index];
-              const propertyResult: any = this.MapAPIResponse(param, this.GetSheetname(element));
-              this.ExportedData.push({ Data: propertyResult, SheetName: this.GetSheetname(element) });
+        if (resultData.list != undefined) {
+          for (let index1 = 0; index1 < resultData.list.length; index1++) {
+            const element = resultData.list[index1];
+            const responsedata = this.externalService.GetAllData(element.apiurl);
+            const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
+            if (getallResponse != undefined) {
+              let param: any = getallResponse.result == undefined ? getallResponse.Result : getallResponse.result.single;
+              const propertyResult: any = this.MapAPIResponse(param, element.sheetname);
+              this.ExportedData.push({ Data: propertyResult, SheetName: element.sheetname, Order:element.order });
             }
           }
-          else {
-            const propertyResult: any = this.MapAPIResponse(param, resultData.sheetname);
-            this.ExportedData.push({ Data: propertyResult, SheetName: resultData.sheetname });
+        }
+        else {
+          const responsedata = this.externalService.GetAllData(resultData.apiurl);
+          const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
+          if (getallResponse != undefined) {
+            let param: any = getallResponse.result == undefined ? getallResponse.Result : getallResponse.result.single;
+            const sheetnameData = resultData.sheetname.split('/');
+            if (resultData.sheetname.indexOf('/')>0 && sheetnameData.length > 0) {
+              for (let index = 0; index < sheetnameData.length; index++) {
+                const element = sheetnameData[index];
+                const propertyResult: any = this.MapAPIResponse(param, this.GetSheetname(element));
+                this.ExportedData.push({ Data: propertyResult, SheetName: this.GetSheetname(element) });
+              }
+            }
+            else {
+              const propertyResult: any = this.MapAPIResponse(param, resultData.sheetname);
+              this.ExportedData.push({ Data: propertyResult, SheetName: resultData.sheetname });
+            }
           }
         }
       }
@@ -328,8 +347,8 @@ export class UpdateConfigurationComponent {
         output = this.GetCountdownResponse(dataJson);
         break;
       case Configuiconstant.PAYMENTMETHODSHEETNAME:
-          output = this.GetPaymentResponse(dataJson);
-          break;
+        output = this.GetPaymentResponse(dataJson);
+        break;
       case Configuiconstant.OUTLETPAYMENTMETHODSHEETNAME:
         output = this.GetOutletPaymentResponse(dataJson);
         break;
