@@ -26,9 +26,8 @@ export class Funcauthorizationreason extends Sheet {
     worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
   }
   override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
-    worksheet.columns = confgiList.configurations.find((x: any) => x.sheetname === sheetname).excelheaderreason;
-    if (!iserror)
-      worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
+    let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.FUNCAUTHCONCATENATESHEETNAME).list}
+    super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
   }
 
   ProcessData(filterOrderSecondData: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest) {
@@ -55,7 +54,7 @@ export class Funcauthorizationreason extends Sheet {
       bulkRequestToSend.Id = guid;
       bulkRequestToSend.Headers = { 'UserId': '1' };
       bulkRequestToSend.Method = HttpMethod[HttpMethod.Put];
-      bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}FunctionAuthorization/1`;
+      bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}FunctionAuthorization/1`;      
       bulkRequestToSend.Body =
       {
         IsUpdated: true,
@@ -66,4 +65,5 @@ export class Funcauthorizationreason extends Sheet {
       bulkRequest.Requests.push(bulkRequestToSend);
     }
   }
+
 }

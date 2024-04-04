@@ -28,5 +28,5 @@ export const Configuiconstant =
   COUNTDOWNSHEETNAME:'Countdown',
   PAYMENTMETHODSHEETNAME:'PaymentMethods',
   OUTLETPAYMENTMETHODSHEETNAME:'Outlet Payment Method',
-  PAYMENTOUTLETCONCATENATE:'PaymentMethods/Outlet Payment'
+  PAYMENTOUTLETCONCATENATE:'PaymentMethods/Outlet Payment Method'
 }

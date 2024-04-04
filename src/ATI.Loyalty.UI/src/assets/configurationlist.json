@@ -156,78 +156,88 @@
         "name": "Function Authorization/Reasons",
         "value": "Function Authorization/Reasons",
         "sheetname": "FunctionAuthorization/Reasons",
-        "order": 1,
-        "apiurl": "/loyalty.backendapi/api/v1/FunctionAuthorization",
-        "excelheader": [
+        "list":[
           {
-            "header": "Id",
-            "key": "Id"
+            "sheetname": "FunctionAuthorization",
+            "order": 1,
+            "apiurl": "/loyalty.backendapi/api/v1/FunctionAuthorization",
+            "excelheader": [
+              {
+                "header": "Id",
+                "key": "Id"
+              },
+              {
+                "header": "Add/Update",
+                "key": "Add/Update"
+              },
+              {
+                "header": "Function Name",
+                "key": "Function Name"
+              },
+              {
+                "header": "PasswordRequired",
+                "key": "PasswordRequired"
+              },
+              {
+                "header": "ReasonRequired",
+                "key": "ReasonRequired"
+              },
+              {
+                "header": "CommentRequired",
+                "key": "CommentRequired"
+              },
+              {
+                "header": "PasswordVisible",
+                "key": "PasswordVisible"
+              },
+              {
+                "header": "ReasonVisible",
+                "key": "ReasonVisible"
+              },
+              {
+                "header": "CommentVisible",
+                "key": "CommentVisible"
+              },
+              {
+                "header": "Secondary User Authorization",
+                "key": "Secondary User Authorization"
+              },
+              {
+                "header": "Error",
+                "key": "Error"
+              }
+            ]
           },
           {
-            "header": "Add/Update",
-            "key": "Add/Update"
-          },
-          {
-            "header": "Function Name",
-            "key": "Function Name"
-          },
-          {
-            "header": "PasswordRequired",
-            "key": "PasswordRequired"
-          },
-          {
-            "header": "ReasonRequired",
-            "key": "ReasonRequired"
-          },
-          {
-            "header": "CommentRequired",
-            "key": "CommentRequired"
-          },
-          {
-            "header": "PasswordVisible",
-            "key": "PasswordVisible"
-          },
-          {
-            "header": "ReasonVisible",
-            "key": "ReasonVisible"
-          },
-          {
-            "header": "CommentVisible",
-            "key": "CommentVisible"
-          },
-          {
-            "header": "Secondary User Authorization",
-            "key": "Secondary User Authorization"
-          },
-          {
-            "header": "Error",
-            "key": "Error"
-          }
-        ],
-        "excelheaderreason": [
-          {
-            "header": "Id",
-            "key": "Id"
-          },
-          {
-            "header": "Add/Update",
-            "key": "Add/Update"
-          },
-          {
-            "header": "Function Name",
-            "key": "Function Name"
-          },
-          {
-            "header": "Reason",
-            "key": "Reason"
-          },
-          {
-            "header": "Active",
-            "key": "Active"
-          },
-          {
-            "header": "Error",
-            "key": "Error"
+            "sheetname": "FunctionAuthorization Reason",
+            "order": 2,
+            "apiurl": "/loyalty.backendapi/api/v1/FunctionAuthorization",
+            "excelheader": [
+              {
+                "header": "Id",
+                "key": "Id"
+              },
+              {
+                "header": "Add/Update",
+                "key": "Add/Update"
+              },
+              {
+                "header": "Function Name",
+                "key": "Function Name"
+              },
+              {
+                "header": "Reason",
+                "key": "Reason"
+              },
+              {
+                "header": "Active",
+                "key": "Active"
+              },
+              {
+                "header": "Error",
+                "key": "Error"
+              }
+            ]
           }
         ]
       },
@@ -254,94 +264,95 @@
         ]
       },
       {
-        "name": "PaymentMethods",
-        "value": "PaymentMethods",
-        "sheetname": "PaymentMethods",
-        "order": 1,
-        "apiurl": "/loyalty.propertyinfoapi/api/v1/paymentmethod",
-        "excelheader": [
+        "name": "PaymentMethods/Outlet Payment Method",
+        "value": "PaymentMethods/Outlet Payment Method",
+        "sheetname": "PaymentMethods/Outlet Payment Method",
+        "list":[
           {
-            "header": "Id",
-            "key": "Id"
+            "sheetname": "PaymentMethods",
+            "order": 1,
+            "apiurl": "/loyalty.propertyinfoapi/api/v1/paymentmethod",
+            "excelheader": [
+              {
+                "header": "Id",
+                "key": "Id"
+              },
+              {
+                "header": "Add/Update",
+                "key": "Add/Update"
+              },
+              {
+                "header": "Payment Method",
+                "key": "Payment Method"
+              },
+              {
+                "header": "Client",
+                "key": "Client"
+              },
+              {
+                "header": "AccountId",
+                "key": "AccountId"
+              },
+              {
+                "header": "Ratio",
+                "key": "Ratio"
+              },
+              {
+                "header": "Error",
+                "key": "Error"
+              }
+            ]
           },
           {
-            "header": "Add/Update",
-            "key": "Add/Update"
-          },
-          {
-            "header": "Payment Method",
-            "key": "Payment Method"
-          },
-          {
-            "header": "Client",
-            "key": "Client"
-          },
-          {
-            "header": "AccountId",
-            "key": "AccountId"
-          },
-          {
-            "header": "Ratio",
-            "key": "Ratio"
-          },
-          {
-            "header": "Error",
-            "key": "Error"
-          }
-        ]
-
-      },
-
-      {
-        "name": "Outlet Payment Method",
-        "value": "Outlet Payment Method",
-        "sheetname": "Outlet Payment Method",
-        "order": 4,
-        "apiurl": "/loyalty.propertyinfoapi/api/v1/paymentmethod/outlet",
-        "excelheader": [
-          {
-            "header": "Id",
-            "key": "Id"
-          },
-          {
-            "header": "Add/Update",
-            "key": "Add/Update"
-          },
-          {
-            "header": "Outlet Name",
-            "key": "Outlet Name"
-          },
-          {
-            "header": "PaymentMethod",
-            "key": "PaymentMethod"
-          },
-          {
-            "header": "Client Name",
-            "key": "Client Name"
-          },
-          {
-            "header": "AccountId",
-            "key": "AccountId"
-          },
-          {
-            "header": "Ratio",
-            "key": "Ratio"
-          },
-          {
-            "header": "Active",
-            "key": "Active"
-          },
-          {
-            "header": "PaymentMethodID",
-            "key": "PaymentMethodID"
-          },
-          {
-            "header": "OutletId",
-            "key": "OutletId"
-          },
-          {
-            "header": "Error",
-            "key": "Error"
+            "sheetname": "Outlet Payment Method",
+            "order": 4,
+            "apiurl": "/loyalty.propertyinfoapi/api/v1/paymentmethod/outlet",
+            "excelheader": [
+              {
+                "header": "Id",
+                "key": "Id"
+              },
+              {
+                "header": "Add/Update",
+                "key": "Add/Update"
+              },
+              {
+                "header": "Outlet Name",
+                "key": "Outlet Name"
+              },
+              {
+                "header": "PaymentMethod",
+                "key": "PaymentMethod"
+              },
+              {
+                "header": "Client Name",
+                "key": "Client Name"
+              },
+              {
+                "header": "AccountId",
+                "key": "AccountId"
+              },
+              {
+                "header": "Ratio",
+                "key": "Ratio"
+              },
+              {
+                "header": "Active",
+                "key": "Active"
+              },
+              {
+                "header": "PaymentMethodID",
+                "key": "PaymentMethodID"
+              },
+              {
+                "header": "OutletId",
+                "key": "OutletId"
+              },
+              {
+                "header": "Error",
+                "key": "Error"
+              }
+            ]
           }
         ]
       }

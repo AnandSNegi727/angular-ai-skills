@@ -43,12 +43,17 @@ export class Funcauthorization extends Sheet {
         if (filterOrderFirstData[index].Data[index1].Id !== undefined) {
           urlextension = `/${filterOrderFirstData[index].Data[index1].Id}`;
         }
-        v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}FunctionAuthorization${urlextension}`;
+        v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}FunctionAuthorization${urlextension}`;        
         v1.Body = this.GetData(filterOrderFirstData[index].Data[index1], guid);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(v1);
       }
     }
+  }
+
+  override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
+    let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.FUNCAUTHCONCATENATESHEETNAME).list}
+    super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
   }
 
   private GetData(data: any, guildid: string) {
