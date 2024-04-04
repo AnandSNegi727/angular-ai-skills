@@ -113,7 +113,7 @@ export class ExcelService {
         sheetinstance.ProcessData(filterOrderFirstData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
       }
     }
-    if (this.bulkRequest.Requests.length > 0) {      
+    if (this.bulkRequest.Requests.length > 0) {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequest);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
@@ -173,24 +173,7 @@ export class ExcelService {
       for (let index = 0; index < filterSecondOrderData.length; index++) {
         let result = filterSecondOrderData[index].SheetName;
         sheetinstance=this.sheetclass.CresteSheetInstance(result);
-        if (result != undefined && result != null && result == Configuiconstant.PRINTER) {
-          sheetinstance.ProcessData(filterSecondOrderData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
-        }
-        else if (result != undefined && result != null && result == Configuiconstant.CONFIGDETAIL) {
-          sheetinstance.ProcessData(filterSecondOrderData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
-        }
-        else if (result != undefined && result != null && result == Configuiconstant.CONFIGPROPDETAIL) {
-          sheetinstance.ProcessData(filterSecondOrderData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
-        }
-        else if (result != undefined && result != null && result == Configuiconstant.FUNCAUTHREASON) {
-          sheetinstance.ProcessData(filterSecondOrderData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
-        }
-        else if (result != undefined && result != null && result == Configuiconstant.COUNTDOWNSHEETNAME) {
-          sheetinstance.ProcessData(filterSecondOrderData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
-        }
-        else {
-          //TODO
-        }
+        sheetinstance.ProcessData(filterSecondOrderData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
       }
     }
 
@@ -220,13 +203,7 @@ export class ExcelService {
     if (filterThirdOrderData.length > 0) {
       for (let index = 0; index < filterThirdOrderData.length; index++) {
         sheetinstance=this.sheetclass.CresteSheetInstance(filterThirdOrderData[index].SheetName);
-        let result = filterThirdOrderData[index].SheetName;
-        if (result != undefined && result != null && result===Configuiconstant.OUTLET) {
-          sheetinstance.ProcessData(filterThirdOrderData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
-        }
-        else {
-          //TODO
-        }
+        sheetinstance.ProcessData(filterThirdOrderData, index, bulkData,this.ImportdataProcess,this.bulkRequest);
       }
     }
 
@@ -424,15 +401,17 @@ export class ExcelService {
       .catch(err => console.log('Error writing excel export', err));
   }
   SortExcelDataByOrderThenSheetName(datajson: any): any[] {
-    return datajson.sort((a: any, b: any) => {
-      if (a.Order < b.Order) {
+    return datajson.sort((a: any, b: any) => a.Order - b.Order).sort((a: any, b: any) => {
+      const nameA = a.SheetName.toUpperCase(); // ignore upper and lowercase
+      const nameB = b.SheetName.toUpperCase(); // ignore upper and lowercase
+      if (nameA < nameB) {
         return -1;
-      } else if (a.Order > b.Order) {
-        return 1;
-      } else {
-        // If the orders are equal, sort by name
-        return a.SheetName.localeCompare(b.SheetName);
       }
+      if (nameA > nameB) {
+        return 1;
+      }
+      // names must be equal
+      return 0;
     });
   }
 }

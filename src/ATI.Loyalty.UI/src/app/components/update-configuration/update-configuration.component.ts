@@ -214,33 +214,11 @@ export class UpdateConfigurationComponent {
         if (resultData.list != undefined) {
           for (let index1 = 0; index1 < resultData.list.length; index1++) {
             const element = resultData.list[index1];
-            const responsedata = this.externalService.GetAllData(element.apiurl);
-            const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
-            if (getallResponse != undefined) {
-              let param: any = getallResponse.result == undefined ? getallResponse.Result : getallResponse.result.single;
-              const propertyResult: any = this.MapAPIResponse(param, element.sheetname);
-              this.ExportedData.push({ Data: propertyResult, SheetName: element.sheetname, Order:element.order });
-            }
+            await this.SeedExportDataCollection(element);
           }
         }
         else {
-          const responsedata = this.externalService.GetAllData(resultData.apiurl);
-          const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
-          if (getallResponse != undefined) {
-            let param: any = getallResponse.result == undefined ? getallResponse.Result : getallResponse.result.single;
-            const sheetnameData = resultData.sheetname.split('/');
-            if (resultData.sheetname.indexOf('/')>0 && sheetnameData.length > 0) {
-              for (let index = 0; index < sheetnameData.length; index++) {
-                const element = sheetnameData[index];
-                const propertyResult: any = this.MapAPIResponse(param, this.GetSheetname(element));
-                this.ExportedData.push({ Data: propertyResult, SheetName: this.GetSheetname(element) });
-              }
-            }
-            else {
-              const propertyResult: any = this.MapAPIResponse(param, resultData.sheetname);
-              this.ExportedData.push({ Data: propertyResult, SheetName: resultData.sheetname });
-            }
-          }
+          await this.SeedExportDataCollection(resultData);
         }
       }
       if (this.ExportedData.length > 0) {
@@ -258,25 +236,19 @@ export class UpdateConfigurationComponent {
     }
   }
 
+  private async SeedExportDataCollection(element: any) {
+    const responsedata = this.externalService.GetAllData(element.apiurl);
+    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
+    if (getallResponse != undefined) {
+      let param: any = getallResponse.result == undefined ? getallResponse.Result : getallResponse.result.single;
+      const propertyResult: any = this.MapAPIResponse(param, element.sheetname);
+      this.ExportedData.push({ Data: propertyResult, SheetName: element.sheetname });
+    }
+  }
+
   private SnackbarOpen(snbar: MatSnackBar, snbarMessage: string) {
     this.exhelper.SnackbarOpen(snbar, snbarMessage);
   }
-
-  GetSheetname(element: any): string {
-    let sheet: string = element;
-    switch (element) {
-      case Configuiconstant.REASON:
-        sheet = Configuiconstant.FUNCAUTHREASON
-        break;
-      case Configuiconstant.OUTLETPAYMENTMETHODSHEETNAME:
-        sheet = Configuiconstant.OUTLETPAYMENTMETHODSHEETNAME
-        break;
-      default:
-        break;
-    }
-    return sheet;
-  }
-
 
   MapAPIResponse(dataJson: any, sheetname: string): any {
     let output: any = [];
