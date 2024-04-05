@@ -72,4 +72,18 @@ export class Outletpaymentmethod extends Sheet {
     let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.PAYMENTOUTLETCONCATENATE).list}
     super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
   }
+  MapAPIResponse(datajson: any):any {
+    return this.CustomMap(datajson, (r1: any) => ({
+      'Id': r1.outletPaymentMethodsMappingID,
+      'PaymentMethod': r1.methodID,
+      'Outlet Name': r1.outletName,
+      'Client Name': r1.clientName,
+      'Ratio': r1.ratio,
+      'AccountId': r1.accountId,
+      'Active': r1.active,
+      'PaymentMethodID': r1.paymentMethodID,
+      'OutletId': r1.outletId,
+      'Add/Update': false
+    }));
+  }
 }

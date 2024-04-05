@@ -16,7 +16,7 @@ export class Paymentmethod extends Sheet {
         v1.Id = guid;
         v1.Headers = { 'UserId': '1' };
         v1.Method = HttpMethod[HttpMethod.Patch];
-        v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}paymentmethod`;        
+        v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}paymentmethod`;       
         v1.Body = this.GetPaymentMethodData(filterSecondOrderData[index].Data[index1], guid);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(v1);
@@ -45,6 +45,16 @@ export class Paymentmethod extends Sheet {
   override AddColumnInSheet(iserror: boolean, worksheet: Worksheet, confgiList: any, sheetname: string): void {
     let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.PAYMENTOUTLETCONCATENATE).list}
     super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
+  }
+  MapAPIResponse(datajson: any):any {
+    return this.CustomMap(datajson, (r1: any) => ({
+      'Id': r1.paymentMethodID,
+      'Payment Method': r1.methodID,
+      'Client': r1.clientName,
+      'Ratio': r1.ratio,
+      'AccountId': r1.accountId,
+      'Add/Update': false
+    }));
   }
 
   private GetPaymentMethodData(data: any, guildid: string) {

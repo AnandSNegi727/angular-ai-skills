@@ -44,6 +44,39 @@ export class Propertysheet extends Sheet {
       }
     }
   }
+  MapAPIResponse(dataJson: any):any {
+    return this.CustomMap(dataJson, (f1: any) => ({
+      Id: f1.extensions[1].value,
+      Name: f1.propertyProfile.propertyName,
+      Description: f1.propertyProfile.propertyDesc,
+      Active: f1.propertyProfile.propertyActive,
+      'Region': f1.propertyProfile.region,
+      'Zipcode': f1.propertyProfile.zipCode,
+      'Prop Code': f1.propertyProfile.propCode,
+      'Corp Prop ID': f1.propertyProfile.corpProp,
+      'Corp Prop Message': f1.propertyProfile.corpPropMsg,
+      'Timezone': f1.propertyProfile.timeZone,
+      'Comps Exchange Level': f1.propertyProfile.compXchLevel,
+      'Casino Code': f1.propertyProfile.oasisCasinoCode,
+      'Parent Property Name': f1.propertyProfile.parentPropertyName,
+      'Child Property': f1.propertyProfile.childProperty,
+      'Calc Comps': f1.propertyProfile.calcComps,
+      'Calc Points': f1.propertyProfile.calcPoints,
+      'Calc Tier Points': f1.propertyProfile.calcTierPoints,
+      'Non Casino': f1.propertyProfile.isNonCasino,
+      'Include Free Play': f1.propertyProfile.includeFreePlay,
+      'Comps on DAP': f1.propertyProfile.compOnDAP,
+      'Comp Exchange Foreign Contribution': f1.propertyProfile.compXchContributeForeign,
+      'Enable Daylight Savings': f1.propertyProfile.dayLightSavingEnabled,
+      'Discretionary Comps': f1.propertyProfile.discretionaryCompsEnabled,
+      'Include Promo Played': f1.propertyProfile.includePromoPlayed,
+      'Offset': f1.propertyProfile.timeZoneDiff,
+      'UniversalPromoMethod': f1.propertyProfile.universalPromoMethod,
+      'S2sClientURL': f1.propertyProfile.s2sClientURL,
+      'ListenerServiceURL': f1.propertyProfile.listenerServiceURL,
+      'Add/Update': false
+    }));
+  }
 
   GetDataPropertyBody(data: any, guildid: string): Property | undefined {
     let propertyInstance: Property = new Property();

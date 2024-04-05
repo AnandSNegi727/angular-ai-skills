@@ -39,7 +39,18 @@ export class Configsheet extends Sheet {
       }
     }
   }
-
+  MapAPIResponse(datajson: any):any {
+    return this.CustomMap(datajson, (r1: any) => ({
+      Id: r1.Config.ConfigID,
+      ConfigCode: r1.Config.ConfigCode,
+      ConfigDescription: r1.Config.ConfigDescription,
+      ConfigValue1: r1.Config.ConfigValue1,
+      ConfigValue2: r1.Config.ConfigValue2,
+      GroupFlag: r1.Config.GroupFlag,
+      GroupDictionary: r1.Config.GroupDictionary,
+      'Add/Update': false
+    }));
+  }
   GetConfigData(data: any, guid: string): object | undefined {
     let configBody: any = {
       Config: {

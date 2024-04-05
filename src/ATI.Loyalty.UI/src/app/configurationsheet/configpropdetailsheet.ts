@@ -66,4 +66,33 @@ export class Configpropdetailsheet extends Sheet {
       bulkRequest.Requests.push(bulkRequestToSend);
     }
   }
+  MapAPIResponse(dataJson: any):any {
+    let config: any = [];
+    if (dataJson.find((x: any) => x.Config) != undefined)
+      config = dataJson.map((x: any) => x.Config);
+    const configpropdetaildatajson = dataJson.map((x: any) => x.ConfigPropDetails).filter((y: any) => y.length > 0);
+    let resultconfigprop: any[] = [];
+    for (let index = 0; index < configpropdetaildatajson.length; index++) {
+      const element = configpropdetaildatajson[index];
+      for (let index1 = 0; index1 < element.length; index1++) {
+        const element1 = element[index1];
+        resultconfigprop.push(element1)
+      }
+    }
+    return this.CustomMap(resultconfigprop, (r1: any) => ({
+      Id: r1.ConfigPropDetailID,
+      ConfigId: r1.ConfigID,
+      ConfigCode: config.find((x: any) => x.ConfigID == r1.ConfigID).ConfigCode,
+      PropertyID: r1.PropertyID,
+      CorpProp: r1.CorpProp,
+      ConfigValue1: r1.ConfigValue1,
+      ConfigValue2: r1.ConfigValue2,
+      ConfigValue3: r1.ConfigValue3,
+      ConfigValue4: r1.ConfigValue4,
+      ConfigValue5: r1.ConfigValue5,
+      ConfigValue6: r1.ConfigValue6,
+      ActiveFlag: r1.ActiveFlag,
+      'Add/Update': false
+    }));
+  }
 }

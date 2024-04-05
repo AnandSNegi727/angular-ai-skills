@@ -46,6 +46,22 @@ export class Countdownsheet extends Sheet {
       }
     }
   }
+  MapAPIResponse(datajson: any):any {
+    return this.CustomMap(datajson, (r1: any) => ({
+      'Id': r1.ID,
+      'PropertyCode': this.IsEmptyData(r1.CorpProp)?r1.PropertyName:r1.CorpProp,
+      'Tier': r1.Tier,
+      'Game Type': r1.GameType,
+      'Subgame Type': r1.SubGameType,
+      'Meter Denom': r1.MeterDenom,
+      'Subgame Denom': r1.SubGameDenom,
+      'Coin In': r1.CoinIn,
+      'Balance Earned': r1.BalanceEarned,
+      'AccountId': r1.Bucket,
+      'Active': r1.Active,
+      'Add/Update': false
+    }));
+  }
 
   private GetCountData(data: any, guildid: string) {
     let result: any = {
