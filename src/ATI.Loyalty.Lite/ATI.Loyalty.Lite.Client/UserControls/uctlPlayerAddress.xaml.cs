@@ -827,6 +827,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID)?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
+                            var parentObj = (uctlEnrollPlayer)UIHelper.GetDescendantFromName(App.Current.MainWindow, "uctlEnrollCtrl");
+                            parentObj.updatePreferredAddress (newPreferredInfo.ID);
                             newPreferredInfo.Preferred = true;
                             newPreferredInfo.TransactionDate = DateTime.Now;
                             newPreferredInfo.UpdatedDate = DateTime.Now;

@@ -934,6 +934,31 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         }
         #endregion
 
+        public void updatePreferredPhone(long phoneId)
+        {
+            var telephones = stkpnlTelephone.Children.OfType<uctlPlayerTelephone>().ToList();
+            var preferredPhone = telephones.FirstOrDefault(t => t.TelephonePrimaryID == phoneId).Preferred.IsChecked = true;
+        }
+        public void updatePreferredEmail(long emailId)
+        {
+            var eamil = stkpnlEmailAddress.Children.OfType<uctlPlayerEmail>().ToList();
+            var preferredPhone = eamil.FirstOrDefault(t => t.HdnEmailPrimaryID == emailId).Preferred.IsChecked = true;
+        }
+        public void updatePreferredSocial(long socialId)
+        {
+            var social = stkpnlSocialNetwork.Children.OfType<uctlPlayerSocial>().ToList();
+            var preferredPhone = social.FirstOrDefault(t => t.SocialPrimaryID == socialId).Preferred.IsChecked = true;
+        }
+        public void updatePreferredSMS(long smsId)
+        {
+            var sms = stkpnlSMS.Children.OfType<uctlPlayerSMS>().ToList();
+            var preferredPhone = sms.FirstOrDefault(t => t.HdnSMSPrimaryID == smsId).Preferred.IsChecked = true;
+        }       
+        public void updatePreferredAddress(long addressId)
+        {
+            var address = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();
+            var preferredPhone = address.FirstOrDefault(t => t.HdnAddressPrimaryID == addressId).Preferred.IsChecked = true;
+        }
         public void IgnoreAndSave(List<PlayerAddress> verifiedAddress = null, List<PlayerEmail> verifiedEmail = null)
         {
             Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
@@ -3283,16 +3308,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (enableContactVerification != null
                     && enableContactVerification.ConfigValue1.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
                 {
-                    var addresses = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();                    
+                    var addresses = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();
                     var emails = stkpnlEmailAddress.Children.OfType<uctlPlayerEmail>().ToList();
 
                     List<PlayerAddress> playerAddresses = new List<PlayerAddress>();
                     addresses.ForEach(x =>
                     {
                         var isChanged = true;
-                        if(ClientManager.EnrollmentMode == EditMode && x.HdnAddressPrimaryID > 0)
+                        if (ClientManager.EnrollmentMode == EditMode && x.HdnAddressPrimaryID > 0)
                             isChanged = x.IsAddressChanged(ClientManager.AccountDetails.PlayerId);
-                        var addr = x.GetAddress(x.Name);                        
+                        var addr = x.GetAddress(x.Name);
 
                         if (x.IsVisible && !(string.IsNullOrWhiteSpace(addr.Address1) && string.IsNullOrWhiteSpace(addr.Address2)) && isChanged)
                         {
@@ -3308,7 +3333,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             var isEmailChanged = true;
                             if (ClientManager.EnrollmentMode == EditMode && x.HdnEmailPrimaryID > 0)
                                 isEmailChanged = x.IsEmailChanged(ClientManager.AccountDetails.PlayerId);
-                            var pemail = x.GetPlayerEmail(x.Name);                            
+                            var pemail = x.GetPlayerEmail(x.Name);
 
                             if (x.IsVisible && isEmailChanged)
                             {
@@ -3326,14 +3351,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                                             ? Constants.ContactVerificationConstant.ENROLL
                                                             : Constants.ContactVerificationConstant.EDITPATRON;
                         ContactVerificationPopUp.BindContactVerificationGrid();
-                        if(ContactVerificationPopUp.ContactVerificationDataGrid.Items.Count > 0)
+                        if (ContactVerificationPopUp.ContactVerificationDataGrid.Items.Count > 0)
                         {
                             ContactVerificationPopUp.Visibility = Visibility.Visible;
                             btnEnrollOnly.IsEnabled = false;
                             btnEnrollandPrint.IsEnabled = false;
                             btnCancel.IsEnabled = false;
                             isEnabled = true;
-                        }                        
+                        }
                     }
                 }
             }
