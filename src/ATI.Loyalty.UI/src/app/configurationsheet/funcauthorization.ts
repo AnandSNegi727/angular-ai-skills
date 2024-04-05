@@ -55,7 +55,21 @@ export class Funcauthorization extends Sheet {
     let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.FUNCAUTHCONCATENATESHEETNAME).list}
     super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
   }
-
+  MapAPIResponse(datajson: any):any {
+    return this.CustomMap(datajson, (r1: any) => ({
+      'Id': r1.FuctionId,
+      'Function Name': r1.FunctionName,
+      'PasswordRequired': r1.PasswordRequired,
+      'ReasonRequired': r1.ReasonRequired,
+      'CommentRequired': r1.CommentRequired,
+      'PasswordVisible': r1.PasswordVisible,
+      'ReasonVisible': r1.ReasonVisible,
+      'CommentVisible': r1.CommentVisible,
+      'Secondary User Authorization': r1.SecondaryUserAuthorization,
+      'Secondary User Authorization Visible':r1.SecondaryUserAuthorizationVisible,
+      'Add/Update': false
+    }));
+  }
   private GetData(data: any, guildid: string) {
     let result: any = {
       FuctionId: data['Id'],

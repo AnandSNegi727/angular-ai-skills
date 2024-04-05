@@ -37,6 +37,17 @@ export class Outlettypesheet extends Sheet {
     })
     worksheet.protect('', {});
   }
+  MapAPIResponse(dataJson: any):any {
+    return this.CustomMap(dataJson, (r1: any) => ({
+      'Id': r1.OutletTypeId,
+      'Outlet Type': r1.OutletType,
+      'Description': r1.OutletTypeDesc,
+      'External': r1.External,
+      'Freeplay': r1.Freeplay,
+      'Active': r1.Active,
+      'Add/Update': false
+    }));
+  }
   GetOutletType(data: any, guildid: string) {
     let d2: any = {
       OutletType: data['Outlet Type'],

@@ -5,6 +5,33 @@ import { BulkOperationRequest, BulkRequest, HttpMethod } from '../models/bulk-re
 import { Sheet } from '../abstraction/sheet';
 
 export class Configdetailsheet extends Sheet {
+  MapAPIResponse(dataJson: any): any {
+    let config: any = [];
+    if (dataJson.find((x: any) => x.Config) != undefined)
+      config = dataJson.map((x: any) => x.Config);
+    const configdetaildatajson = dataJson.map((x: any) => x.ConfigDetails).filter((y: any) => y.length > 0);
+    let result: any[] = [];
+    for (let index = 0; index < configdetaildatajson.length; index++) {
+      const element = configdetaildatajson[index];
+      for (let index1 = 0; index1 < element.length; index1++) {
+        const element1 = element[index1];
+        result.push(element1)
+      }
+    }
+    return this.CustomMap(result, (r1: any) => ({
+      Id: r1.ConfigDetailID,
+      ConfigId: r1.ConfigID,
+      ConfigCode: config.find((x: any) => x.ConfigID == r1.ConfigID).ConfigCode,
+      ConfigValue1: r1.ConfigValue1,
+      ConfigValue2: r1.ConfigValue2,
+      ConfigValue3: r1.ConfigValue3,
+      ConfigValue4: r1.ConfigValue4,
+      ConfigValue5: r1.ConfigValue5,
+      ConfigValue6: r1.ConfigValue6,
+      ActiveFlag: r1.ActiveFlag,
+      'Add/Update': false
+    }));
+  }
   ApplyValidation(worksheet: Excel.Worksheet): void {
     this.exhelper.AddValidationInConfigDetailSheet(worksheet);
     worksheet.getColumnKey('ConfigId').hidden = true; //Hiding id column in excel
@@ -17,10 +44,10 @@ export class Configdetailsheet extends Sheet {
   }
   AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {
     worksheet.addRows(datajson);
-          //Need to add blank row so that we can duplicate the same to desired number of blank row
-          worksheet.addRow({
-            Id: '', ConfigId: '', 'Add/Update': '', ConfigCode: '', ConfigValue1: '', ConfigValue2: '', ConfigValue3: '', ConfigValue4: '', ConfigValue5: '', ConfigValue6: ''
-          });
+    //Need to add blank row so that we can duplicate the same to desired number of blank row
+    worksheet.addRow({
+      Id: '', ConfigId: '', 'Add/Update': '', ConfigCode: '', ConfigValue1: '', ConfigValue2: '', ConfigValue3: '', ConfigValue4: '', ConfigValue5: '', ConfigValue6: ''
+    });
     const lastRow: any = worksheet.lastRow?.number
     worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
   }

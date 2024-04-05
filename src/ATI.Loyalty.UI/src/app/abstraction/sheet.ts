@@ -7,6 +7,7 @@ export abstract class Sheet {
   abstract ProcessData(datajsonfilter: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest): void;
   abstract AddBlankRow(worksheet: Excel.Worksheet,datajson:any):void;
   abstract ApplyValidation(worksheet: Excel.Worksheet):void;
+  abstract MapAPIResponse(datajson:any):any;
 
   IsEmptyData(val: any): boolean {
     return (val === undefined || val == null || val.length <= 0) ? true : false;
@@ -15,5 +16,15 @@ export abstract class Sheet {
     worksheet.columns = confgiList.configurations.find((x: any) => x.sheetname === sheetname).excelheader;
     if (!iserror)
       worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
+  }
+  CustomMap<T, K>(array: T[], transform: (item: T) => K): K[] {
+    const result: K[] = [];
+    for (const item of array) {
+      const transformedItem = transform(item);
+      if (transformedItem !== null && transformedItem !== undefined) {
+        result.push(transformedItem);
+      }
+    }
+    return result;
   }
 }

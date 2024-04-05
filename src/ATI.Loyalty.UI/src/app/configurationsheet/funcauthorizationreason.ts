@@ -65,5 +65,23 @@ export class Funcauthorizationreason extends Sheet {
       bulkRequest.Requests.push(bulkRequestToSend);
     }
   }
-
+  MapAPIResponse(dataJson: any):any {
+    const functauthreasjson = dataJson.map((x: any) => x.Reasons).filter((y: any) => y.length > 0);
+        let result1: any[] = [];
+        for (let index = 0; index < functauthreasjson.length; index++) {
+          const element = functauthreasjson[index];
+          for (let index1 = 0; index1 < element.length; index1++) {
+            const element1 = element[index1];
+            result1.push(element1)
+          }
+        }
+        return this.CustomMap(result1, (r1: any) => ({
+          'Id': r1.ReasonID,
+          'Function Name': r1.FunctionName,
+          'Reason': r1.Reason,
+          'Active': r1.Active,
+          'IsUpdated': r1.IsUpdated,
+          'Add/Update': false
+        }));
+  }
 }

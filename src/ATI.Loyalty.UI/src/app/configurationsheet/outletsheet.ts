@@ -44,4 +44,19 @@ export class Outletsheet extends Sheet {
     })
     worksheet.protect('', {});
   }
+  MapAPIResponse(datajson: any):any {
+    return this.CustomMap(datajson, (r1: any) => ({
+      Id: r1.id,
+      'Outlet Name': r1.name,
+      'Outlet Description': r1.description,
+      'POS Id': r1.posid,
+      'Form': r1.formType,
+      'CorpProp': r1.corpProp,
+      Printer: r1.printerPath,
+      'Outlet Type': r1.outletType,
+      'Auto Settle comps': r1.autoSettle,
+      'Active': r1.active,
+      'Add/Update': false
+    }));
+  }
 }

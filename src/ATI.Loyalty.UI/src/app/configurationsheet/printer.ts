@@ -66,4 +66,12 @@ export class Printer extends Sheet {
     })
     worksheet.protect('', {});
   }
+  MapAPIResponse(datajson: any):any {
+    return this.CustomMap(datajson, (r1: any) => ({
+      'Id': r1.PrinterID,
+      'Printer Path': r1.PrinterPath,
+      'Property Code': r1.PropertyCode,
+      'Add/Update': false
+    }))
+  }
 }
