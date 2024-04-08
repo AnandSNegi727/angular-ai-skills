@@ -3,22 +3,78 @@
       {
         "name": "Outlet",
         "value": "Outlet",
-        "sheetname":"Outlet",
-        "order":3,
-        "apiurl":"/loyalty.propertyinfoapi/api/v1/outlet",
-        "excelheader":[
-          { "header": "Id", "key": "Id" },
-          { "header": "Add/Update", "key": "Add/Update" },
-          { "header": "Outlet Name", "key": "Outlet Name" },
-          { "header": "Outlet Description", "key": "Outlet Description" },
-          { "header": "POS Id", "key": "POS Id" },
-          { "header": "Form", "key": "Form" },
-          { "header": "CorpProp", "key": "CorpProp" },
-          { "header": "Printer", "key": "Printer" },
-          { "header": "Outlet Type", "key": "Outlet Type" },
-          { "header": "Auto Settle comps", "key": "Auto Settle comps" },
-          { "header": "Active", "key": "Active" },
-          { "header": "Error", "key": "Error" }
+        "sheetname": "Outlet",
+        "order": 3,
+        "apiurl": "/loyalty.propertyinfoapi/api/v1/outlet",
+        "excelheader": [
+          {
+            "header": "Id",
+            "key": "Id"
+          },
+          {
+            "header": "Add/Update",
+            "key": "Add/Update"
+          },
+          {
+            "header": "Outlet Name",
+            "key": "Outlet Name"
+          },
+          {
+            "header": "Outlet Description",
+            "key": "Outlet Description"
+          },
+          {
+            "header": "POS Id",
+            "key": "POS Id"
+          },
+          {
+            "header": "Form",
+            "key": "Form"
+          },
+          {
+            "header": "CorpProp",
+            "key": "CorpProp"
+          },
+          {
+            "header": "Printer",
+            "key": "Printer"
+          },
+          {
+            "header": "Outlet Type",
+            "key": "Outlet Type"
+          },
+          {
+            "header": "Auto Settle comps",
+            "key": "Auto Settle comps"
+          },
+          {
+            "header": "Active",
+            "key": "Active"
+          },
+          {
+            "header": "Error",
+            "key": "Error"
+          }
+        ]
+      },
+      {
+        "name":"Comp Item",
+        "value": "Comp Item",
+        "sheetname":"Comp Item",
+        "order":4,
+        "apiurl":"/loyalty.backendapi/api/v1/Comp",
+        "excelheader": [
+          {"header":"Id","key":"ID" },
+          {"header":"Add/Update","key":"Add/Update"},
+          {"header":"Name","key":"Name" },
+          {"header":"Description","key":"Description"},
+          {"header":"OutletID","key":"OutletID"},
+          {"header":"CMSCompID","key":"CMSCompID"},
+          {"header":"CustomerValue","key":"CustomerValue"},
+          {"header":"InternalValue","key":"InternalValue"},
+          {"header":"UserId","key":"UserId"},
+          {"header":"Active","key":"Active"},
+          {"header":"Error","key":"Error"}
         ]
       },
       {
