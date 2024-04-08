@@ -23,12 +23,6 @@ metadata:
   annotations:
     {{- toYaml . | nindent 4 }}
   {{- end }}
-  {{- range .Values.ingress.hosts }}
-  {{- range .paths }}
-    nginx.ingress.kubernetes.io/configuration-snippet: |
-       proxy_set_header X-Forwarded-Prefix {{ .path }};
-  {{- end }}
-  {{- end }}
 spec:
   {{- if and .Values.ingress.className (semverCompare ">=1.18-0" .Capabilities.KubeVersion.GitVersion) }}
   ingressClassName: {{ .Values.ingress.className }}
