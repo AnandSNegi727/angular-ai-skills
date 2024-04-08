@@ -16,7 +16,7 @@ export class Paymentmethod extends Sheet {
         v1.Id = guid;
         v1.Headers = { 'UserId': '1' };
         v1.Method = HttpMethod[HttpMethod.Patch];
-        v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}paymentmethod`;       
+        v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}paymentmethod`;
         v1.Body = this.GetPaymentMethodData(filterSecondOrderData[index].Data[index1], guid);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(v1);
@@ -38,7 +38,7 @@ export class Paymentmethod extends Sheet {
         x.protection = { locked: false }
       }
     })
-    this.exhelper.AddValidationInPaymentOutletSheet(worksheet,["Client"] );
+    this.exhelper.addvalidationinpaymentmethodsheet(worksheet,["Client"] );
     worksheet.protect('', {});
   }
 
