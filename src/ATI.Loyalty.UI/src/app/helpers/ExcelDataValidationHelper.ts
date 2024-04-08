@@ -124,7 +124,9 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Subgame Denom is invalid', 'Subgame Denom', 'between');
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Coin In is invalid', 'Coin In', 'between');
   }
-  AddValidationInPaymentOutletSheet(worksheet: Excel.Worksheet, columms: string[]) {
+
+
+  addvalidationinpaymentmethodsheet(worksheet: Excel.Worksheet, columms: string[]) {
     for (let index = 0; index < columms.length; index++) {
       const colKey = columms[index];
       this.ApplyDataValidation(worksheet, 'list', this.GetSupportedClientList(), Configuiconstant.LISTDATAVALIDATIONERROR, colKey);
@@ -132,7 +134,7 @@ export class ExcelDataValidationHelper {
      //Decimal Validation
      this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Ratio is invalid', 'Ratio', 'between');
   }
-  AddValidationForActive(worksheet: Excel.Worksheet) {
+  addvalidationforactivecolumn(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
   }
   GetDecimalFormula(): any[] {
