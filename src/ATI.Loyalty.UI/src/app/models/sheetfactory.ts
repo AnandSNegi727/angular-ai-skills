@@ -12,6 +12,8 @@ import { Configpropdetailsheet } from "../configurationsheet/configpropdetailshe
 import { Propertysheet } from "../configurationsheet/propertysheet";
 import { Paymentmethod } from "../configurationsheet/paymentmethod";
 import { Outletpaymentmethod } from "../configurationsheet/outletpaymentmethod";
+import { RevenueCenter } from "../configurationsheet/revenue-center";
+import { RevenueCenterGroup } from "../configurationsheet/revenue-center-group";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
@@ -50,6 +52,12 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.OUTLETPAYMENTMETHODSHEETNAME) {
       return new Outletpaymentmethod();
+    }
+    else if (sheetname === Configuiconstant.REVENUECENTERSHEETNAME) {
+      return new RevenueCenter();
+    }
+    else if (sheetname === Configuiconstant.REVENUECENTERGROUPSHEETNAME) {
+      return new RevenueCenterGroup();
     }
     throw new Error('Invalid sheet type');
   }
