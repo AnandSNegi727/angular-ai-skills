@@ -1,17 +1,53 @@
 import { Worksheet } from "exceljs";
 import { Sheet } from "../abstraction/sheet";
-import { BulkRequest } from "../models/bulk-request";
+import { BulkOperationRequest, BulkRequest, HttpMethod } from "../models/bulk-request";
 import * as Excel from 'exceljs';
 import { Configuiconstant } from "../shared/constants/Configuiconstant";
+import { environment } from "src/environments/environment";
 
 export class RevenueCenter extends Sheet {
 
-    ProcessData(datajsonfilter: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest): void {
-        throw new Error("Method not implemented.");
+    ProcessData(filterSecondOrderData: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest): void {
+      let revenuecentercollection:any[]=[]
+      for (let index1 = 0; index1 < filterSecondOrderData[index].Data.length; index1++) {
+        if (filterSecondOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+          const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.REVENUECENTERSHEETNAME;
+          let indexget = bulkData.findIndex(isLargeNumber);
+          const guid = crypto.randomUUID();
+          let data=filterSecondOrderData[index].Data[index1];
+          revenuecentercollection.push({
+            id: this.IsEmptyData(data.Id) ? 0 : data.Id,
+            name: this.IsEmptyData(data['Name'])?'':data['Name'].toString(),
+            revenueCenterPOSTerminalId: this.IsEmptyData(data['POS Terminal Id'])?'':data['POS Terminal Id'].toString(),
+            propertyCode: this.IsEmptyData(data['Property Code'])?'':data['Property Code'].toString(),
+            active:this.IsEmptyData(data['Active'])?false:data['Active'],
+            Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
+          });
+
+          if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
+        }
+      }
+
+
+      let v1 = new BulkOperationRequest();
+
+      v1.Id = crypto.randomUUID();
+      v1.Headers = { 'UserId': '1' };
+      v1.Method = HttpMethod[HttpMethod.Patch];
+      v1.Url =`${environment.web_api_url}${environment.web_marketingapi_url}revenuecenter/bulk`;
+      v1.Body = revenuecentercollection;
+      bulkRequest.Requests.push(v1);
+
     }
 
     AddBlankRow(worksheet: Worksheet, datajson: any): void {
         worksheet.addRows(datajson);
+        worksheet.addRow({
+          Id: '', 'Add/Update': '', 'Name': '', 'POS Terminal Id': '', 'Property Code': '',
+          'Active': ''
+        });
+        const lastRow: any = worksheet.lastRow?.number
+        worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
     }
 
     ApplyValidation(worksheet: Worksheet): void {
@@ -20,13 +56,14 @@ export class RevenueCenter extends Sheet {
               x.protection = { locked: false }
             }
           })
+          this.exhelper.addvalidationforactivecolumn(worksheet);
           worksheet.protect('', {});
     }
     override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
         let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.REVENUECENTERCONCATENATESHEETNAME).list}
         super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
       }
-      
+
     MapAPIResponse(datajson: any) {
         return this.CustomMap(datajson, (r1: any) => ({
             Id: r1.id,
