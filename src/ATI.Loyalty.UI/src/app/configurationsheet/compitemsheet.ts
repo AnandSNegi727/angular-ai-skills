@@ -24,7 +24,7 @@ export class Compitemsheet extends Sheet {
     worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
   }
 
-  ProcessData(filterSecondOrderData: any[], index: number, bulkData: any[],ImportdataProcess: any ,bulkRequest: BulkRequest) {
+  ProcessData(filterSecondOrderData: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest) {
     for (let index1 = 0; index1 < filterSecondOrderData[index].Data.length; index1++) {
       if (filterSecondOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
         const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.COMPITEMSHEETNAME;
@@ -32,13 +32,14 @@ export class Compitemsheet extends Sheet {
         let v1 = new BulkOperationRequest();
         const guid = crypto.randomUUID();
         v1.Id = guid;
-        v1.Headers = { 'UserId': '1' };
-        v1.Method = filterSecondOrderData[index].Data[index1].Id !== undefined && filterSecondOrderData[index].Data[index1].Id.length!=0? HttpMethod[HttpMethod.Put]: HttpMethod[HttpMethod.Post];
+        v1.Headers = { 'UserId': filterSecondOrderData[index].Data[index1].UserId };
+        v1.Method = filterSecondOrderData[index].Data[index1].Id !== undefined && filterSecondOrderData[index].Data[index1].Id.length != 0 ? HttpMethod[HttpMethod.Put] : HttpMethod[HttpMethod.Post];
         let urlextension: string = '';
-        if (filterSecondOrderData[index].Data[index1].Id !== undefined && filterSecondOrderData[index].Data[index1].Id.length!=0) {
+        if (filterSecondOrderData[index].Data[index1].Id !== undefined && filterSecondOrderData[index].Data[index1].Id.length != 0) {
           urlextension = `/${filterSecondOrderData[index].Data[index1].Id}`;
         }
-        v1.Url =`${environment.web_api_url}${environment.web_backendeapi_url}Comp${urlextension}`;
+
+        v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Comp${urlextension}`;
         v1.Body = this.GetCountData(filterSecondOrderData[index].Data[index1], guid);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(v1);
@@ -63,7 +64,7 @@ export class Compitemsheet extends Sheet {
 
   private GetCountData(data: any, guildid: string) {
     let result: any = {
-      Id: this.IsEmptyData(data.ID) ? 0 : data.ID,
+      Id: this.IsEmptyData(data.Id) ? 0 : data.Id,
       Name: this.IsEmptyData(data['Name']) ? '' : data['Name'].toString(),
       Description: this.IsEmptyData(data['Description']) ? '' : data['Description'].toString(),
       OutletID: this.IsEmptyData(data['OutletID']) ? 0 : data['OutletID'],
@@ -71,9 +72,9 @@ export class Compitemsheet extends Sheet {
       CustomerValue: this.IsEmptyData(data['CustomerValue']) ? 0 : data['CustomerValue'],
       InternalValue: this.IsEmptyData(data['InternalValue']) ? 0 : data['InternalValue'],
       UserId: this.IsEmptyData(data['UserId']) ? 0 : data['UserId'],
-      active:data['Active'],
-      name:'Comp Rule',
-      description:'Comp Rule Desc',
+      active: data['Active'],
+      name: 'Comp Rule',
+      description: 'Comp Rule Desc',
       Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
     }
     return result;
