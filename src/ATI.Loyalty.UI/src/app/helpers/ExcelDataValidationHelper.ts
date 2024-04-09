@@ -124,12 +124,15 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Subgame Denom is invalid', 'Subgame Denom', 'between');
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Coin In is invalid', 'Coin In', 'between');
   }
-
-
   addvalidationinpaymentmethodsheet(worksheet: Excel.Worksheet, columms: string[]) {
     for (let index = 0; index < columms.length; index++) {
       const colKey = columms[index];
-      this.ApplyDataValidation(worksheet, 'list', this.GetSupportedClientList(), Configuiconstant.LISTDATAVALIDATIONERROR, colKey);
+      if (colKey === 'Payment Method') {
+        this.ApplyDataValidation(worksheet, 'textLength', [112], 'Max length is 112', colKey, 'lessThanOrEqual');
+      }
+      else {
+        this.ApplyDataValidation(worksheet, 'list', this.GetSupportedClientList(), Configuiconstant.LISTDATAVALIDATIONERROR, colKey);
+      }
     }
      //Decimal Validation
      this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Ratio is invalid', 'Ratio', 'between');
