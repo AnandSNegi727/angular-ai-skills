@@ -139,13 +139,10 @@ export class ExcelDataValidationHelper {
   }
 
   AddValidationInCompitemsheet(worksheet: Excel.Worksheet) {
-    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, Configuiconstant.EXCELFIRSTCOLNAME);
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
     this.ApplyDataValidation(worksheet, 'whole', this.GetWholeFormula(), 'UserId should be number', 'UserId', 'notEqual');
     this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'Name', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'textLength', [250], 'Max length is 250', 'Description', 'lessThanOrEqual');
-
-    //Decimal validation
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Customer Value is invalid', 'CustomerValue', 'between');
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Internal Value is invalid', 'InternalValue', 'between');
   }
