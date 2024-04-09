@@ -38,7 +38,7 @@ export class Paymentmethod extends Sheet {
         x.protection = { locked: false }
       }
     })
-    this.exhelper.addvalidationinpaymentmethodsheet(worksheet,["Client"] );
+    this.exhelper.addvalidationinpaymentmethodsheet(worksheet,["Client","Payment Method"] );
     worksheet.protect('', {});
   }
 
