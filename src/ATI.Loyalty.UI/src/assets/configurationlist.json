@@ -454,7 +454,7 @@
           },
           {
             "sheetname": "Revenue Center Group",
-            "order": 4,
+            "order": 2,
             "apiurl": "/loyalty.marketingapi/api/v1/revenueCenter?$search=isTerminalDetail=true",
             "excelheader": [
               {
@@ -467,7 +467,7 @@
               },
               {
                 "header": "Group Name",
-                "key": "Name"
+                "key": "Group Name"
               },
               {
                 "header": "Property Code",
@@ -475,7 +475,11 @@
               },
               {
                 "header": "Revenue Center Name",
-                "key": "RevenueCenterName"
+                "key": "Revenue Center Name"
+              },
+              {
+                "header": "Active",
+                "key": "Active"
               },
               {
                 "header": "Error",
@@ -483,7 +487,7 @@
               }
             ]
           }
-        ]        
+        ]
       }
     ]
   }
