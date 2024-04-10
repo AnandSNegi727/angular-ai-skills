@@ -17,11 +17,12 @@ export class Compitemsheet extends Sheet {
     worksheet.getColumn(8).hidden = true;
     worksheet.getColumn(11).hidden = true;
   }
+
   AddBlankRow(worksheet: Excel.Worksheet,datajson:any): void {
     worksheet.addRows(datajson);
     worksheet.addRow({
       Id: '', 'Add/Update': '', 'Name': '', 'Description': '', 'OutletID': '', 'OutletName': '','XmlName':'',
-      'CMSCompID': '', 'CustomerValue': '', 'InternalValue': '','UserId': '',Active:''
+      'CMSCompID': '', 'CustomerValue': '', 'InternalValue': '',Active:''
     });
     const lastRow: any = worksheet.lastRow?.number
     worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
@@ -46,11 +47,9 @@ export class Compitemsheet extends Sheet {
           CMSCompID: this.IsEmptyData(data['CMSCompID']) ? '' : data['CMSCompID'].toString(),
           CustomerValue: this.IsEmptyData(data['Customer Comp Value']) ? 0 : data['Customer Comp Value'],
           InternalValue: this.IsEmptyData(data['Internal Comp Value']) ? 0 : data['Internal Comp Value'],
-          UserId: this.IsEmptyData(data['UserId']) ? 0 : data['UserId'],
           active: data['Active'],
           Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
         });
-
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
 
       }
@@ -92,7 +91,6 @@ export class Compitemsheet extends Sheet {
       'CMSCompID': r1.CMSCompID,
       'CustomerValue': r1.CustomerValue,
       'InternalValue': r1.InternalValue,
-      'UserId': r1.UserId,
       'Active': r1.Active,
       'Add/Update': false
     }));

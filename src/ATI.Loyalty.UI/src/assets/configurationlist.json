@@ -74,7 +74,6 @@
           {"header":"CMSCompID","key":"CMSCompID"},
           {"header":"Customer Comp Value","key":"CustomerValue"},
           {"header":"Internal Comp Value","key":"InternalValue"},
-          {"header":"UserId","key":"UserId"},
           {"header":"Active","key":"Active"},
           {"header":"Error","key":"Error"}
         ]

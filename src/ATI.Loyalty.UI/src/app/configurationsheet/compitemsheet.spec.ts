@@ -28,12 +28,16 @@ describe('Compitemsheet', () => {
     let confgiList: any = jsonConfigListData;
     datajson=DummyData();
     worksheet = workbook.addWorksheet('sheet1');
-    d1.AddColumnInSheet(false,worksheet,confgiList,Configuiconstant.COUNTDOWNSHEETNAME)
+    d1.AddColumnInSheet(false, worksheet, confgiList, Configuiconstant.COMPITEMSHEETNAME)
     worksheet.addRows(datajson);
     d1.ApplyValidation(worksheet);
     let worksheetwithvalidation:any= worksheet;
-    let validationmodel:any=worksheetwithvalidation.dataValidations.model;
-    expect(validationmodel.B2.type).toEqual('list');
+    let validationmodel: any = worksheetwithvalidation.dataValidations.model
+    expect(validationmodel.C2.type).toEqual('textLength');
+    expect(validationmodel.D2.type).toEqual('textLength');
+    expect(validationmodel.I2.type).toEqual('decimal');
+    expect(validationmodel.J2.type).toEqual('decimal');
+    expect(validationmodel.L2.type).toEqual('list');
   });
   it('TestProcessData', () => {
     let bulkData:any[]=[];
@@ -53,8 +57,8 @@ describe('Compitemsheet', () => {
   function DummyData():any
   {
     return [{
-      Id: '1', 'Add/Update': true, 'Name': 'Infogenesis', 'Description': 'Infogenesis', 'OutletID': '1',
-      'CMSCompID': 'X', 'CustomerValue': '10.00', 'InternalValue': '10.00','UserId': '0',Active:'true'
+      Id: '1', 'Add/Update': true, 'Comp Item': 'Infogenesis', 'Description': 'Infogenesis', 'OutletID': '1', 'Outlet Name':'Anand6',
+      'AccountId': 'Comps,Discretionary Comps', 'CMSCompID': 'X', 'Customer Comp Value': '10.00', 'Internal Comp Value': '10.00','UserId': '0',Active:'true'
     }];
   }
 
