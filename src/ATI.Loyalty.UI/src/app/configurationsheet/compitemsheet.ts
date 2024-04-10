@@ -61,8 +61,8 @@ export class Compitemsheet extends Sheet {
     v1.Id = crypto.randomUUID();
     v1.Headers = { 'UserId': '1' };
     v1.Method = HttpMethod[HttpMethod.Patch];
-    v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Comp`;
-
+    /*v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Comp`;*/
+    v1.Url = 'https://localhost:63950/api/v1/Comp'
     v1.Body = compitemcollection;
     bulkRequest.Requests.push(v1);
   }
@@ -109,25 +109,5 @@ export class Compitemsheet extends Sheet {
       return name.toString();
     } else
       return '';
-  }
-
-  private getcountdata(data: any, guildid: string) {
-    let result: any = {
-      Id: this.IsEmptyData(data.Id) ? 0 : data.Id,
-      Name: this.IsEmptyData(data['Comp Item']) ? '' : data['Comp Item'].toString(),
-      Description: this.IsEmptyData(data['Description']) ? '' : data['Description'].toString(),
-      OutletID: this.IsEmptyData(data['OutletID']) ? 0 : data['OutletID'],
-      OutletName: this.IsEmptyData(data['Outlet Name']) ? '' : data['Outlet Name'].toString(),
-      XmlName: this.IsEmptyData(data['AccountId']) ? '' : data['AccountId'].toString(),
-      CMSCompID: this.IsEmptyData(data['CMSCompID']) ? '' : data['CMSCompID'].toString(),
-      CustomerValue: this.IsEmptyData(data['Customer Comp Value']) ? 0 : data['Customer Comp Value'],
-      InternalValue: this.IsEmptyData(data['Internal Comp Value']) ? 0 : data['Internal Comp Value'],
-      UserId: this.IsEmptyData(data['UserId']) ? 0 : data['UserId'],
-      active: data['Active'],
-      name: 'Comp Rule',
-      description: 'Comp Rule Desc',
-      Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
-    }
-    return result;
   }
 }

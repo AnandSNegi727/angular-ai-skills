@@ -134,10 +134,6 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Internal Value is invalid', 'InternalValue', 'between');
   }
 
-  GetWholeFormula(): any[] {
-    return [Number.MIN_SAFE_INTEGER]
-  }
-
   addvalidationinpaymentmethodsheet(worksheet: Excel.Worksheet, columms: string[]) {
     for (let index = 0; index < columms.length; index++) {
       const colKey = columms[index];
