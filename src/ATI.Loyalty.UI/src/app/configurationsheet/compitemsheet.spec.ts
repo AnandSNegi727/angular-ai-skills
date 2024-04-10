@@ -32,12 +32,12 @@ describe('Compitemsheet', () => {
     worksheet.addRows(datajson);
     d1.ApplyValidation(worksheet);
     let worksheetwithvalidation:any= worksheet;
-    let validationmodel: any = worksheetwithvalidation.dataValidations.model
+    let validationmodel: any = worksheetwithvalidation.dataValidations.model;
     expect(validationmodel.C2.type).toEqual('textLength');
     expect(validationmodel.D2.type).toEqual('textLength');
     expect(validationmodel.I2.type).toEqual('decimal');
     expect(validationmodel.J2.type).toEqual('decimal');
-    expect(validationmodel.L2.type).toEqual('list');
+    expect(validationmodel.K2.type).toEqual('list');
   });
   it('TestProcessData', () => {
     let bulkData:any[]=[];
@@ -58,7 +58,7 @@ describe('Compitemsheet', () => {
   {
     return [{
       Id: '1', 'Add/Update': true, 'Comp Item': 'Infogenesis', 'Description': 'Infogenesis', 'OutletID': '1', 'Outlet Name':'Anand6',
-      'AccountId': 'Comps,Discretionary Comps', 'CMSCompID': 'X', 'Customer Comp Value': '10.00', 'Internal Comp Value': '10.00','UserId': '0',Active:'true'
+      'AccountId': 'Comps,Discretionary Comps', 'CMSCompID': 'X', 'Customer Comp Value': '10.00', 'Internal Comp Value': '10.00',Active:'true'
     }];
   }
 
