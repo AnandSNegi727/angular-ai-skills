@@ -62,7 +62,7 @@
         "value": "Comp Item",
         "sheetname":"Comp Item",
         "order":4,
-        "apiurl":"/https://localhost:63950/api/v1/Comp",
+        "apiurl":"/loyalty.backendapi/api/v1/Comp",
         "excelheader": [
           {"header":"Id","key":"ID" },
           {"header":"Add/Update","key":"Add/Update"},

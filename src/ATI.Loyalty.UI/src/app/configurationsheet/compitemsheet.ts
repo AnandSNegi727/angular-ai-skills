@@ -61,8 +61,7 @@ export class Compitemsheet extends Sheet {
     v1.Id = crypto.randomUUID();
     v1.Headers = { 'UserId': '1' };
     v1.Method = HttpMethod[HttpMethod.Patch];
-    /*v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Comp`;*/
-    v1.Url = 'https://localhost:63950/api/v1/Comp'
+    v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Comp`
     v1.Body = compitemcollection;
     bulkRequest.Requests.push(v1);
   }
