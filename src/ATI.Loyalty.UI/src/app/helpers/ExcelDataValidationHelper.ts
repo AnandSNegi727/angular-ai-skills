@@ -22,18 +22,6 @@ export class ExcelDataValidationHelper {
         })
         break;
       case 'whole':
-        worksheet.getColumnKey(columnKey).eachCell((x: Excel.Cell, ron: number) => {
-          if (ron > 1) {
-            x.dataValidation = {
-              type: type,
-              allowBlank: false,
-              formulae: formula,
-              error: error,
-              showErrorMessage: true,
-            };
-          }
-        })
-        break;
       case 'textLength':
       case 'decimal':
         worksheet.getColumnKey(columnKey).eachCell((x: Excel.Cell, ron: number) => {
@@ -140,7 +128,6 @@ export class ExcelDataValidationHelper {
 
   AddValidationInCompitemsheet(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
-    this.ApplyDataValidation(worksheet, 'whole', this.GetWholeFormula(), 'UserId should be number', 'UserId', 'notEqual');
     this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'Name', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'textLength', [250], 'Max length is 250', 'Description', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Customer Value is invalid', 'CustomerValue', 'between');
