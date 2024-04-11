@@ -14,11 +14,15 @@ import { Paymentmethod } from "../configurationsheet/paymentmethod";
 import { Outletpaymentmethod } from "../configurationsheet/outletpaymentmethod";
 import { RevenueCenter } from "../configurationsheet/revenue-center";
 import { RevenueCenterGroup } from "../configurationsheet/revenue-center-group";
+import { Compitemsheet } from "../configurationsheet/compitemsheet";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
     if (sheetname === Configuiconstant.COUNTDOWNSHEETNAME) {
       return new Countdownsheet();
+    }
+    if (sheetname === Configuiconstant.COMPITEMSHEETNAME) {
+      return new Compitemsheet();
     }
     else if (sheetname === Configuiconstant.FUNCAUTH) {
       return new Funcauthorization();

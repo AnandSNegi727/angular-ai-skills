@@ -21,6 +21,7 @@ export class ExcelDataValidationHelper {
           }
         })
         break;
+      case 'whole':
       case 'textLength':
       case 'decimal':
         worksheet.getColumnKey(columnKey).eachCell((x: Excel.Cell, ron: number) => {
@@ -124,6 +125,15 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Subgame Denom is invalid', 'Subgame Denom', 'between');
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Coin In is invalid', 'Coin In', 'between');
   }
+
+  AddValidationInCompitemsheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
+    this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'Name', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [250], 'Max length is 250', 'Description', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Customer Value is invalid', 'CustomerValue', 'between');
+    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Internal Value is invalid', 'InternalValue', 'between');
+  }
+
   addvalidationinpaymentmethodsheet(worksheet: Excel.Worksheet, columms: string[]) {
     for (let index = 0; index < columms.length; index++) {
       const colKey = columms[index];
