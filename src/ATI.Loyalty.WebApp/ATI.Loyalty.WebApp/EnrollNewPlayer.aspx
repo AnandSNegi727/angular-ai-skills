@@ -301,7 +301,6 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
 
 
         function resetPrefferdId(controlID,prefferedradioButtonId) {
-            debugger;
             var prefferedId = document.querySelector('#hdnPrefferdPhoneTypeId').value;
             var elementId = document.querySelector(`[selected='selected'][value='${prefferedId}']`).parentElement.id;
             var radioButtonId = elementId.replace(controlID, prefferedradioButtonId);
