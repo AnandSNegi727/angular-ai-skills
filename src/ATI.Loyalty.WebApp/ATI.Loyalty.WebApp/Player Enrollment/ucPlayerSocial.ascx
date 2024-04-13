@@ -48,16 +48,6 @@
         isChecked = true;
     });
 
-    $('#<%= btnDelete.ClientID%>').click(function () {
-        if (confirm("Are you sure you want to delete Social?")) {
-            var id = document.getElementById('<%=hdnId.ClientID%>').value;
-            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
-            parent.DeleteControl('Social', controlId, id);
-            return false;
-        }
-        return false;
-    });
-
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if (selectedStatus == 4) {
@@ -94,4 +84,17 @@
         }
 
     });
+</script>
+<script>
+
+    $('#<%= btnDelete.ClientID%>').click(function () {
+        if (confirm("Are you sure you want to delete Social?")) {
+            var id = document.getElementById('<%=hdnId.ClientID%>').value;
+            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
+            parent.DeleteControl('Social', controlId, id);
+            return false;
+        }
+        return false;
+    });
+
 </script>

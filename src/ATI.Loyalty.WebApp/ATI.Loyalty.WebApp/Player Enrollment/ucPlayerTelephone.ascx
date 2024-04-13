@@ -12,12 +12,13 @@
         </div>
     </div>
     <div class="card-body">
-        <asp:Panel ID="pnlPlayerIdentification" runat="server">
+        <asp:Panel ID="pnlPlayerTelephone" runat="server">
             <asp:HiddenField runat="server" ID="hdnId" />
+
             <div class="form-group row">
                 <div class="col-3 col-md-3">
                     <asp:CheckBox ID="chkOptIn" runat="server" Text="Opt-In" Checked="true" />
-                    <asp:RadioButton ID="rbtPreferred" runat="server" Text="Preferred" GroupName="optionSetTelephone" />
+                    <asp:RadioButton ID="rbtPreferred" runat="server" Text="Preferred" GroupName="optionSetTelephone"/>
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:Label ID="lblType" CssClass="col-form-label" runat="server" Text="Type"></asp:Label>
@@ -54,6 +55,8 @@
         $(this).prop('checked', true);
         isChecked = true;
     });
+
+ 
 
     // for telephone Validation---------------------------------------------------------------------
     $('#<%=txtTelephoneNumber.ClientID %>').change(function () {
@@ -92,15 +95,7 @@
         }
     }
 
-    $('#<%= btnDelete.ClientID%>').click(function () {
-        if (confirm("Are you sure you want to delete Phone?")) {
-            var id = document.getElementById('<%=hdnId.ClientID%>').value;
-            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
-            parent.DeleteControl('Telephone', controlId, id);
-            return false;
-        }
-        return false;
-    });
+
 
 
 
@@ -117,4 +112,16 @@
         }
     });
 
+</script>
+<script>
+        $('#<%= btnDelete.ClientID%>').click(function () {
+          
+        if (confirm("Are you sure you want to delete Phone?")) {
+            var id = document.getElementById('<%=hdnId.ClientID%>').value;
+            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
+            parent.DeleteControl('Telephone', controlId, id);
+            return false;
+        }
+        return false;
+    });
 </script>

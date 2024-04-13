@@ -209,17 +209,6 @@
     });
 
 
-
-    $('#<%= btnDelete.ClientID%>').one('click',function () {
-        if (confirm("Are you sure you want to delete Address?")) {
-            var id = document.getElementById('<%=hdnId.ClientID%>').value;
-            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
-            parent.DeleteControl('Address', controlId, id);
-            return false;
-        }
-        return false;
-    });
-
     function processAddress(filedata) {
         try {
             var lines = filedata.split(";");
@@ -310,4 +299,16 @@
             return false;
         });
     }
+</script>
+<script>
+
+    $('#<%= btnDelete.ClientID%>').one('click', function () {
+        if (confirm("Are you sure you want to delete Address?")) {
+            var id = document.getElementById('<%=hdnId.ClientID%>').value;
+            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
+            parent.DeleteControl('Address', controlId, id);
+            return false;
+        }
+        return false;
+    });
 </script>
