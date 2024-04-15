@@ -33,13 +33,13 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         protected global::System.Web.UI.WebControls.HiddenField hdnControlId;
 
         /// <summary>
-        /// pnlPlayerIdentification control.
+        /// pnlPlayerTelephone control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlPlayerIdentification;
+        protected global::System.Web.UI.WebControls.Panel pnlPlayerTelephone;
 
         /// <summary>
         /// hdnId control.

@@ -4850,6 +4850,8 @@ namespace ATI.Loyalty.WebApp
                                     newPreferredInfo.Preferred = true;
                                     newPreferredInfo.UpdatedDate = DateTime.Now;
                                     UpdateContactInformationDAL.UpdateContactInformationMailDefault(newPreferredInfo);
+                                    hdnSelectedPrefferedTypeId.Value = newPreferredInfo.AddressTypeID.ToString();
+                                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlAddressType','rbtPerferred')", true);
                                 }
                             }
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
@@ -4894,6 +4896,9 @@ namespace ATI.Loyalty.WebApp
                                     newPreferredInfo.Preferred = true;
                                     newPreferredInfo.UpdatedDate = DateTime.Now;
                                     UpdateContactInformationDAL.UpdateContactInformationEmail(newPreferredInfo);
+
+                                    hdnSelectedPrefferedTypeId.Value = newPreferredInfo.EmailTypeId.ToString();
+                                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlEmailType','rbtPerferred')", true);
                                 }
                             }
 
@@ -4937,6 +4942,9 @@ namespace ATI.Loyalty.WebApp
                                     newPreferredInfo.Preferred = true;
                                     newPreferredInfo.UpdatedDate = DateTime.Now;
                                     UpdateContactInformationDAL.UpdatePlayerPhone(newPreferredInfo);
+
+                                    hdnSelectedPrefferedTypeId.Value = newPreferredInfo.PhoneTypeID.ToString();
+                                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlType','rbtPreferred')", true);
                                 }
                             }
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
@@ -4973,6 +4981,8 @@ namespace ATI.Loyalty.WebApp
                                     newPreferredInfo.Preferred = true;
                                     newPreferredInfo.UpdatedDate = DateTime.Now;
                                     UpdateContactInformationDAL.UpdateContactInfoSocial(newPreferredInfo);
+                                    hdnSelectedPrefferedTypeId.Value = newPreferredInfo.SocialTypeID.ToString();
+                                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlSocialType','rbtPreferred')", true);
                                 }
                             }
 
@@ -5007,6 +5017,8 @@ namespace ATI.Loyalty.WebApp
                                     newPreferredInfo.Preferred = true;
                                     newPreferredInfo.UpdatedDate = DateTime.Now;
                                     UpdateContactInformationDAL.UpdateContactInfoSMS(newPreferredInfo);
+                                    hdnSelectedPrefferedTypeId.Value = newPreferredInfo.SmsTypeID.ToString();
+                                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlSMSType','rbtPreferred')", true);
                                 }
                             }
 
