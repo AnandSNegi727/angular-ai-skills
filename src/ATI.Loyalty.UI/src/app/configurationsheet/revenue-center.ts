@@ -51,6 +51,7 @@ export class RevenueCenter extends Sheet {
     }
 
     ApplyValidation(worksheet: Worksheet): void {
+      this.exhelper.AddRevenuCenterValueMaxLengthValidation(worksheet);
         worksheet.eachColumnKey((x: Excel.Column) => {
             if (x.key != 'Id') {
               x.protection = { locked: false }
@@ -65,6 +66,7 @@ export class RevenueCenter extends Sheet {
       }
 
     MapAPIResponse(datajson: any) {
+      datajson= this.OrderByName(datajson)
         return this.CustomMap(datajson, (r1: any) => ({
             Id: r1.id,
             'Name': r1.name,
@@ -73,5 +75,21 @@ export class RevenueCenter extends Sheet {
             'Active': r1.active,
             'Add/Update': false
           }));
+    }
+
+    private OrderByName(datajson: any[]):any[]
+    {
+      return datajson.sort((a: any, b: any) => {
+        const nameA = a.name.toUpperCase(); // ignore upper and lowercase
+        const nameB = b.name.toUpperCase(); // ignore upper and lowercase
+        if (nameA < nameB) {
+          return -1;
+        }
+        if (nameA > nameB) {
+          return 1;
+        }
+        // names must be equal
+        return 0;
+      });
     }
 }

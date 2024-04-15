@@ -48,6 +48,7 @@ export class RevenueCenterGroup extends Sheet {
   }
 
   ApplyValidation(worksheet: Worksheet): void {
+    this.exhelper.AddRevenuCenterGroupValueMaxLengthValidation(worksheet);
     worksheet.eachColumnKey((x: Excel.Column) => {
       if (x.key != 'Id') {
         x.protection = { locked: false }

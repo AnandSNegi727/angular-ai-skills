@@ -134,6 +134,18 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Internal Value is invalid', 'InternalValue', 'between');
   }
 
+  AddRevenuCenterValueMaxLengthValidation(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'textLength', [1,50], 'Max length is 50', 'Name', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1,50], 'Max length is 50', 'POS Terminal Id', 'between');
+  }
+
+  
+  AddRevenuCenterGroupValueMaxLengthValidation(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'textLength', [1,150], 'Max length is 50', 'Group Name', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [2], 'Allowed 2 char', 'Property Code', 'equal');
+    this.ApplyDataValidation(worksheet, 'textLength', [0], 'invalid revenue center', 'Revenue Center Name', 'greaterThan');
+  }
+
   addvalidationinpaymentmethodsheet(worksheet: Excel.Worksheet, columms: string[]) {
     for (let index = 0; index < columms.length; index++) {
       const colKey = columms[index];
