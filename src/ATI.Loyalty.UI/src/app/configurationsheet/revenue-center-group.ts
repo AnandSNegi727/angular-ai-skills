@@ -81,6 +81,7 @@ export class RevenueCenterGroup extends Sheet {
       terminalName.push({ Name: name, GroupId: data[0].terminalGroupID });
       name = '';
     }
+    dataJson= this.OrderByName(dataJson)
     return this.CustomMap(dataJson, (r1: any) => ({
       Id: r1.terminalGroupID,
       'Group Name': r1.groupName,
@@ -90,4 +91,20 @@ export class RevenueCenterGroup extends Sheet {
       'Add/Update': false
     }));
   }
+  
+  private OrderByName(datajson: any[]):any[]
+    {
+      return datajson.sort((a: any, b: any) => {
+        const nameA = a.groupName.toUpperCase(); // ignore upper and lowercase
+        const nameB = b.groupName.toUpperCase(); // ignore upper and lowercase
+        if (nameA < nameB) {
+          return -1;
+        }
+        if (nameA > nameB) {
+          return 1;
+        }
+        // names must be equal
+        return 0;
+      });
+    }
 }
