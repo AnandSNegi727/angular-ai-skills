@@ -4850,7 +4850,7 @@ namespace ATI.Loyalty.WebApp
                                     newPreferredInfo.Preferred = true;
                                     newPreferredInfo.UpdatedDate = DateTime.Now;
                                     UpdateContactInformationDAL.UpdateContactInformationMailDefault(newPreferredInfo);
-                                    hdnPrefferdPhoneTypeId.Value = newPreferredInfo.AddressTypeID.ToString();
+                                    hdnSelectedPrefferedTypeId.Value = newPreferredInfo.AddressTypeID.ToString();
                                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlAddressType','rbtPerferred')", true);
                                 }
                             }
@@ -4897,7 +4897,7 @@ namespace ATI.Loyalty.WebApp
                                     newPreferredInfo.UpdatedDate = DateTime.Now;
                                     UpdateContactInformationDAL.UpdateContactInformationEmail(newPreferredInfo);
 
-                                    hdnPrefferdPhoneTypeId.Value = newPreferredInfo.EmailTypeId.ToString();
+                                    hdnSelectedPrefferedTypeId.Value = newPreferredInfo.EmailTypeId.ToString();
                                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlEmailType','rbtPerferred')", true);
                                 }
                             }
@@ -4943,7 +4943,7 @@ namespace ATI.Loyalty.WebApp
                                     newPreferredInfo.UpdatedDate = DateTime.Now;
                                     UpdateContactInformationDAL.UpdatePlayerPhone(newPreferredInfo);
 
-                                    hdnPrefferdPhoneTypeId.Value = newPreferredInfo.PhoneTypeID.ToString();
+                                    hdnSelectedPrefferedTypeId.Value = newPreferredInfo.PhoneTypeID.ToString();
                                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlType','rbtPreferred')", true);
                                 }
                             }
@@ -4981,7 +4981,7 @@ namespace ATI.Loyalty.WebApp
                                     newPreferredInfo.Preferred = true;
                                     newPreferredInfo.UpdatedDate = DateTime.Now;
                                     UpdateContactInformationDAL.UpdateContactInfoSocial(newPreferredInfo);
-                                    hdnPrefferdPhoneTypeId.Value = newPreferredInfo.SocialTypeID.ToString();
+                                    hdnSelectedPrefferedTypeId.Value = newPreferredInfo.SocialTypeID.ToString();
                                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlSocialType','rbtPreferred')", true);
                                 }
                             }
@@ -5017,7 +5017,7 @@ namespace ATI.Loyalty.WebApp
                                     newPreferredInfo.Preferred = true;
                                     newPreferredInfo.UpdatedDate = DateTime.Now;
                                     UpdateContactInformationDAL.UpdateContactInfoSMS(newPreferredInfo);
-                                    hdnPrefferdPhoneTypeId.Value = newPreferredInfo.SmsTypeID.ToString();
+                                    hdnSelectedPrefferedTypeId.Value = newPreferredInfo.SmsTypeID.ToString();
                                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlSMSType','rbtPreferred')", true);
                                 }
                             }

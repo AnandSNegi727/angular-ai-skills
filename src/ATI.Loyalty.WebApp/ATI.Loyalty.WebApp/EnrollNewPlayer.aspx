@@ -301,7 +301,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
 
 
         function resetPrefferdId(controlID,prefferedradioButtonId) {
-            var prefferedId = document.querySelector('#hdnPrefferdPhoneTypeId').value;
+            var prefferedId = document.querySelector('#hdnSelectedPrefferedTypeId').value;
             var elementId = document.querySelector(`[selected='selected'][value='${prefferedId}']`).parentElement.id;
             var radioButtonId = elementId.replace(controlID, prefferedradioButtonId);
             var radioButton = document.getElementById(radioButtonId);
@@ -339,7 +339,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             <asp:HiddenField ID="ServiceURL" Value="" runat="server" />
             <asp:HiddenField ID="hdnCardScanRescan" Value="" runat="server" />
             <asp:HiddenField ID="hdnCardImageCapture" Value="" runat="server" />       
-            <asp:HiddenField ID="hdnPrefferdPhoneTypeId" ClientIDMode="Static" Value="" runat="server" />
+            <asp:HiddenField ID="hdnSelectedPrefferedTypeId" ClientIDMode="Static" Value="" runat="server" />
             <asp:LinkButton ID="hdnLinkButton" runat="server" ClientIDMode="Static" OnClick="hdnLinkButton_Click" Style="display: none;"></asp:LinkButton>
 
             <div class="row" id="dvScroll">
