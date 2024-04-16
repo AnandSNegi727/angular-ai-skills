@@ -5,7 +5,7 @@
     <div class="card-header">
         <h5 class="card-title m-0">Telephone</h5>
         <div class="card-tools">
-            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false">
+            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false" onclick="btnDeleteTelephoneClick()">
                 <i class="fas fa-trash"></i>
             </button>
             <asp:HiddenField runat="server" ID="hdnControlId" />
@@ -96,8 +96,15 @@
     }
 
 
-
-
+    function btnDeleteTelephoneClick() {
+        if (confirm("Are you sure you want to delete Phone?")) {
+            var id = document.getElementById('<%=hdnId.ClientID%>').value;
+            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
+            parent.DeleteControl('Telephone', controlId, id);
+            return false;
+        }
+        return false;
+    }
 
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
@@ -112,16 +119,4 @@
         }
     });
 
-</script>
-<script>
-        $('#<%= btnDelete.ClientID%>').click(function () {
-          
-        if (confirm("Are you sure you want to delete Phone?")) {
-            var id = document.getElementById('<%=hdnId.ClientID%>').value;
-            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
-            parent.DeleteControl('Telephone', controlId, id);
-            return false;
-        }
-        return false;
-    });
 </script>

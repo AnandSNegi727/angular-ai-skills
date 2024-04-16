@@ -5,7 +5,7 @@
     <div class="card-header">
         <h5 class="card-title m-0">Social Network</h5>
         <div class="card-tools">
-            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false">
+"            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false" onclick="btnDeleteSocialClick()">
                 <i class="fas fa-trash"></i>
             </button>
             <asp:HiddenField runat="server" ID="hdnControlId" />
@@ -48,6 +48,16 @@
         isChecked = true;
     });
 
+    function btnDeleteSocialClick() {
+        if (confirm("Are you sure you want to delete Social?")) {
+            var id = document.getElementById('<%=hdnId.ClientID%>').value;
+            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
+            parent.DeleteControl('Social', controlId, id);
+            return false;
+        }
+        return false;
+    }
+
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if (selectedStatus == 4) {
@@ -84,17 +94,4 @@
         }
 
     });
-</script>
-<script>
-
-    $('#<%= btnDelete.ClientID%>').click(function () {
-        if (confirm("Are you sure you want to delete Social?")) {
-            var id = document.getElementById('<%=hdnId.ClientID%>').value;
-            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
-            parent.DeleteControl('Social', controlId, id);
-            return false;
-        }
-        return false;
-    });
-
 </script>

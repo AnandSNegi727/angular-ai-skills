@@ -13,7 +13,7 @@
             <asp:ImageButton id="ContactStatusButton" Visible="false" runat="server" ImageAlign="left" Enabled="false" Width="15px" Height="15px" CssClass="imagebuttonStyle" />
             <asp:Label ID="ContactStatusLbl" Text="Not Verified" Visible="false" runat="server" Font-Bold="true" ForeColor="#dc3545" CssClass="ml-1 mr-3"></asp:Label>
 
-            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false">
+            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false" onclick="btnDeleteEmailClick()">
                 <i class="fas fa-trash"></i>
             </button>
             <asp:HiddenField runat="server" ID="hdnControlId" />
@@ -108,6 +108,18 @@
             return false;
         }
     }
+
+    function btnDeleteEmailClick() {
+        if (confirm("Are you sure you want to delete Email?")) {
+            var id = document.getElementById('<%=hdnId.ClientID%>').value;
+             var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
+             parent.DeleteControl('Email', controlId, id);
+             return false;
+         }
+         return false;
+
+    }
+
     //----------------------------------------------------------------------------------------------------------------------
 
 
@@ -124,19 +136,4 @@
         }
     });
 
-</script>
-
-<script>
-
-
-    $('#<%= btnDelete.ClientID%>').click(function () {
-        if (confirm("Are you sure you want to delete Email?")) {
-            var id = document.getElementById('<%=hdnId.ClientID%>').value;
-            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
-            parent.DeleteControl('Email', controlId, id);
-            return false;
-        }
-        return false;
-
-    });
 </script>
