@@ -18,7 +18,7 @@ export class RevenueCenter extends Sheet {
           revenuecentercollection.push({
             id: this.IsEmptyData(data.Id) ? 0 : data.Id,
             name: this.IsEmptyData(data['Name'])?'':data['Name'].toString(),
-            revenueCenterPOSTerminalId: this.IsEmptyData(data['POS Terminal Id'])?'':data['POS Terminal Id'].toString(),
+            revenueCenterPOSTerminalId: this.IsEmptyData(data['POS Id'])?'':data['POS Id'].toString(),
             propertyCode: this.IsEmptyData(data['Property Code'])?'':data['Property Code'].toString(),
             active:this.IsEmptyData(data['Active'])?false:data['Active'],
             Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
@@ -43,7 +43,7 @@ export class RevenueCenter extends Sheet {
     AddBlankRow(worksheet: Worksheet, datajson: any): void {
         worksheet.addRows(datajson);
         worksheet.addRow({
-          Id: '', 'Add/Update': '', 'Name': '', 'POS Terminal Id': '', 'Property Code': '',
+          Id: '', 'Add/Update': '', 'Name': '', 'POS Id': '', 'Property Code': '',
           'Active': ''
         });
         const lastRow: any = worksheet.lastRow?.number
@@ -70,7 +70,7 @@ export class RevenueCenter extends Sheet {
         return this.CustomMap(datajson, (r1: any) => ({
             Id: r1.id,
             'Name': r1.name,
-            'POS Terminal Id': r1.revenueCenterPOSTerminalId,
+            'POS Id': r1.revenueCenterPOSTerminalId,
             'Property Code': r1.propertyCode,
             'Active': r1.active,
             'Add/Update': false

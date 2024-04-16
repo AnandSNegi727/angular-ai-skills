@@ -136,12 +136,12 @@ export class ExcelDataValidationHelper {
 
   AddRevenuCenterValueMaxLengthValidation(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'textLength', [1,50], 'Max length is 50', 'Name', 'between');
-    this.ApplyDataValidation(worksheet, 'textLength', [1,50], 'Max length is 50', 'POS Terminal Id', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1,50], 'Max length is 50', 'POS Id', 'between');
   }
 
   
   AddRevenuCenterGroupValueMaxLengthValidation(worksheet: Excel.Worksheet) {
-    this.ApplyDataValidation(worksheet, 'textLength', [1,150], 'Max length is 50', 'Group Name', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1,150], 'Max length is 150', 'Group Name', 'between');
     this.ApplyDataValidation(worksheet, 'textLength', [2], 'Allowed 2 char', 'Property Code', 'equal');
     this.ApplyDataValidation(worksheet, 'textLength', [0], 'invalid revenue center', 'Revenue Center Name', 'greaterThan');
   }

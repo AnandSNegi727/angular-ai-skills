@@ -436,8 +436,8 @@
                 "key": "Name"
               },
               {
-                "header": "POS Terminal Id",
-                "key": "POS Terminal Id"
+                "header": "POS Id",
+                "key": "POS Id"
               },
               {
                 "header": "Property Code",
