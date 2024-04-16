@@ -88,6 +88,9 @@ export class ExcelDataValidationHelper {
     worksheet.eachColumnKey((x: Excel.Column, ind: number) => {
       x.width = 15;
       x.alignment = { horizontal: 'left' };
+      if (x.key === 'Configure Enrollment Defaults') {
+        x.width = 33;
+      }
     });
     //Hiding id column in excel
     worksheet.getColumn(1).hidden = true;
@@ -139,7 +142,7 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [1,50], 'Max length is 50', 'POS Id', 'between');
   }
 
-  
+
   AddRevenuCenterGroupValueMaxLengthValidation(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'textLength', [1,150], 'Max length is 150', 'Group Name', 'between');
     this.ApplyDataValidation(worksheet, 'textLength', [2], 'Allowed 2 char', 'Property Code', 'equal');
@@ -156,11 +159,50 @@ export class ExcelDataValidationHelper {
         this.ApplyDataValidation(worksheet, 'list', this.GetSupportedClientList(), Configuiconstant.LISTDATAVALIDATIONERROR, colKey);
       }
     }
-     //Decimal Validation
-     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Ratio is invalid', 'Ratio', 'between');
+    //Decimal Validation
+    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Ratio is invalid', 'Ratio', 'between');
   }
   addvalidationforactivecolumn(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
+  }
+  addvalidationinenrollmentdefault(worksheet: Excel.Worksheet) {
+    //Apply validation cell wise not columns wise
+    worksheet.getCell('D2').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: ['"Standard,Credit Limited,Credit,Temporary"']
+    };
+    worksheet.getCell('D3').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: ['"Alien Registration,Consular Card,Driver\'s\ Licence,Military ID,Other,PassPort,Social Security,State ID"']
+    };
+    worksheet.getCell('D4').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: ['"Home,Mail,Other,Work"']
+    };
+    worksheet.getCell('D6').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: ['"Primary,Work"']
+    };
+    worksheet.getCell('D7').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: ['"Personal,Work"']
+    };
+    worksheet.getCell('D8').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: ['"Facebook,Gmail,HotMail,Instagram,LinkedIn,Twitter"']
+    };
+    worksheet.getCell('D9').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: ['"Primary,Work,Other,Mobile,Do Not Use,Altn"']
+    };
+    this.addvalidationforactivecolumn(worksheet);
   }
   GetDecimalFormula(): any[] {
     return [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER]

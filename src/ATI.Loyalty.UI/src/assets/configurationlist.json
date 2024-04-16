@@ -386,8 +386,8 @@
                 "key": "Client Name"
               },
               {
-                "header": "AccountId",
-                "key": "AccountId"
+                "header": "Bucket View",
+                "key": "Bucket View"
               },
               {
                 "header": "Ratio",
@@ -487,6 +487,39 @@
                 "key": "Error"
               }
             ]
+          }
+        ]
+      },
+      {
+        "name": "Enrollment Default",
+        "value": "Enrollment Default",
+        "sheetname": "Enrollment Default",
+        "order": 1,
+        "apiurl": "/loyalty.backendapi/api/v1/MetaData/EnrollmentDefaults",
+        "excelheader": [
+          {
+            "header": "Id",
+            "key": "Id"
+          },
+          {
+            "header": "Add/Update",
+            "key": "Add/Update"
+          },
+          {
+            "header": "Configure Enrollment Defaults",
+            "key": "Configure Enrollment Defaults"
+          },
+          {
+            "header": "Value",
+            "key": "Value"
+          },
+          {
+            "header": "Active",
+            "key": "Active"
+          },
+          {
+            "header": "Error",
+            "key": "Error"
           }
         ]
       }
