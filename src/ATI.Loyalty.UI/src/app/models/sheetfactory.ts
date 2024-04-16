@@ -15,6 +15,7 @@ import { Outletpaymentmethod } from "../configurationsheet/outletpaymentmethod";
 import { RevenueCenter } from "../configurationsheet/revenue-center";
 import { RevenueCenterGroup } from "../configurationsheet/revenue-center-group";
 import { Compitemsheet } from "../configurationsheet/compitemsheet";
+import { EnrollmentDefault } from "../configurationsheet/enrollment-default";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
@@ -62,6 +63,9 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.REVENUECENTERGROUPSHEETNAME) {
       return new RevenueCenterGroup();
+    }
+    else if (sheetname === Configuiconstant.ENROLLMENTDEFAULT) {
+      return new EnrollmentDefault();
     }
     throw new Error('Invalid sheet type');
   }

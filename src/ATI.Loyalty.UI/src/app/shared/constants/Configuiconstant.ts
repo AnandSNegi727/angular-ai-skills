@@ -33,4 +33,5 @@ export const Configuiconstant =
   REVENUECENTERSHEETNAME: 'Revenue Center',
   REVENUECENTERGROUPSHEETNAME:'Revenue Center Group',
   REVENUECENTERCONCATENATESHEETNAME:'Revenue Center/Revenue Center Group',
+  ENROLLMENTDEFAULT:'Enrollment Default'
 }
