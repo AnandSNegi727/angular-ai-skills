@@ -421,7 +421,7 @@
           {
             "sheetname": "Revenue Center",
             "order": 1,
-            "apiurl": "/loyalty.marketingapi/api/v1/revenueCenter/GetAllRevenueCenter",
+            "apiurl": "https://localhost:15001/api/v1/revenueCenter/GetAllRevenueCenter",
             "excelheader": [
               {
                 "header": "Id",
@@ -436,8 +436,8 @@
                 "key": "Name"
               },
               {
-                "header": "POS Terminal Id",
-                "key": "POS Terminal Id"
+                "header": "POS Id",
+                "key": "POS Id"
               },
               {
                 "header": "Property Code",
@@ -456,7 +456,7 @@
           {
             "sheetname": "Revenue Center Group",
             "order": 2,
-            "apiurl": "/loyalty.marketingapi/api/v1/revenueCenter?$search=isTerminalDetail=true",
+            "apiurl": "https://localhost:15001/api/v1/revenueCenter?$search=isTerminalDetail=true",
             "excelheader": [
               {
                 "header": "Id",
