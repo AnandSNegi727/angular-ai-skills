@@ -5,7 +5,7 @@
     <div class="card-header">
         <h5 class="card-title m-0">Social Network</h5>
         <div class="card-tools">
-"            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false" onclick="btnDeleteSocialClick()">
+            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false" onclick="btnDeleteSocialClick()">
                 <i class="fas fa-trash"></i>
             </button>
             <asp:HiddenField runat="server" ID="hdnControlId" />
