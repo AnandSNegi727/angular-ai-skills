@@ -421,7 +421,7 @@
           {
             "sheetname": "Revenue Center",
             "order": 1,
-            "apiurl": "https://localhost:15001/api/v1/revenueCenter/GetAllRevenueCenter",
+            "apiurl": "/loyalty.marketingapi/api/v1/revenueCenter/GetAllRevenueCenter",
             "excelheader": [
               {
                 "header": "Id",
@@ -456,7 +456,7 @@
           {
             "sheetname": "Revenue Center Group",
             "order": 2,
-            "apiurl": "https://localhost:15001/api/v1/revenueCenter?$search=isTerminalDetail=true",
+            "apiurl": "/loyalty.marketingapi/api/v1/revenueCenter?$search=isTerminalDetail=true",
             "excelheader": [
               {
                 "header": "Id",
