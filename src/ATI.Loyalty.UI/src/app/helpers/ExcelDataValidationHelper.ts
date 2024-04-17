@@ -204,6 +204,9 @@ export class ExcelDataValidationHelper {
     };
     this.addvalidationforactivecolumn(worksheet);
   }
+  addvalidationinadjustmentlimitsheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Maximum adjustment is invalid', 'Maximum adjustment', 'between');
+  }
   GetDecimalFormula(): any[] {
     return [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER]
   }

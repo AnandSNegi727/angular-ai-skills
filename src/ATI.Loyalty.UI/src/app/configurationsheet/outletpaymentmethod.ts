@@ -50,7 +50,7 @@ export class Outletpaymentmethod extends Sheet {
   override AddBlankRow(worksheet: Worksheet, datajson: any): void {
     worksheet.addRows(datajson);
     worksheet.addRow({
-      Id: '', 'Add/Update': '','Outlet Name':'', 'PaymentMethod': '', 'Client Name': '', 'AccountId': '',
+      Id: '', 'Add/Update': '','Outlet Name':'', 'PaymentMethod': '', 'Client Name': '', 'Bucket View': '',
       'Ratio': '','Active':'','PaymentMethodID':'',OutletId:''
     });
     const lastRow: any = worksheet.lastRow?.number
