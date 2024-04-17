@@ -522,6 +522,39 @@
             "key": "Error"
           }
         ]
+      },
+      {
+        "name": "Adjustment limit by Bucket Type",
+        "value": "Adjustment limit by Bucket Type",
+        "sheetname": "Adjustment limit by Bucket Type",
+        "order": 2,
+        "apiurl": "/loyalty.bucketmanagementapi/api/v1/TransactionLimits/BucketAdjustment",
+        "excelheader": [
+          {
+            "header": "Id",
+            "key": "Id"
+          },
+          {
+            "header": "Add/Update",
+            "key": "Add/Update"
+          },
+          {
+            "header": "AD User Group",
+            "key": "AD User Group"
+          },
+          {
+            "header": "Bucket View",
+            "key": "Bucket View"
+          },
+          {
+            "header": "Maximum adjustment",
+            "key": "Maximum adjustment"
+          },
+          {
+            "header": "Error",
+            "key": "Error"
+          }
+        ]
       }
     ]
   }
