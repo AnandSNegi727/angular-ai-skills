@@ -182,7 +182,7 @@ export class ExcelDataValidationHelper {
     worksheet.getCell('D4').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"Home,Mail,Other,Work"']
+      formulae: ['"'+this.staticdata.addresstypedata+'"']
     };
     const countrymasterdatacount:number= parseInt(this.staticdata.countrydata.length)+1
     worksheet.getCell('D5').dataValidation = {
