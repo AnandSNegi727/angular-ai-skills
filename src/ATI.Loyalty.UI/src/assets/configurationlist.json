@@ -518,6 +518,10 @@
             "key": "Active"
           },
           {
+            "header": "Country",
+            "key": "Country"
+          },
+          {
             "header": "Error",
             "key": "Error"
           }
