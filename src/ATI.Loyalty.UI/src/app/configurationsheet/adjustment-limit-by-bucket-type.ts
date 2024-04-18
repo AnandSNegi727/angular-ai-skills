@@ -13,7 +13,7 @@ export class AdjustmentLimitByBucketType extends Sheet {
         let d1 = filterOrderFirstData[index].Data[index1];
         let d2 = crypto.randomUUID();
         adjustmentlimitcollection.push({
-          adGroupLimitID: d1.Id,
+          adGroupLimitID: this.IsEmptyData(d1.Id)?0:d1.Id,
           adGroupName: this.IsEmptyData(d1['AD User Group'])?'':d1['AD User Group'],
           maxAdjustment: this.IsEmptyData(d1['Maximum adjustment'])?'':d1['Maximum adjustment'],
           xmlName: this.IsEmptyData(d1['Bucket View'])?'':d1['Bucket View'],

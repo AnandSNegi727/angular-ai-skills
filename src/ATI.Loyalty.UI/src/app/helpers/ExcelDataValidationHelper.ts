@@ -2,7 +2,9 @@ import * as Excel from 'exceljs';
 import { DataValidationOperator } from 'exceljs';
 import { Configuiconstant } from '../shared/constants/Configuiconstant';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import * as staticmasterdata from 'src/assets/staticdata.json'
 export class ExcelDataValidationHelper {
+  staticdata: any = staticmasterdata;
   constructor() {
   }
 
@@ -170,37 +172,43 @@ export class ExcelDataValidationHelper {
     worksheet.getCell('D2').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"Standard,Credit Limited,Credit,Temporary"']
+      formulae: ['"'+this.staticdata.accounttypedata+'"']
     };
     worksheet.getCell('D3').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"Alien Registration,Consular Card,Driver\'s\ Licence,Military ID,Other,PassPort,Social Security,State ID"']
+      formulae: ['"'+this.staticdata.identificationtypedata+'"']
     };
     worksheet.getCell('D4').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"Home,Mail,Other,Work"']
+      formulae: ['"'+this.staticdata.addresstypedata+'"']
+    };
+    const countrymasterdatacount:number= parseInt(this.staticdata.countrydata.length)+1
+    worksheet.getCell('D5').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: ['=F2:F'+countrymasterdatacount+'']
     };
     worksheet.getCell('D6').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"Primary,Work"']
+      formulae: ['"'+this.staticdata.emailtypedata+'"']
     };
     worksheet.getCell('D7').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"Personal,Work"']
+      formulae: ['"'+this.staticdata.smstypedata+'"']
     };
     worksheet.getCell('D8').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"Facebook,Gmail,HotMail,Instagram,LinkedIn,Twitter"']
+      formulae:['"'+this.staticdata.socailnetworktype+'"']
     };
     worksheet.getCell('D9').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"Primary,Work,Other,Mobile,Do Not Use,Altn"']
+      formulae: ['"'+this.staticdata.telephonetype+'"']
     };
     this.addvalidationforactivecolumn(worksheet);
   }

@@ -3,8 +3,9 @@ import { Configuiconstant } from '../shared/constants/Configuiconstant';
 import { environment } from 'src/environments/environment';
 import { BulkOperationRequest, BulkRequest, HttpMethod } from '../models/bulk-request';
 import { Sheet } from '../abstraction/sheet';
-import { ExcelDataValidationHelper } from '../helpers/ExcelDataValidationHelper';
+import * as staticmasterdata from 'src/assets/staticdata.json'
 export class EnrollmentDefault extends Sheet {
+  staticdata: any = staticmasterdata;
   override ProcessData(filterOrderFirstData: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest): void {
     let enrollmentdefualtcollection: any[] = [];
     for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {
@@ -36,6 +37,19 @@ export class EnrollmentDefault extends Sheet {
   }
   override AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {
     worksheet.addRows(datajson);
+    worksheet.addRow({
+      Id: '', 'Add/Update': '', 'Configure Enrollment Defaults': '', 'Value': '', Active: '', Country: ''
+    });
+    const lastRow: any = worksheet.lastRow?.number
+    worksheet.duplicateRow(lastRow, 300, true);
+    worksheet.getColumnKey('Country').eachCell((y: Excel.Cell, ronumber: number) => {
+      if (ronumber > 1) {
+        if (this.staticdata.countrydata[ronumber - 2] != undefined) {
+          y.value = this.staticdata.countrydata[ronumber - 2];
+        }
+      }
+    });
+    worksheet.getColumnKey('Country').hidden = true;
   }
   override ApplyValidation(worksheet: Excel.Worksheet): void {
     worksheet.eachColumnKey((x: Excel.Column, index: number) => {
@@ -53,6 +67,7 @@ export class EnrollmentDefault extends Sheet {
       'Configure Enrollment Defaults': this.getenrolldeftext(r1.EnrollmentDefaultKey),
       'Value': r1.EnrollmentDefaultChoiceValue,
       'Active': r1.Active,
+      'Country': '',
       'Add/Update': false
     }));
   }
