@@ -26,7 +26,7 @@ export class Paymentmethod extends Sheet {
   override AddBlankRow(worksheet: Worksheet, datajson: any): void {
     worksheet.addRows(datajson);
     worksheet.addRow({
-      Id: '', 'Add/Update': '', 'Payment Method': '', 'Client': '', 'AccountId': '',
+      Id: '', 'Add/Update': '', 'Payment Method': '', 'Client': '', 'Bucket View': '',
       'Ratio': ''
     });
     const lastRow: any = worksheet.lastRow?.number
@@ -52,7 +52,7 @@ export class Paymentmethod extends Sheet {
       'Payment Method': r1.methodID,
       'Client': r1.clientName,
       'Ratio': r1.ratio,
-      'AccountId': r1.accountId,
+      'Bucket View': r1.accountId,
       'Add/Update': false
     }));
   }
@@ -62,7 +62,7 @@ export class Paymentmethod extends Sheet {
       paymentMethodID: this.IsEmptyData(data.Id) ? 0 : data.Id,
       methodID: this.IsEmptyData(data['Payment Method'])?'':data['Payment Method'].toString(),
       clientName: this.IsEmptyData(data['Client'])?'':data['Client'].toString(),
-      accountId: this.IsEmptyData(data['AccountId'])?'':data['AccountId'].toString(),
+      accountId: this.IsEmptyData(data['Bucket View'])?'':data['Bucket View'].toString(),
       ratio:this.IsEmptyData(data['Ratio'])?0:data['Ratio'],
       Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
     }

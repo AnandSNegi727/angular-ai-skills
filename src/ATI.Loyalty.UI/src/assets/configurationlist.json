@@ -347,8 +347,8 @@
                 "key": "Client"
               },
               {
-                "header": "AccountId",
-                "key": "AccountId"
+                "header": "Bucket View",
+                "key": "Bucket View"
               },
               {
                 "header": "Ratio",
@@ -528,9 +528,9 @@
         ]
       },
       {
-        "name": "Adjustment limit by Bucket Type",
-        "value": "Adjustment limit by Bucket Type",
-        "sheetname": "Adjustment limit by Bucket Type",
+        "name": "Adjustment Limit Bucket Type",
+        "value": "Adjustment Limit Bucket Type",
+        "sheetname": "Adjustment Limit Bucket Type",
         "order": 2,
         "apiurl": "/loyalty.bucketmanagementapi/api/v1/TransactionLimits/BucketAdjustment",
         "excelheader": [
