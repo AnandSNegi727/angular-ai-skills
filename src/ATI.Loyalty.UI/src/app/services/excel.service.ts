@@ -11,6 +11,7 @@ import * as jsonConfigListData from 'src/assets/configurationlist.json'
 import { ExcelDataValidationHelper } from '../helpers/ExcelDataValidationHelper';
 import { Sheetfactory } from '../models/sheetfactory';
 import { Sheet } from '../abstraction/sheet';
+import { ErrorMapEntity } from '../models/error-map-entity';
 
 @Injectable({
   providedIn: 'root'
@@ -22,7 +23,7 @@ export class ExcelService {
   showloader: boolean = false;
   IsErrorExist: boolean = false;
   intervalid: NodeJS.Timeout;
-  errorList: any[] = [];
+  errorList: ErrorMapEntity[] = [];
   importdataCache: any=[];
   exhelper: ExcelDataValidationHelper = new ExcelDataValidationHelper();
   sheetclass: Sheetfactory = new Sheetfactory();
@@ -87,15 +88,15 @@ export class ExcelService {
     }
   }
   ExportErrorExcel() {
-    let jsonData: any[] = this.errorList;
+    let jsonData: ErrorMapEntity[] = this.errorList;
     for (let index = 0; index < jsonData.length; index++) {
-      let a1: any = jsonData[index].RequestCoorelationid;
+      let a1: any = jsonData[index].requestcorelationid;
       for (let index2 = 0; index2 < this.importdataCache.length; index2++) {
         let element = this.importdataCache[index2].Data;
         for (let index3 = 0; index3 < element.length; index3++) {
           let element2 = element[index3];
           if (element2.CorrelationId != undefined && element2.CorrelationId == a1) {
-            this.importdataCache[index2].Data[index3][Configuiconstant.EXCELERRORCOLUMN] = jsonData[index].exception
+            this.importdataCache[index2].Data[index3][Configuiconstant.EXCELERRORCOLUMN] = jsonData[index].errormessge
           }
         }
       }
@@ -358,7 +359,7 @@ export class ExcelService {
       let element = errorData.result.single.responses[index];
       if (element.body != null && element.body.errors != null && element.body.errors.length > 0) {
         for (let indexerror = 0; indexerror < element.body.errors.length; indexerror++) {
-          this.errorList.push({ RequestCoorelationid: element.body.errors[indexerror].detail, exception: element.body.errors[indexerror].message })
+          this.errorList.push({ requestcorelationid: element.body.errors[indexerror].detail, errormessge: element.body.errors[indexerror].message })
         }
       }
       else if (element.body != null && element.body.success == true) {
