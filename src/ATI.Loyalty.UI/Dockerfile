@@ -16,7 +16,7 @@ COPY ./dist/ati.loyalty.ui /usr/share/nginx/html
 # Copy nginx config file
 COPY ./src/environments/environment.ts /usr/share/nginx/html/assets/env.template.js
 
-COPY tls.crt tls.key /usr/local/share/ca-certificates/
+#COPY tls.crt tls.key /usr/local/share/ca-certificates/
  
 # Start NgInx service
 CMD envsubst < /usr/share/nginx/html/assets/env.template.js > /usr/share/nginx/html/assets/env.js && exec nginx -g 'daemon off;'
