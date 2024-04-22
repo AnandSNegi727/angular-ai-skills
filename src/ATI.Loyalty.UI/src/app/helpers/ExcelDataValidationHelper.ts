@@ -215,6 +215,17 @@ export class ExcelDataValidationHelper {
   addvalidationinadjustmentlimitsheet(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Maximum adjustment is invalid', 'Maximum adjustment', 'between');
   }
+
+  AddValidationInConfigIdentification(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'ID Number');
+    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Date Of Birth');
+    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Expiration Date');
+    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Country');
+    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'State');
+    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Nationality');
+    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Gender');
+  }
+
   GetDecimalFormula(): any[] {
     return [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER]
   }
@@ -250,5 +261,8 @@ export class ExcelDataValidationHelper {
   }
   private GetSupportedClientList(): any[] {
     return ['"Infogenesis,Micros,Opera"'];
+  }
+  private GetOptionsFormula(): any[] {
+    return ['"Optional,Required,Not Visible"'];
   }
 }

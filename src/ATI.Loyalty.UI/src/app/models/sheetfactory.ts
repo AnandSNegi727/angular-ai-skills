@@ -17,6 +17,7 @@ import { RevenueCenterGroup } from "../configurationsheet/revenue-center-group";
 import { Compitemsheet } from "../configurationsheet/compitemsheet";
 import { EnrollmentDefault } from "../configurationsheet/enrollment-default";
 import { AdjustmentLimitByBucketType } from "../configurationsheet/adjustment-limit-by-bucket-type";
+import { ConfigureIdentification } from "../configurationsheet/configureIdentification";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
@@ -70,6 +71,9 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.ADJUSTMENTLIMITBYBUCKETTYPE) {
       return new AdjustmentLimitByBucketType();
+    }
+    else if (sheetname === Configuiconstant.CONFIGUREIDENTIFICATION) {
+      return new ConfigureIdentification();
     }
     throw new Error('Invalid sheet type');
   }
