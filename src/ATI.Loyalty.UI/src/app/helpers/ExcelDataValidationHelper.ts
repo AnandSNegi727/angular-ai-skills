@@ -140,13 +140,13 @@ export class ExcelDataValidationHelper {
   }
 
   AddRevenuCenterValueMaxLengthValidation(worksheet: Excel.Worksheet) {
-    this.ApplyDataValidation(worksheet, 'textLength', [1,50], 'Max length is 50', 'Name', 'between');
-    this.ApplyDataValidation(worksheet, 'textLength', [1,50], 'Max length is 50', 'POS Id', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max length is 50', 'Name', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max length is 50', 'POS Id', 'between');
   }
 
 
   AddRevenuCenterGroupValueMaxLengthValidation(worksheet: Excel.Worksheet) {
-    this.ApplyDataValidation(worksheet, 'textLength', [1,150], 'Max length is 150', 'Group Name', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 150], 'Max length is 150', 'Group Name', 'between');
     this.ApplyDataValidation(worksheet, 'textLength', [2], 'Allowed 2 char', 'Property Code', 'equal');
     this.ApplyDataValidation(worksheet, 'textLength', [0], 'invalid revenue center', 'Revenue Center Name', 'greaterThan');
   }
@@ -172,43 +172,43 @@ export class ExcelDataValidationHelper {
     worksheet.getCell('D2').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"'+this.staticdata.accounttypedata+'"']
+      formulae: ['"' + this.staticdata.accounttypedata + '"']
     };
     worksheet.getCell('D3').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"'+this.staticdata.identificationtypedata+'"']
+      formulae: ['"' + this.staticdata.identificationtypedata + '"']
     };
     worksheet.getCell('D4').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"'+this.staticdata.addresstypedata+'"']
+      formulae: ['"' + this.staticdata.addresstypedata + '"']
     };
-    const countrymasterdatacount:number= parseInt(this.staticdata.countrydata.length)+1
+    const countrymasterdatacount: number = parseInt(this.staticdata.countrydata.length) + 1
     worksheet.getCell('D5').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['=F2:F'+countrymasterdatacount+'']
+      formulae: ['=F2:F' + countrymasterdatacount + '']
     };
     worksheet.getCell('D6').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"'+this.staticdata.emailtypedata+'"']
+      formulae: ['"' + this.staticdata.emailtypedata + '"']
     };
     worksheet.getCell('D7').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"'+this.staticdata.smstypedata+'"']
+      formulae: ['"' + this.staticdata.smstypedata + '"']
     };
     worksheet.getCell('D8').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae:['"'+this.staticdata.socailnetworktype+'"']
+      formulae: ['"' + this.staticdata.socailnetworktype + '"']
     };
     worksheet.getCell('D9').dataValidation = {
       type: 'list',
       allowBlank: true,
-      formulae: ['"'+this.staticdata.telephonetype+'"']
+      formulae: ['"' + this.staticdata.telephonetype + '"']
     };
     this.addvalidationforactivecolumn(worksheet);
   }
@@ -239,6 +239,12 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue4', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue5', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue6', 'lessThanOrEqual');
+  }
+
+  AddValidationInCompLimitSheet(worksheet: Excel.Worksheet) {
+    let boolFields: any[] = ['Per Transaction Override', 'Per User Per Gaming Day Override', 'Per Guest Per Gaming Day Override', 'Maximum Negative Comp Balance Override'];
+    for (let index = 0; index < boolFields.length; index++) {
+      this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, boolFields[index]);    }
   }
 
   private GetTrueFalseFormula(): any[] {

@@ -559,6 +559,71 @@
             "key": "Error"
           }
         ]
+      },
+      {
+        "name": "Comp Limits",
+        "value": "Comp Limits",
+        "sheetname": "Comp Limits",
+        "order": 4,
+        "apiurl": "/loyalty.backendapi/api/v1/CompLimits",
+        "excelheader": [
+          {
+            "header": "Id",
+            "key": "Id"
+          },
+          {
+            "header": "Add/Update",
+            "key": "Add/Update"
+          },
+          {
+            "header": "AD User Group",
+            "key": "AD User Group"
+          },
+          {
+            "header": "Account Id",
+            "key": "Account Id"
+          },
+          {
+            "header": "Maximum Limit Per Transaction",
+            "key": "Maximum Limit Per Transaction"
+          },
+          {
+            "header": "Per Transaction Override",
+            "key": "Per Transaction Override"
+          },
+          {
+            "header": "Maximum Limit Per User Per Gaming Day",
+            "key": "Maximum Limit Per User Per Gaming Day"
+          },
+          {
+            "header": "Per User Per Gaming Day Override",
+            "key": "Per User Per Gaming Day Override"
+          },
+          {
+            "header": "Maximum Limit Per Guest Per Gaming Day",
+            "key": "Maximum Limit Per Guest Per Gaming Day"
+          },
+          {
+            "header": "Per Guest Per Gaming Day Override",
+            "key": "Per Guest Per Gaming Day Override"
+          },
+          {
+            "header": "Maximum Limit For Negative Comp Issuance",
+            "key": "Maximum Limit For Negative Comp Issuance"
+          },
+          {
+            "header": "Maximum Negative Comp Balance Override",
+            "key": "Maximum Negative Comp Balance Override"
+          },
+          {
+            "header": "Authorized Outlets",
+            "key": "Authorized Outlets"
+          },
+          {
+            "header": "Error",
+            "key": "Error"
+          }
+        ]
       }
     ]
   }
