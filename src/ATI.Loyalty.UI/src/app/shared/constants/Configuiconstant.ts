@@ -34,5 +34,6 @@ export const Configuiconstant =
   REVENUECENTERGROUPSHEETNAME:'Revenue Center Group',
   REVENUECENTERCONCATENATESHEETNAME:'Revenue Center/Revenue Center Group',
   ENROLLMENTDEFAULT:'Enrollment Default',
-  ADJUSTMENTLIMITBYBUCKETTYPE:'Adjustment Limit Bucket Type'
+  ADJUSTMENTLIMITBYBUCKETTYPE:'Adjustment limit by Bucket Type',
+  PLAYERTRANSACTIONLIMITS:'Comp Limits'
 }
