@@ -15,7 +15,6 @@ export class Compitemsheet extends Sheet {
     worksheet.protect('', {});
     worksheet.getColumn(5).hidden = true;
     worksheet.getColumn(8).hidden = true;
-    worksheet.getColumn(11).hidden = true;
   }
 
   AddBlankRow(worksheet: Excel.Worksheet,datajson:any): void {
@@ -82,7 +81,7 @@ export class Compitemsheet extends Sheet {
 
   MapAPIResponse(datajson: any): any {
     return this.CustomMap(datajson, (r1: any) => ({
-      'Id': r1.ID,
+      'ID': r1.ID,
       'Name': r1.Name,
       'Description': r1.Description,
       'OutletID': r1.OutletID,
