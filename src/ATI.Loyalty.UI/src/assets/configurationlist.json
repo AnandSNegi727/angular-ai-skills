@@ -565,7 +565,7 @@
         "value": "Comp Limits",
         "sheetname": "Comp Limits",
         "order": 4,
-        "apiurl": "/loyalty.backendapi/api/v1/CompLimits/",
+        "apiurl": "/loyalty.backendapi/api/v1/CompLimits",
         "excelheader": [
           {
             "header": "Id",
