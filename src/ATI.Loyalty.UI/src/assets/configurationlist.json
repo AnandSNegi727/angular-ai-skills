@@ -624,6 +624,59 @@
             "key": "Error"
           }
         ]
+      },
+      {
+        "name": "Configure Identification",
+        "value": "Configure Identification",
+        "sheetname": "Configure Identification",
+        "order": 1,
+        "apiurl": "/loyalty.backendapi/api/v1/IdentificationCriteria",
+        "excelheader": [
+          {
+            "header": "Id",
+            "key": "Id"
+          },
+          {
+            "header": "Add/Update",
+            "key": "Add/Update"
+          },
+          {
+            "header": "Identification Type",
+            "key": "Identification Type"
+          },
+          {
+            "header": "ID Number",
+            "key": "ID Number"
+          },
+          {
+            "header": "Date Of Birth",
+            "key": "Date Of Birth"
+          },
+          {
+            "header": "Expiration Date",
+            "key": "Expiration Date"
+          },
+          {
+            "header": "Country",
+            "key": "Country"
+          },
+          {
+            "header": "State",
+            "key": "State"
+          },
+          {
+            "header": "Nationality",
+            "key": "Nationality"
+          },
+          {
+            "header": "Gender",
+            "key": "Gender"
+          },
+          {
+            "header": "Error",
+            "key": "Error"
+          }
+        ]
       }
     ]
   }

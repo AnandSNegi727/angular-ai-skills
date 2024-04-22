@@ -215,6 +215,16 @@ export class ExcelDataValidationHelper {
   addvalidationinadjustmentlimitsheet(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Maximum adjustment is invalid', 'Maximum adjustment', 'between');
   }
+
+  AddValidationInConfigIdentification(worksheet: Excel.Worksheet) {
+    let columnNames = worksheet.columns.map(column => column.header);
+    for (let i=3; i<columnNames.length-1; i++) {
+      if (columnNames[i] != null && columnNames[i] !== undefined) {
+        this.ApplyDataValidation(worksheet, 'list', ['"' + this.staticdata.ConfigIdentificationOptionsList + '"'], Configuiconstant.LISTDATAVALIDATIONERROR, (columnNames[i] as string) ?? '');
+      }
+    }
+  }
+
   GetDecimalFormula(): any[] {
     return [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER]
   }

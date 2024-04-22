@@ -305,5 +305,6 @@
   "emailtypedata":"Primary,Work",
   "smstypedata":"Personal,Work",
   "socailnetworktype":"Facebook,Gmail,HotMail,Instagram,LinkedIn,Twitter",
-  "telephonetype":"Primary,Work,Other,Mobile,Do Not Use,Altn"
+  "telephonetype": "Primary,Work,Other,Mobile,Do Not Use,Altn",
+  "ConfigIdentificationOptionsList":"Optional,Required,Not Visible"
 }
