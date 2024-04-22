@@ -217,13 +217,12 @@ export class ExcelDataValidationHelper {
   }
 
   AddValidationInConfigIdentification(worksheet: Excel.Worksheet) {
-    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'ID Number');
-    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Date Of Birth');
-    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Expiration Date');
-    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Country');
-    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'State');
-    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Nationality');
-    this.ApplyDataValidation(worksheet, 'list', this.GetOptionsFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Gender');
+    let columnNames = worksheet.columns.map(column => column.header);
+    for (let i=3; i<columnNames.length-1; i++) {
+      if (columnNames[i] != null && columnNames[i] !== undefined) {
+        this.ApplyDataValidation(worksheet, 'list', ['"' + this.staticdata.ConfigIdentificationOptionsList + '"'], Configuiconstant.LISTDATAVALIDATIONERROR, (columnNames[i] as string) ?? '');
+      }
+    }
   }
 
   GetDecimalFormula(): any[] {
@@ -261,8 +260,5 @@ export class ExcelDataValidationHelper {
   }
   private GetSupportedClientList(): any[] {
     return ['"Infogenesis,Micros,Opera"'];
-  }
-  private GetOptionsFormula(): any[] {
-    return ['"Optional,Required,Not Visible"'];
   }
 }

@@ -10,13 +10,13 @@ export class ConfigureIdentification extends Sheet {
       Id: r1.IdentifcationTypeId,
       'Identification Type': r1.IdentificationTypeName,
       'Add/Update': false,
-      'ID Number': this.GetExportedAttributes(r1, 'ID Number'),
-      'Date Of Birth': this.GetExportedAttributes(r1, 'Date of Birth'),
-      'Expiration Date': this.GetExportedAttributes(r1, 'Expiration Date'),
-      Country: this.GetExportedAttributes(r1, 'Country'),
-      State: this.GetExportedAttributes(r1, 'State'),
-      Nationality: this.GetExportedAttributes(r1, 'Nationality'),
-      Gender: this.GetExportedAttributes(r1, 'Gender')
+      'ID Number': this.getExportedAttributes(r1, 'ID Number'),
+      'Date Of Birth': this.getExportedAttributes(r1, 'Date of Birth'),
+      'Expiration Date': this.getExportedAttributes(r1, 'Expiration Date'),
+      Country: this.getExportedAttributes(r1, 'Country'),
+      State: this.getExportedAttributes(r1, 'State'),
+      Nationality: this.getExportedAttributes(r1, 'Nationality'),
+      Gender: this.getExportedAttributes(r1, 'Gender')
     }));
   }
 
@@ -49,51 +49,57 @@ export class ConfigureIdentification extends Sheet {
         r.Id = guid;
         r.Method = HttpMethod[HttpMethod.Put];
         r.Url = `${environment.web_api_url}${environment.web_backendeapi_url}IdentificationCriteria/${filterOrderFirstData[index].Data[index1].Id}`;
-        r.Body = this.GetImportedAttributes(filterOrderFirstData[index].Data[index1], guid);
+        r.Body = this.getImportedAttributes(filterOrderFirstData[index].Data[index1], guid);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(r);
       }
     }
   }
 
-  private GetExportedAttributes(r1: any, attibute: string): any {
+  private getExportedAttributes(r1: any, attibute: string): any {
     let data: any = r1.IdentificationAttributes.find((attr: { FieldName: string; FieldValue: number }) => attr.FieldName === attibute)?.FieldValue
-    return this.MapExportedData(data)
+    return this.mapExportedData(data)
   }
 
-  private MapExportedData(data: any): any {
-    if (data == 0)
-      return 'Required';
-    else if (data == 1)
-      return 'Optional';
-    else if (data == 2)
-      return 'Not Visible';
+  private mapExportedData(data: number): string {
+    switch (data) {
+      case 0:
+        return 'Required';
+      case 1:
+        return 'Optional';
+      case 2:
+      default:
+        return 'Not Visible';
+    }
   }
 
-  private GetImportedAttributes(data: any, guid: string): object | undefined {
+  private getImportedAttributes(data: any, guid: string): object | undefined {
     let configBody: any = {
       IdentifcationTypeId: data['Id'],
       IdentificationTypeName: data['Identification Type'],
       IdentificationAttributes: [
-        { "FieldName": "ID Number", "FieldValue": this.MapImportedData(data['ID Number']) },
-        { "FieldName": "Date of Birth", "FieldValue": this.MapImportedData(data['Date Of Birth']) },
-        { "FieldName": "Expiration Date", "FieldValue": this.MapImportedData(data['Expiration Date']) },
-        { "FieldName": "Country", "FieldValue": this.MapImportedData(data['Country']) },
-        { "FieldName": "State", "FieldValue": this.MapImportedData(data['State']) },
-        { "FieldName": "Nationality", "FieldValue": this.MapImportedData(data['Nationality']) },
-        { "FieldName": "Gender", "FieldValue": this.MapImportedData(data['Gender']) },
+        { "FieldName": "ID Number", "FieldValue": this.mapImportedData(data['ID Number']) },
+        { "FieldName": "Date of Birth", "FieldValue": this.mapImportedData(data['Date Of Birth']) },
+        { "FieldName": "Expiration Date", "FieldValue": this.mapImportedData(data['Expiration Date']) },
+        { "FieldName": "Country", "FieldValue": this.mapImportedData(data['Country']) },
+        { "FieldName": "State", "FieldValue": this.mapImportedData(data['State']) },
+        { "FieldName": "Nationality", "FieldValue": this.mapImportedData(data['Nationality']) },
+        { "FieldName": "Gender", "FieldValue": this.mapImportedData(data['Gender']) },
       ],
       Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
     }
     return configBody;
   }
 
-  private MapImportedData(data: any): any {
-    if (data == 'Required')
-      return 0;
-    else if (data == 'Optional')
-      return 1;
-    else if (data == 'Not Visible')
-      return 2;
+  private mapImportedData(data: string): number {
+    switch (data) {
+      case 'Required' : 
+        return 0;
+      case 'Optional':
+        return 1;
+      case 'Not Visible':
+      default:
+        return 2;
+    }
   }
 }
