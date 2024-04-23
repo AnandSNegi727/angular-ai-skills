@@ -260,8 +260,11 @@ export class ExcelDataValidationHelper {
     for (let index = 0; index < boolFields.length; index++) {
       this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, boolFields[index]);    
     }
-
-      this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), "Invalid input", 'Maximum Limit Per Transaction');
+    let numericFields: any[] = ['Maximum Limit Per Transaction', 'Maximum Limit Per User Per Gaming Day', 
+    'Maximum Limit Per Guest Per Gaming Day', 'Maximum Limit For Negative Comp Issuance'];
+        for (let index = 0; index < numericFields.length; index++) {
+      this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), "Invalid input", numericFields[index]);
+    }
   }
 
   private GetTrueFalseFormula(): any[] {
