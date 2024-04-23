@@ -18,6 +18,8 @@ export class ExcelDataValidationHelper {
               allowBlank: false,
               formulae: formula,
               error: error,
+              errorStyle: "error",
+              errorTitle: "Error",
               showErrorMessage: true,
             };
           }
@@ -34,6 +36,8 @@ export class ExcelDataValidationHelper {
               allowBlank: false,
               formulae: formula,
               error: error,
+              errorStyle : "error",
+              errorTitle : "Error",
               showErrorMessage: true,
             };
           }
@@ -213,7 +217,7 @@ export class ExcelDataValidationHelper {
     this.addvalidationforactivecolumn(worksheet);
   }
   addvalidationinadjustmentlimitsheet(worksheet: Excel.Worksheet) {
-    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Maximum adjustment is invalid', 'Maximum adjustment', 'between');
+    this.ApplyDataValidation(worksheet, 'decimal', [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER], 'Maximum adjustment is invalid', 'Maximum adjustment', 'between');
   }
 
   AddValidationInConfigIdentification(worksheet: Excel.Worksheet) {
@@ -254,7 +258,10 @@ export class ExcelDataValidationHelper {
   AddValidationInCompLimitSheet(worksheet: Excel.Worksheet) {
     let boolFields: any[] = ['Per Transaction Override', 'Per User Per Gaming Day Override', 'Per Guest Per Gaming Day Override', 'Maximum Negative Comp Balance Override'];
     for (let index = 0; index < boolFields.length; index++) {
-      this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, boolFields[index]);    }
+      this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, boolFields[index]);    
+    }
+
+      this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), "Invalid input", 'Maximum Limit Per Transaction');
   }
 
   private GetTrueFalseFormula(): any[] {

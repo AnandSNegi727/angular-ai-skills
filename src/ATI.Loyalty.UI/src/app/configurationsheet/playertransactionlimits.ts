@@ -5,17 +5,61 @@ import * as Excel from 'exceljs';
 import { Configuiconstant } from "../shared/constants/Configuiconstant";
 import { environment } from "src/environments/environment";
 
-export class Playertransactionlimits extends Sheet{
+export class Playertransactionlimits extends Sheet {
     ProcessData(datajsonfilter: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest): void {
-        throw new Error("Method not implemented.");
+        let compList: any[] = [];
+        for (let index1 = 0; index1 < datajsonfilter[index].Data.length; index1++) {
+            if (datajsonfilter[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+                const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.PLAYERTRANSACTIONLIMITS;
+                let indexget = bulkData.findIndex(isLargeNumber);
+                const guid = crypto.randomUUID();
+                let data = datajsonfilter[index].Data[index1];
+                let outlets: any[] = data["Authorized Outlets"].toString().split(',');
+                let authorizedOutlets: any[] = [];
+                if (outlets != null && outlets != undefined) {
+                    for (let index = 0; index < outlets.length; index++) {
+                        authorizedOutlets.push({outletName:outlets[index]});
+                    }
+                }
+                compList.push({
+                    adGroupID: this.IsEmptyData(data.Id) ? 0 : data.Id,
+                    adGroupName: this.IsEmptyData(data['AD User Group']) ? '' : data['AD User Group'].toString(),
+                    compLimitsList: [{
+                        xmlName: this.IsEmptyData(data['Account Id']) ? '' : data['Account Id'].toString(),
+                        limitsPerTransaction: this.IsEmptyData(data['Maximum Limit Per Transaction']) ? 0 : data['Maximum Limit Per Transaction'],
+                        limitsPerUser: this.IsEmptyData(data['Maximum Limit Per User Per Gaming Day']) ? 0 : data['Maximum Limit Per User Per Gaming Day'],
+                        maxNegativeLimits: this.IsEmptyData(data['Maximum Limit For Negative Comp Issuance']) ? 0 : data['Maximum Limit For Negative Comp Issuance'],
+                        limitsPerGuest: this.IsEmptyData(data['Maximum Limit Per Guest Per Gaming Day']) ? 0 : data['Maximum Limit Per Guest Per Gaming Day'],
+                        overrideLimitsPerTransaction: this.IsEmptyData(data['Per Transaction Override']) ? false : data['Per Transaction Override'],
+                        overrideLimitsPerUser: this.IsEmptyData(data['Per User Per Gaming Day Override']) ? false : data['Per User Per Gaming Day Override'],
+                        overrideMaxNegativeLimits: this.IsEmptyData(data['Maximum Negative Comp Balance Override']) ? false : data['Maximum Negative Comp Balance Override'],
+                        overrideLimitsPerGuest: this.IsEmptyData(data['Per Guest Per Gaming Day Override']) ? false : data['Per Guest Per Gaming Day Override'],
+                        authorizedOutlets: authorizedOutlets
+                    }],                    
+                    Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
+                });
+
+                if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
+                if (compList.length > 0) {
+                    let bulkRequestToSend = new BulkOperationRequest();
+                    const guid = crypto.randomUUID();
+                    bulkRequestToSend.Id = guid;
+                    bulkRequestToSend.Headers = { 'UserId': '1' };
+                    bulkRequestToSend.Method = HttpMethod[HttpMethod.Patch];
+                    bulkRequestToSend.Url =`https://localhost:54104/api/v1/CompLimits`;
+                    bulkRequestToSend.Body = compList;
+                    bulkRequest.Requests.push(bulkRequestToSend);
+                  }
+            }
+        }
     }
     AddBlankRow(worksheet: Worksheet, datajson: any): void {
         worksheet.addRows(datajson);
         worksheet.addRow({
-          Id: '', 'Add/Update': '', 'AD User Group': '', 'Account Id': '', 'Maximum Limit Per Transaction': '',
-          'Per Transaction Override': '','Maximum Limit Per User Per Gaming Day': '','Per User Per Gaming Day Override': '',
-          'Maximum Limit Per Guest Per Gaming Day': '','Per Guest Per Gaming Day Override': '','Maximum Limit For Negative Comp Issuance': '',
-          'Maximum Negative Comp Balance Override': '','Authorized Outlets': ''
+            Id: '', 'Add/Update': '', 'AD User Group': '', 'Account Id': '', 'Maximum Limit Per Transaction': '',
+            'Per Transaction Override': '', 'Maximum Limit Per User Per Gaming Day': '', 'Per User Per Gaming Day Override': '',
+            'Maximum Limit Per Guest Per Gaming Day': '', 'Per Guest Per Gaming Day Override': '', 'Maximum Limit For Negative Comp Issuance': '',
+            'Maximum Negative Comp Balance Override': '', 'Authorized Outlets': ''
         });
         const lastRow: any = worksheet.lastRow?.number
         worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
@@ -27,35 +71,34 @@ export class Playertransactionlimits extends Sheet{
     }
 
     MapAPIResponse(datajson: any) {
-        let complimits:any[] =[];
-        let authorizedOutlets:any[] =[];
-        let finalResult:any[] = [];
-        let adName:string = "";
-        let authorizedOutletName:any[] =[];
-        let allOutlets:string = "";
-        let compTransDetail:any;
-        for(let index = 0; index < datajson.length;index++)
-            {
-                adName = datajson[index].ADGroupName;
-                complimits = datajson[index].CompLimitsList;
-                for(let index = 0; index < complimits.length;index++)
-                    {
-                        compTransDetail = complimits[index];
-                        authorizedOutlets = compTransDetail.AuthorizedOutlets;
-                        authorizedOutletName = authorizedOutlets.map((x:any) => x.OutletName);
-                        allOutlets = authorizedOutletName.join(",");
-                        finalResult.push({ADGroupName:adName,XMLName:compTransDetail.XmlName,LimitsPerTransaction:compTransDetail.LimitsPerTransaction,
-                            OverrideLimitsPerTransaction:compTransDetail.OverrideLimitsPerTransaction,
-                            LimitsPerUser:compTransDetail.LimitsPerUser,
-                            OverrideLimitsPerUser:compTransDetail.OverrideLimitsPerUser,
-                            LimitsPerGuest:compTransDetail.LimitsPerGuest,
-                            OverrideLimitsPerGuest:compTransDetail.OverrideLimitsPerGuest,
-                            MaxNegativeLimits:compTransDetail.MaxNegativeLimits,
-                            OverrideMaxNegativeLimits:compTransDetail.OverrideMaxNegativeLimits,
-                            AuthorizedOutlets:allOutlets
-                        })
-                    }
+        let complimits: any[] = [];
+        let authorizedOutlets: any[] = [];
+        let finalResult: any[] = [];
+        let adName: string = "";
+        let authorizedOutletName: any[] = [];
+        let allOutlets: string = "";
+        let compTransDetail: any;
+        for (let index = 0; index < datajson.length; index++) {
+            adName = datajson[index].ADGroupName;
+            complimits = datajson[index].CompLimitsList;
+            for (let index = 0; index < complimits.length; index++) {
+                compTransDetail = complimits[index];
+                authorizedOutlets = compTransDetail.AuthorizedOutlets;
+                authorizedOutletName = authorizedOutlets.map((x: any) => x.OutletName);
+                allOutlets = authorizedOutletName.join(",");
+                finalResult.push({
+                    ADGroupName: adName, XMLName: compTransDetail.XmlName, LimitsPerTransaction: compTransDetail.LimitsPerTransaction,
+                    OverrideLimitsPerTransaction: compTransDetail.OverrideLimitsPerTransaction,
+                    LimitsPerUser: compTransDetail.LimitsPerUser,
+                    OverrideLimitsPerUser: compTransDetail.OverrideLimitsPerUser,
+                    LimitsPerGuest: compTransDetail.LimitsPerGuest,
+                    OverrideLimitsPerGuest: compTransDetail.OverrideLimitsPerGuest,
+                    MaxNegativeLimits: compTransDetail.MaxNegativeLimits,
+                    OverrideMaxNegativeLimits: compTransDetail.OverrideMaxNegativeLimits,
+                    AuthorizedOutlets: allOutlets
+                })
             }
+        }
         return this.CustomMap(finalResult, (r1: any) => ({
             Id: 0,
             'AD User Group': r1.ADGroupName,
@@ -70,6 +113,6 @@ export class Playertransactionlimits extends Sheet{
             'Maximum Limit For Negative Comp Issuance': r1.MaxNegativeLimits,
             'Maximum Negative Comp Balance Override': r1.OverrideMaxNegativeLimits,
             'Authorized Outlets': r1.AuthorizedOutlets
-          }));
+        }));
     }
 }
