@@ -217,7 +217,7 @@ export class ExcelDataValidationHelper {
     this.addvalidationforactivecolumn(worksheet);
   }
   addvalidationinadjustmentlimitsheet(worksheet: Excel.Worksheet) {
-    this.ApplyDataValidation(worksheet, 'decimal', [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER], 'Maximum adjustment is invalid', 'Maximum adjustment', 'between');
+    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Maximum adjustment is invalid', 'Maximum adjustment', 'between');
   }
 
   AddValidationInConfigIdentification(worksheet: Excel.Worksheet) {
