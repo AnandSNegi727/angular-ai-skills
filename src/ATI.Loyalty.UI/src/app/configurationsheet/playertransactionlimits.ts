@@ -46,7 +46,7 @@ export class Playertransactionlimits extends Sheet {
                     bulkRequestToSend.Id = guid;
                     bulkRequestToSend.Headers = { 'UserId': '1' };
                     bulkRequestToSend.Method = HttpMethod[HttpMethod.Patch];
-                    bulkRequestToSend.Url =`https://localhost:54104/api/v1/CompLimits`;
+                    bulkRequestToSend.Url =`${environment.web_api_url}${environment.web_backendeapi_url}CompLimits`;
                     bulkRequestToSend.Body = compList;
                     bulkRequest.Requests.push(bulkRequestToSend);
                   }
