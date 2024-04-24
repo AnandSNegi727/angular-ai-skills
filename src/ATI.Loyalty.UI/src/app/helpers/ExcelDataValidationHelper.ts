@@ -171,6 +171,9 @@ export class ExcelDataValidationHelper {
   addvalidationforactivecolumn(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
   }
+  addvalidationforDuplicateCriteria(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Duplicate Criteria');
+  }
   addvalidationinenrollmentdefault(worksheet: Excel.Worksheet) {
     //Apply validation cell wise not columns wise
     worksheet.getCell('D2').dataValidation = {
