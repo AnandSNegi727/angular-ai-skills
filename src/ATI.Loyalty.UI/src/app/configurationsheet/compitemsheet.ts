@@ -20,8 +20,8 @@ export class Compitemsheet extends Sheet {
   AddBlankRow(worksheet: Excel.Worksheet,datajson:any): void {
     worksheet.addRows(datajson);
     worksheet.addRow({
-      Id: '', 'Add/Update': '', 'Name': '', 'Description': '', 'OutletID': '', 'OutletName': '','XmlName':'',
-      'CMSCompID': '', 'CustomerValue': '', 'InternalValue': '',Active:''
+      Id: '', 'Add/Update': '', 'Comp Item': '', 'Description': '', 'OutletID': '', 'Outlet Name': '','Bucket View':'',
+      'CMSCompID': '', 'Customer Comp Value': '', 'Internal Comp Value': '',Active:''
     });
     const lastRow: any = worksheet.lastRow?.number
     worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
@@ -42,11 +42,11 @@ export class Compitemsheet extends Sheet {
           Description: this.IsEmptyData(data['Description']) ? '' : data['Description'].toString(),
           OutletID: this.IsEmptyData(data['OutletID']) ? 0 : data['OutletID'],
           OutletName: this.IsEmptyData(data['Outlet Name']) ? '' : data['Outlet Name'].toString(),
-          BucketViews: this.IsEmptyData(data['AccountId']) ? [] : this.getBucketViewsCollection(data['AccountId'].toString()),
+          BucketViews: this.IsEmptyData(data['Bucket View']) ? [] : this.getBucketViewsCollection(data['Bucket View'].toString()),
           CMSCompID: this.IsEmptyData(data['CMSCompID']) ? '' : data['CMSCompID'].toString(),
           CustomerValue: this.IsEmptyData(data['Customer Comp Value']) ? 0 : data['Customer Comp Value'],
           InternalValue: this.IsEmptyData(data['Internal Comp Value']) ? 0 : data['Internal Comp Value'],
-          active: data['Active'],
+          active: this.IsEmptyData(data['Active'])?false:data['Active'],
           Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
         });
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
@@ -82,14 +82,14 @@ export class Compitemsheet extends Sheet {
   MapAPIResponse(datajson: any): any {
     return this.CustomMap(datajson, (r1: any) => ({
       'ID': r1.ID,
-      'Name': r1.Name,
+      'Comp Item': r1.Name,
       'Description': r1.Description,
       'OutletID': r1.OutletID,
-      'OutletName': r1.OutletName,
-      'XmlName': this.getaccountids(r1.BucketViews),
+      'Outlet Name': r1.OutletName,
+      'Bucket View': this.getaccountids(r1.BucketViews),
       'CMSCompID': r1.CMSCompID,
-      'CustomerValue': r1.CustomerValue,
-      'InternalValue': r1.InternalValue,
+      'Customer Comp Value': r1.CustomerValue,
+      'Internal Comp Value': r1.InternalValue,
       'Active': r1.Active,
       'Add/Update': false
     }));
