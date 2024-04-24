@@ -66,14 +66,14 @@
         "excelheader": [
           {"header":"Id","key":"ID" },
           {"header":"Add/Update","key":"Add/Update"},
-          {"header":"Comp Item","key":"Name" },
+          {"header":"Comp Item","key":"Comp Item" },
           {"header":"Description","key":"Description"},
           {"header":"OutletID","key":"OutletID"},
-          {"header":"Outlet Name","key":"OutletName"},
-          {"header":"AccountId","key":"XmlName"},
+          {"header":"Outlet Name","key":"Outlet Name"},
+          {"header":"Bucket View","key":"Bucket View"},
           {"header":"CMSCompID","key":"CMSCompID"},
-          {"header":"Customer Comp Value","key":"CustomerValue"},
-          {"header":"Internal Comp Value","key":"InternalValue"},
+          {"header":"Customer Comp Value","key":"Customer Comp Value"},
+          {"header":"Internal Comp Value","key":"Internal Comp Value"},
           {"header":"Active","key":"Active"},
           {"header":"Error","key":"Error"}
         ]

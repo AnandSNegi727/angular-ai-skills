@@ -137,10 +137,10 @@ export class ExcelDataValidationHelper {
 
   AddValidationInCompitemsheet(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
-    this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'Name', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'Comp Item', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'textLength', [250], 'Max length is 250', 'Description', 'lessThanOrEqual');
-    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Customer Value is invalid', 'CustomerValue', 'between');
-    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Internal Value is invalid', 'InternalValue', 'between');
+    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Customer Value is invalid', 'Customer Comp Value', 'between');
+    this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Internal Value is invalid', 'Internal Comp Value', 'between');
   }
 
   AddRevenuCenterValueMaxLengthValidation(worksheet: Excel.Worksheet) {
@@ -258,9 +258,9 @@ export class ExcelDataValidationHelper {
   AddValidationInCompLimitSheet(worksheet: Excel.Worksheet) {
     let boolFields: any[] = ['Per Transaction Override', 'Per User Per Gaming Day Override', 'Per Guest Per Gaming Day Override', 'Maximum Negative Comp Balance Override'];
     for (let index = 0; index < boolFields.length; index++) {
-      this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, boolFields[index]);    
+      this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, boolFields[index]);
     }
-    let numericFields: any[] = ['Maximum Limit Per Transaction', 'Maximum Limit Per User Per Gaming Day', 
+    let numericFields: any[] = ['Maximum Limit Per Transaction', 'Maximum Limit Per User Per Gaming Day',
     'Maximum Limit Per Guest Per Gaming Day', 'Maximum Limit For Negative Comp Issuance'];
         for (let index = 0; index < numericFields.length; index++) {
       this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), "Invalid input", numericFields[index]);
