@@ -66,6 +66,11 @@ export class Playertransactionlimits extends Sheet {
     }
     ApplyValidation(worksheet: Worksheet): void {
         this.exhelper.AddValidationInCompLimitSheet(worksheet);
+        worksheet.eachColumnKey((x: Excel.Column) => {
+            if (x.key != 'Id') {
+              x.protection = { locked: false }
+            }
+          })
 
         worksheet.protect('', {});
     }
