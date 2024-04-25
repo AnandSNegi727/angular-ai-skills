@@ -19,6 +19,7 @@ import { EnrollmentDefault } from "../configurationsheet/enrollment-default";
 import { AdjustmentLimitByBucketType } from "../configurationsheet/adjustment-limit-by-bucket-type";
 import { Playertransactionlimits } from "../configurationsheet/playertransactionlimits";
 import { ConfigureIdentification } from "../configurationsheet/configureIdentification";
+import { ConfigureDuplicateCriteria } from "../configurationsheet/configure-duplicate-criteria";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
@@ -78,6 +79,9 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.CONFIGUREIDENTIFICATION) {
       return new ConfigureIdentification();
+    }
+    else if (sheetname === Configuiconstant.CONFIGUREDUPLICATECRITERIA) {
+      return new ConfigureDuplicateCriteria();
     }
     throw new Error('Invalid sheet type');
   }
