@@ -1,0 +1,8 @@
+<ul class="checklist-group mt-3">
+  <li class="checklist-group-item">
+    <mat-checkbox color='primary' [(ngModel)]='isMasterSelect' (change)="checkUncheckAll()">  Select All / Unselect All</mat-checkbox>
+  </li>
+  <li class="checklist-group-item" *ngFor="let item of items">
+    <mat-checkbox color='primary' [(ngModel)]='item.isChecked' (change)="isAllSelected()">  {{item.label}}</mat-checkbox>
+  </li>
+</ul>
