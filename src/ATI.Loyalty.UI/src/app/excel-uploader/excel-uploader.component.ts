@@ -1,0 +1,73 @@
+import { Component, EventEmitter, Output } from '@angular/core';
+import { IFileUploadConfig } from '@aristocrat/components/molecules/file-uploader';
+import * as jsonfiluploadConfigData from 'src/assets/fileuploadconfig.json'
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ExcelService } from '../services/excel.service';
+import { ExcelDataValidationHelper } from '../helpers/ExcelDataValidationHelper';
+
+@Component({
+  selector: 'app-excel-uploader',
+  templateUrl: './excel-uploader.component.html',
+  styleUrls: ['./excel-uploader.component.css']
+})
+export class ExcelUploaderComponent {
+  ddlconfgiList: any = jsonfiluploadConfigData;
+  exhelper: ExcelDataValidationHelper = new ExcelDataValidationHelper();
+  fileUploaderConfig: IFileUploadConfig;
+  selectedFileName: string = "";
+  @Output() uploadedFile: EventEmitter<any> = new EventEmitter();
+  isFileUploading: boolean = false;
+  constructor(public excelService: ExcelService, private snackbar: MatSnackBar) {
+    this.excelService.getIsFileUploading.subscribe(value => this.isFileUploading = value);
+  }
+  public ngOnInit(): void {
+
+    this.fileUploaderConfig = {
+      backgroundColor: this.ddlconfgiList.backgroundColor,
+      fileUploadText: this.ddlconfgiList.fileUploadText,
+      seperatorText: "",
+      supportedFiles: this.ddlconfgiList.supportedFiles,
+      supportedFileText: this.ddlconfgiList.supportedFileText,
+      uploadBtnText: this.ddlconfgiList.uploadBtnText,
+      borderColor: this.ddlconfgiList.borderColor,
+      isExtended: true
+    }
+  }
+
+  HandleFileUploaderEvents(event: any) {
+    this.excelService.isFileUploading.next(true);
+    if (event[0]) {
+      this.validateExcel(event[0]);
+    }
+  }
+
+  private SnackbarOpen(snbar: MatSnackBar, snbarMessage: string) {
+    this.exhelper.SnackbarOpen(snbar, snbarMessage);
+  }
+
+  onDragOver(event: any): void {
+    event.preventDefault();
+  }
+
+  onDropFile(event: any): void {
+    this.excelService.isFileUploading.next(true);
+    event.preventDefault();
+    const file = event.dataTransfer.files[0];
+    if (file) {
+      this.validateExcel(file);
+    }
+  }
+
+  validateExcel(data: any) {
+    if (data.name.split('.')[1] === 'xlsx') {
+      this.selectedFileName = data.name;
+      this.excelService.isFileUploading.next(false);
+      this.uploadedFile.emit(data);
+    }
+    else {
+      this.SnackbarOpen(this.snackbar, 'Please select only xlsx file');
+      this.selectedFileName = "";
+      this.excelService.isFileUploading.next(false);
+    }
+  }
+}
