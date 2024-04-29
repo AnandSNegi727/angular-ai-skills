@@ -1,12 +1,20 @@
 .tile-content {
   height: 100%;
   padding: 20px;
+  width: -webkit-fill-available;
+}
+.tile-content-uploader {
+  height: 100%;
+  padding: 20px;
 }
 
 .container {
   height: 100vh;
 }
 
+.downloaderrorlink{
+    color:red;
+}
 .sidenav {
   width: 200px;
   background-color: #333; /* Background color for the sidebar */

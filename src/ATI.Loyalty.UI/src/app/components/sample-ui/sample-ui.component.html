@@ -11,26 +11,26 @@
           <mat-grid-tile [colspan]="1" [rowspan]="1">
             <div class="tile-content">
               <h4> Export Files</h4>
-              <span>Description Text</span>
+              <span style="display:none">Description Text</span>
               <app-checkbox-list [items]="checkboxItems" (selectedItems)="getSelectedItems($event)"></app-checkbox-list>
               <at-button type="raised" color="primary" style="float:right" (handleClick)="ExportData()" id="btnExport">Export</at-button>
               <mat-spinner class="loading-indicator" id="spinnerexport" *ngIf="isExportDone"></mat-spinner>
             </div>
           </mat-grid-tile>
           <mat-grid-tile [colspan]="1" [rowspan]="1">
-            <div class="tile-content">
+            <div class="tile-content-uploader">
               <h4> Import Files</h4>
-              <span>Description Text</span>
+              <span style="display:none">Description Text</span>
               <div style="margin-top:10px">
                 <app-excel-uploader (uploadedFile)="getUploadedFile($event)"></app-excel-uploader>
 
 
               </div>
-              <at-button type="raised" color="primary" (handleClick)="ImportData()" style="float:right;margin-top:67%" id="btnImport">Import</at-button>
+              <at-button type="raised" color="primary" (handleClick)="ImportData()" style="float:right;margin-top:2%" id="btnImport">Import</at-button>
               <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="excelService.showloader"></mat-spinner>
 
               <mat-card-actions style="text-align: center;">
-                <a [routerLink]="['']" id="btnDownloadError" class="downloaderrorlink" *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>
+                <a [routerLink]="['']" id="btnDownloadError" class="downloaderrorlink"  *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>
               </mat-card-actions>
             </div>
           </mat-grid-tile>
