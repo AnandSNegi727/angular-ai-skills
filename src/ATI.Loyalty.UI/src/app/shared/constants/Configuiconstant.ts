@@ -36,5 +36,6 @@ export const Configuiconstant =
   ENROLLMENTDEFAULT:'Enrollment Default',
   ADJUSTMENTLIMITBYBUCKETTYPE:'Adjustment Limit Bucket Type',
   PLAYERTRANSACTIONLIMITS:'Comp Limits',
-  CONFIGUREIDENTIFICATION: 'Configure Identification'
+  CONFIGUREIDENTIFICATION: 'Configure Identification',
+  COMPREVENUEGROUPMAPPING: 'Comp Revenue Group Mapping'
 }

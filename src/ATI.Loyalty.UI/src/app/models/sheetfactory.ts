@@ -19,6 +19,7 @@ import { EnrollmentDefault } from "../configurationsheet/enrollment-default";
 import { AdjustmentLimitByBucketType } from "../configurationsheet/adjustment-limit-by-bucket-type";
 import { Playertransactionlimits } from "../configurationsheet/playertransactionlimits";
 import { ConfigureIdentification } from "../configurationsheet/configureIdentification";
+import { Comprevenuegroupmapping } from "../configurationsheet/comprevenuegroupmapping";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
@@ -79,6 +80,12 @@ export class Sheetfactory {
     else if (sheetname === Configuiconstant.CONFIGUREIDENTIFICATION) {
       return new ConfigureIdentification();
     }
-    throw new Error('Invalid sheet type');
+    else if(sheetname === Configuiconstant.COMPREVENUEGROUPMAPPING){
+      return new Comprevenuegroupmapping();
+    }
+    else{
+      throw new Error('Invalid sheet type');
+    }
+    
   }
 }
