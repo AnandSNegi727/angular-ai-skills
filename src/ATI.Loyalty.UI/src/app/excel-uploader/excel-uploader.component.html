@@ -1,0 +1,10 @@
+<div id="drop-area"
+     (dragover)="onDragOver($event)"
+     (drop)="onDropFile($event)"
+     style="border: 2px dashed #ccc; padding: 20px; text-align: center">
+  <p>Drag and drop Excel file here, or click to select</p>
+  <b>Selected File : </b> {{selectedFileName}}
+  <at-file-uploader id="ate-fileuploader-config" [config]="fileUploaderConfig" (handleEvents)="HandleFileUploaderEvents($event)">
+  </at-file-uploader>
+  <mat-spinner class="loading-indicator" id="spinnerupload" *ngIf="isFileUploading"></mat-spinner>
+</div>

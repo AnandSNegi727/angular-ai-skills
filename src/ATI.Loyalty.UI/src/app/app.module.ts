@@ -25,6 +25,16 @@ import {ATDropDownModule} from '@aristocrat/components/atoms/dropdown'
 
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import {MatSnackBarModule} from '@angular/material/snack-bar';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { ExcelUploaderComponent } from './excel-uploader/excel-uploader.component';
+import { FormsModule } from '@angular/forms';
+import { SampleUiComponent } from './components/sample-ui/sample-ui.component';
+import { MatGridListModule } from '@angular/material/grid-list';
+import { CheckboxListComponent } from './checkbox-list/checkbox-list.component';
+import { CommonModule } from '@angular/common';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+
+
 
 
 
@@ -32,8 +42,16 @@ import {MatSnackBarModule} from '@angular/material/snack-bar';
   declarations: [
     AppComponent,
     UpdateConfigurationComponent,
+    SampleUiComponent,
+    ExcelUploaderComponent,
+    CheckboxListComponent,
   ],
   imports: [
+    CommonModule,
+    MatCheckboxModule,
+    MatSidenavModule,
+    FormsModule,
+    MatGridListModule,
     BrowserModule,
     AppRoutingModule,
     ATTitleModule,

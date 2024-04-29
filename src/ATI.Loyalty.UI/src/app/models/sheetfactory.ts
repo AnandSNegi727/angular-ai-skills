@@ -19,6 +19,7 @@ import { EnrollmentDefault } from "../configurationsheet/enrollment-default";
 import { AdjustmentLimitByBucketType } from "../configurationsheet/adjustment-limit-by-bucket-type";
 import { Playertransactionlimits } from "../configurationsheet/playertransactionlimits";
 import { ConfigureIdentification } from "../configurationsheet/configureIdentification";
+import { ConfigureDuplicateCriteria } from "../configurationsheet/configure-duplicate-criteria";
 import { Comprevenuegroupmapping } from "../configurationsheet/comprevenuegroupmapping";
 
 export class Sheetfactory {
@@ -80,6 +81,9 @@ export class Sheetfactory {
     else if (sheetname === Configuiconstant.CONFIGUREIDENTIFICATION) {
       return new ConfigureIdentification();
     }
+    else if (sheetname === Configuiconstant.CONFIGUREDUPLICATECRITERIA) {
+      return new ConfigureDuplicateCriteria();
+    }    
     else if(sheetname === Configuiconstant.COMPREVENUEGROUPMAPPING){
       return new Comprevenuegroupmapping();
     }

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BulkOperationRequest, BulkRequest } from '../models/bulk-request';
 import { BulkOperationService } from './bulk-operation.service';
-import { lastValueFrom } from 'rxjs';
+import { BehaviorSubject, lastValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import * as Excel from 'exceljs';
@@ -17,6 +17,8 @@ import { ErrorMapEntity } from '../models/error-map-entity';
   providedIn: 'root'
 })
 export class ExcelService {
+  isFileUploading = new BehaviorSubject(false);
+  getIsFileUploading = this.isFileUploading.asObservable();
   confgiList: any = jsonConfigListData;
   bulkRequestInstance: BulkRequest = new BulkRequest();
   bulkOperationRequest: BulkOperationRequest[] = [];
