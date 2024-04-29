@@ -431,7 +431,7 @@ namespace ATI.Loyalty.WebApp
 
                         IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
                         populateBenefits(selectedBenfits);
-                        if (selectedBenfits.Any(x => x.BenefitID == Benefits?.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName())).BenefitID ))
+                        if (selectedBenfits.Any(x => x.BenefitID == Benefits?.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(),StringComparison.OrdinalIgnoreCase)).BenefitID ))
                             rewardMatrixStatus(selectedBenfits);
                         DisableNonConfigurableControls();
                     }
@@ -813,7 +813,7 @@ namespace ATI.Loyalty.WebApp
             else if (AddBenefitPermission)
                 btnRewardsMatrix.Enabled = true;
 
-            var data = groupBenefits.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName())).BenefitID ).Select(x => new { x.GroupBenefitID, x.IsConfigured }).FirstOrDefault();
+            var data = groupBenefits.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID ).Select(x => new { x.GroupBenefitID, x.IsConfigured }).FirstOrDefault();
             this.RewardMatrixGroupBenefitID = data.GroupBenefitID;
             LblRewardMatrixStatus.CssClass = data.IsConfigured == false ? LblRewardMatrixStatus.CssClass.Replace("btn-circle btn-sm bg-green ml-3", "btn-circle btn-sm bg-danger ml-3")
                 : LblRewardMatrixStatus.CssClass.Replace("btn-circle btn-sm bg-danger ml-3", "btn-circle btn-sm bg-green ml-3");
@@ -1743,7 +1743,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnRewardsMatrix_Click(object sender, EventArgs e)
         {
             IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-            var data = selectedBenfits.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName())).BenefitID ).Select(x => new { x.GroupBenefitID }).FirstOrDefault();
+            var data = selectedBenfits.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID ).Select(x => new { x.GroupBenefitID }).FirstOrDefault();
 
             if (this.RewardMatrixConfiguration.IsNullOrEmpty())
             {
@@ -3069,7 +3069,7 @@ namespace ATI.Loyalty.WebApp
 
             GroupRewardMatrixMerge groupRewardMatrixMerge = new GroupRewardMatrixMerge();
             groupRewardMatrixMerge.GroupMasterID = group.GroupMasterID;
-            groupRewardMatrixMerge.BenefitID = Benefits.FirstOrDefault(x=>x.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName())).BenefitID ;
+            groupRewardMatrixMerge.BenefitID = Benefits.FirstOrDefault(x=>x.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID ;
             groupRewardMatrixMerge.GroupBenefitID = RewardMatrixGroupBenefitID == 0 ? (int?)null : RewardMatrixGroupBenefitID;
             groupRewardMatrixMerge.BenefitDateTime = DateTimeOffset.Now;
 
@@ -3891,7 +3891,7 @@ namespace ATI.Loyalty.WebApp
                 BindEvents();
                 lblEventBlockError.Text = String.Empty;
                 IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-                selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.EventBlock.GetDisplayName())).BenefitID ).ToList();
+                selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.EventBlock.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID ).ToList();
                 List<EventBlockDetailsEntity> detailsEntity = new List<EventBlockDetailsEntity>();
                 if (selectedBenfits?.Any() == true && selectedBenfits?.Any(x => x.OtherBenefitTypeID.HasValue == true) == true)
                 {
