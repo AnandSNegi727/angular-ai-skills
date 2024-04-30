@@ -5,6 +5,7 @@
 .fileupload.d-flex.justify-content-center
 {
   padding: 0% !important;
+  border:none!important;
   border-radius: .25rem !important;
   height:0% !important;
 }
