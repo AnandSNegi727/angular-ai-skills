@@ -48,6 +48,7 @@ Selector labels
 {{- define "loyaltyui.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "loyaltyui.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
+app.kubernetes.io/part-of: "licensing"
 {{- end }}
 
 {{/*
@@ -59,4 +60,8 @@ Create the name of the service account to use
 {{- else }}
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
+{{- end }}
+
+{{- define "loyaltyui.secret" }}
+{{- printf "{\"auths\": {\"%s\": {\"auth\": \"%s\"}}}" .Values.privateRegistry.registryUrl (printf "%s:%s" .Values.privateRegistry.registryUser .Values.privateRegistry.registryPasswd | b64enc) | b64enc }}
 {{- end }}
