@@ -1,4 +1,4 @@
-<ul class="checklist-group mt-3">
+<ul class="checklist-group" [ngStyle]="{'max-height': (isMobileView==true) ? '' : '100%'}">
   <li class="checklist-group-item">
     <mat-checkbox color='primary' [(ngModel)]='isMasterSelect' (change)="checkUncheckAll()">  Select All</mat-checkbox>
   </li>
