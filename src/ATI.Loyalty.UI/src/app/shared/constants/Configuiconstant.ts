@@ -37,5 +37,6 @@ export const Configuiconstant =
   ADJUSTMENTLIMITBYBUCKETTYPE:'Adjustment Limit Bucket Type',
   PLAYERTRANSACTIONLIMITS:'Comp Limits',
   CONFIGUREIDENTIFICATION: 'Configure Identification',
-  CONFIGUREDUPLICATECRITERIA:'Configure Duplicate Criteria'
+  CONFIGUREDUPLICATECRITERIA:'Configure Duplicate Criteria',
+  COMPREVENUEGROUPMAPPING: 'Comp Revenue Group Mapping'
 }

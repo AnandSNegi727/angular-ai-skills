@@ -20,6 +20,7 @@ import { AdjustmentLimitByBucketType } from "../configurationsheet/adjustment-li
 import { Playertransactionlimits } from "../configurationsheet/playertransactionlimits";
 import { ConfigureIdentification } from "../configurationsheet/configureIdentification";
 import { ConfigureDuplicateCriteria } from "../configurationsheet/configure-duplicate-criteria";
+import { Comprevenuegroupmapping } from "../configurationsheet/comprevenuegroupmapping";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
@@ -82,7 +83,13 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.CONFIGUREDUPLICATECRITERIA) {
       return new ConfigureDuplicateCriteria();
+    }    
+    else if(sheetname === Configuiconstant.COMPREVENUEGROUPMAPPING){
+      return new Comprevenuegroupmapping();
     }
-    throw new Error('Invalid sheet type');
+    else{
+      throw new Error('Invalid sheet type');
+    }
+    
   }
 }
