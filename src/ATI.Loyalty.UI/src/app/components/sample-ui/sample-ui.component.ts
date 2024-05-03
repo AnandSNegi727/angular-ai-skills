@@ -23,10 +23,7 @@ import { BreakpointObserver, Breakpoints, MediaMatcher } from '@angular/cdk/layo
   styleUrls: ['./sample-ui.component.css']
 })
 export class SampleUiComponent {
-  mobileQuery: MediaQueryList;
   isMobile: boolean;
-  private _mobileQueryListener: () => void;
-
   checkboxItems: { label: string, isChecked: boolean }[] = [];
   fileUploaderConfig: IFileUploadConfig;
   locationDropdownConfig: IDropdownConfig;
@@ -43,19 +40,12 @@ export class SampleUiComponent {
     private externalService: ExternalService,
     private snackbar: MatSnackBar, private httpClient: HttpClient,
     private locationStrategy: LocationStrategy, changeDetectorRef: ChangeDetectorRef, media: MediaMatcher, private breakpointObserver: BreakpointObserver) {
-    this.mobileQuery = media.matchMedia('(max-width: 600px)');
-    this._mobileQueryListener = () => changeDetectorRef.detectChanges();
-    this.mobileQuery.addListener(this._mobileQueryListener);
 
     this.breakpointObserver.observe([
       Breakpoints.Handset
     ]).subscribe(result => {
       this.isMobile = result.matches;
     });
-  }
-
-  ngOnDestroy(): void {
-    this.mobileQuery.removeListener(this._mobileQueryListener);
   }
 
   getSelectedItems(value: any) {
@@ -261,6 +251,7 @@ export class SampleUiComponent {
     if (value != null && value != undefined) {
       this.fileinstance = value;
       this.ReadFile();
-    }
+    } else
+      this.UploadedFileData = [];
   }
 }
