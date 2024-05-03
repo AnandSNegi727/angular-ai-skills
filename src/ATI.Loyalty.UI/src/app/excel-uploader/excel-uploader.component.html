@@ -1,10 +1,10 @@
 <div class="drop-area" (dragover)="onDragOver($event)"
      (drop)="onDropFile($event)" [ngStyle]="{'height': (isMobileView==true) ? '' : '100%'}">
-  <div style="padding:30%">
+  <div class="drop-area-padding">
     <i class="material-icons">cloud_upload</i><br />
     <span>Drag & drop Excel or</span><br />
-    <span>{{selectedFileName}} </span><i (click)="onDeleteFile()" style="color:red;font-size:17px;" *ngIf="selectedFileName != ''" class="material-icons">delete</i>
-    <at-file-uploader *ngIf="isRefereshUpload && selectedFileName.length <= 0" id="ate-fileuploader-config" [config]="fileUploaderConfig" (handleEvents)="HandleFileUploaderEvents($event)">
+    <span>{{selectedFileName}} </span><i (click)="onDeleteFile()" *ngIf="selectedFileName != ''" class="material-icons delete-icon">delete</i>
+    <at-file-uploader *ngIf="isRefereshUpload && selectedFileName.length == 0" id="ate-fileuploader-config" [config]="fileUploaderConfig" (handleEvents)="HandleFileUploaderEvents($event)">
     </at-file-uploader>
     <mat-spinner class="loading-indicator" id="spinnerupload" *ngIf="isFileUploading"></mat-spinner>
   </div>

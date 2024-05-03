@@ -1,6 +1,5 @@
 <div *ngIf="isMobile; else desktopView" class="example-container">
-  <mat-sidenav-container class="example-sidenav-container"
-                         style="margin-top:0px">
+  <mat-sidenav-container class="example-sidenav-container">
     <mat-sidenav-content>
       <mat-toolbar color="primary" class="example-toolbar">
         <h1 class="example-app-name">Auto Configuration</h1>
@@ -12,7 +11,7 @@
               <h4> Export Files</h4>
               <span style="display:none">Description Text</span>
               <app-checkbox-list [items]="checkboxItems" [isMobileView]="true" (selectedItems)="getSelectedItems($event)"></app-checkbox-list>
-              <at-button type="raised" color="primary" style="float:right" (handleClick)="ExportData()" id="btnExport">Export</at-button>
+              <at-button type="raised" color="primary" class="button-right" (handleClick)="ExportData()" id="btnExport">Export</at-button>
               <mat-spinner class="loading-indicator" id="spinnerexport" *ngIf="isExportDone"></mat-spinner>
             </div>
           </div>
@@ -23,7 +22,7 @@
               <h4> Import Files</h4>
               <span style="display:none">Description Text</span>
               <app-excel-uploader [isMobileView]="true" (uploadedFile)="getUploadedFile($event)"></app-excel-uploader>
-              <at-button type="raised" color="primary" (handleClick)="ImportData()" style="float:right;margin-top:2%" id="btnImport">Import</at-button>
+              <at-button type="raised" color="primary" (handleClick)="ImportData()" class="import-button" id="btnImport">Import</at-button>
               <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="excelService.showloader"></mat-spinner>
               <mat-card-actions style="text-align: center;">
                 <a [routerLink]="['']" id="btnDownloadError" class="downloaderrorlink" *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>
@@ -41,39 +40,39 @@
 <ng-template #desktopView>
   <mat-sidenav-container class="sidenav-container">
     <mat-sidenav opened mode="side"
-                 [fixedInViewport]="false" fixedTopGap="56" class="sidenav" style="background: #353a40">
+                 [fixedInViewport]="false" fixedTopGap="56" class="sidenav">
     </mat-sidenav>
     <mat-sidenav-content class="sidenav-content">
       <mat-toolbar color="primary" class="example-toolbar">
         <h1 class="example-app-name">Auto Configuration</h1>
       </mat-toolbar>
       <div class="content-container">
-        <div class="column" style="overflow: hidden;">
-          <div style="height: 100%;width: 100%;padding-top: 2%;padding-bottom: 5%;padding-left: 2%;">
-            <div style="height: 2%;width: 100%;">
+        <div class="column desk-column">
+          <div class="export-main-section">
+            <div class="sectionone">
               <h4> Export Files</h4>
             </div>
-            <div style="height: 70%;width: 100%;">
+            <div class="sectiontwo">
               <app-checkbox-list [items]="checkboxItems" [isMobileView]="false" (selectedItems)="getSelectedItems($event)"></app-checkbox-list>
 
             </div>
-            <div style="height: 7%;width: 100%;padding-top: 2%;">
-              <at-button type="raised" color="primary" style="float:right" (handleClick)="ExportData()" id="btnExport">Export</at-button>
+            <div class="sectionthree">
+              <at-button type="raised" color="primary" class="button-right" (handleClick)="ExportData()" id="btnExport">Export</at-button>
             </div>
             <mat-spinner class="loading-indicator" id="spinnerexport" *ngIf="isExportDone"></mat-spinner>
           </div>
         </div>
-        <div class="column" style="overflow: hidden;">
-          <div style="height: 100%;padding-top: 2%;padding-bottom: 5%;padding-right: 2%;">
-            <div style="height: 2%;width: 100%;">
+        <div class="column desk-column">
+          <div class="import-main-section">
+            <div class="sectionone">
               <h4> Import Files</h4>
             </div>
-            <div style="height: 70%;width: 100%;padding-top: 3%;">
+            <div class="sectiontwo">
               <app-excel-uploader [isMobileView]="false" (uploadedFile)="getUploadedFile($event)"></app-excel-uploader>
             </div>
-            <div style="height: 7%;width: 100%;padding-top: 2%;">
+            <div class="sectionthree">
               <a [routerLink]="['']" id="btnDownloadError" class="downloaderrorlink" *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>
-              <at-button type="raised" color="primary" (handleClick)="ImportData()" style="float:right;" id="btnImport">Import</at-button>
+              <at-button type="raised" class="button-right" color="primary" (handleClick)="ImportData()" id="btnImport">Import</at-button>
             </div>
             <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="excelService.showloader"></mat-spinner>
           </div>

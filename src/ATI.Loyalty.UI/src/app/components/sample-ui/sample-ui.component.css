@@ -88,4 +88,67 @@ h1.example-app-name {
 
 .sidenav {
   width: 180px;
+  background-color: #353a40
+}
+
+
+.desk-column {
+  overflow: hidden;
+}
+
+.export-main-section {
+  height: 100%;
+  width: 100%;
+  padding-top: 2%;
+  padding-bottom: 5%;
+  padding-left: 2%;
+}
+
+  .export-main-section .sectionone {
+    height: 2%;
+    width: 100%;
+  }
+
+  .export-main-section .sectiontwo {
+    height: 70%;
+    width: 100%;
+  }
+
+  .export-main-section .sectionthree {
+    height: 7%;
+    width: 100%;
+    padding-top: 2%;
+  }
+
+.import-main-section {
+  height: 100%;
+  padding-top: 2%;
+  padding-bottom: 5%;
+  padding-right: 2%;
+}
+
+  .import-main-section .sectionone {
+    height: 2%;
+    width: 100%;
+  }
+
+  .import-main-section .sectiontwo {
+    height: 70%;
+    width: 100%;
+    padding-top: 3%;
+  }
+
+  .import-main-section .sectionthree {
+    height: 7%;
+    width: 100%;
+    padding-top: 2%;
+  }
+
+.button-right {
+  float: right;
+}
+
+.import-button {
+  float: right;
+  margin-top: 2%
 }

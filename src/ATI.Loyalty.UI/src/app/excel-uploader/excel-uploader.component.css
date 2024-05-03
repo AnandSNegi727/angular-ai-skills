@@ -7,3 +7,13 @@
   border: 2px dashed #ccc;
   text-align: center;
 }
+
+
+.drop-area-padding {
+  padding: 30%;
+}
+
+.delete-icon {
+  color: red;
+  font-size: 17px;
+}
