@@ -9,7 +9,6 @@
           <div class="two-column-section">
             <div class="mobile-column">
               <h4> Export Files</h4>
-              <span style="display:none">Description Text</span>
               <app-checkbox-list [items]="checkboxItems" [isMobileView]="true" (selectedItems)="getSelectedItems($event)"></app-checkbox-list>
               <at-button type="raised" color="primary" class="button-right" (handleClick)="ExportData()" id="btnExport">Export</at-button>
               <mat-spinner class="loading-indicator" id="spinnerexport" *ngIf="isExportDone"></mat-spinner>
@@ -20,11 +19,10 @@
           <div class="two-column-section">
             <div class="mobile-column">
               <h4> Import Files</h4>
-              <span style="display:none">Description Text</span>
               <app-excel-uploader [isMobileView]="true" (uploadedFile)="getUploadedFile($event)"></app-excel-uploader>
               <at-button type="raised" color="primary" (handleClick)="ImportData()" class="import-button" id="btnImport">Import</at-button>
               <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="excelService.showloader"></mat-spinner>
-              <mat-card-actions style="text-align: center;">
+              <mat-card-actions class="content-center-align">
                 <a [routerLink]="['']" id="btnDownloadError" class="downloaderrorlink" *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>
               </mat-card-actions>
             </div>

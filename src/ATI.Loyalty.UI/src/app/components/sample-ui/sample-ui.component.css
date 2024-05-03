@@ -152,3 +152,7 @@ h1.example-app-name {
   float: right;
   margin-top: 2%
 }
+
+.content-center-align{
+    text-align:center;
+}
