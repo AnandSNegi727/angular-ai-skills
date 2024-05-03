@@ -1037,6 +1037,7 @@
       "apiurl": "/api/v1/RevenueCenter/GetAllRevenueCenterGroupMapping",
       "isSelected": false,
       "excelheader": [
+        {"header": "Add/Update","key": "Add/Update"},
         {"header":"Property Code","key":"Property Code"},
         {"header":"Revenue Center Group Name","key":"Revenue Center Group Name"},
         {"header":"Comp Name","key":"Comp Name" },
