@@ -1030,19 +1030,41 @@
       ]
     },
     {
-      "name":"Comp Revenue Group Mapping",
+      "name": "Comp Revenue Group Mapping",
       "value": "Comp Revenue Group Mapping",
-      "sheetname":"Comp Revenue Group Mapping",
-      "order":2,
+      "sheetname": "Comp Revenue Group Mapping",
+      "order": 2,
       "apiurl": "/api/v1/RevenueCenter/GetAllRevenueCenterGroupMapping",
       "isSelected": false,
       "excelheader": [
-        {"header": "Add/Update","key": "Add/Update"},
-        {"header":"Property Code","key":"Property Code"},
-        {"header":"Revenue Center Group Name","key":"Revenue Center Group Name"},
-        {"header":"Comp Name","key":"Comp Name" },
-        {"header":"Active","key":"Active"},
-        {"header":"Error","key":"Error"}
+        {
+          "header": "Id",
+          "key": "Id"
+        },
+        {
+          "header": "Add/Update",
+          "key": "Add/Update"
+        },
+        {
+          "header": "Property Code",
+          "key": "Property Code"
+        },
+        {
+          "header": "Revenue Center Group Name",
+          "key": "Revenue Center Group Name"
+        },
+        {
+          "header": "Comp Name",
+          "key": "Comp Name"
+        },
+        {
+          "header": "Active",
+          "key": "Active"
+        },
+        {
+          "header": "Error",
+          "key": "Error"
+        }
       ]
     }
   ]

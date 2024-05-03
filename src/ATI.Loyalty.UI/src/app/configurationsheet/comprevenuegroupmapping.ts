@@ -22,10 +22,12 @@ export class Comprevenuegroupmapping extends Sheet {
   }
   MapAPIResponse(datajson: any):any {
     return this.CustomMap(datajson, (r1: any) => ({
+      'Id': '',
       'Property Code': r1.corpProp,
       'Revenue Center Group Name': r1.groupName,
       'Comp Name': r1.compName,
-      'Active': true
+      'Active': r1.active,
+      'Add/Update': false
     }))
   }
 }
