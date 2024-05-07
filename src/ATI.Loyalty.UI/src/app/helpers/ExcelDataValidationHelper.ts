@@ -155,6 +155,12 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [0], 'invalid revenue center', 'Revenue Center Name', 'greaterThan');
   }
 
+  AddRevenuCenterGroupMappingValueMaxLengthValidation(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'textLength', [1], 'Allowed 2 char', 'Property Code', 'equal');
+    this.ApplyDataValidation(worksheet, 'textLength', [2, 150], 'Max length is 150', 'Revenue Center Group Name', 'between');    
+    this.ApplyDataValidation(worksheet, 'textLength', [3, 100], 'Max length is 100', 'Comp Name', 'between');
+  }
+
   addvalidationinpaymentmethodsheet(worksheet: Excel.Worksheet, columms: string[]) {
     for (let index = 0; index < columms.length; index++) {
       const colKey = columms[index];
