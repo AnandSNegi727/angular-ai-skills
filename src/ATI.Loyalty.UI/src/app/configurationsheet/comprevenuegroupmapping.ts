@@ -37,6 +37,12 @@ export class Comprevenuegroupmapping extends Sheet {
   }
   override AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {
     worksheet.addRows(datajson);
+    worksheet.addRow({
+      Id: '', 'Add/Update': '', 'Property Code': '', 'Revenue Center Group Name': '', 'Comp Name': '',
+      'Active': ''
+    });
+    const lastRow: any = worksheet.lastRow?.number
+    worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
   }
   override ApplyValidation(worksheet: Excel.Worksheet): void {
     this.exhelper.AddRevenuCenterGroupMappingValueMaxLengthValidation(worksheet);    
