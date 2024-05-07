@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { IFileUploadConfig } from '@aristocrat/components/molecules/file-uploader';
 import * as jsonfiluploadConfigData from 'src/assets/fileuploadconfig.json'
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -11,12 +11,14 @@ import { ExcelDataValidationHelper } from '../helpers/ExcelDataValidationHelper'
   styleUrls: ['./excel-uploader.component.css']
 })
 export class ExcelUploaderComponent {
+  @Input() isMobileView: boolean = false;
   ddlconfgiList: any = jsonfiluploadConfigData;
   exhelper: ExcelDataValidationHelper = new ExcelDataValidationHelper();
   fileUploaderConfig: IFileUploadConfig;
   selectedFileName: string = "";
   @Output() uploadedFile: EventEmitter<any> = new EventEmitter();
   isFileUploading: boolean = false;
+  isRefereshUpload = true;
   constructor(public excelService: ExcelService, private snackbar: MatSnackBar) {
     this.excelService.getIsFileUploading.subscribe(value => this.isFileUploading = value);
   }
@@ -56,6 +58,16 @@ export class ExcelUploaderComponent {
     if (file) {
       this.validateExcel(file);
     }
+  }
+
+  onDeleteFile(): void {
+    this.selectedFileName = "";
+    this.uploadedFile.emit(null);
+    this.excelService.isFileUploading.next(false);
+    this.isRefereshUpload = false;
+    setTimeout(() => {
+      this.isRefereshUpload = true;
+    }, 0);
   }
 
   validateExcel(data: any) {

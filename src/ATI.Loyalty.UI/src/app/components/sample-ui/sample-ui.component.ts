@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { IFileUploadConfig } from '@aristocrat/components/molecules/file-uploader';
 import { ExcelService } from 'src/app/services/excel.service';
 import { lastValueFrom } from 'rxjs';
@@ -15,6 +15,7 @@ import { environment } from 'src/environments/environment';
 import { ExcelDataValidationHelper } from 'src/app/helpers/ExcelDataValidationHelper';
 import { Sheetfactory } from 'src/app/models/sheetfactory';
 import { Sheet } from 'src/app/abstraction/sheet';
+import { BreakpointObserver, Breakpoints, MediaMatcher } from '@angular/cdk/layout';
 
 @Component({
   selector: 'app-sample-ui',
@@ -22,6 +23,7 @@ import { Sheet } from 'src/app/abstraction/sheet';
   styleUrls: ['./sample-ui.component.css']
 })
 export class SampleUiComponent {
+  isMobile: boolean;
   checkboxItems: { label: string, isChecked: boolean }[] = [];
   fileUploaderConfig: IFileUploadConfig;
   locationDropdownConfig: IDropdownConfig;
@@ -37,7 +39,13 @@ export class SampleUiComponent {
   constructor(public excelService: ExcelService,
     private externalService: ExternalService,
     private snackbar: MatSnackBar, private httpClient: HttpClient,
-    private locationStrategy: LocationStrategy) {
+    private locationStrategy: LocationStrategy, changeDetectorRef: ChangeDetectorRef, media: MediaMatcher, private breakpointObserver: BreakpointObserver) {
+
+    this.breakpointObserver.observe([
+      Breakpoints.Handset
+    ]).subscribe(result => {
+      this.isMobile = result.matches;
+    });
   }
 
   getSelectedItems(value: any) {
@@ -243,6 +251,7 @@ export class SampleUiComponent {
     if (value != null && value != undefined) {
       this.fileinstance = value;
       this.ReadFile();
-    }
+    } else
+      this.UploadedFileData = [];
   }
 }

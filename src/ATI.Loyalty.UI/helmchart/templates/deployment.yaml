@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ include "loyaltyui.fullname" . }}
+  namespace: {{ .Values.namespace | quote }}
   labels:
     {{- include "loyaltyui.labels" . | nindent 4 }}
 spec:
@@ -18,15 +19,32 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
-        {{- include "loyaltyui.labels" . | nindent 8 }}
-        {{- with .Values.podLabels }}
-        {{- toYaml . | nindent 8 }}
-        {{- end }}
+        {{- include "loyaltyui.selectorLabels" . | nindent 8 }}
     spec:
-      {{- with .Values.imagePullSecrets }}
-      imagePullSecrets:
-        {{- toYaml . | nindent 8 }}
-      {{- end }}
+      initContainers:
+        - name: {{ .Chart.Name }}-init
+          {{- if .Values.privateRegistry.registryUrl }}
+          image: "{{ .Values.privateRegistry.registryUrl }}/{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          {{- else }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          {{- end }}
+          imagePullPolicy: IfNotPresent
+          command: ['/bin/sh', '-c']
+          args:
+            - >-
+              update-ca-certificates;
+              cp /etc/ssl/certs/* /etc/ssl/certs_mount;
+          securityContext:
+            runAsUser: 0
+            privileged: true
+          volumeMounts:
+            - name: shared-certificate-mount
+              mountPath: {{ .Values.initContainers.volumeMountPaths.sharedCertificate }}
+            - name: root-certificate-mount
+              mountPath: {{ .Values.initContainers.volumeMountPaths.rootCertificate }}
+            - name: app-config
+              mountPath: /usr/share/nginx/html/ati.loyaltyui/assets/config/app-config.json
+              subPath: app-config.json
       serviceAccountName: {{ include "loyaltyui.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
@@ -34,26 +52,54 @@ spec:
         - name: {{ .Chart.Name }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
+          {{- if .Values.privateRegistry.registryUrl }}
+          image: "{{ .Values.privateRegistry.registryUrl }}/{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          {{- else }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          {{- end }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
-            - name: http
-              containerPort: {{ .Values.service.port }}
+            - name: https
+              containerPort: {{ .Values.service.httpsPort }}
               protocol: TCP
+          volumeMounts:
+            - name: shared-certificate-mount
+              mountPath: {{ .Values.containers.volumeMountPaths.sharedCertificate }}
+            - name: certificate-mount
+              mountPath: {{ .Values.containers.volumeMountPaths.certificate }}
           livenessProbe:
             {{- toYaml .Values.livenessProbe | nindent 12 }}
           readinessProbe:
             {{- toYaml .Values.readinessProbe | nindent 12 }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
-          {{- with .Values.volumeMounts }}
-          volumeMounts:
-            {{- toYaml . | nindent 12 }}
-          {{- end }}
-      {{- with .Values.volumes }}
+          env:           
+            - name: API_URL
+              value: {{ .Values.apiUrl | quote }}
+            - name: EAPI_API_URL
+              value: {{ .Values.eapiApiUrl | quote }}
+            - name: NGINX_VERSION
+              value: {{ .Values.nginixVersion | quote }}
+            - name: NJS_VERSION
+              value: {{ .Values.njsVersion | quote }}           
+            - name: IDENTITY_SERVER_URL
+              value: {{ .Values.auth.identityServer.authority | quote }}           
       volumes:
+        - name: app-config
+          configMap:
+            name: {{ .Release.Name }}-app-configmap 
+        - name: certificate-mount
+          secret:
+            secretName: {{ .Release.Name }}-{{ .Values.tlsCertificate.secret }}
+        - name: root-certificate-mount
+          secret:
+            secretName: {{ .Release.Name }}-{{ .Values.rootCertificate.secret }}
+        - name: shared-certificate-mount
+          emptyDir: {}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
         {{- toYaml . | nindent 8 }}
-      {{- end }}
+      {{- end }}     
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
