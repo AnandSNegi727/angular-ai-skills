@@ -1034,7 +1034,7 @@
       "value": "Comp Revenue Group Mapping",
       "sheetname": "Comp Revenue Group Mapping",
       "order": 2,
-      "apiurl": "/api/v1/RevenueCenter/GetAllRevenueCenterGroupMapping",
+      "apiurl": "/loyalty.marketingapi/api/v1/RevenueCenter/GetAllRevenueCenterGroupMapping",
       "isSelected": false,
       "excelheader": [
         {
