@@ -23,6 +23,7 @@ export class ExcelService {
   bulkRequestInstance: BulkRequest = new BulkRequest();
   bulkOperationRequest: BulkOperationRequest[] = [];
   showloader: boolean = false;
+  isRefereshUploader: boolean = true;
   IsErrorExist: boolean = false;
   intervalid: NodeJS.Timeout;
   errorList: ErrorMapEntity[] = [];
@@ -166,6 +167,10 @@ export class ExcelService {
           this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!', 'success-with-error-snackbar');
         }
         else {
+          this.isRefereshUploader = false;
+          setTimeout(() => {
+            this.isRefereshUploader = true;
+          }, 0);
           this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully', 'success-snackbar');
         }
       }
@@ -252,6 +257,10 @@ export class ExcelService {
           this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!', 'success-with-error-snackbar');
         }
         else {
+          this.isRefereshUploader = false;
+          setTimeout(() => {
+            this.isRefereshUploader = true;
+          }, 0);
           this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully', 'success-snackbar');
         }
       }
@@ -282,6 +291,10 @@ export class ExcelService {
           this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!', 'success-with-error-snackbar');
         }
         else {
+          this.isRefereshUploader = false;
+          setTimeout(() => {
+            this.isRefereshUploader = true;
+          }, 0);
           this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully', 'success-snackbar');
         }
       }
@@ -334,6 +347,10 @@ export class ExcelService {
           this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!', 'success-with-error-snackbar');
         }
         else {
+          this.isRefereshUploader = false;
+          setTimeout(() => {
+            this.isRefereshUploader = true;
+          }, 0);
           this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully', 'success-snackbar');
         }
       }
@@ -352,6 +369,10 @@ export class ExcelService {
         this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!', 'success-with-error-snackbar');
       }
       else {
+        this.isRefereshUploader = false;
+        setTimeout(() => {
+          this.isRefereshUploader = true;
+        }, 0);
         this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully', 'success-snackbar');
       }
     }

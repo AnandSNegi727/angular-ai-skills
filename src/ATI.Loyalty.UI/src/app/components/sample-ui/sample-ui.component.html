@@ -66,7 +66,7 @@
               <h4> Import Files</h4>
             </div>
             <div class="sectiontwo">
-              <app-excel-uploader [isMobileView]="false" (uploadedFile)="getUploadedFile($event)"></app-excel-uploader>
+              <app-excel-uploader *ngIf="excelService.isRefereshUploader" [isMobileView]="false" (uploadedFile)="getUploadedFile($event)"></app-excel-uploader>
             </div>
             <div class="sectionthree">
               <a [routerLink]="['']" id="btnDownloadError" class="downloaderrorlink" *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>
