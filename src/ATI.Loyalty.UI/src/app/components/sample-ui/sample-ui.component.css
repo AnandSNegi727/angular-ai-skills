@@ -110,13 +110,13 @@ h1.example-app-name {
   }
 
   .export-main-section .sectiontwo {
-    height: 67%;
+    height: 80%;
     width: 100%;
   }
 
   .export-main-section .sectionthree {
     height: 7%;
-    width: 100%;
+    width: 98%;
     padding-top: 2%;
   }
 
@@ -133,7 +133,7 @@ h1.example-app-name {
   }
 
   .import-main-section .sectiontwo {
-    height: 67%;
+    height: 80%;
     width: 100%;
     padding-top: 3%;
   }

@@ -121,7 +121,7 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, Configuiconstant.EXCELFIRSTCOLNAME);
   }
   SnackbarOpen(snbar: MatSnackBar, snbarMessage: string, cssclassname: string = 'custom-snackbar') {
-    snbar.open(snbarMessage, 'X', { duration: Configuiconstant.SNACKBARDEFAULTDURATION, verticalPosition: 'bottom', horizontalPosition: 'center', panelClass: cssclassname });
+    snbar.open(snbarMessage, 'X', { duration: Configuiconstant.SNACKBARDEFAULTDURATION, verticalPosition: 'top', horizontalPosition: 'right', panelClass: cssclassname });
   }
 
   AddValidationInSCountdownsheet(worksheet: Excel.Worksheet) {

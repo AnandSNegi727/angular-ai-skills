@@ -32,7 +32,10 @@
   padding-right: 12px;
 }
 .custom-snackbar {
-  margin-top: 350px !important;
+  margin-top: 70px !important;
+  margin-right: 24px !important;
+  padding: 2% 3% !important;
+  min-height: 0px !important;
   background-color: rgb(255, 93, 93);
 }
 .success-snackbar {
