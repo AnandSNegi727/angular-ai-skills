@@ -21,6 +21,11 @@ export class ExcelUploaderComponent {
   isRefereshUpload = true;
   constructor(public excelService: ExcelService, private snackbar: MatSnackBar) {
     this.excelService.getIsFileUploading.subscribe(value => this.isFileUploading = value);
+
+    this.excelService.refreshUploader.subscribe(value => {
+      if (value == true)
+        this.onDeleteFile();
+    })
   }
   public ngOnInit(): void {
 
