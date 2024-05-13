@@ -22,6 +22,7 @@ import { ConfigureIdentification } from "../configurationsheet/configureIdentifi
 import { ConfigureDuplicateCriteria } from "../configurationsheet/configure-duplicate-criteria";
 import { Comprevenuegroupmapping } from "../configurationsheet/comprevenuegroupmapping";
 import { Dcompmatrix } from "../configurationsheet/dcompmatrix";
+import { DcompConfiguration } from "../configurationsheet/dcomp-configuration";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
@@ -90,6 +91,9 @@ export class Sheetfactory {
     }
     else if(sheetname === Configuiconstant.DCOMPMATRIX){
       return new Dcompmatrix();
+    }
+    else if(sheetname === Configuiconstant.DCompConfiguration){
+      return new DcompConfiguration();
     }
     else{
       throw new Error('Invalid sheet type');

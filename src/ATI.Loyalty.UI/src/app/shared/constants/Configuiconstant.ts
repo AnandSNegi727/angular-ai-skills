@@ -39,5 +39,6 @@ export const Configuiconstant =
   CONFIGUREIDENTIFICATION: 'Configure Identification',
   CONFIGUREDUPLICATECRITERIA:'Configure Duplicate Criteria',
   COMPREVENUEGROUPMAPPING: 'Comp Revenue Group Mapping',
-  DCOMPMATRIX: 'Dcomp Matrix'
+  DCOMPMATRIX: 'Dcomp Matrix',
+  DCompConfiguration: 'Dcomp Configuration'
 }

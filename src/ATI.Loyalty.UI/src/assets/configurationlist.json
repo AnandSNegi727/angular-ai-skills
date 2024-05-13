@@ -1136,6 +1136,52 @@
           "key": "Error"
         }
       ]
+    },
+    {
+      "name": "Dcomp Configuration",
+      "value": "Dcomp Configuration",
+      "sheetname": "Dcomp Configuration",
+      "order": 2,
+      "apiurl": "/loyalty.backendapi/api/v1/Dcomp/Param",
+      "isSelected": false,
+      "excelheader": [
+        {
+          "header": "Id",
+          "key": "Id"
+        },
+        {
+          "header": "Add/Update",
+          "key": "Add/Update"
+        },
+        {
+          "header": "Property Code",
+          "key": "Property Code"
+        },
+        {
+          "header": "Bucket View",
+          "key": "Bucket View"
+        },
+        {
+          "header": "Comp Basis",
+          "key": "Comp Basis"
+        },
+        {
+          "header": "Comp Method",
+          "key": "Comp Method"
+        },
+        {
+          "header": "Consider Qty",
+          "key": "Consider Qty"
+        },
+        {
+          "header": "Basis Qty",
+          "key": "Basis Qty"
+        },
+        {
+          "header": "Error",
+          "key": "Error"
+        }
+      ]
     }
   ]
 }
