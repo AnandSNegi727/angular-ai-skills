@@ -157,7 +157,7 @@ export class ExcelDataValidationHelper {
 
   AddRevenuCenterGroupMappingValueMaxLengthValidation(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'textLength', [2], 'Allowed 2 char', 'Property Code', 'equal');
-    this.ApplyDataValidation(worksheet, 'textLength', [1, 150], 'Max length is 150', 'Revenue Center Group Name', 'between');    
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 150], 'Max length is 150', 'Revenue Center Group Name', 'between');
     this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max length is 50', 'Comp Name', 'between');
   }
 
@@ -227,6 +227,13 @@ export class ExcelDataValidationHelper {
   }
   addvalidationinadjustmentlimitsheet(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Maximum adjustment is invalid', 'Maximum adjustment', 'between');
+  }
+
+  addvalidationforTrueFalseColumn(worksheet: Excel.Worksheet,columms: string[]) {
+    for (let index = 0; index < columms.length; index++) {
+      const worksheetcolname = columms[index];
+      this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, worksheetcolname);
+    }
   }
 
   AddValidationInConfigIdentification(worksheet: Excel.Worksheet) {
