@@ -39,11 +39,17 @@
   background-color: rgb(255, 93, 93);
 }
 .success-snackbar {
-  margin-top: 350px !important;
+  margin-top: 70px !important;
+  margin-right: 24px !important;
+  padding: 2% 3% !important;
+  min-height: 0px !important;
   background-color: rgb(2, 184, 2);
 }
 .success-with-error-snackbar {
-  margin-top: 350px !important;
+  margin-top: 70px !important;
+  margin-right: 24px !important;
+  padding: 2% 3% !important;
+  min-height: 0px !important;
   background-color: rgb(248, 178, 47);
 }
 .mat-simple-snack-bar-content{
