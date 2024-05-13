@@ -21,6 +21,7 @@ import { Playertransactionlimits } from "../configurationsheet/playertransaction
 import { ConfigureIdentification } from "../configurationsheet/configureIdentification";
 import { ConfigureDuplicateCriteria } from "../configurationsheet/configure-duplicate-criteria";
 import { Comprevenuegroupmapping } from "../configurationsheet/comprevenuegroupmapping";
+import { Dcompmatrix } from "../configurationsheet/dcompmatrix";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
@@ -83,13 +84,16 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.CONFIGUREDUPLICATECRITERIA) {
       return new ConfigureDuplicateCriteria();
-    }    
+    }
     else if(sheetname === Configuiconstant.COMPREVENUEGROUPMAPPING){
       return new Comprevenuegroupmapping();
+    }
+    else if(sheetname === Configuiconstant.DCOMPMATRIX){
+      return new Dcompmatrix();
     }
     else{
       throw new Error('Invalid sheet type');
     }
-    
+
   }
 }
