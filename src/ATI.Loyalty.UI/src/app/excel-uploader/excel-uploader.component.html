@@ -1,7 +1,7 @@
 <div class="drop-area" (dragover)="onDragOver($event)"
      (drop)="onDropFile($event)" [ngStyle]="{'height': (isMobileView==true) ? '' : '100%'}">
   <div class="drop-area-padding">
-    <i class="material-icons">cloud_upload</i><br />
+    <img src="../../assets/uploadicon.svg"><br />
     <span *ngIf="selectedFileName.length == 0">Drag & Drop or</span>
     <span>{{selectedFileName}} </span><i (click)="onDeleteFile()" *ngIf="selectedFileName != ''" class="material-icons delete-icon">delete</i>
     <at-file-uploader *ngIf="isRefereshUpload && selectedFileName.length == 0" id="ate-fileuploader-config" [config]="fileUploaderConfig" (handleEvents)="HandleFileUploaderEvents($event)">
