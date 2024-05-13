@@ -286,7 +286,7 @@ export class ExcelDataValidationHelper {
   AddValidationInDcompConfigurationSheet(worksheet: Excel.Worksheet) {
    
       this.ApplyDataValidation(worksheet, 'list', this.GetCompBasis(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Basis');    
-      this.ApplyDataValidation(worksheet, 'list', this.GetCompMethod(), "Invalid input", 'Comp Method');
+      this.ApplyDataValidation(worksheet, 'list', this.GetCompMethod(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Method');
       this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), "Invalid input", 'Consider Qty');
       this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), "Invalid input", 'Basis Qty');
       this.ApplyDataValidation(worksheet, 'textLength', [2], 'Allowed 2 char', 'Property Code', 'equal');
@@ -303,9 +303,9 @@ export class ExcelDataValidationHelper {
     return ['"Infogenesis,Micros,Opera"'];
   }  
   private GetCompBasis(): any[] {
-    return ['"Trip Days,Trips"'];
+    return ['"' + this.staticdata.CompBasis + '"'];
   }
   private GetCompMethod(): any[] {
-    return ['"Actual Win,Best of Actual or Theo,Theoretical Win"'];
+    return ['"' + this.staticdata.CompMethod + '"'];
   }
 }

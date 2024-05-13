@@ -306,5 +306,7 @@
   "smstypedata":"Personal,Work",
   "socailnetworktype":"Facebook,Gmail,HotMail,Instagram,LinkedIn,Twitter",
   "telephonetype": "Primary,Work,Other,Mobile,Do Not Use,Altn",
-  "ConfigIdentificationOptionsList":"Optional,Required,Not Visible"
+  "ConfigIdentificationOptionsList":"Optional,Required,Not Visible",
+  "CompMethod":"Actual Win,Best of Actual or Theo,Theoretical Win",
+  "CompBasis":"Trip Days,Trips"
 }
