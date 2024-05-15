@@ -23,7 +23,7 @@ export class DcompConfiguration extends Sheet{
                         CompMethodDesc: this.IsEmptyData(data['Comp Method']) ? "" : data['Comp Method'],
                         ConsiderQty: this.IsEmptyData(data['Consider Qty']) ? 0 : data['Consider Qty'],
                         BasisQty: this.IsEmptyData(data['Basis Qty']) ? 0 : data['Basis Qty']
-                    },                    
+                    },
                     Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
                 };
 
@@ -38,10 +38,10 @@ export class DcompConfiguration extends Sheet{
                     bulkRequestToSend.Body = dcompConfigs;
                     bulkRequest.Requests.push(bulkRequestToSend);
                   }
-            }           
+            }
         }
     }
-    
+
     AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {
         worksheet.addRows(datajson);
         worksheet.addRow({
@@ -86,5 +86,9 @@ export class DcompConfiguration extends Sheet{
             'Consider Qty': r1.ConsiderQty,
             'Basis Qty': r1.BasisQty
         }));
+    }
+    override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
+      let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.ManageDcomp).list}
+      super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
     }
 }
