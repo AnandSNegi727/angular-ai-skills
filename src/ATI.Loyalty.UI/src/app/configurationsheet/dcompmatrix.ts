@@ -41,11 +41,15 @@ export class Dcompmatrix extends Sheet {
       Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
     }]
     let result: any = {
+      adtLevelName: this.IsEmptyData(data['ADT Range Name']) ? '' : data['ADT Range Name'].toString(),
       corpProp: this.IsEmptyData(data['CorpProp']) ? '' : data['CorpProp'].toString(),
       tierName: this.IsEmptyData(data['Tier Name']) ? '' : data['Tier Name'].toString(),
       bucketViewDisplayName: this.IsEmptyData(data['Bucket View']) ? '' : data['Bucket View'].toString(),
       configureByTier: this.IsEmptyData(data['Configure By Tier']) ? false : data['Configure By Tier'],
       dcompBucketMatrix: dcompmartrix,
+      bucketViewID:this.IsEmptyData(data.BucketViewID) ? 0 : data.BucketViewID,
+      propertyID:this.IsEmptyData(data.PropertyID) ? 0 : data.PropertyID,
+      tierID:this.IsEmptyData(data.TierID) ? null : data.TierID,
       Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
     }
     return result;
@@ -68,6 +72,9 @@ export class Dcompmatrix extends Sheet {
       }
     })
     worksheet.protect('', {});
+    worksheet.getColumnKey("PropertyID").hidden = true;
+    worksheet.getColumnKey("BucketViewID").hidden = true;
+    worksheet.getColumnKey("TierID").hidden = true;
     this.exhelper.addvalidationforTrueFalseColumn(worksheet, ['Configure By Tier', 'Active'])
   }
   override MapAPIResponse(datajson: any) {
@@ -85,7 +92,14 @@ export class Dcompmatrix extends Sheet {
       'Other Actual': r1.OtherActPCT,
       'Other Theo': r1.OtherTheoPCT,
       'Active': r1.Active,
+      'BucketViewID': r1.BucketViewID,
+      'PropertyID': r1.PropertyID,
+      'TierID': r1.TierID,
       'Add/Update': false
     }));
+  }
+  override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
+    let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.ManageDcomp).list}
+    super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
   }
 }
