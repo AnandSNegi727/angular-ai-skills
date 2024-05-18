@@ -43,5 +43,6 @@ export const Configuiconstant =
   DCompConfiguration: 'Dcomp Configuration',
   OFFERTYPECONCATENATESHEETNAME:'Offer Type/Offer Sub Type',
   OFFERTYPESHEETNAME:'Offer Type',
-  OFFERSUBTYPESHEETNAME:'Offer Sub Type'
+    OFFERSUBTYPESHEETNAME: 'Offer Sub Type',
+    ManageDcomp: 'Manage Discretionary comp'
 }
