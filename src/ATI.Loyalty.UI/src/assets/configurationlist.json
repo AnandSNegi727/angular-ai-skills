@@ -1182,6 +1182,84 @@
           "key": "Error"
         }
       ]
+    },
+    {
+      "name": "Offer Type/Offer Sub Type",
+      "value": "Offer Type/Offer Sub Type",
+      "sheetname": "Offer Type/Offer Sub Type",
+      "isSelected": false,
+      "list": [
+        {
+          "sheetname": "Offer Type",
+          "order": 1,
+          "apiurl": "/loyalty.marketingapi/api/v1/offertype/true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Code",
+              "key": "Code"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Is Redeemable",
+              "key": "Is Redeemable"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
+        {
+          "sheetname": "Offer Sub Type",
+          "order": 2,
+          "apiurl": "/loyalty.marketingapi/api/v1/offertype/offersubtype",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Code",
+              "key": "Code"
+            },
+            {
+              "header": "OfferTypeName",
+              "key": "OfferTypeName"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

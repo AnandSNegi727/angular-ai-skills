@@ -292,6 +292,18 @@ export class ExcelDataValidationHelper {
       this.ApplyDataValidation(worksheet, 'textLength', [2], 'Allowed 2 char', 'Property Code', 'equal');
   }
 
+  AddvalidationInOfferTypeSheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Is Redeemable');
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 30], 'Max 30 characters allowed', 'Name', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 10], 'Max 10 characters allowed', 'Code', 'between');
+  }
+
+  AddvalidationInOfferSubTypeSheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 30], 'Max 30 characters allowed', 'OfferTypeName', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Name', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1], 'Max 1 characters allowed', 'Code', 'equal');
+  }
+
   private GetTrueFalseFormula(): any[] {
     return ['"TRUE,FALSE"'];
   }

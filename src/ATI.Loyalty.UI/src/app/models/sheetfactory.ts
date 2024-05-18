@@ -23,6 +23,8 @@ import { ConfigureDuplicateCriteria } from "../configurationsheet/configure-dupl
 import { Comprevenuegroupmapping } from "../configurationsheet/comprevenuegroupmapping";
 import { Dcompmatrix } from "../configurationsheet/dcompmatrix";
 import { DcompConfiguration } from "../configurationsheet/dcomp-configuration";
+import { Offersubtype } from "../configurationsheet/offersubtype";
+import { Offertype } from "../configurationsheet/offertype";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
@@ -94,6 +96,12 @@ export class Sheetfactory {
     }
     else if(sheetname === Configuiconstant.DCompConfiguration){
       return new DcompConfiguration();
+    }
+    else if(sheetname === Configuiconstant.OFFERTYPESHEETNAME){
+      return new Offertype();
+    }
+    else if(sheetname === Configuiconstant.OFFERSUBTYPESHEETNAME){
+      return new Offersubtype();
     }
     else{
       throw new Error('Invalid sheet type');
