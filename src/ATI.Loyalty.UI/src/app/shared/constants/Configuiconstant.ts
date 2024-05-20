@@ -41,5 +41,8 @@ export const Configuiconstant =
   COMPREVENUEGROUPMAPPING: 'Comp Revenue Group Mapping',
   DCOMPMATRIX: 'Dcomp Matrix',
   DCompConfiguration: 'Dcomp Configuration',
-  ManageDcomp:'Manage Discretionary comp'
+  OFFERTYPECONCATENATESHEETNAME:'Offer Type/Offer Sub Type',
+  OFFERTYPESHEETNAME:'Offer Type',
+    OFFERSUBTYPESHEETNAME: 'Offer Sub Type',
+    ManageDcomp: 'Manage Discretionary comp'
 }
