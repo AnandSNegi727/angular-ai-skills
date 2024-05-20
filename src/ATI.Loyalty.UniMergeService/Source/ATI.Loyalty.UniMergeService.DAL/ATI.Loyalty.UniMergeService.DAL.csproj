@@ -7,10 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="ATI.Loyalty.Common.Authentication" Version="1.0.0-30-Daily" />
-    <PackageReference Include="ATI.Loyalty.Common.Business" Version="1.0.0-112-Daily" />
-    <PackageReference Include="ATI.Loyalty.Common.Data2" Version="1.0.0-107-Daily" />
-    <PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="1.0.0-28-Daily" />
+    <PackageReference Include="ATI.Loyalty.Common.Authentication" Version="4.0.0-2" />
+    <PackageReference Include="ATI.Loyalty.Common.Business" Version="4.0.0-2" />
+    <PackageReference Include="ATI.Loyalty.Common.Data2" Version="4.0.0-2" />
+    <PackageReference Include="ATI.Loyalty.Shared" Version="4.0.0-2" />
+    <PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="4.0.0-2" />
 	<PackageReference Include="EnterpriseLibrary.Data.NetCore" Version="6.3.2" />
 	<PackageReference Include="System.Data.SqlClient" Version="4.8.5" />
 	<PackageReference Include="System.ServiceModel.Primitives" Version="4.10.2" />

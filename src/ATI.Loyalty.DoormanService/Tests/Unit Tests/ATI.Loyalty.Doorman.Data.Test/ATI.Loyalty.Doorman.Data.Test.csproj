@@ -41,11 +41,11 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-23-Daily\lib\net462\ATI.Loyalty.Common.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.4.0.0-2\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Interfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Interfaces.1.0.0-8-Daily\lib\net462\ATI.Loyalty.Common.Interfaces.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Interfaces, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Interfaces.4.0.0-2\lib\netstandard2.0\ATI.Loyalty.Common.Interfaces.dll</HintPath>
     </Reference>
     <Reference Include="CommonServiceLocator, Version=2.0.4.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\..\nugetPackages\CommonServiceLocator.2.0.4\lib\net46\CommonServiceLocator.dll</HintPath>
