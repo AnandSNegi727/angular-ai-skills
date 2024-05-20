@@ -17,4 +17,17 @@
   cursor: pointer;
   color: red;
   font-size: 17px;
+  line-height: normal !important;
 }
+
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text {
+  margin-right: 8px;
+}
+

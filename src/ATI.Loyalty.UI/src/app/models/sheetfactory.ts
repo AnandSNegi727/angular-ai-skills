@@ -25,6 +25,7 @@ import { Dcompmatrix } from "../configurationsheet/dcompmatrix";
 import { DcompConfiguration } from "../configurationsheet/dcomp-configuration";
 import { Offersubtype } from "../configurationsheet/offersubtype";
 import { Offertype } from "../configurationsheet/offertype";
+import { ConfigureEnrolmentType } from "../configurationsheet/configure-enrollment-type";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
@@ -99,6 +100,9 @@ export class Sheetfactory {
     }
     else if(sheetname === Configuiconstant.OFFERTYPESHEETNAME){
       return new Offertype();
+    }
+    else if (sheetname === Configuiconstant.CONFIGUREENROLLMENTTYPE) {
+      return new ConfigureEnrolmentType();
     }
     else if(sheetname === Configuiconstant.OFFERSUBTYPESHEETNAME){
       return new Offersubtype();

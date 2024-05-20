@@ -304,6 +304,18 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [1], 'Max 1 characters allowed', 'Code', 'equal');
   }
 
+  AddValidationInConfigEnrollmentType(worksheet: Excel.Worksheet) {
+    let columnNames = worksheet.columns.map(column => column.header);
+    this.ApplyDataValidation(worksheet, 'textLength', [100], 'Max length is 100', 'Enrollment Name', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'list', ['"' + this.staticdata.accounttypedata + '"'], Configuiconstant.LISTDATAVALIDATIONERROR, 'Account Type');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Default');
+    for (let i = 6; i < columnNames.length - 1; i++) {
+      if (columnNames[i] != null && columnNames[i] !== undefined) {
+        this.ApplyDataValidation(worksheet, 'list', ['"' + this.staticdata.ConfigEnrollmentTypeOptionsList + '"'], Configuiconstant.LISTDATAVALIDATIONERROR, (columnNames[i] as string) ?? '');
+      }
+    }
+  }
+
   private GetTrueFalseFormula(): any[] {
     return ['"TRUE,FALSE"'];
   }

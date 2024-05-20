@@ -1072,7 +1072,7 @@
       "value": "Manage Discretionary comp",
       "sheetname": "Manage Discretionary comp",
       "isSelected": false,
-      "list":[
+      "list": [
         {
           "sheetname": "Dcomp Matrix",
           "order": 3,
@@ -1272,6 +1272,96 @@
               "key": "Error"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "Configure Enrollment Type",
+      "value": "Configure Enrollment Type",
+      "sheetname": "Configure Enrollment Type",
+      "order": 1,
+      "apiurl": "/loyalty.backendapi/api/v1/EnrollmentType",
+      "isSelected": false,
+      "excelheader": [
+        {
+          "header": "Id",
+          "key": "Id"
+        },
+        {
+          "header": "Add/Update",
+          "key": "Add/Update"
+        },
+        {
+          "header": "Enrollment Name",
+          "key": "Enrollment Name"
+        },
+        {
+          "header": "CorpProps",
+          "key": "CorpProps"
+        },
+        {
+          "header": "Account Type",
+          "key": "Account Type"
+        },
+        {
+          "header": "Default",
+          "key": "Default"
+        },
+        {
+          "header": "Player Identity 1",
+          "key": "Player Identity 1"
+        },
+        {
+          "header": "Player Identity 2",
+          "key": "Player Identity 2"
+        },
+        {
+          "header": "Gender",
+          "key": "Gender"
+        },
+        {
+          "header": "Occupation",
+          "key": "Occupation"
+        },
+        {
+          "header": "Identification",
+          "key": "Identification"
+        },
+        {
+          "header": "Address",
+          "key": "Address"
+        },
+        {
+          "header": "Telephone",
+          "key": "Telephone"
+        },
+        {
+          "header": "Email address",
+          "key": "Email address"
+        },
+        {
+          "header": "Social Network",
+          "key": "Social Network"
+        },
+        {
+          "header": "SMS",
+          "key": "SMS"
+        },
+        {
+          "header": "PIN",
+          "key": "PIN"
+        },
+        {
+          "header": "SSN",
+          "key": "SSN"
+        },
+        {
+          "header": "Enrollment Property",
+          "key": "Enrollment Property"
+        },
+        {
+          "header": "Error",
+          "key": "Error"
         }
       ]
     }
