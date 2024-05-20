@@ -30,7 +30,7 @@ export class ConfigureEnrolmentType extends Sheet {
   }
 
   ApplyValidation(worksheet: Excel.Worksheet): void {
-    this.exhelper.AddValidationInConfigEnrollmentType(worksheet)
+    this.exhelper.addvalidationInconfigenrollmenttype(worksheet)
     worksheet.eachColumnKey((x: Excel.Column, index: number) => {
       if (x.key != 'Id') {
         x.protection = { locked: false }

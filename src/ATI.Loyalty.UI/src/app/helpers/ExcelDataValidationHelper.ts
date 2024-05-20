@@ -304,7 +304,7 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [1], 'Max 1 characters allowed', 'Code', 'equal');
   }
 
-  AddValidationInConfigEnrollmentType(worksheet: Excel.Worksheet) {
+  addvalidationInconfigenrollmenttype(worksheet: Excel.Worksheet) {
     let columnNames = worksheet.columns.map(column => column.header);
     this.ApplyDataValidation(worksheet, 'textLength', [100], 'Max length is 100', 'Enrollment Name', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'list', ['"' + this.staticdata.accounttypedata + '"'], Configuiconstant.LISTDATAVALIDATIONERROR, 'Account Type');
