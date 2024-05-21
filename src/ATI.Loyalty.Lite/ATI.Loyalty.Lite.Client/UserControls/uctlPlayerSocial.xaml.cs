@@ -16,6 +16,7 @@ using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
@@ -28,6 +29,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
     {
         ClientManager clientManager = new ClientManager();
         private long hdnSocialPrimaryID = 0;
+        public long SocialPrimaryID { get => hdnSocialPrimaryID; }
+
         /// <summary>
         /// The is credit or limited
         /// </summary>
@@ -385,6 +388,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         var newPreferredInfo = lstObjPlayerInfo.Where(p => p.PlayerSocialID != ide.PlayerSocialID && !p.BadSocial && !p.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
+
+                            var parentObj = (uctlEnrollPlayer)UIHelper.GetDescendantFromName(App.Current.MainWindow, "uctlEnrollCtrl");
+                            parentObj.updatePreferredSocial(newPreferredInfo.PlayerSocialID);
                             newPreferredInfo.Preferred = true;
                             newPreferredInfo.UpdatedDate = DateTime.Now;
                             clientManager.UpdateContactInfoSocial(newPreferredInfo);

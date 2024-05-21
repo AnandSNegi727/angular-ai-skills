@@ -6,11 +6,12 @@
     <DockerfileContext>..\..</DockerfileContext>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="ATI.Loyalty.API.Common" Version="1.0.0-102-Daily" />
-    <PackageReference Include="ATI.Loyalty.Common.Engine" Version="1.0.0-12-Daily" />
-    <PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="1.0.0-28-Daily" />
+    <PackageReference Include="ATI.Loyalty.API.Common" Version="4.0.0-2" />
+    <PackageReference Include="ATI.Loyalty.Common.Engine" Version="4.0.0-9" />
+    <PackageReference Include="ATI.Loyalty.Shared" Version="4.0.0-2" />
+    <PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="4.0.0-2" />
     <PackageReference Include="ATI.Serilog.Plumbing" Version="3.0.0-4" />
-	<PackageReference Include="ATI.Loyalty.Common.Business" Version="1.0.0-112-Daily" />
+	<PackageReference Include="ATI.Loyalty.Common.Business" Version="4.0.0-2" />
 	<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.14.0" />    
     <PackageReference Include="System.Memory" Version="4.5.5" />
 	<PackageReference Include="CoreWCF.Http" Version="1.3.1" />
