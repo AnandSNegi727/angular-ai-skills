@@ -14,6 +14,8 @@ using Shared = ATI.Loyalty.Common.Shared;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using BusinessObjects =  Ati.Buckets.Models.BO;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
+using ATI.Loyalty.Common.Shared;
+using Property = Entity.Property;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -67,7 +69,7 @@ namespace ATI.Loyalty.WebApp.Business
         public PlayerManager()
         {
             _playerDal = new PlayerDAL();
-            _balanceDAL = new BalanceDAL(Shared.GlobalConstants.LOYALTYCONNSTRING);
+            _balanceDAL = new BalanceDAL(GlobalConstants.LOYALTYCONNSTRING);
             _universalDAL = new PennUnivDBDB();
         }
 
