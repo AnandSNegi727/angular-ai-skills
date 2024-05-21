@@ -38,5 +38,8 @@ export const Configuiconstant =
   PLAYERTRANSACTIONLIMITS:'Comp Limits',
   CONFIGUREIDENTIFICATION: 'Configure Identification',
   CONFIGUREDUPLICATECRITERIA:'Configure Duplicate Criteria',
-  COMPREVENUEGROUPMAPPING: 'Comp Revenue Group Mapping'
+  COMPREVENUEGROUPMAPPING: 'Comp Revenue Group Mapping',
+  CONFIGURETIER:'ConfigureTier',
+  CONFIGURETIERBONUS:'ConfigureTierBonus',
+  CONFIGURETIERCONCATENATESHEETNAME:'Configure Tier/Configure Tier Bonus'
 }
