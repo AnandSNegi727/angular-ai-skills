@@ -299,14 +299,16 @@
     "The Netherlands",
     "Vatican"
   ],
-  "accounttypedata":"Standard,Credit Limited,Credit,Temporary",
-  "identificationtypedata":"Alien Registration,Consular Card,Driver's Licence,Military ID,Other,PassPort,Social Security,State ID",
-  "addresstypedata":"Home,Mail,Other,Work",
-  "emailtypedata":"Primary,Work",
-  "smstypedata":"Personal,Work",
-  "socailnetworktype":"Facebook,Gmail,HotMail,Instagram,LinkedIn,Twitter",
+  "accounttypedata": "Standard,Credit Limited,Credit,Temporary",
+  "identificationtypedata": "Alien Registration,Consular Card,Driver's Licence,Military ID,Other,PassPort,Social Security,State ID",
+  "addresstypedata": "Home,Mail,Other,Work",
+  "emailtypedata": "Primary,Work",
+  "smstypedata": "Personal,Work",
+  "socailnetworktype": "Facebook,Gmail,HotMail,Instagram,LinkedIn,Twitter",
   "telephonetype": "Primary,Work,Other,Mobile,Do Not Use,Altn",
-  "ConfigIdentificationOptionsList":"Optional,Required,Not Visible",
-  "CompMethod":"Actual Win,Best of Actual or Theo,Theoretical Win",
-  "CompBasis":"Trip Days,Trips"
+  "ConfigIdentificationOptionsList": "Optional,Required,Not Visible",
+  "CompMethod": "Actual Win,Best of Actual or Theo,Theoretical Win",
+  "CompBasis": "Trip Days,Trips",
+  "enrollmenttypedata": "Credit Limited_update,Credit,Standard,Temporary,Basic",
+  "ConfigEnrollmentTypeOptionsList": "Optional,Required,Not Visible"
 }
