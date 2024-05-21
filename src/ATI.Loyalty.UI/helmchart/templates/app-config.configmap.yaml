@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-app-configmap
+  namespace: {{ .Values.namespace | quote }}
+  labels:
+    {{- include "loyaltyui.labels" . | nindent 4 }}
+data:
+  app-config.json: |-
+     {
+       "OIDC": {
+          "authority": "{{ .Values.auth.identityServer.authority }}"
+        }
+      }

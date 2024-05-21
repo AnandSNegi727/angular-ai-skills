@@ -1,0 +1,115 @@
+import { Configuiconstant } from "../shared/constants/Configuiconstant";
+import { Countdownsheet } from "../configurationsheet/countdownsheet";
+import { Sheet } from "../abstraction/sheet";
+import { Funcauthorization } from "../configurationsheet/funcauthorization";
+import { Funcauthorizationreason } from "../configurationsheet/funcauthorizationreason";
+import { Printer } from "../configurationsheet/printer";
+import { Outlettypesheet } from "../configurationsheet/outlettypesheet";
+import { Outletsheet } from "../configurationsheet/outletsheet";
+import { Configsheet } from "../configurationsheet/configsheet";
+import { Configdetailsheet } from "../configurationsheet/configdetailsheet";
+import { Configpropdetailsheet } from "../configurationsheet/configpropdetailsheet";
+import { Propertysheet } from "../configurationsheet/propertysheet";
+import { Paymentmethod } from "../configurationsheet/paymentmethod";
+import { Outletpaymentmethod } from "../configurationsheet/outletpaymentmethod";
+import { RevenueCenter } from "../configurationsheet/revenue-center";
+import { RevenueCenterGroup } from "../configurationsheet/revenue-center-group";
+import { Compitemsheet } from "../configurationsheet/compitemsheet";
+import { EnrollmentDefault } from "../configurationsheet/enrollment-default";
+import { AdjustmentLimitByBucketType } from "../configurationsheet/adjustment-limit-by-bucket-type";
+import { Playertransactionlimits } from "../configurationsheet/playertransactionlimits";
+import { ConfigureIdentification } from "../configurationsheet/configureIdentification";
+import { ConfigureDuplicateCriteria } from "../configurationsheet/configure-duplicate-criteria";
+import { Comprevenuegroupmapping } from "../configurationsheet/comprevenuegroupmapping";
+import { Dcompmatrix } from "../configurationsheet/dcompmatrix";
+import { DcompConfiguration } from "../configurationsheet/dcomp-configuration";
+import { Offersubtype } from "../configurationsheet/offersubtype";
+import { Offertype } from "../configurationsheet/offertype";
+import { ConfigureEnrolmentType } from "../configurationsheet/configure-enrollment-type";
+
+export class Sheetfactory {
+  CresteSheetInstance(sheetname: string): Sheet {
+    if (sheetname === Configuiconstant.COUNTDOWNSHEETNAME) {
+      return new Countdownsheet();
+    }
+    if (sheetname === Configuiconstant.COMPITEMSHEETNAME) {
+      return new Compitemsheet();
+    }
+    else if (sheetname === Configuiconstant.FUNCAUTH) {
+      return new Funcauthorization();
+    }
+    else if (sheetname === Configuiconstant.FUNCAUTHREASON) {
+      return new Funcauthorizationreason();
+    }
+    else if (sheetname === Configuiconstant.PRINTER) {
+      return new Printer();
+    }
+    else if (sheetname === Configuiconstant.OUTLETTYPE) {
+      return new Outlettypesheet();
+    }
+    else if (sheetname === Configuiconstant.OUTLET) {
+      return new Outletsheet();
+    }
+    else if (sheetname === Configuiconstant.CONFIG) {
+      return new Configsheet();
+    }
+    else if (sheetname === Configuiconstant.CONFIGDETAIL) {
+      return new Configdetailsheet();
+    }
+    else if (sheetname === Configuiconstant.CONFIGPROPDETAIL) {
+      return new Configpropdetailsheet();
+    }
+    else if (sheetname === Configuiconstant.PROPERTY) {
+      return new Propertysheet();
+    }
+    else if (sheetname === Configuiconstant.PAYMENTMETHODSHEETNAME) {
+      return new Paymentmethod();
+    }
+    else if (sheetname === Configuiconstant.OUTLETPAYMENTMETHODSHEETNAME) {
+      return new Outletpaymentmethod();
+    }
+    else if (sheetname === Configuiconstant.REVENUECENTERSHEETNAME) {
+      return new RevenueCenter();
+    }
+    else if (sheetname === Configuiconstant.REVENUECENTERGROUPSHEETNAME) {
+      return new RevenueCenterGroup();
+    }
+    else if (sheetname === Configuiconstant.ENROLLMENTDEFAULT) {
+      return new EnrollmentDefault();
+    }
+    else if (sheetname === Configuiconstant.ADJUSTMENTLIMITBYBUCKETTYPE) {
+      return new AdjustmentLimitByBucketType();
+    }
+    else if (sheetname === Configuiconstant.PLAYERTRANSACTIONLIMITS) {
+      return new Playertransactionlimits();
+    }
+    else if (sheetname === Configuiconstant.CONFIGUREIDENTIFICATION) {
+      return new ConfigureIdentification();
+    }
+    else if (sheetname === Configuiconstant.CONFIGUREDUPLICATECRITERIA) {
+      return new ConfigureDuplicateCriteria();
+    }
+    else if(sheetname === Configuiconstant.COMPREVENUEGROUPMAPPING){
+      return new Comprevenuegroupmapping();
+    }
+    else if(sheetname === Configuiconstant.DCOMPMATRIX){
+      return new Dcompmatrix();
+    }
+    else if(sheetname === Configuiconstant.DCompConfiguration){
+      return new DcompConfiguration();
+    }
+    else if(sheetname === Configuiconstant.OFFERTYPESHEETNAME){
+      return new Offertype();
+    }
+    else if (sheetname === Configuiconstant.CONFIGUREENROLLMENTTYPE) {
+      return new ConfigureEnrolmentType();
+    }
+    else if(sheetname === Configuiconstant.OFFERSUBTYPESHEETNAME){
+      return new Offersubtype();
+    }
+    else{
+      throw new Error('Invalid sheet type');
+    }
+
+  }
+}

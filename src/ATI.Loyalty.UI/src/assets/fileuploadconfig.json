@@ -1,0 +1,8 @@
+{
+  "backgroundColor":"",
+  "fileUploadText": "",
+  "supportedFiles": ".xlsx",
+  "supportedFileText":"",
+  "uploadBtnText":"Browse",
+  "borderColor":"white"
+}
