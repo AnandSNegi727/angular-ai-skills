@@ -21,6 +21,11 @@ import { Playertransactionlimits } from "../configurationsheet/playertransaction
 import { ConfigureIdentification } from "../configurationsheet/configureIdentification";
 import { ConfigureDuplicateCriteria } from "../configurationsheet/configure-duplicate-criteria";
 import { Comprevenuegroupmapping } from "../configurationsheet/comprevenuegroupmapping";
+import { Dcompmatrix } from "../configurationsheet/dcompmatrix";
+import { DcompConfiguration } from "../configurationsheet/dcomp-configuration";
+import { Offersubtype } from "../configurationsheet/offersubtype";
+import { Offertype } from "../configurationsheet/offertype";
+import { ConfigureEnrolmentType } from "../configurationsheet/configure-enrollment-type";
 import { Configuretiersheet } from "../configurationsheet/configuretiersheet";
 import { Configuretierbonussheet } from "../configurationsheet/configuretierbonussheet";
 
@@ -85,9 +90,24 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.CONFIGUREDUPLICATECRITERIA) {
       return new ConfigureDuplicateCriteria();
-    }    
+    }
     else if(sheetname === Configuiconstant.COMPREVENUEGROUPMAPPING){
       return new Comprevenuegroupmapping();
+    }
+    else if(sheetname === Configuiconstant.DCOMPMATRIX){
+      return new Dcompmatrix();
+    }
+    else if(sheetname === Configuiconstant.DCompConfiguration){
+      return new DcompConfiguration();
+    }
+    else if(sheetname === Configuiconstant.OFFERTYPESHEETNAME){
+      return new Offertype();
+    }
+    else if (sheetname === Configuiconstant.CONFIGUREENROLLMENTTYPE) {
+      return new ConfigureEnrolmentType();
+    }
+    else if(sheetname === Configuiconstant.OFFERSUBTYPESHEETNAME){
+      return new Offersubtype();
     }
     else if(sheetname === Configuiconstant.CONFIGURETIER)
     {
@@ -100,6 +120,6 @@ export class Sheetfactory {
     else{
       throw new Error('Invalid sheet type');
     }
-    
+
   }
 }

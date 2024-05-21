@@ -121,7 +121,7 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, Configuiconstant.EXCELFIRSTCOLNAME);
   }
   SnackbarOpen(snbar: MatSnackBar, snbarMessage: string, cssclassname: string = 'custom-snackbar') {
-    snbar.open(snbarMessage, 'X', { duration: Configuiconstant.SNACKBARDEFAULTDURATION, verticalPosition: 'bottom', horizontalPosition: 'center', panelClass: cssclassname });
+    snbar.open(snbarMessage, 'X', { duration: Configuiconstant.SNACKBARDEFAULTDURATION, verticalPosition: 'top', horizontalPosition: 'right', panelClass: cssclassname });
   }
 
   AddValidationInSCountdownsheet(worksheet: Excel.Worksheet) {
@@ -157,7 +157,7 @@ export class ExcelDataValidationHelper {
 
   AddRevenuCenterGroupMappingValueMaxLengthValidation(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'textLength', [2], 'Allowed 2 char', 'Property Code', 'equal');
-    this.ApplyDataValidation(worksheet, 'textLength', [1, 150], 'Max length is 150', 'Revenue Center Group Name', 'between');    
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 150], 'Max length is 150', 'Revenue Center Group Name', 'between');
     this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max length is 50', 'Comp Name', 'between');
   }
 
@@ -229,6 +229,13 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Maximum adjustment is invalid', 'Maximum adjustment', 'between');
   }
 
+  addvalidationforTrueFalseColumn(worksheet: Excel.Worksheet,columms: string[]) {
+    for (let index = 0; index < columms.length; index++) {
+      const worksheetcolname = columms[index];
+      this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, worksheetcolname);
+    }
+  }
+
   AddValidationInConfigIdentification(worksheet: Excel.Worksheet) {
     let columnNames = worksheet.columns.map(column => column.header);
     for (let i=3; i<columnNames.length-1; i++) {
@@ -276,6 +283,39 @@ export class ExcelDataValidationHelper {
     }
   }
 
+  AddValidationInDcompConfigurationSheet(worksheet: Excel.Worksheet) {
+   
+      this.ApplyDataValidation(worksheet, 'list', this.GetCompBasis(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Basis');    
+      this.ApplyDataValidation(worksheet, 'list', this.GetCompMethod(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Method');
+      this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), "Invalid input", 'Consider Qty');
+      this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), "Invalid input", 'Basis Qty');
+      this.ApplyDataValidation(worksheet, 'textLength', [2], 'Allowed 2 char', 'Property Code', 'equal');
+  }
+
+  AddvalidationInOfferTypeSheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Is Redeemable');
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 30], 'Max 30 characters allowed', 'Name', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 10], 'Max 10 characters allowed', 'Code', 'between');
+  }
+
+  AddvalidationInOfferSubTypeSheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 30], 'Max 30 characters allowed', 'OfferTypeName', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Name', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1], 'Max 1 characters allowed', 'Code', 'equal');
+  }
+
+  addvalidationInconfigenrollmenttype(worksheet: Excel.Worksheet) {
+    let columnNames = worksheet.columns.map(column => column.header);
+    this.ApplyDataValidation(worksheet, 'textLength', [100], 'Max length is 100', 'Enrollment Name', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'list', ['"' + this.staticdata.accounttypedata + '"'], Configuiconstant.LISTDATAVALIDATIONERROR, 'Account Type');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Default');
+    for (let i = 6; i < columnNames.length - 1; i++) {
+      if (columnNames[i] != null && columnNames[i] !== undefined) {
+        this.ApplyDataValidation(worksheet, 'list', ['"' + this.staticdata.ConfigEnrollmentTypeOptionsList + '"'], Configuiconstant.LISTDATAVALIDATIONERROR, (columnNames[i] as string) ?? '');
+      }
+    }
+  }
+
   private GetTrueFalseFormula(): any[] {
     return ['"TRUE,FALSE"'];
   }
@@ -285,5 +325,11 @@ export class ExcelDataValidationHelper {
   }
   private GetSupportedClientList(): any[] {
     return ['"Infogenesis,Micros,Opera"'];
+  }  
+  private GetCompBasis(): any[] {
+    return ['"' + this.staticdata.CompBasis + '"'];
+  }
+  private GetCompMethod(): any[] {
+    return ['"' + this.staticdata.CompMethod + '"'];
   }
 }

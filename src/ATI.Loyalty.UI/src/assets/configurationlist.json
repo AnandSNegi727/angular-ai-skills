@@ -1068,6 +1068,307 @@
       ]
     },
     {
+      "name": "Manage Discretionary comp",
+      "value": "Manage Discretionary comp",
+      "sheetname": "Manage Discretionary comp",
+      "isSelected": false,
+      "list": [
+        {
+          "sheetname": "Dcomp Matrix",
+          "order": 3,
+          "apiurl": "/loyalty.backendapi/api/v1/Dcomp/Matrix",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Bucket View",
+              "key": "Bucket View"
+            },
+            {
+              "header": "CorpProp",
+              "key": "CorpProp"
+            },
+            {
+              "header": "Configure By Tier",
+              "key": "Configure By Tier"
+            },
+            {
+              "header": "Tier Name",
+              "key": "Tier Name"
+            },
+            {
+              "header": "ADT Range Name",
+              "key": "ADT Range Name"
+            },
+            {
+              "header": "Slot Actual",
+              "key": "Slot Actual"
+            },
+            {
+              "header": "Slot Theo",
+              "key": "Slot Theo"
+            },
+            {
+              "header": "Table Actual",
+              "key": "Table Actual"
+            },
+            {
+              "header": "Table Theo",
+              "key": "Table Theo"
+            },
+            {
+              "header": "Other Actual",
+              "key": "Other Actual"
+            },
+            {
+              "header": "Other Theo",
+              "key": "Other Theo"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "BucketViewID",
+              "key": "BucketViewID"
+            },
+            {
+              "header": "PropertyID",
+              "key": "PropertyID"
+            },
+            {
+              "header": "TierID",
+              "key": "TierID"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
+        {
+          "sheetname": "Dcomp Configuration",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi/api/v1/Dcomp/Param",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Property Code",
+              "key": "Property Code"
+            },
+            {
+              "header": "Bucket View",
+              "key": "Bucket View"
+            },
+            {
+              "header": "Comp Basis",
+              "key": "Comp Basis"
+            },
+            {
+              "header": "Comp Method",
+              "key": "Comp Method"
+            },
+            {
+              "header": "Consider Qty",
+              "key": "Consider Qty"
+            },
+            {
+              "header": "Basis Qty",
+              "key": "Basis Qty"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Offer Type/Offer Sub Type",
+      "value": "Offer Type/Offer Sub Type",
+      "sheetname": "Offer Type/Offer Sub Type",
+      "isSelected": false,
+      "list": [
+        {
+          "sheetname": "Offer Type",
+          "order": 1,
+          "apiurl": "/loyalty.marketingapi/api/v1/offertype/true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Code",
+              "key": "Code"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Is Redeemable",
+              "key": "Is Redeemable"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
+        {
+          "sheetname": "Offer Sub Type",
+          "order": 2,
+          "apiurl": "/loyalty.marketingapi/api/v1/offertype/offersubtype",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Code",
+              "key": "Code"
+            },
+            {
+              "header": "OfferTypeName",
+              "key": "OfferTypeName"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Configure Enrollment Type",
+      "value": "Configure Enrollment Type",
+      "sheetname": "Configure Enrollment Type",
+      "order": 1,
+      "apiurl": "/loyalty.backendapi/api/v1/EnrollmentType",
+      "isSelected": false,
+      "excelheader": [
+        {
+          "header": "Id",
+          "key": "Id"
+        },
+        {
+          "header": "Add/Update",
+          "key": "Add/Update"
+        },
+        {
+          "header": "Enrollment Name",
+          "key": "Enrollment Name"
+        },
+        {
+          "header": "CorpProps",
+          "key": "CorpProps"
+        },
+        {
+          "header": "Account Type",
+          "key": "Account Type"
+        },
+        {
+          "header": "Default",
+          "key": "Default"
+        },
+        {
+          "header": "Player Identity 1",
+          "key": "Player Identity 1"
+        },
+        {
+          "header": "Player Identity 2",
+          "key": "Player Identity 2"
+        },
+        {
+          "header": "Gender",
+          "key": "Gender"
+        },
+        {
+          "header": "Occupation",
+          "key": "Occupation"
+        },
+        {
+          "header": "Identification",
+          "key": "Identification"
+        },
+        {
+          "header": "Address",
+          "key": "Address"
+        },
+        {
+          "header": "Telephone",
+          "key": "Telephone"
+        },
+        {
+          "header": "Email address",
+          "key": "Email address"
+        },
+        {
+          "header": "Social Network",
+          "key": "Social Network"
+        },
+        {
+          "header": "SMS",
+          "key": "SMS"
+        },
+        {
+          "header": "PIN",
+          "key": "PIN"
+        },
+        {
+          "header": "SSN",
+          "key": "SSN"
+        },
+        {
+          "header": "Enrollment Property",
+          "key": "Enrollment Property"
+        },
+        {
+          "header": "Error",
+          "key": "Error"
+        }
+      ]
+    }
+
+  ]
+    },
+    {
       "name": "Configure Tier/Configure Tier Bonus",
       "value": "Configure Tier/Configure Tier Bonus",
       "sheetname": "Configure Tier/Configure Tier Bonus",
