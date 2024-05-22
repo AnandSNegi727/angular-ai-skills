@@ -316,6 +316,22 @@ export class ExcelDataValidationHelper {
     }
   }
 
+  AddvalidationInConfigureTierSheet(worksheet: Excel.Worksheet)
+  {
+    let columnNames = worksheet.columns.map(column => column.header);
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max length is 50', 'Tier Name', 'between');
+    this.ApplyDataValidation(worksheet, 'whole', [0, 999999999], 'Invalid Threshold', 'Threshold', 'between');
+    this.ApplyDataValidation(worksheet, 'whole', [0, 999999999], 'Invalid Sort Order', 'Sort Order', 'between');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Auto Promote');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Auto Demote');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Visible');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Invitation Only');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Display Expiration');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Print Expiration Date');
+    
+  }
+
   private GetTrueFalseFormula(): any[] {
     return ['"TRUE,FALSE"'];
   }

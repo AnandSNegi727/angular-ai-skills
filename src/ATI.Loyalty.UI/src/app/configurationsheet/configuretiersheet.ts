@@ -78,11 +78,11 @@ let propertyClubConfig:PropertyClubConfiguration= {
       }));
   }
 
-    ApplyValidation(worksheet: Excel.Worksheet): void {
+  ApplyValidation(worksheet: Excel.Worksheet): void {
         worksheet.eachColumnKey((x: Excel.Column, index: number) => {
           if (x.key != 'Id') {
             x.protection = { locked: false }
-            //this.exhelper.AddValidationInSCountdownsheet(worksheet)
+            this.exhelper.AddvalidationInConfigureTierSheet(worksheet)
           }
         })
         worksheet.protect('', {});
