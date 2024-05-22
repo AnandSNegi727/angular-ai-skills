@@ -1364,7 +1364,125 @@
           "key": "Error"
         }
       ]
+    },
+    {
+      "name": "Configure Tier/Configure Tier Bonus",
+      "value": "Configure Tier/Configure Tier Bonus",
+      "sheetname": "Configure Tier/Configure Tier Bonus",
+      "isSelected": false,
+      "list": [
+        {
+          "sheetname": "ConfigureTier",
+          "order": 1,
+          "apiurl": "/api/v1/PropertyInfo/clubranks",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Tier Name",
+              "key": "Tier Name"
+            },
+            {
+              "header": "Threshhold",
+              "key": "Threshhold"
+            },
+            
+            {
+              "header": "ATI Tier ID",
+              "key": "ATI Tier ID"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Auto Promote",
+              "key": "Auto Promote"
+            },
+            {
+              "header": "Auto Demote",
+              "key": "Auto Demote"
+            },
+            {
+              "header": "Visible",
+              "key": "Visible"
+            },
+            {
+              "header": "Invitation Only",
+              "key": "Invitation Only"
+            },
+            {
+              "header": "Display Expiration",
+              "key": "Display Expiration"
+            },
+            {
+              "header": "Print Expiration Date",
+              "key": "Print Expiration Date"
+            },
+            {
+              "header": "Secondary System Card Level",
+              "key": "Secondary System Card Level"
+            },
+            {
+              "header": "Secondary System Tier Level",
+              "key": "Secondary System Tier Level"
+            },
+            {
+              "header": "Sort Order",
+              "key": "Sort Order"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
+        {
+          "sheetname": "ConfigureTierBonus",
+          "order": 2,
+          "apiurl": "/api/v1/propertyinfo/clubranks/{clubId}/tierbonus",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Group Name",
+              "key": "Group Name"
+            },
+            {
+              "header": "Property Code",
+              "key": "Property Code"
+            },
+            {
+              "header": "Revenue Center Name",
+              "key": "Revenue Center Name"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        }
+      ]
     }
-
   ]
 }

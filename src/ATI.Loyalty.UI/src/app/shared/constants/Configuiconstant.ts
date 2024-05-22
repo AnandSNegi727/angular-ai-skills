@@ -45,5 +45,8 @@ export const Configuiconstant =
   OFFERTYPECONCATENATESHEETNAME:'Offer Type/Offer Sub Type',
   OFFERTYPESHEETNAME:'Offer Type',
     OFFERSUBTYPESHEETNAME: 'Offer Sub Type',
-    ManageDcomp: 'Manage Discretionary comp'
+    ManageDcomp: 'Manage Discretionary comp',
+  CONFIGURETIER:'ConfigureTier',
+  CONFIGURETIERBONUS:'ConfigureTierBonus',
+  CONFIGURETIERCONCATENATESHEETNAME:'Configure Tier/Configure Tier Bonus'
 }

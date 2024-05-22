@@ -26,6 +26,8 @@ import { DcompConfiguration } from "../configurationsheet/dcomp-configuration";
 import { Offersubtype } from "../configurationsheet/offersubtype";
 import { Offertype } from "../configurationsheet/offertype";
 import { ConfigureEnrolmentType } from "../configurationsheet/configure-enrollment-type";
+import { Configuretiersheet } from "../configurationsheet/configuretiersheet";
+import { Configuretierbonussheet } from "../configurationsheet/configuretierbonussheet";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
@@ -106,6 +108,14 @@ export class Sheetfactory {
     }
     else if(sheetname === Configuiconstant.OFFERSUBTYPESHEETNAME){
       return new Offersubtype();
+    }
+    else if(sheetname === Configuiconstant.CONFIGURETIER)
+    {
+      return new Configuretiersheet();
+    }
+    else if(sheetname === Configuiconstant.CONFIGURETIERBONUS)
+    {
+      return new Configuretierbonussheet();
     }
     else{
       throw new Error('Invalid sheet type');
