@@ -22,7 +22,7 @@ export class Configuretiersheet extends Sheet{
           urlextension = `/${filterOrderFirstData[index].Data[index1].Id}`;
         }
 
-        v1.Url = `https://localhost:60879${environment.web_propertyeapi_url}PropertyInfo/clubranks${urlextension}`;
+        v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}PropertyInfo/clubranks${urlextension}`;
         v1.Body = this.GetConfigureTierBody(filterOrderFirstData[index].Data[index1], guid);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(v1);
