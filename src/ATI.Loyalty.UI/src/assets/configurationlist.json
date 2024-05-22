@@ -1374,7 +1374,7 @@
         {
           "sheetname": "ConfigureTier",
           "order": 1,
-          "apiurl": "/api/v1/PropertyInfo/clubranks",
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/PropertyInfo/clubranks",
           "excelheader": [
             {
               "header": "Id",
@@ -1446,7 +1446,7 @@
         {
           "sheetname": "ConfigureTierBonus",
           "order": 2,
-          "apiurl": "/api/v1/propertyinfo/clubranks/{clubId}/tierbonus",
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo/clubranks/{clubId}/tierbonus",
           "excelheader": [
             {
               "header": "Id",
@@ -1457,24 +1457,32 @@
               "key": "Add/Update"
             },
             {
-              "header": "Add/Update",
-              "key": "Add/Update"
+              "header": "Tier Id",
+              "key": "Tier Id"
             },
             {
-              "header": "Group Name",
-              "key": "Group Name"
+              "header": "Tier Name",
+              "key": "Tier Name"
             },
             {
-              "header": "Property Code",
-              "key": "Property Code"
+              "header": "Bucket",
+              "key": "Bucket"
             },
             {
-              "header": "Revenue Center Name",
-              "key": "Revenue Center Name"
+              "header": "Bonus",
+              "key": "Bonus"
             },
             {
-              "header": "Active",
-              "key": "Active"
+              "header": "NoExpiration",
+              "key": "NoExpiration"
+            },
+            {
+              "header": "GamingDays",
+              "key": "GamingDays"
+            },
+            {
+              "header": "Is Delete",
+              "key": "Is Delete"
             },
             {
               "header": "Error",
