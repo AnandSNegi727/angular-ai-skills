@@ -4,7 +4,7 @@
     <div class="card-header">
         <h5 class="card-title m-0">SMS</h5>
         <div class="card-tools">
-            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false">
+            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false" onclick="btnDeleteSmsClick()">
                 <i class="fas fa-trash"></i>
             </button>
             <asp:HiddenField runat="server" ID="hdnControlId" />
@@ -46,16 +46,6 @@
         isChecked = true;
     });
 
-    $('#<%= btnDelete.ClientID%>').one('click', function () {
-        if (confirm("Are you sure you want to delete SMS?")) {
-            var id = document.getElementById('<%=hdnId.ClientID%>').value;
-            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
-            parent.DeleteControl('SMS', controlId, id);
-            return false;
-        }
-        return false;
-    });
-
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if (selectedStatus == 4) {
@@ -94,6 +84,16 @@
             return false;
         }
     });
+
+    function btnDeleteSmsClick() {
+        if (confirm("Are you sure you want to delete SMS?")) {
+            var id = document.getElementById('<%=hdnId.ClientID%>').value;
+            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
+            parent.DeleteControl('SMS', controlId, id);
+            return false;
+        }
+        return false;
+    }
 
     function validatePhone(sSMS) {
         var filter = /[^0-9\.]/;

@@ -85,7 +85,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             radioButton_CheckedChanged(rbBenefits, null);
             FetchListItemsToBind(MasterOptions);
-            ddlStatus.SelectedIndex = 1;
+            ddlStatus_SelectedIndexChanged(null, null);
         }
 
         private void BindDropDownOptions()
@@ -157,7 +157,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             chkActive.Enabled = true;
             btnSave.Enabled = true;
             lstData.ClearSelection();
-            ddlStatus.SelectedValue = "All";
+            ddlStatus.SelectedValue = "Active";
             ddlStatus_SelectedIndexChanged(null, null);
         }
 
@@ -188,6 +188,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 }
                 FetchListItemsToBind(accessKey, ddlOption.Visible ? Convert.ToInt32(ddlOption.SelectedValue) : (int)0);
+                ddlStatus_SelectedIndexChanged(null, null);
             }
             catch(Exception ex)
             {

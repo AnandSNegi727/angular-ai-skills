@@ -90,7 +90,7 @@
                             
                         </div>
                         <div class="col-5 col-md-5 mt-4">
-                            Push Enrollment to Property
+                            Delivery Enrollment to Property
                             <asp:Label runat="server" Text="Status" Visible="false" />                            
                             <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="80%" CssClass="border-0 form-control form-control-sm" Width="80%" />
                         </div>
