@@ -249,6 +249,10 @@ export class ExcelDataValidationHelper {
     return [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER]
   }
 
+  GetDcompDecimal(): any[] {
+    return [1, 9999999999]
+  }
+
   private ApplyRowColor(iserror: boolean, worksheet: Excel.Worksheet) {
     if (iserror) {
       worksheet.eachRow((row, rowNumber) => {
@@ -287,8 +291,8 @@ export class ExcelDataValidationHelper {
    
       this.ApplyDataValidation(worksheet, 'list', this.GetCompBasis(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Basis');    
       this.ApplyDataValidation(worksheet, 'list', this.GetCompMethod(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Method');
-      this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), "Invalid input", 'Consider Qty');
-      this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), "Invalid input", 'Basis Qty');
+      this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Consider Qty');
+      this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Basis Qty');
       this.ApplyDataValidation(worksheet, 'textLength', [2], 'Allowed 2 char', 'Property Code', 'equal');
   }
 
