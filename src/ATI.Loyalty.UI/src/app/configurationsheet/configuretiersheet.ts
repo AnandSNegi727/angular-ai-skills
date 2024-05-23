@@ -62,7 +62,7 @@ let propertyClubConfig:PropertyClubConfiguration= {
     return this.CustomMap(dataJson, (f1: any) => ({
         Id:f1.clubId,
         'Tier Name': f1.clubName,
-        Threshhold: f1.endValue,
+        Threshold: f1.endValue,
         'ATI Tier ID':f1.propertyClubConfig.atiTierID,
         Active:f1.clubActive,
         'Auto Promote':f1.propertyClubConfig.autoPromote,
@@ -96,7 +96,7 @@ let propertyClubConfig:PropertyClubConfiguration= {
       AddBlankRow(worksheet: Excel.Worksheet,datajson:any): void {
         worksheet.addRows(datajson);
         worksheet.addRow({
-          Id: '', 'Tier Name': '', 'Threshhold': '', 'Sort Order': '', 'ATI Tier ID': '',
+          Id: '', 'Tier Name': '', 'Threshold': '', 'Sort Order': '', 'ATI Tier ID': '',
           'Active': '','Auto Promote': '','Auto Demote': '','Visible': '','Invitation Only': '',
           'Display Expiration':'','Print Expiration Date':'','Secondary System Card Level':'','Secondary System Tier Level':'',
           'Add/Update':''
