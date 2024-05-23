@@ -18,17 +18,17 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="ATI.Dapper.Plumbing" Version="1.0.1-3" />
-    <PackageReference Include="ATI.Loyalty.Common" Version="1.0.0-34-Daily" />
-    <PackageReference Include="ATI.Loyalty.Common.Shared" Version="1.0.0-71-Daily" />
-    <PackageReference Include="ATI.Loyalty.Models" Version="1.0.0-244-Daily" />
-    <PackageReference Include="ATI.Loyalty.Utility" Version="1.0.0-10-Daily" />
-    <PackageReference Include="ATI.Systems2.RabbitSdk" Version="1.2.0-10" />
+    <PackageReference Include="ATI.Loyalty.Common" Version="4.0.0-2" />
+    <PackageReference Include="ATI.Loyalty.Common.Shared" Version="4.0.0-2" />
+    <PackageReference Include="ATI.Loyalty.Models" Version="4.0.0-2" />
+    <PackageReference Include="ATI.Loyalty.Utility" Version="4.0.0-4" />
+    <PackageReference Include="ATI.Systems2.RabbitSdk" Version="1.2.1-1" />
     <PackageReference Include="CommonServiceLocator" Version="2.0.4" />
     <PackageReference Include="Dapper" Version="2.0.30" />
     <PackageReference Include="EnterpriseLibrary.Common.NetCore" Version="6.3.0" />
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="7.0.1" />
-    <PackageReference Include="RabbitMQ.Client" Version="6.2.1" />
+    <PackageReference Include="RabbitMQ.Client" Version="6.8.1" />
     <PackageReference Include="Serilog" Version="2.8.0" />
     <PackageReference Include="SerilogMetrics" Version="2.1.0" />
     <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
@@ -46,6 +46,6 @@
     <PackageReference Include="Microsoft.Extensions.Primitives" Version="6.0.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" />
-    <PackageReference Include="System.Threading.Channels" Version="6.0.0" />
+    <PackageReference Include="System.Threading.Channels" Version="7.0.0" />
   </ItemGroup>
 </Project>

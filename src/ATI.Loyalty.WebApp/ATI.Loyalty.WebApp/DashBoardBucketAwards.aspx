@@ -401,7 +401,7 @@
 																						<%= Localize("RESTRICTED") %>
 																					</div>
 																				</HeaderTemplate>
-																				<ItemTemplate>
+																				<ItemTemplate>	
 																					<asp:ImageButton ID="btnRestricted" runat="server" ImageUrl="~/Images/R.gif" OnCommand="btnRestricted_Command" ToolTip="<%$Resources:THISAWARDISRESTRICTED %>" CommandArgument='<%# DataBinder.Eval(Container.DataItem, "BucketAwardTypeId") %>' Visible='<%# (int)DataBinder.Eval(Container.DataItem, "BlackOut")==1 %>' />
 																					<asp:HiddenField ID="hdnIsBlackOut" runat="server" Value='<%# DataBinder.Eval(Container.DataItem, "BlackOut") %>' />
 																				</ItemTemplate>
@@ -945,7 +945,7 @@
 												key="BlackOutName" autogeneratebands="False" AutoGenerateColumns="False" EnableDataViewState="True" Style="margin-left: 10px; margin-top: 10px;">
 												<Columns>
 													<ig:BoundDataField DataFieldName="BlackOutName" Key="BlackOutName">
-														<Header Text="Blackout Name"></Header>
+														<Header Text="Exclusion Name"></Header>
 													</ig:BoundDataField>
 													<ig:BoundDataField DataFieldName="DateRange" Key="DateRange">
 														<Header Text="Description"></Header>
