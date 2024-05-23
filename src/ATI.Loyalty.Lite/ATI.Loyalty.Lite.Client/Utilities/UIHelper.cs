@@ -9,6 +9,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using ATI.Loyalty.Lite.Client;
+using System.Windows.Media;
 
 namespace ATI.Loyalty.Lite.Client.Utilities
 {
@@ -379,8 +380,34 @@ namespace ATI.Loyalty.Lite.Client.Utilities
         {
             ClientManager manager = new ClientManager();
             return manager.ClearPlayerRestrictionCache(ClientManager.PropertyID, ClientManager.objPlayerSearch.UniversalPlayerId);
-        } 
+        }
         #endregion
+        
+        public static FrameworkElement GetDescendantFromName(DependencyObject parent, string name)
+        {
+            int count = VisualTreeHelper.GetChildrenCount(parent);
+
+            if (count < 1)
+                return null;
+
+            FrameworkElement fe;
+
+            for (int i = 0; i < count; i++)
+            {
+                fe = VisualTreeHelper.GetChild(parent, i) as FrameworkElement;
+                if (fe != null)
+                {
+                    if (fe.Name == name)
+                        return fe;
+
+                    fe = GetDescendantFromName(fe, name);
+                    if (fe != null)
+                        return fe;
+                }
+            }
+
+            return null;
+        }
     }
 }
 
