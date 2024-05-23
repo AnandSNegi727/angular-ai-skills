@@ -333,7 +333,10 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Invitation Only');
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Display Expiration');
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Print Expiration Date');
-    
+    this.ApplyDataValidation(worksheet, 'textLength', [0, 10], 'Max length is 10', 'ATI Tier ID', 'between');
+    this.ApplyDataValidation(worksheet, 'whole', [0, 9999999999], 'Invalid ATI Tier ID', 'ATI Tier ID', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [0, 25], 'Max length is 25', 'Secondary System Card Level', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [0, 25], 'Max length is 25', 'Secondary System Tier Level', 'between');
   }
 
   private GetTrueFalseFormula(): any[] {

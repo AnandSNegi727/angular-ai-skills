@@ -46,7 +46,7 @@ let propertyClubConfig:PropertyClubConfiguration= {
 }
 
     let configureTierBody: Configuretierrequest = {
-      clubId: this.IsEmptyData(data.Id) ? 0 : data.Id,
+      ClubId: this.IsEmptyData(data.Id) ? 0 : data.Id,
       ClubName:data['Tier Name'],
       ClubThreshold:data.Threshhold,
       PropertyClubConfig:propertyClubConfig,
