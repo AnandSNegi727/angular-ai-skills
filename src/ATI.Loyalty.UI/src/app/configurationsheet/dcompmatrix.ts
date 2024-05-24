@@ -76,7 +76,7 @@ export class Dcompmatrix extends Sheet {
     worksheet.getColumnKey("BucketViewID").hidden = true;
     worksheet.getColumnKey("TierID").hidden = true;
     this.exhelper.addvalidationforTrueFalseColumn(worksheet, ['Configure By Tier', 'Active'])
-    this.exhelper.addvalidationforfordcompmatrix(worksheet, ['Slot Actual', 'Slot Theo', 'Table Actual', 'Table Theo', 'Other Actual', 'Other Theo'])
+    this.exhelper.addValidationForDcompMatrix(worksheet, ['Slot Actual', 'Slot Theo', 'Table Actual', 'Table Theo', 'Other Actual', 'Other Theo'])
   }
   override MapAPIResponse(datajson: any) {
     return this.CustomMap(datajson, (r1: any) => ({
