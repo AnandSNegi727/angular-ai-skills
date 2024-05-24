@@ -31,12 +31,12 @@ export class Dcompmatrix extends Sheet {
     dcompmartrix = [{
       adtLevelID: this.IsEmptyData(data.Id) ? 0 : data.Id,
       adtLevelName: this.IsEmptyData(data['ADT Range Name']) ? '' : data['ADT Range Name'].toString(),
-      slotTheoPCT: this.IsEmptyData(data['Slot Theo']) ? 0 : data['Slot Theo'],
-      slotActPCT: this.IsEmptyData(data['Slot Actual']) ? 0 : data['Slot Actual'],
-      tableTheoPCT: this.IsEmptyData(data['Table Theo']) ? 0 : data['Table Theo'],
-      tableActPCT: this.IsEmptyData(data['Table Actual']) ? 0 : data['Table Actual'],
-      otherTheoPCT: this.IsEmptyData(data['Other Theo']) ? 0 : data['Other Theo'],
-      otherActPCT: this.IsEmptyData(data['Other Actual']) ? 0 : data['Other Actual'],
+      slotTheoPCT: this.IsEmptyData(data['Slot Theo']) || isNaN(data['Slot Theo']) ? 0 : data['Slot Theo'],
+      slotActPCT: this.IsEmptyData(data['Slot Actual']) || isNaN(data['Slot Actual']) ? 0 : data['Slot Actual'],
+      tableTheoPCT: this.IsEmptyData(data['Table Theo']) || isNaN(data['Table Theo']) ? 0 : data['Table Theo'],
+      tableActPCT: this.IsEmptyData(data['Table Actual']) || isNaN(data['Table Actual']) ? 0 : data['Table Actual'],
+      otherTheoPCT: this.IsEmptyData(data['Other Theo']) || isNaN(data['Other Theo']) ? 0 : data['Other Theo'],
+      otherActPCT: this.IsEmptyData(data['Other Actual']) || isNaN(data['Other Actual']) ? 0 : data['Other Actual'],
       active: this.IsEmptyData(data['Active']) ? true : data['Active'],
       Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
     }]
@@ -47,9 +47,9 @@ export class Dcompmatrix extends Sheet {
       bucketViewDisplayName: this.IsEmptyData(data['Bucket View']) ? '' : data['Bucket View'].toString(),
       configureByTier: this.IsEmptyData(data['Configure By Tier']) ? false : data['Configure By Tier'],
       dcompBucketMatrix: dcompmartrix,
-      bucketViewID:this.IsEmptyData(data.BucketViewID) ? 0 : data.BucketViewID,
-      propertyID:this.IsEmptyData(data.PropertyID) ? 0 : data.PropertyID,
-      tierID:this.IsEmptyData(data.TierID) ? null : data.TierID,
+      bucketViewID: this.IsEmptyData(data.BucketViewID) ? 0 : data.BucketViewID,
+      propertyID: this.IsEmptyData(data.PropertyID) ? 0 : data.PropertyID,
+      tierID: this.IsEmptyData(data.TierID) ? null : data.TierID,
       Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
     }
     return result;
@@ -76,6 +76,7 @@ export class Dcompmatrix extends Sheet {
     worksheet.getColumnKey("BucketViewID").hidden = true;
     worksheet.getColumnKey("TierID").hidden = true;
     this.exhelper.addvalidationforTrueFalseColumn(worksheet, ['Configure By Tier', 'Active'])
+    this.exhelper.addvalidationforfordcompmatrix(worksheet, ['Slot Actual', 'Slot Theo', 'Table Actual', 'Table Theo', 'Other Actual', 'Other Theo'])
   }
   override MapAPIResponse(datajson: any) {
     return this.CustomMap(datajson, (r1: any) => ({
@@ -99,7 +100,7 @@ export class Dcompmatrix extends Sheet {
     }));
   }
   override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
-    let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.ManageDcomp).list}
-    super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
+    let exclelist: any = { configurations: confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.ManageDcomp).list }
+    super.AddColumnInSheet(iserror, worksheet, exclelist, sheetname);
   }
 }
