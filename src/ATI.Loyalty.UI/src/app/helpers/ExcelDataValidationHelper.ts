@@ -236,6 +236,13 @@ export class ExcelDataValidationHelper {
     }
   }
 
+  addValidationForDcompMatrix(worksheet: Excel.Worksheet,columms: string[]) {
+    for (let index = 0; index < columms.length; index++) {
+      const worksheetcolname = columms[index];
+      this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", worksheetcolname);
+    }
+  }
+
   AddValidationInConfigIdentification(worksheet: Excel.Worksheet) {
     let columnNames = worksheet.columns.map(column => column.header);
     for (let i=3; i<columnNames.length-1; i++) {
@@ -288,8 +295,8 @@ export class ExcelDataValidationHelper {
   }
 
   AddValidationInDcompConfigurationSheet(worksheet: Excel.Worksheet) {
-   
-      this.ApplyDataValidation(worksheet, 'list', this.GetCompBasis(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Basis');    
+
+      this.ApplyDataValidation(worksheet, 'list', this.GetCompBasis(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Basis');
       this.ApplyDataValidation(worksheet, 'list', this.GetCompMethod(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Method');
       this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Consider Qty');
       this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Basis Qty');
@@ -348,7 +355,7 @@ export class ExcelDataValidationHelper {
   }
   private GetSupportedClientList(): any[] {
     return ['"Infogenesis,Micros,Opera"'];
-  }  
+  }
   private GetCompBasis(): any[] {
     return ['"' + this.staticdata.CompBasis + '"'];
   }
