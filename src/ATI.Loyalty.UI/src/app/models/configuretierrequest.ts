@@ -1,5 +1,5 @@
 export class Configuretierrequest {
-    clubId:number;
+    ClubId:number;
     ClubActive:boolean;
     ClubName:string;
     ClubThreshold?:number;
@@ -17,7 +17,7 @@ export class PropertyClubConfiguration
     AutoDemote:boolean;
     DisplayExpiration:boolean;
     PrintExpirationDate:boolean;
-    ATITierID:string;
+    ATITierID:number;
     SecondarySystemCardLevel:string;
     SecondarySystemTierLevel:string;
     Extensions:any[]=[];
