@@ -1372,7 +1372,7 @@
       "isSelected": false,
       "list": [
         {
-          "sheetname": "ConfigureTier",
+          "sheetname": "Configure Tier",
           "order": 1,
           "apiurl": "/loyalty.propertyinfoapi/api/v1/PropertyInfo/clubranks",
           "excelheader": [
@@ -1444,7 +1444,7 @@
           ]
         },
         {
-          "sheetname": "ConfigureTierBonus",
+          "sheetname": "Configure Tier Bonus",
           "order": 2,
           "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo/clubranks/{clubId}/tierbonus",
           "excelheader": [
