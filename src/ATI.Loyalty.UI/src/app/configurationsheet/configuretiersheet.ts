@@ -9,7 +9,7 @@ export class Configuretiersheet extends Sheet{
   ProcessData(filterOrderFirstData: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest) {
     for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {
       if (filterOrderFirstData[index].Data[index1]['Add/Update'] != '' && filterOrderFirstData[index].Data[index1]['Add/Update'] == true) {
-        const isLargeNumber = (element1: any) => element1.Data.find((y: any) => y['Child Property'] != undefined);
+        const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.CONFIGURETIER;
         let indexget = bulkData.findIndex(isLargeNumber);
         let v1 = new BulkOperationRequest();
         const guid = crypto.randomUUID();
@@ -48,7 +48,7 @@ let propertyClubConfig:PropertyClubConfiguration= {
     let configureTierBody: Configuretierrequest = {
       ClubId: this.IsEmptyData(data.Id) ? 0 : data.Id,
       ClubName:data['Tier Name'],
-      ClubThreshold:data.Threshhold,
+      ClubThreshold:data.Threshold,
       PropertyClubConfig:propertyClubConfig,
       CreatedUpdatedBy:data.CreatedUpdatedBy,
       ClubActive:data.Active,
@@ -57,7 +57,10 @@ let propertyClubConfig:PropertyClubConfiguration= {
       }
     return configureTierBody;
   }
-
+  override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
+    let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.CONFIGURETIERCONCATENATESHEETNAME).list}
+    super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
+  }
   MapAPIResponse(dataJson: any):any {
     return this.CustomMap(dataJson, (f1: any) => ({
         Id:f1.clubId,
@@ -86,11 +89,6 @@ let propertyClubConfig:PropertyClubConfiguration= {
           }
         })
         worksheet.protect('', {});
-      }
-
-      override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
-        let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.CONFIGURETIERCONCATENATESHEETNAME).list}
-        super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
       }
       
       AddBlankRow(worksheet: Excel.Worksheet,datajson:any): void {
