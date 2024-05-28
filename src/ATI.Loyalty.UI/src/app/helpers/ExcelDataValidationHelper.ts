@@ -239,7 +239,7 @@ export class ExcelDataValidationHelper {
   addValidationForDcompMatrix(worksheet: Excel.Worksheet,columms: string[]) {
     for (let index = 0; index < columms.length; index++) {
       const worksheetcolname = columms[index];
-      this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", worksheetcolname);
+      this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), "Invalid input", worksheetcolname);
     }
   }
 
