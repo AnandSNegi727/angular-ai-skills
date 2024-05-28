@@ -45,9 +45,9 @@ export const Configuiconstant =
   DCOMPBUCKETCONFIGURATION:'Dcomp Bucket Configuration',
   OFFERTYPECONCATENATESHEETNAME:'Offer Type/Offer Sub Type',
   OFFERTYPESHEETNAME:'Offer Type',
-  OFFERSUBTYPESHEETNAME: 'Offer Sub Type',
-  ManageDcomp: 'Manage Discretionary comp',
-  CONFIGURETIER:'ConfigureTier',
-  CONFIGURETIERBONUS:'ConfigureTierBonus',
+    OFFERSUBTYPESHEETNAME: 'Offer Sub Type',
+    ManageDcomp: 'Manage Discretionary comp',
+  CONFIGURETIER:'Configure Tier',
+  CONFIGURETIERBONUS:'Configure Tier Bonus',
   CONFIGURETIERCONCATENATESHEETNAME:'Configure Tier/Configure Tier Bonus'
 }

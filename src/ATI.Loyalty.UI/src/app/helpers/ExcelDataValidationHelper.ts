@@ -236,6 +236,13 @@ export class ExcelDataValidationHelper {
     }
   }
 
+  addValidationForDcompMatrix(worksheet: Excel.Worksheet,columms: string[]) {
+    for (let index = 0; index < columms.length; index++) {
+      const worksheetcolname = columms[index];
+      this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), "Invalid input", worksheetcolname);
+    }
+  }
+
   AddValidationInConfigIdentification(worksheet: Excel.Worksheet) {
     let columnNames = worksheet.columns.map(column => column.header);
     for (let i=3; i<columnNames.length-1; i++) {
@@ -293,8 +300,8 @@ export class ExcelDataValidationHelper {
   }
 
   AddValidationInDcompConfigurationSheet(worksheet: Excel.Worksheet) {
-   
-      this.ApplyDataValidation(worksheet, 'list', this.GetCompBasis(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Basis');    
+
+      this.ApplyDataValidation(worksheet, 'list', this.GetCompBasis(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Basis');
       this.ApplyDataValidation(worksheet, 'list', this.GetCompMethod(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Method');
       this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Consider Qty');
       this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Basis Qty');
@@ -338,7 +345,10 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Invitation Only');
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Display Expiration');
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Print Expiration Date');
-    
+    this.ApplyDataValidation(worksheet, 'textLength', [0, 10], 'Max length is 10', 'ATI Tier ID', 'between');
+    this.ApplyDataValidation(worksheet, 'whole', [0, 2147483647], 'Invalid ATI Tier ID', 'ATI Tier ID', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [0, 25], 'Max length is 25', 'Secondary System Card Level', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [0, 25], 'Max length is 25', 'Secondary System Tier Level', 'between');
   }
 
   private GetTrueFalseFormula(): any[] {
@@ -350,7 +360,7 @@ export class ExcelDataValidationHelper {
   }
   private GetSupportedClientList(): any[] {
     return ['"Infogenesis,Micros,Opera"'];
-  }  
+  }
   private GetCompBasis(): any[] {
     return ['"' + this.staticdata.CompBasis + '"'];
   }
