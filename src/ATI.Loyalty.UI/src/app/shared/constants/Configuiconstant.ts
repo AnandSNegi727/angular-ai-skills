@@ -42,7 +42,7 @@ export const Configuiconstant =
   COMPREVENUEGROUPMAPPING: 'Comp Revenue Group Mapping',
   DCOMPMATRIX: 'Dcomp Matrix',
   DCompConfiguration: 'Dcomp Configuration',
-  DCOMPBUCKETCONFIGURATION:'Dcomp Bucket Configuration',
+  DCOMPBUCKETCONFIGURATION:'DComp Bucket Configuration',
   OFFERTYPECONCATENATESHEETNAME:'Offer Type/Offer Sub Type',
   OFFERTYPESHEETNAME:'Offer Type',
     OFFERSUBTYPESHEETNAME: 'Offer Sub Type',

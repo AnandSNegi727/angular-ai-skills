@@ -1196,7 +1196,7 @@
           ]
         },
         {
-          "sheetname": "Dcomp Bucket Configuration",
+          "sheetname": "DComp Bucket Configuration",
           "order": 2,
           "apiurl": "/api/v1/Dcomp/BucketConfig",
           "excelheader": [
