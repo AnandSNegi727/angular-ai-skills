@@ -252,6 +252,11 @@ export class ExcelDataValidationHelper {
     }
   }
 
+  AddValidationInDcompBucketConfig(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'list', this.GetCalculationType(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Calculation Type');
+    this.ApplyDataValidation(worksheet, 'list', this.GetCalculationBasis(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Calculation Basis');
+  }
+
   GetDecimalFormula(): any[] {
     return [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER]
   }
@@ -361,5 +366,11 @@ export class ExcelDataValidationHelper {
   }
   private GetCompMethod(): any[] {
     return ['"' + this.staticdata.CompMethod + '"'];
+  }
+  private GetCalculationBasis(): any[] {
+    return ['"' + this.staticdata.CalculationBasis + '"'];
+  }
+  private GetCalculationType(): any[] {
+    return ['"' + this.staticdata.CalculationType + '"'];
   }
 }

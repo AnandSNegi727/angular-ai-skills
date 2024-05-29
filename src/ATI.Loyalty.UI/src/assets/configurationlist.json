@@ -1074,7 +1074,7 @@
       "isSelected": false,
       "list": [
         {
-          "sheetname": "Dcomp Matrix",
+          "sheetname": "DComp Matrix",
           "order": 3,
           "apiurl": "/loyalty.backendapi/api/v1/Dcomp/Matrix",
           "excelheader": [
@@ -1153,7 +1153,7 @@
           ]
         },
         {
-          "sheetname": "Dcomp Configuration",
+          "sheetname": "DComp Configuration",
           "order": 2,
           "apiurl": "/loyalty.backendapi/api/v1/Dcomp/Param",
           "excelheader": [
@@ -1194,7 +1194,43 @@
               "key": "Error"
             }
           ]
+        },
+        {
+          "sheetname": "DComp Bucket Configuration",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi//api/v1/Dcomp/BucketConfig",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Bucket View",
+              "key": "Bucket View"
+            },
+            {
+              "header": "ADT Range Group",
+              "key": "ADT Range Group"
+            },
+            {
+              "header": "Calculation Basis",
+              "key": "Calculation Basis"
+            },
+            {
+              "header": "Calculation Type",
+              "key": "Calculation Type"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
+
       ]
     },
     {
