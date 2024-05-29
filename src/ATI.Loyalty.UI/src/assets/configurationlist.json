@@ -1198,7 +1198,7 @@
         {
           "sheetname": "DComp Bucket Configuration",
           "order": 2,
-          "apiurl": "/api/v1/Dcomp/BucketConfig",
+          "apiurl": "/loyalty.backendapi//api/v1/Dcomp/BucketConfig",
           "excelheader": [
             {
               "header": "Id",
