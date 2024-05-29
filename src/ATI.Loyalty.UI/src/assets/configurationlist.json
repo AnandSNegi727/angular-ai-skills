@@ -1074,7 +1074,7 @@
       "isSelected": false,
       "list": [
         {
-          "sheetname": "Dcomp Matrix",
+          "sheetname": "DComp Matrix",
           "order": 3,
           "apiurl": "/loyalty.backendapi/api/v1/Dcomp/Matrix",
           "excelheader": [
@@ -1153,7 +1153,7 @@
           ]
         },
         {
-          "sheetname": "Dcomp Configuration",
+          "sheetname": "DComp Configuration",
           "order": 2,
           "apiurl": "/loyalty.backendapi/api/v1/Dcomp/Param",
           "excelheader": [
