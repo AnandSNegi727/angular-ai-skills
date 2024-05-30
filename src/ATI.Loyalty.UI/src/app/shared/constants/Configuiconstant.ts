@@ -44,9 +44,12 @@ export const Configuiconstant =
   DCompConfiguration: 'Dcomp Configuration',
   OFFERTYPECONCATENATESHEETNAME:'Offer Type/Offer Sub Type',
   OFFERTYPESHEETNAME:'Offer Type',
-    OFFERSUBTYPESHEETNAME: 'Offer Sub Type',
-    ManageDcomp: 'Manage Discretionary comp',
+  OFFERSUBTYPESHEETNAME: 'Offer Sub Type',
+  ManageDcomp: 'Manage Discretionary comp',
   CONFIGURETIER:'Configure Tier',
   CONFIGURETIERBONUS:'Configure Tier Bonus',
-  CONFIGURETIERCONCATENATESHEETNAME:'Configure Tier/Configure Tier Bonus'
+  CONFIGURETIERCONCATENATESHEETNAME:'Configure Tier/Configure Tier Bonus',
+  PROGRAMTYPECONCATENATESHEETNAME : 'Program Type/Program Sub Type',
+  PROGRAMTYPESHEETNAME:'Program Type',
+  PROGRAMSUBTYPESHEETNAME: 'Program Sub Type'
 }

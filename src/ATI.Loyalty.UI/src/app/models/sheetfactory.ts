@@ -28,6 +28,8 @@ import { Offertype } from "../configurationsheet/offertype";
 import { ConfigureEnrolmentType } from "../configurationsheet/configure-enrollment-type";
 import { Configuretiersheet } from "../configurationsheet/configuretiersheet";
 import { Configuretierbonussheet } from "../configurationsheet/configuretierbonussheet";
+import { Programtype } from "../configurationsheet/programtype";
+import { Programsubtype } from "../configurationsheet/programsubtype";
 
 export class Sheetfactory {
   CresteSheetInstance(sheetname: string): Sheet {
@@ -116,6 +118,14 @@ export class Sheetfactory {
     else if(sheetname === Configuiconstant.CONFIGURETIERBONUS)
     {
       return new Configuretierbonussheet();
+    }
+    else if(sheetname === Configuiconstant.PROGRAMTYPESHEETNAME)
+    {
+       return new Programtype();
+    }    
+    else if(sheetname === Configuiconstant.PROGRAMSUBTYPESHEETNAME)
+    {
+       return new Programsubtype();
     }
     else{
       throw new Error('Invalid sheet type');
