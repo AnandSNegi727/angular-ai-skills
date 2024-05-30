@@ -1599,6 +1599,72 @@
               "key": "Error"
             }
           ]
+        }        
+      ]
+    },
+    {
+      "name": "Program Type/Program Sub Type",
+      "value": "Program Type/Program Sub Type",
+      "sheetname": "Program Type/Program Sub Type",
+      "isSelected": false,
+      "list": [
+        {
+          "sheetname": "Program Type",
+          "order": 1,
+          "apiurl": "/loyalty.marketingapi/api/v1/programtype?IncludeInactive=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },        
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
+        {
+          "sheetname": "Program Sub Type",
+          "order": 2,
+          "apiurl": "/loyalty.marketingapi/api/v1/programtype/subtype",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },            
+            {
+              "header": "Program Name",
+              "key": "ProgramName"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
       ]
     },

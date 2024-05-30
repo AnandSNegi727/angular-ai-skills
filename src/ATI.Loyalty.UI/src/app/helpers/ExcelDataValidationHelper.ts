@@ -395,6 +395,10 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [1, 10], 'Max 10 characters allowed', 'Code', 'between');
   }
 
+  AddvalidationInProgramTypeSheet(worksheet: Excel.Worksheet) {    
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 30], 'Max 30 characters allowed', 'Name', 'between');    
+  }
+
   AddvalidationInOfferSubTypeSheet(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'textLength', [1, 30], 'Max 30 characters allowed', 'OfferTypeName', 'between');
     this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Name', 'between');

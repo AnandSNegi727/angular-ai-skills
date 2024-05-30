@@ -31,6 +31,8 @@ import { Configuretierbonussheet } from "../configurationsheet/configuretierbonu
 import { EnrollmentOther } from "../configurationsheet/enrollment-other";
 import { AdtRangeGroup } from "../configurationsheet/adtrangegroup";
 import { AdtRangeName } from "../configurationsheet/adtrangename";
+import { Programtype } from "../configurationsheet/programtype";
+import { Programsubtype } from "../configurationsheet/programsubtype";
 import { DCompBucketConfiguration } from "../configurationsheet/DCompBucketConfiguration";
 
 
@@ -132,9 +134,16 @@ export class Sheetfactory {
     else if (sheetname === Configuiconstant.CONFIGUREENROLLMENTOTHER) {
       return new EnrollmentOther();
     }
-    else {
-      throw new Error('Invalid sheet type');
+    else if(sheetname === Configuiconstant.PROGRAMTYPESHEETNAME)
+    {
+        return new Programtype();
+    }    
+    else if(sheetname === Configuiconstant.PROGRAMSUBTYPESHEETNAME)
+    {
+        return new Programsubtype();
     }
-
+    else {    
+      throw new Error('Invalid sheet type');
+    }  
   }
 }

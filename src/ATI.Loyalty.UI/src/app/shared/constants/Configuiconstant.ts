@@ -45,12 +45,15 @@ export const Configuiconstant =
   DCOMPBUCKETCONFIGURATION:'DComp Bucket Configuration',
   OFFERTYPECONCATENATESHEETNAME:'Offer Type/Offer Sub Type',
   OFFERTYPESHEETNAME:'Offer Type',
-    OFFERSUBTYPESHEETNAME: 'Offer Sub Type',
-    ManageDcomp: 'Manage Discretionary comp',
+  OFFERSUBTYPESHEETNAME: 'Offer Sub Type',
+  ManageDcomp: 'Manage Discretionary comp',
   CONFIGURETIER:'Configure Tier',
   CONFIGURETIERBONUS:'Configure Tier Bonus',
-    CONFIGURETIERCONCATENATESHEETNAME: 'Configure Tier/Configure Tier Bonus',
-  CONFIGUREENROLLMENTOTHER: 'Configure Enrollment Other'
+  CONFIGURETIERCONCATENATESHEETNAME: 'Configure Tier/Configure Tier Bonus',
+  CONFIGUREENROLLMENTOTHER: 'Configure Enrollment Other',
   ADTRANGEGROUPSHEETNAME: 'ADT Range Group',
-  ADTRANGENAMESHEETNAME: 'ADT Range Name',
+  ADTRANGENAMESHEETNAME: 'ADT Range Name',  
+  PROGRAMTYPECONCATENATESHEETNAME : 'Program Type/Program Sub Type',
+  PROGRAMTYPESHEETNAME:'Program Type',
+  PROGRAMSUBTYPESHEETNAME: 'Program Sub Type'
 }
