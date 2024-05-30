@@ -23,13 +23,15 @@ import { ConfigureDuplicateCriteria } from "../configurationsheet/configure-dupl
 import { Comprevenuegroupmapping } from "../configurationsheet/comprevenuegroupmapping";
 import { Dcompmatrix } from "../configurationsheet/dcompmatrix";
 import { DcompConfiguration } from "../configurationsheet/dcomp-configuration";
-import { DCompBucketConfiguration } from "../configurationsheet/DCompBucketConfiguration"
 import { Offersubtype } from "../configurationsheet/offersubtype";
 import { Offertype } from "../configurationsheet/offertype";
 import { ConfigureEnrolmentType } from "../configurationsheet/configure-enrollment-type";
 import { Configuretiersheet } from "../configurationsheet/configuretiersheet";
 import { Configuretierbonussheet } from "../configurationsheet/configuretierbonussheet";
 import { EnrollmentOther } from "../configurationsheet/enrollment-other";
+import { AdtRangeGroup } from "../configurationsheet/adtrangegroup";
+import { AdtRangeName } from "../configurationsheet/adtrangename";
+import { DCompBucketConfiguration } from "../configurationsheet/DCompBucketConfiguration";
 
 
 export class Sheetfactory {
@@ -120,7 +122,13 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.DCOMPBUCKETCONFIGURATION) {
       return new DCompBucketConfiguration();
-    }   
+    }
+    else if (sheetname === Configuiconstant.ADTRANGEGROUPSHEETNAME) {
+      return new AdtRangeGroup();
+    }
+    else if (sheetname === Configuiconstant.ADTRANGENAMESHEETNAME) {
+      return new AdtRangeName();
+    } 
     else if (sheetname === Configuiconstant.CONFIGUREENROLLMENTOTHER) {
       return new EnrollmentOther();
     }

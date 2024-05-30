@@ -1198,7 +1198,7 @@
         {
           "sheetname": "DComp Bucket Configuration",
           "order": 2,
-          "apiurl": "/loyalty.backendapi//api/v1/Dcomp/BucketConfig",
+          "apiurl": "/loyalty.backendapi/api/v1/Dcomp/BucketConfig",
           "excelheader": [
             {
               "header": "Id",
@@ -1223,6 +1223,80 @@
             {
               "header": "Calculation Type",
               "key": "Calculation Type"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
+        {
+          "sheetname": "ADT Range Group",
+          "order": 1,
+          "apiurl": "/loyalty.backendapi/api/v1/ADTLevel",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "ADT Range Group",
+              "key": "ADT Range Group"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
+        {
+          "sheetname": "ADT Range Name",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi/api/v1/ADTLevel/GetAllADTRangeName",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "ADTRangeGroupID",
+              "key": "ADTRangeGroupID"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "ADT Range Group",
+              "key": "ADT Range Group"
+            },
+            {
+              "header": "ADT Range Name",
+              "key": "ADT Range Name"
+            },
+            {
+              "header": "ADT Range Description",
+              "key": "ADT Range Description"
+            },
+            {
+              "header": "Minimum ADT Range",
+              "key": "Minimum ADT Range"
+            },
+            {
+              "header": "Maximum ADT Range",
+              "key": "Maximum ADT Range"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
             },
             {
               "header": "Error",
