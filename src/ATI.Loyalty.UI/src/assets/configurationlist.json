@@ -1601,6 +1601,42 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Configure Enrollment Other",
+      "value": "Configure Enrollment Other",
+      "sheetname": "Configure Enrollment Other",
+      "order": 1,
+      "apiurl": "/loyalty.backendapi/api/v1/MetaData/EnrollmentOtherConfiguration",
+      "isSelected": false,
+      "excelheader": [
+        {
+          "header": "Id",
+          "key": "Id"
+
+        },
+        {
+          "header": "Add/Update",
+          "key": "Add/Update"
+        },
+        {
+          "header": "Enrollment Configuration",
+          "key": "Enrollment Configuration"
+
+        },
+        {
+          "header": "Value",
+          "key": "Value"
+        },
+        {
+          "header": "Action",
+          "key": "Action"
+        },
+        {
+          "header": "Error",
+          "key": "Error"
+        }
+      ]
     }
   ]
 }

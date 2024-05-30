@@ -28,6 +28,7 @@ import { Offertype } from "../configurationsheet/offertype";
 import { ConfigureEnrolmentType } from "../configurationsheet/configure-enrollment-type";
 import { Configuretiersheet } from "../configurationsheet/configuretiersheet";
 import { Configuretierbonussheet } from "../configurationsheet/configuretierbonussheet";
+import { EnrollmentOther } from "../configurationsheet/enrollment-other";
 import { AdtRangeGroup } from "../configurationsheet/adtrangegroup";
 import { AdtRangeName } from "../configurationsheet/adtrangename";
 import { DCompBucketConfiguration } from "../configurationsheet/DCompBucketConfiguration";
@@ -95,30 +96,28 @@ export class Sheetfactory {
     else if (sheetname === Configuiconstant.CONFIGUREDUPLICATECRITERIA) {
       return new ConfigureDuplicateCriteria();
     }
-    else if(sheetname === Configuiconstant.COMPREVENUEGROUPMAPPING){
+    else if (sheetname === Configuiconstant.COMPREVENUEGROUPMAPPING) {
       return new Comprevenuegroupmapping();
     }
-    else if(sheetname === Configuiconstant.DCOMPMATRIX){
+    else if (sheetname === Configuiconstant.DCOMPMATRIX) {
       return new Dcompmatrix();
     }
-    else if(sheetname === Configuiconstant.DCompConfiguration){
+    else if (sheetname === Configuiconstant.DCompConfiguration) {
       return new DcompConfiguration();
     }
-    else if(sheetname === Configuiconstant.OFFERTYPESHEETNAME){
+    else if (sheetname === Configuiconstant.OFFERTYPESHEETNAME) {
       return new Offertype();
     }
     else if (sheetname === Configuiconstant.CONFIGUREENROLLMENTTYPE) {
       return new ConfigureEnrolmentType();
     }
-    else if(sheetname === Configuiconstant.OFFERSUBTYPESHEETNAME){
+    else if (sheetname === Configuiconstant.OFFERSUBTYPESHEETNAME) {
       return new Offersubtype();
     }
-    else if(sheetname === Configuiconstant.CONFIGURETIER)
-    {
+    else if (sheetname === Configuiconstant.CONFIGURETIER) {
       return new Configuretiersheet();
     }
-    else if(sheetname === Configuiconstant.CONFIGURETIERBONUS)
-    {
+    else if (sheetname === Configuiconstant.CONFIGURETIERBONUS) {
       return new Configuretierbonussheet();
     }
     else if (sheetname === Configuiconstant.DCOMPBUCKETCONFIGURATION) {
@@ -129,8 +128,11 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.ADTRANGENAMESHEETNAME) {
       return new AdtRangeName();
+    } 
+    else if (sheetname === Configuiconstant.CONFIGUREENROLLMENTOTHER) {
+      return new EnrollmentOther();
     }
-    else{
+    else {
       throw new Error('Invalid sheet type');
     }
 

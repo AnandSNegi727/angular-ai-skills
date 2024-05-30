@@ -36,8 +36,8 @@ export class ExcelDataValidationHelper {
               allowBlank: false,
               formulae: formula,
               error: error,
-              errorStyle : "error",
-              errorTitle : "Error",
+              errorStyle: "error",
+              errorTitle: "Error",
               showErrorMessage: true,
             };
           }
@@ -107,6 +107,20 @@ export class ExcelDataValidationHelper {
         }
       }
     });
+
+    if (worksheet.name === Configuiconstant.CONFIGUREENROLLMENTOTHER) {
+      worksheet.getRow(7).font = { bold: true };
+      worksheet.getRow(10).font = { bold: true };
+      worksheet.eachColumnKey((x: Excel.Column, ind: number) => {
+        if (x.key === 'Enrollment Configuration') {
+          x.width = 65;
+        }
+        else if (x.key === 'Value') {
+          x.width = 20;
+        }
+      });
+    }
+
     //Hiding id column in excel
     worksheet.getColumn(1).hidden = true;
 
@@ -189,6 +203,64 @@ export class ExcelDataValidationHelper {
   addvalidationforDuplicateCriteria(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Duplicate Criteria');
   }
+  addvalidationinenrollmentother(worksheet: Excel.Worksheet) {
+    worksheet.getCell('D2').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: this.GetTrueFalseFormula()
+    };
+    worksheet.getCell('D3').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: this.GetTrueFalseFormula()
+    };
+    worksheet.getCell('D4').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: this.GetTrueFalseFormula()
+    };
+    worksheet.getCell('D5').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: this.GetTrueFalseFormula()
+    };
+    worksheet.getCell('D9').dataValidation = {
+      type: 'whole',
+      allowBlank: true,
+      formulae: this.GetDecimalFormula(),
+      error: 'Invalid value',
+      errorStyle: "error",
+      errorTitle: "Error",
+      showErrorMessage: true,
+    };
+    worksheet.getCell('E6').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: this.GetTrueFalseFormula()
+    };
+    for (let index = 11; index < Configuiconstant.DEFAULTBLANKROWCOUNT; index++) {
+      worksheet.getCell('D'+index+'').dataValidation = {
+        type: 'whole',
+        allowBlank: true,
+        formulae: this.GetDecimalFormula(),
+        error: 'Invalid value',
+        errorStyle: "error",
+        errorTitle: "Error",
+        showErrorMessage: true,
+      };
+      worksheet.getCell('E'+index+'').dataValidation = {
+        type: 'list',
+        allowBlank: true,
+        formulae: this.GetTrueFalseFormula(),
+        error: 'Invalid value',
+        errorStyle: "error",
+        errorTitle: "Error",
+        showErrorMessage: true,
+      };
+    }
+
+
+  }
   addvalidationinenrollmentdefault(worksheet: Excel.Worksheet) {
     //Apply validation cell wise not columns wise
     worksheet.getCell('D2').dataValidation = {
@@ -238,14 +310,14 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), 'Maximum adjustment is invalid', 'Maximum adjustment', 'between');
   }
 
-  addvalidationforTrueFalseColumn(worksheet: Excel.Worksheet,columms: string[]) {
+  addvalidationforTrueFalseColumn(worksheet: Excel.Worksheet, columms: string[]) {
     for (let index = 0; index < columms.length; index++) {
       const worksheetcolname = columms[index];
       this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, worksheetcolname);
     }
   }
 
-  addValidationForDcompMatrix(worksheet: Excel.Worksheet,columms: string[]) {
+  addValidationForDcompMatrix(worksheet: Excel.Worksheet, columms: string[]) {
     for (let index = 0; index < columms.length; index++) {
       const worksheetcolname = columms[index];
       this.ApplyDataValidation(worksheet, 'decimal', this.GetDecimalFormula(), "Invalid input", worksheetcolname);
@@ -254,7 +326,7 @@ export class ExcelDataValidationHelper {
 
   AddValidationInConfigIdentification(worksheet: Excel.Worksheet) {
     let columnNames = worksheet.columns.map(column => column.header);
-    for (let i=3; i<columnNames.length-1; i++) {
+    for (let i = 3; i < columnNames.length - 1; i++) {
       if (columnNames[i] != null && columnNames[i] !== undefined) {
         this.ApplyDataValidation(worksheet, 'list', ['"' + this.staticdata.ConfigIdentificationOptionsList + '"'], Configuiconstant.LISTDATAVALIDATIONERROR, (columnNames[i] as string) ?? '');
       }
@@ -302,19 +374,19 @@ export class ExcelDataValidationHelper {
       this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, boolFields[index]);
     }
     let numericFields: any[] = ['Maximum Limit Per Transaction', 'Maximum Limit Per User Per Gaming Day',
-    'Maximum Limit Per Guest Per Gaming Day', 'Maximum Limit For Negative Comp Issuance'];
-        for (let index = 0; index < numericFields.length; index++) {
+      'Maximum Limit Per Guest Per Gaming Day', 'Maximum Limit For Negative Comp Issuance'];
+    for (let index = 0; index < numericFields.length; index++) {
       this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), "Invalid input", numericFields[index]);
     }
   }
 
   AddValidationInDcompConfigurationSheet(worksheet: Excel.Worksheet) {
 
-      this.ApplyDataValidation(worksheet, 'list', this.GetCompBasis(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Basis');
-      this.ApplyDataValidation(worksheet, 'list', this.GetCompMethod(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Method');
-      this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Consider Qty');
-      this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Basis Qty');
-      this.ApplyDataValidation(worksheet, 'textLength', [2], 'Allowed 2 char', 'Property Code', 'equal');
+    this.ApplyDataValidation(worksheet, 'list', this.GetCompBasis(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Basis');
+    this.ApplyDataValidation(worksheet, 'list', this.GetCompMethod(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Comp Method');
+    this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Consider Qty');
+    this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Basis Qty');
+    this.ApplyDataValidation(worksheet, 'textLength', [2], 'Allowed 2 char', 'Property Code', 'equal');
   }
 
   AddvalidationInOfferTypeSheet(worksheet: Excel.Worksheet) {
@@ -341,8 +413,7 @@ export class ExcelDataValidationHelper {
     }
   }
 
-  AddvalidationInConfigureTierSheet(worksheet: Excel.Worksheet)
-  {
+  AddvalidationInConfigureTierSheet(worksheet: Excel.Worksheet) {
     let columnNames = worksheet.columns.map(column => column.header);
     this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max length is 50', 'Tier Name', 'between');
     this.ApplyDataValidation(worksheet, 'whole', [0, 999999999], 'Invalid Threshold', 'Threshold', 'between');
