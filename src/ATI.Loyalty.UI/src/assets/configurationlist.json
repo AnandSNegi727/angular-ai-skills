@@ -1611,7 +1611,7 @@
         {
           "sheetname": "Program Type",
           "order": 1,
-          "apiurl": "/api/v1/programtype?IncludeInactive=true",
+          "apiurl": "/loyalty.marketingapi/api/v1/programtype?IncludeInactive=true",
           "excelheader": [
             {
               "header": "Id",
@@ -1638,7 +1638,7 @@
         {
           "sheetname": "Program Sub Type",
           "order": 2,
-          "apiurl": "/api/v1/programtype/subtype",
+          "apiurl": "/loyalty.marketingapi/api/v1/programtype/subtype",
           "excelheader": [
             {
               "header": "Id",
