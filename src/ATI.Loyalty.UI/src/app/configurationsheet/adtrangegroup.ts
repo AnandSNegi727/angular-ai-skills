@@ -19,7 +19,7 @@ export class AdtRangeGroup extends Sheet {
   }
 
   override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
-    let exclelist: any = { configurations: confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.ADTRANGECONCATENATESHEETNAME).list }
+    let exclelist: any = { configurations: confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.ManageDcomp).list }
     super.AddColumnInSheet(iserror, worksheet, exclelist, sheetname);
   }
 

@@ -24,7 +24,6 @@ export class AdtRangeName extends Sheet {
         v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}ADTLevel${urlextension}`;
         v1.Body = this.GetADTRangeGroupData(bulkData[index].Data[index1], guid, bulkData);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
-        console.log("adtrangegroup:", v1);
         bulkRequest.Requests.push(v1);
       }
     }
@@ -39,8 +38,8 @@ export class AdtRangeName extends Sheet {
             ADTLevelID: this.IsEmptyData(x['Id']) ? 0 : x['Id'],
             ADTLevelName: x['ADT Range Name'],
             ADTLevelDesc: x['ADT Range Description'],
-            ADTMin: x['Minimum ADT Range'],
-            ADTMax: x['Maximum ADT Range'],
+            ADTMin: this.IsEmptyData(x['Minimum ADT Range']) ? 0 : x['Minimum ADT Range'],
+            ADTMax: this.IsEmptyData(x['Maximum ADT Range']) ? 0 : x['Maximum ADT Range'],
             Active: x['Active'],
             Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
           });
@@ -54,8 +53,8 @@ export class AdtRangeName extends Sheet {
             ADTLevelID: this.IsEmptyData(x['Id']) ? 0 : x['Id'],
             ADTLevelName: x['ADT Range Name'],
             ADTLevelDesc: x['ADT Range Description'],
-            ADTMin: x['Minimum ADT Range'],
-            ADTMax: x['Maximum ADT Range'],
+            ADTMin: this.IsEmptyData(x['Minimum ADT Range']) ? 0 : x['Minimum ADT Range'],
+            ADTMax: this.IsEmptyData(x['Maximum ADT Range']) ? 0 : x['Maximum ADT Range'],
             Active: x['Active'],
             Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
           });
@@ -65,8 +64,8 @@ export class AdtRangeName extends Sheet {
             ADTLevelID: this.IsEmptyData(x['Id']) ? 0 : x['Id'],
             ADTLevelName: x['ADT Range Name'],
             ADTLevelDesc: x['ADT Range Description'],
-            ADTMin: x['Minimum ADT Range'],
-            ADTMax: x['Maximum ADT Range'],
+            ADTMin: this.IsEmptyData(x['Minimum ADT Range']) ? 0 : x['Minimum ADT Range'],
+            ADTMax: this.IsEmptyData(x['Maximum ADT Range']) ? 0 : x['Maximum ADT Range'],
             Active: x['Active'],
             Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
           });
@@ -97,7 +96,7 @@ export class AdtRangeName extends Sheet {
   }
 
   override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
-    let exclelist: any = { configurations: confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.ADTRANGECONCATENATESHEETNAME).list }
+    let exclelist: any = { configurations: confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.ManageDcomp).list }
     super.AddColumnInSheet(iserror, worksheet, exclelist, sheetname);
   }
 
