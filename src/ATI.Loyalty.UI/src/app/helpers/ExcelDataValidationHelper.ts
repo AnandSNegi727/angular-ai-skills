@@ -97,6 +97,15 @@ export class ExcelDataValidationHelper {
       if (x.key === 'Configure Enrollment Defaults') {
         x.width = 33;
       }
+
+      if (worksheet.name == Configuiconstant.COMPITEMSHEETNAME) {
+        if (x.key === 'Comp Item') {
+          x.width = 40;
+        }
+        if (x.key === 'Outlet Name') {
+          x.width = 25;
+        }
+      }
     });
     //Hiding id column in excel
     worksheet.getColumn(1).hidden = true;
