@@ -1260,7 +1260,7 @@
         {
           "sheetname": "ADT Range Name",
           "order": 2,
-          "apiurl": "/loyalty.backendapi/api/v1/ADTLevel/GetAllADTRangeName",
+          "apiurl": "/loyalty.backendapi/api/v1/ADTLevel/ADTRange",
           "excelheader": [
             {
               "header": "Id",
