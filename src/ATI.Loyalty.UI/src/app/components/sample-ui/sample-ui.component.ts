@@ -193,7 +193,7 @@ export class SampleUiComponent {
   private filterAddUpdateCol(item: any) {
     try {
       let invalidEntries = 0;
-      if (item[Configuiconstant.EXCELFIRSTCOLNAME].length == 0) {
+      if (item[Configuiconstant.EXCELFIRSTCOLNAME]==undefined || item[Configuiconstant.EXCELFIRSTCOLNAME]==null){
         invalidEntries++;
         return false;
       }

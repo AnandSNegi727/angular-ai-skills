@@ -108,7 +108,8 @@ export class ExcelDataValidationHelper {
       }
     });
 
-    if (worksheet.name === Configuiconstant.CONFIGUREENROLLMENTOTHER) {
+    if (worksheet.name === Configuiconstant.CONFIGUREENROLLMENTOTHER || worksheet.name ===Configuiconstant.CONFIGUREENROLLMENTOTHER+'(E)') {
+      worksheet.getColumnKey('OldValue').hidden = true;
       worksheet.getRow(7).font = { bold: true };
       worksheet.getRow(10).font = { bold: true };
       worksheet.eachColumnKey((x: Excel.Column, ind: number) => {
@@ -248,6 +249,11 @@ export class ExcelDataValidationHelper {
         errorTitle: "Error",
         showErrorMessage: true,
       };
+
+      worksheet.getCell('D'+index+'').alignment={horizontal:'left'}
+      worksheet.getCell('B'+index+'').alignment={horizontal:'left'}
+      worksheet.getCell('E'+index+'').alignment={horizontal:'left'}
+
       worksheet.getCell('E'+index+'').dataValidation = {
         type: 'list',
         allowBlank: true,
@@ -257,9 +263,25 @@ export class ExcelDataValidationHelper {
         errorTitle: "Error",
         showErrorMessage: true,
       };
+      worksheet.getCell('B'+index+'').dataValidation = {
+        type: 'list',
+        allowBlank: true,
+        formulae: this.GetTrueFalseFormula(),
+        error: 'Invalid value',
+        errorStyle: "error",
+        errorTitle: "Error",
+        showErrorMessage: true,
+      };
     }
+    worksheet.getCell('C8').dataValidation = {
+      type: 'list',
+      allowBlank: true,
+      formulae: this.GetOptionList()
+    };
 
-
+  }
+  GetOptionList(): any[] {
+    return ['"' + this.staticdata.EnrollmentOtherConfigOption + '"'];
   }
   addvalidationinenrollmentdefault(worksheet: Excel.Worksheet) {
     //Apply validation cell wise not columns wise
