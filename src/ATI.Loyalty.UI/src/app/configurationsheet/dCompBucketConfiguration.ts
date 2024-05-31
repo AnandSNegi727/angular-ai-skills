@@ -58,7 +58,8 @@ export class DCompBucketConfiguration extends Sheet {
       BucketViewDisplayName: data['Bucket View'],
       ADTRangeGroupName: data['ADT Range Group'],
       CalculationBasis: this.mapImportedData(data['Calculation Basis']),
-      CalculationType: this.mapImportedData(data['Calculation Type'])
+      CalculationType: this.mapImportedData(data['Calculation Type']),
+      Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
     };
     return result;
   }
