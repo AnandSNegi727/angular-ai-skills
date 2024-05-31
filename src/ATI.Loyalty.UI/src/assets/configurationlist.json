@@ -1699,6 +1699,10 @@
           "key": "Action"
         },
         {
+          "header": "OldValue",
+          "key": "OldValue"
+        },
+        {
           "header": "Error",
           "key": "Error"
         }
