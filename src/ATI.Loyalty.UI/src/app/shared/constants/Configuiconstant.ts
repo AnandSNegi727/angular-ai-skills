@@ -52,8 +52,9 @@ export const Configuiconstant =
   CONFIGURETIERCONCATENATESHEETNAME: 'Configure Tier/Configure Tier Bonus',
   CONFIGUREENROLLMENTOTHER: 'Configure Enrollment Other',
   ADTRANGEGROUPSHEETNAME: 'ADT Range Group',
-  ADTRANGENAMESHEETNAME: 'ADT Range Name',  
+  ADTRANGENAMESHEETNAME: 'ADT Range Name',
   PROGRAMTYPECONCATENATESHEETNAME : 'Program Type/Program Sub Type',
   PROGRAMTYPESHEETNAME:'Program Type',
-  PROGRAMSUBTYPESHEETNAME: 'Program Sub Type'
+  PROGRAMSUBTYPESHEETNAME: 'Program Sub Type',
+  ACTIONCOLNAME: 'Action',
 }

@@ -5,7 +5,7 @@ import { BulkOperationRequest, BulkRequest, HttpMethod } from '../models/bulk-re
 import { Sheet } from '../abstraction/sheet';
 export class EnrollmentOther extends Sheet {
 
-  override ProcessData(datajsonfilter: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest): void {    
+  override ProcessData(datajsonfilter: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest): void {
     let request: any;
     let propertyageexceptionindex: number = 9;
     let postdataindex: number = 8;
@@ -31,7 +31,7 @@ export class EnrollmentOther extends Sheet {
             age: datajsonfilter[index].Data.length > 8 ? this.IsEmptyData(datajsonfilter[0].Data[index2]['Value']) ? 0 : datajsonfilter[0].Data[index2]['Value'] :
               datajsonfilter[0].Data[index2]['Id'] == undefined ? this.IsEmptyData(datajsonfilter[0].Data[index2]['Value']) ? 0 : datajsonfilter[0].Data[index2]['Value'] :
                 this.IsEmptyData(JSON.parse(datajsonfilter[0].Data[index2]['OldValue']).Age) ? 0 : JSON.parse(datajsonfilter[0].Data[index2]['OldValue']).Age,
-            active: this.IsEmptyData(datajsonfilter[0].Data[index2]['Action']) ? false : datajsonfilter[0].Data[index2]['Action'],
+            active: this.IsEmptyData(datajsonfilter[0].Data[index2][Configuiconstant.ACTIONCOLNAME]) ? false : datajsonfilter[0].Data[index2][Configuiconstant.ACTIONCOLNAME],
             Extensions: [{ "name": "UniqueIdentifier", "value": guildidnew }]
           }
           )
