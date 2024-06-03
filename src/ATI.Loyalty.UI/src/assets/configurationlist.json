@@ -1392,7 +1392,7 @@
               "header": "Threshold",
               "key": "Threshold"
             },
-            
+
             {
               "header": "ATI Tier ID",
               "key": "ATI Tier ID"
@@ -1481,8 +1481,8 @@
               "key": "GamingDays"
             },
             {
-              "header": "Is Delete",
-              "key": "Is Delete"
+              "header": "Active",
+              "key": "Active"
             },
             {
               "header": "Error",

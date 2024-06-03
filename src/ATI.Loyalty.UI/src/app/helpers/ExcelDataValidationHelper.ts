@@ -346,6 +346,17 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [0, 25], 'Max length is 25', 'Secondary System Tier Level', 'between');
   }
 
+  AddvalidationInConfigureTierBonusSheet(worksheet: Excel.Worksheet)
+  {
+    let columnNames = worksheet.columns.map(column => column.header);
+    this.ApplyDataValidation(worksheet, 'whole', [1, 999999999], 'Bonus', 'Bonus', 'between');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'NoExpiration');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Add/Update');
+    this.ApplyDataValidation(worksheet, 'whole', [1, 999999], 'GamingDays', 'GamingDays', 'between');
+
+  }
+
   private GetTrueFalseFormula(): any[] {
     return ['"TRUE,FALSE"'];
   }

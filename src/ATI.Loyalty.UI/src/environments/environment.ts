@@ -29,12 +29,13 @@ export const environment = {
   isSideNav: true,
   language: localStorage.getItem('language') || 'en-US',
   token:'',
-  web_api_url:'https://loyalty.dev15v2.dev.local',
+  web_api_url:'https://loyalty.sit15v2.dev.local',
   web_api_version:'v1',
-  web_propertyeapi_url:'/loyalty.propertyinfoapi/api/v1/',
+  web_propertyeapi_url:'/api/v1/',
   web_backendeapi_url:'/loyalty.backendapi/api/v1/',
-  web_marketingapi_url:'/loyalty.marketingapi/api/v1/',
-  web_managementapi_url:'/loyalty.bucketmanagementapi/api/v1/'
+  web_marketingapi_url:'/api/v1/',
+  web_managementapi_url:'/loyalty.bucketmanagementapi/api/v1/',
+  propertyCode:'PS'
 };
 
 /*
