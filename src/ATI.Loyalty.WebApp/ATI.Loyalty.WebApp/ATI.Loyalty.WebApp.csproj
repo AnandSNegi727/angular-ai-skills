@@ -743,6 +743,7 @@
     <Content Include="JS\Bootstrap\Popper.js" />
     <Content Include="JS\jquery-ui.css" />
     <Content Include="JS\jquery-ui.js" />
+    <Content Include="JS\jquery.js" />
     <Content Include="JS\select2.full.min.js" />
     <Content Include="JS\select2.multi-checkboxes.js" />
     <Content Include="LinkEncoreAccount_Popup.aspx" />

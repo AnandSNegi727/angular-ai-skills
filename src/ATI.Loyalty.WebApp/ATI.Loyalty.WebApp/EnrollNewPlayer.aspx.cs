@@ -5193,6 +5193,7 @@ namespace ATI.Loyalty.WebApp
                     lblSSNRequired.Visible = pnlSSN.Visible && this.IsSSNTextEnabled(considerRequired: true);
                     bool isSSNTextShouldBeEnabled = this.IsSSNTextEnabled();
                     txtSSN.Enabled = isSSNTextShouldBeEnabled;
+                    spanOpenIcon.Visible = isSSNTextShouldBeEnabled;
                     if (isSSNTextShouldBeEnabled)
                     {
                         if (Request.QueryString.AllKeys.Contains(MODE) && Request.QueryString[MODE] == EDIT)
