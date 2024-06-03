@@ -17,7 +17,7 @@ export class Programtype extends Sheet {
           programTypeCollection.push({
             id: this.IsEmptyData(data.Id) ? 0 : data.Id,
             name: this.IsEmptyData(data['Name'])?'':data['Name'].toString(),            
-            active:this.IsEmptyData(data['Active']) ?false : data['Active'],
+            active:this.IsEmptyData(data['Active']) ? 0 : data['Active'] ? 1 : 0,
             Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
           });
 

@@ -7,17 +7,17 @@ import { environment } from "src/environments/environment";
 
 export class Programsubtype extends Sheet {
     ProcessData(filterSecondOrderData: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest): void {
-      let programTypeCollection:any[]=[]
+      let programSubTypeCollection:any[]=[]
       for (let index1 = 0; index1 < filterSecondOrderData[index].Data.length; index1++) {
         if (filterSecondOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
           const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.PROGRAMSUBTYPESHEETNAME;
           let indexget = bulkData.findIndex(isLargeNumber);
           const guid = crypto.randomUUID();
           let data=filterSecondOrderData[index].Data[index1];
-          programTypeCollection.push({
+          programSubTypeCollection.push({
             id: this.IsEmptyData(data.Id) ? 0 : data.Id,
             name: this.IsEmptyData(data['Name'])?'':data['Name'].toString(),
-            programname: this.IsEmptyData(data['programname'])?'':data['programname'].toString(),            
+            programName: this.IsEmptyData(data['Program Name'])?'':data['Program Name'].toString(),            
             active:this.IsEmptyData(data['Active']) ?false : data['Active'],
             Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
           });
@@ -33,7 +33,7 @@ export class Programsubtype extends Sheet {
       v1.Headers = { 'UserId': '1' };
       v1.Method = HttpMethod[HttpMethod.Patch];
       v1.Url =`${environment.web_api_url}${environment.web_marketingapi_url}programtype/subtype/bulk`;
-      v1.Body = programTypeCollection;
+      v1.Body = programSubTypeCollection;
       bulkRequest.Requests.push(v1);
 
     }
@@ -52,7 +52,7 @@ export class Programsubtype extends Sheet {
       }
 
     ApplyValidation(worksheet: Worksheet): void {
-        this.exhelper.AddvalidationInProgramTypeSheet(worksheet);
+        this.exhelper.AddvalidationInProgramSubTypeSheet(worksheet);
         worksheet.eachColumnKey((x: Excel.Column) => {
             if (x.key != 'Id') {
               x.protection = { locked: false }
