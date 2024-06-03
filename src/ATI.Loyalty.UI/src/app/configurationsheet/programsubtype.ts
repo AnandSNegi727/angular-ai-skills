@@ -40,7 +40,7 @@ export class Programsubtype extends Sheet {
     AddBlankRow(worksheet: Worksheet, datajson: any): void {
         worksheet.addRows(datajson);
         worksheet.addRow({
-          Id: '', 'Add/Update': '', 'Name': '', 'ProgramName': '','Active': ''
+          Id: '', 'Add/Update': '', 'Name': '', 'Program Name': '','Active': ''
         });
         const lastRow: any = worksheet.lastRow?.number
         worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
