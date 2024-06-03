@@ -6,7 +6,6 @@ import { Sheet } from '../abstraction/sheet';
 export class EnrollmentOther extends Sheet {
 
   override ProcessData(datajsonfilter: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest): void {
-    console.log(datajsonfilter)
     let request: any;
     let propertyageexceptionindex: number = 9;
     let postdataindex: number = 8;
@@ -23,7 +22,7 @@ export class EnrollmentOther extends Sheet {
         const guildidnew = crypto.randomUUID();
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index2]['CorrelationId'] = guildidnew; }
 
-        if (datajsonfilter[0].Data[index2]['Action'] == true) {
+        if (datajsonfilter[0].Data[index2][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
           enrollmentExceptionData.push({
             corpProp: datajsonfilter[index].Data.length > 8 ? datajsonfilter[0].Data[index2]['Enrollment Configuration'] :
               datajsonfilter[0].Data[index2]['Id'] == undefined ? datajsonfilter[0].Data[index2]['Enrollment Configuration'] :
@@ -32,7 +31,7 @@ export class EnrollmentOther extends Sheet {
             age: datajsonfilter[index].Data.length > 8 ? this.IsEmptyData(datajsonfilter[0].Data[index2]['Value']) ? 0 : datajsonfilter[0].Data[index2]['Value'] :
               datajsonfilter[0].Data[index2]['Id'] == undefined ? this.IsEmptyData(datajsonfilter[0].Data[index2]['Value']) ? 0 : datajsonfilter[0].Data[index2]['Value'] :
                 this.IsEmptyData(JSON.parse(datajsonfilter[0].Data[index2]['OldValue']).Age) ? 0 : JSON.parse(datajsonfilter[0].Data[index2]['OldValue']).Age,
-
+            active: this.IsEmptyData(datajsonfilter[0].Data[index2][Configuiconstant.ACTIONCOLNAME]) ? false : datajsonfilter[0].Data[index2][Configuiconstant.ACTIONCOLNAME],
             Extensions: [{ "name": "UniqueIdentifier", "value": guildidnew }]
           }
           )
