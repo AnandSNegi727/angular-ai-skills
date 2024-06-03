@@ -20,13 +20,18 @@
 
 <asp:Content ID="contentHead" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/enroll-new-player.css" rel="stylesheet" />
+    
+   <link href="CSS/font-awesome.min.css" rel="stylesheet" type="text/css" />
+<!-- jQuery -->
+<script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
+<script type="text/javascript"  src="Themes/plugins/jquery/jquery.js"></script>
     <script type="text/javascript">
         $(document).ready(function () {
             var xPos, yPos, needScroll;
             var prm = Sys.WebForms.PageRequestManager.getInstance();
             prm.add_beginRequest(BeginRequestHandler);
             prm.add_pageLoaded(EndRequestHandler)
-
+            maskSSNNo();
             function BeginRequestHandler(sender, args) {
                 xPos = 0;
                 yPos = window.pageYOffset || document.documentElement.scrollTop;
@@ -58,6 +63,23 @@
         function printcardEnroll(printQty) {
             ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "] [] [" + printQty + "] [" + document.getElementById('<%= hdnUserName.ClientID%>').value + "]");
             setTimeout(function () { window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero(document.getElementById('<%= hidplayer.ClientID%>').value) + '&PlayerId=' + document.getElementById('<%= hdnPlayer.ClientID%>').value); }, 5000);
+        }
+
+        function maskSSNNo() {
+            var element = document.getElementById('<%= txtSSN.ClientID %>');
+            element.type = 'password';
+            $('#open').click(function () {
+                //Change the attribute to text
+                $('#open').hide();
+                $('#close').show();
+                element.type = 'text';
+            });
+            $('#close').click(function () {
+                //Change the attribute to password
+                $('#close').hide();
+                $('#open').show();
+                element.type = 'password';
+            });
         }
 
         //We have same method inside Utility.js file, but that was not working for this page so added same code here 
@@ -147,6 +169,8 @@
             else {
                 return true
             }
+
+            maskSSNNo();
         }
         function SetScrollerPosition() {
             if (document.getElementById('<%= XPos.ClientID%>').value != "" && document.getElementById('<%= YPos.ClientID%>').value != "0") {
@@ -425,7 +449,11 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                                         <div class="col-sm-9">
                                                             <div class="row">
                                                                 <div class="col-6">
-                                                                    <asp:TextBox runat="server" ID="txtSSN" Text="XXX-XX-XXXX" onkeydown="OnChange(this.id, event);" onmouseup="OnMouseUp(this.id,'XXX-XX-XXXX');" onblur="OnBlur(this.id,'XXX-XX-XXXX');" MaxLength="11" CssClass="W250 form-control form-control-sm" />
+                                                                    <asp:TextBox runat="server" ID="txtSSN" Text="XXX-XX-XXXX" onkeydown="OnChange(this.id, event);" 
+                                                                        onmouseup="OnMouseUp(this.id,'XXX-XX-XXXX');" onblur="OnBlur(this.id,'XXX-XX-XXXX');" 
+                                                                        MaxLength="11" CssClass="W250 form-control form-control-sm" />
+                                                                    <span id ="spanOpenIcon" runat="server"><i id="open" class="fa fa-eye" style="margin-top: -23px;margin-left:-23px;cursor:pointer"></i>
+                                                                    <i id="close" class="fa fa-eye-slash" style="margin-top: -23px;margin-left:-23px; display:none; cursor:pointer"></i></span>
                                                                     <br />
                                                                     <asp:CheckBox AutoPostBack="True" runat="server" ID="chkNonUsCitizen" Text="Non-US Citizen" OnCheckedChanged="chkNonUsCitizen_CheckedChanged" onchange="ShowProgress('page-spinner');" />
                                                                 </div>
