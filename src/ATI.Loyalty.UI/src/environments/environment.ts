@@ -34,7 +34,8 @@ export const environment = {
   web_propertyeapi_url:'/loyalty.propertyinfoapi/api/v1/',
   web_backendeapi_url:'/loyalty.backendapi/api/v1/',
   web_marketingapi_url:'/loyalty.marketingapi/api/v1/',
-  web_managementapi_url:'/loyalty.bucketmanagementapi/api/v1/'
+  web_managementapi_url:'/loyalty.bucketmanagementapi/api/v1/',
+  propertyCode:'PS'
 };
 
 /*

@@ -1555,8 +1555,8 @@
         },
         {
           "sheetname": "Configure Tier Bonus",
-          "order": 2,
-          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo/clubranks/{clubId}/tierbonus",
+          "order": 3,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo/clubranks/0/tierbonus",
           "excelheader": [
             {
               "header": "Id",
@@ -1591,8 +1591,8 @@
               "key": "GamingDays"
             },
             {
-              "header": "Is Delete",
-              "key": "Is Delete"
+              "header": "Active",
+              "key": "Active"
             },
             {
               "header": "Error",
