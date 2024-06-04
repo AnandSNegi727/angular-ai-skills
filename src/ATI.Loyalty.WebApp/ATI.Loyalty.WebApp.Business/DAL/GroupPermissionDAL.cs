@@ -1325,6 +1325,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "DEACTIVATEGROUP") { ObjGroupPermissionInfo.DEACTIVATEGROUP = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ADDPLAYERTOGROUP") { ObjGroupPermissionInfo.ADDPLAYERTOGROUP = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "DELETEPLAYERGROUP") { ObjGroupPermissionInfo.DELETEPLAYERGROUP = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEADGROUPS") { ObjGroupPermissionInfo.MANAGEADGROUPS = true; }
                     }
                 }
             }
@@ -1755,6 +1756,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.DEACTIVATEGROUP = false;
             objGroupPermissionInfo.ADDPLAYERTOGROUP = false;
             objGroupPermissionInfo.DELETEPLAYERGROUP = false;
+            objGroupPermissionInfo.MANAGEADGROUPS = false;
         }
         #endregion
 

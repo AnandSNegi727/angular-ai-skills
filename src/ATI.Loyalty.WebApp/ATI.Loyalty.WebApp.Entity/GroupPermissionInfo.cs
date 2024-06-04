@@ -3754,5 +3754,6 @@ namespace ATI.Loyalty.WebApp.Entity
         /// Allow to delete group from player account
         /// </summary>
         public bool DELETEPLAYERGROUP { get; set; }
+        public bool MANAGEADGROUPS { get; set; }
     }
 }

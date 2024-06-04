@@ -13,6 +13,8 @@ using System.Drawing;
 using Infragistics.UltraChart.Design;
 using System.Text.RegularExpressions;
 using Infragistics.Web.UI.ListControls;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -20,7 +22,7 @@ namespace ATI.Loyalty.WebApp
     /// 
     /// </summary>
     /// <seealso cref="System.Web.UI.Page" />
-    public partial class AddCarrier : System.Web.UI.Page
+    public partial class AddCarrier : BasePage
     {
 
         #region Private constants
@@ -68,45 +70,45 @@ namespace ATI.Loyalty.WebApp
         {
             string viewCarrierId = Session["CarrierId_View"].ToString();
             long.TryParse(viewCarrierId, out carrierId);
-            _objSessionInfo = new SessionInfo();
 
-            if (Session["UserSessionData"] != null)
+          
+            if (this.ValidatePageOnInitialization("TM_MANAGECARRIER", "MANAGE CARRIER", ref _objSessionInfo, ref _groupPermissionInfo, CommonPopup))
             {
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
-            }
+                if (chkAddress.Checked)
+                {
+                    txtInvoiceAddress.Text = txtMainAddress1.Text;
+                    txtInvoiceAddress2.Text = txtMainAddress2.Text;
+                    txtInvoiceCity.Text = txtMainCity.Text;
+                    txtInvoiceState.Text = txtMainState.Text;
+                    txtInvoiceZip.Text = txtMainZip.Text;
+                    ddlInvoiceCountry.SelectedValue = ddlMainCountry.SelectedValue;
+                }
 
-            if (Session["GROUPPERMISSIONS"] != null)
-            {
-                _groupPermissionInfo = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-            }
-            if (chkAddress.Checked)
-            {
-                txtInvoiceAddress.Text = txtMainAddress1.Text;
-                txtInvoiceAddress2.Text = txtMainAddress2.Text;
-                txtInvoiceCity.Text = txtMainCity.Text;
-                txtInvoiceState.Text = txtMainState.Text;
-                txtInvoiceZip.Text = txtMainZip.Text;
-                ddlInvoiceCountry.SelectedValue = ddlMainCountry.SelectedValue;
-            }
-
-            txtInvoiceAddress.Enabled = !chkAddress.Checked;
-            txtInvoiceAddress2.Enabled = !chkAddress.Checked;
-            txtInvoiceCity.Enabled = !chkAddress.Checked;
-            txtInvoiceState.Enabled = !chkAddress.Checked;
-            txtInvoiceZip.Enabled = !chkAddress.Checked;
-            ddlInvoiceCountry.Enabled = !chkAddress.Checked;
-            _carrierDal = new CarrierDal();
-            if (!lblError.Text.Equals("Expired", StringComparison.InvariantCultureIgnoreCase))
-            {
-                lblError.Text = string.Empty;
-            }
-            if (!IsPostBack)
-            {
-                PopulateProperty();
-                PopulateCountry();
-                LoadCarrierDetails();
+                txtInvoiceAddress.Enabled = !chkAddress.Checked;
+                txtInvoiceAddress2.Enabled = !chkAddress.Checked;
+                txtInvoiceCity.Enabled = !chkAddress.Checked;
+                txtInvoiceState.Enabled = !chkAddress.Checked;
+                txtInvoiceZip.Enabled = !chkAddress.Checked;
+                ddlInvoiceCountry.Enabled = !chkAddress.Checked;
+                _carrierDal = new CarrierDal();
+                if (!lblError.Text.Equals("Expired", StringComparison.InvariantCultureIgnoreCase))
+                {
+                    lblError.Text = string.Empty;
+                }
+                if (!IsPostBack)
+                {
+                    PopulateProperty();
+                    PopulateCountry();
+                    LoadCarrierDetails();
+                }
             }
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
 
         /// <summary>
         /// Loads the carrier details.

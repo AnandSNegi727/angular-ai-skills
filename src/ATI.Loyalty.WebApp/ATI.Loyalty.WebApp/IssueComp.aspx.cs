@@ -844,6 +844,7 @@ namespace ATI.Loyalty.WebApp
                     lblStatus.ForeColor = Color.Red;
                     return false;
                 }
+                txtIssuedDate.Text = "26/05/2024";
 
                 if (!DateTime.TryParse(txtIssuedDate.Text, out DateTime issuedDateTime))
                 {
@@ -860,7 +861,7 @@ namespace ATI.Loyalty.WebApp
 
                 DateTime MinDate, MaxDate;
                 MinDate = Convert.ToDateTime(SQL_MIN_DATE);
-                MaxDate = Convert.ToDateTime(SQL_MAX_DATE);
+                MaxDate = Convert.ToDateTime("1/1/2027");
 
                 decimal availableBucketBalance = 0, remainingBalance = 0;
                 decimal.TryParse(hdnTotalCompValue.Value, out decimal totalCompValue);

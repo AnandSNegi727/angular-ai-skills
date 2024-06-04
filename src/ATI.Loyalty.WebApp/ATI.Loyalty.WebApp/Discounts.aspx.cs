@@ -6,56 +6,49 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class Discount : System.Web.UI.Page
+    public partial class Discount : BasePage
     {
         GroupPermissionInfo _objGroupPermission;
+        SessionInfo objSessionInfo;
 
         protected void Page_Load(object sender, EventArgs e)
         {
             try
             {
-                if (Session["UserSessionData"] == null)
+                
+                if (this.ValidatePageOnInitialization("VIEWDISCOUNTS", "View Discounts ", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
-                    Response.Redirect("Login.aspx", false);
-                }
-                if (Session["UserSessionData"] == null)
-                {
-                    Response.Redirect("Login.aspx", false);
-                }
-
-                //Applying Permissions.
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-
-                if (!_objGroupPermission.REVENUECENTERGROUPDISCMAPVIEW)
-                {
-                    btnRevenueCntr.Visible = false;
-                }
-
-                if(!_objGroupPermission.VIEWDISCOUNTS)
-                {
-                    btnDiscount.Visible = false;
-                }
-                if (!IsPostBack)
-                {
-                    if (_objGroupPermission.VIEWDISCOUNTS)
+                                   
+                    if (!_objGroupPermission.REVENUECENTERGROUPDISCMAPVIEW)
                     {
-                        ifrContent.Attributes.Add("src", "DiscountDetails.aspx");
-                        btnDiscount.AddCssClass("active");
+                        btnRevenueCntr.Visible = false;
                     }
-                    else if(_objGroupPermission.REVENUECENTERGROUPDISCMAPVIEW)
-                    {
-                        ifrContent.Attributes.Add("src", "DiscountsRevenueCenterGroupMapping_Popup.aspx");
-                        btnRevenueCntr.AddCssClass("active");
-                    }
-                }
 
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "dvProgressHide", "dvProgressHide();", true);
+                    if (!_objGroupPermission.VIEWDISCOUNTS)
+                    {
+                        btnDiscount.Visible = false;
+                    }
+                    if (!IsPostBack)
+                    {
+                        if (_objGroupPermission.VIEWDISCOUNTS)
+                        {
+                            ifrContent.Attributes.Add("src", "DiscountDetails.aspx");
+                            btnDiscount.AddCssClass("active");
+                        }
+                        else if (_objGroupPermission.REVENUECENTERGROUPDISCMAPVIEW)
+                        {
+                            ifrContent.Attributes.Add("src", "DiscountsRevenueCenterGroupMapping_Popup.aspx");
+                            btnRevenueCntr.AddCssClass("active");
+                        }
+                    }
+
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "dvProgressHide", "dvProgressHide();", true);
+                }
             }
             catch (Exception ex)
             {
@@ -64,7 +57,11 @@ namespace ATI.Loyalty.WebApp
 
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void lnkTabPage_Click(object sender, EventArgs e)
         {
             try

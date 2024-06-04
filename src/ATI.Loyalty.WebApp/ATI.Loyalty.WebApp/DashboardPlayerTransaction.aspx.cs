@@ -1062,7 +1062,7 @@ namespace ATI.Loyalty.WebApp
 
                     var voidcomp = new CompIssueReversal()
                     {
-                        Amount = (Math.Abs(compValue) > 0) ? (int?)null : 0,
+                        Amount = null,
                         BucketViewId = bucketViewId,
                         DefaultPropertyId = PropertyId,
                         InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.OasisLoyaltyWeb,

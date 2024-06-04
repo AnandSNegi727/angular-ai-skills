@@ -15,10 +15,12 @@ using System.Text;
 using System.Reflection;
 using ATI.Loyalty.WebApp.Business;
 using System.Web.Services;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class CampaignManagement : System.Web.UI.Page
+    public partial class CampaignManagement : BasePage
     {
 
         SessionInfo objSessionInfo = new SessionInfo();
@@ -27,6 +29,8 @@ namespace ATI.Loyalty.WebApp
         static List<long> SegmentselectedValues;
         static List<long> OffersselectedValues;
         long propertyID = 0;
+        GroupPermissionInfo groupPermission = null;
+
         protected void Page_Load(object sender, EventArgs e)
         {
             this.Page.Form.DefaultButton = btnDefault.UniqueID;
@@ -34,70 +38,81 @@ namespace ATI.Loyalty.WebApp
             if (Session["DefaultProp"] == null)
                 Response.Redirect("~/Login.aspx");
 
-            propertyID = Convert.ToInt64(Session["DefaultProp"]);
-            if (!Page.IsPostBack)
+
+            if (this.ValidatePageOnInitialization("TM_VIEWAGREEMENT", "Add Agreement", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
-                wdwRedemptionsPopup.WindowState = DialogWindowState.Hidden;
-                LoadPropertyData();
-                Session["OfferDataSource"] = null;
-
-                if (Session["CampaignselectedValues"] != null)
+                propertyID = Convert.ToInt64(Session["DefaultProp"]);
+                if (!Page.IsPostBack)
                 {
-                    isSegmented = true;
-                    txtCampaignCode.Text = Session["CampaignCode"].ToString();
-                    txtCampaignName.Text = Session["CampaignName"].ToString();
-                    txtStartDate.Text = Session["StartDate"].ToString();
-                    txtEndDate.Text = Session["EndDate"].ToString();
+                    wdwRedemptionsPopup.WindowState = DialogWindowState.Hidden;
+                    LoadPropertyData();
+                    Session["OfferDataSource"] = null;
 
-                    List<long> sProperties = (List<long>)Session["SelectedProperties"];
-                    foreach (var item in ddlProperty.Items)
+                    if (Session["CampaignselectedValues"] != null)
                     {
-                        if (sProperties.Contains(Convert.ToInt64(((ListItem)item).Value)))
-                            ((ListItem)item).Selected = true;
-                    }
+                        isSegmented = true;
+                        txtCampaignCode.Text = Session["CampaignCode"].ToString();
+                        txtCampaignName.Text = Session["CampaignName"].ToString();
+                        txtStartDate.Text = Session["StartDate"].ToString();
+                        txtEndDate.Text = Session["EndDate"].ToString();
 
-                    btnRetrieve_Click(this, new EventArgs());
+                        List<long> sProperties = (List<long>)Session["SelectedProperties"];
+                        foreach (var item in ddlProperty.Items)
+                        {
+                            if (sProperties.Contains(Convert.ToInt64(((ListItem)item).Value)))
+                                ((ListItem)item).Selected = true;
+                        }
 
-                    List<long> campaigns = (List<long>)Session["CampaignselectedValues"];
-                    foreach (var item in chkCampaign.Items)
-                    {
-                        if (campaigns.Contains(Convert.ToInt64(((ListItem)item).Value)))
-                            ((ListItem)item).Selected = true;
-                    }
-                    chkCampaign_SelectedIndexChanged(this, new EventArgs());
-                    List<long> segments = (List<long>)Session["SegmentselectedValues"];
-                    foreach (var item in chkSegment.Items)
-                    {
-                        if (segments.Contains(Convert.ToInt64(((ListItem)item).Value)))
-                            ((ListItem)item).Selected = true;
-                    }
-                    chkSegment_SelectedIndexChanged(this, new EventArgs());
+                        btnRetrieve_Click(this, new EventArgs());
 
-                    List<long> offers = (List<long>)Session["OffersselectedValues"];
-                    foreach (var item in chkMasterOffer.Items)
-                    {
-                        if (offers.Contains(Convert.ToInt64(((ListItem)item).Value)))
-                            ((ListItem)item).Selected = true;
+                        List<long> campaigns = (List<long>)Session["CampaignselectedValues"];
+                        foreach (var item in chkCampaign.Items)
+                        {
+                            if (campaigns.Contains(Convert.ToInt64(((ListItem)item).Value)))
+                                ((ListItem)item).Selected = true;
+                        }
+                        chkCampaign_SelectedIndexChanged(this, new EventArgs());
+                        List<long> segments = (List<long>)Session["SegmentselectedValues"];
+                        foreach (var item in chkSegment.Items)
+                        {
+                            if (segments.Contains(Convert.ToInt64(((ListItem)item).Value)))
+                                ((ListItem)item).Selected = true;
+                        }
+                        chkSegment_SelectedIndexChanged(this, new EventArgs());
+
+                        List<long> offers = (List<long>)Session["OffersselectedValues"];
+                        foreach (var item in chkMasterOffer.Items)
+                        {
+                            if (offers.Contains(Convert.ToInt64(((ListItem)item).Value)))
+                                ((ListItem)item).Selected = true;
+                        }
+                        Session["CampaignselectedValues"] = null;
+                        Session["SegmentselectedValues"] = null;
+                        Session["OffersselectedValues"] = null;
+                        Session["CampaignCode"] = null;
+                        Session["CampaignName"] = null;
+                        Session["StartDate"] = null;
+                        Session["EndDate"] = null;
+                        Session["SelectedProperties"] = null;
+                        BindGrid();
                     }
-                    Session["CampaignselectedValues"] = null;
-                    Session["SegmentselectedValues"] = null;
-                    Session["OffersselectedValues"] = null;
-                    Session["CampaignCode"] = null;
-                    Session["CampaignName"] = null;
-                    Session["StartDate"] = null;
-                    Session["EndDate"] = null;
-                    Session["SelectedProperties"] = null;
-                    BindGrid();
+                }
+                if (Session["OfferDataSource"] != null && !isSegmented)
+                {
+                    //whgCampaign.Rows.Clear();
+                    whgCampaign.GridView.ClearDataSource();
+                    whgCampaign.DataSource = Session["OfferDataSource"];
+                    whgCampaign.DataBind();
                 }
             }
-            if (Session["OfferDataSource"] != null && !isSegmented)
-            {
-                //whgCampaign.Rows.Clear();
-                whgCampaign.GridView.ClearDataSource();
-                whgCampaign.DataSource = Session["OfferDataSource"];
-                whgCampaign.DataBind();
-            }
         }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
 
         private void LoadPropertyData()
         {

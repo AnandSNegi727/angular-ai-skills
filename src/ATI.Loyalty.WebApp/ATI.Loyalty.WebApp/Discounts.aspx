@@ -2,6 +2,7 @@
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <!--Model window script-->
@@ -134,6 +135,7 @@
     <a id="idHideDialog1" class="displayNone" onclick="HideDialog1();"></a>
     <a id="idAddFile" class="displayNone" onclick="LaunchPlayerSearch();"></a>
     <a id="idViewPlayer" class="displayNone" onclick="LaunchPlayerAssign();"></a>
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
     <asp:HiddenField ID="hdnTabOrder" Value="0" runat="server" />
     <asp:HiddenField ID="hdnTabName" Value="0" runat="server" />

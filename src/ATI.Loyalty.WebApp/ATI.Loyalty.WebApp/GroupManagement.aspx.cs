@@ -53,7 +53,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         btnAddGroup.Visible = true;
                     }
-                    if(!objGroupPermission.GROUPMANAGEMENT)
+                    if (!objGroupPermission.GROUPMANAGEMENT)
                     {
                         btnCopyGroups.Visible = false;
                     }
@@ -160,7 +160,7 @@ namespace ATI.Loyalty.WebApp
                     int numberOfCopies = Convert.ToInt32(NumberOfCopytxt.Text);
                     int groupCopiesLimit = 50;
                     var copiesLimit = ApiHelper.RestApiAccess.GetConfigValueFromConfigCode("GroupCopiesLimit");
-                    if(!string.IsNullOrEmpty(copiesLimit))
+                    if (!string.IsNullOrEmpty(copiesLimit))
                     {
                         groupCopiesLimit = Convert.ToInt32(copiesLimit) > 0 ? Convert.ToInt32(copiesLimit) : groupCopiesLimit;
                     }
@@ -340,7 +340,7 @@ namespace ATI.Loyalty.WebApp
                                 txtGroupName.AddCssClass("border-danger");
                                 isValidated = false;
                             }
-                            if(string.IsNullOrEmpty(txtGroupName.Text))
+                            if (string.IsNullOrEmpty(txtGroupName.Text))
                             {
                                 txtGroupName.AddCssClass("border-danger");
                                 isValidated = false;
