@@ -22,9 +22,13 @@ export class Configuretierbonussheet extends Sheet{
           if (filterOrderFirstData[index].Data[index1].Id !== undefined && filterOrderFirstData[index].Data[index1].Id.length!=0) {
             urlextension = `/${filterOrderFirstData[index].Data[index1]['Tier Id']}/tierbonus/${filterOrderFirstData[index].Data[index1].Id}`;
           }
+          else if(v1.Method === HttpMethod[HttpMethod.Delete])
+          {
+            urlextension = `/${filterOrderFirstData[index].Data[index1]['Tier Id']}/tierbonus/${filterOrderFirstData[index].Data[index1].Id}?uniqueIdentifierGuId=${guid}`;
+          }
           else
           {
-            urlextension = `/${filterOrderFirstData[index].Data[index1]['Tier Id']}/tierbonus`;
+            urlextension = `/0/tierbonus`;
           }
   
           v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}/PropertyInfo/clubranks${urlextension}`;
@@ -41,7 +45,7 @@ export class Configuretierbonussheet extends Sheet{
       GamingDays:data.GamingDays,
       IsNoExpiration:data['NoExpiration'],
       TierBonusID:this.IsEmptyData(data.Id) ? 0 : data.Id,
-      TierId:data['Tier Id'],
+      TierId:this.IsEmptyData(data['Tier Id']) ? 0 : data['Tier Id'],
       TierName:data['Tier Name'],
       Extensions:[{ "name": "UniqueIdentifier", "value": guid }],
       PropertyCode: environment.propertyCode,
@@ -55,7 +59,7 @@ export class Configuretierbonussheet extends Sheet{
       Id:f1.tierBonusID,
       'Tier Id':f1.tierID,
       Bonus:f1.bonus,
-      Bucket:f1.accountName,
+      Bucket:f1.bucketViewDisplayName,
       NoExpiration:f1.isNoExpiration,
       GamingDays:f1.gamingDays,
       'Tier Name':f1.tierName,

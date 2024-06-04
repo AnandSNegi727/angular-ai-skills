@@ -57,4 +57,5 @@ export const Configuiconstant =
   PROGRAMTYPESHEETNAME:'Program Type',
   PROGRAMSUBTYPESHEETNAME: 'Program Sub Type',
   ACTIONCOLNAME: 'Action',
+  TIERIDCOLUMN:'Tier Id'
 }
