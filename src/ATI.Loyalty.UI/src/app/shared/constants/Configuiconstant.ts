@@ -48,5 +48,6 @@ export const Configuiconstant =
     ManageDcomp: 'Manage Discretionary comp',
   CONFIGURETIER:'Configure Tier',
   CONFIGURETIERBONUS:'Configure Tier Bonus',
-  CONFIGURETIERCONCATENATESHEETNAME:'Configure Tier/Configure Tier Bonus'
+  CONFIGURETIERCONCATENATESHEETNAME:'Configure Tier/Configure Tier Bonus',
+  TIERIDCOLUMN:'Tier Id'
 }

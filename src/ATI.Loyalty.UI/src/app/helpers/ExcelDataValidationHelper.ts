@@ -110,6 +110,11 @@ export class ExcelDataValidationHelper {
     if (iserror && element.find((x: any) => x.Error != undefined && x.Error != ''))
       this.ApplyRowColor(iserror, worksheet);
 
+    //Hiding Tier Id Column
+    if(worksheet.getColumnKey(Configuiconstant.TIERIDCOLUMN) != undefined)
+    {
+      worksheet.getColumnKey(Configuiconstant.TIERIDCOLUMN).hidden = true;
+    }
     //Hiding error column if no error
     if (iserror && element.find((x: any) => x.Error != undefined && x.Error != '')) {
       worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = false;
@@ -353,7 +358,7 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'NoExpiration');
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Add/Update');
-    this.ApplyDataValidation(worksheet, 'whole', [1, 999999], 'GamingDays', 'GamingDays', 'between');
+    this.ApplyDataValidation(worksheet, 'whole', [0, 999999], 'GamingDays', 'GamingDays', 'between');
 
   }
 
