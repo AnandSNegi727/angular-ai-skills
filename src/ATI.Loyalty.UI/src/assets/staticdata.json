@@ -310,5 +310,8 @@
   "CompMethod": "Actual Win,Best of Actual or Theo,Theoretical Win",
   "CompBasis": "Trip Days,Trips",
   "enrollmenttypedata": "Credit Limited_update,Credit,Standard,Temporary,Basic",
-  "ConfigEnrollmentTypeOptionsList": "Optional,Required,Not Visible"
+  "ConfigEnrollmentTypeOptionsList": "Optional,Required,Not Visible",
+  "CalculationType": "Standard,Average",
+  "CalculationBasis": "Local,Regional,Global",
+  "EnrollmentOtherConfigOption": "Option 1: Prompt for default # of cards to be printed.,Option 2: Prompt for user defined # of cards to be printed."
 }
