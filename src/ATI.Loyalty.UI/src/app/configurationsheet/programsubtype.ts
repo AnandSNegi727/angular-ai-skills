@@ -67,7 +67,7 @@ export class Programsubtype extends Sheet {
             Id: r1.id,
             'Name': r1.name,            
             'Active': r1.active,
-            'ProgramName' : r1.programName,
+            'Program Name' : r1.programName,
             'Add/Update': false
           }));
     }
