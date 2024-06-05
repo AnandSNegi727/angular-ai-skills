@@ -1821,6 +1821,7 @@
     <Resource Include="Images\verifiedbtn.png" />
     <Resource Include="Images\cross2.png" />
     <Resource Include="Images\tick.png" />
+    <Resource Include="Images\view-icon_slash.png" />
     <Content Include="userdetails.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
