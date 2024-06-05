@@ -59,7 +59,7 @@ export class AdtRangeName extends Sheet {
             Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
           });
         }
-        if (x['ADT Range Group'] == data['ADT Range Group']) {
+        if (x['ADT Range Group'] == data['ADT Range Group'] && this.IsEmptyData(x['ADTRangeGroupID'])) {
           configdetailData.push({
             ADTLevelID: this.IsEmptyData(x['Id']) ? 0 : x['Id'],
             ADTLevelName: x['ADT Range Name'],
