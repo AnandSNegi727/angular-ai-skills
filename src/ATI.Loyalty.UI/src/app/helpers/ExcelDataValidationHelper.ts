@@ -75,6 +75,13 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue2', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'GroupDictionary', 'lessThanOrEqual');
   }
+
+
+  addvalidationingametypesheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, Configuiconstant.EXCELFIRSTCOLNAME);
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
+  }
+
   AddValidationInConfigPropSheet(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'textLength', [2], 'Corp prop should be of 2 char length', 'CorpProp', 'equal');
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'ActiveFlag');
@@ -97,14 +104,11 @@ export class ExcelDataValidationHelper {
       if (x.key === 'Configure Enrollment Defaults') {
         x.width = 33;
       }
-
-      if (worksheet.name == Configuiconstant.COMPITEMSHEETNAME) {
-        if (x.key === 'Comp Item') {
-          x.width = 40;
-        }
-        if (x.key === 'Outlet Name') {
-          x.width = 25;
-        }
+      if (x.key === 'Comp Item' || x.key === 'Comp Name') {
+        x.width = 40;
+      }
+      if (x.key === 'Outlet Name') {
+        x.width = 25;
       }
     });
 

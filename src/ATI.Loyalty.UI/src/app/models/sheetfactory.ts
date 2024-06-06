@@ -34,6 +34,7 @@ import { AdtRangeName } from "../configurationsheet/adtrangename";
 import { Programtype } from "../configurationsheet/programtype";
 import { Programsubtype } from "../configurationsheet/programsubtype";
 import { DCompBucketConfiguration } from "../configurationsheet/DCompBucketConfiguration";
+import { GameTypeSheet } from "../configurationsheet/gametypesheet";
 
 
 export class Sheetfactory {
@@ -141,6 +142,9 @@ export class Sheetfactory {
     else if(sheetname === Configuiconstant.PROGRAMSUBTYPESHEETNAME)
     {
         return new Programsubtype();
+    }
+    else if (sheetname === Configuiconstant.GAMETYPESHEETNAME) {
+      return new GameTypeSheet();
     }
     else {    
       throw new Error('Invalid sheet type');

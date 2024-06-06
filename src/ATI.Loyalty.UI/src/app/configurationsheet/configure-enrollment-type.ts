@@ -64,7 +64,6 @@ export class ConfigureEnrolmentType extends Sheet {
         }
         r.Url = `${environment.web_api_url}${environment.web_backendeapi_url}EnrollmentType${urlextension}`;
         r.Body = this.getImportedAttributes(filterOrderFirstData[index].Data[index1], guid);
-        console.log("r:", r);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(r);
       }
@@ -147,7 +146,6 @@ export class ConfigureEnrolmentType extends Sheet {
     for (let firstarray of name) {
       for (let i of firstarray) {
         corpPropsCollection.push({
-          PropertyID: 0,
           CorpProp: this.IsEmptyData(i) ? '' : i,
         });
       }
