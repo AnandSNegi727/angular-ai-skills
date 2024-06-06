@@ -14,10 +14,12 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class CompItemExpiration : System.Web.UI.Page
+    public partial class CompItemExpiration : BasePage
     {
         SessionInfo objGetSessionInfo;
         GroupPermissionInfo objGroupPermission;
@@ -31,30 +33,22 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                objGetSessionInfo = new SessionInfo();
-
-                if (Session["UserSessionData"] != null)
+            
+                if (this.ValidatePageOnInitialization("CONFIGURECOMPEXPIRATION", "Add Agreement", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-                }
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
 
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-
-                if (!IsPostBack)
-                {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
-
-                    ddlStatus.SelectedValue = "Active";
-                    BindProperty();           
-                    BindDropdownListForddl(true, ddlOptions);
-                    BindDropdownListForddl(true, ddlChangeName);
-                    SearchCompItemExpirationRules();
-                    //OptionVisibilityOnConditional();
-                    ddlExpireComp_SelectedIndexChanged(null, null);
+                        ddlStatus.SelectedValue = "Active";
+                        BindProperty();
+                        BindDropdownListForddl(true, ddlOptions);
+                        BindDropdownListForddl(true, ddlChangeName);
+                        SearchCompItemExpirationRules();
+                        //OptionVisibilityOnConditional();
+                        ddlExpireComp_SelectedIndexChanged(null, null);
+                    }
                 }
             }
             catch (Exception ex)
@@ -63,6 +57,11 @@ namespace ATI.Loyalty.WebApp
             }
 
             lblMessage.Text = string.Empty;
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         private void BindDropdownListForddl(bool isHourReqired, DropDownList ddl)
@@ -143,7 +142,7 @@ namespace ATI.Loyalty.WebApp
             ddlOptions.SelectedValue = "1";
             ddlChangeName.SelectedValue = "1";
             ddlExpireComp.SelectedValue = "1";
-            ddlExpireComp_SelectedIndexChanged(null,null);
+            ddlExpireComp_SelectedIndexChanged(null, null);
         }
 
         //private void OptionVisibilityOnConditional()
@@ -167,10 +166,10 @@ namespace ATI.Loyalty.WebApp
 
         protected void lstCompItemExp_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if(!string.IsNullOrEmpty(lstCompItemExp.SelectedValue))
+            if (!string.IsNullOrEmpty(lstCompItemExp.SelectedValue))
             {
                 DisplayCompItemExpirationRule(Convert.ToInt64(lstCompItemExp.SelectedValue));
-            }            
+            }
             pnlCompItemExpiration.Enabled = true;
             btnSave.Visible = true;
         }
@@ -189,7 +188,7 @@ namespace ATI.Loyalty.WebApp
             txtIn.Text = compItemExpirationRule.Value.ToString();
             txtRunDays.Text = compItemExpirationRule.CompItemExpirationSchedule.Frequency.ToString();
             ddlOptions.SelectedValue = compItemExpirationRule.CompItemExpirationSchedule.TimePeriodID.ToString();
-           // ddlOptions_SelectedIndexChanged(null, null);
+            // ddlOptions_SelectedIndexChanged(null, null);
             //if(dvMnDys.Visible)
             //{
             //    txtMontDays.Text = compItemExpirationRule.Value.ToString();
@@ -198,14 +197,14 @@ namespace ATI.Loyalty.WebApp
             //{
             //    ddlDays.SelectedValue = compItemExpirationRule.Value.ToString();
             //}
-            
-           // ddlDays.SelectedValue = compItemExpirationRule.Value.ToString();
+
+            // ddlDays.SelectedValue = compItemExpirationRule.Value.ToString();
             txtStartRollingTime.Text = compItemExpirationRule.CompItemExpirationSchedule.ScheduleTime.ToString();
             List<OutletInfo> outletInfo = compItemExpirationDAL.GetOutletsByPropertyId(Convert.ToInt64(ddlExpireComp.SelectedValue));
 
             List<OutletInfo> outletInfoSelected = new List<OutletInfo>();
-            
-            foreach(var compItemExpirationOutlet in compItemExpirationRule.CompItemExpirationOutlets)
+
+            foreach (var compItemExpirationOutlet in compItemExpirationRule.CompItemExpirationOutlets)
             {
                 OutletInfo outlet = outletInfo.Where(x => x.OutletID == compItemExpirationOutlet.OutletID).FirstOrDefault();
                 outletInfoSelected.Add(outlet);
@@ -266,7 +265,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMessage.Text = Msg + " is required";
                 lblMessage.ForeColor = System.Drawing.Color.Red;
-                return true;                
+                return true;
             }
         }
         private bool IsInvalidInt(TextBox one, string Msg)
@@ -293,7 +292,7 @@ namespace ATI.Loyalty.WebApp
         private bool ValidCompItemExpirationRule()
         {
             if (IsRequired(txtRuleName, "Rule Name")) return false;
-            if (IsValidProperty(ddlExpireComp,"Property")) return false;
+            if (IsValidProperty(ddlExpireComp, "Property")) return false;
             if (IsValidOutlet(lstSelected, "At least one outlet")) return false;
             if (IsInvalidInt(txtRunDays, "Frequency")) return false;
             if (IsRequired(txtRunDays, "Schedule for Comp Item Expiration")) return false;
@@ -326,7 +325,7 @@ namespace ATI.Loyalty.WebApp
 
                 for (int i = 0; i < lstSelected.Items.Count; i++)
                 {
-                    compItemExpirationRule.CompItemExpirationOutlets.Add(new Ati.Buckets.Models.BO.CompItemExpiration.CompItemExpirationOutlets() { OutletID = Convert.ToInt64(lstSelected.Items[i].Value)});
+                    compItemExpirationRule.CompItemExpirationOutlets.Add(new Ati.Buckets.Models.BO.CompItemExpiration.CompItemExpirationOutlets() { OutletID = Convert.ToInt64(lstSelected.Items[i].Value) });
                 }
                 int compItemExpirationRuleId = compItemExpirationDAL.InsertUpdateCompItemExpirationRule(compItemExpirationRule);
                 //save schedule data
@@ -340,7 +339,7 @@ namespace ATI.Loyalty.WebApp
                     compItemExpirationRule.CompItemExpirationSchedule.CompItemExpirationRuleID = Convert.ToInt16(compItemExpirationRuleId);
                     compItemExpirationRule.CompItemExpirationSchedule.Frequency = Convert.ToInt16(txtRunDays.Text);
                     compItemExpirationRule.CompItemExpirationSchedule.TimePeriodID = Convert.ToInt64(ddlOptions.SelectedValue);
-                    compItemExpirationRule.CompItemExpirationSchedule.ScheduleTime = DateTime.Parse(txtStartRollingTime.Text).TimeOfDay;                    
+                    compItemExpirationRule.CompItemExpirationSchedule.ScheduleTime = DateTime.Parse(txtStartRollingTime.Text).TimeOfDay;
                     int compItemExpirationScheduleId = compItemExpirationDAL.InsertCompItemExpirationSchedule(compItemExpirationRule.CompItemExpirationSchedule, loginUserId, menuIdValue, isUpdate);
 
                     //save outlets           

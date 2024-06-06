@@ -55,29 +55,30 @@ namespace ATI.Loyalty.WebApp
         }
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["UserSessionData"] == null)
-                Response.Redirect("Login.aspx");
+            if (this.ValidatePageOnInitialization("VIEWBUCKETAWARDEXCLUDEDTIMEPERIOD", "VIEW BUCKET AWARD BLACKOUTS", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
+            {
 
-            if (Session["UserSessionData"] != null)
-            {
-                objSessionInfo = (SessionInfo)Session["UserSessionData"];
-            }
-            if (Session["GROUPPERMISSIONS"] != null)
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                if (!_objGroupPermission.MANAGEBUCKETAWARDEXCLUDEDTIMEPERIOD)
+                {
+                    Response.Redirect("Login.aspx", false);
 
-            if (!_objGroupPermission.MANAGEBUCKETAWARDEXCLUDEDTIMEPERIOD)
-            {
-                btnSave.Enabled = false;
-                btnSave.CssClass = "InactiveCommandButton";
-                lnkAddNewBlackout.Enabled = false;
+                    btnSave.Enabled = false;
+                    btnSave.CssClass = "InactiveCommandButton";
+                    lnkAddNewBlackout.Enabled = false;
+                }
+                lblErrorMessage.Text = string.Empty;
+                lblErrorMessage.ForeColor = Color.Red;
+                if (!Page.IsPostBack)
+                {
+                    DisplayScheduleType();
+                    GetBucketsByFilter();
+                }
             }
-            lblErrorMessage.Text = string.Empty;
-            lblErrorMessage.ForeColor = Color.Red;
-            if (!Page.IsPostBack)
-            {
-                DisplayScheduleType();
-                GetBucketsByFilter();
-            }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         protected void linkButtonFilters_Click(object sender, EventArgs e)

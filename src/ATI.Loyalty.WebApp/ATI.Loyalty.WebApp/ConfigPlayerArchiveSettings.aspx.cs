@@ -154,43 +154,35 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                _objGetSessionInfo = new SessionInfo();
-                if (Session[UserSessionData] != null)
-                {
-                    _objGetSessionInfo = (SessionInfo)Session[UserSessionData];
-                }
-
-                if (Session[GroupPermission] != null)
-                {
-                    _objGroupPermission = (GroupPermissionInfo)Session[GroupPermission];
-                }
-
-
-                hidFileUploadHeaderTitle.Value = Localize(PlayerUploadTitle);
-                hidFileUploadContent.Value = Localize(WarningHeaderFileUpload);
-                lblUpdateMessage.Text = "";
-
-                if (!IsPostBack)
+               
+            if (this.ValidatePageOnInitialization("PLAYERARCHIVECONFIGURATION", "Config Player Archive Settings", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
 
-                    if (!_objGroupPermission.PLAYERBULKARCHIVE)
+                    hidFileUploadHeaderTitle.Value = Localize(PlayerUploadTitle);
+                    hidFileUploadContent.Value = Localize(WarningHeaderFileUpload);
+                    lblUpdateMessage.Text = "";
+
+                    if (!IsPostBack)
                     {
-                        btnAddArchive.Enabled = false;
-                        btnDonotArchive.Enabled = false;
-                        lnkBulkUpload.Visible = false;
+
+                        if (!_objGroupPermission.PLAYERBULKARCHIVE)
+                        {
+                            btnAddArchive.Enabled = false;
+                            btnDonotArchive.Enabled = false;
+                            lnkBulkUpload.Visible = false;
+                        }
+                        if (!_objGroupPermission.MASSRECOVERARCHIVEDACCOUNTS)
+                            btnRecover.Enabled = false;
+
+                        SetAccessMenuID();
+
+                        pnlBulkUpload.Visible = false;
+                        pnlSchedule.Visible = false;
+                        GetAllPlayerActivityRuleViews();
+
+
                     }
-                    if (!_objGroupPermission.MASSRECOVERARCHIVEDACCOUNTS)
-                        btnRecover.Enabled = false;
-
-                    SetAccessMenuID();
-
-                    pnlBulkUpload.Visible = false;
-                    pnlSchedule.Visible = false;
-                    GetAllPlayerActivityRuleViews();
-
-
                 }
-
             }
             catch (Exception ex)
             {
@@ -199,6 +191,12 @@ namespace ATI.Loyalty.WebApp
                 lblMessage.ForeColor = System.Drawing.Color.Red;
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
         protected void lstLinkInvntry_SelectedIndexChanged(object sender, EventArgs e)
         {

@@ -13,15 +13,18 @@ using ATI.Loyalty.WebApp.Utitlity;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared;
 using Infragistics.Web.UI.ListControls;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class CustomButtonConfiguration : System.Web.UI.Page
+    public partial class CustomButtonConfiguration : BasePage
     {
         EnrollmentConfigurationManager objEnrollmentConfManager = new EnrollmentConfigurationManager();
         CustomButtonConfigurationManager _CustomButtonConfigManager = new CustomButtonConfigurationManager();
         private SessionInfo _objSessionInfo;
         ICustomContentExclusionManager _exclusionManager;
+        GroupPermissionInfo groupPermission = null;
+
 
         private enum ActiveFilter
         {
@@ -33,16 +36,23 @@ namespace ATI.Loyalty.WebApp
         {
             if (Session["UserSessionData"] != null)
                 _objSessionInfo = (SessionInfo)Session["UserSessionData"];
-
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEW_CUSTOMBUTTONCONFIGURATION", "Add Agreement", ref _objSessionInfo, ref groupPermission, CommonPopup))
             {
-                BindProperty();
-                hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                BindSideList(null);
-                //BindControl();
+
+                if (!IsPostBack)
+                {
+                    BindProperty();
+                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                    BindSideList(null);
+                    //BindControl();
+                }
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         private void BindSideList(CustomButtonConfigurationEntity objCustom)
         {
             try

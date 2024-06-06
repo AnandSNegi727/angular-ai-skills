@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ATI.Loyalty.WebApp {
-    
-    
-    public partial class CampaignManagement {
-        
+namespace ATI.Loyalty.WebApp
+{
+
+
+    public partial class CampaignManagement
+    {
+
         /// <summary>
         /// pnlCampaign control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlCampaign;
-        
+
         /// <summary>
         /// txtCampaignCode control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCampaignCode;
-        
+
         /// <summary>
         /// txtCampaignName control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCampaignName;
-        
+
         /// <summary>
         /// txtStartDate control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtStartDate;
-        
+
         /// <summary>
         /// imgStartDate control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlImage imgStartDate;
-        
+
         /// <summary>
         /// CalendarViewmasterStartDate control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.EditorControls.WebMonthCalendar CalendarViewmasterStartDate;
-        
+
         /// <summary>
         /// txtEndDate control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtEndDate;
-        
+
         /// <summary>
         /// ImgEndDate control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlImage ImgEndDate;
-        
+
         /// <summary>
         /// CalendarViewmasterEndDate control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.EditorControls.WebMonthCalendar CalendarViewmasterEndDate;
-        
+
         /// <summary>
         /// ddlProperty control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ListBox ddlProperty;
-        
+
         /// <summary>
         /// btnRetrieve control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnRetrieve;
-        
+
         /// <summary>
         /// pnlCampaign2 control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlCampaign2;
-        
+
         /// <summary>
         /// chkCampaign control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBoxList chkCampaign;
-        
+
         /// <summary>
         /// pnlSegment control.
         /// </summary>
@@ -137,7 +139,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlSegment;
-        
+
         /// <summary>
         /// chkSegment control.
         /// </summary>
@@ -146,7 +148,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBoxList chkSegment;
-        
+
         /// <summary>
         /// pnlMasterOffer control.
         /// </summary>
@@ -155,7 +157,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlMasterOffer;
-        
+
         /// <summary>
         /// chkMasterOffer control.
         /// </summary>
@@ -164,7 +166,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBoxList chkMasterOffer;
-        
+
         /// <summary>
         /// btnSearchCampaign control.
         /// </summary>
@@ -173,7 +175,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSearchCampaign;
-        
+
         /// <summary>
         /// StatusDataSource control.
         /// </summary>
@@ -182,7 +184,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ObjectDataSource StatusDataSource;
-        
+
         /// <summary>
         /// pnlDefault control.
         /// </summary>
@@ -191,7 +193,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlDefault;
-        
+
         /// <summary>
         /// btnDefault control.
         /// </summary>
@@ -200,7 +202,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnDefault;
-        
+
         /// <summary>
         /// whgCampaign control.
         /// </summary>
@@ -209,7 +211,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.GridControls.WebHierarchicalDataGrid whgCampaign;
-        
+
         /// <summary>
         /// DateInputProvider control.
         /// </summary>
@@ -218,7 +220,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.GridControls.DateTimeEditorProvider DateInputProvider;
-        
+
         /// <summary>
         /// NumericInputProvider control.
         /// </summary>
@@ -227,7 +229,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.GridControls.NumericEditorProvider NumericInputProvider;
-        
+
         /// <summary>
         /// DDLProvider control.
         /// </summary>
@@ -236,7 +238,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.GridControls.DropDownProvider DDLProvider;
-        
+
         /// <summary>
         /// wdwOfferPlayerPopup control.
         /// </summary>
@@ -245,7 +247,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.LayoutControls.WebDialogWindow wdwOfferPlayerPopup;
-        
+
         /// <summary>
         /// btnSaveCSV control.
         /// </summary>
@@ -254,7 +256,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSaveCSV;
-        
+
         /// <summary>
         /// gridPlyaerByOffer control.
         /// </summary>
@@ -263,7 +265,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.GridControls.WebDataGrid gridPlyaerByOffer;
-        
+
         /// <summary>
         /// wdwRedemptionsPopup control.
         /// </summary>
@@ -272,7 +274,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.LayoutControls.WebDialogWindow wdwRedemptionsPopup;
-        
+
         /// <summary>
         /// wdgRedemptions control.
         /// </summary>
@@ -281,7 +283,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.GridControls.WebDataGrid wdgRedemptions;
-        
+
         /// <summary>
         /// hdnBtnStatus control.
         /// </summary>
@@ -290,5 +292,14 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hdnBtnStatus;
+
+        /// <summary>
+        /// CommonPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage CommonPopup;
     }
 }

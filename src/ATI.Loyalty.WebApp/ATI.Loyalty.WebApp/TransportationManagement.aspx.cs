@@ -1,3 +1,5 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
@@ -8,45 +10,47 @@ using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class TransportationManagement : System.Web.UI.Page
+    public partial class TransportationManagement : BasePage
     {
         #region Private Variables
         private GroupPermissionInfo groupPermission = null;
         private const string USERSESSIONDATA = "UserSessionData";
         private const string LOGIN = "Login.aspx";
+        SessionInfo objSessionInfo;
+
         #endregion
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session[USERSESSIONDATA] == null)
-            {
-                Response.Redirect(LOGIN);
-            }
-
             if (!IsPostBack)
             {
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "doTimerSync", "doTimerSync();", true);
-                ifrContent.Attributes.Add("src", "Schedules.aspx");
-                hdnTabName.Value = "ctl00_ContentPlaceHolder1_lnkSchedule";
-                hdnTabOrder.Value = "1";
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "ChangeColor", "ChangeColor('" + hdnTabName.Value + "');", true);
-                if (Session["GROUPPERMISSIONS"] != null)
+                if (this.ValidatePageOnInitialization("TM_VIEWTRANSPORTATIONMGMT", "View Transporation Management", ref objSessionInfo, ref groupPermission, CommonPopup))
                 {
-                    groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (groupPermission != null)
-                {
-                    lnkSchedule.Visible = groupPermission.TM_VIEWSCHEDULE;
-                    lnkAgreement.Visible = groupPermission.TM_MANAGEAGREEMENT;
-                    lnkOperator.Visible = groupPermission.TM_MANAGEOPERATOR;
-                    lnkCarrier.Visible = groupPermission.TM_MANAGECARRIER;
-                    lnkReport.Visible = groupPermission.TM_TRANMGMTREPORTS;
-                    lnkProfitability.Visible = groupPermission.TM_TRANPROFITABILITY;
-                    lnkAdministration.Visible = groupPermission.TM_TRANMGMTADMINISTRATION;
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "doTimerSync", "doTimerSync();", true);
+                    ifrContent.Attributes.Add("src", "Schedules.aspx");
+                    hdnTabName.Value = "ctl00_ContentPlaceHolder1_lnkSchedule";
+                    hdnTabOrder.Value = "1";
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "ChangeColor", "ChangeColor('" + hdnTabName.Value + "');", true);
+
+                    if (groupPermission != null)
+                    {
+                        lnkSchedule.Visible = groupPermission.TM_VIEWSCHEDULE;
+                        lnkAgreement.Visible = groupPermission.TM_MANAGEAGREEMENT;
+                        lnkOperator.Visible = groupPermission.TM_MANAGEOPERATOR;
+                        lnkCarrier.Visible = groupPermission.TM_MANAGECARRIER;
+                        lnkReport.Visible = groupPermission.TM_TRANMGMTREPORTS;
+                        lnkProfitability.Visible = groupPermission.TM_TRANPROFITABILITY;
+                        lnkAdministration.Visible = groupPermission.TM_TRANMGMTADMINISTRATION;
+                    }
+
                 }
             }
 
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void lnkTabPage_Click(object sender, EventArgs e)
         {
             lnkSchedule.RemoveCssClass("active");
@@ -56,16 +60,16 @@ namespace ATI.Loyalty.WebApp
             lnkReport.RemoveCssClass("active");
             lnkProfitability.RemoveCssClass("active");
             lnkAdministration.RemoveCssClass("active");
-            
+
             var linkId = ((LinkButton)sender).ID;
-            if (linkId.ToString().Equals("lnkTabPage") && Session["lnkType"]!=null)
-			{
-                linkId = Session["lnkType"]!=null ? Session["lnkType"].ToString(): "lnkSchedule";
+            if (linkId.ToString().Equals("lnkTabPage") && Session["lnkType"] != null)
+            {
+                linkId = Session["lnkType"] != null ? Session["lnkType"].ToString() : "lnkSchedule";
             }
             else
-			{
+            {
                 Session["lnkType"] = linkId;
-            }            
+            }
             switch (linkId)
             {
                 case "lnkSchedule":

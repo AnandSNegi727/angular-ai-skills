@@ -1,11 +1,13 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageADGroups.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageADGroups" %>
 
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
+
 <asp:Content ID="manageAdGroup" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" language="javascript">
         function SearchList() {
 
             var selectionEl = document.getElementById('<%= lstADGroup.ClientID %>');
-             var tb = document.getElementById('<%= txtFilter.ClientID %>');
+            var tb = document.getElementById('<%= txtFilter.ClientID %>');
             var str = tb.value;
             str = str.toLowerCase();
             // cache the jQuery object of the <select> element
@@ -55,7 +57,7 @@
                                             <i class="fa fa-plus"></i>     
                                         </asp:LinkButton>
 
-                                         <asp:LinkButton ID="btnDeleteADGroup" runat="server" CssClass="btn btn-tool bg-danger" ToolTip="Delete Ad Group" OnClick="btnDeleteADGroup_Click1">
+                                        <asp:LinkButton ID="btnDeleteADGroup" runat="server" CssClass="btn btn-tool bg-danger" ToolTip="Delete Ad Group" OnClick="btnDeleteADGroup_Click1">
                                             <i class="fa fa-trash"></i>     
                                         </asp:LinkButton>
 
@@ -77,7 +79,7 @@
                                             <div class="col-2 col-md-2 form-check mt-3">
                                                 <asp:CheckBox ID="checkBoxGlobal" Text="Global" runat="server"></asp:CheckBox>
                                             </div>
-                                             <div class="col-2 col-md-2 form-check mt-3">
+                                            <div class="col-2 col-md-2 form-check mt-3">
                                                 <asp:CheckBox ID="checkBoxActive" Text="Active" runat="server" Visible="false"></asp:CheckBox>
                                             </div>
                                         </div>
@@ -101,5 +103,7 @@
             </div>
         </div>
     </div>
-<asp:HiddenField ID="hidADGroupID" runat="server" />
+    <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+
+    <asp:HiddenField ID="hidADGroupID" runat="server" />
 </asp:Content>

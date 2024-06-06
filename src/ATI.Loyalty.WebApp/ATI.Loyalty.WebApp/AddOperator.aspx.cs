@@ -9,15 +9,20 @@ using System.Data;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Business;
 using System.Text.RegularExpressions;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class AddOperator : System.Web.UI.Page
+    public partial class AddOperator : BasePage
     {
         #region Variable Declaration
         private OperatorsDal _operatorDal = null;
         private Operator _operator = null;
         long operatorId = -1;
+
+        SessionInfo objSessionInfo;
+        GroupPermissionInfo groupPermission = null;
         #endregion
 
         #region Private Constant
@@ -36,17 +41,30 @@ namespace ATI.Loyalty.WebApp
             string selectedOperatorId = Session["OperatorId_View"].ToString();
             long.TryParse(selectedOperatorId, out operatorId);
             _operatorDal = new OperatorsDal();
-            if (!IsPostBack)
+
+            if (this.ValidatePageOnInitialization("TM_MANAGEOPERATOR", "MANAGE OPERATOR", ref objSessionInfo, ref groupPermission, CommonPopup))
+
+
+
             {
-                ClearFields();
-                PopulateProperty();
-                PopulateType();
-                PopulateCountry();
-                LoadOperatorDetails();
+                if (!IsPostBack)
+                {
+                    ClearFields();
+                    PopulateProperty();
+                    PopulateType();
+                    PopulateCountry();
+                    LoadOperatorDetails();
 
-                EnableDisableState();
+                    EnableDisableState();
 
+                }
             }
+
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         /// <summary>
@@ -266,7 +284,7 @@ namespace ATI.Loyalty.WebApp
         private void PopulateType()
         {
             List<OperatorType> operatorType = _operatorDal.GetAllOperatorTypes();
-            if(operatorType != null)
+            if (operatorType != null)
             {
                 operatorType = operatorType.FindAll(x => x.Active == true);
             }
