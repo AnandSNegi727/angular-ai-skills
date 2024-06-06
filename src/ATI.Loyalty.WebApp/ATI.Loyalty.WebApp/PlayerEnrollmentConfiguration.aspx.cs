@@ -6,6 +6,7 @@ using System.Web.Services;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Player_Enrollment_Configuration;
 using BUSINESS.Manager;
@@ -13,26 +14,37 @@ using Entity;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class PlayerEnrollmentConfiguration : System.Web.UI.Page
+    public partial class PlayerEnrollmentConfiguration : BasePage
     {
+        SessionInfo objSessionInfo;
+        GroupPermissionInfo groupPermission = null;
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session[GlobalConstants.USERSESSIONDATA] == null)
+            if (this.ValidatePageOnInitialization("CONFIGUREENROLLMENT", "Player Enrollment Configuration", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
-                Response.Redirect("Login.aspx");
+                if (Session[GlobalConstants.USERSESSIONDATA] == null)
+                {
+                    Response.Redirect("Login.aspx");
+                }
+                if (!IsPostBack)
+                {
+                    divEnrollmentTypeControl.Visible = true;
+                    divIdentificationControl.Visible = false;
+                    divDuplicate.Visible = false;
+                    divOther.Visible = false;
+                    btnEnrollmentType.AddCssClass("active");
+                    btnIdentification.RemoveCssClass("active");
+                    btnDuplicate.RemoveCssClass("active");
+                    btnOther.RemoveCssClass("active");
+                }
+                ClientScript.RegisterStartupScript(GetType(), "Javascript", "javascript:pageLoad(); ", true);
             }
-            if (!IsPostBack)
-            {
-                divEnrollmentTypeControl.Visible = true;
-                divIdentificationControl.Visible = false;
-                divDuplicate.Visible = false;
-                divOther.Visible = false;
-                btnEnrollmentType.AddCssClass("active");
-                btnIdentification.RemoveCssClass("active");
-                btnDuplicate.RemoveCssClass("active");
-                btnOther.RemoveCssClass("active");
-            }
-          ClientScript.RegisterStartupScript(GetType(), "Javascript", "javascript:pageLoad(); ", true);
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
 

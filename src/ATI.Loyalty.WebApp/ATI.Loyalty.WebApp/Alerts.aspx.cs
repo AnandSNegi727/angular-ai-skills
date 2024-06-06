@@ -8,21 +8,35 @@ using System.Data;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class Alerts : System.Web.UI.Page
+    public partial class Alerts : BasePage
     {
         DataSet dsErrorLogDetails = new DataSet();
+        SessionInfo objSessionInfo;
+        GroupPermissionInfo groupPermission = null;
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+
+            if (this.ValidatePageOnInitialization("VIEWALERTS", "VIEW ALERTS", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
-                if (Session["PlayerId"] != null)
-                    Session["PlayerId"] = null;
-                ddlpAcitve.EditorControl.DataSource = ActiveDeactive();
-            }
+                if (!IsPostBack)
+                {
+                    if (Session["PlayerId"] != null)
+                        Session["PlayerId"] = null;
+                    ddlpAcitve.EditorControl.DataSource = ActiveDeactive();
+                }
                 BindErrorLogDetails();
+            }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         public void BindErrorLogDetails()

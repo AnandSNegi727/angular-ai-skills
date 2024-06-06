@@ -9,6 +9,7 @@ using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.DAL;
 using Entity;
 using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -33,7 +34,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (Session[USER_SEESION_DATA] != null)
                 {
-                    objGetSessionInfo = (SessionInfo)Session[USER_SEESION_DATA];                   
+                    objGetSessionInfo = (SessionInfo)Session[USER_SEESION_DATA];
                 }
 
                 if (Session[GROUPPERMISSIONS] != null)
@@ -41,12 +42,16 @@ namespace ATI.Loyalty.WebApp
                     objGroupPermission = (GroupPermissionInfo)Session[GROUPPERMISSIONS];
                 }
 
-                if (!IsPostBack)
+                if (this.ValidatePageOnInitialization("MANAGETRANSACTIONDETAIL", "MANAGE TRANSACTION DETAIL", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                    SearchOutboundTransactions();
-                    hidTabName.Value = OUTBOUND;
-                    DisplayTab();
+
+                    if (!IsPostBack)
+                    {
+                        hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                        SearchOutboundTransactions();
+                        hidTabName.Value = OUTBOUND;
+                        DisplayTab();
+                    }
                 }
             }
             catch (Exception ex)
@@ -55,6 +60,11 @@ namespace ATI.Loyalty.WebApp
             }
 
             lblMessage.Text = "";
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         #region display

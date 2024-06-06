@@ -1096,9 +1096,9 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CAMPAIGNDOCUMENTEDIT") { ObjGroupPermissionInfo.CAMPAIGNDOCUMENTEDIT = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CAMPAIGNDOCUMENTVIEW") { ObjGroupPermissionInfo.CAMPAIGNDOCUMENTVIEW = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CAMPAIGNIMAGEEDIT") { ObjGroupPermissionInfo.CAMPAIGNIMAGEEDIT = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CAMPAIGNIMAGEVIEW") 
-                        { 
-                            ObjGroupPermissionInfo.CAMPAIGNIMAGEVIEW = true; 
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CAMPAIGNIMAGEVIEW")
+                        {
+                            ObjGroupPermissionInfo.CAMPAIGNIMAGEVIEW = true;
                         }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "REMOVEPLAYER") { ObjGroupPermissionInfo.REMOVEPLAYER = true; }
 
@@ -1326,6 +1326,14 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ADDPLAYERTOGROUP") { ObjGroupPermissionInfo.ADDPLAYERTOGROUP = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "DELETEPLAYERGROUP") { ObjGroupPermissionInfo.DELETEPLAYERGROUP = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEADGROUPS") { ObjGroupPermissionInfo.MANAGEADGROUPS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEW_CUSTOMBUTTONCONFIGURATION") { ObjGroupPermissionInfo.VIEW_CUSTOMBUTTONCONFIGURATION = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWMENU") { ObjGroupPermissionInfo.VIEWMENU = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CONFIGURECOMPEXPIRATION") { ObjGroupPermissionInfo.CONFIGURECOMPEXPIRATION = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEFUNCTIONAUTHORIZATION") { ObjGroupPermissionInfo.MANAGEFUNCTIONAUTHORIZATION = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPERMISSIONS") { ObjGroupPermissionInfo.VIEWPERMISSIONS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEAUTHORIZEDNETWORKS") { ObjGroupPermissionInfo.MANAGEAUTHORIZEDNETWORKS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGETRANSACTIONDETAIL") { ObjGroupPermissionInfo.MANAGETRANSACTIONDETAIL = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWSOFTWAREVERSIONS") { ObjGroupPermissionInfo.VIEWSOFTWAREVERSIONS = true; }
                     }
                 }
             }
@@ -1742,14 +1750,14 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD = false;
             objGroupPermissionInfo.DELETEPRIVATEOFFER = false;
             objGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER = false;
-            objGroupPermissionInfo.MANAGEPRIVATEOFFER = false; 
+            objGroupPermissionInfo.MANAGEPRIVATEOFFER = false;
             objGroupPermissionInfo.VOIDPRIVATEAWARD = false;
             objGroupPermissionInfo.VOIDPRIVATEAWARDBATCHUPLOAD = false;
 
             objGroupPermissionInfo.VIEWTRIPSUMMARY = false;
             objGroupPermissionInfo.REDEEMPLAYERPRIVATEOFFER = false;
             objGroupPermissionInfo.RESERVEPLAYERPRIVATEOFFER = false;
-            
+
             objGroupPermissionInfo.GROUPMANAGEMENT = false;
             objGroupPermissionInfo.VIEWPLAYERGROUPSTAB = false;
             objGroupPermissionInfo.ISSUECASHLESSCOMP = false;
@@ -1757,6 +1765,14 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.ADDPLAYERTOGROUP = false;
             objGroupPermissionInfo.DELETEPLAYERGROUP = false;
             objGroupPermissionInfo.MANAGEADGROUPS = false;
+            objGroupPermissionInfo.VIEW_CUSTOMBUTTONCONFIGURATION = false;
+            objGroupPermissionInfo.VIEWMENU = false;
+            objGroupPermissionInfo.CONFIGURECOMPEXPIRATION = false;
+            objGroupPermissionInfo.MANAGEFUNCTIONAUTHORIZATION = false;
+            objGroupPermissionInfo.VIEWPERMISSIONS = false;
+            objGroupPermissionInfo.MANAGEAUTHORIZEDNETWORKS = false;
+            objGroupPermissionInfo.MANAGETRANSACTIONDETAIL = false;
+            objGroupPermissionInfo.VIEWSOFTWAREVERSIONS = false;
         }
         #endregion
 

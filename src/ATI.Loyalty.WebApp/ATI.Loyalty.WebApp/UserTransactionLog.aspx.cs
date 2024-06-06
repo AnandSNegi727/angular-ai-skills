@@ -12,12 +12,15 @@ using System.Text;
 using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class UserTransactionLog : System.Web.UI.Page
+    public partial class UserTransactionLog :BasePage
     {
         #region Variables
+        SessionInfo objSessionInfo;
+        GroupPermissionInfo groupPermission = null;
 
         private List<UserTransactionLogs> UserTransactionDataSetViewState
         {
@@ -80,19 +83,30 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+
+            if (this.ValidatePageOnInitialization("VIEWUSERTRANSACTIONLOG", "User Transaction Log", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
-                dvStartDate.Visible = false;
-                dvEndDate.Visible = false;
-                BindDateRange();
-                BindProperty();
-                // Session["UserTransactionDataSet"] = null;
-                // this.whdgUserTransaction.DataSource = Session["UserTransactionDataSet"];
-                UserTransactionDataSetViewState = null;
-                this.whdgUserTransaction.DataSource = UserTransactionDataSetViewState;
+                if (!IsPostBack)
+                {
+                    dvStartDate.Visible = false;
+                    dvEndDate.Visible = false;
+                    BindDateRange();
+                    BindProperty();
+                    // Session["UserTransactionDataSet"] = null;
+                    // this.whdgUserTransaction.DataSource = Session["UserTransactionDataSet"];
+                    UserTransactionDataSetViewState = null;
+                    this.whdgUserTransaction.DataSource = UserTransactionDataSetViewState;
+                }
+                BindUserID();
             }
-            BindUserID();
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
+
 
         /// <summary>
         /// Binds the user identifier.

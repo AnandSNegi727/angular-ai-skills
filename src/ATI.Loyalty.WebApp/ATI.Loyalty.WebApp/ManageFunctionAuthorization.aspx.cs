@@ -74,31 +74,40 @@ namespace ATI.Loyalty.WebApp
 		{
 			try
 			{
-				if (!IsPostBack)
-				{
-					if (Session[GlobalConstants.PLAYERID] != null)
-						Session[GlobalConstants.PLAYERID] = null;
+				
 
-					SearchList();
-					BindCustomGrid(ToDataTable(OverrideReason));
-				}
-
-				if (Session[GlobalConstants.GROUP_PERMISSION] != null)
+			if (this.ValidatePageOnInitialization("MANAGEFUNCTIONAUTHORIZATION", "MANAGE FUNCTION AUTHORIZATION", ref objSessionInfo, ref objGroupPermission, CommonPopup))
 				{
-					objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
-					objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
-					UserName = objSessionInfo.LoginName;
-				}
-			}
+					if (!IsPostBack)
+					{
+						if (Session[GlobalConstants.PLAYERID] != null)
+							Session[GlobalConstants.PLAYERID] = null;
+
+						SearchList();
+						BindCustomGrid(ToDataTable(OverrideReason));
+					}
+
+					if (Session[GlobalConstants.GROUP_PERMISSION] != null)
+					{
+						objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
+						objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
+						UserName = objSessionInfo.LoginName;
+					}
+				} }
 			catch (Exception ex)
 			{
 				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 			lblMessage.Text = "";
 		}
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
 
 
-		private void DisplayADGroup(long ID)
+        private void DisplayADGroup(long ID)
 		{
 			ResetDetail();
 

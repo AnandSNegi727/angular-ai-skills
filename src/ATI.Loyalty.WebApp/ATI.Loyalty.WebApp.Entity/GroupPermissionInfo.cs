@@ -1979,7 +1979,7 @@ namespace ATI.Loyalty.WebApp.Entity
         /// <value>
         ///   <c>true</c> if updatecampaignblackout; otherwise, <c>false</c>.
         /// </value>
-        public bool UPDATECAMPAIGNEXCLUDEDTIMEPERIOD { get; set; }       
+        public bool UPDATECAMPAIGNEXCLUDEDTIMEPERIOD { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is ecmgmtdeploy.
         /// </summary>
@@ -3755,5 +3755,13 @@ namespace ATI.Loyalty.WebApp.Entity
         /// </summary>
         public bool DELETEPLAYERGROUP { get; set; }
         public bool MANAGEADGROUPS { get; set; }
+        public bool VIEW_CUSTOMBUTTONCONFIGURATION { get; set; }
+        public bool VIEWMENU { get; set; }
+        public bool CONFIGURECOMPEXPIRATION { get; set; }
+        public bool MANAGEFUNCTIONAUTHORIZATION { get; set; }
+        public bool VIEWPERMISSIONS { get; set; }
+        public bool MANAGEAUTHORIZEDNETWORKS { get; set; }
+        public bool MANAGETRANSACTIONDETAIL { get; set; }
+        public bool VIEWSOFTWAREVERSIONS { get; set; }
     }
 }
