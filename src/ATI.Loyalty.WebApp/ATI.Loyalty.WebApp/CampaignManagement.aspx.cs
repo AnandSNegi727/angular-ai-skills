@@ -39,7 +39,7 @@ namespace ATI.Loyalty.WebApp
                 Response.Redirect("~/Login.aspx");
 
 
-            if (this.ValidatePageOnInitialization("TM_VIEWAGREEMENT", "Add Agreement", ref objSessionInfo, ref groupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("VIEWCAMPAIGN", "Campaign Management", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
                 propertyID = Convert.ToInt64(Session["DefaultProp"]);
                 if (!Page.IsPostBack)

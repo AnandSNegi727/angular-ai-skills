@@ -139,7 +139,7 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
   
-            if (this.ValidatePageOnInitialization("TM_VIEWAGREEMENT", "Add Agreement", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("MANAGECOMPACCTG", "Manage Comp Accounting", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
                 if (!IsPostBack)
                 {
