@@ -148,6 +148,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             this.ViewSSNfunction = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VIEWSSN");
             this.ExistingSSN = ssnMaskedValue;
             this.IsSSN_Required = false;
+            this.btnOpenSSN.Visibility = Visibility.Hidden;
+            this.btnCloseSSN.Visibility = Visibility.Hidden;
+            this.PasswordTextBox.Visibility = Visibility.Hidden;
             GetMaxLenghtForFnLName();
             BindGender();
             BindPrefixType(ClientManager.PropertyID);
@@ -2129,6 +2132,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             txtSocialSecurity.Text = this.IsSSNTextEnabled() && updateSSNText ? originalValue : txtSocialSecurity.Text;
             txtSocialSecurity.IsEnabled = this.IsSSNTextEnabled();
+
+            if(txtSocialSecurity.IsEnabled)
+            {
+                btnOpenSSN.Visibility = Visibility.Visible;
+                txtSocialSecurity.Visibility = Visibility.Hidden;
+                PasswordTextBox.Visibility = Visibility.Visible;
+                string[] ssnText = txtSocialSecurity.Text.Split('-');
+                this.PasswordTextBox.Password = string.Join("", ssnText);
+            }
         }
 
         private void Edit()
@@ -3019,6 +3031,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             txtSocialSecurity.IsEnabled = isSSNTextShouldBeEnabled;
             if (isSSNTextShouldBeEnabled)
             {
+                btnOpenSSN.Visibility = Visibility.Visible;
                 if (ClientManager.EnrollmentMode == EditMode)
                 {
                     txtSocialSecurity.Text = this.ExistingSSN;
@@ -3027,6 +3040,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     txtSocialSecurity.Text = ssnMaskedValue;
                 }
+                txtSocialSecurity.Visibility = Visibility.Hidden;
+                PasswordTextBox.Password = txtSocialSecurity.Text;
+                PasswordTextBox.Visibility = Visibility.Visible;
             }
             else
             {
@@ -3047,6 +3063,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private string FormatNumberToSSN(string ssnActual)
         {
             return string.IsNullOrWhiteSpace(ssnActual) ? ssnMaskedValue : string.Format("{0}-{1}-{2}", ssnActual.Substring(0, 3), ssnActual.Substring(3, 2), ssnActual.Substring(5));
+        }
+
+
+        private string MapPasswordFieldToSSNTextBox(string ssn)
+        {
+            return string.IsNullOrWhiteSpace(ssn) ? ssnMaskedValue :
+                ssn.Length > 3  && ssn.Length < 6 ? string.Format("{0}-{1}", ssn.Substring(0, 3), ssn.Substring(3, ssn.Length-3)) :
+                ssn.Length > 6 ? string.Format("{0}-{1}-{2}", ssn.Substring(0, 3), ssn.Substring(3, 2), ssn.Substring(5)) : ssn;
         }
 
         private string FormatSSNToNumber(string ssnActual)
@@ -3367,6 +3391,31 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ClientManager.logEvent(LogLevel.ERROR, $"Error in  {nameof(uctlContactVerification)} {nameof(IsContactVerificationEnabled)} -->" + ex.Message);
             }
             return isEnabled;
+        }
+
+        private void btnOpenSSN_Click(object sender, RoutedEventArgs e)
+        {
+            btnCloseSSN.Visibility = Visibility.Visible;
+            btnOpenSSN.Visibility = Visibility.Hidden;
+            this.txtSocialSecurity.Visibility = Visibility.Visible;
+            this.PasswordTextBox.Visibility = Visibility.Hidden;
+            this.txtSocialSecurity.Text = MapPasswordFieldToSSNTextBox(this.PasswordTextBox.Password);
+            txtSocialSecurity.CaretIndex = txtSocialSecurity.Text.Length;
+        }
+
+        private void btnCloseSSN_Click(object sender, RoutedEventArgs e)
+        {
+            btnOpenSSN.Visibility = Visibility.Visible;
+            btnCloseSSN.Visibility = Visibility.Hidden;
+            this.PasswordTextBox.Visibility = Visibility.Visible;
+            string[] ssnText = txtSocialSecurity.Text.Split('-');
+            this.PasswordTextBox.Password = string.Join("",ssnText);
+            this.txtSocialSecurity.Visibility = Visibility.Hidden;
+        }
+
+        private void PasswordTextBox_PasswordChanged(object sender, RoutedEventArgs e)
+        {
+            this.txtSocialSecurity.Text = this.PasswordTextBox.Password;
         }
     }
 }
