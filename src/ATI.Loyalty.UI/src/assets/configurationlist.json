@@ -1599,7 +1599,7 @@
               "key": "Error"
             }
           ]
-        }        
+        }
       ]
     },
     {
@@ -1624,7 +1624,7 @@
             {
               "header": "Name",
               "key": "Name"
-            },        
+            },
             {
               "header": "Active",
               "key": "Active"
@@ -1651,7 +1651,7 @@
             {
               "header": "Name",
               "key": "Name"
-            },            
+            },
             {
               "header": "Program Name",
               "key": "Program Name"
@@ -1701,6 +1701,46 @@
         {
           "header": "OldValue",
           "key": "OldValue"
+        },
+        {
+          "header": "Error",
+          "key": "Error"
+        }
+      ]
+    },
+    {
+      "name": "Game Type",
+      "value": "Game Type",
+      "sheetname": "Game Type",
+      "order": 1,
+      "apiurl": "/loyalty.backendapi/api/v1/GameType",
+      "isSelected": false,
+      "excelheader": [
+        {
+          "header": "Id",
+          "key": "Id"
+
+        },
+        {
+          "header": "Add/Update",
+          "key": "Add/Update"
+        },
+        {
+          "header": "GameType",
+          "key": "GameType"
+
+        },
+        {
+          "header": "GameTypeName",
+          "key": "GameTypeName"
+        },
+        {
+          "header": "GameTypeDesc",
+          "key": "GameTypeDesc"
+        },
+        {
+          "header": "Active",
+          "key": "Active"
         },
         {
           "header": "Error",

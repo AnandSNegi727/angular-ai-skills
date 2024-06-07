@@ -88,6 +88,9 @@ export class ExcelService {
     else if (bulkData.filter((x: any) => x.Order == Configuiconstant.FIFTHORDER).length > 0)//Process order 5 data
     {
       this.ProcessFifthOrderData(bulkData);
+    } else {
+      this.showloader = false;
+      this.exhelper.SnackbarOpen(this._snackBar, 'Please choose valid file to import!');
     }
   }
   ExportErrorExcel() {
