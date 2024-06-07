@@ -31,7 +31,7 @@ export class Configuretierbonussheet extends Sheet{
             urlextension = `/0/tierbonus`;
           }
   
-          v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}/PropertyInfo/clubranks${urlextension}`;
+          v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}PropertyInfo/clubranks${urlextension}`;
           v1.Body = this.GetConfigureTierBonusBody(filterOrderFirstData[index].Data[index1], guid);
           if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
           bulkRequest.Requests.push(v1);
