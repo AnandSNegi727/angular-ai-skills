@@ -244,6 +244,16 @@ export class ExcelDataValidationHelper {
       allowBlank: true,
       formulae: this.GetTrueFalseFormula()
     };
+    worksheet.getCell('D8').dataValidation = {
+      type: 'whole',
+      allowBlank: true,
+      formulae: this.GetDecimalFormula(),
+      error: 'Invalid value',
+      errorStyle: "error",
+      errorTitle: "Error",
+      showErrorMessage: true,
+    };
+
     for (let index = 11; index < Configuiconstant.DEFAULTBLANKROWCOUNT; index++) {
       worksheet.getCell('D'+index+'').dataValidation = {
         type: 'whole',
@@ -254,7 +264,6 @@ export class ExcelDataValidationHelper {
         errorTitle: "Error",
         showErrorMessage: true,
       };
-
       worksheet.getCell('D'+index+'').alignment={horizontal:'left'}
       worksheet.getCell('B'+index+'').alignment={horizontal:'left'}
       worksheet.getCell('E'+index+'').alignment={horizontal:'left'}
@@ -422,12 +431,12 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [1, 10], 'Max 10 characters allowed', 'Code', 'between');
   }
 
-  AddvalidationInProgramTypeSheet(worksheet: Excel.Worksheet) {    
-    this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Name', 'between');    
+  AddvalidationInProgramTypeSheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Name', 'between');
   }
 
-  AddvalidationInProgramSubTypeSheet(worksheet: Excel.Worksheet) {    
-    this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Name', 'between');    
+  AddvalidationInProgramSubTypeSheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Name', 'between');
   }
 
   AddvalidationInOfferSubTypeSheet(worksheet: Excel.Worksheet) {
