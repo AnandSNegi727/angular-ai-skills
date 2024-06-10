@@ -17,6 +17,7 @@
             "outputPath": "dist/ati.loyalty.ui",
             "index": "src/index.html",
             "main": "src/main.ts",
+            "baseHref": "/ati.loyaltyui/",
             "polyfills": [
               "zone.js"
             ],
