@@ -1563,12 +1563,12 @@
               "key": "Id"
             },
             {
-              "header": "Add/Update",
-              "key": "Add/Update"
-            },
-            {
               "header": "Tier Id",
               "key": "Tier Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
             },
             {
               "header": "Tier Name",
