@@ -24,14 +24,15 @@ export class EnrollmentOther extends Sheet {
 
         if (datajsonfilter[0].Data[index2][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
           enrollmentExceptionData.push({
-            corpProp: datajsonfilter[index].Data.length > 8 ? datajsonfilter[0].Data[index2]['Enrollment Configuration'] :
-              datajsonfilter[0].Data[index2]['Id'] == undefined ? datajsonfilter[0].Data[index2]['Enrollment Configuration'] :
-                JSON.parse(datajsonfilter[0].Data[index2]['OldValue']).CorpProp,
+            corpProp: datajsonfilter[index].Data.length > 8 ? datajsonfilter[0].Data[index2]['Enrollment Configuration'].toString() :
+              datajsonfilter[0].Data[index2]['Id'] == undefined ? datajsonfilter[0].Data[index2]['Enrollment Configuration'].toString() :
+                JSON.parse(datajsonfilter[0].Data[index2]['OldValue']).CorpProp.toString(),
 
             age: datajsonfilter[index].Data.length > 8 ? this.IsEmptyData(datajsonfilter[0].Data[index2]['Value']) ? 0 : datajsonfilter[0].Data[index2]['Value'] :
               datajsonfilter[0].Data[index2]['Id'] == undefined ? this.IsEmptyData(datajsonfilter[0].Data[index2]['Value']) ? 0 : datajsonfilter[0].Data[index2]['Value'] :
                 this.IsEmptyData(JSON.parse(datajsonfilter[0].Data[index2]['OldValue']).Age) ? 0 : JSON.parse(datajsonfilter[0].Data[index2]['OldValue']).Age,
             active: this.IsEmptyData(datajsonfilter[0].Data[index2][Configuiconstant.ACTIONCOLNAME]) ? false : datajsonfilter[0].Data[index2][Configuiconstant.ACTIONCOLNAME],
+            EnrollmentExceptionID: this.IsEmptyData(datajsonfilter[0].Data[index2]['Id'])?0:datajsonfilter[0].Data[index2]['Id'],
             Extensions: [{ "name": "UniqueIdentifier", "value": guildidnew }]
           }
           )
