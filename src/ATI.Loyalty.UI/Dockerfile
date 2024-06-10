@@ -1,6 +1,8 @@
 
 FROM nginx:1.25-alpine
 RUN ls
+EXPOSE 80
+EXPOSE 443
 
 WORKDIR /app
 
