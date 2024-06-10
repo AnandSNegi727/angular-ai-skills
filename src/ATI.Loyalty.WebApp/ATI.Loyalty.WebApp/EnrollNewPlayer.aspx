@@ -67,19 +67,21 @@
 
         function maskSSNNo() {
             var element = document.getElementById('<%= txtSSN.ClientID %>');
-            element.type = 'password';
-            $('#open').click(function () {
-                //Change the attribute to text
-                $('#open').hide();
-                $('#close').show();
-                element.type = 'text';
-            });
-            $('#close').click(function () {
-                //Change the attribute to password
-                $('#close').hide();
-                $('#open').show();
+            if (element != null) {
                 element.type = 'password';
-            });
+                $('#open').click(function () {
+                    //Change the attribute to text
+                    $('#open').hide();
+                    $('#close').show();
+                    element.type = 'text';
+                });
+                $('#close').click(function () {
+                    //Change the attribute to password
+                    $('#close').hide();
+                    $('#open').show();
+                    element.type = 'password';
+                });
+            }
         }
 
         //We have same method inside Utility.js file, but that was not working for this page so added same code here 
@@ -137,6 +139,7 @@
         function OnBlur(Ctrl, defaultText) {
             if (document.getElementById(Ctrl).value == "") {
                 document.getElementById(Ctrl).value = defaultText;
+                document.getElementById(Ctrl).type = "text";
             }
             else {
                 if (document.getElementById(Ctrl).value.length == 3 || document.getElementById(Ctrl).value.length == 6) {
@@ -148,6 +151,7 @@
         function OnMouseUp(Ctrl, defaultText) {
             if (document.getElementById(Ctrl).value == defaultText) {
                 document.getElementById(Ctrl).value = "";
+                document.getElementById(Ctrl).type = "password";
             } else {
                 if (document.getElementById(Ctrl).value.length == 3 || document.getElementById(Ctrl).value.length == 6) {
                     document.getElementById(Ctrl).value = document.getElementById(Ctrl).value + "-";
@@ -169,8 +173,6 @@
             else {
                 return true
             }
-
-            maskSSNNo();
         }
         function SetScrollerPosition() {
             if (document.getElementById('<%= XPos.ClientID%>').value != "" && document.getElementById('<%= YPos.ClientID%>').value != "0") {
@@ -449,11 +451,13 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                                         <div class="col-sm-9">
                                                             <div class="row">
                                                                 <div class="col-6">
-                                                                    <asp:TextBox runat="server" ID="txtSSN" Text="XXX-XX-XXXX" onkeydown="OnChange(this.id, event);" 
-                                                                        onmouseup="OnMouseUp(this.id,'XXX-XX-XXXX');" onblur="OnBlur(this.id,'XXX-XX-XXXX');" 
-                                                                        MaxLength="11" CssClass="W250 form-control form-control-sm" />
-                                                                    <span id ="spanOpenIcon" runat="server"><i id="open" class="fa fa-eye" style="margin-top: -23px;margin-left:-23px;cursor:pointer"></i>
-                                                                    <i id="close" class="fa fa-eye-slash" style="margin-top: -23px;margin-left:-23px; display:none; cursor:pointer"></i></span>
+                                                                    <asp:TextBox runat="server" ID="txtSSN" Text="XXX-XX-XXXX" onkeydown="OnChange(this.id, event);"                                                                          
+                                                                    onmouseup="OnMouseUp(this.id,'XXX-XX-XXXX');" onblur="OnBlur(this.id,'XXX-XX-XXXX');" 
+                                                                        MaxLength="11" CssClass="W250 form-control form-control-sm"/>
+                                                                    <span id ="spanOpenIcon" runat="server">
+                                                                        <i id="open" class="fa fa-eye" style="margin-top: -23px;margin-left:-23px;cursor:pointer" title="show" onclick="maskSSNNo()"></i>
+                                                                        <i id="close" class="fa fa-eye-slash" style="margin-top: -23px;margin-left:-23px; display:none; cursor:pointer" title="hide" onclick="maskSSNNo()"></i>
+                                                                    </span>
                                                                     <br />
                                                                     <asp:CheckBox AutoPostBack="True" runat="server" ID="chkNonUsCitizen" Text="Non-US Citizen" OnCheckedChanged="chkNonUsCitizen_CheckedChanged" onchange="ShowProgress('page-spinner');" />
                                                                 </div>

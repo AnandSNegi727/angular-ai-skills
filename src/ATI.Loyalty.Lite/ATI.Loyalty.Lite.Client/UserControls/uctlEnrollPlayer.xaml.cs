@@ -32,6 +32,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
     {
         private const string KIOSK_ENROLLMENT_TYPE = "KIOSK_ENROLLMENT_TYPE";
         private const string ssnMaskedValue = "XXX-XX-XXXX";
+        private const string defaultPasswordValue = "XXXXXXXXX";
         private const string EditMode = "edit";
         private const string ONEPRIMARYALLOWED = ",More than one primary id checked.";
         private int ONERECORD = 1;
@@ -3031,18 +3032,21 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             txtSocialSecurity.IsEnabled = isSSNTextShouldBeEnabled;
             if (isSSNTextShouldBeEnabled)
             {
-                btnOpenSSN.Visibility = Visibility.Visible;
+                
                 if (ClientManager.EnrollmentMode == EditMode)
                 {
+                    btnOpenSSN.Visibility = Visibility.Visible;
+                    btnCloseSSN.Visibility = Visibility.Hidden;
                     txtSocialSecurity.Text = this.ExistingSSN;
                 }
                 else
                 {
+                    btnOpenSSN.Visibility = Visibility.Hidden;
+                    btnCloseSSN.Visibility = Visibility.Visible;
                     txtSocialSecurity.Text = ssnMaskedValue;
                 }
-                txtSocialSecurity.Visibility = Visibility.Hidden;
-                PasswordTextBox.Password = txtSocialSecurity.Text;
-                PasswordTextBox.Visibility = Visibility.Visible;
+                string[] ssnText = txtSocialSecurity.Text.Split('-');
+                this.PasswordTextBox.Password = string.Join("", ssnText);
             }
             else
             {
@@ -3126,6 +3130,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (ssnMaskedValue.Equals(txtSocialSecurity.Text))
             {
                 txtSocialSecurity.Text = string.Empty;
+                txtSocialSecurity.Visibility = Visibility.Hidden;
+                PasswordTextBox.Password = txtSocialSecurity.Text;
+                PasswordTextBox.Visibility = Visibility.Visible;
             }
         }
 
@@ -3415,7 +3422,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void PasswordTextBox_PasswordChanged(object sender, RoutedEventArgs e)
         {
-            this.txtSocialSecurity.Text = this.PasswordTextBox.Password;
+            if (PasswordTextBox.Password == defaultPasswordValue)
+                this.txtSocialSecurity.Text = ssnMaskedValue;
+            else
+                this.txtSocialSecurity.Text = this.PasswordTextBox.Password;
         }
     }
 }
