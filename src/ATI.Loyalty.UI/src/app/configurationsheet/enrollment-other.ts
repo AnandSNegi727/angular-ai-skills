@@ -111,7 +111,7 @@ export class EnrollmentOther extends Sheet {
       originaldata.push({
         'Enrollment Configuration': this.getPrintCardKey(datajson[0]), 'Value': datajson[0].DefaultCount == 0 ? '' : datajson[0].DefaultCount, 'Add/Update': false,
         'Id': datajson[0].EnrollmentOtherCriteriaID,
-        'Action': '', 'OldValue': datajson[0].DefaultCount == 0 ? '' : datajson[0].DefaultCount + '/' + this.getPrintCardKey(datajson[0])
+        'Action': '', 'OldValue': datajson[0].DefaultCount + '/' + this.getPrintCardKey(datajson[0])
       })
       originaldata.push({
         'Enrollment Configuration': 'Minimum Enrollment Age', 'Value': datajson[0].MinEnrollmentAge, 'Add/Update': false, 'Id': datajson[0].EnrollmentOtherCriteriaID, 'Action': '',
