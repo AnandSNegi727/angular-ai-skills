@@ -180,12 +180,12 @@
                                         <PasswordBox Name="PasswordTextBox" Grid.Row="0" Grid.Column="1" MaxLength="9" Height="25" Width="225"  HorizontalAlignment="Left" PasswordChar="*"
                                                  VerticalAlignment="Center" PreviewTextInput="SSNText_AllowDigits" LostFocus="SSNText_LostFocus" PasswordChanged="PasswordTextBox_PasswordChanged">
                                         </PasswordBox>
-                                        <Button Name="btnOpenSSN" Width="20" Margin="0,2,-223,3" HorizontalAlignment="Right" Click="btnOpenSSN_Click">
+                                        <Button Name="btnOpenSSN" Width="20" Margin="0,2,-223,3" HorizontalAlignment="Right" ToolTip="show" Click="btnOpenSSN_Click">
                                             <Button.Background>
                                                 <ImageBrush Stretch="UniformToFill"  ImageSource="/ATI.Loyalty.Lite.Client;component/Images/view-icon.png"></ImageBrush>
                                             </Button.Background>
                                         </Button>
-                                        <Button Name="btnCloseSSN" Width="20" Margin="0,2,-223,3" HorizontalAlignment="Right" Click="btnCloseSSN_Click">
+                                        <Button Name="btnCloseSSN" Width="20" Margin="0,2,-223,3" HorizontalAlignment="Right" ToolTip="hide" Click="btnCloseSSN_Click">
                                             <Button.Background>
                                                 <ImageBrush Stretch="UniformToFill"  ImageSource="/ATI.Loyalty.Lite.Client;component/Images/view-icon_slash.png"></ImageBrush>
                                             </Button.Background>
