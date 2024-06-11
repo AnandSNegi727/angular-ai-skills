@@ -194,6 +194,17 @@ namespace ATI.Loyalty.WebApp
 
                 if (dsConfigDetails.Tables[0].Rows.Count > 0)
                 {
+                    /*Removed "GatewaySSLPassword" and "DAP_ENCRYPTION_KEY" variable from Property Details screen.
+                     BUG 687935, A defect will be raised and other keys will also be removed that are marked as visible false
+                    Then below hardcoded keys will be remeoved from here and will be controlled by isvisble column of DB.
+                     */
+
+                    var query = dsConfigDetails.Tables[0].AsEnumerable().Where(r => r.Field<string>("ConfigCode") == "GatewaySSLPassword"
+                    || r.Field<string>("ConfigCode") == "DAP_ENCRYPTION_KEY");
+
+                    foreach (var row in query.ToList())
+                        row.Delete();
+
                     whgrdProperty.DataSource = dsConfigDetails;
                     whgrdProperty.DataBind();
                 }
