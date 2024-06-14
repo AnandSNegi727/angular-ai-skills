@@ -108,10 +108,6 @@ namespace ATI.Loyalty.WebApp
 
                 #endregion Check Cookies
 
-                #region clearing session for Session Fixation
-                ClearSession(true);
-                #endregion
-
                 SetCardArtImageToLogin();
             }
 
@@ -297,7 +293,6 @@ namespace ATI.Loyalty.WebApp
                     long propertyID = 0;
                     if (GetActiveDirectoryUsers(objUserSessionInfo))
                     {
-                        ClearSession(false);
                         _loginSuccess = true;
 
                         try
@@ -407,7 +402,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="objUserSessionInfo">The object user session information.</param>
         /// <returns></returns>
         private bool GetActiveDirectoryUsers(UserSessionInfo objUserSessionInfo)
-        {
+        {            
 
             string adsgroup = null;
             string AdGroupSites = string.Empty;
@@ -1021,7 +1016,7 @@ namespace ATI.Loyalty.WebApp
                 dvCardArt.Visible = true;
                 dvLoginBox.Attributes.Remove("style");
                 dvLoginBox.Attributes.Add("style", "margin-left:40px!important;margin-top:60px!important;");
-                byte[] imageArray = System.IO.File.ReadAllBytes(Server.MapPath($"{AppConstants.CardArtImagePath}{fileName}"));
+                byte[] imageArray = System.IO.File.ReadAllBytes(Server.MapPath($"{ AppConstants.CardArtImagePath}{ fileName}"));
                 string base64ImageRepresentation = Convert.ToBase64String(imageArray);
                 imgLgnCardArt.ImageUrl = "data:image/jpeg;base64," + base64ImageRepresentation;
             }
@@ -1029,21 +1024,6 @@ namespace ATI.Loyalty.WebApp
 
         #endregion
 
-        #region Clearing session for avoiding session fixation vulnerability 
-        private void ClearSession(bool clearSession = false)
-        {
-            if (clearSession)
-            {
-                Session.Clear();
-                Session.Abandon();
-                Session.RemoveAll();
-            }
-            if (Request.Cookies["ASP.NET_SessionId"] != null)
-            {
-                Response.Cookies["ASP.NET_SessionId"].Value = string.Empty;
-                Response.Cookies["ASP.NET_SessionId"].Expires = DateTime.Now.AddMonths(-20);
-            }
-        }
-        #endregion
+
     }
 }
