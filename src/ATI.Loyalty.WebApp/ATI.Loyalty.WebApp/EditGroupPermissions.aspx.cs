@@ -110,6 +110,12 @@ namespace ATI.Loyalty.WebApp
 
         }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
         #region POPULATE ACTIVEDIRECTORY GROUPS
         private void populateActiveDirectoryGroups()
         {

@@ -1334,6 +1334,9 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEAUTHORIZEDNETWORKS") { ObjGroupPermissionInfo.MANAGEAUTHORIZEDNETWORKS = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGETRANSACTIONDETAIL") { ObjGroupPermissionInfo.MANAGETRANSACTIONDETAIL = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWSOFTWAREVERSIONS") { ObjGroupPermissionInfo.VIEWSOFTWAREVERSIONS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWALERTS") { ObjGroupPermissionInfo.VIEWALERTS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CONFIGUREENROLLMENT") { ObjGroupPermissionInfo.CONFIGUREENROLLMENT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWREPORTS") { ObjGroupPermissionInfo.VIEWREPORTS = true; }
                     }
                 }
             }
@@ -1773,6 +1776,9 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.MANAGEAUTHORIZEDNETWORKS = false;
             objGroupPermissionInfo.MANAGETRANSACTIONDETAIL = false;
             objGroupPermissionInfo.VIEWSOFTWAREVERSIONS = false;
+            objGroupPermissionInfo.VIEWALERTS = false;
+            objGroupPermissionInfo.CONFIGUREENROLLMENT = false;
+            objGroupPermissionInfo.VIEWREPORTS = false;
         }
         #endregion
 
