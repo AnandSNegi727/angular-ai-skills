@@ -1747,6 +1747,43 @@
           "key": "Error"
         }
       ]
+    },
+    {
+      "name": "Manage Trip Definition",
+      "value": "Manage Trip Definition",
+      "sheetname": "Manage Trip Definition",
+      "isSelected": false,
+      "list": [
+        {
+          "sheetname": "Trip Type",
+          "order": 1,
+          "apiurl": "/loyalty.backendapi/api/v1/TripType",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Trip Type",
+              "key": "Trip Type"
+
+            },
+            {
+              "header": "Trip Description",
+              "key": "Trip Description"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
