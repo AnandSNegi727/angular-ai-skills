@@ -17,6 +17,7 @@
 <%@ Register Src="~/Player Enrollment/ucPatronAccount.ascx" TagPrefix="uc1" TagName="ucPatronAccount" %>
 
 <%@ Register Src="~/UserControls/uc_ContactVerificationPopup.ascx" TagPrefix="uc1" TagName="uc_ContactVerificationPopup" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc1" %>
 
 <asp:Content ID="contentHead" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/enroll-new-player.css" rel="stylesheet" />
@@ -367,6 +368,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             <asp:HiddenField ID="hdnCardImageCapture" Value="" runat="server" />       
             <asp:HiddenField ID="hdnSelectedPrefferedTypeId" ClientIDMode="Static" Value="" runat="server" />
             <asp:LinkButton ID="hdnLinkButton" runat="server" ClientIDMode="Static" OnClick="hdnLinkButton_Click" Style="display: none;"></asp:LinkButton>
+            <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
             <div class="row" id="dvScroll">
                 <div class="col-12 col-sm-12">

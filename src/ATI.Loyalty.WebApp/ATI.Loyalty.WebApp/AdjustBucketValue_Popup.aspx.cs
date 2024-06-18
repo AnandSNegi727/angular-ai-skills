@@ -299,165 +299,168 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs" /> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["GROUPPERMISSIONS"] != null)
-                objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-            if (Session["UserSessionData"] != null)
-                objSessionInfo = (SessionInfo)Session["UserSessionData"];
-            if (Session["PlayerId"] != null)
+            if (this.ValidatePageOnInitialization("ADJUSTBUCKETBALANCE", "ADJUST BUCKET VALUE", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                playerID = Convert.ToInt64(Session["PlayerId"]);
-            }
-            if (Session[DEFAULT_PROP] != null)
-            {
-            }
-            if (!IsPostBack)
-            {
-                if (Session[USER_SESSION_DATA] == null)
+                if (Session["GROUPPERMISSIONS"] != null)
+                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                if (Session["UserSessionData"] != null)
+                    objSessionInfo = (SessionInfo)Session["UserSessionData"];
+                if (Session["PlayerId"] != null)
                 {
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYER_DASH, LOGOUT_METHOD, true);
+                    playerID = Convert.ToInt64(Session["PlayerId"]);
                 }
-                else
+                if (Session[DEFAULT_PROP] != null)
                 {
-                    GetAllBucketViews();
-                    BindProperty();
-                    BindReasonDropDown();
-                    OverrideDAL overridedal = new OverrideDAL();
-                    OverRideType overRideType = OverRideType.AdjustBucketBalance;
-                    var one = overridedal.GetUC_X_OverrideTypeList(Convert.ToInt64(overRideType))[0];
-                    ShowHideAuthorisePanel(one);
-                    PlayerFunction func = Session[PLAYER_FUNCTION] as PlayerFunction;
-                    if (func != null && func.Authorized && func.PlayerID == Session[PLAYER_ID] as string)
+                }
+                if (!IsPostBack)
+                {
+                    if (Session[USER_SESSION_DATA] == null)
                     {
-                        try
-                        {
-                            ddlBucketType.SelectedValue = func.FunctionValue2;
-                            ddlBucketType_SelectionChanged(null, null);
-
-                            txtBucketValue.Text = func.FunctionValue1;
-
-                            ddlBucketSubType.SelectedValue = func.FunctionValue5;
-                            ddlProperty.SelectedValue = func.FunctionValue3;
-                            ddlProperty_SelectionChanged(null, null);
-
-                            imgStopTier.Visible = true;
-                            btnAdjust.Visible = false;
-                            txtBucketValue.Enabled = false;
-
-                            Dictionary<long, bool> dictMapping = new Dictionary<long, bool>();
-
-                            if (Session["FreePlayDict"] != null)
-                            {
-                                dictMapping = Session["FreePlayDict"] as Dictionary<long, bool>;
-                            }
-                            if (dictMapping.Any())
-                            {
-                                var dict = dictMapping.Where(x => x.Key == Convert.ToInt64(ddlBucketType.SelectedValue)).FirstOrDefault();
-                                if (dict.Value)
-                                {
-                                    isUniversalPromo.Value = "true";
-                                    txtExpirationDate.Text = Session[DEFAULT_EXPIRATION].ToString();
-                                    chkUniversal.Checked = hidLocalControlledProperty.Value.Equals(bool.TrueString, StringComparison.InvariantCultureIgnoreCase) ? false : Convert.ToBoolean(Session[IS_UNIVERSAL]);
-                                    chkDefaultExpiration.Checked = Convert.ToBoolean(Session[IS_DEFAULT_EXPIRATION]);
-                                    chkNoExpiration.Checked = Convert.ToBoolean(Session[IS_NO_EXPIRATION]);
-                                    calExpirationDate.MinDate = DateTime.Now.Date;
-                                }
-                            }
-
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYER_DASH,
-                                TIMER_METHOD, true);
-                        }
-                        catch (Exception ex)
-                        {
-                            btnAdjust.Visible = true;
-                            Session[PLAYER_FUNCTION] = null;
-                            Session[DEFAULT_EXPIRATION] = null;
-                            Session[IS_UNIVERSAL] = null;
-                            Session[IS_DEFAULT_EXPIRATION] = null;
-                            Session[GAMING_END_TIME] = null;
-                            ErrorLoggerDAL.ErrorLog(PAGE_LOAD_METHOD, CLASS_NAME, ex.Message);
-                        }
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYER_DASH, LOGOUT_METHOD, true);
                     }
                     else
                     {
-                        btnAdjust.Visible = true;
-                        //// Validate whether the user is global or not
-                        //// according to the global status, autherizing user to change Tier point
-                        try
+                        GetAllBucketViews();
+                        BindProperty();
+                        BindReasonDropDown();
+                        OverrideDAL overridedal = new OverrideDAL();
+                        OverRideType overRideType = OverRideType.AdjustBucketBalance;
+                        var one = overridedal.GetUC_X_OverrideTypeList(Convert.ToInt64(overRideType))[0];
+                        ShowHideAuthorisePanel(one);
+                        PlayerFunction func = Session[PLAYER_FUNCTION] as PlayerFunction;
+                        if (func != null && func.Authorized && func.PlayerID == Session[PLAYER_ID] as string)
                         {
-                            StringBuilder sbPropPlay = (StringBuilder)Session["LoginProperties"];
-                            playerID = Convert.ToInt64(Session[PLAYER_ID]);
-                            PropertyPlayManager ObjMgr = new PropertyPlayManager();
-                            if (!objSessionInfo.GlobalPrivilege)
+                            try
                             {
-                                if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, COMP_POINT_ADJUST))
-                                {
-                                    lblStatus.Text = Localize("UN_AUTHORIZED_PLAYER_MESSAGE");
-                                    Session[PLAYER_FUNCTION] = null;
-                                    Session[DEFAULT_EXPIRATION] = null;
-                                    Session[IS_UNIVERSAL] = null;
-                                    Session[IS_DEFAULT_EXPIRATION] = null;
-                                    Session[GAMING_END_TIME] = null;
+                                ddlBucketType.SelectedValue = func.FunctionValue2;
+                                ddlBucketType_SelectionChanged(null, null);
 
-                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYER_DASH,
-                                        DISPLAY_STATUS + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) +
-                                        CLOSE_BRACKET, true);
-                                    return;
+                                txtBucketValue.Text = func.FunctionValue1;
+
+                                ddlBucketSubType.SelectedValue = func.FunctionValue5;
+                                ddlProperty.SelectedValue = func.FunctionValue3;
+                                ddlProperty_SelectionChanged(null, null);
+
+                                imgStopTier.Visible = true;
+                                btnAdjust.Visible = false;
+                                txtBucketValue.Enabled = false;
+
+                                Dictionary<long, bool> dictMapping = new Dictionary<long, bool>();
+
+                                if (Session["FreePlayDict"] != null)
+                                {
+                                    dictMapping = Session["FreePlayDict"] as Dictionary<long, bool>;
+                                }
+                                if (dictMapping.Any())
+                                {
+                                    var dict = dictMapping.Where(x => x.Key == Convert.ToInt64(ddlBucketType.SelectedValue)).FirstOrDefault();
+                                    if (dict.Value)
+                                    {
+                                        isUniversalPromo.Value = "true";
+                                        txtExpirationDate.Text = Session[DEFAULT_EXPIRATION].ToString();
+                                        chkUniversal.Checked = hidLocalControlledProperty.Value.Equals(bool.TrueString, StringComparison.InvariantCultureIgnoreCase) ? false : Convert.ToBoolean(Session[IS_UNIVERSAL]);
+                                        chkDefaultExpiration.Checked = Convert.ToBoolean(Session[IS_DEFAULT_EXPIRATION]);
+                                        chkNoExpiration.Checked = Convert.ToBoolean(Session[IS_NO_EXPIRATION]);
+                                        calExpirationDate.MinDate = DateTime.Now.Date;
+                                    }
+                                }
+
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYER_DASH,
+                                    TIMER_METHOD, true);
+                            }
+                            catch (Exception ex)
+                            {
+                                btnAdjust.Visible = true;
+                                Session[PLAYER_FUNCTION] = null;
+                                Session[DEFAULT_EXPIRATION] = null;
+                                Session[IS_UNIVERSAL] = null;
+                                Session[IS_DEFAULT_EXPIRATION] = null;
+                                Session[GAMING_END_TIME] = null;
+                                ErrorLoggerDAL.ErrorLog(PAGE_LOAD_METHOD, CLASS_NAME, ex.Message);
+                            }
+                        }
+                        else
+                        {
+                            btnAdjust.Visible = true;
+                            //// Validate whether the user is global or not
+                            //// according to the global status, autherizing user to change Tier point
+                            try
+                            {
+                                StringBuilder sbPropPlay = (StringBuilder)Session["LoginProperties"];
+                                playerID = Convert.ToInt64(Session[PLAYER_ID]);
+                                PropertyPlayManager ObjMgr = new PropertyPlayManager();
+                                if (!objSessionInfo.GlobalPrivilege)
+                                {
+                                    if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, COMP_POINT_ADJUST))
+                                    {
+                                        lblStatus.Text = Localize("UN_AUTHORIZED_PLAYER_MESSAGE");
+                                        Session[PLAYER_FUNCTION] = null;
+                                        Session[DEFAULT_EXPIRATION] = null;
+                                        Session[IS_UNIVERSAL] = null;
+                                        Session[IS_DEFAULT_EXPIRATION] = null;
+                                        Session[GAMING_END_TIME] = null;
+
+                                        ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYER_DASH,
+                                            DISPLAY_STATUS + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) +
+                                            CLOSE_BRACKET, true);
+                                        return;
+                                    }
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                ErrorLoggerDAL.ErrorLog(PAGE_LOAD_METHOD, CLASS_NAME, ex.Message);
+                            }
+                        }
+                    }
+                    int bucketViewId = 0;
+                    Int32.TryParse(ddlBucketType.SelectedValue, out bucketViewId);
+                    if (bucketViewInfo != null && bucketViewId > 0)
+                    {
+                        var bucketViewInfoSelected = bucketViewInfo.Where(x => x.Id == bucketViewId).FirstOrDefault();
+                        if (bucketViewInfoSelected != null)
+                        {
+                            bool isBucketSubTypeVisible = bucketViewInfoSelected.IsConsolidatedBucketView && bucketViewInfoSelected.IsActive;
+                            dvBucket.Visible = isBucketSubTypeVisible;
+                            ddlBucketSubType.Enabled = true;
+                            if (isBucketSubTypeVisible)
+                            {
+                                if (bucketViewInfoSelected.BucketInfo != null)
+                                {
+                                    List<BucketViewBucketInfo> bucketViewBucketInfo = new List<BucketViewBucketInfo>();
+                                    bucketViewBucketInfo.Insert(0, new BucketViewBucketInfo { Name = "--Select--", Id = 0 });
+                                    bucketViewInfoSelected.BucketInfo.ToList().ForEach(b =>
+                                    {
+                                        var bucketInfo = BucketInfoCollection.FirstOrDefault(f => f.ID.Equals(b.Id));
+                                        if (bucketInfo != null && IsBucketValid(bucketInfo, WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"])), true))
+                                        {
+                                            #region Get Default BucketView Display Name
+                                            List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews();
+                                            extendedBucketViewList = extendedBucketViewList.Where(y => y.IsDefaultBucketView).ToList();
+                                            var defaultbucketView = extendedBucketViewList.Where(z => z.BucketInfo.Where(a => a.Id == b.Id).FirstOrDefault() != null).FirstOrDefault();
+                                            if (defaultbucketView != null)
+                                            {
+                                                b.Name = defaultbucketView.DisplayName;
+                                            }
+                                            #endregion
+                                            bucketViewBucketInfo.Add(b);
+                                        }
+                                    });
+
+                                    ddlBucketSubType.DataSource = bucketViewBucketInfo?.OrderBy(b => b.Name);
+                                    ddlBucketSubType.DataValueField = "Id";
+                                    ddlBucketSubType.DataTextField = "Name";
+                                    ddlBucketSubType.DataBind();
+                                    ddlBucketSubType.Items.Insert(0, new ListItem() { Value = "0", Text = "--Select Bucket--" });
                                 }
                             }
                         }
-                        catch (Exception ex)
-                        {
-                            ErrorLoggerDAL.ErrorLog(PAGE_LOAD_METHOD, CLASS_NAME, ex.Message);
-                        }
                     }
                 }
-                int bucketViewId = 0;
-                Int32.TryParse(ddlBucketType.SelectedValue, out bucketViewId);
-                if (bucketViewInfo != null && bucketViewId > 0)
-                {
-                    var bucketViewInfoSelected = bucketViewInfo.Where(x => x.Id == bucketViewId).FirstOrDefault();
-                    if (bucketViewInfoSelected != null)
-                    {
-                        bool isBucketSubTypeVisible = bucketViewInfoSelected.IsConsolidatedBucketView && bucketViewInfoSelected.IsActive;
-                        dvBucket.Visible = isBucketSubTypeVisible;
-                        ddlBucketSubType.Enabled = true;
-                        if (isBucketSubTypeVisible)
-                        {
-                            if (bucketViewInfoSelected.BucketInfo != null)
-                            {
-                                List<BucketViewBucketInfo> bucketViewBucketInfo = new List<BucketViewBucketInfo>();
-                                bucketViewBucketInfo.Insert(0, new BucketViewBucketInfo { Name = "--Select--", Id = 0 });
-                                bucketViewInfoSelected.BucketInfo.ToList().ForEach(b =>
-                                {
-                                    var bucketInfo = BucketInfoCollection.FirstOrDefault(f => f.ID.Equals(b.Id));
-                                    if (bucketInfo != null && IsBucketValid(bucketInfo, WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"])), true))
-                                    {
-                                        #region Get Default BucketView Display Name
-                                        List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews();
-                                        extendedBucketViewList = extendedBucketViewList.Where(y => y.IsDefaultBucketView).ToList();
-                                        var defaultbucketView = extendedBucketViewList.Where(z => z.BucketInfo.Where(a => a.Id == b.Id).FirstOrDefault() != null).FirstOrDefault();
-                                        if (defaultbucketView != null)
-                                        {
-                                            b.Name = defaultbucketView.DisplayName;
-                                        }
-                                        #endregion
-                                        bucketViewBucketInfo.Add(b);
-                                    }
-                                });
-
-                                ddlBucketSubType.DataSource = bucketViewBucketInfo?.OrderBy(b => b.Name);
-                                ddlBucketSubType.DataValueField = "Id";
-                                ddlBucketSubType.DataTextField = "Name";
-                                ddlBucketSubType.DataBind();
-                                ddlBucketSubType.Items.Insert(0, new ListItem() { Value = "0", Text = "--Select Bucket--" });
-                            }
-                        }
-                    }
-                }
+                hidLocalEnabled.Value = objGroupPermission.PROMOADJLOCAL.ToString();
+                hdnScalingLength.Value = Convert.ToString(StaticGlobalInfo.objConfigInfo.DecimalScalingValue);
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), string.Empty, ADJUSTMENT_VALUE_SCRIPT, true);
             }
-            hidLocalEnabled.Value = objGroupPermission.PROMOADJLOCAL.ToString();
-            hdnScalingLength.Value = Convert.ToString(StaticGlobalInfo.objConfigInfo.DecimalScalingValue);
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), string.Empty, ADJUSTMENT_VALUE_SCRIPT, true);
         }
 
         private void ShowHideAuthorisePanel(UC_X_OverrideType overridetype)
@@ -1492,6 +1495,11 @@ namespace ATI.Loyalty.WebApp
             return status;
         }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         #endregion Methods
 
         private bool GetUsers()

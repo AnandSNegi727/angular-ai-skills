@@ -16,10 +16,12 @@ using System.Web.UI.HtmlControls;
 using ATI.Loyalty.WebApp.Utitlity;
 using System.Collections.Generic;
 using Label = System.Web.UI.WebControls.Label;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManagePlayerInterests : System.Web.UI.Page
+    public partial class ManagePlayerInterests : BasePage
     {
         SessionInfo _objGetSessionInfo;
         GroupPermissionInfo _objGroupPermission;
@@ -68,133 +70,136 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["UserSessionData"] == null)
+            if (this.ValidatePageOnInitialization("MANAGEPLAYERINTEREST,MANAGEPLAYERPREFERENCE", "MANAGE PLAYER INTERESTS", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "LogoutToMain();", true);
-            }
-            else
-            {
-                _objGetSessionInfo = new SessionInfo();
-                if (Session["UserSessionData"] != null)
+                if (Session["UserSessionData"] == null)
                 {
-                    _objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-                }
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (!_objGroupPermission.MANAGEPLAYERINTEREST && !_objGroupPermission.MANAGEPLAYERPREFEERENCE)
-                {
-                    string Msg = "User does not have permissions to use this function";
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Manage Player Interests", "PumaMessage('" + Msg + "', 'Manage Player Interests');", true);
-                    //return;
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "LogoutToMain();", true);
                 }
                 else
                 {
-                    if (_objGroupPermission.MANAGEPLAYERINTEREST)
+                    _objGetSessionInfo = new SessionInfo();
+                    if (Session["UserSessionData"] != null)
                     {
-                        pnlInterest.Visible = true;
-                        btnTabInterest.CssClass = "nav-link active";
-                        btnTabPreference.CssClass = "nav-link";
+                        _objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
                     }
-                    else if (!_objGroupPermission.MANAGEPLAYERINTEREST && _objGroupPermission.MANAGEPLAYERPREFEERENCE)
+                    if (Session["GROUPPERMISSIONS"] != null)
                     {
-                        pnlPrefrence.Visible = true;
-                        btnTabPreference.CssClass = "nav-link active";
-                        btnTabInterest.CssClass = "nav-link";
+                        _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
                     }
-                }
-
-                try
-                {
-                    hdnTopPreferenceThread.Value = "";
-                    if (!IsPostBack)
+                    if (!_objGroupPermission.MANAGEPLAYERINTEREST && !_objGroupPermission.MANAGEPLAYERPREFEERENCE)
                     {
-                        getInterests();
-                        ToggleControl(false);
-                        #region Preference
-                        if (!_objGroupPermission.MANAGEPLAYERPREFEERENCE)
-                        {
-                            btnTabPreference.Visible = false;
-                            pnlPrefrence.Visible = false;
-                        }
-
-                        if (_objGroupPermission.PREFERENCEVIEWALL || _objGroupPermission.PREFERENCEVIEWDEFAULTPROP)
-                        {
-                            BindProperty();
-                            long? PropertyId = null;
-                            BindCategory(PropertyId);
-                            BindAllPreferences(Convert.ToInt64(Session["PlayerId"]), null, null);
-                        }
-                        else
-                        {
-                            btnTabPreference.Visible = false;
-                            pnlPrefrence.Visible = false;
-                            btnTabInterest.CssClass = "nav-link";
-                            btnTabPreference.CssClass = "nav-link";
-                        }
-                        if (!_objGroupPermission.MANAGEPLAYERINTEREST)
-                        {
-                            btnTabInterest.Visible = false;
-                            pnlInterest.Visible = false;
-                            btnTabPreference.CssClass = "nav-link";
-                            btnTabInterest.CssClass = "nav-link";
-                        }
-                        else
-                        {
-                            pnlPrefrence.Visible = false;
-                        }
-
-                        hdnCurrentUser.Value = _objGetSessionInfo.LoginName;
-                        ViewState["AdGroupPreoperties"] = objPreferenceDal.ADGroupUserPropertyAccess(_objGetSessionInfo.ADGroups);
-
-                        #endregion
+                        string Msg = "User does not have permissions to use this function";
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "Manage Player Interests", "PumaMessage('" + Msg + "', 'Manage Player Interests');", true);
+                        //return;
                     }
-
-                    if (_objGroupPermission.PREFERENCEVIEWALL && (!_objGroupPermission.PREFERENCEADDALL && _objGroupPermission.PREFERENCEADDDEFAULT))
-                    {
-                        List<PreferenceProperty> lstAdProperties = (List<PreferenceProperty>)ViewState["AdGroupPreoperties"];
-                        if (lstAdProperties.Where(x => x.PropertyID == Convert.ToInt64(ddlProperty.SelectedValue)).Count() > 0)
-                        {
-                            lnkAddPreference.Enabled = true;
-                        }
-                        else
-                        {
-                            lnkAddPreference.Enabled = false;
-                        }
-
-                    }
-                    if (!_objGroupPermission.PREFERENCEVIEWALL && (!_objGroupPermission.PREFERENCEADDALL && _objGroupPermission.PREFERENCEADDDEFAULT))
-                    {
-                        List<PreferenceProperty> lstAdProperties = (List<PreferenceProperty>)ViewState["AdGroupPreoperties"];
-                        if (lstAdProperties.Where(x => x.PropertyID == Convert.ToInt64(ddlProperty.SelectedValue)).Count() > 0)
-                        {
-                            lnkAddPreference.Enabled = true;
-                        }
-                        else
-                        {
-                            lnkAddPreference.Enabled = false;
-                        }
-                    }
-
-                    if ((!_objGroupPermission.PREFERENCEVIEWALL && !_objGroupPermission.PREFERENCEADDALL) && (_objGroupPermission.PREFERENCEVIEWDEFAULTPROP && _objGroupPermission.PREFERENCEADDDEFAULT))
-                    {
-                        lnkAddPreference.Enabled = true;
-                    }
-                    if (_objGroupPermission.PREFERENCEADDALL)
-                    {
-                        lnkAddPreference.Enabled = true;
-                    }
-                    if (_objGroupPermission.PREFERENCEDELETEOTHERALL)
-                        hdndeleteotherall.Value = "1";
                     else
-                        hdndeleteotherall.Value = "0";
+                    {
+                        if (_objGroupPermission.MANAGEPLAYERINTEREST)
+                        {
+                            pnlInterest.Visible = true;
+                            btnTabInterest.CssClass = "nav-link active";
+                            btnTabPreference.CssClass = "nav-link";
+                        }
+                        else if (!_objGroupPermission.MANAGEPLAYERINTEREST && _objGroupPermission.MANAGEPLAYERPREFEERENCE)
+                        {
+                            pnlPrefrence.Visible = true;
+                            btnTabPreference.CssClass = "nav-link active";
+                            btnTabInterest.CssClass = "nav-link";
+                        }
+                    }
 
-                }
+                    try
+                    {
+                        hdnTopPreferenceThread.Value = "";
+                        if (!IsPostBack)
+                        {
+                            getInterests();
+                            ToggleControl(false);
+                            #region Preference
+                            if (!_objGroupPermission.MANAGEPLAYERPREFEERENCE)
+                            {
+                                btnTabPreference.Visible = false;
+                                pnlPrefrence.Visible = false;
+                            }
 
-                catch (Exception ex)
-                {
-                    ErrorLoggerDAL.ErrorLog("Page_Load", "Manage Player Interests", ex.Message);
+                            if (_objGroupPermission.PREFERENCEVIEWALL || _objGroupPermission.PREFERENCEVIEWDEFAULTPROP)
+                            {
+                                BindProperty();
+                                long? PropertyId = null;
+                                BindCategory(PropertyId);
+                                BindAllPreferences(Convert.ToInt64(Session["PlayerId"]), null, null);
+                            }
+                            else
+                            {
+                                btnTabPreference.Visible = false;
+                                pnlPrefrence.Visible = false;
+                                btnTabInterest.CssClass = "nav-link";
+                                btnTabPreference.CssClass = "nav-link";
+                            }
+                            if (!_objGroupPermission.MANAGEPLAYERINTEREST)
+                            {
+                                btnTabInterest.Visible = false;
+                                pnlInterest.Visible = false;
+                                btnTabPreference.CssClass = "nav-link";
+                                btnTabInterest.CssClass = "nav-link";
+                            }
+                            else
+                            {
+                                pnlPrefrence.Visible = false;
+                            }
+
+                            hdnCurrentUser.Value = _objGetSessionInfo.LoginName;
+                            ViewState["AdGroupPreoperties"] = objPreferenceDal.ADGroupUserPropertyAccess(_objGetSessionInfo.ADGroups);
+
+                            #endregion
+                        }
+
+                        if (_objGroupPermission.PREFERENCEVIEWALL && (!_objGroupPermission.PREFERENCEADDALL && _objGroupPermission.PREFERENCEADDDEFAULT))
+                        {
+                            List<PreferenceProperty> lstAdProperties = (List<PreferenceProperty>)ViewState["AdGroupPreoperties"];
+                            if (lstAdProperties.Where(x => x.PropertyID == Convert.ToInt64(ddlProperty.SelectedValue)).Count() > 0)
+                            {
+                                lnkAddPreference.Enabled = true;
+                            }
+                            else
+                            {
+                                lnkAddPreference.Enabled = false;
+                            }
+
+                        }
+                        if (!_objGroupPermission.PREFERENCEVIEWALL && (!_objGroupPermission.PREFERENCEADDALL && _objGroupPermission.PREFERENCEADDDEFAULT))
+                        {
+                            List<PreferenceProperty> lstAdProperties = (List<PreferenceProperty>)ViewState["AdGroupPreoperties"];
+                            if (lstAdProperties.Where(x => x.PropertyID == Convert.ToInt64(ddlProperty.SelectedValue)).Count() > 0)
+                            {
+                                lnkAddPreference.Enabled = true;
+                            }
+                            else
+                            {
+                                lnkAddPreference.Enabled = false;
+                            }
+                        }
+
+                        if ((!_objGroupPermission.PREFERENCEVIEWALL && !_objGroupPermission.PREFERENCEADDALL) && (_objGroupPermission.PREFERENCEVIEWDEFAULTPROP && _objGroupPermission.PREFERENCEADDDEFAULT))
+                        {
+                            lnkAddPreference.Enabled = true;
+                        }
+                        if (_objGroupPermission.PREFERENCEADDALL)
+                        {
+                            lnkAddPreference.Enabled = true;
+                        }
+                        if (_objGroupPermission.PREFERENCEDELETEOTHERALL)
+                            hdndeleteotherall.Value = "1";
+                        else
+                            hdndeleteotherall.Value = "0";
+
+                    }
+
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog("Page_Load", "Manage Player Interests", ex.Message);
+                    }
                 }
             }
 
@@ -1176,6 +1181,12 @@ namespace ATI.Loyalty.WebApp
                     lnkDeletePreference.Enabled = true;
                 }
             }
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         #endregion

@@ -1337,6 +1337,17 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWALERTS") { ObjGroupPermissionInfo.VIEWALERTS = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CONFIGUREENROLLMENT") { ObjGroupPermissionInfo.CONFIGUREENROLLMENT = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWREPORTS") { ObjGroupPermissionInfo.VIEWREPORTS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ADJUSTBUCKETBALANCE") { ObjGroupPermissionInfo.ADJUSTBUCKETBALANCE = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ADJUSTPLAYERTIER") { ObjGroupPermissionInfo.ADJUSTPLAYERTIER = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "BALANCEEXPIRATIONFLAG") { ObjGroupPermissionInfo.BALANCEEXPIRATIONFLAG = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWBALANCES") { ObjGroupPermissionInfo.VIEWBALANCES = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ENROLLNEWPLAYER") { ObjGroupPermissionInfo.ENROLLNEWPLAYER = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEPLAYERPREFERENCE") { ObjGroupPermissionInfo.MANAGEPLAYERPREFERENCE = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITPATRONDATA") { ObjGroupPermissionInfo.EDITPATRONDATA = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "PLAYERINFOSYNC") { ObjGroupPermissionInfo.PLAYERINFOSYNC = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPPLAY") { ObjGroupPermissionInfo.VIEWPROPPLAY = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "PUSHPLAYERENROLLMT") { ObjGroupPermissionInfo.PUSHPLAYERENROLLMT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "AWA_EVENTPRIZEREDEMPTION") { ObjGroupPermissionInfo.AWA_EVENTPRIZEREDEMPTION = true; }
                     }
                 }
             }
@@ -1779,6 +1790,17 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWALERTS = false;
             objGroupPermissionInfo.CONFIGUREENROLLMENT = false;
             objGroupPermissionInfo.VIEWREPORTS = false;
+            objGroupPermissionInfo.ADJUSTBUCKETBALANCE = false;
+            objGroupPermissionInfo.ADJUSTPLAYERTIER = false;
+            objGroupPermissionInfo.BALANCEEXPIRATIONFLAG = false;
+            objGroupPermissionInfo.VIEWBALANCES = false;
+            objGroupPermissionInfo.ENROLLNEWPLAYER = false;
+            objGroupPermissionInfo.EDITPATRONDATA = false;
+            objGroupPermissionInfo.MANAGEPLAYERPREFERENCE = false;
+            objGroupPermissionInfo.PLAYERINFOSYNC = false;
+            objGroupPermissionInfo.VIEWPROPPLAY = false;
+            objGroupPermissionInfo.PUSHPLAYERENROLLMT = false;
+            objGroupPermissionInfo.AWA_EVENTPRIZEREDEMPTION = false;
         }
         #endregion
 

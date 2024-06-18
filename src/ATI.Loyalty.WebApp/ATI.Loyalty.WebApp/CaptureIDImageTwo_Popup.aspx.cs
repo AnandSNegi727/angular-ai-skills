@@ -6,9 +6,11 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
 using System.IO;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 namespace ATI.Loyalty.WebApp
 {
-    public partial class CaptureIDImageTwo_Popup : System.Web.UI.Page
+    public partial class CaptureIDImageTwo_Popup : BasePage
     {
         #region Member declaration
 
@@ -24,63 +26,76 @@ namespace ATI.Loyalty.WebApp
         bool flag = false;
         #endregion
 
+        #region Variables
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        private GroupPermissionInfo objGroupPermission;
+
+        /// <summary>
+        /// The object session information
+        /// </summary>
+        private SessionInfo objSessionInfo = null;
+        #endregion Variables
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("FNCAPTUREIDIMAGE", "CAPTURE ID IMAGE", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                try
+
+                if (!IsPostBack)
                 {
-                    // Ipaddress = GetIP();
-                    if (Session["PlayerId"] != null)
+                    try
                     {
-                        PropertyPlayManager ObjMgr = new PropertyPlayManager();
-                        StringBuilder sbPropPlay = (StringBuilder)Session["LoginProperties"];
-                        long playerID = Convert.ToInt64(Session["PlayerId"]);
-                        GroupPermissionInfo objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                        SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
-
-                        if (!objSessionInfo.GlobalPrivilege)
+                        // Ipaddress = GetIP();
+                        if (Session["PlayerId"] != null)
                         {
-                            if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, objGroupPermission.FNCAPTUREIDIMAGE.ToString()))
-                            {
-                                lblStatus.Text = "User Not Authorized Due to Player Property Relationship.";
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "DisplayStatus(" + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) + ");", true);
-                                return;
-                            }
-                        }
+                            PropertyPlayManager ObjMgr = new PropertyPlayManager();
+                            StringBuilder sbPropPlay = (StringBuilder)Session["LoginProperties"];
+                            long playerID = Convert.ToInt64(Session["PlayerId"]);
+                            GroupPermissionInfo objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                            SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
-                        PlayerId = Convert.ToInt64(Session["PlayerId"]);
-                        Session["PlayerId"] = PlayerId;
-                        try
-                        {
-                            flag = ShowTheFile(PlayerId);
-
-                            if (flag)
+                            if (!objSessionInfo.GlobalPrivilege)
                             {
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CaptureIDImage", "ShowReplace();", true);
-                            }
-                            else
-                            {
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CaptureIDImage", "ShowMain();", true);
+                                if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, objGroupPermission.FNCAPTUREIDIMAGE.ToString()))
+                                {
+                                    lblStatus.Text = "User Not Authorized Due to Player Property Relationship.";
+                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "DisplayStatus(" + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) + ");", true);
+                                    return;
+                                }
                             }
 
-                        }
-                        catch (Exception ex)
-                        {
-                            ErrorLoggerDAL.ErrorLog("Page_Load", "CaptureIDImage_Popup", ex.Message);
-                        }
+                            PlayerId = Convert.ToInt64(Session["PlayerId"]);
+                            Session["PlayerId"] = PlayerId;
+                            try
+                            {
+                                flag = ShowTheFile(PlayerId);
 
+                                if (flag)
+                                {
+                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "CaptureIDImage", "ShowReplace();", true);
+                                }
+                                else
+                                {
+                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "CaptureIDImage", "ShowMain();", true);
+                                }
+
+                            }
+                            catch (Exception ex)
+                            {
+                                ErrorLoggerDAL.ErrorLog("Page_Load", "CaptureIDImage_Popup", ex.Message);
+                            }
+
+                        }
                     }
-                }
-                catch (Exception ex)
-                {
-                    ErrorLoggerDAL.ErrorLog("Page_Load", "CaptureIDImage_Popup", ex.Message);
-                }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog("Page_Load", "CaptureIDImage_Popup", ex.Message);
+                    }
 
+                }
             }
-
-
-
         }
 
         protected void Imbtnuploadpicture_Click(object sender, EventArgs e)
@@ -177,6 +192,12 @@ namespace ATI.Loyalty.WebApp
 
 
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
 
         #region ShowTheFile
         /// <summary>

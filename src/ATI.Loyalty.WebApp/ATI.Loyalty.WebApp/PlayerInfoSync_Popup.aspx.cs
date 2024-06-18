@@ -1,26 +1,18 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
-using System.Linq;
+using System.Text;
 using System.Web;
-using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Web.UI.WebControls.WebParts;
-using System.Web.UI.HtmlControls;
-using System.Xml.Linq;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.Entity;
-using BUSINESS.Manager;
-using ATI.Loyalty.WebApp.BUSINESS;
-using System.Text;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class PlayerInfoSync_Popup : System.Web.UI.Page
+    public partial class PlayerInfoSync_Popup : BasePage
     {
         #region MemberDeclaration
         DataSet dsAddress = new DataSet();
@@ -33,6 +25,15 @@ namespace ATI.Loyalty.WebApp
         PlayerManager objPlayerManager = new PlayerManager();
         long playerID = 0;
         //int flagPop = 0;
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        private GroupPermissionInfo objGroupPermission;
+
+        /// <summary>
+        /// The object session information
+        /// </summary>
+        private SessionInfo objSessionInfo = null;
 
         #endregion
 
@@ -40,43 +41,45 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-
-            Session["PlayerDashBoard"] = 1;
-            if (Session["UserSessionData"] == null)
-                Response.Redirect("Login.aspx");
-            if (Request.QueryString["Child"] != null)
+            if (this.ValidatePageOnInitialization("PLAYERINFOSYNC", "PLAYER INFORMATION SYNC", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                if (Request.QueryString["PlayerId"] != null)
+                Session["PlayerDashBoard"] = 1;
+                if (Session["UserSessionData"] == null)
+                    Response.Redirect("Login.aspx");
+                if (Request.QueryString["Child"] != null)
                 {
-                    playerID = Convert.ToInt64(Request.QueryString["PlayerId"]);
-                    Session["PlayerId"] = playerID;
-                }
-
-                str_UniversalPlayerID = Request.QueryString["Child"];
-                //Session["str_UniversalPlayerID"] = str_UniversalPlayerID.ToString();
-                
-                BtnSync.Visible = false;                
-                if (!IsPostBack)
-                {
-                    ViewState["PasswordValidity1"] = 0;
-                    try
-                    {    
-                        GetPlayedProperty(playerID);
-                    }
-                    catch (Exception ex)
+                    if (Request.QueryString["PlayerId"] != null)
                     {
-                        ErrorLoggerDAL.ErrorLog("Page_Load", "DashBoardPlayerInfo", ex.Message);
+                        playerID = Convert.ToInt64(Request.QueryString["PlayerId"]);
+                        Session["PlayerId"] = playerID;
                     }
+
+                    str_UniversalPlayerID = Request.QueryString["Child"];
+                    //Session["str_UniversalPlayerID"] = str_UniversalPlayerID.ToString();
+
+                    BtnSync.Visible = false;
+                    if (!IsPostBack)
+                    {
+                        ViewState["PasswordValidity1"] = 0;
+                        try
+                        {
+                            GetPlayedProperty(playerID);
+                        }
+                        catch (Exception ex)
+                        {
+                            ErrorLoggerDAL.ErrorLog("Page_Load", "DashBoardPlayerInfo", ex.Message);
+                        }
+                    }
+                    // Get Permission
+                    string _GroupList = string.Empty;
+                    if (Session["ADGroupList"] != null)
+                    {
+                        _GroupList = Convert.ToString(Session["ADGroupList"]);
+                    }
+                    GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
+                    GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
+                    objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
                 }
-                // Get Permission
-                string _GroupList = string.Empty;
-                if (Session["ADGroupList"] != null)
-                {
-                    _GroupList = Convert.ToString(Session["ADGroupList"]);
-                }
-                GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
-                GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
-                objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
             }
         }
         /// <summary>
@@ -263,6 +266,11 @@ namespace ATI.Loyalty.WebApp
         protected void btnStatusOk_Click(object sender, EventArgs e)
         {
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "Cancel();", true);
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
     }

@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ViewTierInformation_Popup.aspx.cs" Inherits="ATI.Loyalty.WebApp.ViewTierInformation_Popup" Title="PUMA" %>
-
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc1" %>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
@@ -90,6 +90,7 @@
         <div class="modal-footer text-right">
             <asp:Button ID="ImageButton1" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClientClick="parent.hideModalPopup('lgCommonModalPopup1');" />
         </div>
+        <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     </form>
 
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
