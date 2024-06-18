@@ -19,7 +19,7 @@ namespace ATI.Loyalty.WebApp
         private static DateTime dtLastCacheRefresh = DateTime.Now;
         public static readonly ConfigDisplayName DisplayName = ConfigDetailsDAL.GetConfigDisplayName();
         public static readonly string TierDisplayName = ConfigDetailsDAL.Get("TierDisplayName").TierDisplayName ?? "Tier";
-
+        
         #endregion CACHE REFRESH
 
         protected void Application_Start(object sender, EventArgs e)

@@ -37,6 +37,7 @@ namespace ATI.Loyalty.WebApp
         private const string DOMAIN = "Domain";
         private const string DOMAINNAME = "DomainName";
         private const string OASIS_LOYALTY = "Oasis Loyalty";
+        private const string ASPNETSESSIONID = "ASP.NET_SessionId";
 
         #endregion Private Variables
 
@@ -92,6 +93,9 @@ namespace ATI.Loyalty.WebApp
                 if (Request.Cookies[LOGIN] != null)
                 {
                     HttpCookie getCookie = Request.Cookies.Get(LOGIN);
+                    getCookie.Path = Request.ApplicationPath;
+                    getCookie.HttpOnly = true;
+                    Response.Cookies.Add(getCookie);
                     if (getCookie.Values[USER_NAME] != null && getCookie.Values[DOMAIN] != null)
                     {
                         txtUserame.Text = getCookie.Values[USER_NAME].ToString();
@@ -297,7 +301,8 @@ namespace ATI.Loyalty.WebApp
                     long propertyID = 0;
                     if (GetActiveDirectoryUsers(objUserSessionInfo))
                     {
-                        ClearSession(false);
+                        
+
                         _loginSuccess = true;
 
                         try
@@ -356,9 +361,10 @@ namespace ATI.Loyalty.WebApp
                     HttpContext.Current.Response.Cookies.Remove(LOGIN);
                     HttpCookie cookie = new HttpCookie(LOGIN)
                     {
-                        Expires = DateTime.Now.AddDays(30)
+                        Expires = DateTime.Now.AddDays(30),
+                        HttpOnly = true,
+                        Path = Request.ApplicationPath,
                     };
-                    Response.Cookies.Add(cookie);
                     if (!String.IsNullOrEmpty(txtUserame.Text) && !String.IsNullOrEmpty(txtPassword.Text))
                     {
                         if (chkRemember.Checked)
@@ -1038,10 +1044,10 @@ namespace ATI.Loyalty.WebApp
                 Session.Abandon();
                 Session.RemoveAll();
             }
-            if (Request.Cookies["ASP.NET_SessionId"] != null)
+            if (Request.Cookies[ASPNETSESSIONID] != null)
             {
-                Response.Cookies["ASP.NET_SessionId"].Value = string.Empty;
-                Response.Cookies["ASP.NET_SessionId"].Expires = DateTime.Now.AddMonths(-20);
+                Response.Cookies[ASPNETSESSIONID].Value = string.Empty;
+                Response.Cookies[ASPNETSESSIONID].Expires = DateTime.Now.AddMonths(-20);
             }
         }
         #endregion
