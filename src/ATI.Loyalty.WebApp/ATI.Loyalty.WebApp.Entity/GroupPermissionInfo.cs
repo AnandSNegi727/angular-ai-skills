@@ -3763,5 +3763,8 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool MANAGEAUTHORIZEDNETWORKS { get; set; }
         public bool MANAGETRANSACTIONDETAIL { get; set; }
         public bool VIEWSOFTWAREVERSIONS { get; set; }
+        public bool VIEWALERTS { get; set; }
+        public bool CONFIGUREENROLLMENT { get; set; }
+        public bool VIEWREPORTS { get; set; }
     }
 }
