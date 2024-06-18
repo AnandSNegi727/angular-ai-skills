@@ -189,6 +189,10 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private PennUnivDBDB db = new PennUnivDBDB(GlobalConstants.LOYALTYCONNSTRING);
         static SessionInfo objSessionInfo = new SessionInfo();
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        private GroupPermissionInfo objGroupPermission;
 
         /// <summary>
         /// Handles the Load event of the Page control.
@@ -197,90 +201,93 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("PRINTCARD,REISSUECARD", "PRINT/REISSUE CARD", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                if (Session[USERSESSIONDATA] == null && Session[GlobalConstants.GROUP_PERMISSION] == null)
+                if (!IsPostBack)
                 {
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH, LOGOUTTOMAIN, true);
-                }
-                else
-                {
-                    PropertyPlayManager ObjMgr = new PropertyPlayManager();
-                    try
+                    if (Session[USERSESSIONDATA] == null && Session[GlobalConstants.GROUP_PERMISSION] == null)
                     {
-                        var _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
-                        hdnIsReIssueCardPermitted.Value = Convert.ToString(_objGroupPermission.REISSUECARD);
-                        StringBuilder sbPropPlay = (StringBuilder)Session[LOGINPROPERTIES];
-                        playerID = Convert.ToInt64(Session[PLAYER_ID]);
-                        objSessionInfo = (SessionInfo)Session[USERSESSIONDATA];
-                        IsReIssue = (Request.QueryString.AllKeys.Contains(ACTION) && Request.QueryString[ACTION] == REISSUECARD) ? true : false;
-                        hdnIsReIssue.Value = IsReIssue.ToString();
-                        if (ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, PLAYERCARDPRINTING))
-                        {
-                            UC_PL_Card card = db.usp_UC_PL_Card_GetByPlayerID(playerID);
-                            lblActiveCards.Text = hdnActiveCardCount.Value = Convert.ToString(card?.PrintCount ?? 0);
-                            //Checking MAXCARD Enable Status
-                            UC_X_Config configEnableMaxCard = db.usp_UC_X_Config_GetFirst(null, ConfigSectionNames.ENABLEMAXCARD);
-                            IsMaxCardEnabled = configEnableMaxCard.ConfigValue1.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase);
-                            if (configEnableMaxCard != null && IsMaxCardEnabled)
-                            {
-                                divActiveCards.Visible = true;
-                                var manager = new EnrollmentConfigurationManager();
-                                OtherCriteria otherCriteria = manager.GetOtherCriteria();
-                                hdnMaxCardCount.Value = Convert.ToString(otherCriteria.MaxActiveCards);
-                                lblMaxNumberOfCard.Text = (otherCriteria?.MaxActiveCards == 0) ? Localize("NoLimit") : Convert.ToString(otherCriteria?.MaxActiveCards);
-                                txtNumberOfCard.Text = (IsReIssue && otherCriteria.DefaultCount > 0) ? otherCriteria.DefaultCount.ToString() : string.Empty;
-                                btnPrint.Enabled = IsReIssue && otherCriteria.DefaultCount > 0;
-                            }
-                            else
-                            {
-                                divActiveCards.Visible = btnPrint.Enabled = false;
-                                lnPropertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
-                                PrintCardManager objPritMngr = new PrintCardManager();
-                                int AvailableNoOfCards = objPritMngr.CheckPlayerDailyPrintLimit(playerID, lnPropertyId, IsReIssue);
-                                hdnMaxCardCount.Value = lblMaxNumberOfCard.Text = Convert.ToString(AvailableNoOfCards);
-                                if (AvailableNoOfCards == 0)
-                                {
-                                    ConfigInfo objConfigInfo = StaticGlobalInfo.objConfigInfo;
-                                    string Str_Message = objPritMngr.GetSystemMessages(objConfigInfo.PRINTCARDLIMITEXCEED);
-                                    if (Str_Message != string.Empty)
-                                        lblStatus.Text = Str_Message;
-                                    else
-                                        lblStatus.Text = PRINTLIMITEXCEEDED;
-                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH,
-                                        DISPLAYSTATUS + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) +
-                                        SEMICOLON, true);
-                                    return;
-                                }
-                            }
-                            btnReIssue.Visible = !IsReIssue;
-                            str_UniversalPlayerID = Convert.ToString(Session[UNIVERSALPLAYERID]);
-                            PlayerDAL ObjPlayerInfo = new PlayerDAL();
-                            List<PlayerInfo> lstPlayerTierInfo = new List<PlayerInfo>();
-                            lstPlayerTierInfo = PlayerDAL.getPlayerTierInfo(str_UniversalPlayerID);
-                            if (lstPlayerTierInfo.Count > 0)
-                            {
-                                imgTier.ImageUrl = IMAGES + lstPlayerTierInfo[0].TITLE + PNG;
-                                lnTierId = lstPlayerTierInfo[0].TierId;
-                                LoadTierImageData(imgTier, lnTierId);
-                            }
-                            else
-                                imgTier.ImageUrl = DEFAULTIMAGE;
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH,
-                                DISPLAYNOOFCARDS, true);
-                        }
-                        else
-                        {
-                            lblStatus.Text = USERNOTAUTHORIZED;
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH,
-                                DISPLAYSTATUS + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) + SEMICOLON,
-                                true);
-                            return;
-                        }
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH, LOGOUTTOMAIN, true);
                     }
-                    catch (Exception ex)
+                    else
                     {
-                        ErrorLoggerDAL.ErrorLog(PAGELOAD, SELECTPRINTCARDPOPUP, ex.Message);
+                        PropertyPlayManager ObjMgr = new PropertyPlayManager();
+                        try
+                        {
+                            var _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
+                            hdnIsReIssueCardPermitted.Value = Convert.ToString(_objGroupPermission.REISSUECARD);
+                            StringBuilder sbPropPlay = (StringBuilder)Session[LOGINPROPERTIES];
+                            playerID = Convert.ToInt64(Session[PLAYER_ID]);
+                            objSessionInfo = (SessionInfo)Session[USERSESSIONDATA];
+                            IsReIssue = (Request.QueryString.AllKeys.Contains(ACTION) && Request.QueryString[ACTION] == REISSUECARD) ? true : false;
+                            hdnIsReIssue.Value = IsReIssue.ToString();
+                            if (ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, PLAYERCARDPRINTING))
+                            {
+                                UC_PL_Card card = db.usp_UC_PL_Card_GetByPlayerID(playerID);
+                                lblActiveCards.Text = hdnActiveCardCount.Value = Convert.ToString(card?.PrintCount ?? 0);
+                                //Checking MAXCARD Enable Status
+                                UC_X_Config configEnableMaxCard = db.usp_UC_X_Config_GetFirst(null, ConfigSectionNames.ENABLEMAXCARD);
+                                IsMaxCardEnabled = configEnableMaxCard.ConfigValue1.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase);
+                                if (configEnableMaxCard != null && IsMaxCardEnabled)
+                                {
+                                    divActiveCards.Visible = true;
+                                    var manager = new EnrollmentConfigurationManager();
+                                    OtherCriteria otherCriteria = manager.GetOtherCriteria();
+                                    hdnMaxCardCount.Value = Convert.ToString(otherCriteria.MaxActiveCards);
+                                    lblMaxNumberOfCard.Text = (otherCriteria?.MaxActiveCards == 0) ? Localize("NoLimit") : Convert.ToString(otherCriteria?.MaxActiveCards);
+                                    txtNumberOfCard.Text = (IsReIssue && otherCriteria.DefaultCount > 0) ? otherCriteria.DefaultCount.ToString() : string.Empty;
+                                    btnPrint.Enabled = IsReIssue && otherCriteria.DefaultCount > 0;
+                                }
+                                else
+                                {
+                                    divActiveCards.Visible = btnPrint.Enabled = false;
+                                    lnPropertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
+                                    PrintCardManager objPritMngr = new PrintCardManager();
+                                    int AvailableNoOfCards = objPritMngr.CheckPlayerDailyPrintLimit(playerID, lnPropertyId, IsReIssue);
+                                    hdnMaxCardCount.Value = lblMaxNumberOfCard.Text = Convert.ToString(AvailableNoOfCards);
+                                    if (AvailableNoOfCards == 0)
+                                    {
+                                        ConfigInfo objConfigInfo = StaticGlobalInfo.objConfigInfo;
+                                        string Str_Message = objPritMngr.GetSystemMessages(objConfigInfo.PRINTCARDLIMITEXCEED);
+                                        if (Str_Message != string.Empty)
+                                            lblStatus.Text = Str_Message;
+                                        else
+                                            lblStatus.Text = PRINTLIMITEXCEEDED;
+                                        ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH,
+                                            DISPLAYSTATUS + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) +
+                                            SEMICOLON, true);
+                                        return;
+                                    }
+                                }
+                                btnReIssue.Visible = !IsReIssue;
+                                str_UniversalPlayerID = Convert.ToString(Session[UNIVERSALPLAYERID]);
+                                PlayerDAL ObjPlayerInfo = new PlayerDAL();
+                                List<PlayerInfo> lstPlayerTierInfo = new List<PlayerInfo>();
+                                lstPlayerTierInfo = PlayerDAL.getPlayerTierInfo(str_UniversalPlayerID);
+                                if (lstPlayerTierInfo.Count > 0)
+                                {
+                                    imgTier.ImageUrl = IMAGES + lstPlayerTierInfo[0].TITLE + PNG;
+                                    lnTierId = lstPlayerTierInfo[0].TierId;
+                                    LoadTierImageData(imgTier, lnTierId);
+                                }
+                                else
+                                    imgTier.ImageUrl = DEFAULTIMAGE;
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH,
+                                    DISPLAYNOOFCARDS, true);
+                            }
+                            else
+                            {
+                                lblStatus.Text = USERNOTAUTHORIZED;
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH,
+                                    DISPLAYSTATUS + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) + SEMICOLON,
+                                    true);
+                                return;
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            ErrorLoggerDAL.ErrorLog(PAGELOAD, SELECTPRINTCARDPOPUP, ex.Message);
+                        }
                     }
                 }
             }
@@ -372,6 +379,11 @@ namespace ATI.Loyalty.WebApp
         protected void btnConfirmOk_Click(object sender, EventArgs e)
         {
             ProcessCardPrint();
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         /// <summary>

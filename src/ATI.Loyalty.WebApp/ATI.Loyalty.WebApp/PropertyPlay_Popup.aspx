@@ -1,5 +1,6 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PropertyPlay_Popup.aspx.cs"
     Inherits="ATI.Loyalty.WebApp.PropertyPlay_Popup" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc1" %>
 
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
     Namespace="System.Web.UI" TagPrefix="asp" %>
@@ -125,6 +126,7 @@
         <div class="modal-footer text-right">
             <asp:Button ID="button" CssClass="btn btn-sm btn-secondary" Text="Cancel" runat="server" OnClientClick="parent.hideModalPopup('lgCommonModalPopup1');" />
         </div>
+        <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     </form>
 
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>

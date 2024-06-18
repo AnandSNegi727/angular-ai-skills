@@ -1,33 +1,35 @@
-using Entity;
+using System;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
+using Entity;
 using Infragistics.Web.UI.GridControls;
-using Infragistics.Win;
-using System;
-using System.Text;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class PlayerTransactionLog_Popup : System.Web.UI.Page
+    public partial class PlayerTransactionLog_Popup : BasePage
     {
         #region Variables
 
         PlayerTransactionLogManager _objPlayerTransactionLogManager = new PlayerTransactionLogManager();
         SessionInfo _objSessionInfo = new SessionInfo();
         long _playerId;
-
+        private GroupPermissionInfo objGroupPermission;
         #endregion
 
         #region Events
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWPLAYERTRANSACTIONLOG", "PLAYER TRANSACTION LOG", ref _objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                Session["PlayerTransactionDataSet"] = null;
-                this.grdPlayerTransactionLogs.DataSource = Session["PlayerTransactionDataSet"];
-                BindGridTransactionLog();
+                if (!IsPostBack)
+                {
+                    Session["PlayerTransactionDataSet"] = null;
+                    this.grdPlayerTransactionLogs.DataSource = Session["PlayerTransactionDataSet"];
+                    BindGridTransactionLog();
+                }
             }
         }
 
@@ -87,6 +89,11 @@ namespace ATI.Loyalty.WebApp
             base.OnInit(e);
             this.grdPlayerTransactionLogs.RowIslandsPopulating += new ContainerRowCancelEventHandler(grdPlayerTransactionLogs_RowIslandsPopulating);
             this.grdPlayerTransactionLogs.DataSource = Session["PlayerTransactionDataSet"];
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         #endregion

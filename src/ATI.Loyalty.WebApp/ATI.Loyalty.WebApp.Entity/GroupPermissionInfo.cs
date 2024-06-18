@@ -3766,5 +3766,16 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool VIEWALERTS { get; set; }
         public bool CONFIGUREENROLLMENT { get; set; }
         public bool VIEWREPORTS { get; set; }
+        public bool ADJUSTBUCKETBALANCE { get; set; }
+        public bool ADJUSTPLAYERTIER { get; set; }
+        public bool BALANCEEXPIRATIONFLAG { get; set; }
+        public bool VIEWBALANCES { get; set; }
+        public bool ENROLLNEWPLAYER { get; set; }
+        public bool EDITPATRONDATA { get; set; }
+        public bool MANAGEPLAYERPREFERENCE { get; set; }        
+        public bool PLAYERINFOSYNC { get; set; }
+        public bool VIEWPROPPLAY { get; set; }
+        public bool PUSHPLAYERENROLLMT { get; set; }
+        public bool AWA_EVENTPRIZEREDEMPTION { get; set; }
     }
 }

@@ -1,19 +1,17 @@
 using System;
-using System.Collections.Generic;
+using System.Data;
+using System.Drawing;
 using System.Linq;
-using System.Threading;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using BUSINESS.DAL;
-using ATI.Loyalty.WebApp.Entity;
-using System.Drawing;
-using System.Data;
-using ATI.Loyalty.WebApp.Utitlity;
-using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.Common.Shared;
-using Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS;
+using BUSINESS.DAL;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -21,7 +19,7 @@ namespace ATI.Loyalty.WebApp
     /// 
     /// </summary>
     /// <seealso cref="System.Web.UI.Page" />
-    public partial class ViewComment_Popup : System.Web.UI.Page
+    public partial class ViewComment_Popup : BasePage
     {
         #region Variables, Properties & Objects
         /// <summary>
@@ -100,69 +98,70 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-
             try
             {
-                _objGetSessionInfo = new SessionInfo();
-
-
-                #region Validate Permission against logged in USER
-                _objGetSessionInfo = new SessionInfo();
-
-                if (Session["GROUPPERMISSIONS"] != null)
+                if (this.ValidatePageOnInitialization("VIEWCOMMENTS", "VIEW COMMENT", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
-                    _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    if (_objGroupPermission.VIEWCOMMENTS == false)
+                    _objGetSessionInfo = new SessionInfo();
+
+                    #region Validate Permission against logged in USER
+                    _objGetSessionInfo = new SessionInfo();
+
+                    if (Session["GROUPPERMISSIONS"] != null)
                     {
-                        string Msg = "User does not have permissions to use this function";
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "View Comment", "PumaMessage('" + Msg + "', 'View Comment');", true);
-                        return;
+                        _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
                     }
-                    if (_objGroupPermission.ADDCOMMENT == false)
+                    if (Session["GROUPPERMISSIONS"] != null)
                     {
-                        lnkAddComment.Enabled = false;
+                        if (_objGroupPermission.VIEWCOMMENTS == false)
+                        {
+                            string Msg = "User does not have permissions to use this function";
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "View Comment", "PumaMessage('" + Msg + "', 'View Comment');", true);
+                            return;
+                        }
+                        if (_objGroupPermission.ADDCOMMENT == false)
+                        {
+                            lnkAddComment.Enabled = false;
+                        }
+                        if (_objGroupPermission.REPLYTOCOMMENT == false)
+                        {
+                            lnkReply.Enabled = false;
+                        }
+                        if (_objGroupPermission.DELETECOMMENT == false || _objGroupPermission.DELETECOMMENTENTRY == false)
+                        {
+                            lnkDeleteComment.Enabled = false;
+                        }
                     }
-                    if (_objGroupPermission.REPLYTOCOMMENT == false)
+
+                    #endregion
+
+                    if (Session["UserSessionData"] != null)
                     {
-                        lnkReply.Enabled = false;
+                        _objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
+                        hdnCurrentUser.Value = _objGetSessionInfo.LoginName.ToUpper();
                     }
-                    if (_objGroupPermission.DELETECOMMENT == false || _objGroupPermission.DELETECOMMENTENTRY == false)
+
+                    if (!IsPostBack)
                     {
-                        lnkDeleteComment.Enabled = false;
+                        //txtDueDate1.Style.Add("display", "none");
+                        //img2.Style.Add("display", "none");
+                        //dvDueDate.Visible = false;
+                        txtResponsibleParty.Style.Add("display", "none");
+                        lblResponsiblePartyText.Style.Add("display", "none");
+                        //lblDueDateText.Style.Add("display", "none");
+
+                        BindddlDepartment();
+                        BindddlPriority();
+                        BindAllComment();
+                        BindddlLocation();
+                        BindCommentType();
                     }
-                }
 
-                #endregion
-
-                if (Session["UserSessionData"] != null)
-                {
-                    _objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-                    hdnCurrentUser.Value = _objGetSessionInfo.LoginName.ToUpper();
-                }
-
-                if (!IsPostBack)
-                {
-                    //txtDueDate1.Style.Add("display", "none");
-                    //img2.Style.Add("display", "none");
-                    //dvDueDate.Visible = false;
-                    txtResponsibleParty.Style.Add("display", "none");
-                    lblResponsiblePartyText.Style.Add("display", "none");
-                    //lblDueDateText.Style.Add("display", "none");
-
-                    BindddlDepartment();
-                    BindddlPriority();
-                    BindAllComment();
-                    BindddlLocation();
-                    BindCommentType();
-                }
-
-                if (pnlContent.Visible)
-                {
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "", "SetCalander();", true);
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "", "ConfirmPopup();", true);
+                    if (pnlContent.Visible)
+                    {
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "", "SetCalander();", true);
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "", "ConfirmPopup();", true);
+                    }
                 }
             }
             catch (Exception ex)
@@ -736,6 +735,12 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog("grdSelectedCommentThread_OnRowCommand", "ViewCommentPopup", ex.Message);
             }
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
         #endregion
 
         #region Private Methods

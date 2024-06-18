@@ -619,322 +619,325 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs" /> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            try
+            if (this.ValidatePageOnInitialization("ENROLLNEWPLAYER,EDITPATRONDATA", "ENROLL PLAYER", ref _objSessionInfoPage, ref _objGroupPermission, CommonPopup))
             {
-                if (!Request.QueryString.AllKeys.Contains(MODE) || Request.QueryString[MODE] != EDIT)
+                try
                 {
+                    if (!Request.QueryString.AllKeys.Contains(MODE) || Request.QueryString[MODE] != EDIT)
+                    {
+                        if (!IsPostBack)
+                        {
+                            ExistingSSNText = ssnMaskedValue;
+                        }
+                        else
+                        {
+                            ExistingSSNText = txtSSN.Text;
+                        }
+                    }
+
+                    _objSessionInfoPage = new SessionInfo();
+
+                    if (Session[USERSESSIONDATA] != null)
+                    {
+                        _objSessionInfoPage = (SessionInfo)Session[USERSESSIONDATA];
+                        hdnUserName.Value = _objSessionInfoPage.LoginName;
+                    }
+                    if (Session["PlayerID"] != null)
+                    {
+                        PlayerId = Convert.ToInt64(Session["PlayerID"]);
+                        headerTitle.InnerText = "Edit Player Data";
+                    }
+                    if (Session["GROUPPERMISSIONS"] != null)
+                    {
+                        _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                        Session["CrLtPermission"] = _objGroupPermission.EDITCREDITACCOUNT;
+                    }
                     if (!IsPostBack)
                     {
-                        ExistingSSNText = ssnMaskedValue;
-                    }
-                    else
-                    {
-                        ExistingSSNText = txtSSN.Text;
-                    }
-                }
+                        Session["IsDupeCheckDone"] = null;
+                        Session["IsEnroll"] = null;
+                        hdnCurrentElement.Value = string.Empty;
+                        Session[GlobalConstants.EnrollmentPropertyString] = null;
+                        DisableClendar = false;
+                        hidScanDataKey.Value = Guid.NewGuid().ToString();
+                        hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
 
-                _objSessionInfoPage = new SessionInfo();
-
-                if (Session[USERSESSIONDATA] != null)
-                {
-                    _objSessionInfoPage = (SessionInfo)Session[USERSESSIONDATA];
-                    hdnUserName.Value = _objSessionInfoPage.LoginName;
-                }
-                if (Session["PlayerID"] != null)
-                {
-                    PlayerId = Convert.ToInt64(Session["PlayerID"]);
-                    headerTitle.InnerText = "Edit Player Data";
-                }
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                    Session["CrLtPermission"] = _objGroupPermission.EDITCREDITACCOUNT;
-                }
-                if (!IsPostBack)
-                {
-                    Session["IsDupeCheckDone"] = null;
-                    Session["IsEnroll"] = null;
-                    hdnCurrentElement.Value = string.Empty;
-                    Session[GlobalConstants.EnrollmentPropertyString] = null;
-                    DisableClendar = false;
-                    hidScanDataKey.Value = Guid.NewGuid().ToString();
-                    hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
-
-                    Session[App_Constants.AppConstants.TemporaryPlayer] = Session[App_Constants.AppConstants.TemporaryPlayer] != null ? Session[App_Constants.AppConstants.TemporaryPlayer].ToString() : "";
-                    if (Session[App_Constants.AppConstants.TemporaryPlayer] != null && !string.IsNullOrWhiteSpace(Session[App_Constants.AppConstants.TemporaryPlayer].ToString()))
-                    {
-                        ViewState[App_Constants.AppConstants.TemporaryPlayer] = Session[App_Constants.AppConstants.TemporaryPlayer].ToString();
-                    }
-
-                    if (ViewState[App_Constants.AppConstants.TemporaryPlayer] == null || string.IsNullOrWhiteSpace(ViewState[App_Constants.AppConstants.TemporaryPlayer].ToString()))
-                    {
-                        IPlayerDAL playerDAL = new PlayerDAL();
-                        ViewState[App_Constants.AppConstants.TemporaryPlayer] = playerDAL.IsTempPlayer(PlayerId);
-                    }
-
-                    Session["ExpiredId"] = Session["ExpiredId"] != null ? Session["ExpiredId"].ToString() : "";
-
-                    propertyID = Session[DEFAULTPROP] != null ? Convert.ToInt64(Session[DEFAULTPROP]) : (long?)null;
-                    PropIdForScan = propertyID.Value;
-
-                    //Fetch the Enrollment Name Configured for Kiosk and remove the same from Enrollment Type List.
-                    ConfigurationBLL configBll = new ConfigurationBLL();
-                    UC_X_Config kioskConfig = configBll.LoadConfigurationByName(KIOSK_ENROLLMENT_TYPE);
-
-                    hdnCardScanRescan.Value = ScannerOption.CardScanRescan.ToString();
-                    hdnCardImageCapture.Value = ScannerOption.CardImageCapture.ToString();
-
-                    DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(CARD_SWIPE_SERVICE_URL);
-                    if (dsConfig != null && dsConfig.Tables != null && dsConfig.Tables.Count > 0 && dsConfig.Tables[0].Rows != null && dsConfig.Tables[0].Rows.Count > 0 && dsConfig.Tables[0].Rows[0][CONFIGVAL1] != null)
-                        ServiceURL.Value = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString().TrimEnd(BACKSLASH) + CARD_SWIPE_SERVICE_URL_EXTENSION;
-
-                    if (!Request.QueryString.AllKeys.Contains(MODE))
-                    {
-                        List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode(KIOSK_ENROLLMENT_TYPE, propertyID);
-                        string enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);
-                        EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, propertyID);
-
-                        if (EnrollmentTypeList != null && EnrollmentTypeList.Tables[0].Rows.Count > 0)
+                        Session[App_Constants.AppConstants.TemporaryPlayer] = Session[App_Constants.AppConstants.TemporaryPlayer] != null ? Session[App_Constants.AppConstants.TemporaryPlayer].ToString() : "";
+                        if (Session[App_Constants.AppConstants.TemporaryPlayer] != null && !string.IsNullOrWhiteSpace(Session[App_Constants.AppConstants.TemporaryPlayer].ToString()))
                         {
-                            foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
-                            {
-                                if (Convert.ToBoolean(row["Temporary"]) || Convert.ToString(row["Name"]) == enrollmentType)
-                                    row.Delete();
-                            }
-                            EnrollmentTypeList.AcceptChanges();
+                            ViewState[App_Constants.AppConstants.TemporaryPlayer] = Session[App_Constants.AppConstants.TemporaryPlayer].ToString();
                         }
 
-                        Session["PlayerID"] = null;
-                        Session["IsCreditOrLimited"] = false;
-                        if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.ENROLLCREDITACCOUNT && _objGroupPermission.ENROLLSTANDARDACCOUNT)
+                        if (ViewState[App_Constants.AppConstants.TemporaryPlayer] == null || string.IsNullOrWhiteSpace(ViewState[App_Constants.AppConstants.TemporaryPlayer].ToString()))
                         {
-                            BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
+                            IPlayerDAL playerDAL = new PlayerDAL();
+                            ViewState[App_Constants.AppConstants.TemporaryPlayer] = playerDAL.IsTempPlayer(PlayerId);
                         }
-                        else if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.ENROLLCREDITACCOUNT)
+
+                        Session["ExpiredId"] = Session["ExpiredId"] != null ? Session["ExpiredId"].ToString() : "";
+
+                        propertyID = Session[DEFAULTPROP] != null ? Convert.ToInt64(Session[DEFAULTPROP]) : (long?)null;
+                        PropIdForScan = propertyID.Value;
+
+                        //Fetch the Enrollment Name Configured for Kiosk and remove the same from Enrollment Type List.
+                        ConfigurationBLL configBll = new ConfigurationBLL();
+                        UC_X_Config kioskConfig = configBll.LoadConfigurationByName(KIOSK_ENROLLMENT_TYPE);
+
+                        hdnCardScanRescan.Value = ScannerOption.CardScanRescan.ToString();
+                        hdnCardImageCapture.Value = ScannerOption.CardImageCapture.ToString();
+
+                        DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(CARD_SWIPE_SERVICE_URL);
+                        if (dsConfig != null && dsConfig.Tables != null && dsConfig.Tables.Count > 0 && dsConfig.Tables[0].Rows != null && dsConfig.Tables[0].Rows.Count > 0 && dsConfig.Tables[0].Rows[0][CONFIGVAL1] != null)
+                            ServiceURL.Value = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString().TrimEnd(BACKSLASH) + CARD_SWIPE_SERVICE_URL_EXTENSION;
+
+                        if (!Request.QueryString.AllKeys.Contains(MODE))
                         {
-                            foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
+                            List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode(KIOSK_ENROLLMENT_TYPE, propertyID);
+                            string enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);
+                            EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, propertyID);
+
+                            if (EnrollmentTypeList != null && EnrollmentTypeList.Tables[0].Rows.Count > 0)
                             {
-                                if (Convert.ToBoolean(row["Default"]))  // Standard
-                                    row.Delete();
+                                foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
+                                {
+                                    if (Convert.ToBoolean(row["Temporary"]) || Convert.ToString(row["Name"]) == enrollmentType)
+                                        row.Delete();
+                                }
+                                EnrollmentTypeList.AcceptChanges();
                             }
-                            EnrollmentTypeList.AcceptChanges();
-                            BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
-                        }
-                        else if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.ENROLLSTANDARDACCOUNT)
-                        {
-                            foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
+
+                            Session["PlayerID"] = null;
+                            Session["IsCreditOrLimited"] = false;
+                            if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.ENROLLCREDITACCOUNT && _objGroupPermission.ENROLLSTANDARDACCOUNT)
                             {
-                                if (Convert.ToBoolean(row["Credit"]))    //Credit
-                                    row.Delete();
+                                BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
                             }
-                            EnrollmentTypeList.AcceptChanges();
-                            BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
+                            else if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.ENROLLCREDITACCOUNT)
+                            {
+                                foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
+                                {
+                                    if (Convert.ToBoolean(row["Default"]))  // Standard
+                                        row.Delete();
+                                }
+                                EnrollmentTypeList.AcceptChanges();
+                                BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
+                            }
+                            else if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.ENROLLSTANDARDACCOUNT)
+                            {
+                                foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
+                                {
+                                    if (Convert.ToBoolean(row["Credit"]))    //Credit
+                                        row.Delete();
+                                }
+                                EnrollmentTypeList.AcceptChanges();
+                                BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
+                            }
+                            else
+                            {
+                                BindDropDown(ddlEnrolType, null, "ID", "Name");
+                                ScriptManager.RegisterStartupScript(this.Page, GetType(), "alert", "alert('Not authorized to enroll player!');", true);
+                            }
                         }
                         else
                         {
-                            BindDropDown(ddlEnrolType, null, "ID", "Name");
-                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "alert", "alert('Not authorized to enroll player!');", true);
-                        }
-                    }
-                    else
-                    {
-                        string enrollmentType = string.Empty;
-                        long enrollPropertyId = 0;
-                        PlayerId = Convert.ToInt64(Session[PLAYERID]);
-                        UniversalPlayerId = Convert.ToString(Session["str_UniversalPlayerId"]);
+                            string enrollmentType = string.Empty;
+                            long enrollPropertyId = 0;
+                            PlayerId = Convert.ToInt64(Session[PLAYERID]);
+                            UniversalPlayerId = Convert.ToString(Session["str_UniversalPlayerId"]);
 
-                        Info = EnrollmentDAL.GetPlayerInfo(PlayerId);
-                        if (Session["IsEnrollTypeChanged"] != null && Convert.ToInt64(Session["IsEnrollTypeChanged"]) != 0)
-                        {
-                            Info.EnrollmentTypeId = Convert.ToInt64(Session["IsEnrollTypeChanged"]);
-                            Session["IsEnrollTypeChanged"] = null;
-                        }
-                        EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(null, null, Info.EnrollmentTypeId);
-                        if (EnrollmentTypeList != null && EnrollmentTypeList.Tables[0].Rows.Count > 0)
-                        {
-                            enrollPropertyId = Convert.ToInt64(EnrollmentTypeList.Tables[0].Rows[0]["PropertyID"]);
-                        }
-                        else
-                        {
-                            enrollPropertyId = Info.EnrollmentPropertyId;
-                        }
-
-                        EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, enrollPropertyId);
-                        List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode(KIOSK_ENROLLMENT_TYPE, enrollPropertyId);
-                        enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);
-
-                        if (EnrollmentTypeList != null && EnrollmentTypeList.Tables[0].Rows.Count > 0)
-                        {
-                            foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
+                            Info = EnrollmentDAL.GetPlayerInfo(PlayerId);
+                            if (Session["IsEnrollTypeChanged"] != null && Convert.ToInt64(Session["IsEnrollTypeChanged"]) != 0)
                             {
-                                if ((Convert.ToBoolean(row["Temporary"]) || Convert.ToString(row["Name"]) == enrollmentType) && (Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId))
-                                    row.Delete();
+                                Info.EnrollmentTypeId = Convert.ToInt64(Session["IsEnrollTypeChanged"]);
+                                Session["IsEnrollTypeChanged"] = null;
                             }
-                            EnrollmentTypeList.AcceptChanges();
-                        }
+                            EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(null, null, Info.EnrollmentTypeId);
+                            if (EnrollmentTypeList != null && EnrollmentTypeList.Tables[0].Rows.Count > 0)
+                            {
+                                enrollPropertyId = Convert.ToInt64(EnrollmentTypeList.Tables[0].Rows[0]["PropertyID"]);
+                            }
+                            else
+                            {
+                                enrollPropertyId = Info.EnrollmentPropertyId;
+                            }
 
-                        Session["IsCreditOrLimited"] = Info.IsCreditOrLimited;
-                        Session["IsCredit"] = Info.IsCredit;
-                        Session["IsLimited"] = Info.IsLimited;
+                            EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, enrollPropertyId);
+                            List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode(KIOSK_ENROLLMENT_TYPE, enrollPropertyId);
+                            enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);
 
-                        if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.EDITSTANDARDACCOUNT && _objGroupPermission.EDITCREDITACCOUNT)
-                        {
-                            BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
-                        }
-                        else if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.EDITCREDITACCOUNT && (Convert.ToBoolean(Session["IsCredit"]) || Convert.ToBoolean(Session["IsCreditOrLimited"]) || Convert.ToBoolean(Session["IsLimited"])))
-                        {
-                            foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
+                            if (EnrollmentTypeList != null && EnrollmentTypeList.Tables[0].Rows.Count > 0)
                             {
-                                if (Convert.ToBoolean(row["Default"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)      //Standard
-                                    row.Delete();
+                                foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
+                                {
+                                    if ((Convert.ToBoolean(row["Temporary"]) || Convert.ToString(row["Name"]) == enrollmentType) && (Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId))
+                                        row.Delete();
+                                }
+                                EnrollmentTypeList.AcceptChanges();
                             }
-                            EnrollmentTypeList.AcceptChanges();
-                            BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
-                        }
-                        else if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.EDITSTANDARDACCOUNT && !Convert.ToBoolean(Session["IsCreditOrLimited"]))
-                        {
-                            foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
-                            {
-                                if (Convert.ToBoolean(row["Credit"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)
-                                    row.Delete();
-                                else if (Convert.ToBoolean(row["Limited"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)
-                                    row.Delete();
-                            }
-                            EnrollmentTypeList.AcceptChanges();
-                            BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
-                        }
-                        else
-                        {
-                            foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
-                            {
-                                if (Convert.ToBoolean(row["Default"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)      //Standard
-                                    row.Delete();
-                            }
-                            EnrollmentTypeList.AcceptChanges();
-                            BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
-                            btnEnrollOnly.Enabled = false;
-                            btnCancel.Enabled = false;
-                            pnlSubSection.Enabled = false;
-                            EnrollmentPropertyPanel.Enabled = false;
-                            pnlEnrolType.Enabled = false;
-                        }
-                        if (pnlSubSection.Visible)
-                        {
-                            #region Enrollment Type
-                            if (Info.EnrollmentTypeId != 0)
-                            {
-                                ddlEnrolType.SelectedValue = Convert.ToString(Info.EnrollmentTypeId);
-                            }
-                            #endregion
-                            GetEnrollmentConfiguration();
-                            this.BindEnrollmentProperty(Info.EnrollmentPropertyId);
-                        }
-                    }
-                    hdnIdentiyFirstNameId.Value = ucPlayerIdentity.IdentityFirstName.ClientID;
-                    pnlPIN.Visible = _objGroupPermission.PINADD;
-                    divPin.Visible = pnlPIN.Visible;
-                    pnlSubSection.Visible = ddlEnrolType.SelectedValue != NEGONE;
-                    EnrollmentPropertyPanel.Visible = ddlEnrolType.SelectedValue != NEGONE;
-                    pnlIDScan.Visible = ddlEnrolType.SelectedValue != NEGONE;
-                    ucPlayerIdentity.BindData();
-                    if (Request.QueryString[MODE] == EDIT)
-                    {
-                        ddlEnrolType.Enabled = _objGroupPermission.ALLOWPLAYERACCOUNTTYPEUPDATE;
 
-                    }
-                    if (!_objGroupPermission.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
-                    {
-                        pnlIDScan.Enabled = false;
-                        ddlEnrolType.Enabled = false;
-                        ScriptManager.RegisterStartupScript(this.Page, GetType(), "DisableScanButtons", "DisableScanButtons();", true);
-                    }
-                    else
-                    {
+                            Session["IsCreditOrLimited"] = Info.IsCreditOrLimited;
+                            Session["IsCredit"] = Info.IsCredit;
+                            Session["IsLimited"] = Info.IsLimited;
+
+                            if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.EDITSTANDARDACCOUNT && _objGroupPermission.EDITCREDITACCOUNT)
+                            {
+                                BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
+                            }
+                            else if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.EDITCREDITACCOUNT && (Convert.ToBoolean(Session["IsCredit"]) || Convert.ToBoolean(Session["IsCreditOrLimited"]) || Convert.ToBoolean(Session["IsLimited"])))
+                            {
+                                foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
+                                {
+                                    if (Convert.ToBoolean(row["Default"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)      //Standard
+                                        row.Delete();
+                                }
+                                EnrollmentTypeList.AcceptChanges();
+                                BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
+                            }
+                            else if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.EDITSTANDARDACCOUNT && !Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                            {
+                                foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
+                                {
+                                    if (Convert.ToBoolean(row["Credit"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)
+                                        row.Delete();
+                                    else if (Convert.ToBoolean(row["Limited"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)
+                                        row.Delete();
+                                }
+                                EnrollmentTypeList.AcceptChanges();
+                                BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
+                            }
+                            else
+                            {
+                                foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
+                                {
+                                    if (Convert.ToBoolean(row["Default"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)      //Standard
+                                        row.Delete();
+                                }
+                                EnrollmentTypeList.AcceptChanges();
+                                BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
+                                btnEnrollOnly.Enabled = false;
+                                btnCancel.Enabled = false;
+                                pnlSubSection.Enabled = false;
+                                EnrollmentPropertyPanel.Enabled = false;
+                                pnlEnrolType.Enabled = false;
+                            }
+                            if (pnlSubSection.Visible)
+                            {
+                                #region Enrollment Type
+                                if (Info.EnrollmentTypeId != 0)
+                                {
+                                    ddlEnrolType.SelectedValue = Convert.ToString(Info.EnrollmentTypeId);
+                                }
+                                #endregion
+                                GetEnrollmentConfiguration();
+                                this.BindEnrollmentProperty(Info.EnrollmentPropertyId);
+                            }
+                        }
+                        hdnIdentiyFirstNameId.Value = ucPlayerIdentity.IdentityFirstName.ClientID;
+                        pnlPIN.Visible = _objGroupPermission.PINADD;
+                        divPin.Visible = pnlPIN.Visible;
+                        pnlSubSection.Visible = ddlEnrolType.SelectedValue != NEGONE;
+                        EnrollmentPropertyPanel.Visible = ddlEnrolType.SelectedValue != NEGONE;
+                        pnlIDScan.Visible = ddlEnrolType.SelectedValue != NEGONE;
+                        ucPlayerIdentity.BindData();
                         if (Request.QueryString[MODE] == EDIT)
                         {
                             ddlEnrolType.Enabled = _objGroupPermission.ALLOWPLAYERACCOUNTTYPEUPDATE;
 
                         }
+                        if (!_objGroupPermission.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        {
+                            pnlIDScan.Enabled = false;
+                            ddlEnrolType.Enabled = false;
+                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "DisableScanButtons", "DisableScanButtons();", true);
+                        }
                         else
                         {
-                            ddlEnrolType.Enabled = true;
-                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "EnableScanButtons", "EnableScanButtons();", true);
+                            if (Request.QueryString[MODE] == EDIT)
+                            {
+                                ddlEnrolType.Enabled = _objGroupPermission.ALLOWPLAYERACCOUNTTYPEUPDATE;
+
+                            }
+                            else
+                            {
+                                ddlEnrolType.Enabled = true;
+                                ScriptManager.RegisterStartupScript(this.Page, GetType(), "EnableScanButtons", "EnableScanButtons();", true);
+                            }
                         }
-                    }
 
-                    EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
-                    EnrollmentDefaultList = manager.GetEnrollmentDefault();
-                    if (!StaticGlobalInfo.objConfigInfo.DisplayCaptureIdImage)
-                    {
-                        ScriptManager.RegisterStartupScript(this.Page, GetType(), "hideCaptureImageBtn", "hideCaptureImageBtn();", true);
-                    }
-
-                }
-                if (pnlSubSection.Visible)
-                {
-                    ucPlayerIdentity.RemoveValidationClass();
-                    ucPlayerPin.RemoveValidationClass();
-                    pnlSSN.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == SSN).IsNotVisible;
-                    chkNonUsCitizen.Visible = pnlSSN.Visible;
-                    Control postBackOwner = this.GetControlThatCausedPostBack(this.Page);
-                    bool ssnOverride = (postBackOwner != null && postBackOwner.ID.Equals(chkNonUsCitizen.ID) && !(chkNonUsCitizen as CheckBox).Checked) ? false : true;
-                    ViewSSNRequired(ssnOverridenFlag: ssnOverride);
-                    txtSSN.CssClass = txtSSN.CssClass.Replace("ValidationError", "");
-                }
-                // First Get Enrollment Type and then Confiration on basis of Enrollment type then Initialize the controls  
-                // and Initialize on every post back to maintain  dynamiclly added controls.
-                // in case of edit
-                if (pnlSubSection.Visible && Request["__EVENTTARGET"] != ddlEnrolType.ClientID.ToString() && !Convert.ToBoolean(hdnDeleteClick.Value))
-                    InitializeControls();
-                else if (Request["__EVENTTARGET"] == btnDelete.ClientID)
-                    btnDelete_Click(null, null);
-                else if (Request["__EVENTTARGET"] == ddlEnrollmentProperty.ClientID)
-                    EnrollmentPropertyDropDown_SelectedIndexChanged(null, null);
-                else if (Request["__EVENTTARGET"] == ddlEnrolType.ClientID)
-                    ddlEnrolType_SelectedIndexChanged(null, null);
-
-                //This section depend on InitializeControl function.
-                if (pnlSubSection.Visible && !IsPostBack && (!Request.QueryString.AllKeys.Contains(MODE) || Request.QueryString[MODE] != EDIT))
-                {
-                    btnAdd_Click(btnIdentification, null);
-                    btnAdd_Click(btnAddress, null);
-                    btnAdd_Click(btnTelephone, null);
-                    btnAdd_Click(btnEmail, null);
-                    btnAdd_Click(btnSocial, null);
-                    btnAdd_Click(btnSMS, null);
-                }
-                else if (!IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT)
-                {
-                    str_UniversalPlayerID = Convert.ToString(Session[STRUNIVID]);
-                    if (str_UniversalPlayerID != "")
-                    {
-                        List<PlayerInfo> lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID.Trim());
-                        if (lstPlayerInfo.Count > 0)
+                        EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
+                        EnrollmentDefaultList = manager.GetEnrollmentDefault();
+                        if (!StaticGlobalInfo.objConfigInfo.DisplayCaptureIdImage)
                         {
-                            Label lbl = (Label)Master.FindControl("lblContent");
-                            lbl.Text = " - " + lstPlayerInfo[0].IdentificationValue + " - " + CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME);
+                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "hideCaptureImageBtn", "hideCaptureImageBtn();", true);
                         }
+
                     }
-                    Edit();
-                    hdnPanelEdit.Value = EDIT;
-                }
+                    if (pnlSubSection.Visible)
+                    {
+                        ucPlayerIdentity.RemoveValidationClass();
+                        ucPlayerPin.RemoveValidationClass();
+                        pnlSSN.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == SSN).IsNotVisible;
+                        chkNonUsCitizen.Visible = pnlSSN.Visible;
+                        Control postBackOwner = this.GetControlThatCausedPostBack(this.Page);
+                        bool ssnOverride = (postBackOwner != null && postBackOwner.ID.Equals(chkNonUsCitizen.ID) && !(chkNonUsCitizen as CheckBox).Checked) ? false : true;
+                        ViewSSNRequired(ssnOverridenFlag: ssnOverride);
+                        txtSSN.CssClass = txtSSN.CssClass.Replace("ValidationError", "");
+                    }
+                    // First Get Enrollment Type and then Confiration on basis of Enrollment type then Initialize the controls  
+                    // and Initialize on every post back to maintain  dynamiclly added controls.
+                    // in case of edit
+                    if (pnlSubSection.Visible && Request["__EVENTTARGET"] != ddlEnrolType.ClientID.ToString() && !Convert.ToBoolean(hdnDeleteClick.Value))
+                        InitializeControls();
+                    else if (Request["__EVENTTARGET"] == btnDelete.ClientID)
+                        btnDelete_Click(null, null);
+                    else if (Request["__EVENTTARGET"] == ddlEnrollmentProperty.ClientID)
+                        EnrollmentPropertyDropDown_SelectedIndexChanged(null, null);
+                    else if (Request["__EVENTTARGET"] == ddlEnrolType.ClientID)
+                        ddlEnrolType_SelectedIndexChanged(null, null);
 
-                if (Request.QueryString[MODE] == EDIT && isDap() && Session[PLAYERPIN] != null && Session[PLAYERPIN].ToString() != string.Empty)
-                {
-                    var pin = pnlPIN.Controls.OfType<ucPlayerPin>().FirstOrDefault();
-                    pin.PlayerPin = Session[PLAYERPIN].ToString();
-                }
+                    //This section depend on InitializeControl function.
+                    if (pnlSubSection.Visible && !IsPostBack && (!Request.QueryString.AllKeys.Contains(MODE) || Request.QueryString[MODE] != EDIT))
+                    {
+                        btnAdd_Click(btnIdentification, null);
+                        btnAdd_Click(btnAddress, null);
+                        btnAdd_Click(btnTelephone, null);
+                        btnAdd_Click(btnEmail, null);
+                        btnAdd_Click(btnSocial, null);
+                        btnAdd_Click(btnSMS, null);
+                    }
+                    else if (!IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT)
+                    {
+                        str_UniversalPlayerID = Convert.ToString(Session[STRUNIVID]);
+                        if (str_UniversalPlayerID != "")
+                        {
+                            List<PlayerInfo> lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID.Trim());
+                            if (lstPlayerInfo.Count > 0)
+                            {
+                                Label lbl = (Label)Master.FindControl("lblContent");
+                                lbl.Text = " - " + lstPlayerInfo[0].IdentificationValue + " - " + CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME);
+                            }
+                        }
+                        Edit();
+                        hdnPanelEdit.Value = EDIT;
+                    }
 
-                if (!IsPostBack && !Request.QueryString.AllKeys.Contains(MODE) && Request.QueryString[MODE] != EDIT && IdentificationList.Count == 0
-                    && AddressList.Count == 0 && TelephoneList.Count == 0 && EmailList.Count == 0
-                    && SocialList.Count == 0 && SmsList.Count == 0)
-                {
-                    SetDefaultEnrollmentType();
+                    if (Request.QueryString[MODE] == EDIT && isDap() && Session[PLAYERPIN] != null && Session[PLAYERPIN].ToString() != string.Empty)
+                    {
+                        var pin = pnlPIN.Controls.OfType<ucPlayerPin>().FirstOrDefault();
+                        pin.PlayerPin = Session[PLAYERPIN].ToString();
+                    }
+
+                    if (!IsPostBack && !Request.QueryString.AllKeys.Contains(MODE) && Request.QueryString[MODE] != EDIT && IdentificationList.Count == 0
+                        && AddressList.Count == 0 && TelephoneList.Count == 0 && EmailList.Count == 0
+                        && SocialList.Count == 0 && SmsList.Count == 0)
+                    {
+                        SetDefaultEnrollmentType();
+                    }
                 }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("Page_Load", ENROLLNEWPLAYER, ex.Message);
+                catch (Exception ex)
+                {
+                    ErrorLoggerDAL.ErrorLog("Page_Load", ENROLLNEWPLAYER, ex.Message);
+                }
             }
         }
 
@@ -5615,6 +5618,11 @@ namespace ATI.Loyalty.WebApp
             LoggingManager.WriteInfo("Entered to check the duplicate criteria.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
             CheckDuplicateCriteria();
             LoggingManager.WriteInfo("Duplicate criteria check finished.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
     }
