@@ -301,7 +301,6 @@ namespace ATI.Loyalty.WebApp
                     long propertyID = 0;
                     if (GetActiveDirectoryUsers(objUserSessionInfo))
                     {
-                        ClearSession(false);
                         
 
                         _loginSuccess = true;
@@ -366,7 +365,6 @@ namespace ATI.Loyalty.WebApp
                         HttpOnly = true,
                         Path = Request.ApplicationPath,
                     };
-                    Response.Cookies.Add(cookie);
                     if (!String.IsNullOrEmpty(txtUserame.Text) && !String.IsNullOrEmpty(txtPassword.Text))
                     {
                         if (chkRemember.Checked)
