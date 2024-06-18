@@ -57,6 +57,8 @@ export const Configuiconstant =
   PROGRAMTYPESHEETNAME:'Program Type',
   PROGRAMSUBTYPESHEETNAME: 'Program Sub Type',
   GAMETYPESHEETNAME: 'Game Type',
+  MANAGETRIPCONCATENATESHEETNAME: 'Manage Trip Definition',
+  TRIPTYPESHEETNAME: 'Trip Type',
   ACTIONCOLNAME: 'Action',
   TIERIDCOLUMN:'Tier Id'
 }

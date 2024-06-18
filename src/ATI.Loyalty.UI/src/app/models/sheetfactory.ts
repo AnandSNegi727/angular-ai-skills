@@ -35,6 +35,7 @@ import { Programtype } from "../configurationsheet/programtype";
 import { Programsubtype } from "../configurationsheet/programsubtype";
 import { DCompBucketConfiguration } from "../configurationsheet/DCompBucketConfiguration";
 import { GameTypeSheet } from "../configurationsheet/gametypesheet";
+import { TripType } from "../configurationsheet/triptype";
 
 
 export class Sheetfactory {
@@ -142,6 +143,9 @@ export class Sheetfactory {
     else if(sheetname === Configuiconstant.PROGRAMSUBTYPESHEETNAME)
     {
         return new Programsubtype();
+    }
+    else if (sheetname === Configuiconstant.TRIPTYPESHEETNAME) {
+      return new TripType();
     }
     else if (sheetname === Configuiconstant.GAMETYPESHEETNAME) {
       return new GameTypeSheet();
