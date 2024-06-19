@@ -77,7 +77,10 @@ export class Propertysheet extends Sheet {
       'Add/Update': false
     }));
   }
-
+  override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
+    let exclelist: any = { configurations: confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.PROPERTYCONCATENATESHEETNAME).list }
+    super.AddColumnInSheet(iserror, worksheet, exclelist, sheetname);
+  }
   GetDataPropertyBody(data: any, guildid: string): Property | undefined {
     let propertyInstance: Property = new Property();
     propertyInstance.PropertyName = data.Name;
