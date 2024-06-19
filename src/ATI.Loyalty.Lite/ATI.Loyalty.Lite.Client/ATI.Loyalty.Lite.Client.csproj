@@ -79,9 +79,6 @@
     <Reference Include="ATI.Loyalty.Common.Data, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.4.0.0-9\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data2, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.4.0.0-9\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
-    </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.4.0.0-2\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>

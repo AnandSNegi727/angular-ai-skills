@@ -25,7 +25,6 @@ using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Data.Models;
 using ATI.Loyalty.Common.Data.VerificationAPIHelper;
-using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
@@ -65,6 +64,7 @@ using reflection = System.Reflection;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
 using UnityContainer = ATI.Loyalty.Common.Container.Unity;
+using ATI.Loyalty.Common.Data2.Helper;
 
 namespace ATI.Loyalty.Lite.Service
 {
