@@ -112,6 +112,10 @@ namespace ATI.Loyalty.WebApp
 
                 #endregion Check Cookies
 
+                #region clearing session for Session Fixation
+                ClearSession(true);
+                #endregion
+
                 SetCardArtImageToLogin();
             }
 
@@ -297,7 +301,7 @@ namespace ATI.Loyalty.WebApp
                     long propertyID = 0;
                     if (GetActiveDirectoryUsers(objUserSessionInfo))
                     {
-                        
+
 
                         _loginSuccess = true;
 
@@ -410,7 +414,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="objUserSessionInfo">The object user session information.</param>
         /// <returns></returns>
         private bool GetActiveDirectoryUsers(UserSessionInfo objUserSessionInfo)
-        {            
+        {
 
             string adsgroup = null;
             string AdGroupSites = string.Empty;
@@ -1024,7 +1028,7 @@ namespace ATI.Loyalty.WebApp
                 dvCardArt.Visible = true;
                 dvLoginBox.Attributes.Remove("style");
                 dvLoginBox.Attributes.Add("style", "margin-left:40px!important;margin-top:60px!important;");
-                byte[] imageArray = System.IO.File.ReadAllBytes(Server.MapPath($"{ AppConstants.CardArtImagePath}{ fileName}"));
+                byte[] imageArray = System.IO.File.ReadAllBytes(Server.MapPath($"{AppConstants.CardArtImagePath}{fileName}"));
                 string base64ImageRepresentation = Convert.ToBase64String(imageArray);
                 imgLgnCardArt.ImageUrl = "data:image/jpeg;base64," + base64ImageRepresentation;
             }
