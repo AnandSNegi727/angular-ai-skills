@@ -9,10 +9,12 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using ATI.Loyalty.WebApp.Entity;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class CaptureIDImage_Popup : System.Web.UI.Page
+    public partial class CaptureIDImage_Popup : BasePage
     {
         #region Member declaration
 
@@ -27,61 +29,76 @@ namespace ATI.Loyalty.WebApp
         bool flag = false;
         #endregion
 
+        #region Variables
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        private GroupPermissionInfo objGroupPermission;
+
+        /// <summary>
+        /// The object session information
+        /// </summary>
+        private SessionInfo objSessionInfo = null;
+        #endregion Variables
+
         #region Page Load
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("FNCAPTUREPLRIMAGE", "Capture Player Image", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                // Ipaddress = GetIP();
-                if (Request.QueryString["PlayerId"] != null)
+                if (!IsPostBack)
                 {
-                    PropertyPlayManager ObjMgr = new PropertyPlayManager();
-                    try
+                    // Ipaddress = GetIP();
+                    if (Request.QueryString["PlayerId"] != null)
                     {
-                        StringBuilder sbPropPlay = (StringBuilder)Session["LoginProperties"];
-                        long playerID = Convert.ToInt64(Session["PlayerId"]);
-                        string str_UniversalPlayerID = Convert.ToString(Session["str_UniversalPlayerID"]);
-                        hidEnrollID.Value = str_UniversalPlayerID.Substring(0, 2) + " " + str_UniversalPlayerID.Substring(2);
-                        SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
-
-                        if (!objSessionInfo.GlobalPrivilege)
+                        PropertyPlayManager ObjMgr = new PropertyPlayManager();
+                        try
                         {
-                            if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, "TierPromotion-Demotion"))
+                            StringBuilder sbPropPlay = (StringBuilder)Session["LoginProperties"];
+                            long playerID = Convert.ToInt64(Session["PlayerId"]);
+                            string str_UniversalPlayerID = Convert.ToString(Session["str_UniversalPlayerID"]);
+                            hidEnrollID.Value = str_UniversalPlayerID.Substring(0, 2) + " " + str_UniversalPlayerID.Substring(2);
+                            SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
+
+                            if (!objSessionInfo.GlobalPrivilege)
                             {
-                                lblStatus.Text = "User Not Authorized Due to Player Property Relationship.";
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "DisplayStatus(" + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) + ");", true);
-                                return;
+                                if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, "TierPromotion-Demotion"))
+                                {
+                                    lblStatus.Text = "User Not Authorized Due to Player Property Relationship.";
+                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "DisplayStatus(" + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) + ");", true);
+                                    return;
+                                }
                             }
+
+                            PlayerId = Convert.ToInt64(Request.QueryString["PlayerId"]);
+                            Session["PlayerId"] = PlayerId;
+
+                            flag = ShowTheFile(PlayerId);
+                            Response.Clear();
+                            if (flag)
+                            {
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CaptureIDImage", "ShowReplace();", true);
+                            }
+                            else
+                            {
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CaptureIDImage", "ShowMain();", true);
+                            }
+
                         }
-
-                        PlayerId = Convert.ToInt64(Request.QueryString["PlayerId"]);
-                        Session["PlayerId"] = PlayerId;
-
-                        flag = ShowTheFile(PlayerId);
-                        Response.Clear();
-                        if (flag)
+                        catch (Exception ex)
                         {
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CaptureIDImage", "ShowReplace();", true);
-                        }
-                        else
-                        {
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CaptureIDImage", "ShowMain();", true);
+                            ErrorLoggerDAL.ErrorLog("Page_Load", "CaptureIDImage_Popup", ex.Message);
                         }
 
-                    }
-                    catch (Exception ex)
-                    {
-                        ErrorLoggerDAL.ErrorLog("Page_Load", "CaptureIDImage_Popup", ex.Message);
                     }
 
                 }
-
-            }
-            if (!IsSecureConnection())
-            {
-                httpErrorMessage.Visible = true;
-                dvTakehaedshot.Style.Add("pointer-events", "none");
+                if (!IsSecureConnection())
+                {
+                    httpErrorMessage.Visible = true;
+                    dvTakehaedshot.Style.Add("pointer-events", "none");
+                }
             }
         }
 
@@ -295,6 +312,12 @@ namespace ATI.Loyalty.WebApp
             MemoryStream ms = new MemoryStream(byteArrayIn);
             System.Drawing.Image returnImage = System.Drawing.Image.FromStream(ms);
             return returnImage;
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         /// <summary>

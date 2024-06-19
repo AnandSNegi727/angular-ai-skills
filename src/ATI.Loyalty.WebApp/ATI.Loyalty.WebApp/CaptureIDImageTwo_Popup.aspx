@@ -1,5 +1,6 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CaptureIDImageTwo_Popup.aspx.cs"
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CaptureIDImageTwo_Popup.aspx.cs"
     Inherits="ATI.Loyalty.WebApp.CaptureIDImageTwo_Popup" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc1" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -488,6 +489,7 @@
 
             </div>
         </div>
+        <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     </form>
 </body>
 </html>
