@@ -1348,6 +1348,8 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPPLAY") { ObjGroupPermissionInfo.VIEWPROPPLAY = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "PUSHPLAYERENROLLMT") { ObjGroupPermissionInfo.PUSHPLAYERENROLLMT = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "AWA_EVENTPRIZEREDEMPTION") { ObjGroupPermissionInfo.AWA_EVENTPRIZEREDEMPTION = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWTIERHISTORY") { ObjGroupPermissionInfo.VIEWTIERHISTORY = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWBUCKET") { ObjGroupPermissionInfo.VIEWBUCKET = true; }
                     }
                 }
             }
@@ -1801,6 +1803,8 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWPROPPLAY = false;
             objGroupPermissionInfo.PUSHPLAYERENROLLMT = false;
             objGroupPermissionInfo.AWA_EVENTPRIZEREDEMPTION = false;
+            objGroupPermissionInfo.VIEWTIERHISTORY = false;
+            objGroupPermissionInfo.VIEWBUCKET = false;
         }
         #endregion
 
