@@ -747,8 +747,10 @@ namespace ATI.Loyalty.WebApp
                         Comments = isFunctionAuthEnabled ? TxtAuthComment.Text.Trim() : string.Empty,
                         TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem
                     };
+                    List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
+                    voidRequest.Add(voidcomp);
 
-                    (bool isSuccess, string message, long transaction) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
+                    (bool isSuccess, string message, long transaction) = BucketApiHandler.ApiAccess.VoidComp(PlayerId, voidRequest);
                     if (isSuccess)
                     {
                         ShowAlert(Localize("MSG_DCOMP_VOID_SUCCESS"), isSuccess, true);

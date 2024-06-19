@@ -4375,7 +4375,9 @@ namespace ATI.Loyalty.Lite.Service
                     TransactionInitiator = TransactionInitiatorsEnum.CompItem
                 };
 
-                var result = AtiBucketApiHandler.AccessApi(SessionUserId).VoidComp(voidcomp);
+                List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
+                voidRequest.Add(voidcomp);
+                var result = AtiBucketApiHandler.AccessApi(SessionUserId).VoidComp(PlayerId, voidRequest);
                 if (!result.Item1)
                 {
                     errorMessage = result.Item2;
@@ -10322,12 +10324,12 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         [OperationBehavior]
-        public (bool, string, long) VoidComps(long? sessionUserId, CompIssueReversal compIssueReversal)
+        public (bool, string, long) VoidComps(long? sessionUserId,long playerId ,List<CompIssueReversal> compIssueReversal)
         {
             var result = new Tuple<bool, string, long>(false, string.Empty, 0);
             try
             {
-                return AtiBucketApiHandler.AccessApi(sessionUserId).VoidComp(compIssueReversal);
+                return AtiBucketApiHandler.AccessApi(sessionUserId).VoidComp(playerId,compIssueReversal);
             }
             catch (Exception ex)
             {

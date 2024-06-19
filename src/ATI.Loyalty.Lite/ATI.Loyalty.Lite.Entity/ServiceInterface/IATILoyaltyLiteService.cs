@@ -3079,7 +3079,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         Tuple<bool, string> RedeemComps(long? sessionUserId, CompIssueReversal compIssueReversal);
 
         [OperationContract]
-        (bool, string, long) VoidComps(long? sessionUserId, CompIssueReversal compIssueReversal);
+        (bool, string, long) VoidComps(long? sessionUserId, long playerId, List<CompIssueReversal> compIssueReversal);
 
         [OperationContract]
         List<TransactionTypes> GetTransactionInitiators();
