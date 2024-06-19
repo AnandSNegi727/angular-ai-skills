@@ -15,7 +15,7 @@ export class PropertyGroups extends Sheet {
   override AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {
     worksheet.addRows(datajson);
     worksheet.addRow({
-      Id: '', 'Add/Update': '', 'Property Groups': ''
+      Id: '', 'Add/Update': '', 'Corp Props': ''
       
     });
     const lastRow: any = worksheet.lastRow?.number
@@ -41,7 +41,7 @@ export class PropertyGroups extends Sheet {
   override MapAPIResponse(dataJson: any): any {
     return this.CustomMap(dataJson, (r1: any) => ({
       'Id': r1.propertyGroupID,
-      'Property Groups': r1.groupList,
+      'Corp Props': r1.groupList,
       'Add/Update': false
     }));
   }
@@ -51,7 +51,7 @@ export class PropertyGroups extends Sheet {
   }
   private getPropertyGroupBody(data: any, guid: string): object | undefined {
     let configBody: any = {
-      groupList: data['Property Groups'],
+      groupList: data['Corp Props'],
       Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
     }
     return configBody;

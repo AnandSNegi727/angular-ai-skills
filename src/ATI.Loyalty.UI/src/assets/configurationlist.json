@@ -301,12 +301,12 @@
               "key": "Id"
             },
             {
-              "header": "Property Groups",
-              "key": "Property Groups"
-            },
-            {
               "header": "Add/Update",
               "key": "Add/Update"
+            },
+            {
+              "header": "Corp Props",
+              "key": "Corp Props"
             },
             {
               "header": "Error",
@@ -315,9 +315,7 @@
           ]
         }
       ]
-
     },
-
     {
       "name": "Printer",
       "value": "Printer",
