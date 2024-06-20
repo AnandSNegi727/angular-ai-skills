@@ -301,7 +301,7 @@ namespace ATI.Loyalty.WebApp
                     long propertyID = 0;
                     if (GetActiveDirectoryUsers(objUserSessionInfo))
                     {
-                        
+
 
                         _loginSuccess = true;
 

@@ -686,7 +686,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     ucOverride1.OverrideTypeID = (long)OverRideType.EBMUpdateStatus;
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "Status Change", "HideModelPopUp('divUpdateStatus');", true);
-                    if(ucOverride1.ShowUI)
+                    if (ucOverride1.ShowUI)
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), "AuthenticationPopup", "AuthenticationPopup('Authorization');", true);
                 }
                 else
@@ -930,7 +930,7 @@ namespace ATI.Loyalty.WebApp
                         DataTable dtPlayerIds = ConversionHelper.ToDataTable(lstPlayeridsToRemoveOffer);
                         DataTable dtGroupMasterIds = new DataTable();
                         dtGroupMasterIds.Columns.Add("GroupMasterID", typeof(int));
-                        DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock",Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, eventScheduleBlockID, dtGroupMasterIds);
+                        DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, eventScheduleBlockID, dtGroupMasterIds);
 
                         if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
                             ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, txtOffer.Text);
@@ -1001,13 +1001,13 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog(Resource.OVERRIDE_ON_OK, GetType().Name, ex.Message);
             }
-        }       
-        
+        }
+
         protected void btnSuccesOk_OnClick(object sender, EventArgs e)
         {
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divSuccessModalPopup');", true);
         }
-        
+
         /// <summary>
         /// Handles the PageIndexChanged event of the grdPatronGrid control.
         /// </summary>
@@ -1212,8 +1212,8 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancelGroupPopup_Click(object sender, EventArgs e)
         {
-            this.GroupPopupToAddImportNavigation(null, isCancel:true);
-        }        
+            this.GroupPopupToAddImportNavigation(null, isCancel: true);
+        }
 
         protected void btnSelectGroup_Click(object sender, EventArgs e)
         {
@@ -1251,7 +1251,7 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 bool noSelection = DatabaseSavedSelectedGroupModels.IsNullOrEmpty()
-                    && userSelectedGroups.IsNullOrEmpty();                
+                    && userSelectedGroups.IsNullOrEmpty();
                 if (noSelection)
                 {
                     lblListMessage.Text = Localize("Select_Unselect_Groups");
@@ -1273,11 +1273,11 @@ namespace ATI.Loyalty.WebApp
                 lblListMessage.ForeColor = System.Drawing.Color.Red;
                 return;
             }
-            
+
             this.BindInvitedPlayers(eventScheduleBlockID);
             this.BindData();
             this.UpdateSelectedGroupList(null);
-        }        
+        }
 
         protected void uc_CustomDataList_Deleting(object sender, EventArgs e)
         {
@@ -1300,7 +1300,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnAddGroup_Click(object sender, EventArgs e)
         {
             lblListMessage.Text = string.Empty;
-            uc_GroupSearchView.btnSearchResult_Click(sender, e);            
+            uc_GroupSearchView.btnSearchResult_Click(sender, e);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAddOrImportPopup');", true);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add/Remove Groups');", true);
         }
@@ -1498,7 +1498,7 @@ namespace ATI.Loyalty.WebApp
                     AllocationStatusID = 6,
                     AllocationCount = 1
                 };
-                
+
                 if (PlayerID != 0)
                 {
                     PlayerCounts = _dal.CheckPlayerCounts(txtPlayerId.Text.Trim(), eventScheduleBlockID);
@@ -1893,7 +1893,9 @@ namespace ATI.Loyalty.WebApp
                             Comments = Session["AuthComments"] as string,
                             TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.EventBlock
                         };
-                        (bool isSuccess, string message, long transactionId) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
+                        List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
+                        voidRequest.Add(voidcomp);
+                        (bool isSuccess, string message, long transactionId) = BucketApiHandler.ApiAccess.VoidComp(playerId,voidRequest);
 
                         if (isSuccess && string.IsNullOrEmpty(message) && !transactionId.Equals(0))
                         {
@@ -1991,7 +1993,7 @@ namespace ATI.Loyalty.WebApp
                 UserSelectedGroupModels = DatabaseSavedSelectedGroupModels = selectedGroupModels;
             }
 
-            uc_GroupSearchView.GroupMasterIds = selectedGroupModels.IsNullOrEmpty() ? 
+            uc_GroupSearchView.GroupMasterIds = selectedGroupModels.IsNullOrEmpty() ?
                 new List<int>()
                 : selectedGroupModels.Select(x => x.GroupMasterID).ToList<int>();
             this.UpdateGroupDDL(selectedGroupModels);
@@ -2255,9 +2257,9 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private void SaveGroups(ConcurrentDictionary<long, EventBlockGroupPlayer> newlySelectedGroupPlayers, 
-            bool haveRemovableGroupPlayers, 
-            bool haveToRemoveGroups, 
+        private void SaveGroups(ConcurrentDictionary<long, EventBlockGroupPlayer> newlySelectedGroupPlayers,
+            bool haveRemovableGroupPlayers,
+            bool haveToRemoveGroups,
             List<int> newlySelectedGroupIds)
         {
             ConcurrentBag<OfferInsertPlayer> lstPlayeridsToAssignOffer = new ConcurrentBag<OfferInsertPlayer>();
@@ -2282,13 +2284,13 @@ namespace ATI.Loyalty.WebApp
                 {
                     try
                     {
-                        decimal result = 0;                        
+                        decimal result = 0;
                         if (haveToRemoveGroups)
                         {
                             result = _eventBlockManager.UpdateWaitListStatus(eventScheduleBlockID, 4, new List<long>(), _objGetSessionInfo.LoginName, groupMasterIds: newlySelectedGroupIds, sqlConnectionObj: sqlConnectionObj, sqlTransaction: transaction);
                             LoggingManager.WriteInfo($"Marked removed groups' players as \"Cancelled\" in event block id : {eventScheduleBlockID}");
                         }
-                        
+
                         if (result.Equals(0))
                         {
                             added = newlySelectedGroupPlayers.IsNullOrEmpty();
@@ -2298,7 +2300,7 @@ namespace ATI.Loyalty.WebApp
                             }
                             else
                             {
-                                added = this.AssignGroupPlayersToBlock(newlySelectedGroupPlayers, lstPlayeridsToAssignOffer, newPlayersToBeAssigned, sqlConnectionObj, transaction);                                
+                                added = this.AssignGroupPlayersToBlock(newlySelectedGroupPlayers, lstPlayeridsToAssignOffer, newPlayersToBeAssigned, sqlConnectionObj, transaction);
                             }
 
                             if (added)
@@ -2316,7 +2318,7 @@ namespace ATI.Loyalty.WebApp
                                     }
 
                                     removed = true;
-                                } 
+                                }
                             }
                         }
                         else
@@ -2413,7 +2415,7 @@ namespace ATI.Loyalty.WebApp
 
             return added;
         }
-        
+
         private List<int> ValidateSelectedGroups(ConcurrentDictionary<long, EventBlockGroupPlayer> newlySelectedGroupPlayers, List<int> removedGroupIds, List<GroupModel> userSelectedGroups, List<Restrictions> restrictionsToValidate)
         {
             List<int> newlySelectedGroupIds = new List<int>();
@@ -2551,6 +2553,6 @@ namespace ATI.Loyalty.WebApp
         }
 
         #endregion
-        
+
     }
 }
