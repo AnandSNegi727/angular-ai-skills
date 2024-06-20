@@ -238,7 +238,6 @@ export class SampleUiComponent {
       let sheetclass: Sheetfactory = new Sheetfactory();
       let sheetinstance: Sheet;
       sheetinstance = sheetclass.CresteSheetInstance(element.sheetname);
-      sheetinstance.MapAPIResponse(param);
       const propertyResult: any = sheetinstance.MapAPIResponse(param);
       this.ExportedData.push({ Data: propertyResult, SheetName: element.sheetname });
     }

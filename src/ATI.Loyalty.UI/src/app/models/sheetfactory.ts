@@ -33,8 +33,9 @@ import { AdtRangeGroup } from "../configurationsheet/adtrangegroup";
 import { AdtRangeName } from "../configurationsheet/adtrangename";
 import { Programtype } from "../configurationsheet/programtype";
 import { Programsubtype } from "../configurationsheet/programsubtype";
-import { DCompBucketConfiguration } from "../configurationsheet/DCompBucketConfiguration";
+import { DCompBucketConfiguration } from "../configurationsheet/dCompBucketConfiguration";
 import { GameTypeSheet } from "../configurationsheet/gametypesheet";
+import { PropertyGroups } from "../configurationsheet/propertyGroups"
 import { TripType } from "../configurationsheet/triptype";
 
 
@@ -72,6 +73,9 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.PROPERTY) {
       return new Propertysheet();
+    }
+    else if (sheetname === Configuiconstant.PROPERTYGROUPS) {
+      return new PropertyGroups();
     }
     else if (sheetname === Configuiconstant.PAYMENTMETHODSHEETNAME) {
       return new Paymentmethod();
