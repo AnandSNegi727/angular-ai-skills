@@ -447,8 +447,9 @@ namespace ATI.Loyalty.WebApp
                         Comments = TxtAuthComment.Text.Trim(),
                         TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem
                     };
-                                        
-                    (bool isSuccess, string message, long transacId) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
+                    List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
+                    voidRequest.Add(voidcomp);
+                    (bool isSuccess, string message, long transacId) = BucketApiHandler.ApiAccess.VoidComp(playerId, voidRequest);
                     if (isSuccess)
                     {
                         ShowAlert(IsDiscCompBucket ? Localize("MSG_DCOMP_VOID_SUCCESS") : Localize("MSG_COMP_VOID_SUCCESS"), isSuccess, true);

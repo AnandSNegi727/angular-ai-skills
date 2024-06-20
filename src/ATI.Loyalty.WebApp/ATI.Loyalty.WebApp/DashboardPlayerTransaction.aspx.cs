@@ -1053,12 +1053,13 @@ namespace ATI.Loyalty.WebApp
                 {
                     decimal compValue = 0;
 
-                    bool isGroupSuccess = true; string groupmessage = string.Empty;
+                   
                     int.TryParse(ddlBucketType.SelectedValue, out int bucketViewId);
                     long.TryParse(hdnVoidTransactionId.Value, out long transactionId);
                     decimal.TryParse(hdnVoidCompValue.Value, out compValue);
                     bool.TryParse(hdnNonComp.Value, out bool isNonComp);
                     long.TryParse(ddlReason.SelectedValue, out long reasonId);
+                    List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
 
                     var voidcomp = new CompIssueReversal()
                     {
@@ -1075,9 +1076,9 @@ namespace ATI.Loyalty.WebApp
                         TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem
                     };
 
-                    (bool isSuccess, string message, _) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
+                    voidRequest.Add(voidcomp);
 
-                 
+
                     if (_groupTransactionID > 0)
                     {
                         var groupvoidComp = new CompIssueReversal()
@@ -1095,17 +1096,20 @@ namespace ATI.Loyalty.WebApp
                             TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem,
                             GroupTranReversal = true
                         };
+                        voidRequest.Add(groupvoidComp);
 
-                        (isGroupSuccess, groupmessage, _) = BucketApiHandler.ApiAccess.VoidComp(groupvoidComp);
                     }
-                    if (isSuccess && isGroupSuccess)
+
+                    (bool isSuccess, string message, _) = BucketApiHandler.ApiAccess.VoidComp(PlayerId, voidRequest);
+
+                    if (isSuccess )
                     {
                         string universaPlayerId = Request.QueryString["UPlayerId"];
                         ShowAlert(isNonComp ? string.Format(Localize("MSG_NON_COMP_VOID_SUCCESS"), universaPlayerId) : string.Format(Localize("MSG_COMP_VOID_SUCCESS"), universaPlayerId), isSuccess, true, isNonComp);
                     }
                     else
                     {
-                        lblVoidError.Text = message.IsNullOrEmpty() ? groupmessage : message;
+                        lblVoidError.Text = message;
                         btnVoidOK.Enabled = true;
                     }
                 }
