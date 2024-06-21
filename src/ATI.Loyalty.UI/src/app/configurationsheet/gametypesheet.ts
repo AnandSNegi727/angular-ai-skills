@@ -60,7 +60,7 @@ export class GameTypeSheet extends Sheet {
       GameType: this.IsEmptyData(data['GameType']) ? '' : data['GameType'].toString(),
       GameTypeName: this.IsEmptyData(data['GameTypeName']) ? '' : data['GameTypeName'].toString(),
       GameTypeDesc: this.IsEmptyData(data['GameTypeDesc']) ? '' : data['GameTypeDesc'].toString(),
-      Active: data['Active'],
+      Active: this.IsEmptyData(data['Active']) ? true : data['Active'],
       Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
     }
     return result;
