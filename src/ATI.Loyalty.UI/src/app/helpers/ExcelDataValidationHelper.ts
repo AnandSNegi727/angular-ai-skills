@@ -80,6 +80,9 @@ export class ExcelDataValidationHelper {
   addvalidationingametypesheet(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, Configuiconstant.EXCELFIRSTCOLNAME);
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
+    this.ApplyDataValidation(worksheet, 'textLength', [20], 'Max length is 20', 'GameType', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'GameTypeName', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'GameTypeDesc', 'lessThanOrEqual');
   }
 
   AddValidationInConfigPropSheet(worksheet: Excel.Worksheet) {
