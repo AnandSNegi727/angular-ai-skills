@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigScreen.aspx.cs" Inherits="ATI.Loyalty.WebApp.VariableDetails" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript">
@@ -104,6 +105,7 @@
             </div>
         </div>
     </div>
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
     <asp:HiddenField ID="hidPropertyID" runat="server" />
 </asp:Content>

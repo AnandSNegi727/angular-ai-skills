@@ -1,24 +1,37 @@
 using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class SystemHealthMonitor : System.Web.UI.Page
+    public partial class SystemHealthMonitor : BasePage
     {
+        SessionInfo objSessionInfo;
+        GroupPermissionInfo groupPermission = null;
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!Page.IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWHEALTHMONITOR", "System Health Monitor", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
-                if (Session["PlayerId"] != null)
-                    Session["PlayerId"] = null;
 
-                wdwChart.Visible = false;
+                if (!Page.IsPostBack)
+                {
+                    if (Session["PlayerId"] != null)
+                        Session["PlayerId"] = null;
+
+                    wdwChart.Visible = false;
+                }
+                MonitorDAL dal = new MonitorDAL();
             }
-            MonitorDAL dal = new MonitorDAL();
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void btnShowChart_Command(object sender, CommandEventArgs e)
         {
             wdwChart.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;

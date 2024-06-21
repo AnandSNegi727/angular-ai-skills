@@ -9,10 +9,12 @@ using BUSINESS.Manager;
 using ATI.Loyalty.Common.Shared.BusinessObjects.NetworkSubnet;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManagePropertyNetworkRange : System.Web.UI.Page
+    public partial class ManagePropertyNetworkRange : BasePage
     {
         #region Variables, Properties & Objects
         private GroupPermissionInfo _objGroupPermission;
@@ -41,46 +43,41 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             #region Permissions
-            if (Session["UserSessionData"] == null)
-                Response.Redirect("Login.aspx");
-
-            if (Session["GROUPPERMISSIONS"] != null)
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-
-            if (Session["UserSessionData"] != null)
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
-
-            if (!_objGroupPermission.VIEWNETWORKSUBNETCONFIG)
+ 
+            if (this.ValidatePageOnInitialization("VIEWNETWORKSUBNETCONFIG", "Manage Property Network Range", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                const string msg = "User does not have permissions to use this function";
-                ScriptManager.RegisterStartupScript(Page, GetType(), "ManagePropertyNetworkRange", "PumaMessage('" + msg + "', 'Manage Property NetworkRange');", true);
-                return;
-            }
-
-            btnAddRange.Visible = _objGroupPermission.ADDNETWORKSUBNETCONFIG;
-            btnSave.Visible = _objGroupPermission.ADDNETWORKSUBNETCONFIG;
-            btnCancel.Visible = _objGroupPermission.ADDNETWORKSUBNETCONFIG;
-            #endregion
-            if (!IsPostBack)
-            {
-                BindSideList();
-                lstPropertylst.SelectedIndex = 0;
-                hdnPropertyId.Value = lstPropertylst.SelectedValue.ToString();
-                EnableDisableControl(false);
-                ResetControl();
-            }
-            if (lstPropertylst.Items.Count > 0)
-            {
-                PopulateGridData(Convert.ToInt64(lstPropertylst.SelectedValue), _objGroupPermission.DELETENETWORKSUBNETCONFIG);
-            }
-            else
-            {
-                btnAddRange.Enabled = false;
-                EnableDisableControl(false);
-                const string msg = "No Property is assigned to AD Group";
-                ScriptManager.RegisterStartupScript(Page, GetType(), "ManagePropertyNetworkRange", "PumaMessage('" + msg + "', 'Manage Property NetworkRange');", true);
+                btnAddRange.Visible = _objGroupPermission.ADDNETWORKSUBNETCONFIG;
+                btnSave.Visible = _objGroupPermission.ADDNETWORKSUBNETCONFIG;
+                btnCancel.Visible = _objGroupPermission.ADDNETWORKSUBNETCONFIG;
+                #endregion
+                if (!IsPostBack)
+                {
+                    BindSideList();
+                    lstPropertylst.SelectedIndex = 0;
+                    hdnPropertyId.Value = lstPropertylst.SelectedValue.ToString();
+                    EnableDisableControl(false);
+                    ResetControl();
+                }
+                if (lstPropertylst.Items.Count > 0)
+                {
+                    PopulateGridData(Convert.ToInt64(lstPropertylst.SelectedValue), _objGroupPermission.DELETENETWORKSUBNETCONFIG);
+                }
+                else
+                {
+                    btnAddRange.Enabled = false;
+                    EnableDisableControl(false);
+                    const string msg = "No Property is assigned to AD Group";
+                    ScriptManager.RegisterStartupScript(Page, GetType(), "ManagePropertyNetworkRange", "PumaMessage('" + msg + "', 'Manage Property NetworkRange');", true);
+                }
             }
         }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
         #endregion
 
         #region Methods

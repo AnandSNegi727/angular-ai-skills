@@ -12,6 +12,7 @@ using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using ATI.Loyalty.Common.Data.Helper;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -19,6 +20,7 @@ namespace ATI.Loyalty.WebApp
     {
 
         SessionInfo objSessionInfo;
+        GroupPermissionInfo groupPermission = null;
 
         #region PUBLIC DECLARATIONS
         TierInfoManager _tierInfoManager;
@@ -59,7 +61,7 @@ namespace ATI.Loyalty.WebApp
                     //Remember to add data:image/jpeg;base64
                     base64String = string.Format("data:image/jpeg;base64,{0}", Convert.ToBase64String(tierImageInfo.BigImage));
                 }
-                else if(!string.IsNullOrEmpty(tierImageInfo.DefaultImagePath) && File.Exists(Server.MapPath(tierImageInfo.DefaultImagePath)))
+                else if (!string.IsNullOrEmpty(tierImageInfo.DefaultImagePath) && File.Exists(Server.MapPath(tierImageInfo.DefaultImagePath)))
                 {
                     //here we'll get the relative path from DB
                     Byte[] defaultImagebytes = File.ReadAllBytes(Server.MapPath(tierImageInfo.DefaultImagePath));
@@ -157,20 +159,19 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (Session["GROUPPERMISSIONS"] != null)
+                if (this.ValidatePageOnInitialization("MOB_UPLOADMOBILEIMAGES", "Upload Tier Images", ref objSessionInfo, ref groupPermission, CommonPopup))
                 {
-                    objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                }
 
-                if (!IsPostBack)
-                {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
 
-                    BindTier();
-                    SearchTier();
-                    imgTier.Attributes.Add("Enable", "false");
-                    imgTier.ImageUrl = "~/Images/NoImageFound.png";
+                        BindTier();
+                        SearchTier();
+                        imgTier.Attributes.Add("Enable", "false");
+                        imgTier.ImageUrl = "~/Images/NoImageFound.png";
+                    }
                 }
             }
             catch (Exception ex)
@@ -178,6 +179,11 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog("Page_Load", "Upload Tier Images", ex.ToString());
             }
             lblMessage.Text = "";
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         protected void btnSave_Click(object sender, EventArgs e)

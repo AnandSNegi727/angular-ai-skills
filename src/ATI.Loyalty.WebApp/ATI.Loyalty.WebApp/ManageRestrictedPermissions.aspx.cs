@@ -7,65 +7,60 @@ using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManageRestrictedPermissions : System.Web.UI.Page
+    public partial class ManageRestrictedPermissions :BasePage
     {
         #region PUBLIC DEECLARATIONS
         
         string UserName = string.Empty;
         GroupPermissionInfo objGroupPermission;
+        SessionInfo objSessionInfo;
 
         #endregion
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["UserSessionData"] == null)
-                Response.Redirect("Login.aspx");
-
-            if (Session["GROUPPERMISSIONS"] != null)
-                objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-
-            if (!objGroupPermission.VIEWRESTRICTEDPERMISSIONS)
+            if (this.ValidatePageOnInitialization("VIEWRESTRICTEDPERMISSIONS", "Manage Restricted Permissions", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                const string msg = "User does not have permissions to use this function";
-                ScriptManager.RegisterStartupScript(Page, GetType(), "ManageRestrictedPermissions", "PumaMessage('" + msg + "', 'Manage Restricted Permissions');", true);
-                return;
-            }
 
-            btnEditFunSave.Visible = objGroupPermission.SAVERESTRICTEDPERMISSIONS;
-            btnEditFunCancel.Visible = objGroupPermission.SAVERESTRICTEDPERMISSIONS;
+                btnEditFunSave.Visible = objGroupPermission.SAVERESTRICTEDPERMISSIONS;
+                btnEditFunCancel.Visible = objGroupPermission.SAVERESTRICTEDPERMISSIONS;
 
-            try
-            {
-                if (!IsPostBack)
+                try
                 {
-                    BindFunctionCategory();
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
-                    Session["actions"] = "";
+                    if (!IsPostBack)
+                    {
+                        BindFunctionCategory();
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
+                        Session["actions"] = "";
 
-                    long? functionCategoryId = null;
-                    LoadAllPermssions(functionCategoryId);
+                        long? functionCategoryId = null;
+                        LoadAllPermssions(functionCategoryId);
+                    }
+
+                    
+                    UserName = objSessionInfo.LoginName;
+
+             
+                    lblNewMessage.Text = string.Empty;
                 }
-
-                SessionInfo objgetSessionInfo = new SessionInfo();
-                objgetSessionInfo = (SessionInfo)Session["UserSessionData"];
-                UserName = objgetSessionInfo.LoginName;
-
-                if (Session["GROUPPERMISSIONS"] != null)
+                catch (Exception ex)
                 {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                    ErrorLoggerDAL.ErrorLog("Page_Load", "ManageRestrictedPermissions", ex.Message);
                 }
-                lblNewMessage.Text = string.Empty;
             }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("Page_Load", "ManageRestrictedPermissions", ex.Message);
-            }
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         private void SaveAllPermssions()
