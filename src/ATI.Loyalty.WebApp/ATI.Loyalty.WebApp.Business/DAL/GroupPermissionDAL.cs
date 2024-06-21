@@ -1350,6 +1350,10 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "AWA_EVENTPRIZEREDEMPTION") { ObjGroupPermissionInfo.AWA_EVENTPRIZEREDEMPTION = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWTIERHISTORY") { ObjGroupPermissionInfo.VIEWTIERHISTORY = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWBUCKET") { ObjGroupPermissionInfo.VIEWBUCKET = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWSERVICEMONITOR") { ObjGroupPermissionInfo.VIEWSERVICEMONITOR = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWHEALTHMONITOR") { ObjGroupPermissionInfo.VIEWHEALTHMONITOR = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPCONFIG") { ObjGroupPermissionInfo.VIEWPROPCONFIG = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWVARIABLEDETAILS") { ObjGroupPermissionInfo.VIEWVARIABLEDETAILS = true; }
                     }
                 }
             }
@@ -1805,6 +1809,10 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.AWA_EVENTPRIZEREDEMPTION = false;
             objGroupPermissionInfo.VIEWTIERHISTORY = false;
             objGroupPermissionInfo.VIEWBUCKET = false;
+            objGroupPermissionInfo.VIEWSERVICEMONITOR = false;
+            objGroupPermissionInfo.VIEWHEALTHMONITOR = false;
+            objGroupPermissionInfo.VIEWVARIABLEDETAILS = false;
+            objGroupPermissionInfo.VIEWPROPCONFIG = false;
         }
         #endregion
 

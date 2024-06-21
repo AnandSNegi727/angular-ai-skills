@@ -3778,5 +3778,9 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool PUSHPLAYERENROLLMT { get; set; }
         public bool AWA_EVENTPRIZEREDEMPTION { get; set; }
         public bool VIEWBUCKET { get; set; }
+        public bool VIEWSERVICEMONITOR { get; set; }
+        public bool VIEWHEALTHMONITOR { get; set; }
+        public bool VIEWPROPCONFIG { get; set; }
+        public bool VIEWVARIABLEDETAILS { get; set; }
     }
 }
