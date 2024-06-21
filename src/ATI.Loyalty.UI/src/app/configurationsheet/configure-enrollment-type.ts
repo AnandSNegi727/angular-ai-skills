@@ -79,11 +79,11 @@ export class ConfigureEnrolmentType extends Sheet {
     switch (data) {
       case 0:
         return 'Required';
-      case 1:
-        return 'Optional';
       case 2:
-      default:
         return 'Not Visible';
+      case 1:
+      default:
+        return 'Optional';
     }
   }
 
@@ -118,11 +118,11 @@ export class ConfigureEnrolmentType extends Sheet {
     switch (data) {
       case 'Required':
         return 0;
-      case 'Optional':
-        return 1;
       case 'Not Visible':
-      default:
         return 2;
+      case 'Optional':
+      default:
+        return 1;
     }
   }
 
