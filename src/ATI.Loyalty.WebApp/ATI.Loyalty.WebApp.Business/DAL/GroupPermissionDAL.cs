@@ -1347,6 +1347,9 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "PLAYERINFOSYNC") { ObjGroupPermissionInfo.PLAYERINFOSYNC = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPPLAY") { ObjGroupPermissionInfo.VIEWPROPPLAY = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "PUSHPLAYERENROLLMT") { ObjGroupPermissionInfo.PUSHPLAYERENROLLMT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "AWA_EVENTPRIZEREDEMPTION") { ObjGroupPermissionInfo.AWA_EVENTPRIZEREDEMPTION = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWTIERHISTORY") { ObjGroupPermissionInfo.VIEWTIERHISTORY = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWBUCKET") { ObjGroupPermissionInfo.VIEWBUCKET = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWSERVICEMONITOR") { ObjGroupPermissionInfo.VIEWSERVICEMONITOR = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWHEALTHMONITOR") { ObjGroupPermissionInfo.VIEWHEALTHMONITOR = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPCONFIG") { ObjGroupPermissionInfo.VIEWPROPCONFIG = true; }
@@ -1804,6 +1807,8 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWPROPPLAY = false;
             objGroupPermissionInfo.PUSHPLAYERENROLLMT = false;
             objGroupPermissionInfo.AWA_EVENTPRIZEREDEMPTION = false;
+            objGroupPermissionInfo.VIEWTIERHISTORY = false;
+            objGroupPermissionInfo.VIEWBUCKET = false;
             objGroupPermissionInfo.VIEWSERVICEMONITOR = false;
             objGroupPermissionInfo.VIEWHEALTHMONITOR = false;
             objGroupPermissionInfo.VIEWVARIABLEDETAILS = false;
