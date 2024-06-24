@@ -14,9 +14,12 @@ namespace ATI.Loyalty.WebApp
         GroupPermissionInfo groupPermission = null;
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            ListView1.Visible = false;
+            wdwChart.Visible = false;
             if (this.ValidatePageOnInitialization("VIEWSERVICEMONITOR", "Add Agreement", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
+                ListView1.Visible = true;
+                wdwChart.Visible = true;
                 if (!Page.IsPostBack)
                 {
                     if (Session["PlayerId"] != null)

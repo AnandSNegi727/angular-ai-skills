@@ -94,7 +94,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e"></param>
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            FillDetail();
 
             if (this.ValidatePageOnInitialization("VIEWRATINGEXCEPTIONS", "Excessive Coin In Rating", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
@@ -110,7 +110,6 @@ namespace ATI.Loyalty.WebApp
                     hdnSelectedControl.Value = panelTypes.Rating.ToString();
                     GetPlayerExcessiveCoinIn(skip, false);
                 }
-                FillDetail();
             }
         }
         protected void CommonPopup_Cancel(object sender, EventArgs e)
