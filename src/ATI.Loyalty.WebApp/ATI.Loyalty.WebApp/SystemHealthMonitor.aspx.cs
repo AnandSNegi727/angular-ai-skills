@@ -14,9 +14,15 @@ namespace ATI.Loyalty.WebApp
         GroupPermissionInfo groupPermission = null;
         protected void Page_Load(object sender, EventArgs e)
         {
+            ddlViewType.Visible = false;
+            wdwChart.Visible = false;
+            ListView1.Visible = false;
+
             if (this.ValidatePageOnInitialization("VIEWHEALTHMONITOR", "System Health Monitor", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
-
+                ddlViewType.Visible = true;
+                wdwChart.Visible = true;
+                ListView1.Visible = true;
                 if (!Page.IsPostBack)
                 {
                     if (Session["PlayerId"] != null)
