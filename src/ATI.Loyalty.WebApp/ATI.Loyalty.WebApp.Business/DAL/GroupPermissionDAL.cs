@@ -1354,6 +1354,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWHEALTHMONITOR") { ObjGroupPermissionInfo.VIEWHEALTHMONITOR = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPCONFIG") { ObjGroupPermissionInfo.VIEWPROPCONFIG = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWVARIABLEDETAILS") { ObjGroupPermissionInfo.VIEWVARIABLEDETAILS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWCCONFIGURATIONPROPERTY") { ObjGroupPermissionInfo.VIEWCCONFIGURATIONPROPERTY = true; }
                     }
                 }
             }
@@ -1813,6 +1814,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWHEALTHMONITOR = false;
             objGroupPermissionInfo.VIEWVARIABLEDETAILS = false;
             objGroupPermissionInfo.VIEWPROPCONFIG = false;
+            objGroupPermissionInfo.VIEWCCONFIGURATIONPROPERTY = false;
         }
         #endregion
 

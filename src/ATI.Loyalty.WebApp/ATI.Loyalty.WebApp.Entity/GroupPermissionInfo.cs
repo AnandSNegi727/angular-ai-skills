@@ -3782,5 +3782,6 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool VIEWHEALTHMONITOR { get; set; }
         public bool VIEWPROPCONFIG { get; set; }
         public bool VIEWVARIABLEDETAILS { get; set; }
+        public bool VIEWCCONFIGURATIONPROPERTY { get; set; }
     }
 }
