@@ -1812,6 +1812,72 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Reward Rule",
+      "value": "Reward Rule",
+      "sheetname": "Reward Rule",
+      "order": 1,
+      "apiurl": "/loyalty.backendapi/api/v1/RewardRule",
+      "isSelected": false,
+      "excelheader": [
+        {
+          "header": "Id",
+          "key": "Id"
+        },
+        {
+          "header": "Add/Update",
+          "key": "Add/Update"
+        },
+        {
+          "header": "Rule Name",
+          "key": "Rule Name"
+        },
+        {
+          "header": "Rule Description",
+          "key": "Rule Description"
+        },
+        {
+          "header": "Status",
+          "key": "Status"
+        },
+        {
+          "header": "FromDate",
+          "key": "FromDate"
+        },
+        {
+          "header": "ToDate",
+          "key": "ToDate"
+        },
+        {
+          "header": "Pre Action",
+          "key": "Pre Action"
+        },
+        {
+          "header": "Rule",
+          "key": "Rule"
+        },
+        {
+          "header": "Post Action",
+          "key": "Post Action"
+        },
+        {
+          "header": "CombinableFlag",
+          "key": "CombinableFlag"
+        },
+        {
+          "header": "BaseRule",
+          "key": "BaseRule"
+        },
+        {
+          "header": "SortOrder",
+          "key": "SortOrder"
+        },
+        {
+          "header": "Error",
+          "key": "Error"
+        }
+      ]
     }
   ]
 }

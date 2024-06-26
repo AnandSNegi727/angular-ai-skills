@@ -28,6 +28,7 @@ export class ExcelDataValidationHelper {
       case 'whole':
       case 'textLength':
       case 'decimal':
+      case 'date':
         worksheet.getColumnKey(columnKey).eachCell((x: Excel.Cell, ron: number) => {
           if (ron > 1) {
             x.dataValidation = {
@@ -115,7 +116,7 @@ export class ExcelDataValidationHelper {
       }
     });
 
-    if (worksheet.name === Configuiconstant.CONFIGUREENROLLMENTOTHER || worksheet.name ===Configuiconstant.CONFIGUREENROLLMENTOTHER+'(E)') {
+    if (worksheet.name === Configuiconstant.CONFIGUREENROLLMENTOTHER || worksheet.name === Configuiconstant.CONFIGUREENROLLMENTOTHER + '(E)') {
       worksheet.getColumnKey('OldValue').hidden = true;
       worksheet.getRow(7).font = { bold: true };
       worksheet.getRow(10).font = { bold: true };
@@ -128,6 +129,9 @@ export class ExcelDataValidationHelper {
         }
       });
     }
+
+    //Increase width of some column in reward rule sheet
+    this.IncreaseRewardRuleSheetColumnWidth(worksheet);
 
     //Hiding id column in excel
     worksheet.getColumn(1).hidden = true;
@@ -142,8 +146,7 @@ export class ExcelDataValidationHelper {
       this.ApplyRowColor(iserror, worksheet);
 
     //Hiding Tier Id Column
-    if(worksheet.getColumnKey(Configuiconstant.TIERIDCOLUMN) != undefined)
-    {
+    if (worksheet.getColumnKey(Configuiconstant.TIERIDCOLUMN) != undefined) {
       worksheet.getColumnKey(Configuiconstant.TIERIDCOLUMN).hidden = true;
     }
     //Hiding error column if no error
@@ -155,6 +158,25 @@ export class ExcelDataValidationHelper {
     }
 
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, Configuiconstant.EXCELFIRSTCOLNAME);
+  }
+
+  IncreaseRewardRuleSheetColumnWidth(worksheet: Excel.Worksheet) {
+    if (worksheet.name === Configuiconstant.REWARDRULE || worksheet.name === Configuiconstant.REWARDRULE + '(E)') {
+      worksheet.eachColumnKey((x: Excel.Column, ind: number) => {
+        if (x.key === 'Rule Description' || x.key === 'Rule' || x.key === 'Post Action') {
+          x.width = 65;
+        }
+        else if (x.key === 'Rule Name') {
+          x.width = 45;
+        }
+        else if (x.key === 'BaseRule' ||x.key === 'SortOrder' || x.key === 'FromDate'|| x.key === 'ToDate') {
+          x.width = 12;
+        }
+        else if (x.key === 'Status') {
+          x.width = 18;
+        }
+      });
+    }
   }
   SnackbarOpen(snbar: MatSnackBar, snbarMessage: string, cssclassname: string = 'custom-snackbar') {
     snbar.open(snbarMessage, 'X', { duration: Configuiconstant.SNACKBARDEFAULTDURATION, verticalPosition: 'top', horizontalPosition: 'right', panelClass: cssclassname });
@@ -262,7 +284,7 @@ export class ExcelDataValidationHelper {
     };
 
     for (let index = 11; index < Configuiconstant.DEFAULTBLANKROWCOUNT; index++) {
-      worksheet.getCell('D'+index+'').dataValidation = {
+      worksheet.getCell('D' + index + '').dataValidation = {
         type: 'whole',
         allowBlank: true,
         formulae: this.GetDecimalFormula(),
@@ -271,11 +293,11 @@ export class ExcelDataValidationHelper {
         errorTitle: "Error",
         showErrorMessage: true,
       };
-      worksheet.getCell('D'+index+'').alignment={horizontal:'left'}
-      worksheet.getCell('B'+index+'').alignment={horizontal:'left'}
-      worksheet.getCell('E'+index+'').alignment={horizontal:'left'}
+      worksheet.getCell('D' + index + '').alignment = { horizontal: 'left' }
+      worksheet.getCell('B' + index + '').alignment = { horizontal: 'left' }
+      worksheet.getCell('E' + index + '').alignment = { horizontal: 'left' }
 
-      worksheet.getCell('E'+index+'').dataValidation = {
+      worksheet.getCell('E' + index + '').dataValidation = {
         type: 'list',
         allowBlank: true,
         formulae: this.GetTrueFalseFormula(),
@@ -284,7 +306,7 @@ export class ExcelDataValidationHelper {
         errorTitle: "Error",
         showErrorMessage: true,
       };
-      worksheet.getCell('B'+index+'').dataValidation = {
+      worksheet.getCell('B' + index + '').dataValidation = {
         type: 'list',
         allowBlank: true,
         formulae: this.GetTrueFalseFormula(),
@@ -383,6 +405,9 @@ export class ExcelDataValidationHelper {
 
   GetDecimalFormula(): any[] {
     return [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER]
+  }
+  GetDateFormula(): any[] {
+    return ['"1/1/1900, 12/31/3000"']
   }
 
   GetDcompDecimal(): any[] {
@@ -487,8 +512,7 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [0, 25], 'Max length is 25', 'Secondary System Tier Level', 'between');
   }
 
-  AddvalidationInConfigureTierBonusSheet(worksheet: Excel.Worksheet)
-  {
+  AddvalidationInConfigureTierBonusSheet(worksheet: Excel.Worksheet) {
     let columnNames = worksheet.columns.map(column => column.header);
     this.ApplyDataValidation(worksheet, 'whole', [1, 999999999], 'Bonus', 'Bonus', 'between');
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
@@ -496,6 +520,16 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Add/Update');
     this.ApplyDataValidation(worksheet, 'whole', [0, 999999], 'GamingDays', 'GamingDays', 'between');
 
+  }
+  AddValidationInRewardRuleSheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'list', ['"Active,Inactive,In Development,Awaiting Approval"'], Configuiconstant.LISTDATAVALIDATIONERROR, 'Status');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'CombinableFlag');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'BaseRule');
+    this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), 'Invalid SortOrder', 'SortOrder', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [100], 'Max length is 100', 'Rule Name', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'Rule Description', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'date', this.GetDateFormula(), 'From Date should be in MM/dd/yyyy format', 'FromDate', 'between');
+    this.ApplyDataValidation(worksheet, 'date', this.GetDateFormula(), 'To Date should be in MM/dd/yyyy format', 'ToDate', 'between');
   }
 
   private GetTrueFalseFormula(): any[] {
