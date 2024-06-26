@@ -37,6 +37,7 @@ import { DCompBucketConfiguration } from "../configurationsheet/dCompBucketConfi
 import { GameTypeSheet } from "../configurationsheet/gametypesheet";
 import { PropertyGroups } from "../configurationsheet/propertyGroups"
 import { TripType } from "../configurationsheet/triptype";
+import { Rewardrule } from "../configurationsheet/rewardrule";
 
 
 export class Sheetfactory {
@@ -136,14 +137,14 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.ADTRANGENAMESHEETNAME) {
       return new AdtRangeName();
-    } 
+    }
     else if (sheetname === Configuiconstant.CONFIGUREENROLLMENTOTHER) {
       return new EnrollmentOther();
     }
     else if(sheetname === Configuiconstant.PROGRAMTYPESHEETNAME)
     {
         return new Programtype();
-    }    
+    }
     else if(sheetname === Configuiconstant.PROGRAMSUBTYPESHEETNAME)
     {
         return new Programsubtype();
@@ -154,8 +155,11 @@ export class Sheetfactory {
     else if (sheetname === Configuiconstant.GAMETYPESHEETNAME) {
       return new GameTypeSheet();
     }
-    else {    
+    else if (sheetname === Configuiconstant.REWARDRULE) {
+      return new Rewardrule();
+    }
+    else {
       throw new Error('Invalid sheet type');
-    }  
+    }
   }
 }
