@@ -16,7 +16,7 @@ namespace ATI.Loyalty.Lite.Entity
         [DataMember]
         public String MiddleName { get; set; }
         [DataMember]
-        public String LastName { get; set; }
+        public String LastName { get; set; }        
         [DataMember]
         public String City { get; set; }
         [DataMember]
