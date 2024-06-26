@@ -662,8 +662,7 @@ namespace ATI.Loyalty.WebApp.Business
 				db.AddInParameter(dbCommand, "@IsInHousePlayer", DbType.String, str_InHouse);
 			if (int_recordCount != 0)
 				db.AddInParameter(dbCommand, "@recordCount", DbType.Int32, int_recordCount);
-
-            db.AddInParameter(dbCommand, "@TierId", DbType.Int64, null);
+            
 			db.AddInParameter(dbCommand, "@IsArchived", DbType.String, str_isArchived);
 
 			db.AddInParameter(dbCommand, "@Date", DbType.DateTime, clientDate);
