@@ -205,7 +205,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to For Oasis Versions below 15.1 Asset Number will display SlotMastID.
+        ///   Looks up a localized string similar to For Oasis Versions below 15.2 Asset Number will display SlotMastID.
         /// </summary>
         internal static string AssetNumberMessage {
             get {
@@ -493,7 +493,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to E-mail ID doesn&apos;t exist for player..
+        ///   Looks up a localized string similar to This player does not have an email address..
         /// </summary>
         internal static string EmailNotExist {
             get {
@@ -804,6 +804,15 @@ namespace Resources {
         internal static string OFFER_DATE_FORMAT_JS {
             get {
                 return ResourceManager.GetString("OFFER_DATE_FORMAT_JS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MM/dd/yyyy h:mm:ss tt.
+        /// </summary>
+        internal static string OFFER_DATE_FORMAT_WITH_TIME {
+            get {
+                return ResourceManager.GetString("OFFER_DATE_FORMAT_WITH_TIME", resourceCulture);
             }
         }
         

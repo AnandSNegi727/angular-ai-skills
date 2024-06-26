@@ -623,7 +623,7 @@
                                                 </div>
                                                 <div class="col-md-6 col-sm-6 text-left">
                                                     <div class="form-group">
-                                                        <asp:Label ID="Label2" runat="server" ToolTip="For Oasis Versions below 15.1 Asset Number will display SlotMastID" Text="<%$Resources:OUTLET_EGM_COLON %>"></asp:Label>
+                                                        <asp:Label ID="Label2" runat="server" ToolTip="For Oasis Versions below 15.2 Asset Number will display SlotMastID" Text="<%$Resources:OUTLET_EGM_COLON %>"></asp:Label>
                                                         <asp:TextBox ID="txtOutlet" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                     </div>
                                                 </div>
