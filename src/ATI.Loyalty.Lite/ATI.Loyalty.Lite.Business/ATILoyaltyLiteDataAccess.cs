@@ -1107,9 +1107,7 @@ namespace ATI.Loyalty.Lite.Business
                 if (objInfo.CurrentDate.DateTime == DateTime.MinValue)
                 {
                     objInfo.CurrentDate = DateTimeOffset.Now;
-                }
-
-                List<TierInfo> retList = new List<TierInfo>();
+                }                
 
                 DataSet ds = new DataSet();
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
