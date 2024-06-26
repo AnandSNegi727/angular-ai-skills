@@ -881,6 +881,10 @@ namespace ATI.Loyalty.WebApp
                     objSessionInfo = new SessionInfo();
                     objSessionInfo.LoginName = "TEST";
                 }
+                adsgroup = Convert.ToString(Session["ADGroupList"]);
+                sb = Convert.ToString(Session["LoginProperties"]);
+                UserSessionManager objUserSessionManager = new UserSessionManager();
+                _GlobalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
 
                 if (this.ValidatePageOnInitialization("VIEWCCONFIGURATIONPROPERTY", "CCONFIGURATION PROPERTY", ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
@@ -891,11 +895,8 @@ namespace ATI.Loyalty.WebApp
                         if (Session["PlayerId"] != null)
                             Session["PlayerId"] = null;
 
-                        adsgroup = Convert.ToString(Session["ADGroupList"]);
-                        sb = Convert.ToString(Session["LoginProperties"]);
-                        UserSessionManager objUserSessionManager = new UserSessionManager();
-                        _GlobalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
-
+                   
+                      
                         BindRegion();
                         BindTimeZone();
                         SearchProperty();

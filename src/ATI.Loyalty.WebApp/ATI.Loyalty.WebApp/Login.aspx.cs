@@ -358,7 +358,7 @@ namespace ATI.Loyalty.WebApp
             {
                 if (chkRemember.Checked)
                 {
-                    HttpContext.Current.Response.Cookies.Remove(LOGIN);
+                    Response.Cookies.Remove(LOGIN);
                     HttpCookie cookie = new HttpCookie(LOGIN)
                     {
                         Expires = DateTime.Now.AddDays(30),
@@ -394,8 +394,14 @@ namespace ATI.Loyalty.WebApp
                 }
                 else if ((!chkRemember.Checked))
                 {
-                    HttpContext.Current.Response.Cookies.Remove(LOGIN);
-                    Response.Cookies[LOGIN].Expires = DateTime.Now;
+                    Response.Cookies.Remove(LOGIN);
+                    HttpCookie cookie = new HttpCookie(LOGIN)
+                    {
+                        Expires = DateTime.Now.AddDays(-30),
+                        HttpOnly = true,
+                        Path = Request.ApplicationPath,
+                    };
+                    Response.Cookies.Add(cookie);
                 }
             }
             catch (Exception ex)

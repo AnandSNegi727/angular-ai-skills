@@ -505,7 +505,7 @@ namespace ATI.Loyalty.WebApp
                     else
                     {
                         LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind start");
-                        DataSet dsplayerinfo = PlayerDAL.PlayerAlphaFind("", PName.Trim(), null, PName.Trim(), PName.Trim(), txtcity.Text.Trim(),
+                        DataSet dsplayerinfo = PlayerDAL.PlayerAlphaFind("", PName.Trim(), txtcity.Text.Trim(),
                         txtstate.Text.Trim(), dt, Convert.ToInt64(ddlProperty.SelectedValue), txtEmail.Text.Trim(), txtPhone.Text.Trim(),
                         ddlInHouse.SelectedValue, 100, clientTime, isArchivedAccount);
 
@@ -575,7 +575,7 @@ namespace ATI.Loyalty.WebApp
                 PName = PName.Trim();
 
                 LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind start");
-                DataSet dsplayerinfo = PlayerDAL.PlayerAlphaFind("", PName.Length == 1 ? null : PName, PName, PName.Length == 1 ? null : PName, PName.Length == 1 ? null : PName, txtcity.Text.Trim(),
+                DataSet dsplayerinfo = PlayerDAL.PlayerAlphaFind("", PName.Length == 1 ? null : PName, txtcity.Text.Trim(),
                     txtstate.Text.Trim(), dt, Convert.ToInt64(ddlProperty.SelectedValue), txtEmail.Text.Trim(), txtPhone.Text.Trim(), ddlInHouse.SelectedValue,
                     100, clientTime, isArchivedAccount);
 
