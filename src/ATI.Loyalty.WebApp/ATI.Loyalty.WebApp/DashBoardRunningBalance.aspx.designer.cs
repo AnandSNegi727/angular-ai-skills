@@ -24,6 +24,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.HiddenField hidDateFormat;
 
         /// <summary>
+        /// CommonPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage CommonPopup;
+
+        /// <summary>
         /// updRunningBalance control.
         /// </summary>
         /// <remarks>

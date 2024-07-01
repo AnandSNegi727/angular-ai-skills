@@ -41,7 +41,7 @@ namespace ATI.Loyalty.WebApp
     public partial class DashBoardPendingEarning : BasePage
     {
         private GroupPermissionInfo objGroupPermission;
-
+        private SessionInfo _objSessionInfoPage = null;
         private const string INSIDE_PARENTHESIS_REGEX = @"\(([^)]+)\)";  
 
         IExclusionManager _exclusionManager;
@@ -122,30 +122,36 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWPENDINGEARN", "Pending Earnings", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
             {
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
-                
-                if (Session["PlayerId"] == null || !objGroupPermission.VIEWPENDINGEARN)
+                if (!IsPostBack)
                 {
-                    string Msg = "User does not have permissions to use this function";
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "DashBoard Pending Earning", "PumaMessage('" + Msg + "', 'DashBoard Pending Earning');", true);
-                    return;
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
+
+                    if (Session["PlayerId"] == null || !objGroupPermission.VIEWPENDINGEARN)
+                    {
+                        string Msg = "User does not have permissions to use this function";
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DashBoard Pending Earning", "PumaMessage('" + Msg + "', 'DashBoard Pending Earning');", true);
+                        return;
+                    }
+                    hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+                    BindBucketView();
+                    BindFilterData();
+                    PlayerPendingEarningsStore = null;
+                    PlayerPendingEarningTransactionStore = null;
+                    BindOuterGrid();
                 }
-                hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
-                BindBucketView();
-                BindFilterData();
-                PlayerPendingEarningsStore = null;
-                PlayerPendingEarningTransactionStore = null;
-                BindOuterGrid();
-            }
-            else
-            {
-                lblErrorMsg.Text = string.Empty;
+                else
+                {
+                    lblErrorMsg.Text = string.Empty;
+                }
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void btnGetResult_Click(object sender, EventArgs e)
         {
             if (IsValidFilter())

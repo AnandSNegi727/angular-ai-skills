@@ -56,7 +56,7 @@ namespace ATI.Loyalty.WebApp
         #region PrivateVariables
 
         private GroupPermissionInfo objGroupPermission;
-
+        private SessionInfo _objSessionInfoPage = null;
         private List<RunningBalance> NetRunningBalanceStore
         {
             get => (ViewState["NetRunningBalanceStore"] != null) ? (List<RunningBalance>)ViewState["NetRunningBalanceStore"] : new List<RunningBalance>();
@@ -129,29 +129,35 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWRUNNINGBALANCESTAB", "Running Balances", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
             {
-                ScriptManager.RegisterStartupScript(Page, GetType(), "StopParent", "StopParent();", true);
-
-                if (Session["GROUPPERMISSIONS"] != null)
+                if (!IsPostBack)
                 {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (!objGroupPermission.VIEWRUNNINGBALANCESTAB)
-                {
-                    Response.Redirect("Home.aspx");
-                }
-                hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+                    ScriptManager.RegisterStartupScript(Page, GetType(), "StopParent", "StopParent();", true);
 
-                CommonMethodsForRunningBalance();
-            }
-            else
-            {
-                lblErrorMsg.Text = string.Empty;
+                    if (Session["GROUPPERMISSIONS"] != null)
+                    {
+                        objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                    }
+                    if (!objGroupPermission.VIEWRUNNINGBALANCESTAB)
+                    {
+                        Response.Redirect("Home.aspx");
+                    }
+                    hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+
+                    CommonMethodsForRunningBalance();
+                }
+                else
+                {
+                    lblErrorMsg.Text = string.Empty;
+                }
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void btnGetResult_Click(object sender, EventArgs e)
         {
             if (IsValidFilter())

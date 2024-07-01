@@ -36,7 +36,8 @@ namespace ATI.Loyalty.WebApp
         private const string DATE_FORMAT = "dd-MM-yyyy";
         public const string INSIDE_PARENTHESIS_REGEX = @"\(([^)]+)\)";
         public const string ASSET_NUMBER = "Asset Number";
-
+        GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
+        private SessionInfo _objSessionInfoPage = null;
         #endregion Private Variables
 
         #region Protected Methods
@@ -54,12 +55,15 @@ namespace ATI.Loyalty.WebApp
                 {
                     Response.Redirect("Home.aspx", true);
                 }
-
-                if (!Page.IsPostBack)
+                if (this.ValidatePageOnInitialization("VIEWPROMOTRANSACTIONSTAB", "Universal Promo Transactions", ref _objSessionInfoPage, ref objGroupPermissionInfo, CommonPopup))
                 {
-                    Session["PlayerPromoTransactions"] = null;
-                    BindMasterData();
-                    BindPBTDetails();
+                    if (!Page.IsPostBack)
+                    {
+                        Session["PlayerPromoTransactions"] = null;
+                        BindMasterData();
+                        BindPBTDetails();
+                    }
+
                 }
 
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
@@ -70,7 +74,11 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog("Page_Load", "DashBoardPBTAward", ex.Message);
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         private void BindMasterData()
         {
             //BindStatus

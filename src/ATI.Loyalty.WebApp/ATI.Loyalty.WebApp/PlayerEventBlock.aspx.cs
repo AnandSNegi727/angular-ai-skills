@@ -110,37 +110,46 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
                 _objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                if (!IsPostBack)
+                if (this.ValidatePageOnInitialization("EBM_EVENTBLOCKVIEW", "Event Block", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
-                    string groupList = string.Empty;
-                    if (Session["ADGroupList"] != null)
+                    if (!IsPostBack)
                     {
-                        groupList = Convert.ToString(Session["ADGroupList"]);
+                        string groupList = string.Empty;
+                        if (Session["ADGroupList"] != null)
+                        {
+                            groupList = Convert.ToString(Session["ADGroupList"]);
+                        }
+                        var objGroupPermissionManager = new GroupPermissionManager();
+                        GroupPermissionInfo objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(groupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+                        btnAdd.Visible = objGroupPermissionInfo.EBM_EVENTBLOCKEDIT;
+                        if (objGroupPermissionInfo.EBM_EVENTBLOCKEDIT)
+                        {
+                            btnAdd.Visible = true; btnAdd.RemoveCssClass("InactiveCommandButton");
+                            btnAdd.AddCssClass("CommandButton");
+                            btnAdd.Enabled = true;
+                        }
+                        else
+                        {
+                            btnAdd.RemoveCssClass("CommandButton");
+                            btnAdd.AddCssClass("InactiveCommandButton");
+                            btnAdd.Enabled = false;
+                        }
+                        BindGrid(_playerId);
+                        DisplayPlayerInfo();
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
                     }
-                    var objGroupPermissionManager = new GroupPermissionManager();
-                    GroupPermissionInfo objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(groupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
-                    btnAdd.Visible = objGroupPermissionInfo.EBM_EVENTBLOCKEDIT;
-                    if (objGroupPermissionInfo.EBM_EVENTBLOCKEDIT)
-                    {
-                        btnAdd.Visible = true; btnAdd.RemoveCssClass("InactiveCommandButton");
-                        btnAdd.AddCssClass("CommandButton");
-                        btnAdd.Enabled = true;
-                    }
-                    else
-                    {
-                        btnAdd.RemoveCssClass("CommandButton");
-                        btnAdd.AddCssClass("InactiveCommandButton");
-                        btnAdd.Enabled = false;
-                    }
-                    BindGrid(_playerId);
-                    DisplayPlayerInfo();
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
                 }
+                    
             }
             else
             {
                 Response.Redirect("Home.aspx", true);
             }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
         #endregion
 

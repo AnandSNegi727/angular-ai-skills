@@ -18,6 +18,8 @@ using System.Data.SqlTypes;
 using ATI.Loyalty.WebApp.Utils;
 using System.Web;
 using System.Globalization;
+using ATI.Loyalty.Common.Shared;
+using Property = Ati.Buckets.Models.BO.TripConfiguration.Property;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -67,7 +69,8 @@ namespace ATI.Loyalty.WebApp
         private const string LabelNameAvgDailySpend = "Avg Daily Spend";
         private const string LabelNameJackpots = "Jackpot";
         private const string LabelNameGamingDte = "Gaming Date";
-
+        GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
+        private SessionInfo _objSessionInfoPage = null;
         #endregion
 
 
@@ -127,39 +130,45 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-
-            try
+            if (this.ValidatePageOnInitialization("VIEWTRIPSTAB", "Trips", ref _objSessionInfoPage, ref objGroupPermissionInfo, CommonPopup))
             {
-                if (!Page.IsPostBack)
+                try
                 {
-                    _propertyGroups = null;
-                    _tripCardDetails = null;
-                    _allRatingData = null;
-                    _filterRatingData = null;
-
-                    DefaultTripsTab();
-                    if (dvTripPlayerRatings.Visible)
+                    if (!Page.IsPostBack)
                     {
-                        BindAllDataForTripRatings(true, true);
-                    }
-                }
+                        _propertyGroups = null;
+                        _tripCardDetails = null;
+                        _allRatingData = null;
+                        _filterRatingData = null;
 
-                if (Session[AppConstants.TRIP_SELECTED_TripNumber] != null
-                && long.TryParse(Session[AppConstants.TRIP_SELECTED_TripNumber].ToString(), out long tripNumber))
-                {
-                    DefaultTripsTab("btnPlayerRatings");
-                    BindControlsData();
-                    SearchTripsAndTripRatings(false, true);
-                    Session[AppConstants.TRIP_SELECTED_TripNumber] = null;
+                        DefaultTripsTab();
+                        if (dvTripPlayerRatings.Visible)
+                        {
+                            BindAllDataForTripRatings(true, true);
+                        }
+                    }
+
+                    if (Session[AppConstants.TRIP_SELECTED_TripNumber] != null
+                    && long.TryParse(Session[AppConstants.TRIP_SELECTED_TripNumber].ToString(), out long tripNumber))
+                    {
+                        DefaultTripsTab("btnPlayerRatings");
+                        BindControlsData();
+                        SearchTripsAndTripRatings(false, true);
+                        Session[AppConstants.TRIP_SELECTED_TripNumber] = null;
+                    }
+                    ddlPropertyGroup.SetDropdownTitle(_propertyGroups);
                 }
-                ddlPropertyGroup.SetDropdownTitle(_propertyGroups);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                catch (Exception ex)
+                {
+                    ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                }
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void tripHistryTab_Click(object sender, EventArgs e)
         {
             Session[AppConstants.TRIP_DATA_POINT] = null;
@@ -708,7 +717,7 @@ namespace ATI.Loyalty.WebApp
                 rating.Selected = true;
             }
         }
-        private List<Property> GetAllSelectedPropertyIds()
+        private List<Ati.Buckets.Models.BO.TripConfiguration.Property> GetAllSelectedPropertyIds()
         {
             List<Property> selectedProperties = new List<Property>();
             var selected = ddlPropertyGroup.Items.Cast<ListItem>().Where(item => item.Selected).Count();

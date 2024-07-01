@@ -63,6 +63,7 @@ namespace ATI.Loyalty.WebApp
         private const string sharedAmountmsg = " This amount also includes the comp balance issued from group shared balance.";
         private static Dictionary<int, bool> dictBucketViewIsCompMapping = new Dictionary<int, bool>();
         private GroupPermissionInfo objGroupPermission;
+        private SessionInfo _objSessionInfoPage = null;
         IExclusionManager _exclusionManager;
 
         private Rewards.Data.UC_X_OverrideType _overrideType
@@ -246,16 +247,19 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWPLAYERBUCKETTRANSACTION", "Player Transactions", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
             {
-                Session["PlayerCompTransactions"] = null;
-                Session["PlayerNonCompTransactions"] = null;
-                Session[DAP] = null;
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
-                dictBucketViewIsCompMapping = new Dictionary<int, bool>();
-                BindBucketView();
-                BindMasterData();
-                BindGrids();
+                if (!IsPostBack)
+                {
+                    Session["PlayerCompTransactions"] = null;
+                    Session["PlayerNonCompTransactions"] = null;
+                    Session[DAP] = null;
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
+                    dictBucketViewIsCompMapping = new Dictionary<int, bool>();
+                    BindBucketView();
+                    BindMasterData();
+                    BindGrids();
+                }
             }
             //make it out from postback bcz of void and redeem need permission while grid binding
             if (Session["GROUPPERMISSIONS"] != null)
@@ -264,6 +268,11 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         private void BindMasterData()
         {
             //BindStatus
