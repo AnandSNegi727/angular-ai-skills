@@ -56,14 +56,14 @@ ingress:
     nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
 
   hosts:
-    - host: wildcard.fwcorp.debian.dev.local
+    - host: loyalty.dev16v1.dev.local
       paths:
         - path: /ati.loyaltyui
           pathType: Prefix
   tls:
     - secretName: loyaltyui-secret-tls
       hosts:
-        - loyaltyui
+        - loyalty.dev16v1.dev.local
 
 # Certificate details to establish ssl with Ingress
 tlsCertificate:
