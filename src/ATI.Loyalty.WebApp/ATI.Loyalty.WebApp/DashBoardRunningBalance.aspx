@@ -5,7 +5,7 @@
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
     Namespace="System.Web.UI" TagPrefix="asp" %>
-
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
     <script type="text/javascript">
         function StopParent() {
@@ -51,7 +51,7 @@
 
 <asp:Content ID="Content1" runat="server" ContentPlaceHolderID="ContentPlaceHolder1" ClientIDMode="Static">
     <asp:HiddenField ID="hidDateFormat" runat="server" Value="en-US" />
-
+    <uc1:ucMessage runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     <div class="row">
         <div class="col-12 col-sm-12">
             <div class="card card-outline card-info">

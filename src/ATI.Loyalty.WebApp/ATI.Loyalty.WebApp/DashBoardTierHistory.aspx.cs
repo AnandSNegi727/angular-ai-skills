@@ -13,11 +13,15 @@ using System.Reflection;
 using System.Drawing;
 using System.Web;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class DashBoardTierHistory : System.Web.UI.Page
+    public partial class DashBoardTierHistory : BasePage
     {
+        GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
+        private SessionInfo _objSessionInfoPage = null;
         private const string PLAYERTIERHISTORYCOMMENT = "Player Tier History Comment";
         DashBoardTierHistoryManager objTierHist = new DashBoardTierHistoryManager();
         PlayerManager objPlayerManager = new PlayerManager();
@@ -41,19 +45,25 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWTIERHISTORYTAB", "TIER HISTORY", ref _objSessionInfoPage, ref objGroupPermissionInfo, CommonPopup))
             {
-                if (Session["PlayerId"] != null)
+                if (!IsPostBack)
                 {
-                    playerId = Convert.ToInt64(Session["PlayerId"].ToString());
-                    BindGrid(playerId);
-                    BindFilterData();
+                    if (Session["PlayerId"] != null)
+                    {
+                        playerId = Convert.ToInt64(Session["PlayerId"].ToString());
+                        BindGrid(playerId);
+                        BindFilterData();
+                    }
+                    //ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
                 }
-                //ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         #region BindGrid
 
         private bool IsValidFilter()

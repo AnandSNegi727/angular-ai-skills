@@ -84,7 +84,7 @@
             width: 100% !important;
         }
     </style>
-
+    <uc1:ucMessage runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     <asp:UpdatePanel ID="updDashTransaction" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
             <div class="row">

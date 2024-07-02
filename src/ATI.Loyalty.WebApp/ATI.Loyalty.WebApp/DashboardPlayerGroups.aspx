@@ -4,10 +4,12 @@
     Namespace="System.Web.UI" TagPrefix="asp" %>
 <%@ Register Src="~/UserControls/uc_GroupSearchView.ascx" TagName="uc_GroupSearchView" TagPrefix="ucGSV" %>
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="ucCGView" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc1" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/bootstrap-datepicker.css" rel="stylesheet" />
 </asp:Content>
 <asp:Content ID="ContentHolder" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
+     <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     <asp:HiddenField ID="hidDateFormat" runat="server" Value="en-US" />
     <asp:UpdatePanel runat="server" ID="upDashboardGroup" UpdateMode="Conditional">
         <ContentTemplate>
