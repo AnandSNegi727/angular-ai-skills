@@ -3,9 +3,10 @@
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 <%@ Register TagPrefix="asp" Namespace="ATI.Loyalty.WebApp.Controls" Assembly="ATI.Loyalty.WebApp" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <style type ="text/css">
+    <style type="text/css">
         iframe {
             min-height: 55px !important;
         }
@@ -14,6 +15,7 @@
             font-size: 12px;
             font-weight: bold;
         }
+
         .StartUpload {
             /* for IE */
             filter: alpha(opacity=20); /* CSS3 standard */
@@ -103,14 +105,14 @@
                             <div class="row form-group">
                                 <div class="col-3">
                                     <div class="input-group" data-widget="sidebar-search">
-                                    <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchList()" onsearch="SearchList()" runat="server" placeholder="Search"
-                                        CssClass="form-control form-control-sm mt-1">
+                                        <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchList()" onsearch="SearchList()" runat="server" placeholder="Search"
+                                            CssClass="form-control form-control-sm mt-1">
                                         <i class="fa-refres" onclick=""></i>
-                                    </asp:TextBox>
-                                     <asp:LinkButton ID="lnkRefresh" runat="server" OnClick="lnkRefresh_Click" CssClass="btn btn-sidebar">
+                                        </asp:TextBox>
+                                        <asp:LinkButton ID="lnkRefresh" runat="server" OnClick="lnkRefresh_Click" CssClass="btn btn-sidebar">
                                             <i class="ion-android-refresh" style="font-size:20px" title="Refresh"></i>
-                                            </asp:LinkButton>
-                                        </div>
+                                        </asp:LinkButton>
+                                    </div>
                                     <asp:ListBox ID="lstOfPrizes" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
                                         Style="height: 92%; border-top: none;" OnSelectedIndexChanged="lstOfPrizes_SelectedIndexChanged"></asp:ListBox>
                                 </div>
@@ -244,7 +246,7 @@
                                                             <div class="col-3 col-md-3">
                                                                 <asp:Label ID="lblRequiredCost" runat="server" Text="<%$Resources:REQ_COST %>" CssClass="legendlabel"></asp:Label>
                                                                 <asp:TextBox runat="server" ID="txtRequiredCost" CssClass="form-control form-control-sm"
-                                                                    MaxLength="10" onfocusout="FillActualCostFromRequiredCost()" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);"/>
+                                                                    MaxLength="10" onfocusout="FillActualCostFromRequiredCost()" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" />
                                                             </div>
                                                             <div class="col-3 col-md-3">
                                                                 <asp:Label Text="<%$Resources:FROM_BUCKET %>" CssClass="legendlabel" ID="lblFrmBucketType" runat="server" />
@@ -264,7 +266,7 @@
 
                                                             <div class="col-3 col-md-3">
                                                                 <asp:Label ID="lblActualCost" runat="server" Text="<%$Resources:ACTUAL_COST %>" CssClass="legendlabel"></asp:Label>
-                                                                <asp:TextBox runat="server" ID="txtActualCost" CssClass="form-control form-control-sm" MaxLength="10" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);"/>
+                                                                <asp:TextBox runat="server" ID="txtActualCost" CssClass="form-control form-control-sm" MaxLength="10" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" />
 
                                                             </div>
                                                             <div class="col-3 col-md-3">
@@ -301,18 +303,18 @@
                                                     <div class="col-6 col-md-6">
                                                         <asp:Label runat="server" Text="<%$Resources:BROWSE_PRIZE_INVENTORY %>" Font-Bold="true"></asp:Label></b>                                                           
                                                     </div>
-                                                    <div class="col-6 col-md-6 text-right">                                                        
+                                                    <div class="col-6 col-md-6 text-right">
                                                         <a href="SampleDownloads/Prizes/PrizeSample.xlsx" style="cursor: pointer" target="_blank"><i class="fa fa-print"><%= Localize("DOWNLOAD_SAMPLE") %></i></a>
                                                     </div>
                                                 </div>
                                                 <div class="row form-group">
                                                     <div class="col">
-                                                        <iframe id="uploadFrame" src="AwardsUploadEngine.aspx" style="border:none;" class="form-control"></iframe>
+                                                        <iframe id="uploadFrame" src="AwardsUploadEngine.aspx" style="border: none;" class="form-control"></iframe>
                                                     </div>
                                                 </div>
                                                 <div class="row form-group">
                                                     <div class="col text-right">
-                                                        <input id="upload" type="button" value='<%= Localize("START_UPLOAD") %>' onclick="onUploadClick()" class="btn btn-sm btn-primary" style="margin-right:10px" />
+                                                        <input id="upload" type="button" value='<%= Localize("START_UPLOAD") %>' onclick="onUploadClick()" class="btn btn-sm btn-primary" style="margin-right: 10px" />
                                                     </div>
                                                 </div>
                                                 <div class="row form-group">
@@ -488,51 +490,51 @@
                 //Start upload process
                 function onUploadClick() {
                     if (fileUpload.value.length == 0) {
-						SetErrorMsg('<%= Localize("CHOOSE_FILE") %>');
+                        SetErrorMsg('<%= Localize("CHOOSE_FILE") %>');
                         document.getElementById('dvProgress').style.display = "none";
                         return false;
                     }
 
-                    if (fileUpload.value.slice(-3).toLowerCase() == "csv" || fileUpload.value.slice(-4).toLowerCase() == "xlsx") {                        
-                            if (fileUpload.value.length > 0) {
-                                document.getElementById('dvProgress').style.display = "block";
-								SetSuccessMsg('<%= Localize("UPLOAD_PROGRESS") %>');
-                                $("#upload").prop("disabled", true);
-                                //Initialize progressbar
-                                setProgress(0);
-                                //Start polling to check on the progress ...                                
-                                intervalID = window.setInterval(function () {
-                                    PageMethods.GetUploadStatus(function (result) {
-                                        if (result) {
-                                            setProgress(result.percentComplete);
-                                            if (result == 100) {
-                                                //clear the interval
-                                                window.clearInterval(intervalID);
-                                                clearTimeout(subintervalID);
-                                            }
+                    if (fileUpload.value.slice(-3).toLowerCase() == "csv" || fileUpload.value.slice(-4).toLowerCase() == "xlsx") {
+                        if (fileUpload.value.length > 0) {
+                            document.getElementById('dvProgress').style.display = "block";
+                            SetSuccessMsg('<%= Localize("UPLOAD_PROGRESS") %>');
+                            $("#upload").prop("disabled", true);
+                            //Initialize progressbar
+                            setProgress(0);
+                            //Start polling to check on the progress ...                                
+                            intervalID = window.setInterval(function () {
+                                PageMethods.GetUploadStatus(function (result) {
+                                    if (result) {
+                                        setProgress(result.percentComplete);
+                                        if (result == 100) {
+                                            //clear the interval
+                                            window.clearInterval(intervalID);
+                                            clearTimeout(subintervalID);
                                         }
-                                    });
-                                }, 5000);
-                                //Submit the form containing the fileupload control
-                                form.submit();
-                            } 
+                                    }
+                                });
+                            }, 5000);
+                            //Submit the form containing the fileupload control
+                            form.submit();
+                        }
                     }
                     else {
-						SetErrorMsg('<%= Localize("SEL_VALID_FILE") %>');
-                            window.clearInterval(subintervalID);
-                            clearTimeout(subintervalID);                            
-                            form.reset();
-                        }
-                }                
+                        SetErrorMsg('<%= Localize("SEL_VALID_FILE") %>');
+                        window.clearInterval(subintervalID);
+                        clearTimeout(subintervalID);
+                        form.reset();
+                    }
+                }
 
                 function SetErrorMsg(msg) {
                     document.getElementById('dvProgress').style.display = "none";
-                    $("#upload").prop("disabled", false); 
+                    $("#upload").prop("disabled", false);
                     document.getElementById('dvPrMessage').style.color = "red";
                     $("#dvPrMessage").html(msg);
                 }
                 function SetSuccessMsg(msg) {
-                    $("#upload").prop("disabled", false); 
+                    $("#upload").prop("disabled", false);
                     document.getElementById('dvPrMessage').style.color = "green";
                     $("#dvPrMessage").html(msg);
                 }
@@ -542,24 +544,24 @@
                 //Stop progrss when file was successfully uploaded
                 function onComplete(type, msg, filename, downloadBytes) {
                     window.clearInterval(intervalID);
-                    clearTimeout(subintervalID);                    
+                    clearTimeout(subintervalID);
                     if (type == MessageStatus.Success) {
                         setProgress(100);
-						$("#upload").attr('value', '<%= Localize("START_UPLOAD") %>');
-                        SetSuccessMsg(msg);                        
+                        $("#upload").attr('value', '<%= Localize("START_UPLOAD") %>');
+                        SetSuccessMsg(msg);
                         document.getElementById("fileUpload").val('');
                     }
                     else if (type == MessageStatus.Error || type == 4) {
-                        
+
                         window.clearInterval(subintervalID);
                         clearTimeout(subintervalID);
-                        SetErrorMsg(msg);                        
+                        SetErrorMsg(msg);
                         setProgress(0);
-						$("#upload").attr('value', '<%= Localize("START_UPLOAD") %>');
+                        $("#upload").attr('value', '<%= Localize("START_UPLOAD") %>');
                         form.reset();
                     }
                     else if (type == 5) {
-                        SetSuccessMsg(msg);                        
+                        SetSuccessMsg(msg);
                     }
                 }
 
@@ -571,13 +573,13 @@
                 }
 
                 function Completed() {
-					SetSuccessMsg('<%= Localize("PRIZE_UPLOAD_SUCCESS") %>');
+                    SetSuccessMsg('<%= Localize("PRIZE_UPLOAD_SUCCESS") %>');
                     startProgress(2000);
                     setTimeout("Completed()", 2000);
                 }
 
                 function Completed() {
-					SetSuccessMsg('<%= Localize("PRIZE_UPLOAD_SUCCESS") %>');
+                    SetSuccessMsg('<%= Localize("PRIZE_UPLOAD_SUCCESS") %>');
                 }
 
                 //Set progressbar based on completion value
@@ -601,7 +603,10 @@
                         clearTimeout(subintervalID);
                     }
                 }
-			</script>
+            </script>
         </ContentTemplate>
     </asp:UpdatePanel>
+    <uc:Message runat="server" ID="CommonPopup" OnCancel="CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>
+

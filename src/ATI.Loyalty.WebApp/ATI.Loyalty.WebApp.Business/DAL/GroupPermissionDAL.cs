@@ -1354,7 +1354,12 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWHEALTHMONITOR") { ObjGroupPermissionInfo.VIEWHEALTHMONITOR = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPCONFIG") { ObjGroupPermissionInfo.VIEWPROPCONFIG = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWVARIABLEDETAILS") { ObjGroupPermissionInfo.VIEWVARIABLEDETAILS = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWCCONFIGURATIONPROPERTY") { ObjGroupPermissionInfo.VIEWCCONFIGURATIONPROPERTY = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EVENTBLOCKMANAGEMENT") { ObjGroupPermissionInfo.EVENTBLOCKMANAGEMENT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEDISCRETIONARYCOMP") { ObjGroupPermissionInfo.MANAGEDISCRETIONARYCOMP = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGECOUNTDOWN") { ObjGroupPermissionInfo.MANAGECOUNTDOWN = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEACTIVEOFFERS") { ObjGroupPermissionInfo.MANAGEACTIVEOFFERS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGECAMPAIGN") { ObjGroupPermissionInfo.MANAGECAMPAIGN = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "UPDATEOFFERSTATUS") { ObjGroupPermissionInfo.UPDATEOFFERSTATUS = true; }
                     }
                 }
             }
@@ -1815,6 +1820,12 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWVARIABLEDETAILS = false;
             objGroupPermissionInfo.VIEWPROPCONFIG = false;
             objGroupPermissionInfo.VIEWCCONFIGURATIONPROPERTY = false;
+            objGroupPermissionInfo.EVENTBLOCKMANAGEMENT = false;
+            objGroupPermissionInfo.MANAGEDISCRETIONARYCOMP = false;
+            objGroupPermissionInfo.MANAGECOUNTDOWN = false;
+            objGroupPermissionInfo.MANAGEACTIVEOFFERS = false;
+            objGroupPermissionInfo.MANAGECAMPAIGN = false;
+            objGroupPermissionInfo.UPDATEOFFERSTATUS = false;
         }
         #endregion
 

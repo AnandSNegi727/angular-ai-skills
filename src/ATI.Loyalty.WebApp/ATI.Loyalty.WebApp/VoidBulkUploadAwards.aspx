@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" EnableSessionState="ReadOnly" CodeBehind="VoidBulkUploadAwards.aspx.cs" 
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" EnableSessionState="ReadOnly" CodeBehind="VoidBulkUploadAwards.aspx.cs"
     EnableEventValidation="false" Inherits="ATI.Loyalty.WebApp.VoidBulkUploadAwards" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
@@ -8,14 +8,16 @@
 <%@ Register TagPrefix="ig" Namespace="Infragistics.Web.UI.GridControls" Assembly="Infragistics35.Web.v11.2" %>
 
 <%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
         .modal-dialog {
             max-width: 800px !important;
         }
+
         .modal-content {
-            width: 120% !important;            
+            width: 120% !important;
         }
     </style>
     <script type="text/javascript">
@@ -43,7 +45,8 @@
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title"> <asp:Label ID="lblVoidBulkUploadAwards" runat="server" Text="<%$Resources:VOIDBULKUPLOADAWARDS %>"></asp:Label></h3>
+                    <h3 class="card-title">
+                        <asp:Label ID="lblVoidBulkUploadAwards" runat="server" Text="<%$Resources:VOIDBULKUPLOADAWARDS %>"></asp:Label></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                             <i class="fas fa-expand"></i>
@@ -122,19 +125,19 @@
                                                                     </asp:Label>
                                                                 </ItemTemplate>
                                                             </asp:TemplateField>
-                                                              <asp:TemplateField>
+                                                            <asp:TemplateField>
                                                                 <HeaderTemplate>
                                                                     <div class="row">
                                                                         <div class="col text-left">
-                                                                           <%= Localize("PRIVATE") %>
+                                                                            <%= Localize("PRIVATE") %>
                                                                         </div>
                                                                     </div>
                                                                 </HeaderTemplate>
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
-																						ToolTip='<%# Eval("IsPrivate").ToString() == "True" ? Globalize("Y") : Globalize("N") %>'>
+                                                                        ToolTip='<%# Eval("IsPrivate").ToString() == "True" ? Globalize("Y") : Globalize("N") %>'>
                                     <%# Eval("IsPrivate").ToString()  == "True" ? Globalize("Y") : Globalize("N")%>                                                            
-																					</asp:Label>
+                                                                    </asp:Label>
                                                                     <asp:HiddenField ID="hdnIsPrivate" runat="server" Value='<%# Eval("IsPrivate") %>' />
                                                                 </ItemTemplate>
                                                             </asp:TemplateField>
@@ -204,4 +207,6 @@
     </div>
     <asp:HiddenField ID="hidDateFormat" runat="server" />
     <asp:HiddenField ID="batchId" runat="server" OnValueChanged="lnkBtnBatchId_OnClick" />
+    <uc:Message runat="server" ID="CommonPopup" OnCancel="CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

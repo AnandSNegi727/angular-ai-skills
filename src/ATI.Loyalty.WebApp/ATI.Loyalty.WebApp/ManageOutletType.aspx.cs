@@ -41,16 +41,19 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                SetPagePermissions();
-
-                if (!IsPostBack)
+                if (this.ValidatePageOnInitialization("VIEWMANAGECOMP", "Manage Outlet Type", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
+                    SetPagePermissions();
 
-                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                    SearchOutletTypes();
-                    hidTabName.Value = "OutletTypes";
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
+
+                        hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                        SearchOutletTypes();
+                        hidTabName.Value = "OutletTypes";
+                    }
                 }
             }
             catch (Exception ex)
@@ -59,6 +62,12 @@ namespace ATI.Loyalty.WebApp
             }
 
             lblMessage.Text = "";
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         private void SetPagePermissions()

@@ -31,6 +31,7 @@ using ATI.Loyalty.Models.BO.Filter.Group;
 using DocumentFormat.OpenXml.Drawing.Charts;
 using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -57,6 +58,9 @@ namespace ATI.Loyalty.WebApp
         /// The object asset group manager
         /// </summary>
         private readonly AssetGroupManager _objAssetGroupManager = new AssetGroupManager();
+
+       private SessionInfo objSessionInfo;
+
 
         private List<BucketEarningMultiplier> MultiplierCollection
         {
@@ -127,31 +131,40 @@ namespace ATI.Loyalty.WebApp
                 return;
             }
 
-            #endregion
-            lblMultiplierErrorMsg.Text = "";
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWPOINTMULTIPLIER", "MANAGE POINT MULTIPLIER", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                if (Session["PlayerId"] != null)
-                    Session["PlayerId"] = null;
 
-                DisplayTab();
-                BindTiers();
-                BindFilters();
-                BindBaseBucketViews();
-                BindMultipliers();
-                ResetMultiplier();
-                ResetSchedule();
-                hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+                #endregion
+                lblMultiplierErrorMsg.Text = "";
+                if (!IsPostBack)
+                {
+                    if (Session["PlayerId"] != null)
+                        Session["PlayerId"] = null;
 
+                    DisplayTab();
+                    BindTiers();
+                    BindFilters();
+                    BindBaseBucketViews();
+                    BindMultipliers();
+                    ResetMultiplier();
+                    ResetSchedule();
+                    hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+
+                }
+                txtFilter.Text = string.Empty;
+                if (pnlScheduleTab.Visible)
+                {
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetReadOnlyDays", "SetReadOnlyDays();", true);
+                    EnableDisableDays();
+                }
+                if (pnlMultiplierTab.Visible && lstMultipliers.SelectedIndex != 0)
+                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "ReloadGroups", $"SyncGroupModelDDL('{hdnSelectedGroups.Value}');", true);
             }
-            txtFilter.Text = string.Empty;
-            if (pnlScheduleTab.Visible)
-            {
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetReadOnlyDays", "SetReadOnlyDays();", true);
-                EnableDisableDays();
-            }
-            if (pnlMultiplierTab.Visible && lstMultipliers.SelectedIndex != 0)
-                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ReloadGroups", $"SyncGroupModelDDL('{hdnSelectedGroups.Value}');", true);
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
 

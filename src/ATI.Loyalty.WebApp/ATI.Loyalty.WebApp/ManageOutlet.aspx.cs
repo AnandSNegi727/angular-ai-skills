@@ -97,7 +97,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (this.ValidatePageOnInitialization("VIEWMANAGEOUTLETTYPES", "VIEW OTLET TYPES", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
+                if (this.ValidatePageOnInitialization("VIEWMANAGECOMP", "Manage Outlet", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
                 {
 
                     SetPagePermissions();

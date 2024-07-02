@@ -5,6 +5,7 @@
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 <%@ Register Src="~/UserControls/uc_CustomDataList.ascx" TagPrefix="uc" TagName="ucCustom" %>
 <%@ Register Src="~/UserControls/uc_GroupSearchView.ascx" TagName="uc_GroupSearchView" TagPrefix="uc1" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
@@ -849,4 +850,6 @@
     <asp:HiddenField ID="hidTabName" runat="server" />
     <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
+    <uc:Message runat="server" ID="CommonPopup" OnCancel="CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

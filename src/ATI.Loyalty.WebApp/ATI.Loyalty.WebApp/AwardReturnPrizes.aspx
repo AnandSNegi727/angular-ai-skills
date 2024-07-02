@@ -6,6 +6,8 @@
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
 <%@ Register Src="ucOverride.ascx" TagName="ucOverride" TagPrefix="uc1" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script src="JS/CODE39.js" type="text/javascript"></script>
     <script src="JS/JsBarcode.js" type="text/javascript"></script>
@@ -18,7 +20,7 @@
             $(controlId).find('input[type="radio"]').removeAttr('checked');
             $(controlId).find('input[type="checkbox"]').removeAttr('checked');
         }
-       
+
         function GetPlayerFromCard(e) {
             __doPostBack("ctl00$ContentPlaceHolder1$imgSearchPlayerEvents", "");
         }
@@ -26,7 +28,7 @@
         function PrintPopUp() {
             window.print();
             return false;
-        }    
+        }
 
 
         function tokenWorksCardSwipe() {
@@ -99,7 +101,7 @@
 
         function ShowPrizePreview(prizeId, eventId, eventPrizeDetailId, prizeRedemptionId) {
 
-            $('#ifrmPreviewPrize').attr('src', 'AwardDefinition_Popup.aspx?prizeID=' + prizeId + '&eventID=' + eventId + '&eventPrizeDetailId=' + eventPrizeDetailId +'&PrizeRedemptionID='+prizeRedemptionId);
+            $('#ifrmPreviewPrize').attr('src', 'AwardDefinition_Popup.aspx?prizeID=' + prizeId + '&eventID=' + eventId + '&eventPrizeDetailId=' + eventPrizeDetailId + '&PrizeRedemptionID=' + prizeRedemptionId);
             $("#dvPrizePreview").modal({ backdrop: 'static', keyboard: false });
         }
 
@@ -143,20 +145,20 @@
         }
 
         function printDiv() {
-            var divToPrint = document.getElementById('printSection');  
+            var divToPrint = document.getElementById('printSection');
             var win = window.open('', 'Print-Window');
             var head = '<head>';
-            head += '<link type="text/css" rel="stylesheet" href="Themes/plugins/fontawesome-free/css/all.min.css" />';             
-            head += '<link type="text/css" rel="stylesheet" href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" />';            
-            head += '<link type="text/css" rel="stylesheet" href="ugins/summernote/summernote-bs4.min.css" />';         
-            head += '<link type="text/css" rel="stylesheet" href="Themes/dist/css/adminlte.min.css" />'; 
+            head += '<link type="text/css" rel="stylesheet" href="Themes/plugins/fontawesome-free/css/all.min.css" />';
+            head += '<link type="text/css" rel="stylesheet" href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" />';
+            head += '<link type="text/css" rel="stylesheet" href="ugins/summernote/summernote-bs4.min.css" />';
+            head += '<link type="text/css" rel="stylesheet" href="Themes/dist/css/adminlte.min.css" />';
             head += '</head>';
             win.document.write('<!DOCTYPE html> <html>' + head + '<body>' + divToPrint.innerHTML + '</body></html>');
             win.document.close();
             win.print();
-            win.close();            
+            win.close();
             setTimeout(function () { win.close(); }, 10);
-        }       
+        }
 
         $(document).ready(function () {
             $('#<%= txtPlayerId.ClientID %>').keypress(function (e) {
@@ -173,7 +175,7 @@
             spinner.style.display = "block";
         }
     </script>
-    
+
 
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -193,7 +195,7 @@
                                     <asp:Panel ID="pnlReturnPrizesList" runat="server">
 
                                         <div class="input-group" data-widget="sidebar-search">
-                                            <asp:TextBox runat="server" ID="txtPlayerId" OnChange="Javascript: GetPlayerFromCard(event);" onfocus="tokenWorksCardSwipe()" onblur="removeTokeWorksCardSwipe()" CssClass="form-control form-control-sidebar" placeholder ="<%$Resources:SWIPE_ENTER_PLAYER_ID %>"></asp:TextBox>
+                                            <asp:TextBox runat="server" ID="txtPlayerId" OnChange="Javascript: GetPlayerFromCard(event);" onfocus="tokenWorksCardSwipe()" onblur="removeTokeWorksCardSwipe()" CssClass="form-control form-control-sidebar" placeholder="<%$Resources:SWIPE_ENTER_PLAYER_ID %>"></asp:TextBox>
                                             <asp:HiddenField ID="ServiceURL" Value="" runat="server" />
                                             <asp:LinkButton ID="imgSearchPlayerEvents" runat="server" CssClass="btn btn-sidebar" OnClick="imgSearchPlayerEvents_OnClick">
                                             <i class=" fa-1x fas fa-search fa-fw" style="font-size:20px" title="Find Player"></i>
@@ -226,9 +228,9 @@
 
                                                     </div>
                                                     <div class="col-3 col-md-3 text-right" id="aShowBucketBalance" runat="server" visible="false">
-                                                       <a href="javascript:void(0);" style="color: white" onclick="showModelPopup('Bucket Balances Popup', 'ViewBucketBalances_Popup.aspx?Child=179&PlayerId=<%:PlayerId %>','','','','460px')"  class="btn btn-info">
-															<%= Localize("VIEW_PLAYER_BAL") %>
-														</a>
+                                                        <a href="javascript:void(0);" style="color: white" onclick="showModelPopup('Bucket Balances Popup', 'ViewBucketBalances_Popup.aspx?Child=179&PlayerId=<%:PlayerId %>','','','','460px')" class="btn btn-info">
+                                                            <%= Localize("VIEW_PLAYER_BAL") %>
+                                                        </a>
                                                     </div>
                                                 </div>
                                             </asp:Panel>
@@ -296,8 +298,8 @@
                                                                         <%# Eval("Qty") %>
                                                                         <asp:HiddenField ID="hdnprizeRedemptionDetailID" runat="server" Value="0" />
                                                                         <asp:HiddenField ID="hdnPinRequired" runat="server" Value='<%#Eval("PinValidate")%>' />
-                                                                         <asp:HiddenField ID="hdnPrizeRedemptionID" runat="server" Value='<%#Eval("PrizeRedemptionID")%>'  />
-                                                                         <asp:HiddenField ID="hdnPrizeId" runat="server" Value='<%#Eval("PrizeID")%>'  />
+                                                                        <asp:HiddenField ID="hdnPrizeRedemptionID" runat="server" Value='<%#Eval("PrizeRedemptionID")%>' />
+                                                                        <asp:HiddenField ID="hdnPrizeId" runat="server" Value='<%#Eval("PrizeID")%>' />
                                                                     </ItemTemplate>
                                                                     <ItemStyle CssClass="borderView" Width="40"></ItemStyle>
                                                                 </asp:TemplateField>
@@ -308,9 +310,9 @@
                                                                     </ItemTemplate>
                                                                     <ItemStyle CssClass="borderView" Width="50"></ItemStyle>
                                                                 </asp:TemplateField>
-                                                               <asp:TemplateField HeaderText="<%$Resources:BUCKET_VIEW_NAME %>">
+                                                                <asp:TemplateField HeaderText="<%$Resources:BUCKET_VIEW_NAME %>">
                                                                     <ItemTemplate>
-                                                                       <asp:Label ID="lblBucketViewName" runat="server"></asp:Label>
+                                                                        <asp:Label ID="lblBucketViewName" runat="server"></asp:Label>
                                                                         <asp:HiddenField ID="hdnBucketViewId" runat="server" Value='<%#Eval("BucketViewID") %>' />
                                                                     </ItemTemplate>
                                                                     <ItemStyle CssClass="borderView" Width="50"></ItemStyle>
@@ -534,13 +536,13 @@
                                                                     <asp:HiddenField ID="hidCost" runat="server" Value='<%#Eval("RedemptionAmount") %>' />
                                                                 </ItemTemplate>
                                                             </asp:TemplateField>
-                                                             <asp:TemplateField HeaderText="<%$Resources:BUCKET_VIEW_NAME %>">
-                                                                    <ItemTemplate>
-                                                                       <asp:Label ID="lblBucketViewName" runat="server"></asp:Label>
-                                                                        <asp:HiddenField ID="hdnBucketViewId" runat="server" Value='<%#Eval("BucketViewID") %>' />
-                                                                    </ItemTemplate>
-                                                                    <ItemStyle CssClass="borderView" Width="50"></ItemStyle>
-                                                                </asp:TemplateField>
+                                                            <asp:TemplateField HeaderText="<%$Resources:BUCKET_VIEW_NAME %>">
+                                                                <ItemTemplate>
+                                                                    <asp:Label ID="lblBucketViewName" runat="server"></asp:Label>
+                                                                    <asp:HiddenField ID="hdnBucketViewId" runat="server" Value='<%#Eval("BucketViewID") %>' />
+                                                                </ItemTemplate>
+                                                                <ItemStyle CssClass="borderView" Width="50"></ItemStyle>
+                                                            </asp:TemplateField>
                                                         </Columns>
                                                     </asp:GridView>
                                                 </div>
@@ -550,8 +552,8 @@
                                         <div class="modal-footer">
                                             <div class="row col">
                                                 <div class="form-group text-right">
-                                                    <button id="btnPrintPrizes" type="button" class="btn btn-default" onclick="printDiv()"><%= Localize("PRINT_PDF") %></button>                                                    
-                                                    
+                                                    <button id="btnPrintPrizes" type="button" class="btn btn-default" onclick="printDiv()"><%= Localize("PRINT_PDF") %></button>
+
                                                     <asp:Button CssClass="btn btn-sm btn-secondary" ID="btnClosePopUp" Text="<%$Resources:CLOSE %>"
                                                         runat="server" OnClick="btnClosePopUp_Click" />
                                                 </div>
@@ -671,9 +673,9 @@
                                 </asp:UpdatePanel>
                                 <div class="modal-footer">
                                     <div class="row">
-                                           <div class=" text-right">
-                                    <input type="submit" name="BtnCancel" value=<%= Localize("CANCEL") %> onclick="CloseAlertPopup();" id="BtnCancel" class="btn btn-sm btn-secondary">
-                                </div>
+                                        <div class=" text-right">
+                                            <input type="submit" name="BtnCancel" value='<%= Localize("CANCEL") %>' onclick="CloseAlertPopup();" id="BtnCancel" class="btn btn-sm btn-secondary">
+                                        </div>
                                     </div>
                                 </div>
 
@@ -713,4 +715,6 @@
                     </div>
         </ContentTemplate>
     </asp:UpdatePanel>
+    <uc:Message runat="server" ID="CommonPopup" OnCancel="CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

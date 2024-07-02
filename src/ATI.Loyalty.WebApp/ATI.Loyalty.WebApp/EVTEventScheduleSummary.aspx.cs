@@ -7,31 +7,45 @@ using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.GridControls;
 using System.Text;
 using System.Web.UI;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp.Event_Management
 {
-    public partial class EVTEventScheduleSummary : System.Web.UI.Page
+    public partial class EVTEventScheduleSummary : BasePage
     {
         public ucEventBlock EventBlock { get { return ucEventBlock; } }
         private GroupPermissionInfo groupPermission = null;
         private StringBuilder StringEvents = new StringBuilder();
+        SessionInfo objSessionInfo;
+
         protected void Page_Load(object sender, EventArgs e)
         {
-           
+
             if (Session["GROUPPERMISSIONS"] != null)
             {
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
-            if (groupPermission != null)
-            {
-                ucManageEventTabs.MasterEventButton.Visible = groupPermission.EBM_MASTEREVENTTABVIEW; 
-                ucManageEventTabs.ScheduleButton.Visible = groupPermission.EBM_SCHEDULETABVIEW;
-                ucManageEventTabs.EventTypeButton.Visible = groupPermission.EBM_EVENTTYPETABVIEW;
-            }
-            BindGrid(ConcatenateCheckBoxItems());
-          
-        }
 
+            if (this.ValidatePageOnInitialization("TM_VIEWSCHEDULE", "VIEW SCHEDULE", ref objSessionInfo, ref groupPermission, CommonPopup))
+            {
+
+
+                if (groupPermission != null)
+                {
+                    ucManageEventTabs.MasterEventButton.Visible = groupPermission.EBM_MASTEREVENTTABVIEW;
+                    ucManageEventTabs.ScheduleButton.Visible = groupPermission.EBM_SCHEDULETABVIEW;
+                    ucManageEventTabs.EventTypeButton.Visible = groupPermission.EBM_EVENTTYPETABVIEW;
+                }
+                BindGrid(ConcatenateCheckBoxItems());
+
+            }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void Sorting_ColumnSorted(object sender, SortingEventArgs e)
         {
             if (e.SortedColumns.Count > 0)
