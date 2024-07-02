@@ -56,7 +56,7 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
 
-            if (this.ValidatePageOnInitialization("VOIDPRIVATEAWARDBATCHUPLOAD", "Void Bulk Upload Awards", ref objSessionInfo, ref objGroupPermission, CommonPopup) || this.ValidatePageOnInitialization("VOIDAWARDBATCH", "Void Bulk Upload Awards", ref objSessionInfo, ref objGroupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("VOIDPRIVATEAWARDBATCHUPLOAD,VOIDAWARDBATCH", "Void Bulk Upload Awards", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
                 if (!IsPostBack)
                 {
