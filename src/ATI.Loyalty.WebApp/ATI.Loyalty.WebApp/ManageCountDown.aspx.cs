@@ -95,35 +95,33 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             dal = new CountDownDAL();
-            if (Session["GROUPPERMISSIONS"] != null)
-            {
-                objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                objSessionInfo = (SessionInfo)Session["UserSessionData"];
-            }
-            else
-            {
-                objGroupPermission = new GroupPermissionInfo();
-                objGroupPermission.MANAGEACHIEVER = true;
-                objSessionInfo = new SessionInfo();
-                objSessionInfo.LoginName = "TEST";
-            }
-            if (!Page.IsPostBack)
-            {
-                if (Session["PlayerId"] != null)
-                    Session["PlayerId"] = null;
-                GetAllBucketViews();
-                BindProperty();
-                BindTier();
-                BindChkAllowCountdown();
-                BindStatus();
-                if (ViewState["CountDownDictionary"] == null)
-                {
-                    ViewState["CountDownDictionary"] = new Dictionary<short, long>();
-                }
-            }
-            BindCountDownGrid(GetDataTable());
-        }
+      
 
+            if (this.ValidatePageOnInitialization("MANAGECOUNTDOWN", "MANAGE COUNT DOWN", ref objSessionInfo, ref objGroupPermission, CommonPopup))
+            {
+
+                if (!Page.IsPostBack)
+                {
+                    if (Session["PlayerId"] != null)
+                        Session["PlayerId"] = null;
+                    GetAllBucketViews();
+                    BindProperty();
+                    BindTier();
+                    BindChkAllowCountdown();
+                    BindStatus();
+                    if (ViewState["CountDownDictionary"] == null)
+                    {
+                        ViewState["CountDownDictionary"] = new Dictionary<short, long>();
+                    }
+                }
+                BindCountDownGrid(GetDataTable());
+            }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         private void BindStatus()
         {
             ddlStatus.Items.Add(new ListItem(Localize("Active"), "1"));

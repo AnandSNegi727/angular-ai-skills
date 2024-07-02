@@ -21,6 +21,7 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utils;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -91,30 +92,36 @@ namespace ATI.Loyalty.WebApp
                     return;
                 }
 
-                if (objGroupPermission.PRIZEDETAILDEFINITION == false)
-                {
-                    btnDefinePrize.Visible = false;
-                    pnlDefinition.Visible = false;
-                    pnlUpload.Visible = true;
-                }
 
-                if (objGroupPermission.AWA_PRIZEDETAILIMPORT == false)
-                    btnUploadCSV.Visible = false;
+                if (this.ValidatePageOnInitialization("MANAGEPRIZES", "MANAGE PRIZES", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
+                {
+
+
+                    if (objGroupPermission.PRIZEDETAILDEFINITION == false)
+                    {
+                        btnDefinePrize.Visible = false;
+                        pnlDefinition.Visible = false;
+                        pnlUpload.Visible = true;
+                    }
+
+                    if (objGroupPermission.AWA_PRIZEDETAILIMPORT == false)
+                        btnUploadCSV.Visible = false;
 
                     PreventDoubleClick();
-                if (!IsPostBack)
-                {
+                    if (!IsPostBack)
+                    {
 
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
 
-                    SetFirstActiveTab();
-                    ResetControls(true, true);
-                    SearchPrizeDetails();
-                    BindBucketView();
-                    BindFulfillmentType();
-                    BindPrizeType();
-                    Session["UploadDetail"] = new UploadDetail { IsReady = false };
+                        SetFirstActiveTab();
+                        ResetControls(true, true);
+                        SearchPrizeDetails();
+                        BindBucketView();
+                        BindFulfillmentType();
+                        BindPrizeType();
+                        Session["UploadDetail"] = new UploadDetail { IsReady = false };
+                    }
                 }
             }
             catch (Exception ex)
@@ -124,6 +131,12 @@ namespace ATI.Loyalty.WebApp
 
 
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
 
         #endregion Page Events
 

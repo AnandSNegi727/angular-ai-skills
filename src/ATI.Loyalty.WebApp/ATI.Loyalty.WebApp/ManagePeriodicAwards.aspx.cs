@@ -20,6 +20,7 @@ using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -51,48 +52,42 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             #region Permissions
-            if (Session["UserSessionData"] == null)
-                Response.Redirect("Login.aspx");
-
-            if (Session["GROUPPERMISSIONS"] != null)
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-
-            if (Session["UserSessionData"] != null)
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
-
-            if (!_objGroupPermission.VIEWPERIODICAWARD)
+     
+            if (this.ValidatePageOnInitialization("VIEWPERIODICAWARD", "VIEW PERIODIC AWARD", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                const string msg = "User does not have permissions to use this function";
-                ScriptManager.RegisterStartupScript(Page, GetType(), "ManagePeriodicAwards", "PumaMessage('" + msg + "', 'Manage Periodic Awards');", true);
-                return;
-            }
-            btnAddAwards.Enabled = _objGroupPermission.EDITPERIODICAWARD;
-            btnSave.Enabled = _objGroupPermission.EDITPERIODICAWARD;
-            btnBlackoutSave.Enabled = _objGroupPermission.EDITPERIODICAWARD;
-            #endregion
-            lblAwardErrorMsg.Text = "";
-            if (!IsPostBack)
-            {
-                BindPeriodicTimeframe();
-                BindPeriodicAwardType();
-                BindBucket();
-                BindSideList(true);
-                DisplayScheduleType();
-                BindProperties();
-                hidTabName.Value = "PeriodicAward";
-                DisplayTab();
-                hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
-                ResetPeriodicAward();
-            }
 
-            if (pnlPeriodicAwardDetail.Visible)
-            {
-                txtMaxCount.Enabled = (ddlPeriodicType.SelectedValue == "1");
-                txtMaxCountPerPromotion.Enabled = txtMaxCount.Enabled;
+                btnAddAwards.Enabled = _objGroupPermission.EDITPERIODICAWARD;
+                btnSave.Enabled = _objGroupPermission.EDITPERIODICAWARD;
+                btnBlackoutSave.Enabled = _objGroupPermission.EDITPERIODICAWARD;
+                #endregion
+                lblAwardErrorMsg.Text = "";
+                if (!IsPostBack)
+                {
+                    BindPeriodicTimeframe();
+                    BindPeriodicAwardType();
+                    BindBucket();
+                    BindSideList(true);
+                    DisplayScheduleType();
+                    BindProperties();
+                    hidTabName.Value = "PeriodicAward";
+                    DisplayTab();
+                    hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+                    ResetPeriodicAward();
+                }
+
+                if (pnlPeriodicAwardDetail.Visible)
+                {
+                    txtMaxCount.Enabled = (ddlPeriodicType.SelectedValue == "1");
+                    txtMaxCountPerPromotion.Enabled = txtMaxCount.Enabled;
+                }
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "InitializeDatePair", "InitializeDatePair();", true);
             }
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "InitializeDatePair", "InitializeDatePair();", true);
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         /// <summary>
         /// Displays the tab.
         /// </summary>

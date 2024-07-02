@@ -11,6 +11,7 @@
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
 
 <%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     
@@ -662,4 +663,6 @@
             $('#dvCopyCampaignPopup').modal('hide');
         }
     </script>
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

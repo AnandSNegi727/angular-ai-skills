@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -59,35 +60,28 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (Session["GROUPPERMISSIONS"] != null)
+               
+                if (this.ValidatePageOnInitialization("MANAGEDISCRETIONARYCOMP", "MANAGE DISCRETIONARY COMP", ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                else
-                {
-                    objGroupPermission = new GroupPermissionInfo();
-                    objSessionInfo = new SessionInfo();
-                    objSessionInfo.LoginName = "TEST";
-                }
-                setPermissions();
-                if (!IsPostBack)
-                {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
+                    setPermissions();
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
 
-                    adsgroup = Convert.ToString(Session["ADGroupList"]);
-                    sb = Convert.ToString(Session["LoginProperties"]);
-                    UserSessionManager objUserSessionManager = new UserSessionManager();
-                    _GlobalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
+                        adsgroup = Convert.ToString(Session["ADGroupList"]);
+                        sb = Convert.ToString(Session["LoginProperties"]);
+                        UserSessionManager objUserSessionManager = new UserSessionManager();
+                        _GlobalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
 
-                    BindCompBasis();
-                    BindCompMethod();
+                        BindCompBasis();
+                        BindCompMethod();
 
-                    hidTabName.Value = Request["Tab"] ?? "Matrix";
-                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                    SearchProperty();
-                    DisplayTab();
+                        hidTabName.Value = Request["Tab"] ?? "Matrix";
+                        hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                        SearchProperty();
+                        DisplayTab();
+                    }
                 }
             }
             catch (Exception ex)
@@ -95,6 +89,13 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog("Page_Load", "Configuration Property", ex.Message);
             }
             lblMessage.Text = "";
+        }
+
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         protected string EvalADTName(string ADTLevelID)

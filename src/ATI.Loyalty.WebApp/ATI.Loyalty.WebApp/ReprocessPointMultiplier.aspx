@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="Reprocess Multiplier" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ReprocessPointMultiplier.aspx.cs"
     EnableEventValidation="false" Inherits="ATI.Loyalty.WebApp.ReprocessPointMultiplier" %>
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="ReprocessPointMultiplier" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -140,6 +141,8 @@
             'autoclose': true
         });
     </script>
+            <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>
 
 

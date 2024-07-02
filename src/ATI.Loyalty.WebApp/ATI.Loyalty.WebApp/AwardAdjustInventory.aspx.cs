@@ -53,36 +53,27 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 #region Validate Permission against logged in USER
-                _objGetSessionInfo = new SessionInfo();
-                if (Session["UserSessionData"] != null)
-                {
-                    _objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-                }
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (_objGroupPermission.AWA_ADJUSTINVENTORY == false)
-                {
-                    string Msg = Localize("NO_PERMISSION");
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), Localize("ADJUST_PRIZE_INVENTORY"), "PumaMessage('" + Msg + "','" + Localize("ADJUST_PRIZE_INVENTORY") + "');", true);
-                    return;
-                }
-                PreventDoubleClick();
-                btnOK.Visible = true;
-                #endregion
-                if (!IsPostBack)
-                {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
+      
 
-                    #region Reset Message Labels
-                    lblAdjustInventoryMessage.Text = "";
+                if (this.ValidatePageOnInitialization("AWA_ADJUSTINVENTORY", "ADJUST INVENTORY", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
+                {
+
+                    PreventDoubleClick();
+                    btnOK.Visible = true;
                     #endregion
-                    #region Bind Default Values
-                    BindEventDetails();
-                    pnlAdjustInventory.Visible = false;
-                    #endregion
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
+
+                        #region Reset Message Labels
+                        lblAdjustInventoryMessage.Text = "";
+                        #endregion
+                        #region Bind Default Values
+                        BindEventDetails();
+                        pnlAdjustInventory.Visible = false;
+                        #endregion
+                    }
                 }
             }
             catch (Exception ex)
@@ -90,6 +81,12 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
 
         protected void btnAdjustInventorySave_OnClick(object sender, EventArgs e)
         {

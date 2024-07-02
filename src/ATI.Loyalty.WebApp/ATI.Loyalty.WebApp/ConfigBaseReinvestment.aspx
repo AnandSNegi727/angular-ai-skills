@@ -1,5 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigBaseReinvestment.aspx.cs"
     Inherits="ATI.Loyalty.WebApp.ConfigBaseReinvestment" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
+
 
 <asp:Content ID="ConfigBaseReinvestment" ContentPlaceHolderID="head" runat="server">
     <script src="JS/jquery.limitkeypress.min.js" type="text/javascript"></script>
@@ -573,4 +575,6 @@
 
 
     </script>
+    <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

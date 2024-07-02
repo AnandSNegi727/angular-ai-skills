@@ -1,5 +1,6 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
     CodeBehind="ManageOfferProperties.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageOfferProperties" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="contentHead" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -144,5 +145,6 @@
             </div>
         </div>
     </div>
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
 </asp:Content>

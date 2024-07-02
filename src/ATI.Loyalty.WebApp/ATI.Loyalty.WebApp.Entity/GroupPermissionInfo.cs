@@ -3783,5 +3783,11 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool VIEWPROPCONFIG { get; set; }
         public bool VIEWVARIABLEDETAILS { get; set; }
         public bool VIEWCCONFIGURATIONPROPERTY { get; set; }
+        public bool EVENTBLOCKMANAGEMENT { get; set; }
+        public bool MANAGEDISCRETIONARYCOMP { get; set; }
+        public bool MANAGECOUNTDOWN { get; set; }
+        public bool MANAGEACTIVEOFFERS { get; set; }
+        public bool MANAGECAMPAIGN { get; set; }
+        public bool UPDATEOFFERSTATUS { get; set; }
     }
 }
