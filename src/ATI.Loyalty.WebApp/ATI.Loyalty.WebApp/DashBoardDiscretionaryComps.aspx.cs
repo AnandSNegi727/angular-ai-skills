@@ -193,7 +193,7 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-            if (this.ValidatePageOnInitialization("VIEWDISCRETIONARYCOMPTAB", "Discretionary Comps", ref _objSessionInfoPage, ref _objGroupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("VIEWDISCRETIONARYCOMPTAB", "DISCRETIONARY COMPS", ref _objSessionInfoPage, ref _objGroupPermission, CommonPopup))
             {
                 if (!IsPostBack)
                 {

@@ -101,7 +101,7 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-            if (this.ValidatePageOnInitialization("VIEWPLAYERBUCKETEARNING,VIEWTIERPOINTEARNINGSTAB", "Earnings", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("VIEWPLAYERBUCKETEARNING,VIEWTIERPOINTEARNINGSTAB", "EARNINGS", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
             {
                 if (!IsPostBack)
                 {

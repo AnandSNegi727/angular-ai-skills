@@ -41,7 +41,7 @@ namespace ATI.Loyalty.WebApp
                 _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
 
-            if (this.ValidatePageOnInitialization("VIEWPLAYERDISCOUNTS", "Discounts", ref _objSessionInfoPage, ref _objGroupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("VIEWPLAYERDISCOUNTS", "DISCOUNTS", ref _objSessionInfoPage, ref _objGroupPermission, CommonPopup))
             {
                 if (!IsPostBack)
                 {

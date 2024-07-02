@@ -130,7 +130,7 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-            if (this.ValidatePageOnInitialization("VIEWTRIPSTAB", "Trips", ref _objSessionInfoPage, ref objGroupPermissionInfo, CommonPopup))
+            if (this.ValidatePageOnInitialization("VIEWTRIPSTAB", "TRIPS", ref _objSessionInfoPage, ref objGroupPermissionInfo, CommonPopup))
             {
                 try
                 {

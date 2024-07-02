@@ -247,7 +247,7 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-            if (this.ValidatePageOnInitialization("VIEWPLAYERBUCKETTRANSACTION", "Player Transactions", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("VIEWPLAYERBUCKETTRANSACTION", "PLAYER TRANSACTIONS", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
             {
                 if (!IsPostBack)
                 {

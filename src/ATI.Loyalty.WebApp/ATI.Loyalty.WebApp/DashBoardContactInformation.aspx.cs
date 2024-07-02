@@ -138,7 +138,7 @@ namespace ATI.Loyalty.WebApp
                 Response.Redirect("Home.aspx", true);
             }
             objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(groupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
-            if (this.ValidatePageOnInitialization("VIEWCONTACTINFOTAB", "Contact Information", ref _objSessionInfo, ref objGroupPermissionInfo, CommonPopup))
+            if (this.ValidatePageOnInitialization("VIEWCONTACTINFOTAB", "CONTACT INFORMATION", ref _objSessionInfo, ref objGroupPermissionInfo, CommonPopup))
             {
                 if (objGroupPermissionInfo.VIEWCONTACTINFORMATION)
                 {

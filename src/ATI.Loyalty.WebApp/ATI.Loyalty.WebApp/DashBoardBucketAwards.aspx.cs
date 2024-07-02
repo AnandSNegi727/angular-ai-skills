@@ -362,7 +362,7 @@ namespace ATI.Loyalty.WebApp
 
                 btnAddBucketAward.Attributes.Add("onclick", " this.disabled = true; " + ClientScript.GetPostBackEventReference(btnAddBucketAward, null) + ";");
 
-                if (this.ValidatePageOnInitialization("VIEWAWARDSTAB", "Bucket Awards", ref _objSessionInfo, ref objGroupPermissionInfo, CommonPopup))
+                if (this.ValidatePageOnInitialization("VIEWAWARDSTAB", "BUCKET AWARDS", ref _objSessionInfo, ref objGroupPermissionInfo, CommonPopup))
                 {
                     if (!Page.IsPostBack)
                     {

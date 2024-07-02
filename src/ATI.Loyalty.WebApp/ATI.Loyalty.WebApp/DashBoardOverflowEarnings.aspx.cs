@@ -123,7 +123,7 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-            if (this.ValidatePageOnInitialization("VIEWOVERFLOWRATINGS", "Overflow Earnings", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("VIEWOVERFLOWRATINGS", "OVERFLOW EARNINGS", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
             {
                 if (!IsPostBack)
                 {

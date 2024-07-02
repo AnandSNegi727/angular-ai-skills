@@ -407,7 +407,7 @@ namespace ATI.Loyalty.WebApp
                     _Merge = lstPlayerInfo[0].IsPlayerMerged;
                 }
                 dvPrivateFilter.Visible = dvFilterLabel.Visible = objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER;
-                if (this.ValidatePageOnInitialization("VIEWOFFERSTAB", "Offers", ref _objSessionInfoPage, ref objGroupPermissionInfo, CommonPopup))
+                if (this.ValidatePageOnInitialization("VIEWOFFERSTAB", "OFFERS", ref _objSessionInfoPage, ref objGroupPermissionInfo, CommonPopup))
                 {
                     if (!Page.IsPostBack)
                     {

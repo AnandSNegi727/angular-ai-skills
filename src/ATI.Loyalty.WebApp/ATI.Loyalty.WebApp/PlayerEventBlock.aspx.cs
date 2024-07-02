@@ -110,7 +110,7 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
                 _objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                if (this.ValidatePageOnInitialization("EBM_EVENTBLOCKVIEW", "Event Block", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
+                if (this.ValidatePageOnInitialization("EBM_EVENTBLOCKVIEW", "EVENT BLOCK", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
                     if (!IsPostBack)
                     {

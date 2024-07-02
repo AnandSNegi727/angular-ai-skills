@@ -40,7 +40,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (this.ValidatePageOnInitialization("VIEWPLAYERGROUPSTAB", "Groups", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("VIEWPLAYERGROUPSTAB", "GROUPS", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
                 #region Permissions
                 if (Session[GlobalConstants.GROUP_PERMISSION] != null)

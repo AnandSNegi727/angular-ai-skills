@@ -55,7 +55,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     Response.Redirect("Home.aspx", true);
                 }
-                if (this.ValidatePageOnInitialization("VIEWPROMOTRANSACTIONSTAB", "Universal Promo Transactions", ref _objSessionInfoPage, ref objGroupPermissionInfo, CommonPopup))
+                if (this.ValidatePageOnInitialization("VIEWPROMOTRANSACTIONSTAB", "UNIVERSAL PROMO TRANSACTIONS", ref _objSessionInfoPage, ref objGroupPermissionInfo, CommonPopup))
                 {
                     if (!Page.IsPostBack)
                     {

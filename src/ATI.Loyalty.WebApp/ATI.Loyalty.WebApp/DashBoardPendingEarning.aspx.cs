@@ -122,7 +122,7 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-            if (this.ValidatePageOnInitialization("VIEWPENDINGEARN", "Pending Earnings", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("VIEWPENDINGEARN", "PENDING EARNINGS", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
             {
                 if (!IsPostBack)
                 {

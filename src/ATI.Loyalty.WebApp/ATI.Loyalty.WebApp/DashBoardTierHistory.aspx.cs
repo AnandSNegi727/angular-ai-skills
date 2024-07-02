@@ -45,7 +45,7 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-            if (this.ValidatePageOnInitialization("VIEWTIERHISTORYTAB", "Tier History", ref _objSessionInfoPage, ref objGroupPermissionInfo, CommonPopup))
+            if (this.ValidatePageOnInitialization("VIEWTIERHISTORYTAB", "TIER HISTORY", ref _objSessionInfoPage, ref objGroupPermissionInfo, CommonPopup))
             {
                 if (!IsPostBack)
                 {
