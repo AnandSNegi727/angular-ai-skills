@@ -70,7 +70,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (this.ValidatePageOnInitialization("VIEWBUCKET ", "VIEW BUCKET", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
+                if (this.ValidatePageOnInitialization("VIEWBUCKET", "VIEW BUCKET", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
 
 
