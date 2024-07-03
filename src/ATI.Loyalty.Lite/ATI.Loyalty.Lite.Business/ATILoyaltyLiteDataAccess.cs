@@ -1132,8 +1132,11 @@ namespace ATI.Loyalty.Lite.Business
                     db.AddInParameter(dbCommand, "@PhoneNumber", DbType.String, objInfo.PhoneNumber);
                 if (objInfo.InHouse != "-1")
                     db.AddInParameter(dbCommand, "@IsInHousePlayer", DbType.String, objInfo.InHouse);
+                
                 if (objInfo.RecordCount != 0)
                     db.AddInParameter(dbCommand, "@recordCount", DbType.Int32, objInfo.RecordCount);
+                else
+                    db.AddInParameter(dbCommand, "@recordCount", DbType.Int32, null);
 
                 db.AddInParameter(dbCommand, "@TierId", DbType.Int64, objInfo.TierId);
                 db.AddInParameter(dbCommand, "@IsArchived", DbType.String, objInfo.IncludeArchived);
@@ -1155,9 +1158,9 @@ namespace ATI.Loyalty.Lite.Business
                     objPlSearch.StateCode = (item["StateCode"] is System.DBNull) ? String.Empty : item["StateCode"].ToString();
                     objPlSearch.PropertyName = (item["PropertyName"] is System.DBNull) ? String.Empty : item["PropertyName"].ToString();
                     objPlSearch.TierName = (item["TierName"] is System.DBNull) ? String.Empty : item["TierName"].ToString();
-                    objPlSearch.IsPlayerMerged = (item["ISPlayerMerged"] is System.DBNull) ? false : Convert.ToBoolean(item["ISPlayerMerged"].ToString());
-                    objPlSearch.DiscreetMember = (item["Discreet"] is System.DBNull) ? false : Convert.ToBoolean(item["Discreet"].ToString());
-                    objPlSearch.HasCredit = (item["Credit"] is System.DBNull) ? false : Convert.ToBoolean(item["Credit"].ToString());
+                    objPlSearch.IsPlayerMerged = (item["ISPlayerMerged"] is System.DBNull) ? false : Convert.ToBoolean(item["ISPlayerMerged"]);
+                    objPlSearch.DiscreetMember = (item["Discreet"] is System.DBNull) ? false : Convert.ToBoolean(item["Discreet"]);
+                    objPlSearch.HasCredit = (item["Credit"] is System.DBNull) ? false : Convert.ToBoolean(item["Credit"]);
                     objPlSearch.MemberSince = (item["MemberSince"] is System.DBNull) ? DateTime.MinValue : Convert.ToDateTime(item["MemberSince"].ToString());
                     objPlSearch.HasPropertyDAPPlan = (item["IsPropertyDap"] is System.DBNull) ? false : Convert.ToBoolean(item["IsPropertyDap"]);
                     objPlSearch.IsInHouse = (item["IsInHousePlayer"] is System.DBNull) ? String.Empty : item["IsInHousePlayer"].ToString();
