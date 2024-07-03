@@ -33,16 +33,17 @@ namespace ATI.Loyalty.WebApp
             {
                 
                 if (this.ValidatePageOnInitialization("CONFIGURETIEREXPIRATION", "CONFIGURE TIER EXPIRATION", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
-
-                    if (!IsPostBack)
                 {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
 
-                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                    BindDropdownListForddl();
-                    SearchTierExpirationRules();
-                    OptionVisibilityOnConditional();
+                        hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                        BindDropdownListForddl();
+                        SearchTierExpirationRules();
+                        OptionVisibilityOnConditional();
+                    }
                 }
             }
             catch (Exception ex)

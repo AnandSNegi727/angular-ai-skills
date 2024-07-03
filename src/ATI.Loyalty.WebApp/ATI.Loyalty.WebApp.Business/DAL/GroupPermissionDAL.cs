@@ -1360,6 +1360,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEACTIVEOFFERS") { ObjGroupPermissionInfo.MANAGEACTIVEOFFERS = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGECAMPAIGN") { ObjGroupPermissionInfo.MANAGECAMPAIGN = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "UPDATEOFFERSTATUS") { ObjGroupPermissionInfo.UPDATEOFFERSTATUS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CONFIGURETIEREXPIRATION") { ObjGroupPermissionInfo.CONFIGURETIEREXPIRATION = true; }
                     }
                 }
             }
@@ -1826,6 +1827,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.MANAGEACTIVEOFFERS = false;
             objGroupPermissionInfo.MANAGECAMPAIGN = false;
             objGroupPermissionInfo.UPDATEOFFERSTATUS = false;
+            objGroupPermissionInfo.CONFIGURETIEREXPIRATION = false;
         }
         #endregion
 

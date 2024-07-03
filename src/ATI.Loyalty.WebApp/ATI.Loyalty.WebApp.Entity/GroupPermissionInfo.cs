@@ -3789,5 +3789,6 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool MANAGEACTIVEOFFERS { get; set; }
         public bool MANAGECAMPAIGN { get; set; }
         public bool UPDATEOFFERSTATUS { get; set; }
+        public bool CONFIGURETIEREXPIRATION { get; set; }
     }
 }
