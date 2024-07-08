@@ -1,11 +1,11 @@
 import * as Excel from 'exceljs';
-import { DCompBucketConfiguration } from './DCompBucketConfiguration';
 import * as jsonConfigListData from 'src/assets/configurationlist.json';
 import { Configuiconstant } from '../shared/constants/Configuiconstant';
 import { BulkOperationRequest, BulkRequest } from '../models/bulk-request';
+import { DCompBucketConfiguration } from './dCompBucketConfiguration';
 
 
-describe('ConfigureIdentification', () => {
+describe('DCompBucketConfiguration', () => {
 
   let dCompBucketConfiguration: DCompBucketConfiguration;
   let workbook: Excel.Workbook;
@@ -19,7 +19,7 @@ describe('ConfigureIdentification', () => {
     worksheet = workbook.addWorksheet('sheet1');
     confgiList = jsonConfigListData;
     datajson = DummyData();
-    dCompBucketConfiguration.AddColumnInSheet(false, worksheet, confgiList, Configuiconstant.CONFIGUREIDENTIFICATION);
+    dCompBucketConfiguration.AddColumnInSheet(false, worksheet, confgiList, Configuiconstant.DCOMPBUCKETCONFIGURATION);
   });
 
   function DummyData(): any {

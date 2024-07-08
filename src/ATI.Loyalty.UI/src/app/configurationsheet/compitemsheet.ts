@@ -73,6 +73,7 @@ export class Compitemsheet extends Sheet {
           bucketviewcollection.push({
             BucketViewID: 0,
             XmlName: this.IsEmptyData(i) ? '' : i,
+            BucketViewDisplayName: this.IsEmptyData(i) ? '' : i,
           });
       }
     }
@@ -99,7 +100,7 @@ export class Compitemsheet extends Sheet {
     var name: string[] = [];
     if (data != undefined && data.length > 0) {
       data.map((item: any) => {
-        name.push(item.XmlName);
+        name.push(item.BucketViewDisplayName);
       })
       name.join(', ');
       return name.toString();

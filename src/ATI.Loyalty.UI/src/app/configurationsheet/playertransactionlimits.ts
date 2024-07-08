@@ -25,7 +25,7 @@ export class Playertransactionlimits extends Sheet {
                     adGroupID: this.IsEmptyData(data.Id) ? 0 : data.Id,
                     adGroupName: this.IsEmptyData(data['AD User Group']) ? '' : data['AD User Group'].toString(),
                     compLimitsList: [{
-                        xmlName: this.IsEmptyData(data['Account Id']) ? '' : data['Account Id'].toString(),
+                        BucketViewDisplayName: this.IsEmptyData(data['Account Id']) ? '' : data['Account Id'].toString(),
                         limitsPerTransaction: this.IsEmptyData(data['Maximum Limit Per Transaction']) ? 0 : data['Maximum Limit Per Transaction'],
                         limitsPerUser: this.IsEmptyData(data['Maximum Limit Per User Per Gaming Day']) ? 0 : data['Maximum Limit Per User Per Gaming Day'],
                         maxNegativeLimits: this.IsEmptyData(data['Maximum Limit For Negative Comp Issuance']) ? 0 : data['Maximum Limit For Negative Comp Issuance'],
@@ -35,7 +35,7 @@ export class Playertransactionlimits extends Sheet {
                         overrideMaxNegativeLimits: this.IsEmptyData(data['Maximum Negative Comp Balance Override']) ? false : data['Maximum Negative Comp Balance Override'],
                         overrideLimitsPerGuest: this.IsEmptyData(data['Per Guest Per Gaming Day Override']) ? false : data['Per Guest Per Gaming Day Override'],
                         authorizedOutlets: authorizedOutlets
-                    }],                    
+                    }],
                     Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
                 });
 
@@ -100,7 +100,8 @@ export class Playertransactionlimits extends Sheet {
                     OverrideLimitsPerGuest: compTransDetail.OverrideLimitsPerGuest,
                     MaxNegativeLimits: compTransDetail.MaxNegativeLimits,
                     OverrideMaxNegativeLimits: compTransDetail.OverrideMaxNegativeLimits,
-                    AuthorizedOutlets: allOutlets
+                    AuthorizedOutlets: allOutlets,
+                    BucketViewDisplayName: compTransDetail.BucketViewDisplayName
                 })
             }
         }
@@ -108,7 +109,7 @@ export class Playertransactionlimits extends Sheet {
             Id: 0,
             'AD User Group': r1.ADGroupName,
             'Add/Update': false,
-            'Account Id': r1.XMLName,
+            'Account Id': r1.BucketViewDisplayName,
             'Maximum Limit Per Transaction': r1.LimitsPerTransaction,
             'Per Transaction Override': r1.OverrideLimitsPerTransaction,
             'Maximum Limit Per User Per Gaming Day': r1.LimitsPerUser,

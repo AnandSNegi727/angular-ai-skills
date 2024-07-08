@@ -79,7 +79,7 @@ export class Outletpaymentmethod extends Sheet {
       'Outlet Name': r1.outletName,
       'Client Name': r1.clientName,
       'Ratio': r1.ratio,
-      'Bucket View': r1.accountId,
+      'Bucket View': r1.BucketViewDisplayName,
       'Active': r1.active,
       'PaymentMethodID': r1.paymentMethodID,
       'OutletId': r1.outletId,
