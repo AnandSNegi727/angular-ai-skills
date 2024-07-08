@@ -17,6 +17,7 @@ export class AdjustmentLimitByBucketType extends Sheet {
           adGroupName: this.IsEmptyData(d1['AD User Group'])?'':d1['AD User Group'],
           maxAdjustment: this.IsEmptyData(d1['Maximum adjustment'])?'':d1['Maximum adjustment'],
           xmlName: this.IsEmptyData(d1['Bucket View'])?'':d1['Bucket View'],
+          BucketViewDisplayName:this.IsEmptyData(d1['Bucket View'])?'':d1['Bucket View'],
           extensions: [{ "name": "UniqueIdentifier", "value": d2 }]
         });
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = d2; }
@@ -56,7 +57,7 @@ export class AdjustmentLimitByBucketType extends Sheet {
       'Id': r1.ADGroupLimitID,
       'AD User Group': r1.ADGroupName,
       'Maximum adjustment': r1.MaxAdjustment,
-      'Bucket View': r1.XmlName,
+      'Bucket View': r1.BucketViewDisplayName,
       'Add/Update': false
     }));
   }
