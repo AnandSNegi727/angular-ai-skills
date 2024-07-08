@@ -1362,6 +1362,8 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "UPDATEOFFERSTATUS") { ObjGroupPermissionInfo.UPDATEOFFERSTATUS = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CONFIGURETIEREXPIRATION") { ObjGroupPermissionInfo.CONFIGURETIEREXPIRATION = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWCCONFIGURATIONPROPERTY") { ObjGroupPermissionInfo.VIEWCCONFIGURATIONPROPERTY = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITBASEREINVESTMENT") { ObjGroupPermissionInfo.EDITBASEREINVESTMENT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGELOUNGE") { ObjGroupPermissionInfo.MANAGELOUNGE = true; }
 
                     }
                 }
@@ -1823,6 +1825,8 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWVARIABLEDETAILS = false;
             objGroupPermissionInfo.VIEWPROPCONFIG = false;
             objGroupPermissionInfo.VIEWCCONFIGURATIONPROPERTY = false;
+            objGroupPermissionInfo.MANAGELOUNGE = false;
+            objGroupPermissionInfo.EDITBASEREINVESTMENT = false;
             objGroupPermissionInfo.EVENTBLOCKMANAGEMENT = false;
             objGroupPermissionInfo.MANAGEDISCRETIONARYCOMP = false;
             objGroupPermissionInfo.MANAGECOUNTDOWN = false;
