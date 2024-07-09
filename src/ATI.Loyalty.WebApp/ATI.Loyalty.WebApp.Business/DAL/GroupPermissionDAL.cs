@@ -1364,6 +1364,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWCCONFIGURATIONPROPERTY") { ObjGroupPermissionInfo.VIEWCCONFIGURATIONPROPERTY = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITBASEREINVESTMENT") { ObjGroupPermissionInfo.EDITBASEREINVESTMENT = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGELOUNGE") { ObjGroupPermissionInfo.MANAGELOUNGE = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "RAINMAKERPROPERTYCONFIGURATIONMENU") { ObjGroupPermissionInfo.RAINMAKERPROPERTYCONFIGURATIONMENU = true; }
 
                     }
                 }
@@ -1834,6 +1835,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.MANAGECAMPAIGN = false;
             objGroupPermissionInfo.UPDATEOFFERSTATUS = false;
             objGroupPermissionInfo.CONFIGURETIEREXPIRATION = false;
+            objGroupPermissionInfo.RAINMAKERPROPERTYCONFIGURATIONMENU = false;
         }
         #endregion
 
