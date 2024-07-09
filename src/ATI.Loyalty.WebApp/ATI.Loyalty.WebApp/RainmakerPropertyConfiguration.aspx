@@ -1,8 +1,9 @@
-﻿<%@ Page Language="C#"  MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="RainmakerPropertyConfiguration.aspx.cs" Inherits="ATI.Loyalty.WebApp.RainmakerPropertyConfiguration" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="RainmakerPropertyConfiguration.aspx.cs" Inherits="ATI.Loyalty.WebApp.RainmakerPropertyConfiguration" %>
 
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <!--Model window script-->
@@ -11,7 +12,7 @@
         var height;
         var top;
         var width;
-       
+
         //Set visibility of progress bar to Block
         function doTimerSync() {
             document.getElementById('dvProgress').style.display = "block";
@@ -95,9 +96,9 @@
                                     <div class="row form-group">
                                         <div class="col col-md">
                                             <asp:UpdatePanel ID="UpdatePanel2" runat="server">
-                                                <ContentTemplate>
+                                                <contenttemplate>
                                                     <iframe id="ifrContent" scrolling="no" runat="server" frameborder="0" style="height: 585px; width: 100%; border: 0;"></iframe>
-                                                </ContentTemplate>
+                                                </contenttemplate>
                                             </asp:UpdatePanel>
                                         </div>
                                     </div>
@@ -123,4 +124,6 @@
     <asp:HiddenField ID="hdnTabOrder" Value="0" runat="server" />
     <asp:HiddenField ID="hdnTabName" Value="0" runat="server" />
     <asp:HiddenField ID="hdnOperatorId" Value="0" runat="server" />
+    <uc:message runat="server" id="CommonPopup" oncancel="CommonPopup_Cancel" visible="false" />
+
 </asp:Content>
