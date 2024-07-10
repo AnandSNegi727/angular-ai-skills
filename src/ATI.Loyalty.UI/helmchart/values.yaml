@@ -16,7 +16,6 @@ defaultSettings:
 
 service:
   type: ClusterIP
-  httpPort: 80
   httpsPort: 443
 
 
@@ -58,14 +57,14 @@ ingress:
     nginx.ingress.kubernetes.io/use-regex: "true"
     nginx.ingress.kubernetes.io/x-forwarded-prefix: /ati.loyaltyui
   hosts:
-    - host: olty-dev16-rhel.dev.local
+    - host: loyaltyui
       paths:
         - path: /ati.loyaltyui(/|$)(.*)
           pathType: ImplementationSpecific
   tls:
     - secretName: loyaltyui-secret-tls
       hosts:
-        - olty-dev16-rhel.dev.local
+        - loyaltyui
 
 # Certificate details to establish ssl with Ingress
 tlsCertificate:
