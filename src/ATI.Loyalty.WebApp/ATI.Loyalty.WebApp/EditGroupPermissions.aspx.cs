@@ -77,12 +77,12 @@ namespace ATI.Loyalty.WebApp
             {
                 sessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                 UserName = sessionInfo.LoginName;
-
-
-                if (this.ValidatePageOnInitialization("VIEWPERMISSIONS", "VIEW PERMISSIONS", ref sessionInfo, ref objGroupPermission, CommonPopup))
+                if (!IsPostBack)
                 {
-                    if (!IsPostBack)
+
+                    if (this.ValidatePageOnInitialization("VIEWPERMISSIONS", "VIEW PERMISSIONS", ref sessionInfo, ref objGroupPermission, CommonPopup))
                     {
+
                         BindFunctionCategory();
                         populateActiveDirectoryGroups();
                         ddlUsergrp_SelectedIndexChanged(ddlUsergrp, e);
@@ -90,20 +90,18 @@ namespace ATI.Loyalty.WebApp
                             Session[PLAYER_ID] = null;
                         Session[ACTIONS] = string.Empty;
                         lblMessage.Text = string.Empty;
+
                     }
-
-
-
-                    if (Session[GROUP_PERMISSIONS] != null)
-                    {
-                        objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
-                        if (!objGroupPermission.MODIFYPERMISSIONS)
-                        {
-                            btnSave.Enabled = false;
-                        }
-                    }
-                    setPermissions();
                 }
+                if (Session[GROUP_PERMISSIONS] != null)
+                {
+                    objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
+                    if (!objGroupPermission.MODIFYPERMISSIONS)
+                    {
+                        btnSave.Enabled = false;
+                    }
+                }
+                setPermissions();
             }
             catch (Exception ex)
             {
@@ -1110,7 +1108,6 @@ namespace ATI.Loyalty.WebApp
                 saveAllPermssions();
                 long? functionCategoryId = Convert.ToInt64(ddlEditFunCat.SelectedValue);
                 functionCategoryId = functionCategoryId == 0 ? (long?)null : functionCategoryId;
-                loadAllPermssions(functionCategoryId);
                 string _GroupList = string.Empty;
                 if (Session["ADGroupList"] != null)
                 {
@@ -1118,6 +1115,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
                 Session["GROUPPERMISSIONS"] = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+                loadAllPermssions(functionCategoryId);
                 reloadMenuList();
             }
             catch (Exception ex)
