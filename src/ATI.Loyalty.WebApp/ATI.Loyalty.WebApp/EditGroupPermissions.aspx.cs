@@ -75,6 +75,9 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                sessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
+                UserName = sessionInfo.LoginName;
+
 
                 if (this.ValidatePageOnInitialization("VIEWPERMISSIONS", "VIEW PERMISSIONS", ref sessionInfo, ref objGroupPermission, CommonPopup))
                 {
@@ -89,8 +92,7 @@ namespace ATI.Loyalty.WebApp
                         lblMessage.Text = string.Empty;
                     }
 
-               
-                    UserName = sessionInfo.LoginName;
+
 
                     if (Session[GROUP_PERMISSIONS] != null)
                     {
@@ -102,7 +104,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     setPermissions();
                 }
-            }   
+            }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
@@ -910,7 +912,7 @@ namespace ATI.Loyalty.WebApp
                         long defaultSite = (from r in data where r.Field<Boolean>(DEFAULT_FLAG) == true select r.Field<long>(PROPERTY_ID)).FirstOrDefault();
 
                         CreateADGroupSiteMapping(activeSiteAssociations, defaultSite, ddlCopyTo);
-                       
+
                     }
 
                     //Save Department Association
