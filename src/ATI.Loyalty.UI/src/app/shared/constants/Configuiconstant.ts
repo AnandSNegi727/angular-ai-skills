@@ -61,6 +61,8 @@ export const Configuiconstant =
   GAMETYPESHEETNAME: 'Game Type',
   MANAGETRIPCONCATENATESHEETNAME: 'Manage Trip Definition',
   TRIPTYPESHEETNAME: 'Trip Type',
+  TRIPPROPERTYGROUPSHEETNAME: 'Trip Property Groups',
+  TRIPCRITERAISHEETNAME: 'Trip Criteria',
   ACTIONCOLNAME: 'Action',
   TIERIDCOLUMN:'Tier Id',
   REWARDRULE:'Reward Rule'

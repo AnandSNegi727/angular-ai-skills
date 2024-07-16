@@ -38,6 +38,7 @@ import { GameTypeSheet } from "../configurationsheet/gametypesheet";
 import { PropertyGroups } from "../configurationsheet/propertyGroups"
 import { TripType } from "../configurationsheet/triptype";
 import { Rewardrule } from "../configurationsheet/rewardrule";
+import { TripPropertyGroups } from "../configurationsheet/tripPropertyGroups"
 
 
 export class Sheetfactory {
@@ -151,6 +152,9 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.TRIPTYPESHEETNAME) {
       return new TripType();
+    }
+    else if (sheetname === Configuiconstant.TRIPPROPERTYGROUPSHEETNAME) {
+      return new TripPropertyGroups();
     }
     else if (sheetname === Configuiconstant.GAMETYPESHEETNAME) {
       return new GameTypeSheet();

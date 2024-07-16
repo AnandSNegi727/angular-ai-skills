@@ -1810,6 +1810,43 @@
               "key": "Error"
             }
           ]
+        },
+        {
+          "sheetname": "Trip Property Groups",
+          "order": 1,
+          "apiurl": "/loyalty.backendapi/api/v1/PropertyGroup/true/true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Group Name",
+              "key": "Group Name"
+
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Corp Props",
+              "key": "Corp Props"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
       ]
     },
