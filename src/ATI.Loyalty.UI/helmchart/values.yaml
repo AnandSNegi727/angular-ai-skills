@@ -52,15 +52,14 @@ ingress:
   className: ""
   annotations:
     kubernetes.io/ingress.class: "nginx"
-    nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
-    nginx.ingress.kubernetes.io/rewrite-target: /$2
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"    
     nginx.ingress.kubernetes.io/use-regex: "true"
     nginx.ingress.kubernetes.io/x-forwarded-prefix: /ati.loyaltyui
   hosts:
     - host: loyaltyui
       paths:
-        - path: /ati.loyaltyui(/|$)(.*)
-          pathType: ImplementationSpecific
+        - path: /ati.loyaltyui
+          pathType: Prefix
   tls:
     - secretName: loyaltyui-secret-tls
       hosts:
