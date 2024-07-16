@@ -69,7 +69,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             _IsPropertyDap = false;
             _IsPinLocked = false;
             Archived = false;
-
+             _objGroupPermission = new GroupPermissionInfo();
+ 
             if (base.Session[USER_SESSION_DATA] == null)
             {
                 Response.Redirect("~/Login.aspx");
