@@ -1813,7 +1813,7 @@
         },
         {
           "sheetname": "Trip Property Groups",
-          "order": 1,
+          "order": 2,
           "apiurl": "/loyalty.backendapi/api/v1/PropertyGroup/true/true",
           "excelheader": [
             {

@@ -22,23 +22,22 @@ export class TripPropertyGroups extends Sheet {
     worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
   }
 
-  override ProcessData(filterOrderFirstData: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest) {
-    for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {
-      if (filterOrderFirstData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] != '' && filterOrderFirstData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+  override ProcessData(filterSecondOrderData: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest) {
+    for (let index1 = 0; index1 < filterSecondOrderData[index].Data.length; index1++) {
+      if (filterSecondOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] != '' && filterSecondOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
         const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.TRIPPROPERTYGROUPSHEETNAME;
         let indexget = bulkData.findIndex(isLargeNumber);
         const guid = crypto.randomUUID();
         let r = new BulkOperationRequest();
         r.Id = guid;
         r.Headers = { 'UserId': '1' };
-        r.Method = filterOrderFirstData[index].Data[index1].Id !== undefined && filterOrderFirstData[index].Data[index1].Id.length != 0 ? HttpMethod[HttpMethod.Put] : HttpMethod[HttpMethod.Post];
+        r.Method = filterSecondOrderData[index].Data[index1].Id !== undefined && filterSecondOrderData[index].Data[index1].Id.length != 0 ? HttpMethod[HttpMethod.Put] : HttpMethod[HttpMethod.Post];
         let urlextension: string = '';
-        if (filterOrderFirstData[index].Data[index1].Id !== undefined && filterOrderFirstData[index].Data[index1].Id.length != 0) {
-          urlextension = `/${filterOrderFirstData[index].Data[index1].Id}`;
+        if (filterSecondOrderData[index].Data[index1].Id !== undefined && filterSecondOrderData[index].Data[index1].Id.length != 0) {
+          urlextension = `/${filterSecondOrderData[index].Data[index1].Id}`;
         }
-       // r.Url = `${environment.web_api_url}${environment.web_backendeapi_url}PropertyGroup${urlextension}`;
-        r.Url = `https://localhost:56925/api/v1/PropertyGroup${urlextension}`;
-        r.Body = this.getTripPropertyGroupBody(filterOrderFirstData[index].Data[index1], guid);
+        r.Url = `${environment.web_api_url}${environment.web_backendeapi_url}PropertyGroup${urlextension}`;
+        r.Body = this.getTripPropertyGroupBody(filterSecondOrderData[index].Data[index1], guid);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(r);
       }
