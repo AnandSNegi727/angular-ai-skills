@@ -1810,6 +1810,39 @@
               "key": "Error"
             }
           ]
+        },
+        {
+          "sheetname": "Trip Start",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi/api/v1/TripStart",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Trip Name",
+              "key": "Trip Name"
+
+            },
+            {
+              "header": "Trip Type",
+              "key": "Trip Type"
+            },
+            {
+              "header": "Trip Events",
+              "key": "Trip Events"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
       ]
     },

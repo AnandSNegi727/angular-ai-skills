@@ -114,6 +114,9 @@ export class ExcelDataValidationHelper {
       if (x.key === 'Outlet Name') {
         x.width = 25;
       }
+      if (x.key === 'Trip Events') {
+        x.width = 85;
+      }
     });
 
     if (worksheet.name === Configuiconstant.CONFIGUREENROLLMENTOTHER || worksheet.name === Configuiconstant.CONFIGUREENROLLMENTOTHER + '(E)') {
@@ -470,6 +473,11 @@ export class ExcelDataValidationHelper {
   addvalidationintriptypeSheet(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Trip Type', 'between');
     this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Trip Description', 'between');
+  }
+
+  addvalidationintripstartsheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Trip Name', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Trip Type', 'between');
   }
 
   AddvalidationInProgramSubTypeSheet(worksheet: Excel.Worksheet) {
