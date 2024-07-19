@@ -540,6 +540,16 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'date', this.GetDateFormula(), 'To Date should be in MM/dd/yyyy format', 'ToDate', 'between');
   }
 
+  AddValidationInTripConfigSheet(worksheet: Excel.Worksheet) {
+    this.addvalidationforactivecolumn(worksheet);
+    this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Max # of days');
+    this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Inactivity Days');
+    this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Sort Order');
+    this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'Trip Name', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'Trip Description', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'Trip Type', 'lessThanOrEqual');
+  }
+
   private GetTrueFalseFormula(): any[] {
     return ['"TRUE,FALSE"'];
   }

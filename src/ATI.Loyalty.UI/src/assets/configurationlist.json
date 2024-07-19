@@ -1783,6 +1783,59 @@
       "isSelected": false,
       "list": [
         {
+          "sheetname": "Trip",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi/api/v1/TripDefinition/TripDefinitionWithPropertyGroups",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Trip Name",
+              "key": "Trip Name"
+
+            },
+            {
+              "header": "Trip Description",
+              "key": "Trip Description"
+            },
+            {
+              "header": "Trip Type",
+              "key": "Trip Type"
+            },
+            {
+              "header": "Max # of days",
+              "key": "Max # of days"
+            },
+            {
+              "header": "Inactivity Days",
+              "key": "Inactivity Days"
+            },
+            {
+              "header": "Sort Order",
+              "key": "Sort Order"
+            },
+            {
+              "header": "Property Group",
+              "key": "Property Group"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
+        {
           "sheetname": "Trip Type",
           "order": 1,
           "apiurl": "/loyalty.backendapi/api/v1/TripType",
