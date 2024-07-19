@@ -39,6 +39,7 @@ import { PropertyGroups } from "../configurationsheet/propertyGroups"
 import { TripType } from "../configurationsheet/triptype";
 import { Rewardrule } from "../configurationsheet/rewardrule";
 import { TripStart } from "../configurationsheet/tripstart";
+import { ManageTripDefinition } from "../configurationsheet/manage-trip-definition";
 
 
 export class Sheetfactory {
@@ -161,6 +162,9 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.REWARDRULE) {
       return new Rewardrule();
+    }
+    else if (sheetname === Configuiconstant.TRIP) {
+      return new ManageTripDefinition();
     }
     else {
       throw new Error('Invalid sheet type');
