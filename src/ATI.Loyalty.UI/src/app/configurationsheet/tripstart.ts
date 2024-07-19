@@ -52,7 +52,6 @@ export class TripStart extends Sheet {
     worksheet.protect('', {});
   }
   MapAPIResponse(datajson: any) {
-    datajson = this.OrderByName(datajson)
     return this.CustomMap(datajson, (r1: any) => ({
       Id: r1.TripId,
       'Trip Name': r1.Name,
@@ -60,21 +59,6 @@ export class TripStart extends Sheet {
       'Trip Events': this.getTripEvents(r1.TripsEvents),
       'Add/Update': false
     }));
-  }
-
-  private OrderByName(datajson: any[]): any[] {
-    return datajson.sort((a: any, b: any) => {
-      const nameA = a.Name.toUpperCase(); // ignore upper and lowercase
-      const nameB = b.Name.toUpperCase(); // ignore upper and lowercase
-      if (nameA < nameB) {
-        return -1;
-      }
-      if (nameA > nameB) {
-        return 1;
-      }
-      // names must be equal
-      return 0;
-    });
   }
 
 
