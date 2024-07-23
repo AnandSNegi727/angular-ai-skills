@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Serialization;
 
 namespace ATI.Loyalty.Lite.Entity
 {
+    [ExcludeFromCodeCoverage]
     [DataContract]
     public class Offer
     {

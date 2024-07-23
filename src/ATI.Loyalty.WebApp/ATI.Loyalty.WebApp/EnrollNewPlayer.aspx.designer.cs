@@ -186,6 +186,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.HiddenField hdnCardImageCapture;
 
         /// <summary>
+        /// hdnSelectedPrefferedTypeId control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnSelectedPrefferedTypeId;
+
+        /// <summary>
         /// hdnLinkButton control.
         /// </summary>
         /// <remarks>
@@ -346,6 +355,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtSSN;
+
+        /// <summary>
+        /// spanOpenIcon control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl spanOpenIcon;
 
         /// <summary>
         /// chkNonUsCitizen control.

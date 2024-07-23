@@ -33,8 +33,8 @@
 								<ModulePath>.*ATI\.Loyalty\.Lite\.HostConsole\.dll$</ModulePath>
 								<ModulePath>.*ATI\.Loyalty\.Lite\.ClientSetUpHelper\.dll$</ModulePath>
 								<ModulePath>.*ATI\.Loyalty\.Lite\.Entity\.dll$</ModulePath>
-								<ModulePath>.unity\.abstractions\.dll$</ModulePath>
-								<ModulePath>.unity\.container\.dll$</ModulePath>
+								<ModulePath>.*unity\.abstractions\.dll$</ModulePath>
+								<ModulePath>.*unity\.container\.dll$</ModulePath>
 								<ModulePath>.ati\.loyalty\.webapp\.unittest\.dll$</ModulePath>
 								<ModulePath>.serilog\.dll$</ModulePath>
 							</Exclude>

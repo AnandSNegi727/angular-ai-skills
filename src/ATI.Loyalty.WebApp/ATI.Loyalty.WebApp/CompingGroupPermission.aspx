@@ -7,6 +7,7 @@
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
 
 <%@ Register Assembly="AjaxControlToolkit, Version=19.1.0.0, Culture=neutral, PublicKeyToken=28f01b0e84b6d53e" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script src="js/IDScan/jquery-1.5.1.min.js" type="text/javascript"></script>
@@ -669,4 +670,7 @@
              document.getElementById('<%=hidCompLimitsPristine.ClientID %>').value = 'false';
       }
      </script>
+
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

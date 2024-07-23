@@ -12,10 +12,12 @@ using ATI.Loyalty.Doorman.Common;
 using System.Data;
 using Ati.Buckets.Models.BO;
 using BUSINESS.Interfaces;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ConfigTierExpiration : System.Web.UI.Page
+    public partial class ConfigTierExpiration :BasePage
     {
         SessionInfo objGetSessionInfo;
         GroupPermissionInfo objGroupPermission;
@@ -29,19 +31,10 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                objGetSessionInfo = new SessionInfo();
+                
+                if (this.ValidatePageOnInitialization("CONFIGURETIEREXPIRATION", "CONFIGURE TIER EXPIRATION", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
 
-                if (Session["UserSessionData"] != null)
-                {
-                    objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-                }
-
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-
-                if (!IsPostBack)
+                    if (!IsPostBack)
                 {
                     if (Session["PlayerId"] != null)
                         Session["PlayerId"] = null;
@@ -58,8 +51,13 @@ namespace ATI.Loyalty.WebApp
             }
 
             lblMessage.Text = string.Empty;
-        }     
-        
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
         #endregion load init
 
         #region display

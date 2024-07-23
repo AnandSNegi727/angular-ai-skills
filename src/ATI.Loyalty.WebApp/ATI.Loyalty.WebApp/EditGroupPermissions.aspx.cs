@@ -28,6 +28,7 @@ namespace ATI.Loyalty.WebApp
         DataSet dsADUserGroups;
         string UserName = string.Empty;
         GroupPermissionInfo objGroupPermission;
+        SessionInfo sessionInfo;
         #endregion
 
         #region Constants
@@ -74,30 +75,34 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (!IsPostBack)
-                {
-                    BindFunctionCategory();
-                    populateActiveDirectoryGroups();
-                    ddlUsergrp_SelectedIndexChanged(ddlUsergrp, e);
-                    if (Session[PLAYER_ID] != null)
-                        Session[PLAYER_ID] = null;
-                    Session[ACTIONS] = string.Empty;
-                    lblMessage.Text = string.Empty;
-                }
 
-                SessionInfo sessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
-                UserName = sessionInfo.LoginName;
-
-                if (Session[GROUP_PERMISSIONS] != null)
+                if (this.ValidatePageOnInitialization("VIEWPERMISSIONS", "VIEW PERMISSIONS", ref sessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
-                    if (!objGroupPermission.MODIFYPERMISSIONS)
+                    if (!IsPostBack)
                     {
-                        btnSave.Enabled = false;
+                        BindFunctionCategory();
+                        populateActiveDirectoryGroups();
+                        ddlUsergrp_SelectedIndexChanged(ddlUsergrp, e);
+                        if (Session[PLAYER_ID] != null)
+                            Session[PLAYER_ID] = null;
+                        Session[ACTIONS] = string.Empty;
+                        lblMessage.Text = string.Empty;
                     }
+
+               
+                    UserName = sessionInfo.LoginName;
+
+                    if (Session[GROUP_PERMISSIONS] != null)
+                    {
+                        objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
+                        if (!objGroupPermission.MODIFYPERMISSIONS)
+                        {
+                            btnSave.Enabled = false;
+                        }
+                    }
+                    setPermissions();
                 }
-                setPermissions();
-            }
+            }   
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());

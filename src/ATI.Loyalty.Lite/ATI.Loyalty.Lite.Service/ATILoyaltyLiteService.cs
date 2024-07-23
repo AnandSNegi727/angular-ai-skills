@@ -11082,10 +11082,13 @@ namespace ATI.Loyalty.Lite.Service
                     }
                     catch (Exception ex)
                     {
-                        verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
+                        if (verificationResponse != null)
+                        {
+                            verificationResponse.RefrenceNumber = verificationQueryParam.ReferenceNumber;
+                            contactVerificationResponse.VerificationResponse = verificationResponse;
+                        }
                         contactVerificationResponse.ErrorMessage = Constants.ContactVerificationConstant.API_ERROR_GENERIC_MSSAGE;
                         contactVerificationResponse.ErrorCode = Constants.ContactVerificationConstant.API_ERROR_GENERIC_CODE;
-                        contactVerificationResponse.VerificationResponse = verificationResponse;
                         verificationResponseList.Add(contactVerificationResponse);
 
                         ErrorLogInfo objErr = new ErrorLogInfo

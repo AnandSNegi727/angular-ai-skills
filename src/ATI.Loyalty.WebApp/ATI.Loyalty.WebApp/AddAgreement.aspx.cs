@@ -20,6 +20,7 @@ using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using ListItem = System.Web.UI.WebControls.ListItem;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -42,6 +43,8 @@ namespace ATI.Loyalty.WebApp
         private LetterTemplateDAL _letterTemplateDAL = null;
         private GroupPermissionInfo groupPermission = null;
         private ITourManager _tourManager;
+        SessionInfo objSessionInfo;
+
 
         private List<BucketInfo> _bucketInfoCollection
         {
@@ -90,48 +93,52 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["GROUPPERMISSIONS"] != null)
+            if (this.ValidatePageOnInitialization("TM_VIEWAGREEMENT", "Add Agreement", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
-                groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-            }
-
+              
             if (groupPermission.TM_MANAGEAGREEMENT)
             {
                 btnAdd.Enabled = groupPermission.TM_MANAGEAGREEMENT;
                 btnSave.Enabled = groupPermission.TM_MANAGEAGREEMENT;
             }
+      
 
-            if (Session["viewAgreementId"] != null)
-            {
-                string selectedAgreementId = Session["viewAgreementId"].ToString();
-                long.TryParse(selectedAgreementId, out _agreementId);
-            }
-            if (!IsPostBack)
-            {
-                PopulateUI();
-                if (Request.QueryString["Child"] == "1")
+                if (Session["viewAgreementId"] != null)
                 {
-                    Session[Schedule_List] = null;
-                    if (_agreementId != -1)
+                    string selectedAgreementId = Session["viewAgreementId"].ToString();
+                    long.TryParse(selectedAgreementId, out _agreementId);
+                }
+                if (!IsPostBack)
+                {
+                    PopulateUI();
+                    if (Request.QueryString["Child"] == "1")
                     {
-                        PopulateAgreementUIById(_agreementId);
-                        PopulateScheduleUIById(_agreementId);
+                        Session[Schedule_List] = null;
+                        if (_agreementId != -1)
+                        {
+                            PopulateAgreementUIById(_agreementId);
+                            PopulateScheduleUIById(_agreementId);
+                        }
                     }
+                    else
+                    {
+                        Session[Schedule_List] = null;
+                        grdSchedules.ClearDataSource();
+                        grdSchedules.DataSource = new List<AgreementSchedule>();
+                        grdSchedules.DataBind();
+                    }
+
                 }
-                else
-                {
-                    Session[Schedule_List] = null;
-                    grdSchedules.ClearDataSource();
-                    grdSchedules.DataSource = new List<AgreementSchedule>();
-                    grdSchedules.DataBind();
-                }
+                //wddOffer.Enabled = chkOfferr.Checked;
+                // ddlOffers.Enabled = chkOfferr.Checked;
 
             }
-            //wddOffer.Enabled = chkOfferr.Checked;
-            // ddlOffers.Enabled = chkOfferr.Checked;
-
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         /// <summary>
         /// Populates the UI.
         /// </summary>
@@ -1072,5 +1079,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         #endregion
+
+    
     }
 }

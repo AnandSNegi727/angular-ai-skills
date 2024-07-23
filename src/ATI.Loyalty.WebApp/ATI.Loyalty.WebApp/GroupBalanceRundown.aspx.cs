@@ -230,7 +230,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     PlayerArchivalStatusDAL objPlayerArchivalStatus = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());
                     DataTable dtPlayerArchivalStatus = objPlayerArchivalStatus.FetchPlayerArchivalStatus(PlayerId);
-                    if ((dtPlayerArchivalStatus?.Rows?.Count ?? 0) > 0)
+                    if (dtPlayerArchivalStatus != null && (dtPlayerArchivalStatus?.Rows?.Count ?? 0) > 0)
                     {
                         Archived = String.IsNullOrEmpty(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString()) ? false : Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString());
                     }
@@ -996,7 +996,7 @@ namespace ATI.Loyalty.WebApp
 
             (_transactionID, _transactionAmount) = transactionDAL.GetTransactionToVoid(GroupTransactionId, null);
             if (_transactionID > 0)
-                voidDescription= voidDescription + " "+ bucketvoidMsg;
+                voidDescription = voidDescription + " " + bucketvoidMsg;
 
             lblCompDesc.Text = voidDescription;
 
@@ -1112,7 +1112,7 @@ namespace ATI.Loyalty.WebApp
 
                 (bool isSuccess, string message, _) = BucketApiHandler.ApiAccess.VoidComp(groupvoidComp);
 
-          
+
                 if (_transactionID > 0)
                 {
                     var voidcomp = new CompIssueReversal()

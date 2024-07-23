@@ -21,6 +21,7 @@ using ATI.Loyalty.WebApp.Entity;
 using EBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using Label = System.Web.UI.WebControls.Label;
 using TextBox = System.Web.UI.WebControls.TextBox;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -138,51 +139,47 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (Session["GROUPPERMISSIONS"] != null)
+                if (this.ValidatePageOnInitialization("VIEWBUCKETVIEW", "Configure Bucket View", ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                else
-                {
-                    objGroupPermission = new GroupPermissionInfo();
-                    objSessionInfo = new SessionInfo();
-                    objSessionInfo.LoginName = "TEST";
-                }
 
-                btnExtSave.Attributes.Add("onclick", " this.disabled = true; " + ClientScript.GetPostBackEventReference(btnExtSave, null) + ";");
+                    btnExtSave.Attributes.Add("onclick", " this.disabled = true; " + ClientScript.GetPostBackEventReference(btnExtSave, null) + ";");
 
-                if (!IsPostBack)
-                {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
-
-                    ddlExtStatus.SelectedValue = ACTIVE;
-                    SearchBucketView(ACTIVE, true);
-                    AddExtendedBucketsListBox();
-                    ResetExtendedBucketViewTier();
-                    EnableDisableSettings();
-
-                    if (Request["bid"] != null && int.TryParse(Request["bid"].ToString(), out int bucketViewId))
+                    if (!IsPostBack)
                     {
-                        if (bucketViewId > 0)
-                        {
-                            DisplayExtendedBucketView(bucketViewId);
-                            lstBucketView.SelectedValue = bucketViewId.ToString();
-                        }
-                    }
-                    HideAndDisplayBucketPanel(EXTENDEDBUCKETVIEW);
-                    Session["isNextTraversed"] = null;
-                }
-                SetEBPermissions();
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
 
+                        ddlExtStatus.SelectedValue = ACTIVE;
+                        SearchBucketView(ACTIVE, true);
+                        AddExtendedBucketsListBox();
+                        ResetExtendedBucketViewTier();
+                        EnableDisableSettings();
+
+                        if (Request["bid"] != null && int.TryParse(Request["bid"].ToString(), out int bucketViewId))
+                        {
+                            if (bucketViewId > 0)
+                            {
+                                DisplayExtendedBucketView(bucketViewId);
+                                lstBucketView.SelectedValue = bucketViewId.ToString();
+                            }
+                        }
+                        HideAndDisplayBucketPanel(EXTENDEDBUCKETVIEW);
+                        Session["isNextTraversed"] = null;
+                    }
+                    SetEBPermissions();
+
+                }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void btnAddBucketView_Click(object sender, EventArgs e)
         {
             ResetBucketView();

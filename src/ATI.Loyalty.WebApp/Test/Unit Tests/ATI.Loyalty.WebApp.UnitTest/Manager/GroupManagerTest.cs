@@ -6,6 +6,8 @@ using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using ATI.Loyalty.WebApp.Entity;
 using System.Collections.Generic;
+using ATI.Loyalty.WebApp.Entity.BulkApi;
+using ATI.Loyalty.Common.Shared;
 
 namespace WebApp.UnitTest.Manager
 {
@@ -301,6 +303,73 @@ namespace WebApp.UnitTest.Manager
                 Assert.AreEqual(MOQ, ex.Source);
                 Assert.AreEqual(SYSTEM_EXCEPTION, ex.GetType().ToString());
             }
+        }
+
+        [TestMethod]
+        public void Execute_InsertBulkReference_Success()
+        {
+            //Arrange
+            _dbop.Setup(fake => fake.InsertBulkReference(It.IsAny<Guid>(), It.IsAny<int>(), It.IsAny<short>(), It.IsAny<int>())).Returns(true);
+
+            //Act
+            bool success = _groupManager.InsertBulkReference(new Guid(), 1, 1, 1);
+
+            //Assert
+            Assert.AreEqual(true, success);
+        }
+
+        [TestMethod]
+        public void Execute_GetBulkOperationDetails_Success()
+        {
+            //Arrange
+            _dbop.Setup(fake => fake.GetBulkOperationDetails(It.IsAny<int>(), It.IsAny<int>())).Returns(new List<BulkOperationResponse>() { new BulkOperationResponse() 
+            { 
+                BulkID = new Guid(),
+                HttpMethod = "GET",
+                HttpStatus = 200,
+                OperationName = "Player Upload",
+                Status = 200
+            }});
+
+            //Act
+            IEnumerable<BulkOperationResponse> bulkOperationResponse = _groupManager.GetBulkOperationDetails(1, 1);
+
+            //Assert
+            Assert.IsNotNull(bulkOperationResponse);
+        }
+
+        [TestMethod]
+        public void Execute_PlayerValid_Success()
+        {
+            //Arrange
+            _dbop.Setup(fake => fake.usp_playerValid_sel(It.IsAny<long?>(), It.IsAny<string>())).Returns(new PlayerValid() { Archived = false, Dap = false, Deceased = false, Merged = false});
+
+            //Act
+            PlayerValid  playerValid = _groupManager.IsPlayerValid(1, "CX000000300");
+
+            //Assert
+            Assert.IsNotNull(playerValid);
+            Assert.IsFalse(playerValid.Dap);
+        }
+
+        [TestMethod]
+        public void Execute_GroupExists_Success()
+        {
+            //Arrange
+            DataTable tbGroups = new DataTable("Groups");
+            tbGroups.Columns.Add("Name");
+            tbGroups.Rows.Add("Group A");
+            DataSet dsGroups = new DataSet("Groups");
+            dsGroups.Tables.Add(tbGroups);
+
+            _dbop.Setup(fake => fake.IsGroupAlreadyExists(It.IsAny<string>(), It.IsAny<long>())).Returns(dsGroups);
+
+            //Act
+            DataSet groups = _groupManager.IsGroupAlreadyExists("Group A", 1);
+
+            //Assert
+            Assert.IsNotNull(groups);
+            Assert.IsTrue(groups.Tables.Count > 0);
         }
         #endregion
     }

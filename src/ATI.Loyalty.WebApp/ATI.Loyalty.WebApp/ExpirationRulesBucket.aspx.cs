@@ -21,6 +21,7 @@ using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -74,39 +75,32 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (Session["GROUPPERMISSIONS"] != null)
+               
+                if (this.ValidatePageOnInitialization("ADDEXPIRATIONRULES", "Configuration ExpirationRule", ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                else
-                {
-                    objGroupPermission = new GroupPermissionInfo();
-                    objSessionInfo = new SessionInfo();
-                    objSessionInfo.LoginName = Localize("SessionTest");
-                }
-                if (!IsPostBack)
-                {
+                    if (!IsPostBack)
+                    {
 
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
 
-                    adsgroup = Convert.ToString(Session["ADGroupList"]);
-                    sb = Convert.ToString(Session["LoginProperties"]);
-                    UserSessionManager objUserSessionManager = new UserSessionManager();
-                    _GlobalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
+                        adsgroup = Convert.ToString(Session["ADGroupList"]);
+                        sb = Convert.ToString(Session["LoginProperties"]);
+                        UserSessionManager objUserSessionManager = new UserSessionManager();
+                        _GlobalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
 
-                    BindBucketLookup();
-                    hidTabName.Value = Localize("Tab1");
-                    ddlStatus.SelectedValue = "Active";
-                    SearchExpirationRule();
-                    DisplayTab();
-                    SetNoOfDaysForMonth();
-                    BindExpirationRuleAndSchedule();
-                    BindETier();
-                    OptionVisibilityOnConditional();
+                        BindBucketLookup();
+                        hidTabName.Value = Localize("Tab1");
+                        ddlStatus.SelectedValue = "Active";
+                        SearchExpirationRule();
+                        DisplayTab();
+                        SetNoOfDaysForMonth();
+                        BindExpirationRuleAndSchedule();
+                        BindETier();
+                        OptionVisibilityOnConditional();
 
-                    //Page.Form.Enctype = "multipart/form-data";
+                        //Page.Form.Enctype = "multipart/form-data";
+                    }
                 }
             }
             catch (Exception ex)
@@ -116,6 +110,11 @@ namespace ATI.Loyalty.WebApp
             lblMessage.Text = "";
 
             System.Web.UI.ScriptManager.GetCurrent(this).RegisterPostBackControl(lbDownloadSampleXls);
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         private void BindExpirationRuleAndSchedule()

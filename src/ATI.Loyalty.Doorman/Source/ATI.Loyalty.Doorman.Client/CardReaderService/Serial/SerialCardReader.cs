@@ -1,11 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO.Ports;
 using System.Linq;
 using System.Text;
 using System.Threading;
-using System.Threading.Tasks;
 using ATI.Loyalty.Common.CardReader;
 using ATI.Loyalty.Doorman.Client.CardReaderService.Interface;
 
@@ -201,7 +199,8 @@ namespace ATI.Loyalty.Doorman.Client.CardReaderService.Serial
 
                 try
                 {
-                    CardSwiped.BeginInvoke(this, args, null, null);
+                    IAsyncResult AsyncCardSwipedResult = CardSwiped.BeginInvoke(this, args, null, null);
+                    CardSwiped.EndInvoke(AsyncCardSwipedResult);
                 }
                 catch (Exception)
                 {

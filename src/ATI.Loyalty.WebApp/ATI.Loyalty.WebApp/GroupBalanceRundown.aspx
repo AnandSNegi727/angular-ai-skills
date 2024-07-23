@@ -250,6 +250,12 @@
                             <div class="row">
                                 <asp:Panel ID="pnlVoidInfo" runat="server" Width="75%" Style="margin-left: 50px;">
                                     <table>
+                                        <caption style="display:none">Hidden fields</caption>
+                                        <tr style="display:none">
+                                            <th>
+
+                                            </th>
+                                        </tr>
                                         <tr>
                                             <td>
                                                 <input type="hidden" id="lblTransStatusType" runat="server" />

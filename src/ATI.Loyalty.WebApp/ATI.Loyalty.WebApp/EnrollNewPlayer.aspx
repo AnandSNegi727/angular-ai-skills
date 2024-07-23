@@ -20,13 +20,18 @@
 
 <asp:Content ID="contentHead" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/enroll-new-player.css" rel="stylesheet" />
+    
+   <link href="CSS/font-awesome.min.css" rel="stylesheet" type="text/css" />
+<!-- jQuery -->
+<script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
+<script type="text/javascript"  src="Themes/plugins/jquery/jquery.js"></script>
     <script type="text/javascript">
         $(document).ready(function () {
             var xPos, yPos, needScroll;
             var prm = Sys.WebForms.PageRequestManager.getInstance();
             prm.add_beginRequest(BeginRequestHandler);
             prm.add_pageLoaded(EndRequestHandler)
-
+            maskSSNNo();
             function BeginRequestHandler(sender, args) {
                 xPos = 0;
                 yPos = window.pageYOffset || document.documentElement.scrollTop;
@@ -58,6 +63,25 @@
         function printcardEnroll(printQty) {
             ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "] [] [" + printQty + "] [" + document.getElementById('<%= hdnUserName.ClientID%>').value + "]");
             setTimeout(function () { window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero(document.getElementById('<%= hidplayer.ClientID%>').value) + '&PlayerId=' + document.getElementById('<%= hdnPlayer.ClientID%>').value); }, 5000);
+        }
+
+        function maskSSNNo() {
+            var element = document.getElementById('<%= txtSSN.ClientID %>');
+            if (element != null) {
+                element.type = 'password';
+                $('#open').click(function () {
+                    //Change the attribute to text
+                    $('#open').hide();
+                    $('#close').show();
+                    element.type = 'text';
+                });
+                $('#close').click(function () {
+                    //Change the attribute to password
+                    $('#close').hide();
+                    $('#open').show();
+                    element.type = 'password';
+                });
+            }
         }
 
         //We have same method inside Utility.js file, but that was not working for this page so added same code here 
@@ -115,6 +139,7 @@
         function OnBlur(Ctrl, defaultText) {
             if (document.getElementById(Ctrl).value == "") {
                 document.getElementById(Ctrl).value = defaultText;
+                document.getElementById(Ctrl).type = "text";
             }
             else {
                 if (document.getElementById(Ctrl).value.length == 3 || document.getElementById(Ctrl).value.length == 6) {
@@ -126,6 +151,7 @@
         function OnMouseUp(Ctrl, defaultText) {
             if (document.getElementById(Ctrl).value == defaultText) {
                 document.getElementById(Ctrl).value = "";
+                document.getElementById(Ctrl).type = "password";
             } else {
                 if (document.getElementById(Ctrl).value.length == 3 || document.getElementById(Ctrl).value.length == 6) {
                     document.getElementById(Ctrl).value = document.getElementById(Ctrl).value + "-";
@@ -299,6 +325,15 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             }
         }
 
+
+        function resetPrefferdId(controlID,prefferedradioButtonId) {
+            var prefferedId = document.querySelector('#hdnSelectedPrefferedTypeId').value;
+            var elementId = document.querySelector(`[selected='selected'][value='${prefferedId}']`).parentElement.id;
+            var radioButtonId = elementId.replace(controlID, prefferedradioButtonId);
+            var radioButton = document.getElementById(radioButtonId);
+            radioButton.checked = true;
+        }
+
     </script>
 </asp:Content>
 <asp:Content ID="contentBody" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -315,7 +350,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             <asp:HiddenField ID="YPos" Value="0" runat="server" />
             <asp:HiddenField runat="server" ID="hdnCurrentElement" />
             <asp:HiddenField ID="hdnPanelEdit" Value="" runat="server"></asp:HiddenField>
-            <asp:HiddenField ID="hdnUserName" Value="" runat="server"></asp:HiddenField>
+            <asp:HiddenField ID="hdnUserName" Value="" runat="server"></asp:HiddenField>            
+            
 
             <asp:HiddenField ID="duplicateFirstName" ClientIDMode="Static" Value="" runat="server" />
             <asp:HiddenField ID="duplicateLastName" ClientIDMode="Static" Value="" runat="server" />
@@ -328,8 +364,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             <asp:HiddenField ID="hdnImagease64" ClientIDMode="Static" runat="server"></asp:HiddenField>
             <asp:HiddenField ID="ServiceURL" Value="" runat="server" />
             <asp:HiddenField ID="hdnCardScanRescan" Value="" runat="server" />
-            <asp:HiddenField ID="hdnCardImageCapture" Value="" runat="server" />
-
+            <asp:HiddenField ID="hdnCardImageCapture" Value="" runat="server" />       
+            <asp:HiddenField ID="hdnSelectedPrefferedTypeId" ClientIDMode="Static" Value="" runat="server" />
             <asp:LinkButton ID="hdnLinkButton" runat="server" ClientIDMode="Static" OnClick="hdnLinkButton_Click" Style="display: none;"></asp:LinkButton>
 
             <div class="row" id="dvScroll">
@@ -415,7 +451,13 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                                         <div class="col-sm-9">
                                                             <div class="row">
                                                                 <div class="col-6">
-                                                                    <asp:TextBox runat="server" ID="txtSSN" Text="XXX-XX-XXXX" onkeydown="OnChange(this.id, event);" onmouseup="OnMouseUp(this.id,'XXX-XX-XXXX');" onblur="OnBlur(this.id,'XXX-XX-XXXX');" MaxLength="11" CssClass="W250 form-control form-control-sm" />
+                                                                    <asp:TextBox runat="server" ID="txtSSN" Text="XXX-XX-XXXX" onkeydown="OnChange(this.id, event);"                                                                          
+                                                                    onmouseup="OnMouseUp(this.id,'XXX-XX-XXXX');" onblur="OnBlur(this.id,'XXX-XX-XXXX');" 
+                                                                        MaxLength="11" CssClass="W250 form-control form-control-sm"/>
+                                                                    <span id ="spanOpenIcon" runat="server">
+                                                                        <i id="open" class="fa fa-eye" style="margin-top: -23px;margin-left:-23px;cursor:pointer" title="show" onclick="maskSSNNo()"></i>
+                                                                        <i id="close" class="fa fa-eye-slash" style="margin-top: -23px;margin-left:-23px; display:none; cursor:pointer" title="hide" onclick="maskSSNNo()"></i>
+                                                                    </span>
                                                                     <br />
                                                                     <asp:CheckBox AutoPostBack="True" runat="server" ID="chkNonUsCitizen" Text="Non-US Citizen" OnCheckedChanged="chkNonUsCitizen_CheckedChanged" onchange="ShowProgress('page-spinner');" />
                                                                 </div>
@@ -451,6 +493,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                     <div class="card" id="pnlTelephoneCard" runat="server">
                                         <div class="card-body">
                                             <asp:Panel runat="server" ID="pnlTelephone" CssClass="clear divTelephone">
+                                                
                                             </asp:Panel>
                                         </div>
                                         <div class="card-footer text-right">
@@ -592,7 +635,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 <asp:HiddenField runat="server" ID="hidkey" />
                 <asp:HiddenField runat="server" ID="hidplayer" />
                 <asp:HiddenField runat="server" ID="hidScanDataKey" />
-                <asp:Button runat="server" CssClass="displayNone" ID="btnDelete" OnClick="btnDelete_Click" />
+                <asp:Button runat="server" CssClass="displayNone" ID="btnDelete" OnClick="btnDelete_Click"/>
             </div>
 
             <div class="ig-dialog openpopup" id="PopUpEnrollDiv" runat="server" style="overflow: auto;">
@@ -834,8 +877,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
             <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
             <script type="text/javascript" src="Themes/plugins/inputmask/jquery.inputmask.min.js"></script>
-            <script type="text/ecmascript">                
-
+            <script type="text/ecmascript">  
+               
                 function ShowPrintCardPopup(title) {
                     $("#divPrintCard .modal-title").html(title);
                     $("#divPrintCard").modal({ backdrop: 'static', keyboard: false });
@@ -941,6 +984,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     document.getElementById('<%=hdnDeleteClick.ClientID%>').value = true;
                     var argument = controlName + ',' + controlId + ',' + id;
                     __doPostBack("<%= btnDelete.ClientID %>", argument);
+                  
                 }
 
                 function EnrollmentChange(self) {
@@ -1273,7 +1317,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                         }
                     });
                 }
-
+                
             </script>
         </ContentTemplate>
 

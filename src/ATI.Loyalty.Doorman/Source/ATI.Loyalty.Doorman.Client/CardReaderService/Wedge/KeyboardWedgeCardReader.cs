@@ -11,7 +11,7 @@ using System.Windows.Controls;
 
 namespace ATI.Loyalty.Doorman.Client.CardReaderService.Wedge
 {
-    public class KeyboardWedgeCardReader : ICardReader
+    public class KeyboardWedgeCardReader : ICardReader,IDisposable
     {
         public event CardSwipedHandler CardSwiped;
         private delegate void SetFocusDelegate();

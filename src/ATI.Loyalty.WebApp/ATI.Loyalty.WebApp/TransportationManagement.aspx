@@ -1,5 +1,6 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
     CodeBehind="TransportationManagement.aspx.cs" Inherits="ATI.Loyalty.WebApp.TransportationManagement" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="DashBoardContent" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
@@ -233,4 +234,6 @@
             </ContentTemplate>
         </asp:UpdatePanel>
     </div>
+    <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

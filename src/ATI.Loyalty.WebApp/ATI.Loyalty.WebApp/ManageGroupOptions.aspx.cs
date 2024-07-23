@@ -431,7 +431,7 @@ namespace ATI.Loyalty.WebApp
 
                         IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
                         populateBenefits(selectedBenfits);
-                        if (selectedBenfits.Any(x => x.BenefitID == 4))
+                        if (selectedBenfits.Any(x => x.BenefitID == Benefits?.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(),StringComparison.OrdinalIgnoreCase)).BenefitID ))
                             rewardMatrixStatus(selectedBenfits);
                         DisableNonConfigurableControls();
                     }
@@ -813,7 +813,7 @@ namespace ATI.Loyalty.WebApp
             else if (AddBenefitPermission)
                 btnRewardsMatrix.Enabled = true;
 
-            var data = groupBenefits.Where(x => x.BenefitID == 4).Select(x => new { x.GroupBenefitID, x.IsConfigured }).FirstOrDefault();
+            var data = groupBenefits.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID ).Select(x => new { x.GroupBenefitID, x.IsConfigured }).FirstOrDefault();
             this.RewardMatrixGroupBenefitID = data.GroupBenefitID;
             LblRewardMatrixStatus.CssClass = data.IsConfigured == false ? LblRewardMatrixStatus.CssClass.Replace("btn-circle btn-sm bg-green ml-3", "btn-circle btn-sm bg-danger ml-3")
                 : LblRewardMatrixStatus.CssClass.Replace("btn-circle btn-sm bg-danger ml-3", "btn-circle btn-sm bg-green ml-3");
@@ -1743,7 +1743,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnRewardsMatrix_Click(object sender, EventArgs e)
         {
             IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-            var data = selectedBenfits.Where(x => x.BenefitID == 4).Select(x => new { x.GroupBenefitID }).FirstOrDefault();
+            var data = selectedBenfits.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID ).Select(x => new { x.GroupBenefitID }).FirstOrDefault();
 
             if (this.RewardMatrixConfiguration.IsNullOrEmpty())
             {
@@ -1859,9 +1859,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].ToolTip = e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].Text;
                 e.Row.Cells[(int)TransportationRowIndex.VendorName].Text = e.Row.Cells[(int)TransportationRowIndex.VendorName].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.VendorName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.VendorName].Text;
                 e.Row.Cells[(int)TransportationRowIndex.Notes].ToolTip = e.Row.Cells[(int)TransportationRowIndex.Notes].Text;
-                e.Row.Cells[(int)TransportationRowIndex.Notes].Text = e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.Notes].Text;
-                e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text;
-                e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text;
+                e.Row.Cells[(int)TransportationRowIndex.Notes].Text = e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.Notes].Text;             
                 TotalCost += Convert.ToDecimal(e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text);
             }
 
@@ -3071,7 +3069,7 @@ namespace ATI.Loyalty.WebApp
 
             GroupRewardMatrixMerge groupRewardMatrixMerge = new GroupRewardMatrixMerge();
             groupRewardMatrixMerge.GroupMasterID = group.GroupMasterID;
-            groupRewardMatrixMerge.BenefitID = 4;
+            groupRewardMatrixMerge.BenefitID = Benefits.FirstOrDefault(x=>x.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID ;
             groupRewardMatrixMerge.GroupBenefitID = RewardMatrixGroupBenefitID == 0 ? (int?)null : RewardMatrixGroupBenefitID;
             groupRewardMatrixMerge.BenefitDateTime = DateTimeOffset.Now;
 
@@ -3893,7 +3891,7 @@ namespace ATI.Loyalty.WebApp
                 BindEvents();
                 lblEventBlockError.Text = String.Empty;
                 IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-                selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == 8).ToList();
+                selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.EventBlock.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID ).ToList();
                 List<EventBlockDetailsEntity> detailsEntity = new List<EventBlockDetailsEntity>();
                 if (selectedBenfits?.Any() == true && selectedBenfits?.Any(x => x.OtherBenefitTypeID.HasValue == true) == true)
                 {
@@ -4027,15 +4025,7 @@ namespace ATI.Loyalty.WebApp
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                e.Row.Cells[(int)TransportationManagementRowIndex.ID].Visible = false;
-                e.Row.Cells[(int)TransportationManagementRowIndex.StartDate].Text = e.Row.Cells[(int)TransportationManagementRowIndex.StartDate].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.EndDate].Text = e.Row.Cells[(int)TransportationManagementRowIndex.EndDate].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.Confirm].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Confirm].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.Status].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Status].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.Agreement].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Agreement].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.Schedule].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Schedule].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.Manifest].Text = e.Row.Cells[(int)TransportationManagementRowIndex.Manifest].Text;
-                e.Row.Cells[(int)TransportationManagementRowIndex.ID].Text = e.Row.Cells[(int)TransportationManagementRowIndex.ID].Text;
+                e.Row.Cells[(int)TransportationManagementRowIndex.ID].Visible = false;               
                 e.Row.Cells[(int)TransportationManagementRowIndex.Active].Visible = false;
                 CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
                 chkActive.Checked = TourIdsToAdd != null && TourIdsToAdd.Contains(Convert.ToInt32(e.Row.Cells[(int)TransportationManagementRowIndex.ID].Text));

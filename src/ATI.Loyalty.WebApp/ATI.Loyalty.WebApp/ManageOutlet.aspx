@@ -2,6 +2,7 @@
     CodeBehind="ManageOutlet.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageOutlet" %>
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
 <asp:Content ID="ManageOutletType" ContentPlaceHolderID="head" runat="server">
+    <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
     <link href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
     <link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
@@ -324,6 +325,7 @@
             $('#ViewWarningModal').modal('hide');
         };
     </script>
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
 </asp:Content>
 

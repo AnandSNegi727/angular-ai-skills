@@ -5,14 +5,18 @@ using BUSINESS.DAL;
 using Infragistics.Web.UI.GridControls;
 using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.Framework.Data;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class Agreements : System.Web.UI.Page
+    public partial class Agreements : BasePage
     {
 
         #region Private Variables
         private GroupPermissionInfo groupPermission = null;
+        SessionInfo objSessionInfo;
+
         #endregion
 
         #region Protected Methods
@@ -29,22 +33,32 @@ namespace ATI.Loyalty.WebApp
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
 
-            if (groupPermission != null && groupPermission.TM_MANAGEAGREEMENT)
-            {
-                if (IsPostBack == false)
-                {
-                    btnAddAgreement.Visible = groupPermission.TM_ADDAGREEMENT;
-                    BindGrid();
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
-                    lnkActive_Click(null, null);
 
-                    ViewState["Filter"] = "lnkActive";
-                }    
-            }
-            else
+            if (this.ValidatePageOnInitialization("TM_VIEWAGREEMENT", "Add Agreement", ref objSessionInfo, ref groupPermission, CommonPopup))
+
             {
-                Response.Redirect("Error.aspx");
+                if (groupPermission != null && groupPermission.TM_MANAGEAGREEMENT)
+                {
+                    if (IsPostBack == false)
+                    {
+                        btnAddAgreement.Visible = groupPermission.TM_ADDAGREEMENT;
+                        BindGrid();
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
+                        lnkActive_Click(null, null);
+
+                        ViewState["Filter"] = "lnkActive";
+                    }
+                }
+                else
+                {
+                    Response.Redirect("Error.aspx");
+                }
             }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         /// <summary>

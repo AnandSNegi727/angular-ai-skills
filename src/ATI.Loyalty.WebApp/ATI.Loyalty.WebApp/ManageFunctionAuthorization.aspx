@@ -2,6 +2,8 @@
 
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc1" %>
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagPrefix="uc1" TagName="ucMessage" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
+
 <asp:Content ID="manageFunctionAuth" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" language="javascript">
         function OnCheckChanged(checkBox) {
@@ -219,4 +221,6 @@
             <asp:HiddenField ID="hdnActiveMenu" Value="Function" runat="server" />
         </ContentTemplate>
     </asp:UpdatePanel>
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

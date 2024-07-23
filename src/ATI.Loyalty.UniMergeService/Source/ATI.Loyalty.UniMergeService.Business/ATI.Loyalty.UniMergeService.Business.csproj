@@ -8,13 +8,14 @@
 
   <ItemGroup>
     <PackageReference Include="Ati.Buckets.Gateway.Client" Version="3.0.0-5" />
-    <PackageReference Include="ATI.Loyalty.Common" Version="1.0.0-34-Daily" />
-    <PackageReference Include="ATI.Loyalty.Common.Bus" Version="3.0.0-6" />
-    <PackageReference Include="ATI.Loyalty.Common.Business" Version="1.0.0-112-Daily" />
-    <PackageReference Include="ATI.Loyalty.Common.Data2" Version="1.0.0-107-Daily" />
-    <PackageReference Include="ATI.Loyalty.Models" Version="1.0.0-227-Daily" />	
-	<PackageReference Include="ATI.Loyalty.API.Common" Version="1.0.0-102-Daily" />	
-	<PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="1.0.0-28-Daily" />
+    <PackageReference Include="ATI.Loyalty.Common" Version="4.0.0-2" />
+    <PackageReference Include="ATI.Loyalty.Common.Bus" Version="4.0.0-2" />
+    <PackageReference Include="ATI.Loyalty.Common.Business" Version="4.0.0-2" />
+    <PackageReference Include="ATI.Loyalty.Common.Data2" Version="4.0.0-2" />
+    <PackageReference Include="ATI.Loyalty.Models" Version="4.0.0-2" />	
+	<PackageReference Include="ATI.Loyalty.API.Common" Version="4.0.0-2" />	
+	<PackageReference Include="ATI.Loyalty.Shared" Version="4.0.0-2" />	
+	<PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="4.0.0-2" />
   </ItemGroup>
 
   <ItemGroup>       

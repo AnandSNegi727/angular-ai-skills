@@ -1,8 +1,0 @@
-<div>
-  <at-file-uploader id="ate-fileuploader-config" [config]="fileUploaderConfig" (handleEvents)="handleFileUploaderEvents($event)">
-  </at-file-uploader>
-  <mat-spinner class="loading-indicator" id="spinner" *ngIf="isFileUploading"></mat-spinner>
-
-  <at-button type="raised" color="primary" (handleClick)="getComps()" id="btnGetComps">{{getCompButtonName}}</at-button>
-</div>
-  

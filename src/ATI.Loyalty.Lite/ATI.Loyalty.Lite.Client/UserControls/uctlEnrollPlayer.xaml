@@ -173,8 +173,23 @@
                                             <ColumnDefinition Width="240"/>
                                         </Grid.ColumnDefinitions>
                                         <Label Name="labelSocialSecurityNumber" Grid.Row="0" Grid.Column="0" Content="Social Security #" HorizontalAlignment="Right" VerticalAlignment="Center" ></Label>
-                                        <TextBox Name="txtSocialSecurity" Grid.Row="0" Grid.Column="1" MaxLength="11" Height="25" Width="225"  HorizontalAlignment="Left" VerticalAlignment="Center" PreviewTextInput="SSNText_AllowDigits" LostFocus="SSNText_LostFocus" TextChanged="SSN_TextChanged" GotFocus="SSN_TextGotFocus">
+                                        <TextBox Name="txtSocialSecurity" Grid.Row="0" Grid.Column="1" MaxLength="11" Height="25" Width="225"  HorizontalAlignment="Left" 
+                                                 VerticalAlignment="Center" PreviewTextInput="SSNText_AllowDigits" LostFocus="SSNText_LostFocus" TextChanged="SSN_TextChanged" 
+                                                 GotFocus="SSN_TextGotFocus">
                                         </TextBox>
+                                        <PasswordBox Name="PasswordTextBox" Grid.Row="0" Grid.Column="1" MaxLength="9" Height="25" Width="225"  HorizontalAlignment="Left" PasswordChar="*"
+                                                 VerticalAlignment="Center" PreviewTextInput="SSNText_AllowDigits" LostFocus="SSNText_LostFocus" PasswordChanged="PasswordTextBox_PasswordChanged">
+                                        </PasswordBox>
+                                        <Button Name="btnOpenSSN" Width="20" Margin="0,2,-223,3" HorizontalAlignment="Right" ToolTip="show" Click="btnOpenSSN_Click">
+                                            <Button.Background>
+                                                <ImageBrush Stretch="UniformToFill"  ImageSource="/ATI.Loyalty.Lite.Client;component/Images/view-icon.png"></ImageBrush>
+                                            </Button.Background>
+                                        </Button>
+                                        <Button Name="btnCloseSSN" Width="20" Margin="0,2,-223,3" HorizontalAlignment="Right" ToolTip="hide" Click="btnCloseSSN_Click">
+                                            <Button.Background>
+                                                <ImageBrush Stretch="UniformToFill"  ImageSource="/ATI.Loyalty.Lite.Client;component/Images/view-icon_slash.png"></ImageBrush>
+                                            </Button.Background>
+                                        </Button>
                                         <Label Name="lblSocialSecurityRequired" Grid.Row="0" Grid.Column="2" Visibility="Collapsed" Content="Required" FontWeight="Bold" Foreground="#ff0000" HorizontalAlignment="Left" VerticalAlignment="Center"></Label>
                                         <CheckBox Name="chkNonUsCitizen"  Grid.Row="2" Grid.Column="1"  HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,15,0,0" IsChecked="False" Content="Non-US Citizen" Checked="chkNonUsCitizen_Checked" Unchecked="chkNonUsCitizen_Unchecked"/>
                                     </Grid>                                    

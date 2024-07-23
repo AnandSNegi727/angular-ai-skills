@@ -11,6 +11,7 @@ using BUSINESS;
 using System.Reflection;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Resources;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -127,64 +128,65 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
 
-            if (Session[GROUP_PERMISSIONS] != null)
+            
+            if (this.ValidatePageOnInitialization("FNCOMPINGGROUPPERMISSIONS", "Comping Group Permission", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
-                objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
-            }
-            else
-            {
-                Response.Redirect(LOGIN_PAGE);
-            }
-            if (!IsPostBack)
-            {
-                try
+                if (!IsPostBack)
                 {
-                    if (objSessionInfo != null)
+                    try
                     {
-                        Session[PLAYERID] = null;
-                        AccessControlManager objaccesscontrolmanager = new AccessControlManager();
-                        DataSet dsADUserGroups = null;
-                        if (objSessionInfo.GlobalPrivilege == false)
+                        if (objSessionInfo != null)
                         {
-                            StringBuilder sb = (StringBuilder)Session[LOGIN_PROPERTIES];
-                            dsADUserGroups = objaccesscontrolmanager.getActiveDirectoryGroupsByPropIdList(sb.ToString());
-                            if (objSessionInfo.lstActiveDirGrpInfo != null)
+                            Session[PLAYERID] = null;
+                            AccessControlManager objaccesscontrolmanager = new AccessControlManager();
+                            DataSet dsADUserGroups = null;
+                            if (objSessionInfo.GlobalPrivilege == false)
                             {
-                                ddlUsergrp.DataSource = objSessionInfo.lstActiveDirGrpInfo;
+                                StringBuilder sb = (StringBuilder)Session[LOGIN_PROPERTIES];
+                                dsADUserGroups = objaccesscontrolmanager.getActiveDirectoryGroupsByPropIdList(sb.ToString());
+                                if (objSessionInfo.lstActiveDirGrpInfo != null)
+                                {
+                                    ddlUsergrp.DataSource = objSessionInfo.lstActiveDirGrpInfo;
+                                }
                             }
+                            else
+                            {
+                                dsADUserGroups = objaccesscontrolmanager.getActiveDirectoryGroups();
+                            }
+                            ddlUsergrp.DataSource = dsADUserGroups;
+                            ddlUsergrp.DataTextField = ADGROUP_NAME;
+                            ddlUsergrp.DataValueField = ADGROUP_ID;
+                            ddlUsergrp.DataBind();
                         }
-                        else
-                        {
-                            dsADUserGroups = objaccesscontrolmanager.getActiveDirectoryGroups();
-                        }
-                        ddlUsergrp.DataSource = dsADUserGroups;
-                        ddlUsergrp.DataTextField = ADGROUP_NAME;
-                        ddlUsergrp.DataValueField = ADGROUP_ID;
-                        ddlUsergrp.DataBind();
+
+                        btnTier.Visible = objGroupPermission.FNTIERADJUSTLIMIT;
+                        btnComp.Visible = objGroupPermission.FNCOMPINGGROUPPERMISSIONS;
+                        btnBucket.Visible = objGroupPermission.FNBUCKETADJUSTLIMIT;
+                        wdwConfirm.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+                        hidValueChanged.Value = ZERO;
+                        if (objGroupPermission.FNCOMPINGGROUPPERMISSIONS) btnComp_Click(null, null);
+                        else if (objGroupPermission.FNBUCKETADJUSTLIMIT) btnBucket_Click(null, null);
+                        else if (objGroupPermission.FNTIERADJUSTLIMIT) btnTier_Click(null, null);
+                        else Response.Redirect(HOME_PAGE);
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog(Resource.PAGE_LOAD, Resource.COMPING_GROUP_PERMISSIONS, ex.Message);
                     }
 
-                    btnTier.Visible = objGroupPermission.FNTIERADJUSTLIMIT;
-                    btnComp.Visible = objGroupPermission.FNCOMPINGGROUPPERMISSIONS;
-                    btnBucket.Visible = objGroupPermission.FNBUCKETADJUSTLIMIT;
-                    wdwConfirm.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
-                    hidValueChanged.Value = ZERO;
-                    if (objGroupPermission.FNCOMPINGGROUPPERMISSIONS) btnComp_Click(null, null);
-                    else if (objGroupPermission.FNBUCKETADJUSTLIMIT) btnBucket_Click(null, null);
-                    else if (objGroupPermission.FNTIERADJUSTLIMIT) btnTier_Click(null, null);
-                    else Response.Redirect(HOME_PAGE);
                 }
-                catch (Exception ex)
-                {
-                    ErrorLoggerDAL.ErrorLog(Resource.PAGE_LOAD, Resource.COMPING_GROUP_PERMISSIONS, ex.Message);
-                }
-
             }
             lblTierLimitMsg.Text = string.Empty;
             lblCompLimitMsg.Text = string.Empty;            
             lblMessageAdjustmentLimit.Text = string.Empty;
             txtFilterGrid.Text = string.Empty;
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
 
         #region Tier
         /// <summary>
