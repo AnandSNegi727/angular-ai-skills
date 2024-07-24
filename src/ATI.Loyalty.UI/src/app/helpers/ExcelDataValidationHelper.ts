@@ -114,6 +114,9 @@ export class ExcelDataValidationHelper {
       if (x.key === 'Outlet Name') {
         x.width = 25;
       }
+      if (x.key === 'Trip Events') {
+        x.width = 85;
+      }
     });
 
     if (worksheet.name === Configuiconstant.CONFIGUREENROLLMENTOTHER || worksheet.name === Configuiconstant.CONFIGUREENROLLMENTOTHER + '(E)') {
@@ -472,6 +475,11 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Trip Description', 'between');
   }
 
+  addvalidationintripstartsheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Trip Name', 'between');
+    this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Trip Type', 'between');
+  }
+
   AddvalidationInProgramSubTypeSheet(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Name', 'between');
   }
@@ -530,6 +538,16 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'Rule Description', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'date', this.GetDateFormula(), 'From Date should be in MM/dd/yyyy format', 'FromDate', 'between');
     this.ApplyDataValidation(worksheet, 'date', this.GetDateFormula(), 'To Date should be in MM/dd/yyyy format', 'ToDate', 'between');
+  }
+
+  AddValidationInTripConfigSheet(worksheet: Excel.Worksheet) {
+    this.addvalidationforactivecolumn(worksheet);
+    this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Max # of days');
+    this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Inactivity Days');
+    this.ApplyDataValidation(worksheet, 'whole', this.GetDcompDecimal(), "Invalid input", 'Sort Order');
+    this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'Trip Name', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'Trip Description', 'lessThanOrEqual');
+    this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'Trip Type', 'lessThanOrEqual');
   }
 
   private GetTrueFalseFormula(): any[] {

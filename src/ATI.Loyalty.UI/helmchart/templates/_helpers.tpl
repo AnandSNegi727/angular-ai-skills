@@ -48,7 +48,7 @@ Selector labels
 {{- define "loyaltyui.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "loyaltyui.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
-app.kubernetes.io/part-of: "licensing"
+app.kubernetes.io/part-of: "loyalty"
 {{- end }}
 
 {{/*

@@ -63,7 +63,9 @@ export const Configuiconstant =
   TRIPTYPESHEETNAME: 'Trip Type',
   TRIPPROPERTYGROUPSHEETNAME: 'Trip Property Groups',
   TRIPCRITERAISHEETNAME: 'Trip Criteria',
+  TRIPSTARTSHEETNAME: 'Trip Start',
   ACTIONCOLNAME: 'Action',
   TIERIDCOLUMN:'Tier Id',
-  REWARDRULE:'Reward Rule'
+  REWARDRULE:'Reward Rule',
+  TRIP: 'Trip',
 }
