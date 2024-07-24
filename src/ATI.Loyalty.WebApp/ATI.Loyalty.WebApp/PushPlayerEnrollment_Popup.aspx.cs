@@ -49,7 +49,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (this.ValidatePageOnInitialization("PUSHPLAYERENROLLMT", "PUSH PLAYER ENROLLMENT", ref objSessionInfo, ref objGroupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("PUSHPLAYERENROLLMT", "PUSH ENROLLMENT TO PROPERTY", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
                 Session["PlayerDashBoard"] = 1;
                 if (Session["UserSessionData"] == null)
