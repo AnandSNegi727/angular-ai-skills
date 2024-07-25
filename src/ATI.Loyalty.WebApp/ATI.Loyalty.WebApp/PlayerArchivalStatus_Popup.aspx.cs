@@ -187,9 +187,8 @@ namespace ATI.Loyalty.WebApp
         }
         protected void Page_Load(object sender, EventArgs e)
         {
-            //TODO: Uncomment this line when Archival Menu hide from Player Functions tab
-            //if (this.ValidatePageOnInitialization("ARCHIVEPLAYER,DONOTARCHIVE", "PLAYER ARCHIVAL STATUS", ref objSessionInfo, ref objGroupPermission, CommonPopup))
-            //{
+            if (this.ValidatePageOnInitialization("ARCHIVEPLAYER,DONOTARCHIVE", "PLAYER ARCHIVAL STATUS", ref objSessionInfo, ref objGroupPermission, CommonPopup))
+            {
                 playerId = Convert.ToInt64(Session[PLAYER_ID]);
                 OverrideDAL overridedal = new OverrideDAL();
                 OverRideType overRideType = OverRideType.ManualPlayerArchive;
@@ -265,7 +264,7 @@ namespace ATI.Loyalty.WebApp
                         BindReasonDropDown();
                     }
                 }
-            //}
+            }
         }
 
         protected void btnArchivePlayer_Click(object sender, EventArgs e)
