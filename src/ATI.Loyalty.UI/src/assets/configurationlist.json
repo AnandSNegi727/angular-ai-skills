@@ -1933,6 +1933,51 @@
               "key": "Error"
             }
           ]
+        },
+        {
+          "sheetname": "Trip Criteria",
+          "order": 1,
+          "apiurl": "/loyalty.backendapi/api/v1/TripCriteria/GetAllTripCriteriaForAutoConfig",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Trip Name",
+              "key": "Trip Name"
+
+            },
+            {
+              "header": "Trip Description",
+              "key": "Trip Description"
+            },
+            {
+              "header": "Trip Type",
+              "key": "Trip Type"
+            },
+            {
+              "header": "Country",
+              "key": "Country"
+            },
+            {
+              "header": "State/Province",
+              "key": "State/Province"
+            },
+            {
+              "header": "City",
+              "key": "City"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
       ]
     },

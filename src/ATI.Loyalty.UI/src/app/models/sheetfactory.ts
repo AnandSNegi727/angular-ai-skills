@@ -40,7 +40,8 @@ import { TripType } from "../configurationsheet/triptype";
 import { Rewardrule } from "../configurationsheet/rewardrule";
 import { TripStart } from "../configurationsheet/tripstart";
 import { ManageTripDefinition } from "../configurationsheet/manage-trip-definition";
-import { TripPropertyGroups } from "../configurationsheet/tripPropertyGroups"
+import { TripPropertyGroups } from "../configurationsheet/tripPropertyGroups";
+import { TripCriteria } from "../configurationsheet/tripcriteria";
 
 
 export class Sheetfactory {
@@ -160,6 +161,9 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.TRIPPROPERTYGROUPSHEETNAME) {
       return new TripPropertyGroups();
+    }
+    else if (sheetname === Configuiconstant.TRIPCRITERIASHEETNAME) {
+      return new TripCriteria();
     }
     else if (sheetname === Configuiconstant.GAMETYPESHEETNAME) {
       return new GameTypeSheet();
