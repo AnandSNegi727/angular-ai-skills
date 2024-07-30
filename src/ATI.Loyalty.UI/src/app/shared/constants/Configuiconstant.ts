@@ -62,7 +62,7 @@ export const Configuiconstant =
   MANAGETRIPCONCATENATESHEETNAME: 'Manage Trip Definition',
   TRIPTYPESHEETNAME: 'Trip Type',
   TRIPPROPERTYGROUPSHEETNAME: 'Trip Property Groups',
-  TRIPCRITERAISHEETNAME: 'Trip Criteria',
+  TRIPCRITERIASHEETNAME: 'Trip Criteria',
   TRIPSTARTSHEETNAME: 'Trip Start',
   ACTIONCOLNAME: 'Action',
   TIERIDCOLUMN:'Tier Id',
