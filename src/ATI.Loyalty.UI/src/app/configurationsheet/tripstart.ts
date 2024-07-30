@@ -31,7 +31,7 @@ export class TripStart extends Sheet {
   AddBlankRow(worksheet: Worksheet, datajson: any): void {
     worksheet.addRows(datajson);
     worksheet.addRow({
-      Id: '', 'Add/Update': '', 'Trip Name': '', 'Trip Type': '', 'Trip Events': ''
+      Id: '', 'Add/Update': '', 'Trip Name': '', 'Trip Type': '', 'Trip Events': '','CloseAtCheckout':''
     });
     const lastRow: any = worksheet.lastRow?.number
     worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
@@ -45,7 +45,7 @@ export class TripStart extends Sheet {
   ApplyValidation(worksheet: Worksheet): void {
     this.exhelper.addvalidationintripstartsheet(worksheet);
     worksheet.eachColumnKey((x: Excel.Column) => {
-      if (x.key != 'Id') {
+      if (x.key != 'Id' && x.key != 'Trip Name' && x.key != 'Trip Type') {
         x.protection = { locked: false }
       }
     })
@@ -57,6 +57,7 @@ export class TripStart extends Sheet {
       'Trip Name': r1.Name,
       'Trip Type': r1.TripTypeName,
       'Trip Events': this.getTripEvents(r1.TripsEvents),
+      'CloseAtCheckout': r1.CloseAtCheckout,
       'Add/Update': false
     }));
   }
@@ -68,6 +69,7 @@ export class TripStart extends Sheet {
       Name: data['Trip Name'],
       TripsEvents: this.IsEmptyData(data['Trip Events']) ? [] : this.getTripEventsCollection(data['Trip Events'].toString()),
       TripTypeName: data['Trip Type'],
+      CloseAtCheckout: this.IsEmptyData(data['Trip Events']) ? false : (this.getTripEventsCollection(data['Trip Events'].toString())?.filter(x => x.TripEventName == "Check In")?.length > 0 ? data['CloseAtCheckout'] : false),
       Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
     }
     return configBody;
