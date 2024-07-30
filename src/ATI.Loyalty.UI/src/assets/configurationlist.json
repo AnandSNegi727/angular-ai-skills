@@ -1929,6 +1929,10 @@
               "key": "Trip Events"
             },
             {
+              "header": "CloseAtCheckout",
+              "key": "CloseAtCheckout"
+            },
+            {
               "header": "Error",
               "key": "Error"
             }
