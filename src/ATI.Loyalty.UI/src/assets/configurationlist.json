@@ -1936,7 +1936,7 @@
         },
         {
           "sheetname": "Trip Criteria",
-          "order": 1,
+          "order": 2,
           "apiurl": "/loyalty.backendapi/api/v1/TripCriteria/GetAllTripCriteriaForAutoConfig",
           "excelheader": [
             {

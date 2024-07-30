@@ -42,9 +42,9 @@ export class TripCriteria extends Sheet {
     }));
   }
 
-  override ProcessData(filterFirstOrderData: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest) {
-    for (let index1 = 0; index1 < filterFirstOrderData[index].Data.length; index1++) {
-      if (filterFirstOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] != '' && filterFirstOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+  override ProcessData(filterSecondOrderData: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest) {
+    for (let index1 = 0; index1 < filterSecondOrderData[index].Data.length; index1++) {
+      if (filterSecondOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] != '' && filterSecondOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
         const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.TRIPCRITERIASHEETNAME;
         let indexget = bulkData.findIndex(isLargeNumber);
         const guid = crypto.randomUUID();
@@ -53,7 +53,7 @@ export class TripCriteria extends Sheet {
         r.Headers = { 'UserId': '1' };
         r.Method = HttpMethod[HttpMethod.Post];
         r.Url = `${environment.web_api_url}${environment.web_backendeapi_url}TripCriteria`;
-        r.Body = this.getTripCriteriaBody(filterFirstOrderData[index].Data[index1], guid);
+        r.Body = this.getTripCriteriaBody(filterSecondOrderData[index].Data[index1], guid);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(r);
       } 
