@@ -7,7 +7,6 @@ import { environment } from "src/environments/environment";
 
 export class TripType extends Sheet {
   ProcessData(filterFirstOrderData: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest): void {
-    let tripTypeCollection: any[] = []
     for (let index1 = 0; index1 < filterFirstOrderData[index].Data.length; index1++) {
       if (filterFirstOrderData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
         const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.TRIPTYPESHEETNAME;
@@ -17,12 +16,12 @@ export class TripType extends Sheet {
         v1.Id = guid;
         v1.Headers = { 'UserId': '1' };
         let data = filterFirstOrderData[index].Data[index1];
-        tripTypeCollection.push({
+        let tripTypeCollection:any={
           ID: this.IsEmptyData(data.Id) ? 0 : data.Id,
           Name: this.IsEmptyData(data['Trip Type']) ? '' : data['Trip Type'].toString(),
           Description: this.IsEmptyData(data['Trip Description']) ? '' : data['Trip Description'].toString(),
           Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
-        });
+        };
         v1.Body = tripTypeCollection;
         v1.Method = filterFirstOrderData[index].Data[index1].Id !== undefined && filterFirstOrderData[index].Data[index1].Id.length != 0 ? HttpMethod[HttpMethod.Put] : HttpMethod[HttpMethod.Post];
         let urlextension: string = '';
