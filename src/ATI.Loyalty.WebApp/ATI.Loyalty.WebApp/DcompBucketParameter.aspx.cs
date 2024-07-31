@@ -300,7 +300,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 List<BucketInfo> bucketsList = BucketApiHandler.ApiAccess.GetAllExtendedBuckets().FindAll(x => x.IsPointInTime);
-                bucketsList.ForEach(x =>
+                bucketsList?.ToList().ForEach(x =>
                 {
                     if ((x.EarningEndDateTime != null || x.EarningEndDateTime != DateTime.MinValue)
                     && (x.RedeemEndDateTime != null || x.RedeemEndDateTime != DateTime.MinValue)
