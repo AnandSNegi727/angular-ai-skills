@@ -1929,8 +1929,8 @@
               "key": "Trip Events"
             },
             {
-              "header": "CloseAtCheckout",
-              "key": "CloseAtCheckout"
+              "header": "CloseTripAtCheckout",
+              "key": "CloseTripAtCheckout"
             },
             {
               "header": "Error",
