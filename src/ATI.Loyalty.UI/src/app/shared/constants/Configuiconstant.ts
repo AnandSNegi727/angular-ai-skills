@@ -68,4 +68,5 @@ export const Configuiconstant =
   TIERIDCOLUMN:'Tier Id',
   REWARDRULE:'Reward Rule',
   TRIP: 'Trip',
+  BUCKETEXPIRATIONRULE:'Bucket Expiration Rule',
 }

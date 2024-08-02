@@ -136,6 +136,9 @@ export class ExcelDataValidationHelper {
     //Increase width of some column in reward rule sheet
     this.IncreaseRewardRuleSheetColumnWidth(worksheet);
 
+    //Increase width of some column in Bucket expiration rule sheet
+    this.IncreaseBucketExpirationRuleSheetColumnWidth(worksheet);
+
     //Hiding id column in excel
     worksheet.getColumn(1).hidden = true;
 
@@ -161,6 +164,18 @@ export class ExcelDataValidationHelper {
     }
 
     this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, Configuiconstant.EXCELFIRSTCOLNAME);
+  }
+  IncreaseBucketExpirationRuleSheetColumnWidth(worksheet: Excel.Worksheet) {
+    if (worksheet.name === Configuiconstant.BUCKETEXPIRATIONRULE || worksheet.name === Configuiconstant.BUCKETEXPIRATIONRULE + '(E)') {
+      worksheet.eachColumnKey((x: Excel.Column, ind: number) => {
+        if (x.key === 'Expiration Rule Name' || x.key === 'Start/Expiration Time') {
+          x.width = 20;
+        }
+        else  if (x.key === 'Schedule Type') {
+          x.width = 16;
+        }
+      });
+    }
   }
 
   IncreaseRewardRuleSheetColumnWidth(worksheet: Excel.Worksheet) {
@@ -550,7 +565,24 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'Trip Description', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'textLength', [50], 'Max length is 50', 'Trip Type', 'lessThanOrEqual');
   }
+  AddValidationInBucketExpirationSheet(worksheet: Excel.Worksheet) {
+    this.addvalidationforactivecolumn(worksheet);
+    this.ApplyDataValidation(worksheet, 'list', this.GetExpirationRuleTpe(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Rule Type');
+    this.ApplyDataValidation(worksheet, 'list', this.GetScheduleType(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Schedule Type');
+    this.ApplyDataValidation(worksheet, 'list', this.GetRuleTimePeriod(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Time Period');
+    this.ApplyDataValidation(worksheet, 'list', this.GetScheduleMonth(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Month');
 
+    this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), "Invalid input", 'Frequency');
+    this.ApplyDataValidation(worksheet, 'whole', this.GetDecimalFormula(), "Invalid input", 'Month Day');
+
+    this.ApplyDataValidation(worksheet, 'list', ['"Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday"'], Configuiconstant.LISTDATAVALIDATIONERROR, 'Week Day');
+
+    this.ApplyDataValidation(worksheet, 'date', this.GetDateFormula(), 'Date should be in MM/dd/yyyy format', 'Expiration Date', 'between');
+    for (let index = 2; index < Configuiconstant.DEFAULTBLANKROWCOUNT; index++) {
+      worksheet.getCell('J'+index+'').numFmt='@';
+      worksheet.getCell('F'+index+'').numFmt='@';
+    }
+  }
   private GetTrueFalseFormula(): any[] {
     return ['"TRUE,FALSE"'];
   }
@@ -572,5 +604,17 @@ export class ExcelDataValidationHelper {
   }
   private GetCalculationType(): any[] {
     return ['"' + this.staticdata.CalculationType + '"'];
+  }
+  private GetExpirationRuleTpe(): any[] {
+    return ['"' + this.staticdata.ExpirationRuleType + '"'];
+  }
+  private GetScheduleType(): any[] {
+    return ['"' + this.staticdata.ScheduleType + '"'];
+  }
+  private GetRuleTimePeriod(): any[] {
+    return ['"' + this.staticdata.RuleTimePeriod + '"'];
+  }
+  private GetScheduleMonth(): any[] {
+    return ['"' + this.staticdata.ScheduleMonth + '"'];
   }
 }

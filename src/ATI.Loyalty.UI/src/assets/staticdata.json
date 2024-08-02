@@ -313,5 +313,9 @@
   "ConfigEnrollmentTypeOptionsList": "Optional,Required,Not Visible",
   "CalculationType": "Standard,Average",
   "CalculationBasis": "Local,Regional,Global",
-  "EnrollmentOtherConfigOption": "Option 1: Prompt for default # of cards to be printed.,Option 2: Prompt for user defined # of cards to be printed."
+  "EnrollmentOtherConfigOption": "Option 1: Prompt for default # of cards to be printed.,Option 2: Prompt for user defined # of cards to be printed.",
+  "ExpirationRuleType": "Fixed,Rolling,Inactivity,NumberOfTrips,Recurring",
+  "ScheduleType": "Fixed,DailyFrequency,WeeklyFrequency,MonthlyFrequency,Yearly",
+  "RuleTimePeriod": "Days,Weeks,Months,Quarters,Years",
+  "ScheduleMonth": "January,February,March,April,May,June,July,August,September,October,November,December"
 }

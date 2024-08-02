@@ -2050,6 +2050,84 @@
           "key": "Error"
         }
       ]
+    },
+    {
+      "name": "Bucket Expiration Rule",
+      "value": "Bucket Expiration Rule",
+      "sheetname": "Bucket Expiration Rule",
+      "order": 1,
+      "apiurl": "/loyalty.backendapi/api/v1/BucketExpirationRule",
+      "isSelected": false,
+      "excelheader": [
+        {
+          "header": "Id",
+          "key": "Id"
+        },
+        {
+          "header": "Add/Update",
+          "key": "Add/Update"
+        },
+        {
+          "header": "Expiration Rule Name",
+          "key": "Expiration Rule Name"
+        },
+        {
+          "header": "Bucket view",
+          "key": "Bucket view"
+        },
+        {
+          "header": "Rule Type",
+          "key": "Rule Type"
+        },
+        {
+          "header": "Value",
+          "key": "Value"
+        },
+        {
+          "header": "Time Period",
+          "key": "Time Period"
+        },
+        {
+          "header": "Schedule Type",
+          "key": "Schedule Type"
+        },
+        {
+          "header": "Expiration Date",
+          "key": "Expiration Date"
+        },
+        {
+          "header": "Start/Expiration Time",
+          "key": "Start/Expiration Time"
+        },
+        {
+          "header": "Frequency",
+          "key": "Frequency"
+        },
+        {
+          "header": "Month",
+          "key": "Month"
+        },
+        {
+          "header": "Month Day",
+          "key": "Month Day"
+        },
+        {
+          "header": "Week Day",
+          "key": "Week Day"
+        },
+        {
+          "header": "Active",
+          "key": "Active"
+        },
+        {
+          "header": "ExpirationScheduleId",
+          "key": "ExpirationScheduleId"
+        },
+        {
+          "header": "Error",
+          "key": "Error"
+        }
+      ]
     }
   ]
 }

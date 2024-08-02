@@ -10,7 +10,7 @@ export abstract class Sheet {
   abstract MapAPIResponse(datajson:any):any;
 
   IsEmptyData(val: any): boolean {
-    return (val === undefined || val == null || val.length <= 0) ? true : false;
+    return (val === undefined || val == null || val.length <= 0 ||val==0) ? true : false;
   }
   AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
     worksheet.columns = confgiList.configurations.find((x: any) => x.sheetname === sheetname).excelheader;
