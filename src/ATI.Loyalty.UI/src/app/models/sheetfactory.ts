@@ -42,6 +42,7 @@ import { TripStart } from "../configurationsheet/tripstart";
 import { ManageTripDefinition } from "../configurationsheet/manage-trip-definition";
 import { TripPropertyGroups } from "../configurationsheet/tripPropertyGroups";
 import { TripCriteria } from "../configurationsheet/tripcriteria";
+import { BucketExpirationRule } from "../configurationsheet/bucket-expiration-rule";
 
 
 export class Sheetfactory {
@@ -173,6 +174,9 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.TRIP) {
       return new ManageTripDefinition();
+    }
+    else if (sheetname === Configuiconstant.BUCKETEXPIRATIONRULE) {
+      return new BucketExpirationRule();
     }
     else {
       throw new Error('Invalid sheet type');
