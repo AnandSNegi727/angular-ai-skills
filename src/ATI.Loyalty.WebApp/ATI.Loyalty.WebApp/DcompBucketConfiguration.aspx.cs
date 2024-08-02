@@ -6,6 +6,7 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Utils;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -178,7 +179,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 pitBucketViews = pitBucketViews?.OrderBy(x => x.Name).ToList();
                 lstPitBucket.DataSource = pitBucketViews;
-                lstPitBucket.DataTextField = "Name";
+                lstPitBucket.DataTextField = "DisplayName";
                 lstPitBucket.DataValueField = "Id";
                 lstPitBucket.DataBind();
             }
@@ -193,6 +194,16 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 List<BucketInfo> bucketsList = BucketApiHandler.ApiAccess.GetAllExtendedBuckets().FindAll(x => x.IsPointInTime);
+                bucketsList?.ToList().ForEach(x =>
+                {
+                    if ((x.EarningEndDateTime != null || x.EarningEndDateTime != DateTime.MinValue)
+                    && (x.RedeemEndDateTime != null || x.RedeemEndDateTime != DateTime.MinValue)
+                    && x.EarningEndDateTime < WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"]))
+                    && x.RedeemEndDateTime < WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"])))
+                    {
+                        bucketsList.Remove(x);
+                    }
+                });
                 List<BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews();
                 List<BucketViewInfo> list = new List<BucketViewInfo>();
 
