@@ -500,7 +500,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         tripStart.CloseAtCheckout = chkCloseTrip.Checked;
                     }
-                    tripEventsList.Add(new TripEvents() { TripEventID = tripEventId,TripEventName=item.Text });
+                    tripEventsList.Add(new TripEvents() { TripEventID = tripEventId });
                 }
             }
 
