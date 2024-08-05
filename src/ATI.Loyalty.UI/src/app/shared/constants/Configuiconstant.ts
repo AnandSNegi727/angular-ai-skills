@@ -64,6 +64,7 @@ export const Configuiconstant =
   TRIPPROPERTYGROUPSHEETNAME: 'Trip Property Groups',
   TRIPCRITERIASHEETNAME: 'Trip Criteria',
   TRIPSTARTSHEETNAME: 'Trip Start',
+  PROMOEXPIRATIONRULESHEETNAME: 'Configure Promo Expiration',
   ACTIONCOLNAME: 'Action',
   TIERIDCOLUMN:'Tier Id',
   REWARDRULE:'Reward Rule',
