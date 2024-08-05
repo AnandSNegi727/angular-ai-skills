@@ -493,7 +493,11 @@ export class ExcelDataValidationHelper {
   addvalidationintripstartsheet(worksheet: Excel.Worksheet) {
     this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Trip Name', 'between');
     this.ApplyDataValidation(worksheet, 'textLength', [1, 50], 'Max 50 characters allowed', 'Trip Type', 'between');
-    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'CloseAtCheckout');
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'CloseTripAtCheckout');
+  }
+
+  addvalidationinpromoexpirationrulesheet(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'No Expiration');
   }
 
   AddvalidationInProgramSubTypeSheet(worksheet: Excel.Worksheet) {

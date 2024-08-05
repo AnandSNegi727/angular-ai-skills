@@ -69,7 +69,7 @@ export class TripStart extends Sheet {
       Name: data['Trip Name'],
       TripsEvents: this.IsEmptyData(data['Trip Events']) ? [] : this.getTripEventsCollection(data['Trip Events'].toString()),
       TripTypeName: data['Trip Type'],
-      CloseAtCheckout: this.IsEmptyData(data['Trip Events']) ? false : (this.getTripEventsCollection(data['Trip Events'].toString())?.filter(x => x.TripEventName == "Check In")?.length > 0 ? data['CloseTripAtCheckout'] : false),
+      CloseAtCheckout: data['CloseTripAtCheckout'],
       Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
     }
     return configBody;

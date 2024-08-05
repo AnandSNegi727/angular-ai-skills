@@ -2128,6 +2128,40 @@
           "key": "Error"
         }
       ]
+    },
+    {
+      "name": "Configure Promo Expiration",
+      "value": "Configure Promo Expiration",
+      "sheetname": "Configure Promo Expiration",
+      "order": 1,
+      "apiurl": "/loyalty.backendapi/api/v1/PromoExpirationRule",
+      "isSelected": false,
+      "excelheader": [
+        {
+          "header": "Id",
+          "key": "Id"
+        },
+        {
+          "header": "Add/Update",
+          "key": "Add/Update"
+        },
+        {
+          "header": "Expiration Method Name",
+          "key": "Expiration Method Name"
+        },
+        {
+          "header": "Gaming Days",
+          "key": "Gaming Days"
+        },
+        {
+          "header": "No Expiration",
+          "key": "No Expiration"
+        },
+        {
+          "header": "Error",
+          "key": "Error"
+        }
+      ]
     }
   ]
 }
