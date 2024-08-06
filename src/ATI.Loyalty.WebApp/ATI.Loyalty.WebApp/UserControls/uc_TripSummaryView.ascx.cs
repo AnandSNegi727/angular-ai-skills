@@ -1677,8 +1677,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             //Remove universal property from property to display.
             properties.RemoveAll(p => p.PropertyId == AppConstants.UniversalPropertyId);
 
-            string propCode = string.Join(", ", properties.Select(p => p.CorpProp));
-            string propName = string.Join(", ", properties.Select(p => $"{p.PropertyName}-({p.CorpProp})"));
+            string propCode = string.Join(", ", properties.Select(p => p.PropCode));
+            string propName = string.Join(", ", properties.Select(p => $"{p.PropertyName}-({p.PropCode})"));
             return (propCode, propName);
         }
 

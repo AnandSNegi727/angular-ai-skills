@@ -490,10 +490,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             properties.RemoveAll(p => p.PropertyId == AppConstants.UniversalPropertyId);
 
             var propCodes = properties.Count > 3
-                ? $" {string.Join(", ", properties.Take(3).ToList().Select(p => p.CorpProp))}..."
-                : string.Join(",  ", properties.Select(p => p.CorpProp));
+                ? $" {string.Join(", ", properties.Take(3).ToList().Select(p => p.PropCode))}..."
+                : string.Join(",  ", properties.Select(p => p.PropCode));
 
-            string propName = string.Join(", ", properties.Select(p => $"{p.PropertyName}-({p.CorpProp})"));
+            string propName = string.Join(", ", properties.Select(p => $"{p.PropertyName}-({p.PropCode})"));
             return (propCodes, propName);
         }
 
