@@ -42,6 +42,8 @@ import { TripStart } from "../configurationsheet/tripstart";
 import { ManageTripDefinition } from "../configurationsheet/manage-trip-definition";
 import { TripPropertyGroups } from "../configurationsheet/tripPropertyGroups";
 import { TripCriteria } from "../configurationsheet/tripcriteria";
+import { BucketExpirationRule } from "../configurationsheet/bucket-expiration-rule";
+import { PromoExpirationRule } from "../configurationsheet/promoexpirationrule";
 
 
 export class Sheetfactory {
@@ -159,6 +161,9 @@ export class Sheetfactory {
     else if (sheetname === Configuiconstant.TRIPSTARTSHEETNAME) {
       return new TripStart();
     }
+    else if (sheetname === Configuiconstant.PROMOEXPIRATIONRULESHEETNAME) {
+      return new PromoExpirationRule();
+    }
     else if (sheetname === Configuiconstant.TRIPPROPERTYGROUPSHEETNAME) {
       return new TripPropertyGroups();
     }
@@ -173,6 +178,9 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.TRIP) {
       return new ManageTripDefinition();
+    }
+    else if (sheetname === Configuiconstant.BUCKETEXPIRATIONRULE) {
+      return new BucketExpirationRule();
     }
     else {
       throw new Error('Invalid sheet type');
