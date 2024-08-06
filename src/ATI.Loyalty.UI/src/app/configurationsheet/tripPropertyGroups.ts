@@ -6,6 +6,7 @@ import { Sheet } from '../abstraction/sheet';
 export class TripPropertyGroups extends Sheet {
 
   override ApplyValidation(worksheet: Excel.Worksheet): void {
+    this.exhelper.AddValidationInTripPropertyGroups(worksheet)
     worksheet.eachColumnKey((x: Excel.Column, index: number) => {
       if (x.key != 'Id') {
         x.protection = { locked: false }

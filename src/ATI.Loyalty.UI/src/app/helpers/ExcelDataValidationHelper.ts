@@ -587,6 +587,11 @@ export class ExcelDataValidationHelper {
       worksheet.getCell('F'+index+'').numFmt='@';
     }
   }
+
+  AddValidationInTripPropertyGroups(worksheet: Excel.Worksheet) {
+    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, 'Active');
+  }
+
   private GetTrueFalseFormula(): any[] {
     return ['"TRUE,FALSE"'];
   }
