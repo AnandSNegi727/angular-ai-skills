@@ -171,8 +171,11 @@ export class ExcelDataValidationHelper {
         if (x.key === 'Expiration Rule Name' || x.key === 'Start/Expiration Time') {
           x.width = 20;
         }
+        else  if (x.key === 'Rule Type') {
+          x.width = 33;
+        }
         else  if (x.key === 'Schedule Type') {
-          x.width = 16;
+          x.width = 27;
         }
       });
     }
