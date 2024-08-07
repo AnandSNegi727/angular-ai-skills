@@ -56,6 +56,7 @@ namespace ATI.Loyalty.WebApp
 
         #region "String Constant"
         private const string PLAYER_ID = "PlayerID";
+        private const string DEFAULT_POPUPAPPEARTIME = "10";
         private const string DEFAULT_PROP = "DefaultProp";
         private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
         private const string USER_SESSION_DATA = "UserSessionData";
@@ -99,7 +100,7 @@ namespace ATI.Loyalty.WebApp
 
         private string popupAppearTime
         {
-            get => (ViewState["popupAppearTime"] != null) ? (string)ViewState["popupAppearTime"] : "10";
+            get => (!String.IsNullOrEmpty((string)ViewState["popupAppearTime"]) && (string)ViewState["popupAppearTime"] != "0") ? (string)ViewState["popupAppearTime"] : DEFAULT_POPUPAPPEARTIME;
             set => ViewState["popupAppearTime"] = value;
         }
         private bool IsPlayerDap
