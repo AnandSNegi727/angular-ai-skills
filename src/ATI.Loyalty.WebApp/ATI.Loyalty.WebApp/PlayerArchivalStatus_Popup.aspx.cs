@@ -99,7 +99,7 @@ namespace ATI.Loyalty.WebApp
 
         private string popupAppearTime
         {
-            get => (ViewState["popupAppearTime"] != null) ? (string)ViewState["popupAppearTime"] : "";
+            get => (ViewState["popupAppearTime"] != null) ? (string)ViewState["popupAppearTime"] : "10";
             set => ViewState["popupAppearTime"] = value;
         }
         private bool IsPlayerDap
