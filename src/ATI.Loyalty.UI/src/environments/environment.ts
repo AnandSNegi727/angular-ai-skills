@@ -1,0 +1,43 @@
+/* eslint-disable camelcase */
+// This file can be replaced during build by using the `fileReplacements` array.
+// `ng build` replaces `environment.ts` with `environment.prod.ts`.
+// The list of file replacements can be found in `angular.json`.
+
+// const mock = '/mock';
+// const baseUrl = '/user-access-control/api/v1/';
+ import { UserManagerSettings, WebStorageStateStore } from 'oidc-client';
+const OIDC_CLIENT_SETTINGS: UserManagerSettings = {
+    authority: 'https://loyalty.dev15v1.ids6.dev.local/identityserver',
+    client_id: 'test.spa',
+    redirect_uri: window.location.origin,
+    post_logout_redirect_uri: window.location.origin,
+    response_type: 'code',
+    scope: 'openid profile admin_ui_profile testwebapp',
+    filterProtocolClaims: true,
+    loadUserInfo: true,
+    automaticSilentRenew: true,
+    includeIdTokenInSilentRenew: false,
+    userStore: new WebStorageStateStore({ store: window.sessionStorage }),
+    monitorSession: false,
+};
+export const environment = {
+  production: false,
+  OIDC_CLIENT_SETTINGS,
+  appName: 'AT-Loyalty-UI',
+  appPrefix: '_at_loyalty_ui',
+  isSideNav: true,
+  language: localStorage.getItem('language') || 'en-US',
+  token:'',
+  web_api_url:'https://loyalty.dev15v2.dev.local/loyalty.backendapi',
+  web_api_version:'v1',
+  web_eapi_url:''
+};
+
+/*
+ * For easier debugging in development mode, you can import the following file
+ * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.
+ *
+ * This import should be commented out in production mode because it will have a negative impact
+ * on performance if an error is thrown.
+ */
+// import 'zone.js/plugins/zone-error';  // Included with Angular CLI.
