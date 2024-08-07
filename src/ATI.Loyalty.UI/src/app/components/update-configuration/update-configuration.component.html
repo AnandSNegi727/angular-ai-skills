@@ -1,10 +1,35 @@
-<div>
-  <at-file-uploader id="ate-fileuploader-config" [config]="fileUploaderConfig" (handleEvents)="handleFileUploaderEvents($event)">
-  </at-file-uploader>
-  <mat-spinner class="loading-indicator" id="spinner" *ngIf="isFileUploading"></mat-spinner>
-
-  <at-button type="raised" color="primary" (handleClick)="getComps()" id="btnGetComps">{{getCompButtonName}}</at-button>
-
-  <at-button type="raised" color="primary" (handleClick)="logOutIDS()" id="btnLogoutIDS">Logout</at-button>
-</div>
-  
+<mat-card class="example-card" style="margin: 82px auto 32px;">
+  <mat-card-title style="background-color: lightskyblue; text-align: center; ">AUTO CONFIGURATION</mat-card-title>
+  <mat-card-content>
+    <div>
+      <mat-spinner class="loading-indicator" id="spinner" *ngIf="!showUI"></mat-spinner>
+      <table *ngIf="showUI" class="table-full-width tableborder">
+        <tr>
+          <td class="atcontrol">
+            <at-dropdown id="select-location" (handleEvents)="handleLocationChange($event)"
+              [config]="locationDropdownConfig"></at-dropdown>
+          </td>
+          <td class="buttonclass">
+            <at-button type="raised" color="primary" (handleClick)="ExportData()" id="btnExport">Export</at-button>
+            <mat-spinner class="loading-indicator" id="spinnerexport" *ngIf="isExportDone"></mat-spinner>
+          </td>
+        </tr>
+        <tr >
+          <td class="atcontrol" style="text-align: right;">
+            <at-file-uploader id="ate-fileuploader-config" [config]="fileUploaderConfig"
+              (handleEvents)="HandleFileUploaderEvents($event)">
+            </at-file-uploader>
+            <mat-spinner class="loading-indicator" id="spinnerupload" *ngIf="isFileUploading"></mat-spinner>
+          </td>
+          <td class="buttonclass">
+            <at-button type="raised" color="primary" (handleClick)="ImportData()" id="btnImport">Import</at-button>
+          </td>
+        </tr>
+        <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="excelService.showloader"></mat-spinner>
+      </table>
+    </div>
+  </mat-card-content>
+  <mat-card-actions style="text-align: center;">
+      <a [routerLink]="['']" id="btnDownloadError" class="downloaderrorlink" *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>
+  </mat-card-actions>
+</mat-card>
