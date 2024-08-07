@@ -36,12 +36,12 @@
             parent.hideModalPopup('lgCommonModalPopup1');
         }
 
-        function DisplayStatus(VarMsg) {
+        function DisplayStatus(TimeExpired,VarMsg) {
            document.getElementById('tbstatus').style.display = "block";
             document.getElementById('dvPlayerArchival').style.display = "none"; 
             var remainderTimer;
             clearTimeout(remainderTimer);           
-            var miliExpTime = 5 * 1000;
+            var miliExpTime = TimeExpired * 1000;
             document.getElementById("<%=lblstatusOverlay.ClientID%>").innerText = VarMsg;
             remainderTimer = setTimeout("Success()", miliExpTime);
             $('#archiveLoder').hide();

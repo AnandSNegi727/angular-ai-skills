@@ -22,6 +22,7 @@ using Entity;
 using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -95,6 +96,12 @@ namespace ATI.Loyalty.WebApp
 
         #endregion
 
+
+        private string popupAppearTime
+        {
+            get => (ViewState["popupAppearTime"] != null) ? (string)ViewState["popupAppearTime"] : "";
+            set => ViewState["popupAppearTime"] = value;
+        }
         private bool IsPlayerDap
         {
             get
@@ -209,7 +216,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 if (!IsPostBack)
                 {
-
+                    popupAppearTime = ApiHelper.RestApiAccess.GetConfigValueFromConfigCode("PopupAppearTime");
                     GetPlayerArchivalStatus(Convert.ToInt64(Session[PLAYER_ID]));
                     if (Session[PLAYER_ID] != null)
                     {
@@ -315,11 +322,11 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (flagArchive)
                     {
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressMsg) + "');", true);
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(InProgressMsg) + "');", true);
                     }
                     else if (flagUnArchive)
                     {
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressUnArchiveMsg) + "');", true);
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(InProgressUnArchiveMsg) + "');", true);
                     }
                     else
                     {
@@ -332,7 +339,7 @@ namespace ATI.Loyalty.WebApp
                             if (noOfError > 0)
                             {
                                 var errorMessage = Convert.ToString(ds.Tables[ErrorTable].Rows[0][ErrorMessage]);
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + errorMessage + "');", true);
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + errorMessage + "');", true);
                                 return;
                             }
                             DataTable dtPropertiesGamingDates = TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate(excludeChildAndNonCasino: true);
@@ -352,7 +359,7 @@ namespace ATI.Loyalty.WebApp
                                     btnArchive.Visible = false;
                                     btnRecover.Enabled = true;
                                     btnNotArchive.Enabled = false;
-                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(SuccessMsg) + "');", true);
+                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(SuccessMsg) + "');", true);
                                 }
                                 else
                                 {
@@ -424,7 +431,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (flagUnArchive)
                     {
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressMsg) + "');", true);
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(InProgressMsg) + "');", true);
                     }
                     else
                     {
@@ -438,7 +445,7 @@ namespace ATI.Loyalty.WebApp
                             if (noOfError > 0)
                             {
                                 var errorMessage = Convert.ToString(ds.Tables[ErrorTable].Rows[0][ErrorMessage]);
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + errorMessage + "');", true);
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + errorMessage + "');", true);
                                 return;
                             }
                             DataTable dtPropertiesGamingDates = TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate(excludeChildAndNonCasino: true);
@@ -520,7 +527,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (flagDoNotArchive)
                 {
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressMsg) + "');", true);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(InProgressMsg) + "');", true);
                 }
                 else
                 {
@@ -537,7 +544,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             btnNotArchive.Text = (string)Localize(DoNotArchive);
                             btnArchive.Enabled = false;
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(SuccessMessage) + "');", true);
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(SuccessMessage) + "');", true);
                         }
                         else
                         {
@@ -549,7 +556,7 @@ namespace ATI.Loyalty.WebApp
                             }
                             else
                             {
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(RemoveDoNotArchiveMessage) + "');", true);
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(RemoveDoNotArchiveMessage) + "');", true);
                             }
                         }
                     }
