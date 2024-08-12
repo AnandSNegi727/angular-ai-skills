@@ -61,7 +61,7 @@ export class BucketExpirationRule extends Sheet {
       'Id': r1.BalanceExpirationRuleId,
       'Expiration Rule Name': r1.BalanceExpirationRuleName,
       'Bucket view': r1.BucketViewDisplayName,
-      'Rule Type':this.GetRuleTypeByName(r1.ExpirationRuleTypeName),
+      'Rule Type': this.GetRuleTypeByName(r1.ExpirationRuleTypeName),
       'Value': r1.Value,
       'Time Period': this.GetTimePeriodById(r1.TimePeriodId),
       'Schedule Type': this.GetScheduleTypeByName(r1.ExpirationSchedule.ScheduleTypeName),
@@ -132,25 +132,25 @@ export class BucketExpirationRule extends Sheet {
   }
   GetBucketExpirationRulebody(data: any, guid: string): object | undefined {
     const pipe = new DatePipe('en-US');
-    data['Rule Type']=this.GetRuleTypeByNameForPatch(this.IsEmptyData(data['Rule Type']) ? '' : data['Rule Type'].toString());
-    data['Schedule Type']=this.GetScheduleByNameForPatch(this.IsEmptyData(data['Schedule Type']) ? '' : data['Schedule Type'].toString());
+    let ruleType: string = this.GetRuleTypeByNameForPatch(this.IsEmptyData(data['Rule Type']) ? '' : data['Rule Type'].toString());
+    let scheduleType: string = this.GetScheduleByNameForPatch(this.IsEmptyData(data['Schedule Type']) ? '' : data['Schedule Type'].toString());
 
     let result: any = {
       "BalanceExpirationRuleId": this.IsEmptyData(data.Id) ? 0 : data.Id,
       "BalanceExpirationRuleName": this.IsEmptyData(data['Expiration Rule Name']) ? '' : data['Expiration Rule Name'].toString(),
-      "Value": data['Rule Type'] == 'Recurring' ? '' : this.IsEmptyData(data['Value']) ? '' : data['Value'].toString(),
-      "TimePeriodId": (data['Rule Type'] == 'Recurring' || data['Rule Type']) == 'Fixed' || data['Rule Type'] == 'NumberOfTrips' || this.IsEmptyData(data['Time Period']) ? null : this.GetTimePeriodByName(data['Time Period']),
+      "Value": ruleType == 'Recurring' ? '' : this.IsEmptyData(data['Value']) ? '' : data['Value'].toString(),
+      "TimePeriodId": (ruleType == 'Recurring' || ruleType) == 'Fixed' || ruleType == 'NumberOfTrips' || this.IsEmptyData(data['Time Period']) ? null : this.GetTimePeriodByName(data['Time Period']),
       "IsActive": this.IsEmptyData(data['Active']) ? false : data['Active'],
-      "ExpirationRuleTypeName": this.IsEmptyData(data['Rule Type']) ? '' : data['Rule Type'].toString(),
+      "ExpirationRuleTypeName": this.IsEmptyData(ruleType) ? '' : ruleType.toString(),
       "BucketViewDisplayName": this.IsEmptyData(data['Bucket view']) ? '' : data['Bucket view'].toString(),
 
       "ExpirationSchedule": {
-        "ScheduleTypeName": this.IsEmptyData(data['Schedule Type']) ? '' : data['Schedule Type'].toString(),
-        "ScheduleDate": this.IsEmptyData(data['Expiration Date']) || data['Schedule Type'] != 'Fixed' ? null : pipe.transform(data['Expiration Date'], 'yyyy-MM-dd'),
+        "ScheduleTypeName": this.IsEmptyData(scheduleType) ? '' : scheduleType.toString(),
+        "ScheduleDate": this.IsEmptyData(data['Expiration Date']) || scheduleType != 'Fixed' ? null : pipe.transform(data['Expiration Date'], 'yyyy-MM-dd'),
         "ScheduleTime": this.IsEmptyData(data['Start/Expiration Time']) ? '00:00:00' : data['Start/Expiration Time'].toString(),
-        "Frequency": data['Schedule Type'] == 'Fixed' || data['Schedule Type'] == 'Yearly' ? 0 : this.IsEmptyData(data['Frequency']) ? 0 : data['Frequency'],
-        "Value": data['Schedule Type'] == 'Fixed' || data['Schedule Type'] == 'DailyFrequency' ? '' : data['Schedule Type'] == 'WeeklyFrequency' ? this.IsEmptyData(data['Week Day']) ? 'Monday' : data['Week Day'].toString() : this.IsEmptyData(data['Month Day']) ? '' : data['Month Day'].toString(),
-        "ScheduleMonth": (data['Schedule Type'] != 'Yearly' || this.IsEmptyData(data['Month'])) ? null : this.GetSheduleMonthByName(data['Month']),
+        "Frequency": scheduleType == 'Fixed' || scheduleType == 'Yearly' ? 0 : this.IsEmptyData(data['Frequency']) ? 0 : data['Frequency'],
+        "Value": scheduleType == 'Fixed' || scheduleType == 'DailyFrequency' ? '' : scheduleType == 'WeeklyFrequency' ? this.IsEmptyData(data['Week Day']) ? 'Monday' : data['Week Day'].toString() : this.IsEmptyData(data['Month Day']) ? '' : data['Month Day'].toString(),
+        "ScheduleMonth": (scheduleType != 'Yearly' || this.IsEmptyData(data['Month'])) ? null : this.GetSheduleMonthByName(data['Month']),
         "ExpirationScheduleId": this.IsEmptyData(data['ExpirationScheduleId']) ? 0 : data['ExpirationScheduleId']
       },
       "extensions": [
