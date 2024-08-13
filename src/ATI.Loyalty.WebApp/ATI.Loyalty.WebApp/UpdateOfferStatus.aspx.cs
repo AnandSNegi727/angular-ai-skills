@@ -120,6 +120,12 @@ namespace ATI.Loyalty.WebApp
                     txtEndDate.Text = DateTime.Now.AddDays(-1).ToString("MM/dd/yyyy");
                 }
             }
+            else
+            {
+                pnlUpdateBarcodeScan.Visible = true;
+                pnlUpdateFileUpload.Visible = false;
+                wdwMessagePopUp.WindowState = DialogWindowState.Hidden;
+            }
         }
         protected void CommonPopup_Cancel(object sender, EventArgs e)
         {
