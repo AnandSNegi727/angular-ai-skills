@@ -3795,5 +3795,6 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool RAINMAKERPROPERTYCONFIGURATIONMENU { get; set; }
         public bool BALANCEEXPIRATIONBULKFLAG { get; set; }
         public bool VIEWEXPIRATIONRULES {  get; set; }
+        public bool EDITTHEOWINRANGE { get; set; }
     }
 }
