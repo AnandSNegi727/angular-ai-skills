@@ -1366,6 +1366,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGELOUNGE") { ObjGroupPermissionInfo.MANAGELOUNGE = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "RAINMAKERPROPERTYCONFIGURATIONMENU") { ObjGroupPermissionInfo.RAINMAKERPROPERTYCONFIGURATIONMENU = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "BALANCEEXPIRATIONBULKFLAG") { ObjGroupPermissionInfo.BALANCEEXPIRATIONBULKFLAG = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWEXPIRATIONRULES") { ObjGroupPermissionInfo.VIEWEXPIRATIONRULES = true; }
 
                     }
                 }
