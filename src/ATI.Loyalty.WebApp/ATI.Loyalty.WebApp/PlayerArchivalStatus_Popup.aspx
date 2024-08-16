@@ -44,8 +44,7 @@
             var miliExpTime = TimeExpired * 1000;
             document.getElementById("<%=lblstatusOverlay.ClientID%>").innerText = VarMsg;
             remainderTimer = setTimeout("Success()", miliExpTime);
-            $('#archiveLoder').hide();
-            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + '<%=Convert.ToString(Session["str_UniversalPlayerID"]) %>' + '&PlayerId=' + '<%= Convert.ToString(Session["PlayerID"])%>' + '&searched=true');
+            $('#archiveLoder').hide();            
         }
 
         function Success() {
