@@ -1,0 +1,49 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import {
+  AppInitializerService,
+  AuthService,
+} from '@aristocrat/components/auth';
+import { ATStorageService } from '@aristocrat/components/services/storage';
+import { environment } from '../../environments/environment';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class InitializerService {
+  constructor(
+    private appInitializer: AppInitializerService,
+    private storage: ATStorageService,
+    private authService: AuthService,
+    private http: HttpClient
+  ) { }
+
+  loadAppConfig() {
+    return this.http.get('./assets/config/app-config.json').pipe(data => data);
+  }
+
+  async authenticate() {
+    try {
+      this.storage.prefix = environment.appPrefix;
+
+      // Load OIDC URL  From App-config.json Instead of environment.ts file
+      // const appConfig: any = await firstValueFrom(this.loadAppConfig());
+      // this.authService.updateSettings(appConfig.OIDC);
+
+      await this.appInitializer.verifyAuthentication();
+      //   await firstValueFrom(this.appService.fetchConfiguration());
+      if (!this.storage.ls.getItem('isLoggedIn', true)) {
+        try {
+          //  await firstValueFrom(this.appService.logActivity(0));
+          this.storage.ls.setItem('isLoggedIn', 'true', true);
+        } catch (error) {
+          console.log(error);
+        }
+      }
+      return;
+    } catch (error) {
+      //this.appService.clearCorelationId();
+      return Promise.reject(error);
+    }
+  }
+}

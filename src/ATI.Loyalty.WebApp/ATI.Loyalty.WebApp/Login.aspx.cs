@@ -19,6 +19,8 @@ using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Data2.Helper;
 using Container = ATI.Loyalty.Common.Container;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -54,8 +56,35 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!Request.IsAuthenticated)
+            {
+                HttpContext.Current.GetOwinContext().Authentication.Challenge();
+            }
+            if (Request.IsAuthenticated)
+            {
+                var result = Request.GetOwinContext().Authentication.AuthenticateAsync("cookies").Result;
+                //example code to extract id_token using Linq
+                var idTokenClaim = result.Properties.Dictionary
+                .FirstOrDefault(x => x.Key == "id_token");
+
+                if (idTokenClaim.Value != null)
+                {
+                    var idToken = idTokenClaim.Value;
+                    var handler = new JwtSecurityTokenHandler();
+                    var token = handler.ReadJwtToken(idToken);
+                }
+
+                var accessTokenClaim = result.Properties.Dictionary
+                .FirstOrDefault(x => x.Key == "access_token");
+                if (accessTokenClaim.Value != null)
+                {
+                    var accessToken = accessTokenClaim.Value;
+                    //lblAccessToken.Text = accessToken;
+                }
+            }
             string reqPage = base.Context.Request.Url.ToString();
             if (!IsPostBack)
             {
@@ -1045,5 +1074,49 @@ namespace ATI.Loyalty.WebApp
             }
         }
         #endregion
+
+        private void IDSLogin()
+        {
+            var result = Context.GetOwinContext().Authentication.AuthenticateAsync("cookies").Result;
+
+            //example code to get claims from code behind
+            ClaimsPrincipal cp = Page.User as ClaimsPrincipal;
+
+            //((System.Security.Claims.ClaimsPrincipal)User).Claims)
+
+            var claims = cp.Claims.ToList();
+
+            //            grdClaims.DataSource = cp.Claims.ToList();
+            var identityClaims = result.Identity.Claims;
+
+            //example code to extract access_token using Linq
+            var accessTokenClaim = result.Properties.Dictionary
+            .FirstOrDefault(x => x.Key == "access_token");
+            if (accessTokenClaim.Value != null)
+            {
+                var accessToken = accessTokenClaim.Value;
+            }
+
+
+            //example code to extract id_token using Linq
+            var idTokenClaim = result.Properties.Dictionary
+            .FirstOrDefault(x => x.Key == "id_token");
+
+            if (idTokenClaim.Value != null)
+            {
+                var idToken = idTokenClaim.Value;
+                var handler = new JwtSecurityTokenHandler();
+                var token = handler.ReadJwtToken(idToken);
+            }
+            Response.Cookies.Add(new HttpCookie("IDSToken")
+            {
+                Domain = "",
+                HttpOnly = true,
+                Secure = true,
+                Value = "abcdef"
+            });
+
+
+        }
     }
 }
