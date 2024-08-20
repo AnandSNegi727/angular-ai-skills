@@ -43,7 +43,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            CommonPopup.ShowProceedButton = false;
             if (this.ValidatePageOnInitialization("MANAGECAMPAIGN", "MANAGE CAMPAIGN", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
 
