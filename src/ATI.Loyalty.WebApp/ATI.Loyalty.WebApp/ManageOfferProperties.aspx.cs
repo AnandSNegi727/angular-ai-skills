@@ -52,6 +52,10 @@ namespace ATI.Loyalty.WebApp
                     ApplyListBoxFilter();
                 }
             }
+            else
+            {
+                lblErrorMsg.Text = "";
+            }
         }
         protected void CommonPopup_Cancel(object sender, EventArgs e)
         {

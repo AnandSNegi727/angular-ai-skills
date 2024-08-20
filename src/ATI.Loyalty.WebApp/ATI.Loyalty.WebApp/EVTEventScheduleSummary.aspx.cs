@@ -27,7 +27,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
 
-            if (this.ValidatePageOnInitialization("TM_VIEWSCHEDULE", "VIEW SCHEDULE", ref objSessionInfo, ref groupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("EBM_EVENTSCHEDULEVIEW", "EVENT SCHEDULE", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
 
 

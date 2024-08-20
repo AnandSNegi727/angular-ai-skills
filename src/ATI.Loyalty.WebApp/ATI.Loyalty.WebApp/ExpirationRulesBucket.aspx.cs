@@ -76,7 +76,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                
-                if (this.ValidatePageOnInitialization("ADDEXPIRATIONRULES", "Configuration ExpirationRule", ref objSessionInfo, ref objGroupPermission, CommonPopup))
+                if (this.ValidatePageOnInitialization("VIEWEXPIRATIONRULES", "Configuration ExpirationRule", ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
                     if (!IsPostBack)
                     {

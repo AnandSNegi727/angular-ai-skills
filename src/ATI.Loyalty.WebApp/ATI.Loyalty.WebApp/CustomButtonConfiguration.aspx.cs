@@ -36,7 +36,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (Session["UserSessionData"] != null)
                 _objSessionInfo = (SessionInfo)Session["UserSessionData"];
-            if (this.ValidatePageOnInitialization("VIEW_CUSTOMBUTTONCONFIGURATION", "Add Agreement", ref _objSessionInfo, ref groupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("VIEW_CUSTOMBUTTONCONFIGURATION", "Custom Button Configuration", ref _objSessionInfo, ref groupPermission, CommonPopup))
             {
 
                 if (!IsPostBack)
