@@ -61,6 +61,11 @@ namespace ATI.Loyalty.WebApp
                 one = dal.GetUC_X_OverrideTypeList(16)[0];
                 FillDetail();
             }
+            else
+            {
+                FillDetail();
+                BindActiveOffers();
+            }
         }
         protected void CommonPopup_Cancel(object sender, EventArgs e)
         {

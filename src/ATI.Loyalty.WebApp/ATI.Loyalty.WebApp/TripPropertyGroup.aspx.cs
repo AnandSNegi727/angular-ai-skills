@@ -12,6 +12,7 @@ using System.Linq;
 using System.Web.UI.WebControls;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -22,6 +23,7 @@ namespace ATI.Loyalty.WebApp
         #endregion
         #region Private Variables
         private GroupPermissionInfo groupPermission = null;
+        private SessionInfo objSessionInfo;
         PlayerManager objPlayerManager = new PlayerManager();
         #endregion
         protected void Page_Load(object sender, EventArgs e)
@@ -31,7 +33,7 @@ namespace ATI.Loyalty.WebApp
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
 
-            if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
+            if (this.ValidatePageOnInitialization("MANAGETRIPDEFINITION", "Manage Trip Property Groups", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
                 if (!IsPostBack)
                 {
@@ -41,11 +43,12 @@ namespace ATI.Loyalty.WebApp
                     lblTripPropertyGroupErrorMessage.Text = string.Empty;
                 }
             }
-            else
-            {
-                Response.Redirect("Error.aspx");
-            }
+        }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         private void DisableControls()

@@ -10,13 +10,16 @@ using ATI.Loyalty.WebApp.Common;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using System.Data;
 using System.Reflection;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class ManageTripStartSetup : BasePage
     {
         #region " Variable, Properties and View State "
-
+        SessionInfo objSessionInfo;
+        GroupPermissionInfo objGroupPermission;
         string checkIn_Value = "5";
         const string USER_SESSION_DATA = "UserSessionData";
 
@@ -39,19 +42,28 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("MANAGETRIPDEFINITION", "Manage Trip Start", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                if (Request.QueryString["trpId"] != null
-                    && long.TryParse(Request.QueryString["trpId"], out long tripId))
+                if (!IsPostBack)
                 {
-                    SelectedTripId = tripId;
+                    if (Request.QueryString["trpId"] != null
+                        && long.TryParse(Request.QueryString["trpId"], out long tripId))
+                    {
+                        SelectedTripId = tripId;
+                    }
+                    BindTripData();
+                    hdnSelectedTripId.Value = SelectedTripId.ToString();
+                    lstTrips.SelectedValue = SelectedTripId.ToString();
+                    lstTrips_SelectedIndexChanged(null, null);
                 }
-                BindTripData();
-                hdnSelectedTripId.Value = SelectedTripId.ToString();
-                lstTrips.SelectedValue = SelectedTripId.ToString();
-                lstTrips_SelectedIndexChanged(null, null);
+                ClearSearchText();
             }
-            ClearSearchText();
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
@@ -555,5 +567,5 @@ namespace ATI.Loyalty.WebApp
         }
 
         #endregion
-    }
+    } 
 }

@@ -11,6 +11,7 @@
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls"
     TagPrefix="ig" %>
 <%@ Register Src="~/Event Management/ucOfferSearch.ascx" TagPrefix="uc1" TagName="ucOfferSearch" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
      <!-- Bootstrap 4 -->
@@ -380,4 +381,5 @@
             </div>
         </div>
     </div>
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 </asp:Content>
