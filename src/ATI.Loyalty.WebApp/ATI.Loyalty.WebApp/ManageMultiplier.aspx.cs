@@ -118,23 +118,9 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            #region Permissions
-            if (Session["UserSessionData"] == null)
-                Response.Redirect("Login.aspx");
-
-            if (Session["GROUPPERMISSIONS"] != null)
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-
-            if (!_objGroupPermission.VIEWPOINTMULTIPLIER)
-            {
-                ScriptManager.RegisterStartupScript(Page, GetType(), "ManageMultiplier", "PumaMessage('" + Localize("MultiplierFuncUserPermission") + "', 'Manage  Multiplier');", true);
-                return;
-            }
 
             if (this.ValidatePageOnInitialization("VIEWPOINTMULTIPLIER", "MANAGE POINT MULTIPLIER", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-
-                #endregion
                 lblMultiplierErrorMsg.Text = "";
                 if (!IsPostBack)
                 {
