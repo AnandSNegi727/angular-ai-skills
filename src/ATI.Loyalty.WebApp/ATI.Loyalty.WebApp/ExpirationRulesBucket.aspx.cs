@@ -105,7 +105,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Page_Load", "Configuration ExpirationRule", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Page_Load", "Configuration Expiration Rule", ex.Message);
             }
             lblMessage.Text = "";
 
