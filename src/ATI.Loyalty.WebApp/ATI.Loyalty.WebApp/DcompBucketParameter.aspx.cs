@@ -1,6 +1,7 @@
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Dcomp;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
@@ -24,23 +25,29 @@ namespace ATI.Loyalty.WebApp
     {
         #region Variable Declaration
         SessionInfo sessionInfo;
+        private GroupPermissionInfo groupPermission = null;
         #endregion
 
         #region Protected Methods
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["GROUPPERMISSIONS"] != null)
+            if (this.ValidatePageOnInitialization("MANAGEDISCRETIONARYCOMP", "Manage Configuration", ref sessionInfo, ref groupPermission, CommonPopup))
             {
-                sessionInfo = (SessionInfo)Session["UserSessionData"];
+                if (!IsPostBack)
+                {
+                    SearchPitBuckets();
+                    LoadProperties();
+                    LoadCompBasis();
+                    LoadCompMethod();
+                }
+                SetMessage(false, false, string.Empty);
             }
-            if (!IsPostBack)
-            {
-                SearchPitBuckets();
-                LoadProperties();
-                LoadCompBasis();
-                LoadCompMethod();
-            }
-            SetMessage(false, false, string.Empty);
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
         protected void btnActive_Click(object sender, EventArgs e)
         {

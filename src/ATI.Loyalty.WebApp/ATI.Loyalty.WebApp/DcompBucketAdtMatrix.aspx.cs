@@ -20,6 +20,7 @@ using System.Web.UI.WebControls;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -27,6 +28,7 @@ namespace ATI.Loyalty.WebApp
     {
         #region Variable Declaration
         SessionInfo sessionInfo;
+        private GroupPermissionInfo groupPermission = null;
         private List<DcompBucketMatrixConfiguration> AdtMatrix
         {
             get => (ViewState["AdtMatrix"] != null) ? (List<DcompBucketMatrixConfiguration>)ViewState["AdtMatrix"] : new List<DcompBucketMatrixConfiguration>();
@@ -67,29 +69,33 @@ namespace ATI.Loyalty.WebApp
         #region Protected Methods
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["GROUPPERMISSIONS"] != null)
+            if (this.ValidatePageOnInitialization("MANAGEDISCRETIONARYCOMP", "Manage Matrix", ref sessionInfo, ref groupPermission, CommonPopup))
             {
-                sessionInfo = (SessionInfo)Session["UserSessionData"];
+                if (!IsPostBack)
+                {
+                    if (Session["PlayerId"] != null)
+                        Session["PlayerId"] = null;
+
+                    SearchPitBuckets();
+                    LoadProperties(ddlProperty);
+                    BindTiers(ddlTier);
+                    dvTier.Visible = lblTier.Visible = ddlTier.Visible = chkConfigureByTier.Checked;
+
+                    ddlSourceBucket.Items.Insert(0, new ListItem(Globalize("SelectOption"), "0"));
+                    ddlTargetBucket.Items.Insert(0, new ListItem(Globalize("SelectOption"), "0"));
+                    dvSourceTier.Visible = dvTargetTier.Visible = chkConfigureByTier.Checked;
+                    upCopyMatrix.Update();
+                }
+                BindCustomGrid(AdtMatrix);
+                SetMessage(false, false, string.Empty);
+                SetPopUpMessage(false, false, string.Empty);
             }
+        }
 
-            if (!IsPostBack)
-            {
-                if (Session["PlayerId"] != null)
-                    Session["PlayerId"] = null;
-
-                SearchPitBuckets();
-                LoadProperties(ddlProperty);
-                BindTiers(ddlTier);
-                dvTier.Visible = lblTier.Visible = ddlTier.Visible = chkConfigureByTier.Checked;
-
-                ddlSourceBucket.Items.Insert(0, new ListItem(Globalize("SelectOption"), "0"));
-                ddlTargetBucket.Items.Insert(0, new ListItem(Globalize("SelectOption"), "0"));
-                dvSourceTier.Visible = dvTargetTier.Visible = chkConfigureByTier.Checked;
-                upCopyMatrix.Update();
-            }
-            BindCustomGrid(AdtMatrix);
-            SetMessage(false, false, string.Empty);
-            SetPopUpMessage(false, false, string.Empty);
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         protected void lstPitBucket_SelectedIndexChanged(object sender, EventArgs e)

@@ -11,6 +11,7 @@ using System.Reflection;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -41,47 +42,55 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 SetPagePermissions();
-                if (!IsPostBack)
+                if (this.ValidatePageOnInitialization("VIEWMANAGECOMP", "Revenue Center Group Mapping", ref objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
-                    BindProperty();
-                    BindRevenueProperty();
-                    BindRevenue(propertyId);
-                    BindActiveComps(propertyId);
-                    hidTabName.Value = "Revenue Center Group Mapping";
-                    _locationTypeList = terminalCompManager.GetActiveTerminalGroupListData(ddlProperty.SelectedValue);
-                    _CompTypeList = terminalCompManager.GetCompGroupListData(ddlPropertyRevenue.SelectedValue);
-                    Session["PropertyTypeList"] = _locationTypeList;
-                    Session["CompTypeList"] = _CompTypeList;
-                }
-                else
-                {
-                    if (Session["PropertyTypeList"] != null)
-                        _locationTypeList = (List<TerminalGroup>)Session["PropertyTypeList"];
-                    if (Session["CompTypeList"] != null)
-                        _CompTypeList = (List<CompGroup>)Session["CompTypeList"];
+                    if (!IsPostBack)
+                    {
+                        BindProperty();
+                        BindRevenueProperty();
+                        BindRevenue(propertyId);
+                        BindActiveComps(propertyId);
+                        hidTabName.Value = "Revenue Center Group Mapping";
+                        _locationTypeList = terminalCompManager.GetActiveTerminalGroupListData(ddlProperty.SelectedValue);
+                        _CompTypeList = terminalCompManager.GetCompGroupListData(ddlPropertyRevenue.SelectedValue);
+                        Session["PropertyTypeList"] = _locationTypeList;
+                        Session["CompTypeList"] = _CompTypeList;
+                    }
+                    else
+                    {
+                        if (Session["PropertyTypeList"] != null)
+                            _locationTypeList = (List<TerminalGroup>)Session["PropertyTypeList"];
+                        if (Session["CompTypeList"] != null)
+                            _CompTypeList = (List<CompGroup>)Session["CompTypeList"];
 
-                    if (Session["PropertyList"] != null)
-                        _locationList = (List<TerminalGroup>)Session["PropertyList"];
-                    if (Session["AddedPropertyList"] != null)
-                        _addedLocationList = (List<TerminalGroup>)Session["AddedPropertyList"];
-                    if (Session["RemovedPropertyList"] != null)
-                        _removedLocationList = (List<TerminalGroup>)Session["RemovedPropertyList"];
+                        if (Session["PropertyList"] != null)
+                            _locationList = (List<TerminalGroup>)Session["PropertyList"];
+                        if (Session["AddedPropertyList"] != null)
+                            _addedLocationList = (List<TerminalGroup>)Session["AddedPropertyList"];
+                        if (Session["RemovedPropertyList"] != null)
+                            _removedLocationList = (List<TerminalGroup>)Session["RemovedPropertyList"];
 
-                    if (Session["CompList"] != null)
-                        _CompList = (List<CompGroup>)Session["CompList"];
-                    if (Session["AddedCompList"] != null)
-                        _addedCompList = (List<CompGroup>)Session["AddedCompList"];
-                    if (Session["RemovedCompList"] != null)
-                        _removedCompList = (List<CompGroup>)Session["RemovedCompList"];
-                    SetMessage(false, false, string.Empty);
+                        if (Session["CompList"] != null)
+                            _CompList = (List<CompGroup>)Session["CompList"];
+                        if (Session["AddedCompList"] != null)
+                            _addedCompList = (List<CompGroup>)Session["AddedCompList"];
+                        if (Session["RemovedCompList"] != null)
+                            _removedCompList = (List<CompGroup>)Session["RemovedCompList"];
+                        SetMessage(false, false, string.Empty);
+                    }
                 }
-            }
+                }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("Page_Load", "CompTerminalGroupMapping", ex.Message);
             }
         }
         #endregion
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
 
         #region Revenue Group
         private void BindRevenueProperty()
