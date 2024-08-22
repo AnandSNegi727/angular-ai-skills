@@ -49,7 +49,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-            
+                ucMessage.Visible = false;
                 if (this.ValidatePageOnInitialization("MANAGEDISCRETIONARYCOMP", "MANAGE DISCRETIONARY COMP", ref objSessionInfo, ref groupPermission, CommonPopup))
                 {
 

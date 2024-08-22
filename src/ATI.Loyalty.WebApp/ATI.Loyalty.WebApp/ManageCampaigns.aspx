@@ -10,7 +10,6 @@
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
 
-<%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -211,8 +210,6 @@
             </div>
         </div>
     </div>
-
-    <uc1:ucMessage ID="ucMessage1" runat="server" />
 
     <%--  <script type="text/javascript">
             $('#FilterStartDate').timepicker();

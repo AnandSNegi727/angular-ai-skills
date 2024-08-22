@@ -12,9 +12,6 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
-        .modal-dialog {
-            max-width: 800px !important;
-        }
 
         .modal-content {
             width: 120% !important;
