@@ -91,13 +91,6 @@ namespace ATI.Loyalty.WebApp
 		{
 			try
 			{
-				if (Session["UserSessionData"] == null)
-					Response.Redirect("Login.aspx", false);
-
-				if (Session["UserSessionData"] != null)
-				{
-					objSessionInfo = (SessionInfo)Session["UserSessionData"];
-				}
 				if (Session["GROUPPERMISSIONS"] != null)
 					_objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
 
@@ -111,83 +104,85 @@ namespace ATI.Loyalty.WebApp
 				lblMessage.Text = "";
 
 
-
-				if (!Page.IsPostBack)
+				if (this.ValidatePageOnInitialization("MODIFYOFFERS", "Modify Offers", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
 				{
-					if (_objGroupPermission != null)
-						chkPrivate.Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
+					if (!Page.IsPostBack)
+					{
+						if (_objGroupPermission != null)
+							chkPrivate.Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
 
-					if (Request.QueryString["oid"] != "" && Request.QueryString["oid"] != null)
-					{
-						ofrMasterId = Convert.ToInt64(Request.QueryString["oid"]);
-					}
-					if (Request.QueryString["cid"] != "" && Request.QueryString["cid"] != null)
-					{
-						CampaignID = Convert.ToInt64(Request.QueryString["cid"]);
-					}
-					if (Request.QueryString["sid"] != "" && Request.QueryString["sid"] != null)
-					{
-						SegmentID = Convert.ToInt64(Request.QueryString["sid"]);
-					}
-					if (Request.QueryString["mode"] != "" && Request.QueryString["mode"] != null)
-					{
-						Mode = Convert.ToString(Request.QueryString["mode"]);
-						hdnMode.Value = Mode;
-					}
-
-					GetBreadCrumb(CampaignID, SegmentID);
-					BindStatus();
-					hdnCampaignID.Value = Convert.ToString(CampaignID);
-					hdnSegmentID.Value = Convert.ToString(SegmentID);
-					objOfferDetail.CampaignID = CampaignID;
-					objOfferDetail.SegmentID = SegmentID;
-					LoadOfferTypeData();
-					LoadOfferSubTypeData();
-					LoadPropertyData();
-					LoadDistributionChannel();
-					LoadBCOProgram();
-					LoadBCOPackage();
-					LoadBCOBookingType();
-					ControlShowHide();
-					LoadVisiblebeforeDays();
-					DataSet ds = manager.GetCampaignDetails(CampaignID);
-					if (Request.QueryString["oid"] != "" && Request.QueryString["oid"] != null)
-					{
-						OfferID = Convert.ToInt64(Request.QueryString["oid"]);
-						LoadSelectedMasterOfferData(OfferID);
-						txtOfferMasterID.Text = hdnMode.Value == "View" ? OfferID.ToString() : string.Empty;
-					}
-					CheckActiveCampStatus();
-					if (_objGroupPermission != null && !_objGroupPermission.MODIFYOFFERS && (Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Suspended") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Inactive") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Expired")))
-					{
-						EnableDisable(false);
-					}
-					ViewState["NotAssignedProperties"] = "";
-					LoadDisclaimer();
-					if (ddlBookingtype.SelectedValue != "0")
-					{
-						txtBookingPhone.ReadOnly = false;
-						txtBookingPhoneExt.ReadOnly = false;
-						txtBookingPhone.RemoveCssClass("disableTextBox");
-						txtBookingPhone.AddCssClass("form-control");
-						txtBookingPhoneExt.RemoveCssClass("disableTextBox");
-						txtBookingPhoneExt.AddCssClass("form-control");
-						txtBookingPhone.AddCssClass("numeric");
-						txtBookingPhoneExt.AddCssClass("numeric");
-					}
-
-					if (Request.QueryString["cid"] != "" && Request.QueryString["cid"] != null)
-					{
-						CampaignID = Convert.ToInt64(Request.QueryString["cid"]);
-						if (CampaignID > 0)
+						if (Request.QueryString["oid"] != "" && Request.QueryString["oid"] != null)
 						{
-							objOfferDetail.CampaignID = CampaignID;
-							LoadOfferData(objOfferDetail);
+							ofrMasterId = Convert.ToInt64(Request.QueryString["oid"]);
+						}
+						if (Request.QueryString["cid"] != "" && Request.QueryString["cid"] != null)
+						{
+							CampaignID = Convert.ToInt64(Request.QueryString["cid"]);
+						}
+						if (Request.QueryString["sid"] != "" && Request.QueryString["sid"] != null)
+						{
+							SegmentID = Convert.ToInt64(Request.QueryString["sid"]);
+						}
+						if (Request.QueryString["mode"] != "" && Request.QueryString["mode"] != null)
+						{
+							Mode = Convert.ToString(Request.QueryString["mode"]);
+							hdnMode.Value = Mode;
+						}
+
+						GetBreadCrumb(CampaignID, SegmentID);
+						BindStatus();
+						hdnCampaignID.Value = Convert.ToString(CampaignID);
+						hdnSegmentID.Value = Convert.ToString(SegmentID);
+						objOfferDetail.CampaignID = CampaignID;
+						objOfferDetail.SegmentID = SegmentID;
+						LoadOfferTypeData();
+						LoadOfferSubTypeData();
+						LoadPropertyData();
+						LoadDistributionChannel();
+						LoadBCOProgram();
+						LoadBCOPackage();
+						LoadBCOBookingType();
+						ControlShowHide();
+						LoadVisiblebeforeDays();
+						DataSet ds = manager.GetCampaignDetails(CampaignID);
+						if (Request.QueryString["oid"] != "" && Request.QueryString["oid"] != null)
+						{
+							OfferID = Convert.ToInt64(Request.QueryString["oid"]);
+							LoadSelectedMasterOfferData(OfferID);
+							txtOfferMasterID.Text = hdnMode.Value == "View" ? OfferID.ToString() : string.Empty;
+						}
+						CheckActiveCampStatus();
+						if (_objGroupPermission != null && !_objGroupPermission.MODIFYOFFERS && (Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Suspended") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Inactive") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Expired")))
+						{
+							EnableDisable(false);
+						}
+						ViewState["NotAssignedProperties"] = "";
+						LoadDisclaimer();
+						if (ddlBookingtype.SelectedValue != "0")
+						{
+							txtBookingPhone.ReadOnly = false;
+							txtBookingPhoneExt.ReadOnly = false;
+							txtBookingPhone.RemoveCssClass("disableTextBox");
+							txtBookingPhone.AddCssClass("form-control");
+							txtBookingPhoneExt.RemoveCssClass("disableTextBox");
+							txtBookingPhoneExt.AddCssClass("form-control");
+							txtBookingPhone.AddCssClass("numeric");
+							txtBookingPhoneExt.AddCssClass("numeric");
+						}
+
+						if (Request.QueryString["cid"] != "" && Request.QueryString["cid"] != null)
+						{
+							CampaignID = Convert.ToInt64(Request.QueryString["cid"]);
+							if (CampaignID > 0)
+							{
+								objOfferDetail.CampaignID = CampaignID;
+								LoadOfferData(objOfferDetail);
+							}
 						}
 					}
-				}
 
-				EnabaleDisableBCOContent(StaticGlobalInfo.objConfigInfo.IsBCOPackageEnabled);
+					EnabaleDisableBCOContent(StaticGlobalInfo.objConfigInfo.IsBCOPackageEnabled);
+				}
 			}
 			catch (Exception ex)
 			{
@@ -195,9 +190,15 @@ namespace ATI.Loyalty.WebApp
 			}
 		}
 
-		#region Private Methods
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
 
-		private void ControlShowHide()
+        #region Private Methods
+
+        private void ControlShowHide()
 		{
 			try
 			{

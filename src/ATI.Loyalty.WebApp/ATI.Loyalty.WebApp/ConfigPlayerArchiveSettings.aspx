@@ -15,8 +15,10 @@
              
     <style type="text/css">
         body {
-            overflow-x: hidden;
-            
+            overflow-x: hidden;   
+        }
+        .content { 
+            text-align:left !important; 
         }
     </style>
 

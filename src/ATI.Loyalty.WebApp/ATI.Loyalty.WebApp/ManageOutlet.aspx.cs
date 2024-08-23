@@ -97,6 +97,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                ucAlert.Visible = false;
                 if (this.ValidatePageOnInitialization("VIEWMANAGECOMP", "Manage Outlet", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
                 {
 

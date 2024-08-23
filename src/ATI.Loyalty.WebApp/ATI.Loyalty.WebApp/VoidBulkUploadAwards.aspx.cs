@@ -55,7 +55,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            ucMessage1.Visible = false;
             if (this.ValidatePageOnInitialization("VOIDPRIVATEAWARDBATCHUPLOAD,VOIDAWARDBATCH", "Void Bulk Upload Awards", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
                 if (!IsPostBack)

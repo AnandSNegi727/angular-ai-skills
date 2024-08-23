@@ -69,7 +69,11 @@ namespace ATI.Loyalty.WebApp
         #region Protected Methods
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (this.ValidatePageOnInitialization("MANAGEDISCRETIONARYCOMP", "Manage Matrix", ref sessionInfo, ref groupPermission, CommonPopup))
+            if (Session["GROUPPERMISSIONS"] != null)
+            {
+                sessionInfo = (SessionInfo)Session["UserSessionData"];
+            }
+                if (this.ValidatePageOnInitialization("MANAGEDISCRETIONARYCOMP", "Manage Matrix", ref sessionInfo, ref groupPermission, CommonPopup))
             {
                 if (!IsPostBack)
                 {

@@ -15,15 +15,6 @@ namespace ATI.Loyalty.WebApp
     {
 
         /// <summary>
-        /// ucMessage1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage ucMessage1;
-
-        /// <summary>
         /// txtBucketFilter control.
         /// </summary>
         /// <remarks>
