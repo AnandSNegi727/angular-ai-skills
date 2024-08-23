@@ -1,5 +1,4 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/ATI.Loyalty.WebApp.Master" CodeBehind="ManageBucketAwardBlackouts.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageBucketAwardBlackouts" %>
-<%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -12,11 +11,6 @@
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-
-    <div>
-        <uc1:ucMessage ID="ucMessage1" runat="server" OnProceed="ucMessage1_Proceed" />
-    </div>
-
     <div class="row">
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
