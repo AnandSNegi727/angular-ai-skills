@@ -100,6 +100,7 @@ namespace ATI.Loyalty.WebApp
                 ucAlert.Visible = false;
                 if (this.ValidatePageOnInitialization("VIEWMANAGECOMP", "Manage Outlet", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
                 {
+                    ucAlert.Visible = true;
 
                     SetPagePermissions();
 

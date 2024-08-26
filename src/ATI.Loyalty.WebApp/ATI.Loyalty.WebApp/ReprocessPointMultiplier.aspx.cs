@@ -43,10 +43,10 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             #region Permissions
-
+            ucMessage.Visible = false;
             if (this.ValidatePageOnInitialization("REPROCESSPOINTMULTIPLIER", "REPROCESS POINT MULTIPLIER", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-
+                ucMessage.Visible = true;
                 #endregion
 
                 if (!IsPostBack)

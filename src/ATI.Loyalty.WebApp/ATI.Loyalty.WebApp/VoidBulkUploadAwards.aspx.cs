@@ -58,6 +58,7 @@ namespace ATI.Loyalty.WebApp
             ucMessage1.Visible = false;
             if (this.ValidatePageOnInitialization("VOIDPRIVATEAWARDBATCHUPLOAD,VOIDAWARDBATCH", "Void Bulk Upload Awards", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
+                ucMessage1.Visible = true;
                 if (!IsPostBack)
                 {
                     Session["BulkUploadVoidBatches"] = null;

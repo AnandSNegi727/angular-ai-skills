@@ -55,6 +55,7 @@ namespace ATI.Loyalty.WebApp
 
                     if (!IsPostBack)
                     {
+                        ucMessage.Visible = true;
                         if (Session["PlayerId"] != null)
                             Session["PlayerId"] = null;
 
