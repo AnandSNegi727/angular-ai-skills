@@ -16,10 +16,12 @@ using System.Collections.Generic;
 using BUSINESS.Manager;
 using System.Net;
 using System.Web;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManageCampaignDocument : System.Web.UI.Page
+    public partial class ManageCampaignDocument : BasePage
     {
         #region Private Variables
 
@@ -99,23 +101,32 @@ namespace ATI.Loyalty.WebApp
                 Response.Redirect("Login.aspx");
                 return;
             }
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("CAMPAIGNDOCUMENTVIEW,CAMPAIGNDOCUMENTEDIT", "Campaign Document Details", ref _objSessionInfo, ref _groupPermission, CommonPopup))
             {
-                CampaignId = 0;
-                if (Request.QueryString["Campid"] != null)
+                if (!IsPostBack)
                 {
-                    CampaignId = Convert.ToInt64(Request.QueryString["Campid"]);
+                    CampaignId = 0;
+                    if (Request.QueryString["Campid"] != null)
+                    {
+                        CampaignId = Convert.ToInt64(Request.QueryString["Campid"]);
+                    }
+                    if (Request.QueryString["mode"] != null)
+                    {
+                        Mode = Convert.ToString(Request.QueryString["mode"]);
+                    }
+                    hdnActiveFilter.Value = ActiveFilter.Active.ToString();
+                    ApplyListBoxFilter();
                 }
-                if (Request.QueryString["mode"] != null)
-                {
-                    Mode = Convert.ToString(Request.QueryString["mode"]);
-                }
-                hdnActiveFilter.Value = ActiveFilter.Active.ToString();
-                ApplyListBoxFilter();
             }
             lblPhotoErrorMsg.Text = string.Empty;
             ShowUploadedImage();
 
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
         #region Filter Criteria
         private enum ActiveFilter

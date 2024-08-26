@@ -160,7 +160,7 @@ namespace ATI.Loyalty.WebApp
 				{
 					btnEmailNotification.Visible = false;
 				}
-				if (this.ValidatePageOnInitialization("VIEWCAMPAIGN", "VIEW CAMPAIGN", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
+				if (this.ValidatePageOnInitialization("VIEWCAMPAIGN,UPDATECAMPAIGN", "MANAGE CAMPAIGN", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
 				{
 
 					if (Request.QueryString["Campid"] != "" && Request.QueryString["Campid"] != null)
