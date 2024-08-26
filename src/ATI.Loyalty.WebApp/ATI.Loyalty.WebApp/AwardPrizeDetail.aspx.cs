@@ -77,23 +77,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                objGetSessionInfo = new SessionInfo();
-
-                if (Session["UserSessionData"] != null)
-                    objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-
-                if (Session["GROUPPERMISSIONS"] != null)
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-
-                if (objGroupPermission.MANAGEPRIZES == false)
-                {
-                    string Msg = Localize("NOT_AUTHORIZED");
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), Localize("AWARD_PRIZE_DETAIL"), "PumaMessage('" + Msg + "', '" + Localize("AWARD_PRIZE_DETAIL") + "');", true);
-                    return;
-                }
-
-
-                if (this.ValidatePageOnInitialization("MANAGEPRIZES", "MANAGE PRIZES", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
+                if (this.ValidatePageOnInitialization("AWA_MANAGEPRIZES", "MANAGE PRIZES", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
                 {
 
 

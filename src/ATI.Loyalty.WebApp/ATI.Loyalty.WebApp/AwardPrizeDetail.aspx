@@ -107,7 +107,6 @@
                                     <div class="input-group" data-widget="sidebar-search">
                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchList()" onsearch="SearchList()" runat="server" placeholder="Search"
                                             CssClass="form-control form-control-sm mt-1">
-                                        <i class="fa-refres" onclick=""></i>
                                         </asp:TextBox>
                                         <asp:LinkButton ID="lnkRefresh" runat="server" OnClick="lnkRefresh_Click" CssClass="btn btn-sidebar">
                                             <i class="ion-android-refresh" style="font-size:20px" title="Refresh"></i>
