@@ -3796,5 +3796,6 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool BALANCEEXPIRATIONBULKFLAG { get; set; }
         public bool VIEWEXPIRATIONRULES {  get; set; }
         public bool EDITTHEOWINRANGE { get; set; }
+        public bool AWA_MANAGEPRIZES { get; set; }
     }
 }

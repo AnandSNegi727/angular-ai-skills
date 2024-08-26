@@ -410,7 +410,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "AWA_MANAGEPRIZES")
                         {
-                            ObjGroupPermissionInfo.MANAGEPRIZES = true;
+                            ObjGroupPermissionInfo.AWA_MANAGEPRIZES = true;
                         }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "AWA_PRIZEDETAILIMPORT")
                         {
@@ -1415,7 +1415,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.CASHBACKEARNING = false;
             objGroupPermissionInfo.MANAGEPRIZES = false;
             objGroupPermissionInfo.PRIZEDETAILDEFINITION = false;
-            objGroupPermissionInfo.MANAGEPRIZES = false;
 
             objGroupPermissionInfo.AWA_PRIZEDETAILIMPORT = false;
             objGroupPermissionInfo.AWA_EVENTDEFINITION = false;
@@ -1431,6 +1430,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.AWA_RETURNPRIZE = false;
             objGroupPermissionInfo.AWA_ADJUSTINVENTORY = false;
             objGroupPermissionInfo.AWA_REPORT_EVENTREDEMPTIONHIST = false;
+            objGroupPermissionInfo.AWA_MANAGEPRIZES=false;
 
             objGroupPermissionInfo.ADDCOMMENT = false;
             objGroupPermissionInfo.ADDDEPARTMENTCOMMENT = false;

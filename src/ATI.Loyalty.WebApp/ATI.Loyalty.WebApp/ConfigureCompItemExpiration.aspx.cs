@@ -34,7 +34,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
             
-                if (this.ValidatePageOnInitialization("CONFIGURECOMPEXPIRATION", "Add Agreement", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
+                if (this.ValidatePageOnInitialization("CONFIGURECOMPEXPIRATION", "Comp Item Expiration", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
                 {
                     if (!IsPostBack)
                     {
