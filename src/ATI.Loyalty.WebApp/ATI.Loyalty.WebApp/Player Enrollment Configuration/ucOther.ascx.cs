@@ -61,6 +61,11 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                     chkNoLimit.Visible = false;
                     lblMaxActiveCards.Visible = false;
                 }
+                UC_X_Config defaultOptIn = configBll.LoadConfigurationByName("DefaultOptInVisible");
+                if (defaultOptIn != null && defaultOptIn.ConfigValue1.Equals(GlobalConstants.No, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    chkDefaultOptIn.Visible = false;
+                }
             }
         }
 
