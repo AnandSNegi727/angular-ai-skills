@@ -13,6 +13,8 @@ using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using System.Data.Common;
 using System.Transactions;
+using System.Data.SqlClient;
+using ATI.Loyalty.Shared.Entities;
 
 namespace OasisLoyalty.UniMergeService.Business.TransactionSource
 {
@@ -74,40 +76,13 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
             List<ITransaction> transactions = new List<ITransaction>();
             try
             {
-                IDataReader dataReader = null;
-               // _logger.Info("Calling Active transaction start");
+                IDataReader dataReader = null;               
 
-                //using (dataReader = _uniMergeServiceDAL.GetAllActiveTransactions(top, null, null, null, null, "Pending"))
-                //{
-                //    _logger.Info("Calling Active transaction end");
-                //    if (dataReader != null)
-                //    {
-                //        while (dataReader.Read())
-                //        {
-                //            MergeTransactionDetail transaction = new MergeTransactionDetail();
-                //            transaction.Action = DataParser.GetSafeString(dataReader, ACTION, string.Empty);
-                //            transaction.LongStatus = DataParser.GetSafeString(dataReader, LONG_STATUS, string.Empty);
-                //            transaction.MergeActionId = DataParser.GetSafeLong(dataReader, MERGE_ACTION_ID, 0);
-                //            transaction.MergeEnquirySessionId = DataParser.GetSafeLong(dataReader, MERGE_INQUIRY_SESSION_ID, 0);
-                //            transaction.OutboundTransactionId = DataParser.GetSafeLong(dataReader, OUTBOUND_TRANSACTION_ID, 0);
-                //            transaction.PropertyId = Convert.ToInt32(DataParser.GetSafeLong(dataReader, PROPERTY_ID, 0));
-                //            transaction.ReasonComment = DataParser.GetSafeString(dataReader, REASON_COMMENT, string.Empty);
-                //            transaction.SurvivorPlayerId = DataParser.GetSafeLong(dataReader, SURVIVOR_PLAYER_ID, 0);
-                //            transaction.VictimPlayerId = DataParser.GetSafeLong(dataReader, VICTIM_PLAYER_ID, 0);
-                //            transaction.TransactionDateTime = GetSafeDateTimeOffset(dataReader, TRANSACTION_DATE_TIME, DateTimeOffset.Now);
-                //            transaction.Status = DataParser.GetSafeString(dataReader, STATUS, string.Empty);
-                //            transaction.MassMergeId = DataParser.GetSafeInt(dataReader, MASS_MERGE_ID, 0);
-                //            transaction.CreatedBy = DataParser.GetSafeString(dataReader, "CreatedBy", string.Empty);
+                var d1 = _uniMergeServiceDAL.GetAllActiveTransactionWithUpdate(top, null, null, null, null, "Pending");
 
+                if (d1 != null)
+                    transactions.Add(_transactionFactory.Generate(d1));
 
-                //            transactions.Add(_transactionFactory.Generate(transaction));
-                //        }
-
-                //        dataReader.Close();
-                //    }
-                //}
-                
-                transactions = GetAllActiveTransactions1(top, null, null, null, null, "Pending");
 
                 //Get Completed Foreign Enrollment Transactions.
                 using (dataReader = _uniMergeServiceDAL.GetAllCompletedForeignEnrollmentTransactions(top))
@@ -198,69 +173,6 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
             }
             return transactions;
         }
-
-        public List<ITransaction> GetAllActiveTransactions1(int count, long? propertyID, char? action, long? mergeEnquirySessionID, long? mergeActionID, string status = null)
-        {
-            _logger.Info("Calling Active transaction start");
-            IDataReader dataReader = null;
-            var db = new SqlDatabase(ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>().DbConnectionString);
-            List<ITransaction> transactions = new List<ITransaction>();
-            try
-            {
-                using (TransactionScope scope = new TransactionScope())
-                {
-                    using (DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_MergeAction_Get_test"))
-                    {
-                        if (mergeActionID != null)
-                        {
-                            db.AddInParameter(dbCommand, "@MergeActionID", DbType.Int64, mergeActionID);
-                        }
-                        db.AddInParameter(dbCommand, "@Top", DbType.Int64, count);
-                        db.AddInParameter(dbCommand, "@Status", DbType.String, status);
-                        db.AddInParameter(dbCommand, "@Action", DbType.AnsiStringFixedLength, action);
-                        db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyID);
-
-                        if (mergeEnquirySessionID != null)
-                        {
-                            db.AddInParameter(dbCommand, "@MergeEnquirySessionID", DbType.Int64, mergeEnquirySessionID);
-                        }
-                        dataReader = db.ExecuteReader(dbCommand);
-
-                        if (dataReader != null)
-                        {
-                            while (dataReader.Read())
-                            {
-                                MergeTransactionDetail transaction = new MergeTransactionDetail();
-                                transaction.Action = DataParser.GetSafeString(dataReader, ACTION, string.Empty);
-                                transaction.LongStatus = DataParser.GetSafeString(dataReader, LONG_STATUS, string.Empty);
-                                transaction.MergeActionId = DataParser.GetSafeLong(dataReader, MERGE_ACTION_ID, 0);
-                                transaction.MergeEnquirySessionId = DataParser.GetSafeLong(dataReader, MERGE_INQUIRY_SESSION_ID, 0);
-                                transaction.OutboundTransactionId = DataParser.GetSafeLong(dataReader, OUTBOUND_TRANSACTION_ID, 0);
-                                transaction.PropertyId = Convert.ToInt32(DataParser.GetSafeLong(dataReader, PROPERTY_ID, 0));
-                                transaction.ReasonComment = DataParser.GetSafeString(dataReader, REASON_COMMENT, string.Empty);
-                                transaction.SurvivorPlayerId = DataParser.GetSafeLong(dataReader, SURVIVOR_PLAYER_ID, 0);
-                                transaction.VictimPlayerId = DataParser.GetSafeLong(dataReader, VICTIM_PLAYER_ID, 0);
-                                transaction.TransactionDateTime = GetSafeDateTimeOffset(dataReader, "TransactionDateTime", DateTimeOffset.Now);
-                                transaction.Status = DataParser.GetSafeString(dataReader, STATUS, string.Empty);
-                                transaction.MassMergeId = DataParser.GetSafeInt(dataReader, MASS_MERGE_ID, 0);
-                                transaction.CreatedBy = DataParser.GetSafeString(dataReader, "CreatedBy", string.Empty);
-                                transactions.Add(UnityContainer.Unity.Resolve<IGenericTransactionFactory<MergeTransactionDetail>>().Generate(transaction));
-                            }
-
-                            dataReader.Close();
-                        }
-                    }
-                    scope.Complete();
-                }
-            }
-            catch (Exception ex)
-            {
-                //ErrorLog(GET_PLAYER_ADDRESS, UNIMERGE_MERGE_DAL, ex.ToString());
-            }
-            _logger.Info("Calling Active transaction end");
-            return transactions;
-        }
-
         /// <summary>
         /// Gets the safe date time offset.
         /// </summary>
@@ -287,5 +199,101 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
             return dtmDefaultValue;
         }
         #endregion
+    }
+
+
+    public static class UniMergeServceInterfaceExtension
+    {
+        private const string ACTION = "Action";
+        private const string LONG_STATUS = "LongStatus";
+        private const string MERGE_ACTION_ID = "MergeActionID";
+        private const string MERGE_INQUIRY_SESSION_ID = "MergeEnquirySessionID";
+        private const string OUTBOUND_TRANSACTION_ID = "OutboundTransactionID";
+        private const string PROPERTY_ID = "PropertyID";
+        private const string REASON_COMMENT = "ReasonComment";
+        private const string SURVIVOR_PLAYER_ID = "SurvivorPlayerID";
+        private const string VICTIM_PLAYER_ID = "VictimPlayerID";
+        private const string TRANSACTION_DATE_TIME = "TransactionDateTime";
+        private const string STATUS = "Status";
+        private const string FOREIGN_ENROLLMENT_VALIDATION = "FEV";
+        private const string PROPERTY_MERGE_VALIDATION = "PMV";
+        private const string MASS_MERGE_ID = "MassMergeId";
+        private const string STOP_CODE_VALIDATION = "SCV";
+        private const string CREATED_BY = "CreatedBy";
+        public static MergeTransactionDetail GetAllActiveTransactionWithUpdate(this IUniMergeServiceDAL topology, int count, long? propertyID, char? action, long? mergeEnquirySessionID, long? mergeActionID, string status = null)
+        {            
+            MergeTransactionDetail transaction = null;
+            var db = new SqlDatabase(ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>().DbConnectionString);
+            try
+            {
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    using (DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_MergeAction_Get_test"))
+                    {
+                        if (mergeActionID != null)
+                        {
+                            db.AddInParameter(dbCommand, "@MergeActionID", DbType.Int64, mergeActionID);
+                        }
+                        db.AddInParameter(dbCommand, "@Top", DbType.Int64, count);
+                        db.AddInParameter(dbCommand, "@Status", DbType.String, status);
+                        db.AddInParameter(dbCommand, "@Action", DbType.AnsiStringFixedLength, action);
+                        db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyID);
+
+                        if (mergeEnquirySessionID != null)
+                        {
+                            db.AddInParameter(dbCommand, "@MergeEnquirySessionID", DbType.Int64, mergeEnquirySessionID);
+                        }
+                        IDataReader dataReader = db.ExecuteReader(dbCommand);
+
+                        if (dataReader != null)
+                        {
+                            while (dataReader.Read())
+                            {
+                                transaction = new MergeTransactionDetail();
+                                transaction.Action = DataParser.GetSafeString(dataReader, ACTION, string.Empty);
+                                transaction.LongStatus = DataParser.GetSafeString(dataReader, LONG_STATUS, string.Empty);
+                                transaction.MergeActionId = DataParser.GetSafeLong(dataReader, MERGE_ACTION_ID, 0);
+                                transaction.MergeEnquirySessionId = DataParser.GetSafeLong(dataReader, MERGE_INQUIRY_SESSION_ID, 0);
+                                transaction.OutboundTransactionId = DataParser.GetSafeLong(dataReader, OUTBOUND_TRANSACTION_ID, 0);
+                                transaction.PropertyId = Convert.ToInt32(DataParser.GetSafeLong(dataReader, PROPERTY_ID, 0));
+                                transaction.ReasonComment = DataParser.GetSafeString(dataReader, REASON_COMMENT, string.Empty);
+                                transaction.SurvivorPlayerId = DataParser.GetSafeLong(dataReader, SURVIVOR_PLAYER_ID, 0);
+                                transaction.VictimPlayerId = DataParser.GetSafeLong(dataReader, VICTIM_PLAYER_ID, 0);
+                                transaction.TransactionDateTime = GetSafeDateTimeOffset(dataReader, "TransactionDateTime", DateTimeOffset.Now);
+                                transaction.Status = DataParser.GetSafeString(dataReader, STATUS, string.Empty);
+                                transaction.MassMergeId = DataParser.GetSafeInt(dataReader, MASS_MERGE_ID, 0);
+                                transaction.CreatedBy = DataParser.GetSafeString(dataReader, "CreatedBy", string.Empty);
+                            }
+
+                            dataReader.Close();
+                        }
+                    }
+                    scope.Complete();
+                }
+            }
+            catch (Exception ex)
+            {
+                //ErrorLog(GET_PLAYER_ADDRESS, UNIMERGE_MERGE_DAL, ex.ToString());
+            }
+
+            return transaction;
+        }
+        private static DateTimeOffset GetSafeDateTimeOffset(IDataReader reader, string strField, DateTimeOffset dtmDefaultValue)
+        {
+            if (((reader == null) || (strField == null)) || (strField.Length == 0))
+            {
+                return dtmDefaultValue;
+            }
+            try
+            {
+                DateTimeOffset.TryParse(Convert.ToString(reader[TRANSACTION_DATE_TIME]), out dtmDefaultValue);
+            }
+            catch (Exception ex)
+            {
+                return dtmDefaultValue;
+            }
+
+            return dtmDefaultValue;
+        }
     }
 }
