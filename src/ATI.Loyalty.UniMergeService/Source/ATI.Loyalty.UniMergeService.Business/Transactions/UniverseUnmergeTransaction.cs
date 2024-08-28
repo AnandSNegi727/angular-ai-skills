@@ -88,15 +88,10 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                     propertyId = (ApplicationVariables.UserDefaultProperty > 0) ? ApplicationVariables.UserDefaultProperty : _data.PropertyId;
 
                 //Get MergeAction for universalMerge because for unmerge transactions we send merge action id for universe merge
-                IDataReader dataReader = _unimergeServiceDAL.GetAllActiveTransactions(1, null, 'U', _data.MergeEnquirySessionId, null, "Success");
-                if (dataReader != null)
-                {
-                    while (dataReader.Read())
-                    {
-                        mergeActionID = DataParser.GetSafeLong(dataReader, "MergeActionID", 0);
-                    }
-                    dataReader.Close();
-                }
+                List<MergeTransactionDetail> activeTransactions = _unimergeServiceDAL.GetAllActiveTransactions(1, null, 'U', _data.MergeEnquirySessionId, null, "Success");
+                if (activeTransactions != null && activeTransactions.Any())
+                    mergeActionID = activeTransactions.FirstOrDefault().MergeActionId;
+
                 resultUnMergePersonalInfo = _unimergeServiceDAL.UnMergePersonalInfo(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0)
                     && _playerMergeS2SMessage151.SendMergeToServiceBus(survivorUniversalid, victimUniversalid, propertyId, TXT_D, _data.SurvivorPlayerId);
                 resultUnMergePlayerEBBuckets = _unimergeServiceDAL.UnMergePlayerEBBuckets(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, UNIMERGE_SERVICE, 0);
