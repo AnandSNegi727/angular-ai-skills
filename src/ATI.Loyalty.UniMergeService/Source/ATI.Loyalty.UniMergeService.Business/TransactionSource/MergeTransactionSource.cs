@@ -80,8 +80,14 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
 
                 var d1 = _uniMergeServiceDAL.GetAllActiveTransactionWithUpdate(top, null, null, null, null, "Pending");
 
-                if (d1 != null)
-                    transactions.Add(_transactionFactory.Generate(d1));
+                if (d1 != null && d1.Any())
+                {
+                    d1.ForEach(transaction =>
+                    {
+                        transactions.Add(_transactionFactory.Generate(transaction));
+                    });                    
+                }
+                
 
 
                 //Get Completed Foreign Enrollment Transactions.
@@ -220,9 +226,9 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
         private const string MASS_MERGE_ID = "MassMergeId";
         private const string STOP_CODE_VALIDATION = "SCV";
         private const string CREATED_BY = "CreatedBy";
-        public static MergeTransactionDetail GetAllActiveTransactionWithUpdate(this IUniMergeServiceDAL topology, int count, long? propertyID, char? action, long? mergeEnquirySessionID, long? mergeActionID, string status = null)
+        public static List<MergeTransactionDetail> GetAllActiveTransactionWithUpdate(this IUniMergeServiceDAL topology, int count, long? propertyID, char? action, long? mergeEnquirySessionID, long? mergeActionID, string status = null)
         {            
-            MergeTransactionDetail transaction = null;
+            List<MergeTransactionDetail> transactions = new List<MergeTransactionDetail>();
             var db = new SqlDatabase(ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>().DbConnectionString);
             try
             {
@@ -249,7 +255,7 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
                         {
                             while (dataReader.Read())
                             {
-                                transaction = new MergeTransactionDetail();
+                                MergeTransactionDetail transaction = new MergeTransactionDetail();
                                 transaction.Action = DataParser.GetSafeString(dataReader, ACTION, string.Empty);
                                 transaction.LongStatus = DataParser.GetSafeString(dataReader, LONG_STATUS, string.Empty);
                                 transaction.MergeActionId = DataParser.GetSafeLong(dataReader, MERGE_ACTION_ID, 0);
@@ -263,6 +269,7 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
                                 transaction.Status = DataParser.GetSafeString(dataReader, STATUS, string.Empty);
                                 transaction.MassMergeId = DataParser.GetSafeInt(dataReader, MASS_MERGE_ID, 0);
                                 transaction.CreatedBy = DataParser.GetSafeString(dataReader, "CreatedBy", string.Empty);
+                                transactions.Add(transaction);
                             }
 
                             dataReader.Close();
@@ -276,7 +283,7 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
                 //ErrorLog(GET_PLAYER_ADDRESS, UNIMERGE_MERGE_DAL, ex.ToString());
             }
 
-            return transaction;
+            return transactions;
         }
         private static DateTimeOffset GetSafeDateTimeOffset(IDataReader reader, string strField, DateTimeOffset dtmDefaultValue)
         {
