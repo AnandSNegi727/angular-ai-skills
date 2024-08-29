@@ -54,6 +54,7 @@
                                     </Style>
                                 </ig:TextColumn.CellStyle>
                             </ig:TextColumn>
+                            <ig:TextColumn Key="RuleName" HeaderText="Reward Rule" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                         </ig:XamGrid.Columns>
                         <ig:XamGrid.EditingSettings>
                             <ig:EditingSettings AllowEditing="Cell" IsMouseActionEditingEnabled="DoubleClick" IsEnterKeyEditingEnabled="True" IsF2EditingEnabled="True" IsOnCellActiveEditingEnabled="False" />
