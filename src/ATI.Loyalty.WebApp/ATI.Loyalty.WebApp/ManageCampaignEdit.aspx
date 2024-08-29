@@ -1175,6 +1175,7 @@
                                             Style="width: 100px; margin-right: 2px; margin-left: 2px;" OnClick="btnPackageCancel_Click"></asp:Button>
                                     </td>
                                 </tr>
+                            </table>
                         </div>
                     </asp:Panel>
                 </Template>
