@@ -240,4 +240,7 @@
   <data name="DETAILS" xml:space="preserve">
     <value>Details</value>
   </data>
+  <data name="InterfaceLabel" xml:space="preserve">
+    <value>Originator</value>
+  </data>
 </root>

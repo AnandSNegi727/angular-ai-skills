@@ -472,6 +472,18 @@
                                                                         </asp:Label>
                                                                     </ItemTemplate>
                                                                 </asp:TemplateField>
+                                                                    <asp:TemplateField HeaderStyle-Width="15%">
+    <HeaderTemplate>
+        <div>
+            <%= Localize("InterfaceLabel") %>
+        </div>
+    </HeaderTemplate>
+    <ItemTemplate>
+        <asp:Label ID="lblOriginator" runat="server" ToolTip='<%# Eval("InterfaceName")%>'>
+            <%# Eval("InterfaceName")%>
+        </asp:Label>
+    </ItemTemplate>
+</asp:TemplateField>
                                                             </Columns>
                                                         </asp:GridView>
                                                     </div>
@@ -576,6 +588,18 @@
                                                                         </asp:Label>
                                                                     </ItemTemplate>
                                                                 </asp:TemplateField>
+                                                                <asp:TemplateField HeaderStyle-Width="15%">
+                                                                <HeaderTemplate>
+                                                                    <div>
+                                                                        <%= Localize("InterfaceLabel") %>
+                                                                    </div>
+                                                                </HeaderTemplate>
+                                                                <ItemTemplate>
+                                                                    <asp:Label ID="lblOriginator" runat="server" ToolTip='<%# Eval("InterfaceName")%>'>
+                                                                        <%# Eval("InterfaceName")%>
+                                                                    </asp:Label>
+                                                                </ItemTemplate>
+                                                            </asp:TemplateField>
                                                             </Columns>
                                                         </asp:GridView>
                                                     </div>
