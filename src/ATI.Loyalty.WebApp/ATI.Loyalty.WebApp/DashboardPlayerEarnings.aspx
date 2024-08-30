@@ -380,6 +380,18 @@
                                                                         </asp:Label>
                                                                     </ItemTemplate>
                                                                 </asp:TemplateField>
+                                                                <asp:TemplateField  HeaderStyle-Width="15%">
+                                                                <HeaderTemplate>
+                                                                    <div>
+                                                                        <%= Localize("RewardRuleLabel") %>
+                                                                    </div>
+                                                                </HeaderTemplate>
+                                                                <ItemTemplate>
+                                                                    <asp:Label ID="lblRuleName" runat="server" ToolTip='<%# Eval("RuleName") ?? "NA"%>'>
+                                                                <%# CheckLength(Eval("RuleName"))%>
+                                                                    </asp:Label>
+                                                                </ItemTemplate>
+                                                            </asp:TemplateField>
                                                             </Columns>
                                                         </asp:GridView>
                                                     </div>
@@ -485,6 +497,18 @@
                                                                         </asp:Label>
                                                                     </ItemTemplate>
                                                                 </asp:TemplateField>
+                                                                    <asp:TemplateField  HeaderStyle-Width="15%">
+    <HeaderTemplate>
+        <div>
+            <%= Localize("RewardRuleLabel") %>
+        </div>
+    </HeaderTemplate>
+    <ItemTemplate>
+        <asp:Label ID="lblRuleName" runat="server" ToolTip='<%# Eval("RuleName") ?? "NA"%>'>
+    <%# CheckLength(Eval("RuleName"))%>
+        </asp:Label>
+    </ItemTemplate>
+</asp:TemplateField>
                                                             </Columns>
                                                         </asp:GridView>
                                                     </div>

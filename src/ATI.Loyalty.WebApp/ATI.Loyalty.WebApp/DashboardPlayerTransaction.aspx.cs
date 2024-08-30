@@ -1523,6 +1523,7 @@ namespace ATI.Loyalty.WebApp
             txtExternalUser.Text = (viewRow.FindControl("lblApprovedBy") as Label).ToolTip;
             txtComment.Text = detail.Comment;
             txtComment.ToolTip = detail.Comment;
+            txtUserName.Text = (viewRow.FindControl("lblUser") as Label).ToolTip;
         }
 
         private void BindCompModal(PlayerCompTransactionDetail detail, GridViewRow viewRow)
