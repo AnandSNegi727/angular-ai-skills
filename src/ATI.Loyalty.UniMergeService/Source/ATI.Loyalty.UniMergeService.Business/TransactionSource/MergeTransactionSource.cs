@@ -1,5 +1,7 @@
 ﻿using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.Data;
@@ -73,6 +75,11 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
                 {
                     allActiveTransactions.ForEach(transaction =>
                     {
+                        if (ApplicationVariables.UserId == 0)
+                        {
+                            ConfigurationBLL configurationBLL = new ConfigurationBLL();
+                            ApplicationVariables.UserId = (int)configurationBLL.LoadUser(transaction.CreatedBy).UserID;
+                        }
                         transactions.Add(_transactionFactory.Generate(transaction));
                     });                    
                 }               
