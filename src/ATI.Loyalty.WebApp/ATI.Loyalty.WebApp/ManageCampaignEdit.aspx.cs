@@ -162,40 +162,40 @@ namespace ATI.Loyalty.WebApp
 				}
 
 
-				if (Request.QueryString["Campid"] != "" && Request.QueryString["Campid"] != null)
-				{
-					if (_objGroupPermission.CAMPAIGNIMAGEVIEW)
+                if (this.ValidatePageOnInitialization("VIEWCAMPAIGN,UPDATECAMPAIGN", "MANAGE CAMPAIGN", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
+                {
+                    if (Request.QueryString["Campid"] != "" && Request.QueryString["Campid"] != null)
 					{
-						btnCampaignImage.Enabled = true;
-					}
-					if (_objGroupPermission.CAMPAIGNDOCUMENTVIEW)
-					{
-						btnCampaignDocument.Enabled = true;
-					}
-
-
-					btnRemovePlayers.Enabled = false;
-					btnRemoveAllPlayer.Enabled = false;
-					CampaignId = Convert.ToInt64(Request.QueryString["Campid"]);
-					var dsCampaignDetails = _manager.GetCampaignDetails(CampaignId);
-					if (dsCampaignDetails != null && dsCampaignDetails.Tables.Count > 0)
-					{
-						string CampaignStatus = Convert.ToString(dsCampaignDetails.Tables[0].Rows[0]["CampaignStatus"]);
-						if ((CampaignStatus != "") && (CampaignStatus.ToLower() != "expired") && (CampaignStatus.ToLower() != "inactive") && (CampaignStatus.ToLower() != "suspended"))
+						if (_objGroupPermission.CAMPAIGNIMAGEVIEW)
 						{
-							if (!(!_objGroupPermission.EDITCAMPAIGNSTATUS && (CampaignStatus.Equals(ACTIVE, StringComparison.InvariantCultureIgnoreCase))) && _objGroupPermission.REMOVEPLAYER)
+							btnCampaignImage.Enabled = true;
+						}
+						if (_objGroupPermission.CAMPAIGNDOCUMENTVIEW)
+						{
+							btnCampaignDocument.Enabled = true;
+						}
+
+
+						btnRemovePlayers.Enabled = false;
+						btnRemoveAllPlayer.Enabled = false;
+						CampaignId = Convert.ToInt64(Request.QueryString["Campid"]);
+						var dsCampaignDetails = _manager.GetCampaignDetails(CampaignId);
+						if (dsCampaignDetails != null && dsCampaignDetails.Tables.Count > 0)
+						{
+							string CampaignStatus = Convert.ToString(dsCampaignDetails.Tables[0].Rows[0]["CampaignStatus"]);
+							if ((CampaignStatus != "") && (CampaignStatus.ToLower() != "expired") && (CampaignStatus.ToLower() != "inactive") && (CampaignStatus.ToLower() != "suspended"))
 							{
-								btnRemovePlayer.Enabled = true;
-								btnRemoveAllPlayer.Enabled = true;
+								if (!(!_objGroupPermission.EDITCAMPAIGNSTATUS && (CampaignStatus.Equals(ACTIVE, StringComparison.InvariantCultureIgnoreCase))) && _objGroupPermission.REMOVEPLAYER)
+								{
+									btnRemovePlayer.Enabled = true;
+									btnRemoveAllPlayer.Enabled = true;
+								}
 							}
 						}
 					}
-				}
 
 
-				lblMessage.Text = "";
-				if (this.ValidatePageOnInitialization("VIEWCAMPAIGN,UPDATECAMPAIGN", "MANAGE CAMPAIGN", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
-				{
+					lblMessage.Text = "";
 
 					#region Is Not Postback
 
