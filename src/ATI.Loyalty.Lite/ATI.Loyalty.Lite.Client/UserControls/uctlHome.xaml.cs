@@ -221,6 +221,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// </summary>
         private const string SC_ARCHIVEPLAYER = "SC_ARCHIVEPLAYER";
         /// <summary>
+        /// The sc donotarchive
+        /// </summary>
+        private const string SC_DONOTARCHIVE = "SC_DONOTARCHIVE";
+        /// <summary>
         /// The sc playerhistory
         /// </summary>
         private const string SC_PLAYERHISTORY = "SC_PLAYERHISTORY";
@@ -893,7 +897,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_LINKPLAYER);
                     LinkPlayerStackPanel.Visibility = function != null ? Visibility.Visible : Visibility.Collapsed;
 
-                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_ARCHIVEPLAYER);
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_ARCHIVEPLAYER || a.ADGroupFunctionDesc.ToUpper() == SC_DONOTARCHIVE);
                     ArchivePlayerStatusStackPanel.Visibility = function != null ? Visibility.Visible : System.Windows.Visibility.Collapsed;
 
                     function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_PLAYERHISTORY);
