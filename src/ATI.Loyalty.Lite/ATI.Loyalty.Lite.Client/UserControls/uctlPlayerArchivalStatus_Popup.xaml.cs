@@ -352,7 +352,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (dtArchive.Rows[0][PlayerLastUpdatedDate] != DBNull.Value && dtArchive.Rows[0][PlayerLastUpdatedDate].ToString() != string.Empty)
                     {
                         var datePlayer = Convert.ToString(dtArchive.Rows[0][PlayerLastUpdatedDate]);
-                        DateTime dTime = DateTime.Parse(datePlayer, System.Globalization.CultureInfo.InvariantCulture);
+                        DateTime dTime = DateTime.ParseExact(datePlayer, "dd-MM-yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
                         lblPlayerActivity.Content = dTime.ToString("MM/dd/yyyy");
                     }
                 }
