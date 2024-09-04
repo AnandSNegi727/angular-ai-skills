@@ -897,7 +897,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_LINKPLAYER);
                     LinkPlayerStackPanel.Visibility = function != null ? Visibility.Visible : Visibility.Collapsed;
 
-                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_ARCHIVEPLAYER || a.ADGroupFunctionDesc.ToUpper() == SC_DONOTARCHIVE);
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper().IsIn(SC_ARCHIVEPLAYER , SC_DONOTARCHIVE));
                     ArchivePlayerStatusStackPanel.Visibility = function != null ? Visibility.Visible : System.Windows.Visibility.Collapsed;
 
                     function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_PLAYERHISTORY);
