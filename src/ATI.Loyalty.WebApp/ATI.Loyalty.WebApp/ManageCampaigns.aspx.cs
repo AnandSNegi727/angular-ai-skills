@@ -10,10 +10,11 @@ using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using DAL = BUSINESS.DAL;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-	public partial class ManageCampaigns : System.Web.UI.Page
+    public partial class ManageCampaigns : BasePage
     {
         #region Members
         readonly CampaignManagementManager _manager = new CampaignManagementManager();
@@ -42,64 +43,62 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            
-            if (Session[GlobalConstants.USERSESSIONDATA] == null)
-                Response.Redirect("Login.aspx");
+            if (this.ValidatePageOnInitialization("MANAGECAMPAIGN", "MANAGE CAMPAIGN", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
+            {
 
-            if (Session[GlobalConstants.USERSESSIONDATA] != null)
-            {
-                objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
-            }
 
-            if (Session[GlobalConstants.GROUP_PERMISSION] != null)
-                _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
+                if (!_objGroupPermission.UPDATECAMPAIGN)
+                {
+                    lnkAdd.Enabled = false;
+                }
 
-            if (!_objGroupPermission.UPDATECAMPAIGN)
-            {
-                lnkAdd.Enabled = false;
-            }
+                if (_objGroupPermission.EDITCAMPAIGNSTATUS && _objGroupPermission.MODIFYOFFERS)
+                {
+                    btnModifyOffers.Enabled = true;
+                }
+                else
+                    btnModifyOffers.Enabled = false;
 
-            if (_objGroupPermission.EDITCAMPAIGNSTATUS && _objGroupPermission.MODIFYOFFERS)
-            {
-                btnModifyOffers.Enabled = true;
-            }
-            else
-                btnModifyOffers.Enabled = false;
 
-            
-	        dvPrivate.Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
+                dvPrivate.Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
 
-            if (!Page.IsPostBack)
-            {
-                BindStatus();
-                LoadPropertyData();
-                List<Campaign> campaignList = LoadCampaignData();
-                wdgCompaigns.DataSource = campaignList;
-                wdgCompaigns.DataBind();
-            }
+                if (!Page.IsPostBack)
+                {
+                    BindStatus();
+                    LoadPropertyData();
+                    List<Campaign> campaignList = LoadCampaignData();
+                    wdgCompaigns.DataSource = campaignList;
+                    wdgCompaigns.DataBind();
+                }
 
-            if (!_objGroupPermission.COPYEXISTINGCAMPAIGN && !_objGroupPermission.COPYNEWCAMPAIGN)
-            {
-                btnCopy.Visible = false;
-            }
-            else if (!_objGroupPermission.COPYNEWCAMPAIGN)
-            {
-                rdNewCampaign.Visible = false;
-            }
-            else if (!_objGroupPermission.COPYEXISTINGCAMPAIGN)
-            {
-                rdCopyCampaign.Visible = false;
-            }
-            else if (!_objGroupPermission.VIEWCAMPAIGN)
-            {
-                btnView.Enabled = false;
-            }
-            else if (!_objGroupPermission.VIEWCAMPAIGNSEGMENT)
-            {
-                btnViewCampaignSegment.Enabled = false;
+                if (!_objGroupPermission.COPYEXISTINGCAMPAIGN && !_objGroupPermission.COPYNEWCAMPAIGN)
+                {
+                    btnCopy.Visible = false;
+                }
+                else if (!_objGroupPermission.COPYNEWCAMPAIGN)
+                {
+                    rdNewCampaign.Visible = false;
+                }
+                else if (!_objGroupPermission.COPYEXISTINGCAMPAIGN)
+                {
+                    rdCopyCampaign.Visible = false;
+                }
+                else if (!_objGroupPermission.VIEWCAMPAIGN)
+                {
+                    btnView.Enabled = false;
+                }
+                else if (!_objGroupPermission.VIEWCAMPAIGNSEGMENT)
+                {
+                    btnViewCampaignSegment.Enabled = false;
+                }
             }
         }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
 
         #endregion
 
@@ -127,7 +126,7 @@ namespace ATI.Loyalty.WebApp
                         ? (DateTime?)null
                         : Convert.ToDateTime(txtStartDateFilter.Text + " 00:00:00 "),
                 EndDate =
-                    txtEndDateFilter.Text == string.Empty ? (DateTime?)null : Convert.ToDateTime(txtEndDateFilter.Text  + " 23:59:59 "),
+                    txtEndDateFilter.Text == string.Empty ? (DateTime?)null : Convert.ToDateTime(txtEndDateFilter.Text + " 23:59:59 "),
                 Status = string.Join(",", wddStatus.SelectedItems.Select(x => x.Value)),
                 AdGroups = objSessionInfo.ADGroups
             };
@@ -135,17 +134,17 @@ namespace ATI.Loyalty.WebApp
             var chklist = string.Join(", ", chklstProperties.Items.Cast<System.Web.UI.WebControls.ListItem>().Where(li => li.Selected).Select(x => x.Value).ToArray());
             objCampaignSearch.ProperityList = chklist == string.Empty ? null : chklist;
 
-            if(dvPrivate.Visible)
-			{
-                if (ddlIsPrivate.SelectedIndex > 0)                
-                    objCampaignSearch.IsPrivate = ddlIsPrivate.SelectedValue == GlobalConstants.Yes ? true : false;                
-                else                
-                    objCampaignSearch.IsPrivate = null;                
+            if (dvPrivate.Visible)
+            {
+                if (ddlIsPrivate.SelectedIndex > 0)
+                    objCampaignSearch.IsPrivate = ddlIsPrivate.SelectedValue == GlobalConstants.Yes ? true : false;
+                else
+                    objCampaignSearch.IsPrivate = null;
             }
-			else
-			{
+            else
+            {
                 objCampaignSearch.IsPrivate = null;
-            }                      
+            }
 
             List<Campaign> campaignList;
             campaignList = _manager.GetCampaignsFilterSearch(objCampaignSearch);
@@ -187,7 +186,7 @@ namespace ATI.Loyalty.WebApp
         private void BindStatus()
         {
             wddStatus.DataSource = _manager.GetCampaignStatus(null);
-            wddStatus.TextField =  NAME;
+            wddStatus.TextField = NAME;
             wddStatus.ValueField = IDName;
             wddStatus.DataBind();
             ClearStatus();
@@ -357,7 +356,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void bntCancel_Click(object sender, EventArgs e)
         {
-             ScriptManager.RegisterStartupScript(Page, this.GetType(), MANAGE_CAMPAIGNS, "hideModalPopup();", true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), MANAGE_CAMPAIGNS, "hideModalPopup();", true);
         }
 
         protected void rdNewCampaign_CheckedChanged(object sender, EventArgs e)

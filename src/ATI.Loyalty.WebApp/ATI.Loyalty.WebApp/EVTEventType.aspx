@@ -1,6 +1,7 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="EVTEventType.aspx.cs" Inherits="ATI.Loyalty.WebApp.Event_Management.EVTEventType" MasterPageFile="ATI.Loyalty.WebApp.Master" %>
 
 <%@ Register TagPrefix="uc1" TagName="ucManageEventTabs" Src="~/Event Management/ucManageEventTabs.ascx" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="DashBoardContent" ContentPlaceHolderID="head" runat="server">
 
@@ -205,5 +206,6 @@
             setInterval(function () { Close(); }, 5000);
         }
     </script>
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
 </asp:Content>

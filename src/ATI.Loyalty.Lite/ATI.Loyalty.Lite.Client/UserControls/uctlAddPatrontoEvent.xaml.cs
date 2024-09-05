@@ -874,7 +874,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     if (parentTransactionId != 0)
                     {
-                        var voidcomp = new CompIssueReversal()
+                        var voidcomp =  new List<CompIssueReversal> {new CompIssueReversal()
                         {
                             Amount = (Math.Abs(adjustmentAmount) > 0) ? (int?)null : 0,
                             BucketViewId = ClientManager.EventBucketViewId,  //  Convert.ToInt32(Session["BucketViewIdForCharge"]),
@@ -887,8 +887,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             ReasonId = null,
                             Comments = null,
                             TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.EventBlock
-                        };
-                        (bool isSuccess, string message, long transactionId) = ClientManager.VoidComp(voidcomp);
+                        } };    
+                        (bool isSuccess, string message, long transactionId) = ClientManager.VoidComp(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId),voidcomp);
                         if (isSuccess && string.IsNullOrEmpty(message) && !transactionId.Equals(0))
                         {
                             resultTransactionId = transactionId;

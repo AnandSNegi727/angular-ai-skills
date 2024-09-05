@@ -12,10 +12,12 @@ using ATI.Loyalty.Doorman.Common;
 using System.Data;
 using Ati.Buckets.Models.BO;
 using BUSINESS.Interfaces;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ConfigTierExpiration : System.Web.UI.Page
+    public partial class ConfigTierExpiration :BasePage
     {
         SessionInfo objGetSessionInfo;
         GroupPermissionInfo objGroupPermission;
@@ -29,27 +31,19 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                objGetSessionInfo = new SessionInfo();
-
-                if (Session["UserSessionData"] != null)
+                
+                if (this.ValidatePageOnInitialization("CONFIGURETIEREXPIRATION", "CONFIGURE TIER EXPIRATION", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-                }
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
 
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-
-                if (!IsPostBack)
-                {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
-
-                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                    BindDropdownListForddl();
-                    SearchTierExpirationRules();
-                    OptionVisibilityOnConditional();
+                        hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                        BindDropdownListForddl();
+                        SearchTierExpirationRules();
+                        OptionVisibilityOnConditional();
+                    }
                 }
             }
             catch (Exception ex)
@@ -58,8 +52,13 @@ namespace ATI.Loyalty.WebApp
             }
 
             lblMessage.Text = string.Empty;
-        }     
-        
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
         #endregion load init
 
         #region display

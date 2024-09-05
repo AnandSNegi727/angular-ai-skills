@@ -10,6 +10,8 @@ using ATI.Loyalty.Rewards.Data.Rules;
 using ATI.Loyalty.WebApp.Entity;
 using System.Text.RegularExpressions;
 using Infragistics.Web.UI.LayoutControls;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -17,7 +19,7 @@ namespace ATI.Loyalty.WebApp
     /// Manage Rewards Rule List Class
     /// </summary>
     /// <seealso cref="System.Web.UI.Page" />
-    public partial class ManageRewardsRuleList : System.Web.UI.Page
+    public partial class ManageRewardsRuleList : BasePage
     {
         #region Private Constants
         private const string RULE_STATUS = "RuleStatus";
@@ -43,29 +45,33 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["GROUPPERMISSIONS"] != null)
+
+            if (this.ValidatePageOnInitialization("BUILDRULES", "Manage Rewards Rule List", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                objSessionInfo = (SessionInfo)Session["UserSessionData"];
+
+                if (!Page.IsPostBack)
+                {
+                    if (Session["PlayerId"] != null)
+                        Session["PlayerId"] = null;
+
+                    btnActive_Click(null, null);
+                }
+
+                if (!objGroupPermission.BUILDPROPRULES && !objGroupPermission.BUILDRULES)
+                {
+                    btnAddRewardsRule.Visible = false;
+                }
             }
             else
             {
-                objGroupPermission = new GroupPermissionInfo();
+
                 objGroupPermission.MANAGEACHIEVER = true;
-                objSessionInfo = new SessionInfo();
             }
-            if (!Page.IsPostBack)
-            {
-                if (Session["PlayerId"] != null)
-                    Session["PlayerId"] = null;
-
-                btnActive_Click(null, null);
-            }
-
-            if (!objGroupPermission.BUILDPROPRULES && !objGroupPermission.BUILDRULES)
-            {
-                btnAddRewardsRule.Visible = false;
-            }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         /// <summary>
@@ -328,6 +334,6 @@ namespace ATI.Loyalty.WebApp
             this.wdgList.DataSourceID = ODS_RULE;
             this.wdgList.DataBind();
         }
-  
+
     }
 }

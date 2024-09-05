@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageTripCriteriaSetup.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageTripCriteriaSetup" %>
 
 <%@ Register Src="~/UserControls/uc_ManageTripTabs.ascx" TagPrefix="uc1" TagName="uc_ManageTripTabs" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -166,7 +167,9 @@
             </div>
         </div>
     </div>
+    <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 </asp:Content>
+
 <asp:Content ID="Content3" ContentPlaceHolderID="cpScripts" runat="server">
     <script type="text/javascript">
 
@@ -211,5 +214,5 @@
             $el.empty().append(newOptions);
         };
 
-    </script>
+    </script> 
 </asp:Content>

@@ -3,6 +3,7 @@
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
@@ -15,7 +16,7 @@
         function FilterLocationSearchList() {
 
             var selectionEl = document.getElementById('<%= lstHostLocationUnAssigned.ClientID %>');
-             var tb = document.getElementById('<%= txtFilterLocationUnAssigned.ClientID %>');
+            var tb = document.getElementById('<%= txtFilterLocationUnAssigned.ClientID %>');
             var str = tb.value;
             str = str.toLowerCase();
             // cache the jQuery object of the <select> element
@@ -35,7 +36,7 @@
         function FilterLocationAssignedSearchList() {
 
             var selectionEl = document.getElementById('<%= lstHostLocationAssigned.ClientID %>');
-             var tb = document.getElementById('<%= txtFilterLocationAssigned.ClientID %>');
+            var tb = document.getElementById('<%= txtFilterLocationAssigned.ClientID %>');
             var str = tb.value;
             str = str.toLowerCase();
             // cache the jQuery object of the <select> element
@@ -55,7 +56,7 @@
         function FilterFlagUnAssignedSearchList() {
 
             var selectionEl = document.getElementById('<%= lstHostFlagUnAssigned.ClientID %>');
-             var tb = document.getElementById('<%= txtFilterFlagUnAssigned.ClientID %>');
+            var tb = document.getElementById('<%= txtFilterFlagUnAssigned.ClientID %>');
             var str = tb.value;
             str = str.toLowerCase();
             // cache the jQuery object of the <select> element
@@ -75,7 +76,7 @@
         function FilterFlagAssignedSearchList() {
 
             var selectionEl = document.getElementById('<%= lstHostFlagAssigned.ClientID %>');
-             var tb = document.getElementById('<%= txtFilterFlagAssigned.ClientID %>');
+            var tb = document.getElementById('<%= txtFilterFlagAssigned.ClientID %>');
             var str = tb.value;
             str = str.toLowerCase();
             // cache the jQuery object of the <select> element
@@ -166,7 +167,7 @@
                                             <i class="fa fa-plus"></i>     
                                         </asp:LinkButton>
 
-                                         <asp:LinkButton ID="btnDeleteHost" runat="server" CssClass="btn btn-tool bg-danger" ToolTip="Delete Host Detail" OnClick="btnDeleteHostDetail_Click">
+                                        <asp:LinkButton ID="btnDeleteHost" runat="server" CssClass="btn btn-tool bg-danger" ToolTip="Delete Host Detail" OnClick="btnDeleteHostDetail_Click">
                                             <i class="fa fa-trash"></i>     
                                         </asp:LinkButton>
                                     </div>
@@ -208,7 +209,7 @@
                                                             <asp:DropDownList ID="ddlHostType" CssClass="form-control form-control-sm" runat="server">
                                                             </asp:DropDownList>
                                                         </div>
-                                                       
+
                                                     </div>
                                                 </div>
 
@@ -223,23 +224,23 @@
                                             </div>
 
                                             <div class="row form-group">
-                                                        <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblExternalID1" runat="server" Text="External ID 1"></asp:Label>
-                                                            <asp:TextBox ID="txtExternalID1" runat="server" CssClass="form-control form-control-sm" MaxLength="20"></asp:TextBox>
-                                                        </div>
-                                                        <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblExternalID2" runat="server" Text="External ID 2"></asp:Label>
-                                                            <asp:TextBox ID="txtExternalID2" runat="server" CssClass="form-control form-control-sm" MaxLength="20"></asp:TextBox>
-                                                        </div>
-                                                        <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblMobile" runat="server" Text="Mobile Telephone Number"></asp:Label>
-                                                            <asp:TextBox ID="txtMobile" runat="server" CssClass="Mobile form-control form-control-sm" MaxLength="15"></asp:TextBox>
-                                                        </div>
-                                                        <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblHostId" runat="server" Text="Host ID"></asp:Label>
-                                                            <asp:TextBox ID="lblHostIDValue" runat="server" Text="" Enabled="false" ReadOnly="true" CssClass="form-control form-control-sm"></asp:TextBox>
-                                                        </div>
-                                                    </div>
+                                                <div class="col-3 col-md-3">
+                                                    <asp:Label ID="lblExternalID1" runat="server" Text="External ID 1"></asp:Label>
+                                                    <asp:TextBox ID="txtExternalID1" runat="server" CssClass="form-control form-control-sm" MaxLength="20"></asp:TextBox>
+                                                </div>
+                                                <div class="col-3 col-md-3">
+                                                    <asp:Label ID="lblExternalID2" runat="server" Text="External ID 2"></asp:Label>
+                                                    <asp:TextBox ID="txtExternalID2" runat="server" CssClass="form-control form-control-sm" MaxLength="20"></asp:TextBox>
+                                                </div>
+                                                <div class="col-3 col-md-3">
+                                                    <asp:Label ID="lblMobile" runat="server" Text="Mobile Telephone Number"></asp:Label>
+                                                    <asp:TextBox ID="txtMobile" runat="server" CssClass="Mobile form-control form-control-sm" MaxLength="15"></asp:TextBox>
+                                                </div>
+                                                <div class="col-3 col-md-3">
+                                                    <asp:Label ID="lblHostId" runat="server" Text="Host ID"></asp:Label>
+                                                    <asp:TextBox ID="lblHostIDValue" runat="server" Text="" Enabled="false" ReadOnly="true" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                </div>
+                                            </div>
 
                                             <div class="row form-group">
                                                 <div class="col-3 col-md-3">
@@ -350,8 +351,8 @@
                                     </asp:Panel>
 
                                     <asp:Panel ID="pnlCommand1" runat="server" Visible="False">
-                                            <asp:Button ID="btnActivateHost" runat="server" CssClass="btn btn-sm btn-info" Text="Activate" OnClick="btnSave_Click" />
-                                            <asp:Button ID="btnCancel1" runat="server" CssClass="btn btn-sm btn-secondary" Text="Cancel" OnClick="btnCancel_Click" />
+                                        <asp:Button ID="btnActivateHost" runat="server" CssClass="btn btn-sm btn-info" Text="Activate" OnClick="btnSave_Click" />
+                                        <asp:Button ID="btnCancel1" runat="server" CssClass="btn btn-sm btn-secondary" Text="Cancel" OnClick="btnCancel_Click" />
                                     </asp:Panel>
 
                                     <asp:Panel ID="pnlHostLocationCommand" runat="server" Visible="False">
@@ -362,10 +363,10 @@
                                     </asp:Panel>
 
                                     <asp:Panel ID="pnlHostFlagCommand" runat="server" Visible="False">
-                                            <asp:Button ID="btnSaveHostFlag" runat="server" CssClass="btn btn-sm btn-info" Text="Save"
-                                                OnClick="btnSaveHostFlag_OnClick" />
-                                            <asp:Button ID="btnCancelHostFlag" runat="server" CssClass="btn btn-sm btn-secondary" Text="Cancel"
-                                                OnClick="btnCancelHostFlag_OnClick" />
+                                        <asp:Button ID="btnSaveHostFlag" runat="server" CssClass="btn btn-sm btn-info" Text="Save"
+                                            OnClick="btnSaveHostFlag_OnClick" />
+                                        <asp:Button ID="btnCancelHostFlag" runat="server" CssClass="btn btn-sm btn-secondary" Text="Cancel"
+                                            OnClick="btnCancelHostFlag_OnClick" />
                                     </asp:Panel>
                                 </div>
                             </div>
@@ -442,4 +443,6 @@
             }
         });
     </script>
+    <uc:Message runat="server" ID="CommonPopup" OnCancel="CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

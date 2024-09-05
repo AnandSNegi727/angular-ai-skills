@@ -1,5 +1,6 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" EnableEventValidation="false"
     CodeBehind="ManageCompAccounting.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageCompAccounting" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <%--<script type="text/javascript" src="JS/jquery.min.js"></script>--%>
@@ -623,5 +624,5 @@
             }
         }
     </script>
-
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 </asp:Content>

@@ -18,6 +18,7 @@ using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utils;
 using BO = Ati.Buckets.Models.BO;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -32,26 +33,39 @@ namespace ATI.Loyalty.WebApp
         static string prevPage = String.Empty;
         #endregion
 
+        #region Variables
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        private GroupPermissionInfo objGroupPermission;
+
+        /// <summary>
+        /// The object session information
+        /// </summary>
+        private SessionInfo objSessionInfo = null;
+        #endregion Variables
+
         #region " Protected methods"
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("BALANCEEXPIRATIONFLAG", "BALANCE EXPIRATION EXCEPTION", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                if(Request != null && Request.UrlReferrer != null)
+                if (!IsPostBack)
                 {
-                    prevPage = Request.UrlReferrer.ToString();
-                    
-                }
-                var playerId = Convert.ToString(Session["PlayerId"]);
+                    if (Request != null && Request.UrlReferrer != null)
+                    {
+                        prevPage = Request.UrlReferrer.ToString();
 
-                if (string.IsNullOrEmpty(playerId))
-                {
-                    Response.Redirect(prevPage);
-                }
+                    }
+                    var playerId = Convert.ToString(Session["PlayerId"]);
 
-                BindAllBuckes();
+                    if (string.IsNullOrEmpty(playerId))
+                    {
+                        Response.Redirect(prevPage);
+                    }
+                    BindAllBuckes();
+                }
             }
-            
         }
         /// <summary>
         /// Handles the Click event of the BtnAdd control.
@@ -246,6 +260,12 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog("btnCancel_Click", "BalanceExpiration", ex.Message);
             }
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         #endregion

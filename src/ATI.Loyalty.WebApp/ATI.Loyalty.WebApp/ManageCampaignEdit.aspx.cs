@@ -20,6 +20,7 @@ using System.Text;
 using System.Collections;
 using System.Reflection;
 using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -147,14 +148,7 @@ namespace ATI.Loyalty.WebApp
 		{
 			try
 			{
-				#region Permissions
-				if (Session["UserSessionData"] == null)
-					Response.Redirect("Login.aspx", false);
-
-				if (Session["UserSessionData"] != null)
-				{
-					_objSessionInfo = (SessionInfo)Session["UserSessionData"];
-				}
+				
 				if (Session["GROUPPERMISSIONS"] != null)
 					_objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
 
@@ -167,120 +161,130 @@ namespace ATI.Loyalty.WebApp
 					btnEmailNotification.Visible = false;
 				}
 
-				if (Request.QueryString["Campid"] != "" && Request.QueryString["Campid"] != null)
-				{
-					if (_objGroupPermission.CAMPAIGNIMAGEVIEW)
+
+                if (this.ValidatePageOnInitialization("VIEWCAMPAIGN,UPDATECAMPAIGN", "MANAGE CAMPAIGN", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
+                {
+                    if (Request.QueryString["Campid"] != "" && Request.QueryString["Campid"] != null)
 					{
-						btnCampaignImage.Enabled = true;
-					}
-					if (_objGroupPermission.CAMPAIGNDOCUMENTVIEW)
-					{
-						btnCampaignDocument.Enabled = true;
-					}
-					btnRemovePlayers.Enabled = false;
-					btnRemoveAllPlayer.Enabled = false;
-					CampaignId = Convert.ToInt64(Request.QueryString["Campid"]);
-					var dsCampaignDetails = _manager.GetCampaignDetails(CampaignId);
-					if (dsCampaignDetails != null && dsCampaignDetails.Tables.Count > 0)
-					{
-						string CampaignStatus = Convert.ToString(dsCampaignDetails.Tables[0].Rows[0]["CampaignStatus"]);
-						if ((CampaignStatus != "") && (CampaignStatus.ToLower() != "expired") && (CampaignStatus.ToLower() != "inactive") && (CampaignStatus.ToLower() != "suspended"))
+						if (_objGroupPermission.CAMPAIGNIMAGEVIEW)
 						{
-							if (!(!_objGroupPermission.EDITCAMPAIGNSTATUS && (CampaignStatus.Equals(ACTIVE, StringComparison.InvariantCultureIgnoreCase))) && _objGroupPermission.REMOVEPLAYER)
+							btnCampaignImage.Enabled = true;
+						}
+						if (_objGroupPermission.CAMPAIGNDOCUMENTVIEW)
+						{
+							btnCampaignDocument.Enabled = true;
+						}
+
+
+						btnRemovePlayers.Enabled = false;
+						btnRemoveAllPlayer.Enabled = false;
+						CampaignId = Convert.ToInt64(Request.QueryString["Campid"]);
+						var dsCampaignDetails = _manager.GetCampaignDetails(CampaignId);
+						if (dsCampaignDetails != null && dsCampaignDetails.Tables.Count > 0)
+						{
+							string CampaignStatus = Convert.ToString(dsCampaignDetails.Tables[0].Rows[0]["CampaignStatus"]);
+							if ((CampaignStatus != "") && (CampaignStatus.ToLower() != "expired") && (CampaignStatus.ToLower() != "inactive") && (CampaignStatus.ToLower() != "suspended"))
 							{
-								btnRemovePlayer.Enabled = true;
-								btnRemoveAllPlayer.Enabled = true;
+								if (!(!_objGroupPermission.EDITCAMPAIGNSTATUS && (CampaignStatus.Equals(ACTIVE, StringComparison.InvariantCultureIgnoreCase))) && _objGroupPermission.REMOVEPLAYER)
+								{
+									btnRemovePlayer.Enabled = true;
+									btnRemoveAllPlayer.Enabled = true;
+								}
 							}
 						}
 					}
+
+
+					lblMessage.Text = "";
+
+					#region Is Not Postback
+
+					if (!IsPostBack)
+					{
+						CampaignId = 0;
+						ViewState["SavedCampaignId"] = null;
+						Mode = string.Empty;
+						hdnRedirectionEnabled.Value = "0";
+						if (Request.QueryString["Campid"] != "" && Request.QueryString["Campid"] != null)
+						{
+							CampaignId = Convert.ToInt64(Request.QueryString["Campid"]);
+							GetBreadCrumb(CampaignId);
+						}
+						if (Request.QueryString["mode"] != "" && Request.QueryString["mode"] != null)
+						{
+							Mode = Convert.ToString(Request.QueryString["mode"]);
+						}
+						if (Request.QueryString["CopyType"] != "" && Request.QueryString["CopyType"] != null)
+						{
+							CopyType = Convert.ToString(Request.QueryString["CopyType"]);
+						}
+						StatusMode = string.Empty;
+						StatusMode = Mode;
+						BindDropDownData();
+						if (Mode != "")
+							BindStatus(StatusMode);
+						else
+							BindStatus("insert");
+
+						if (Request.QueryString["mode"] == null)
+						{
+							btnViewCampaign.Enabled = false;
+						}
+						else
+						{
+							btnViewCampaign.Enabled = true;
+							BindData();
+							if (ddlStatus.SelectedItem.Text == "Active" || ddlStatus.SelectedItem.Text == "Suspended" || ddlStatus.SelectedItem.Text == "Inactive" || ddlStatus.SelectedItem.Text == "Expired")
+							{
+								IsCampaignActive = ddlStatus.SelectedItem.Text == "Active";
+								IsCampaignSuspended = ddlStatus.SelectedItem.Text == "Suspended";
+								IsCampaignInactive = ddlStatus.SelectedItem.Text == "Inactive";
+								IsCampaignExpired = ddlStatus.SelectedItem.Text == "Expired";
+								if (!_objGroupPermission.EDITCAMPAIGNSTATUS)
+									ClearControls(false);
+							}
+							BindOffers();
+							ddlStatus_SelectedIndexChanged(null, null);
+							if (Mode == "Copy")
+							{
+								txtCampaignName.Text = New_Campaign_Name;
+								txtCampaignCode.Text = string.Empty;
+								txtStartDate.Text = string.Empty;
+								txtStarttime.Text = string.Empty;
+								txtEndDate.Text = string.Empty;
+								txtEndTime.Text = string.Empty;
+								txtVisibleBeforeDays.Text = string.Empty;
+								btnSave.Text = "Save & Update Offers";
+								btnCampaignOffer.Visible = false;
+								ddlStatus.SelectedIndex = ddlStatus.Items.IndexOf(ddlStatus.Items.FindByText("New"));
+								lblMessage.Text = string.Empty;
+							}
+							if (Request.QueryString["showoffer"] != null)
+							{
+								ScriptManager.RegisterStartupScript(this, GetType(), "showPopup", "showPopup('offer');", true);
+							}
+						}
+						if (!_objGroupPermission.EDITCAMPAIGNSTATUS && (ddlStatus.SelectedItem.Text == "Suspended" || ddlStatus.SelectedItem.Text == "Inactive" || ddlStatus.SelectedItem.Text == "Expired" || ddlStatus.SelectedItem.Text == "Active"))
+						{
+							ClearControls(false);
+							ddlStatus.Enabled = false;
+							btnSave.Enabled = !IsCampaignSuspended && !IsCampaignExpired && !IsCampaignInactive && !IsCampaignActive;
+							btnPackageSave.Enabled = false;
+							btnAddBCOPackage.Enabled = false;
+						}
+						BindDropdownEmail();
+					}
+
+					#endregion
 				}
-				#endregion
-				lblMessage.Text = "";
 
-				#region Is Not Postback
-				if (!IsPostBack)
-				{
-					CampaignId = 0;
-					ViewState["SavedCampaignId"] = null;
-					Mode = string.Empty;
-					hdnRedirectionEnabled.Value = "0";
-					if (Request.QueryString["Campid"] != "" && Request.QueryString["Campid"] != null)
-					{
-						CampaignId = Convert.ToInt64(Request.QueryString["Campid"]);
-						GetBreadCrumb(CampaignId);
-					}
-					if (Request.QueryString["mode"] != "" && Request.QueryString["mode"] != null)
-					{
-						Mode = Convert.ToString(Request.QueryString["mode"]);
-					}
-					if (Request.QueryString["CopyType"] != "" && Request.QueryString["CopyType"] != null)
-					{
-						CopyType = Convert.ToString(Request.QueryString["CopyType"]);
-					}
-					StatusMode = string.Empty;
-					StatusMode = Mode;
-					BindDropDownData();
-					if (Mode != "")
-						BindStatus(StatusMode);
-					else
-						BindStatus("insert");
+					EnabaleDisableBcoContent(StaticGlobalInfo.objConfigInfo.IsBCOPackageEnabled);
 
-					if (Request.QueryString["mode"] == null)
-					{
-						btnViewCampaign.Enabled = false;
-					}
-					else
-					{
-						btnViewCampaign.Enabled = true;
-						BindData();
-						if (ddlStatus.SelectedItem.Text == "Active" || ddlStatus.SelectedItem.Text == "Suspended" || ddlStatus.SelectedItem.Text == "Inactive" || ddlStatus.SelectedItem.Text == "Expired")
-						{
-							IsCampaignActive = ddlStatus.SelectedItem.Text == "Active";
-							IsCampaignSuspended = ddlStatus.SelectedItem.Text == "Suspended";
-							IsCampaignInactive = ddlStatus.SelectedItem.Text == "Inactive";
-							IsCampaignExpired = ddlStatus.SelectedItem.Text == "Expired";
-							if (!_objGroupPermission.EDITCAMPAIGNSTATUS)
-								ClearControls(false);
-						}
-						BindOffers();
-						ddlStatus_SelectedIndexChanged(null, null);
-						if (Mode == "Copy")
-						{
-							txtCampaignName.Text = New_Campaign_Name;
-							txtCampaignCode.Text = string.Empty;
-							txtStartDate.Text = string.Empty;
-							txtStarttime.Text = string.Empty;
-							txtEndDate.Text = string.Empty;
-							txtEndTime.Text = string.Empty;
-							txtVisibleBeforeDays.Text = string.Empty;
-							btnSave.Text = "Save & Update Offers";
-							btnCampaignOffer.Visible = false;
-							ddlStatus.SelectedIndex = ddlStatus.Items.IndexOf(ddlStatus.Items.FindByText("New"));
-							lblMessage.Text = string.Empty;
-						}
-						if (Request.QueryString["showoffer"] != null)
-						{
-							ScriptManager.RegisterStartupScript(this, GetType(), "showPopup", "showPopup('offer');", true);
-						}
-					}
-					if (!_objGroupPermission.EDITCAMPAIGNSTATUS && (ddlStatus.SelectedItem.Text == "Suspended" || ddlStatus.SelectedItem.Text == "Inactive" || ddlStatus.SelectedItem.Text == "Expired" || ddlStatus.SelectedItem.Text == "Active"))
-					{
-						ClearControls(false);
-						ddlStatus.Enabled = false;
-						btnSave.Enabled = !IsCampaignSuspended && !IsCampaignExpired && !IsCampaignInactive && !IsCampaignActive;
-						btnPackageSave.Enabled = false;
-						btnAddBCOPackage.Enabled = false;
-					}
-					BindDropdownEmail();
-				}
-				#endregion
-
-				EnabaleDisableBcoContent(StaticGlobalInfo.objConfigInfo.IsBCOPackageEnabled);
-
-				AuthorizeExt1.OnAuthorizationSuccessfull += DeployAuthrizationSuccess;
-				AuthorizeExt1.UserControlCloseButtonClicked += DeployAuthrizationClose;
-				objCampaignEmailNotification.CampaignID = CampaignId;
-				dsEmail = _manager.GetCampaignEmailNotificationData(objCampaignEmailNotification);
+					AuthorizeExt1.OnAuthorizationSuccessfull += DeployAuthrizationSuccess;
+					AuthorizeExt1.UserControlCloseButtonClicked += DeployAuthrizationClose;
+					objCampaignEmailNotification.CampaignID = CampaignId;
+					dsEmail = _manager.GetCampaignEmailNotificationData(objCampaignEmailNotification);
+				
 
 			}
 			catch (Exception ex)
@@ -288,15 +292,21 @@ namespace ATI.Loyalty.WebApp
 				ErrorLoggerDAL.ErrorLog("Page_Load", "ManageCampaignEdit", ex.Message);
 			}
 		}
-		#endregion
 
-		#region Controls Events
-		/// <summary>
-		/// Handles the Click event of the btnCancel control.
-		/// </summary>
-		/// <param name="sender">The source of the event.</param>
-		/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-		protected void btnCancel_Click(object sender, EventArgs e)
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+        #endregion
+
+        #region Controls Events
+        /// <summary>
+        /// Handles the Click event of the btnCancel control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void btnCancel_Click(object sender, EventArgs e)
 		{
 			try
 			{

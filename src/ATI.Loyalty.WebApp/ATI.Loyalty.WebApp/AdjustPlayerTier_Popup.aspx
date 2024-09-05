@@ -2,8 +2,8 @@
     Inherits="ATI.Loyalty.WebApp.AdjustPlayerTier_Popup" %>
 
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
-    Namespace="System.Web.UI" TagPrefix="asp" %>
-
+    Namespace="System.Web.UI" TagPrefix="asp" %> 
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc1" %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head id="Head1" runat="server">
@@ -275,6 +275,7 @@
         <asp:HiddenField ID="hidReason" runat="server" />
         <asp:HiddenField ID="hidLockType" runat="server" />
         <asp:HiddenField ID="hidExpireDate" runat="server" />
+        <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     </form>
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script type="text/javascript" src="Themes/plugins/jqvmap/jquery.vmap.min.js"></script>

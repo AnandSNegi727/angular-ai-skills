@@ -2,6 +2,8 @@
     CodeBehind="ManagePOSTerminals.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManagePOSTerminals" %>
 
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
+
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -232,5 +234,6 @@
             document.getElementById("<%=btnYes.ClientID%>").style.display = "none";
         }
     </script>
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
 </asp:Content>

@@ -13,11 +13,13 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Text.RegularExpressions;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class CampaignEmailNotification : System.Web.UI.Page
+    public partial class CampaignEmailNotification : BasePage
     {
         GroupPermissionInfo _objGroupPermission;
         private readonly CampaignNotificationManager _manager = new CampaignNotificationManager();
@@ -26,44 +28,45 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             try
-            {
-                #region Permissions
-
-                if (Session["GROUPPERMISSIONS"] != null)
-                    _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-
-               _objGetSessionInfo = new SessionInfo();
-                if (Session["UserSessionData"] != null)
+            { if (this.ValidatePageOnInitialization("VIEWEMAILNOTIFICATIONS", "MANAGE EMAIL NOTIFICATIONS", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
-                    _objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-                }
-                if (!_objGroupPermission.MANAGEEMAILNOTIFICATIONS)
-                {
-                    btnSaveEmail.Enabled = false;
-                    btnSavePrePostApproval.Enabled = false;
-                }
-                #endregion
+                    #region Permissions
+                    if (!_objGroupPermission.MANAGEEMAILNOTIFICATIONS)
+                    {
+                        btnSaveEmail.Enabled = false;
+                        btnSavePrePostApproval.Enabled = false;
+                    }
+                    #endregion
 
-                #region Is Not Postback
-                if (!IsPostBack)
-                {
+                    #region Is Not Postback
+                    if (!IsPostBack)
+                    {
 
-                    pnlEmailAddress.Visible = true;
-                    btnEmailAddress.AddCssClass("active");
-                    btnPreApproval.RemoveCssClass("active");
-                    btnPostApproval.RemoveCssClass("active");
-                    BindSideList(null);
-                    btnSaveEmail.Enabled = false;
+                        pnlEmailAddress.Visible = true;
+                        btnEmailAddress.AddCssClass("active");
+                        btnPreApproval.RemoveCssClass("active");
+                        btnPostApproval.RemoveCssClass("active");
+                        BindSideList(null);
+                        btnSaveEmail.Enabled = false;
+                    }
+                    if (_objTokens == null) _objTokens = _manager.GetEmailNotificationTemplateToken();
+                    #endregion
+                    lblPrePostMsg.Text = string.Empty;
                 }
-                if (_objTokens == null) _objTokens = _manager.GetEmailNotificationTemplateToken();
-                #endregion
-                lblPrePostMsg.Text = string.Empty;
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("Page_Load", "CampaignEmailNotification", ex.Message);
             }
         }
+
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
         protected void btnEmailAddress_Click(object sender, EventArgs e)
         {
             try

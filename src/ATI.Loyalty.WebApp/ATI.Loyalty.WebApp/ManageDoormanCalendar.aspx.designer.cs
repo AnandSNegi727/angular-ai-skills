@@ -87,15 +87,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Panel pnlLeft;
 
         /// <summary>
-        /// UpdateDdlPanel control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdatePanel UpdateDdlPanel;
-
-        /// <summary>
         /// lblLocation control.
         /// </summary>
         /// <remarks>
@@ -879,13 +870,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.ListBox lstDoormanList1;
 
         /// <summary>
-        /// pnlWhiteList control.
+        /// pnlChkListBasedAccess control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlWhiteList;
+        protected global::System.Web.UI.WebControls.Panel pnlChkListBasedAccess;
 
         /// <summary>
         /// chkListBasedAccess control.
@@ -895,6 +886,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkListBasedAccess;
+
+        /// <summary>
+        /// pnlWhiteList control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlWhiteList;
 
         /// <summary>
         /// Label2 control.
@@ -1444,5 +1444,14 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSelect;
+
+        /// <summary>
+        /// CommonPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage CommonPopup;
     }
 }

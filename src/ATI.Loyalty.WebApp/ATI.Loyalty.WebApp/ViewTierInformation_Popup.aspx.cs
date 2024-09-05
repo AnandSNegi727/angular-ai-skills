@@ -1,34 +1,41 @@
 using System;
-using System.Collections;
-using System.Configuration;
 using System.Data;
 using System.Linq;
-using System.Web;
-using System.Web.Security;
-using System.Web.UI;
-using System.Web.UI.HtmlControls;
-using System.Web.UI.WebControls;
-using System.Web.UI.WebControls.WebParts;
-using System.Xml.Linq;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ViewTierInformation_Popup : System.Web.UI.Page
+    public partial class ViewTierInformation_Popup : BasePage
     {
+        #region Variables
         TierInfoManager objTierInfoManager = new TierInfoManager();
         long playerID = 0;
 
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        private GroupPermissionInfo objGroupPermission;
+
+        /// <summary>
+        /// The object session information
+        /// </summary>
+        private SessionInfo objSessionInfo = null;
+        #endregion Variables
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWTIERHISTORY", "TIER SUMMARY", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                if (Session["PlayerId"] != null)
-                    long.TryParse(Session["PlayerId"].ToString(), out playerID);
-                BindTierInfo(playerID);
+                if (!IsPostBack)
+                {
+                    if (Session["PlayerId"] != null)
+                        long.TryParse(Session["PlayerId"].ToString(), out playerID);
+                    BindTierInfo(playerID);
+                }
             }
         }
 
@@ -47,6 +54,11 @@ namespace ATI.Loyalty.WebApp
         protected void BtnCancel_Click(object sender, EventArgs e)
         {
             //Response.Redirect("Home.aspx");
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         private void BindTierProgressInfo(long playerID, int? tierBucketID)

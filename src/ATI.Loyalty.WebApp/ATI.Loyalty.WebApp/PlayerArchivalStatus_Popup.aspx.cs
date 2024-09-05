@@ -22,6 +22,7 @@ using Entity;
 using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -55,6 +56,7 @@ namespace ATI.Loyalty.WebApp
 
         #region "String Constant"
         private const string PLAYER_ID = "PlayerID";
+        private const string DEFAULT_POPUPAPPEARTIME = "10";
         private const string DEFAULT_PROP = "DefaultProp";
         private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
         private const string USER_SESSION_DATA = "UserSessionData";
@@ -95,6 +97,12 @@ namespace ATI.Loyalty.WebApp
 
         #endregion
 
+
+        private string popupAppearTime
+        {
+            get => (!String.IsNullOrEmpty((string)ViewState["popupAppearTime"]) && (string)ViewState["popupAppearTime"] != "0") ? (string)ViewState["popupAppearTime"] : DEFAULT_POPUPAPPEARTIME;
+            set => ViewState["popupAppearTime"] = value;
+        }
         private bool IsPlayerDap
         {
             get
@@ -187,80 +195,82 @@ namespace ATI.Loyalty.WebApp
         }
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (this.ValidatePageOnInitialization("ARCHIVEPLAYER,DONOTARCHIVE", "PLAYER ARCHIVAL STATUS", ref objSessionInfo, ref objGroupPermission, CommonPopup))
+            {
+                playerId = Convert.ToInt64(Session[PLAYER_ID]);
+                OverrideDAL overridedal = new OverrideDAL();
+                OverRideType overRideType = OverRideType.ManualPlayerArchive;
+                var manualPlayerArchive = overridedal.GetUC_X_OverrideTypeList(Convert.ToInt64(overRideType))[0];
+                OverRideType overRideTypeRecover = OverRideType.ManualPlayerRecovery;
+                var manualPlayerRecover = overridedal.GetUC_X_OverrideTypeList(Convert.ToInt64(overRideTypeRecover))[0];
 
-            playerId = Convert.ToInt64(Session[PLAYER_ID]);       
-            OverrideDAL overridedal = new OverrideDAL();
-            OverRideType overRideType = OverRideType.ManualPlayerArchive;
-            var manualPlayerArchive = overridedal.GetUC_X_OverrideTypeList(Convert.ToInt64(overRideType))[0];
-            OverRideType overRideTypeRecover = OverRideType.ManualPlayerRecovery;
-            var manualPlayerRecover = overridedal.GetUC_X_OverrideTypeList(Convert.ToInt64(overRideTypeRecover))[0];
-            
-            dtPlayerArchivalStatus = playerArchival.FetchPlayerArchivalStatus(playerId);
-            if (Session[GROUP_PERMISSIONS] != null)
-            {
-                objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
-                objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
-            }
-            if ((Session[UNIVERSAL_PLAYER_ID] != null) && (Session[PLAYER_ID] != null))
-            {
-                hdUniversalPlayerId.Value = Session[UNIVERSAL_PLAYER_ID].ToString();
-                hdPlayerId.Value = Session[PLAYER_ID].ToString();
-            }
-            if (!IsPostBack)
-            {
-                
-                GetPlayerArchivalStatus(Convert.ToInt64(Session[PLAYER_ID]));
-                if (Session[PLAYER_ID] != null)
+                dtPlayerArchivalStatus = playerArchival.FetchPlayerArchivalStatus(playerId);
+                if (Session[GROUP_PERMISSIONS] != null)
                 {
-                    bool archived = false;
-                    bool notarchived = false;
-                    dtPlayerArchivalStatus = playerArchival.FetchPlayerArchivalStatus(playerId);
-                    notarchived = Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["DoNotArchived"]);
-                    archived = dtPlayerArchivalStatus.Rows[0]["Archived"].ToString() != "" ? Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"]) : false;
+                    objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
+                    objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
+                }
+                if ((Session[UNIVERSAL_PLAYER_ID] != null) && (Session[PLAYER_ID] != null))
+                {
+                    hdUniversalPlayerId.Value = Session[UNIVERSAL_PLAYER_ID].ToString();
+                    hdPlayerId.Value = Session[PLAYER_ID].ToString();
+                }
+                if (!IsPostBack)
+                {
+                    popupAppearTime = ApiHelper.RestApiAccess.GetConfigValueFromConfigCode("PopupAppearTime");
+                    GetPlayerArchivalStatus(Convert.ToInt64(Session[PLAYER_ID]));
+                    if (Session[PLAYER_ID] != null)
+                    {
+                        bool archived = false;
+                        bool notarchived = false;
+                        dtPlayerArchivalStatus = playerArchival.FetchPlayerArchivalStatus(playerId);
+                        notarchived = Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["DoNotArchived"]);
+                        archived = dtPlayerArchivalStatus.Rows[0]["Archived"].ToString() != "" ? Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"]) : false;
 
-                    btnArchive.Enabled = archived == true ? false : true;
-                    btnNotArchive.Enabled = notarchived == true ? false : true;
-                    if (notarchived)
+                        btnArchive.Enabled = archived == true ? false : true;
+                        btnNotArchive.Enabled = notarchived == true ? false : true;
+                        if (notarchived)
+                        {
+                            btnArchive.Enabled = false;
+                            btnNotArchive.Text = (string)Localize(DoNotArchive);
+                            btnNotArchive.Enabled = true;
+                        }
+                        else if (archived)
+                        {
+
+                            btnArchive.Visible = false;
+                            btnRecover.Visible = true;
+                            btnNotArchive.Enabled = false;
+                        }
+                        else if (Deceased || IsMergeVictim)
+                        {
+                            btnNotArchive.Enabled = false;
+                        }
+
+                    }
+                    if (!objGroupPermission.ARCHIVEPLAYER)
                     {
                         btnArchive.Enabled = false;
-                        btnNotArchive.Text = (string)Localize(DoNotArchive);
-                        btnNotArchive.Enabled = true;
                     }
-                    else if (archived)
-                    {
-
-                        btnArchive.Visible = false;
-                        btnRecover.Visible = true;
-                        btnNotArchive.Enabled = false;
-                    }
-                    else if (Deceased || IsMergeVictim)
+                    if (!objGroupPermission.DONOTARCHIVE)
                     {
                         btnNotArchive.Enabled = false;
                     }
+                    if (!objGroupPermission.RECOVERARCHIVEDPLAYER)
+                    {
+                        btnRecover.Enabled = false;
+                    }
 
-                }
-                if (!objGroupPermission.ARCHIVEPLAYER)
-                {
-                    btnArchive.Enabled = false;
-                }
-                if (!objGroupPermission.DONOTARCHIVE)
-                {
-                    btnNotArchive.Enabled = false;
-                }
-                if (!objGroupPermission.RECOVERARCHIVEDPLAYER)
-                {
-                    btnRecover.Enabled = false;
-                }
-
-                if (btnRecover.Visible == true)
-                {
-                    ShowHideAuthorisePanel(manualPlayerRecover);
-                    BindRecoveryReasonDropDown();
-                }
-                else
-                {
-                    ShowHideAuthorisePanel(manualPlayerArchive);
-                    BindReasonDropDown();
+                    if (btnRecover.Visible == true)
+                    {
+                        ShowHideAuthorisePanel(manualPlayerRecover);
+                        BindRecoveryReasonDropDown();
+                    }
+                    else
+                    {
+                        ShowHideAuthorisePanel(manualPlayerArchive);
+                        BindReasonDropDown();
+                    }
                 }
             }
         }
@@ -313,11 +323,11 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (flagArchive)
                     {
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressMsg) + "');", true);
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(InProgressMsg) + "');", true);
                     }
                     else if (flagUnArchive)
                     {
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressUnArchiveMsg) + "');", true);
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(InProgressUnArchiveMsg) + "');", true);
                     }
                     else
                     {
@@ -330,7 +340,7 @@ namespace ATI.Loyalty.WebApp
                             if (noOfError > 0)
                             {
                                 var errorMessage = Convert.ToString(ds.Tables[ErrorTable].Rows[0][ErrorMessage]);
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + errorMessage + "');", true);
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + errorMessage + "');", true);
                                 return;
                             }
                             DataTable dtPropertiesGamingDates = TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate(excludeChildAndNonCasino: true);
@@ -350,7 +360,7 @@ namespace ATI.Loyalty.WebApp
                                     btnArchive.Visible = false;
                                     btnRecover.Enabled = true;
                                     btnNotArchive.Enabled = false;
-                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(SuccessMsg) + "');", true);
+                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(SuccessMsg) + "');", true);
                                 }
                                 else
                                 {
@@ -422,7 +432,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (flagUnArchive)
                     {
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressMsg) + "');", true);
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(InProgressMsg) + "');", true);
                     }
                     else
                     {
@@ -436,7 +446,7 @@ namespace ATI.Loyalty.WebApp
                             if (noOfError > 0)
                             {
                                 var errorMessage = Convert.ToString(ds.Tables[ErrorTable].Rows[0][ErrorMessage]);
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + errorMessage + "');", true);
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + errorMessage + "');", true);
                                 return;
                             }
                             DataTable dtPropertiesGamingDates = TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate(excludeChildAndNonCasino: true);
@@ -518,7 +528,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (flagDoNotArchive)
                 {
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressMsg) + "');", true);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(InProgressMsg) + "');", true);
                 }
                 else
                 {
@@ -535,7 +545,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             btnNotArchive.Text = (string)Localize(DoNotArchive);
                             btnArchive.Enabled = false;
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(SuccessMessage) + "');", true);
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(SuccessMessage) + "');", true);
                         }
                         else
                         {
@@ -547,7 +557,7 @@ namespace ATI.Loyalty.WebApp
                             }
                             else
                             {
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(RemoveDoNotArchiveMessage) + "');", true);
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus(" + popupAppearTime + ",'" + (string)Localize(RemoveDoNotArchiveMessage) + "');", true);
                             }
                         }
                     }
@@ -607,6 +617,11 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         private void ShowHideAuthorisePanel(UC_X_OverrideType overridetype)

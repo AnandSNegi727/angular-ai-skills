@@ -199,8 +199,8 @@
                                             <div class="row">
                                     <div class="col-8 text-left">
                                         <span id="ctl00_ContentPlaceHolder1_ucIdentification_lblStateWarning" class="text-danger">
-                                            Upload Asset Number for Property version 15.1 and above. 
-                                            For Property version 15.0 and below upload Slot Mast Id.</span>
+                                            Upload Asset Number for Property version 15.2 and above. 
+                                            For Property version below 15.2, upload Slot Mast Id.</span>
                                     </div>
                                     <div class="col-4 text-right">
                                             <asp:Button ID="btnViewAssetsList" runat="server" CssClass="btn btn-sm btn-primary" OnClick="btnViewAssets_Click" Text="View Assets" />

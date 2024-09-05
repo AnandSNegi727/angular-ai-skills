@@ -19,6 +19,8 @@ using System.Web;
 using System.Web.UI.WebControls;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -26,6 +28,7 @@ namespace ATI.Loyalty.WebApp
     {
         #region Variable Declaration
         SessionInfo sessionInfo;
+        private GroupPermissionInfo groupPermission = null;
         private List<DcompBucketMatrixConfiguration> AdtMatrix
         {
             get => (ViewState["AdtMatrix"] != null) ? (List<DcompBucketMatrixConfiguration>)ViewState["AdtMatrix"] : new List<DcompBucketMatrixConfiguration>();
@@ -70,25 +73,33 @@ namespace ATI.Loyalty.WebApp
             {
                 sessionInfo = (SessionInfo)Session["UserSessionData"];
             }
-
-            if (!IsPostBack)
+                if (this.ValidatePageOnInitialization("MANAGEDISCRETIONARYCOMP", "Manage Matrix", ref sessionInfo, ref groupPermission, CommonPopup))
             {
-                if (Session["PlayerId"] != null)
-                    Session["PlayerId"] = null;
+                if (!IsPostBack)
+                {
+                    if (Session["PlayerId"] != null)
+                        Session["PlayerId"] = null;
 
-                SearchPitBuckets();
-                LoadProperties(ddlProperty);
-                BindTiers(ddlTier);
-                dvTier.Visible = lblTier.Visible = ddlTier.Visible = chkConfigureByTier.Checked;
+                    SearchPitBuckets();
+                    LoadProperties(ddlProperty);
+                    BindTiers(ddlTier);
+                    dvTier.Visible = lblTier.Visible = ddlTier.Visible = chkConfigureByTier.Checked;
 
-                ddlSourceBucket.Items.Insert(0, new ListItem(Globalize("SelectOption"), "0"));
-                ddlTargetBucket.Items.Insert(0, new ListItem(Globalize("SelectOption"), "0"));
-                dvSourceTier.Visible = dvTargetTier.Visible = chkConfigureByTier.Checked;
-                upCopyMatrix.Update();
+                    ddlSourceBucket.Items.Insert(0, new ListItem(Globalize("SelectOption"), "0"));
+                    ddlTargetBucket.Items.Insert(0, new ListItem(Globalize("SelectOption"), "0"));
+                    dvSourceTier.Visible = dvTargetTier.Visible = chkConfigureByTier.Checked;
+                    upCopyMatrix.Update();
+                }
+                BindCustomGrid(AdtMatrix);
+                SetMessage(false, false, string.Empty);
+                SetPopUpMessage(false, false, string.Empty);
             }
-            BindCustomGrid(AdtMatrix);
-            SetMessage(false, false, string.Empty);
-            SetPopUpMessage(false, false, string.Empty);
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         protected void lstPitBucket_SelectedIndexChanged(object sender, EventArgs e)
@@ -623,7 +634,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 pitBucketViews = pitBucketViews?.OrderBy(x => x.Name).ToList();
                 lstPitBucket.DataSource = pitBucketViews;
-                lstPitBucket.DataTextField = "Name";
+                lstPitBucket.DataTextField = "DisplayName";
                 lstPitBucket.DataValueField = "Id";
                 lstPitBucket.DataBind();
             }
@@ -715,6 +726,16 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     List<BucketInfo> bucketsList = BucketApiHandler.ApiAccess.GetAllExtendedBuckets().FindAll(x => x.IsPointInTime);
+                    bucketsList?.ToList().ForEach(x =>
+                    {
+                        if ((x.EarningEndDateTime != null || x.EarningEndDateTime != DateTime.MinValue)
+                        && (x.RedeemEndDateTime != null || x.RedeemEndDateTime != DateTime.MinValue)
+                        && x.EarningEndDateTime < WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"]))
+                        && x.RedeemEndDateTime < WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"])))
+                        {
+                            bucketsList.Remove(x);
+                        }
+                    });
                     List<BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews();
                     List<BucketViewInfo> list = new List<BucketViewInfo>();
 

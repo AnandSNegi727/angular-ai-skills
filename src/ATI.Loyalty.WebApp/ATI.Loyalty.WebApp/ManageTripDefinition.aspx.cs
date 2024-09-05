@@ -1,5 +1,6 @@
 using Api.ResponseModel;
 using Ati.Buckets.Models.BO.TripConfiguration;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
@@ -28,6 +29,7 @@ namespace ATI.Loyalty.WebApp
         #region Private Variables
 
         private GroupPermissionInfo groupPermission = null;
+        private SessionInfo objSessionInfo = new SessionInfo();
 
         public string Trip_Action
         {
@@ -64,7 +66,7 @@ namespace ATI.Loyalty.WebApp
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
 
-            if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
+            if (this.ValidatePageOnInitialization("MANAGETRIPDEFINITION", "Manage Trip Definition", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
                 if (!IsPostBack)
                 {
@@ -81,10 +83,12 @@ namespace ATI.Loyalty.WebApp
                     hdnSelectedTripId.Value = "0";
                 }
             }
-            else
-            {
-                Response.Redirect("Error.aspx");
-            }
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         /// <summary>

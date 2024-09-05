@@ -8,11 +8,16 @@ using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using Infragistics.Web.UI.GridControls;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class PropertyDetail : System.Web.UI.Page
+    public partial class PropertyDetail : BasePage
     {
+        SessionInfo objSessionInfo = null;
+        GroupPermissionInfo groupPermission = null;
+
         protected override void OnInit(EventArgs e)
         {
             base.OnInit(e);
@@ -27,18 +32,27 @@ namespace ATI.Loyalty.WebApp
                 if (Session["PlayerId"] != null)
                     Session["PlayerId"] = null;
             }
-            BindDataGrid();
 
-            ddlpAcitve.EditorControl.DataSource = ActiveDeactive();
-            ddlpGropFlag.EditorControl.DataSource = ActiveDeactive();
-            BindPropertyID();
+            if (this.ValidatePageOnInitialization("VIEWPROPCONFIG", "PROPERTY DETAILS", ref objSessionInfo, ref groupPermission, CommonPopup))
+            {
+                BindDataGrid();
+
+                ddlpAcitve.EditorControl.DataSource = ActiveDeactive();
+                ddlpGropFlag.EditorControl.DataSource = ActiveDeactive();
+                BindPropertyID();
+            }
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
         #region Events
         protected void whgrdProperty_RowAdding(object sender, RowAddingEventArgs e)
         {
             try
             {
-                SessionInfo objSessionInfo = new SessionInfo();
                 objSessionInfo = (SessionInfo)Session["UserSessionData"];
                 string strUserName = Convert.ToString(objSessionInfo.LoginName);
 
@@ -194,6 +208,17 @@ namespace ATI.Loyalty.WebApp
 
                 if (dsConfigDetails.Tables[0].Rows.Count > 0)
                 {
+                    /*Removed "GatewaySSLPassword" and "DAP_ENCRYPTION_KEY" variable from Property Details screen.
+                     BUG 687935, A defect will be raised and other keys will also be removed that are marked as visible false
+                    Then below hardcoded keys will be remeoved from here and will be controlled by isvisble column of DB.
+                     */
+
+                    var query = dsConfigDetails.Tables[0].AsEnumerable().Where(r => r.Field<string>("ConfigCode") == "GatewaySSLPassword"
+                    || r.Field<string>("ConfigCode") == "DAP_ENCRYPTION_KEY");
+
+                    foreach (var row in query.ToList())
+                        row.Delete();
+
                     whgrdProperty.DataSource = dsConfigDetails;
                     whgrdProperty.DataBind();
                 }

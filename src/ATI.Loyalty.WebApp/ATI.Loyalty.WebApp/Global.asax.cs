@@ -13,146 +13,159 @@ using ATI.Loyalty.Common.Data2.Helper;
 namespace ATI.Loyalty.WebApp
 {
     public class Global : System.Web.HttpApplication, IReadOnlySessionState
-	{
-		#region CACHE REFRESH
+    {
+        #region CACHE REFRESH
 
-		private static DateTime dtLastCacheRefresh = DateTime.Now;
-		public static readonly ConfigDisplayName DisplayName = ConfigDetailsDAL.GetConfigDisplayName();
-		public static readonly string TierDisplayName = ConfigDetailsDAL.Get("TierDisplayName").TierDisplayName ?? "Tier";
+        private static DateTime dtLastCacheRefresh = DateTime.Now;
+        public static readonly ConfigDisplayName DisplayName = ConfigDetailsDAL.GetConfigDisplayName();
+        public static readonly string TierDisplayName = ConfigDetailsDAL.Get("TierDisplayName").TierDisplayName ?? "Tier";
 
-		#endregion CACHE REFRESH
+        #endregion CACHE REFRESH
 
-		protected void Application_Start(object sender, EventArgs e)
-		{
-			string connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
-			if (!ContainerUnity.IsRegistered<IRepositoryHelper>())
-				ContainerUnity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
+        protected void Application_Start(object sender, EventArgs e)
+        {
+            string connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
+            if (!ContainerUnity.IsRegistered<IRepositoryHelper>())
+                ContainerUnity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
 
-			getCachedObjects();
-		}
+            getCachedObjects();
+        }
 
-		protected void Application_BeginRequest(object sender, EventArgs e)
-		{
-			try
-			{
-				TimeSpan refreshTimeSpan = new TimeSpan(0, 0, 0);
+        protected void Application_BeginRequest(object sender, EventArgs e)
+        {
+            try
+            {
+                TimeSpan refreshTimeSpan = new TimeSpan(0, 0, 0);
 
-				if (StaticGlobalInfo.objConfigInfo != null)
-				{
-					refreshTimeSpan = new TimeSpan(0, 0, StaticGlobalInfo.objConfigInfo.CacheRefreshTime);
-				}
+                if (StaticGlobalInfo.objConfigInfo != null)
+                {
+                    refreshTimeSpan = new TimeSpan(0, 0, StaticGlobalInfo.objConfigInfo.CacheRefreshTime);
+                }
 
-				var pathQuery = HttpContext.Current.Request.Url.PathAndQuery;
-				var url = HttpContext.Current.Request.Url.ToString().ToLower();
+                var pathQuery = HttpContext.Current.Request.Url.PathAndQuery;
+                var url = HttpContext.Current.Request.Url.ToString().ToLower();
 
-				// Bug fix for MS SSRS Blank.gif 500 server error missing parameter IterationId
-				// https://connect.microsoft.com/VisualStudio/feedback/details/556989/
-				if (HttpContext.Current.Request.Url.PathAndQuery.Contains("/Reserved.ReportViewerWebControl.axd") &&
-				 !String.IsNullOrEmpty(HttpContext.Current.Request.QueryString["ResourceStreamID"]) &&
-					HttpContext.Current.Request.QueryString["ResourceStreamID"].ToLower().Equals("blank.gif"))
-				{
-					Context.RewritePath(String.Concat(HttpContext.Current.Request.Url.PathAndQuery, @"&IterationId=0"));
-				}
+                // Bug fix for MS SSRS Blank.gif 500 server error missing parameter IterationId
+                // https://connect.microsoft.com/VisualStudio/feedback/details/556989/
+                if (HttpContext.Current.Request.Url.PathAndQuery.Contains("/Reserved.ReportViewerWebControl.axd") &&
+                 !String.IsNullOrEmpty(HttpContext.Current.Request.QueryString["ResourceStreamID"]) &&
+                    HttpContext.Current.Request.QueryString["ResourceStreamID"].ToLower().Equals("blank.gif"))
+                {
+                    Context.RewritePath(String.Concat(HttpContext.Current.Request.Url.PathAndQuery, @"&IterationId=0"));
+                }
 
-				DateTime NextCacheRefresh = dtLastCacheRefresh.Add(refreshTimeSpan);
-				if (NextCacheRefresh <= DateTime.Now)
-				{
-					getCachedObjects();
+                DateTime NextCacheRefresh = dtLastCacheRefresh.Add(refreshTimeSpan);
+                if (NextCacheRefresh <= DateTime.Now)
+                {
+                    getCachedObjects();
 
-					if (HttpContext.Current.Session != null && HttpContext.Current.Session["DefaultProp"] != null)
-					{
-						ConfigDetailsManager objPropConfig = new ConfigDetailsManager();
-						ConfigInfo objPropConfigInfoDtl = objPropConfig.GetConfigPropertyDetails(Convert.ToInt64(Context.Session["DefaultProp"]));
-						ConfigInfo objPropConfigInfo = StaticGlobalInfo.objConfigInfo;
-						if (objPropConfigInfoDtl != null)
-						{
-							if (objPropConfigInfoDtl.AppTimeOut != 0)
-								objPropConfigInfo.AppTimeOut = objPropConfigInfoDtl.AppTimeOut;
+                    if (HttpContext.Current.Session != null && HttpContext.Current.Session["DefaultProp"] != null)
+                    {
+                        ConfigDetailsManager objPropConfig = new ConfigDetailsManager();
+                        ConfigInfo objPropConfigInfoDtl = objPropConfig.GetConfigPropertyDetails(Convert.ToInt64(Context.Session["DefaultProp"]));
+                        ConfigInfo objPropConfigInfo = StaticGlobalInfo.objConfigInfo;
+                        if (objPropConfigInfoDtl != null)
+                        {
+                            if (objPropConfigInfoDtl.AppTimeOut != 0)
+                                objPropConfigInfo.AppTimeOut = objPropConfigInfoDtl.AppTimeOut;
 
-							if (objPropConfigInfoDtl.PwdExpNotifyPeriod != 0)
-								objPropConfigInfo.PwdExpNotifyPeriod = objPropConfigInfoDtl.PwdExpNotifyPeriod;
+                            if (objPropConfigInfoDtl.PwdExpNotifyPeriod != 0)
+                                objPropConfigInfo.PwdExpNotifyPeriod = objPropConfigInfoDtl.PwdExpNotifyPeriod;
 
-							if (objPropConfigInfoDtl.MSGEXPPERIOD != 0)
-								objPropConfigInfo.MSGEXPPERIOD = objPropConfigInfoDtl.MSGEXPPERIOD;
+                            if (objPropConfigInfoDtl.MSGEXPPERIOD != 0)
+                                objPropConfigInfo.MSGEXPPERIOD = objPropConfigInfoDtl.MSGEXPPERIOD;
 
-							if (objPropConfigInfoDtl.PRINTCARDLIMITEXCEED != 0)
-								objPropConfigInfo.PRINTCARDLIMITEXCEED = objPropConfigInfoDtl.PRINTCARDLIMITEXCEED;
+                            if (objPropConfigInfoDtl.PRINTCARDLIMITEXCEED != 0)
+                                objPropConfigInfo.PRINTCARDLIMITEXCEED = objPropConfigInfoDtl.PRINTCARDLIMITEXCEED;
 
-							if (objPropConfigInfoDtl.CARDPRINTTEMPLATE != null)
-								objPropConfigInfo.CARDPRINTTEMPLATE = objPropConfigInfoDtl.CARDPRINTTEMPLATE;
-							HttpContext.Current.Session["CofigInfo"] = objPropConfigInfo;
-							//  HttpContext.Current.Session["HybridCmsProperty"] = objPropConfigInfoDtl.HYBRID_CMS_PROPERTY;
+                            if (objPropConfigInfoDtl.CARDPRINTTEMPLATE != null)
+                                objPropConfigInfo.CARDPRINTTEMPLATE = objPropConfigInfoDtl.CARDPRINTTEMPLATE;
+                            HttpContext.Current.Session["CofigInfo"] = objPropConfigInfo;
+                            //  HttpContext.Current.Session["HybridCmsProperty"] = objPropConfigInfoDtl.HYBRID_CMS_PROPERTY;
 
-							ErrorLoggerDAL.ErrorLog("Session refreshing in Application_BeginRequest event of global.asax", "Property Id and App Time Out", Convert.ToString(Context.Session["DefaultProp"]) + "-" + objPropConfigInfoDtl.AppTimeOut.ToString());
-						}
-					}
-					dtLastCacheRefresh = DateTime.Now;
-				}
-			}
-			catch (Exception)
-			{
-			}
-		}
+                            ErrorLoggerDAL.ErrorLog("Session refreshing in Application_BeginRequest event of global.asax", "Property Id and App Time Out", Convert.ToString(Context.Session["DefaultProp"]) + "-" + objPropConfigInfoDtl.AppTimeOut.ToString());
+                        }
+                    }
+                    dtLastCacheRefresh = DateTime.Now;
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
 
-		protected void Session_End(object sender, EventArgs e)
-		{
-			if (Context != null && Context.Session["DefaultProp"] != null)
-			{
-				ConfigDetailsManager objPropConfig = new ConfigDetailsManager();
-				ConfigInfo objPropConfigInfoDtl = objPropConfig.GetConfigPropertyDetails(Convert.ToInt64(Context.Session["DefaultProp"]));
-				ConfigInfo objPropConfigInfo = StaticGlobalInfo.objConfigInfo;
-				if (objPropConfigInfoDtl != null)
-				{
-					if (objPropConfigInfoDtl.AppTimeOut != 0)
-						objPropConfigInfo.AppTimeOut = objPropConfigInfoDtl.AppTimeOut;
+        protected void Session_End(object sender, EventArgs e)
+        {
+            if (Context != null && Context.Session["DefaultProp"] != null)
+            {
+                ConfigDetailsManager objPropConfig = new ConfigDetailsManager();
+                ConfigInfo objPropConfigInfoDtl = objPropConfig.GetConfigPropertyDetails(Convert.ToInt64(Context.Session["DefaultProp"]));
+                ConfigInfo objPropConfigInfo = StaticGlobalInfo.objConfigInfo;
+                if (objPropConfigInfoDtl != null)
+                {
+                    if (objPropConfigInfoDtl.AppTimeOut != 0)
+                        objPropConfigInfo.AppTimeOut = objPropConfigInfoDtl.AppTimeOut;
 
-					if (objPropConfigInfoDtl.PwdExpNotifyPeriod != 0)
-						objPropConfigInfo.PwdExpNotifyPeriod = objPropConfigInfoDtl.PwdExpNotifyPeriod;
+                    if (objPropConfigInfoDtl.PwdExpNotifyPeriod != 0)
+                        objPropConfigInfo.PwdExpNotifyPeriod = objPropConfigInfoDtl.PwdExpNotifyPeriod;
 
-					if (objPropConfigInfoDtl.MSGEXPPERIOD != 0)
-						objPropConfigInfo.MSGEXPPERIOD = objPropConfigInfoDtl.MSGEXPPERIOD;
+                    if (objPropConfigInfoDtl.MSGEXPPERIOD != 0)
+                        objPropConfigInfo.MSGEXPPERIOD = objPropConfigInfoDtl.MSGEXPPERIOD;
 
-					if (objPropConfigInfoDtl.PRINTCARDLIMITEXCEED != 0)
-						objPropConfigInfo.PRINTCARDLIMITEXCEED = objPropConfigInfoDtl.PRINTCARDLIMITEXCEED;
+                    if (objPropConfigInfoDtl.PRINTCARDLIMITEXCEED != 0)
+                        objPropConfigInfo.PRINTCARDLIMITEXCEED = objPropConfigInfoDtl.PRINTCARDLIMITEXCEED;
 
-					if (objPropConfigInfoDtl.CARDPRINTTEMPLATE != null)
-						objPropConfigInfo.CARDPRINTTEMPLATE = objPropConfigInfoDtl.CARDPRINTTEMPLATE;
-					Context.Session["CofigInfo"] = objPropConfigInfo;
-					ErrorLoggerDAL.ErrorLog("Session refreshing in Session_End event of global.asax", "Property Id and App Time Out", Convert.ToString(Context.Session["DefaultProp"]) + "-" + objPropConfigInfoDtl.AppTimeOut.ToString());
-				}
-			}
-		}
+                    if (objPropConfigInfoDtl.CARDPRINTTEMPLATE != null)
+                        objPropConfigInfo.CARDPRINTTEMPLATE = objPropConfigInfoDtl.CARDPRINTTEMPLATE;
+                    Context.Session["CofigInfo"] = objPropConfigInfo;
+                    ClearSession();
+                    ErrorLoggerDAL.ErrorLog("Session refreshing in Session_End event of global.asax", "Property Id and App Time Out", Convert.ToString(Context.Session["DefaultProp"]) + "-" + objPropConfigInfoDtl.AppTimeOut.ToString());
+                }
+            }
+        }
 
-		private void getCachedObjects()
-		{
-			try
-			{
-				//For token refresh
+        private void getCachedObjects()
+        {
+            try
+            {
+                //For token refresh
                 var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-				var _logger = LoggingManagerSerilog.Log;
-				var _clientConfiguration = new ApiClientConfiguration(_logger, connectionString).GetClientConfiguration();
-				var _baseApi = new BaseApiClient(_clientConfiguration, _logger);
-				string token = _baseApi.GetOAuthToken();
-			}
-			catch (Exception ex)
-			{
-				LoggingManagerSerilog.Log.Error(ex, "Error in getting token");
-			}
-			ConfigDetailsManager objConfigDetailsManager = new ConfigDetailsManager();
-			StaticGlobalInfo.objConfigInfo = objConfigDetailsManager.Get(string.Empty);
-		}
+                var _logger = LoggingManagerSerilog.Log;
+                var _clientConfiguration = new ApiClientConfiguration(_logger, connectionString).GetClientConfiguration();
+                var _baseApi = new BaseApiClient(_clientConfiguration, _logger);
+                string token = _baseApi.GetOAuthToken();
+            }
+            catch (Exception ex)
+            {
+                LoggingManagerSerilog.Log.Error(ex, "Error in getting token");
+            }
+            ConfigDetailsManager objConfigDetailsManager = new ConfigDetailsManager();
+            StaticGlobalInfo.objConfigInfo = objConfigDetailsManager.Get(string.Empty);
+        }
 
-		protected void Application_Error(object sender, EventArgs e)
-		{
-			Exception exception = Server.GetLastError();
-			if (exception != null)
-			{
-				LoggingManagerSerilog.Log.Error(exception.ToString(), GlobalConstants.ERROR);
-				if (HttpContext.Current.Server != null)
-				{
-					Response.Redirect("PageNotFound.aspx");
-				}
-			}
-		}
-	}
+        protected void Application_Error(object sender, EventArgs e)
+        {
+            Exception exception = Server.GetLastError();
+            if (exception != null)
+            {
+                LoggingManagerSerilog.Log.Error(exception.ToString(), GlobalConstants.ERROR);
+                if (HttpContext.Current.Server != null)
+                {
+                    Response.Redirect("PageNotFound.aspx");
+                }
+            }
+        }
+
+        private void ClearSession()
+        {
+            Session.Clear();
+            Session.Abandon();
+            Session.RemoveAll();
+            if (Request.Cookies["ASP.NET_SessionId"] != null)
+            {
+                Response.Cookies["ASP.NET_SessionId"].Value = string.Empty;
+                Response.Cookies["ASP.NET_SessionId"].Expires = DateTime.Now.AddMonths(-20);
+            }
+        }
+    }
 }

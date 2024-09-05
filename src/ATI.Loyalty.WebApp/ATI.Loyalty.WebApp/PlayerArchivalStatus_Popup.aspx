@@ -3,6 +3,7 @@
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
     Namespace="System.Web.UI" TagPrefix="asp" %>
 <%@ Register Assembly="AjaxControlToolkit, Version=19.1.0.0, Culture=neutral, PublicKeyToken=28f01b0e84b6d53e" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc1" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
@@ -31,24 +32,23 @@
         function RecoverDisplayStatus()
         {    
             document.getElementById('dvPlayerArchival').style.display = "none";
-            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + '<%=Session["str_UniversalPlayerID"].ToString() %>' + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
+            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + '<%=Convert.ToString(Session["str_UniversalPlayerID"]) %>' + '&PlayerId=' + '<%= Convert.ToString(Session["PlayerID"])%>' + '&searched=true');
             parent.hideModalPopup('lgCommonModalPopup1');
         }
 
-        function DisplayStatus(VarMsg) {
+        function DisplayStatus(TimeExpired,VarMsg) {
            document.getElementById('tbstatus').style.display = "block";
             document.getElementById('dvPlayerArchival').style.display = "none"; 
             var remainderTimer;
             clearTimeout(remainderTimer);           
-            var miliExpTime = 5 * 1000;
+            var miliExpTime = TimeExpired * 1000;
             document.getElementById("<%=lblstatusOverlay.ClientID%>").innerText = VarMsg;
             remainderTimer = setTimeout("Success()", miliExpTime);
-            $('#archiveLoder').hide();
-            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + '<%=Session["str_UniversalPlayerID"].ToString() %>' + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
+            $('#archiveLoder').hide();            
         }
 
         function Success() {
-            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + '<%=Session["str_UniversalPlayerID"].ToString() %>' + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
+            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + '<%=Convert.ToString(Session["str_UniversalPlayerID"]) %>' + '&PlayerId=' + '<%= Convert.ToString(Session["PlayerID"])%>' + '&searched=true');
             parent.hideModalPopup('lgCommonModalPopup1');  
             
         }
@@ -143,6 +143,7 @@
                 </div>
             </div>
         </div>
+        <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     </form>
 </body>
 </html>

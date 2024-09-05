@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="Outlet Type Types" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageOutletType.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageOutletType" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="ManageOutlet" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -178,5 +179,6 @@
             $('#ViewWarningModal').modal('hide');
         };
     </script>
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
 </asp:Content>

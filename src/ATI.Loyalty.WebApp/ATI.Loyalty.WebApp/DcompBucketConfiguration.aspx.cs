@@ -2,10 +2,13 @@ using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Dcomp;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,13 +21,24 @@ namespace ATI.Loyalty.WebApp
 {
     public partial class DcompBucketConfiguration : BasePage
     {
+        SessionInfo objSessionInfo;
+        private GroupPermissionInfo groupPermission = null;
+
         #region Protected Methods
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("MANAGEDISCRETIONARYCOMP", "Discretionary Comp Bucket Configuration", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
-                SearchPitBuckets();
+                if (!IsPostBack)
+                {
+                    SearchPitBuckets();
+                }
             }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
         protected void btnActive_Click(object sender, EventArgs e)
         {
@@ -178,7 +192,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 pitBucketViews = pitBucketViews?.OrderBy(x => x.Name).ToList();
                 lstPitBucket.DataSource = pitBucketViews;
-                lstPitBucket.DataTextField = "Name";
+                lstPitBucket.DataTextField = "DisplayName";
                 lstPitBucket.DataValueField = "Id";
                 lstPitBucket.DataBind();
             }
@@ -193,6 +207,16 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 List<BucketInfo> bucketsList = BucketApiHandler.ApiAccess.GetAllExtendedBuckets().FindAll(x => x.IsPointInTime);
+                bucketsList?.ToList().ForEach(x =>
+                {
+                    if ((x.EarningEndDateTime != null || x.EarningEndDateTime != DateTime.MinValue)
+                    && (x.RedeemEndDateTime != null || x.RedeemEndDateTime != DateTime.MinValue)
+                    && x.EarningEndDateTime < WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"]))
+                    && x.RedeemEndDateTime < WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"])))
+                    {
+                        bucketsList.Remove(x);
+                    }
+                });
                 List<BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews();
                 List<BucketViewInfo> list = new List<BucketViewInfo>();
 

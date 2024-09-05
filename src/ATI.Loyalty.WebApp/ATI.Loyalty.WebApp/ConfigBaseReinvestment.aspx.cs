@@ -15,6 +15,7 @@ using BUSINESS.Utitlity;
 using System.Reflection;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -82,33 +83,38 @@ namespace ATI.Loyalty.WebApp
                     objSessionInfo = new SessionInfo();
                     objSessionInfo.LoginName = "TEST";
                 }
-                SetPermissions();
-                if (!IsPostBack)
+
+                adsgroup = Convert.ToString(Session["ADGroupList"]);
+                sb = Convert.ToString(Session["LoginProperties"]);
+                UserSessionManager objUserSessionManager = new UserSessionManager();
+                _globalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
+
+
+                if (this.ValidatePageOnInitialization("EDITBASEREINVESTMENT", "Configure Base Reinvestment", ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
+                    if (!IsPostBack)
+                    {
 
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
 
-                    adsgroup = Convert.ToString(Session["ADGroupList"]);
-                    sb = Convert.ToString(Session["LoginProperties"]);
-                    UserSessionManager objUserSessionManager = new UserSessionManager();
-                    _globalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
 
-                    BindPropertyList();
-                    BindRatingTypes();
-                    BindAccrualBasisTypes();
-                    GetAllGameCodes(true);
+                        BindPropertyList();
+                        BindRatingTypes();
+                        BindAccrualBasisTypes();
+                        GetAllGameCodes(true);
 
-                    hidTabName.Value = (string)GetLocalResourceObject("btn_TabConfig");
-                    SearchBaseReinvestment(Convert.ToInt64(ddlRatingTypeFilter.SelectedValue));
-                    ResetBaseReinvestment();
-                    DisplayTab();
-                    EnableBaseInvestment(false);
-                }
-                else
-                {
-                    if (!string.IsNullOrEmpty(hidBaseReinvestmentID.Value))
-                        _baseReinvestmentID = Convert.ToInt64(hidBaseReinvestmentID.Value);
+                        hidTabName.Value = (string)GetLocalResourceObject("btn_TabConfig");
+                        SearchBaseReinvestment(Convert.ToInt64(ddlRatingTypeFilter.SelectedValue));
+                        ResetBaseReinvestment();
+                        DisplayTab();
+                        EnableBaseInvestment(false);
+                    }
+                    else
+                    {
+                        if (!string.IsNullOrEmpty(hidBaseReinvestmentID.Value))
+                            _baseReinvestmentID = Convert.ToInt64(hidBaseReinvestmentID.Value);
+                    }
                 }
             }
             catch (Exception ex)
@@ -116,6 +122,11 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
             lblMessage.Text = string.Empty;
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         protected void ddlRatingTypeFilter_SelectedIndexChanged(object sender, EventArgs e)

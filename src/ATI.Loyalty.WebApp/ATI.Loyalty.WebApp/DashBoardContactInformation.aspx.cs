@@ -138,56 +138,64 @@ namespace ATI.Loyalty.WebApp
                 Response.Redirect("Home.aspx", true);
             }
             objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(groupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
-            if (objGroupPermissionInfo.VIEWCONTACTINFORMATION)
+            if (this.ValidatePageOnInitialization("VIEWCONTACTINFOTAB", "CONTACT INFORMATION", ref _objSessionInfo, ref objGroupPermissionInfo, CommonPopup))
             {
-                btnDelete.Attributes.Add("onclick", "return DeleteConfirmation();");
-                if (Session[AppConstants.Str_UniversalPlayerID] != null)
-                    _universalPlayerId = Convert.ToString(Session[AppConstants.Str_UniversalPlayerID]);
+                if (objGroupPermissionInfo.VIEWCONTACTINFORMATION)
+                {
+                    btnDelete.Attributes.Add("onclick", "return DeleteConfirmation();");
+                    if (Session[AppConstants.Str_UniversalPlayerID] != null)
+                        _universalPlayerId = Convert.ToString(Session[AppConstants.Str_UniversalPlayerID]);
 
-                hdnEditContactPermission.Value = objGroupPermissionInfo.EDITCONTACTINFORMATION.ToString();
-                hdnEditInfoPermission.Value = objGroupPermissionInfo.EDITCREDITACCOUNT.ToString();
-                hdnIsCredit.Value = Convert.ToString(Session[CREDIT_LIMITED]);
-                Session[ISPLAYERDECEASED] = objPlayerManager.PlayerDeceased(Convert.ToInt64(Session[GlobalConstants.PLAYERID]));
-                if (!IsPostBack)
-                {
-                    if (_universalPlayerId != string.Empty)
+                    hdnEditContactPermission.Value = objGroupPermissionInfo.EDITCONTACTINFORMATION.ToString();
+                    hdnEditInfoPermission.Value = objGroupPermissionInfo.EDITCREDITACCOUNT.ToString();
+                    hdnIsCredit.Value = Convert.ToString(Session[CREDIT_LIMITED]);
+                    Session[ISPLAYERDECEASED] = objPlayerManager.PlayerDeceased(Convert.ToInt64(Session[GlobalConstants.PLAYERID]));
+                    if (!IsPostBack)
                     {
-                        BindEnrollmentCriteria();
-                        BindPerferedContactInfo();
-                        BindPlayerFlags();
-                        chkPlayerStatus.Enabled = btnEdit.Enabled = btnDelete.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                        if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
+                        if (_universalPlayerId != string.Empty)
                         {
-                            btnAdd.Enabled = false;
+                            BindEnrollmentCriteria();
+                            BindPerferedContactInfo();
+                            BindPlayerFlags();
+                            chkPlayerStatus.Enabled = btnEdit.Enabled = btnDelete.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                            if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
+                            {
+                                btnAdd.Enabled = false;
+                            }
+                            if (Session[CONTACT_ACTIVE_TAB] != null)
+                            {
+                                LinkButton cssender = new LinkButton();
+                                cssender.ID = Convert.ToString(Session[CONTACT_ACTIVE_TAB]);
+                                //btnCommon_Click(cssender, null);
+                                Session.Remove(CONTACT_ACTIVE_TAB);
+                            }
                         }
-                        if (Session[CONTACT_ACTIVE_TAB] != null)
+                        var controlID = Convert.ToString(Session[AppConstants.PANELTOSHOW]);
+                        Session[AppConstants.PANELTOSHOW] = string.Empty;
+                        if (!string.IsNullOrEmpty(controlID) && ContactInfoControlIDSet.ContainsKey(controlID))
                         {
-                            LinkButton cssender = new LinkButton();
-                            cssender.ID = Convert.ToString(Session[CONTACT_ACTIVE_TAB]);
-                            //btnCommon_Click(cssender, null);
-                            Session.Remove(CONTACT_ACTIVE_TAB);
+                            InitializeAndUpdateContactInfoPanels(ContactInfoControlIDSet[controlID]);
                         }
                     }
-                    var controlID = Convert.ToString(Session[AppConstants.PANELTOSHOW]);
-                    Session[AppConstants.PANELTOSHOW] = string.Empty;
-                    if (!string.IsNullOrEmpty(controlID) && ContactInfoControlIDSet.ContainsKey(controlID))
+                    if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[AppConstants.ISCREDIT_OR_LIMITED]))
                     {
-                        InitializeAndUpdateContactInfoPanels(ContactInfoControlIDSet[controlID]);
+                        ValidateCreditCrLimitedPermissions();
                     }
                 }
-                if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[AppConstants.ISCREDIT_OR_LIMITED]))
+                else
                 {
-                    ValidateCreditCrLimitedPermissions();
+                    dvContactInformation.Visible = false;
+                    dvError.Visible = true;
+                    dvError.InnerText = CONTACT_PERMISSION_MSG;
                 }
-            }
-            else
-            {
-                dvContactInformation.Visible = false;
-                dvError.Visible = true;
-                dvError.InnerText = CONTACT_PERMISSION_MSG;
             }
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), AppConstants.STOP_PARENT, AppConstants.STOP_PARENT_METHOD, true);
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         /// <summary>

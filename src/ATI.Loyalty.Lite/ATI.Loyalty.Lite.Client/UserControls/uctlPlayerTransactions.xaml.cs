@@ -687,10 +687,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 var selectedComps = (PlayerCompTransaction)this.CompTransactionsxamGrid.ActiveItem;
                 (long groupTransactioniId, decimal amount) = ClientManager.GetTransactionToVoid(null, selectedComps.TransactionID);
-                var totalCompAmount= selectedComps.CompAmount;
+                var totalCompAmount = selectedComps.CompAmount;
                 if (groupTransactioniId > 0)
                     totalCompAmount += Math.Abs(amount);
-               // ClientManager.CurrentSelectedCompTransaction.CompAmount = totalCompAmount;
+                // ClientManager.CurrentSelectedCompTransaction.CompAmount = totalCompAmount;
                 ClientManager.CurrentSelectedPlayerCompAmount = totalCompAmount;
                 ClientManager.CurrentSelectedCompStatus = selectedComps.Status;
                 ClientManager.CurrentSelectedCompTransaction = selectedComps;
@@ -897,6 +897,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             isNonComp = NonCompTransactionsxamGrid.ActiveItem != null;
             ClientManager.CurrentSelectedBucketViewId = ((BucketViewInfo)CmbBucketType.SelectedValue).Id;
+            List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
+
             var voidcomp = new CompIssueReversal()
             {
                 Amount = (Math.Abs(selectedComps.CompAmount) > 0) ? (int?)null : 0,
@@ -912,10 +914,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem
             };
 
-            (bool isSuccess, string message, _) = ClientManager.VoidComp(voidcomp);
-
-
-            bool isGroupSuccess = true; string GroupMessage = string.Empty;
+            voidRequest.Add(voidcomp);
 
             (long groupTransactioniId, decimal amount) = ClientManager.GetTransactionToVoid(null, selectedComps.TransactionID);
 
@@ -938,13 +937,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem,
                     GroupTranReversal = true
                 };
+                voidRequest.Add(voidGroupComp);
 
-                (isGroupSuccess, GroupMessage, _) = ClientManager.VoidComp(voidGroupComp);
 
             }
+            (bool isSuccess, string message, _) = ClientManager.VoidComp(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), voidRequest);
 
 
-            if (isSuccess && isGroupSuccess)
+            if (isSuccess)
             {
                 ConfirmBoxRemove.Visibility = Visibility.Visible;
             }

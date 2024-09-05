@@ -23,6 +23,8 @@ namespace ATI.Loyalty.WebApp
 
         #region Variable Declarations
         SessionInfo objSessionInfo;
+        private GroupPermissionInfo groupPermission = null;
+
         private List<Comp.ADTLevel> AdtLimits
         {
             get => (ViewState["ADTLimits"] != null) ? (List<Comp.ADTLevel>)ViewState["ADTLimits"] : new List<Comp.ADTLevel>();
@@ -47,21 +49,22 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (Session["GROUPPERMISSIONS"] != null)
+                ucMessage.Visible = false;
+                if (this.ValidatePageOnInitialization("MANAGEDISCRETIONARYCOMP", "MANAGE DISCRETIONARY COMP", ref objSessionInfo, ref groupPermission, CommonPopup))
                 {
-                    objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                }
 
-                if (!IsPostBack)
-                {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
+                    if (!IsPostBack)
+                    {
+                        ucMessage.Visible = true;
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
 
-                    hidTabName.Value = "Configuration";
-                    SearchADTLevel();
+                        hidTabName.Value = "Configuration";
+                        SearchADTLevel();
+                    }
+                    BindCustomGrid(ToDataTable(AdtLimits));
+                    SetMessage(false, false, string.Empty);
                 }
-                BindCustomGrid(ToDataTable(AdtLimits));
-                SetMessage(false, false, string.Empty);
             }
             catch (Exception ex)
             {
@@ -69,6 +72,14 @@ namespace ATI.Loyalty.WebApp
             }
             SetMessage(false, false, string.Empty);
         }
+
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
         #endregion
 
         #region Private Methods

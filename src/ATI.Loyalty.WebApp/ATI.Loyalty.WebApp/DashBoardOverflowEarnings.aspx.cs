@@ -48,7 +48,7 @@ namespace ATI.Loyalty.WebApp
     public partial class DashBoardOverflowEarnings : BasePage
     {
         private GroupPermissionInfo objGroupPermission;
-
+        private SessionInfo _objSessionInfoPage = null;
         private const string INSIDE_PARENTHESIS_REGEX = @"\(([^)]+)\)";
         private const string TYPE_SLOTS = "SLOTS";
         private const string TYPE_TABLES = "TABLES";
@@ -123,29 +123,36 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWOVERFLOWRATINGS", "OVERFLOW EARNINGS", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
             {
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
-
-                if (Session["PlayerId"] == null || !objGroupPermission.VIEWOVERFLOWRATINGS)
+                if (!IsPostBack)
                 {
-                    Response.Redirect("Home.aspx");
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
+
+                    if (Session["PlayerId"] == null || !objGroupPermission.VIEWOVERFLOWRATINGS)
+                    {
+                        Response.Redirect("Home.aspx");
+                    }
+                    hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+                    BindBucketView();
+                    BindFilterData();
+                    PlayerEarningsStore = null;
+                    PlayerEarningTransactionStore = null;
+                    BindOuterGrid();
+                    EnableDisableControls(false);
                 }
-                hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
-                BindBucketView();
-                BindFilterData();
-                PlayerEarningsStore = null;
-                PlayerEarningTransactionStore = null;
-                BindOuterGrid();
-                EnableDisableControls(false);
-            }
-            else
-            {
-                lblErrorMsg.Text = string.Empty;
+                else
+                {
+                    lblErrorMsg.Text = string.Empty;
+                }
+
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void btnGetResult_Click(object sender, EventArgs e)
         {
             if (IsValidFilter())

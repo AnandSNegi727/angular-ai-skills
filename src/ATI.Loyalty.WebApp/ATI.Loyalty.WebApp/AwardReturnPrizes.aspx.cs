@@ -152,24 +152,10 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 #region Validate Permission against logged in USER
-                _objGetSessionInfo = new SessionInfo();
-                if (Session[UserSessionData] != null)
-                {
-                    _objGetSessionInfo = (SessionInfo)Session[UserSessionData];
-                }
-                if (Session[GROUPPERMISSIONS] != null)
-                {
-                    _objGroupPermission = (GroupPermissionInfo)Session[GROUPPERMISSIONS];
-                }
+
                 if (Session[DEFAULT_PROP] != null)
                 {
                     _propertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
-                }
-                if (_objGroupPermission.AWA_RETURNPRIZE == false)
-                {
-
-                    ShowAlertMessage(Localize("NO_PERMISSION"), false);
-                    return;
                 }
 
                 if (ViewState[PlayerID] != null)
@@ -177,32 +163,37 @@ namespace ATI.Loyalty.WebApp
                     PlayerId = Convert.ToInt64(ViewState[PlayerID]);
                 }
 
-                #endregion
-                if (!IsPostBack)
+                if (this.ValidatePageOnInitialization("AWA_RETURNPRIZE", "RETURN PRIZE", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
-                    GetRedeemedPrizeReason();
-                    DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(CARD_SWIPE_SERVICE_URL);
-                    if (dsConfig != null && dsConfig.Tables != null && dsConfig.Tables.Count > 0 && dsConfig.Tables[0].Rows != null && dsConfig.Tables[0].Rows.Count > 0 && dsConfig.Tables[0].Rows[0][CONFIGVAL1] != null)
-                        ServiceURL.Value = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString().TrimEnd(BACKSLASH) + CARD_SWIPE_SERVICE_URL_EXTENSION;
 
 
-                    #region Reset Message Labels
-                    lblReturnDetailMessage.Text = string.Empty;
                     #endregion
-                    #region Bind Default Values
-                    hidID.Value = "-1";
-                    #endregion
-                    #region Is PlayerId Request String
-                    if (Convert.ToString(Request.QueryString["PlayerID"]) != string.Empty &&
-                        Request.QueryString["PlayerID"] != null)
+                    if (!IsPostBack)
                     {
-                        PlayerId = Convert.ToInt64(Request.QueryString["PlayerID"]);
-                        MergeAccountEntryManager mae = new MergeAccountEntryManager();
-                        txtPlayerId.Text = mae.GetPlayeUniversID_MergeInfo(PlayerId);
-                        imgSearchPlayerEvents_OnClick(null, null);
-                    }
+                        GetRedeemedPrizeReason();
+                        DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(CARD_SWIPE_SERVICE_URL);
+                        if (dsConfig != null && dsConfig.Tables != null && dsConfig.Tables.Count > 0 && dsConfig.Tables[0].Rows != null && dsConfig.Tables[0].Rows.Count > 0 && dsConfig.Tables[0].Rows[0][CONFIGVAL1] != null)
+                            ServiceURL.Value = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString().TrimEnd(BACKSLASH) + CARD_SWIPE_SERVICE_URL_EXTENSION;
 
-                    #endregion
+
+                        #region Reset Message Labels
+                        lblReturnDetailMessage.Text = string.Empty;
+                        #endregion
+                        #region Bind Default Values
+                        hidID.Value = "-1";
+                        #endregion
+                        #region Is PlayerId Request String
+                        if (Convert.ToString(Request.QueryString["PlayerID"]) != string.Empty &&
+                            Request.QueryString["PlayerID"] != null)
+                        {
+                            PlayerId = Convert.ToInt64(Request.QueryString["PlayerID"]);
+                            MergeAccountEntryManager mae = new MergeAccountEntryManager();
+                            txtPlayerId.Text = mae.GetPlayeUniversID_MergeInfo(PlayerId);
+                            imgSearchPlayerEvents_OnClick(null, null);
+                        }
+
+                        #endregion
+                    }
                 }
             }
             catch (Exception ex)
@@ -210,7 +201,11 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog("Page_Load", "AwardReturnPrizes", ex.Message);
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         /// <summary>
         /// Handles the OnClick event of the imgSearchPlayerEvents control.
         /// </summary>
@@ -1043,7 +1038,7 @@ namespace ATI.Loyalty.WebApp
                 string eventName = ViewState[EVENT_NAME].ToString();
                 long propertyID = 0;
                 string propertyName = "";
-                int userid = (int)BucketApiHandler.SessionUserId;                
+                int userid = (int)BucketApiHandler.SessionUserId;
                 if (Session[DEFAULT_PROP] != null)
                 {
                     PropertyDetailManager propertyDetailManager = new PropertyDetailManager();
@@ -1078,7 +1073,7 @@ namespace ATI.Loyalty.WebApp
                     ShowAlertMessage(Localize("FULFILLMENT_STATUS") + " " + Localize("UPDATE_SUCCESS"), true);
                 }
                 else if (eventName.Equals(ReturnItems, StringComparison.InvariantCultureIgnoreCase))
-                {                  
+                {
                     string _errormessage = string.Empty;
                     _dal.InsertReturnPrize(prizelst, strUserName, propertyName, PlayerId, ref _errormessage);
                     if (string.IsNullOrEmpty(_errormessage))

@@ -47,12 +47,17 @@ namespace ATI.Loyalty.WebApp.CommonBase
 			{
 				groupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
 			}
+			string[] permissions = pagePermissionName.Split(',');
 
-			if (groupPermission != null && (bool)(groupPermission.GetType().GetProperty(pagePermissionName).GetValue(groupPermission)))
+			foreach(var permisson in permissions)
 			{
-				isValid = true;
-			}
-			else
+                if (groupPermission != null && (bool)(groupPermission.GetType().GetProperty(permisson).GetValue(groupPermission)))
+                {
+                    isValid = true;
+					break;
+                }
+            }
+            if (!isValid)
 			{
 				ViewState[GlobalConstants.POPUP_CANCEL_KEY] = GlobalConstants.UNAUTHORZIED_CANCEL;
 				this.InvokeMessagePopup(ucMessage, true, false, Globalize(GlobalResourceKeys.CLOSE_KEY), string.Empty, Globalize(GlobalResourceKeys.UNAUTHORIZED_ACCESS_MESSAGE_KEY), messageHeader, Enums.ModalType.Error);

@@ -22,6 +22,8 @@ namespace ATI.Loyalty.WebApp
         List<Terminal> _locationList;
         List<Terminal> _addedLocationList;
         List<Terminal> _removedLocationList;
+        SessionInfo _objSessionInfo;
+
         #endregion
 
         #region Page Load
@@ -29,49 +31,52 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (Session["GROUPPERMISSIONS"] != null)
-                    _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                
+                if (this.ValidatePageOnInitialization("REVENUECENTERGROUPVIEW", "Terminal Groups", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
+                {
 
-                if (!_objGroupPermission.REVENUECENTERGROUPEDIT)
-                {
-                    btnAddTerminalGroup.Enabled = false;
-                    btnSave.Enabled = false;
-                    btnAddTerminalGroup.CssClass = "btn btn-tool bg-secondary disabled";
-                    btnSave.CssClass = "btn btn-tool bg-secondary";
-                }
+                    if (!_objGroupPermission.REVENUECENTERGROUPEDIT)
+                    {
+                        btnAddTerminalGroup.Enabled = false;
+                        btnSave.Enabled = false;
+                        btnAddTerminalGroup.CssClass = "btn btn-tool bg-secondary disabled";
+                        btnSave.CssClass = "btn btn-tool bg-secondary";
+                    }
 
-                if (!_objGroupPermission.REVENUECENTERVIEW)
-                {
-                    btnTerminals.Visible = false;
-                }
-                if (!_objGroupPermission.REVENUECENTERGROUPVIEW)
-                {
-                    Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
-                }
-
-                if (ddlProperty.SelectedValue != "")
-                    _locationTypeList = terminalOfferManager.GetActiveTerminals(Convert.ToInt64(ddlProperty.SelectedValue), Session["AssignedProperties"].ToString());
-                Session["PropertyTypeList"] = _locationTypeList;
-                if (!IsPostBack)
-                {
-                    BindProperty();
-                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                    ddlStatus.SelectedValue = ActiveFilter.Active.ToString();
-                    SearchTerminals();
-                }
-                else
-                {
-                    _locationTypeList = (List<Terminal>)Session["PropertyTypeList"];
-                    _locationList = (List<Terminal>)Session["PropertyList"];
-                    _addedLocationList = (List<Terminal>)Session["AddedPropertyList"];
-                    _removedLocationList = (List<Terminal>)Session["RemovedPropertyList"];
-                    SetMessage(false, false, string.Empty);
+                    if (!_objGroupPermission.REVENUECENTERVIEW)
+                    {
+                        btnTerminals.Visible = false;
+                    }
+                  
+                    if (ddlProperty.SelectedValue != "")
+                        _locationTypeList = terminalOfferManager.GetActiveTerminals(Convert.ToInt64(ddlProperty.SelectedValue), Session["AssignedProperties"].ToString());
+                    Session["PropertyTypeList"] = _locationTypeList;
+                    if (!IsPostBack)
+                    {
+                        BindProperty();
+                        hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                        ddlStatus.SelectedValue = ActiveFilter.Active.ToString();
+                        SearchTerminals();
+                    }
+                    else
+                    {
+                        _locationTypeList = (List<Terminal>)Session["PropertyTypeList"];
+                        _locationList = (List<Terminal>)Session["PropertyList"];
+                        _addedLocationList = (List<Terminal>)Session["AddedPropertyList"];
+                        _removedLocationList = (List<Terminal>)Session["RemovedPropertyList"];
+                        SetMessage(false, false, string.Empty);
+                    }
                 }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("Page_Load", "Revenue Centers", ex.Message);
             }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
         #endregion
 

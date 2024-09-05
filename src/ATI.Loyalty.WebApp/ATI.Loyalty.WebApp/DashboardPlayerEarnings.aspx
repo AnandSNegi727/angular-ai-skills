@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashboardPlayerEarnings.aspx.cs" Inherits="ATI.Loyalty.WebApp.DashboardPlayerEarnings" MaintainScrollPositionOnPostback="true" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
-
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc1" %>
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
     <script type="text/javascript">
         function StopParent() {
@@ -45,7 +45,7 @@
 
 <asp:Content ID="Content1" runat="server" ContentPlaceHolderID="ContentPlaceHolder1" ClientIDMode="Static">
     <asp:HiddenField ID="hidDateFormat" runat="server" Value="en-US" />
-
+    <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     <div class="row">
         <div class="col-12 col-sm-12">
             <div class="card card-outline card-info">
@@ -380,6 +380,18 @@
                                                                         </asp:Label>
                                                                     </ItemTemplate>
                                                                 </asp:TemplateField>
+                                                                <asp:TemplateField  HeaderStyle-Width="15%">
+                                                                <HeaderTemplate>
+                                                                    <div>
+                                                                        <%= Localize("RewardRuleLabel") %>
+                                                                    </div>
+                                                                </HeaderTemplate>
+                                                                <ItemTemplate>
+                                                                    <asp:Label ID="lblRuleName" runat="server" ToolTip='<%# Eval("RuleName") ?? "NA"%>'>
+                                                                <%# CheckLength(Eval("RuleName"))%>
+                                                                    </asp:Label>
+                                                                </ItemTemplate>
+                                                            </asp:TemplateField>
                                                             </Columns>
                                                         </asp:GridView>
                                                     </div>
@@ -485,6 +497,18 @@
                                                                         </asp:Label>
                                                                     </ItemTemplate>
                                                                 </asp:TemplateField>
+                                                                    <asp:TemplateField  HeaderStyle-Width="15%">
+    <HeaderTemplate>
+        <div>
+            <%= Localize("RewardRuleLabel") %>
+        </div>
+    </HeaderTemplate>
+    <ItemTemplate>
+        <asp:Label ID="lblRuleName" runat="server" ToolTip='<%# Eval("RuleName") ?? "NA"%>'>
+    <%# CheckLength(Eval("RuleName"))%>
+        </asp:Label>
+    </ItemTemplate>
+</asp:TemplateField>
                                                             </Columns>
                                                         </asp:GridView>
                                                     </div>

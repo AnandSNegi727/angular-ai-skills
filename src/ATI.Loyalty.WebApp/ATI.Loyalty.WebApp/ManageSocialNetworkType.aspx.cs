@@ -16,6 +16,7 @@ namespace ATI.Loyalty.WebApp
 {
     public partial class ManageSocialNetworkType : BasePage
     {
+        SessionInfo objSessionInfo;
         GroupPermissionInfo objGroupPermission;
         SocialTypeManager objSocialTypeManager = new SocialTypeManager();
         PropertyManager objPropertyManager = new PropertyManager();        
@@ -26,19 +27,22 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (Session[GlobalConstants.GROUP_PERMISSION] != null)
-                {
-                    objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
-                    btnSave.Enabled = btnAddSocialNetwork.Enabled = objGroupPermission.MANAGESOCIALTYPES;
-                    lblMessage.Text = !objGroupPermission.MANAGESOCIALTYPES ? Localize("NO_PERMISSION") : String.Empty;
-                    lblMessage.CssClass = !objGroupPermission.MANAGESOCIALTYPES ? GlobalConstants.ERROR  : GlobalConstants.SUCCESS;
-                }
+                if (this.ValidatePageOnInitialization("MANAGESOCIALTYPES", "MANAGE SOCIAL NETWORK", ref objSessionInfo, ref objGroupPermission, CommonPopup))
 
-                if (!IsPostBack)
-                {                    
+                {
+
+                    if (!IsPostBack)
+                    {
+                        objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
+                        btnSave.Enabled = btnAddSocialNetwork.Enabled = objGroupPermission.MANAGESOCIALTYPES;
                         ResetSocialType();
                         hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                        BindSocialType();                                        
+                        BindSocialType();
+                    }
+                }
+                else
+                {
+                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
                 }
                 
             }
@@ -47,6 +51,11 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
         private void BindSocialType()
         {

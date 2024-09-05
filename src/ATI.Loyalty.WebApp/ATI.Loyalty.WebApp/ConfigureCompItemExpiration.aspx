@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigureCompItemExpiration.aspx.cs" Inherits="ATI.Loyalty.WebApp.CompItemExpiration" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="CompItem" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -189,7 +190,7 @@
             </div>
         </div>
     </div>
-  
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />  
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="cpScripts" runat="server">

@@ -10,10 +10,11 @@ using ATI.Loyalty.Common.Shared;
 using System.Web;
 using System.Globalization;
 using BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class AdjustPlayerTier_Popup : System.Web.UI.Page
+    public partial class AdjustPlayerTier_Popup : BasePage
     {
         #region Private Constants
         private const string FROM_TIER = "FromTier";
@@ -30,61 +31,74 @@ namespace ATI.Loyalty.WebApp
         private const string PROCESS_NOT_COMPLETED = "This process did not complete successfully, Please contact IT.";
         #endregion
 
+        #region Variables
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        private GroupPermissionInfo objGroupPermission;
+
+        /// <summary>
+        /// The object session information
+        /// </summary>
+        private SessionInfo objSessionInfo = null;
         long playerID = 0;
         PlayerManager objPlayerManager = new PlayerManager();
+        #endregion Variables
+
         protected void Page_Load(object sender, EventArgs e)
         {
-
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("ADJUSTPLAYERTIER", "ADJUST PLAYER TIER", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                try
+                if (!IsPostBack)
                 {
-                    #region Showing Adjust button only on basis of Permission
-                    string _GroupList = string.Empty;
-                    if (Session["ADGroupList"] != null)
+                    try
                     {
-                        _GroupList = Convert.ToString(Session["ADGroupList"]);
-                    }
-                    GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
-                    GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
-                    objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
-                    if (objGroupPermissionInfo.GIFTTIER)
-                    {
-                        btnPlayerAdjust.Visible = true;
-                    }
-                    else
-                    {
-                        btnPlayerAdjust.Visible = false;
-                    }
-                    #endregion
-
-                    PlayerFunction func = Session["PlayerFunction"] as PlayerFunction;
-                    if (func != null && func.PlayerFunctionType == OverRideType.Adjustplayertier && func.Authorized && func.PlayerID == Session["PlayerId"] as string)
-                    {
-                        ddlTier.SelectedValue = func.FunctionValue1;
-                        ddlLockType.SelectedValue = func.FunctionValue2;
-                        txtToDayMSK.Text = func.FunctionValue3;
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "doTimerDashTierPoint();", true);
-                    }
-                    else
-                    {
-                        PropertyPlayManager ObjMgr = new PropertyPlayManager();
-                        StringBuilder sbPropPlay = (StringBuilder)Session["LoginProperties"];
-                        playerID = Convert.ToInt64(Session["PlayerId"]);
-                        SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
-
-                        if (!objSessionInfo.GlobalPrivilege)
+                        #region Showing Adjust button only on basis of Permission
+                        string _GroupList = string.Empty;
+                        if (Session["ADGroupList"] != null)
                         {
-                            if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, "TierPromotion-Demotion"))
-                            {
-                                lblStatus.Text = "User Not Authorized Due to Player Property Relationship.";
-                                ddlTier.SelectedIndex = 0;
-                                txtToDayMSK.Text = "";
-                                Session["PlayerFunction"] = null;
-                                Session["FromTier"] = null;
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "DisplayStatus(" + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) + ");", true);
-                            }
+                            _GroupList = Convert.ToString(Session["ADGroupList"]);
                         }
+                        GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
+                        GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
+                        objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+                        if (objGroupPermissionInfo.GIFTTIER)
+                        {
+                            btnPlayerAdjust.Visible = true;
+                        }
+                        else
+                        {
+                            btnPlayerAdjust.Visible = false;
+                        }
+                        #endregion
+
+                        PlayerFunction func = Session["PlayerFunction"] as PlayerFunction;
+                        if (func != null && func.PlayerFunctionType == OverRideType.Adjustplayertier && func.Authorized && func.PlayerID == Session["PlayerId"] as string)
+                        {
+                            ddlTier.SelectedValue = func.FunctionValue1;
+                            ddlLockType.SelectedValue = func.FunctionValue2;
+                            txtToDayMSK.Text = func.FunctionValue3;
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "doTimerDashTierPoint();", true);
+                        }
+                        else
+                        {
+                            PropertyPlayManager ObjMgr = new PropertyPlayManager();
+                            StringBuilder sbPropPlay = (StringBuilder)Session["LoginProperties"];
+                            playerID = Convert.ToInt64(Session["PlayerId"]);
+                            SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
+
+                            if (!objSessionInfo.GlobalPrivilege)
+                            {
+                                if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, "TierPromotion-Demotion"))
+                                {
+                                    lblStatus.Text = "User Not Authorized Due to Player Property Relationship.";
+                                    ddlTier.SelectedIndex = 0;
+                                    txtToDayMSK.Text = "";
+                                    Session["PlayerFunction"] = null;
+                                    Session["FromTier"] = null;
+                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "DisplayStatus(" + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) + ");", true);
+                                }
+                            }
                         }
 
                         if (Session["PlayerId"] != null)
@@ -96,12 +110,12 @@ namespace ATI.Loyalty.WebApp
                             dvLockPanel.Visible = (ddlLockType.SelectedItem.Text == "None") ? false : true;
                         }
                     }
-                catch (Exception ex)
-                {
-                    ErrorLoggerDAL.ErrorLog("Page_Load", "AdjustPlayerTier_Popup", ex.Message);
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog("Page_Load", "AdjustPlayerTier_Popup", ex.Message);
+                    }
                 }
             }
-            
             CultureInfo CultureInfo = new CultureInfo(HttpContext.Current.Request.UserLanguages[0]);
             hdnDateFormat.Value = CultureInfo?.DateTimeFormat?.ShortDatePattern.Replace('d','D');
         }
@@ -590,6 +604,12 @@ namespace ATI.Loyalty.WebApp
         {
             dvLockPanel.Visible = lockPanel.Visible = ddlLockType.SelectedItem.Text != "None";
             txtToDayMSK.Text = string.Empty;
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
     }
 }
