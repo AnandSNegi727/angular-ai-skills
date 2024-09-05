@@ -10,6 +10,7 @@
     TagPrefix="uc1" %>
 <%@ Register Src="~/Player Enrollment Configuration/ucEnrollmentDefaults.ascx" TagName="ucEnrollmentDefaults"
     TagPrefix="uc1" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="contentHead" ContentPlaceHolderID="head" runat="server">
     
@@ -231,4 +232,6 @@
             </div>
         </div>
     </div>
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

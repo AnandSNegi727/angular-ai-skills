@@ -1,82 +1,94 @@
 using System;
-using System.Collections;
-using System.Configuration;
 using System.Data;
 using System.Linq;
+using System.Text;
 using System.Web;
-using System.Web.Security;
 using System.Web.UI;
-using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
-using System.Web.UI.WebControls.WebParts;
-using System.Xml.Linq;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
-using ATI.Loyalty.WebApp.Entity;
-using System.Text;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.WebApp.App_Constants;
-using System.Collections.Generic;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class UnlinkPlayer_Popup : System.Web.UI.Page
+    public partial class UnlinkPlayer_Popup : BasePage
     {
+        #region Variables
         long playerID = 0;
-        
+
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        private GroupPermissionInfo objGroupPermission;
+
+        /// <summary>
+        /// The object session information
+        /// </summary>
+        private SessionInfo objSessionInfo = null;
+        #endregion Variables
+
         PlayerManager objPlayerManager = new PlayerManager();
         protected void Page_Load(object sender, EventArgs e)
         {
-
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("UNLINKPLAYER", "UNLINK PLAYER", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                try
+                if (!IsPostBack)
                 {
-                    PlayerFunction func = Session["PlayerFunction"] as PlayerFunction;
-                    if (func != null && func.PlayerFunctionType == OverRideType.Unlinkplayer && func.Authorized && func.PlayerID == Session["PlayerId"] as string)
+                    try
                     {
-                        //ddlLinkedPlayer.SelectedValue = func.FunctionValue1;
-                        imgStopTier.Visible = true;
-                        btnPlayerAdjust.Visible = false;
-                        ddlLinkedPlayer.Enabled = false;
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "doTimerDashTierPoint();", true);
-                    }
-                    else
-                    {
-                        btnPlayerAdjust.Visible = true;
-                        PropertyPlayManager ObjMgr = new PropertyPlayManager();
-                        StringBuilder sbPropPlay = (StringBuilder)Session["LoginProperties"];
-                        playerID = Convert.ToInt64(Session["PlayerId"]);
-                        SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
-
-                        if (objSessionInfo != null && !objSessionInfo.GlobalPrivilege)
+                        PlayerFunction func = Session["PlayerFunction"] as PlayerFunction;
+                        if (func != null && func.PlayerFunctionType == OverRideType.Unlinkplayer && func.Authorized && func.PlayerID == Session["PlayerId"] as string)
                         {
-                            if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, "TierPromotion-Demotion"))
+                            //ddlLinkedPlayer.SelectedValue = func.FunctionValue1;
+                            imgStopTier.Visible = true;
+                            btnPlayerAdjust.Visible = false;
+                            ddlLinkedPlayer.Enabled = false;
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "doTimerDashTierPoint();", true);
+                        }
+                        else
+                        {
+                            btnPlayerAdjust.Visible = true;
+                            PropertyPlayManager ObjMgr = new PropertyPlayManager();
+                            StringBuilder sbPropPlay = (StringBuilder)Session["LoginProperties"];
+                            playerID = Convert.ToInt64(Session["PlayerId"]);
+                            SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
+
+                            if (objSessionInfo != null && !objSessionInfo.GlobalPrivilege)
                             {
-                                lblStatus.Text = "User Not Authorized Due to Player Property Relationship.";
-                                ddlLinkedPlayer.SelectedIndex = 0;
-                                Session["AuthAdjust"] = null;
-                                Session["PlayerFunction"] = null;
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "DisplayStatus(" + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) + ");", true);
+                                if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, "TierPromotion-Demotion"))
+                                {
+                                    lblStatus.Text = "User Not Authorized Due to Player Property Relationship.";
+                                    ddlLinkedPlayer.SelectedIndex = 0;
+                                    Session["AuthAdjust"] = null;
+                                    Session["PlayerFunction"] = null;
+                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "DisplayStatus(" + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) + ");", true);
+                                }
                             }
                         }
+                        if (Session["PlayerId"] != null)
+                        {
+                            playerID = Convert.ToInt64(Session["PlayerId"]);
+                            //Session["PlayerId"] = playerID;
+                            BindPlayer(playerID);
+                            if (func != null && func.FunctionValue1 != null)
+                                ddlLinkedPlayer.SelectedValue = func.FunctionValue1;
+                        }
                     }
-                    if (Session["PlayerId"] != null)
+                    catch (Exception ex)
                     {
-                        playerID = Convert.ToInt64(Session["PlayerId"]);
-                        //Session["PlayerId"] = playerID;
-                        BindPlayer(playerID);
-                        if (func != null && func.FunctionValue1 != null)
-                            ddlLinkedPlayer.SelectedValue = func.FunctionValue1;
+                        ErrorLoggerDAL.ErrorLog("Page_Load", "UnlinkPlayer_Popup", ex.Message);
                     }
-                }
-                catch (Exception ex)
-                {
-                    ErrorLoggerDAL.ErrorLog("Page_Load", "UnlinkPlayer_Popup", ex.Message);
                 }
             }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         private void BindPlayer(long PlayerID)

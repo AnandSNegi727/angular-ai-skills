@@ -53,7 +53,7 @@ namespace ATI.Loyalty.WebApp
         //private int Skip = 0;
         //private int Top = 100;
         private const string BUCKET = "BUCKET";
-        private const string MAX_PRIZE_PER_PLAYER = "Max prizes per player per event";             
+        private const string MAX_PRIZE_PER_PLAYER = "Max prizes per player per event";
 
         private List<EventDefinitionEntity> EventDefinitionStore
         {
@@ -168,98 +168,88 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 #region Validate Permission against logged in USER
-                _objGetSessionInfo = new SessionInfo();
-                if (Session["UserSessionData"] != null)
-                {
-                    _objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-                }
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (Session[DEFAULT_PROP] != null)
+                if(Session[DEFAULT_PROP] != null)
                 {
                     PropertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
                 }
-                if (_objGroupPermission.AWA_CONFIGUREEVENT == false)
-                {
-                    string Msg = Localize("INVALID_USER_PERMISSION");
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), Localize("AWARD_EVENT_DETAIL"), "PumaMessage('" + Msg + "', '" + Localize("AWARD_EVENT_DETAIL") + "');", true);
-                    return;
-                }
 
-                if (_objGroupPermission.AWA_EVENTDEFINITION == false)
+                if (this.ValidatePageOnInitialization("AWA_CONFIGUREEVENT", "CONFIGURE EVENT", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
-                    btnDefineEvent.Visible = false;
-                    pnlDefinition.Visible = false;
-                    pnlDefinitionCommand.Visible = false;
-                }
-                if (_objGroupPermission.AWA_EVENTSCHEDULE == false)
-                {
-                    btnDefineEventSchedule.Visible = false;
-                    pnlSchedule.Visible = false;
-                    pnlScheduleCommand.Visible = false;
-                    pnlPrizeCriteria.Visible = true;
-                    pnlPrizeCreteriaCmd.Visible = true;
-                }
-                if (_objGroupPermission.AWA_EVENTPRIZEANDCRITERIA == false)
-                {
-                    btnDefineEventPrizeCriteria.Visible = false;
-                    pnlPrizeCriteria.Visible = false;
-                    pnlPrizeCreteriaCmd.Visible = false;
-                    pnlList.Visible = true;
-                    pnlListCmd.Visible = true;
-                }
-                if (_objGroupPermission.AWA_EVENTLISTUPLOAD == false)
-                {
-                    btnDefineEventList.Visible = false;
-                    pnlList.Visible = false;
-                    pnlListCmd.Visible = false;
-                }
-                PreventDoubleClick();
-                #endregion
 
-                ViewState["DownloadClick"] = false;
-                if (!IsPostBack)
-                {
-                    ViewState["PrizeName"] = null;
-                    ViewState["EventName"] = null;
-                    Session["EventDetails"] = null;
-                    Session["EventPrizeDetails"] = null;
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
 
-                    SetFirstActiveTab();
-                    #region Reset Message Labels
-                    lblErrorMessage.Text = string.Empty;
+                    if (_objGroupPermission.AWA_EVENTDEFINITION == false)
+                    {
+                        btnDefineEvent.Visible = false;
+                        pnlDefinition.Visible = false;
+                        pnlDefinitionCommand.Visible = false;
+                    }
+                    if (_objGroupPermission.AWA_EVENTSCHEDULE == false)
+                    {
+                        btnDefineEventSchedule.Visible = false;
+                        pnlSchedule.Visible = false;
+                        pnlScheduleCommand.Visible = false;
+                        pnlPrizeCriteria.Visible = true;
+                        pnlPrizeCreteriaCmd.Visible = true;
+                    }
+                    if (_objGroupPermission.AWA_EVENTPRIZEANDCRITERIA == false)
+                    {
+                        btnDefineEventPrizeCriteria.Visible = false;
+                        pnlPrizeCriteria.Visible = false;
+                        pnlPrizeCreteriaCmd.Visible = false;
+                        pnlList.Visible = true;
+                        pnlListCmd.Visible = true;
+                    }
+                    if (_objGroupPermission.AWA_EVENTLISTUPLOAD == false)
+                    {
+                        btnDefineEventList.Visible = false;
+                        pnlList.Visible = false;
+                        pnlListCmd.Visible = false;
+                    }
+                    PreventDoubleClick();
                     #endregion
-                    #region Bind Default Values
-                    SearchEventDetails();
-                    BindBucketView(null);
-                    BindEventType(ddlEarningPeriodType);
-                    BindEventType(ddlRedemptionPeriodType);
-                    BindPrizes(isActive: true);
-                    BindPrintTemplates();
-                    BindDaysOfWeek(chkEarningWeekDays);
-                    BindDaysOfWeek(chkRedemptionWeekDays);
-                    ToggleControlsEnabling(pnlDefinitionLeft, false);
-                    ToggleControlsEnabling(pnlDefinitionRight, false);
-                    ToggleControlsEnabling(pnlScheduleForm, false);
-                    ToggleControlsEnabling(pnlSchedule, false);
-                    ToggleControlsEnabling(pnlPrizeCriteriaRight, false);
-                    ToggleControlsEnabling(pnlAddCriteria, false);
-                    ddlCriteriaPrizeName.Enabled = true;
-                    //hidID.Value = "-1";   hid Usage
-                    #endregion                    
-                }
-                DDLTitleName(ddlCriteriaPrizeName);
-                if(radBtnAccessType.SelectedValue == "1")
-                {
-                    divAddRemoveGroups.Attributes.Add("style", "display:''");
-                }
-                else
-                {
-                    divAddRemoveGroups.Attributes.Add("style", "display:none");
+
+                    ViewState["DownloadClick"] = false;
+                    if (!IsPostBack)
+                    {
+                        ViewState["PrizeName"] = null;
+                        ViewState["EventName"] = null;
+                        Session["EventDetails"] = null;
+                        Session["EventPrizeDetails"] = null;
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
+
+                        SetFirstActiveTab();
+                        #region Reset Message Labels
+                        lblErrorMessage.Text = string.Empty;
+                        #endregion
+                        #region Bind Default Values
+                        SearchEventDetails();
+                        BindBucketView(null);
+                        BindEventType(ddlEarningPeriodType);
+                        BindEventType(ddlRedemptionPeriodType);
+                        BindPrizes(isActive: true);
+                        BindPrintTemplates();
+                        BindDaysOfWeek(chkEarningWeekDays);
+                        BindDaysOfWeek(chkRedemptionWeekDays);
+                        ToggleControlsEnabling(pnlDefinitionLeft, false);
+                        ToggleControlsEnabling(pnlDefinitionRight, false);
+                        ToggleControlsEnabling(pnlScheduleForm, false);
+                        ToggleControlsEnabling(pnlSchedule, false);
+                        ToggleControlsEnabling(pnlPrizeCriteriaRight, false);
+                        ToggleControlsEnabling(pnlAddCriteria, false);
+                        ddlCriteriaPrizeName.Enabled = true;
+                        //hidID.Value = "-1";   hid Usage
+                        #endregion
+                    }
+                    DDLTitleName(ddlCriteriaPrizeName);
+                    if (radBtnAccessType.SelectedValue == "1")
+                    {
+                        divAddRemoveGroups.Attributes.Add("style", "display:''");
+                    }
+                    else
+                    {
+                        divAddRemoveGroups.Attributes.Add("style", "display:none");
+                    }
                 }
             }
             catch (Exception ex)
@@ -267,7 +257,11 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         private void PreventDoubleClick()
         {
             btnDefinitionSave.Attributes.Add("onclick", " this.disabled = true; " + ClientScript.GetPostBackEventReference(btnDefinitionSave, null) + ";");
@@ -370,10 +364,10 @@ namespace ATI.Loyalty.WebApp
                 EventPrizeStore = null;
                 EventDefinitionEntity entity = _dal.GetAllEventsWithSchedules(eventDetailId)[0];
                 Event = entity;
-                ResetEventDetail(pnlScheduleForm);                
+                ResetEventDetail(pnlScheduleForm);
                 string eventName = entity.Name;
                 txtEventDesc.Text = entity.Description;
-                txtEventName.Text = eventName;              
+                txtEventName.Text = eventName;
 
                 ViewState["EventName"] = eventName;
                 chkSameAsEarningPeriod.Checked = entity.RedemptionSameAsEarning;
@@ -490,7 +484,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-        }       
+        }
 
         /// <summary>
         /// Bind Controls with Event Details Data
@@ -1296,7 +1290,7 @@ namespace ATI.Loyalty.WebApp
 
         private void BindEventDetails(int skip = 0)
         {
-            List<EventDefinitionEntity> lstEventDefinition = new List<EventDefinitionEntity>();           
+            List<EventDefinitionEntity> lstEventDefinition = new List<EventDefinitionEntity>();
             lstEventDefinition = GetEventDetails();
             grdEventDetails.DataSource = lstEventDefinition;
             grdEventDetails.DataBind();
@@ -1565,7 +1559,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnScheduleCancel_Click(object sender, EventArgs e)
         {
-            ResetEventDetail(pnlScheduleForm);      
+            ResetEventDetail(pnlScheduleForm);
             ToggleControlsEnabling(pnlScheduleForm, false);
             ToggleControlsEnabling(pnlSchedule, false);
             SearchEventDetails();
@@ -1623,7 +1617,7 @@ namespace ATI.Loyalty.WebApp
                         ShowEventMessage(Localize("EVENT_DELETED"));
                         ResetEventDetail(pnlDefinitionLeft);
                         ResetEventDetail(pnlDefinitionRight);
-                        ResetEventDetail(pnlScheduleForm);                   
+                        ResetEventDetail(pnlScheduleForm);
                         ToggleControlsEnabling(pnlDefinitionLeft, false);
                         ToggleControlsEnabling(pnlDefinitionRight, false);
                         ToggleControlsEnabling(pnlScheduleForm, false);
@@ -1648,7 +1642,7 @@ namespace ATI.Loyalty.WebApp
                         });
                         _dal.UpdateEventDefinition(Event);
                         _dal.UpdateEventSchedules(Event);
-                        ResetEventDetail(pnlScheduleForm);                    
+                        ResetEventDetail(pnlScheduleForm);
                         ToggleControlsEnabling(pnlScheduleForm, false);
                         ToggleControlsEnabling(pnlSchedule, false);
                         break;
@@ -1718,7 +1712,7 @@ namespace ATI.Loyalty.WebApp
         #region Save/Update/Delete/Cancel Event Prize Criteria
 
         protected void btnPrizeCriteriaSave_OnClick(object sender, EventArgs e)
-        {          
+        {
             SaveCriteriaGridDataToList();
             if (ValidatePrizeCriterias())
             {
@@ -2021,7 +2015,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void grdCriteriaDefinition_OnRowDeleting(object sender, GridViewDeleteEventArgs e)
-        {           
+        {
             if (Criterias != null && e.RowIndex < Criterias.Count)
             {
                 Criterias[e.RowIndex].Active = false;
@@ -2324,7 +2318,7 @@ namespace ATI.Loyalty.WebApp
             else
             {
                 grdEventDetails.Enabled = grdPrizeDetails.Enabled = false;
-                lblErrorMessage.Text =  "You don't have access to Page";
+                lblErrorMessage.Text = "You don't have access to Page";
                 return;
             }
             #endregion
@@ -2356,7 +2350,7 @@ namespace ATI.Loyalty.WebApp
                     pnlScheduleCommand.Visible = true;
                     if (Event != null)
                     {
-                        ResetEventDetail(pnlScheduleForm);                     
+                        ResetEventDetail(pnlScheduleForm);
                         ToggleControlsEnabling(pnlScheduleForm, true);
                         ToggleControlsEnabling(pnlSchedule, true);
                         lblErrorMessage.Text = string.Empty;
@@ -2452,7 +2446,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void imgBtnAddCriteria_OnClick(object sender, EventArgs e)
-        {           
+        {
             SaveCriteriaGridDataToList();
             BindCriteriaGrid();
             ddlCriteriaPrizeName.Enabled = true;
@@ -2529,7 +2523,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 lblErrorMessage.Text = String.Empty;
-                bool _Deceased = false, _MergeVictim = false, _TempPlayer = false, _Archived = false, archiveSuccess=false, archiveError=false;
+                bool _Deceased = false, _MergeVictim = false, _TempPlayer = false, _Archived = false, archiveSuccess = false, archiveError = false;
                 long PlayerID = 0, PlayerCounts = -1;
 
                 var objDictionary = InvitedPlayers;
@@ -2540,7 +2534,7 @@ namespace ATI.Loyalty.WebApp
                     ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddAccesspage');", true);
                     return;
                 }
-                
+
                 if (fuAddAccessList.HasFile)
                 {
                     if (radBtnAccessType.SelectedValue == "1" && IsGroupChanged())
@@ -2604,7 +2598,7 @@ namespace ATI.Loyalty.WebApp
                             PlayerCounts = _dal.CheckPlayerCounts(txtPlayerId.Text.Trim(), Event.ID);
                             if (PlayerCounts == 0)
                             {
-                                
+
                                 PlayerManager objPM = new PlayerManager();
                                 MergeAccountInquiryManager objMergeInquiryMgr = new MergeAccountInquiryManager();
                                 PlayerRestriction playerRestriction = PlayerRestriction(PlayerID, PropertyId, Restrictions.IssuePrize, _objGroupPermission.DAPOVERRIDE);
@@ -2652,7 +2646,7 @@ namespace ATI.Loyalty.WebApp
                             ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
                                 "PopDialog('#dialogAddAccesspage');", true);
                         }
-                        
+
                         else
                         {
                             if (archiveSuccess && _Archived)
@@ -2669,7 +2663,7 @@ namespace ATI.Loyalty.WebApp
                                 BindInvitedPlayers(Event.ID);
                             }
                             ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
-                                "dismissPop();", true);                            
+                                "dismissPop();", true);
                         }
                     }
                     else
@@ -2685,9 +2679,9 @@ namespace ATI.Loyalty.WebApp
                             lblErrorMessage.Text = Localize("NO_DATA_INTO_LIST");
                             lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                         }
-                            ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
-                                           "PopDialog('#dialogAddAccesspage');", true);
-                        
+                        ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
+                                       "PopDialog('#dialogAddAccesspage');", true);
+
                     }
                 }
                 else
@@ -2755,7 +2749,7 @@ namespace ATI.Loyalty.WebApp
                         _Archived = objPM.PlayerArchived(PlayerID);
                         MergeAccountInquiryManager objMergeInquiryMgr = new MergeAccountInquiryManager();
                         _MergeVictim = objMergeInquiryMgr.IsPlayerMergeVictim(PlayerID);
-                                          
+
                         if (!_TempPlayer && !playerRestriction.IsRestricted && !_Deceased && !_MergeVictim && !_Archived)
                         {
                             long id = _dal.InsertEventInvitations(new Dictionary<string, EventDefinitionInvitedEntity> { { entity.UniversalPlayerID, entity } });
@@ -2775,7 +2769,7 @@ namespace ATI.Loyalty.WebApp
                         else
                         {
                             string message = string.Empty;
-                            if (_MergeVictim || _Deceased || _TempPlayer )
+                            if (_MergeVictim || _Deceased || _TempPlayer)
                             {
                                 message = GlobalConstants.FUNCTIONNOTALLOWED;
                             }
@@ -2783,7 +2777,7 @@ namespace ATI.Loyalty.WebApp
                             {
                                 message = GlobalConstants.FUNCTIONARCHIVENOTALLOWED;
                             }
-                            
+
                             else if (playerRestriction.IsRestricted)
                             {
                                 message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerRestriction.ExclusionPlan != null ? playerRestriction.ExclusionPlan.ExclusionPlanName : string.Empty);
@@ -3057,7 +3051,7 @@ namespace ATI.Loyalty.WebApp
 
                 var selectedGroups = ApiHelper.RestApiAccess.GetGroups(groupFilter);
                 _selectedGroups = _savedGroups = new List<GroupModel>();
-                
+
                 if (selectedGroups.Any())
                 {
                     foreach (var group in selectedGroups)
@@ -3246,7 +3240,7 @@ namespace ATI.Loyalty.WebApp
             bool isChanged = false;
             var removedData = _savedGroups.Select(x => x.GroupMasterID).ToList().Except(_selectedGroups.Select(x => x.GroupMasterID).ToList()).ToList();
             var addedData = _selectedGroups.Select(x => x.GroupMasterID).ToList().Except(_savedGroups.Select(x => x.GroupMasterID).ToList()).ToList();
-            if (removedData.Count() == 0 && addedData.Count() == 0 )
+            if (removedData.Count() == 0 && addedData.Count() == 0)
             {
                 isChanged = false;
             }

@@ -1,5 +1,6 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" EnableEventValidation="false"
     CodeBehind="ExpirationRulesBucket.aspx.cs" Inherits="ATI.Loyalty.WebApp.ConfigExpirationRule" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="ManageExpRulesBucket" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
@@ -657,5 +658,6 @@
 
 
     </script>
+    <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
 </asp:Content>

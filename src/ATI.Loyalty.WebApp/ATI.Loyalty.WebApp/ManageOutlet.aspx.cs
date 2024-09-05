@@ -97,14 +97,20 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                SetPagePermissions();
-
-                if (!IsPostBack)
+                ucAlert.Visible = false;
+                if (this.ValidatePageOnInitialization("VIEWMANAGECOMP", "Manage Outlet", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                    SearchOutlets();
-                    BindDDL();
-                    hidTabName.Value = "Outlets";
+                    ucAlert.Visible = true;
+
+                    SetPagePermissions();
+
+                    if (!IsPostBack)
+                    {
+                        hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                        SearchOutlets();
+                        BindDDL();
+                        hidTabName.Value = "Outlets";
+                    }
                 }
             }
             catch (Exception ex)
@@ -114,16 +120,14 @@ namespace ATI.Loyalty.WebApp
 
             lblMessage.Text = "";
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         private void SetPagePermissions()
         {
-            objGetSessionInfo = new SessionInfo();
-
-            if (Session["UserSessionData"] != null)
-            {
-                objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-            }
-
+          
             if (Session["GROUPPERMISSIONS"] != null)
             {
                 objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];

@@ -62,50 +62,58 @@ namespace ATI.Loyalty.WebApp
         private const string EndDate = "End Date";
         private const string UcData = "UcData";
         private const string ErrorName = "error";
-
+        GroupPermissionInfo objGroupPermission;
+        SessionInfo objSessionInfo;
         #endregion             
 
         protected void Page_Load(object sender, EventArgs e)
         {
             BtnNext.Visible = false;
             btnCancel.Visible = false;
-            Page.Validate();            
+            Page.Validate();
+            if (this.ValidatePageOnInitialization("VIEWREPORTS", "VIEW REPORTS", ref objSessionInfo, ref objGroupPermission, CommonPopup))
+            {
 
-            if (Session["IsRestrictedPermission"] != null)
-            {
-                IsRestrictedPermission = Convert.ToBoolean(Session["IsRestrictedPermission"].ToString());
-            }
-            if (!IsPostBack)
-            {
-                if (Session["PlayerId"] != null)
-                    Session["PlayerId"] = null;
-                DataSet dsReportType = AdministrationReportDAL.GetReportType();
-                if (dsReportType != null && dsReportType.Tables.Count > 0)
+                if (Session["IsRestrictedPermission"] != null)
                 {
-                    if (dsReportType.Tables[0].Rows.Count > 0)
+                    IsRestrictedPermission = Convert.ToBoolean(Session["IsRestrictedPermission"].ToString());
+                }
+                if (!IsPostBack)
+                {
+                    if (Session["PlayerId"] != null)
+                        Session["PlayerId"] = null;
+                    DataSet dsReportType = AdministrationReportDAL.GetReportType();
+                    if (dsReportType != null && dsReportType.Tables.Count > 0)
                     {
-                        ddlReportType.DataSource = dsReportType.Tables[0];
-                        ddlReportType.DataTextField = "ReportType";
-                        ddlReportType.DataValueField = "ReportTypeID";
-                        ddlReportType.DataBind();
-                        ddlReportType.Items.Insert(0, new ListItem("All", "0"));
-                        ddlReportType_SelectedIndexChanged(null, null);
+                        if (dsReportType.Tables[0].Rows.Count > 0)
+                        {
+                            ddlReportType.DataSource = dsReportType.Tables[0];
+                            ddlReportType.DataTextField = "ReportType";
+                            ddlReportType.DataValueField = "ReportTypeID";
+                            ddlReportType.DataBind();
+                            ddlReportType.Items.Insert(0, new ListItem("All", "0"));
+                            ddlReportType_SelectedIndexChanged(null, null);
+                        }
+                    }
+                    BindReports();
+                    ddlReportType.SelectedValue = "0";
+                    hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+                }
+                if (filterFlag == 0)
+                {
+                    if (hdnSelectedProps.Value != "")
+                    {
+                        ReportFilter(Convert.ToInt64(hdnSelectedProps.Value));
                     }
                 }
-                BindReports();
-                ddlReportType.SelectedValue = "0";
-                hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+                ReportDataNotAvailable.InnerText = String.Empty;
             }
-            if (filterFlag == 0)
-            {
-                if (hdnSelectedProps.Value != "")
-                {
-                    ReportFilter(Convert.ToInt64(hdnSelectedProps.Value));
-                }
-            }
-            ReportDataNotAvailable.InnerText = String.Empty;
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         #region[ReportFilter]
         /// <summary>
         /// Get ReportFilter by report id

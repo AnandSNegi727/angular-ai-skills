@@ -28,6 +28,7 @@ namespace ATI.Loyalty.WebApp
         DataSet dsADUserGroups;
         string UserName = string.Empty;
         GroupPermissionInfo objGroupPermission;
+        SessionInfo sessionInfo;
         #endregion
 
         #region Constants
@@ -74,20 +75,24 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                sessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
+                UserName = sessionInfo.LoginName;
                 if (!IsPostBack)
                 {
-                    BindFunctionCategory();
-                    populateActiveDirectoryGroups();
-                    ddlUsergrp_SelectedIndexChanged(ddlUsergrp, e);
-                    if (Session[PLAYER_ID] != null)
-                        Session[PLAYER_ID] = null;
-                    Session[ACTIONS] = string.Empty;
-                    lblMessage.Text = string.Empty;
+
+                    if (this.ValidatePageOnInitialization("VIEWPERMISSIONS", "VIEW PERMISSIONS", ref sessionInfo, ref objGroupPermission, CommonPopup))
+                    {
+
+                        BindFunctionCategory();
+                        populateActiveDirectoryGroups();
+                        ddlUsergrp_SelectedIndexChanged(ddlUsergrp, e);
+                        if (Session[PLAYER_ID] != null)
+                            Session[PLAYER_ID] = null;
+                        Session[ACTIONS] = string.Empty;
+                        lblMessage.Text = string.Empty;
+
+                    }
                 }
-
-                SessionInfo sessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
-                UserName = sessionInfo.LoginName;
-
                 if (Session[GROUP_PERMISSIONS] != null)
                 {
                     objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
@@ -103,6 +108,12 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         #region POPULATE ACTIVEDIRECTORY GROUPS
@@ -899,7 +910,7 @@ namespace ATI.Loyalty.WebApp
                         long defaultSite = (from r in data where r.Field<Boolean>(DEFAULT_FLAG) == true select r.Field<long>(PROPERTY_ID)).FirstOrDefault();
 
                         CreateADGroupSiteMapping(activeSiteAssociations, defaultSite, ddlCopyTo);
-                       
+
                     }
 
                     //Save Department Association
@@ -1097,7 +1108,6 @@ namespace ATI.Loyalty.WebApp
                 saveAllPermssions();
                 long? functionCategoryId = Convert.ToInt64(ddlEditFunCat.SelectedValue);
                 functionCategoryId = functionCategoryId == 0 ? (long?)null : functionCategoryId;
-                loadAllPermssions(functionCategoryId);
                 string _GroupList = string.Empty;
                 if (Session["ADGroupList"] != null)
                 {
@@ -1105,6 +1115,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
                 Session["GROUPPERMISSIONS"] = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+                loadAllPermssions(functionCategoryId);
                 reloadMenuList();
             }
             catch (Exception ex)

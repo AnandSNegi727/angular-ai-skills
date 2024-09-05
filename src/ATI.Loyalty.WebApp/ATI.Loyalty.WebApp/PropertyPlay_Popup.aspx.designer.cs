@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ATI.Loyalty.WebApp {
-    
-    
-    public partial class PropertyPlay_Popup {
-        
+namespace ATI.Loyalty.WebApp
+{
+
+
+    public partial class PropertyPlay_Popup
+    {
+
         /// <summary>
         /// frmPropertyPlay control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlForm frmPropertyPlay;
-        
+
         /// <summary>
         /// ScriptManager1 control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.ScriptManager ScriptManager1;
-        
+
         /// <summary>
         /// wdgPropertyPlay control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.GridControls.WebDataGrid wdgPropertyPlay;
-        
+
         /// <summary>
         /// button control.
         /// </summary>
@@ -47,5 +49,14 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button button;
+
+        /// <summary>
+        /// CommonPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage CommonPopup;
     }
 }

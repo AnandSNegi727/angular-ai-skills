@@ -2,6 +2,7 @@
     CodeBehind="TerminalGroups.aspx.cs" Inherits="ATI.Loyalty.WebApp.TerminalGroups" %>
 
 <%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -15,7 +16,7 @@
         function CancelMessagePopup() {
             $('#dvSuccessCommonModalPopup').modal('hide');
         }
-        
+
         function ShowAlertModalPopup(type, title, msg) {
             $("#dvSuccessCommonModalPopup .modal-title").html(title);
             $("#dvSuccessCommonModalPopup .modal-body").html(msg);
@@ -210,7 +211,7 @@
                                     </div>
                                 </div>
                                 <asp:Panel ID="pnlCommand" runat="server" CssClass="card-footer text-right">
-                                    <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:CancelButtonText %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />                                    
+                                    <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:CancelButtonText %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
                                     <asp:Button ID="btnSave" runat="server" Text="<%$Resources:SaveButtonText %>" CssClass="btn btn-sm btn-info" OnClientClick="ShowProgress();" OnClick="btnSave_Click" />
                                 </asp:Panel>
                             </div>
@@ -227,4 +228,6 @@
     <asp:HiddenField ID="hidActiveFilter" runat="server" />
     <asp:HiddenField ID="hidGroupName" runat="server" />
     <asp:HiddenField ID="hidbtnAdd" runat="server" />
+    <uc:Message runat="server" ID="CommonPopup" OnCancel="CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

@@ -12,10 +12,12 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-	public partial class ManageHosts : Page
+	public partial class ManageHosts : BasePage
 	{
 		#region Private Constants
 		private const string ZERO = "0";
@@ -43,69 +45,69 @@ namespace ATI.Loyalty.WebApp
 		{
 			try
 			{
-				_objGetSessionInfo = new SessionInfo();
 
-				if (Session["UserSessionData"] != null)
+				if (this.ValidatePageOnInitialization("VIEWHOSTS", "VIEW HOSTS", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
 				{
-					_objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-				}
 
-				if (Session["GROUPPERMISSIONS"] != null)
-				{
-					_objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-				}
 
-				if (_objGroupPermission.VIEWHOSTS == false)
-				{
-					pnlHostDetails.Visible = false;
-					btnHostDetail.Visible = false;
-				}
-				if (_objGroupPermission.VIEWHOSTLOCATIONS == false)
-				{
-					pnlHostLocation.Visible = false;
-					btnLocationAssociation.Visible = false;
-					btnSaveHostLocation.Visible = false;
-				}
-				if (_objGroupPermission.VIEWHOSTFLAGS == false)
-				{
-					pnlHostFlag.Visible = false;
-					btnFlagAssociation.Visible = false;
-					btnSaveHostFlag.Visible = false;
-				}
+					if (_objGroupPermission.VIEWHOSTS == false)
+					{
+						pnlHostDetails.Visible = false;
+						btnHostDetail.Visible = false;
+					}
+					if (_objGroupPermission.VIEWHOSTLOCATIONS == false)
+					{
+						pnlHostLocation.Visible = false;
+						btnLocationAssociation.Visible = false;
+						btnSaveHostLocation.Visible = false;
+					}
+					if (_objGroupPermission.VIEWHOSTFLAGS == false)
+					{
+						pnlHostFlag.Visible = false;
+						btnFlagAssociation.Visible = false;
+						btnSaveHostFlag.Visible = false;
+					}
 
-				if (!IsPostBack)
-				{
-					if (Session["PlayerId"] != null)
-						Session["PlayerId"] = null;
-					hidID.Value = ZERO;
-					SetFirstActiveTab();
-					lblHostIDValue.Text = Resource.ManageHosts_Blank_HostIDValue;
-					ResetControls(pnlHostSection);
-					ResetControls(pnlHostLocation);
-					ResetControls(pnlHostFlag);
-					ToggleControlsEnabling(pnlHostSection, false);
-					ToggleControlsEnabling(pnlCommand, false);
-					ToggleControlsEnabling(pnlHostFlag, false);
-					ToggleControlsEnabling(pnlHostLocation, false);
-					BindHostType();
-					BindLocation();
-					SearchHostDetails(ddlStatus.SelectedItem.Text, Convert.ToInt64(ddlLocationFilter.SelectedValue));
+					if (!IsPostBack)
+					{
+						if (Session["PlayerId"] != null)
+							Session["PlayerId"] = null;
+						hidID.Value = ZERO;
+						SetFirstActiveTab();
+						lblHostIDValue.Text = Resource.ManageHosts_Blank_HostIDValue;
+						ResetControls(pnlHostSection);
+						ResetControls(pnlHostLocation);
+						ResetControls(pnlHostFlag);
+						ToggleControlsEnabling(pnlHostSection, false);
+						ToggleControlsEnabling(pnlCommand, false);
+						ToggleControlsEnabling(pnlHostFlag, false);
+						ToggleControlsEnabling(pnlHostLocation, false);
+						BindHostType();
+						BindLocation();
+						SearchHostDetails(ddlStatus.SelectedItem.Text, Convert.ToInt64(ddlLocationFilter.SelectedValue));
+					}
+					lblMessage.Text = string.Empty;
 				}
-				lblMessage.Text = string.Empty;
 			}
 			catch (Exception ex)
 			{
 				ErrorLoggerDAL.ErrorLog("Page_Load", "ManageHosts", ex.Message);
 			}
 		}
-		#endregion Page Events
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
 
-		#region Left Grid (Host Listing) related functions and methods
-		/// <summary>
-		/// Bind Host Details
-		/// </summary>
-		/// <param name="filterType"></param>
-		private void SearchHostDetails(string filterType, Int64 locationid)
+        #endregion Page Events
+
+        #region Left Grid (Host Listing) related functions and methods
+        /// <summary>
+        /// Bind Host Details
+        /// </summary>
+        /// <param name="filterType"></param>
+        private void SearchHostDetails(string filterType, Int64 locationid)
 		{
 			try
 			{

@@ -157,45 +157,51 @@ namespace ATI.Loyalty.WebApp
                 {
                     hidCurrentMonth.Value = DateTime.Now.Date.ToString();
                 }
-                if (Session["GROUPPERMISSIONS"] != null)
+              
+
+                if (this.ValidatePageOnInitialization("MANAGELOUNGE", "MANAGE DOORMAN CALENDAR", ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                    objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                }
-                if (!Page.IsPostBack)
-                {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
 
-                    BindBucketName();
-
-                    BindProperty();
-                    BindRuleTier();
-
-                    ddlLocation_SelectedIndexChanged(null, null);
-                    ddlDoorman_SelectedIndexChanged(null, null);
-
-                    if (ddlDoorman.SelectedIndex != -1)
+                    if (!Page.IsPostBack)
                     {
-                        BindMonth();
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
+
+                        BindBucketName();
+
+                        BindProperty();
+                        BindRuleTier();
+
+                        ddlLocation_SelectedIndexChanged(null, null);
+                        ddlDoorman_SelectedIndexChanged(null, null);
+
+                        if (ddlDoorman.SelectedIndex != -1)
+                        {
+                            BindMonth();
+                        }
+                        btnNormal_Click(null, null);
+                        ddlLocation2_SelectedIndexChanged(null, null);
+                        ddlLocationList_SelectedIndexChanged(null, null);
+                        BindBuckets();
                     }
-                    btnNormal_Click(null, null);
-                    ddlLocation2_SelectedIndexChanged(null, null);
-                    ddlLocationList_SelectedIndexChanged(null, null);
-                    BindBuckets();
+                    lblMessage.Text = "";
+                    lblMessage2.Text = "";
+                    lblMessageList.Text = "";
+                    lblMessageTier.Text = "";
+                    txtFilter.Text = "";
+                    txtFilterDoorman.Text = "";
+                    txtFilterDoormanList.Text = "";
                 }
-                lblMessage.Text = "";
-                lblMessage2.Text = "";
-                lblMessageList.Text = "";
-                lblMessageTier.Text = "";
-                txtFilter.Text = "";
-                txtFilterDoorman.Text = "";
-                txtFilterDoormanList.Text = "";
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("Page_Load", "ManageDoormanCalendar", ex.Message);
             }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         #endregion

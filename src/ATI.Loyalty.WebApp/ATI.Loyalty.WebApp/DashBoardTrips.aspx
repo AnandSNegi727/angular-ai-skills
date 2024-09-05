@@ -41,7 +41,8 @@
 </asp:Content>
 
 <asp:Content ID="ContentHolder" runat="server" ContentPlaceHolderID="ContentPlaceHolder1" ClientIDMode="Static">
-
+    
+    <uc1:ucMessage runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     <script type="text/javascript">    
 
         function SetMultiselectDropdown() {
@@ -359,7 +360,6 @@
     <%--Rating type Modal Pop up--%>
 
     <uc1:ucMessage ID="ucAlert" runat="server" />
-
     <asp:HiddenField ID="hidTripNumber" runat="server" Value="0" />
     <asp:HiddenField ID="hdnTrip" runat="server" />
     <asp:HiddenField ID="hidPropertyID" runat="server" Value="0" />

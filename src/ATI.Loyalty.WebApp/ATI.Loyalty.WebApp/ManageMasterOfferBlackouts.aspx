@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
     CodeBehind="ManageMasterOfferBlackouts.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageMasterOfferBlackouts" %>
 
-<%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="ucm" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -434,7 +434,6 @@
         <asp:HiddenField ID="hdnBlackOutOfferID" runat="server" />
         <asp:HiddenField ID="hdnStatus" runat="server" ClientIDMode="Static" />
     </div>
-    <ucm:ucMessage ID="ucMessage" runat="server" />
 
     <script src="JS/jquery.slimscroll.js" type="text/javascript"></script>
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -1061,4 +1060,5 @@
         });
 
         $(".equlaHeight").height(maxHeight);</script>
+    <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 </asp:Content>

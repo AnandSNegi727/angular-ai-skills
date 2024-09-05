@@ -92,7 +92,7 @@
                             <TextBlock Text="Transaction Type:" Grid.Column="1" Grid.Row="1" />
                             <TextBlock Text="Transaction Date:" Grid.Column="3" Grid.Row="1" />
                             <TextBlock Text="Amount:" Grid.Column="1" Grid.Row="4" />
-                            <TextBlock Text="Outlet/Asset Number:" ToolTip="For Oasis Versions below 15.1 Asset Number will display SlotMastID" Grid.Column="3" Grid.Row="4" />
+                            <TextBlock Text="Outlet/Asset Number:" ToolTip="For Oasis Versions below 15.2 Asset Number will display SlotMastID" Grid.Column="3" Grid.Row="4" />
                             <TextBlock Text="Gaming Date:" Grid.Column="1" Grid.Row="7" />
                             <TextBlock Text="Property Name:" Grid.Column="3" Grid.Row="7" />
                             <TextBlock Text="Bucket:" Grid.Column="1" Grid.Row="10" />

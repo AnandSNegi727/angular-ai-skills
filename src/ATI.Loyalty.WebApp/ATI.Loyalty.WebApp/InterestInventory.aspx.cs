@@ -11,10 +11,12 @@ using BUSINESS.DAL;
 using ATI.Loyalty.WebApp.Business;
 using System.Drawing;
 using Entity;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class InterestInventory : System.Web.UI.Page
+    public partial class InterestInventory : BasePage
     {
         SessionInfo objGetSessionInfo;
         GroupPermissionInfo objGroupPermission;
@@ -26,45 +28,37 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                objGetSessionInfo = new SessionInfo();
+                if (this.ValidatePageOnInitialization("MANAGEINTERESTS", "MANAGE INTERESTS", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
+                {
+              
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
 
-                if (Session["UserSessionData"] != null)
-                {
-                    objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
+                        GetInterestAll();
+                        BindInterestCategory();
+                        hidID.Value = "-1";
+                        ToggleControl(false);
+                    }
                 }
-
-                if (Session["GROUPPERMISSIONS"] != null)
+                else
                 {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (!objGroupPermission.MANAGEINTERESTS)
-                {
-                    string Msg = "User does not have permissions to use this function";
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Interest Inventory", "PumaMessage('" + Msg + "', 'Interest Inventory');", true);
-                    return;
-                }
-
-                if (!objGroupPermission.MANAGEINTERESTCATEGORY)
-                {
-                    btnInterestCategory.Visible = false;
-                }
-                if (!IsPostBack)
-                {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
-
-                    GetInterestAll();
-                    BindInterestCategory();
                     hidID.Value = "-1";
-                    ToggleControl(false);
                 }
-            }            
+            }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("Page_Load", "ConfigTierExpiration", ex.Message);
             }
 
             lblMessage.Text = "";
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         #endregion Page Events

@@ -11,6 +11,7 @@ using System.Web;
 using System.Reflection;
 using System.Web.UI.WebControls;
 using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -30,6 +31,7 @@ namespace ATI.Loyalty.WebApp
         #region Variables
 
         private GroupPermissionInfo _objGroupPermission;
+        private SessionInfo objSessionInfo;
 
         #endregion Variables
 
@@ -68,43 +70,49 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (Session["GROUPPERMISSIONS"] != null)
+                if (this.ValidatePageOnInitialization("VIEWBUCKET", "VIEW BUCKET", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
-                    _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (!IsPostBack)
-                {
-                    hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
 
-                    //After Secondary Authorization to save buckets
-                    if (Session[PLAYER_FUNCTION] != null)
-                    {
-                        PlayerFunction func = Session[PLAYER_FUNCTION] as PlayerFunction;
-                        if (func.Authorized && !func.IsDeleteRequest)
-                        {
-                            SaveBucketAfterAuthorization(func.BucketInfo);
-                        }
-                        else if (func.Authorized && func.IsDeleteRequest)
-                        {
-                            DeleteEBucket(func.BucketInfo.ID);
-                        }
-                    }
-                    else
-                    {
 
-                        if (Session["PlayerId"] != null)
-                            Session["PlayerId"] = null;
-                        SearchBucket(true);
-                        btnAddExtendedBucket_Click(sender, null);
+                    if (!IsPostBack)
+                    {
+                        hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+
+                        //After Secondary Authorization to save buckets
+                        if (Session[PLAYER_FUNCTION] != null)
+                        {
+                            PlayerFunction func = Session[PLAYER_FUNCTION] as PlayerFunction;
+                            if (func.Authorized && !func.IsDeleteRequest)
+                            {
+                                SaveBucketAfterAuthorization(func.BucketInfo);
+                            }
+                            else if (func.Authorized && func.IsDeleteRequest)
+                            {
+                                DeleteEBucket(func.BucketInfo.ID);
+                            }
+                        }
+                        else
+                        {
+
+                            if (Session["PlayerId"] != null)
+                                Session["PlayerId"] = null;
+                            SearchBucket(true);
+                            btnAddExtendedBucket_Click(sender, null);
+                        }
+                        BindBucketMasterInfo(BucketLookUps);
                     }
-                    BindBucketMasterInfo(BucketLookUps);
+                    SetBucketPermissions();
                 }
-                SetBucketPermissions();
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         /// <summary>

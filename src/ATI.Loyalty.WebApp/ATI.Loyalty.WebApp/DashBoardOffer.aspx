@@ -5,7 +5,7 @@
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
-
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc1" %>
 <asp:Content ID="DashBoardOffer" runat="server" ContentPlaceHolderID="head">
     <link href="CSS/bootstrap-datepicker.css" rel="stylesheet" />
     <link href="CSS/bootstrap-multiselect.css" rel="stylesheet" />
@@ -334,6 +334,7 @@
 </asp:Content>
 <asp:Content ID="ContentHolder" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
     <asp:HiddenField ID="hidDateFormat" runat="server" Value="en-US" />
+    <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     <asp:UpdatePanel runat="server" ID="upDashboardOffer" UpdateMode="Conditional">
         <ContentTemplate>
             <div class="row">

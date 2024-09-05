@@ -19,12 +19,14 @@ using Api.ResponseModel;
 using System.Web;
 using System.Web.UI;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class ManageTripType : BasePage
     {
         private GroupPermissionInfo groupPermission = null;
+        private SessionInfo objSessionInfo;
 
         #region " Page Events "
 
@@ -35,17 +37,19 @@ namespace ATI.Loyalty.WebApp
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
 
-            if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
+            if (this.ValidatePageOnInitialization("MANAGETRIPDEFINITION", "Manage Trip Type", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
                 if (!IsPostBack)
                 {
                     SearchTripType();
                 }
             }
-            else
-            {
-                Response.Redirect("Error.aspx");
-            }
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         protected void lstTripTypeSearch_SelectedIndexChanged(object sender, EventArgs e)

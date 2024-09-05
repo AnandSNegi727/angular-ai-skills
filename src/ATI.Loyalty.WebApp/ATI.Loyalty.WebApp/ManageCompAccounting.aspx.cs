@@ -129,6 +129,7 @@ namespace ATI.Loyalty.WebApp
         private bool IsDiscCompBucket;
 
         IExclusionManager _exclusionManager;
+        SessionInfo objSessionInfo;
 
         /// <summary>
         /// Handles the Load event of the Page control.
@@ -137,34 +138,34 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["GROUPPERMISSIONS"] != null)
+  
+            if (this.ValidatePageOnInitialization("MANAGECOMPACCTG", "Manage Comp Accounting", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-            }
-            else
-            {
-                Response.Redirect(GlobalConstants.LOGIN_PAGE_NAME);
-            }
-            if (!IsPostBack)
-            {
-                BindProperties();
-                BindOutlet();
-                BindComps();
-                BindStatus();
-                //BindVoidReason();
-
-                if (BucketInfoCollection == null)
+                if (!IsPostBack)
                 {
-                    BucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
-                }
-                BindBucket();
-                Session["CompTransactions"] = null;
-                BindGrid();
-            }
-            lblSearchError.Text = "";
-            IsDiscCompBucket = IsDCompBucket();
-        }
+                    BindProperties();
+                    BindOutlet();
+                    BindComps();
+                    BindStatus();
+                    //BindVoidReason();
 
+                    if (BucketInfoCollection == null)
+                    {
+                        BucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
+                    }
+                    BindBucket();
+                    Session["CompTransactions"] = null;
+                    BindGrid();
+                }
+                lblSearchError.Text = "";
+                IsDiscCompBucket = IsDCompBucket();
+            }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void TxtPlayerId_OnTextChanged(object seder, EventArgs e)
         {
             if (!string.IsNullOrEmpty(txtPlayerId.Text))
@@ -446,8 +447,9 @@ namespace ATI.Loyalty.WebApp
                         Comments = TxtAuthComment.Text.Trim(),
                         TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem
                     };
-                                        
-                    (bool isSuccess, string message, long transacId) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
+                    List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
+                    voidRequest.Add(voidcomp);
+                    (bool isSuccess, string message, long transacId) = BucketApiHandler.ApiAccess.VoidComp(playerId, voidRequest);
                     if (isSuccess)
                     {
                         ShowAlert(IsDiscCompBucket ? Localize("MSG_DCOMP_VOID_SUCCESS") : Localize("MSG_COMP_VOID_SUCCESS"), isSuccess, true);

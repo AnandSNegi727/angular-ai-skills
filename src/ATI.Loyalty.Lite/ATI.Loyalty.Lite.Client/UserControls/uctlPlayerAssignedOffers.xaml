@@ -334,7 +334,7 @@
                                                     <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
                                                     <Setter Property="Foreground" Value="White"/>
                                                     <Setter Property="FontWeight" Value="Bold"/>
-                                                    <Setter Property="ToolTip" Value="For Oasis Versions below 15.1 Asset Number will display SlotMastID"/>
+                                                    <Setter Property="ToolTip" Value="For Oasis Versions below 15.2 Asset Number will display SlotMastID"/>
                                                 </Style>
                                             </ig:TextColumn.HeaderStyle>
                                         </ig:TextColumn>

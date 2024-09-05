@@ -4,11 +4,13 @@ using Entity;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.DAL;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp.Event_Management
 {
 
-    public partial class EVTEventType : System.Web.UI.Page
+    public partial class EVTEventType : BasePage
     {
         #region Constants
         private const string INSERT_METHOD_SCRIPT = "Event Type inserted successfully!";
@@ -36,33 +38,37 @@ namespace ATI.Loyalty.WebApp.Event_Management
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            _objSessionInfo = new SessionInfo();
-            groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
 
-            if (!groupPermission.EBM_EVENTTYPETABVIEW)
-                Response.Redirect("Home.aspx", false);
-
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("EBM_EVENTTYPETABVIEW", "EVENT TYPE VIEW", ref _objSessionInfo, ref groupPermission, CommonPopup))
             {
-                if (Session["GROUPPERMISSIONS"] != null)
+                if (!IsPostBack)
                 {
-                    if (Session["UserSessionData"] != null)
-                        _objSessionInfo = (SessionInfo)Session["UserSessionData"];
+                    if (Session["GROUPPERMISSIONS"] != null)
+                    {
+                        if (Session["UserSessionData"] != null)
+                            _objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
-                    btnSave.Enabled = groupPermission.EBM_EVENTTYPETABEDIT;
+                        btnSave.Enabled = groupPermission.EBM_EVENTTYPETABEDIT;
 
-                }
-                if (groupPermission != null)
-                {
-                    ucManageEventTabs.MasterEventButton.Visible = groupPermission.EBM_MASTEREVENTTABVIEW;
-                    ucManageEventTabs.ScheduleButton.Visible = groupPermission.EBM_SCHEDULETABVIEW;
-                    ucManageEventTabs.EventTypeButton.Visible = groupPermission.EBM_EVENTTYPETABVIEW;
-                    ClearControls();
-                    ApplyListBoxFilter();
+                    }
+                    if (groupPermission != null)
+                    {
+                        ucManageEventTabs.MasterEventButton.Visible = groupPermission.EBM_MASTEREVENTTABVIEW;
+                        ucManageEventTabs.ScheduleButton.Visible = groupPermission.EBM_SCHEDULETABVIEW;
+                        ucManageEventTabs.EventTypeButton.Visible = groupPermission.EBM_EVENTTYPETABVIEW;
+                        ClearControls();
+                        ApplyListBoxFilter();
+                    }
+
                 }
 
             }
+        }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         #region Filter Criteria
@@ -138,7 +144,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
                     lblSucessNotification.Text = UPDATE_ERROR_METHOD_SCRIPT;
                     lblSucessNotification.ForeColor = System.Drawing.Color.Green;
                 }
-              
+
             }
             ClearControls();
             ApplyListBoxFilter();

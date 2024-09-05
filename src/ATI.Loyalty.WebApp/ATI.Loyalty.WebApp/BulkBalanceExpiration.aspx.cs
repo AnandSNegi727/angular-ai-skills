@@ -19,6 +19,7 @@ using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -34,22 +35,32 @@ namespace ATI.Loyalty.WebApp
         private static int saveStatus = 1;
         BalanceExpirationDAL balanceExpirationDAL = new BalanceExpirationDAL();
         GroupPermissionInfo _objGroupPermission;
+        private SessionInfo _objGetSessionInfo;
         #endregion
 
         #region " Protected methods"
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session[USER_SESSION_DATA] != null)
+            if (this.ValidatePageOnInitialization("BALANCEEXPIRATIONBULKFLAG", "BULK BALANCE EXPIRATION EXCEPTION", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                _objGroupPermission = (GroupPermissionInfo)Session[GROUPPERMISSIONS];
+                if (Session[USER_SESSION_DATA] != null)
+                {
+                    _objGroupPermission = (GroupPermissionInfo)Session[GROUPPERMISSIONS];
+                }
+
+                if (!IsPostBack)
+                {
+                    BindAllBuckes();
+                    BindGrid();
+                }
             }
 
-            if (!IsPostBack)
-            {
-                BindAllBuckes();
-                BindGrid();
-            }
+        }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
         /// <summary>
         /// Handles the Click event of the BtnAdd control.

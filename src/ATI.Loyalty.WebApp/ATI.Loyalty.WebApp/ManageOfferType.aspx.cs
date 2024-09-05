@@ -7,10 +7,12 @@ using BUSINESS.Manager;
 using Entity;
 using Infragistics.Web.UI.GridControls;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManageOfferType : System.Web.UI.Page
+    public partial class ManageOfferType : BasePage
     {
         #region Variables, Properties & Objects
         private const string PROMO_CAPS = "PROMO";
@@ -39,35 +41,30 @@ namespace ATI.Loyalty.WebApp
         {
             #region Permissions
 
-            if (Session["GROUPPERMISSIONS"] != null)
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-
-            if (Session["UserSessionData"] != null)
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
-
-            btnAddType.Enabled = _objGroupPermission.ADDEDITOFFERTYPE;
-            btnSave.Enabled = _objGroupPermission.ADDEDITOFFERTYPE;
-
-            if (_objGroupPermission.VIEWOFFERTYPE == false)
+          
+            if (this.ValidatePageOnInitialization("VIEWOFFERTYPE", "VIEW OFFER TYPE", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                const string msg = "User does not have permissions to use this function";
-                hdnMessage.Value = "User does not have permissions to use this function";
-                ScriptManager.RegisterStartupScript(Page, GetType(), "Offer Types",
-                    "PumaMessage('" + msg + "', 'Offer Types');", true);
-                return;
-            }
+                btnAddType.Enabled = _objGroupPermission.ADDEDITOFFERTYPE;
+                btnSave.Enabled = _objGroupPermission.ADDEDITOFFERTYPE;
 
-            #endregion
+                #endregion
 
-            if (!IsPostBack)
-            {
-                ClearControls();
-                EnableDisableControls(false);
-                hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                ddlStatus.SelectedValue = ActiveFilter.Active.ToString();
-                ApplyListBoxFilter();
+                if (!IsPostBack)
+                {
+                    ClearControls();
+                    EnableDisableControls(false);
+                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                    ddlStatus.SelectedValue = ActiveFilter.Active.ToString();
+                    ApplyListBoxFilter();
+                }
             }
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
 
         #endregion
 

@@ -25,42 +25,52 @@ namespace ATI.Loyalty.WebApp
         UC_X_OverrideType one = new UC_X_OverrideType();
         GroupPermissionInfo _objGroupPermission;
         GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
-        GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();        
+        GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
+        SessionInfo objSessionInfo;
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session[GlobalConstants.GROUP_PERMISSION] != null)
+          
+            if (this.ValidatePageOnInitialization("MANAGEACTIVEOFFERS", "MANAGE OFFERS", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
 
                 btnTerminalGroupMapping.Visible = _objGroupPermission.REVENUECENTERGROUPMAPVIEW;
                 btnViewActiveOffers.Visible = pnlOffer.Visible = _objGroupPermission.VIEWACTIVEOFFERS;
                 hdnPrivateDelete.Value = _objGroupPermission.DELETEPRIVATEOFFER ? GlobalConstants.Yes : GlobalConstants.No;
                 hdnNonPrivateDelPermission.Value = _objGroupPermission.DELETEOFFER ? GlobalConstants.Yes : GlobalConstants.No;
-            }
-
-            if (!_objGroupPermission.VIEWACTIVEOFFERS)
-            {
-                Response.Redirect("~/OfferTerminalGroupMapping.aspx", true);
-            }
-
-            if (!Page.IsPostBack)
-            {
-                if (Session["PlayerId"] != null)
-                    Session["PlayerId"] = null;
-
-                string _GroupList = string.Empty;
-                if (Session["ADGroupList"] != null)
+                if (!_objGroupPermission.VIEWACTIVEOFFERS)
                 {
-                    _GroupList = Convert.ToString(Session["ADGroupList"]);
+                    Response.Redirect("~/OfferTerminalGroupMapping.aspx", true);
                 }
 
-                objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
-                BindOfferReason();
+                if (!Page.IsPostBack)
+                {
+                    if (Session["PlayerId"] != null)
+                        Session["PlayerId"] = null;
+
+                    string _GroupList = string.Empty;
+                    if (Session["ADGroupList"] != null)
+                    {
+                        _GroupList = Convert.ToString(Session["ADGroupList"]);
+                    }
+
+                    objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+                    BindOfferReason();
+                }
+                BindActiveOffers();
+                one = dal.GetUC_X_OverrideTypeList(16)[0];
+                FillDetail();
             }
-            BindActiveOffers();
-            one = dal.GetUC_X_OverrideTypeList(16)[0];
-            FillDetail();
+            else
+            {
+                FillDetail();
+                BindActiveOffers();
+            }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         private void BindActiveOffers()

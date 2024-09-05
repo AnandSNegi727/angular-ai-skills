@@ -62,6 +62,7 @@ namespace ATI.Loyalty.WebApp
         /// The object group permission information
         /// </summary>
         GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
+        private SessionInfo _objSessionInfo = new SessionInfo();
         /// <summary>
         /// The object group permission
         /// </summary>
@@ -361,41 +362,44 @@ namespace ATI.Loyalty.WebApp
 
                 btnAddBucketAward.Attributes.Add("onclick", " this.disabled = true; " + ClientScript.GetPostBackEventReference(btnAddBucketAward, null) + ";");
 
-
-                if (!Page.IsPostBack)
+                if (this.ValidatePageOnInitialization("VIEWAWARDSTAB", "BUCKET AWARDS", ref _objSessionInfo, ref objGroupPermissionInfo, CommonPopup))
                 {
-                    hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
-                    PrivateBucketAwardControlPermission();
-                    //BindBucketAward();
-
-                    pnlBucketAward.Visible = false;
-
-                    if (BucketInfoCollection == null)
+                    if (!Page.IsPostBack)
                     {
-                        BucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
+                        hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+                        PrivateBucketAwardControlPermission();
+                        //BindBucketAward();
+
+                        pnlBucketAward.Visible = false;
+
+                        if (BucketInfoCollection == null)
+                        {
+                            BucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
+                        }
+                        if (BucketViewCollection == null)
+                        {
+                            BucketViewCollection = GetAllBucketViews();
+                        }
+
+                        txtFilter.Text = string.Empty;
+                        BindMasterData(lstProperty, PROPERTYTEXTFIELD, PROPERTYVALUEFIELD, Properties);
+                        BindMasterData(lstBuckets, BUCKETTEXTFIELD, BUCKETVALUEFIELD, BucketViewCollection);
+                        if (objGroupPermissionInfo.VIEWAWARDSTAB)
+                        {
+                            DisplayPlayerInfo();
+                            BindGrid(playerId);
+                            pnlPlayerBucketAward.Visible = true;
+
+                        }
                     }
-                    if (BucketViewCollection == null)
+                    else
                     {
-                        BucketViewCollection = GetAllBucketViews();
+                        if (hdnAction.Value == ADD)
+                        {
+                            one = dal.GetUC_X_OverrideTypeList((long)OverRideType.AddOffer)[0];
+                        }
                     }
 
-                    txtFilter.Text = string.Empty;
-                    BindMasterData(lstProperty, PROPERTYTEXTFIELD, PROPERTYVALUEFIELD, Properties);
-                    BindMasterData(lstBuckets, BUCKETTEXTFIELD, BUCKETVALUEFIELD, BucketViewCollection);
-                    if (objGroupPermissionInfo.VIEWAWARDSTAB)
-                    {
-                        DisplayPlayerInfo();
-                        BindGrid(playerId);
-                        pnlPlayerBucketAward.Visible = true;
-
-                    }
-                }
-                else
-                {
-                    if (hdnAction.Value == ADD)
-                    {
-                        one = dal.GetUC_X_OverrideTypeList((long)OverRideType.AddOffer)[0];
-                    }
                 }
                 if (btnShowAwardType.Enabled)
                 {
@@ -417,7 +421,11 @@ namespace ATI.Loyalty.WebApp
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
 
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         private void PrivateBucketAwardControlPermission()
         {
             dvPrivateFilter.Visible = dvFilterLabel.Visible = objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD;

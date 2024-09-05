@@ -42,7 +42,7 @@
                             <ig:TextColumn Key="TransactionDateTime" HeaderText="Date/Time" FormatString="{}{0:MM/dd/yyyy hh:mm:ss tt}" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="Property" HeaderText="Property" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="Bucket" HeaderText="Bucket" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                            <ig:TextColumn Key="TransactionInitiator" HeaderText="Transaction Type" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="TransactionInitiator" Width="Auto" HeaderText="Transaction Type" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn x:Name="Earned" Key="FormattedAmount" HeaderText="Amount" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}">
                                 <ig:TextColumn.CellStyle>
                                     <Style>
@@ -54,6 +54,7 @@
                                     </Style>
                                 </ig:TextColumn.CellStyle>
                             </ig:TextColumn>
+                            <ig:TextColumn Key="RuleName" HeaderText="Originator/Reward Rule" Width="Auto" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                         </ig:XamGrid.Columns>
                         <ig:XamGrid.EditingSettings>
                             <ig:EditingSettings AllowEditing="Cell" IsMouseActionEditingEnabled="DoubleClick" IsEnterKeyEditingEnabled="True" IsF2EditingEnabled="True" IsOnCellActiveEditingEnabled="False" />

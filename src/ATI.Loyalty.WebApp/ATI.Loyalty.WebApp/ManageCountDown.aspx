@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageCountDown.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageCountDown" %>
 
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc1" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <!-- Bootstrap 4 -->
@@ -245,5 +246,6 @@
     <asp:HiddenField ID="hidSourceID" runat="server" />
     <asp:HiddenField ID="hidTargetID" runat="server" />
     <asp:HiddenField ID="hidCountDownId" runat="server" Value="1" />
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
 </asp:Content>

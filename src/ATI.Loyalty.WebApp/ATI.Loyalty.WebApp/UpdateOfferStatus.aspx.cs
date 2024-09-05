@@ -15,10 +15,11 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.LayoutControls;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class UpdateOfferStatus : System.Web.UI.Page
+    public partial class UpdateOfferStatus : BasePage
     {
         #region Constants
         /// <summary>
@@ -89,6 +90,8 @@ namespace ATI.Loyalty.WebApp
         SessionInfo objSessionInfo = new SessionInfo();
         ManageCampaignManager bal = new ManageCampaignManager();
         GroupPermissionInfo _groupPermissionInfo;
+        SessionInfo _objSessionInfo;
+
         #endregion
 
         /// <summary>
@@ -102,19 +105,33 @@ namespace ATI.Loyalty.WebApp
             {
                 _groupPermissionInfo = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
+            if (this.ValidatePageOnInitialization("UPDATEOFFERSTATUS", "UPDATE OFFERSTATUS ", ref _objSessionInfo, ref _groupPermissionInfo, CommonPopup))
+            {
 
-            if (!IsPostBack)
+
+                if (!IsPostBack)
+                {
+                    pnlUpdateBarcodeScan.Visible = true;
+                    pnlUpdateFileUpload.Visible = false;
+                    wdwMessagePopUp.WindowState = DialogWindowState.Hidden;
+                    ViewState["BatchCount"] = 0;
+                    ViewState["PlayerOfferOldData"] = null;
+                    btnUndo.Enabled = false;
+                    txtEndDate.Text = DateTime.Now.AddDays(-1).ToString("MM/dd/yyyy");
+                }
+            }
+            else
             {
                 pnlUpdateBarcodeScan.Visible = true;
                 pnlUpdateFileUpload.Visible = false;
                 wdwMessagePopUp.WindowState = DialogWindowState.Hidden;
-                ViewState["BatchCount"] = 0;
-                ViewState["PlayerOfferOldData"] = null;
-                btnUndo.Enabled = false;
-                txtEndDate.Text = DateTime.Now.AddDays(-1).ToString("MM/dd/yyyy");
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         /// <summary>
         /// btnstop_Click - Barcode scan process start and stop
         /// </summary>

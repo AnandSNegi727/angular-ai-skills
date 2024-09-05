@@ -11,10 +11,12 @@ using BUSINESS.DAL;
 using ATI.Loyalty.WebApp.Business;
 using Entity;
 using System.Drawing;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class InterestCategoryInventory : System.Web.UI.Page
+    public partial class InterestCategoryInventory : BasePage
     {
         SessionInfo objGetSessionInfo;
         GroupPermissionInfo objGroupPermission;
@@ -26,28 +28,19 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                objGetSessionInfo = new SessionInfo();
+                if (this.ValidatePageOnInitialization("MANAGEINTERESTCATEGORY", "MANAGE INTEREST CATEGORY", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
 
-                if (Session["UserSessionData"] != null)
                 {
-                    objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
+                    if (!IsPostBack)
+                    {
+                        GetInterestCategoryAll();
+                        hidID.Value = "-1";
+                        ToggleControl(false);
+                    }
                 }
-
-                if (Session["GROUPPERMISSIONS"] != null)
+                else
                 {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (!objGroupPermission.MANAGEINTERESTCATEGORY)
-                {
-                    string Msg = "User does not have permissions to use this function";
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Interest Category Inventory", "PumaMessage('" + Msg + "', 'Interest Category Inventory');", true);
-                    return;
-                }
-                if (!IsPostBack)
-                {
-                    GetInterestCategoryAll();
                     hidID.Value = "-1";
-                    ToggleControl(false);
                 }
             }            
             catch (Exception ex)
@@ -58,6 +51,11 @@ namespace ATI.Loyalty.WebApp
             lblMessage.Text = "";
         }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         #endregion Page Events
 
         #region display

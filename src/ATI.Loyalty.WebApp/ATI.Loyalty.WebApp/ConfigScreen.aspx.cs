@@ -7,10 +7,12 @@ using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class VariableDetails : System.Web.UI.Page
+    public partial class VariableDetails : BasePage
     {
         #region Private Constants
         private const string CONFIG_CODE = "ConfigCode";
@@ -24,7 +26,7 @@ namespace ATI.Loyalty.WebApp
         SessionInfo objSessionInfo = null;
         GroupPermissionInfo objGroupPermission = null;
         ConfigDetailsManager configDetailsManager = new ConfigDetailsManager();
-        Boolean groupFlag = false; 
+        Boolean groupFlag = false;
         #endregion
 
         #region Methods and Events
@@ -36,28 +38,24 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             txtVariableFilter.Text = string.Empty;
-            if (Session["GROUPPERMISSIONS"] != null)
+            if (this.ValidatePageOnInitialization("VIEWVARIABLEDETAILS", "Variable Details", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-            }
-            else
-            {
-                objGroupPermission = new GroupPermissionInfo();
-                objGroupPermission.EDITUNIVERSAL = false;
-                objSessionInfo = new SessionInfo();
-                objSessionInfo.LoginName = "TEST";
-            }
-            if (!IsPostBack)
-            {
-                if (Session["PlayerId"] != null)
-                    Session["PlayerId"] = null;
+                if (!IsPostBack)
 
-                ResetVariableList();
-                LoadConfigDetails(String.Empty, false);
+                {
+                    if (Session["PlayerId"] != null)
+                        Session["PlayerId"] = null;
+
+                    ResetVariableList();
+                    LoadConfigDetails(String.Empty, false);
+                }
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         /// <summary>
         /// Loads the configuration details.
         /// </summary>

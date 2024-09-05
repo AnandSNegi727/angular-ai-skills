@@ -524,7 +524,7 @@
     <value>MM/dd/yyyy</value>
   </data>
   <data name="AssetNumberMessage" xml:space="preserve">
-    <value>For Oasis Versions below 15.1 Asset Number will display SlotMastID</value>
+    <value>For Oasis Versions below 15.2 Asset Number will display SlotMastID</value>
   </data>
   <data name="EB000501" xml:space="preserve">
     <value>Transaction limit exceeded for bucketview.</value>

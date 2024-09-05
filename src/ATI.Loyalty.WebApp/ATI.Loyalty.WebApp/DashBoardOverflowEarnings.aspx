@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardOverflowEarnings.aspx.cs" Inherits="ATI.Loyalty.WebApp.DashBoardOverflowEarnings" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
-
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc1" %>
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
     <script type="text/javascript">
         function StopParent() {
@@ -78,6 +78,7 @@
 </asp:Content>
 
 <asp:Content ID="ContentHolder" runat="server" ContentPlaceHolderID="ContentPlaceHolder1" ClientIDMode="Static">
+     <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     <div class="container-fluid">
 
         <asp:UpdatePanel ID="updOverflowEarningTransaction" runat="server" UpdateMode="Conditional">

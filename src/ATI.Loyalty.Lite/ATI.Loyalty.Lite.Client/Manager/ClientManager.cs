@@ -10957,9 +10957,9 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return ATILoyaltyLiteService.RedeemComps(LoggedInUserId, compIssueReversal);
         }
 
-        public static (bool, string, long) VoidComp(CompIssueReversal compIssueReversal)
+        public static (bool, string, long) VoidComp(long playerId, List<CompIssueReversal> compIssueReversal)
         {
-            return ATILoyaltyLiteService.VoidComps(LoggedInUserId, compIssueReversal);
+            return ATILoyaltyLiteService.VoidComps(LoggedInUserId, playerId, compIssueReversal);
         }
 
 
@@ -11568,19 +11568,19 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return result;
         }
 
-        public  static (long, decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
+        public static (long, decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
         {
             long result = 0;
             decimal amount = 0;
             try
             {
-                (result,amount) = ATILoyaltyLiteService.GetTransactionToVoid(GroupTransactionID,EBTransactionID);
+                (result, amount) = ATILoyaltyLiteService.GetTransactionToVoid(GroupTransactionID, EBTransactionID);
             }
             catch (Exception ex)
             {
                 logEvent(LogLevel.ERROR, "Error in Client Manager GetTransactionToVoid :: " + ex.ToString());
             }
-            return (result,amount);
+            return (result, amount);
         }
 
         public List<Group> GetGroups(GroupFilter groupFilter)

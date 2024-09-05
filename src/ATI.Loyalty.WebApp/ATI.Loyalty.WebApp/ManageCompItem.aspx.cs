@@ -83,15 +83,18 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                SetPagePermissions();
-                if (!IsPostBack)
+                if (this.ValidatePageOnInitialization("VIEWMANAGECOMP", "Manage Comp Items", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    InitialSetup();
-                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                    SearchCompItems();
-                    BindDDL();
-                    BindBucketList();
-                    hidTabName.Value = "CompItems";
+                    SetPagePermissions();
+                    if (!IsPostBack)
+                    {
+                        InitialSetup();
+                        hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                        SearchCompItems();
+                        BindDDL();
+                        BindBucketList();
+                        hidTabName.Value = "CompItems";
+                    }
                 }
             }
             catch (Exception ex)
@@ -100,7 +103,11 @@ namespace ATI.Loyalty.WebApp
             }
             lblMessage.Text = "";
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         private void SetPagePermissions()
         {
             objGetSessionInfo = new SessionInfo();
