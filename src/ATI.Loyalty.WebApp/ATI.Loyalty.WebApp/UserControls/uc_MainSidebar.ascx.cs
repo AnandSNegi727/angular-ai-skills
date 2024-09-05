@@ -19,6 +19,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Data;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -817,7 +818,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                         }
                         menuBuilder.Append($"<p>{childMenuName}</p> </a>");
                     }
-
                     else if (menuDetails.MenuName.ContainsCaseCompared("BalanceExpiration") && !menuDetails.MenuName.ContainsCaseCompared("BulkBalanceExpiration"))
                     {
                         if((_Dap && !_objGroupPermission.DAPOVERRIDE) || _Deceased || _IsMergeVictim || Archived)
@@ -839,6 +839,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                             menuBuilder.Append($"<p>{childMenuName}</p> </a>");
                         }
                        
+                    }
+                    else if (menuDetails.MenuName.Equals("AutoConfigurations", StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+                        var systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
+                        var autoConfigurl = systemSettingDal.GetSettingByName("AutoConfig.Address");
+
+                        menuBuilder.Append($"<a href='{autoConfigurl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
+                        menuBuilder.Append($"<p>{childMenuName}</p> </a>");
                     }
                     else
                     {
