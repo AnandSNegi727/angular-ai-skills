@@ -564,6 +564,7 @@
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <Content Include="ArchivingConfiguration.aspx" />
     <Content Include="Authorization_Popup.aspx" />
     <Content Include="AwardDefinition_Popup.aspx" />
     <Content Include="AwardEventDetail.aspx" />
@@ -3606,6 +3607,13 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Error.aspx.resx</DependentUpon>
+    </Compile>
+    <Compile Include="ArchivingConfiguration.aspx.cs">
+      <DependentUpon>ArchivingConfiguration.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ArchivingConfiguration.aspx.designer.cs">
+      <DependentUpon>ArchivingConfiguration.aspx</DependentUpon>
     </Compile>
     <Compile Include="Authorization_Popup.aspx.cs">
       <DependentUpon>Authorization_Popup.aspx</DependentUpon>
