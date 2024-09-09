@@ -6000,13 +6000,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                         transaction.TransactionDateTime = transaction.EarnedOn = transaction.TransactionDTO.LocalDateTime;
                         transaction.FormattedAmount = GetFormattedAmount(transaction.Amount, transaction.DataPrecision, transaction.CurrencySymbol);
                         transaction.RuleName = string.IsNullOrEmpty(transaction.RuleName) ? "NA" : transaction.RuleName;
-
-                        if (!string.IsNullOrWhiteSpace(transaction.TransactionType) && transaction.TransactionType.Equals(ATI.Loyalty.Lite.Entity.Enums.TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase))
-                        {
-                            transaction.RuleName = transaction.InterfaceName;
-                            transaction.Action = "NA";
-                            transaction.TransactionInitiator = transaction.TransactionType;
-                        }
+                        transaction.TransactionInitiator = transaction.TransactionType;
                     }
                 }
             }

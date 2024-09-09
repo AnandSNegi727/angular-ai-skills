@@ -325,6 +325,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         PlayerEarningTransactions playerEarningTransaction = lstPlayerEarningTransactions?.FirstOrDefault(x => x.TransactionID == selectedDoc.TransactionId);
                         if (playerEarningTransaction != null)
                         {
+                            playerEarningTransaction.RuleName = selectedDoc.Originator;
                             ClientManager.oveflowEarningStatus = playerEarningTransaction;
                             if (transactionType.IsIn(TransactionTypesEnum.Adjustment.GetDisplayName(), TransactionTypesEnum.Reward.GetDisplayName())
                                 || selectedDoc.TransactionInitiator == TransactionInitiatorsEnum.TierBonus.GetDescription())
