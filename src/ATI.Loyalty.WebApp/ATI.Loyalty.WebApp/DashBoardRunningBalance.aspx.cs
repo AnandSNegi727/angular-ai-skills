@@ -601,6 +601,12 @@ namespace ATI.Loyalty.WebApp
 
             text = GetSubstringValue(tooltip);
         }
+        private void GetOriginatorLabelAdjustmentData(PlayerEarningTransactions runningBalanceDetail, out string text, out string tooltip)
+        {
+            tooltip = runningBalanceDetail.InterfaceName ?? Localize("NotApplicableText");
+
+            text = GetSubstringValue(tooltip);
+        }
 
         private void GetAdjustmentDetailsTransactionLabelData(PlayerEarningTransactions playerEarningTransactions, out string text, out string tooltip)
         {
@@ -759,6 +765,12 @@ namespace ATI.Loyalty.WebApp
                 Label lblType = e.Row.FindControl("lblType") as Label;
                 lblType.Text = text;
                 lblType.ToolTip = tooltip;
+
+                text = tooltip = string.Empty;
+                GetOriginatorLabelAdjustmentData(playerEarningTransactions, out text, out tooltip);
+                Label lblOriginator = e.Row.FindControl("lblOriginator") as Label;
+                lblOriginator.Text = text;
+                lblOriginator.ToolTip = tooltip;
             }
 
         }
@@ -813,6 +825,7 @@ namespace ATI.Loyalty.WebApp
                         else if (row.TransactionType.IsIn(TransactionTypesEnum.Adjustment.GetDisplayName(), TransactionTypesEnum.Reward.GetDisplayName())
                                  || row.TransactionInitiator == TransactionInitiatorsEnum.TierBonus.GetDescription())
                         {
+                            row.InterfaceName = (selectedRow.FindControl("lblOriginator") as Label).ToolTip;
                             gvAdjustmentDetails.DataSource = new List<PlayerEarningTransactions>() { row };
                             gvAdjustmentDetails.DataBind();
                             BindAdjustmentDetails();
