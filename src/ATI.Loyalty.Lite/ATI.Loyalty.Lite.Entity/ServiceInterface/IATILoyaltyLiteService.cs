@@ -1703,6 +1703,9 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <returns></returns>
         [OperationContract]
         List<FlagType> GetPlayerStatusFlagsList(long playerid);
+        [OperationContract]
+
+        List<Models.BO.Flag.PlayerFlag> GetPlayerFlags(long playerid);
 
         /// <summary>
         /// Updates the player status flags.

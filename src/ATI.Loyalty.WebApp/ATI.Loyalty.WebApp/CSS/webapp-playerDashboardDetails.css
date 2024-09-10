@@ -308,7 +308,11 @@ input.playerFlag
     background-color: #aed6f1;
     color: #000000 !important;
 }
-
+/* Player Flag Mobile Account*/
+.playerFlagTA {
+    background-color: #b16d58;
+    color: #000000 !important;
+}
 .card.card-tabs.card-outline .nav-item {
     text-align: left;
     border-bottom: 1px solid rgba(0,0,0,.125);
