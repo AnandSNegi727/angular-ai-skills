@@ -30,7 +30,16 @@
                     </StackPanel>
                     <StackPanel Margin="10,50,-10,-10" Orientation="Horizontal">
                         <Label Name="lblArchivingDate"  Content="Last Archiving Date" FontWeight="Bold" FontSize="14" Height="40" />
-                        <TextBox Margin="10 0 0 10" IsEnabled="False" IsReadOnly="True" Name="txtArchivingDate" FontWeight="Bold" Height="30" Width="190" VerticalContentAlignment="Center"></TextBox>
+                        <TextBox Margin="10 0 0 10" IsEnabled="False" IsReadOnly="True" Name="txtArchivingDate" FontWeight="Bold" Height="30" Width="169" VerticalContentAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                            <TextBox.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform/>
+                                    <SkewTransform/>
+                                    <RotateTransform Angle="0.12"/>
+                                    <TranslateTransform/>
+                                </TransformGroup>
+                            </TextBox.RenderTransform>
+                        </TextBox>
                     </StackPanel>
                 </Grid>
 
