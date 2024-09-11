@@ -124,7 +124,7 @@
     <value>Archived Account</value>
   </data>
   <data name="ArchiveTransaction" xml:space="preserve">
-    <value>ArchiveTransaction</value>
+    <value>Transaction Archiving</value>
   </data>
   <data name="BadContact" xml:space="preserve">
     <value>Bad Contact</value>
