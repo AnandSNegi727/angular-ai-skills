@@ -311,7 +311,6 @@ input.playerFlag
 /* Player Flag Transaction Archiving*/
 .playerFlagTA {
     background-color: #b16d58;
-    color: #000000 !important;
 }
 .card.card-tabs.card-outline .nav-item {
     text-align: left;
