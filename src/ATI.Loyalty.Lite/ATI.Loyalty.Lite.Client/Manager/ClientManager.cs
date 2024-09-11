@@ -6688,6 +6688,12 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             return dsPhoneType;
         }
+
+        public List<ATI.Loyalty.Models.BO.Flag.PlayerFlag> GetPlayerFlags(long playerid)
+        {
+            return ATILoyaltyLiteService.GetPlayerFlags(playerid);
+        }
+
         /// <summary>
         /// Updates the player status flags.
         /// </summary>

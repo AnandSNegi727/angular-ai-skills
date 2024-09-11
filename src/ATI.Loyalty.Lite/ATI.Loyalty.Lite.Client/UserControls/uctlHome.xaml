@@ -351,6 +351,9 @@
                                                     <Border Height="25" Width="25" Background="#5D4037" Margin="5" Name="btnAR" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="AR" FontWeight="Bold" ToolTip="Archived Account" MouseLeftButtonUp="IsArchived_OnMouseLeftButtonUp" ></TextBlock>
                                                     </Border>
+                                                    <Border Height="25" Width="25" Background="#b16d58" Margin="5" Name="btnTA" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="TA" FontWeight="Bold" ToolTip="Transaction Archiving" MouseLeftButtonUp="TA_MouseLeftButtonUp"></TextBlock>
+                                                    </Border>
                                                     <Border Height="25" Width="25" Background="#BCAAA4" Margin="5" Name="btnNA" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="NA" FontWeight="Bold" ToolTip="Do Not Archive" MouseLeftButtonUp="IsArchived_OnMouseLeftButtonUp" ></TextBlock>
                                                     </Border>
