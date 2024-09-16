@@ -29,6 +29,8 @@ using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using ExclusionPlan = ATI.Loyalty.Lite.Entity.ExclusionPlan;
 using RestrictionNamespace = ATI.Loyalty.Common.Shared.Entity;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
+using BoTransaction = Ati.Buckets.Models.BO.Transactions;
+using GroupsAndRewards = ATI.Loyalty.Models.BO.GroupsAndRewards;
 
 namespace ATI.Loyalty.Test.Lite.Service
 {
@@ -59,6 +61,7 @@ namespace ATI.Loyalty.Test.Lite.Service
         private Mock<IBucketPermissionDal> _bucketPermissionDal = null;
         private Mock<IPlayerBll> _playerBll = null;
         private Mock<ITimeZoneWrapper> _timeZoneWrapper;
+        private Mock<IPlayerManager> _playerManager = null;
         #endregion
 
         #region Test Initialize
@@ -77,6 +80,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             _userLoginDAL = new Mock<IUserLoginDAL>();
             _bucketPermissionDal = new Mock<IBucketPermissionDal>();
             _playerBll = new Mock<IPlayerBll>();
+            _playerManager = new Mock<IPlayerManager>();
             Action<ErrorLogInfo> logAction = (x) => { };
             ATILoyaltyLiteDataAccess.LogError = logAction;
             _userLoginDAL.Setup(x => x.GetLoginDetails(It.IsAny<string>(), It.IsAny<string>())).Returns(new UserLoginDataStore() { UserId = 1 });
@@ -2739,7 +2743,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             var result = _sideCarService.GetPlayerFlagsDetail(param.Item1, param.Item2, param.Item3);
 
             //Assert
-            Assert.IsNull(result);                                   
+            Assert.IsNull(result);
         }
 
         [TestMethod]
@@ -2755,7 +2759,100 @@ namespace ATI.Loyalty.Test.Lite.Service
 
             //Assert
             Assert.IsNotNull(result);
-            Assert.IsTrue(result.Tables.Count > 0);            
+            Assert.IsTrue(result.Tables.Count > 0);
+        }
+
+        [TestMethod]
+        public void GetPlayerFrozenGroups_Success_InvalidPlayerID()
+        {
+            //can't mock static methods,so only doing basic assertions.
+            //Act
+            var result = _sideCarService.GetPlayerFrozenGroups(1, 1);
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+
+        [TestMethod]
+        public void UnFreezePlayerFrozenBuckets_Success()
+        {
+            //can't mock static methods,so only doing basic assertions.
+            //Act
+            var result = _sideCarService.UnFreezePlayerFrozenBuckets(1, new List<BoTransaction.PlayerFrozenBucket>() { }, 1);
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+
+        [TestMethod]
+        public void UnFreezePlayerFrozenGroups_Success()
+        {
+            //can't mock static methods,so only doing basic assertions.
+            //Act
+            var result = _sideCarService.UnFreezePlayerFrozenGroups(1, new List<BoTransaction.GroupFrozenBucket>() { }, 1);
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+
+        public void GetPlayerGroupParticipationFlags_Success()
+        {
+            //Arrange
+            _playerManager.Setup(fake => fake.GetPlayerGroupParticipationFlags(It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<bool>())).Returns(new List<PlayerGroupParticipationFlags>() { });
+
+            //Act
+            var result = _sideCarService.GetPlayerGroupParticipationFlags(1, DateTime.MinValue, true);
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+
+        [TestMethod]
+        public void GetPlayerGroupParticipationFlags_Error()
+        {
+            //Set Up
+            _playerManager.Setup(fake => fake.GetPlayerGroupParticipationFlags(It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<bool>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetPlayerGroupParticipationFlags(1, DateTime.MinValue, true);
+
+            //Assert
+            Assert.AreEqual(0,result.Count);
+        }
+
+        [TestMethod]
+        public void GetContactVerificationStatus_Success()
+        {
+            //can't mock static methods,so only doing basic assertions.
+            //Act
+            var result = _sideCarService.GetContactVerificationStatus();
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+
+        [TestMethod]
+        public void AddPlayersToGroup_Success()
+        {
+            //can't mock static methods,so only doing basic assertions.
+            //Act
+            string message = "";
+            var result = _sideCarService.AddPlayersToGroup(1, new List<GroupsAndRewards.Patron>() { }, out message, 1);
+
+            //Assert
+            Assert.IsFalse(result);
+        }
+
+        [TestMethod]
+        public void DeletePlayerFromGroup_Success()
+        {
+            //can't mock static methods,so only doing basic assertions.
+            //Act
+            string message = "";
+            var result = _sideCarService.DeletePlayerFromGroup(1,string.Empty,1,out message);
+
+            //Assert
+            Assert.IsFalse(result);
         }
     }
 }
