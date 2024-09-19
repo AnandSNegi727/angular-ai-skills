@@ -144,6 +144,14 @@ h1.example-app-name {
     padding-top: 2%;
   }
 
+  .import-main-section .sectioncompslip {
+    height: 80%;
+    width: 100%;
+    padding-top: 3%;
+    overflow-x: hidden;
+    overflow-y: inherit;
+  }
+
 .button-right {
   float: right;
 }
@@ -155,4 +163,13 @@ h1.example-app-name {
 
 .content-center-align{
     text-align:center;
+}
+
+.close.mat-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 5px;
+  line-height: 14px;
+  min-width: auto;
 }

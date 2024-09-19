@@ -1,0 +1,22 @@
+<div>
+  <!-- <div class="canvas-wrapper">
+    <canvas id="myCanvas" style=" border:1px solid #d3d3d3;  display: block; overflow-y: scroll; overflow-x: hidden; ">
+      Your browser does not support the HTML canvas tag.</canvas>
+  </div> -->
+
+
+  <div style="max-height: 300px;max-width:900px;overflow: auto;">
+    <canvas id="myCanvas" height="1000px"  width="768px" ></canvas>
+</div>
+
+
+
+
+  <div style="display: flex; flex-direction: column;margin-top: 2%;">
+    <textarea placeholder="Paste Comp Slip template" cols="80" rows="6" [(ngModel)]="DocNumber"
+      style="flex-grow: 1;"></textarea>
+  </div>
+  <div style="text-align: center;margin-top: 2%;">
+    <at-button type="raised" color="primary" (handleClick)="print1()" id="btnImport">Preview</at-button>
+  </div>
+</div>

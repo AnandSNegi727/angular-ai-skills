@@ -63,10 +63,13 @@
               <h4> Import Files</h4>
             </div>
             <div class="sectiontwo">
-              <app-excel-uploader [isMobileView]="false" (uploadedFile)="getUploadedFile($event)"></app-excel-uploader>
+              <app-excel-uploader [isMobileView]="false" (uploadedFile)="getUploadedFile($event)" *ngIf="!showcompslip"  ></app-excel-uploader>
+              <app-compslip *ngIf="showcompslip" ></app-compslip>
             </div>
             <div class="sectionthree">
               <a [routerLink]="['']" id="btnDownloadError" class="downloaderrorlink" *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>
+              <!-- <button *ngIf="showcompslip" (click)="PreviewCompSlip()">Preview</button>
+              <button *ngIf="showcompslip" (click)="PreviewCompSlip1()">Cancel</button> -->
               <at-button type="raised" class="button-right" color="primary" (handleClick)="ImportData()" id="btnImport">Import</at-button>
             </div>
             <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="excelService.showloader"></mat-spinner>
