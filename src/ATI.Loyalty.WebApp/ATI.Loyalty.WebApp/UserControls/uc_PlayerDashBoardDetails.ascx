@@ -52,8 +52,7 @@
 
     .multiselect-container {
         width: 404px !important;
-    }    
-
+    }
 </style>
 <asp:UpdateProgress ID="UpdateProgress1" runat="server" AssociatedUpdatePanelID=""
     ClientIDMode="Predictable" ViewStateMode="Inherit">
@@ -195,8 +194,8 @@
                                                                 </div>
 
                                                             </div>
-                                                        </div>  
-                                                        
+                                                        </div>
+
                                                     </div>
                                                     <div class="col-5 text-center">
                                                         <asp:Image ID="playerImage" runat="server" ImageUrl="~/Images/NoImageFound.png" Style="max-width: 100%; height: 230px;" CssClass="img-circle" />
@@ -232,35 +231,36 @@
                                                     <div class="clsflag">
                                                         <asp:Button ID="btnIh" Text="Ih" Class="btn btn-sm playerFlagIh" Visible="false" runat="server" ToolTip="<%$ Resources: InHouse %>" />
                                                         <asp:Button ID="btnBucketFrz" runat="server" CssClass="btn btn-sm playerFlagFZ" OnClick="btnBucketFrz_Click" Visible="false" Text="FZ" ToolTip="<%$ Resources: FrozenAccount %>" />
-                                                        <asp:Button ID="btnAR" runat="server" CssClass="btn btn-sm playerFlagAR" OnClick="btnAR_Click" Text="AR" ToolTip="<%$ Resources: ArchivedAccount %>"/>
+                                                        <asp:Button ID="btnAR" runat="server" CssClass="btn btn-sm playerFlagAR" OnClick="btnAR_Click" Text="AR" ToolTip="<%$ Resources: ArchivedAccount %>" />
+                                                        <asp:Button ID="btnTA" runat="server" CssClass="btn btn-sm playerFlagTA" OnClick="btnTA_Click" Text="TA" ToolTip="<%$ Resources: ArchiveTransaction  %>" Visible="false" />
                                                         <asp:Button ID="btnPC" runat="server" OnClick="btnPC_Click" Visible="false" CssClass="btn btn-sm playerFlagPC" Text="PC" ToolTip="<%$ Resources: PbtCashAccount %>" />
                                                         <asp:Button ID="btnFO" runat="server" OnClick="btnFO_Click" Visible="false" CssClass="btn btn-sm playerFlagFO" Text="FO" ToolTip="<%$ Resources: FrozenOasisAccount %>" />
                                                         <asp:Button ID="btnWT" runat="server" Visible="false" CssClass="btn btn-sm playerFlagWT" Text="WT" ToolTip="<%$ Resources: WalletAccount %>" />
-                                                        <asp:Button ID="btnNA" runat="server" CssClass="btn btn-sm playerFlagNA" OnClick="btnNA_Click" Text="NA" ToolTip="<%$ Resources: DoNotArchive %>"/>
-                                                        <asp:Button ID="btnBalanceExp" runat="server" OnClick="btnBalanceExp_Click" CssClass="btn btn-sm playerFlagBX" Text="BX" ToolTip="<%$ Resources: BalanceExpirationException %>"/>                                                        
-                                                        <asp:Button ID="btnDap1" runat="server" CssClass="btn btn-sm playerFlagEx" OnClick="btnDap_Click" Text="EX" ToolTip="<%$ Resources: DapOrSelfExcluded %>"/>                                                        
-                                                        <asp:Button ID="btnFl" runat="server" CssClass="btn btn-sm playerFlagFL" OnClick="btnFl_Click" Text="Fl" ToolTip="<%$ Resources: ConfiguredExclusion  %>" />                                                        
+                                                        <asp:Button ID="btnNA" runat="server" CssClass="btn btn-sm playerFlagNA" OnClick="btnNA_Click" Text="NA" ToolTip="<%$ Resources: DoNotArchive %>" />
+                                                        <asp:Button ID="btnBalanceExp" runat="server" OnClick="btnBalanceExp_Click" CssClass="btn btn-sm playerFlagBX" Text="BX" ToolTip="<%$ Resources: BalanceExpirationException %>" />
+                                                        <asp:Button ID="btnDap1" runat="server" CssClass="btn btn-sm playerFlagEx" OnClick="btnDap_Click" Text="EX" ToolTip="<%$ Resources: DapOrSelfExcluded %>" />
+                                                        <asp:Button ID="btnFl" runat="server" CssClass="btn btn-sm playerFlagFL" OnClick="btnFl_Click" Text="Fl" ToolTip="<%$ Resources: ConfiguredExclusion  %>" />
                                                         <asp:Button ID="btnMerge1" runat="server" CssClass="btn btn-sm playerFlagME" OnClick="btnMerge_Click" Text="Me" ToolTip="<%$ Resources: MergeAccount %>" />
-                                                        <asp:Button ID="btnAssociatedHosts" runat="server" OnClick="btnAssociatedHosts_Click" Text="Hs" CssClass="btn btn-sm playerFlagHs" Visible="false" ToolTip="<%$ Resources: Host %>" />                                                        
-                                                        <asp:Button ID="btnCmntCount" runat="server" OnClick="btnCmntCount_Click" Text="0" CssClass="btn btn-sm playerFlagCmt" Visible="false" ToolTip="<%$ Resources: CommentCount %>"/>                                                        
-                                                        <asp:Button ID="btnInt" OnClick="btnInt_Click" Text="In" CssClass="btn btn-sm playerFlagIn" Visible="false" runat="server" ToolTip="<%$ Resources: Interest %>"/>                                                        
-                                                        <asp:Button ID="btnCr" Text="Cr" OnClick="btnCr_Click" Class="btn btn-sm playerFlagCr" Visible="false" runat="server" ToolTip="<%$ Resources: Credit %>"/>                                                        
-                                                        <asp:Button ID="btnLt" Text="LT" OnClick="btnLt_Click" Class="btn btn-sm playerFlagLT" Visible="false" runat="server" ToolTip="<%$ Resources: CreditLimited %>"/>                                                        
-                                                        <asp:Button ID="btnHt" OnClick="btnHt_Click" Text="Ht" Class="btn btn-sm playerFlagHt" Visible="false" runat="server" ToolTip="<%$ Resources: Hotel %>"/>
-                                                        <asp:Button ID="btnBd" OnClick="btnBd_Click" Text="Bd" Class="btn btn-sm playerFlagBd" Visible="false" runat="server" ToolTip="<%$ Resources: BadContact %>"/>                                                        
-                                                        <asp:Button ID="btnNc" OnClick="btnNc_Click" Text="NC" Class="btn btn-sm playerFlagNC" Visible="false" runat="server" ToolTip="<%$ Resources: NoContact %>"/>                                                        
-                                                        <asp:Button ID="btnDe" OnClick="btnDe_Click" Text="DI" Class="btn btn-sm playerFlagDI" Visible="false" runat="server" ToolTip="<%$ Resources: Deceased %>"/>
-                                                        <asp:Button ID="btnTr" OnClick="btnTr_Click" Text="Tr" Class="btn btn-sm playerFlagTr" Visible="false" runat="server" ToolTip="<%$ Resources: TransportGroup %>"/>                                                        
-                                                        <asp:Button ID="secondryAddressFlag" OnClick="btnsecondryAddressFlag_Click" Text="Sa" Class="btn btn-sm playerFlagSa" Visible="false" runat="server" ToolTip="<%$ Resources: SeasonalAddress %>"/>
-                                                        <asp:Button ID="btnExpiredIDflag" Text="ID" OnClick="btnExpiredIDflag_OnClick" Class="btn btn-sm playerFlagID" Visible="false" runat="server" ToolTip="<%$ Resources: IdExpired %>"/>
-                                                        <asp:Button ID="btnTempAccountFlag" OnClick="btnTempAccountFlag_Click" Text="TM" Class="btn btn-sm playerFlagTm" Visible="false" runat="server" ToolTip="<%$ Resources: TemporaryAccount %>"/>
-                                                        <asp:Button ID="btnGp" Text="GP" OnClick="btnGp_Click" Class="btn btn-sm playerFlagGp" Visible="true" runat="server" ToolTip="<%$ Resources: Participant %>"/>
-                                                        <asp:Button ID="btnGr" Text="GR" OnClick="btnGr_Click" Class="btn btn-sm playerFlagGr" Visible="true" runat="server" ToolTip="<%$ Resources: Redeemer %>"/>
-                                                        <asp:Button ID="btnGe" Text="GE" OnClick="btnGe_Click" Class="btn btn-sm playerFlagGe" Visible="true" runat="server" ToolTip="<%$ Resources: Earner %>"/> 
-                                                        <asp:Button ID="btnGF" Text="GF" OnClick="btnGf_Click" Class="btn btn-sm playerFlagFZ" Visible="true" runat="server" ToolTip="<%$ Resources: GroupFrozen %>"/>                                                          
-                                                        <asp:Button ID="btnPinLock" OnClick="btnPinLock_Click" Text="BP" CssClass="btn btn-sm playerFlagBP" Visible="false" runat="server" ToolTip="<%$ Resources: BadPin  %>"  />                                                        
-                                                        <asp:Button ID="btnMr" runat="server" CssClass="btn btn-sm playerFlagMR" OnClick="btnMR_Click" Text="MR" ToolTip="<%$ Resources: MergeError  %>"  />
-                                                        <asp:Button ID="btnMA" runat="server" CssClass="btn btn-sm playerFlagMA" OnClick="btnMA_Click" Text="MA" ToolTip="<%$ Resources: MobileAccount  %>" Visible="false"  />
+                                                        <asp:Button ID="btnAssociatedHosts" runat="server" OnClick="btnAssociatedHosts_Click" Text="Hs" CssClass="btn btn-sm playerFlagHs" Visible="false" ToolTip="<%$ Resources: Host %>" />
+                                                        <asp:Button ID="btnCmntCount" runat="server" OnClick="btnCmntCount_Click" Text="0" CssClass="btn btn-sm playerFlagCmt" Visible="false" ToolTip="<%$ Resources: CommentCount %>" />
+                                                        <asp:Button ID="btnInt" OnClick="btnInt_Click" Text="In" CssClass="btn btn-sm playerFlagIn" Visible="false" runat="server" ToolTip="<%$ Resources: Interest %>" />
+                                                        <asp:Button ID="btnCr" Text="Cr" OnClick="btnCr_Click" Class="btn btn-sm playerFlagCr" Visible="false" runat="server" ToolTip="<%$ Resources: Credit %>" />
+                                                        <asp:Button ID="btnLt" Text="LT" OnClick="btnLt_Click" Class="btn btn-sm playerFlagLT" Visible="false" runat="server" ToolTip="<%$ Resources: CreditLimited %>" />
+                                                        <asp:Button ID="btnHt" OnClick="btnHt_Click" Text="Ht" Class="btn btn-sm playerFlagHt" Visible="false" runat="server" ToolTip="<%$ Resources: Hotel %>" />
+                                                        <asp:Button ID="btnBd" OnClick="btnBd_Click" Text="Bd" Class="btn btn-sm playerFlagBd" Visible="false" runat="server" ToolTip="<%$ Resources: BadContact %>" />
+                                                        <asp:Button ID="btnNc" OnClick="btnNc_Click" Text="NC" Class="btn btn-sm playerFlagNC" Visible="false" runat="server" ToolTip="<%$ Resources: NoContact %>" />
+                                                        <asp:Button ID="btnDe" OnClick="btnDe_Click" Text="DI" Class="btn btn-sm playerFlagDI" Visible="false" runat="server" ToolTip="<%$ Resources: Deceased %>" />
+                                                        <asp:Button ID="btnTr" OnClick="btnTr_Click" Text="Tr" Class="btn btn-sm playerFlagTr" Visible="false" runat="server" ToolTip="<%$ Resources: TransportGroup %>" />
+                                                        <asp:Button ID="secondryAddressFlag" OnClick="btnsecondryAddressFlag_Click" Text="Sa" Class="btn btn-sm playerFlagSa" Visible="false" runat="server" ToolTip="<%$ Resources: SeasonalAddress %>" />
+                                                        <asp:Button ID="btnExpiredIDflag" Text="ID" OnClick="btnExpiredIDflag_OnClick" Class="btn btn-sm playerFlagID" Visible="false" runat="server" ToolTip="<%$ Resources: IdExpired %>" />
+                                                        <asp:Button ID="btnTempAccountFlag" OnClick="btnTempAccountFlag_Click" Text="TM" Class="btn btn-sm playerFlagTm" Visible="false" runat="server" ToolTip="<%$ Resources: TemporaryAccount %>" />
+                                                        <asp:Button ID="btnGp" Text="GP" OnClick="btnGp_Click" Class="btn btn-sm playerFlagGp" Visible="true" runat="server" ToolTip="<%$ Resources: Participant %>" />
+                                                        <asp:Button ID="btnGr" Text="GR" OnClick="btnGr_Click" Class="btn btn-sm playerFlagGr" Visible="true" runat="server" ToolTip="<%$ Resources: Redeemer %>" />
+                                                        <asp:Button ID="btnGe" Text="GE" OnClick="btnGe_Click" Class="btn btn-sm playerFlagGe" Visible="true" runat="server" ToolTip="<%$ Resources: Earner %>" />
+                                                        <asp:Button ID="btnGF" Text="GF" OnClick="btnGf_Click" Class="btn btn-sm playerFlagFZ" Visible="true" runat="server" ToolTip="<%$ Resources: GroupFrozen %>" />
+                                                        <asp:Button ID="btnPinLock" OnClick="btnPinLock_Click" Text="BP" CssClass="btn btn-sm playerFlagBP" Visible="false" runat="server" ToolTip="<%$ Resources: BadPin  %>" />
+                                                        <asp:Button ID="btnMr" runat="server" CssClass="btn btn-sm playerFlagMR" OnClick="btnMR_Click" Text="MR" ToolTip="<%$ Resources: MergeError  %>" />
+                                                        <asp:Button ID="btnMA" runat="server" CssClass="btn btn-sm playerFlagMA" OnClick="btnMA_Click" Text="MA" ToolTip="<%$ Resources: MobileAccount  %>" Visible="false" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -494,7 +494,7 @@
                                                                             </thead>
                                                                             <tbody>
                                                                                 <% if (_pinnedBucketViewBalances != null
-                                                                                                     && _pinnedBucketViewBalances.Count > 0)
+                                                                                                       && _pinnedBucketViewBalances.Count > 0)
                                                                                     {
                                                                                         foreach (var bv in _pinnedBucketViewBalances)
                                                                                         {
@@ -1324,7 +1324,7 @@
             <asp:UpdatePanel runat="server" ID="UpdateGFModalPopup" UpdateMode="Conditional">
                 <ContentTemplate>
                     <div class="modal-body">
-                        <div class="row" style="height: 250px;overflow-y: auto;">
+                        <div class="row" style="height: 250px; overflow-y: auto;">
                             <div class="form-group col-12 col-md-12">
                                 <asp:GridView runat="server" ID="gvFrozenGroups" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
                                     DataKeyNames="GroupMasterId" SelectedIndex="-1" Height="100%" Width="100%" GridLines="None"
@@ -1390,7 +1390,8 @@
                     <div class="modal-body" id="div1" runat="server">
                         <div class="row">
                             <div class="col-12 text-center">
-                                <b><asp:Label ID="lblAlertMessage" runat="server" Text="Bucket unfrozen."></asp:Label></b>
+                                <b>
+                                    <asp:Label ID="lblAlertMessage" runat="server" Text="Bucket unfrozen."></asp:Label></b>
                             </div>
                         </div>
                         <div class="row pt-2">
@@ -1583,7 +1584,7 @@
 
 <div id="divPlayerGroupsModelPopup" class="modal fade">
     <div class="modal-dialog">
-        <div class="modal-content" style="width:900px !important">
+        <div class="modal-content" style="width: 900px !important">
             <div class="modal-header bg-info">
                 <h4 class="modal-title"><%=Localize("PlayerGroups") %></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -1594,43 +1595,50 @@
                 <ContentTemplate>
                     <div class="modal-body scroll-y-auto" style="height: 350px;">
                         <div class="row table-responsive p-0 gridview">
-                                <asp:Repeater ID="repeaterPlayerGroups" runat="server" OnItemDataBound="repeaterPlayerGroups_ItemDataBound" OnItemCommand="repeaterPlayerGroups_ItemCommand">
-                                    <HeaderTemplate>
-                                                    <table style="width: 100%; table-layout: fixed;" class="table table-head-fixed text-nowrap">
-                                                        <tr>
-                                                            <th><asp:Label runat="server" ID="lblHeaderGroupName" Visible="true"
-                                                                Text="<%$Resources:GroupName%>" Width="30%" CssClass="text-left"/></th>
-                                                            <th><asp:Label runat="server" ID="lblHeaderGroupTypeName" Visible="true"
-                                                                Text="<%$Resources:GroupTypeName%>" Width="30%" CssClass="text-left"/></th>
-                                                            <th><asp:Label runat="server" ID="lblHeaderGroupStartDate" Visible="true"
-                                                                Text="<%$Resources:GroupStartDate%>" Width="20%" CssClass="text-left"/></th>
-                                                            <th><asp:Label runat="server" ID="lblHeaderGroupEndDate" Visible="true"
-                                                                Text="<%$Resources:GroupEndDate%>" Width="20%" CssClass="text-left"/></th>
-                                                        </tr>
-                                                </HeaderTemplate>
+                            <asp:Repeater ID="repeaterPlayerGroups" runat="server" OnItemDataBound="repeaterPlayerGroups_ItemDataBound" OnItemCommand="repeaterPlayerGroups_ItemCommand">
+                                <HeaderTemplate>
+                                    <table style="width: 100%; table-layout: fixed;" class="table table-head-fixed text-nowrap">
+                                        <tr>
+                                            <th>
+                                                <asp:Label runat="server" ID="lblHeaderGroupName" Visible="true"
+                                                    Text="<%$Resources:GroupName%>" Width="30%" CssClass="text-left" /></th>
+                                            <th>
+                                                <asp:Label runat="server" ID="lblHeaderGroupTypeName" Visible="true"
+                                                    Text="<%$Resources:GroupTypeName%>" Width="30%" CssClass="text-left" /></th>
+                                            <th>
+                                                <asp:Label runat="server" ID="lblHeaderGroupStartDate" Visible="true"
+                                                    Text="<%$Resources:GroupStartDate%>" Width="20%" CssClass="text-left" /></th>
+                                            <th>
+                                                <asp:Label runat="server" ID="lblHeaderGroupEndDate" Visible="true"
+                                                    Text="<%$Resources:GroupEndDate%>" Width="20%" CssClass="text-left" /></th>
+                                        </tr>
+                                </HeaderTemplate>
 
-                                                <ItemTemplate>
-                                                    <tr>
-                                                        <td>
-                                                            <asp:Label runat="server" ID="lblGroupMasterId" Visible="false"
-                                                                Text='<%# Eval("GroupMasterID") %>' CssClass="text-left"/>
-                                                            <asp:LinkButton runat="server" Enabled="true" ID="lnkGroupName" Text='<%# Eval("GroupName").ToString().Length > 22 ? 
+                                <ItemTemplate>
+                                    <tr>
+                                        <td>
+                                            <asp:Label runat="server" ID="lblGroupMasterId" Visible="false"
+                                                Text='<%# Eval("GroupMasterID") %>' CssClass="text-left" />
+                                            <asp:LinkButton runat="server" Enabled="true" ID="lnkGroupName" Text='<%# Eval("GroupName").ToString().Length > 22 ? 
                                                                     Eval("GroupName").ToString().Substring(0,20)+ ".." : Eval("GroupName") %>'
-                                                                Visible="true" CommandArgument='<%#Eval("GroupMasterID") %>' ToolTip ='<%# Eval("GroupName")%>' Width="30%" CssClass="text-left"/>
-                                                        </td>
-                                                            <td><asp:Label runat="server" ID="lblHeaderGroupTypeName" Visible="true" Text='<%# Eval("GroupTypeName").ToString().Length > 22 
+                                                Visible="true" CommandArgument='<%#Eval("GroupMasterID") %>' ToolTip='<%# Eval("GroupName")%>' Width="30%" CssClass="text-left" />
+                                        </td>
+                                        <td>
+                                            <asp:Label runat="server" ID="lblHeaderGroupTypeName" Visible="true" Text='<%# Eval("GroupTypeName").ToString().Length > 22 
                                                                         ? Eval("GroupTypeName").ToString().Substring(0,20)+ ".." : Eval("GroupTypeName") %>'
-                                                                ToolTip='<%# Eval("GroupTypeName") %>' Width="30%" CssClass="text-left"/></td>
-                                                            <td><asp:Label runat="server" ID="lblHeaderGroupStartDate" Visible="true"
-                                                                Text='<%# Convert.ToDateTime(Eval("GroupStartDate")).ToShortDateString() %>' Width="20%" CssClass="text-left"/></td>
-                                                            <td><asp:Label runat="server" ID="lblHeaderGroupEndDate" Visible="true"
-                                                                Text='<%# Convert.ToDateTime(Eval("GroupEndDate")).ToShortDateString() %>' Width="20%" CssClass="text-left"/></td>
-                                                    </tr>
-                                                </ItemTemplate>
-                                                <FooterTemplate>
-                                                    </table>
-                                                </FooterTemplate>
-                                </asp:Repeater>
+                                                ToolTip='<%# Eval("GroupTypeName") %>' Width="30%" CssClass="text-left" /></td>
+                                        <td>
+                                            <asp:Label runat="server" ID="lblHeaderGroupStartDate" Visible="true"
+                                                Text='<%# Convert.ToDateTime(Eval("GroupStartDate")).ToShortDateString() %>' Width="20%" CssClass="text-left" /></td>
+                                        <td>
+                                            <asp:Label runat="server" ID="lblHeaderGroupEndDate" Visible="true"
+                                                Text='<%# Convert.ToDateTime(Eval("GroupEndDate")).ToShortDateString() %>' Width="20%" CssClass="text-left" /></td>
+                                    </tr>
+                                </ItemTemplate>
+                                <FooterTemplate>
+                                    </table>
+                                </FooterTemplate>
+                            </asp:Repeater>
                         </div>
                         <div class="row">
                             <div class="form-group col-3 col-md-3 text-center">
@@ -2079,7 +2087,7 @@
         $("#divPlayerGroupsModelPopup .modal-title").html(title);
         $("#divPlayerGroupsModelPopup").modal({ backdrop: 'static', keyboard: false });
     }
-    
+
     function showPlayerGFModelPopup(type, title) {
         if (type === 'frozen') {
             $("#divGFModalPopup .modal-title").html(title); divPlayerGroupsModelPopup

@@ -366,6 +366,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string TIER_SUMMARY_PAGE_NAME = "ViewTierInformation_Popup";
         private const string TIER_SUMMARY_POPUP_HEIGHT = "400px";
         private const string POPUP_HEIGHT = "300px";
+        private const string TransactionArchiving = "Transaction Archiving";
         protected const int MAX_BUCKETVIEW_NAME = 67;
         protected const int MAX_BUCKETVIEW_NAME_LENGTH = 70;
         #endregion
@@ -637,7 +638,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     btnMr.Visible = false;
                     btnAR.Visible = false;
                     btnNA.Visible = false;
-
+                    btnTA.Visible = false;  
                     btnResetPin.Visible = false;
                     btnAddPin.Visible = false;
                     btnEditContactInfo.Visible = false;
@@ -3053,6 +3054,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     var flags = playerBll.GetPlayerFlagNames(lstPlayerInfo[0].PlayerId);
                     btnMr.Visible = flags.Any(x => x.Equals(GlobalConstants.MergeErrorFlag, StringComparison.InvariantCultureIgnoreCase));
                     btnMA.Visible = flags.Any(x => x.Equals(MobileAccount, StringComparison.InvariantCultureIgnoreCase));
+                    btnTA.Visible = flags.Any(x => x.Equals(TransactionArchiving, StringComparison.InvariantCultureIgnoreCase));
                     if (_Deceased || _TempPlayer)
                     {
                         btnIssueComp.Visible = false;
@@ -5049,6 +5051,25 @@ namespace ATI.Loyalty.WebApp.UserControls
                 Session["GroupMasterId"] = e.CommandArgument.ToString();
                 Response.Redirect("ManageGroupDefinition.aspx?tab=1");
             }
+        }
+
+        protected void btnTA_Click(object sender, EventArgs e)
+        {
+           try {
+                string popupHeaderTitle = "Transaction Archiving";
+                string pageName = "TransactionArchiving";
+                string popupHeight = "100px !important";
+
+                StringBuilder jsScriptBuilder = new StringBuilder();
+                jsScriptBuilder.Append($"showModelPopupCustom('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg-md','{popupHeight}')");
+
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+
         }
 
         private void GetPointBucketBalance(List<PlayerBucketBalanceInfo> playerBucketBalanceInfo, BucketViewInfo bucketView, bool isCompOnOasis)

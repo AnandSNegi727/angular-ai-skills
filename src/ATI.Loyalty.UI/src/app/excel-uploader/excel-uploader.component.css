@@ -1,0 +1,33 @@
+
+.drop-area {
+  width: 100%;
+  overflow: hidden;
+  padding-left: 0;
+  border-radius: .25rem;
+  border: 2px dashed #ccc;
+  text-align: center;
+}
+
+
+.drop-area-padding {
+  padding: 30%;
+}
+
+.delete-icon {
+  cursor: pointer;
+  color: red;
+  font-size: 17px;
+  line-height: normal !important;
+}
+
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text {
+  margin-right: 8px;
+}
+

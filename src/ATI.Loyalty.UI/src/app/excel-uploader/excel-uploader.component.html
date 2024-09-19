@@ -1,0 +1,16 @@
+<div class="drop-area" (dragover)="onDragOver($event)"
+     (drop)="onDropFile($event)" [ngStyle]="{'height': (isMobileView==true) ? '' : '100%'}">
+  <div class="drop-area-padding">
+    <img src="assets/uploadicon.svg"><br />
+    <div class="container">
+      <span class="text">{{selectedFileName}}</span>
+      <i class="material-icons delete-icon" (click)="onDeleteFile()" *ngIf="selectedFileName != ''">delete</i>
+    </div>
+    <div class="container">
+      <span class="text" *ngIf="selectedFileName.length == 0">Drag & Drop or</span>
+      <at-file-uploader *ngIf="isRefereshUpload && selectedFileName.length == 0" id="ate-fileuploader-config" [config]="fileUploaderConfig" (handleEvents)="HandleFileUploaderEvents($event)">
+      </at-file-uploader>
+    </div>
+    <mat-spinner class="loading-indicator" id="spinnerupload" *ngIf="isFileUploading"></mat-spinner>
+  </div>
+</div>
