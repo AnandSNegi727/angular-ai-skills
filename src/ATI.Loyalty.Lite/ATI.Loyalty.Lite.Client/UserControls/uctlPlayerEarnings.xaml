@@ -8,7 +8,7 @@
              xmlns:igDP="http://infragistics.com/DataPresenter"    
              xmlns:cnvrtr="clr-namespace:ATI.Loyalty.Lite.Client.Converter"
              mc:Ignorable="d" 
-            Height="555" Width="780" Background="GhostWhite" Loaded="UserControl_Loaded"  Unloaded="UserControl_Unloaded">
+            Height="555" Width="830" Background="GhostWhite" Loaded="UserControl_Loaded"  Unloaded="UserControl_Unloaded">
     <Grid >
         <Grid.RowDefinitions>
             <RowDefinition Height="99*"/>
@@ -141,7 +141,7 @@
                                                 </Style>
                                             </ig:TextColumn.CellStyle>
                                         </ig:TextColumn>
-                                        <ig:TextColumn Key="RuleName"  TextWrapping="Wrap" HeaderText="Reward Rule" IsReadOnly="True" HeaderStyle="{StaticResource GridColumnColor}" Width="*" Visibility="Hidden"></ig:TextColumn>
+                                        <ig:TextColumn Key="RuleName"  TextWrapping="Wrap" HeaderText="Originator/Reward Rule" IsReadOnly="True" HeaderStyle="{StaticResource GridColumnColor}" Width="*" Visibility="Hidden"></ig:TextColumn>
                                     </ig:ColumnLayout.Columns>
                                     <ig:ColumnLayout.PagerSettings>
                                         <ig:PagerSettingsOverride AllowPaging="Bottom" PageSize="8"/>
