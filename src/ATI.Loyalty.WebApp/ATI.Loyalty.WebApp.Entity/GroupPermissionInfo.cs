@@ -3797,5 +3797,6 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool VIEWEXPIRATIONRULES {  get; set; }
         public bool EDITTHEOWINRANGE { get; set; }
         public bool AWA_MANAGEPRIZES { get; set; }
+        public bool TRANSACTIONARCHIVECONFIGURATION { get; set; }
     }
 }

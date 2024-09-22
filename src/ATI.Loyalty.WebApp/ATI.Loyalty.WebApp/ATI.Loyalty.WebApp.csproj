@@ -82,7 +82,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.4.0.0-9\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-119-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-123-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.4.0.0-2\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
@@ -564,6 +564,7 @@
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <Content Include="PlayerTransactionArchival.aspx" />
     <Content Include="Authorization_Popup.aspx" />
     <Content Include="AwardDefinition_Popup.aspx" />
     <Content Include="AwardEventDetail.aspx" />
@@ -3608,6 +3609,13 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Error.aspx.resx</DependentUpon>
     </Compile>
+    <Compile Include="PlayerTransactionArchival.aspx.cs">
+      <DependentUpon>PlayerTransactionArchival.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PlayerTransactionArchival.aspx.designer.cs">
+      <DependentUpon>PlayerTransactionArchival.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Authorization_Popup.aspx.cs">
       <DependentUpon>Authorization_Popup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4642,6 +4650,7 @@
     <Compile Include="MobileAccount.aspx.designer.cs">
       <DependentUpon>MobileAccount.aspx</DependentUpon>
     </Compile>
+    <Compile Include="DBO\TransactionArchivalValidationJson.cs" />
     <Compile Include="OfferSearch.aspx.cs">
       <DependentUpon>OfferSearch.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
