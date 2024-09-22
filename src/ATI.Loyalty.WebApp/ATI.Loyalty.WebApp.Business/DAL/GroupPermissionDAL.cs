@@ -1368,6 +1368,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "BALANCEEXPIRATIONBULKFLAG") { ObjGroupPermissionInfo.BALANCEEXPIRATIONBULKFLAG = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWEXPIRATIONRULES") { ObjGroupPermissionInfo.VIEWEXPIRATIONRULES = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITTHEOWINRANGE") { ObjGroupPermissionInfo.EDITTHEOWINRANGE = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "TRANSACTIONARCHIVECONFIGURATION") { ObjGroupPermissionInfo.TRANSACTIONARCHIVECONFIGURATION = true; }
                     }
                 }
             }
@@ -1839,6 +1840,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.CONFIGURETIEREXPIRATION = false;
             objGroupPermissionInfo.RAINMAKERPROPERTYCONFIGURATIONMENU = false;
             objGroupPermissionInfo.BALANCEEXPIRATIONBULKFLAG = false;
+            objGroupPermissionInfo.TRANSACTIONARCHIVECONFIGURATION = false;
         }
         #endregion
 
