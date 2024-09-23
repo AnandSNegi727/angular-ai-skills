@@ -120,7 +120,7 @@
       "name": "Comp Slip",
       "value": "Comp Slip",
       "sheetname": "Comp Slip",
-      "order": 4,
+      "order": 3,
       "apiurl": "https://localhost:53848/api/v1/CompSlip",
       "isSelected": false,
       "excelheader": [
