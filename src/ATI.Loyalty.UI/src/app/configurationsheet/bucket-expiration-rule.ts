@@ -15,7 +15,8 @@ export class BucketExpirationRule extends Sheet {
         v1.Id = guid;
         v1.Headers = { 'UserId': '1' };
         v1.Method = HttpMethod[HttpMethod.Patch];
-        v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}BucketExpirationRule`;
+        v1.Url = 'https://localhost:53848/api/v1/BucketExpirationRule'
+        //`${environment.web_api_url}${environment.web_backendeapi_url}BucketExpirationRule`;
         v1.Body = this.GetBucketExpirationRulebody(filterData[index].Data[index1], guid);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(v1);

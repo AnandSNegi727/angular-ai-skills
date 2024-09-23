@@ -44,6 +44,8 @@ import { TripPropertyGroups } from "../configurationsheet/tripPropertyGroups";
 import { TripCriteria } from "../configurationsheet/tripcriteria";
 import { BucketExpirationRule } from "../configurationsheet/bucket-expiration-rule";
 import { PromoExpirationRule } from "../configurationsheet/promoexpirationrule";
+import { CompslipComponent } from "../components/compslip/compslip.component";
+import { CompSlip } from "../configurationsheet/comp-slip";
 
 
 export class Sheetfactory {
@@ -181,6 +183,9 @@ export class Sheetfactory {
     }
     else if (sheetname === Configuiconstant.BUCKETEXPIRATIONRULE) {
       return new BucketExpirationRule();
+    }
+    else if (sheetname === 'Comp Slip') {
+      return new CompSlip();
     }
     else {
       throw new Error('Invalid sheet type');

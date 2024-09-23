@@ -23,6 +23,35 @@ import { BreakpointObserver, Breakpoints, MediaMatcher } from '@angular/cdk/layo
   styleUrls: ['./sample-ui.component.css']
 })
 export class SampleUiComponent {
+
+  htmlstring:string=''
+
+  showcompslip:boolean=false;
+
+  PreviewCompSlip() {
+    // var newWin =window.open('', '', 'width=600,height=400,left=200,top=200');
+
+    // newWin?.document.open();
+    // newWin?.document.write('<html><style>@page{size:auto; margin:5mm;}</style> <body   '+this.htmlstring+' </body></html>');
+    // newWin?.document.close();
+    // newWin?.print();
+
+    //window.open('http://localhost:4200/compslip', '', 'width=600,height=400,left=200,top=200');
+
+    this.showcompslip=true;
+  }
+  PreviewCompSlip1() {
+    // var newWin =window.open('', '', 'width=600,height=400,left=200,top=200');
+
+    // newWin?.document.open();
+    // newWin?.document.write('<html><style>@page{size:auto; margin:5mm;}</style> <body   '+this.htmlstring+' </body></html>');
+    // newWin?.document.close();
+    // newWin?.print();
+
+    //window.open('http://localhost:4200/compslip', '', 'width=600,height=400,left=200,top=200');
+
+    this.showcompslip=false;
+  }
   isMobile: boolean;
   checkboxItems: { label: string, isChecked: boolean }[] = [];
   fileUploaderConfig: IFileUploadConfig;
@@ -51,6 +80,14 @@ export class SampleUiComponent {
   getSelectedItems(value: any) {
     this.configureselection = [];
     this.configureselection.push(value);
+   const even :any= (element:any) => element.label === 'Comp Slip';
+
+
+
+ this.showcompslip=value.some(even);
+
+
+
   }
 
   public ngOnInit(): void {
@@ -100,6 +137,11 @@ export class SampleUiComponent {
       if (this.ExportedData.length > 0) {
         this.isExportDone = false;
         this.excelService.ExportExcelUsingLib(this.ExportedData, false);
+
+
+
+
+
       }
       else {
         this.isExportDone = false;

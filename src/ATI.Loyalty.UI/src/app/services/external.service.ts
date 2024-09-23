@@ -10,6 +10,6 @@ export class ExternalService extends BaseApiService {
       super("","loyalty.propertyinfoapi",httpClient);
   }
   GetAllData(apiurl:string):Observable<any>{
-    return this.getAll(apiurl);
+    return this.httpClient.get(`${apiurl}`) as Observable<any>;
   }
 }

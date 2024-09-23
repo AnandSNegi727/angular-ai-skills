@@ -117,6 +117,40 @@
       ]
     },
     {
+      "name": "Comp Slip",
+      "value": "Comp Slip",
+      "sheetname": "Comp Slip",
+      "order": 4,
+      "apiurl": "https://localhost:53848/api/v1/CompSlip",
+      "isSelected": false,
+      "excelheader": [
+        {
+          "header": "Id",
+          "key": "Id"
+        },
+        {
+          "header": "Add/Update",
+          "key": "Add/Update"
+        },
+        {
+          "header": "Form Name",
+          "key": "Form Name"
+        },
+        {
+          "header": "Form Desc",
+          "key": "Form Desc"
+        },
+        {
+          "header": "FormXML",
+          "key": "FormXML"
+        },
+        {
+          "header": "Error",
+          "key": "Error"
+        }
+      ]
+    },
+    {
       "name": "Outlet Type",
       "value": "Outlet Type",
       "sheetname": "Outlet types",
@@ -2056,7 +2090,7 @@
       "value": "Bucket Expiration Rule",
       "sheetname": "Bucket Expiration Rule",
       "order": 1,
-      "apiurl": "/loyalty.backendapi/api/v1/BucketExpirationRule",
+      "apiurl": "https://localhost:53848/api/v1/BucketExpirationRule",
       "isSelected": false,
       "excelheader": [
         {
