@@ -121,7 +121,7 @@ namespace ATI.Loyalty.WebApp
                 repo.UpdateSettingsValueAsync(settings, "updated TransactionArchivingRule.", userId);
 
 
-                lblUpdateMessage.Text = "Player transaction archival configuration saved successfuly";
+                lblUpdateMessage.Text = "Player transaction archival configuration saved successfully";
                 lblUpdateMessage.ForeColor = System.Drawing.Color.Green;
             }
             else
