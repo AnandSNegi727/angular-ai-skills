@@ -1,0 +1,33 @@
+
+.example-container .mat-form-field + .mat-form-field {
+  margin-left: 1%;
+}
+
+
+.example-card {
+  margin: 5px;
+  max-width: 100%;
+  text-align: center;
+
+}
+
+
+.compsection
+{
+  height: 80%;
+  width: 100%;
+  padding-top: 3%;
+}
+
+.example-full-width {
+  width: 40%;
+}
+
+
+#close {
+  float:right;
+  display:inline-block;
+  padding:2px 5px;
+  background:#ccc;
+  cursor: pointer;
+}

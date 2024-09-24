@@ -40,6 +40,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
 import { FlexLayoutModule } from '@angular/flex-layout';
+import { CompslipComponent } from './components/compslip/compslip.component';
 
 
 
@@ -49,7 +50,8 @@ import { FlexLayoutModule } from '@angular/flex-layout';
     UpdateConfigurationComponent,
     SampleUiComponent,
     ExcelUploaderComponent,
-    CheckboxListComponent
+    CheckboxListComponent,
+    CompslipComponent
   ],
   imports: [
     CommonModule,
