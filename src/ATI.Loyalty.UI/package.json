@@ -26,7 +26,6 @@
     "@aristocrat/theme": "0.1.0-12-Daily",
     "exceljs": "^4.4.0",
     "file-saver": "^2.0.5",
-    "print-js": "^1.6.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.13.0"

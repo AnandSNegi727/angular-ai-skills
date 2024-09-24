@@ -24,34 +24,12 @@ import { BreakpointObserver, Breakpoints, MediaMatcher } from '@angular/cdk/layo
 })
 export class SampleUiComponent {
 
-  htmlstring:string=''
-
-  showcompslip:boolean=false;
-
-  PreviewCompSlip() {
-    // var newWin =window.open('', '', 'width=600,height=400,left=200,top=200');
-
-    // newWin?.document.open();
-    // newWin?.document.write('<html><style>@page{size:auto; margin:5mm;}</style> <body   '+this.htmlstring+' </body></html>');
-    // newWin?.document.close();
-    // newWin?.print();
-
-    //window.open('http://localhost:4200/compslip', '', 'width=600,height=400,left=200,top=200');
-
-    this.showcompslip=true;
-  }
-  PreviewCompSlip1() {
-    // var newWin =window.open('', '', 'width=600,height=400,left=200,top=200');
-
-    // newWin?.document.open();
-    // newWin?.document.write('<html><style>@page{size:auto; margin:5mm;}</style> <body   '+this.htmlstring+' </body></html>');
-    // newWin?.document.close();
-    // newWin?.print();
-
-    //window.open('http://localhost:4200/compslip', '', 'width=600,height=400,left=200,top=200');
-
-    this.showcompslip=false;
-  }
+  htmlstring: string = ''
+  showcompslip: boolean = false;
+  printTemplate: string;
+  isCompslipPreviewRemoved(selectedRadioButtonValue: boolean): void {
+    this.showcompslip = selectedRadioButtonValue;
+  }  
   isMobile: boolean;
   checkboxItems: { label: string, isChecked: boolean }[] = [];
   fileUploaderConfig: IFileUploadConfig;
@@ -80,14 +58,6 @@ export class SampleUiComponent {
   getSelectedItems(value: any) {
     this.configureselection = [];
     this.configureselection.push(value);
-   const even :any= (element:any) => element.label === 'Comp Slip';
-
-
-
- this.showcompslip=value.some(even);
-
-
-
   }
 
   public ngOnInit(): void {
@@ -138,10 +108,12 @@ export class SampleUiComponent {
         this.isExportDone = false;
         this.excelService.ExportExcelUsingLib(this.ExportedData, false);
 
-
-
-
-
+        //Comp slip display
+        this.showcompslip = this.configureselection[0].some((e: any) => e.label === Configuiconstant.COMPSLIP && e.isChecked === true);
+        if (this.showcompslip === true) {
+          let d1 = this.ExportedData.find(e => e.SheetName === Configuiconstant.COMPSLIP);          
+          this.printTemplate = d1.Data[0].FormXML;          
+        }
       }
       else {
         this.isExportDone = false;
@@ -236,7 +208,7 @@ export class SampleUiComponent {
   private filterAddUpdateCol(item: any) {
     try {
       let invalidEntries = 0;
-      if (item[Configuiconstant.EXCELFIRSTCOLNAME]==undefined || item[Configuiconstant.EXCELFIRSTCOLNAME]==null){
+      if (item[Configuiconstant.EXCELFIRSTCOLNAME] == undefined || item[Configuiconstant.EXCELFIRSTCOLNAME] == null) {
         invalidEntries++;
         return false;
       }

@@ -121,7 +121,7 @@
       "value": "Comp Slip",
       "sheetname": "Comp Slip",
       "order": 3,
-      "apiurl": "https://localhost:53848/api/v1/CompSlip",
+      "apiurl": "/loyalty.backendapi/api/v1/PrintTemplate?printSlipName=Compslip",
       "isSelected": false,
       "excelheader": [
         {

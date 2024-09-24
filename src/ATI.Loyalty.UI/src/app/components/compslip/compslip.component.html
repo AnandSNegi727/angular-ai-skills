@@ -1,22 +1,33 @@
 <div>
-  <!-- <div class="canvas-wrapper">
-    <canvas id="myCanvas" style=" border:1px solid #d3d3d3;  display: block; overflow-y: scroll; overflow-x: hidden; ">
-      Your browser does not support the HTML canvas tag.</canvas>
-  </div> -->
-
-
-  <div style="max-height: 300px;max-width:900px;overflow: auto;">
-    <canvas id="myCanvas" height="1000px"  width="768px" ></canvas>
+  <mat-form-field class="example-full-width" appearance="fill">
+    <mat-label>Paper size width in px</mat-label>    
+    <input matInput maxlength="5" placeholder="Ex. 500" [(ngModel)]="width">
+  </mat-form-field>
+  &nbsp;
+  <mat-form-field class="example-full-width" appearance="fill">
+    <mat-label>Paper size height in px</mat-label>
+    <input matInput maxlength="5" placeholder="Ex. 400" [(ngModel)]="height">
+  </mat-form-field>
 </div>
-
-
-
-
+<div style="text-align: center;">
+  <div style="overflow: auto; width: 100%; height: 45vh;  border:1px solid #d3d3d3;  display: block;">
+    <canvas id="myCanvas"></canvas>
+  </div>
   <div style="display: flex; flex-direction: column;margin-top: 2%;">
-    <textarea placeholder="Paste Comp Slip template" cols="80" rows="6" [(ngModel)]="DocNumber"
+    <textarea placeholder="Paste Comp Slip template" cols="78" rows="6" [(ngModel)]="DocNumber"
       style="flex-grow: 1;"></textarea>
   </div>
-  <div style="text-align: center;margin-top: 2%;">
-    <at-button type="raised" color="primary" (handleClick)="print1()" id="btnImport">Preview</at-button>
+  <div style="text-align: center; margin-top: 2%;">
+    <table style="width: 100%;">
+      <tr>
+        <td style="width: 50%; text-align: right;">
+          <at-button type="raised" color="primary" (handleClick)="previewcompslip()" id="btnImport">Preview</at-button>
+        </td>
+        <td style="width: 50%; text-align: left;">
+          <at-button type="raised" color="primary" (handleClick)="closecompslippreview()"
+            id="btnClose">Close</at-button>
+        </td>
+      </tr>
+    </table>
   </div>
 </div>
