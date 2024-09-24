@@ -19,7 +19,7 @@ export abstract class BaseApiService {
   get apiUrlFull() {
     let url: string = '';
     if (this.apiUrl != '') {
-      url = `${environment.web_api_url}/api/${environment.web_api_version}/${this.apiUrl}`
+      url = `${environment.web_api_url}/${this.apiName}/api/${environment.web_api_version}/${this.apiUrl}`
     }
     else {
       url = `${environment.web_api_url}`
