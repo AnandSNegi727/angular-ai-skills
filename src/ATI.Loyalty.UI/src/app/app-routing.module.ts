@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { UpdateConfigurationComponent } from './components/update-configuration/update-configuration.component';
+import { AppComponent } from './app.component';
 import { SampleUiComponent } from './components/sample-ui/sample-ui.component';
 
 const routes: Routes = [
