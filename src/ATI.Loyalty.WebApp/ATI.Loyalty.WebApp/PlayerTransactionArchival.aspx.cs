@@ -4,6 +4,7 @@ using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.DBO;
 using ATI.Loyalty.WebApp.Entity;
@@ -58,76 +59,86 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
-
-            lblUpdateMessage.Text = string.Empty;
-            lblUpdateMessage.ForeColor = System.Drawing.Color.Red;
-
-            if (txtTransactionExceeding.Text.IsNullOrEmpty() || Convert.ToInt16(txtTransactionExceeding.Text) == 0)
+            try
             {
-                lblUpdateMessage.Text = "Archiving transaction exceeding should be greater than 0";
 
-            }
-            else if (txtStarttime.Text.IsNullOrEmpty())
-            {
-                lblUpdateMessage.Text = "Please provide a valid Excluded start time";
+                lblUpdateMessage.Text = string.Empty;
+                lblUpdateMessage.ForeColor = System.Drawing.Color.Red;
 
-
-            }
-            else if (txtEndtime.Text.IsNullOrEmpty())
-            {
-                lblUpdateMessage.Text = "Please provide a valid Excluded end time";
-            }
-
-            else if (txtStarttime.Text != txtEndtime.Text)
-            {
-                int userId = Convert.ToInt32(Session["LoginUserId"]);
-
-                string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-                var systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString,true);
-                var archivalSetting = systemSettingDal.GetSystemSettings("TransactionArchivingRule");
-
-                var validationJson = archivalSetting?.ValidationJson;
-                TransactionArchivalValidationJson archivalSettingJson = JsonConvert.DeserializeObject<TransactionArchivalValidationJson>(validationJson);
-
-                DateTime currentDate = DateTime.Now;
-                int numberOfDays = 0;
-                int selectedTime = Convert.ToInt32(txtTransactionExceeding.Text);
-
-                // Calculate the number of days between the two dates
-                if (ddlTimeUnits.SelectedIndex == 0)
+                if (txtTransactionExceeding.Text.IsNullOrEmpty() || Convert.ToInt16(txtTransactionExceeding.Text) == 0)
                 {
-                    DateTime prevDate = currentDate.AddMonths(0 - selectedTime);
-                    numberOfDays = (currentDate - prevDate).Days;
+                    lblUpdateMessage.Text = "Archiving transaction exceeding should be greater than 0";
+
                 }
-                else if (ddlTimeUnits.SelectedIndex == 1)
+                else if (txtStarttime.Text.IsNullOrEmpty())
                 {
-                    DateTime prevDate = currentDate.AddYears(0 - selectedTime);
-                    numberOfDays = (currentDate - prevDate).Days;
+                    lblUpdateMessage.Text = "Please provide a valid Excluded start time";
+
+
+                }
+                else if (txtEndtime.Text.IsNullOrEmpty())
+                {
+                    lblUpdateMessage.Text = "Please provide a valid Excluded end time";
                 }
 
-                archivalSettingJson.TransactionalArchivalDays = numberOfDays;
-                archivalSettingJson.InactivityPeriod = Convert.ToInt16(txtTransactionExceeding.Text);
-                archivalSettingJson.TimePeriodName = ddlTimeUnits.SelectedIndex == 0 ? "Month" : "Year";
-                archivalSettingJson.ExcludedStartTime = Convert.ToDateTime(txtStarttime.Text).TimeOfDay.ToString();
-                archivalSettingJson.ExcludedEndTime = Convert.ToDateTime(txtEndtime.Text).TimeOfDay.ToString();
+                else if (txtStarttime.Text != txtEndtime.Text)
+                {
+                    int userId = Convert.ToInt32(Session["LoginUserId"]);
+
+                    string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+                    var systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString, true);
+                    var archivalSetting = systemSettingDal.GetSystemSettings("TransactionArchivingRule");
+
+                    var validationJson = archivalSetting?.ValidationJson;
+                    TransactionArchivalValidationJson archivalSettingJson = JsonConvert.DeserializeObject<TransactionArchivalValidationJson>(validationJson);
+
+                    DateTime currentDate = DateTime.Now;
+                    int numberOfDays = 0;
+                    int selectedTime = Convert.ToInt32(txtTransactionExceeding.Text);
+
+                    // Calculate the number of days between the two dates
+                    if (ddlTimeUnits.SelectedIndex == 0)
+                    {
+                        DateTime prevDate = currentDate.AddMonths(0 - selectedTime);
+                        numberOfDays = (currentDate - prevDate).Days;
+                    }
+                    else if (ddlTimeUnits.SelectedIndex == 1)
+                    {
+                        DateTime prevDate = currentDate.AddYears(0 - selectedTime);
+                        numberOfDays = (currentDate - prevDate).Days;
+                    }
+
+                    archivalSettingJson.TransactionalArchivalDays = numberOfDays;
+                    archivalSettingJson.InactivityPeriod = Convert.ToInt16(txtTransactionExceeding.Text);
+                    archivalSettingJson.TimePeriodName = ddlTimeUnits.SelectedIndex == 0 ? "Month" : "Year";
+                    archivalSettingJson.ExcludedStartTime = Convert.ToDateTime(txtStarttime.Text).TimeOfDay.ToString();
+                    archivalSettingJson.ExcludedEndTime = Convert.ToDateTime(txtEndtime.Text).TimeOfDay.ToString();
 
 
-                archivalSetting.ValidationJson = JsonConvert.SerializeObject(archivalSettingJson);
+                    archivalSetting.ValidationJson = JsonConvert.SerializeObject(archivalSettingJson);
 
-                IList<SystemSettings> settings = new List<SystemSettings>() { archivalSetting };
+                    IList<SystemSettings> settings = new List<SystemSettings>() { archivalSetting };
 
-                SystemSettingRepository repo = new SystemSettingRepository(ContainerUnity.Resolve<IRepositoryHelper>());
+                    SystemSettingRepository repo = new SystemSettingRepository(ContainerUnity.Resolve<IRepositoryHelper>());
 
-                repo.UpdateSettingsValueAsync(settings, "updated TransactionArchivingRule.", userId);
+                    repo.UpdateSettingsValueAsync(settings, "updated TransactionArchivingRule.", userId);
 
 
-                lblUpdateMessage.Text = "Player transaction archival configuration saved successfully";
-                lblUpdateMessage.ForeColor = System.Drawing.Color.Green;
+                    lblUpdateMessage.Text = "Player transaction archival configuration saved successfully";
+                    lblUpdateMessage.ForeColor = System.Drawing.Color.Green;
+                }
+                else
+
+                {
+                    lblUpdateMessage.Text = "Excluded Start and End time can not be same";
+
+                }
             }
-            else
-
+            catch (Exception ex)
             {
-                lblUpdateMessage.Text = "Excluded Start and End time can not be same";
+                lblUpdateMessage.Text = "Error, please see logs for more details";
+
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 
             }
         }
