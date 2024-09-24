@@ -3,6 +3,7 @@ using ATI.Loyalty.Common.Data2.DAL.Repositories;
 using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.DBO;
 using ATI.Loyalty.WebApp.Entity;
@@ -59,18 +60,30 @@ namespace ATI.Loyalty.WebApp
         {
 
             lblUpdateMessage.Text = string.Empty;
-            if (Convert.ToInt16(txtTransactionExceeding.Text) == 0)
+            lblUpdateMessage.ForeColor = System.Drawing.Color.Red;
+
+            if (txtTransactionExceeding.Text.IsNullOrEmpty() || Convert.ToInt16(txtTransactionExceeding.Text) == 0)
             {
-                lblUpdateMessage.Text = "Archiving transaction exceeding should be greater than 0.";
-                lblUpdateMessage.ForeColor = System.Drawing.Color.Red;
-                
+                lblUpdateMessage.Text = "Archiving transaction exceeding should be greater than 0";
+
             }
+            else if (txtStarttime.Text.IsNullOrEmpty())
+            {
+                lblUpdateMessage.Text = "Please provide a valid Excluded start time";
+
+
+            }
+            else if (txtEndtime.Text.IsNullOrEmpty())
+            {
+                lblUpdateMessage.Text = "Please provide a valid Excluded end time";
+            }
+
             else if (txtStarttime.Text != txtEndtime.Text)
             {
                 int userId = Convert.ToInt32(Session["LoginUserId"]);
 
                 string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-                var systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
+                var systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString,true);
                 var archivalSetting = systemSettingDal.GetSystemSettings("TransactionArchivingRule");
 
                 var validationJson = archivalSetting?.ValidationJson;
@@ -108,14 +121,13 @@ namespace ATI.Loyalty.WebApp
                 repo.UpdateSettingsValueAsync(settings, "updated TransactionArchivingRule.", userId);
 
 
-                lblUpdateMessage.Text = "Setting saved sucessfuly.";
+                lblUpdateMessage.Text = "Player transaction archival configuration saved successfuly";
                 lblUpdateMessage.ForeColor = System.Drawing.Color.Green;
             }
             else
 
             {
-                lblUpdateMessage.Text = "Excluded Start and End time can not be same.";
-                lblUpdateMessage.ForeColor = System.Drawing.Color.Red;
+                lblUpdateMessage.Text = "Excluded Start and End time can not be same";
 
             }
         }
