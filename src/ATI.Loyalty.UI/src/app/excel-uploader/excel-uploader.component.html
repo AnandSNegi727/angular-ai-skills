@@ -8,15 +8,9 @@
     </div>
     <div class="container">
       <span class="text" *ngIf="selectedFileName.length == 0">Drag & Drop or</span>
-      <at-file-uploader *ngIf="isRefereshUpload && selectedFileName.length == 0" id="ate-fileuploader-config"
-        [config]="fileUploaderConfig" (handleEvents)="HandleFileUploaderEvents($event)">
+      <at-file-uploader *ngIf="isRefereshUpload && selectedFileName.length == 0" id="ate-fileuploader-config" [config]="fileUploaderConfig" (handleEvents)="HandleFileUploaderEvents($event)">
       </at-file-uploader>
     </div>
     <mat-spinner class="loading-indicator" id="spinnerupload" *ngIf="isFileUploading"></mat-spinner>
   </div>
 </div>
-
-
-
-
-

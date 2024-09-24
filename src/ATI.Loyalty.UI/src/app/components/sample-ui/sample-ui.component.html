@@ -60,7 +60,7 @@
         <div class="column desk-column">
           <div class="import-main-section">
             <div class="sectionone">
-              <h4> Import Files</h4>
+              <h4 *ngIf="!showcompslip"> Import Files</h4>
             </div>
             <div class="sectiontwo">
               <app-excel-uploader [isMobileView]="false" (uploadedFile)="getUploadedFile($event)" *ngIf="!showcompslip"  ></app-excel-uploader>
