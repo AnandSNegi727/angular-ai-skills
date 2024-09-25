@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" CodeBehind="TripPropertyGroup.aspx.cs" Inherits="ATI.Loyalty.WebApp.TripPropertyGroup" %>
 
 <%@ Register Src="~/UserControls/uc_ManageTripTabs.ascx" TagPrefix="uc1" TagName="uc_ManageTripTabs" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="head" runat="server">
      <link href="Themes/custom.css" rel="stylesheet" type="text/css" />
@@ -170,4 +171,5 @@
             </div>
         </div>
     </div>
+   <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 </asp:Content>

@@ -1536,41 +1536,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         public List<MergeTransactionDetail> GetAllActiveTransactions(int count, long? propertyID, char? action, long? mergeEnquirySessionID, long? mergeActionID, string status = null)
         {
             List<MergeTransactionDetail> lstMergeTransactionDetail = new List<MergeTransactionDetail>();
-            try
-            {
-                IDataReader dataReader = _uniMergeServiceDAL.GetAllActiveTransactions(count, propertyID, action, mergeEnquirySessionID, mergeActionID, status);
-                if (dataReader != null)
-                {
-                    while (dataReader.Read())
-                    {
-                        MergeTransactionDetail transaction = new MergeTransactionDetail();
-                        transaction.Action = DataParser.GetSafeString(dataReader, ACTION, string.Empty);
-                        transaction.LongStatus = DataParser.GetSafeString(dataReader, LONG_STATUS, string.Empty);
-                        transaction.MergeActionId = DataParser.GetSafeLong(dataReader, MERGE_ACTION_ID, 0);
-                        transaction.MergeEnquirySessionId = DataParser.GetSafeLong(dataReader, MERGE_INQUIRY_SESSION_ID, 0);
-                        transaction.OutboundTransactionId = DataParser.GetSafeLong(dataReader, OUTBOUND_TRANSACTION_ID, 0);
-                        transaction.PropertyId = Convert.ToInt32(DataParser.GetSafeLong(dataReader, PROPERTY_ID, 0));
-                        transaction.ReasonComment = DataParser.GetSafeString(dataReader, REASON_COMMENT, string.Empty);
-                        transaction.SurvivorPlayerId = DataParser.GetSafeLong(dataReader, SURVIVOR_PLAYER_ID, 0);
-                        transaction.VictimPlayerId = DataParser.GetSafeLong(dataReader, VICTIM_PLAYER_ID, 0);
-                        transaction.TransactionDateTime = GetSafeDateTimeOffset(dataReader, TRANSACTION_DATE_TIME, DateTimeOffset.Now);
-                        transaction.Status = DataParser.GetSafeString(dataReader, STATUS, string.Empty);
-                        transaction.ManualRetryCount = DataParser.GetSafeByte(dataReader, MANUAL_RETRY_COUNT, 0);
-                        transaction.PropertyName = DataParser.GetSafeString(dataReader, PROPERTY_NAME, string.Empty);
-                        transaction.VictimUniversalPlayerID = DataParser.GetSafeString(dataReader, VICTIM_UNIVERSAL_PLAYER_ID, string.Empty);
-                        transaction.SurvivorUniversalPlayerID = DataParser.GetSafeString(dataReader, SURVIVOR_UNIVERSAL_PLAYER_ID, string.Empty);
-                        transaction.ActionDescription = DataParser.GetSafeString(dataReader, ACTION_DESCRIPTION, string.Empty);
-                        transaction.CreatedBy = DataParser.GetSafeString(dataReader, "CreatedBy", string.Empty);
-                        lstMergeTransactionDetail.Add(transaction);
-                    }
-
-                    dataReader.Close();
-                }
-            }
-            catch (Exception ex)
-            {
-                _logger.Error(ex.ToString());
-            }
+            lstMergeTransactionDetail = _uniMergeServiceDAL.GetAllActiveTransactions(count, propertyID, action, mergeEnquirySessionID, mergeActionID, status);       
 
             return lstMergeTransactionDetail;
         }

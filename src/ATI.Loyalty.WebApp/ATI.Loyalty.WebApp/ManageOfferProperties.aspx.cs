@@ -9,10 +9,11 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using System.Web.UI.WebControls;
 using System.Text;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManageOfferProperties : Page
+    public partial class ManageOfferProperties : BasePage
     {
         #region Variables, Properties & Objects
         private GroupPermissionInfo _objGroupPermission;
@@ -34,191 +35,193 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            #region Permissions
-            if (Session["GROUPPERMISSIONS"] != null)
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
 
-            if (Session["UserSessionData"] != null)
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
-            btnAddRecord.Enabled = _objGroupPermission.MANAGEOFFERPROPERTIES;
-            if (_objGroupPermission.VIEWOFFERPROPERTIES == false)
+
+            if (this.ValidatePageOnInitialization("VIEWOFFERPROPERTIES", "VIEW OFFER PROPERTIES", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                const string msg = "User does not have permissions to use this function";
-                ScriptManager.RegisterStartupScript(Page, GetType(), "Offer Properties", "PumaMessage('" + msg + "', 'Properties Group');", true);
-                return;
-            }
-            #endregion
+                btnAddRecord.Enabled = _objGroupPermission.MANAGEOFFERPROPERTIES;
 
-            if (!IsPostBack)
+                if (!IsPostBack)
+                {
+                    lblErrorMsg.Text = "";
+                    EnableDisableControls(false);
+                    ClearControls();
+                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                    ddlStatus.SelectedValue = "Active";
+                    ApplyListBoxFilter();
+                }
+            }
+            else
             {
                 lblErrorMsg.Text = "";
-                EnableDisableControls(false);
-                ClearControls();
-                hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                ddlStatus.SelectedValue = "Active";
-                ApplyListBoxFilter();
             }
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(Loyalty.Common.Shared.GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
         #endregion
 
         #region Custom Methods
         private void ClearControls()
-        {
-            hdnPropertyGroupID.Value = "0";
-            txtDisplayValue.Text = string.Empty;
-            txtPropertyCode.Text = string.Empty;
-            txtPropertyGroupName.Text = string.Empty;
-            chkIsActive.Checked = false;
-            txtFilter.Text = string.Empty;
-            txtFilter1.Text = string.Empty;
-            txtFilter2.Text = string.Empty;
-            lstPropertyAssign1.Items.Clear();
-            lstPropertyAssign.Items.Clear();
-            lstProperty1.Items.Clear();
-            lstPropertyAssign1.Items.Clear();
-        }
-
-        private void EnableDisableControls(bool isControlEnabled)
-        {
-            txtDisplayValue.Enabled = isControlEnabled;
-            txtPropertyCode.Enabled = isControlEnabled;
-            txtPropertyGroupName.Enabled = isControlEnabled;
-            chkIsActive.Enabled = isControlEnabled;
-
-            btnAdd.Enabled = isControlEnabled;
-            btnAddAll.Enabled = isControlEnabled;
-            btnRemoveAll.Enabled = isControlEnabled;
-            btnRemove.Enabled = isControlEnabled;
-            btnFilter1.Enabled = isControlEnabled;
-            btnFilter2.Enabled = isControlEnabled;
-            btnSave.Enabled = isControlEnabled;
-        }
-        #endregion
-
-        #region Get / Display
-
-        private void BindSideList(PropertyGroup objEntity)
-        {
-            lstPropertyGroup.DataSource = _objManager.GetPropertyGroups(objEntity, false);
-            Session["ActivePropert"] = _objManager.GetPropertyGroups(objEntity, false);
-            lstPropertyGroup.DataTextField = "Name";
-            lstPropertyGroup.DataValueField = "Id";
-            lstPropertyGroup.DataBind();
-        }
-
-        private void BindData(long id)
-        {
-            var result = _objManager.GetPropertyGroups(new PropertyGroup { Id = id }, true).SingleOrDefault();
-            if (result != null)
             {
-                txtDisplayValue.Text = result.DisplayValue;
-                txtPropertyCode.Text = result.GroupCode;
-                txtPropertyGroupName.Text = result.Name;
-                hdnPropertyGroupID.Value = Convert.ToString(id);
-                if (result.Active != null) chkIsActive.Checked = (bool)result.Active;
-                BindProperties(result.PropertyList);
+                hdnPropertyGroupID.Value = "0";
+                txtDisplayValue.Text = string.Empty;
+                txtPropertyCode.Text = string.Empty;
+                txtPropertyGroupName.Text = string.Empty;
+                chkIsActive.Checked = false;
+                txtFilter.Text = string.Empty;
+                txtFilter1.Text = string.Empty;
+                txtFilter2.Text = string.Empty;
+                lstPropertyAssign1.Items.Clear();
+                lstPropertyAssign.Items.Clear();
+                lstProperty1.Items.Clear();
+                lstPropertyAssign1.Items.Clear();
             }
-        }
 
-        private void BindProperties(List<Property> objList)
-        {
-            var source = _objPropertyManager.GetAllProperty(0);
-            if (objList.Count > 0)
+            private void EnableDisableControls(bool isControlEnabled)
             {
-                var assignPropertyType = objList;
-                if (assignPropertyType.Count > 0)
-                {
-                    if (source != null && source.Tables[0].Rows.Count > 0)
-                    {
-                        var check = source.Tables[0].AsEnumerable().Where(x => assignPropertyType.All(p2 => p2.PropertyId != x.Field<Int64>("PropertyId"))).ToList();
-                        if (check.Any())
-                            lstProperty.DataSource = check.CopyToDataTable();
-                        else
-                        {
-                            lstProperty.DataSource = check;
-                        }
+                txtDisplayValue.Enabled = isControlEnabled;
+                txtPropertyCode.Enabled = isControlEnabled;
+                txtPropertyGroupName.Enabled = isControlEnabled;
+                chkIsActive.Enabled = isControlEnabled;
 
-                        lstProperty.DataTextField = "PropertyName";
-                        lstProperty.DataValueField = "PropertyId";
-                        lstProperty.DataBind();
+                btnAdd.Enabled = isControlEnabled;
+                btnAddAll.Enabled = isControlEnabled;
+                btnRemoveAll.Enabled = isControlEnabled;
+                btnRemove.Enabled = isControlEnabled;
+                btnFilter1.Enabled = isControlEnabled;
+                btnFilter2.Enabled = isControlEnabled;
+                btnSave.Enabled = isControlEnabled;
+            }
+            #endregion
+
+            #region Get / Display
+
+            private void BindSideList(PropertyGroup objEntity)
+            {
+                lstPropertyGroup.DataSource = _objManager.GetPropertyGroups(objEntity, false);
+                Session["ActivePropert"] = _objManager.GetPropertyGroups(objEntity, false);
+                lstPropertyGroup.DataTextField = "Name";
+                lstPropertyGroup.DataValueField = "Id";
+                lstPropertyGroup.DataBind();
+            }
+
+            private void BindData(long id)
+            {
+                var result = _objManager.GetPropertyGroups(new PropertyGroup { Id = id }, true).SingleOrDefault();
+                if (result != null)
+                {
+                    txtDisplayValue.Text = result.DisplayValue;
+                    txtPropertyCode.Text = result.GroupCode;
+                    txtPropertyGroupName.Text = result.Name;
+                    hdnPropertyGroupID.Value = Convert.ToString(id);
+                    if (result.Active != null) chkIsActive.Checked = (bool)result.Active;
+                    BindProperties(result.PropertyList);
+                }
+            }
+
+            private void BindProperties(List<Property> objList)
+            {
+                var source = _objPropertyManager.GetAllProperty(0);
+                if (objList.Count > 0)
+                {
+                    var assignPropertyType = objList;
+                    if (assignPropertyType.Count > 0)
+                    {
+                        if (source != null && source.Tables[0].Rows.Count > 0)
+                        {
+                            var check = source.Tables[0].AsEnumerable().Where(x => assignPropertyType.All(p2 => p2.PropertyId != x.Field<Int64>("PropertyId"))).ToList();
+                            if (check.Any())
+                                lstProperty.DataSource = check.CopyToDataTable();
+                            else
+                            {
+                                lstProperty.DataSource = check;
+                            }
+
+                            lstProperty.DataTextField = "PropertyName";
+                            lstProperty.DataValueField = "PropertyId";
+                            lstProperty.DataBind();
+                        }
+                        lstPropertyAssign.DataSource = assignPropertyType;
+                        lstPropertyAssign.DataTextField = "PropertyName";
+                        lstPropertyAssign.DataValueField = "PropertyId";
+                        lstPropertyAssign.DataBind();
                     }
-                    lstPropertyAssign.DataSource = assignPropertyType;
-                    lstPropertyAssign.DataTextField = "PropertyName";
-                    lstPropertyAssign.DataValueField = "PropertyId";
-                    lstPropertyAssign.DataBind();
+                    else
+                    {
+                        if (source != null && source.Tables[0].Rows.Count > 0)
+                        {
+
+                            lstProperty.DataSource =
+                                source;
+                            lstProperty.DataTextField = "PropertyName";
+                            lstProperty.DataValueField = "PropertyId";
+                            lstProperty.DataBind();
+                        }
+                    }
                 }
                 else
                 {
                     if (source != null && source.Tables[0].Rows.Count > 0)
                     {
-
-                        lstProperty.DataSource =
-                            source;
+                        lstProperty.DataSource = source;
                         lstProperty.DataTextField = "PropertyName";
                         lstProperty.DataValueField = "PropertyId";
                         lstProperty.DataBind();
                     }
                 }
+
+                FilterPropertyType(null);
             }
-            else
+            #endregion
+
+            #region Save / Updated
+            protected void btnSave_OnClick(object sender, EventArgs e)
             {
-                if (source != null && source.Tables[0].Rows.Count > 0)
+                if (!string.IsNullOrEmpty(Validate()))
                 {
-                    lstProperty.DataSource = source;
-                    lstProperty.DataTextField = "PropertyName";
-                    lstProperty.DataValueField = "PropertyId";
-                    lstProperty.DataBind();
+                    lblErrorMsg.Text = Validate();
                 }
-            }
-
-            FilterPropertyType(null);
-        }
-        #endregion
-
-        #region Save / Updated
-        protected void btnSave_OnClick(object sender, EventArgs e)
-        {
-            if (!string.IsNullOrEmpty(Validate()))
-            {
-                lblErrorMsg.Text = Validate();
-            }
-            else
-            {
-                var objEntity = new PropertyGroup
+                else
                 {
-                    Id = Convert.ToInt64(hdnPropertyGroupID.Value),
-                    Name = txtPropertyGroupName.Text,
-                    DisplayValue = txtDisplayValue.Text,
-                    GroupCode = txtPropertyCode.Text,
-                    Description = txtDisplayValue.Text,
-                    Active = chkIsActive.Checked,
-                    UpdatedBy = _objSessionInfo.LoginName,
-                    UpdatedDate = DateTime.Now,
-                    CreatedBy = _objSessionInfo.LoginName,
-                    CreatedDate = DateTime.Now,
-                };
-
-                var _out = hdnPropertyGroupID.Value == "0"
-                    ? _objManager.InsertPropertyGroup(objEntity)
-                    : _objManager.UpdatePropertyGroup(objEntity);
-
-                if (_out > 0)
-                {
-                    string propertyIds = lstPropertyAssign.Items.Cast<ListItem>().Aggregate(string.Empty, (current, item) => current + (item.Value + ","));
-                    if (propertyIds != string.Empty)
+                    var objEntity = new PropertyGroup
                     {
-                        propertyIds = propertyIds.Substring(0, propertyIds.Length - 1);
-                        _objManager.InsertPropertyGroupProperty(Convert.ToInt64(_out), propertyIds);
+                        Id = Convert.ToInt64(hdnPropertyGroupID.Value),
+                        Name = txtPropertyGroupName.Text,
+                        DisplayValue = txtDisplayValue.Text,
+                        GroupCode = txtPropertyCode.Text,
+                        Description = txtDisplayValue.Text,
+                        Active = chkIsActive.Checked,
+                        UpdatedBy = _objSessionInfo.LoginName,
+                        UpdatedDate = DateTime.Now,
+                        CreatedBy = _objSessionInfo.LoginName,
+                        CreatedDate = DateTime.Now,
+                    };
+
+                    var _out = hdnPropertyGroupID.Value == "0"
+                        ? _objManager.InsertPropertyGroup(objEntity)
+                        : _objManager.UpdatePropertyGroup(objEntity);
+
+                    if (_out > 0)
+                    {
+                        string propertyIds = lstPropertyAssign.Items.Cast<ListItem>().Aggregate(string.Empty, (current, item) => current + (item.Value + ","));
+                        if (propertyIds != string.Empty)
+                        {
+                            propertyIds = propertyIds.Substring(0, propertyIds.Length - 1);
+                            _objManager.InsertPropertyGroupProperty(Convert.ToInt64(_out), propertyIds);
+                        }
+                        string message = string.Format("Record {0} successfully", (hdnPropertyGroupID.Value == "0" ? "inserted" : "updated"));
+                        ClearControls();
+                        EnableDisableControls(false);
+                        ApplyListBoxFilter();
+                        lblErrorMsg.Text = message;
                     }
-                    string message = string.Format("Record {0} successfully", (hdnPropertyGroupID.Value == "0" ? "inserted" : "updated"));
-                    ClearControls();
-                    EnableDisableControls(false);
-                    ApplyListBoxFilter();
-                    lblErrorMsg.Text = message;
                 }
             }
-        }
 
 
         private new string Validate()

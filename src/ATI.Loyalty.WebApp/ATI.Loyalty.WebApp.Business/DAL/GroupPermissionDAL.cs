@@ -410,7 +410,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "AWA_MANAGEPRIZES")
                         {
-                            ObjGroupPermissionInfo.MANAGEPRIZES = true;
+                            ObjGroupPermissionInfo.AWA_MANAGEPRIZES = true;
                         }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "AWA_PRIZEDETAILIMPORT")
                         {
@@ -1334,6 +1334,41 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEAUTHORIZEDNETWORKS") { ObjGroupPermissionInfo.MANAGEAUTHORIZEDNETWORKS = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGETRANSACTIONDETAIL") { ObjGroupPermissionInfo.MANAGETRANSACTIONDETAIL = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWSOFTWAREVERSIONS") { ObjGroupPermissionInfo.VIEWSOFTWAREVERSIONS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWALERTS") { ObjGroupPermissionInfo.VIEWALERTS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CONFIGUREENROLLMENT") { ObjGroupPermissionInfo.CONFIGUREENROLLMENT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWREPORTS") { ObjGroupPermissionInfo.VIEWREPORTS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ADJUSTBUCKETBALANCE") { ObjGroupPermissionInfo.ADJUSTBUCKETBALANCE = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ADJUSTPLAYERTIER") { ObjGroupPermissionInfo.ADJUSTPLAYERTIER = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "BALANCEEXPIRATIONFLAG") { ObjGroupPermissionInfo.BALANCEEXPIRATIONFLAG = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWBALANCES") { ObjGroupPermissionInfo.VIEWBALANCES = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ENROLLNEWPLAYER") { ObjGroupPermissionInfo.ENROLLNEWPLAYER = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEPLAYERPREFERENCE") { ObjGroupPermissionInfo.MANAGEPLAYERPREFERENCE = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITPATRONDATA") { ObjGroupPermissionInfo.EDITPATRONDATA = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "PLAYERINFOSYNC") { ObjGroupPermissionInfo.PLAYERINFOSYNC = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPPLAY") { ObjGroupPermissionInfo.VIEWPROPPLAY = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "PUSHPLAYERENROLLMT") { ObjGroupPermissionInfo.PUSHPLAYERENROLLMT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "AWA_EVENTPRIZEREDEMPTION") { ObjGroupPermissionInfo.AWA_EVENTPRIZEREDEMPTION = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWTIERHISTORY") { ObjGroupPermissionInfo.VIEWTIERHISTORY = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWBUCKET") { ObjGroupPermissionInfo.VIEWBUCKET = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWSERVICEMONITOR") { ObjGroupPermissionInfo.VIEWSERVICEMONITOR = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWHEALTHMONITOR") { ObjGroupPermissionInfo.VIEWHEALTHMONITOR = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPCONFIG") { ObjGroupPermissionInfo.VIEWPROPCONFIG = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWVARIABLEDETAILS") { ObjGroupPermissionInfo.VIEWVARIABLEDETAILS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EVENTBLOCKMANAGEMENT") { ObjGroupPermissionInfo.EVENTBLOCKMANAGEMENT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEDISCRETIONARYCOMP") { ObjGroupPermissionInfo.MANAGEDISCRETIONARYCOMP = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGECOUNTDOWN") { ObjGroupPermissionInfo.MANAGECOUNTDOWN = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEACTIVEOFFERS") { ObjGroupPermissionInfo.MANAGEACTIVEOFFERS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGECAMPAIGN") { ObjGroupPermissionInfo.MANAGECAMPAIGN = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "UPDATEOFFERSTATUS") { ObjGroupPermissionInfo.UPDATEOFFERSTATUS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CONFIGURETIEREXPIRATION") { ObjGroupPermissionInfo.CONFIGURETIEREXPIRATION = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWCCONFIGURATIONPROPERTY") { ObjGroupPermissionInfo.VIEWCCONFIGURATIONPROPERTY = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITBASEREINVESTMENT") { ObjGroupPermissionInfo.EDITBASEREINVESTMENT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGELOUNGE") { ObjGroupPermissionInfo.MANAGELOUNGE = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "RAINMAKERPROPERTYCONFIGURATIONMENU") { ObjGroupPermissionInfo.RAINMAKERPROPERTYCONFIGURATIONMENU = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "BALANCEEXPIRATIONBULKFLAG") { ObjGroupPermissionInfo.BALANCEEXPIRATIONBULKFLAG = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWEXPIRATIONRULES") { ObjGroupPermissionInfo.VIEWEXPIRATIONRULES = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITTHEOWINRANGE") { ObjGroupPermissionInfo.EDITTHEOWINRANGE = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "TRANSACTIONARCHIVECONFIGURATION") { ObjGroupPermissionInfo.TRANSACTIONARCHIVECONFIGURATION = true; }
                     }
                 }
             }
@@ -1381,7 +1416,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.CASHBACKEARNING = false;
             objGroupPermissionInfo.MANAGEPRIZES = false;
             objGroupPermissionInfo.PRIZEDETAILDEFINITION = false;
-            objGroupPermissionInfo.MANAGEPRIZES = false;
 
             objGroupPermissionInfo.AWA_PRIZEDETAILIMPORT = false;
             objGroupPermissionInfo.AWA_EVENTDEFINITION = false;
@@ -1397,6 +1431,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.AWA_RETURNPRIZE = false;
             objGroupPermissionInfo.AWA_ADJUSTINVENTORY = false;
             objGroupPermissionInfo.AWA_REPORT_EVENTREDEMPTIONHIST = false;
+            objGroupPermissionInfo.AWA_MANAGEPRIZES=false;
 
             objGroupPermissionInfo.ADDCOMMENT = false;
             objGroupPermissionInfo.ADDDEPARTMENTCOMMENT = false;
@@ -1773,6 +1808,39 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.MANAGEAUTHORIZEDNETWORKS = false;
             objGroupPermissionInfo.MANAGETRANSACTIONDETAIL = false;
             objGroupPermissionInfo.VIEWSOFTWAREVERSIONS = false;
+            objGroupPermissionInfo.VIEWALERTS = false;
+            objGroupPermissionInfo.CONFIGUREENROLLMENT = false;
+            objGroupPermissionInfo.VIEWREPORTS = false;
+            objGroupPermissionInfo.ADJUSTBUCKETBALANCE = false;
+            objGroupPermissionInfo.ADJUSTPLAYERTIER = false;
+            objGroupPermissionInfo.BALANCEEXPIRATIONFLAG = false;
+            objGroupPermissionInfo.VIEWBALANCES = false;
+            objGroupPermissionInfo.ENROLLNEWPLAYER = false;
+            objGroupPermissionInfo.EDITPATRONDATA = false;
+            objGroupPermissionInfo.MANAGEPLAYERPREFERENCE = false;
+            objGroupPermissionInfo.PLAYERINFOSYNC = false;
+            objGroupPermissionInfo.VIEWPROPPLAY = false;
+            objGroupPermissionInfo.PUSHPLAYERENROLLMT = false;
+            objGroupPermissionInfo.AWA_EVENTPRIZEREDEMPTION = false;
+            objGroupPermissionInfo.VIEWTIERHISTORY = false;
+            objGroupPermissionInfo.VIEWBUCKET = false;
+            objGroupPermissionInfo.VIEWSERVICEMONITOR = false;
+            objGroupPermissionInfo.VIEWHEALTHMONITOR = false;
+            objGroupPermissionInfo.VIEWVARIABLEDETAILS = false;
+            objGroupPermissionInfo.VIEWPROPCONFIG = false;
+            objGroupPermissionInfo.VIEWCCONFIGURATIONPROPERTY = false;
+            objGroupPermissionInfo.MANAGELOUNGE = false;
+            objGroupPermissionInfo.EDITBASEREINVESTMENT = false;
+            objGroupPermissionInfo.EVENTBLOCKMANAGEMENT = false;
+            objGroupPermissionInfo.MANAGEDISCRETIONARYCOMP = false;
+            objGroupPermissionInfo.MANAGECOUNTDOWN = false;
+            objGroupPermissionInfo.MANAGEACTIVEOFFERS = false;
+            objGroupPermissionInfo.MANAGECAMPAIGN = false;
+            objGroupPermissionInfo.UPDATEOFFERSTATUS = false;
+            objGroupPermissionInfo.CONFIGURETIEREXPIRATION = false;
+            objGroupPermissionInfo.RAINMAKERPROPERTYCONFIGURATIONMENU = false;
+            objGroupPermissionInfo.BALANCEEXPIRATIONBULKFLAG = false;
+            objGroupPermissionInfo.TRANSACTIONARCHIVECONFIGURATION = false;
         }
         #endregion
 

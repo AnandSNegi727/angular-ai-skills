@@ -7,11 +7,12 @@
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls"
     TagPrefix="ig" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="ConfigTiersSlice" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
     <asp:HiddenField ID="hdnPrivateDelete" runat="server" />
-    <asp:HiddenField ID="hdnNonPrivateDelPermission" runat="server" />       
-     <!-- Bootstrap 4 -->
+    <asp:HiddenField ID="hdnNonPrivateDelPermission" runat="server" />
+    <!-- Bootstrap 4 -->
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 
     <script language="javascript" type="text/javascript">
@@ -24,28 +25,27 @@
             $("#divAuthenticationPopup").modal({ backdrop: 'static', keyboard: false });
         }
 
-        
+
         function HideModelPopUp(divId) {
             parent.hideModalPopup(divId);
         }
 
-        
+
 
         function reloadConfigOffer() {
             window.location.reload();
         }
 
         function wdgOffer_RowSelectionChanged(webDataGrid, evntArgs) {
-            
+
             var column = evntArgs.getSelectedRows().getItem(0).get_cell(5).get_element().innerText;
-            var objPermission = $('#<%=hdnPrivateDelete.ClientID %>').val(); 
+            var objPermission = $('#<%=hdnPrivateDelete.ClientID %>').val();
             var objNonPrivatePermission = $('#<%=hdnNonPrivateDelPermission.ClientID %>').val();
 
             if (column.toUpperCase() == "Y" && objPermission.toUpperCase() == "N") {
                 $('#<%=btnVoidOffer.ClientID%>').prop('disabled', true);
             }
-            else if (column.toUpperCase() == "N" && objNonPrivatePermission.toUpperCase() == "N")
-            {
+            else if (column.toUpperCase() == "N" && objNonPrivatePermission.toUpperCase() == "N") {
                 $('#<%=btnVoidOffer.ClientID%>').prop('disabled', true);
             }
             else { $('#<%=btnVoidOffer.ClientID%>').prop('disabled', false); }
@@ -109,11 +109,11 @@
             border: none;
             font-weight: bold;
         }
-        
-        .dialog_button:hover {
+
+            .dialog_button:hover {
                 color: skyblue;
                 border: none;
-        }
+            }
     </style>
 
     <div class="row">
@@ -164,10 +164,10 @@
                                             Width="20%">
                                             <Header Text="<%$Resources:TO_HEADER %>"></Header>
                                         </ig:BoundDataField>
-                                         <ig:TemplateDataField Key="IsPrivate" Width="10%">
+                                        <ig:TemplateDataField Key="IsPrivate" Width="10%">
                                             <Header Text="<%$Resources:PRIVATE_COLUMN_HEADER %>"></Header>
-                                            <ItemTemplate>   
-                                                <asp:Label runat="server" ID="lblPrivate" Text='<%#Eval("IsPrivate").ToString()=="True" ? "Y" : "N"%>'></asp:Label>                                                                                        
+                                            <ItemTemplate>
+                                                <asp:Label runat="server" ID="lblPrivate" Text='<%#Eval("IsPrivate").ToString()=="True" ? "Y" : "N"%>'></asp:Label>
                                             </ItemTemplate>
                                         </ig:TemplateDataField>
                                     </Columns>
@@ -223,12 +223,12 @@
                                 <div class="ig-dialog">
                                     <ig:WebDialogWindow ID="wdwOfferDetail" runat="server" Height="380px" Modal="True"
                                         Width="600px" WindowState="Hidden" InitialLocation="Centered" CssClass="dialog_window">
-                                         <RoundedCorners BodyEdgeBottomCssClass="displayNone" BodyCornerBottomLeftCssClass="displayNone"
-                                                                            BodyCornerBottomRightCssClass="displayNone" BodyCornerTopLeftCssClass="displayNone"
-                                                                            BodyCornerTopRightCssClass="displayNone" BodyEdgeLeftCssClass="displayNone" BodyEdgeRightCssClass="displayNone"
-                                                                            BodyEdgeTopCssClass="displayNone" HeaderContentCssClass="cancel_title" HeaderCornerLeftCssClass="cancel_title"
-                                                                            HeaderCornerRightCssClass="cancel_title" />
-             
+                                        <RoundedCorners BodyEdgeBottomCssClass="displayNone" BodyCornerBottomLeftCssClass="displayNone"
+                                            BodyCornerBottomRightCssClass="displayNone" BodyCornerTopLeftCssClass="displayNone"
+                                            BodyCornerTopRightCssClass="displayNone" BodyEdgeLeftCssClass="displayNone" BodyEdgeRightCssClass="displayNone"
+                                            BodyEdgeTopCssClass="displayNone" HeaderContentCssClass="cancel_title" HeaderCornerLeftCssClass="cancel_title"
+                                            HeaderCornerRightCssClass="cancel_title" />
+
                                         <ContentPane>
                                             <Template>
                                                 <table border="0" cellpadding="5" cellspacing="5" width="560px" style="margin: 5px;">
@@ -265,7 +265,7 @@
                                                             <input type="text" value="<% =Offer[7] %>" readonly="readonly" />
                                                         </td>
                                                     </tr>
-                                                    <tr>                                                     
+                                                    <tr>
                                                         <td>
                                                             <asp:Label ID="lblAvailableAmount" Text="<%$Resources:AVAILABLE_AMOUNT %>" runat="server"></asp:Label>
                                                         </td>
@@ -282,13 +282,13 @@
 
                                                     <tr runat="server" id="trPrivate">
                                                         <td>
-                                                            <asp:Label  ID="lblPrivate" Text="<%$Resources:PRIVATE_COLUMN_HEADER %>" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblPrivate" Text="<%$Resources:PRIVATE_COLUMN_HEADER %>" runat="server"></asp:Label>
                                                         </td>
-                                                        <td>                                                            
+                                                        <td>
                                                             <asp:TextBox ID="txtPrivate" ReadOnly="true" runat="server"></asp:TextBox>
                                                         </td>
-                                                        
-                                                    </tr>                                                  
+
+                                                    </tr>
                                                     <tr>
                                                         <td>
                                                             <asp:Label ID="Label2" Text="<%$Resources:PROPERTY %>" runat="server"></asp:Label>
@@ -296,7 +296,7 @@
                                                         <td colspan="3">
                                                             <textarea cols="51" rows="5" style="width: 420px;" readonly="readonly"><% =Offer[18] %></textarea>
                                                         </td>
-                                                    </tr>                                         
+                                                    </tr>
                                                     <tr>
                                                         <td>
                                                             <asp:Label ID="lblMemo" Text="<%$Resources:MEMO %>" runat="server"></asp:Label>
@@ -372,7 +372,7 @@
                                                     <div class="modal-footer">
                                                         <div class="row pt-2">
                                                             <div class="col-12">
-                                                                <asp:Button ID="btnPopupCancel" CssClass="btn btn-sm btn-secondary" runat="server" OnClientClick = "reloadConfigOffer();" Text="Cancel" />
+                                                                <asp:Button ID="btnPopupCancel" CssClass="btn btn-sm btn-secondary" runat="server" OnClientClick="reloadConfigOffer();" Text="Cancel" />
                                                                 <asp:Button ID="btnPopupOK" CssClass="btn btn-sm btn-info" runat="server" OnClick="btnPopupOK_Click" Text="Submit" />
                                                             </div>
                                                         </div>
@@ -405,6 +405,7 @@
             </div>
         </div>
     </div>
+    <uc:Message runat="server" ID="CommonPopup" OnCancel="CommonPopup_Cancel" Visible="false" />
 
 
 

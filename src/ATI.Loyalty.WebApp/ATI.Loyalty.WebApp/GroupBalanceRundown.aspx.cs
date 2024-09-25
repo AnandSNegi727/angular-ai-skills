@@ -1088,11 +1088,11 @@ namespace ATI.Loyalty.WebApp
                 long playerId = _objManager.GetPlayerId(hdnUniversalPlayerId.Value);
                 decimal compValue = 0;
 
-                bool isGroupSuccess = true; string groupmessage = string.Empty;
                 long.TryParse(hdnVoidTransactionId.Value, out long GroupTransactionId);
                 decimal.TryParse(hdnVoidCompValue.Value, out compValue);
                 bool.TryParse(hdnNonComp.Value, out bool isNonComp);
                 long.TryParse(ddlReason.SelectedValue, out long reasonId);
+                List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
 
                 var groupvoidComp = new CompIssueReversal()
                 {
@@ -1110,7 +1110,8 @@ namespace ATI.Loyalty.WebApp
                     GroupTranReversal = true
                 };
 
-                (bool isSuccess, string message, _) = BucketApiHandler.ApiAccess.VoidComp(groupvoidComp);
+
+                voidRequest.Add(groupvoidComp);
 
 
                 if (_transactionID > 0)
@@ -1129,16 +1130,19 @@ namespace ATI.Loyalty.WebApp
                         Comments = TxtAuthComment.Text.Trim(),
                         TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem,
                     };
+                    voidRequest.Add(voidcomp);
 
-                    (isGroupSuccess, groupmessage, _) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
                 }
-                if (isSuccess && isGroupSuccess)
+
+                (bool isSuccess, string message, _) = BucketApiHandler.ApiAccess.VoidComp(playerId, voidRequest);
+
+                if (isSuccess )
                 {
                     ShowAlert(isNonComp ? string.Format(Localize("MSG_NON_COMP_VOID_SUCCESS"), hdnUniversalPlayerId.Value) : string.Format(Localize("MSG_COMP_VOID_SUCCESS"), hdnUniversalPlayerId.Value), isSuccess, true, isNonComp);
                 }
                 else
                 {
-                    lblVoidError.Text = message.IsNullOrEmpty() ? groupmessage : message;
+                    lblVoidError.Text = message;
                     btnVoidOK.Enabled = true;
                 }
 

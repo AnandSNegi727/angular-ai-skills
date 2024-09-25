@@ -635,27 +635,17 @@ namespace ATI.Loyalty.WebApp.Business
 		/// <param name="ln_PropertyId">The ln property identifier.</param>
 		/// <param name="int_recordCount">The int record count.</param>
 		/// <returns></returns>
-		public static DataSet PlayerAlphaFind(string str_UniversalPlayerID, string str_FirstName, string str_MiddleName,
-			string str_LastName, string str_FullName, string str_City, string str_State, DateTime dt_DateofBirth, long ln_PropertyId, string str_email, string str_phone, string str_InHouse, int int_recordCount, DateTime clientDate, bool str_isArchived)
-		{
-			if (!string.IsNullOrEmpty(str_FirstName) && str_FirstName.Contains("€"))
-				str_FirstName = Regex.Replace(str_FirstName, @"(€)", ",");
-			if (!string.IsNullOrEmpty(str_LastName) && str_LastName.Contains("€"))
-				str_LastName = Regex.Replace(str_LastName, @"(€)", ",");
+		public static DataSet PlayerAlphaFind(string str_UniversalPlayerID, string str_FullName, string str_City, string str_State, 
+            DateTime dt_DateofBirth, long ln_PropertyId, string str_email, string str_phone, string str_InHouse, int int_recordCount, DateTime clientDate, bool str_isArchived)
+		{			
 			DataSet ds = new DataSet();
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
 			Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-			DbCommand dbCommand = db.GetStoredProcCommand("PUMA_PlayerAlphaFind");
+			DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayersSearch_sel");
 			if (str_UniversalPlayerID != "")
-				db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, str_UniversalPlayerID);
-			if (str_FirstName != "")
-				db.AddInParameter(dbCommand, "@FirstName", DbType.String, str_FirstName);
-			if (str_MiddleName != "")
-				db.AddInParameter(dbCommand, "@MiddleName", DbType.String, str_MiddleName);
-			if (str_LastName != "")
-				db.AddInParameter(dbCommand, "@LastName", DbType.String, str_LastName);
+				db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, str_UniversalPlayerID);			
 			if(str_FullName != "")
-				db.AddInParameter(dbCommand, "@FullName", DbType.String, str_FullName);
+				db.AddInParameter(dbCommand, "@Name", DbType.String, str_FullName);
 			if (str_City != "")
 				db.AddInParameter(dbCommand, "@City", DbType.String, str_City);
 			if (str_State != "")
@@ -672,7 +662,7 @@ namespace ATI.Loyalty.WebApp.Business
 				db.AddInParameter(dbCommand, "@IsInHousePlayer", DbType.String, str_InHouse);
 			if (int_recordCount != 0)
 				db.AddInParameter(dbCommand, "@recordCount", DbType.Int32, int_recordCount);
-
+            
 			db.AddInParameter(dbCommand, "@IsArchived", DbType.String, str_isArchived);
 
 			db.AddInParameter(dbCommand, "@Date", DbType.DateTime, clientDate);

@@ -7,10 +7,12 @@ using System.Web.UI;
 using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.GridControls;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManageOfferPrograms : System.Web.UI.Page
+    public partial class ManageOfferPrograms :BasePage
     {
         #region Variables, Properties & Objects
         private GroupPermissionInfo _objGroupPermission;
@@ -29,31 +31,36 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             #region Permissions
-            if (Session["GROUPPERMISSIONS"] != null)
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-
-            if (Session["UserSessionData"] != null)
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
-
-            btnAddType.Enabled = _objGroupPermission.MANAGEOFFERPROGRAMS;
-            btnSave.Enabled = _objGroupPermission.MANAGEOFFERPROGRAMS;
-
-            if (_objGroupPermission.VIEWOFFERPROGRAMS == false)
+           
+            if (this.ValidatePageOnInitialization("VIEWOFFERPROGRAMS", "VIEW OFFER PROGRAMS", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                msg1.Value = "User does not have permissions to use this function";
-                return;
-            }
-            #endregion
 
-            if (!IsPostBack)
-            {
-                ClearControls();
-                EnableDisableControls(false);
-                hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                ddlStatus.SelectedValue = ActiveFilter.Active.ToString();
-                ApplyListBoxFilter();
+                btnAddType.Enabled = _objGroupPermission.MANAGEOFFERPROGRAMS;
+                btnSave.Enabled = _objGroupPermission.MANAGEOFFERPROGRAMS;
+
+                if (_objGroupPermission.VIEWOFFERPROGRAMS == false)
+                {
+                    msg1.Value = "User does not have permissions to use this function";
+                    return;
+                }
+                #endregion
+
+                if (!IsPostBack)
+                {
+                    ClearControls();
+                    EnableDisableControls(false);
+                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                    ddlStatus.SelectedValue = ActiveFilter.Active.ToString();
+                    ApplyListBoxFilter();
+                }
             }
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
         #endregion
 
         #region Custom Methods

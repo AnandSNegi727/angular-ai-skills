@@ -9,6 +9,8 @@
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls"
     TagPrefix="ig" %>
 <%@ Register TagPrefix="ig" Namespace="Infragistics.Web.UI.LayoutControls" Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script src="JS/CODE39.js" type="text/javascript"></script>
     <script src="JS/JsBarcode.js" type="text/javascript"></script>
@@ -25,30 +27,30 @@
             background: none !important;
         }
 
-       .modal.fade #dvVPrint {
-            height: 580px !important;  
-        }     
+        .modal.fade #dvVPrint {
+            height: 580px !important;
+        }
     </style>
     <script type="text/javascript">
         var popupNames = new Array();
         var popupMessages = new Array();
         var nextIndex = 0, backIndex = 0;
-        function PopDialog(id, prizeId, eventId, eventPrizeDetailId) {           
+        function PopDialog(id, prizeId, eventId, eventPrizeDetailId) {
             if (prizeId != '0' && id != '#dialogPrintVoucher') {
-                ShowPrizePreview( prizeId, eventId, eventPrizeDetailId);
+                ShowPrizePreview(prizeId, eventId, eventPrizeDetailId);
             }
             else if (id == '#dialogSplitPopUp') {
                 ShowSplitValuePopup();
-            }           
-            else if (id == '#dialogDropShipAddress') {               
+            }
+            else if (id == '#dialogDropShipAddress') {
                 EnableDisableShipForm();
                 ShowShippingAddressPopup();
             }
-            else if (id == '#dialogPrintVoucher') {   
+            else if (id == '#dialogPrintVoucher') {
                 _defSet = 240;
                 $('#ifrmVoucherPrint').attr('src', 'AwardVoucherPrint.aspx?voucherId=' + prizeId + '&prizeRedemptionDetailId=' + eventId);
                 ShowVoucherPopup();
-            }           
+            }
         }
 
         function dismissPop() {
@@ -148,7 +150,7 @@
                 $("#<%=hidBarCode.ClientID %>").val($("#<%=imgBarcode.ClientID %>").attr('src'));
                 $("#<%=imgBarcode.ClientID %>").hide();
             }
-        });       
+        });
 
         function ShowProgress() {
             var spinner = document.getElementById("page-spinner");
@@ -280,9 +282,9 @@
 
                                                     </div>
                                                     <div class="col-3 col-md-3 text-right" id="aShowBucketBalance" runat="server" visible="false">
-                                                         <a href="javascript:void(0);" style="color: white" onclick="showModelPopup('Bucket Balances Popup', 'ViewBucketBalances_Popup.aspx?Child=179&PlayerId=<%:PlayerId %>','','','','460px')"  class="btn btn-info">
-															<%= Localize("VIEW_PLAYER_BALANCE") %>
-														</a>
+                                                        <a href="javascript:void(0);" style="color: white" onclick="showModelPopup('Bucket Balances Popup', 'ViewBucketBalances_Popup.aspx?Child=179&PlayerId=<%:PlayerId %>','','','','460px')" class="btn btn-info">
+                                                            <%= Localize("VIEW_PLAYER_BALANCE") %>
+                                                        </a>
                                                     </div>
                                                 </div>
                                             </asp:Panel>
@@ -295,114 +297,114 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                           
+
                                             <asp:Panel runat="server" ID="pnlRedeemDetail" Visible="false">
-                                                        <div class="row">
-                                                            <div class="col text-right">
-                                                                <div class="form-group">
-                                                                    <asp:Image ID="imgBarcode" runat="server" />
-                                                                    <asp:HiddenField ID="hidBarCode" runat="server" />
-                                                                    <asp:Button ID="imgbtnPrintRedeemDetailPDF" Text="<%$Resources:PRINT_PDF %>" Visible="False" CssClass="btn btn-sm btn-secondary"
-                                                                        runat="server" OnClientClick="javascript:window.print();return false;" />
-                                                                    <asp:Button ID="btnPrintShopping" Text="<%$Resources:PRINT_SHOPPING_LIST %>" Visible="true"
-                                                                        CssClass="btn btn-sm btn-secondary" runat="server" OnClick="btnPrintShopping_OnClick" />
-                                                                </div>
+                                                <div class="row">
+                                                    <div class="col text-right">
+                                                        <div class="form-group">
+                                                            <asp:Image ID="imgBarcode" runat="server" />
+                                                            <asp:HiddenField ID="hidBarCode" runat="server" />
+                                                            <asp:Button ID="imgbtnPrintRedeemDetailPDF" Text="<%$Resources:PRINT_PDF %>" Visible="False" CssClass="btn btn-sm btn-secondary"
+                                                                runat="server" OnClientClick="javascript:window.print();return false;" />
+                                                            <asp:Button ID="btnPrintShopping" Text="<%$Resources:PRINT_SHOPPING_LIST %>" Visible="true"
+                                                                CssClass="btn btn-sm btn-secondary" runat="server" OnClick="btnPrintShopping_OnClick" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+
+                                                <asp:Panel runat="server" ID="pnlRedeemDetailRight">
+
+                                                    <div class="row">
+                                                        <div class="col-12 col-md-12">
+                                                            <div id="EventDiv" class="table-responsive p-0 gridview">
+                                                                <asp:GridView runat="server" ID="grdRedeemDetail" CssClass="table table-head-fixed text-nowrap" AutoGenerateColumns="False"
+                                                                    OnRowDataBound="grdRedeemDetail_OnRowDataBound" ShowHeader="True" GridLines="None"
+                                                                    DataKeyNames="EventDefinitionPrizeID,PrizeInventoryID,BucketViewID,PrizeValue,SplitCount,CanSplit,FullfillmentCode"
+                                                                    CellSpacing="1">
+                                                                    <Columns>
+                                                                        <asp:TemplateField>
+                                                                            <ItemTemplate>
+                                                                                <div class="row">
+                                                                                    <div class="col-4">
+                                                                                        <div class="form-group">
+                                                                                            <asp:Label ID="txtPrizeName" Wrap="True" ReadOnly="True" runat="server" Text='<%# Bind("PrizeName") %>'></asp:Label>
+                                                                                            <asp:HiddenField runat="server" ID="hdnPrizeName" Value='<%# Bind("PrizeName") %>' />
+                                                                                        </div>
+
+                                                                                    </div>
+                                                                                    <div class="col-2">
+                                                                                        <div class="form-group">
+                                                                                            <asp:Label ID="txtFulfillmentCode" ReadOnly="True" runat="server" Text='<%# Bind("FullfillmentCode") %>'></asp:Label>
+                                                                                            <asp:HiddenField runat="server" ID="hdnFulfillmentCode" Value='<%# Bind("FullfillmentCode") %>' />
+                                                                                        </div>
+
+                                                                                    </div>
+                                                                                    <div class="col-1">
+                                                                                        <div class="form-group">
+                                                                                            <asp:TextBox ID="txtQuantity" CssClass="form-control" Text="0" AutoPostBack="true" OnTextChanged="txtQuantity_TextChanged" onkeypress="return (event.charCode == 8 || event.charCode == 0) ? null : (event.charCode == 45 || (event.charCode >= 48 && event.charCode <= 57))"
+                                                                                                runat="server"></asp:TextBox>
+                                                                                            <asp:HiddenField runat="server" ID="hidNoCharge" Value="0" />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="col-2">
+                                                                                        <div class="form-group">
+                                                                                            <asp:TextBox ID="txtCost" runat="server" ReadOnly="true" Text='<%# Bind("RequiredCost", "{0:F2}") %>'
+                                                                                                CssClass="form-control"></asp:TextBox>
+                                                                                            <asp:HiddenField runat="server" ID="hidCost" Value='<%# Bind("RequiredCost") %>' />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="col-3">
+                                                                                        <asp:DropDownList ID="ddlBucketView" Enabled="False" runat="server" CssClass="form-control">
+                                                                                        </asp:DropDownList>
+                                                                                        <asp:HiddenField runat="server" ID="hdnFactor" Value="1" />
+                                                                                        <asp:HiddenField runat="server" ID="hdnBukctViewID" Value='<%# Bind("BucketViewID") %>' />
+                                                                                        <asp:HiddenField runat="server" ID="hdnPinValidate" Value='<%# Bind("PinValidate") %>' />
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div>
+                                                                                    <div class="row">
+                                                                                        <div class=" col form-group text-right">
+                                                                                            <asp:Button ID="imgBtnShippingCost" runat="server" OnClick="imgBtn_OnClick" OnLoad="imgBtn_OnLoad"
+                                                                                                OnClientClick="ResetControls('#dialogDropShipAddress')" CssClass="btn btn-sm btn-secondary"
+                                                                                                Text="<%$Resources:ENTER_SHIP_ADDRESS %>" />
+                                                                                            <asp:Button ID="imgBtnSplitBox" runat="server" OnLoad="imgBtn_OnLoad" OnClick="imgBtn_OnClick"
+                                                                                                OnClientClick="ResetControls('#dialogSplitPopUp');" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:SPLIT %>" />
+                                                                                            <asp:Button ID="imgBtnNoCharge" runat="server" OnLoad="imgBtn_OnLoad" CssClass="btn btn-sm btn-secondary"
+                                                                                                Text="Charge" OnClick="imgBtn_OnClick" />
+                                                                                            <asp:Button ID="imgPopPrizeDefinition" runat="server" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:VIEW %>"
+                                                                                                OnClientClick='<%# string.Format("ShowPrizePreview({0},{1},{2});return false;",HttpUtility.UrlEncode(Eval("PrizeInventoryID").ToString()),HttpUtility.UrlEncode(Eval("EventID").ToString()),HttpUtility.UrlEncode(Eval("EventDefinitionPrizeID").ToString())) %>' />
+
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                            </ItemTemplate>
+                                                                            <HeaderTemplate>
+                                                                                <div class="row">
+                                                                                    <div class="col-4">
+                                                                                        <asp:Label ID="txtPrizeName1" Wrap="True" ReadOnly="True" runat="server" Text='Prize'></asp:Label>
+                                                                                    </div>
+                                                                                    <div class="col-2"><%= Localize("GRD_STATUS") %></div>
+                                                                                    <div class="col-1"><%= Localize("GRD_QTY") %></div>
+                                                                                    <div class="col-2"><%= Localize("GRD_COST") %></div>
+                                                                                    <div class="col-3"><%= Localize("GRD_REDEEM_USING") %></div>
+                                                                                </div>
+
+
+                                                                            </HeaderTemplate>
+                                                                        </asp:TemplateField>
+                                                                    </Columns>
+                                                                </asp:GridView>
+
                                                             </div>
                                                         </div>
+                                                    </div>
 
+                                                </asp:Panel>
 
-
-                                                        <asp:Panel runat="server" ID="pnlRedeemDetailRight">
-
-                                                            <div class="row">
-                                                                <div class="col-12 col-md-12">
-                                                                    <div id="EventDiv" class="table-responsive p-0 gridview">
-                                                                        <asp:GridView runat="server" ID="grdRedeemDetail" CssClass="table table-head-fixed text-nowrap" AutoGenerateColumns="False"
-                                                                            OnRowDataBound="grdRedeemDetail_OnRowDataBound" ShowHeader="True" GridLines="None"
-                                                                            DataKeyNames="EventDefinitionPrizeID,PrizeInventoryID,BucketViewID,PrizeValue,SplitCount,CanSplit,FullfillmentCode"
-                                                                            CellSpacing="1">
-                                                                            <Columns>
-                                                                                <asp:TemplateField>
-                                                                                    <ItemTemplate>
-                                                                                        <div class="row">
-                                                                                            <div class="col-4">
-                                                                                                <div class="form-group">
-                                                                                                    <asp:Label ID="txtPrizeName" Wrap="True" ReadOnly="True" runat="server" Text='<%# Bind("PrizeName") %>'></asp:Label>
-                                                                                                    <asp:HiddenField runat="server" ID="hdnPrizeName" Value='<%# Bind("PrizeName") %>' />
-                                                                                                </div>
-
-                                                                                            </div>
-                                                                                            <div class="col-2">
-                                                                                                <div class="form-group">
-                                                                                                    <asp:Label ID="txtFulfillmentCode" ReadOnly="True" runat="server" Text='<%# Bind("FullfillmentCode") %>'></asp:Label>
-                                                                                                    <asp:HiddenField runat="server" ID="hdnFulfillmentCode" Value='<%# Bind("FullfillmentCode") %>' />
-                                                                                                </div>
-
-                                                                                            </div>
-                                                                                            <div class="col-1">
-                                                                                                <div class="form-group">
-                                                                                                    <asp:TextBox ID="txtQuantity" CssClass="form-control" Text="0" AutoPostBack="true" OnTextChanged="txtQuantity_TextChanged" onkeypress="return (event.charCode == 8 || event.charCode == 0) ? null : (event.charCode == 45 || (event.charCode >= 48 && event.charCode <= 57))"
-                                                                                                        runat="server"></asp:TextBox>
-                                                                                                    <asp:HiddenField runat="server" ID="hidNoCharge" Value="0" />
-                                                                                                </div>
-                                                                                            </div>
-                                                                                            <div class="col-2">
-                                                                                                <div class="form-group">
-                                                                                                    <asp:TextBox ID="txtCost" runat="server" ReadOnly="true" Text='<%# Bind("RequiredCost", "{0:F2}") %>'
-                                                                                                        CssClass="form-control"></asp:TextBox>
-                                                                                                    <asp:HiddenField runat="server" ID="hidCost" Value='<%# Bind("RequiredCost") %>' />
-                                                                                                </div>
-                                                                                            </div>
-                                                                                            <div class="col-3">
-                                                                                                <asp:DropDownList ID="ddlBucketView" Enabled="False" runat="server" CssClass="form-control">
-                                                                                                </asp:DropDownList>
-                                                                                                <asp:HiddenField runat="server" ID="hdnFactor" Value="1" />
-                                                                                                <asp:HiddenField runat="server" ID="hdnBukctViewID" Value='<%# Bind("BucketViewID") %>' />
-                                                                                                <asp:HiddenField runat="server" ID="hdnPinValidate" Value='<%# Bind("PinValidate") %>' />
-                                                                                            </div>
-                                                                                        </div>
-                                                                                        <div>
-                                                                                            <div class="row">
-                                                                                                <div class=" col form-group text-right">
-                                                                                                    <asp:Button ID="imgBtnShippingCost" runat="server" OnClick="imgBtn_OnClick" OnLoad="imgBtn_OnLoad"
-                                                                                                        OnClientClick="ResetControls('#dialogDropShipAddress')" CssClass="btn btn-sm btn-secondary"
-                                                                                                        Text="<%$Resources:ENTER_SHIP_ADDRESS %>" />
-                                                                                                    <asp:Button ID="imgBtnSplitBox" runat="server" OnLoad="imgBtn_OnLoad" OnClick="imgBtn_OnClick"
-                                                                                                        OnClientClick="ResetControls('#dialogSplitPopUp');" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:SPLIT %>" />
-                                                                                                    <asp:Button ID="imgBtnNoCharge" runat="server" OnLoad="imgBtn_OnLoad" CssClass="btn btn-sm btn-secondary"
-                                                                                                        Text="Charge" OnClick="imgBtn_OnClick" />
-                                                                                                    <asp:Button ID="imgPopPrizeDefinition" runat="server" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:VIEW %>"
-                                                                                                        OnClientClick='<%# string.Format("ShowPrizePreview({0},{1},{2});return false;",HttpUtility.UrlEncode(Eval("PrizeInventoryID").ToString()),HttpUtility.UrlEncode(Eval("EventID").ToString()),HttpUtility.UrlEncode(Eval("EventDefinitionPrizeID").ToString())) %>' />
-
-                                                                                                </div>
-                                                                                            </div>
-                                                                                        </div>
-
-                                                                                    </ItemTemplate>
-                                                                                    <HeaderTemplate>
-                                                                                        <div class="row">
-                                                                                            <div class="col-4">
-                                                                                                <asp:Label ID="txtPrizeName1" Wrap="True" ReadOnly="True" runat="server" Text='Prize'></asp:Label>
-                                                                                            </div>
-                                                                                            <div class="col-2"><%= Localize("GRD_STATUS") %></div>
-                                                                                            <div class="col-1"><%= Localize("GRD_QTY") %></div>
-                                                                                            <div class="col-2"><%= Localize("GRD_COST") %></div>
-                                                                                            <div class="col-3"><%= Localize("GRD_REDEEM_USING") %></div>
-                                                                                        </div>
-
-
-                                                                                    </HeaderTemplate>
-                                                                                </asp:TemplateField>
-                                                                            </Columns>
-                                                                        </asp:GridView>
-
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-                                                        </asp:Panel>
-
-                                                    </asp:Panel>
+                                            </asp:Panel>
                                         </div>
                                         <div class="card-footer">
                                             <asp:Panel ID="pnlRedeemBtn" runat="server" Visible="false">
@@ -432,7 +434,7 @@
 
                                                 </div>
                                             </asp:Panel>
-                                        </div>                                        
+                                        </div>
                                     </div>
 
                                 </div>
@@ -476,7 +478,7 @@
                                                         <asp:BoundField DataField="PrizeRedemptionDetailID" HeaderStyle-CssClass="hideGridColumn" ItemStyle-CssClass="hideGridColumn" />
                                                         <asp:BoundField DataField="TemplateType" HeaderStyle-CssClass="hideGridColumn" ItemStyle-CssClass="hideGridColumn" />
                                                         <asp:TemplateField>
-                                                            <ItemTemplate>                                                            
+                                                            <ItemTemplate>
                                                                 <asp:LinkButton ID="lnkPrint" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:PRINT_TEXT %>" runat="server" OnClick="btnPrint_Click"></asp:LinkButton>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
@@ -572,7 +574,7 @@
                                                             CssClass="btn btn-sm btn-secondary" OnClientClick="SplitValuePopup();" />
 
                                                         <asp:Button ID="btnSplitValueSave" runat="server" Text="<%$Resources:SAVE %>" OnCommand="btnSplitValueSave_OnCommand" Width="70px"
-                                                            CssClass="btn btn-sm btn-info" OnClientClick="this.disabled='true';" UseSubmitBehavior="false"/>
+                                                            CssClass="btn btn-sm btn-info" OnClientClick="this.disabled='true';" UseSubmitBehavior="false" />
 
                                                     </div>
                                                 </div>
@@ -603,7 +605,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <iframe id="ifrmVoucherPrint" frameborder="0" scrolling="no" style="width:100%;height:100%; border:0;"></iframe>
+                            <iframe id="ifrmVoucherPrint" frameborder="0" scrolling="no" style="width: 100%; height: 100%; border: 0;"></iframe>
                         </div>
                         <div class="modal-footer">
                             <div class="row col form-group text-right">
@@ -619,60 +621,60 @@
                 <div class="modal-dialog modal-lg">
                     <div class="modal-content">
                         <div class="modal-header alert-info">
-                            <h4 class="modal-title"> <%= Globalize("Authorization")%> </h4>
+                            <h4 class="modal-title"><%= Globalize("Authorization")%> </h4>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="CloseAuthorizationPopup();">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
-                         <asp:UpdatePanel ID="updAuthorizationPopup" runat="server" UpdateMode="Conditional">
+                        <asp:UpdatePanel ID="updAuthorizationPopup" runat="server" UpdateMode="Conditional">
                             <ContentTemplate>
-                                  <div class="modal-body">
-                            <div class="row">
-                                <div class="col text-center">
-                                    <asp:Label ID="lblError" runat="server" ForeColor="Red"></asp:Label>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col text-center">
+                                            <asp:Label ID="lblError" runat="server" ForeColor="Red"></asp:Label>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="dvPassword" runat="server" style="height: 45px">
+                                        <div class="col">
+                                            <strong><%= Localize("PASSWORD") %></strong>
+                                        </div>
+                                        <div class="col">
+                                            <asp:TextBox ID="TxtAuthorisationPwd" runat="server" TextMode="Password" CssClass="form-control"></asp:TextBox>
+                                        </div>
+                                        <div class="col">
+                                            <asp:Label ID="PasswordRequired" runat="server" ForeColor="Red"><%= Localize("REQUIRED") %></asp:Label>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="dvReason" runat="server" style="height: 45px">
+                                        <div class="col">
+                                            <strong><%= Localize("REASON") %></strong>
+                                        </div>
+                                        <div class="col">
+                                            <asp:DropDownList ID="ddlReason" runat="server" Height="40" DataTextField="Reason" CssClass="form-control"
+                                                DataValueField="ID">
+                                            </asp:DropDownList>
+                                        </div>
+                                        <div class="col">
+                                            <asp:Label ID="ReasonRequired" runat="server" ForeColor="Red"><%= Localize("REQUIRED") %></asp:Label>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="dvComment" runat="server">
+                                        <div class="col">
+                                            <strong><%= Localize("COMMENT") %></strong>
+                                        </div>
+                                        <div class="col">
+                                            <asp:TextBox ID="TxtAuthComment" runat="server" TextMode="MultiLine"
+                                                CssClass="form-control"></asp:TextBox>
+                                        </div>
+                                        <div class="col">
+                                            <asp:Label ID="CommentRequired" runat="server" ForeColor="Red"><%= Localize("REQUIRED") %></asp:Label>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="row" id="dvPassword" runat="server" style="height: 45px">
-                                <div class="col">
-                                    <strong><%= Localize("PASSWORD") %></strong>
-                                </div>
-                                <div class="col">
-                                    <asp:TextBox ID="TxtAuthorisationPwd" runat="server" TextMode="Password" CssClass="form-control"></asp:TextBox>
-                                </div>
-                                <div class="col">
-                                    <asp:Label ID="PasswordRequired" runat="server" ForeColor="Red"><%= Localize("REQUIRED") %></asp:Label>
-                                </div>
-                            </div>
-                            <div class="row" id="dvReason" runat="server" style="height: 45px">
-                                <div class="col">
-                                    <strong><%= Localize("REASON") %></strong>
-                                </div>
-                                <div class="col">
-                                    <asp:DropDownList ID="ddlReason" runat="server" Height="40" DataTextField="Reason" CssClass="form-control"
-                                        DataValueField="ID">
-                                    </asp:DropDownList>
-                                </div>
-                                <div class="col">
-                                    <asp:Label ID="ReasonRequired" runat="server" ForeColor="Red"><%= Localize("REQUIRED") %></asp:Label>
-                                </div>
-                            </div>
-                            <div class="row" id="dvComment" runat="server">
-                                <div class="col">
-                                    <strong><%= Localize("COMMENT") %></strong>
-                                </div>
-                                <div class="col">
-                                    <asp:TextBox ID="TxtAuthComment" runat="server" TextMode="MultiLine"
-                                        CssClass="form-control"></asp:TextBox>
-                                </div>
-                                <div class="col">
-                                    <asp:Label ID="CommentRequired" runat="server" ForeColor="Red"><%= Localize("REQUIRED") %></asp:Label>
-                                </div>
-                            </div>
-                        </div>
                             </ContentTemplate>
-                                
-                         </asp:UpdatePanel>
-                      
+
+                        </asp:UpdatePanel>
+
                         <div class="modal-footer">
                             <div class="row">
                                 <div class="col text-right">
@@ -716,7 +718,7 @@
                         <div class="modal-footer">
                             <div class="row">
                                 <div class=" text-right">
-                                    <input type="submit" name="BtnCancel" value=<%= Localize("CANCEL") %> onclick="CloseAlertPopup();" id="BtnCancel" class="btn btn-sm btn-secondary">
+                                    <input type="submit" name="BtnCancel" value='<%= Localize("CANCEL") %>' onclick="CloseAlertPopup();" id="BtnCancel" class="btn btn-sm btn-secondary">
                                 </div>
                             </div>
                         </div>
@@ -799,7 +801,7 @@
                                             <asp:TextBox ID="txtPrizeMsg" runat="server" ReadOnly="True" TextMode="MultiLine"
                                                 CssClass="form-control" Rows="5" Columns="10"></asp:TextBox>
                                         </div>
-                                    </div>                                    
+                                    </div>
                                 </div>
                             </ContentTemplate>
                         </asp:UpdatePanel>
@@ -942,7 +944,7 @@
                                                         <asp:Button ID="btnShippingAddressCancel" runat="server" Text="<%$Resources:CANCEL %>" CssClass="btn btn-sm btn-secondary" Width="70px"
                                                             OnClientClick="CloseShippingAddressPopup();" />
                                                         <asp:Button ID="btnShippingAddress" runat="server" Text="<%$Resources:SAVE %>" OnCommand="btnShippingAddress_OnCommand" Width="70px"
-                                                            CssClass="btn btn-sm btn-info" OnClientClick="this.disabled='true';" UseSubmitBehavior="false"/>
+                                                            CssClass="btn btn-sm btn-info" OnClientClick="this.disabled='true';" UseSubmitBehavior="false" />
                                                     </div>
 
                                                 </div>
@@ -963,7 +965,7 @@
 
             <%--End Modal Popups--%>
         </ContentTemplate>
-    </asp:UpdatePanel>   
+    </asp:UpdatePanel>
     <script type="text/javascript">        
         $('.close').on('click', function () {
             $('body').removeClass('modal-open');
@@ -983,7 +985,7 @@
             });
         });
 
-        function ShowAuthorizationPopup() {           
+        function ShowAuthorizationPopup() {
             $("#dvAuthorizationPopup").modal({ backdrop: 'static', keyboard: false });
         }
 
@@ -1026,7 +1028,7 @@
             $('.modal-backdrop').remove();
         }
 
-        function ShowExceptionPopup(){           
+        function ShowExceptionPopup() {
             $("#dvExceptionMessage").modal({ backdrop: 'static', keyboard: false });
         }
 
@@ -1037,7 +1039,7 @@
         }
 
         function ShowPrizePreview(prizeId, eventId, eventPrizeDetailId) {
-            $('#ifrmPreviewPrize').attr('src', 'AwardDefinition_Popup.aspx?prizeID=' + prizeId + '&eventID=' + eventId + '&eventPrizeDetailId=' + eventPrizeDetailId);            
+            $('#ifrmPreviewPrize').attr('src', 'AwardDefinition_Popup.aspx?prizeID=' + prizeId + '&eventID=' + eventId + '&eventPrizeDetailId=' + eventPrizeDetailId);
             $("#dvPrizePreview").modal({ backdrop: 'static', keyboard: false });
         }
 
@@ -1088,6 +1090,8 @@
             $('body').removeClass('modal-open');
             $('.modal-backdrop').remove();
         }
-       
+
     </script>
+    <uc:Message runat="server" ID="CommonPopup" OnCancel="CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

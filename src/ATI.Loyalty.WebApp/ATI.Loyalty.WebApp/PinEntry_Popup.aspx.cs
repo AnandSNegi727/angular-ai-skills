@@ -37,33 +37,48 @@ namespace ATI.Loyalty.WebApp
 
         #endregion Private Members
 
+        #region Variables
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        private GroupPermissionInfo objGroupPermission;
+
+        /// <summary>
+        /// The object session information
+        /// </summary>
+        private SessionInfo objSessionInfo = null;
+        #endregion Variables
+
         protected void Page_Load(object sender, EventArgs e)
         {
             try
             {
-                PlayerID = Convert.ToInt64(Session["PlayerId"]);
-                if (PlayerID != 0)
+                if (this.ValidatePageOnInitialization("PINADD,PINRESET", "ADD PIN", ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    _objPin = new PlayerPin.PlayerPin();
-                    _objPin.ConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
-                    _objPin.PlayerID = PlayerID;
-                    _objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                    _objPin.GetPin();
-                }
-
-                ConfigInfo objCinfig = ConfigDetailsDAL.Get("PINCHANGEVERIFY");
-                PinEntryMode = (objCinfig.PINVERIFY != 0) ? objCinfig.PINVERIFY : 0;
-                if (!IsPostBack)
-                {
-                    if (!string.IsNullOrEmpty(_objPin.Pin))
+                    PlayerID = Convert.ToInt64(Session["PlayerId"]);
+                    if (PlayerID != 0)
                     {
-                        if (PinEntryMode == 2 && (Session["UnlockPin"] == null || Session["UnlockPin"].ToString() != "1"))
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "OldPinEntry", "OldPinEntry();", true);
+                        _objPin = new PlayerPin.PlayerPin();
+                        _objPin.ConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
+                        _objPin.PlayerID = PlayerID;
+                        _objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                        _objPin.GetPin();
+                    }
+
+                    ConfigInfo objCinfig = ConfigDetailsDAL.Get("PINCHANGEVERIFY");
+                    PinEntryMode = (objCinfig.PINVERIFY != 0) ? objCinfig.PINVERIFY : 0;
+                    if (!IsPostBack)
+                    {
+                        if (!string.IsNullOrEmpty(_objPin.Pin))
+                        {
+                            if (PinEntryMode == 2 && (Session["UnlockPin"] == null || Session["UnlockPin"].ToString() != "1"))
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "OldPinEntry", "OldPinEntry();", true);
+                            else
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "NewPinEntry", "NewPinEntry();", true);
+                        }
                         else
                             ScriptManager.RegisterStartupScript(Page, this.GetType(), "NewPinEntry", "NewPinEntry();", true);
                     }
-                    else
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "NewPinEntry", "NewPinEntry();", true);
                 }
             }
             catch (Exception ex)
@@ -310,6 +325,12 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog("Btnchangepwd_Click", "PinEntry.aspx.cs", ex.Message);
 
             }
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         private string ValidatePin(string strPin)

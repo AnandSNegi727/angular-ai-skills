@@ -5,6 +5,7 @@
     TagPrefix="ig" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.LayoutControls"
     TagPrefix="ig" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
@@ -305,4 +306,6 @@
             return false;
         }
     </script>
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

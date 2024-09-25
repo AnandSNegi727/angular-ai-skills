@@ -18,11 +18,6 @@
 
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-    <style type="text/css">
-         .modal-dialog {
-            max-width: 900px !important;
-        }
-    </style>
     <script type="text/javascript">
         function WebDropDown1_SelectionChanged(sender, eventArgs) {
             //clearSelection();
@@ -203,7 +198,7 @@
     <asp:HiddenField ID="hdnOfferTypeId" runat="server" />
 
     <div id="divCustomPreviewPopup" class="modal fade">
-        <div class="modal-dialog">
+        <div class="modal-dialog" style="max-width: 900px !important;">
             <div class="modal-content">
                 <div class="modal-header bg-info">
                     <h4 class="modal-title">Preview URL</h4>

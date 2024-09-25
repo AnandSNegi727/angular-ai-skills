@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageEarnedExchange.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageEarnedExchange" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 
 <asp:Content ID="ManageEarnedExchange" ContentPlaceHolderID="head" runat="server">
@@ -190,4 +191,6 @@
         </div>
     </div>
     <asp:HiddenField ID="hidActiveFilter" runat="server" />
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

@@ -11,14 +11,16 @@ using Infragistics.Web.UI.GridControls;
 using Infragistics.Web.UI.Framework.Data;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class DashboardViewDiscountDetails : System.Web.UI.Page
+    public partial class DashboardViewDiscountDetails : BasePage
     {
         #region Private Variables
         GroupPermissionInfo _objGroupPermission;
+        private SessionInfo _objSessionInfoPage = null;
         #endregion
 
         #region Protected Methods
@@ -39,26 +41,32 @@ namespace ATI.Loyalty.WebApp
                 _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
 
-
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWPLAYERDISCOUNTS", "DISCOUNTS", ref _objSessionInfoPage, ref _objGroupPermission, CommonPopup))
             {
-                if (_objGroupPermission.VIEWPLAYERDISCOUNTS)
+                if (!IsPostBack)
                 {
-                    btnAvailableDiscounts.Visible = true;
-                    btnDiscountHistory.Visible = true;
-                    BindAvailableDiscountGrid();
-                }
-                else
-                {
-                    btnAvailableDiscounts.Visible = false;
-                    btnDiscountHistory.Visible = false;
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
-                    Response.Redirect("Error.aspx");
+                    if (_objGroupPermission.VIEWPLAYERDISCOUNTS)
+                    {
+                        btnAvailableDiscounts.Visible = true;
+                        btnDiscountHistory.Visible = true;
+                        BindAvailableDiscountGrid();
+                    }
+                    else
+                    {
+                        btnAvailableDiscounts.Visible = false;
+                        btnDiscountHistory.Visible = false;
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
+                        Response.Redirect("Error.aspx");
+                    }
                 }
             }
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
 
         protected void btnDiscountHistory_Click(object sender, EventArgs e)
         {

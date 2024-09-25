@@ -1107,12 +1107,43 @@ namespace ATI.Loyalty.Lite.Business
                 if (objInfo.CurrentDate.DateTime == DateTime.MinValue)
                 {
                     objInfo.CurrentDate = DateTimeOffset.Now;
-                }
+                }                
 
-                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_Player_listTableAdapter objPlayerAdtr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_Player_listTableAdapter();
-                SideCar.usp_UC_PL_Player_listDataTable objPlayerTbl = new SideCar.usp_UC_PL_Player_listDataTable();
-                objPlayerAdtr.Fill(objPlayerTbl, objInfo.UniversalPlayerId, objInfo.FirstName, objInfo.MiddleName, objInfo.LastName, objInfo.City, objInfo.State, objInfo.DateOfBirth, objInfo.PropertyId, objInfo.TierId, "DASHBOARDADDRESS", objInfo.EmailAddress, objInfo.PhoneNumber, objInfo.InHouse, objInfo.CurrentDate.DateTime, objInfo.RecordCount, objInfo.IncludeArchived, objInfo.FirstName);
-                foreach (var item in objPlayerTbl)
+                DataSet ds = new DataSet();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+                DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayersSearch_sel");
+
+                if (objInfo.UniversalPlayerId != "")
+                    db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, objInfo.UniversalPlayerId);
+                if (objInfo.FirstName != "")
+                    db.AddInParameter(dbCommand, "@Name", DbType.String, objInfo.FirstName);
+                if (objInfo.City != "")
+                    db.AddInParameter(dbCommand, "@City", DbType.String, objInfo.City);
+                if (objInfo.State != "")
+                    db.AddInParameter(dbCommand, "@State", DbType.String, objInfo.State);
+                if (objInfo.DateOfBirth != DateTime.MinValue)
+                    db.AddInParameter(dbCommand, "@DateofBirth", DbType.DateTime, objInfo.DateOfBirth);
+                if (objInfo.PropertyId != 0)
+                    db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, objInfo.PropertyId);
+                if (objInfo.EmailAddress != "")
+                    db.AddInParameter(dbCommand, "@EmailAddress", DbType.String, objInfo.EmailAddress);
+                if (objInfo.PhoneNumber != "")
+                    db.AddInParameter(dbCommand, "@PhoneNumber", DbType.String, objInfo.PhoneNumber);
+                if (objInfo.InHouse != "-1")
+                    db.AddInParameter(dbCommand, "@IsInHousePlayer", DbType.String, objInfo.InHouse);
+                
+                if (objInfo.RecordCount != 0)
+                    db.AddInParameter(dbCommand, "@recordCount", DbType.Int32, objInfo.RecordCount);
+                else
+                    db.AddInParameter(dbCommand, "@recordCount", DbType.Int32, null);
+
+                db.AddInParameter(dbCommand, "@TierId", DbType.Int64, objInfo.TierId);
+                db.AddInParameter(dbCommand, "@IsArchived", DbType.String, objInfo.IncludeArchived);
+                db.AddInParameter(dbCommand, "@Date", DbType.DateTime, objInfo.CurrentDate.DateTime);
+
+                ds = db.ExecuteDataSet(dbCommand);
+                foreach (DataRow item in ds.Tables[0].Rows)
                 {
                     PlayerSearch objPlSearch = new PlayerSearch();
                     objPlSearch.UniversalPlayerId = (item["UniversalPlayerID"] is System.DBNull) ? String.Empty : item["UniversalPlayerID"].ToString();
@@ -1127,9 +1158,9 @@ namespace ATI.Loyalty.Lite.Business
                     objPlSearch.StateCode = (item["StateCode"] is System.DBNull) ? String.Empty : item["StateCode"].ToString();
                     objPlSearch.PropertyName = (item["PropertyName"] is System.DBNull) ? String.Empty : item["PropertyName"].ToString();
                     objPlSearch.TierName = (item["TierName"] is System.DBNull) ? String.Empty : item["TierName"].ToString();
-                    objPlSearch.IsPlayerMerged = (item["ISPlayerMerged"] is System.DBNull) ? false : Convert.ToBoolean(item["ISPlayerMerged"].ToString());
-                    objPlSearch.DiscreetMember = (item["Discreet"] is System.DBNull) ? false : Convert.ToBoolean(item["Discreet"].ToString());
-                    objPlSearch.HasCredit = (item["Credit"] is System.DBNull) ? false : Convert.ToBoolean(item["Credit"].ToString());
+                    objPlSearch.IsPlayerMerged = (item["ISPlayerMerged"] is System.DBNull) ? false : Convert.ToBoolean(item["ISPlayerMerged"]);
+                    objPlSearch.DiscreetMember = (item["Discreet"] is System.DBNull) ? false : Convert.ToBoolean(item["Discreet"]);
+                    objPlSearch.HasCredit = (item["Credit"] is System.DBNull) ? false : Convert.ToBoolean(item["Credit"]);
                     objPlSearch.MemberSince = (item["MemberSince"] is System.DBNull) ? DateTime.MinValue : Convert.ToDateTime(item["MemberSince"].ToString());
                     objPlSearch.HasPropertyDAPPlan = (item["IsPropertyDap"] is System.DBNull) ? false : Convert.ToBoolean(item["IsPropertyDap"]);
                     objPlSearch.IsInHouse = (item["IsInHousePlayer"] is System.DBNull) ? String.Empty : item["IsInHousePlayer"].ToString();
@@ -10879,7 +10910,7 @@ namespace ATI.Loyalty.Lite.Business
         }
 
         public DataSet GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory)
-        {            
+        {
             DataSet dsPlayerFlagDetails = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -10889,7 +10920,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@PlayerHistoryFlag", DbType.Boolean, fetchHistory);
             try
             {
-                dsPlayerFlagDetails = db.ExecuteDataSet(dbCommand);                
+                dsPlayerFlagDetails = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
             {
@@ -10899,7 +10930,7 @@ namespace ATI.Loyalty.Lite.Business
                 objErr.LogMessage = ex.ToString();
                 objErr.LogType = MethodBase.GetCurrentMethod().Name;
                 objErr.SourceType = LOYALTY_LITE;
-                LogError(objErr);                
+                LogError(objErr);
             }
             return dsPlayerFlagDetails;
         }
@@ -11030,7 +11061,7 @@ namespace ATI.Loyalty.Lite.Business
                 LogError(objErr);
             }
             return addressId;
-        }        
+        }
 
         //private static List<PlayerAddress> ReadAddress(IDataReader dataReader)
         //{
@@ -11069,7 +11100,7 @@ namespace ATI.Loyalty.Lite.Business
         //}
         #endregion
 
-        # region Email
+        #region Email
         /// <summary>
         /// update contact information for Email logic:sunil
         /// </summary>
@@ -16026,7 +16057,7 @@ namespace ATI.Loyalty.Lite.Business
                 objErr.SourceType = LOYALTY_LITE;
                 LogError(objErr);
             }
-            return (id,amount);
+            return (id, amount);
         }
 
         #endregion
@@ -19752,6 +19783,6 @@ namespace ATI.Loyalty.Lite.Business
                 LogError(objErr);
             }
             return lstObjContactVerificationStatus;
-        }        
+        }
     }
 }

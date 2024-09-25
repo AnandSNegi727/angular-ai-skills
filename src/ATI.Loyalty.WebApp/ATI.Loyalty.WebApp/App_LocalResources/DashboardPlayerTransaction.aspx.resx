@@ -270,7 +270,7 @@
   <data name="MSG_VOID_DESCRIPTION" xml:space="preserve">
     <value>Do you want to Void {0} for {1} at the {2} on the {3}?</value>
   </data>
-	<data name="MSG_VOID_GROUPBALANCE" xml:space="preserve">
+  <data name="MSG_VOID_GROUPBALANCE" xml:space="preserve">
     <value>This amount also includes the comp balance issued from group shared balance.</value>
   </data>
   <data name="MSG_VOID_ERROR" xml:space="preserve">
@@ -389,5 +389,8 @@
   </data>
   <data name="VOID_NON_COMP_HEADER" xml:space="preserve">
     <value>Void Non Comp</value>
+  </data>
+  <data name="USER_NAME" xml:space="preserve">
+    <value>User Name</value>
   </data>
 </root>

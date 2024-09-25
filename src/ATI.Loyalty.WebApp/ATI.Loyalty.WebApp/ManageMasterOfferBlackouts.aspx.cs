@@ -9,10 +9,12 @@ using ATI.Loyalty.WebApp.Business;
 using System.Globalization;
 using Infragistics.Web.UI.ListControls;
 using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManageMasterOfferBlackouts : System.Web.UI.Page
+    public partial class ManageMasterOfferBlackouts : BasePage
     {
         #region Members
         CampaignManagementManager cMgr = new CampaignManagementManager();
@@ -70,32 +72,41 @@ namespace ATI.Loyalty.WebApp
             }
             lblMessage.Text = "";
 
-            if (!Page.IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWOFFEREXCLUDEDTIMEPERIOD", "VIEW OFFER EXCLUDED TIME PERIOD", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                DisplayScheduleType();
-                if (Request.QueryString["oid"] != "" && Request.QueryString["oid"] != null)
+                if (!Page.IsPostBack)
                 {
-                    OfferID = Convert.ToInt64(Request.QueryString["oid"]);
-                    objOfferDetail.OfferID = OfferID;
-                    hdnOfferMasterID.Value = Request.QueryString["oid"];
-                    BindStatus();
-                    LoadBlackOutDates(objOfferDetail);
-                    GetBreadCrumb(OfferID);
-                    ds = cMgr.GetCampaignDetails(CampaignId);
-                    ViewState["SavedcampaignId"] = Convert.ToString(CampaignId);
-                    EnableDisableControls(false);
-                }
-                if (ds != null && ds.Tables.Count > 0)
-                {
-                    if (Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Suspended") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Inactive") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Expired"))
+                    DisplayScheduleType();
+                    if (Request.QueryString["oid"] != "" && Request.QueryString["oid"] != null)
                     {
+                        OfferID = Convert.ToInt64(Request.QueryString["oid"]);
+                        objOfferDetail.OfferID = OfferID;
+                        hdnOfferMasterID.Value = Request.QueryString["oid"];
+                        BindStatus();
+                        LoadBlackOutDates(objOfferDetail);
+                        GetBreadCrumb(OfferID);
+                        ds = cMgr.GetCampaignDetails(CampaignId);
+                        ViewState["SavedcampaignId"] = Convert.ToString(CampaignId);
                         EnableDisableControls(false);
-                        btnSave.Enabled = false;
-                        btnCancel.Enabled = true;
-                        lnkAddNewBlackout.Enabled = false;
+                    }
+                    if (ds != null && ds.Tables.Count > 0)
+                    {
+                        if (Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Suspended") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Inactive") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Expired"))
+                        {
+                            EnableDisableControls(false);
+                            btnSave.Enabled = false;
+                            btnCancel.Enabled = true;
+                            lnkAddNewBlackout.Enabled = false;
+                        }
                     }
                 }
             }
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
         #endregion
 

@@ -2,6 +2,7 @@
     Inherits="ATI.Loyalty.WebApp.AwardEventPrizeRedemptionHistoryPopup" %>
 
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc1" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 <asp:Content ID="DashBoardContent" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="ContentHolder" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -83,6 +84,8 @@
                 </div>
 
             </div>
+            <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+
         </ContentTemplate>
     </asp:UpdatePanel>
     <script type="text/javascript">       

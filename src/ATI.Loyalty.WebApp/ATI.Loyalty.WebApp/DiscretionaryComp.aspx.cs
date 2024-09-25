@@ -49,12 +49,13 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-            
+                ucMessage.Visible = false;
                 if (this.ValidatePageOnInitialization("MANAGEDISCRETIONARYCOMP", "MANAGE DISCRETIONARY COMP", ref objSessionInfo, ref groupPermission, CommonPopup))
                 {
 
                     if (!IsPostBack)
                     {
+                        ucMessage.Visible = true;
                         if (Session["PlayerId"] != null)
                             Session["PlayerId"] = null;
 

@@ -13,7 +13,7 @@
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
 <%@ Register Src="UCConfig/AuthorizeExt.ascx" TagName="AuthorizeExt" TagPrefix="uc1" %>
 <%@ Register Src="ucOverride.ascx" TagName="ucOverride" TagPrefix="uc1" %>
-<%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="ucm1" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -828,8 +828,7 @@
     </div>
     <div id="mask">
     </div>
-
-    <ucm1:ucMessage ID="ucMessage" runat="server" />
+s
     <asp:Button runat="server" ID="btnClose" CssClass="btn small" Style="margin-right: 20px; display:none;" Text="OK" OnClick="btnClose_Click" ClientIDMode="Static" />
 
     <script src="JS/jquery.slimscroll.js" type="text/javascript"></script>
@@ -1285,6 +1284,6 @@
         }
     }
     </script>
-
+     <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
 </asp:Content>

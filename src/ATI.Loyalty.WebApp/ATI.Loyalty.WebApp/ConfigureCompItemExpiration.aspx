@@ -190,7 +190,7 @@
             </div>
         </div>
     </div>
-  
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />  
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="cpScripts" runat="server">
@@ -260,6 +260,5 @@
         };
 
     </script>
-        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
 </asp:Content>

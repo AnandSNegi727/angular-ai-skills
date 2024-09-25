@@ -87,50 +87,41 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                _objGetSessionInfo = new SessionInfo();
-                if (Session["UserSessionData"] != null)
-                {
-                    _objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-                }
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (_objGroupPermission.MANAGEHOSTPROGRAM == false)
-                {
-                    string Msg = "User does not have permissions to use this function";
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Manage Host Program", "PumaMessage('" + Msg + "', 'Manage Host Program');", true);
-                    return;
-                }
+           
                 WCFProgressBar.OnCompleted += WCFProgressBar_OnCompleted;
 
-                if (!IsPostBack)
+                if (this.ValidatePageOnInitialization("MANAGEHOSTPROGRAM", "MANAGE HOST PROGRAM", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
 
-                    LoadDefaultPage();
-                }
-                else
-                {
-                    if (ddlAction.SelectedValue == "1" && hidPlayerID.Value != "")
-                    {
-                        BindPlayerHostList(Convert.ToInt64(hidPlayerID.Value));
-                    }
-                    else if (ddlAction.SelectedValue == "6" && hidHostID.Value != "")
-                    {
-                        BindHostList(Convert.ToInt64(hidHostID.Value));
-                    }
-                    else if (ddlAction.SelectedValue == "7" && hidPrevAssignedHostUploadID.Value != "")
-                    {
-                        ddlPreviousAssignments.SelectedValue = hidPrevAssignedHostUploadID.Value;
-                    }
-                }
-                _pageID = Convert.ToInt32(ddlAction.SelectedValue);
-                // Clear Message Lables
 
-                ClearMessageLabel();
-                wdgPlayer.InitializeRow += wdgPlayer_InitializeRow;
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
+
+                        LoadDefaultPage();
+                    }
+                    else
+                    {
+                        if (ddlAction.SelectedValue == "1" && hidPlayerID.Value != "")
+                        {
+                            BindPlayerHostList(Convert.ToInt64(hidPlayerID.Value));
+                        }
+                        else if (ddlAction.SelectedValue == "6" && hidHostID.Value != "")
+                        {
+                            BindHostList(Convert.ToInt64(hidHostID.Value));
+                        }
+                        else if (ddlAction.SelectedValue == "7" && hidPrevAssignedHostUploadID.Value != "")
+                        {
+                            ddlPreviousAssignments.SelectedValue = hidPrevAssignedHostUploadID.Value;
+                        }
+                    }
+                    _pageID = Convert.ToInt32(ddlAction.SelectedValue);
+                    // Clear Message Lables
+
+                    ClearMessageLabel();
+                    wdgPlayer.InitializeRow += wdgPlayer_InitializeRow;
+                }
             }
             catch (Exception ex)
             {
@@ -138,6 +129,11 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
 
         #endregion Page Load
 

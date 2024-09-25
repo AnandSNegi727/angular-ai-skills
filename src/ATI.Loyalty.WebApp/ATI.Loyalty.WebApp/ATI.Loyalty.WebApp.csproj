@@ -80,22 +80,22 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.4.0.0-1\lib\netstandard2.0\ATI.Loyalty.Common.Bus.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Business, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.4.0.0-2\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.4.0.0-1\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.4.0.0-2\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.4.0.0-9\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data2, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.4.0.0-2\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-124-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.4.0.0-1\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.4.0.0-2\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.3.0.0-4\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-343-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-346-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.4.0.0-2\lib\netstandard2.0\ATI.Loyalty.PlayerPin.dll</HintPath>
@@ -104,7 +104,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Shared.4.0.0-2\lib\netstandard2.0\ATI.Loyalty.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Utility, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Utility.4.0.0-1\lib\netstandard2.0\ATI.Loyalty.Utility.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Utility.4.0.0-4\lib\netstandard2.0\ATI.Loyalty.Utility.dll</HintPath>
     </Reference>
     <Reference Include="Authentication.Module, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Authentication.Module.2.0.0-2\lib\netstandard2.0\Authentication.Module.dll</HintPath>
@@ -608,6 +608,7 @@
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <Content Include="PlayerTransactionArchival.aspx" />
     <Content Include="Authorization_Popup.aspx" />
     <Content Include="AwardDefinition_Popup.aspx" />
     <Content Include="AwardEventDetail.aspx" />
@@ -1024,6 +1025,7 @@
     <Content Include="Scripts\webapp.issue-comp.js" />
     <Content Include="SearchMasterEvent.aspx" />
     <Content Include="SecondaryInformationPopup.aspx" />
+    <Content Include="TransactionArchiving.aspx" />
     <Content Include="UserControls\App_LocalResources\uc_TripSummaryView.ascx.resx">
       <SubType>Designer</SubType>
     </Content>
@@ -3651,6 +3653,13 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Error.aspx.resx</DependentUpon>
     </Compile>
+    <Compile Include="PlayerTransactionArchival.aspx.cs">
+      <DependentUpon>PlayerTransactionArchival.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PlayerTransactionArchival.aspx.designer.cs">
+      <DependentUpon>PlayerTransactionArchival.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Authorization_Popup.aspx.cs">
       <DependentUpon>Authorization_Popup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4685,6 +4694,7 @@
     <Compile Include="MobileAccount.aspx.designer.cs">
       <DependentUpon>MobileAccount.aspx</DependentUpon>
     </Compile>
+    <Compile Include="DBO\TransactionArchivalValidationJson.cs" />
     <Compile Include="OfferSearch.aspx.cs">
       <DependentUpon>OfferSearch.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5127,6 +5137,13 @@
     </Compile>
     <Compile Include="TourSearch.aspx.designer.cs">
       <DependentUpon>TourSearch.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TransactionArchiving.aspx.cs">
+      <DependentUpon>TransactionArchiving.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TransactionArchiving.aspx.designer.cs">
+      <DependentUpon>TransactionArchiving.aspx</DependentUpon>
     </Compile>
     <Compile Include="TransportationGroupPopup.aspx.cs">
       <DependentUpon>TransportationGroupPopup.aspx</DependentUpon>

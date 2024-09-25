@@ -40,36 +40,44 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            #region Permissions
-            if (Session[GlobalConstants.GROUP_PERMISSION] != null)
-                _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
-
-            if (Session[GlobalConstants.USERSESSIONDATA] != null)
-                _objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
-
-            if (_objGroupPermission != null && !_objGroupPermission.VIEWPLAYERGROUPSTAB)
+            if (this.ValidatePageOnInitialization("VIEWPLAYERGROUPSTAB", "GROUPS", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                const string msg = "User does not have permissions to use this function";
-                ScriptManager.RegisterStartupScript(Page, GetType(), "Groups Disclaimers", "PumaMessage('" + msg + "', 'Groups');", true);
-                return;
-            }
-            btnAddActiveGroup.Visible = _objGroupPermission?.ADDPLAYERTOGROUP ?? false;
-            #endregion
+                #region Permissions
+                if (Session[GlobalConstants.GROUP_PERMISSION] != null)
+                    _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
 
-            if (Session[GlobalConstants.PLAYERID] != null)
-            {
-                playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
-                if (!IsPostBack)
+                if (Session[GlobalConstants.USERSESSIONDATA] != null)
+                    _objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
+
+                if (_objGroupPermission != null && !_objGroupPermission.VIEWPLAYERGROUPSTAB)
                 {
-                    BindPlayerAssociatedGroups();
+                    const string msg = "User does not have permissions to use this function";
+                    ScriptManager.RegisterStartupScript(Page, GetType(), "Groups Disclaimers", "PumaMessage('" + msg + "', 'Groups');", true);
+                    return;
                 }
-            }
-            else
-            {
-                Response.Redirect("Home.aspx", true);
+                btnAddActiveGroup.Visible = _objGroupPermission?.ADDPLAYERTOGROUP ?? false;
+                #endregion
+
+                if (Session[GlobalConstants.PLAYERID] != null)
+                {
+                    playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                    if (!IsPostBack)
+                    {
+                        BindPlayerAssociatedGroups();
+                    }
+                }
+                else
+                {
+                    Response.Redirect("Home.aspx", true);
+                }
+
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void Page_PreRender(object sender, EventArgs e)
         {
             if (IsPostBack)

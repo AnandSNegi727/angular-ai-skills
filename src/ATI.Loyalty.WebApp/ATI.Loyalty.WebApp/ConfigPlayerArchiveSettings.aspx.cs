@@ -154,8 +154,9 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-               
-            if (this.ValidatePageOnInitialization("PLAYERARCHIVECONFIGURATION", "Config Player Archive Settings", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
+
+                
+                if (this.ValidatePageOnInitialization("PLAYERARCHIVECONFIGURATION", "PLAYER ARCHIVE SETTINGS", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
 
                     hidFileUploadHeaderTitle.Value = Localize(PlayerUploadTitle);
@@ -182,8 +183,23 @@ namespace ATI.Loyalty.WebApp
 
 
                     }
+
+                }
+                else
+                {
+                    if (!_objGroupPermission.PLAYERBULKARCHIVE)
+                    {
+                        btnAddArchive.Enabled = false;
+                        btnDonotArchive.Enabled = false;
+                        lnkBulkUpload.Visible = false;
+                    }
+                    if (!_objGroupPermission.MASSRECOVERARCHIVEDACCOUNTS)
+                        btnRecover.Enabled = false;
+                    pnlBulkUpload.Visible = false;
+                    pnlSchedule.Visible = false;
                 }
             }
+            
             catch (Exception ex)
             {
 

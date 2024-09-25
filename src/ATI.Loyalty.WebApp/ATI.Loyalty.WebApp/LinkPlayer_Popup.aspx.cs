@@ -32,6 +32,10 @@ namespace ATI.Loyalty.WebApp
         GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
         long _propertyId = 0;
         private const string DEFAULT_PROP = "DefaultProp";
+        /// <summary>
+        /// The object session information
+        /// </summary>
+        private SessionInfo objSessionInfo = null;
         #endregion
 
         protected void Page_Load(object sender, EventArgs e)
@@ -44,55 +48,57 @@ namespace ATI.Loyalty.WebApp
             {
                 _propertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
             }
-
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("LINKPLAYER", "LINK PLAYER", ref objSessionInfo, ref objGroupPermissionInfo, CommonPopup))
             {
-                try
+                if (!IsPostBack)
                 {
-                    lblMessage.Text = string.Empty;
-                    btnPlayerAdjust.Enabled = false;
-                    PlayerFunction func = Session["PlayerFunction"] as PlayerFunction;
-                    if (func != null && func.PlayerFunctionType == OverRideType.Linkplayer && func.Authorized && func.PlayerID == Session["PlayerId"] as string)
+                    try
                     {
-                        //ddlLinkedPlayer.SelectedValue = Convert.ToString(Session["linkedplayer"]);
-                        //ddlReason.SelectedValue = Convert.ToString(Session["reasonID"]);
-                        imgStopTier.Visible = true;
-                        btnPlayerAdjust.Visible = false;
-                        txtLinkedPlayer.Enabled = false;
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "doTimerDashTierPoint();", true);
-                    }
-                    else
-                    {
-                        btnPlayerAdjust.Visible = true;
-                        PropertyPlayManager ObjMgr = new PropertyPlayManager();
-                        StringBuilder sbPropPlay = (StringBuilder)Session["LoginProperties"];
-                        playerID = Convert.ToInt64(Session["PlayerId"]);
-                        SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                    
-                        if (!objSessionInfo.GlobalPrivilege)
+                        lblMessage.Text = string.Empty;
+                        btnPlayerAdjust.Enabled = false;
+                        PlayerFunction func = Session["PlayerFunction"] as PlayerFunction;
+                        if (func != null && func.PlayerFunctionType == OverRideType.Linkplayer && func.Authorized && func.PlayerID == Session["PlayerId"] as string)
                         {
-                            if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, "TierPromotion-Demotion"))
+                            //ddlLinkedPlayer.SelectedValue = Convert.ToString(Session["linkedplayer"]);
+                            //ddlReason.SelectedValue = Convert.ToString(Session["reasonID"]);
+                            imgStopTier.Visible = true;
+                            btnPlayerAdjust.Visible = false;
+                            txtLinkedPlayer.Enabled = false;
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "doTimerDashTierPoint();", true);
+                        }
+                        else
+                        {
+                            btnPlayerAdjust.Visible = true;
+                            PropertyPlayManager ObjMgr = new PropertyPlayManager();
+                            StringBuilder sbPropPlay = (StringBuilder)Session["LoginProperties"];
+                            playerID = Convert.ToInt64(Session["PlayerId"]);
+                            SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
+
+                            if (!objSessionInfo.GlobalPrivilege)
                             {
-                                lblStatus.Text = Localize("UnauthorizedUser");
-                                txtLinkedPlayer.Text = "";
-                                Session["flagPop"] = null;
-                                Session["AuthAdjust"] = null;
-                                Session["linkedplayer"] = null;
-                                Session["PlayerFunction"] = null;
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "DisplayStatus(" + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) + ");", true);
+                                if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, "TierPromotion-Demotion"))
+                                {
+                                    lblStatus.Text = Localize("UnauthorizedUser");
+                                    txtLinkedPlayer.Text = "";
+                                    Session["flagPop"] = null;
+                                    Session["AuthAdjust"] = null;
+                                    Session["linkedplayer"] = null;
+                                    Session["PlayerFunction"] = null;
+                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "DisplayStatus(" + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) + ");", true);
+                                }
                             }
                         }
-                    }
-                    if (Session["PlayerId"] != null)
-                    {
-                        playerID = Convert.ToInt64(Session["PlayerId"]);                       
-                        BindLinkReason();
-                    }
+                        if (Session["PlayerId"] != null)
+                        {
+                            playerID = Convert.ToInt64(Session["PlayerId"]);
+                            BindLinkReason();
+                        }
 
-                }
-                catch (Exception ex)
-                {
-                    ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                    }
                 }
             }
             lblMessage.Text = "";
@@ -411,5 +417,11 @@ namespace ATI.Loyalty.WebApp
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
     }
 }

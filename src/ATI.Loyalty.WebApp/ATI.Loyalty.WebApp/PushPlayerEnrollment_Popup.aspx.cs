@@ -34,51 +34,61 @@ namespace ATI.Loyalty.WebApp
         string playerInfoLoad = string.Empty;
         PlayerManager objPlayerManager = new PlayerManager();
         long playerID = 0;
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        private GroupPermissionInfo objGroupPermission;
+
+        /// <summary>
+        /// The object session information
+        /// </summary>
+        private SessionInfo objSessionInfo = null;
 
         #endregion
 
 
         protected void Page_Load(object sender, EventArgs e)
         {
-
-            Session["PlayerDashBoard"] = 1;
-            if (Session["UserSessionData"] == null)
-                Response.Redirect("Login.aspx");
-            if (Request.QueryString["Child"] != null)
+            if (this.ValidatePageOnInitialization("PUSHPLAYERENROLLMT", "PUSH ENROLLMENT TO PROPERTY", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                if (Request.QueryString["PlayerId"] != null)
+                Session["PlayerDashBoard"] = 1;
+                if (Session["UserSessionData"] == null)
+                    Response.Redirect("Login.aspx");
+                if (Request.QueryString["Child"] != null)
                 {
-                    playerID = Convert.ToInt64(Request.QueryString["PlayerId"]);
-                    Session["PlayerId"] = playerID;
-                }
-                PlayerManager objPlayer = new PlayerManager();
-                str_UniversalPlayerID = Request.QueryString["Child"];
-                //Session["str_UniversalPlayerID"] = str_UniversalPlayerID.ToString();
-                if (!IsPostBack)
-                {
-                    ViewState["PasswordValidity1"] = 0;
-                    try
+                    if (Request.QueryString["PlayerId"] != null)
                     {
-                        GetPropertType(playerID);
-                        PlayerManager objPlayerManager = new PlayerManager();
-                        List<PlayerDetailsInfo> lstPlayerDetailsInfo = new List<PlayerDetailsInfo>();
-                        lstPlayerDetailsInfo = objPlayerManager.GetPlayerDeatils(str_UniversalPlayerID, Convert.ToInt32(str_AddressID));
+                        playerID = Convert.ToInt64(Request.QueryString["PlayerId"]);
+                        Session["PlayerId"] = playerID;
                     }
-                    catch (Exception ex)
+                    PlayerManager objPlayer = new PlayerManager();
+                    str_UniversalPlayerID = Request.QueryString["Child"];
+                    //Session["str_UniversalPlayerID"] = str_UniversalPlayerID.ToString();
+                    if (!IsPostBack)
                     {
-                        ErrorLoggerDAL.ErrorLog("Page_Load", "DeliveryPlayerEnrollment", ex.Message);
+                        ViewState["PasswordValidity1"] = 0;
+                        try
+                        {
+                            GetPropertType(playerID);
+                            PlayerManager objPlayerManager = new PlayerManager();
+                            List<PlayerDetailsInfo> lstPlayerDetailsInfo = new List<PlayerDetailsInfo>();
+                            lstPlayerDetailsInfo = objPlayerManager.GetPlayerDeatils(str_UniversalPlayerID, Convert.ToInt32(str_AddressID));
+                        }
+                        catch (Exception ex)
+                        {
+                            ErrorLoggerDAL.ErrorLog("Page_Load", "DeliveryPlayerEnrollment", ex.Message);
+                        }
                     }
+                    // Get Permission
+                    string _GroupList = string.Empty;
+                    if (Session["ADGroupList"] != null)
+                    {
+                        _GroupList = Convert.ToString(Session["ADGroupList"]);
+                    }
+                    GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
+                    GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
+                    objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
                 }
-                // Get Permission
-                string _GroupList = string.Empty;
-                if (Session["ADGroupList"] != null)
-                {
-                    _GroupList = Convert.ToString(Session["ADGroupList"]);
-                }
-                GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
-                GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
-                objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
-
             }
         }
 
@@ -106,6 +116,12 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog("BtnEnroll_Click", "DeliveryPlayerEnrollment", ex.Message);
             }
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         /// <summary>

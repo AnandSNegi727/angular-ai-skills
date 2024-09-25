@@ -1,12 +1,11 @@
 ﻿using ATI.Loyalty.Common.Authentication;
-using UnityContainer = ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using System;
-using System.Collections.Generic;
 using System.Data;
-using OasisLoyalty.UniMergeService.Business.TransactionFactory;
-using ATI.Loyalty.Shared.Interfaces;
+using UnityContainer = ATI.Loyalty.Common.Container;
 
 namespace OasisLoyalty.UniMergeService.Business.TransactionSource
 {
@@ -68,31 +67,23 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
             List<ITransaction> transactions = new List<ITransaction>();
             try
             {
-                IDataReader dataReader = _uniMergeServiceDAL.GetAllActiveTransactions(top, null, null, null, null, "Pending");
-                if (dataReader != null)
+                IDataReader dataReader = null;               
+
+                var allActiveTransactions = _uniMergeServiceDAL.GetAllActiveTransactions(top, null, null, null, null, "Pending");
+
+                if (allActiveTransactions != null && allActiveTransactions.Any())
                 {
-                    while (dataReader.Read())
+                    allActiveTransactions.ForEach(transaction =>
                     {
-                        MergeTransactionDetail transaction = new MergeTransactionDetail();
-                        transaction.Action = DataParser.GetSafeString(dataReader, ACTION, string.Empty);
-                        transaction.LongStatus = DataParser.GetSafeString(dataReader, LONG_STATUS, string.Empty);
-                        transaction.MergeActionId = DataParser.GetSafeLong(dataReader, MERGE_ACTION_ID, 0);
-                        transaction.MergeEnquirySessionId = DataParser.GetSafeLong(dataReader, MERGE_INQUIRY_SESSION_ID, 0);
-                        transaction.OutboundTransactionId = DataParser.GetSafeLong(dataReader, OUTBOUND_TRANSACTION_ID, 0);
-                        transaction.PropertyId = Convert.ToInt32(DataParser.GetSafeLong(dataReader, PROPERTY_ID, 0));
-                        transaction.ReasonComment = DataParser.GetSafeString(dataReader, REASON_COMMENT, string.Empty);
-                        transaction.SurvivorPlayerId = DataParser.GetSafeLong(dataReader, SURVIVOR_PLAYER_ID, 0);
-                        transaction.VictimPlayerId = DataParser.GetSafeLong(dataReader, VICTIM_PLAYER_ID, 0);
-                        transaction.TransactionDateTime = GetSafeDateTimeOffset(dataReader, TRANSACTION_DATE_TIME, DateTimeOffset.Now);
-                        transaction.Status = DataParser.GetSafeString(dataReader, STATUS, string.Empty);
-                        transaction.MassMergeId = DataParser.GetSafeInt(dataReader, MASS_MERGE_ID, 0);
-                        transaction.CreatedBy = DataParser.GetSafeString(dataReader, "CreatedBy", string.Empty);
-
+                        if (ApplicationVariables.UserId == 0)
+                        {
+                            ConfigurationBLL configurationBLL = new ConfigurationBLL();
+                            ApplicationVariables.UserId = (int)configurationBLL.LoadUser(transaction.CreatedBy).UserID;
+                        }
                         transactions.Add(_transactionFactory.Generate(transaction));
-                    }
+                    });                    
+                }               
 
-                    dataReader.Close();
-                }
 
                 //Get Completed Foreign Enrollment Transactions.
                 using (dataReader = _uniMergeServiceDAL.GetAllCompletedForeignEnrollmentTransactions(top))
@@ -183,7 +174,6 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
             }
             return transactions;
         }
-
         /// <summary>
         /// Gets the safe date time offset.
         /// </summary>
@@ -210,5 +200,5 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
             return dtmDefaultValue;
         }
         #endregion
-    }
+    }   
 }

@@ -14,13 +14,20 @@ using BUSINESS.Utility;
 using ATI.Loyalty.WebApp.CommonHelper;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManageEarnedExchange : System.Web.UI.Page
+    public partial class ManageEarnedExchange : BasePage
     {
         private enum ActiveFilter
         { Active, Inactive, All }
+
+
+        SessionInfo _objGetSessionInfo = null;
+        GroupPermissionInfo _objGroupPermission = null;
+
 
         private List<ManageEarnedExchangeEntity> lstErnedExchange
         {
@@ -36,25 +43,37 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+
+            if (this.ValidatePageOnInitialization("MANAGEOVERFLOWEARN", "Manage Earned Exchange", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                try
+
+
+                if (!IsPostBack)
                 {
-                    SetAccessMenuID();
-                    BindProperty();
-                    BindSourceBucketView();
-                    EnableDisable(false);
-                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                    SearchEarnedExchange();
-                    cmbFromBucketView_SelectedIndexChanged(null, null);
+                    try
+                    {
+                        SetAccessMenuID();
+                        BindProperty();
+                        BindSourceBucketView();
+                        EnableDisable(false);
+                        hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                        SearchEarnedExchange();
+                        cmbFromBucketView_SelectedIndexChanged(null, null);
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog("Page_Load", "ManageEarnedExchange", ex.Message);
+                    }
                 }
-                catch (Exception ex)
-                {
-                    ErrorLoggerDAL.ErrorLog("Page_Load", "ManageEarnedExchange", ex.Message);
-                }
+                Tooltip(cmbFromBucketView);
+                Tooltip(cmbToBucketView);
             }
-            Tooltip(cmbFromBucketView);
-            Tooltip(cmbToBucketView);
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         private void SetAccessMenuID()

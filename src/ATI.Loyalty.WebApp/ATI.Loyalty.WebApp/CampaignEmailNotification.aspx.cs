@@ -28,7 +28,7 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             try
-            { if (this.ValidatePageOnInitialization("MANAGEEMAILNOTIFICATIONS", "MANAGE EMAIL NOTIFICATIONS", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
+            { if (this.ValidatePageOnInitialization("VIEWEMAILNOTIFICATIONS", "MANAGE EMAIL NOTIFICATIONS", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
                     #region Permissions
                     if (!_objGroupPermission.MANAGEEMAILNOTIFICATIONS)

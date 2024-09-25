@@ -25,7 +25,6 @@ using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Data.Models;
 using ATI.Loyalty.Common.Data.VerificationAPIHelper;
-using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
@@ -65,6 +64,7 @@ using reflection = System.Reflection;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
 using UnityContainer = ATI.Loyalty.Common.Container.Unity;
+using ATI.Loyalty.Common.Data2.Helper;
 
 namespace ATI.Loyalty.Lite.Service
 {
@@ -4375,7 +4375,9 @@ namespace ATI.Loyalty.Lite.Service
                     TransactionInitiator = TransactionInitiatorsEnum.CompItem
                 };
 
-                var result = AtiBucketApiHandler.AccessApi(SessionUserId).VoidComp(voidcomp);
+                List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
+                voidRequest.Add(voidcomp);
+                var result = AtiBucketApiHandler.AccessApi(SessionUserId).VoidComp(PlayerId, voidRequest);
                 if (!result.Item1)
                 {
                     errorMessage = result.Item2;
@@ -5446,7 +5448,7 @@ namespace ATI.Loyalty.Lite.Service
             }
 
             return result;
-        }        
+        }
 
         /// <summary>
         /// Updates the contact information email.
@@ -5685,6 +5687,14 @@ namespace ATI.Loyalty.Lite.Service
             }
             return dsFlagList;
         }
+        [OperationBehavior]
+        public List<ATI.Loyalty.Models.BO.Flag.PlayerFlag> GetPlayerFlags(long playerid)
+
+        {
+            ATI.Loyalty.Common.Data2.DAL.Abstractions.IPlayerDAL playerDAL = new ATI.Loyalty.Common.Data2.DAL.Repositories.PlayerDAL(UnityContainer.Resolve<IRepositoryHelper>());
+            return playerDAL.GetPlayerFlags(playerid)?.ToList();
+        }
+
 
         /// <summary>
         /// Updates the player status flags.
@@ -10322,12 +10332,12 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         [OperationBehavior]
-        public (bool, string, long) VoidComps(long? sessionUserId, CompIssueReversal compIssueReversal)
+        public (bool, string, long) VoidComps(long? sessionUserId, long playerId, List<CompIssueReversal> compIssueReversal)
         {
             var result = new Tuple<bool, string, long>(false, string.Empty, 0);
             try
             {
-                return AtiBucketApiHandler.AccessApi(sessionUserId).VoidComp(compIssueReversal);
+                return AtiBucketApiHandler.AccessApi(sessionUserId).VoidComp(playerId, compIssueReversal);
             }
             catch (Exception ex)
             {
@@ -10952,7 +10962,7 @@ namespace ATI.Loyalty.Lite.Service
             }
             return output;
         }
-     
+
         [OperationBehavior]
         public List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool active)
         {
@@ -11178,13 +11188,13 @@ namespace ATI.Loyalty.Lite.Service
                 objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
                 objErr.SourceType = SOURCETYPE;
                 ATILoyaltyLiteDataAccess.LogError(objErr);
-            }                        
+            }
             return result;
         }
 
         public long PostPublisherMessage(GroupBenefitsAssignmentRemovalRequest data, string routingKey, string messageType, long sessionUserId)
         {
-            long result = 0;            
+            long result = 0;
             try
             {
                 RestApiHelper restApiAccessLayer = AtiBackendApiHelper.AccessApi(sessionUserId);
@@ -11205,7 +11215,7 @@ namespace ATI.Loyalty.Lite.Service
 
         public List<Group> GetGroups(GroupFilter groupFilter, long sessionUserId)
         {
-            List<Group> result= null;            
+            List<Group> result = null;
             try
             {
                 RestApiHelper restApiAccessLayer = AtiBackendApiHelper.AccessApi(sessionUserId);
@@ -11272,7 +11282,7 @@ namespace ATI.Loyalty.Lite.Service
 
             try
             {
-              (  output,amount) = _dataAccessLayer.GetTransactionToVoid(GroupTransactionID, EBTransactionID);
+                (output, amount) = _dataAccessLayer.GetTransactionToVoid(GroupTransactionID, EBTransactionID);
             }
             catch (Exception ex)
             {
@@ -11286,7 +11296,7 @@ namespace ATI.Loyalty.Lite.Service
                 };
                 _dataAccessLayer.LogError(objErr);
             }
-            return (output,amount);
+            return (output, amount);
         }
 
 

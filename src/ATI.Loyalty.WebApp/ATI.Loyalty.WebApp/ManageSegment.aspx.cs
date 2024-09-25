@@ -11,6 +11,8 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.ListControls;
 using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 
 namespace ATI.Loyalty.WebApp
@@ -19,7 +21,7 @@ namespace ATI.Loyalty.WebApp
 	/// 
 	/// </summary>
 	/// <seealso cref="System.Web.UI.Page" />
-	public partial class ManageSegment : System.Web.UI.Page
+	public partial class ManageSegment : BasePage
 	{
 		#region Members
 		/// <summary>
@@ -72,13 +74,6 @@ namespace ATI.Loyalty.WebApp
 		/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 		protected void Page_Load(object sender, EventArgs e)
 		{
-			if (Session["UserSessionData"] == null)
-				Response.Redirect("Login.aspx");
-
-			if (Session["UserSessionData"] != null)
-			{
-				objSessionInfo = (SessionInfo)Session["UserSessionData"];
-			}
 			if (Session["GROUPPERMISSIONS"] != null)
 				_objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
 
@@ -90,43 +85,52 @@ namespace ATI.Loyalty.WebApp
 			}
 
 			lblMessage.Text = "";
-			if (!Page.IsPostBack)
+			if (this.ValidatePageOnInitialization("VIEWCAMPAIGNSEGMENT", "Manage Segment", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
 			{
-				btnSave.Enabled = false;
-				DataSet ds = null;
-				if (Request.QueryString["cid"] != "" && Request.QueryString["cid"] != null)
+				if (!Page.IsPostBack)
 				{
-					CampaignID = Convert.ToInt64(Request.QueryString["cid"]);
-					ds = manager.GetCampaignDetails(CampaignID);
-					GetBreadCrumb(CampaignID);
-					hdnCampaignID.Value = Convert.ToString(CampaignID);
-					objSegmentGlobal.CampaignID = CampaignID;
-					LoadSegmentSearchData(objSegmentGlobal);
-					BindStatus();
-				}
-				if (Request.QueryString["sid"] != "" && Request.QueryString["sid"] != null)
-				{
-					SegmentID = Convert.ToInt64(Request.QueryString["sid"]);
-					LoadSelectedSegment(SegmentID);
-					rblistSegment.SelectedValue = SegmentID.ToString();
-				}
+					btnSave.Enabled = false;
+					DataSet ds = null;
+					if (Request.QueryString["cid"] != "" && Request.QueryString["cid"] != null)
+					{
+						CampaignID = Convert.ToInt64(Request.QueryString["cid"]);
+						ds = manager.GetCampaignDetails(CampaignID);
+						GetBreadCrumb(CampaignID);
+						hdnCampaignID.Value = Convert.ToString(CampaignID);
+						objSegmentGlobal.CampaignID = CampaignID;
+						LoadSegmentSearchData(objSegmentGlobal);
+						BindStatus();
+					}
+					if (Request.QueryString["sid"] != "" && Request.QueryString["sid"] != null)
+					{
+						SegmentID = Convert.ToInt64(Request.QueryString["sid"]);
+						LoadSelectedSegment(SegmentID);
+						rblistSegment.SelectedValue = SegmentID.ToString();
+					}
 
-				if ((ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0) && (Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Suspended") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Inactive") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Expired")) && !_objGroupPermission.EDITCAMPAIGNSTATUS)
-				{
-					EnableControls(false);
+					if ((ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0) && (Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Suspended") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Inactive") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Expired")) && !_objGroupPermission.EDITCAMPAIGNSTATUS)
+					{
+						EnableControls(false);
+					}
 				}
 			}
 		}
-		#endregion
 
-		#region Page Events
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+        #endregion
 
-		/// <summary>
-		/// Handles the Click event of the LinkbtnClearFilters control.
-		/// </summary>
-		/// <param name="sender">The source of the event.</param>
-		/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-		protected void LinkbtnClearFilters_Click(object sender, EventArgs e)
+        #region Page Events
+
+        /// <summary>
+        /// Handles the Click event of the LinkbtnClearFilters control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void LinkbtnClearFilters_Click(object sender, EventArgs e)
 		{
 			ResetAllFilters();
 			if (Request.QueryString["cid"] != "" && Request.QueryString["cid"] != null)

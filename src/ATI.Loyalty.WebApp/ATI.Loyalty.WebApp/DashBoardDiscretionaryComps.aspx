@@ -93,7 +93,8 @@
 
 </asp:Content>
 
-<asp:Content ID="ContentHolder" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">        
+<asp:Content ID="ContentHolder" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">    
+     <uc2:ucMessage runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     <asp:UpdatePanel ID="updDashTransaction" runat="server">
         <ContentTemplate>
             <div class="row">

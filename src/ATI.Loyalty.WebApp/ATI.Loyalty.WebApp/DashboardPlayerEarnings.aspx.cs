@@ -57,7 +57,7 @@ namespace ATI.Loyalty.WebApp
         #region PrivateVariables
 
         private GroupPermissionInfo objGroupPermission;
-
+        private SessionInfo _objSessionInfoPage = null;
         private List<PlayerEarnings> PlayerEarningsStore
         {
             get => (ViewState["PlayerEarningsStore"] != null) ? (List<PlayerEarnings>)ViewState["PlayerEarningsStore"] : new List<PlayerEarnings>();
@@ -101,40 +101,46 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWPLAYERBUCKETEARNING,VIEWTIERPOINTEARNINGSTAB", "EARNINGS", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
             {
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
+                if (!IsPostBack)
+                {
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
 
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (!objGroupPermission.VIEWPLAYERBUCKETEARNING)
-                {
-                    Response.Redirect("Home.aspx");
-                }
-                hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+                    if (Session["GROUPPERMISSIONS"] != null)
+                    {
+                        objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                    }
+                    if (!objGroupPermission.VIEWPLAYERBUCKETEARNING)
+                    {
+                        Response.Redirect("Home.aspx");
+                    }
+                    hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
 
-                lblTitle.Text = "Earnings";
-                if (Request["TierPointErn"] != null
-                    && Request["TierPointErn"].ToString().Equals("true", StringComparison.InvariantCultureIgnoreCase))
-                {
-                    lblTitle.Text = Global.DisplayName.DisplayNameTierPoints + " Earnings";
-                    TierPointEarningCondition();
+                    lblTitle.Text = "Earnings";
+                    if (Request["TierPointErn"] != null
+                        && Request["TierPointErn"].ToString().Equals("true", StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        lblTitle.Text = Global.DisplayName.DisplayNameTierPoints + " Earnings";
+                        TierPointEarningCondition();
+                    }
+                    else
+                    {
+                        IsTierPointEarn = false;
+                    }
+                    CommonMethodsForEarningAndTierPoints();
                 }
                 else
                 {
-                    IsTierPointEarn = false;
+                    lblErrorMsg.Text = string.Empty;
                 }
-                CommonMethodsForEarningAndTierPoints();
-            }
-            else
-            {
-                lblErrorMsg.Text = string.Empty;
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void btnGetResult_Click(object sender, EventArgs e)
         {
             if (IsValidFilter())

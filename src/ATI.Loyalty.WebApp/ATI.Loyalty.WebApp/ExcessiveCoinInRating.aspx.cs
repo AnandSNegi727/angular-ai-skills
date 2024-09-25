@@ -94,29 +94,30 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e"></param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session[GROUP_PERMISSIONS] != null)
-            {
-                objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
-                objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
-            }
-            else
-            {
-                Response.Redirect(LOGIN_PAGE);
-            }
-            if (Session[USER_SESSION_DATA] == null)
-            {
-                Response.Redirect(LOGIN_PAGE);
-            }
-            if (!Page.IsPostBack)
-            {
-                hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
-                BindProperty();
-                int skip = MAGIC_NUMBER_ZERO;
-                hdnSelectedControl.Value = panelTypes.Rating.ToString();
-                GetPlayerExcessiveCoinIn(skip, false);
-            }
             FillDetail();
+
+            if (this.ValidatePageOnInitialization("VIEWRATINGEXCEPTIONS", "Excessive Coin In Rating", ref objSessionInfo, ref objGroupPermission, CommonPopup))
+            {
+                if (Session[USER_SESSION_DATA] == null)
+                {
+                    Response.Redirect(LOGIN_PAGE);
+                }
+                if (!Page.IsPostBack)
+                {
+                    hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+                    BindProperty();
+                    int skip = MAGIC_NUMBER_ZERO;
+                    hdnSelectedControl.Value = panelTypes.Rating.ToString();
+                    GetPlayerExcessiveCoinIn(skip, false);
+                }
+            }
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
         #endregion
 
         #region Bind Details

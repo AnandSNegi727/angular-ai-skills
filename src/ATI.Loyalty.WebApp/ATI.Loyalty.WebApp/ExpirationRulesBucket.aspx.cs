@@ -76,7 +76,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                
-                if (this.ValidatePageOnInitialization("ADDEXPIRATIONRULES", "Configuration ExpirationRule", ref objSessionInfo, ref objGroupPermission, CommonPopup))
+                if (this.ValidatePageOnInitialization("VIEWEXPIRATIONRULES", "Configuration Expiration Rule", ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
                     if (!IsPostBack)
                     {
@@ -105,7 +105,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Page_Load", "Configuration ExpirationRule", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Page_Load", "Configuration Expiration Rule", ex.Message);
             }
             lblMessage.Text = "";
 

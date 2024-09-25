@@ -1,25 +1,41 @@
 using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class SystemServiceMonitor : System.Web.UI.Page
+    public partial class SystemServiceMonitor : BasePage
     {
+        SessionInfo objSessionInfo;
+        GroupPermissionInfo groupPermission = null;
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!Page.IsPostBack)
+            ListView1.Visible = false;
+            wdwChart.Visible = false;
+            if (this.ValidatePageOnInitialization("VIEWSERVICEMONITOR", "Add Agreement", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
-                if (Session["PlayerId"] != null)
-                    Session["PlayerId"] = null;
+                ListView1.Visible = true;
+                wdwChart.Visible = true;
+                if (!Page.IsPostBack)
+                {
+                    if (Session["PlayerId"] != null)
+                        Session["PlayerId"] = null;
 
-                wdwChart.Visible = false;
+                    wdwChart.Visible = false;
+                }
+                MonitorDAL dal = new MonitorDAL();
+                //ScriptManager.RegisterStartupScript(Page, this.GetType(), "Refresh Screen", string.Format("setTimeout(reloadscreen, 4000);", dal.GetHealthViewRefreshTime()), true);
             }
-            MonitorDAL dal = new MonitorDAL();
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "Refresh Screen", string.Format("setTimeout(reloadscreen, 4000);", dal.GetHealthViewRefreshTime()), true);
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
 
         protected void btnShowChart_Command(object sender, CommandEventArgs e)
         {

@@ -3763,5 +3763,40 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool MANAGEAUTHORIZEDNETWORKS { get; set; }
         public bool MANAGETRANSACTIONDETAIL { get; set; }
         public bool VIEWSOFTWAREVERSIONS { get; set; }
+        public bool VIEWALERTS { get; set; }
+        public bool CONFIGUREENROLLMENT { get; set; }
+        public bool VIEWREPORTS { get; set; }
+        public bool ADJUSTBUCKETBALANCE { get; set; }
+        public bool ADJUSTPLAYERTIER { get; set; }
+        public bool BALANCEEXPIRATIONFLAG { get; set; }
+        public bool VIEWBALANCES { get; set; }
+        public bool ENROLLNEWPLAYER { get; set; }
+        public bool EDITPATRONDATA { get; set; }
+        public bool MANAGEPLAYERPREFERENCE { get; set; }        
+        public bool PLAYERINFOSYNC { get; set; }
+        public bool VIEWPROPPLAY { get; set; }
+        public bool PUSHPLAYERENROLLMT { get; set; }
+        public bool AWA_EVENTPRIZEREDEMPTION { get; set; }
+        public bool VIEWBUCKET { get; set; }
+        public bool VIEWSERVICEMONITOR { get; set; }
+        public bool VIEWHEALTHMONITOR { get; set; }
+        public bool VIEWPROPCONFIG { get; set; }
+        public bool VIEWVARIABLEDETAILS { get; set; }
+        public bool VIEWCCONFIGURATIONPROPERTY { get; set; }
+        public bool EDITBASEREINVESTMENT { get; set; }
+        public bool MANAGELOUNGE { get; set; }
+        public bool EVENTBLOCKMANAGEMENT { get; set; }
+        public bool MANAGEDISCRETIONARYCOMP { get; set; }
+        public bool MANAGECOUNTDOWN { get; set; }
+        public bool MANAGEACTIVEOFFERS { get; set; }
+        public bool MANAGECAMPAIGN { get; set; }
+        public bool UPDATEOFFERSTATUS { get; set; }
+        public bool CONFIGURETIEREXPIRATION { get; set; }
+        public bool RAINMAKERPROPERTYCONFIGURATIONMENU { get; set; }
+        public bool BALANCEEXPIRATIONBULKFLAG { get; set; }
+        public bool VIEWEXPIRATIONRULES {  get; set; }
+        public bool EDITTHEOWINRANGE { get; set; }
+        public bool AWA_MANAGEPRIZES { get; set; }
+        public bool TRANSACTIONARCHIVECONFIGURATION { get; set; }
     }
 }

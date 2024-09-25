@@ -1,6 +1,6 @@
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PushPlayerEnrollment_Popup.aspx.cs"
     Inherits="ATI.Loyalty.WebApp.DeliveryPlayerEnrollment_Popup" Title="PUMA" %>
-
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc1" %>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head id="Head1" runat="server">
     <title>Oasis Loyalty Web</title>
@@ -90,7 +90,7 @@
                             
                         </div>
                         <div class="col-5 col-md-5 mt-4">
-                            Delivery Enrollment to Property
+                            Push Enrollment to Property
                             <asp:Label runat="server" Text="Status" Visible="false" />                            
                             <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="80%" CssClass="border-0 form-control form-control-sm" Width="80%" />
                         </div>
@@ -120,6 +120,7 @@
                 </div>
             </div>
         </div>
+        <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
         <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
         <script type="text/javascript" src="Themes/plugins/jqvmap/jquery.vmap.min.js"></script>
