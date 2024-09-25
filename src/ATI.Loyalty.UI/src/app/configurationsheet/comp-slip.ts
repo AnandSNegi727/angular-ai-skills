@@ -15,7 +15,7 @@ export class CompSlip  extends Sheet {
         v1.Id = guid;
         v1.Headers = { 'UserId': '1' };
         v1.Method = HttpMethod[HttpMethod.Patch];
-        v1.Url =  `${environment.web_api_url}${environment.web_backendeapi_url}PrintTemplate`        
+        v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}PrintTemplate`        
         v1.Body = this.GetCompSlipData(filterOrderFirstData[index].Data[index1], guid);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(v1);
@@ -43,9 +43,10 @@ export class CompSlip  extends Sheet {
   }
   override ApplyValidation(worksheet: Excel.Worksheet): void {
     worksheet.eachColumnKey((x: Excel.Column) => {
-      if (x.key != 'Id') {
+      if (x.key != 'Id' && x.key != 'Form Name') {
         x.protection = { locked: false }
       }
+     
     })
     worksheet.protect('', {});
   }
