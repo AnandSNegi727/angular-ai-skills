@@ -121,4 +121,9 @@ export class Playertransactionlimits extends Sheet {
             'Authorized Outlets': r1.AuthorizedOutlets
         }));
     }
+
+    override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
+        let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.PLAYERTRANSACTIONLIMITS).list}
+        super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
+      }
 }

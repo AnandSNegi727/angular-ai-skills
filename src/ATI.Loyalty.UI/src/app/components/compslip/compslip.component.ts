@@ -57,7 +57,7 @@ export class CompslipComponent implements OnInit {
 
 
   private BindCanvasElement(xmldoc: Document, ctx: CanvasRenderingContext2D) {
-    for (let index = 0; index < xmldoc.getElementsByTagName("DataList")[0].children.length; index++) {
+    for (let index = 0; index < xmldoc.getElementsByTagName("DataList")[0]?.children.length; index++) {
       let canvasX: any = xmldoc.getElementsByTagName("DataList")[0].children[index].attributes[0].value;
       let canvasY: any = xmldoc.getElementsByTagName("DataList")[0].children[index].attributes[1].value;
       let canvasText: string = xmldoc.getElementsByTagName("DataList")[0].children[index].attributes[9].value;

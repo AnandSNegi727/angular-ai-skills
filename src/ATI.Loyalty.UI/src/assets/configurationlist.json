@@ -3,118 +3,569 @@
     {
       "name": "Outlet",
       "value": "Outlet",
-      "sheetname": "Outlet",
-      "order": 3,
-      "apiurl": "/loyalty.propertyinfoapi/api/v1/outlet",
+      "sheetname": "Outlet",     
       "isSelected": false,
-      "excelheader": [
+      "list": [
         {
-          "header": "Id",
-          "key": "Id"
+          "sheetname": "Property",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo?$search=IncludeInactive=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Region",
+              "key": "Region"
+            },
+            {
+              "header": "Zipcode",
+              "key": "Zipcode"
+            },
+            {
+              "header": "Prop Code",
+              "key": "Prop Code"
+            },
+            {
+              "header": "Corp Prop ID",
+              "key": "Corp Prop ID"
+            },
+            {
+              "header": "Corp Prop Message",
+              "key": "Corp Prop Message"
+            },
+            {
+              "header": "Timezone",
+              "key": "Timezone"
+            },
+            {
+              "header": "Offset",
+              "key": "Offset"
+            },
+            {
+              "header": "Comps Exchange Level",
+              "key": "Comps Exchange Level"
+            },
+            {
+              "header": "Casino Code",
+              "key": "Casino Code"
+            },
+            {
+              "header": "Parent Property Name",
+              "key": "Parent Property Name"
+            },
+            {
+              "header": "Child Property",
+              "key": "Child Property"
+            },
+            {
+              "header": "Calc Comps",
+              "key": "Calc Comps"
+            },
+            {
+              "header": "Calc Points",
+              "key": "Calc Points"
+            },
+            {
+              "header": "Calc Tier Points",
+              "key": "Calc Tier Points"
+            },
+            {
+              "header": "Non Casino",
+              "key": "Non Casino"
+            },
+            {
+              "header": "Include Free Play",
+              "key": "Include Free Play"
+            },
+            {
+              "header": "Comps on DAP",
+              "key": "Comps on DAP"
+            },
+            {
+              "header": "Comp Exchange Foreign Contribution",
+              "key": "Comp Exchange Foreign Contribution"
+            },
+            {
+              "header": "Enable Daylight Savings",
+              "key": "Enable Daylight Savings"
+            },
+            {
+              "header": "Discretionary Comps",
+              "key": "Discretionary Comps"
+            },
+            {
+              "header": "Include Promo Played",
+              "key": "Include Promo Played"
+            },
+            {
+              "header": "UniversalPromoMethod",
+              "key": "UniversalPromoMethod"
+            },
+            {
+              "header": "S2sClientURL",
+              "key": "S2sClientURL"
+            },
+            {
+              "header": "ListenerServiceURL",
+              "key": "ListenerServiceURL"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Add/Update",
-          "key": "Add/Update"
+          "sheetname": "Printer",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi/api/v1/Printer",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Printer Path",
+              "key": "Printer Path"
+            },
+            {
+              "header": "Property Code",
+              "key": "Property Code"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Outlet Name",
-          "key": "Outlet Name"
+          "sheetname": "Outlet types",
+          "order": 1,
+          "apiurl": "/loyalty.backendapi/api/v1/OutletType",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Outlet Type",
+              "key": "Outlet Type"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "External",
+              "key": "External"
+            },
+            {
+              "header": "Freeplay",
+              "key": "Freeplay"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Outlet Description",
-          "key": "Outlet Description"
-        },
-        {
-          "header": "POS Id",
-          "key": "POS Id"
-        },
-        {
-          "header": "Form",
-          "key": "Form"
-        },
-        {
-          "header": "CorpProp",
-          "key": "CorpProp"
-        },
-        {
-          "header": "Printer",
-          "key": "Printer"
-        },
-        {
-          "header": "Outlet Type",
-          "key": "Outlet Type"
-        },
-        {
-          "header": "Auto Settle comps",
-          "key": "Auto Settle comps"
-        },
-        {
-          "header": "Active",
-          "key": "Active"
-        },
-        {
-          "header": "Error",
-          "key": "Error"
+          "sheetname": "Outlet",
+          "order": 3,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/outlet",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Outlet Name",
+              "key": "Outlet Name"
+            },
+            {
+              "header": "Outlet Description",
+              "key": "Outlet Description"
+            },
+            {
+              "header": "POS Id",
+              "key": "POS Id"
+            },
+            {
+              "header": "Form",
+              "key": "Form"
+            },
+            {
+              "header": "CorpProp",
+              "key": "CorpProp"
+            },
+            {
+              "header": "Printer",
+              "key": "Printer"
+            },
+            {
+              "header": "Outlet Type",
+              "key": "Outlet Type"
+            },
+            {
+              "header": "Auto Settle comps",
+              "key": "Auto Settle comps"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
       ]
     },
     {
       "name": "Comp Item",
       "value": "Comp Item",
-      "sheetname": "Comp Item",
-      "order": 4,
-      "apiurl": "/loyalty.backendapi/api/v1/Comp",
+      "sheetname": "Comp Item",      
       "isSelected": false,
-      "excelheader": [
+      "list":[
         {
-          "header": "Id",
-          "key": "ID"
+          "sheetname": "Property",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo?$search=IncludeInactive=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Region",
+              "key": "Region"
+            },
+            {
+              "header": "Zipcode",
+              "key": "Zipcode"
+            },
+            {
+              "header": "Prop Code",
+              "key": "Prop Code"
+            },
+            {
+              "header": "Corp Prop ID",
+              "key": "Corp Prop ID"
+            },
+            {
+              "header": "Corp Prop Message",
+              "key": "Corp Prop Message"
+            },
+            {
+              "header": "Timezone",
+              "key": "Timezone"
+            },
+            {
+              "header": "Offset",
+              "key": "Offset"
+            },
+            {
+              "header": "Comps Exchange Level",
+              "key": "Comps Exchange Level"
+            },
+            {
+              "header": "Casino Code",
+              "key": "Casino Code"
+            },
+            {
+              "header": "Parent Property Name",
+              "key": "Parent Property Name"
+            },
+            {
+              "header": "Child Property",
+              "key": "Child Property"
+            },
+            {
+              "header": "Calc Comps",
+              "key": "Calc Comps"
+            },
+            {
+              "header": "Calc Points",
+              "key": "Calc Points"
+            },
+            {
+              "header": "Calc Tier Points",
+              "key": "Calc Tier Points"
+            },
+            {
+              "header": "Non Casino",
+              "key": "Non Casino"
+            },
+            {
+              "header": "Include Free Play",
+              "key": "Include Free Play"
+            },
+            {
+              "header": "Comps on DAP",
+              "key": "Comps on DAP"
+            },
+            {
+              "header": "Comp Exchange Foreign Contribution",
+              "key": "Comp Exchange Foreign Contribution"
+            },
+            {
+              "header": "Enable Daylight Savings",
+              "key": "Enable Daylight Savings"
+            },
+            {
+              "header": "Discretionary Comps",
+              "key": "Discretionary Comps"
+            },
+            {
+              "header": "Include Promo Played",
+              "key": "Include Promo Played"
+            },
+            {
+              "header": "UniversalPromoMethod",
+              "key": "UniversalPromoMethod"
+            },
+            {
+              "header": "S2sClientURL",
+              "key": "S2sClientURL"
+            },
+            {
+              "header": "ListenerServiceURL",
+              "key": "ListenerServiceURL"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Add/Update",
-          "key": "Add/Update"
+          "sheetname": "Printer",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi/api/v1/Printer",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Printer Path",
+              "key": "Printer Path"
+            },
+            {
+              "header": "Property Code",
+              "key": "Property Code"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Comp Item",
-          "key": "Comp Item"
+          "sheetname": "Outlet types",
+          "order": 1,
+          "apiurl": "/loyalty.backendapi/api/v1/OutletType",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Outlet Type",
+              "key": "Outlet Type"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "External",
+              "key": "External"
+            },
+            {
+              "header": "Freeplay",
+              "key": "Freeplay"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Description",
-          "key": "Description"
+          "sheetname": "Outlet",
+          "order": 3,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/outlet",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Outlet Name",
+              "key": "Outlet Name"
+            },
+            {
+              "header": "Outlet Description",
+              "key": "Outlet Description"
+            },
+            {
+              "header": "POS Id",
+              "key": "POS Id"
+            },
+            {
+              "header": "Form",
+              "key": "Form"
+            },
+            {
+              "header": "CorpProp",
+              "key": "CorpProp"
+            },
+            {
+              "header": "Printer",
+              "key": "Printer"
+            },
+            {
+              "header": "Outlet Type",
+              "key": "Outlet Type"
+            },
+            {
+              "header": "Auto Settle comps",
+              "key": "Auto Settle comps"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
-        {
-          "header": "OutletID",
-          "key": "OutletID"
-        },
-        {
-          "header": "Outlet Name",
-          "key": "Outlet Name"
-        },
-        {
-          "header": "Bucket View",
-          "key": "Bucket View"
-        },
-        {
-          "header": "CMSCompID",
-          "key": "CMSCompID"
-        },
-        {
-          "header": "Customer Comp Value",
-          "key": "Customer Comp Value"
-        },
-        {
-          "header": "Internal Comp Value",
-          "key": "Internal Comp Value"
-        },
-        {
-          "header": "Active",
-          "key": "Active"
-        },
-        {
-          "header": "Error",
-          "key": "Error"
-        }
-      ]
+        {        
+          "sheetname": "Comp Item",
+          "order": 4,
+          "apiurl": "/loyalty.backendapi/api/v1/Comp",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "ID"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Comp Item",
+              "key": "Comp Item"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "OutletID",
+              "key": "OutletID"
+            },
+            {
+              "header": "Outlet Name",
+              "key": "Outlet Name"
+            },
+            {
+              "header": "Bucket View",
+              "key": "Bucket View"
+            },
+            {
+              "header": "CMSCompID",
+              "key": "CMSCompID"
+            },
+            {
+              "header": "Customer Comp Value",
+              "key": "Customer Comp Value"
+            },
+            {
+              "header": "Internal Comp Value",
+              "key": "Internal Comp Value"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+      }]
+     
     },
     {
       "name": "Comp Slip",
@@ -354,29 +805,161 @@
       "name": "Printer",
       "value": "Printer",
       "sheetname": "Printer",
-      "order": 2,
-      "apiurl": "/loyalty.backendapi/api/v1/Printer",
       "isSelected": false,
-      "excelheader": [
+      "list": [
         {
-          "header": "Id",
-          "key": "Id"
+          "sheetname": "Property",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo?$search=IncludeInactive=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Region",
+              "key": "Region"
+            },
+            {
+              "header": "Zipcode",
+              "key": "Zipcode"
+            },
+            {
+              "header": "Prop Code",
+              "key": "Prop Code"
+            },
+            {
+              "header": "Corp Prop ID",
+              "key": "Corp Prop ID"
+            },
+            {
+              "header": "Corp Prop Message",
+              "key": "Corp Prop Message"
+            },
+            {
+              "header": "Timezone",
+              "key": "Timezone"
+            },
+            {
+              "header": "Offset",
+              "key": "Offset"
+            },
+            {
+              "header": "Comps Exchange Level",
+              "key": "Comps Exchange Level"
+            },
+            {
+              "header": "Casino Code",
+              "key": "Casino Code"
+            },
+            {
+              "header": "Parent Property Name",
+              "key": "Parent Property Name"
+            },
+            {
+              "header": "Child Property",
+              "key": "Child Property"
+            },
+            {
+              "header": "Calc Comps",
+              "key": "Calc Comps"
+            },
+            {
+              "header": "Calc Points",
+              "key": "Calc Points"
+            },
+            {
+              "header": "Calc Tier Points",
+              "key": "Calc Tier Points"
+            },
+            {
+              "header": "Non Casino",
+              "key": "Non Casino"
+            },
+            {
+              "header": "Include Free Play",
+              "key": "Include Free Play"
+            },
+            {
+              "header": "Comps on DAP",
+              "key": "Comps on DAP"
+            },
+            {
+              "header": "Comp Exchange Foreign Contribution",
+              "key": "Comp Exchange Foreign Contribution"
+            },
+            {
+              "header": "Enable Daylight Savings",
+              "key": "Enable Daylight Savings"
+            },
+            {
+              "header": "Discretionary Comps",
+              "key": "Discretionary Comps"
+            },
+            {
+              "header": "Include Promo Played",
+              "key": "Include Promo Played"
+            },
+            {
+              "header": "UniversalPromoMethod",
+              "key": "UniversalPromoMethod"
+            },
+            {
+              "header": "S2sClientURL",
+              "key": "S2sClientURL"
+            },
+            {
+              "header": "ListenerServiceURL",
+              "key": "ListenerServiceURL"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Add/Update",
-          "key": "Add/Update"
-        },
-        {
-          "header": "Printer Path",
-          "key": "Printer Path"
-        },
-        {
-          "header": "Property Code",
-          "key": "Property Code"
-        },
-        {
-          "header": "Error",
-          "key": "Error"
+          "sheetname": "Printer",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi/api/v1/Printer",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Printer Path",
+              "key": "Printer Path"
+            },
+            {
+              "header": "Property Code",
+              "key": "Property Code"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
       ]
     },
@@ -384,53 +967,101 @@
       "name": "Config Detail",
       "value": "Config Detail",
       "sheetname": "Config Detail",
-      "order": 2,
-      "apiurl": "/loyalty.backendapi/api/v1/configData",
       "isSelected": false,
-      "excelheader": [
+      "list": [
         {
-          "header": "Id",
-          "key": "Id"
+          "sheetname": "Config",
+          "order": 1,
+          "apiurl": "/loyalty.backendapi/api/v1/configData",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "ConfigCode",
+              "key": "ConfigCode"
+            },
+            {
+              "header": "ConfigDescription",
+              "key": "ConfigDescription"
+            },
+            {
+              "header": "ConfigValue1",
+              "key": "ConfigValue1"
+            },
+            {
+              "header": "ConfigValue2",
+              "key": "ConfigValue2"
+            },
+            {
+              "header": "GroupFlag",
+              "key": "GroupFlag"
+            },
+            {
+              "header": "GroupDictionary",
+              "key": "GroupDictionary"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "ConfigId",
-          "key": "ConfigId"
-        },
-        {
-          "header": "Add/Update",
-          "key": "Add/Update"
-        },
-        {
-          "header": "ConfigCode",
-          "key": "ConfigCode"
-        },
-        {
-          "header": "ConfigValue1",
-          "key": "ConfigValue1"
-        },
-        {
-          "header": "ConfigValue2",
-          "key": "ConfigValue2"
-        },
-        {
-          "header": "ConfigValue3",
-          "key": "ConfigValue3"
-        },
-        {
-          "header": "ConfigValue4",
-          "key": "ConfigValue4"
-        },
-        {
-          "header": "ConfigValue5",
-          "key": "ConfigValue5"
-        },
-        {
-          "header": "ConfigValue6",
-          "key": "ConfigValue6"
-        },
-        {
-          "header": "Error",
-          "key": "Error"
+          "sheetname": "Config Detail",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi/api/v1/configData",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "ConfigId",
+              "key": "ConfigId"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "ConfigCode",
+              "key": "ConfigCode"
+            },
+            {
+              "header": "ConfigValue1",
+              "key": "ConfigValue1"
+            },
+            {
+              "header": "ConfigValue2",
+              "key": "ConfigValue2"
+            },
+            {
+              "header": "ConfigValue3",
+              "key": "ConfigValue3"
+            },
+            {
+              "header": "ConfigValue4",
+              "key": "ConfigValue4"
+            },
+            {
+              "header": "ConfigValue5",
+              "key": "ConfigValue5"
+            },
+            {
+              "header": "ConfigValue6",
+              "key": "ConfigValue6"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
       ]
     },
@@ -438,61 +1069,236 @@
       "name": "Config Prop Detail",
       "value": "Config Prop Detail",
       "sheetname": "Config Prop Detail",
-      "order": 2,
-      "apiurl": "/loyalty.backendapi/api/v1/configData",
       "isSelected": false,
-      "excelheader": [
+      "list": [
         {
-          "header": "Id",
-          "key": "Id"
+          "sheetname": "Config",
+          "order": 1,
+          "apiurl": "/loyalty.backendapi/api/v1/configData",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "ConfigCode",
+              "key": "ConfigCode"
+            },
+            {
+              "header": "ConfigDescription",
+              "key": "ConfigDescription"
+            },
+            {
+              "header": "ConfigValue1",
+              "key": "ConfigValue1"
+            },
+            {
+              "header": "ConfigValue2",
+              "key": "ConfigValue2"
+            },
+            {
+              "header": "GroupFlag",
+              "key": "GroupFlag"
+            },
+            {
+              "header": "GroupDictionary",
+              "key": "GroupDictionary"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "ConfigId",
-          "key": "ConfigId"
+          "sheetname": "Property",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo?$search=IncludeInactive=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Region",
+              "key": "Region"
+            },
+            {
+              "header": "Zipcode",
+              "key": "Zipcode"
+            },
+            {
+              "header": "Prop Code",
+              "key": "Prop Code"
+            },
+            {
+              "header": "Corp Prop ID",
+              "key": "Corp Prop ID"
+            },
+            {
+              "header": "Corp Prop Message",
+              "key": "Corp Prop Message"
+            },
+            {
+              "header": "Timezone",
+              "key": "Timezone"
+            },
+            {
+              "header": "Offset",
+              "key": "Offset"
+            },
+            {
+              "header": "Comps Exchange Level",
+              "key": "Comps Exchange Level"
+            },
+            {
+              "header": "Casino Code",
+              "key": "Casino Code"
+            },
+            {
+              "header": "Parent Property Name",
+              "key": "Parent Property Name"
+            },
+            {
+              "header": "Child Property",
+              "key": "Child Property"
+            },
+            {
+              "header": "Calc Comps",
+              "key": "Calc Comps"
+            },
+            {
+              "header": "Calc Points",
+              "key": "Calc Points"
+            },
+            {
+              "header": "Calc Tier Points",
+              "key": "Calc Tier Points"
+            },
+            {
+              "header": "Non Casino",
+              "key": "Non Casino"
+            },
+            {
+              "header": "Include Free Play",
+              "key": "Include Free Play"
+            },
+            {
+              "header": "Comps on DAP",
+              "key": "Comps on DAP"
+            },
+            {
+              "header": "Comp Exchange Foreign Contribution",
+              "key": "Comp Exchange Foreign Contribution"
+            },
+            {
+              "header": "Enable Daylight Savings",
+              "key": "Enable Daylight Savings"
+            },
+            {
+              "header": "Discretionary Comps",
+              "key": "Discretionary Comps"
+            },
+            {
+              "header": "Include Promo Played",
+              "key": "Include Promo Played"
+            },
+            {
+              "header": "UniversalPromoMethod",
+              "key": "UniversalPromoMethod"
+            },
+            {
+              "header": "S2sClientURL",
+              "key": "S2sClientURL"
+            },
+            {
+              "header": "ListenerServiceURL",
+              "key": "ListenerServiceURL"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Add/Update",
-          "key": "Add/Update"
-        },
-        {
-          "header": "ConfigCode",
-          "key": "ConfigCode"
-        },
-        {
-          "header": "CorpProp",
-          "key": "CorpProp"
-        },
-        {
-          "header": "ActiveFlag",
-          "key": "ActiveFlag"
-        },
-        {
-          "header": "ConfigValue1",
-          "key": "ConfigValue1"
-        },
-        {
-          "header": "ConfigValue2",
-          "key": "ConfigValue2"
-        },
-        {
-          "header": "ConfigValue3",
-          "key": "ConfigValue3"
-        },
-        {
-          "header": "ConfigValue4",
-          "key": "ConfigValue4"
-        },
-        {
-          "header": "ConfigValue5",
-          "key": "ConfigValue5"
-        },
-        {
-          "header": "ConfigValue6",
-          "key": "ConfigValue6"
-        },
-        {
-          "header": "Error",
-          "key": "Error"
+          "sheetname": "Config Prop Detail",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi/api/v1/configData",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "ConfigId",
+              "key": "ConfigId"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "ConfigCode",
+              "key": "ConfigCode"
+            },
+            {
+              "header": "CorpProp",
+              "key": "CorpProp"
+            },
+            {
+              "header": "ActiveFlag",
+              "key": "ActiveFlag"
+            },
+            {
+              "header": "ConfigValue1",
+              "key": "ConfigValue1"
+            },
+            {
+              "header": "ConfigValue2",
+              "key": "ConfigValue2"
+            },
+            {
+              "header": "ConfigValue3",
+              "key": "ConfigValue3"
+            },
+            {
+              "header": "ConfigValue4",
+              "key": "ConfigValue4"
+            },
+            {
+              "header": "ConfigValue5",
+              "key": "ConfigValue5"
+            },
+            {
+              "header": "ConfigValue6",
+              "key": "ConfigValue6"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
       ]
     },
@@ -636,61 +1442,264 @@
       "name": "Countdown",
       "value": "Countdown",
       "sheetname": "Countdown",
-      "order": 2,
-      "apiurl": "/loyalty.backendapi/api/v1/CountDown",
       "isSelected": false,
-      "excelheader": [
+      "list": [
         {
-          "header": "Id",
-          "key": "Id"
+          "sheetname": "Property",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo?$search=IncludeInactive=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Region",
+              "key": "Region"
+            },
+            {
+              "header": "Zipcode",
+              "key": "Zipcode"
+            },
+            {
+              "header": "Prop Code",
+              "key": "Prop Code"
+            },
+            {
+              "header": "Corp Prop ID",
+              "key": "Corp Prop ID"
+            },
+            {
+              "header": "Corp Prop Message",
+              "key": "Corp Prop Message"
+            },
+            {
+              "header": "Timezone",
+              "key": "Timezone"
+            },
+            {
+              "header": "Offset",
+              "key": "Offset"
+            },
+            {
+              "header": "Comps Exchange Level",
+              "key": "Comps Exchange Level"
+            },
+            {
+              "header": "Casino Code",
+              "key": "Casino Code"
+            },
+            {
+              "header": "Parent Property Name",
+              "key": "Parent Property Name"
+            },
+            {
+              "header": "Child Property",
+              "key": "Child Property"
+            },
+            {
+              "header": "Calc Comps",
+              "key": "Calc Comps"
+            },
+            {
+              "header": "Calc Points",
+              "key": "Calc Points"
+            },
+            {
+              "header": "Calc Tier Points",
+              "key": "Calc Tier Points"
+            },
+            {
+              "header": "Non Casino",
+              "key": "Non Casino"
+            },
+            {
+              "header": "Include Free Play",
+              "key": "Include Free Play"
+            },
+            {
+              "header": "Comps on DAP",
+              "key": "Comps on DAP"
+            },
+            {
+              "header": "Comp Exchange Foreign Contribution",
+              "key": "Comp Exchange Foreign Contribution"
+            },
+            {
+              "header": "Enable Daylight Savings",
+              "key": "Enable Daylight Savings"
+            },
+            {
+              "header": "Discretionary Comps",
+              "key": "Discretionary Comps"
+            },
+            {
+              "header": "Include Promo Played",
+              "key": "Include Promo Played"
+            },
+            {
+              "header": "UniversalPromoMethod",
+              "key": "UniversalPromoMethod"
+            },
+            {
+              "header": "S2sClientURL",
+              "key": "S2sClientURL"
+            },
+            {
+              "header": "ListenerServiceURL",
+              "key": "ListenerServiceURL"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Add/Update",
-          "key": "Add/Update"
+          "sheetname": "Configure Tier",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/PropertyInfo/clubranks",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Tier Name",
+              "key": "Tier Name"
+            },
+            {
+              "header": "Threshold",
+              "key": "Threshold"
+            },
+            {
+              "header": "ATI Tier ID",
+              "key": "ATI Tier ID"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Auto Promote",
+              "key": "Auto Promote"
+            },
+            {
+              "header": "Auto Demote",
+              "key": "Auto Demote"
+            },
+            {
+              "header": "Visible",
+              "key": "Visible"
+            },
+            {
+              "header": "Invitation Only",
+              "key": "Invitation Only"
+            },
+            {
+              "header": "Display Expiration",
+              "key": "Display Expiration"
+            },
+            {
+              "header": "Print Expiration Date",
+              "key": "Print Expiration Date"
+            },
+            {
+              "header": "Secondary System Card Level",
+              "key": "Secondary System Card Level"
+            },
+            {
+              "header": "Secondary System Tier Level",
+              "key": "Secondary System Tier Level"
+            },
+            {
+              "header": "Sort Order",
+              "key": "Sort Order"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "PropertyCode",
-          "key": "PropertyCode"
-        },
-        {
-          "header": "Tier",
-          "key": "Tier"
-        },
-        {
-          "header": "Game Type",
-          "key": "Game Type"
-        },
-        {
-          "header": "Subgame Type",
-          "key": "Subgame Type"
-        },
-        {
-          "header": "Meter Denom",
-          "key": "Meter Denom"
-        },
-        {
-          "header": "Subgame Denom",
-          "key": "Subgame Denom"
-        },
-        {
-          "header": "Coin In",
-          "key": "Coin In"
-        },
-        {
-          "header": "Balance Earned",
-          "key": "Balance Earned"
-        },
-        {
-          "header": "AccountId",
-          "key": "AccountId"
-        },
-        {
-          "header": "Active",
-          "key": "Active"
-        },
-        {
-          "header": "Error",
-          "key": "Error"
+          "sheetname": "Countdown",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi/api/v1/CountDown",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "PropertyCode",
+              "key": "PropertyCode"
+            },
+            {
+              "header": "Tier",
+              "key": "Tier"
+            },
+            {
+              "header": "Game Type",
+              "key": "Game Type"
+            },
+            {
+              "header": "Subgame Type",
+              "key": "Subgame Type"
+            },
+            {
+              "header": "Meter Denom",
+              "key": "Meter Denom"
+            },
+            {
+              "header": "Subgame Denom",
+              "key": "Subgame Denom"
+            },
+            {
+              "header": "Coin In",
+              "key": "Coin In"
+            },
+            {
+              "header": "Balance Earned",
+              "key": "Balance Earned"
+            },
+            {
+              "header": "AccountId",
+              "key": "AccountId"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
       ]
     },
@@ -728,6 +1737,254 @@
             {
               "header": "Ratio",
               "key": "Ratio"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
+        {
+          "sheetname": "Property",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo?$search=IncludeInactive=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Region",
+              "key": "Region"
+            },
+            {
+              "header": "Zipcode",
+              "key": "Zipcode"
+            },
+            {
+              "header": "Prop Code",
+              "key": "Prop Code"
+            },
+            {
+              "header": "Corp Prop ID",
+              "key": "Corp Prop ID"
+            },
+            {
+              "header": "Corp Prop Message",
+              "key": "Corp Prop Message"
+            },
+            {
+              "header": "Timezone",
+              "key": "Timezone"
+            },
+            {
+              "header": "Offset",
+              "key": "Offset"
+            },
+            {
+              "header": "Comps Exchange Level",
+              "key": "Comps Exchange Level"
+            },
+            {
+              "header": "Casino Code",
+              "key": "Casino Code"
+            },
+            {
+              "header": "Parent Property Name",
+              "key": "Parent Property Name"
+            },
+            {
+              "header": "Child Property",
+              "key": "Child Property"
+            },
+            {
+              "header": "Calc Comps",
+              "key": "Calc Comps"
+            },
+            {
+              "header": "Calc Points",
+              "key": "Calc Points"
+            },
+            {
+              "header": "Calc Tier Points",
+              "key": "Calc Tier Points"
+            },
+            {
+              "header": "Non Casino",
+              "key": "Non Casino"
+            },
+            {
+              "header": "Include Free Play",
+              "key": "Include Free Play"
+            },
+            {
+              "header": "Comps on DAP",
+              "key": "Comps on DAP"
+            },
+            {
+              "header": "Comp Exchange Foreign Contribution",
+              "key": "Comp Exchange Foreign Contribution"
+            },
+            {
+              "header": "Enable Daylight Savings",
+              "key": "Enable Daylight Savings"
+            },
+            {
+              "header": "Discretionary Comps",
+              "key": "Discretionary Comps"
+            },
+            {
+              "header": "Include Promo Played",
+              "key": "Include Promo Played"
+            },
+            {
+              "header": "UniversalPromoMethod",
+              "key": "UniversalPromoMethod"
+            },
+            {
+              "header": "S2sClientURL",
+              "key": "S2sClientURL"
+            },
+            {
+              "header": "ListenerServiceURL",
+              "key": "ListenerServiceURL"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
+        {
+          "sheetname": "Printer",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi/api/v1/Printer",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Printer Path",
+              "key": "Printer Path"
+            },
+            {
+              "header": "Property Code",
+              "key": "Property Code"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
+        {
+          "sheetname": "Outlet types",
+          "order": 1,
+          "apiurl": "/loyalty.backendapi/api/v1/OutletType",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Outlet Type",
+              "key": "Outlet Type"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "External",
+              "key": "External"
+            },
+            {
+              "header": "Freeplay",
+              "key": "Freeplay"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
+        {
+          "sheetname": "Outlet",
+          "order": 3,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/outlet",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Outlet Name",
+              "key": "Outlet Name"
+            },
+            {
+              "header": "Outlet Description",
+              "key": "Outlet Description"
+            },
+            {
+              "header": "POS Id",
+              "key": "POS Id"
+            },
+            {
+              "header": "Form",
+              "key": "Form"
+            },
+            {
+              "header": "CorpProp",
+              "key": "CorpProp"
+            },
+            {
+              "header": "Printer",
+              "key": "Printer"
+            },
+            {
+              "header": "Outlet Type",
+              "key": "Outlet Type"
+            },
+            {
+              "header": "Auto Settle comps",
+              "key": "Auto Settle comps"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
             },
             {
               "header": "Error",
@@ -794,6 +2051,133 @@
       "sheetname": "Revenue Center/Revenue Center Group",
       "isSelected": false,
       "list": [
+        {
+          "sheetname": "Property",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo?$search=IncludeInactive=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Region",
+              "key": "Region"
+            },
+            {
+              "header": "Zipcode",
+              "key": "Zipcode"
+            },
+            {
+              "header": "Prop Code",
+              "key": "Prop Code"
+            },
+            {
+              "header": "Corp Prop ID",
+              "key": "Corp Prop ID"
+            },
+            {
+              "header": "Corp Prop Message",
+              "key": "Corp Prop Message"
+            },
+            {
+              "header": "Timezone",
+              "key": "Timezone"
+            },
+            {
+              "header": "Offset",
+              "key": "Offset"
+            },
+            {
+              "header": "Comps Exchange Level",
+              "key": "Comps Exchange Level"
+            },
+            {
+              "header": "Casino Code",
+              "key": "Casino Code"
+            },
+            {
+              "header": "Parent Property Name",
+              "key": "Parent Property Name"
+            },
+            {
+              "header": "Child Property",
+              "key": "Child Property"
+            },
+            {
+              "header": "Calc Comps",
+              "key": "Calc Comps"
+            },
+            {
+              "header": "Calc Points",
+              "key": "Calc Points"
+            },
+            {
+              "header": "Calc Tier Points",
+              "key": "Calc Tier Points"
+            },
+            {
+              "header": "Non Casino",
+              "key": "Non Casino"
+            },
+            {
+              "header": "Include Free Play",
+              "key": "Include Free Play"
+            },
+            {
+              "header": "Comps on DAP",
+              "key": "Comps on DAP"
+            },
+            {
+              "header": "Comp Exchange Foreign Contribution",
+              "key": "Comp Exchange Foreign Contribution"
+            },
+            {
+              "header": "Enable Daylight Savings",
+              "key": "Enable Daylight Savings"
+            },
+            {
+              "header": "Discretionary Comps",
+              "key": "Discretionary Comps"
+            },
+            {
+              "header": "Include Promo Played",
+              "key": "Include Promo Played"
+            },
+            {
+              "header": "UniversalPromoMethod",
+              "key": "UniversalPromoMethod"
+            },
+            {
+              "header": "S2sClientURL",
+              "key": "S2sClientURL"
+            },
+            {
+              "header": "ListenerServiceURL",
+              "key": "ListenerServiceURL"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
         {
           "sheetname": "Revenue Center",
           "order": 1,
@@ -942,65 +2326,318 @@
       "name": "Comp Limits",
       "value": "Comp Limits",
       "sheetname": "Comp Limits",
-      "order": 4,
-      "apiurl": "/loyalty.backendapi/api/v1/CompLimits",
       "isSelected": false,
-      "excelheader": [
+      "list": [
         {
-          "header": "Id",
-          "key": "Id"
+          "sheetname": "Property",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo?$search=IncludeInactive=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Region",
+              "key": "Region"
+            },
+            {
+              "header": "Zipcode",
+              "key": "Zipcode"
+            },
+            {
+              "header": "Prop Code",
+              "key": "Prop Code"
+            },
+            {
+              "header": "Corp Prop ID",
+              "key": "Corp Prop ID"
+            },
+            {
+              "header": "Corp Prop Message",
+              "key": "Corp Prop Message"
+            },
+            {
+              "header": "Timezone",
+              "key": "Timezone"
+            },
+            {
+              "header": "Offset",
+              "key": "Offset"
+            },
+            {
+              "header": "Comps Exchange Level",
+              "key": "Comps Exchange Level"
+            },
+            {
+              "header": "Casino Code",
+              "key": "Casino Code"
+            },
+            {
+              "header": "Parent Property Name",
+              "key": "Parent Property Name"
+            },
+            {
+              "header": "Child Property",
+              "key": "Child Property"
+            },
+            {
+              "header": "Calc Comps",
+              "key": "Calc Comps"
+            },
+            {
+              "header": "Calc Points",
+              "key": "Calc Points"
+            },
+            {
+              "header": "Calc Tier Points",
+              "key": "Calc Tier Points"
+            },
+            {
+              "header": "Non Casino",
+              "key": "Non Casino"
+            },
+            {
+              "header": "Include Free Play",
+              "key": "Include Free Play"
+            },
+            {
+              "header": "Comps on DAP",
+              "key": "Comps on DAP"
+            },
+            {
+              "header": "Comp Exchange Foreign Contribution",
+              "key": "Comp Exchange Foreign Contribution"
+            },
+            {
+              "header": "Enable Daylight Savings",
+              "key": "Enable Daylight Savings"
+            },
+            {
+              "header": "Discretionary Comps",
+              "key": "Discretionary Comps"
+            },
+            {
+              "header": "Include Promo Played",
+              "key": "Include Promo Played"
+            },
+            {
+              "header": "UniversalPromoMethod",
+              "key": "UniversalPromoMethod"
+            },
+            {
+              "header": "S2sClientURL",
+              "key": "S2sClientURL"
+            },
+            {
+              "header": "ListenerServiceURL",
+              "key": "ListenerServiceURL"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Add/Update",
-          "key": "Add/Update"
+          "sheetname": "Printer",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi/api/v1/Printer",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Printer Path",
+              "key": "Printer Path"
+            },
+            {
+              "header": "Property Code",
+              "key": "Property Code"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "AD User Group",
-          "key": "AD User Group"
+          "sheetname": "Outlet types",
+          "order": 1,
+          "apiurl": "/loyalty.backendapi/api/v1/OutletType",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Outlet Type",
+              "key": "Outlet Type"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "External",
+              "key": "External"
+            },
+            {
+              "header": "Freeplay",
+              "key": "Freeplay"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Account Id",
-          "key": "Account Id"
+          "sheetname": "Outlet",
+          "order": 3,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/outlet",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Outlet Name",
+              "key": "Outlet Name"
+            },
+            {
+              "header": "Outlet Description",
+              "key": "Outlet Description"
+            },
+            {
+              "header": "POS Id",
+              "key": "POS Id"
+            },
+            {
+              "header": "Form",
+              "key": "Form"
+            },
+            {
+              "header": "CorpProp",
+              "key": "CorpProp"
+            },
+            {
+              "header": "Printer",
+              "key": "Printer"
+            },
+            {
+              "header": "Outlet Type",
+              "key": "Outlet Type"
+            },
+            {
+              "header": "Auto Settle comps",
+              "key": "Auto Settle comps"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Maximum Limit Per Transaction",
-          "key": "Maximum Limit Per Transaction"
-        },
-        {
-          "header": "Per Transaction Override",
-          "key": "Per Transaction Override"
-        },
-        {
-          "header": "Maximum Limit Per User Per Gaming Day",
-          "key": "Maximum Limit Per User Per Gaming Day"
-        },
-        {
-          "header": "Per User Per Gaming Day Override",
-          "key": "Per User Per Gaming Day Override"
-        },
-        {
-          "header": "Maximum Limit Per Guest Per Gaming Day",
-          "key": "Maximum Limit Per Guest Per Gaming Day"
-        },
-        {
-          "header": "Per Guest Per Gaming Day Override",
-          "key": "Per Guest Per Gaming Day Override"
-        },
-        {
-          "header": "Maximum Limit For Negative Comp Issuance",
-          "key": "Maximum Limit For Negative Comp Issuance"
-        },
-        {
-          "header": "Maximum Negative Comp Balance Override",
-          "key": "Maximum Negative Comp Balance Override"
-        },
-        {
-          "header": "Authorized Outlets",
-          "key": "Authorized Outlets"
-        },
-        {
-          "header": "Error",
-          "key": "Error"
+          "sheetname": "Comp Limits",
+          "order": 4,
+          "apiurl": "/loyalty.backendapi/api/v1/CompLimits",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "AD User Group",
+              "key": "AD User Group"
+            },
+            {
+              "header": "Account Id",
+              "key": "Account Id"
+            },
+            {
+              "header": "Maximum Limit Per Transaction",
+              "key": "Maximum Limit Per Transaction"
+            },
+            {
+              "header": "Per Transaction Override",
+              "key": "Per Transaction Override"
+            },
+            {
+              "header": "Maximum Limit Per User Per Gaming Day",
+              "key": "Maximum Limit Per User Per Gaming Day"
+            },
+            {
+              "header": "Per User Per Gaming Day Override",
+              "key": "Per User Per Gaming Day Override"
+            },
+            {
+              "header": "Maximum Limit Per Guest Per Gaming Day",
+              "key": "Maximum Limit Per Guest Per Gaming Day"
+            },
+            {
+              "header": "Per Guest Per Gaming Day Override",
+              "key": "Per Guest Per Gaming Day Override"
+            },
+            {
+              "header": "Maximum Limit For Negative Comp Issuance",
+              "key": "Maximum Limit For Negative Comp Issuance"
+            },
+            {
+              "header": "Maximum Negative Comp Balance Override",
+              "key": "Maximum Negative Comp Balance Override"
+            },
+            {
+              "header": "Authorized Outlets",
+              "key": "Authorized Outlets"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
       ]
     },
@@ -1069,7 +2706,6 @@
         {
           "header": "Id",
           "key": "Id"
-
         },
         {
           "header": "Add/Update",
@@ -1078,9 +2714,7 @@
         {
           "header": "Information Available",
           "key": "Information Available"
-
         },
-
         {
           "header": "Duplicate Criteria",
           "key": "Duplicate Criteria"
@@ -1095,37 +2729,239 @@
       "name": "Comp Revenue Group Mapping",
       "value": "Comp Revenue Group Mapping",
       "sheetname": "Comp Revenue Group Mapping",
-      "order": 2,
-      "apiurl": "/loyalty.marketingapi/api/v1/RevenueCenter/GetAllRevenueCenterGroupMapping",
       "isSelected": false,
-      "excelheader": [
+      "list": [
         {
-          "header": "Id",
-          "key": "Id"
+          "sheetname": "Property",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo?$search=IncludeInactive=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Region",
+              "key": "Region"
+            },
+            {
+              "header": "Zipcode",
+              "key": "Zipcode"
+            },
+            {
+              "header": "Prop Code",
+              "key": "Prop Code"
+            },
+            {
+              "header": "Corp Prop ID",
+              "key": "Corp Prop ID"
+            },
+            {
+              "header": "Corp Prop Message",
+              "key": "Corp Prop Message"
+            },
+            {
+              "header": "Timezone",
+              "key": "Timezone"
+            },
+            {
+              "header": "Offset",
+              "key": "Offset"
+            },
+            {
+              "header": "Comps Exchange Level",
+              "key": "Comps Exchange Level"
+            },
+            {
+              "header": "Casino Code",
+              "key": "Casino Code"
+            },
+            {
+              "header": "Parent Property Name",
+              "key": "Parent Property Name"
+            },
+            {
+              "header": "Child Property",
+              "key": "Child Property"
+            },
+            {
+              "header": "Calc Comps",
+              "key": "Calc Comps"
+            },
+            {
+              "header": "Calc Points",
+              "key": "Calc Points"
+            },
+            {
+              "header": "Calc Tier Points",
+              "key": "Calc Tier Points"
+            },
+            {
+              "header": "Non Casino",
+              "key": "Non Casino"
+            },
+            {
+              "header": "Include Free Play",
+              "key": "Include Free Play"
+            },
+            {
+              "header": "Comps on DAP",
+              "key": "Comps on DAP"
+            },
+            {
+              "header": "Comp Exchange Foreign Contribution",
+              "key": "Comp Exchange Foreign Contribution"
+            },
+            {
+              "header": "Enable Daylight Savings",
+              "key": "Enable Daylight Savings"
+            },
+            {
+              "header": "Discretionary Comps",
+              "key": "Discretionary Comps"
+            },
+            {
+              "header": "Include Promo Played",
+              "key": "Include Promo Played"
+            },
+            {
+              "header": "UniversalPromoMethod",
+              "key": "UniversalPromoMethod"
+            },
+            {
+              "header": "S2sClientURL",
+              "key": "S2sClientURL"
+            },
+            {
+              "header": "ListenerServiceURL",
+              "key": "ListenerServiceURL"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Add/Update",
-          "key": "Add/Update"
+          "sheetname": "Revenue Center",
+          "order": 1,
+          "apiurl": "/loyalty.marketingapi/api/v1/revenueCenter/GetAllRevenueCenter",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "POS Id",
+              "key": "POS Id"
+            },
+            {
+              "header": "Property Code",
+              "key": "Property Code"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Property Code",
-          "key": "Property Code"
+          "sheetname": "Revenue Center Group",
+          "order": 2,
+          "apiurl": "/loyalty.marketingapi/api/v1/revenueCenter?$search=isTerminalDetail=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Group Name",
+              "key": "Group Name"
+            },
+            {
+              "header": "Property Code",
+              "key": "Property Code"
+            },
+            {
+              "header": "Revenue Center Name",
+              "key": "Revenue Center Name"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Revenue Center Group Name",
-          "key": "Revenue Center Group Name"
-        },
-        {
-          "header": "Comp Name",
-          "key": "Comp Name"
-        },
-        {
-          "header": "Active",
-          "key": "Active"
-        },
-        {
-          "header": "Error",
-          "key": "Error"
+          "sheetname": "Comp Revenue Group Mapping",
+          "order": 2,
+          "apiurl": "/loyalty.marketingapi/api/v1/RevenueCenter/GetAllRevenueCenterGroupMapping",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Property Code",
+              "key": "Property Code"
+            },
+            {
+              "header": "Revenue Center Group Name",
+              "key": "Revenue Center Group Name"
+            },
+            {
+              "header": "Comp Name",
+              "key": "Comp Name"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
       ]
     },
@@ -1135,6 +2971,204 @@
       "sheetname": "Manage Discretionary comp",
       "isSelected": false,
       "list": [
+        {
+          "sheetname": "Property",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo?$search=IncludeInactive=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Region",
+              "key": "Region"
+            },
+            {
+              "header": "Zipcode",
+              "key": "Zipcode"
+            },
+            {
+              "header": "Prop Code",
+              "key": "Prop Code"
+            },
+            {
+              "header": "Corp Prop ID",
+              "key": "Corp Prop ID"
+            },
+            {
+              "header": "Corp Prop Message",
+              "key": "Corp Prop Message"
+            },
+            {
+              "header": "Timezone",
+              "key": "Timezone"
+            },
+            {
+              "header": "Offset",
+              "key": "Offset"
+            },
+            {
+              "header": "Comps Exchange Level",
+              "key": "Comps Exchange Level"
+            },
+            {
+              "header": "Casino Code",
+              "key": "Casino Code"
+            },
+            {
+              "header": "Parent Property Name",
+              "key": "Parent Property Name"
+            },
+            {
+              "header": "Child Property",
+              "key": "Child Property"
+            },
+            {
+              "header": "Calc Comps",
+              "key": "Calc Comps"
+            },
+            {
+              "header": "Calc Points",
+              "key": "Calc Points"
+            },
+            {
+              "header": "Calc Tier Points",
+              "key": "Calc Tier Points"
+            },
+            {
+              "header": "Non Casino",
+              "key": "Non Casino"
+            },
+            {
+              "header": "Include Free Play",
+              "key": "Include Free Play"
+            },
+            {
+              "header": "Comps on DAP",
+              "key": "Comps on DAP"
+            },
+            {
+              "header": "Comp Exchange Foreign Contribution",
+              "key": "Comp Exchange Foreign Contribution"
+            },
+            {
+              "header": "Enable Daylight Savings",
+              "key": "Enable Daylight Savings"
+            },
+            {
+              "header": "Discretionary Comps",
+              "key": "Discretionary Comps"
+            },
+            {
+              "header": "Include Promo Played",
+              "key": "Include Promo Played"
+            },
+            {
+              "header": "UniversalPromoMethod",
+              "key": "UniversalPromoMethod"
+            },
+            {
+              "header": "S2sClientURL",
+              "key": "S2sClientURL"
+            },
+            {
+              "header": "ListenerServiceURL",
+              "key": "ListenerServiceURL"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
+        {
+          "sheetname": "Configure Tier",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/PropertyInfo/clubranks",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Tier Name",
+              "key": "Tier Name"
+            },
+            {
+              "header": "Threshold",
+              "key": "Threshold"
+            },
+            {
+              "header": "ATI Tier ID",
+              "key": "ATI Tier ID"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Auto Promote",
+              "key": "Auto Promote"
+            },
+            {
+              "header": "Auto Demote",
+              "key": "Auto Demote"
+            },
+            {
+              "header": "Visible",
+              "key": "Visible"
+            },
+            {
+              "header": "Invitation Only",
+              "key": "Invitation Only"
+            },
+            {
+              "header": "Display Expiration",
+              "key": "Display Expiration"
+            },
+            {
+              "header": "Print Expiration Date",
+              "key": "Print Expiration Date"
+            },
+            {
+              "header": "Secondary System Card Level",
+              "key": "Secondary System Card Level"
+            },
+            {
+              "header": "Secondary System Tier Level",
+              "key": "Secondary System Tier Level"
+            },
+            {
+              "header": "Sort Order",
+              "key": "Sort Order"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
+        },
         {
           "sheetname": "DComp Matrix",
           "order": 3,
@@ -1366,7 +3400,6 @@
             }
           ]
         }
-
       ]
     },
     {
@@ -1451,89 +3484,221 @@
       "name": "Configure Enrollment Type",
       "value": "Configure Enrollment Type",
       "sheetname": "Configure Enrollment Type",
-      "order": 1,
-      "apiurl": "/loyalty.backendapi/api/v1/EnrollmentType",
       "isSelected": false,
-      "excelheader": [
+      "list": [
         {
-          "header": "Id",
-          "key": "Id"
+          "sheetname": "Property",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo?$search=IncludeInactive=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Region",
+              "key": "Region"
+            },
+            {
+              "header": "Zipcode",
+              "key": "Zipcode"
+            },
+            {
+              "header": "Prop Code",
+              "key": "Prop Code"
+            },
+            {
+              "header": "Corp Prop ID",
+              "key": "Corp Prop ID"
+            },
+            {
+              "header": "Corp Prop Message",
+              "key": "Corp Prop Message"
+            },
+            {
+              "header": "Timezone",
+              "key": "Timezone"
+            },
+            {
+              "header": "Offset",
+              "key": "Offset"
+            },
+            {
+              "header": "Comps Exchange Level",
+              "key": "Comps Exchange Level"
+            },
+            {
+              "header": "Casino Code",
+              "key": "Casino Code"
+            },
+            {
+              "header": "Parent Property Name",
+              "key": "Parent Property Name"
+            },
+            {
+              "header": "Child Property",
+              "key": "Child Property"
+            },
+            {
+              "header": "Calc Comps",
+              "key": "Calc Comps"
+            },
+            {
+              "header": "Calc Points",
+              "key": "Calc Points"
+            },
+            {
+              "header": "Calc Tier Points",
+              "key": "Calc Tier Points"
+            },
+            {
+              "header": "Non Casino",
+              "key": "Non Casino"
+            },
+            {
+              "header": "Include Free Play",
+              "key": "Include Free Play"
+            },
+            {
+              "header": "Comps on DAP",
+              "key": "Comps on DAP"
+            },
+            {
+              "header": "Comp Exchange Foreign Contribution",
+              "key": "Comp Exchange Foreign Contribution"
+            },
+            {
+              "header": "Enable Daylight Savings",
+              "key": "Enable Daylight Savings"
+            },
+            {
+              "header": "Discretionary Comps",
+              "key": "Discretionary Comps"
+            },
+            {
+              "header": "Include Promo Played",
+              "key": "Include Promo Played"
+            },
+            {
+              "header": "UniversalPromoMethod",
+              "key": "UniversalPromoMethod"
+            },
+            {
+              "header": "S2sClientURL",
+              "key": "S2sClientURL"
+            },
+            {
+              "header": "ListenerServiceURL",
+              "key": "ListenerServiceURL"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Add/Update",
-          "key": "Add/Update"
-        },
-        {
-          "header": "Enrollment Name",
-          "key": "Enrollment Name"
-        },
-        {
-          "header": "CorpProps",
-          "key": "CorpProps"
-        },
-        {
-          "header": "Account Type",
-          "key": "Account Type"
-        },
-        {
-          "header": "Default",
-          "key": "Default"
-        },
-        {
-          "header": "Player Identity 1",
-          "key": "Player Identity 1"
-        },
-        {
-          "header": "Player Identity 2",
-          "key": "Player Identity 2"
-        },
-        {
-          "header": "Gender",
-          "key": "Gender"
-        },
-        {
-          "header": "Occupation",
-          "key": "Occupation"
-        },
-        {
-          "header": "Identification",
-          "key": "Identification"
-        },
-        {
-          "header": "Address",
-          "key": "Address"
-        },
-        {
-          "header": "Telephone",
-          "key": "Telephone"
-        },
-        {
-          "header": "Email address",
-          "key": "Email address"
-        },
-        {
-          "header": "Social Network",
-          "key": "Social Network"
-        },
-        {
-          "header": "SMS",
-          "key": "SMS"
-        },
-        {
-          "header": "PIN",
-          "key": "PIN"
-        },
-        {
-          "header": "SSN",
-          "key": "SSN"
-        },
-        {
-          "header": "Enrollment Property",
-          "key": "Enrollment Property"
-        },
-        {
-          "header": "Error",
-          "key": "Error"
+          "sheetname": "Configure Enrollment Type",
+          "order": 1,
+          "apiurl": "/loyalty.backendapi/api/v1/EnrollmentType",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Enrollment Name",
+              "key": "Enrollment Name"
+            },
+            {
+              "header": "CorpProps",
+              "key": "CorpProps"
+            },
+            {
+              "header": "Account Type",
+              "key": "Account Type"
+            },
+            {
+              "header": "Default",
+              "key": "Default"
+            },
+            {
+              "header": "Player Identity 1",
+              "key": "Player Identity 1"
+            },
+            {
+              "header": "Player Identity 2",
+              "key": "Player Identity 2"
+            },
+            {
+              "header": "Gender",
+              "key": "Gender"
+            },
+            {
+              "header": "Occupation",
+              "key": "Occupation"
+            },
+            {
+              "header": "Identification",
+              "key": "Identification"
+            },
+            {
+              "header": "Address",
+              "key": "Address"
+            },
+            {
+              "header": "Telephone",
+              "key": "Telephone"
+            },
+            {
+              "header": "Email address",
+              "key": "Email address"
+            },
+            {
+              "header": "Social Network",
+              "key": "Social Network"
+            },
+            {
+              "header": "SMS",
+              "key": "SMS"
+            },
+            {
+              "header": "PIN",
+              "key": "PIN"
+            },
+            {
+              "header": "SSN",
+              "key": "SSN"
+            },
+            {
+              "header": "Enrollment Property",
+              "key": "Enrollment Property"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
       ]
     },
@@ -1564,7 +3729,6 @@
               "header": "Threshold",
               "key": "Threshold"
             },
-
             {
               "header": "ATI Tier ID",
               "key": "ATI Tier ID"
@@ -1741,7 +3905,6 @@
         {
           "header": "Id",
           "key": "Id"
-
         },
         {
           "header": "Add/Update",
@@ -1750,7 +3913,6 @@
         {
           "header": "Enrollment Configuration",
           "key": "Enrollment Configuration"
-
         },
         {
           "header": "Value",
@@ -1781,7 +3943,6 @@
         {
           "header": "Id",
           "key": "Id"
-
         },
         {
           "header": "Add/Update",
@@ -1790,7 +3951,6 @@
         {
           "header": "GameType",
           "key": "GameType"
-
         },
         {
           "header": "GameTypeName",
@@ -1824,7 +3984,6 @@
             {
               "header": "Id",
               "key": "Id"
-
             },
             {
               "header": "Add/Update",
@@ -1833,7 +3992,6 @@
             {
               "header": "Trip Name",
               "key": "Trip Name"
-
             },
             {
               "header": "Trip Description",
@@ -1877,7 +4035,6 @@
             {
               "header": "Id",
               "key": "Id"
-
             },
             {
               "header": "Add/Update",
@@ -1886,7 +4043,6 @@
             {
               "header": "Trip Type",
               "key": "Trip Type"
-
             },
             {
               "header": "Trip Description",
@@ -1906,7 +4062,6 @@
             {
               "header": "Id",
               "key": "Id"
-
             },
             {
               "header": "Add/Update",
@@ -1915,7 +4070,6 @@
             {
               "header": "Group Name",
               "key": "Group Name"
-
             },
             {
               "header": "Description",
@@ -1943,7 +4097,6 @@
             {
               "header": "Id",
               "key": "Id"
-
             },
             {
               "header": "Add/Update",
@@ -1952,7 +4105,6 @@
             {
               "header": "Trip Name",
               "key": "Trip Name"
-
             },
             {
               "header": "Trip Type",
@@ -1980,7 +4132,6 @@
             {
               "header": "Id",
               "key": "Id"
-
             },
             {
               "header": "Add/Update",
@@ -1989,7 +4140,6 @@
             {
               "header": "Trip Name",
               "key": "Trip Name"
-
             },
             {
               "header": "Trip Description",
@@ -2090,7 +4240,7 @@
       "value": "Bucket Expiration Rule",
       "sheetname": "Bucket Expiration Rule",
       "order": 1,
-      "apiurl": "https://localhost:53848/api/v1/BucketExpirationRule",
+      "apiurl": "/loyalty.backendapi/api/v1/BucketExpirationRule",
       "isSelected": false,
       "excelheader": [
         {
