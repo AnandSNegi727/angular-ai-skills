@@ -519,12 +519,13 @@ namespace ATI.Loyalty.WebApp
                 lblType.Text = text;
                 lblType.ToolTip = tooltip;
 
-                text = tooltip = string.Empty;
-                GetOriginatorLabelData(runningBalanceDetail, out text, out tooltip);
+                string originatorText = string.Empty;
+                string originatorTooltip = string.Empty;
+                GetOriginatorLabelData(runningBalanceDetail, out originatorText, out originatorTooltip);
 
                 Label lblOriginator = e.Row.FindControl("lblOriginator") as Label;
-                lblOriginator.Text = text;
-                lblOriginator.ToolTip = tooltip;
+                lblOriginator.Text = originatorText;
+                lblOriginator.ToolTip = originatorTooltip;
 
 
                 if (Regex.IsMatch((e.Row.FindControl("lblPoint") as Label).ToolTip, INSIDE_PARENTHESIS_REGEX))
