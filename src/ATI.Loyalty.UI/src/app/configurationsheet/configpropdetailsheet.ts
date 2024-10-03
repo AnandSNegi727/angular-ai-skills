@@ -95,4 +95,9 @@ export class Configpropdetailsheet extends Sheet {
       'Add/Update': false
     }));
   }
+
+  override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
+    let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.CONFIGPROPDETAIL).list}
+    super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
+  }
 }

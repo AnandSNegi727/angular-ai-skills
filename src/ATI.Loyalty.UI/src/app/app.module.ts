@@ -80,8 +80,7 @@ import { CompslipComponent } from './components/compslip/compslip.component';
     MatDatepickerModule,
     MatProgressBarModule,
     ATDropDownModule,
-    MatSnackBarModule,
-    MatInputModule
+    MatSnackBarModule    
   ],
   providers: [
     {provide: HTTP_INTERCEPTORS, useClass: HttpRequestInterceptor,multi:true}
