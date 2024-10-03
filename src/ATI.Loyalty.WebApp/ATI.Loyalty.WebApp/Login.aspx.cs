@@ -78,12 +78,12 @@ namespace ATI.Loyalty.WebApp
                     var token = handler.ReadJwtToken(idToken);
                 }
 
+                var idClaims = result.Identity.Claims.Where(x=> x.Type == "role" && x.Value.StartsWith("UC"));
                 var accessTokenClaim = result.Properties.Dictionary
                 .FirstOrDefault(x => x.Key == "access_token");
                 if (accessTokenClaim.Value != null)
                 {
                     var accessToken = accessTokenClaim.Value;
-                    //lblAccessToken.Text = accessToken;
                 }
             }
             string reqPage = base.Context.Request.Url.ToString();
