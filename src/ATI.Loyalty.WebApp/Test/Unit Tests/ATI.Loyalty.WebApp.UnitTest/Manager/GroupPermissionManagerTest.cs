@@ -79,7 +79,17 @@ namespace WebApp.UnitTest.Manager
         {
             //Act
             GroupPermissionInfo actual = _eGroupPermissionManager.GetFilteredGroupPermissions("Test", true);
-           
+
+            //Assert
+            Assert.IsNull(actual);
+        }
+
+        [TestMethod]
+        public void GetFilteredGroupPermissions_shouldShowAllPermission()
+        {
+            //Act
+            GroupPermissionInfo actual = _eGroupPermissionManager.GetFilteredGroupPermissions("Test", false);
+
             //Assert
             Assert.IsNull(actual);
         }
@@ -94,6 +104,17 @@ namespace WebApp.UnitTest.Manager
             //Assert
             Assert.IsNotNull(actual);
             Assert.AreEqual(true, actual.LINKPLAYER);
+        }
+
+        [TestMethod]
+        public void GetFunctionPermissionswithPwdComments_Success()
+        {
+            _groupPermissionDal.Setup(x => x.GetFunctionPermissionswithPwdComments(It.IsAny<string>())).Returns(new DataSet { });
+            DataSet ds = null;
+            ds = _eGroupPermissionManager.GetFunctionPermissionswithPwdComments("Test");
+           
+            Assert.IsNotNull(ds);
+            Assert.AreEqual(0,ds.Tables.Count);
         }
 
     }
