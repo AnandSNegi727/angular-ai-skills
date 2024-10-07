@@ -275,6 +275,18 @@ namespace WebApp.UnitTest.Manager
             }
         }
 
+        [TestMethod]
+        public void Execute_When_getCustomContentList_Returns_ValidData()
+        {
+            //Arrange
+            _editMenuDAL.Setup(fake => fake.getCustomContentList()).Returns(new DataSet { });
+
+            //Act
+            DataSet ds = null;
+            ds = _editMenuManager.getCustomContentList();
+            //Assert
+            Assert.AreEqual(0, ds.Tables.Count);
+        }
 
 
 

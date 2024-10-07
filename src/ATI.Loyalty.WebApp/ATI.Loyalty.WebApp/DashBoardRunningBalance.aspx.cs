@@ -519,12 +519,13 @@ namespace ATI.Loyalty.WebApp
                 lblType.Text = text;
                 lblType.ToolTip = tooltip;
 
-                text = tooltip = string.Empty;
-                GetOriginatorLabelData(runningBalanceDetail, out text, out tooltip);
+                string originatorText = string.Empty;
+                string originatorTooltip = string.Empty;
+                GetOriginatorLabelData(runningBalanceDetail, out originatorText, out originatorTooltip);
 
                 Label lblOriginator = e.Row.FindControl("lblOriginator") as Label;
-                lblOriginator.Text = text;
-                lblOriginator.ToolTip = tooltip;
+                lblOriginator.Text = originatorText;
+                lblOriginator.ToolTip = originatorTooltip;
 
 
                 if (Regex.IsMatch((e.Row.FindControl("lblPoint") as Label).ToolTip, INSIDE_PARENTHESIS_REGEX))
@@ -598,6 +599,12 @@ namespace ATI.Loyalty.WebApp
         private void GetOriginatorLabelData(RunningBalanceDetail runningBalanceDetail, out string text, out string tooltip)
         {
             tooltip = runningBalanceDetail.Originator ?? Localize("NotApplicableText");
+
+            text = GetSubstringValue(tooltip);
+        }
+        private void GetOriginatorLabelAdjustmentData(PlayerEarningTransactions runningBalanceDetail, out string text, out string tooltip)
+        {
+            tooltip = runningBalanceDetail.InterfaceName ?? Localize("NotApplicableText");
 
             text = GetSubstringValue(tooltip);
         }
@@ -759,6 +766,12 @@ namespace ATI.Loyalty.WebApp
                 Label lblType = e.Row.FindControl("lblType") as Label;
                 lblType.Text = text;
                 lblType.ToolTip = tooltip;
+
+                text = tooltip = string.Empty;
+                GetOriginatorLabelAdjustmentData(playerEarningTransactions, out text, out tooltip);
+                Label lblOriginator = e.Row.FindControl("lblOriginator") as Label;
+                lblOriginator.Text = text;
+                lblOriginator.ToolTip = tooltip;
             }
 
         }
@@ -813,6 +826,7 @@ namespace ATI.Loyalty.WebApp
                         else if (row.TransactionType.IsIn(TransactionTypesEnum.Adjustment.GetDisplayName(), TransactionTypesEnum.Reward.GetDisplayName())
                                  || row.TransactionInitiator == TransactionInitiatorsEnum.TierBonus.GetDescription())
                         {
+                            row.InterfaceName = (selectedRow.FindControl("lblOriginator") as Label).ToolTip;
                             gvAdjustmentDetails.DataSource = new List<PlayerEarningTransactions>() { row };
                             gvAdjustmentDetails.DataBind();
                             BindAdjustmentDetails();
