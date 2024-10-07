@@ -21,6 +21,8 @@ using ATI.Loyalty.Common.Data2.Helper;
 using Container = ATI.Loyalty.Common.Container;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.IdentityModel.Claims;
+using System.Windows.Interop;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -78,76 +80,84 @@ namespace ATI.Loyalty.WebApp
                     var token = handler.ReadJwtToken(idToken);
                 }
 
-                var idClaims = result.Identity.Claims.Where(x=> x.Type == "role" && x.Value.StartsWith("UC"));
+                //get the user domain, since we don't get the domain from IDS in the claims so splitting it using email.
+                var domain = result.Identity.Claims.Where(x => x.Type == "email").FirstOrDefault()?.ToString().Split('@')?[1];
+
                 var accessTokenClaim = result.Properties.Dictionary
                 .FirstOrDefault(x => x.Key == "access_token");
                 if (accessTokenClaim.Value != null)
                 {
                     var accessToken = accessTokenClaim.Value;
                 }
-            }
-            string reqPage = base.Context.Request.Url.ToString();
-            if (!IsPostBack)
-            {
-                ViewState[PASSWORD_VISIBILITY] = 0;
-                Session[AUTHORIZATION_SESSION_KEY] = null;
-                Session[USERNAME] = null;
-
-                #region populate domains
-
-                LoginManager objLoginManager = new LoginManager();
-                try
-                {
-                    ddlDomain.DataSource = objLoginManager.getADDomains();
-                    ddlDomain.DataTextField = AD_DOMAIN_NAME;
-                    ddlDomain.DataValueField = AD_DOMAIN_ID;
-                    ddlDomain.DataBind();
-                    ddlDomain.Items.Insert(0, "Select Domain");
-                }
-                catch (Exception ex)
-                {
-                    ErrorLoggerDAL.ErrorLog("Page_Load", "Login", ex.Message);
-                }
-
-                #endregion populate domains
-
-                #region PUMA VERSION FROM DATABASE
-
-                lblVersion.Text = ConfigurationManager.AppSettings[APP_VERSION];
-
-                #endregion PUMA VERSION FROM DATABASE
-
-                #region Check Cookies
-
-                if (Request.Cookies[LOGIN] != null)
-                {
-                    HttpCookie getCookie = Request.Cookies.Get(LOGIN);
-                    getCookie.Path = Request.ApplicationPath;
-                    getCookie.HttpOnly = true;
-                    Response.Cookies.Add(getCookie);
-                    if (getCookie.Values[USER_NAME] != null && getCookie.Values[DOMAIN] != null)
-                    {
-                        txtUserame.Text = getCookie.Values[USER_NAME].ToString();
-                        DomainValue = getCookie.Values[DOMAIN].ToString();
-                        chkRemember.Checked = true;
-                        ddlDomain.ClearSelection();
-
-                        if (ddlDomain.Items.FindByValue(Convert.ToString(DomainValue)) != null)
-                        {
-                            ddlDomain.Items.FindByValue(Convert.ToString(DomainValue)).Selected = true;
-                        }
-                    }
-                }
-
-                #endregion Check Cookies
-
-                #region clearing session for Session Fixation
-                ClearSession(true);
-                #endregion
-
-                SetCardArtImageToLogin();
+                string username = result.Identity.Claims.Where(x => x.Type == "name").FirstOrDefault()?.Value.ToString();
+                SetCookies();
+                GetUsers(username, result.Identity.Claims, domain);
             }
 
+            // TODO - clean the below old code
+            #region old code
+            //string reqPage = base.Context.Request.Url.ToString();
+            //if (!IsPostBack)
+            //{
+            //    ViewState[PASSWORD_VISIBILITY] = 0;
+            //    Session[AUTHORIZATION_SESSION_KEY] = null;
+            //    Session[USERNAME] = null;
+
+            //    #region populate domains
+
+            //    LoginManager objLoginManager = new LoginManager();
+            //    try
+            //    {
+            //        ddlDomain.DataSource = objLoginManager.getADDomains();
+            //        ddlDomain.DataTextField = AD_DOMAIN_NAME;
+            //        ddlDomain.DataValueField = AD_DOMAIN_ID;
+            //        ddlDomain.DataBind();
+            //        ddlDomain.Items.Insert(0, "Select Domain");
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        ErrorLoggerDAL.ErrorLog("Page_Load", "Login", ex.Message);
+            //    }
+
+            //    #endregion populate domains
+
+            //    #region PUMA VERSION FROM DATABASE
+
+            //    lblVersion.Text = ConfigurationManager.AppSettings[APP_VERSION];
+
+            //    #endregion PUMA VERSION FROM DATABASE
+
+            //    #region Check Cookies
+
+            //    if (Request.Cookies[LOGIN] != null)
+            //    {
+            //        HttpCookie getCookie = Request.Cookies.Get(LOGIN);
+            //        getCookie.Path = Request.ApplicationPath;
+            //        getCookie.HttpOnly = true;
+            //        Response.Cookies.Add(getCookie);
+            //        if (getCookie.Values[USER_NAME] != null && getCookie.Values[DOMAIN] != null)
+            //        {
+            //            txtUserame.Text = getCookie.Values[USER_NAME].ToString();
+            //            DomainValue = getCookie.Values[DOMAIN].ToString();
+            //            chkRemember.Checked = true;
+            //            ddlDomain.ClearSelection();
+
+            //            if (ddlDomain.Items.FindByValue(Convert.ToString(DomainValue)) != null)
+            //            {
+            //                ddlDomain.Items.FindByValue(Convert.ToString(DomainValue)).Selected = true;
+            //            }
+            //        }
+            //    }
+
+            //    #endregion Check Cookies
+
+            //    #region clearing session for Session Fixation
+            //    ClearSession(true);
+            //    #endregion
+
+            //    SetCardArtImageToLogin();
+            //}
+            #endregion
             ConfigInfo objConfigInfo = StaticGlobalInfo.objConfigInfo;
             hidnWaitPeriod.Value = objConfigInfo.MSGEXPPERIOD.ToString();
             lblError.Text = string.Empty;
@@ -331,7 +341,6 @@ namespace ATI.Loyalty.WebApp
                     if (GetActiveDirectoryUsers(objUserSessionInfo))
                     {
 
-
                         _loginSuccess = true;
 
                         try
@@ -358,6 +367,73 @@ namespace ATI.Loyalty.WebApp
                     }
                     objLoginManager.USP_UC_L_OverrideLog_LoginResult(objUserSessionInfo.Userid, OASIS_LOYALTY, result, propertyID, lstrDeviceIP);
                 }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetUsers()", "Login", ex.Message);
+            }
+            finally
+            {
+                if (_loginSuccess)
+                {
+                    Response.Redirect("Home.aspx", false);
+                    Context.ApplicationInstance.CompleteRequest();
+                }
+            }
+        }
+
+        private void GetUsers(string userName, IEnumerable<System.Security.Claims.Claim> claims, string domain)
+        {
+            string lstrDeviceIP = base.Context.Request.UserHostAddress;
+
+            lblError.Text = "";
+            bool _loginSuccess = false;
+            string adsgroup = null;
+            List<string> adGroups = null;
+            UserSessionManager objUserSessionManager = new UserSessionManager();
+            UserSessionInfo objUserSessionInfo = new UserSessionInfo
+            {
+                Userid = userName.Trim(),
+                UpdatedDate = DateTime.Now,
+                UpdatedBy = userName.Trim(),
+                LoginDateTime = DateTime.Now,
+                LastActivitydatetime = DateTime.Now,
+                IPAddress = lstrDeviceIP,
+                UserGroups = adsgroup
+            };
+
+            try
+            {
+                LoginManager objLoginManager = new LoginManager();
+                string result = "Failed";
+                long propertyID = 0;
+                if (GetActiveDirectoryUsers(objUserSessionInfo, claims,domain))
+                {
+                    _loginSuccess = true;
+
+                    try
+                    {
+                        if (Session["DefaultProp"] != null)
+                        {
+                            propertyID = Convert.ToInt64(Session["DefaultProp"]);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog("GetUsers()", "Login", ex.Message);
+                    }
+
+                    ConfigDetailsManager objConfigDetailsManager = new ConfigDetailsManager();
+                    StaticGlobalInfo.objConfigInfo = objConfigDetailsManager.Get(string.Empty);
+                    if (Session["ADGroupList"] != null && !string.IsNullOrWhiteSpace(Session["ADGroupList"].ToString()))
+                        adGroups = Session["ADGroupList"].ToString().Split(',').Where(s => !string.IsNullOrWhiteSpace(s)).ToList();
+                    objLoginManager.AddUpdateUserLogin(ddlDomain.SelectedItem.Text, objUserSessionInfo.Userid, adGroups);
+                    UserLoginDataStore details = objLoginManager.GetLoginDetails(ddlDomain.SelectedItem.Text, objUserSessionInfo.Userid);
+                    Session["LoginUserId"] = details.UserId;
+                    Session["LoginUserName"] = objUserSessionInfo.Userid;
+                    result = "Successful";
+                }
+                    objLoginManager.USP_UC_L_OverrideLog_LoginResult(objUserSessionInfo.Userid, OASIS_LOYALTY, result, propertyID, lstrDeviceIP);
             }
             catch (Exception ex)
             {
@@ -495,6 +571,7 @@ namespace ATI.Loyalty.WebApp
                     Session["UserTimezone"] = ClientTimeZone.Value;
                     double timeZoneOffset = 0;
                     Double.TryParse(ClientTimeZone.Value, out timeZoneOffset);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Set Cookies", "setTimezoneCookie();", true);
                     TimeZoneInfo tmZoneInfo = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetTimeZoneFromClientCurrentDateTime(ClientDateTime.Value, -timeZoneOffset);
                     Session["TimeZone"] = tmZoneInfo.StandardName;
                     Session["TimeOffset"] = tmZoneInfo.BaseUtcOffset;
@@ -1130,6 +1207,345 @@ namespace ATI.Loyalty.WebApp
             });
 
 
+        }
+        public string GroupPrefix { get; set; }
+        private List<string> GroupPrefixes
+        {
+            get
+            {
+                List<string> list = new List<string>();
+                string[] array = GroupPrefix.Split(',');
+                foreach (string text in array)
+                {
+                    if (!string.IsNullOrEmpty(text))
+                    {
+                        if (text.Contains("*"))
+                        {
+                            list.Add(text);
+                        }
+                        else
+                        {
+                            list.Add(text + "*");
+                        }
+                    }
+                }
+
+                return list;
+            }
+        }
+
+        private List<ActiveDirectoryGroupInfo> GetActiveDirectoryGroupsFromOAuth(IEnumerable<System.Security.Claims.Claim> claims, string domain)
+        {
+            LoginManager objLoginManager = new LoginManager();
+            ConfigDetailsManager objConfigDetailManager = new ConfigDetailsManager();
+
+            ADConfigSettingsInfo objConfigDetails = objLoginManager.getADSettingsDetails(domain);
+            GroupPrefix = objConfigDetails.ADGroupFilter;
+
+            List<ActiveDirectoryGroupInfo> lstActiveDirectoryGroups = new List<ActiveDirectoryGroupInfo>();
+            var idClaims = claims.Where(x => x.Type == "role")?.Select(x => x.Value);
+            //below is the same logic to get the group names from AD in earlier version.
+            foreach (string groupNameFromClaims in idClaims)
+            {
+                GroupPrefixes.ForEach(delegate (string X)
+                {
+                    if ((X.StartsWith("*") && groupNameFromClaims.EndsWith(X.Replace("*", ""), StringComparison.CurrentCultureIgnoreCase)) || (X.EndsWith("*") && groupNameFromClaims.StartsWith(X.Replace("*", ""), StringComparison.CurrentCultureIgnoreCase)) || (X.StartsWith("*") && X.EndsWith("*")))
+                    {
+                        lstActiveDirectoryGroups.Add(new ActiveDirectoryGroupInfo { GroupName = groupNameFromClaims });
+                    }
+                });
+            }
+            return lstActiveDirectoryGroups;
+        }
+
+
+        /// <summary>
+        /// Gets the active directory users.
+        /// </summary>
+        /// <param name="objUserSessionInfo">The object user session information.</param>
+        /// <returns></returns>
+        private bool GetActiveDirectoryUsers(UserSessionInfo objUserSessionInfo, IEnumerable<System.Security.Claims.Claim> claims, string domain)
+        {
+
+            string adsgroup = null;
+            string AdGroupSites = string.Empty;
+            string LoginName = string.Empty;
+            bool _loginSuccess = false;
+            string AdSessionId = string.Empty;
+            bool redirectflag = false, _GlobalPrivillage = false;
+            List<ActiveDirectoryGroupInfo> lstActiveDirGrpInfo = null;
+            int passwordExpires = 0;
+
+            UserSessionManager objUserSessionManager = new UserSessionManager();
+            try
+            {
+                LoginManager objLoginManager = new LoginManager();
+                ConfigDetailsManager objConfigDetailManager = new ConfigDetailsManager();
+
+                #region GET ActiveDirectoryGroups
+
+                lstActiveDirGrpInfo = GetActiveDirectoryGroupsFromOAuth(claims, domain); //GETTING ACTIVE DIRECTORY GROUP INFO
+                
+                #endregion GET ActiveDirectoryGroups
+
+                if (lstActiveDirGrpInfo == null)
+                {
+                    lblError.Text = "You don't have privileges to login";
+                    ViewState[AUTHORIZATION_SESSION_KEY] = string.Empty;
+                }
+                else if (lstActiveDirGrpInfo.Count > 0)
+                {
+                    for (int i = 0; i < lstActiveDirGrpInfo.Count; i++)
+                    {
+                        adsgroup += lstActiveDirGrpInfo[i].GroupName;
+                        adsgroup += ",";
+                    }
+                    AccessControlManager objAccessControlManager = new AccessControlManager();
+                    AdGroupSites = objAccessControlManager.getSitesforAdGroupAsCSV(string.Empty, adsgroup);
+                    Session["AssignedProperties"] = AdGroupSites;
+                    Session["ADGroupList"] = adsgroup;
+                    ViewState[AUTHORIZATION_SESSION_KEY] = txtPassword.Text.Trim();
+                    LoginName = txtUserame.Text.Trim();
+                    Session["UserTimezone"] = ClientTimeZone.Value;
+                    double timeZoneOffset = 0;
+                    Double.TryParse(ClientTimeZone.Value, out timeZoneOffset);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Set Cookies", "setTimezoneCookie();", true);
+                    TimeZoneInfo tmZoneInfo = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetTimeZoneFromClientCurrentDateTime(ClientDateTime.Value, -timeZoneOffset);
+                    Session["TimeZone"] = tmZoneInfo.StandardName;
+                    Session["TimeOffset"] = tmZoneInfo.BaseUtcOffset;
+
+                    ConfigInfo objPropConfigInfo = StaticGlobalInfo.objConfigInfo;
+                    passwordExpires = objConfigDetailManager.getPwdExpNotifyPeriod();
+
+                    // PUMA 12 change sep 18
+                    DataSet dsProperty = null;
+
+                    try
+                    {
+                        #region set Global Privilege
+
+                        ///Check Global privilage of the user groups associated with the signed on user
+                        ///
+                        _GlobalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
+
+                        #endregion set Global Privilege
+
+                        #region Set User Property Access
+
+                        ///Cache the Properties associated with user groups where the signed on user belongs
+                        ///
+
+                        dsProperty = objUserSessionManager.ADGroupUserPropertyAccess(adsgroup);
+                        long finalDefaultProperty = 0;
+                        long adGroupPropertyID = 0;
+
+                        var Properties = from myRow in dsProperty.Tables[0].AsEnumerable() select myRow[0];
+
+                        StringBuilder sb = new StringBuilder();
+                        StringBuilder sbDefaultFlag = new StringBuilder();
+                        foreach (int value in Properties)
+                        {
+                            sb.Append(Convert.ToString(value) + ",");
+                        }
+
+                        DataView dv = dsProperty.Tables[0].DefaultView;
+                        dv.RowFilter = "DefaultFlag = 1";
+                        //DataTable dt = dv.Table.DefaultView;
+                        try
+                        {
+                            if (dv.Table.Rows.Count > 0)
+                            {
+                                adGroupPropertyID = Convert.ToInt64(dv[0][0]);
+                            }
+                            else
+                            {
+                                adGroupPropertyID = Convert.ToInt64(dsProperty.Tables[0].Rows[0][0]);
+                            }
+                        }
+                        catch
+                        {
+                            adGroupPropertyID = 1; // Handle bad scenario
+                        }
+
+                        #region Network Subnet Management
+
+                        bool isRestrictedTransaction;
+                        finalDefaultProperty = this.DecideDefaultProperty(adGroupPropertyID, out isRestrictedTransaction);
+                        Session["DefaultProp"] = finalDefaultProperty.ToString();
+                        Session[GlobalConstants.IsRestrictedPermission] = isRestrictedTransaction;
+
+                        if (Session["DefaultProp"] != null)
+                        {
+                            objPropConfigInfo = GetConfigInfoByProp(objPropConfigInfo, Convert.ToInt64(Session["DefaultProp"]));
+                        }
+
+                        #endregion Network Subnet Management
+
+                        Session["LoginProperties"] = sb;
+                        Session["OffsetByProperty"] = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyOffset(Convert.ToInt64(Session["DefaultProp"]));
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "set Global Privileg", ex.Message);
+                    }
+                    if (dsProperty != null && dsProperty.Tables[0] != null && dsProperty.Tables[0].Rows.Count == 0)
+                    {
+                        // puma message.
+                        string Msg = "User Access Not Permitted";
+                        lblError.Text = Msg.ToString();
+                        //ScriptManager.RegisterStartupScript(Page, this.GetType(), "Adjust Player Tier", "PumaMessage('" + Msg + "', 'a');", true);
+                        _loginSuccess = false;
+                        return false;
+                    }
+
+                    #endregion Set User Property Access
+
+                    // PUMA 12 change sep 18
+
+                    //#region Check Password Expiration
+
+                    //if (passwordExpires > 0)
+                    //{
+                    //    try
+                    //    {
+                    //        if (lstActiveDirGrpInfo[0].PWDExpInDays == 512)
+                    //        {
+                    //            ViewState[PASSWORD_VISIBILITY] = "3";
+                    //            Session["PasswordChgMsg"] = "You are required to change your password at first logon";
+                    //            string Message = "You are required to change your password at first log on";
+                    //            ScriptManager.RegisterStartupScript(Page, this.GetType(), "alert", string.Format("firstloginpopup('{0}');", Message), true);
+                    //            //Response.Redirect("ChangePasswordExt.aspx");
+                    //            //objWebLogger.WebLog(string.Empty, "Login", "btnSubmit_Click", "", "User should change password in next login status:", "True");
+                    //        }
+                    //        else if (((lstActiveDirGrpInfo[0].PWDExpInDays) >= 0) && (lstActiveDirGrpInfo[0].PWDExpInDays) <= passwordExpires)
+                    //        {
+                    //            //objWebLogger.WebLog(SessionId.ToString(), "Login", "btnSubmit_Click", "Login Success", "ADLogin with userid=" + txtUserame.Text.Trim() + " and password=*****", "Password Expire Message");
+                    //            // objWebLogger.WebLog(SessionId.ToString(), "Login", "btnSubmit_Click", "Login Success", "Groups Retrieved=" + adsgroup, "Your password will expire in  " + lstActiveDirGrpInfo[0].PWDExpInDays + " days");
+                    //            string Message = "The password will expire in " + lstActiveDirGrpInfo[0].PWDExpInDays + " days. Do you want to change?";
+                    //            ScriptManager.RegisterStartupScript(Page, this.GetType(), "alert", string.Format("divpopup('{0}');", Message), true);
+                    //            ViewState[PASSWORD_VISIBILITY] = "1";
+
+                    //            objUserSessionInfo.UserGroups = adsgroup;
+                    //            SessionId = objUserSessionManager.LogUserSession(objUserSessionInfo);
+
+                    //            LoginName = txtUserame.Text.Trim();
+                    //            ViewState[AUTHORIZATION_SESSION_KEY] = txtPassword.Text.Trim();
+                    //            AdSessionId = Convert.ToString(SessionId);
+
+                    //            ViewState["SessionId"] = AdSessionId;
+                    //            ViewState["LoginName"] = LoginName;
+                    //            ViewState["AdGroupSites"] = AdGroupSites;
+                    //            ViewState["adsgroup"] = adsgroup;
+                    //            ViewState["objUserSessionInfo"] = objUserSessionInfo;
+                    //            Session["currentpassword"] = txtPassword.Text.Trim();
+                    //            Session["lstActiveDirGrpInfo"] = lstActiveDirGrpInfo;
+                    //            Session[USERNAME] = LoginName;
+                    //            ViewState["GlobalPrivillage"] = _GlobalPrivillage;
+                    //            ViewState["LoginSuccess"] = true;
+                    //        }
+                    //        else if ((lstActiveDirGrpInfo[0].PWDExpInDays == lstActiveDirGrpInfo[0].MaxPwdAge) || (lstActiveDirGrpInfo[0].PWDExpInDays) > passwordExpires)
+                    //        {
+                    //            _loginSuccess = true;
+                    //            Session[USERNAME] = txtUserame.Text;
+                    //            Session["currentpassword"] = txtPassword.Text.Trim();
+                    //        }
+                    //        else
+                    //        {
+                    //            ViewState[PASSWORD_VISIBILITY] = "2";
+                    //            Session["currentpassword"] = "";
+                    //            lblError.Text = "The password has expired. Please contact to IT.";
+                    //            ViewState[AUTHORIZATION_SESSION_KEY] = string.Empty;
+                    //            //string Message = "Your password has expired. Do you wish to change?"; ScriptManager.RegisterStartupScript(Page, this.GetType(), "alert", string.Format("divpopup('{0}');", Message), true);
+                    //        }
+                    //    }
+                    //    catch (Exception ex)
+                    //    {
+                    //        ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", ex.Message);
+                    //    }
+                    //}
+                    //else
+                    //{
+                    //    try
+                    //    {
+                    //        if (lstActiveDirGrpInfo[0].PWDExpInDays == 512)
+                    //        {
+                    //            ViewState[PASSWORD_VISIBILITY] = "3";
+                    //            Session["PasswordChgMsg"] = "You are required to change your password at first logon";
+                    //            string Message = "You are required to change your password at first log on"; ScriptManager.RegisterStartupScript(Page, this.GetType(), "alert", string.Format("firstloginpopup('{0}');", Message), true);
+                    //            //Response.Redirect("ChangePasswordExt.aspx");
+                    //            //objWebLogger.WebLog(string.Empty, "Login", "btnSubmit_Click", "", "User should change password in next login status:", "True");
+                    //        }
+                    //        else if ((lstActiveDirGrpInfo[0].PWDExpInDays == lstActiveDirGrpInfo[0].MaxPwdAge) || (lstActiveDirGrpInfo[0].PWDExpInDays) > passwordExpires)
+                    //        {
+                    //            _loginSuccess = true;
+                    //            Session[USERNAME] = txtUserame.Text;
+                    //            Session["currentpassword"] = txtPassword.Text.Trim();
+                    //        }
+                    //        else if (((lstActiveDirGrpInfo[0].PWDExpInDays) >= 0) && (lstActiveDirGrpInfo[0].PWDExpInDays) <= passwordExpires)
+                    //        {
+                    //            //objWebLogger.WebLog(SessionId.ToString(), "Login", "btnSubmit_Click", "Login Success", "ADLogin with userid=" + txtUserame.Text.Trim() + " and password=*****", "Password Expire Message");
+                    //            //objWebLogger.WebLog(SessionId.ToString(), "Login", "btnSubmit_Click", "Login Success", "Groups Retrieved=" + adsgroup, "Your password will expire in  " + lstActiveDirGrpInfo[0].PWDExpInDays + " days");
+                    //            //string Message = "Your password will expire in  " + lstActiveDirGrpInfo[0].PWDExpInDays + " days. Do you wish to change?";
+                    //            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "alert", string.Format("divpopup('{0}');", Message), true);
+                    //            ViewState[PASSWORD_VISIBILITY] = "1";
+
+                    //            objUserSessionInfo.UserGroups = adsgroup;
+                    //            SessionId = objUserSessionManager.LogUserSession(objUserSessionInfo);
+
+                    //            LoginName = txtUserame.Text.Trim();
+                    //            ViewState[AUTHORIZATION_SESSION_KEY] = txtPassword.Text.Trim();
+                    //            AdSessionId = Convert.ToString(SessionId);
+
+                    //            ViewState["SessionId"] = AdSessionId;
+                    //            ViewState["LoginName"] = LoginName;
+                    //            ViewState["AdGroupSites"] = AdGroupSites;
+                    //            ViewState["adsgroup"] = adsgroup;
+                    //            Session["currentpassword"] = txtPassword.Text.Trim();
+                    //            _loginSuccess = true;
+                    //        }
+                    //        else
+                    //        {
+                    //            ViewState[PASSWORD_VISIBILITY] = "2";
+                    //            Session["currentpassword"] = "";
+                    //            lblError.Text = "The password has expired. Please contact to IT.";
+                    //            ViewState[AUTHORIZATION_SESSION_KEY] = string.Empty;
+                    //            //string Message = "Your password has expired. Do you wish to change?"; ScriptManager.RegisterStartupScript(Page, this.GetType(), "alert", string.Format("divpopup('{0}');", Message), true);
+                    //        }
+                    //    }
+                    //    catch (Exception ex)
+                    //    {
+                    //        ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", ex.Message);
+                    //    }
+                    //}
+
+                    //#endregion Check Password Expiration
+                }
+                else
+                {
+                    lblError.Text = "Invalid User ID or Password";
+                    ViewState[AUTHORIZATION_SESSION_KEY] = string.Empty;
+                    ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", "Invalid Username or Password");
+                    //objWebLogger.WebLog(string.Empty, "Login", "btnSubmit_Click", "Login Failure", "ADLogin with userid=" + txtUserame.Text.Trim() + " and password=*****", "Failure");
+                }
+            }
+            catch (Exception ex)
+            {
+                //Response.Write("Error occured : " + ex.Message);
+                ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", ex.Message);
+                lblError.Text = "Invalid User ID or Password";
+                ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", "Invalid Username or Password");
+                //objWebLogger.WebLog(string.Empty, "Login", "btnSubmit_Click", "Login Failure", "ADLogin with userid=" + txtUserame.Text.Trim() + " and password=*****", "Failure");
+            }
+            try
+            {
+                redirectflag = LoginSuccess(_loginSuccess, adsgroup, objUserSessionInfo, AdSessionId, LoginName, AdGroupSites, lstActiveDirGrpInfo, _GlobalPrivillage);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetActiveDirectoryUsers", "Login", ex.Message);
+            }
+
+            return redirectflag;
         }
     }
 }
