@@ -17,6 +17,7 @@ using System.Web.UI.WebControls;
 using CommonShared = ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared;
 
 
 namespace ATI.Loyalty.WebApp
@@ -25,7 +26,8 @@ namespace ATI.Loyalty.WebApp
     {
         #region Properties
 
-        private GroupPermissionInfo groupPermission = null;        
+        private GroupPermissionInfo groupPermission = null;
+        private SessionInfo objSessionInfo;
 
         private int SessionUserId
         {
@@ -41,15 +43,12 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["GROUPPERMISSIONS"] != null)
-            {
-                groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-            }
-
-            if (groupPermission == null || !groupPermission.MANAGETRIPDEFINITION)
-            {
-                Response.Redirect("Error.aspx");
-            }            
+            this.ValidatePageOnInitialization("MANAGETRIPDEFINITION", "Manage Trip Summary View", ref objSessionInfo, ref groupPermission, CommonPopup);
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
         protected void btnSave_Click(object sender, EventArgs e)
         {

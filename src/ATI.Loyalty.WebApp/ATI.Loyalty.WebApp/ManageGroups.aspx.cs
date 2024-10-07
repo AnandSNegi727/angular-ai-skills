@@ -160,8 +160,8 @@ namespace ATI.Loyalty.WebApp
                         break;
                     }
                 }
-                if(!isPropertySelected)
-                sb.AppendLine(Localize("InvalidPropertyError"));
+                if (!isPropertySelected)
+                    sb.AppendLine(Localize("InvalidPropertyError"));
                 return sb.ToString().Replace(Environment.NewLine, "<br />");
             }
             catch (Exception ex)
@@ -199,7 +199,7 @@ namespace ATI.Loyalty.WebApp
         private void BindData(long id)
         {
             try
-            {                
+            {
                 ClearMultiplierControls();
                 hidID.Value = Convert.ToString(id);
                 var result = _objManager.GetGroups(new GroupDetail { Id = id }).SingleOrDefault();
@@ -251,8 +251,8 @@ namespace ATI.Loyalty.WebApp
                         btnPlayerList.Enabled = false;
                     }
                 }
-				else
-				{
+                else
+                {
                     dvGroupId.Visible = false;
                 }
 
@@ -286,7 +286,7 @@ namespace ATI.Loyalty.WebApp
                 string error = ValidateBeforeSave();
                 if (!string.IsNullOrEmpty(error))
                 {
-                    ShowMessage(false, error);                    
+                    ShowMessage(false, error);
                 }
                 else
                 {
@@ -319,7 +319,7 @@ namespace ATI.Loyalty.WebApp
 
 
                     //TODO
- 
+
                     var _out = hidID.Value == "0"
                         ? _objManager.InsertGroup(objEntity)
                         : _objManager.UpdateGroup(objEntity);
@@ -346,7 +346,7 @@ namespace ATI.Loyalty.WebApp
                         ClearControls();
                         EnableDisableControls(false);
                         ApplyListBoxFilter();
-                        ShowMessage(true, message);                        
+                        ShowMessage(true, message);
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divPointMultiplierPopup');", true);
                     }
                 }
@@ -521,7 +521,7 @@ namespace ATI.Loyalty.WebApp
             string error = ValidateBeforeSave();
             if (!string.IsNullOrEmpty(error))
             {
-                ShowMessage(false, error);              
+                ShowMessage(false, error);
             }
             else
             {
@@ -568,7 +568,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (!fuAddAccessList.HasFile)
                 {
-                    ShowMessage(false, "Please Select A CSV File");                    
+                    ShowMessage(false, "Please Select A CSV File");
                     ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddAccesspage');", true);
                     return;
                 }
@@ -579,7 +579,7 @@ namespace ATI.Loyalty.WebApp
                     string path = Server.MapPath(filePath);
                     fuAddAccessList.SaveAs(path);
                     string[] FileLines = File.ReadAllLines(path);
-                    
+
                     if (objDictionary == null)
                     {
                         objDictionary = new ConcurrentDictionary<string, PlayerGroupUpload>();
@@ -657,7 +657,7 @@ namespace ATI.Loyalty.WebApp
                         }
                         if (id == 0)
                         {
-                            ShowMessage(false, "Not Saved");                            
+                            ShowMessage(false, "Not Saved");
                             ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
                                 "PopDialog('#dialogAddAccesspage');", true);
                         }
@@ -674,18 +674,18 @@ namespace ATI.Loyalty.WebApp
                                 if (Convert.ToString(Session["UploadFailedUniversalIds"]) != "")
                                 {
                                     UploadFailedUniversalIds = Convert.ToString(Session["UploadFailedUniversalIds"]);
-                                    ShowMessage(false, GlobalConstants.FUNCTIONNOTALLOWED + "<br />" + UploadFailedUniversalIds);                                    
+                                    ShowMessage(false, GlobalConstants.FUNCTIONNOTALLOWED + "<br />" + UploadFailedUniversalIds);
                                 }
                                 if (Convert.ToString(Session["PlayerExistsUniversalIds"]) != "")
                                 {
                                     PlayerExistsUniversalIds = Convert.ToString(Session["PlayerExistsUniversalIds"]);
-                                    ShowMessage(false, "These players are already in the list" + "<br />" + PlayerExistsUniversalIds);                                    
+                                    ShowMessage(false, "These players are already in the list" + "<br />" + PlayerExistsUniversalIds);
                                 }
                                 ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogErrorProcessPlayer');", true);
                             }
                             else
                             {
-                                ShowMessage(true, "Player Uploaded Successfully");                                
+                                ShowMessage(true, "Player Uploaded Successfully");
                                 ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "dismissPop();", true);
                             }
                             if (Convert.ToInt64(hidID.Value) > 0)
@@ -697,20 +697,20 @@ namespace ATI.Loyalty.WebApp
                     }
                     else
                     {
-                        ShowMessage(false, "No Valid Data Present In List");                        
+                        ShowMessage(false, "No Valid Data Present In List");
                         ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
                                    "PopDialog('#dialogAddAccesspage');", true);
                     }
                 }
                 else
                 {
-                    ShowMessage(false, "Unsupported File Type");                   
+                    ShowMessage(false, "Unsupported File Type");
                 }
                 LoggingManager.WriteInfo("Upload Player Finished");
             }
             catch (Exception ex)
             {
-                ShowMessage(false, "Something went wrong. Please try again later");                
+                ShowMessage(false, "Something went wrong. Please try again later");
                 ErrorLoggerDAL.ErrorLog("imgBtnAccessListSave_OnClick", "ManageGroups", ex.Message);
             }
         }
@@ -718,23 +718,23 @@ namespace ATI.Loyalty.WebApp
         private void InvalidateCache(Dictionary<string, PlayerGroupUpload> objDictionary)
         {
             List<string> cacheKeys = new List<string>();
-            foreach(var key in objDictionary.Keys)
+            foreach (var key in objDictionary.Keys)
             {
                 cacheKeys.Add(key.Trim() + PlayerGroups);
             }
 
-            if(cacheKeys != null && cacheKeys.Count > 0)
+            if (cacheKeys != null && cacheKeys.Count > 0)
             {
                 try
                 {
                     ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PlayerInfo);
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     LoggingManager.WriteError(ex);
                 }
-               
-            }         
+
+            }
         }
 
         /// <summary>
@@ -745,12 +745,12 @@ namespace ATI.Loyalty.WebApp
         protected void imgBtnAddPlayerSave_OnClick(object sender, EventArgs e)
         {
             try
-            {                             
+            {
                 bool dap = false;
                 long playerId = 0;
                 if (string.IsNullOrEmpty(txtPlayerId.Text))
                 {
-                    ShowMessage(false, "Player ID is Required");                    
+                    ShowMessage(false, "Player ID is Required");
                     ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddPlayer');", true);
                     return;
                 }
@@ -821,17 +821,17 @@ namespace ATI.Loyalty.WebApp
                             }
                             if (id == 0)
                             {
-                                ShowMessage(false, "Player Added Failed");                               
+                                ShowMessage(false, "Player Added Failed");
                                 ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddPlayer');", true);
                             }
                             else
                             {
                                 txtPlayerId.Text = string.Empty;
                                 ShowMessage(true, "Player Uploaded Successfully");
-                                if(Convert.ToInt64(hidID.Value) > 0)
+                                if (Convert.ToInt64(hidID.Value) > 0)
                                 {
                                     InvalidateCache(objDictionary);
-                                }                           
+                                }
                                 ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
                                     "dismissPop();", true);
                                 if (Convert.ToInt64(hidID.Value) > 0)
@@ -852,25 +852,25 @@ namespace ATI.Loyalty.WebApp
                             {
                                 message = GlobalConstants.FUNCTIONNOTALLOWED;
                             }
-                            ShowMessage(false, message);                            
+                            ShowMessage(false, message);
                             ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddPlayer');", true);
                         }
                     }
                     else
                     {
-                        ShowMessage(false, "Player is already in the list");                        
+                        ShowMessage(false, "Player is already in the list");
                         ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddPlayer');", true);
                     }
                 }
                 else
                 {
-                    ShowMessage(false, "Player does not exist");                    
+                    ShowMessage(false, "Player does not exist");
                     ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddPlayer');", true);
                 }
             }
             catch (Exception ex)
             {
-                ShowMessage(false, "Something went wrong. Please try again later");                
+                ShowMessage(false, "Something went wrong. Please try again later");
                 ErrorLoggerDAL.ErrorLog("imgBtnAddPlayerSave_OnClick", "ManageGroups", ex.Message);
             }
         }
@@ -884,27 +884,27 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-               
+
                 if (Convert.ToInt64(hidID.Value) > 0)
                 {
                     Dictionary<string, PlayerGroupUpload> keys = new Dictionary<string, PlayerGroupUpload>();
                     DataSet ds = _objManager.GetPlayerListByGroup(Convert.ToInt64(hidID.Value));
-                    if(ds != null && ds.Tables[0].Rows.Count > 0)
-                    {                     
+                    if (ds != null && ds.Tables[0].Rows.Count > 0)
+                    {
                         foreach (DataRow dr in ds.Tables[0].Rows)
                         {
                             keys.Add(dr["UniversalPlayerID"].ToString(), new PlayerGroupUpload());
-                        }                       
+                        }
                     }
-                    if(keys.Count > 0)
+                    if (keys.Count > 0)
                     {
                         InvalidateCache(keys);
                     }
                     _objManager.ClearList(new GroupDetail { Id = Convert.ToInt64(hidID.Value) });
-                }                   
+                }
                 else
                     InvitedPlayers = new Dictionary<string, PlayerGroupUpload>();
-                ShowMessage(true, "List Cleared");                
+                ShowMessage(true, "List Cleared");
                 ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
                                    "dismissPop();", true);
                 if (Convert.ToInt64(hidID.Value) > 0)
@@ -915,7 +915,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ShowMessage(false, "Something went wrong. Please try again later");                
+                ShowMessage(false, "Something went wrong. Please try again later");
                 ErrorLoggerDAL.ErrorLog("imgBtnClearInvitationList_OnClick", "ManageGroups", ex.Message);
             }
         }
@@ -933,7 +933,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (string.IsNullOrEmpty(txtFindPlayerId.Text))
                     {
-                        ShowMessage(false, "Player ID is Required");                        
+                        ShowMessage(false, "Player ID is Required");
                         return;
                     }
                     var playerId = _objManager.GetPlayerId(txtFindPlayerId.Text.Trim());
@@ -943,11 +943,11 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                     ShowMessage(false, "Please save group details first to find player in invited list.");
-                
+
             }
             catch (Exception ex)
             {
-                ShowMessage(false, "Something went wrong. Please try again later");                
+                ShowMessage(false, "Something went wrong. Please try again later");
                 ErrorLoggerDAL.ErrorLog("imgBtnFindPlayers_OnClick", "ManageGroups", ex.Message);
             }
         }
@@ -971,7 +971,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         private void ShowMessage(bool isSuccess, string msg)
-		{
+        {
             lblGroupErrorMsg.Text = string.Empty;
             lblGroupErrorMsg.Text = msg;
             lblGroupErrorMsg.ForeColor = isSuccess ? System.Drawing.Color.Green : System.Drawing.Color.Red;

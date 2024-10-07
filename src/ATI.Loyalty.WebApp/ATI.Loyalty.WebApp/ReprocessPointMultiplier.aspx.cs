@@ -43,37 +43,31 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             #region Permissions
-            if (Session["UserSessionData"] == null)
-                Response.Redirect("Login.aspx");
-
-            if (Session["GROUPPERMISSIONS"] != null)
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-
-            if (Session["UserSessionData"] != null)
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
-
-            if (!_objGroupPermission.REPROCESSPOINTMULTIPLIER)
+            ucMessage.Visible = false;
+            if (this.ValidatePageOnInitialization("REPROCESSPOINTMULTIPLIER", "REPROCESS POINT MULTIPLIER", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                const string msg = "User does not have permissions to use this function";
-                ScriptManager.RegisterStartupScript(Page, GetType(), "ReprocessPointMultiplier", "PumaMessage('" + msg + "', 'Reprocess Point Multiplier');", true);
-                return;
-            }
+                ucMessage.Visible = true;
+                #endregion
 
-            #endregion
-
-            if (!IsPostBack)
-            {
-                hidTabName.Value = "ReprocessPointMultiplier";
-                if (Request.QueryString["Tab"] != null)
+                if (!IsPostBack)
                 {
-                    hidTabName.Value = Request.QueryString["Tab"].ToString();
-                }
+                    hidTabName.Value = "ReprocessPointMultiplier";
+                    if (Request.QueryString["Tab"] != null)
+                    {
+                        hidTabName.Value = Request.QueryString["Tab"].ToString();
+                    }
 
-                BindPointMultipliers();
-                DisplayTab();
+                    BindPointMultipliers();
+                    DisplayTab();
+                }
             }
         }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         /// <summary>
         /// Handles the Click event of the btnPeriodicAward control.
         /// </summary>

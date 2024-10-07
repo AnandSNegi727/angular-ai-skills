@@ -195,6 +195,7 @@ namespace ATI.Loyalty.WebApp
         /// The object group permission information
         /// </summary>
         GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
+        private SessionInfo _objSessionInfoPage = null;
         PropertyGroupManager propGroupManager = null;
 
         //protected DataRow PlayerOffer;
@@ -406,48 +407,51 @@ namespace ATI.Loyalty.WebApp
                     _Merge = lstPlayerInfo[0].IsPlayerMerged;
                 }
                 dvPrivateFilter.Visible = dvFilterLabel.Visible = objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER;
-
-                if (!Page.IsPostBack)
+                if (this.ValidatePageOnInitialization("VIEWOFFERSTAB", "OFFERS", ref _objSessionInfoPage, ref objGroupPermissionInfo, CommonPopup))
                 {
-                    Session["MasterOffer"] = null;
-
-                    string _GroupList = string.Empty;
-                    if (Session[ADGROUPLIST] != null)
+                    if (!Page.IsPostBack)
                     {
-                        _GroupList = Convert.ToString(Session[ADGROUPLIST]);
-                    }
+                        Session["MasterOffer"] = null;
 
-                    objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+                        string _GroupList = string.Empty;
+                        if (Session[ADGROUPLIST] != null)
+                        {
+                            _GroupList = Convert.ToString(Session[ADGROUPLIST]);
+                        }
 
-                    btnAddActiveOffer.Visible = objGroupPermissionInfo.VIEWALLOFFERS;
-                    btnReserveOffer.Visible = objGroupPermissionInfo.RESERVEPLAYEROFFER || objGroupPermissionInfo.RESERVEPLAYERPRIVATEOFFER;
-                    btnRedeemOffer.Visible = objGroupPermissionInfo.REDEEMPLAYEROFFER || objGroupPermissionInfo.REDEEMPLAYERPRIVATEOFFER;
-                    btnScanBarcode.Visible = objGroupPermissionInfo.OFFERPLAYERSCANBARCODE;
-                    SetButtonLocalizedText(btnRemovePlayerOffer);
-                    SetButtonLocalizedText(btnReserveOffer);
-                    SetButtonLocalizedText(btnRedeemOffer);
-                    SetButtonLocalizedText(btnScanBarcode);
-                    BindProperties(lstPropertySearch);
-                    BindOfferReason();
-                    if (BucketInfoCollection == null)
-                    {
-                        BucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
-                    }
-                    if (BucketViewCollection == null)
-                    {
-                        BucketViewCollection = ValidateBucketViews();
-                    }
-                    btnRedeemOffer.Enabled = false;
-                    btnViewPlayerOffer.Enabled = false;
-                    btnRemovePlayerOffer.Enabled = false;
-                    btnReserveOffer.Enabled = false;
-                    pnlOffer.Visible = false;
-                    pnlPlayerOffer.Visible = true;
-                    btnReserveOffer.Text = Localize("RESERVE_OFFER");
-                    DisplayPlayerInfo();
-                    BindGrid();
+                        objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
 
+                        btnAddActiveOffer.Visible = objGroupPermissionInfo.VIEWALLOFFERS;
+                        btnReserveOffer.Visible = objGroupPermissionInfo.RESERVEPLAYEROFFER || objGroupPermissionInfo.RESERVEPLAYERPRIVATEOFFER;
+                        btnRedeemOffer.Visible = objGroupPermissionInfo.REDEEMPLAYEROFFER || objGroupPermissionInfo.REDEEMPLAYERPRIVATEOFFER;
+                        btnScanBarcode.Visible = objGroupPermissionInfo.OFFERPLAYERSCANBARCODE;
+                        SetButtonLocalizedText(btnRemovePlayerOffer);
+                        SetButtonLocalizedText(btnReserveOffer);
+                        SetButtonLocalizedText(btnRedeemOffer);
+                        SetButtonLocalizedText(btnScanBarcode);
+                        BindProperties(lstPropertySearch);
+                        BindOfferReason();
+                        if (BucketInfoCollection == null)
+                        {
+                            BucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
+                        }
+                        if (BucketViewCollection == null)
+                        {
+                            BucketViewCollection = ValidateBucketViews();
+                        }
+                        btnRedeemOffer.Enabled = false;
+                        btnViewPlayerOffer.Enabled = false;
+                        btnRemovePlayerOffer.Enabled = false;
+                        btnReserveOffer.Enabled = false;
+                        pnlOffer.Visible = false;
+                        pnlPlayerOffer.Visible = true;
+                        btnReserveOffer.Text = Localize("RESERVE_OFFER");
+                        DisplayPlayerInfo();
+                        BindGrid();
+
+                    }
                 }
+                    
 
                 if (hdnAction.Value == "Remove")
                 {
@@ -469,7 +473,11 @@ namespace ATI.Loyalty.WebApp
             FillDetail();
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();ToggleGridPanel('0','0');", true);
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         /// <summary>
         /// Get Extended bucket views
         /// </summary>

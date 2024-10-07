@@ -6000,13 +6000,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                         transaction.TransactionDateTime = transaction.EarnedOn = transaction.TransactionDTO.LocalDateTime;
                         transaction.FormattedAmount = GetFormattedAmount(transaction.Amount, transaction.DataPrecision, transaction.CurrencySymbol);
                         transaction.RuleName = string.IsNullOrEmpty(transaction.RuleName) ? "NA" : transaction.RuleName;
-
-                        if (!string.IsNullOrWhiteSpace(transaction.TransactionType) && transaction.TransactionType.Equals(ATI.Loyalty.Lite.Entity.Enums.TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase))
-                        {
-                            transaction.RuleName = transaction.InterfaceName;
-                            transaction.Action = "NA";
-                            transaction.TransactionInitiator = transaction.TransactionType;
-                        }
+                        transaction.TransactionInitiator = transaction.TransactionType;
                     }
                 }
             }
@@ -10957,9 +10951,9 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return ATILoyaltyLiteService.RedeemComps(LoggedInUserId, compIssueReversal);
         }
 
-        public static (bool, string, long) VoidComp(CompIssueReversal compIssueReversal)
+        public static (bool, string, long) VoidComp(long playerId, List<CompIssueReversal> compIssueReversal)
         {
-            return ATILoyaltyLiteService.VoidComps(LoggedInUserId, compIssueReversal);
+            return ATILoyaltyLiteService.VoidComps(LoggedInUserId, playerId, compIssueReversal);
         }
 
 
@@ -11568,19 +11562,19 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return result;
         }
 
-        public  static (long, decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
+        public static (long, decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID)
         {
             long result = 0;
             decimal amount = 0;
             try
             {
-                (result,amount) = ATILoyaltyLiteService.GetTransactionToVoid(GroupTransactionID,EBTransactionID);
+                (result, amount) = ATILoyaltyLiteService.GetTransactionToVoid(GroupTransactionID, EBTransactionID);
             }
             catch (Exception ex)
             {
                 logEvent(LogLevel.ERROR, "Error in Client Manager GetTransactionToVoid :: " + ex.ToString());
             }
-            return (result,amount);
+            return (result, amount);
         }
 
         public List<Group> GetGroups(GroupFilter groupFilter)

@@ -4,14 +4,18 @@ using System.Data;
 using BUSINESS.DAL;
 using Infragistics.Web.UI.GridControls;
 using System.Text;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp.Event_Management
 {
-    public partial class EVTManageEvents : System.Web.UI.Page
+    public partial class EVTManageEvents :BasePage
     {
         #region Private Variables
         private GroupPermissionInfo _groupPermission = null;
         private new StringBuilder Events = new StringBuilder();
+        SessionInfo objSessionInfo;
+
         #endregion
 
         #region Page Load
@@ -21,20 +25,29 @@ namespace ATI.Loyalty.WebApp.Event_Management
         /// <param name="sender"></param>
         /// <param name="e"></param>
         protected void Page_Load(object sender, EventArgs e)
-        {           
-            if (Session["GROUPPERMISSIONS"] != null)
-                _groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-            btnView.Enabled = _groupPermission.EBM_MASTEREVENTVIEW;
-            btnAdd.Enabled = _groupPermission.EBM_MASTEREVENTTABEDIT;
-            if (!IsPostBack)
+        {
+            
+            if (this.ValidatePageOnInitialization("EVENTBLOCKMANAGEMENT", "CONFIGURE EVENT", ref objSessionInfo, ref _groupPermission, CommonPopup))
             {
-                ucManageEventTabs.MasterEventButton.Visible = _groupPermission.EBM_MASTEREVENTTABVIEW;
-                ucManageEventTabs.ScheduleButton.Visible = _groupPermission.EBM_SCHEDULETABVIEW;
-                ucManageEventTabs.EventTypeButton.Visible = _groupPermission.EBM_EVENTTYPETABVIEW;             
 
+                btnView.Enabled = _groupPermission.EBM_MASTEREVENTVIEW;
+                btnAdd.Enabled = _groupPermission.EBM_MASTEREVENTTABEDIT;
+                if (!IsPostBack)
+                {
+                    ucManageEventTabs.MasterEventButton.Visible = _groupPermission.EBM_MASTEREVENTTABVIEW;
+                    ucManageEventTabs.ScheduleButton.Visible = _groupPermission.EBM_SCHEDULETABVIEW;
+                    ucManageEventTabs.EventTypeButton.Visible = _groupPermission.EBM_EVENTTYPETABVIEW;
+
+                }
+                BindGrid(ConcatenateCheckBoxItems());
             }
-            BindGrid(ConcatenateCheckBoxItems());
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
         #endregion
 
         #region Control Events

@@ -269,6 +269,9 @@ namespace OasisLoyalty.UniMergeService.DAL
         private const string FILTER = "DefaultFlag = 1";
         private const string PARAM_REPROCESSFORUNIVERSALPLAYERID = "@ReprocessForUniversalPlayerID";
         private const string GroupMasterID = "GroupMasterID";
+        private const string VICTIM_UNIVERSAL_PLAYER_ID = "VictimUniversalPlayerID";
+        private const string SURVIVOR_UNIVERSAL_PLAYER_ID = "SurvivorUniversalPlayerID";
+        private const string ACTION_DESCRIPTION = "ActionDescription";
 
         #endregion
 
@@ -381,7 +384,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             _logger = logger.ForContext<UniMergeServiceDAL>();
             CommandTimeout = Convert.ToInt32(configuration.GetSection("DBCommandTimeout:USP_UC_PL_PLAYERMERGE_PLAY").Value) == 0 ? 30000 : Convert.ToInt32(configuration.GetSection("DBCommandTimeout:USP_UC_PL_PLAYERMERGE_PLAY").Value);
         }
-        
+
         #region IUniMergeServiceDAL Methods     
         /// <summary>
         /// Logs to database.
@@ -1390,9 +1393,9 @@ namespace OasisLoyalty.UniMergeService.DAL
                 var adsHelper = adsHelperFactory.Create(domain);
 
                 UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
-                userLoginDataStore.UserName = userId;                               
+                userLoginDataStore.UserName = userId;
 
-                List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = GetUserGroups(userLoginDataStore, adsHelper, password, domain);               
+                List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = GetUserGroups(userLoginDataStore, adsHelper, password, domain);
 
                 if (userLoginDataStore.UserGroups != null && userLoginDataStore.UserGroups.Count > 0)
                 {
@@ -1434,18 +1437,18 @@ namespace OasisLoyalty.UniMergeService.DAL
 
         public List<ActiveDirectoryGroupInfo> GetUserGroups(UserLoginDataStore userLoginDataStore, IADSHelper adsHelper, string password, string domain)
         {
-            ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);            
+            ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);
             aDHelper.ProcessDirectorySearch(userLoginDataStore, adsHelper, password, domain);
 
             List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();
-            if(userLoginDataStore.UserGroups != null)
+            if (userLoginDataStore.UserGroups != null)
             {
                 foreach (var usergroup in userLoginDataStore.UserGroups)
                 {
                     ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
                     activeDirectoryGroupInfos.Add(activeDirectoryGroupInfo);
                 }
-            }            
+            }
             return activeDirectoryGroupInfos;
         }
 
@@ -1742,7 +1745,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <returns></returns>
         public bool ReprocessPlayerRunningBalancesAwardOffers(long mergeActionID, string survivorUniversalPlayerId, string victimUniversalPlayerId, long mergeDetailID)
         {
-            var db = new SqlDatabase(_helper.DbConnectionString);            
+            var db = new SqlDatabase(_helper.DbConnectionString);
             DataSet dsTransactions = new DataSet();
             bool result = false;
             try
@@ -2413,36 +2416,73 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// </summary>
         /// <param name="count">The count.</param>
         /// <returns></returns>
-        public IDataReader GetAllActiveTransactions(int count, long? propertyID, char? action, long? mergeEnquirySessionID, long? mergeActionID, string status = null)
+        public List<MergeTransactionDetail> GetAllActiveTransactions(int count, long? propertyID, char? action, long? mergeEnquirySessionID, long? mergeActionID, string status = null)
         {
-            IDataReader dataReader = null;
-            var db = new SqlDatabase(_helper.DbConnectionString);
-            DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_MERGEACTION_GET);
-
-            if (mergeActionID != null)
-            {
-                db.AddInParameter(dbCommand, "@MergeActionID", DbType.Int64, mergeActionID);
-            }
-            db.AddInParameter(dbCommand, TOP, DbType.Int64, count);
-            db.AddInParameter(dbCommand, STATUS, DbType.String, status);
-            db.AddInParameter(dbCommand, "@Action", DbType.AnsiStringFixedLength, action);
-            db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyID);
-
-            if (mergeEnquirySessionID != null)
-            {
-                db.AddInParameter(dbCommand, "@MergeEnquirySessionID", DbType.Int64, mergeEnquirySessionID);
-            }
-
+            List<MergeTransactionDetail> transactions = new List<MergeTransactionDetail>();
+            var db = new SqlDatabase(ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>().DbConnectionString);
+            ConfigInfo _configInfo = Get(string.Empty);
             try
             {
-                dataReader = db.ExecuteReader(dbCommand);
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    using (DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_MergeAction_Get))
+                    {
+                        if (mergeActionID != null)
+                        {
+                            db.AddInParameter(dbCommand, "@MergeActionID", DbType.Int64, mergeActionID);
+                        }
+                        db.AddInParameter(dbCommand, "@Top", DbType.Int64, count);
+                        db.AddInParameter(dbCommand, "@Status", DbType.String, status);
+                        db.AddInParameter(dbCommand, "@Action", DbType.AnsiStringFixedLength, action);
+                        db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyID);
+                        db.AddInParameter(dbCommand, "@IsUniversalMergeOnly", DbType.String, _configInfo.UniversalMergeOnly ? "Y" : "N");
+
+                        if (mergeEnquirySessionID != null)
+                        {
+                            db.AddInParameter(dbCommand, "@MergeEnquirySessionID", DbType.Int64, mergeEnquirySessionID);
+                        }
+                        IDataReader dataReader = db.ExecuteReader(dbCommand);
+
+                        if (dataReader != null)
+                        {
+                            while (dataReader.Read())
+                            {
+                                MergeTransactionDetail transaction = new MergeTransactionDetail();
+                                transaction.Action = DataParser.GetSafeString(dataReader, "Action", string.Empty);
+                                transaction.LongStatus = DataParser.GetSafeString(dataReader, "LongStatus", string.Empty);
+                                transaction.MergeActionId = DataParser.GetSafeLong(dataReader, "MergeActionID", 0);
+                                transaction.MergeEnquirySessionId = DataParser.GetSafeLong(dataReader, "MergeEnquirySessionID", 0);
+                                transaction.OutboundTransactionId = DataParser.GetSafeLong(dataReader, "OutboundTransactionID", 0);
+                                transaction.PropertyId = Convert.ToInt32(DataParser.GetSafeLong(dataReader, "PropertyID", 0));
+                                transaction.ReasonComment = DataParser.GetSafeString(dataReader, "ReasonComment", string.Empty);
+                                transaction.SurvivorPlayerId = DataParser.GetSafeLong(dataReader, "SurvivorPlayerID", 0);
+                                transaction.VictimPlayerId = DataParser.GetSafeLong(dataReader, "VictimPlayerID", 0);
+                                transaction.TransactionDateTime = GetSafeDateTimeOffset(dataReader, "TransactionDateTime", DateTimeOffset.Now);
+                                transaction.Status = DataParser.GetSafeString(dataReader, "Status", string.Empty);
+                                transaction.MassMergeId = DataParser.GetSafeInt(dataReader, "MassMergeId", 0);
+
+                                transaction.ManualRetryCount = DataParser.GetSafeByte(dataReader, "ManualRetryCount", 0);
+                                transaction.PropertyName = DataParser.GetSafeString(dataReader, PROPERTY_NAME, string.Empty);
+                                transaction.VictimUniversalPlayerID = DataParser.GetSafeString(dataReader, VICTIM_UNIVERSAL_PLAYER_ID, string.Empty);
+                                transaction.SurvivorUniversalPlayerID = DataParser.GetSafeString(dataReader, SURVIVOR_UNIVERSAL_PLAYER_ID, string.Empty);
+                                transaction.ActionDescription = DataParser.GetSafeString(dataReader, ACTION_DESCRIPTION, string.Empty);
+
+                                transaction.CreatedBy = DataParser.GetSafeString(dataReader, "CreatedBy", string.Empty);
+                                transactions.Add(transaction);
+                            }
+
+                            dataReader.Close();
+                        }
+                    }
+                    scope.Complete();
+                }
             }
             catch (Exception ex)
             {
                 ErrorLog(GET_PLAYER_ADDRESS, UNIMERGE_MERGE_DAL, ex.ToString());
             }
 
-            return dataReader;
+            return transactions;
         }
 
         /// <summary>
@@ -3782,7 +3822,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             string ip = clientIpAddress;
             long finalPropertyId = networkSubnetObj.ValidateDefaultProperty(userGroupDefaultProperty, out isRestrictTransaction, ip);
             return finalPropertyId;
-        }        
+        }
 
         /// <summary>
         /// Get player is valid or not
@@ -3967,7 +4007,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <returns></returns>
         public List<int> GetGroupsWherePlayerIsRedeemer(long playerId)
         {
-            var groupIds = new List<int>();            
+            var groupIds = new List<int>();
             var db = new SqlDatabase(_helper.DbConnectionString);
             DbCommand dbCommand = db.GetStoredProcCommand(USP_GROUPSWHEREPLAYERISREDEEMER_SEL);
 
@@ -4000,7 +4040,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <returns></returns>
         public List<GroupFrozenBucket> GetGroupFrozenBuckets(List<int> groupMasterIds)
         {
-            var lstGroupFrozenBucket = new List<GroupFrozenBucket>();          
+            var lstGroupFrozenBucket = new List<GroupFrozenBucket>();
             var db = new SqlDatabase(_helper.DbConnectionString);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
 
@@ -4032,7 +4072,7 @@ namespace OasisLoyalty.UniMergeService.DAL
                 ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, UNIMERGE_MERGE_DAL, ex.ToString());
             }
             return lstGroupFrozenBucket;
-        }               
+        }
 
         #endregion
     }

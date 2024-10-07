@@ -8,7 +8,7 @@
              xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
              xmlns:converter="clr-namespace:ATI.Loyalty.Lite.Client.Converter"
              mc:Ignorable="d" 
-             Height="600" Width="750" Background="GhostWhite" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded">
+             Height="600" Width="800" Background="GhostWhite" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded">
     <Grid>
         <!--<Grid.RowDefinitions>
             <RowDefinition />
@@ -112,7 +112,7 @@
                                     <ig:TextColumn Key="TransactionInitiator" IsResizable="False" TextWrapping="Wrap" Width="150" HeaderText="Transaction Type" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                     <ig:TextColumn Key="Action" HeaderText="Action" IsReadOnly="True" IsResizable="False" TextWrapping="Wrap" HeaderStyle="{StaticResource ColumnColor}" Width="100"></ig:TextColumn>
                                     <ig:TextColumn Key="FormattedAmount" Width="100" IsResizable="False" TextWrapping="Wrap" HeaderText="Amount" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" CellStyle="{StaticResource AmountCellStyle}"></ig:TextColumn>
-                                    <ig:TextColumn Key="RuleName"  TextWrapping="Wrap" HeaderText="Reward Rule" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" Width="*"></ig:TextColumn>
+                                    <ig:TextColumn Key="RuleName"  TextWrapping="Wrap" HeaderText="Originator/Reward Rule" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" Width="*"></ig:TextColumn>
                                   
                                 </ig:ColumnLayout.Columns>
                             </ig:ColumnLayout>

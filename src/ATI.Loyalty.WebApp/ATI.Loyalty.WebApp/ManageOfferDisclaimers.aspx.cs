@@ -11,10 +11,12 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManageOfferDisclaimers : System.Web.UI.Page
+    public partial class ManageOfferDisclaimers : BasePage
     {
         #region Variables, Properties & Objects
         private GroupPermissionInfo _objGroupPermission;
@@ -34,36 +36,30 @@ namespace ATI.Loyalty.WebApp
         #region Page Load
         protected void Page_Load(object sender, EventArgs e)
         {
-            #region Permissions
-            if (Session["GROUPPERMISSIONS"] != null)
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
 
-            if (Session["UserSessionData"] != null)
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
-
-            if (_objGroupPermission.VIEWOFFERDISCLAIMERS == false)
+            if (this.ValidatePageOnInitialization("VIEWOFFERDISCLAIMERS", "VIEW OFFER DISCLAIMERS", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                const string msg = "User does not have permissions to use this function";
-                ScriptManager.RegisterStartupScript(Page, GetType(), "Offer Disclaimers", "PumaMessage('" + msg + "', 'Offer Disclaimers');", true);
-                return;
-            }
-            #endregion
 
-            if (!IsPostBack)
-            {
-                btnAddManageOfferDisclamer.Enabled = _objGroupPermission.MANAGEOFFERDISCLAIMERS;
-                btnSave.Enabled = _objGroupPermission.MANAGEOFFERDISCLAIMERS;
-                ddlStatus.SelectedValue = ActiveFilter.Active.ToString();
-                hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                ApplyListBoxFilter();
-                DisclaimerVariables objDisclaimerVariables = new DisclaimerVariables();
-                objDisclaimerVariables.Active = true;
-                List<DisclaimerVariables> objDisclaimerVariablesList = _objManager.GetDisclaimerVariables(objDisclaimerVariables);
+                if (!IsPostBack)
+                {
+                    btnAddManageOfferDisclamer.Enabled = _objGroupPermission.MANAGEOFFERDISCLAIMERS;
+                    btnSave.Enabled = _objGroupPermission.MANAGEOFFERDISCLAIMERS;
+                    ddlStatus.SelectedValue = ActiveFilter.Active.ToString();
+                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                    ApplyListBoxFilter();
+                    DisclaimerVariables objDisclaimerVariables = new DisclaimerVariables();
+                    objDisclaimerVariables.Active = true;
+                    List<DisclaimerVariables> objDisclaimerVariablesList = _objManager.GetDisclaimerVariables(objDisclaimerVariables);
 
-                BindDropDown(ddlDisclaimer, objDisclaimerVariablesList, "ID", "VariableName", null);
+                    BindDropDown(ddlDisclaimer, objDisclaimerVariablesList, "ID", "VariableName", null);
+                }
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void ddlManageOfferType_SelectedIndexChanged(object sender, EventArgs e)
         {
             try
@@ -343,7 +339,7 @@ namespace ATI.Loyalty.WebApp
         #endregion
 
         #region Filter Criteria
-        
+
         protected void DdlStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             hidActiveFilter.Value = string.Empty;

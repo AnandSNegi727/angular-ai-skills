@@ -63,6 +63,7 @@ namespace ATI.Loyalty.WebApp
         private const string sharedAmountmsg = " This amount also includes the comp balance issued from group shared balance.";
         private static Dictionary<int, bool> dictBucketViewIsCompMapping = new Dictionary<int, bool>();
         private GroupPermissionInfo objGroupPermission;
+        private SessionInfo _objSessionInfoPage = null;
         IExclusionManager _exclusionManager;
 
         private Rewards.Data.UC_X_OverrideType _overrideType
@@ -246,16 +247,19 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWPLAYERBUCKETTRANSACTION", "PLAYER TRANSACTIONS", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
             {
-                Session["PlayerCompTransactions"] = null;
-                Session["PlayerNonCompTransactions"] = null;
-                Session[DAP] = null;
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
-                dictBucketViewIsCompMapping = new Dictionary<int, bool>();
-                BindBucketView();
-                BindMasterData();
-                BindGrids();
+                if (!IsPostBack)
+                {
+                    Session["PlayerCompTransactions"] = null;
+                    Session["PlayerNonCompTransactions"] = null;
+                    Session[DAP] = null;
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
+                    dictBucketViewIsCompMapping = new Dictionary<int, bool>();
+                    BindBucketView();
+                    BindMasterData();
+                    BindGrids();
+                }
             }
             //make it out from postback bcz of void and redeem need permission while grid binding
             if (Session["GROUPPERMISSIONS"] != null)
@@ -264,6 +268,11 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         private void BindMasterData()
         {
             //BindStatus
@@ -1053,12 +1062,13 @@ namespace ATI.Loyalty.WebApp
                 {
                     decimal compValue = 0;
 
-                    bool isGroupSuccess = true; string groupmessage = string.Empty;
+                   
                     int.TryParse(ddlBucketType.SelectedValue, out int bucketViewId);
                     long.TryParse(hdnVoidTransactionId.Value, out long transactionId);
                     decimal.TryParse(hdnVoidCompValue.Value, out compValue);
                     bool.TryParse(hdnNonComp.Value, out bool isNonComp);
                     long.TryParse(ddlReason.SelectedValue, out long reasonId);
+                    List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
 
                     var voidcomp = new CompIssueReversal()
                     {
@@ -1075,9 +1085,9 @@ namespace ATI.Loyalty.WebApp
                         TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem
                     };
 
-                    (bool isSuccess, string message, _) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
+                    voidRequest.Add(voidcomp);
 
-                 
+
                     if (_groupTransactionID > 0)
                     {
                         var groupvoidComp = new CompIssueReversal()
@@ -1095,17 +1105,20 @@ namespace ATI.Loyalty.WebApp
                             TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem,
                             GroupTranReversal = true
                         };
+                        voidRequest.Add(groupvoidComp);
 
-                        (isGroupSuccess, groupmessage, _) = BucketApiHandler.ApiAccess.VoidComp(groupvoidComp);
                     }
-                    if (isSuccess && isGroupSuccess)
+
+                    (bool isSuccess, string message, _) = BucketApiHandler.ApiAccess.VoidComp(PlayerId, voidRequest);
+
+                    if (isSuccess )
                     {
                         string universaPlayerId = Request.QueryString["UPlayerId"];
                         ShowAlert(isNonComp ? string.Format(Localize("MSG_NON_COMP_VOID_SUCCESS"), universaPlayerId) : string.Format(Localize("MSG_COMP_VOID_SUCCESS"), universaPlayerId), isSuccess, true, isNonComp);
                     }
                     else
                     {
-                        lblVoidError.Text = message.IsNullOrEmpty() ? groupmessage : message;
+                        lblVoidError.Text = message;
                         btnVoidOK.Enabled = true;
                     }
                 }
@@ -1510,6 +1523,7 @@ namespace ATI.Loyalty.WebApp
             txtExternalUser.Text = (viewRow.FindControl("lblApprovedBy") as Label).ToolTip;
             txtComment.Text = detail.Comment;
             txtComment.ToolTip = detail.Comment;
+            txtUserName.Text = (viewRow.FindControl("lblUser") as Label).ToolTip;
         }
 
         private void BindCompModal(PlayerCompTransactionDetail detail, GridViewRow viewRow)

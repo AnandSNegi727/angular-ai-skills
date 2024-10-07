@@ -12,14 +12,16 @@ using ATI.Loyalty.WebApp.Entity;
 using Entity;
 using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.LayoutControls;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class OfferTerminalGroupMapping : System.Web.UI.Page
+    public partial class OfferTerminalGroupMapping : BasePage
     {
         #region Private Members
-
+        private SessionInfo objSessionInfo;
         GroupPermissionInfo _objGroupPermission;
         TerminalOfferManager terminalOfferManager = new TerminalOfferManager();
         List<TerminalGroup> _locationTypeList;
@@ -62,39 +64,41 @@ namespace ATI.Loyalty.WebApp
 
                 lblMessageGroup.Visible = false;
                 wdwMessagePopUp.WindowState = DialogWindowState.Hidden;
-                if (!IsPostBack)
-                {
-                    BindProperty();
-                    BindRevenueProperty();
-                    BindActiveOffers(propertyId);
-                    BindRevenue(propertyId);
-                    _locationTypeList = terminalOfferManager.GetActiveTerminalGroupListData(ddlProperty.SelectedValue);
-                    _OfferTypeList = terminalOfferManager.GetOfferGroupListData(ddlPropertyRevenue.SelectedValue);
-                    Session["PropertyTypeList"] = _locationTypeList;
-                    Session["OfferTypeList"] = _OfferTypeList;
-                    btnSave.Visible = true;
-                }
-                else
-                {
-                    if (Session["PropertyTypeList"] != null)
-                        _locationTypeList = (List<TerminalGroup>)Session["PropertyTypeList"];
-                    if (Session["OfferTypeList"] != null)
-                        _OfferTypeList = (List<OfferGroup>)Session["OfferTypeList"];
+                if (this.ValidatePageOnInitialization("REVENUECENTERGROUPMAPVIEW", "Revenue Center Group Mapping", ref objSessionInfo, ref _objGroupPermission, CommonPopup)){
+                    if (!IsPostBack)
+                    {
+                        BindProperty();
+                        BindRevenueProperty();
+                        BindActiveOffers(propertyId);
+                        BindRevenue(propertyId);
+                        _locationTypeList = terminalOfferManager.GetActiveTerminalGroupListData(ddlProperty.SelectedValue);
+                        _OfferTypeList = terminalOfferManager.GetOfferGroupListData(ddlPropertyRevenue.SelectedValue);
+                        Session["PropertyTypeList"] = _locationTypeList;
+                        Session["OfferTypeList"] = _OfferTypeList;
+                        btnSave.Visible = true;
+                    }
+                    else
+                    {
+                        if (Session["PropertyTypeList"] != null)
+                            _locationTypeList = (List<TerminalGroup>)Session["PropertyTypeList"];
+                        if (Session["OfferTypeList"] != null)
+                            _OfferTypeList = (List<OfferGroup>)Session["OfferTypeList"];
 
-                    if (Session["PropertyList"] != null)
-                        _locationList = (List<TerminalGroup>)Session["PropertyList"];
-                    if (Session["AddedPropertyList"] != null)
-                        _addedLocationList = (List<TerminalGroup>)Session["AddedPropertyList"];
-                    if (Session["RemovedPropertyList"] != null)
-                        _removedLocationList = (List<TerminalGroup>)Session["RemovedPropertyList"];
+                        if (Session["PropertyList"] != null)
+                            _locationList = (List<TerminalGroup>)Session["PropertyList"];
+                        if (Session["AddedPropertyList"] != null)
+                            _addedLocationList = (List<TerminalGroup>)Session["AddedPropertyList"];
+                        if (Session["RemovedPropertyList"] != null)
+                            _removedLocationList = (List<TerminalGroup>)Session["RemovedPropertyList"];
 
 
-                    if (Session["OfferList"] != null)
-                        _offerList = (List<OfferGroup>)Session["OfferList"];
-                    if (Session["AddedOfferList"] != null)
-                        _addedOfferList = (List<OfferGroup>)Session["AddedOfferList"];
-                    if (Session["RemovedOfferList"] != null)
-                        _removedOfferList = (List<OfferGroup>)Session["RemovedOfferList"];
+                        if (Session["OfferList"] != null)
+                            _offerList = (List<OfferGroup>)Session["OfferList"];
+                        if (Session["AddedOfferList"] != null)
+                            _addedOfferList = (List<OfferGroup>)Session["AddedOfferList"];
+                        if (Session["RemovedOfferList"] != null)
+                            _removedOfferList = (List<OfferGroup>)Session["RemovedOfferList"];
+                    }
                 }
             }
             catch (Exception ex)
@@ -103,6 +107,11 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         #endregion Page Load
 
         #region Page Level Events

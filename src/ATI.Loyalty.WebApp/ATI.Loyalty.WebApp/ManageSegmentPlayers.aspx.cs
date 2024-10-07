@@ -70,36 +70,46 @@ namespace ATI.Loyalty.WebApp
             if (Session[GlobalConstants.GROUP_PERMISSION] != null)
                 _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
 
-            if (!_objGroupPermission.UPDATECAMPAIGN || !_objGroupPermission.UPDATESEGMENTPLAYER)
+            ucMessage.Visible = false;
+            if (this.ValidatePageOnInitialization("VIEWSEGMENTPLAYER", "VIEW SEGMENT PLAYER", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                btnSave.Enabled = false;
-                lnkAddNewPlayers.Enabled = false;
-            }
-
-            lblPlayerErrorMsg.Text = string.Empty;
-            if (!Page.IsPostBack)
-            {
-                ViewState[SELECTED_PLAYER] = "0";
-                PlayerOfferID = 0;
-                BindStatus();
-                if (Request.QueryString[CID] != "" && Request.QueryString[CID] != null)
+                ucMessage.Visible = true;
+                if (!_objGroupPermission.UPDATECAMPAIGN || !_objGroupPermission.UPDATESEGMENTPLAYER)
                 {
-                    CampaignID = Convert.ToInt64(Request.QueryString[CID]);
+                    btnSave.Enabled = false;
+                    lnkAddNewPlayers.Enabled = false;
+                }
 
-                }
-                if (Request.QueryString[SID] != "" && Request.QueryString[SID] != null)
+                lblPlayerErrorMsg.Text = string.Empty;
+                if (!Page.IsPostBack)
                 {
-                    SegmentID = Convert.ToInt64(Request.QueryString[SID]);
-                    hdnSegmentID.Value = Convert.ToString(SegmentID);
-                    objPlyers.SegmentID = SegmentID;
-                    LoadSegmentPlayerSearchData(objPlyers);
+                    ViewState[SELECTED_PLAYER] = "0";
+                    PlayerOfferID = 0;
+                    BindStatus();
+                    if (Request.QueryString[CID] != "" && Request.QueryString[CID] != null)
+                    {
+                        CampaignID = Convert.ToInt64(Request.QueryString[CID]);
+
+                    }
+                    if (Request.QueryString[SID] != "" && Request.QueryString[SID] != null)
+                    {
+                        SegmentID = Convert.ToInt64(Request.QueryString[SID]);
+                        hdnSegmentID.Value = Convert.ToString(SegmentID);
+                        objPlyers.SegmentID = SegmentID;
+                        LoadSegmentPlayerSearchData(objPlyers);
+                    }
+                    GetBreadCrumb(CampaignID, SegmentID);
                 }
-                GetBreadCrumb(CampaignID, SegmentID);               
+                SETADDBUTTONBYPERMISSION();
             }
-            SETADDBUTTONBYPERMISSION();
 
         }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         #endregion
 
         #region Page Events

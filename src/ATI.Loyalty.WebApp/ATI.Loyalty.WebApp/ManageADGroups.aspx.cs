@@ -1,5 +1,7 @@
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
@@ -9,7 +11,7 @@ using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManageADGroups : System.Web.UI.Page
+    public partial class ManageADGroups :BasePage
     {
         #region PUBLIC DECLARATIONS       
         GroupPermissionInfo _objGroupPermission;
@@ -29,23 +31,23 @@ namespace ATI.Loyalty.WebApp
                 {
                     SessionInfo objGetSessionInfo = new SessionInfo();
 
-                    if (Session["UserSessionData"] != null)
+                    if (this.ValidatePageOnInitialization("MANAGEADGROUPS", "Manage AD Groups", ref objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                     {
-                        objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-                        UserName = objGetSessionInfo.LoginName;
-                        GlobalPrivilege = objGetSessionInfo.GlobalPrivilege;
+
+                        if (Session["UserSessionData"] != null)
+                        {
+                            objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
+                            UserName = objGetSessionInfo.LoginName;
+                            GlobalPrivilege = objGetSessionInfo.GlobalPrivilege;
+                        }
+
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
+                        SearchADGroups();
+                        DataBindAllPropertiesList();
                     }
-
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
-                    SearchADGroups();
-                    DataBindAllPropertiesList();
                 }
-
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
+          
 
             }
             catch (Exception ex)
@@ -55,7 +57,11 @@ namespace ATI.Loyalty.WebApp
             lblMessage.Text = "";
         }
 
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         private void DataBindAllPropertiesList()
         {
             DataSet dsPropertyList = new DataSet();
@@ -210,7 +216,7 @@ namespace ATI.Loyalty.WebApp
                 if (ddlProperty.SelectedValue != "")
                 {
                     //saving adGroupProperty if person has picked one
-                    var result = adGroupManager.SaveADGroupPropertyList(dtADGroups, false, UserName, isUpdated,false);
+                    var result = adGroupManager.SaveADGroupPropertyList(dtADGroups, false, UserName, isUpdated, false);
                     savedId = result.Item1;
                     errorMessage = result.Item2;
                 }
@@ -319,7 +325,7 @@ namespace ATI.Loyalty.WebApp
             {
                 int deletedADGroup = adGroupManager.DeleteADGroup(Convert.ToInt64(hidADGroupID.Value));
 
-                if (deletedADGroup >-1)
+                if (deletedADGroup > -1)
                 {
                     ddlProperty.Items.Clear();
                     lstADGroup.SelectedIndex = -1;

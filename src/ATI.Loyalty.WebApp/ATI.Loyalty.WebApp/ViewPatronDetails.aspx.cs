@@ -947,8 +947,10 @@ namespace ATI.Loyalty.WebApp
                             Comments = null,
                             TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.EventBlock
                         };
+                        List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
+                        voidRequest.Add(voidcomp);
 
-                        (bool isSuccess, string message, long transactionId) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
+                        (bool isSuccess, string message, long transactionId) = BucketApiHandler.ApiAccess.VoidComp(playerId, voidRequest);
 
                         if (isSuccess && string.IsNullOrEmpty(message) && !transactionId.Equals(0))
                         {

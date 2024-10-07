@@ -881,25 +881,30 @@ namespace ATI.Loyalty.WebApp
                     objSessionInfo = new SessionInfo();
                     objSessionInfo.LoginName = "TEST";
                 }
-                SetPermissions();
-                InitializePromoMethodDropDown();
-                if (!IsPostBack)
+                adsgroup = Convert.ToString(Session["ADGroupList"]);
+                sb = Convert.ToString(Session["LoginProperties"]);
+                UserSessionManager objUserSessionManager = new UserSessionManager();
+                _GlobalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
+
+                if (this.ValidatePageOnInitialization("VIEWCCONFIGURATIONPROPERTY", "CCONFIGURATION PROPERTY", ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
+                    SetPermissions();
+                    InitializePromoMethodDropDown();
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
 
-                    adsgroup = Convert.ToString(Session["ADGroupList"]);
-                    sb = Convert.ToString(Session["LoginProperties"]);
-                    UserSessionManager objUserSessionManager = new UserSessionManager();
-                    _GlobalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
+                   
+                      
+                        BindRegion();
+                        BindTimeZone();
+                        SearchProperty();
+                    }
 
-                    BindRegion();
-                    BindTimeZone();
-                    SearchProperty();
+                    InitializePromoMethodDropDown();
+                    this.SetLabels();
                 }
-
-                InitializePromoMethodDropDown();
-                this.SetLabels();
             }
             catch (Exception ex)
             {
@@ -907,7 +912,11 @@ namespace ATI.Loyalty.WebApp
             }
             lblMessage.Text = string.Empty;
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         /// <summary>
         /// Handles the Click event of the btnSave control.
         /// </summary>

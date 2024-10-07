@@ -57,6 +57,7 @@ namespace ATI.Loyalty.WebApp
         enum RowIndex { No = 0, TransactionID = 1, TransactionDate = 2, Bucket = 3, Property = 4, Outlet = 5, User = 6, TransactionType = 7, Status = 8, CompValue = 9, CompAmount = 10, DataPrecision = 11, CurrencySymbol = 12, InterfaceName = 13, Action = 14 }
 
         private GroupPermissionInfo _objGroupPermission;
+        private SessionInfo _objSessionInfoPage = null;
         IExclusionManager _exclusionManager;
 
         private Rewards.Data.UC_X_OverrideType _overrideType
@@ -192,26 +193,29 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWDISCRETIONARYCOMPTAB", "DISCRETIONARY COMPS", ref _objSessionInfoPage, ref _objGroupPermission, CommonPopup))
             {
-                ViewState["DComp"] = null;
-                Session["TransactionID"] = null;
-                Session["CompAmount"] = null;
-                Session["DataPrecision"] = null;
-                Session["CurrencySymbol"] = null;
-                Session["Outlet"] = null;
-                Session["Property"] = null;
-                Session["TransactionDate"] = null;
-                Session["Bucket"] = null;
-                Session["BucketViewId"] = null;
-                Session["InterfaceName"] = null;
-                Session["CompValue"] = null;
-                Session[Dap] = null;
-                hdnCurrency.Value = string.Empty;
-                BindBucketView();
-                BindMasterData();
-                BindDCompDataGrid();
+                if (!IsPostBack)
+                {
+                    ViewState["DComp"] = null;
+                    Session["TransactionID"] = null;
+                    Session["CompAmount"] = null;
+                    Session["DataPrecision"] = null;
+                    Session["CurrencySymbol"] = null;
+                    Session["Outlet"] = null;
+                    Session["Property"] = null;
+                    Session["TransactionDate"] = null;
+                    Session["Bucket"] = null;
+                    Session["BucketViewId"] = null;
+                    Session["InterfaceName"] = null;
+                    Session["CompValue"] = null;
+                    Session[Dap] = null;
+                    hdnCurrency.Value = string.Empty;
+                    BindBucketView();
+                    BindMasterData();
+                    BindDCompDataGrid();
+                }
+
             }
             if (ViewState["DComp"] != null)
             {
@@ -221,6 +225,11 @@ namespace ATI.Loyalty.WebApp
             {
                 BindDCompGrid(new List<PlayerCompTransaction>());
             }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
         protected void DCompGridView_OnRowDataBound(object sender, GridViewRowEventArgs e)
         {
@@ -747,8 +756,10 @@ namespace ATI.Loyalty.WebApp
                         Comments = isFunctionAuthEnabled ? TxtAuthComment.Text.Trim() : string.Empty,
                         TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.CompItem
                     };
+                    List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
+                    voidRequest.Add(voidcomp);
 
-                    (bool isSuccess, string message, long transaction) = BucketApiHandler.ApiAccess.VoidComp(voidcomp);
+                    (bool isSuccess, string message, long transaction) = BucketApiHandler.ApiAccess.VoidComp(PlayerId, voidRequest);
                     if (isSuccess)
                     {
                         ShowAlert(Localize("MSG_DCOMP_VOID_SUCCESS"), isSuccess, true);

@@ -2,6 +2,8 @@
 
 <%@ Register Src="~/UserControls/uc_CustomDataList.ascx" TagPrefix="uc_CDL" TagName="uc_CustomDataList" %>
 <%@ Register Src="~/UserControls/uc_GroupSearchView.ascx" TagName="uc_GroupSearchView" TagPrefix="uc1" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
+
 <asp:Content ID="ManageMultiplier" ContentPlaceHolderID="head" runat="server">
 
     <!-- Bootstrap 4 -->
@@ -1451,5 +1453,6 @@
             $("#divGroupSearchPopup").modal({ backdrop: 'static', keyboard: false });
         }
     </script>
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
 </asp:Content>

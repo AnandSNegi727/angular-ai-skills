@@ -11,6 +11,9 @@ using Entity;
 using System.IO;
 using System.Configuration;
 using ATI.Loyalty.WebApp.Resources;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -18,7 +21,7 @@ namespace ATI.Loyalty.WebApp
     /// 
     /// </summary>
     /// <seealso cref="System.Web.UI.Page" />
-    public partial class DisplaySoftwareVersions : System.Web.UI.Page
+    public partial class DisplaySoftwareVersions : BasePage
     {
         #region Private Constants
         private const string OASIS_LOYALTY_DB = "Oasis Loyalty DB";
@@ -30,6 +33,10 @@ namespace ATI.Loyalty.WebApp
         private const string REVISION = "Revision";
         private const string BUILD = "Build";
         private const string RUN_DATE_TIME = "RunDateTime";
+
+
+        SessionInfo objSessionInfo;
+        GroupPermissionInfo groupPermission ;
         #endregion
         /// <summary>
         /// Handles the Load event of the Page control.
@@ -38,12 +45,22 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+
+            if (this.ValidatePageOnInitialization("VIEWSOFTWAREVERSIONS", "VIEW SOFTWARE VERSIONS", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
-                if (Session["PlayerId"] != null)
-                    Session["PlayerId"] = null;
+                if (!IsPostBack)
+                {
+                    if (Session["PlayerId"] != null)
+                        Session["PlayerId"] = null;
+                }
+                BindGrid();
             }
-            BindGrid();
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         #region BindGrid

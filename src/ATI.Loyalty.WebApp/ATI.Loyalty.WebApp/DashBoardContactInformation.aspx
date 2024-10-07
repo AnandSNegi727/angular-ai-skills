@@ -3,7 +3,7 @@
 
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls"
     TagPrefix="ig" %>
-
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc1" %>
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
 
     <script type="text/javascript">
@@ -238,6 +238,7 @@
     <asp:HiddenField ID="hdnEditInfoPermission" runat="server" />
     <asp:HiddenField ID="hdnIsCredit" runat="server" />
     <asp:HiddenField ID="hdnIsContactRequired" runat="server" />
+     <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     <div class="row">
         <div class="col-12 col-sm-12">
             <div class="card card-outline card-info">

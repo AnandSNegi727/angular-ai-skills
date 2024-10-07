@@ -11,6 +11,8 @@
 	Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
 	Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
+
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head id="Head1" runat="server">
@@ -1747,6 +1749,7 @@
 		</div>
 		<div id="mask">
 		</div>
+    <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 	</form>
 
 	<script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>

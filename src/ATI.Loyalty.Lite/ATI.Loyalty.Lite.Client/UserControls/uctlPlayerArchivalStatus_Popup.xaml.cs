@@ -382,7 +382,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 ResetAuthorizationBox();
 
-                if ((RecoverButton.IsEnabled && RecoverButton.Visibility == Visibility.Visible) || (ArchiveButton.IsEnabled && ArchiveButton.Visibility == Visibility.Visible))
+                if ((RecoverButton.IsEnabled && RecoverButton.Visibility == Visibility.Visible) 
+                    || (ArchiveButton.IsEnabled && ArchiveButton.Visibility == Visibility.Visible)
+                    || (DoNotArchiveButton.IsEnabled && DoNotArchiveButton.Visibility == Visibility.Visible))
                     LoadAuthorizationBox(archived);
 
                 ClientManager.logEvent(LogLevel.INFO, PopupLogEventMsg);

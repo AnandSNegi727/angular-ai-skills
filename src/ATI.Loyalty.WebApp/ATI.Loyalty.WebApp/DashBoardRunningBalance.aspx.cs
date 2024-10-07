@@ -56,7 +56,7 @@ namespace ATI.Loyalty.WebApp
         #region PrivateVariables
 
         private GroupPermissionInfo objGroupPermission;
-
+        private SessionInfo _objSessionInfoPage = null;
         private List<RunningBalance> NetRunningBalanceStore
         {
             get => (ViewState["NetRunningBalanceStore"] != null) ? (List<RunningBalance>)ViewState["NetRunningBalanceStore"] : new List<RunningBalance>();
@@ -129,29 +129,35 @@ namespace ATI.Loyalty.WebApp
             {
                 Response.Redirect("Home.aspx", true);
             }
-
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWRUNNINGBALANCESTAB", "RUNNING BALANCES", ref _objSessionInfoPage, ref objGroupPermission, CommonPopup))
             {
-                ScriptManager.RegisterStartupScript(Page, GetType(), "StopParent", "StopParent();", true);
-
-                if (Session["GROUPPERMISSIONS"] != null)
+                if (!IsPostBack)
                 {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (!objGroupPermission.VIEWRUNNINGBALANCESTAB)
-                {
-                    Response.Redirect("Home.aspx");
-                }
-                hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+                    ScriptManager.RegisterStartupScript(Page, GetType(), "StopParent", "StopParent();", true);
 
-                CommonMethodsForRunningBalance();
-            }
-            else
-            {
-                lblErrorMsg.Text = string.Empty;
+                    if (Session["GROUPPERMISSIONS"] != null)
+                    {
+                        objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                    }
+                    if (!objGroupPermission.VIEWRUNNINGBALANCESTAB)
+                    {
+                        Response.Redirect("Home.aspx");
+                    }
+                    hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
+
+                    CommonMethodsForRunningBalance();
+                }
+                else
+                {
+                    lblErrorMsg.Text = string.Empty;
+                }
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void btnGetResult_Click(object sender, EventArgs e)
         {
             if (IsValidFilter())
@@ -513,12 +519,13 @@ namespace ATI.Loyalty.WebApp
                 lblType.Text = text;
                 lblType.ToolTip = tooltip;
 
-                text = tooltip = string.Empty;
-                GetOriginatorLabelData(runningBalanceDetail, out text, out tooltip);
+                string originatorText = string.Empty;
+                string originatorTooltip = string.Empty;
+                GetOriginatorLabelData(runningBalanceDetail, out originatorText, out originatorTooltip);
 
                 Label lblOriginator = e.Row.FindControl("lblOriginator") as Label;
-                lblOriginator.Text = text;
-                lblOriginator.ToolTip = tooltip;
+                lblOriginator.Text = originatorText;
+                lblOriginator.ToolTip = originatorTooltip;
 
 
                 if (Regex.IsMatch((e.Row.FindControl("lblPoint") as Label).ToolTip, INSIDE_PARENTHESIS_REGEX))
@@ -592,6 +599,12 @@ namespace ATI.Loyalty.WebApp
         private void GetOriginatorLabelData(RunningBalanceDetail runningBalanceDetail, out string text, out string tooltip)
         {
             tooltip = runningBalanceDetail.Originator ?? Localize("NotApplicableText");
+
+            text = GetSubstringValue(tooltip);
+        }
+        private void GetOriginatorLabelAdjustmentData(PlayerEarningTransactions runningBalanceDetail, out string text, out string tooltip)
+        {
+            tooltip = runningBalanceDetail.InterfaceName ?? Localize("NotApplicableText");
 
             text = GetSubstringValue(tooltip);
         }
@@ -753,6 +766,12 @@ namespace ATI.Loyalty.WebApp
                 Label lblType = e.Row.FindControl("lblType") as Label;
                 lblType.Text = text;
                 lblType.ToolTip = tooltip;
+
+                text = tooltip = string.Empty;
+                GetOriginatorLabelAdjustmentData(playerEarningTransactions, out text, out tooltip);
+                Label lblOriginator = e.Row.FindControl("lblOriginator") as Label;
+                lblOriginator.Text = text;
+                lblOriginator.ToolTip = tooltip;
             }
 
         }
@@ -807,6 +826,7 @@ namespace ATI.Loyalty.WebApp
                         else if (row.TransactionType.IsIn(TransactionTypesEnum.Adjustment.GetDisplayName(), TransactionTypesEnum.Reward.GetDisplayName())
                                  || row.TransactionInitiator == TransactionInitiatorsEnum.TierBonus.GetDescription())
                         {
+                            row.InterfaceName = (selectedRow.FindControl("lblOriginator") as Label).ToolTip;
                             gvAdjustmentDetails.DataSource = new List<PlayerEarningTransactions>() { row };
                             gvAdjustmentDetails.DataBind();
                             BindAdjustmentDetails();

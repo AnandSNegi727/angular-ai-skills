@@ -140,6 +140,8 @@
             'autoclose': true
         });
     </script>
+            <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>
 
 

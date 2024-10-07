@@ -198,53 +198,47 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 #region Validate Permission against logged in USER				
-                _objGetSessionInfo = new SessionInfo();
-                if (Session[USER_SESSION_DATA] != null)
-                {
-                    _objGetSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
-                }
-                if (Session[USER_SESSION_DATA] != null)
-                {
-                    _objGroupPermission = (GroupPermissionInfo)Session[GROUPPERMISSIONS];
-                }
+             
                 if (Session[DEFAULT_PROP] != null)
                 {
                     _propertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
                 }
-                if (_objGroupPermission.AWA_REDEEMPRIZES == false)
+              
+                if (this.ValidatePageOnInitialization("AWA_REDEEMPRIZES", "REDEEM PRIZES", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
-                    txtPlayerId.Enabled = false;
-                    imgSearchPlayerEvents.Enabled = false;
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), Localize("AWARD_REDEEM_PRIZES"), "PumaMessage('" + Localize("USER_NOT_AUTHORIZED") + "', 'Award Redeem Prizes');", true);
-                    return;
-                }
 
-                if (ViewState[PlayerID] != null)
-                {
-                    PlayerId = Convert.ToInt64(ViewState[PlayerID]);
-                }
+                    if (ViewState[PlayerID] != null)
+                    {
+                        PlayerId = Convert.ToInt64(ViewState[PlayerID]);
+                    }
 
-                #endregion
-                BindBucketBalanceByProperty();
-                if (!IsPostBack)
-                {
-                    DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(CARD_SWIPE_SERVICE_URL);
-                    if (dsConfig != null && dsConfig.Tables != null && dsConfig.Tables.Count > 0 && dsConfig.Tables[0].Rows != null && dsConfig.Tables[0].Rows.Count > 0 && dsConfig.Tables[0].Rows[0][CONFIGVAL1] != null)
-                        ServiceURL.Value = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString().TrimEnd(BACKSLASH) + CARD_SWIPE_SERVICE_URL_EXTENSION;
-
-                    GetRedeemedPrizeReason();
-
-                    #region Bind Default Values                    
-                    pnlRedeemDetail.Visible = false;
-                    hidID.Value = "-1";
                     #endregion
+                    BindBucketBalanceByProperty();
+                    if (!IsPostBack)
+                    {
+                        DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(CARD_SWIPE_SERVICE_URL);
+                        if (dsConfig != null && dsConfig.Tables != null && dsConfig.Tables.Count > 0 && dsConfig.Tables[0].Rows != null && dsConfig.Tables[0].Rows.Count > 0 && dsConfig.Tables[0].Rows[0][CONFIGVAL1] != null)
+                            ServiceURL.Value = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString().TrimEnd(BACKSLASH) + CARD_SWIPE_SERVICE_URL_EXTENSION;
 
+                        GetRedeemedPrizeReason();
+
+                        #region Bind Default Values                    
+                        pnlRedeemDetail.Visible = false;
+                        hidID.Value = "-1";
+                        #endregion
+
+                    }
                 }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
 

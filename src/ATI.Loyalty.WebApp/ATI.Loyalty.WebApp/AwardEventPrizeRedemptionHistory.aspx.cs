@@ -53,34 +53,38 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                objGetSessionInfo = new SessionInfo();
-
-                if (Session["UserSessionData"] != null)
+                if (this.ValidatePageOnInitialization("AWA_EVENTPRIZEREDEMPTION", "EVENT PRIZE REDEMPTION HISTORY", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-                }
 
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
+                    objGetSessionInfo = new SessionInfo();
 
-                if (!IsPostBack)
-                {
-                    if (Session["PlayerId"] != null)
+                    if (Session["UserSessionData"] != null)
                     {
-                        PlayerId = Convert.ToInt64(Session["PlayerId"]);
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
-                        GetPlayerEvent();
-                        BindStatus();
-                        BindDateRange();
+                        objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
                     }
 
+                    if (Session["GROUPPERMISSIONS"] != null)
+                    {
+                        objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                    }
+
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                        {
+                            PlayerId = Convert.ToInt64(Session["PlayerId"]);
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
+                            GetPlayerEvent();
+                            BindStatus();
+                            BindDateRange();
+                        }
+
+                    }
+                    BindPrizeRedepmtion();
+                    ShowToolTip(ddlEvent);
+                    ShowToolTip(ddlStatus);
+                    ShowToolTip(ddlDateRange);
                 }
-                BindPrizeRedepmtion();
-                ShowToolTip(ddlEvent);
-                ShowToolTip(ddlStatus);
-                ShowToolTip(ddlDateRange);
             }
             catch (Exception ex)
             {
@@ -470,5 +474,11 @@ namespace ATI.Loyalty.WebApp
                 Response.Redirect(url);
             }
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
     }
 }

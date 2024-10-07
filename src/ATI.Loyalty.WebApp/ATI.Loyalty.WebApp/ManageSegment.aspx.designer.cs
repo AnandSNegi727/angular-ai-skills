@@ -195,15 +195,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
-        /// ucMessage control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage ucMessage;
-
-        /// <summary>
         /// hdnCampaignID control.
         /// </summary>
         /// <remarks>
@@ -238,5 +229,14 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hdnStatus;
+
+        /// <summary>
+        /// CommonPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage CommonPopup;
     }
 }

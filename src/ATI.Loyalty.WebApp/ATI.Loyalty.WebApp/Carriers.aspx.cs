@@ -10,13 +10,16 @@ using System.Drawing;
 using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using Infragistics.Web.UI.Framework.Data;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class Carriers : System.Web.UI.Page
+    public partial class Carriers : BasePage
     {
         #region Private Variables
         private GroupPermissionInfo groupPermission = null;
+        SessionInfo objSessionInfo;
 
         #endregion
 
@@ -28,25 +31,31 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["GROUPPERMISSIONS"] != null)
-            {
-                groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-            }
+            
 
-            if (groupPermission != null && groupPermission.TM_MANAGECARRIER)
+            if (this.ValidatePageOnInitialization("TM_MANAGECARRIER", "MANAGE CARRIER", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
-                if (IsPostBack == false)
+                if (groupPermission != null && groupPermission.TM_MANAGECARRIER)
                 {
-                    BindGrid();
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
-                    lnkActive_Click(null, null);
+                    if (IsPostBack == false)
+                    {
+                        BindGrid();
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
+                        lnkActive_Click(null, null);
+                    }
+                }
+                else
+                {
+                    Response.Redirect("Error.aspx");
                 }
             }
-            else
-            {
-                Response.Redirect("Error.aspx");
-            }
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
 
         /// <summary>
         /// Handles the Click event of the btnView control.

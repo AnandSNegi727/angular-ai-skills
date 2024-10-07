@@ -17,6 +17,8 @@ using ATI.Loyalty.WebApp.App_Constants;
 using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
 using CommonShared = ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -32,18 +34,28 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        private SessionInfo objSessionInfo = new SessionInfo();
+        private GroupPermissionInfo groupPermission = null;
+
         #endregion
 
         #region " Page Events "
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("MANAGETRIPDEFINITION", "Manage Trip Detailed View", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
-                GetTripDetailByType();
+                if (!IsPostBack)
+                {
+                    GetTripDetailByType();
+                }
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             GetTripDetailByType();
@@ -267,7 +279,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         if (item.Value != "-1")
                         {
-                            List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
+                            List<TripsModelsRef.Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
 
                             if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
                             {

@@ -6,8 +6,7 @@
 <%@ Register Src="UCConfig/AuthorizeExt.ascx" TagName="AuthorizeExt" TagPrefix="uc1" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
 <%@ Register Src="ucOverride.ascx" TagName="ucOverride" TagPrefix="uc1" %>
-<%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="ucm1" %>
-
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/manage-campaign-edit.css" rel="stylesheet" />
@@ -401,8 +400,6 @@
             </div>
         </div>
     </div>
-
-    <ucm1:ucMessage ID="ucMessage" runat="server" />
 
     <div id="mask">
     </div>
@@ -1178,6 +1175,7 @@
                                             Style="width: 100px; margin-right: 2px; margin-left: 2px;" OnClick="btnPackageCancel_Click"></asp:Button>
                                     </td>
                                 </tr>
+                            </table>
                         </div>
                     </asp:Panel>
                 </Template>
@@ -1365,6 +1363,6 @@
         }
     </script>
 
-
+     <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
 </asp:Content>

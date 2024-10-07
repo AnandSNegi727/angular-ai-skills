@@ -12,10 +12,12 @@ using ATI.Loyalty.WebApp.Utitlity;
 using System.Web.UI;
 using ListItem = System.Web.UI.WebControls.ListItem;
 using Infragistics.Web.UI.GridControls;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManageMasterOffers : System.Web.UI.Page
+    public partial class ManageMasterOffers : BasePage
     {
         #region Members
         CampaignManagementManager manager = new CampaignManagementManager();
@@ -40,13 +42,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["UserSessionData"] == null)
-                Response.Redirect("Login.aspx");
 
-            if (Session["UserSessionData"] != null)
-            {
-                objSessionInfo = (SessionInfo)Session["UserSessionData"];
-            }
             if (Session["GROUPPERMISSIONS"] != null)
                 _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
 
@@ -56,48 +52,57 @@ namespace ATI.Loyalty.WebApp
                 //btnSave.CssClass = "btn btnBlack disableButton";
                 lnkAdd.Enabled = false;
             }
+            if (this.ValidatePageOnInitialization("VIEWCAMPAIGNSEGMENT", "Manage Segment", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
+            {
+                if (!_objGroupPermission.VIEWOFFEREXCLUDEDTIMEPERIOD && !_objGroupPermission.UPDATEOFFEREXCLUDEDTIMEPERIOD)
+                {
+                    btnViewOfferblackout.Enabled = false;
+                }
+                else if (!_objGroupPermission.VIEWOFFEREXCLUDEDTIMEPERIOD)
+                {
+                    btnViewOfferblackout.Enabled = false;
+                }
+                //lblMessage.Text = "";
 
-            if(!_objGroupPermission.VIEWOFFEREXCLUDEDTIMEPERIOD && !_objGroupPermission.UPDATEOFFEREXCLUDEDTIMEPERIOD)
-            {
-                btnViewOfferblackout.Enabled = false;
-            }
-            else if (!_objGroupPermission.VIEWOFFEREXCLUDEDTIMEPERIOD)
-            {
-                btnViewOfferblackout.Enabled = false;
-            }
-            //lblMessage.Text = "";
-            if (!Page.IsPostBack)
-            {
-                if (Request.QueryString["cid"] != "" && Request.QueryString["cid"] != null)
+                if (!Page.IsPostBack)
                 {
-                    CampaignID = Convert.ToInt64(Request.QueryString["cid"]);
-                }
-                if (Request.QueryString["sid"] != "" && Request.QueryString["sid"] != null)
-                {
-                    SegmentID = Convert.ToInt64(Request.QueryString["sid"]);
-                }
-                DataSet ds = manager.GetCampaignDetails(CampaignID);
-                GetBreadCrumb(CampaignID, SegmentID);
-                BindStatus();
-                LoadOfferTypeData();
-                hdnCampaignID.Value = Convert.ToString(CampaignID);
-                hdnSegmentID.Value = Convert.ToString(SegmentID);
-                objOfferDetail.CampaignID = CampaignID;
-                objOfferDetail.SegmentID = SegmentID;
+                    if (Request.QueryString["cid"] != "" && Request.QueryString["cid"] != null)
+                    {
+                        CampaignID = Convert.ToInt64(Request.QueryString["cid"]);
+                    }
+                    if (Request.QueryString["sid"] != "" && Request.QueryString["sid"] != null)
+                    {
+                        SegmentID = Convert.ToInt64(Request.QueryString["sid"]);
+                    }
+                    DataSet ds = manager.GetCampaignDetails(CampaignID);
+                    GetBreadCrumb(CampaignID, SegmentID);
+                    BindStatus();
+                    LoadOfferTypeData();
+                    hdnCampaignID.Value = Convert.ToString(CampaignID);
+                    hdnSegmentID.Value = Convert.ToString(SegmentID);
+                    objOfferDetail.CampaignID = CampaignID;
+                    objOfferDetail.SegmentID = SegmentID;
 
-                LoadOfferData(objOfferDetail);
-                if (Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Suspended") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Inactive") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Expired"))
-                {
-                    lnkAdd.Enabled = false;
-                }  
-                if (Request.QueryString["oid"] != "" && Request.QueryString["oid"] != null)
-                {
-                    OfferID = Convert.ToInt64(Request.QueryString["oid"]);
-                    //LoadSelectedMasterOfferData(OfferID);
-                    //rblistMasterOffers.SelectedValue = OfferID.ToString();
+                    LoadOfferData(objOfferDetail);
+                    if (Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Suspended") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Inactive") || Convert.ToString(ds.Tables[0].Rows[0]["CampaignStatus"]).Equals("Expired"))
+                    {
+                        lnkAdd.Enabled = false;
+                    }
+                    if (Request.QueryString["oid"] != "" && Request.QueryString["oid"] != null)
+                    {
+                        OfferID = Convert.ToInt64(Request.QueryString["oid"]);
+                        //LoadSelectedMasterOfferData(OfferID);
+                        //rblistMasterOffers.SelectedValue = OfferID.ToString();
+                    }
+                    ViewState["NotAssignedProperties"] = "";
                 }
-                ViewState["NotAssignedProperties"] = "";
             }
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         protected void wdgMasterOfrList_PageIndexChanged(object sender, PagingEventArgs e)

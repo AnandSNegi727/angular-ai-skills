@@ -84,7 +84,7 @@
             width: 100% !important;
         }
     </style>
-
+    <uc1:ucMessage runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     <asp:UpdatePanel ID="updDashTransaction" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
             <div class="row">
@@ -259,7 +259,7 @@
                                                         </div>
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
-                                                        <asp:Label runat="server" ToolTip=' <%# DataBinder.Eval(Container.DataItem, "UserName").ToString()%>'>
+                                                        <asp:Label ID="lblUserName" runat="server" ToolTip=' <%# DataBinder.Eval(Container.DataItem, "UserName").ToString()%>'>
                                     <%# DataBinder.Eval(Container.DataItem, "UserName").ToString().Length > 10 ? DataBinder.Eval(Container.DataItem, "UserName").ToString().Substring(0,10) + "..." : DataBinder.Eval(Container.DataItem, "UserName").ToString()%>
                                                         </asp:Label>
                                                     </ItemTemplate>
@@ -623,7 +623,7 @@
                                                 </div>
                                                 <div class="col-md-6 col-sm-6 text-left">
                                                     <div class="form-group">
-                                                        <asp:Label ID="Label2" runat="server" ToolTip="For Oasis Versions below 15.1 Asset Number will display SlotMastID" Text="<%$Resources:OUTLET_EGM_COLON %>"></asp:Label>
+                                                        <asp:Label ID="Label2" runat="server" ToolTip="For Oasis Versions below 15.2 Asset Number will display SlotMastID" Text="<%$Resources:OUTLET_EGM_COLON %>"></asp:Label>
                                                         <asp:TextBox ID="txtOutlet" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                     </div>
                                                 </div>
@@ -674,6 +674,19 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="row">
+                                            <div class="col-md-6 col-sm-6 text-left">
+                                                <div class="form-group">
+                                                    <asp:Label ID="lblUser" runat="server" Text="<%$Resources:USER_NAME %>"></asp:Label>
+                                                    <asp:TextBox ID="txtUserName" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-sm-6 text-left">
+                                                <div class="form-group">
+                                                    
+                                                </div>
+                                            </div>
+                                          </div>
                                         </div>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>

@@ -94,15 +94,16 @@ namespace Ati.Oasis.Loyalty.WebApp
         {
             try
             {
-                if (this.ValidatePageOnInitialization(OutletPosMappingPermission, Localize(OutletPosMappingKey), ref _sessionInfo, ref _groupPermission, CommonPopup) && !IsPostBack)
+                if (this.ValidatePageOnInitialization(OutletPosMappingPermission, "Payment Identifier-Bucket Mapping", ref _sessionInfo, ref _groupPermission, CommonPopup) && !IsPostBack)
                 {
                     hidFilter.Value = ActiveFilter.Active.ToString();
                     InitialSetUp();
+
+                    SetPagePermissions();
+                    SetMessage(false, false);
+                    SetToolTip();
                 }
-                SetPagePermissions();
-                SetMessage(false, false);
-                SetToolTip();
-            }
+                }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());

@@ -114,42 +114,41 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 _objGetSessionInfo = new SessionInfo();
-                if (Session["UserSessionData"] != null)
+                if (this.ValidatePageOnInitialization("MANAGEPLAYERLINKTYPE", "Manage Link Inventory", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
-                    _objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
-                }
 
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (!_objGroupPermission.MANAGEPLAYERLINKTYPE)
-                {
-                    string Msg = Localize("WarningMsg");
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Manage Link Inventory", "PumaMessage('" + Msg + "', 'Manage Link Inventory');", true);
-                    return;
-                }
-                if (!IsPostBack)
-                {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
+                    if (!_objGroupPermission.MANAGEPLAYERLINKTYPE)
+                    {
+                        string Msg = Localize("WarningMsg");
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "Manage Link Inventory", "PumaMessage('" + Msg + "', 'Manage Link Inventory');", true);
+                        return;
+                    }
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
 
-                    SetAccessMenuID();
-                    GetPlayerLinkTypeAll(ddlStatus.SelectedItem.Text);
-                    ShareBucketIsChecked();
-                    hidID.Value = string.Empty;
-                    hidSelectedListName.Value = string.Empty;
-                    EnableDisabeControl(false);
-                    //btnManageLinkType.CssClass = "btn large bg-color";
+                        SetAccessMenuID();
+                        GetPlayerLinkTypeAll(ddlStatus.SelectedItem.Text);
+                        ShareBucketIsChecked();
+                        hidID.Value = string.Empty;
+                        hidSelectedListName.Value = string.Empty;
+                        EnableDisabeControl(false);
+                        //btnManageLinkType.CssClass = "btn large bg-color";
+                    }
+                    txtMaxCount.Enabled = ChkMaxCount.Checked;
                 }
-                txtMaxCount.Enabled = ChkMaxCount.Checked;
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         /// <summary>
         /// Handles the Click event of the btnAddLink control.
         /// </summary>

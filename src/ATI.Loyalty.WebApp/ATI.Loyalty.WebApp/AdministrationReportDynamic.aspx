@@ -1,5 +1,6 @@
 <%@ Page Language="C#" AutoEventWireup="true" EnableEventValidation="false" CodeBehind="AdministrationReportDynamic.aspx.cs"
     Inherits="ATI.Loyalty.WebApp.AdministrationReportDynamic" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
     <style type="text/css">
@@ -439,4 +440,6 @@
     <asp:HiddenField ID="hidLimitsPristine" runat="server" Value="true" />
     <asp:HiddenField ID="HiddenField1" runat="server" Value="" />
     <asp:HiddenField ID="HiddenField2" runat="server" Value="en-US" />
+        <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+
 </asp:Content>

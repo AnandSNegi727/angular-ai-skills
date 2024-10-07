@@ -5,16 +5,18 @@ using System.Web.UI;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.NavigationControls;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class PumaMenuTree : System.Web.UI.Page
+    public partial class PumaMenuTree : BasePage
     {
         #region PUBLIC DECLARATION
 
         GroupPermissionInfo objGroupPermission;
+        SessionInfo objSessionInfo;
 
         #endregion
 
@@ -24,25 +26,33 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (!IsPostBack)
+
+                if (this.ValidatePageOnInitialization("VIEWMENU", "EDIT MENU", ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
-                    bindDataTree();
-                    PageLoadFunctions();
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
+                        bindDataTree();
+                        PageLoadFunctions();
+                    }
+                    if (Session["GROUPPERMISSIONS"] != null)
+                    {
+                        objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                    }
+                    setPermissions();
                 }
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                setPermissions();
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("Page_Load", "Edit Menu", ex.Message);
             }
         }
-
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         #endregion
 
         #region BIND DATATREE

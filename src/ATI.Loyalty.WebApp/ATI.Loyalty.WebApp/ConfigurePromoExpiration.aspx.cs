@@ -12,6 +12,7 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -19,7 +20,7 @@ namespace ATI.Loyalty.WebApp
     /// Expiration Rule for Promo
     /// </summary>
     /// <seealso cref="System.Web.UI.Page" />
-    public partial class ConfigurePromoExpiration : System.Web.UI.Page
+    public partial class ConfigurePromoExpiration :BasePage
     {
         #region Variable Declaration
         /// <summary>
@@ -164,36 +165,43 @@ namespace ATI.Loyalty.WebApp
                 {
                     objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                 }
-
-                //If user is not permitted, redirect to Login Page.
-                if (Session[GROUP_PERMISSION] != null)
+                if (this.ValidatePageOnInitialization("CONFIGUREPROMOEXPIRATION", "CONFIGURE PROMO EXPIRATION", ref objSessionInfo, ref groupPermission, CommonPopup))
                 {
-                    groupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSION];
-                    if (!groupPermission.EDITCONFIGUREPROMOEXPIRATION)
+                    //If user is not permitted, redirect to Login Page.
+                    if (Session[GROUP_PERMISSION] != null)
                     {
-                        btnSave.Visible = false;
-                        btnCancel.Visible = false;
-                        pnlPromoExpiration.Enabled = false;
+                        groupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSION];
+                        if (!groupPermission.EDITCONFIGUREPROMOEXPIRATION)
+                        {
+                            btnSave.Visible = false;
+                            btnCancel.Visible = false;
+                            pnlPromoExpiration.Enabled = false;
+                        }
                     }
-                }
 
-                if (IsPostBack)
-                {
-                    foreach (var control in PersistedControls)
+                    if (IsPostBack)
                     {
-                        pnlPromoExpiration.Controls.Add(control);                        
-                    }                    
-                }
-                else
-                {
-                    Session[PersistedControlsSessionKey] = null;
-                    LoadExpirationRules();
+                        foreach (var control in PersistedControls)
+                        {
+                            pnlPromoExpiration.Controls.Add(control);
+                        }
+                    }
+                    else
+                    {
+                        Session[PersistedControlsSessionKey] = null;
+                        LoadExpirationRules();
+                    }
                 }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(PAGE_LOAD_METHOD, CONFIGURE_PBT_EXPIRATION, ex.Message);
             }
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         /// <summary>

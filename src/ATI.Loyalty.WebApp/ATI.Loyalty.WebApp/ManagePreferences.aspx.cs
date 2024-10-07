@@ -13,10 +13,12 @@ using Entity;
 using System.Drawing;
 using ATI.Loyalty.WebApp.BUSINESS;
 using System.Text;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManagePreferences : System.Web.UI.Page
+    public partial class ManagePreferences : BasePage
     {
         SessionInfo objGetSessionInfo;
         GroupPermissionInfo objGroupPermission;
@@ -29,24 +31,21 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                objGetSessionInfo = new SessionInfo();
-
-                if (Session["UserSessionData"] != null)
+                if (this.ValidatePageOnInitialization("MANAGEPREFERENCES", "MANAGE PREFERENCES", ref objGetSessionInfo, ref objGroupPermission, CommonPopup))
                 {
-                    objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
+                    if (!IsPostBack)
+                    {
+                        hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                        BindProperty();
+                        SearchPreferenceCategoryByName("", true);
+                        hidID.Value = "-1";
+                        ToggleControl(false);
+                    }
                 }
-
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                if (!IsPostBack)
+                else
                 {
                     hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                    BindProperty();
-                    SearchPreferenceCategoryByName("", true);
                     hidID.Value = "-1";
-                    ToggleControl(false);
                 }
             }
             catch (Exception ex)
@@ -55,6 +54,12 @@ namespace ATI.Loyalty.WebApp
             }
 
             lblMessage.Text = "";
+        }
+
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         #endregion Page Events

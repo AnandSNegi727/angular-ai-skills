@@ -74,7 +74,7 @@
                             bottomMargin = "margin-bottom:10%;";
                         }
                         var childMenus = menuDetailsInfos.Where(cmenu => cmenu.ParentAccessMenuId.Equals(menu.AccessMenuId)
-                        && (cmenu.HasAccess.Equals("Y") || cmenu.MenuName.Equals("PlayerArchivalStatus_Popup", StringComparison.InvariantCultureIgnoreCase)));
+                        && cmenu.HasAccess.Equals("Y"));
 
                 %>
                 <li class="nav-item" id="nav_<%:menu.MenuName%>" menutype="parent" style="margin-top:1px;<%: bottomMargin%>">

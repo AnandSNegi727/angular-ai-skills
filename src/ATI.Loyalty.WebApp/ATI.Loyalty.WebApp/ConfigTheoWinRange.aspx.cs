@@ -5,10 +5,12 @@ using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Rewards.Data;
 using System;
 using System.Collections.Generic;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ConfigTheoWinRange : System.Web.UI.Page
+    public partial class ConfigTheoWinRange : BasePage
     {
 
         #region PUBLIC DECLARATIONS
@@ -42,33 +44,26 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (Session["GROUPPERMISSIONS"] != null)
-                {
-                    objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                }
-                else
-                {
-                    objGroupPermission = new GroupPermissionInfo();
-                    objSessionInfo = new SessionInfo();
-                    objSessionInfo.LoginName = "TEST";
-                }
-                setPermissions();
-                if (!IsPostBack)
-                {
-                    if (Session["PlayerId"] != null)
-                        Session["PlayerId"] = null;
+                
 
-                    adsgroup = Convert.ToString(Session["ADGroupList"]);
-                    sb = Convert.ToString(Session["LoginProperties"]);
-                    UserSessionManager objUserSessionManager = new UserSessionManager();
-                    _GlobalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
+                if (this.ValidatePageOnInitialization("EDITTHEOWINRANGE", "Configure Theo Win Range", ref objSessionInfo, ref objGroupPermission, CommonPopup))
 
-                    SearchTheoWinRange();
-                    PostValidateRanges("");
+                {
+                    if (!IsPostBack)
+                    {
+                        if (Session["PlayerId"] != null)
+                            Session["PlayerId"] = null;
+
+                        adsgroup = Convert.ToString(Session["ADGroupList"]);
+                        sb = Convert.ToString(Session["LoginProperties"]);
+                        UserSessionManager objUserSessionManager = new UserSessionManager();
+                        _GlobalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
+
+                        SearchTheoWinRange();
+                        PostValidateRanges("");
+                    }
+                    //bindHostTheoWinRangeDetailsGrid();
                 }
-                //bindHostTheoWinRangeDetailsGrid();
-
             }
             catch (Exception ex)
             {
@@ -76,6 +71,12 @@ namespace ATI.Loyalty.WebApp
             }
             lblMessage.Text = "";
         }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
+
 
         #endregion
 

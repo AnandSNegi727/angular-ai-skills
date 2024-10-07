@@ -169,7 +169,7 @@
     <value>Property</value>
   </data>
   <data name="RewardRuleLabel" xml:space="preserve">
-    <value>Reward Rule</value>
+    <value>Originator/Reward Rule</value>
   </data>
   <data name="SelectBucketLabel" xml:space="preserve">
     <value>Select Bucket/Consolidated Bucket</value>

@@ -19,6 +19,7 @@ namespace ATI.Loyalty.WebApp
     {
         #region Variable, Properties and View State
         private GroupPermissionInfo groupPermission = null;
+        private SessionInfo objSessionInfo;
         enum ActiveFilter { Active, Inactive, All }
         public enum ListBoxOperationType
         {
@@ -71,7 +72,7 @@ namespace ATI.Loyalty.WebApp
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
 
-            if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
+            if (this.ValidatePageOnInitialization("MANAGETRIPDEFINITION", "Manage Trip Criteria", ref objSessionInfo, ref groupPermission, CommonPopup))
             {
                 if (!IsPostBack)
                 {
@@ -93,12 +94,13 @@ namespace ATI.Loyalty.WebApp
                     lstTrips_SelectedIndexChanged(null, null);
                 }
             }
-            else
-            {
-                Response.Redirect("Error.aspx");
-            }
         }
 
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
+        }
         #endregion
 
         #region Enable Disable control

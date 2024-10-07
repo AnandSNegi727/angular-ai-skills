@@ -219,6 +219,18 @@ namespace ATI.Loyalty.WebApp
 
         #endregion MemberDeclaration
 
+        #region Variables
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        private GroupPermissionInfo objGroupPermission;
+
+        /// <summary>
+        /// The object session information
+        /// </summary>
+        private SessionInfo objSessionInfo = null;
+        #endregion Variables
+
         #region // Page Events
 
         /// <summary>
@@ -228,42 +240,46 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWBUCKET", "BUCKET BALANCES POPUP", ref objSessionInfo, ref objGroupPermission, CommonPopup))
             {
-                if(Request.QueryString[PLAYER_ID]!= null)
-				{
-                    Session[PLAYER_ID] = Request.QueryString[PLAYER_ID];
-                }
 
-                if (Session[PLAYER_ID] != null)
+                if (!IsPostBack)
                 {
-                    InitialSetup(Convert.ToInt64(Session[PLAYER_ID]));
-                    BindGridByProperty(Convert.ToInt64(Session[PLAYER_ID]), 0, string.Empty, this.DefaultPropertyId);
-                }
-                
-                if (Request.QueryString[BUC_ID] != null)
-                {
-                    rboselection.SelectedIndex = 1;
-                    // to get all property
-                    GetAllProperty();
-                }
-
-                if (rboselection.SelectedIndex == 1)
-                {
-                    GetAllBucketType();
-                    if (ddlSortcriteria.SelectedValue != string.Empty)
+                    if (Request.QueryString[PLAYER_ID] != null)
                     {
-                        int bucketViewId;
-                        int.TryParse(ddlSortcriteria.SelectedValue, out bucketViewId);
-                        BindGridByProperty(Convert.ToInt32(Session[PLAYER_ID].ToString()), bucketViewId, string.Empty, this.DefaultPropertyId);
-                        ChangeGridViewControl(false);
+                        Session[PLAYER_ID] = Request.QueryString[PLAYER_ID];
                     }
-                }
-                else if (rboselection.SelectedIndex == 0)
-                {
-                    GetAllProperty();
-                    BindGridByBucketType(0, string.Empty);
-                    ChangeGridViewControl(true);
+
+                    if (Session[PLAYER_ID] != null)
+                    {
+                        InitialSetup(Convert.ToInt64(Session[PLAYER_ID]));
+                        BindGridByProperty(Convert.ToInt64(Session[PLAYER_ID]), 0, string.Empty, this.DefaultPropertyId);
+                    }
+
+                    if (Request.QueryString[BUC_ID] != null)
+                    {
+                        rboselection.SelectedIndex = 1;
+                        // to get all property
+                        GetAllProperty();
+                    }
+
+                    if (rboselection.SelectedIndex == 1)
+                    {
+                        GetAllBucketType();
+                        if (ddlSortcriteria.SelectedValue != string.Empty)
+                        {
+                            int bucketViewId;
+                            int.TryParse(ddlSortcriteria.SelectedValue, out bucketViewId);
+                            BindGridByProperty(Convert.ToInt32(Session[PLAYER_ID].ToString()), bucketViewId, string.Empty, this.DefaultPropertyId);
+                            ChangeGridViewControl(false);
+                        }
+                    }
+                    else if (rboselection.SelectedIndex == 0)
+                    {
+                        GetAllProperty();
+                        BindGridByBucketType(0, string.Empty);
+                        ChangeGridViewControl(true);
+                    }
                 }
             }
         }
@@ -388,6 +404,11 @@ namespace ATI.Loyalty.WebApp
             int.TryParse(ddlSortcriteria.SelectedValue, out int bucketViewId);
             gvPropertyBucketBalances.PageIndex = e.NewPageIndex;
             BindGridByProperty(Convert.ToInt64(Session[PLAYER_ID].ToString()), bucketViewId, TxtSearch.Text.Trim(), this.DefaultPropertyId);
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+            CommonPopup.Visible = false;
         }
 
         #endregion

@@ -69,7 +69,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             _IsPropertyDap = false;
             _IsPinLocked = false;
             Archived = false;
-
+             _objGroupPermission = new GroupPermissionInfo();
+ 
             if (base.Session[USER_SESSION_DATA] == null)
             {
                 Response.Redirect("~/Login.aspx");
@@ -837,7 +838,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                             menuBuilder.Append($"<p>{childMenuName}</p> </a>");
                         }
-                       
+
                     }
                     else
                     {
@@ -937,7 +938,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void RemoveExtraMenuLink(List<MenuDetailsInfo> lstMenuDetailsInfo)
         {
             var index = 1;
-            var archivalMenulst = lstMenuDetailsInfo.Where(i => i.MenuName == "PlayerArchivalStatus_Popup").ToList();
+            var archivalMenulst = lstMenuDetailsInfo.Where(i => i.MenuName == "PlayerArchivalStatus_Popup" && i.HasAccess == "Y").ToList();
             var rewardRuleList = lstMenuDetailsInfo.Where(i => i.MenuName == "ManageRewardsRuleList" && i.HasAccess == "Y").ToList();
             if (archivalMenulst.Count() > 1)
             {

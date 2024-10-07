@@ -25,6 +25,8 @@ namespace ATI.Loyalty.WebApp
         Terminal terminal = new Terminal();
         TerminalOfferManager objTerminalOfferManager = new TerminalOfferManager();
         private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
+        SessionInfo objSessionInfo;
+
         #endregion
 
         #region Page Load Events
@@ -39,36 +41,45 @@ namespace ATI.Loyalty.WebApp
                 _objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
             else
                 Response.Redirect(GlobalConstants.LOGIN_PAGE_NAME);
-
-            if (!_objGroupPermission.REVENUECENTERGROUPVIEW)
+            if (this.ValidatePageOnInitialization("REVENUECENTERVIEW", "Manage POS Terminals", ref objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                btnTerminalGroups.Visible = false;
+
+                if (!_objGroupPermission.REVENUECENTERGROUPVIEW)
+                {
+                    btnTerminalGroups.Visible = false;
+                }
+                if (!_objGroupPermission.REVENUECENTERVIEW)
+                {
+                    Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+                }
+                if (!_objGroupPermission.REVENUECENTEREDIT)
+                {
+                    btnAddTerminal.Enabled = false;
+                    btnAddTerminal.CssClass = "btn btn-tool bg-gray";
+                }
+
+                if (!IsPostBack)
+                {
+                    ViewState["RevenueCenter"] = null;
+                    hdnBtnStatus.Value = "True";
+                    btnActive.AddCssClass("btn-info");
+                    btnActive.RemoveCssClass("btn-outline-info");
+                }
+                BindTerminalGrid(hdnBtnStatus.Value);
+                SetMessage(false, false, string.Empty);
+                SetPopUpMessage(false, false, string.Empty);
             }
-            if (!_objGroupPermission.REVENUECENTERVIEW)
+        }
+            protected void CommonPopup_Cancel(object sender, EventArgs e)
             {
                 Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
-            }
-            if (!_objGroupPermission.REVENUECENTEREDIT)
-            {
-                btnAddTerminal.Enabled = false;
-                btnAddTerminal.CssClass = "btn btn-tool bg-gray";
+                CommonPopup.Visible = false;
             }
 
-            if (!IsPostBack)
-            {
-                ViewState["RevenueCenter"] = null;
-                hdnBtnStatus.Value = "True";
-                btnActive.AddCssClass("btn-info");
-                btnActive.RemoveCssClass("btn-outline-info");
-            }
-            BindTerminalGrid(hdnBtnStatus.Value);
-            SetMessage(false, false, string.Empty);
-            SetPopUpMessage(false, false, string.Empty);
-        }
-        #endregion
+            #endregion
 
-        #region Page Events
-        protected void btnManageTabs_Click(object sender, EventArgs e)
+            #region Page Events
+            protected void btnManageTabs_Click(object sender, EventArgs e)
         {
             var imgBtn = (Button)sender;
             var imgBtnId = imgBtn.ID;
