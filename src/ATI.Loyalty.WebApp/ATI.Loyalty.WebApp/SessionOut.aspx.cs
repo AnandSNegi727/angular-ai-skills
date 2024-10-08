@@ -27,6 +27,9 @@ namespace ATI.Loyalty.WebApp
         }
         private void Logout()
         {
+            //Single SignOn Logout Functionality.
+            Context.GetOwinContext().Authentication.SignOut("oidc", "cookies");
+
             long propertyID = 0;
             string user = null;
             string ipAddress = base.Context.Request.UserHostAddress;

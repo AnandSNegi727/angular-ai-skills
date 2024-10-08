@@ -427,8 +427,8 @@ namespace ATI.Loyalty.WebApp
                     StaticGlobalInfo.objConfigInfo = objConfigDetailsManager.Get(string.Empty);
                     if (Session["ADGroupList"] != null && !string.IsNullOrWhiteSpace(Session["ADGroupList"].ToString()))
                         adGroups = Session["ADGroupList"].ToString().Split(',').Where(s => !string.IsNullOrWhiteSpace(s)).ToList();
-                    objLoginManager.AddUpdateUserLogin(ddlDomain.SelectedItem.Text, objUserSessionInfo.Userid, adGroups);
-                    UserLoginDataStore details = objLoginManager.GetLoginDetails(ddlDomain.SelectedItem.Text, objUserSessionInfo.Userid);
+                    objLoginManager.AddUpdateUserLogin(domain, objUserSessionInfo.Userid, adGroups);
+                    UserLoginDataStore details = objLoginManager.GetLoginDetails(domain, objUserSessionInfo.Userid);
                     Session["LoginUserId"] = details.UserId;
                     Session["LoginUserName"] = objUserSessionInfo.Userid;
                     result = "Successful";
