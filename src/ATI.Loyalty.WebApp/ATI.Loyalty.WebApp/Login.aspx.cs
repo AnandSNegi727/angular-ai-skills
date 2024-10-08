@@ -834,7 +834,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="lstActiveDirGrpInfo">The LST active dir GRP information.</param>
         /// <param name="_GlobalPrivillage">if set to <c>true</c> [global privillage].</param>
         /// <returns></returns>
-        private bool LoginSuccess(bool loginSuccess, string adsgroup, UserSessionInfo objUserSessionInfo, string AdSessionId, string LoginName, string AdGroupSites, List<ActiveDirectoryGroupInfo> lstActiveDirGrpInfo, bool _GlobalPrivillage)
+        private bool LoginSuccess(bool loginSuccess, string adsgroup, UserSessionInfo objUserSessionInfo, string AdSessionId, string LoginName, string AdGroupSites, List<ActiveDirectoryGroupInfo> lstActiveDirGrpInfo, bool _GlobalPrivillage,string domain = null)
         {
             bool redirectflag = false;
             if (loginSuccess)
@@ -865,7 +865,7 @@ namespace ATI.Loyalty.WebApp
                     if (ObjGroupPermission != null)
                     {
                         Session["GROUPPERMISSIONS"] = ObjGroupPermission;
-                        CreateUserSession(AdSessionId, LoginName, AdGroupSites, adsgroup, ddlDomain.SelectedItem.Text, _GlobalPrivillage, lstActiveDirGrpInfo);
+                        CreateUserSession(AdSessionId, LoginName, AdGroupSites, adsgroup, DOMAIN, _GlobalPrivillage, lstActiveDirGrpInfo);
                         redirectflag = true;
                     }
                     else
@@ -1305,14 +1305,16 @@ namespace ATI.Loyalty.WebApp
                     Session["AssignedProperties"] = AdGroupSites;
                     Session["ADGroupList"] = adsgroup;
                     ViewState[AUTHORIZATION_SESSION_KEY] = txtPassword.Text.Trim();
-                    LoginName = txtUserame.Text.Trim();
-                    Session["UserTimezone"] = ClientTimeZone.Value;
-                    double timeZoneOffset = 0;
-                    Double.TryParse(ClientTimeZone.Value, out timeZoneOffset);
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Set Cookies", "setTimezoneCookie();", true);
-                    TimeZoneInfo tmZoneInfo = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetTimeZoneFromClientCurrentDateTime(ClientDateTime.Value, -timeZoneOffset);
-                    Session["TimeZone"] = tmZoneInfo.StandardName;
-                    Session["TimeOffset"] = tmZoneInfo.BaseUtcOffset;
+                    LoginName = objUserSessionInfo.Userid.Trim();
+                    //TODO - This code is not working on pageload it works after page is loaded. need to check this.
+
+                    //ScriptManager.RegisterStartupScript(Page, this.GetType(), "Set Cookies", "setTimezoneCookie();", false);
+                    //Session["UserTimezone"] = ClientTimeZone.Value;
+                    //double timeZoneOffset = 0;
+                    //Double.TryParse(ClientTimeZone.Value, out timeZoneOffset);
+                    //TimeZoneInfo tmZoneInfo = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetTimeZoneFromClientCurrentDateTime(ClientDateTime.Value, -timeZoneOffset);
+                    //Session["TimeZone"] = tmZoneInfo.StandardName;
+                    //Session["TimeOffset"] = tmZoneInfo.BaseUtcOffset;
 
                     ConfigInfo objPropConfigInfo = StaticGlobalInfo.objConfigInfo;
                     passwordExpires = objConfigDetailManager.getPwdExpNotifyPeriod();
@@ -1383,6 +1385,7 @@ namespace ATI.Loyalty.WebApp
 
                         Session["LoginProperties"] = sb;
                         Session["OffsetByProperty"] = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyOffset(Convert.ToInt64(Session["DefaultProp"]));
+                        _loginSuccess = true;
                     }
                     catch (Exception ex)
                     {
@@ -1402,7 +1405,7 @@ namespace ATI.Loyalty.WebApp
 
                     // PUMA 12 change sep 18
 
-                    //#region Check Password Expiration
+                    #region Check Password Expiration
 
                     //if (passwordExpires > 0)
                     //{
@@ -1518,7 +1521,7 @@ namespace ATI.Loyalty.WebApp
                     //    }
                     //}
 
-                    //#endregion Check Password Expiration
+                    #endregion Check Password Expiration
                 }
                 else
                 {
@@ -1538,7 +1541,7 @@ namespace ATI.Loyalty.WebApp
             }
             try
             {
-                redirectflag = LoginSuccess(_loginSuccess, adsgroup, objUserSessionInfo, AdSessionId, LoginName, AdGroupSites, lstActiveDirGrpInfo, _GlobalPrivillage);
+                redirectflag = LoginSuccess(_loginSuccess, adsgroup, objUserSessionInfo, AdSessionId, LoginName, AdGroupSites, lstActiveDirGrpInfo, _GlobalPrivillage, domain);
             }
             catch (Exception ex)
             {
