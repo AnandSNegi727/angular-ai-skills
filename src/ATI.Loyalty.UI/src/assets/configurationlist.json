@@ -4073,40 +4073,173 @@
     {
       "name": "Configure Enrollment Other",
       "value": "Configure Enrollment Other",
-      "sheetname": "Configure Enrollment Other",
-      "order": 1,
-      "apiurl": "/loyalty.backendapi/api/v1/MetaData/EnrollmentOtherConfiguration",
+      "sheetname": "Configure Enrollment Other",      
       "isSelected": false,
-      "excelheader": [
+      "list":[
         {
-          "header": "Id",
-          "key": "Id"
+          "sheetname": "Property",
+          "order": 1,
+          "apiurl": "/loyalty.propertyinfoapi/api/v1/propertyinfo?$search=IncludeInactive=true",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Name",
+              "key": "Name"
+            },
+            {
+              "header": "Description",
+              "key": "Description"
+            },
+            {
+              "header": "Active",
+              "key": "Active"
+            },
+            {
+              "header": "Region",
+              "key": "Region"
+            },
+            {
+              "header": "Zipcode",
+              "key": "Zipcode"
+            },
+            {
+              "header": "Prop Code",
+              "key": "Prop Code"
+            },
+            {
+              "header": "Corp Prop ID",
+              "key": "Corp Prop ID"
+            },
+            {
+              "header": "Corp Prop Message",
+              "key": "Corp Prop Message"
+            },
+            {
+              "header": "Timezone",
+              "key": "Timezone"
+            },
+            {
+              "header": "Offset",
+              "key": "Offset"
+            },
+            {
+              "header": "Comps Exchange Level",
+              "key": "Comps Exchange Level"
+            },
+            {
+              "header": "Casino Code",
+              "key": "Casino Code"
+            },
+            {
+              "header": "Parent Property Name",
+              "key": "Parent Property Name"
+            },
+            {
+              "header": "Child Property",
+              "key": "Child Property"
+            },
+            {
+              "header": "Calc Comps",
+              "key": "Calc Comps"
+            },
+            {
+              "header": "Calc Points",
+              "key": "Calc Points"
+            },
+            {
+              "header": "Calc Tier Points",
+              "key": "Calc Tier Points"
+            },
+            {
+              "header": "Non Casino",
+              "key": "Non Casino"
+            },
+            {
+              "header": "Include Free Play",
+              "key": "Include Free Play"
+            },
+            {
+              "header": "Comps on DAP",
+              "key": "Comps on DAP"
+            },
+            {
+              "header": "Comp Exchange Foreign Contribution",
+              "key": "Comp Exchange Foreign Contribution"
+            },
+            {
+              "header": "Enable Daylight Savings",
+              "key": "Enable Daylight Savings"
+            },
+            {
+              "header": "Discretionary Comps",
+              "key": "Discretionary Comps"
+            },
+            {
+              "header": "Include Promo Played",
+              "key": "Include Promo Played"
+            },
+            {
+              "header": "UniversalPromoMethod",
+              "key": "UniversalPromoMethod"
+            },
+            {
+              "header": "S2sClientURL",
+              "key": "S2sClientURL"
+            },
+            {
+              "header": "ListenerServiceURL",
+              "key": "ListenerServiceURL"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         },
         {
-          "header": "Add/Update",
-          "key": "Add/Update"
-        },
-        {
-          "header": "Enrollment Configuration",
-          "key": "Enrollment Configuration"
-        },
-        {
-          "header": "Value",
-          "key": "Value"
-        },
-        {
-          "header": "Action",
-          "key": "Action"
-        },
-        {
-          "header": "OldValue",
-          "key": "OldValue"
-        },
-        {
-          "header": "Error",
-          "key": "Error"
+          "sheetname": "Configure Enrollment Other",
+          "order": 2,
+          "apiurl": "/loyalty.backendapi/api/v1/MetaData/EnrollmentOtherConfiguration",
+          "excelheader": [
+            {
+              "header": "Id",
+              "key": "Id"
+            },
+            {
+              "header": "Add/Update",
+              "key": "Add/Update"
+            },
+            {
+              "header": "Enrollment Configuration",
+              "key": "Enrollment Configuration"
+            },
+            {
+              "header": "Value",
+              "key": "Value"
+            },
+            {
+              "header": "Action",
+              "key": "Action"
+            },
+            {
+              "header": "OldValue",
+              "key": "OldValue"
+            },
+            {
+              "header": "Error",
+              "key": "Error"
+            }
+          ]
         }
       ]
+     
     },
     {
       "name": "Game Type",
