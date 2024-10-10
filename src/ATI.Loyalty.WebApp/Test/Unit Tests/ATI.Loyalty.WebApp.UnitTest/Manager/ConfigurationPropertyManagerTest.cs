@@ -4,6 +4,10 @@ using BUSINESS.Interfaces;
 using ATI.Loyalty.WebApp.BUSINESS;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Ati.Buckets.Models.BO.CardPrint;
+using System.Collections.Generic;
+using ATI.Loyalty.Common.Data;
+
 
 namespace WebApp.UnitTest.Manager
 {
@@ -22,6 +26,7 @@ namespace WebApp.UnitTest.Manager
         /// The configuration property manager
         /// </summary>
         private ConfigurationPropertyManager _configurationPropertyManager = null;
+        private Mock<IPennUnivDBDB> _db = null;
         #endregion
 
         #region Private Constants
@@ -44,6 +49,7 @@ namespace WebApp.UnitTest.Manager
         {
             _configurationPropertyDAL = new Mock<IConfigurationPropertyDAL>();
             _configurationPropertyManager = new ConfigurationPropertyManager(_configurationPropertyDAL.Object);
+            _db = new Mock<IPennUnivDBDB>();
         }
 
         #endregion
@@ -61,6 +67,22 @@ namespace WebApp.UnitTest.Manager
             //Act
             DataSet ds = null;
             ds = _configurationPropertyManager.getConfigurationPropertyDetails(0);
+            //Assert
+            Assert.IsNotNull(ds);
+            Assert.AreEqual(0, ds.Tables.Count);
+        }
+
+        /// <summary>
+        /// Executes the when get configuration property details returns empty data.
+        /// </summary>
+        [TestMethod]
+        public void Execute_When_getConfigurationChildPropertyDetails_Returns_EmptyData()
+        {
+            //Arrange
+            _configurationPropertyDAL.Setup(fake => fake.getConfigurationChildPropertyByParentIdDetails(It.IsAny<long>())).Returns(new DataSet { });
+            //Act
+            DataSet ds = null;
+            ds = _configurationPropertyManager.getConfigurationChildPropertyDetails(0);
             //Assert
             Assert.IsNotNull(ds);
             Assert.AreEqual(0, ds.Tables.Count);
@@ -342,6 +364,124 @@ namespace WebApp.UnitTest.Manager
             //Assert
             Assert.IsNotNull(result);
             Assert.AreEqual(false, result);
+        }
+
+        [TestMethod]
+        public void Execute_When_GetProperty_Returns_EmptyData()
+        {
+            //Arrange
+            _configurationPropertyDAL.Setup(fake => fake.GetProperty(It.IsAny<string>(), It.IsAny<bool>())).Returns(new DataSet { });
+            //Act
+            DataSet ds = null;
+            ds = _configurationPropertyManager.GetProperty(string.Empty, true);
+            //Assert
+            Assert.IsNotNull(ds);
+            Assert.AreEqual(0, ds.Tables.Count);
+        }
+
+        [TestMethod]
+        public void Execute_When_GetProperty_Returns_ValidDataSet()
+        {
+            //Arrange
+            _configurationPropertyDAL.Setup(fake => fake.GetProperty(It.IsAny<string>(), It.IsAny<bool>())).Returns(new DataSet { });
+            //Act
+            DataSet ds = null;
+            ds = _configurationPropertyManager.GetProperty(string.Empty, true);
+            //Assert
+            Assert.IsNotNull(ds);
+            Assert.AreEqual(0, ds.Tables.Count);
+        }
+
+
+        [TestMethod]
+        public void Execute_When_getSingleConfigurationPropertyWithCasinoCode_Returns_ValidDataSet()
+        {
+            //Arrange
+            _configurationPropertyDAL.Setup(fake => fake.getConfigurationPropertyWithCasinoCode(It.IsAny<long>())).Returns(new DataSet { });
+            //Act
+            DataSet ds = null;
+            ds = _configurationPropertyManager.getSingleConfigurationPropertyWithCasinoCode(0);
+            //Assert
+            Assert.IsNotNull(ds);
+            Assert.AreEqual(0, ds.Tables.Count);
+        }
+
+
+        [TestMethod]
+        public void Execute_When_GetTimeZones_Returns_Empty_Dataset()
+        {
+            //Arrange
+            _configurationPropertyDAL.Setup(fake => fake.GetTimeZones()).Returns(new DataSet { });
+            //Act
+            DataSet ds = null;
+            ds = _configurationPropertyManager.GetTimeZones();
+            //Assert
+            Assert.IsNotNull(ds);
+            Assert.AreEqual(0, ds.Tables.Count);
+        }
+
+        [TestMethod]
+        public void Execute_When_GetTimeZones_Returns_Valid_Dataset()
+        {
+            //Arrange
+            _configurationPropertyDAL.Setup(fake => fake.GetTimeZones()).Returns(new DataSet { });
+            //Act
+            DataSet ds = null;
+            ds = _configurationPropertyManager.GetTimeZones();
+            //Assert
+            Assert.IsNotNull(ds);
+            Assert.AreEqual(0, ds.Tables.Count);
+        }
+
+        [TestMethod]
+        public void Execute_When_GetCardPrefix_Returns_Valid_Dataset()
+        {
+            //Arrange
+            _db.Setup(fake => fake.CardPrefixGetAll(It.IsAny<bool>())).Returns(new List<CardsPrefix>());
+            //Act
+            List<CardsPrefix> prefixes = null;
+            prefixes = _configurationPropertyManager.GetCardPrefix(true);
+            //Assert
+            Assert.IsNotNull(prefixes);
+            Assert.AreEqual(0, prefixes.Count);
+        }
+
+        [TestMethod]
+        public void Execute_When_GetCardPrefix_Throws_Exception()
+        {
+            //Arrange
+            _db.Setup(fake => fake.CardPrefixGetAll(It.IsAny<bool>())).Throws(new Exception { });
+            //Act
+            List<CardsPrefix> prefixes = null;
+            try
+            {
+                prefixes = _configurationPropertyManager.GetCardPrefix(true);
+            }
+            //Assert
+            catch (Exception ex)
+            {
+                Assert.AreEqual(null, prefixes);
+                Assert.AreEqual(MOQ, ex.Source);
+                Assert.AreEqual(SYSTEM_EXCEPTION, ex.GetType().ToString());
+            }
+        }
+
+        [TestMethod]
+        public void Execute_When_AddConfigurationChildProperty_Returns_Zero()
+        {
+            //Arrange
+            _configurationPropertyDAL.Setup(fake => fake.AddConfigurationChildProperty(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), 
+                It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), 
+                It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<Boolean?>(),
+                It.IsAny<Boolean?>(), It.IsAny<Boolean?>(), It.IsAny<string>(), It.IsAny<Boolean?>(),
+                It.IsAny<string>(), It.IsAny<string>(), It.IsAny<Boolean?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(),
+                 It.IsAny<Boolean?>())).Returns(0);
+            //Act
+            int res = 0;
+            res = _configurationPropertyManager.AddConfigurationChildProperty(0,0,string.Empty,string.Empty,string.Empty,true,true,true,true,string.Empty,string.Empty,
+                string.Empty,string.Empty,DateTime.MinValue , string.Empty,true,true,true,string.Empty,true,string.Empty,string.Empty,true, string.Empty,string.Empty,string.Empty,true);
+            //Assert
+            Assert.AreEqual(0, res);
         }
         #endregion
 

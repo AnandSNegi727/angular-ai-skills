@@ -89,7 +89,7 @@ export class SampleUiComponent {
   async ExportData() {
     this.snackbar.dismiss();
     this.isExportDone = true;
-    this.ExportedData = [];
+    this.ExportedData = [];    
     if (this.configureselection[0] != undefined && this.configureselection[0] != null && this.configureselection[0].length > 0) {
       for (let index = 0; index < this.configureselection[0].length; index++) {
         let element = this.configureselection[0][index].label;
@@ -105,8 +105,12 @@ export class SampleUiComponent {
         }
       }
       if (this.ExportedData.length > 0) {
+        const key = 'SheetName';
+        const arrayUniqueByKey = [...new Map(this.ExportedData.map(item =>
+          [item[key], item])).values()];
+        this.ExportedData = arrayUniqueByKey;
         this.isExportDone = false;
-        this.excelService.ExportExcelUsingLib(this.ExportedData, false);
+        this.excelService.ExportExcelUsingLib(this.ExportedData, false);       
 
         //Comp slip display
         this.showcompslip = this.configureselection[0].some((e: any) => e.label === Configuiconstant.COMPSLIP && e.isChecked === true);
@@ -221,7 +225,7 @@ export class SampleUiComponent {
 
   private GetOrderFromData(sheetname: string): number {
     let orderdetail: any = this.confgiList.configurations.find((x: any) => x.sheetname == sheetname);
-    if (orderdetail != undefined && orderdetail != null) {
+    if (orderdetail != undefined && orderdetail != null && orderdetail.order!=undefined) {
       return orderdetail.order;
     }
     else if (this.confgiList.configurations.find((x: any) => x.list != undefined)) {

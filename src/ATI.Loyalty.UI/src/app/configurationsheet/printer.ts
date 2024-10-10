@@ -39,7 +39,8 @@ export class Printer extends Sheet {
       v1.Id = guid;
       v1.Headers = { 'UserId': '1' };
       v1.Method = HttpMethod[HttpMethod.Post];
-      v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
+      v1.Url = 'https://localhost:60770/api/v1/Printer'
+      //`${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
       v1.Body = printerAddRequestBody
       bulkRequest.Requests.push(v1);
     }
@@ -73,5 +74,9 @@ export class Printer extends Sheet {
       'Property Code': r1.PropertyCode,
       'Add/Update': false
     }))
+  }
+  override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
+    let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.PRINTER).list}
+    super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
   }
 }

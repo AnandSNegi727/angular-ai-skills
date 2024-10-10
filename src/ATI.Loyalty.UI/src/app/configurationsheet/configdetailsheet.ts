@@ -90,4 +90,10 @@ export class Configdetailsheet extends Sheet {
       bulkRequest.Requests.push(bulkRequestToSend);
     }
   }
+
+
+  override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
+    let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.CONFIGDETAIL).list}
+    super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
+  }
 }
