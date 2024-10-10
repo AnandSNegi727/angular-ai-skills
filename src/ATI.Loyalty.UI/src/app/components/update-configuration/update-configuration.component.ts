@@ -15,6 +15,7 @@ import { environment } from 'src/environments/environment';
 import { ExcelDataValidationHelper } from 'src/app/helpers/ExcelDataValidationHelper';
 import { Sheetfactory } from 'src/app/models/sheetfactory';
 import { Sheet } from 'src/app/abstraction/sheet';
+import { AuthService } from '@aristocrat/components/auth';
 
 @Component({
   selector: 'app-update-configuration',
@@ -45,7 +46,8 @@ export class UpdateConfigurationComponent {
   constructor(public excelService: ExcelService,
     private externalService: ExternalService,
     private snackbar: MatSnackBar, private httpClient: HttpClient,
-    private locationStrategy: LocationStrategy) {
+    private locationStrategy: LocationStrategy,
+    private authService:AuthService) {
   }
   public ngOnInit(): void {
     this.locationDropdownConfig = {
@@ -248,5 +250,9 @@ export class UpdateConfigurationComponent {
   }
   private SnackbarOpen(snbar: MatSnackBar, snbarMessage: string) {
     this.exhelper.SnackbarOpen(snbar, snbarMessage);
+  }
+  logOutIDS()
+  {
+    this.authService.signout();
   }
 }

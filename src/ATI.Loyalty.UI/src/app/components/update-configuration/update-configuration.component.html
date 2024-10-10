@@ -25,6 +25,11 @@
             <at-button type="raised" color="primary" (handleClick)="ImportData()" id="btnImport">Import</at-button>
           </td>
         </tr>
+        <tr>
+          <td class="buttonclass">
+            <at-button type="raised" color="primary" (handleClick)="logOutIDS()" id="btnLogoutIDS">Logout</at-button>
+          </td>
+        </tr>
         <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="excelService.showloader"></mat-spinner>
       </table>
     </div>

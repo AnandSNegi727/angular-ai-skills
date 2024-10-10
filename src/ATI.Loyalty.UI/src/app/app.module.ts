@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -41,7 +41,14 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { CompslipComponent } from './components/compslip/compslip.component';
+import { AuthService } from '@aristocrat/components/auth';
+import { AuthModule } from '@aristocrat/components/auth';
+import { InitializerService } from './services/initializer.service';
+import { environment } from 'src/environments/environment';
 
+export function initializerFactory(initializer: InitializerService) {
+  return () => initializer.authenticate();
+}
 
 
 @NgModule({
@@ -81,10 +88,15 @@ import { CompslipComponent } from './components/compslip/compslip.component';
     MatProgressBarModule,
     ATDropDownModule,
     MatSnackBarModule,
-    MatInputModule
+    MatInputModule,
+    AuthModule.forRoot({
+      settings: environment.OIDC_CLIENT_SETTINGS,
+      appName: environment.appName,
+    }),
   ],
   providers: [
-    {provide: HTTP_INTERCEPTORS, useClass: HttpRequestInterceptor,multi:true}
+    {provide: APP_INITIALIZER,useFactory: initializerFactory,deps: [InitializerService],multi: true,},
+    {provide: HTTP_INTERCEPTORS, useClass: HttpRequestInterceptor,multi:true},AuthService
   ],
   bootstrap: [AppComponent]
 })
