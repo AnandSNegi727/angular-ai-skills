@@ -17,11 +17,11 @@ export class Compitemsheet extends Sheet {
     worksheet.getColumn(8).hidden = true;
   }
 
-  AddBlankRow(worksheet: Excel.Worksheet,datajson:any): void {
+  AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {
     worksheet.addRows(datajson);
     worksheet.addRow({
-      Id: '', 'Add/Update': '', 'Comp Item': '', 'Description': '', 'OutletID': '', 'Outlet Name': '','Bucket View':'',
-      'CMSCompID': '', 'Customer Comp Value': '', 'Internal Comp Value': '',Active:''
+      Id: '', 'Add/Update': '', 'Comp Item': '', 'Description': '', 'OutletID': '', 'Outlet Name': '', 'Bucket View': '',
+      'CMSCompID': '', 'Customer Comp Value': '', 'Internal Comp Value': '', Active: ''
     });
     const lastRow: any = worksheet.lastRow?.number
     worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
@@ -46,35 +46,36 @@ export class Compitemsheet extends Sheet {
           CMSCompID: this.IsEmptyData(data['CMSCompID']) ? '' : data['CMSCompID'].toString(),
           CustomerValue: this.IsEmptyData(data['Customer Comp Value']) ? 0 : data['Customer Comp Value'],
           InternalValue: this.IsEmptyData(data['Internal Comp Value']) ? 0 : data['Internal Comp Value'],
-          active: this.IsEmptyData(data['Active'])?false:data['Active'],
+          active: this.IsEmptyData(data['Active']) ? false : data['Active'],
           Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
         });
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
-
       }
     }
 
-    let v1 = new BulkOperationRequest();
+    if (compitemcollection.length > 0) {
+      let v1 = new BulkOperationRequest();
+      v1.Id = crypto.randomUUID();
+      v1.Headers = { 'UserId': '1' };
+      v1.Method = HttpMethod[HttpMethod.Patch];
+      v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Comp`
+      v1.Body = compitemcollection;
+      bulkRequest.Requests.push(v1);
+    }
 
-    v1.Id = crypto.randomUUID();
-    v1.Headers = { 'UserId': '1' };
-    v1.Method = HttpMethod[HttpMethod.Patch];
-    v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Comp`
-    v1.Body = compitemcollection;
-    bulkRequest.Requests.push(v1);
   }
 
-  getBucketViewsCollection(exceldata:any) {
+  getBucketViewsCollection(exceldata: any) {
     let bucketviewcollection: any[] = [];
     var name: string[] = [];
     name.push(exceldata.split(","));
     for (let firstarray of name) {
       for (let i of firstarray) {
-          bucketviewcollection.push({
-            BucketViewID: 0,
-            XmlName: this.IsEmptyData(i) ? '' : i,
-            BucketViewDisplayName: this.IsEmptyData(i) ? '' : i,
-          });
+        bucketviewcollection.push({
+          BucketViewID: 0,
+          XmlName: this.IsEmptyData(i) ? '' : i,
+          BucketViewDisplayName: this.IsEmptyData(i) ? '' : i,
+        });
       }
     }
     return bucketviewcollection;
@@ -109,7 +110,7 @@ export class Compitemsheet extends Sheet {
   }
 
   override AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
-    let exclelist:any={configurations:confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.COMPITEMSHEETNAME).list}
-    super.AddColumnInSheet(iserror,worksheet,exclelist,sheetname);
+    let exclelist: any = { configurations: confgiList.configurations.find((x: any) => x.sheetname === Configuiconstant.COMPITEMSHEETNAME).list }
+    super.AddColumnInSheet(iserror, worksheet, exclelist, sheetname);
   }
 }

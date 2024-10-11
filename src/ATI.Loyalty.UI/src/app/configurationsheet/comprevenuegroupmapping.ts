@@ -25,15 +25,15 @@ export class Comprevenuegroupmapping extends Sheet {
         }
       }
 
-
+    if (revenuecentergroupmappingcollection.length > 0) {
       let v1 = new BulkOperationRequest();
-
       v1.Id = crypto.randomUUID();
       v1.Headers = { 'UserId': '1' };
       v1.Method = HttpMethod[HttpMethod.Patch];
-      v1.Url =`${environment.web_api_url}${environment.web_marketingapi_url}revenuecenter/revenuecentergroupmappingbulk`;
+      v1.Url = `${environment.web_api_url}${environment.web_marketingapi_url}revenuecenter/revenuecentergroupmappingbulk`;
       v1.Body = revenuecentergroupmappingcollection;
       bulkRequest.Requests.push(v1);
+    }
   }
   override AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {
     worksheet.addRows(datajson);
