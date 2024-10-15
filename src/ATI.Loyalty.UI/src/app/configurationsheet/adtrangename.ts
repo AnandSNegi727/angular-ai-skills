@@ -31,8 +31,9 @@ export class AdtRangeName extends Sheet {
 
   private GetADTRangeGroupData(data: any, guildid: string, bulkData: any[]) {
     let configdetailData: any[] = [];
+    let adtrangeNameList = bulkData.find(e => e.SheetName === Configuiconstant.ADTRANGENAMESHEETNAME);   
     if (this.IsEmptyData(data['Id'])) {
-      bulkData[1].Data.forEach((x: any) => {
+      adtrangeNameList.Data.forEach((x: any) => {
         if (x['ADT Range Group'] == data['ADT Range Group']) {
           configdetailData.push({
             ADTLevelID: this.IsEmptyData(x['Id']) ? 0 : x['Id'],
@@ -47,7 +48,7 @@ export class AdtRangeName extends Sheet {
       })
     }
     if (!(this.IsEmptyData(data['Id']))) {
-      bulkData[1].Data.forEach((x: any) => {
+      adtrangeNameList.Data.forEach((x: any) => {
         if (x['ADTRangeGroupID'] == data['Id']) {
           configdetailData.push({
             ADTLevelID: this.IsEmptyData(x['Id']) ? 0 : x['Id'],
