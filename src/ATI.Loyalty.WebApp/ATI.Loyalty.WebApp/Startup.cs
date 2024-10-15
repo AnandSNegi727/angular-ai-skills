@@ -1,4 +1,5 @@
-﻿using Microsoft.Owin;
+﻿using ATI.Loyalty.WebApp.Utils;
+using Microsoft.Owin;
 using Microsoft.Owin.Extensions;
 using Owin;
 using System;
@@ -12,8 +13,11 @@ namespace ATI.Loyalty.WebApp
     {
         public void Configuration(IAppBuilder app)
         {
-            ConfigureAuth(app);
-            app.UseStageMarker(PipelineStage.Authenticate);
+            if (WebAppPageHelper.IsIDSLoginEnabled())
+            {
+                ConfigureAuth(app);
+                app.UseStageMarker(PipelineStage.Authenticate);
+            }
         }
     }
 }

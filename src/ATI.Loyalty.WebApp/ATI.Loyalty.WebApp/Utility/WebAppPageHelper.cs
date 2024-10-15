@@ -11,6 +11,7 @@ using ATI.Loyalty.WebApp.Entity;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Linq;
 using System.Reflection;
@@ -620,6 +621,9 @@ namespace ATI.Loyalty.WebApp.Utils
                 .ToList();
         }
 
-
+        public static bool IsIDSLoginEnabled()
+        {
+            return ConfigurationManager.AppSettings["IsIDSLoginEnabled"] == "Y" ? true : false;
+        }
     }
 }
