@@ -763,7 +763,7 @@ namespace ATI.Loyalty.WebApp
                     if (ObjGroupPermission != null)
                     {
                         Session["GROUPPERMISSIONS"] = ObjGroupPermission;
-                        CreateUserSession(AdSessionId, LoginName, AdGroupSites, adsgroup, DOMAIN, _GlobalPrivillage, lstActiveDirGrpInfo);
+                        CreateUserSession(AdSessionId, LoginName, AdGroupSites, adsgroup, IsIDSLoginEnabled ? domain : ddlDomain.SelectedItem.Text, _GlobalPrivillage, lstActiveDirGrpInfo);
                         redirectflag = true;
                     }
                     else
