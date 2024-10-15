@@ -9,14 +9,15 @@ import {
 } from '@angular/common/http';
 import { Observable, catchError, throwError } from 'rxjs';
 import { ErrorhandlerService } from '../services/errorhandler.service';
+import { AuthService } from '@aristocrat/components/auth';
 
 @Injectable()
 export class HttpRequestInterceptor implements HttpInterceptor {
-  public userToken: string | null = null;
-  constructor(private errHandlerService: ErrorhandlerService) {}
+  public userToken: string | null |undefined = null;
+  constructor(private errHandlerService: ErrorhandlerService,private authService: AuthService) {}
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    this.userToken=environment.token;
+    this.userToken=this.authService.user?.access_token;
     const modifiedReq = request.clone({
       headers: request.headers.set('Authorization', `Bearer ${this.userToken}`).set('x-user-id', '1')
     });

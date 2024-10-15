@@ -12,7 +12,7 @@ const OIDC_CLIENT_SETTINGS: UserManagerSettings = {
     redirect_uri: window.location.origin,
     post_logout_redirect_uri: window.location.origin,
     response_type: 'code',
-    scope: 'openid profile admin_ui_profile loyalty.api',
+    scope: 'openid profile admin_ui_profile loyalty.api loyalty.backend loyalty.property loyalty.management loyalty.marketing',
     filterProtocolClaims: true,
     loadUserInfo: true,
     automaticSilentRenew: true,
