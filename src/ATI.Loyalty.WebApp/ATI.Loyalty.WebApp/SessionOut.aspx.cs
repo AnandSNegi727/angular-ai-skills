@@ -7,6 +7,7 @@ using System.Web.UI.WebControls;
 using System.Web.Security;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utils;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -27,6 +28,10 @@ namespace ATI.Loyalty.WebApp
         }
         private void Logout()
         {
+            if (WebAppPageHelper.IsIDSLoginEnabled())
+                //Single SignOn Logout Functionality.
+                Context.GetOwinContext().Authentication.SignOut("oidc", "cookies");
+
             long propertyID = 0;
             string user = null;
             string ipAddress = base.Context.Request.UserHostAddress;
