@@ -34,6 +34,9 @@ import { CheckboxListComponent } from './checkbox-list/checkbox-list.component';
 import { CommonModule } from '@angular/common';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 
+import {MatMenuModule} from '@angular/material/menu';
+import {MatDialogModule} from '@angular/material/dialog';
+
 
 
 import { MatListModule } from '@angular/material/list';
@@ -45,6 +48,7 @@ import { AuthService } from '@aristocrat/components/auth';
 import { AuthModule } from '@aristocrat/components/auth';
 import { InitializerService } from './services/initializer.service';
 import { environment } from 'src/environments/environment';
+import { PermissionDialogComponent } from './shared-components/permission-dialog/permission-dialog.component';
 
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
@@ -58,7 +62,8 @@ export function initializerFactory(initializer: InitializerService) {
     SampleUiComponent,
     ExcelUploaderComponent,
     CheckboxListComponent,
-    CompslipComponent
+    CompslipComponent,
+    PermissionDialogComponent
   ],
   imports: [
     CommonModule,
@@ -89,6 +94,8 @@ export function initializerFactory(initializer: InitializerService) {
     ATDropDownModule,
     MatSnackBarModule,
     MatInputModule,
+    MatMenuModule,
+    MatDialogModule,
     AuthModule.forRoot({
       settings: environment.OIDC_CLIENT_SETTINGS,
       appName: environment.appName,

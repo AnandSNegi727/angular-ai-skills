@@ -6,6 +6,7 @@ import {
 } from '@aristocrat/components/auth';
 import { ATStorageService } from '@aristocrat/components/services/storage';
 import { environment } from '../../environments/environment';
+import { lastValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -19,16 +20,18 @@ export class InitializerService {
   ) { }
 
   loadAppConfig() {
-    return this.http.get('./assets/config/app-config.json').pipe(data => data);
+    return this.http.get('./assets/temptokenfile.json').pipe(data => data);
   }
 
   async authenticate() {
     try {
       this.storage.prefix = environment.appPrefix;
-
-      // Load OIDC URL  From App-config.json Instead of environment.ts file
-      // const appConfig: any = await firstValueFrom(this.loadAppConfig());
-      // this.authService.updateSettings(appConfig.OIDC);
+      const appConfig: any = await lastValueFrom(this.loadAppConfig());
+      environment.OIDC_CLIENT_SETTINGS.authority = appConfig.singlednsname+'/identityserver';
+      environment.web_api_url = appConfig.singlednsname;
+      //Updating IDS url which will come from Pipeline
+      this.authService.updateSettings(environment.OIDC_CLIENT_SETTINGS)
+      let d1 = this.authService.isAuthenticated();        
 
       await this.appInitializer.verifyAuthentication();
       //   await firstValueFrom(this.appService.fetchConfiguration());
