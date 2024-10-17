@@ -32,7 +32,7 @@
                             <asp:Label ID="lblTransactionExceeding" runat="server" Text="Archiving Transaction Exceeding" CssClass="GoLeft"></asp:Label>
                         </div>
                         <div class="col-2 col-md-2">
-                            <asp:TextBox ID="txtTransactionExceeding" runat="server" MaxLength="3"  onkeypress="return isNumberKey(event)" CssClass="form-control form-control-sm"></asp:TextBox>
+                            <asp:TextBox ID="txtTransactionExceeding" runat="server" MaxLength="3" onpaste="return false;" onkeypress="return isNumberKey(event)" CssClass="form-control form-control-sm"></asp:TextBox>
                         </div>
                         <div class="col-2 col-md-2">
                             <asp:DropDownList ID="ddlTimeUnits" runat="server" CssClass="form-control form-control-sm">
