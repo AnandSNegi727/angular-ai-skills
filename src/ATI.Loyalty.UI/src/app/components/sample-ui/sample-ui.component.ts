@@ -16,6 +16,9 @@ import { ExcelDataValidationHelper } from 'src/app/helpers/ExcelDataValidationHe
 import { Sheetfactory } from 'src/app/models/sheetfactory';
 import { Sheet } from 'src/app/abstraction/sheet';
 import { BreakpointObserver, Breakpoints, MediaMatcher } from '@angular/cdk/layout';
+import { AuthService } from '@aristocrat/components/auth';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { PermissionDialogComponent } from 'src/app/shared-components/permission-dialog/permission-dialog.component';
 
 @Component({
   selector: 'app-sample-ui',
@@ -42,18 +45,39 @@ export class SampleUiComponent {
   ExportedData: any[] = [];
   configurationName: any[] = [];
   exhelper: ExcelDataValidationHelper = new ExcelDataValidationHelper();
+  loggedinusername:string|undefined;
   isExportDone: boolean = false;
   constructor(public excelService: ExcelService,
     private externalService: ExternalService,
     private snackbar: MatSnackBar, private httpClient: HttpClient,
-    private locationStrategy: LocationStrategy, changeDetectorRef: ChangeDetectorRef, media: MediaMatcher, private breakpointObserver: BreakpointObserver) {
+    private locationStrategy: LocationStrategy, changeDetectorRef: ChangeDetectorRef, media: MediaMatcher,
+    private breakpointObserver: BreakpointObserver,private authService:AuthService,
+    private dialog: MatDialog
+    ) {
 
     this.breakpointObserver.observe([
       Breakpoints.Handset
     ]).subscribe(result => {
       this.isMobile = result.matches;
     });
+
+
+    //if permision then ok else pop up will appear
+    if(this.authService.isAuthenticated())
+    {      
+      this.loggedinusername=this.authService.user?.profile.name    
+    }
+    else
+    {      
+      const dialogConfig = new MatDialogConfig();
+      dialogConfig.disableClose = true;
+      this.dialog.open(PermissionDialogComponent)
+      this.authService.signout();
+    }
+    
+
   }
+
 
   getSelectedItems(value: any) {
     this.configureselection = [];
@@ -83,7 +107,7 @@ export class SampleUiComponent {
     this.locationDropdownConfig?.list?.forEach(x => {
       this.checkboxItems.push({ label: x.name, isChecked: x.isSelected });
     })
-    this.SetEnvToken();
+    this.SetEnvToken();    
   }
 
   async ExportData() {
@@ -271,5 +295,9 @@ export class SampleUiComponent {
       this.ReadFile();
     } else
       this.UploadedFileData = [];
+  }
+  logOutIDS()
+  {
+    this.authService.signout();
   }
 }
