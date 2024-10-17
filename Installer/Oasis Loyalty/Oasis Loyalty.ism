@@ -927,10 +927,10 @@
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Enable</td><td>TRANSPORT=1 OR IS_HTTP_PORT_DISABLED="False"</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Disable</td><td>TRANSPORT=1 OR IS_CERTI_VALID="False"</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Enable</td><td>IS_CERTI_VALID="True"</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>IDSURLlable</td><td>Disable</td><td>IS_IDS_ENABLE = "0"</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>IDSURLlable</td><td>Enable</td><td>IS_IDS_ENABLE &lt;&gt; "0"</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>TxtIDSUrl</td><td>Disable</td><td>IS_IDS_ENABLE = "0"</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>TxtIDSUrl</td><td>Enable</td><td>IS_IDS_ENABLE &lt;&gt; "0"</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>IDSURLlable</td><td>Disable</td><td>IS_IDS_ENABLE&lt;&gt;1</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>IDSURLlable</td><td>Enable</td><td>IS_IDS_ENABLE=1</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>TxtIDSUrl</td><td>Disable</td><td>IS_IDS_ENABLE&lt;&gt;1</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>TxtIDSUrl</td><td>Enable</td><td>IS_IDS_ENABLE=1</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>Disable</td><td>SKIPCERTI&lt;&gt;1 And CERTIPFXFILEPATH="&lt;Path to certificate file&gt;"</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>Enable</td><td>SKIPCERTI=1 OR CERTIPFXFILEPATH&lt;&gt;"&lt;Path to certificate file&gt;" OR CERTIFICATE_OPTION=1</td></row>
 		<row><td>CertificateInstall</td><td>RadioButtonGroup1</td><td>Disable</td><td>SKIPCERTI=1</td></row>
@@ -1104,7 +1104,7 @@
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>DoAction</td><td>NullValueCheckHostName</td><td>1</td><td>3</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>DoAction</td><td>ValidateHostName</td><td>IS_APP_NAME_VALID="True" AND IS_PORT_VALID="True" </td><td>4</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>DoAction</td><td>ValidateIISPort</td><td>IS_APP_NAME_VALID="True"</td><td>2</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>AppPoolConfigurationSettings</td><td>IS_APP_NAME_VALID="True" AND IS_PORT_VALID="True" AND IS_HOSTNAME_VALID="True" AND IS_FIELDVALID="True" AND ((IS_IDS_ENABLE&lt;&gt;"0" AND IDS_HOSTNAME&lt;&gt;"") OR IS_IDS_ENABLE="0")</td><td>5</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>AppPoolConfigurationSettings</td><td>IS_IDS_ENABLE &lt;&gt; "1" OR (IS_IDS_ENABLE = "1" AND IDS_HOSTNAME &lt;&gt; "" AND IS_APP_NAME_VALID="True" AND IS_PORT_VALID="True" AND IS_HOSTNAME_VALID="True" AND IS_FIELDVALID="True")</td><td>5</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>DoAction</td><td>ISSetupFilesCleanup</td><td>1</td><td>200</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
@@ -2109,22 +2109,33 @@ end if
 strUpdatedText=Replace(strText,"Data Source=**DBSERVER**;Initial Catalog=**DBNAME**;User ID=**DBUSER**;Password=**DBPASSWORD**",connectionString)
 strUpdatedText=Replace(strUpdatedText,"**APPVERSION**",Session.Property("ProductVersion"))
 
+secureport = Session.Property("IIS_SECURE_PORT")
+httpport = Session.Property("IIS_PORT")
+hostname = Session.Property("IIS_HOST_NAME")
 
 If Session.Property("IS_CERTI_VALID") = "True" Then
-	securitymode="Transport"        
+	securitymode="Transport" 
+	webapphostport = "HTTPS:\\" &amp; hostname &amp; ":" &amp; secureport 
+	MsgBox webapphostport
 Else
-	securitymode="None"        
+	securitymode="None"
+	webapphostport = "HTTP:\\" &amp; hostname &amp; ":" &amp; httpport  
+	MsgBox webapphostport     
 End If 
+
 strUpdatedText=Replace(strUpdatedText,"**SECURITY_MODE**", securitymode)
 
-If Session.Property("IS_IDS_ENABLE") = "0" Then
-	idsloginenabled="N"        
-Else
+If Session.Property("IS_IDS_ENABLE") = "1" Then
 	idsloginenabled="Y"        
+Else
+	idsloginenabled="N"        
 End If 
+
 strUpdatedText=Replace(strUpdatedText,"**IDSLOGINENABLED**", idsloginenabled)
 strUpdatedText=Replace(strUpdatedText,"**IDSAUTHORITY**",Session.Property("IDS_HOSTNAME"))
-strUpdatedText=Replace(strUpdatedText,"**WEBAPPHOSTNAMEPORT**",Session.Property("IIS_HOST_NAME"))
+
+
+strUpdatedText=Replace(strUpdatedText,"**WEBAPPHOSTNAMEPORT**",webapphostport)
 
 
 Set objFile = objFSO.OpenTextFile(strFileName, 2)
@@ -6501,7 +6512,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>IS_ELASTICSEARCH</td><td/><td/></row>
 		<row><td>IS_HOSTNAME_VALID</td><td>"True"</td><td/></row>
 		<row><td>IS_HTTP_PORT_DISABLED</td><td>True</td><td/></row>
-		<row><td>IS_IDS_ENABLE</td><td>0</td><td/></row>
+		<row><td>IS_IDS_ENABLE</td><td/><td/></row>
 		<row><td>IS_LOGTYPE_EXIST</td><td>True</td><td/></row>
 		<row><td>IS_PORT_VALID</td><td>"False"</td><td/></row>
 		<row><td>IS_PREVENT_DOWNGRADE_EXIT</td><td>##IDS_PREVENT_DOWNGRADE_EXIT##</td><td/></row>
