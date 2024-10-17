@@ -2115,11 +2115,11 @@ hostname = Session.Property("IIS_HOST_NAME")
 
 If Session.Property("IS_CERTI_VALID") = "True" Then
 	securitymode="Transport" 
-	webapphostport = "HTTPS:\\" &amp; hostname &amp; ":" &amp; secureport 
+	webapphostport = "HTTPS://" &amp; hostname &amp; ":" &amp; secureport 
 	MsgBox webapphostport
 Else
 	securitymode="None"
-	webapphostport = "HTTP:\\" &amp; hostname &amp; ":" &amp; httpport  
+	webapphostport = "HTTP://" &amp; hostname &amp; ":" &amp; httpport  
 	MsgBox webapphostport     
 End If 
 
