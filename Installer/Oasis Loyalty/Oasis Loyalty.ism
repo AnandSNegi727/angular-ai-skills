@@ -1104,7 +1104,7 @@
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>DoAction</td><td>NullValueCheckHostName</td><td>1</td><td>3</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>DoAction</td><td>ValidateHostName</td><td>IS_APP_NAME_VALID="True" AND IS_PORT_VALID="True" </td><td>4</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>DoAction</td><td>ValidateIISPort</td><td>IS_APP_NAME_VALID="True"</td><td>2</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>AppPoolConfigurationSettings</td><td>IS_IDS_ENABLE &lt;&gt; "1" OR (IS_IDS_ENABLE = "1" AND IDS_HOSTNAME &lt;&gt; "" AND IS_APP_NAME_VALID="True" AND IS_PORT_VALID="True" AND IS_HOSTNAME_VALID="True" AND IS_FIELDVALID="True")</td><td>5</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>AppPoolConfigurationSettings</td><td>(IS_IDS_ENABLE &lt;&gt; "1" OR (IS_IDS_ENABLE = "1" AND IDS_HOSTNAME &lt;&gt; "" AND IS_APP_NAME_VALID="True" AND IS_PORT_VALID="True" AND IS_HOSTNAME_VALID="True" AND IS_FIELDVALID="True")) AND IIS_HOST_NAME&lt;&gt;""</td><td>5</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>DoAction</td><td>ISSetupFilesCleanup</td><td>1</td><td>200</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
@@ -2115,12 +2115,12 @@ hostname = Session.Property("IIS_HOST_NAME")
 
 If Session.Property("IS_CERTI_VALID") = "True" Then
 	securitymode="Transport" 
-	webapphostport = "HTTPS://" &amp; hostname &amp; ":" &amp; secureport 
-	MsgBox webapphostport
+	webapphostport = "https://" &amp; hostname &amp; ":" &amp; secureport 
+	
 Else
 	securitymode="None"
-	webapphostport = "HTTP://" &amp; hostname &amp; ":" &amp; httpport  
-	MsgBox webapphostport     
+	webapphostport = "http://" &amp; hostname &amp; ":" &amp; httpport  
+	    
 End If 
 
 strUpdatedText=Replace(strUpdatedText,"**SECURITY_MODE**", securitymode)
