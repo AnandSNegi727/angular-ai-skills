@@ -1092,11 +1092,39 @@
 
             });
 
+            setTimezoneCookie();
+
         });
 
         $(document).ready(function () {
             $('.select2').select2();
         });
+
+
+        function timeZoneInSession(ClientTimeZoneValue, ClientDateTimeValue) {           
+            var param = "{'clientTimeZone': '" + ClientTimeZoneValue + "','clientDateTime':'" + ClientDateTimeValue + "'}";
+            try {
+                $.ajax({
+                    type: "POST",
+                    url: "Home.aspx/SetTimeZoneInSession",
+                    data: param,
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (data) {
+                        if (data.d != '') {                            
+                           
+                        }
+                    }
+                });
+            }
+            catch (e) {
+            }
+        }
+
+        function setTimezoneCookie() {
+            var dt = new Date();               
+            timeZoneInSession(dt.getTimezoneOffset(), dt.toString());
+         }
 
         function showProgressModal() {
             $("#progress-modal").modal({ backdrop: 'static', keyboard: false });

@@ -1159,16 +1159,7 @@ namespace ATI.Loyalty.WebApp
                     Session["AssignedProperties"] = AdGroupSites;
                     Session["ADGroupList"] = adsgroup;
                     ViewState[AUTHORIZATION_SESSION_KEY] = txtPassword.Text.Trim();
-                    LoginName = objUserSessionInfo.Userid.Trim();
-                    //TODO - This code is not working on pageload it works after page is loaded. need to check this.
-
-                    //ScriptManager.RegisterStartupScript(Page, this.GetType(), "Set Cookies", "setTimezoneCookie();", false);
-                    //Session["UserTimezone"] = ClientTimeZone.Value;
-                    //double timeZoneOffset = 0;
-                    //Double.TryParse(ClientTimeZone.Value, out timeZoneOffset);
-                    //TimeZoneInfo tmZoneInfo = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetTimeZoneFromClientCurrentDateTime(ClientDateTime.Value, -timeZoneOffset);
-                    //Session["TimeZone"] = tmZoneInfo.StandardName;
-                    //Session["TimeOffset"] = tmZoneInfo.BaseUtcOffset;
+                    LoginName = objUserSessionInfo.Userid.Trim();                  
 
                     ConfigInfo objPropConfigInfo = StaticGlobalInfo.objConfigInfo;
                     passwordExpires = objConfigDetailManager.getPwdExpNotifyPeriod();
