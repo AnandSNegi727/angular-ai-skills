@@ -9,8 +9,8 @@ import { UserManagerSettings, WebStorageStateStore } from 'oidc-client';
 const OIDC_CLIENT_SETTINGS: UserManagerSettings = {
     authority: 'https://olty-dev16-rhel.dev.local/identityserver',
     client_id: 'loyalty.ui.client',
-    redirect_uri: window.location.origin+'/ati.loyaltyui/',
-    post_logout_redirect_uri: window.location.origin+'/ati.loyaltyui/',
+    redirect_uri: window.location.origin+'/ati.loyaltyui',
+    post_logout_redirect_uri: window.location.origin+'/ati.loyaltyui',
     response_type: 'code',
     scope: 'openid profile admin_ui_profile loyalty.api loyalty.backend loyalty.property loyalty.management loyalty.marketing',
     filterProtocolClaims: true,

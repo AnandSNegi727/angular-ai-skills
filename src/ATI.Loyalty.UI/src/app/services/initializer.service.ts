@@ -27,7 +27,7 @@ export class InitializerService {
     try {
       this.storage.prefix = environment.appPrefix;
       const appConfig: any = await lastValueFrom(this.loadAppConfig());
-      environment.OIDC_CLIENT_SETTINGS.authority = appConfig.IDSURL;
+      environment.OIDC_CLIENT_SETTINGS.authority = appConfig.singlednsname+'/identityserver';
       environment.web_api_url = appConfig.singlednsname;
       //Updating IDS url which will come from Pipeline
       this.authService.updateSettings(environment.OIDC_CLIENT_SETTINGS)
