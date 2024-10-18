@@ -6,10 +6,18 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ExternalService extends BaseApiService {
-    constructor(private httpClient: HttpClient) {
-      super("","loyalty.propertyinfoapi",httpClient);
+  constructor(private httpClient: HttpClient) {
+    super("", "loyalty.propertyinfoapi", httpClient);
   }
-  GetAllData(apiurl:string):Observable<any>{
+  GetAllData(apiurl: string): Observable<any> {
     return this.getAll(apiurl);
   }
+
+  UpdateSystemSetting(data: any): Observable<any> {
+    return this.post(data);
+  }
+  GetUserGroupData(apiurl: string): Observable<any> {
+    return this.getAll(apiurl);
+  }
+
 }
