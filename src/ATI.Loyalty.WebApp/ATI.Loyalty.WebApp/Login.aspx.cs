@@ -129,7 +129,7 @@ namespace ATI.Loyalty.WebApp
             ConfigInfo objConfigInfo = StaticGlobalInfo.objConfigInfo;
             hidnWaitPeriod.Value = objConfigInfo.MSGEXPPERIOD.ToString();
             lblError.Text = string.Empty;
-        }        
+        }
 
         #endregion Page Load
 
@@ -346,7 +346,7 @@ namespace ATI.Loyalty.WebApp
                     Context.ApplicationInstance.CompleteRequest();
                 }
             }
-        }        
+        }
 
         #endregion UserSession
 
@@ -469,7 +469,7 @@ namespace ATI.Loyalty.WebApp
                     LoginName = txtUserame.Text.Trim();
                     Session["UserTimezone"] = ClientTimeZone.Value;
                     double timeZoneOffset = 0;
-                    Double.TryParse(ClientTimeZone.Value, out timeZoneOffset);                    
+                    Double.TryParse(ClientTimeZone.Value, out timeZoneOffset);
                     TimeZoneInfo tmZoneInfo = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetTimeZoneFromClientCurrentDateTime(ClientDateTime.Value, -timeZoneOffset);
                     Session["TimeZone"] = tmZoneInfo.StandardName;
                     Session["TimeOffset"] = tmZoneInfo.BaseUtcOffset;
@@ -741,7 +741,7 @@ namespace ATI.Loyalty.WebApp
                 objUserSessionInfo.UserGroups = adsgroup;
                 SessionId = objUserSessionManager.LogUserSession(objUserSessionInfo);
 
-                LoginName = txtUserame.Text.Trim();
+                LoginName = string.IsNullOrWhiteSpace(txtUserame.Text) ? LoginName : txtUserame.Text.Trim();
                 ViewState[AUTHORIZATION_SESSION_KEY] = txtPassword.Text.Trim();
                 AdSessionId = Convert.ToString(SessionId);
 
@@ -749,11 +749,6 @@ namespace ATI.Loyalty.WebApp
                 ViewState["LoginName"] = LoginName;
                 ViewState["AdGroupSites"] = AdGroupSites;
                 ViewState["adsgroup"] = adsgroup;
-
-                //objWebLogger.WebLog(SessionId.ToString(), "Login", "btnSubmit_Click", "Login Success", "ADLogin with userid=" + txtUserame.Text.Trim() + " and password=*****", "Success");
-                //objWebLogger.WebLog(SessionId.ToString(), "Login", "btnSubmit_Click", "Login Success", "Groups Retrieved=" + adsgroup, "Success");
-                //objWebLogger.WebLog(SessionId.ToString(), "Login", "btnSubmit_Click", "Login Success", "", "Redirected to Home page");
-
                 try
                 {
                     GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
@@ -1159,7 +1154,7 @@ namespace ATI.Loyalty.WebApp
                     Session["AssignedProperties"] = AdGroupSites;
                     Session["ADGroupList"] = adsgroup;
                     ViewState[AUTHORIZATION_SESSION_KEY] = txtPassword.Text.Trim();
-                    LoginName = objUserSessionInfo.Userid.Trim();                  
+                    LoginName = objUserSessionInfo.Userid.Trim();
 
                     ConfigInfo objPropConfigInfo = StaticGlobalInfo.objConfigInfo;
                     passwordExpires = objConfigDetailManager.getPwdExpNotifyPeriod();
@@ -1247,20 +1242,20 @@ namespace ATI.Loyalty.WebApp
                     }
 
                     #endregion Set User Property Access                  
-                   
+
                 }
                 else
                 {
                     lblError.Text = "Invalid User ID or Password";
                     ViewState[AUTHORIZATION_SESSION_KEY] = string.Empty;
-                    ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", "Invalid Username or Password");                    
+                    ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", "Invalid Username or Password");
                 }
             }
             catch (Exception ex)
-            {                
+            {
                 ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", ex.Message);
                 lblError.Text = "Invalid User ID or Password";
-                ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", "Invalid Username or Password");             
+                ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", "Invalid Username or Password");
             }
             try
             {
