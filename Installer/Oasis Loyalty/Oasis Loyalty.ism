@@ -2112,14 +2112,15 @@ strUpdatedText=Replace(strUpdatedText,"**APPVERSION**",Session.Property("Product
 secureport = Session.Property("IIS_SECURE_PORT")
 httpport = Session.Property("IIS_PORT")
 hostname = Session.Property("IIS_HOST_NAME")
+appname = Session.Property("APPLICATION_NAME")
 
 If Session.Property("IS_CERTI_VALID") = "True" Then
 	securitymode="Transport" 
-	webapphostport = "https://" &amp; hostname &amp; ":" &amp; secureport 
+	webapphostport = "https://" &amp; hostname &amp; ":" &amp; secureport &amp; "/" &amp; appname "/"
 	
 Else
 	securitymode="None"
-	webapphostport = "http://" &amp; hostname &amp; ":" &amp; httpport  
+	webapphostport = "http://" &amp; hostname &amp; ":" &amp; httpport &amp; "/" &amp; appname "/"
 	    
 End If 
 
@@ -2160,6 +2161,11 @@ Else
 	Session.Property("IS_FIELDVALID") = "True"
 End If
 
+If Session.Property("IS_IDS_ENABLE") = "1" Then
+	If Session.Property("IDS_HOSTNAME") = "" Then
+		MsgBox "Please enter IDS Host URL before proceeding further.", 16 , APPLICATION_NAME
+	End If
+End If
 
 Function IsBlank(Value)
 on error resume next
