@@ -2116,11 +2116,11 @@ appname = Session.Property("APPLICATION_NAME")
 
 If Session.Property("IS_CERTI_VALID") = "True" Then
 	securitymode="Transport" 
-	webapphostport = "https://" &amp; hostname &amp; ":" &amp; secureport &amp; "/" &amp; appname "/"
+	webapphostport = "https://" &amp; hostname &amp; ":" &amp; secureport &amp; "/" &amp; appname &amp; "/"
 	
 Else
 	securitymode="None"
-	webapphostport = "http://" &amp; hostname &amp; ":" &amp; httpport &amp; "/" &amp; appname "/"
+	webapphostport = "http://" &amp; hostname &amp; ":" &amp; httpport &amp; "/" &amp; appname &amp; "/"
 	    
 End If 
 
