@@ -38,6 +38,31 @@ export const environment = {
   propertyCode:'PS'
 };
 
+
+/**
+ * Docker environment variables,
+ */
+export interface IEnvironmentSettings {
+  EAPI_API_URL?: string;
+  API_URL?: string;
+  API_URL_VERSION?: string;
+  IDENTITY_SERVER_URL?: string;
+  IDENTITY_SERVER_CLIENT_ID?: string;
+  IDENTITY_SERVER_SCOPE?: string;
+  IDENTITY_SERVER_CLIENT_SECRET?: string;
+  VALID_TABS?: string[];
+  VALID_TAGS?: string[];
+  RABBIT_MQ_KEYS?: string[];
+  IDENTITY_SERVER6_KEYS?: string[];
+  ALLOWED_USER_ROLE?: string;
+}
+
+declare global {
+  interface Window {
+    env: IEnvironmentSettings;
+  }
+}
+
 /*
  * For easier debugging in development mode, you can import the following file
  * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.

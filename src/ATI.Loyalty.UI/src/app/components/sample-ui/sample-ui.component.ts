@@ -177,6 +177,8 @@ export class SampleUiComponent {
     const fullUrl = `${window.location.origin}${this.locationStrategy.getBaseHref()}`;
    
     console.log(fullUrl);
+
+    console.log(window.env.API_URL)
    
     const responsedata = this.httpClient.get('' + this.locationStrategy.getBaseHref() + 'assets/temptokenfile.json')
     const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
