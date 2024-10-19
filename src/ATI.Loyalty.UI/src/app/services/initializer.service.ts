@@ -39,7 +39,7 @@ export class InitializerService {
       let appConfig: any 
       
       try {
-        appConfig= await lastValueFrom(this.http.get('./assets/config/app-config.json').pipe(data => data));
+        appConfig= await lastValueFrom(this.http.get('./assets/app-config.json').pipe(data => data));
       } catch (error) {
         appConfig=await lastValueFrom(this.http.get('./assets/temptokenfile.json').pipe(data => data));
       }
