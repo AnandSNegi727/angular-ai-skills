@@ -178,6 +178,8 @@ export class SampleUiComponent {
    
     console.log(fullUrl);
 
+    console.log(environment.web_eapi_url);
+    console.log(window);
     console.log(window.env.API_URL)
    
     const responsedata = this.httpClient.get('' + this.locationStrategy.getBaseHref() + 'assets/temptokenfile.json')
