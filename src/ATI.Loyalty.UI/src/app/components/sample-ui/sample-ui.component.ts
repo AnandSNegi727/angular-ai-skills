@@ -170,17 +170,17 @@ export class SampleUiComponent {
 
   //Below Code will be removed once single sign on part implemented
   private async SetEnvToken() {
-    console.log(this.locationStrategy.getBaseHref())   
-    console.log(window.location.pathname)   
-    const hostname = window.location.hostname;
-    console.log(hostname);
-    const fullUrl = `${window.location.origin}${this.locationStrategy.getBaseHref()}`;
+    // console.log(this.locationStrategy.getBaseHref())   
+    // console.log(window.location.pathname)   
+    // const hostname = window.location.hostname;
+    // console.log(hostname);
+    // const fullUrl = `${window.location.origin}${this.locationStrategy.getBaseHref()}`;
    
-    console.log(fullUrl);
+    // console.log(fullUrl);
 
-    console.log(environment.web_eapi_url);
-    console.log(window);
-    console.log(window.env.API_URL)
+    // console.log(environment.web_eapi_url);
+    // console.log(window);
+    // console.log(window.env.API_URL)
    
     const responsedata = this.httpClient.get('' + this.locationStrategy.getBaseHref() + 'assets/temptokenfile.json')
     const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });

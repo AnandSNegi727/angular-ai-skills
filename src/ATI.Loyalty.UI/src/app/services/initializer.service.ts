@@ -20,13 +20,35 @@ export class InitializerService {
   ) { }
 
   loadAppConfig() {
-    return this.http.get('./assets/temptokenfile.json').pipe(data => data);
+    //return this.http.get('./assets/temptokenfile.json').pipe(data => data);
+
+    try {
+      return this.http.get('./assets/config/app-config.json').pipe(data => data);
+    } catch (error) {
+      return this.http.get('./assets/temptokenfile.json').pipe(data => data);
+    }
+    
+
   }
 
   async authenticate() {
     try {
       this.storage.prefix = environment.appPrefix;
-      const appConfig: any = await lastValueFrom(this.loadAppConfig());
+      const hostname = window.location.origin;
+
+      let appConfig: any 
+      
+      try {
+        appConfig= await lastValueFrom(this.http.get('./assets/config/app-config.json').pipe(data => data));
+      } catch (error) {
+        appConfig=await lastValueFrom(this.http.get('./assets/temptokenfile.json').pipe(data => data));
+      }
+      
+
+      
+      console.log(hostname);
+      console.log(appConfig)
+
       environment.OIDC_CLIENT_SETTINGS.authority = appConfig.singlednsname+'/identityserver';
       environment.web_api_url = appConfig.singlednsname;
       //Updating IDS url which will come from Pipeline
