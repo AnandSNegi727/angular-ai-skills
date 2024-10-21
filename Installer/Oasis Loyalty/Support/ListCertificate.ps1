@@ -12,7 +12,6 @@ If(Test-Path $certFile)
     Remove-Item $certFile -Force 
 }
 
-
 (Get-ChildItem $LocalMachine -Recurse |  ForEach-Object {
 (
     $CertDetails=Get-ChildItem $($LocalMachine+"\"+$_.Thumbprint))
