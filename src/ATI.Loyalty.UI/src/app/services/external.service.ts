@@ -13,8 +13,8 @@ export class ExternalService extends BaseApiService {
     return this.getAll(apiurl);
   }
 
-  UpdateSystemSetting(data: any): Observable<any> {
-    return this.post(data);
+  UpdateSystemSetting(apiurl:string,data: any): Observable<any> {    
+    return this.httpClient.put(`${apiurl}`, data);
   }
   GetUserGroupData(apiurl: string): Observable<any> {
     return this.getAll(apiurl);

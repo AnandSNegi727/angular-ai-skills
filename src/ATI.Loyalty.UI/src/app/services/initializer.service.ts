@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import {
   AppInitializerService,
@@ -8,6 +8,7 @@ import { ATStorageService } from '@aristocrat/components/services/storage';
 import { environment } from '../../environments/environment';
 import { lastValueFrom } from 'rxjs';
 import { ExternalService } from './external.service';
+import { Configuiconstant } from '../shared/constants/Configuiconstant';
 
 @Injectable({
   providedIn: 'root',
@@ -19,48 +20,77 @@ export class InitializerService {
     private authService: AuthService,
     private http: HttpClient,
     private externalservice: ExternalService
-  ) { }  
+  ) { }
 
   async authenticate() {
     try {
       this.storage.prefix = environment.appPrefix;
       const hostname = window.location.origin;
 
-      let appConfig: any 
-      let idsurl:string;
-      let eapiurl:any;
-      
-      try {        
-        appConfig= await lastValueFrom(this.http.get('./assets/app-config.json').pipe(data => data));
-        idsurl='https://'+appConfig.OIDC.authority+'/identityserver';
+      let appConfig: any
+      let idsurl: string;
+      let eapiurl: any;
+
+      try {
+        //Fetching data from app config when deployed on cluster        
+        appConfig = await lastValueFrom(this.http.get('./assets/app-config.json').pipe(data => data));
         console.log(appConfig)
-        eapiurl=appConfig.EAPI_DNS;
-        
+        idsurl = 'https://' + appConfig.OIDC.authority + '/identityserver';
+        eapiurl = appConfig.EAPI_DNS;
+
       } catch (error) {
-        appConfig=await lastValueFrom(this.http.get('./assets/temptokenfile.json').pipe(data => data));
-        idsurl=appConfig.singlednsname+'/identityserver';
-        eapiurl=appConfig.singlednsname;
-      }      
-      environment.OIDC_CLIENT_SETTINGS.authority =  idsurl;
-      environment.web_api_url =eapiurl;
+        appConfig = await lastValueFrom(this.http.get('./assets/temptokenfile.json').pipe(data => data));
+        idsurl = appConfig.singlednsname + '/identityserver';
+        eapiurl = appConfig.singlednsname;
+      }
+      environment.OIDC_CLIENT_SETTINGS.authority = idsurl;
+      environment.web_api_url = eapiurl;
+
       //Updating IDS url which will come from Pipeline
       this.authService.updateSettings(environment.OIDC_CLIENT_SETTINGS)
-      let d1 = this.authService.isAuthenticated();        
 
       await this.appInitializer.verifyAuthentication();
-      //   await firstValueFrom(this.appService.fetchConfiguration());
+      
+      //Updating systemsetting
+      let autoconfigUrl: string|undefined
+      autoconfigUrl=environment.web_api_url+'/ati.loyaltyui';
+      let urlname1:string=`${environment.web_api_url}${environment.web_backendeapi_url}SystemSetting`  
+      let requestbody:any= [
+        {
+          "settingKey": "AutoConfig.Address",
+          "value": ''+autoconfigUrl+''
+         
+        }
+      ];
+      const responsedata1 = this.externalservice.UpdateSystemSetting(urlname1,requestbody)// TO DO
+      await lastValueFrom(responsedata1).catch((error: HttpErrorResponse) => { });
+
+      //Fetching userpermission
+      let userName: string|undefined
+      userName=this.authService.user?.profile.name;
+      let urlname:string=`${environment.web_backendeapi_url}UserFunction/UserFunction/${userName}/${this.authService.user?.profile.email?.split('@')[1]}`  
+      const responsedata = this.externalservice.GetUserGroupData(urlname);
+      const getallResponse:any = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
+
+      if (getallResponse != undefined) {
+        let permission = getallResponse.Result.UserFunctions.find((x: any) => x.FunctionName === Configuiconstant.VIEWAUTOCONFIGURATION)
+        if (permission != undefined) {
+          environment.userid = getallResponse.Result.UserId;
+          environment.isAutoConfigAllowed = true;          
+        }
+      }
+     
       if (!this.storage.ls.getItem('isLoggedIn', true)) {
-        try {
-          //  await firstValueFrom(this.appService.logActivity(0));
+        try {        
           this.storage.ls.setItem('isLoggedIn', 'true', true);
         } catch (error) {
           console.log(error);
         }
       }
       return;
-    } catch (error) {
-      //this.appService.clearCorelationId();
+    } catch (error) {      
       return Promise.reject(error);
     }
-  }
+  } 
+
 }

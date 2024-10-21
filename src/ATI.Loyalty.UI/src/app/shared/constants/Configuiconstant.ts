@@ -70,5 +70,6 @@ export const Configuiconstant =
   REWARDRULE:'Reward Rule',
   TRIP: 'Trip',
   BUCKETEXPIRATIONRULE:'Bucket Expiration Rule',
-  COMPSLIP:'Comp Slip'
+  COMPSLIP:'Comp Slip',
+  VIEWAUTOCONFIGURATION:'VIEWAUTOCONFIGURATION'
 }
