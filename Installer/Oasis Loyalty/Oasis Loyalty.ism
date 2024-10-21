@@ -2127,16 +2127,14 @@ End If
 strUpdatedText=Replace(strUpdatedText,"**SECURITY_MODE**", securitymode)
 
 If Session.Property("IS_IDS_ENABLE") = "1" Then
-	idsloginenabled="Y"        
+	idsloginenabled="Y" 
+	strUpdatedText=Replace(strUpdatedText,"**IDSAUTHORITY**",Session.Property("IDS_HOSTNAME"))
+	strUpdatedText=Replace(strUpdatedText,"**WEBAPPHOSTNAMEPORT**",webapphostport)       
 Else
 	idsloginenabled="N"        
 End If 
 
 strUpdatedText=Replace(strUpdatedText,"**IDSLOGINENABLED**", idsloginenabled)
-strUpdatedText=Replace(strUpdatedText,"**IDSAUTHORITY**",Session.Property("IDS_HOSTNAME"))
-
-
-strUpdatedText=Replace(strUpdatedText,"**WEBAPPHOSTNAMEPORT**",webapphostport)
 
 
 Set objFile = objFSO.OpenTextFile(strFileName, 2)
@@ -2163,7 +2161,7 @@ End If
 
 If Session.Property("IS_IDS_ENABLE") = "1" Then
 	If Session.Property("IDS_HOSTNAME") = "" Then
-		MsgBox "Please enter IDS Host URL before proceeding further.", 16 , APPLICATION_NAME
+		MsgBox "Please enter Identity Server URL before proceeding further.", 16 , APPLICATION_NAME
 	End If
 End If
 
