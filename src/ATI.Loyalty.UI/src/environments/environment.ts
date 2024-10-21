@@ -35,34 +35,8 @@ export const environment = {
   web_backendeapi_url:'/loyalty.backendapi/api/v1/',
   web_marketingapi_url:'/loyalty.marketingapi/api/v1/',
   web_managementapi_url:'/loyalty.bucketmanagementapi/api/v1/',
-  propertyCode:'PS',
-  web_eapi_url: window.env?.API_URL
+  propertyCode:'PS'  
 };
-
-
-/**
- * Docker environment variables,
- */
-export interface IEnvironmentSettings {
-  EAPI_API_URL?: string;
-  API_URL?: string;
-  API_URL_VERSION?: string;
-  IDENTITY_SERVER_URL?: string;
-  IDENTITY_SERVER_CLIENT_ID?: string;
-  IDENTITY_SERVER_SCOPE?: string;
-  IDENTITY_SERVER_CLIENT_SECRET?: string;
-  VALID_TABS?: string[];
-  VALID_TAGS?: string[];
-  RABBIT_MQ_KEYS?: string[];
-  IDENTITY_SERVER6_KEYS?: string[];
-  ALLOWED_USER_ROLE?: string;
-}
-
-declare global {
-  interface Window {
-    env: IEnvironmentSettings;
-  }
-}
 
 /*
  * For easier debugging in development mode, you can import the following file
