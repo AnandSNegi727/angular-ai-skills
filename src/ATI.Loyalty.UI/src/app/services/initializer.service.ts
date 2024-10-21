@@ -7,6 +7,7 @@ import {
 import { ATStorageService } from '@aristocrat/components/services/storage';
 import { environment } from '../../environments/environment';
 import { lastValueFrom } from 'rxjs';
+import { ExternalService } from './external.service';
 
 @Injectable({
   providedIn: 'root',
@@ -16,7 +17,8 @@ export class InitializerService {
     private appInitializer: AppInitializerService,
     private storage: ATStorageService,
     private authService: AuthService,
-    private http: HttpClient
+    private http: HttpClient,
+    private externalservice: ExternalService
   ) { }  
 
   async authenticate() {
@@ -28,10 +30,12 @@ export class InitializerService {
       let idsurl:string;
       let eapiurl:any;
       
-      try {
-        appConfig= await lastValueFrom(this.http.get('./assets/config/app-config.json').pipe(data => data));
+      try {        
+        appConfig= await lastValueFrom(this.http.get('./assets/app-config.json').pipe(data => data));
         idsurl='https://'+appConfig.OIDC.authority+'/identityserver';
-        eapiurl=''//TO Do
+        console.log(appConfig)
+        eapiurl=appConfig.EAPI_DNS;
+        
       } catch (error) {
         appConfig=await lastValueFrom(this.http.get('./assets/temptokenfile.json').pipe(data => data));
         idsurl=appConfig.singlednsname+'/identityserver';

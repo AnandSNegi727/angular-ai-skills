@@ -10,5 +10,6 @@ data:
      {
        "OIDC": {
           "authority": "{{ .Values.auth.identityServer.authority }}"
-        }
+        },
+       "EAPI_DNS": "{{ .Values.eapiApiUrl }}"    
       }
