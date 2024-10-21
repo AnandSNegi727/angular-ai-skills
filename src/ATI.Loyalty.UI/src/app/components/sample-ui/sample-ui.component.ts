@@ -169,12 +169,13 @@ export class SampleUiComponent {
   }
 
   //Below Code will be removed once single sign on part implemented
-  private async SetEnvToken() {
+  private async SetEnvToken() {   
+   
     const responsedata = this.httpClient.get('' + this.locationStrategy.getBaseHref() + 'assets/temptokenfile.json')
     const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
     let param: any = getallResponse;
-    environment.token = param.authtoken
-    environment.web_api_url = param.singlednsname
+    //environment.token = param.authtoken
+    //environment.web_api_url = param.singlednsname
     environment.propertyCode = param.propertyCode
   }
 
