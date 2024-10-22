@@ -33,10 +33,9 @@ export class InitializerService {
 
       try {
         //Fetching data from app config when deployed on cluster        
-        appConfig = await lastValueFrom(this.http.get('./assets/app-config.json').pipe(data => data));
-        console.log(appConfig)
+        appConfig = await lastValueFrom(this.http.get('./assets/app-config.json').pipe(data => data));        
         idsurl = 'https://' + appConfig.OIDC.authority + '/identityserver';
-        eapiurl = appConfig.EAPI_DNS;
+        eapiurl = 'https://'+ appConfig.EAPI_DNS;
 
       } catch (error) {
         appConfig = await lastValueFrom(this.http.get('./assets/temptokenfile.json').pipe(data => data));
