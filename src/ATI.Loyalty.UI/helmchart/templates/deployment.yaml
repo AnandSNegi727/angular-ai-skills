@@ -65,7 +65,7 @@ spec:
             - name: certificate-mount
               mountPath: {{ .Values.containers.volumeMountPaths.certificate }}
             - name: app-config
-              mountPath: /usr/share/nginx/html/ati.loyaltyui/assets/config/app-config.json
+              mountPath: /usr/share/nginx/html/ati.loyaltyui/assets/app-config.json
               subPath: app-config.json              
           livenessProbe:
             {{- toYaml .Values.livenessProbe | nindent 12 }}
