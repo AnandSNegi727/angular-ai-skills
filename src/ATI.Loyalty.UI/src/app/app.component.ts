@@ -16,9 +16,8 @@ export class AppComponent {
   apiUrl: string = 'Comp'
   constructor(private authService: AuthService, private route: ActivatedRoute, private externalservice: ExternalService) {
     if (authService.isAuthenticated()) {
-      this.route.queryParams.subscribe(params => {
-        console.log(params['propertycode'])
-        environment.propertyCode = params['propertycode'] == undefined ? 'PS' : params['propertycode'];
+      this.route.queryParams.subscribe(params => {           
+        environment.propertyCode = params['propertycode'] == undefined ? 'MC' : params['propertycode'];        
       });
       this.initialWork();
     }

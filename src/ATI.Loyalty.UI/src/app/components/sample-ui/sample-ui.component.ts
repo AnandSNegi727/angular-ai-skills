@@ -174,7 +174,7 @@ export class SampleUiComponent {
     let param: any = getallResponse;
     //environment.token = param.authtoken
     //environment.web_api_url = param.singlednsname
-    environment.propertyCode = param.propertyCode
+    //environment.propertyCode = param.propertyCode
   }
 
   private SortConfigByOrderThenSheetName(): any[] | null {
