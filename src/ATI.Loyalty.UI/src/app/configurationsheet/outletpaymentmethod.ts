@@ -40,7 +40,7 @@ export class Outletpaymentmethod extends Sheet {
      let v1 = new BulkOperationRequest();
       const guid = crypto.randomUUID();
       v1.Id = guid;
-      v1.Headers = { 'UserId': '1' };
+      v1.Headers = { 'UserId': environment.userid };
       v1.Method = HttpMethod[HttpMethod.Patch];
       v1.Url =`${environment.web_api_url}${environment.web_propertyeapi_url}paymentmethod/bulk`;
       v1.Body =paymentoutletcollection

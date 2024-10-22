@@ -19,7 +19,7 @@ export class HttpRequestInterceptor implements HttpInterceptor {
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     this.userToken=this.authService.user?.access_token;
     const modifiedReq = request.clone({
-      headers: request.headers.set('Authorization', `Bearer ${this.userToken}`).set('x-user-id', '1')
+      headers: request.headers.set('Authorization', `Bearer ${this.userToken}`).set('x-user-id', environment.userid.toString())
     });
     return next.handle(modifiedReq).pipe(catchError((error: HttpErrorResponse) => {
       this.errHandlerService.handleError(error);

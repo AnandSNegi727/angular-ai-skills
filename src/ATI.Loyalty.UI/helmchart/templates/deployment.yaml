@@ -42,9 +42,6 @@ spec:
               mountPath: {{ .Values.initContainers.volumeMountPaths.sharedCertificate }}
             - name: root-certificate-mount
               mountPath: {{ .Values.initContainers.volumeMountPaths.rootCertificate }}
-            - name: app-config
-              mountPath: /usr/share/nginx/html/ati.loyaltyui/assets/config/app-config.json
-              subPath: app-config.json
       serviceAccountName: {{ include "loyaltyui.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
@@ -67,6 +64,9 @@ spec:
               mountPath: {{ .Values.containers.volumeMountPaths.sharedCertificate }}
             - name: certificate-mount
               mountPath: {{ .Values.containers.volumeMountPaths.certificate }}
+            - name: app-config
+              mountPath: /usr/share/nginx/html/ati.loyaltyui/assets/app-config.json
+              subPath: app-config.json              
           livenessProbe:
             {{- toYaml .Values.livenessProbe | nindent 12 }}
           readinessProbe:

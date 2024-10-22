@@ -31,7 +31,7 @@ export class TripPropertyGroups extends Sheet {
         const guid = crypto.randomUUID();
         let r = new BulkOperationRequest();
         r.Id = guid;
-        r.Headers = { 'UserId': '1' };
+        r.Headers = { 'UserId': environment.userid };
         r.Method = filterSecondOrderData[index].Data[index1].Id !== undefined && filterSecondOrderData[index].Data[index1].Id.length != 0 ? HttpMethod[HttpMethod.Put] : HttpMethod[HttpMethod.Post];
         let urlextension: string = '';
         if (filterSecondOrderData[index].Data[index1].Id !== undefined && filterSecondOrderData[index].Data[index1].Id.length != 0) {
@@ -75,8 +75,8 @@ export class TripPropertyGroups extends Sheet {
       Description: data['Description'],
       Active: data['Active'],
       propertyGroupsProperties: this.IsEmptyData(data['Corp Props']) ? null : this.getGroupProperties(data), 
-      CreatedBy: 'oladmin',
-      UpdatedBy: 'oladmin',
+      CreatedBy: environment.loggedinusername,
+      UpdatedBy: environment.loggedinusername,
       IsAutoConfig: true,
       Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
     }

@@ -56,7 +56,7 @@ export class ConfigureEnrolmentType extends Sheet {
         const guid = crypto.randomUUID();
         let r = new BulkOperationRequest();
         r.Id = guid;
-        r.Headers = { 'UserId': '1' };
+        r.Headers = { 'UserId': environment.userid };
         r.Method = filterOrderFirstData[index].Data[index1].Id !== undefined && filterOrderFirstData[index].Data[index1].Id.length != 0 ? HttpMethod[HttpMethod.Put] : HttpMethod[HttpMethod.Post];
         let urlextension: string = '';
         if (filterOrderFirstData[index].Data[index1].Id !== undefined && filterOrderFirstData[index].Data[index1].Id.length != 0) {

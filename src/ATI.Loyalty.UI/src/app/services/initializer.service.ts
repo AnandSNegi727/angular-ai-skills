@@ -7,6 +7,8 @@ import {
 import { ATStorageService } from '@aristocrat/components/services/storage';
 import { environment } from '../../environments/environment';
 import { lastValueFrom } from 'rxjs';
+import { Configuiconstant } from '../shared/constants/Configuiconstant';
+import { ExternalService } from './external.service';
 
 @Injectable({
   providedIn: 'root',
@@ -16,7 +18,8 @@ export class InitializerService {
     private appInitializer: AppInitializerService,
     private storage: ATStorageService,
     private authService: AuthService,
-    private http: HttpClient
+    private http: HttpClient,
+    private externalservice: ExternalService
   ) { }
 
   async authenticate() {
@@ -46,7 +49,9 @@ export class InitializerService {
       //Updating IDS url which will come from Pipeline
       this.authService.updateSettings(environment.OIDC_CLIENT_SETTINGS)
 
-      await this.appInitializer.verifyAuthentication();     
+      await this.appInitializer.verifyAuthentication();   
+
+      await this.initialWork();      
 
       if (!this.storage.ls.getItem('isLoggedIn', true)) {
         try {
@@ -58,6 +63,50 @@ export class InitializerService {
       return;
     } catch (error) {
       return Promise.reject(error);
+    }
+  }
+
+  async initialWork() {
+    if (this.authService.isAuthenticated()) {
+      //Updating systemsetting
+      let autoconfigUrl: string | undefined
+      autoconfigUrl = environment.web_api_url + '/ati.loyaltyui';
+      let urlname1: string = `${environment.web_api_url}${environment.web_backendeapi_url}SystemSetting`
+      let requestbody: any = [
+        {
+          "settingKey": "AutoConfig.Address",
+          "value": '' + autoconfigUrl + ''
+
+        }
+      ];
+      const responsedata1 = this.externalservice.UpdateSystemSetting(urlname1, requestbody)// TO DO
+      await lastValueFrom(responsedata1).catch((error: HttpErrorResponse) => { });
+
+      //Fetching userpermission
+      let userName: string | undefined
+      userName = this.authService.user?.profile.name;
+      let urlname: string = `${environment.web_backendeapi_url}UserFunction/UserFunction/${userName}/${this.authService.user?.profile.email?.split('@')[1]}`
+      const responsedata = this.externalservice.GetUserGroupData(urlname);
+      const getallResponse: any = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
+
+      if (getallResponse != undefined) {
+        console.log(getallResponse);
+        let permission = getallResponse.Result.UserFunctions.find((x: any) => x.FunctionName === Configuiconstant.VIEWAUTOCONFIGURATION)
+        if (permission != undefined) {
+          console.log(environment);
+          environment.userid = getallResponse.Result.UserId;          
+          if(this.authService.user!=null)
+          {
+            let profilename=this.authService.user.profile.name;
+            if(profilename!=undefined)
+            {             
+              environment.loggedinusername=profilename;
+            }
+          }     
+          
+          environment.isAutoConfigAllowed = true;
+        }
+      }
     }
   }
 

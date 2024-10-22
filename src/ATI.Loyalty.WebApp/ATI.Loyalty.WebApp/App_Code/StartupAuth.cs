@@ -91,7 +91,7 @@ namespace ATI.Loyalty.WebApp
             {
                 var auth = await notification.OwinContext.Authentication.AuthenticateAsync("cookies");
                 string idToken = string.Empty;
-                if (auth.Properties.Dictionary.TryGetValue("id_token", out idToken))
+                if (auth != null && auth.Properties.Dictionary.TryGetValue("id_token", out idToken))
                 {
                     notification.ProtocolMessage.IdTokenHint = idToken;
                 }

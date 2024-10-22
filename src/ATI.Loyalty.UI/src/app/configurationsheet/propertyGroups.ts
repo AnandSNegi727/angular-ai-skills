@@ -29,7 +29,7 @@ export class PropertyGroups extends Sheet {
         const guid = crypto.randomUUID();
         let r = new BulkOperationRequest();
         r.Id = guid;
-        r.Headers = { 'UserId': '1' };
+        r.Headers = { 'UserId': environment.userid };
         r.Method = HttpMethod[HttpMethod.Post];
         r.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyinfo/propertyGroupinfo`;
         r.Body = this.getPropertyGroupBody(filterOrderFirstData[index].Data[index1], guid);

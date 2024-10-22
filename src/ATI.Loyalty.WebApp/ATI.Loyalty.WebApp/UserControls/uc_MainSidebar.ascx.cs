@@ -846,7 +846,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         var systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
                         var autoConfigurl = systemSettingDal.GetSettingByName("AutoConfig.Address");
 
-                        menuBuilder.Append($"<a href='{autoConfigurl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
+                        ATI.Loyalty.Common.Business.System.Configuration.ConfigurationBLL configBll = new ATI.Loyalty.Common.Business.System.Configuration.ConfigurationBLL();
+                        var propertyDetails = configBll.GetPropertyByPropID(Convert.ToInt64(Session["DefaultProp"]));
+
+                        menuBuilder.Append($"<a href='{autoConfigurl}?propertycode={propertyDetails.CorpProp}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
                         menuBuilder.Append($"<p>{childMenuName}</p> </a>");
                     }
                     else

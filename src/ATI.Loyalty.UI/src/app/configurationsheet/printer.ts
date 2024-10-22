@@ -37,7 +37,7 @@ export class Printer extends Sheet {
       let v1 = new BulkOperationRequest();
       const guid = crypto.randomUUID();
       v1.Id = guid;
-      v1.Headers = { 'UserId': '1' };
+      v1.Headers = { 'UserId': environment.userid };
       v1.Method = HttpMethod[HttpMethod.Post];
       v1.Url = 'https://localhost:60770/api/v1/Printer'
       //`${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
@@ -49,7 +49,7 @@ export class Printer extends Sheet {
       let v2 = new BulkOperationRequest();
       const guid1 = crypto.randomUUID();
       v2.Id = guid1;
-      v2.Headers = { 'UserId': '1' };
+      v2.Headers = { 'UserId': environment.userid };
       v2.Method = HttpMethod[HttpMethod.Put];
       v2.Url =`${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
       v2.Body = printerUpdateRequestBody

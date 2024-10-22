@@ -37,7 +37,7 @@ export class Funcauthorization extends Sheet {
         let v1 = new BulkOperationRequest();
         const guid = crypto.randomUUID();
         v1.Id = guid;
-        v1.Headers = { 'UserId': '1' };
+        v1.Headers = { 'UserId': environment.userid };
         v1.Method = HttpMethod[HttpMethod.Put];
         let urlextension: string = '';
         if (filterOrderFirstData[index].Data[index1].Id !== undefined) {

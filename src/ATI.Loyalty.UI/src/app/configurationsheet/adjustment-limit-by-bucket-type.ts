@@ -28,7 +28,7 @@ export class AdjustmentLimitByBucketType extends Sheet {
       let bulkRequestToSend = new BulkOperationRequest();
       const guid = crypto.randomUUID();
       bulkRequestToSend.Id = guid;
-      bulkRequestToSend.Headers = { 'UserId': '1' };
+      bulkRequestToSend.Headers = { 'UserId': environment.userid };
       bulkRequestToSend.Method = HttpMethod[HttpMethod.Put];
       bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_managementapi_url}TransactionLimits/BucketAdjustment`;
       bulkRequestToSend.Body = adjustmentlimitcollection;

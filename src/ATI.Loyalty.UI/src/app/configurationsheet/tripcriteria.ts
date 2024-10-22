@@ -50,7 +50,7 @@ export class TripCriteria extends Sheet {
         const guid = crypto.randomUUID();
         let r = new BulkOperationRequest();
         r.Id = guid;
-        r.Headers = { 'UserId': '1' };
+        r.Headers = { 'UserId': environment.userid };
         r.Method = HttpMethod[HttpMethod.Post];
         r.Url = `${environment.web_api_url}${environment.web_backendeapi_url}TripCriteria`;
         r.Body = this.getTripCriteriaBody(filterSecondOrderData[index].Data[index1], guid);
