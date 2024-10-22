@@ -75,8 +75,8 @@ export class TripPropertyGroups extends Sheet {
       Description: data['Description'],
       Active: data['Active'],
       propertyGroupsProperties: this.IsEmptyData(data['Corp Props']) ? null : this.getGroupProperties(data), 
-      CreatedBy: 'oladmin',
-      UpdatedBy: 'oladmin',
+      CreatedBy: environment.loggedinusername,
+      UpdatedBy: environment.loggedinusername,
       IsAutoConfig: true,
       Extensions: [{ "name": "UniqueIdentifier", "value": guid }]
     }

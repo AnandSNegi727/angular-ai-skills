@@ -94,7 +94,16 @@ export class InitializerService {
         let permission = getallResponse.Result.UserFunctions.find((x: any) => x.FunctionName === Configuiconstant.VIEWAUTOCONFIGURATION)
         if (permission != undefined) {
           console.log(environment);
-          environment.userid = getallResponse.Result.UserId;
+          environment.userid = getallResponse.Result.UserId;          
+          if(this.authService.user!=null)
+          {
+            let profilename=this.authService.user.profile.name;
+            if(profilename!=undefined)
+            {             
+              environment.loggedinusername=profilename;
+            }
+          }     
+          
           environment.isAutoConfigAllowed = true;
         }
       }

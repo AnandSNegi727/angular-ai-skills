@@ -5,7 +5,7 @@
 
 // const mock = '/mock';
 // const baseUrl = '/user-access-control/api/v1/';
-import { UserManagerSettings, WebStorageStateStore } from 'oidc-client';
+import { UserManager, UserManagerSettings, WebStorageStateStore } from 'oidc-client';
 const OIDC_CLIENT_SETTINGS: UserManagerSettings = {
     authority: 'https://olty-dev16-rhel.dev.local/identityserver',
     client_id: 'loyalty.ui.client',
@@ -37,8 +37,8 @@ export const environment = {
   web_managementapi_url:'/loyalty.bucketmanagementapi/api/v1/',
   propertyCode:'MC',
   userid:1,//Default
-  isAutoConfigAllowed:false
-
+  isAutoConfigAllowed:false,
+  loggedinusername:'oladmin'
 };
 
 /*
