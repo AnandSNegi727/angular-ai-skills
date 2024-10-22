@@ -13,7 +13,7 @@ export class Outlettypesheet extends Sheet {
         let v1 = new BulkOperationRequest();
         const guid = crypto.randomUUID();
         v1.Id = guid;
-        v1.Headers = { 'UserId': '1' };
+        v1.Headers = { 'UserId': environment.userid };
         v1.Method = filterOrderFirstData[index].Data[index1].Id == undefined || filterOrderFirstData[index].Data[index1].Id === '' ? HttpMethod[HttpMethod.Post] : HttpMethod[HttpMethod.Put];
         let urlextension: string = '';
         if (filterOrderFirstData[index].Data[index1].Id !== undefined) {

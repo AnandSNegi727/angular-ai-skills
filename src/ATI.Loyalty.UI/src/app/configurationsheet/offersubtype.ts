@@ -31,7 +31,7 @@ export class Offersubtype extends Sheet {
       let v1 = new BulkOperationRequest();
 
       v1.Id = crypto.randomUUID();
-      v1.Headers = { 'UserId': '1' };
+      v1.Headers = { 'UserId': environment.userid };
       v1.Method = HttpMethod[HttpMethod.Patch];
       v1.Url =`${environment.web_api_url}${environment.web_marketingapi_url}offertype/offersubtype`;
       v1.Body = offertTypeCollection;

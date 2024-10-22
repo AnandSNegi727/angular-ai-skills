@@ -31,7 +31,7 @@ export class ConfigureDuplicateCriteria extends Sheet {
 
             const guid = crypto.randomUUID();
             bulkRequestToSend.Id = guid;
-            bulkRequestToSend.Headers = { 'UserId': '1' };
+            bulkRequestToSend.Headers = { 'UserId': environment.userid };
             bulkRequestToSend.Method = HttpMethod[HttpMethod.Patch];
             bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}MetaData/UpdateEnrollmentDuplicateCriteria`;
             bulkRequestToSend.Body = request;

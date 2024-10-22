@@ -56,7 +56,7 @@ export class Compitemsheet extends Sheet {
     if (compitemcollection.length > 0) {
       let v1 = new BulkOperationRequest();
       v1.Id = crypto.randomUUID();
-      v1.Headers = { 'UserId': '1' };
+      v1.Headers = { 'UserId': environment.userid };
       v1.Method = HttpMethod[HttpMethod.Patch];
       v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Comp`
       v1.Body = compitemcollection;

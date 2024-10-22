@@ -15,7 +15,7 @@ export class ManageTripDefinition extends Sheet{
         let v1 = new BulkOperationRequest();
         const guid = crypto.randomUUID();
         v1.Id = guid;
-        v1.Headers = { 'UserId': '1' };
+        v1.Headers = { 'UserId': environment.userid };
         let data = filterFirstOrderData[index].Data[index1];
         tripDefinition={
           "id": this.IsEmptyData(data.Id) ? 0 : data.Id,

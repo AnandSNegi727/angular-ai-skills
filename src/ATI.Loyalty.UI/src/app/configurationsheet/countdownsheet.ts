@@ -33,7 +33,7 @@ export class Countdownsheet extends Sheet {
         let v1 = new BulkOperationRequest();
         const guid = crypto.randomUUID();
         v1.Id = guid;
-        v1.Headers = { 'UserId': '1' };
+        v1.Headers = { 'UserId': environment.userid };
         v1.Method = filterSecondOrderData[index].Data[index1].Id !== undefined && filterSecondOrderData[index].Data[index1].Id.length!=0? HttpMethod[HttpMethod.Put]: HttpMethod[HttpMethod.Post];
         let urlextension: string = '';
         if (filterSecondOrderData[index].Data[index1].Id !== undefined && filterSecondOrderData[index].Data[index1].Id.length!=0) {

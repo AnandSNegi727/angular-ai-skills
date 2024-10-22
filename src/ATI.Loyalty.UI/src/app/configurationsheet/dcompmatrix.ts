@@ -13,7 +13,7 @@ export class Dcompmatrix extends Sheet {
         let v1 = new BulkOperationRequest();
         const guid = crypto.randomUUID();
         v1.Id = guid;
-        v1.Headers = { 'UserId': '1' };
+        v1.Headers = { 'UserId': environment.userid };
         v1.Method = HttpMethod[HttpMethod.Patch];
         let urlextension: string = '';
         if (filterSecondOrderData[index].Data[index1].Id !== undefined && filterSecondOrderData[index].Data[index1].Id.length != 0) {

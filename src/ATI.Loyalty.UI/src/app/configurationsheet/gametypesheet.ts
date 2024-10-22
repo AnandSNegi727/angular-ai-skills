@@ -30,7 +30,7 @@ export class GameTypeSheet extends Sheet {
         let v1 = new BulkOperationRequest();
         const guid = crypto.randomUUID();
         v1.Id = guid;
-        v1.Headers = { 'UserId': '1' };
+        v1.Headers = { 'UserId': environment.userid };
         v1.Method = filterFirstOrderData[index].Data[index1].Id !== undefined && filterFirstOrderData[index].Data[index1].Id.length != 0 ? HttpMethod[HttpMethod.Put] : HttpMethod[HttpMethod.Post];
         let urlextension: string = '';
         if (filterFirstOrderData[index].Data[index1].Id !== undefined && filterFirstOrderData[index].Data[index1].Id.length != 0) {

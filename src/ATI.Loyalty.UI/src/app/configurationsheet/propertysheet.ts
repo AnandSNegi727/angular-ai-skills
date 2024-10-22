@@ -35,7 +35,7 @@ export class Propertysheet extends Sheet {
         let v1 = new BulkOperationRequest();
         const guid = crypto.randomUUID();
         v1.Id = guid;
-        v1.Headers = { 'UserId': '1' };
+        v1.Headers = { 'UserId': environment.userid };
         v1.Method = filterOrderFirstData[index].Data[index1].Id == undefined || filterOrderFirstData[index].Data[index1].Id === '' ? HttpMethod[HttpMethod.Post] : HttpMethod[HttpMethod.Put];
         v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyInfo`;
         v1.Body = this.GetDataPropertyBody(filterOrderFirstData[index].Data[index1], guid);
