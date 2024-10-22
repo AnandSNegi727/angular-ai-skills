@@ -139,9 +139,9 @@ export class UpdateConfigurationComponent {
     const responsedata = this.httpClient.get('' + this.locationStrategy.getBaseHref() + 'assets/temptokenfile.json')
     const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
     let param: any = getallResponse;
-    environment.token = param.authtoken;
-    environment.web_api_url = param.singlednsname;
-    environment.propertyCode = param.propertyCode;
+    // environment.token = param.authtoken;
+    // environment.web_api_url = param.singlednsname;
+    // environment.propertyCode = param.propertyCode;
   }
   private SortConfigByOrderThenSheetName(): any[] | null {
     return this.confgiList.configurations.sort((a: any, b: any) => a.order - b.order).sort((a: any, b: any) => {

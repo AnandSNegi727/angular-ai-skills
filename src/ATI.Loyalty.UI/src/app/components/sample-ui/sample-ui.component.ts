@@ -63,19 +63,17 @@ export class SampleUiComponent {
 
 
     //if permision then ok else pop up will appear
-    if(this.authService.isAuthenticated())
-    {      
-      this.loggedinusername=this.authService.user?.profile.name    
-    }
-    else
-    {      
+    if(!environment.isAutoConfigAllowed || !this.authService.isAuthenticated())
+    { 
+      this.loggedinusername=this.authService.user?.profile.name     
       const dialogConfig = new MatDialogConfig();
       dialogConfig.disableClose = true;
-      this.dialog.open(PermissionDialogComponent)
-      this.authService.signout();
+      this.dialog.open(PermissionDialogComponent,dialogConfig)    
     }
-    
-
+    else
+    { 
+      this.loggedinusername=this.authService.user?.profile.name   
+    }
   }
 
 
@@ -176,7 +174,7 @@ export class SampleUiComponent {
     let param: any = getallResponse;
     //environment.token = param.authtoken
     //environment.web_api_url = param.singlednsname
-    environment.propertyCode = param.propertyCode
+    //environment.propertyCode = param.propertyCode
   }
 
   private SortConfigByOrderThenSheetName(): any[] | null {
