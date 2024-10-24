@@ -1,32 +1,39 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, Pipe, ViewChild } from '@angular/core';
+
+import xmlFormat from 'xml-formatter';
+
 @Component({
   selector: 'app-compslip',
   templateUrl: './compslip.component.html',
   styleUrls: ['./compslip.component.css']
 })
 export class CompslipComponent implements OnInit {
+paperselectchange() {
+this.width=Number(this.selectedValue.split('x')[0])
+this.height=Number(this.selectedValue.split('x')[1])
+}
   @ViewChild('canvas') canvas: ElementRef;
 
   height: number = 400;
   width: number = 500;
   DocNumber: any;
+  selectedValue: string='500x400'//Default
 
   @Input()
   compSlipTemplate: string;
 
   @Output()
   compslipremoved: EventEmitter<boolean> =
-    new EventEmitter<boolean>(); 
-
-  
+    new EventEmitter<boolean>();   
   ngOnInit(): void {
-    this.DocNumber = this.compSlipTemplate;
+    
+    this.DocNumber = xmlFormat(this.compSlipTemplate);
     this.previewcompslip();
   }
   closecompslippreview() {
     this.compslipremoved
       .emit(false);
-  }
+  } 
   previewcompslip() {
     let domParser = new DOMParser();
     let xmldoc = domParser.parseFromString(this.DocNumber, "text/xml")    
