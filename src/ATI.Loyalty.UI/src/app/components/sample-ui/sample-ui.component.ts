@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { IFileUploadConfig } from '@aristocrat/components/molecules/file-uploader';
 import { ExcelService } from 'src/app/services/excel.service';
 import { lastValueFrom } from 'rxjs';
@@ -8,7 +8,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import * as jsonConfigListData from 'src/assets/configurationlist.json'
 import * as jsonfiluploadConfigData from 'src/assets/fileuploadconfig.json'
-import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dropdown';
+import { IDropdownConfig } from '@aristocrat/components/atoms/dropdown';
 import { Configuiconstant } from 'src/app/shared/constants/Configuiconstant';
 import { LocationStrategy } from '@angular/common';
 import { environment } from 'src/environments/environment';
@@ -19,6 +19,7 @@ import { BreakpointObserver, Breakpoints, MediaMatcher } from '@angular/cdk/layo
 import { AuthService } from '@aristocrat/components/auth';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { PermissionDialogComponent } from 'src/app/shared-components/permission-dialog/permission-dialog.component';
+import { CompslipComponent } from '../compslip/compslip.component';
 
 @Component({
   selector: 'app-sample-ui',
@@ -26,6 +27,13 @@ import { PermissionDialogComponent } from 'src/app/shared-components/permission-
   styleUrls: ['./sample-ui.component.css']
 })
 export class SampleUiComponent {
+closecompslippreview() {
+  this.child.closecompslippreview()
+}
+  @ViewChild(CompslipComponent) child!: CompslipComponent;
+previewcompslip() {
+  this.child.previewcompslip(); 
+}
 
   htmlstring: string = ''
   showcompslip: boolean = false;
