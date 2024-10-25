@@ -846,7 +846,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         var systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
                         var autoConfigurl = systemSettingDal.GetSettingByName("AutoConfig.Address");
 
-                        menuBuilder.Append($"<a href='{autoConfigurl} class='nav-link' title='{childMenuToolTip}' target='_blank'>");
+                        menuBuilder.Append($"<a href='{autoConfigurl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
                         menuBuilder.Append($"<p>{childMenuName}</p> </a>");
                     }
                     else
