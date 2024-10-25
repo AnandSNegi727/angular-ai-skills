@@ -11,6 +11,7 @@ using System;
 using System.IdentityModel.Tokens.Jwt;
 using System.Threading.Tasks;
 using System.Configuration;
+using System.Web;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -94,6 +95,10 @@ namespace ATI.Loyalty.WebApp
                 if (auth != null && auth.Properties.Dictionary.TryGetValue("id_token", out idToken))
                 {
                     notification.ProtocolMessage.IdTokenHint = idToken;
+                }
+                else
+                {
+                    HttpContext.Current.GetOwinContext().Authentication.Challenge();
                 }
             }
         }
