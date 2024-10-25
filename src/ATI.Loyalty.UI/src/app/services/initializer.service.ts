@@ -24,6 +24,7 @@ export class InitializerService {
 
   async authenticate() {
     try {
+      environment.isAutoConfigAllowed=true;
       this.storage.prefix = environment.appPrefix;
       const hostname = window.location.origin;
 
