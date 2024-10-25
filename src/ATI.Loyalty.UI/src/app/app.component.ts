@@ -10,13 +10,7 @@ import { environment } from 'src/environments/environment';
 export class AppComponent {
   title = 'ATI.Loyalty.UI';
   apiUrl: string = 'Comp'
-  constructor(private authService: AuthService, private route: ActivatedRoute) {
-    if (authService.isAuthenticated()) {
-      this.route.queryParams.subscribe(params => {           
-        environment.propertyCode = params['propertycode'] == undefined ? 'MC' : params['propertycode'];                        
-      });    
-
-    }
+  constructor(private authService: AuthService, private route: ActivatedRoute) {    
   }
 
   ngOnInIt() {
