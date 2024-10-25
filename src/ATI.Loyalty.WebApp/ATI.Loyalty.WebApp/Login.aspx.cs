@@ -8,6 +8,7 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utils;
+using BUSINESS.DAL;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -1289,7 +1290,7 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 //get the user domain, since we don't get the domain from IDS in the claims so splitting it using email.
-                var domain = result.Identity.Claims.Where(x => x.Type == "email").FirstOrDefault()?.ToString().Split('@')?[1];
+                var domain = result.Identity.Claims.Where(x => x.Type == "email").FirstOrDefault()?.ToString().Split('@')?[1];                
 
                 var accessTokenClaim = result.Properties.Dictionary
                 .FirstOrDefault(x => x.Key == "access_token");
@@ -1298,6 +1299,14 @@ namespace ATI.Loyalty.WebApp
                     var accessToken = accessTokenClaim.Value;
                 }
                 string username = result.Identity.Claims.Where(x => x.Type == "name").FirstOrDefault()?.Value.ToString();
+
+                if (string.IsNullOrWhiteSpace(domain))
+                {
+                    LoginManager objLoginManager = new LoginManager();
+                    UserLoginDataStore details = objLoginManager.GetLoginDetails(null, username);
+                    domain = details.Domain;
+                }                
+
                 SetCookies();
                 GetUsers(username, result.Identity.Claims, domain);
             }
