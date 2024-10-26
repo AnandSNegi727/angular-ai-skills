@@ -1,23 +1,39 @@
 <div>
-  <mat-form-field class="example-full-width" appearance="fill">
-    <mat-label>Paper size width in px</mat-label>    
-    <input matInput maxlength="5" placeholder="Ex. 500" [(ngModel)]="width">
-  </mat-form-field>
-  &nbsp;
-  <mat-form-field class="example-full-width" appearance="fill">
-    <mat-label>Paper size height in px</mat-label>
-    <input matInput maxlength="5" placeholder="Ex. 400" [(ngModel)]="height">
-  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="example-full-width">
+    <mat-label>Paper size</mat-label>
+    <mat-select disableOptionCentering panelClass="myPanelClass" [(ngModel)]="selectedValue" (selectionChange)="paperselectchange() ">
+      <mat-option value="500x400">500x400</mat-option>
+      <mat-option value="2550x3300">2550x3300</mat-option>
+    </mat-select>
+</mat-form-field>
+&nbsp;
+<mat-form-field appearance="fill" class="example-full-width">
+  <mat-label>Width in px</mat-label>    
+  <input matInput maxlength="5" placeholder="Ex. 500" [(ngModel)]="width">
+</mat-form-field>
+&nbsp;
+<mat-form-field appearance="fill" class="example-full-width" >
+  <mat-label>Height in px</mat-label>
+  <input matInput maxlength="5" placeholder="Ex. 400" [(ngModel)]="height">
+</mat-form-field>
+
+
+
 </div>
 <div style="text-align: center;">
-  <div style="overflow: auto; width: 100%; height: 45vh;  border:1px solid #d3d3d3;  display: block;">
+  <div style="overflow: auto; width: 100%; height: 35vh;  border:1px solid #d3d3d3;  display: block;">
     <canvas id="myCanvas"></canvas>
   </div>
-  <div style="display: flex; flex-direction: column;margin-top: 2%;">
-    <textarea placeholder="Paste Comp Slip template" cols="78" rows="6" [(ngModel)]="DocNumber"
-      style="flex-grow: 1;"></textarea>
+  <div class="comment">
+    <textarea class="textinput" placeholder="Paste Comp Slip template" [(ngModel)]="DocNumber"></textarea>
   </div>
-  <div style="text-align: center; margin-top: 2%;">
+
+  <div align="left" style="font-size: smaller;">
+    <i> Note: After the final preview, please copy and paste this content into the Excel file for database upload.</i>
+  </div>
+
+  <div style="text-align: center; margin-top: 2%; display: none;">
     <table style="width: 100%;">
       <tr>
         <td style="width: 50%; text-align: right;">

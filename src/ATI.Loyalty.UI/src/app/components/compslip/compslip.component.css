@@ -20,7 +20,7 @@
 }
 
 .example-full-width {
-  width: 40%;
+  width: 32%;
 }
 
 
@@ -30,4 +30,27 @@
   padding:2px 5px;
   background:#ccc;
   cursor: pointer;
+}
+.atcontrol {
+  width: 40%;
+  padding-left: 0%;
+}
+
+.myPanelClass{
+  margin-top: 30px !important; 
+  margin-left: 20px !important;  
+}
+
+.comment-text-area {
+  float: left;
+  width: 100%;
+  height: auto;  
+}
+
+.textinput {
+  float: left;
+  width: 100%;
+  height: 25vh;
+  border: 1px solid grey;
+  margin-top: 2%;
 }
