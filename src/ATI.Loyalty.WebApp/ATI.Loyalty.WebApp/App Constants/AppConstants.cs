@@ -69,6 +69,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         internal const string STOP_PARENT_METHOD = "StopParent();";
         internal const string ISCREDIT_OR_LIMITED = "IsCreditOrLimited";
         internal const string MatchPhonePattern = @"^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$";
+        public const string IDToken_key = "idToken";
         #endregion
 
         #region Player Enrollment

@@ -1,6 +1,7 @@
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Data.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.NetworkSubnet;
 using ATI.Loyalty.WebApp.App_Constants;
@@ -1287,6 +1288,7 @@ namespace ATI.Loyalty.WebApp
                     var idToken = idTokenClaim.Value;
                     var handler = new JwtSecurityTokenHandler();
                     var token = handler.ReadJwtToken(idToken);
+                    CacheHelper.CacheManager.Set(AppConstants.IDToken_key, idToken, shouldExpire: true);
                 }
 
                 //get the user domain, since we don't get the domain from IDS in the claims so splitting it using email.
