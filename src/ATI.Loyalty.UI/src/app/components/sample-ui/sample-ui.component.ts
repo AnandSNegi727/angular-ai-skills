@@ -76,6 +76,7 @@ previewcompslip() {
       this.loggedinusername=this.authService.user?.profile.name     
       const dialogConfig = new MatDialogConfig();
       dialogConfig.disableClose = true;
+       dialogConfig.width='35%'
       this.dialog.open(PermissionDialogComponent,dialogConfig)    
     }
     else
