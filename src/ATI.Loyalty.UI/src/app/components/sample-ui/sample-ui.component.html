@@ -41,13 +41,12 @@
       <mat-toolbar color="primary" class="example-toolbar">
         <h1 class="example-app-name">Auto Configuration</h1>      
         <span class="example-spacer"></span>
-        <at-button type="raised" color="primary" class="button-right" id="btnlogout"  [matMenuTriggerFor]="menu">
-          <mat-icon>person</mat-icon>
-          {{loggedinusername}}
-        </at-button>
-        <mat-menu #menu="matMenu">
-          <button (click)="logOutIDS()" mat-menu-item><mat-icon>exit_to_app</mat-icon>Logout</button>          
-        </mat-menu>
+
+        <mat-icon>person</mat-icon>
+        <mat-label style="font-size:medium; font-weight: lighter; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; " >         
+          {{loggedinusername}}                    
+        </mat-label>
+   
       </mat-toolbar>
       <div class="content-container">
         <div class="column desk-column">
