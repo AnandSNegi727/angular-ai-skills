@@ -582,4 +582,16 @@
   <data name="ToDateCanNotBeDisabledFutureDate" xml:space="preserve">
     <value>To Date cannot be greater or equal to disabled Date.</value>
   </data>
+  <data name="LastPlayFromDate" xml:space="preserve">
+    <value>Last Play From Date</value>
+  </data>
+  <data name="LastPlayFromTime" xml:space="preserve">
+    <value>Last Play From Time</value>
+  </data>
+  <data name="LastPlayToDate" xml:space="preserve">
+    <value>Last Play To Date</value>
+  </data>
+  <data name="LastPlayToTime" xml:space="preserve">
+    <value>Last Play To Time</value>
+  </data>
 </root>
