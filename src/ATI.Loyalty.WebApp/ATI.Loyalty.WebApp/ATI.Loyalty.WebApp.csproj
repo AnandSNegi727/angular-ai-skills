@@ -1048,6 +1048,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="UserControls\App_LocalResources\uc_RedemptionTransactionPopup.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_PlayerDashBoardDetails.resx" />
     <None Include="packages.config" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />

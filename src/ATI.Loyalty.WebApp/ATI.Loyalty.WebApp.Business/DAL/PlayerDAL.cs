@@ -17,6 +17,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
+using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -2886,6 +2887,43 @@ namespace ATI.Loyalty.WebApp.Business
 
             return kioskUrl;
         }
+        public List<PlayerBucketExpiration> GetPlayerBucketExpirationDetails(long playerId)
+        {
+            List<PlayerBucketExpiration> playerBucketExpirationList = new List<PlayerBucketExpiration>();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database database = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            DbCommand dbCommand = database.GetStoredProcCommand("EB.usp_BucketBalanceExpiry_sel");
+            database.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
+
+            try
+            {
+                using (IDataReader dataReader = database.ExecuteReader(dbCommand))
+                {
+                    while (dataReader.Read())
+                    {
+                        playerBucketExpirationList.Add(new PlayerBucketExpiration()
+                        {
+                            BucketViewName = DataParser.GetSafeString(dataReader, "BucketViewName", string.Empty),
+                            ExpirationDateTime = dataReader.IsDBNull(dataReader.GetOrdinal("ExpirationDateTime"))
+                        ? (DateTimeOffset?)null
+                        : (DateTimeOffset)dataReader.GetValue(dataReader.GetOrdinal("ExpirationDateTime")),
+                            ExpiredAmount = dataReader["ExpiredAmount"].ToString()
+                            //DataParser.GetSafeString(dataReader, "ExpiredAmount", string.Empty)
+                        });
+                    }
+
+                    playerBucketExpirationList = playerBucketExpirationList.OrderByDescending(x => x.ExpirationDateTime).ToList();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("Error occurred while fetching bucket expiration details.", this.GetType().Name, ex.Message);
+                throw; // Consider logging more details, like the stack trace.
+            }
+
+            return playerBucketExpirationList;
+        }
+
 
     }
 }

@@ -423,6 +423,7 @@
     <Compile Include="ManageEarnedExchangeEntity.cs" />
     <Compile Include="ManageExternalCampaignResult.cs" />
     <Compile Include="EVTMasterEventSearchCriteria.cs" />
+    <Compile Include="PlayerBucketExpiration.cs" />
     <Compile Include="PlayerFlag.cs" />
     <Compile Include="SearchOffer.cs" />
     <Compile Include="MasterOffer.cs" />

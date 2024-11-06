@@ -261,6 +261,7 @@
                                                         <asp:Button ID="btnPinLock" OnClick="btnPinLock_Click" Text="BP" CssClass="btn btn-sm playerFlagBP" Visible="false" runat="server" ToolTip="<%$ Resources: BadPin  %>" />
                                                         <asp:Button ID="btnMr" runat="server" CssClass="btn btn-sm playerFlagMR" OnClick="btnMR_Click" Text="MR" ToolTip="<%$ Resources: MergeError  %>" />
                                                         <asp:Button ID="btnMA" runat="server" CssClass="btn btn-sm playerFlagMA" OnClick="btnMA_Click" Text="MA" ToolTip="<%$ Resources: MobileAccount  %>" Visible="false" />
+                                                        <asp:Button ID="btnBE" runat ="server" CssClass="btn btn-sm playerFlagBE" OnClick="btnShowBucketExpiration_Click" Text="BE" ToolTip="<%$ Resources: BucketBalanceExpiration  %>" Visible="false" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -1653,6 +1654,57 @@
 </div>
 
 
+
+<div id="divBucketExpirationModelPopup" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content" style="width: 700px !important">
+            <div class="modal-header bg-info">
+                <h4 class="modal-title"><%= Localize("BucketExpirationDetails") %></h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <asp:UpdatePanel runat="server" ID="UpdatePaneBucketExpiration" UpdateMode="Conditional">
+                <ContentTemplate>
+                    <div class="modal-body scroll-y-auto" style="height: 350px;">
+                        <div class="row table-responsive p-0 gridview">
+                            <asp:Repeater ID="repeaterBucketExpiration" runat="server">
+                                <HeaderTemplate>
+                                    <table style="width: 100%; table-layout: fixed;" class="table table-head-fixed text-nowrap">
+                                        <tr>
+                                            <th><%= Localize("BucketViewName") %></th>
+                                            <th><%= Localize("ExpirationDate") %></th>
+                                            <th><%= Localize("ExpiredAmount") %></th>
+                                        </tr>
+                                </HeaderTemplate>
+
+                                <ItemTemplate>
+                                    <tr>
+                                        <td>
+                                            <asp:Label runat="server" ID="lblBucketViewName" Text='<%# Eval("BucketViewName") %>' CssClass="text-left" />
+                                        </td>
+                                        <td>
+                                            <asp:Label runat="server" ID="lblExpirationDateTime" Text='<%# Eval("ExpirationDateTime", "{0:MM/dd/yyyy hh:mm tt}") %>' CssClass="text-left" />
+                                        </td>
+                                        <td>
+                                            <asp:Label runat="server" ID="lblExpiredAmount" Text='<%# Eval("ExpiredAmount") %>' CssClass="text-left" />
+                                        </td>
+                                    </tr>
+                                </ItemTemplate>
+
+                                <FooterTemplate>
+                                    </table>
+                                </FooterTemplate>
+                            </asp:Repeater>
+                        </div>
+                    </div>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+        </div>
+    </div>
+</div>
+
+
 <div id="mask">
 </div>
 <table border="1" style="background-color: White; border: 0px; display: none;" cellspacing="0" cellpadding="0">
@@ -2083,6 +2135,12 @@
         $("#warn-modal-default .modal-body").html(title);
         $("#warn-modal-default").modal({ backdrop: 'static', keyboard: false });
     }
+
+function showBucketExpirationModelPopup(title) {
+    $("#divBucketExpirationModelPopup .modal-title").html(title);
+    $("#divBucketExpirationModelPopup").modal({ backdrop: 'static', keyboard: false });
+}
+
     function showPlayerGroupsModelPopup(title) {
         $("#divPlayerGroupsModelPopup .modal-title").html(title);
         $("#divPlayerGroupsModelPopup").modal({ backdrop: 'static', keyboard: false });

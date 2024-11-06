@@ -271,5 +271,7 @@ namespace BUSINESS.Interfaces
         /// <returns></returns>
         List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool isActive);
         int GetActivePlayersInGroup(int groupMasterId);
+        List<PlayerBucketExpiration> GetPlayerBucketExpirationDetails(long playerId);
+
     }
 }

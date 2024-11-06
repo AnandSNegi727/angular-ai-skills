@@ -800,6 +800,11 @@ namespace ATI.Loyalty.WebApp.Business
         {
             return _playerDal.GetActivePlayersInGroup(groupMasterId);
         }
+
+        public List<PlayerBucketExpiration> GetPlayerBucketExpirationDetails(long playerId)
+        {
+            return _playerDal.GetPlayerBucketExpirationDetails(playerId);
+        }
         #endregion
     }
 }
