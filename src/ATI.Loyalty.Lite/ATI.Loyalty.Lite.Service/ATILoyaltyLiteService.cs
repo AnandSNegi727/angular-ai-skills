@@ -65,6 +65,7 @@ using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
 using UnityContainer = ATI.Loyalty.Common.Container.Unity;
 using ATI.Loyalty.Common.Data2.Helper;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.Lite.Service
 {

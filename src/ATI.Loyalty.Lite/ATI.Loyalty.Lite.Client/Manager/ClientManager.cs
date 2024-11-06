@@ -51,7 +51,7 @@ using ATI.EAPI.Entities.Verification;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.Filter.Group;
 using GroupsAndRewards = ATI.Loyalty.Models.BO.GroupsAndRewards;
-using ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyMFBalanceListResponse;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.Lite.Client.Manager
 {
@@ -1348,7 +1348,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
         public static List<PlayerGroupParticipationFlags> PlayerGroupParticipationFlags { get; set; } = new List<PlayerGroupParticipationFlags>();
 
-        public static List<BucketBalanceExpiration> BucketBalanceExpirationList { get; set; } = new List<BucketBalanceExpiration>();
+        public static List<ATI.Loyalty.Models.BO.Balance.BucketBalanceExpiration> BucketBalanceExpirationList { get; set; } = new List<ATI.Loyalty.Models.BO.Balance.BucketBalanceExpiration>();
 
         #region " Contact Verification "
 

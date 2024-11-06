@@ -52,7 +52,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 foreach (var bucketbalExpiration in ClientManager.BucketBalanceExpirationList)
                 {
-                    var bvInfo = bucketViewInfo.Where(x => x.DisplayName.Equals(bucketbalExpiration.BucketViewName, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                    var bvInfo = bucketViewInfo.Where(x => x.DisplayName.Equals(bucketbalExpiration.BucketViewDisplayName, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
 
                     var primaryBucketId = bvInfo.BucketInfo.FirstOrDefault(x => x.IsPrimaryBucket).Id;
 

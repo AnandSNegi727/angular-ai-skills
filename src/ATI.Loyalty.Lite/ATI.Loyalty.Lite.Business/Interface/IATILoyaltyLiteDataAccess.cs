@@ -13,6 +13,7 @@ using System.Data;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using DomainInfo = ATI.Loyalty.Lite.Entity.DomainInfo;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.Lite.Business.Interface
 {
