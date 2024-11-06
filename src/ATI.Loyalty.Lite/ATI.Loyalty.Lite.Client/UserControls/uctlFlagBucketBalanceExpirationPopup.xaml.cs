@@ -58,7 +58,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     bucketInfoDetail = bucketInfoCollection.FirstOrDefault(b => b.ID == primaryBucketId);
 
-                    bucketbalExpiration.ExpiredAmount = FormatUtility.GetFormattedAmount(bucketInfoDetail.CurrencySymbol, 
+                    bucketbalExpiration.ExpiredAmount = FormatUtility.GetFormattedAmount(bucketInfoDetail.CurrencySymbol,
+                                                        string.IsNullOrWhiteSpace(bucketInfoDetail.CurrencySymbol)? Convert.ToDecimal(bucketbalExpiration.ExpiredAmount):
                                                         Convert.ToDecimal(bucketbalExpiration.ExpiredAmount.Replace(bucketInfoDetail.CurrencySymbol, string.Empty)),
                                                         bucketInfoDetail.DataPrecision);
                 }
