@@ -492,6 +492,7 @@ namespace ATI.Loyalty.Lite.Business.Interface
         bool CheckTempAddressFlag(long PlayerID);
         DataSet GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory);
         (long, decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID);
+        List<BucketBalanceExpiration> GetBucketBalanceExpirationByPlayerId(long playerid);
 
     }
 }

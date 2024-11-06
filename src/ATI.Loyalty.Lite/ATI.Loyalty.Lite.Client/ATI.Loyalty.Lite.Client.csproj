@@ -524,6 +524,9 @@
     <Compile Include="UserControls\uctlEventTicketPickUp.xaml.cs">
       <DependentUpon>uctlEventTicketPickUp.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\uctlFlagBucketBalanceExpirationPopup.xaml.cs">
+      <DependentUpon>uctlFlagBucketBalanceExpirationPopup.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\uctlFlagMobileAccountPopUp.xaml.cs">
       <DependentUpon>uctlFlagMobileAccountPopUp.xaml</DependentUpon>
     </Compile>
@@ -1003,6 +1006,10 @@
     <Page Include="UserControls\uctlEventTicketPickUp.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlFlagBucketBalanceExpirationPopup.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\uctlFlagMobileAccountPopUp.xaml">
       <Generator>MSBuild:Compile</Generator>

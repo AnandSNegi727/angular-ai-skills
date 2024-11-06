@@ -11299,6 +11299,26 @@ namespace ATI.Loyalty.Lite.Service
             return (output, amount);
         }
 
+        public List<BucketBalanceExpiration> GetBucketBalanceExpirationByPlayerId(long playerId)
+        {
+            List<BucketBalanceExpiration> objInfo = new List<BucketBalanceExpiration>();
+
+            try
+            {
+                objInfo = _dataAccessLayer.GetBucketBalanceExpirationByPlayerId(playerId);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return objInfo;            
+        }
 
         #endregion
     }

@@ -1,0 +1,83 @@
+﻿<UserControl x:Class="ATI.Loyalty.Lite.Client.UserControls.UctlFlagBucketBalanceExpiration"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
+      xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800" Loaded="UserControl_Loaded" Width="Auto" Height="Auto">
+
+    <Grid Name="PlayerGroupGFlagGrid">
+        <Grid  x:Name="ModalPopUpHolderInner" Width="auto"  Height="auto">
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="Auto"/>
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="DialogPanel" Width="520" Height="400" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Background="#FFD0D0D0" Grid.Column="1" Margin="20,37,30,0" Grid.RowSpan="3">
+                <StackPanel Height="440" >
+                    <StackPanel>
+                        <Grid Background="{DynamicResource TitleBackGroundColor}">
+                            <TextBlock x:Name="DialogTitleLabel" Margin="10,0,0,0" FontSize="14" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White"><Run Text="Bucket Balance Expiration"/></TextBlock>
+                            <Button x:Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click"  Grid.Column="1" Style="{StaticResource CloseButtonStyle}"/>
+                        </Grid>
+                    </StackPanel>
+                    <DataGrid AutoGenerateColumns="False" Height="350" HorizontalAlignment="Center" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled" 
+                                  Margin="0,10,5,0" Name="BucketBalanceExpiration" VerticalAlignment="Top" Width="500" VirtualizingStackPanel.VirtualizationMode="Standard" CanUserAddRows="False" SelectionUnit="Cell" 
+                                  RowHeaderWidth="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Bucket" Binding="{Binding Path=BucketViewName}" Width="200" IsReadOnly="True">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="Background"  Value="#FF424242" />
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding Path=BucketViewName}" />
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Expiration Date/Time" Binding="{Binding Path=ExpirationDateTime,StringFormat='MM/dd/yyyy hh:mm tt'}" Width="200" IsReadOnly="True" >
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="Background"  Value="#FF424242" />
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>                                        
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding Path=ExpirationDateTime,StringFormat='MM/dd/yyyy hh:mm tt'}" />
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
+                            </DataGridTextColumn>                            
+                            <DataGridTextColumn Header="Amount" Binding="{Binding Path=ExpiredAmount}" Width="120" IsReadOnly="True">
+                                <DataGridTextColumn.HeaderStyle>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="Background"  Value="#FF424242" />
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </Style>
+                                </DataGridTextColumn.HeaderStyle>
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding Path=ExpiredAmount}" />
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
