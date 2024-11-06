@@ -1348,6 +1348,8 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
         public static List<PlayerGroupParticipationFlags> PlayerGroupParticipationFlags { get; set; } = new List<PlayerGroupParticipationFlags>();
 
+        public static List<BucketBalanceExpiration> BucketBalanceExpirationList { get; set; } = new List<BucketBalanceExpiration>();
+
         #region " Contact Verification "
 
         public static List<PlayerAddress> PlayerAddresses { get; set; } = new List<PlayerAddress>();
@@ -11492,6 +11494,20 @@ namespace ATI.Loyalty.Lite.Client.Manager
             catch (Exception ex)
             {
                 logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerGroupParticipationFlags :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        public List<BucketBalanceExpiration> GetBucketBalanceExpirationByPlayerId(long playerId)
+        {
+            List<BucketBalanceExpiration> result = new List<BucketBalanceExpiration>();
+            try
+            {
+                result = ATILoyaltyLiteService.GetBucketBalanceExpirationByPlayerId(playerId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetBucketBalanceExpirationByPlayerId :: " + ex.ToString());
             }
             return result;
         }

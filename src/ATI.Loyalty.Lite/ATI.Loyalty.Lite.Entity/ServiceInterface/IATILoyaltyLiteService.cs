@@ -3208,6 +3208,8 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 
         [OperationContract]
         (long, decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID);
+        [OperationContract]
+        List<BucketBalanceExpiration> GetBucketBalanceExpirationByPlayerId(long playerId);
 
     }
 }

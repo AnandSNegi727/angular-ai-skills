@@ -290,6 +290,7 @@
     <Compile Include="ATIScreenDef.cs" />
     <Compile Include="BucketAward.cs" />
     <Compile Include="BucketAwardBalance.cs" />
+    <Compile Include="BucketBalanceExpiration.cs" />
     <Compile Include="BucketConversion.cs" />
     <Compile Include="BucketDisplayName.cs" />
     <Compile Include="CashBackEarning.cs" />

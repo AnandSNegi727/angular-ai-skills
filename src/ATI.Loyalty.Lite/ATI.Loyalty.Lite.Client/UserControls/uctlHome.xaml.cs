@@ -589,6 +589,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         LoyaltyConfiguration _kioskManager;
 
         private List<PlayerGroupParticipationFlags> _participationFlags = new List<PlayerGroupParticipationFlags>();
+
+        private List<BucketBalanceExpiration> _bucketbalanceExpiration = new List<BucketBalanceExpiration>();
+
         /// <summary>
         /// Initializes a new instance of the <see cref="UctlHome"/> class.
         /// </summary>
@@ -2720,6 +2723,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 btnGr.Visibility = _participationFlags.Any(x => x.IsRedeemer.HasValue && x.IsRedeemer.Value) ? Visibility.Visible : Visibility.Collapsed;
                 btnGe.Visibility = _participationFlags.Any(x => x.IsEarner.HasValue && x.IsEarner.Value) ? Visibility.Visible : Visibility.Collapsed;
 
+                _bucketbalanceExpiration = _clientManager.GetBucketBalanceExpirationByPlayerId(PlayerID);
+                btnBE.Visibility = _bucketbalanceExpiration.Any()? Visibility.Visible : Visibility.Collapsed;               
+
 
                 if (isFirstSearch)
                 {
@@ -3975,6 +3981,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             ClientManager.PlayerGroupParticipationFlags = _participationFlags.Where(x => x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value).ToList();
             Show_UserControl(UIHelper.PlayerGroupsFlagTypePopup);
+        }
+        private void BE_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            ClientManager.BucketBalanceExpirationList = _bucketbalanceExpiration;
+            Show_UserControl(UIHelper.BucketBalanceExpiration);
         }
         private void GR_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
