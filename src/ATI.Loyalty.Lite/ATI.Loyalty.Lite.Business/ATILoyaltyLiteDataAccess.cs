@@ -43,6 +43,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -19801,7 +19802,7 @@ namespace ATI.Loyalty.Lite.Business
                         BucketBalanceExpiration objpr = new BucketBalanceExpiration();                                                                    
 
                         objpr.ExpirationDateTime = TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(DBUtil.Parse<DateTimeOffset>(reader["ExpirationDateTime"], DateTimeOffset.MinValue).UtcDateTime), TimeZoneInfo.Local);                         
-                        objpr.BucketViewName = DBUtil.Parse<string>(reader["BucketViewName"], string.Empty);
+                        objpr.BucketViewDisplayName = DBUtil.Parse<string>(reader["BucketViewName"], string.Empty);
                         objpr.ExpiredAmount = DBUtil.Parse<decimal>(reader["ExpiredAmount"], 0).ToString();
                         propList.Add(objpr);
                     }

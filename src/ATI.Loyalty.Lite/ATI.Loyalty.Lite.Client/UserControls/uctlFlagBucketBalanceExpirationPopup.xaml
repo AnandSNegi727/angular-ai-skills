@@ -32,7 +32,7 @@
                                   Margin="0,10,5,0" Name="BucketBalanceExpiration" VerticalAlignment="Top" Width="500" VirtualizingStackPanel.VirtualizationMode="Standard" CanUserAddRows="False" SelectionUnit="Cell" 
                                   RowHeaderWidth="0">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Bucket" Binding="{Binding Path=BucketViewName}" Width="200" IsReadOnly="True">
+                            <DataGridTextColumn Header="Bucket" Binding="{Binding Path=BucketViewDisplayName}" Width="200" IsReadOnly="True">
                                 <DataGridTextColumn.HeaderStyle>
                                     <Style TargetType="ContentControl">
                                         <Setter Property="Background"  Value="#FF424242" />
@@ -42,7 +42,7 @@
                                 </DataGridTextColumn.HeaderStyle>
                                 <DataGridTextColumn.CellStyle>
                                     <Style TargetType="DataGridCell">
-                                        <Setter Property="ToolTip" Value="{Binding Path=BucketViewName}" />
+                                        <Setter Property="ToolTip" Value="{Binding Path=BucketViewDisplayName}" />
                                     </Style>
                                 </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>

@@ -32,6 +32,7 @@ using ATI.Loyalty.Common.Shared.Enum;
 using ScreenScrapingDLL.Class;
 using static ATI.Loyalty.Lite.Client.Manager.ClientManager;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
