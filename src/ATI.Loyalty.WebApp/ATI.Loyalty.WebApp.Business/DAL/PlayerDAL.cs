@@ -2888,7 +2888,7 @@ namespace ATI.Loyalty.WebApp.Business
 
             return kioskUrl;
         }
-        public List<BucketBalanceExpiration> GetPlayerBucketExpirationDetails(long playerId)
+        public List<BucketBalanceExpiration> GetPlayerBucketExpirationDetails(long playerId, TimeZoneInfo timeZoneInfo)
         {
             List<BucketBalanceExpiration> playerBucketExpirationList = new List<BucketBalanceExpiration>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -2906,8 +2906,11 @@ namespace ATI.Loyalty.WebApp.Business
                         {
                             BucketViewDisplayName = DataParser.GetSafeString(dataReader, "BucketViewName", string.Empty),
                             ExpirationDateTime = dataReader.IsDBNull(dataReader.GetOrdinal("ExpirationDateTime"))
-                                                ? DateTime.MinValue
-                                                : ((DateTimeOffset)dataReader.GetValue(dataReader.GetOrdinal("ExpirationDateTime"))).UtcDateTime,
+                                ? DateTime.MinValue
+                                : TimeZoneInfo.ConvertTimeFromUtc(
+                                      ((DateTimeOffset)dataReader.GetValue(dataReader.GetOrdinal("ExpirationDateTime"))).UtcDateTime,
+                                      timeZoneInfo
+                                  ),
                             ExpiredAmount = dataReader["ExpiredAmount"].ToString()
                         });
                     }
@@ -2918,11 +2921,11 @@ namespace ATI.Loyalty.WebApp.Business
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("Error occurred while fetching bucket expiration details.", this.GetType().Name, ex.Message);
-                throw; // Consider logging more details, like the stack trace.
             }
 
             return playerBucketExpirationList;
         }
+
 
 
     }

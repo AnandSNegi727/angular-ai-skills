@@ -801,9 +801,9 @@ namespace ATI.Loyalty.WebApp.Business
         {
             return _playerDal.GetActivePlayersInGroup(groupMasterId);
         }
-        public List<BucketBalanceExpiration> GetPlayerBucketExpirationDetails(long playerId)
+        public List<BucketBalanceExpiration> GetPlayerBucketExpirationDetails(long playerId, TimeZoneInfo timeZoneInfo)
         {
-            return _playerDal.GetPlayerBucketExpirationDetails(playerId);
+            return _playerDal.GetPlayerBucketExpirationDetails(playerId, timeZoneInfo);
         }
         #endregion
     }

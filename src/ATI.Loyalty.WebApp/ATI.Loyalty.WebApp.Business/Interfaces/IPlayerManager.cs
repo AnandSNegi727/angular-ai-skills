@@ -29,7 +29,7 @@ namespace BUSINESS.Interfaces
         DataSet AddRemoveDeaceasedFlag(long playerId,bool isPlayerDeceased, string userId);
 
         List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool isActive);
-        List<BucketBalanceExpiration> GetPlayerBucketExpirationDetails(long playerId);
+        List<BucketBalanceExpiration> GetPlayerBucketExpirationDetails(long playerId, TimeZoneInfo timeZoneInfo);
 
     }
 }

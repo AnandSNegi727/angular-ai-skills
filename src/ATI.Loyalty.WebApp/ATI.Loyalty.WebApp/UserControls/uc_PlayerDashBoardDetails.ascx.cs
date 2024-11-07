@@ -1185,7 +1185,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                     DateTime todaysDate = DateTime.Now;
                     DateTime.TryParseExact(todaysDate.ToString(GlobalConstants.MM_DD_YYYY_DateFormat), GlobalConstants.MM_DD_YYYY_DateFormat, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out todaysDate);
                     playerGroupFlags = objPlayerManager.GetPlayerGroupParticipationFlags(playerID, todaysDate, true);
-                    playerBucketExpirationInfo = objPlayerManager.GetPlayerBucketExpirationDetails(playerID);
+                    TimeZoneInfo timeZone = null;
+                    if (base.Session[Time_Zone] != null)
+                    {
+                        timeZone = TimeZoneInfo.FindSystemTimeZoneById(base.Session[Time_Zone].ToString());
+                    }
+                    playerBucketExpirationInfo = objPlayerManager.GetPlayerBucketExpirationDetails(playerID, timeZone);
 
                     if (playerBucketExpirationInfo.Count > 0)
                     {
