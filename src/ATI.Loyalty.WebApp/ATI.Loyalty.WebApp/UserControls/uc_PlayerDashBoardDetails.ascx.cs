@@ -1381,31 +1381,37 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
         protected void btnShowBucketExpiration_Click(object sender, EventArgs e)
         {
-            var bucketViewInfo = playerBucketExpirationInfo.ToList();
-            BucketInfo bucketInfoDetail = null;
-            foreach (var bucketBalExpiration in bucketViewInfo)
+            try
             {
-                var bucketInfo = BucketViewCollection.Where(x=>x.DisplayName.Equals(bucketBalExpiration.BucketViewDisplayName, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
-                var primaryBucketId = bucketInfo.BucketInfo.FirstOrDefault(x => x.IsPrimaryBucket).Id;
-                bucketInfoDetail = _bucketInfoCollection.FirstOrDefault(b => b.ID == primaryBucketId);
+                BucketInfo bucketInfoDetail = null;
+                foreach (var bucketBalExpiration in playerBucketExpirationInfo)
+                {
+                    var bucketInfo = BucketViewCollection.Where(x => x.DisplayName.Equals(bucketBalExpiration.BucketViewDisplayName, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                    var primaryBucketId = bucketInfo.BucketInfo.FirstOrDefault(x => x.IsPrimaryBucket).Id;
+                    bucketInfoDetail = _bucketInfoCollection.FirstOrDefault(b => b.ID == primaryBucketId);
 
-                bucketBalExpiration.ExpiredAmount = FormatUtility.GetFormattedAmount(
-                bucketInfoDetail.CurrencySymbol ?? string.Empty,
-                Convert.ToDecimal(
-                    !string.IsNullOrEmpty(bucketInfoDetail.CurrencySymbol)
-                        ? bucketBalExpiration.ExpiredAmount.Replace(bucketInfoDetail.CurrencySymbol, string.Empty)
-                        : bucketBalExpiration.ExpiredAmount),
-                bucketInfoDetail.DataPrecision);
+                    bucketBalExpiration.ExpiredAmount = FormatUtility.GetFormattedAmount(
+                    bucketInfoDetail.CurrencySymbol ?? string.Empty,
+                    Convert.ToDecimal(
+                        !string.IsNullOrEmpty(bucketInfoDetail.CurrencySymbol)
+                            ? bucketBalExpiration.ExpiredAmount.Replace(bucketInfoDetail.CurrencySymbol, string.Empty)
+                            : bucketBalExpiration.ExpiredAmount),
+                    bucketInfoDetail.DataPrecision);
 
 
+                }
+                repeaterBucketExpiration.DataSource = playerBucketExpirationInfo;
+                repeaterBucketExpiration.DataBind();
+
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "showBucketExpirationModelPopup",
+                    "showBucketExpirationModelPopup('" + Localize("BucketExpirationDetails") + "');", true);
+
+                UpdatePaneBucketExpiration.Update();
             }
-            repeaterBucketExpiration.DataSource = playerBucketExpirationInfo.ToList();
-            repeaterBucketExpiration.DataBind();
-
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "showBucketExpirationModelPopup",
-                "showBucketExpirationModelPopup('" + Localize("BucketExpirationDetails") + "');", true);
-
-            UpdatePaneBucketExpiration.Update();
+            catch (Exception ex)
+            {
+                LoggingManager.WriteInfo("An error occurred in btnShowBucketExpiration_Click: " + ex.Message);
+            }
         }
 
         protected void btnGf_Click(object sender, EventArgs e)
