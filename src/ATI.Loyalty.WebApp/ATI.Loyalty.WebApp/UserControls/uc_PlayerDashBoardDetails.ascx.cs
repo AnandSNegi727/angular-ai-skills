@@ -49,6 +49,7 @@ using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using Ati.Buckets.Models.BO.Transactions;
 using PlayerFrozenBucket = Entity.PlayerFrozenBucket;
 using Ati.Buckets.Models.BO.BucketStore;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -437,10 +438,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             set => ViewState["playerGroupFlags"] = value;
         }
 
-        private List<PlayerBucketExpiration> playerBucketExpirationInfo
+        private List<BucketBalanceExpiration> playerBucketExpirationInfo
         {
             get => (ViewState["playerBucketExpirationInfo"] != null)
-                    ? (List<PlayerBucketExpiration>)ViewState["playerBucketExpirationInfo"]
+                    ? (List<BucketBalanceExpiration>)ViewState["playerBucketExpirationInfo"]
                     : null;
             set => ViewState["playerBucketExpirationInfo"] = value;
         }
@@ -1379,7 +1380,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             BucketInfo bucketInfoDetail = null;
             foreach (var bucketBalExpiration in bucketViewInfo)
             {
-                var bucketInfo = BucketViewCollection.Where(x=>x.DisplayName.Equals(bucketBalExpiration.BucketViewName, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                var bucketInfo = BucketViewCollection.Where(x=>x.DisplayName.Equals(bucketBalExpiration.BucketViewDisplayName, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
                 var primaryBucketId = bucketInfo.BucketInfo.FirstOrDefault(x => x.IsPrimaryBucket).Id;
                 bucketInfoDetail = _bucketInfoCollection.FirstOrDefault(b => b.ID == primaryBucketId);
 

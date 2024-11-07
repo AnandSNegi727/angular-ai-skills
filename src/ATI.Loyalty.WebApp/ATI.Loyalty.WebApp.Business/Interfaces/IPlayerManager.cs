@@ -1,3 +1,4 @@
+using ATI.Loyalty.Models.BO.Balance;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.WebApp.Entity;
 using System;
@@ -28,7 +29,7 @@ namespace BUSINESS.Interfaces
         DataSet AddRemoveDeaceasedFlag(long playerId,bool isPlayerDeceased, string userId);
 
         List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool isActive);
-        List<PlayerBucketExpiration> GetPlayerBucketExpirationDetails(long playerId);
+        List<BucketBalanceExpiration> GetPlayerBucketExpirationDetails(long playerId);
 
     }
 }

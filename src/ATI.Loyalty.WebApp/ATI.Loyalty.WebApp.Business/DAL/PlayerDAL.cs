@@ -4,6 +4,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Balance;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.WebApp.Entity;
@@ -2887,9 +2888,9 @@ namespace ATI.Loyalty.WebApp.Business
 
             return kioskUrl;
         }
-        public List<PlayerBucketExpiration> GetPlayerBucketExpirationDetails(long playerId)
+        public List<BucketBalanceExpiration> GetPlayerBucketExpirationDetails(long playerId)
         {
-            List<PlayerBucketExpiration> playerBucketExpirationList = new List<PlayerBucketExpiration>();
+            List<BucketBalanceExpiration> playerBucketExpirationList = new List<BucketBalanceExpiration>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database database = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = database.GetStoredProcCommand("EB.usp_BucketBalanceExpiry_sel");
@@ -2901,14 +2902,13 @@ namespace ATI.Loyalty.WebApp.Business
                 {
                     while (dataReader.Read())
                     {
-                        playerBucketExpirationList.Add(new PlayerBucketExpiration()
+                        playerBucketExpirationList.Add(new BucketBalanceExpiration()
                         {
-                            BucketViewName = DataParser.GetSafeString(dataReader, "BucketViewName", string.Empty),
+                            BucketViewDisplayName = DataParser.GetSafeString(dataReader, "BucketViewName", string.Empty),
                             ExpirationDateTime = dataReader.IsDBNull(dataReader.GetOrdinal("ExpirationDateTime"))
-                        ? (DateTimeOffset?)null
-                        : (DateTimeOffset)dataReader.GetValue(dataReader.GetOrdinal("ExpirationDateTime")),
+                                                ? DateTime.MinValue
+                                                : ((DateTimeOffset)dataReader.GetValue(dataReader.GetOrdinal("ExpirationDateTime"))).UtcDateTime,
                             ExpiredAmount = dataReader["ExpiredAmount"].ToString()
-                            //DataParser.GetSafeString(dataReader, "ExpiredAmount", string.Empty)
                         });
                     }
 

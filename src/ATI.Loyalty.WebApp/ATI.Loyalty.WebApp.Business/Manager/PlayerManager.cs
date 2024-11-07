@@ -16,6 +16,7 @@ using BusinessObjects =  Ati.Buckets.Models.BO;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.Common.Shared;
 using Property = Entity.Property;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -800,8 +801,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             return _playerDal.GetActivePlayersInGroup(groupMasterId);
         }
-
-        public List<PlayerBucketExpiration> GetPlayerBucketExpirationDetails(long playerId)
+        public List<BucketBalanceExpiration> GetPlayerBucketExpirationDetails(long playerId)
         {
             return _playerDal.GetPlayerBucketExpirationDetails(playerId);
         }

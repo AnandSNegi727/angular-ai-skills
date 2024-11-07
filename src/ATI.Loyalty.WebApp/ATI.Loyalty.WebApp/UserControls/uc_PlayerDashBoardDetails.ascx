@@ -1681,7 +1681,7 @@
                                 <ItemTemplate>
                                     <tr>
                                         <td>
-                                            <asp:Label runat="server" ID="lblBucketViewName" Text='<%# Eval("BucketViewName") %>' CssClass="text-left" />
+                                            <asp:Label runat="server" ID="lblBucketViewName" Text='<%# Eval("BucketViewDisplayName") %>' CssClass="text-left" />
                                         </td>
                                         <td>
                                             <asp:Label runat="server" ID="lblExpirationDateTime" Text='<%# Eval("ExpirationDateTime", "{0:MM/dd/yyyy hh:mm tt}") %>' CssClass="text-left" />
