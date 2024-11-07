@@ -291,4 +291,19 @@
   <data name="WalletAccount" xml:space="preserve">
     <value>Wallet</value>
   </data>
+  <data name="BucketBalanceExpiration" xml:space="preserve">
+    <value>Bucket Balance Expiration</value>
+  </data>
+  <data name="BucketViewName" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="ExpirationDate" xml:space="preserve">
+    <value>Expiration Date/Time</value>
+  </data>
+  <data name="ExpiredAmount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="BucketExpirationDetails" xml:space="preserve">
+    <value>Bucket Balance Expiration</value>
+  </data>
 </root>

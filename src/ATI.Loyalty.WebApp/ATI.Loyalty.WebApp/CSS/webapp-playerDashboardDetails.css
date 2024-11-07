@@ -308,6 +308,10 @@ input.playerFlag
     background-color: #aed6f1;
     color: #000000 !important;
 }
+
+.playerFlagBE {
+    background-color: #7a1f3d;
+}
 /* Player Flag Transaction Archiving*/
 .playerFlagTA {
     background-color: #b16d58;
