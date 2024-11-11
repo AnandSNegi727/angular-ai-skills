@@ -52,6 +52,7 @@ using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.Filter.Group;
 using GroupsAndRewards = ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.Models.BO.Balance;
+using System.ServiceModel.Channels;
 
 namespace ATI.Loyalty.Lite.Client.Manager
 {
@@ -142,6 +143,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// Not Applicable
         /// </summary>
         private const string NOT_APPLICABLE = "N/A";
+        private const string PLAYERIDENTIFICATIONID = "PlayerIdentificationID";
 
         private const string YES = "Y";
         #endregion
@@ -8057,7 +8059,8 @@ namespace ATI.Loyalty.Lite.Client.Manager
                             IsSelfExclusion = DBUtil.Parse<bool>(row[GlobalConstants.IS_SELF_EXCLUSION], false),
                             HasDapPlan = (DBUtil.Parse<bool>(row[GlobalConstants.IS_DAP]) || DBUtil.Parse<bool>(row[GlobalConstants.IS_SELF_EXCLUSION])) ? true : false,
                             Status = CommonMethods.GetAccountStatusString(row),
-                            PlayerID = DBUtil.Parse<Int64>(row[GlobalConstants.PLAYER_ID_CONST])
+                            PlayerID = DBUtil.Parse<Int64>(row[GlobalConstants.PLAYER_ID_CONST]),
+                            PlayerIdentificationID = DBUtil.Parse<Int64>(row[PLAYERIDENTIFICATIONID])
                         });
                     }
                 }
