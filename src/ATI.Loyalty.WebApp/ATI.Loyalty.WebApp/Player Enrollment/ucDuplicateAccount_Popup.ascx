@@ -81,7 +81,10 @@
                     <ig:BoundDataField DataFieldName="TierName" Key="TierName" Header-Text="TierName"
                          Width="70">
                         <Header Text="<%$Resources:Global, TierName %>" CssClass="grid-header header"></Header>
-                    </ig:BoundDataField>    
+                    </ig:BoundDataField>
+                    <ig:BoundDataField DataFieldName="PlayerIdentificationID" Key="PlayerIdentificationID" Header-Text="PlayerIdentity" Width="70">
+                        <Header Text="<%$Resources:Global, PlayerIdentity %>" CssClass="grid-header header"></Header>
+                    </ig:BoundDataField>
                     <ig:BoundDataField DataFieldName="HasDapPlan" Key="HasDapPlan" Hidden="true" HtmlEncode="false">                                          
                     </ig:BoundDataField>
                     <ig:BoundDataField DataFieldName="Match" Key="Match" Header-Text="Match" Width="80">
