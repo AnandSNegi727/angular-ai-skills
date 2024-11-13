@@ -32,7 +32,7 @@ export class AdtRangeName extends Sheet {
   private GetADTRangeGroupData(data: any, guildid: string, bulkData: any[]) {
     let configdetailData: any[] = [];
     let adtrangeNameList = bulkData.find(e => e.SheetName === Configuiconstant.ADTRANGENAMESHEETNAME);   
-    if (this.IsEmptyData(data['Id'])) {
+    if (this.IsEmptyData(data['ADTRangeGroupID'])) {
       adtrangeNameList.Data.forEach((x: any) => {
         if (x['ADT Range Group'] == data['ADT Range Group']) {
           configdetailData.push({
@@ -47,9 +47,9 @@ export class AdtRangeName extends Sheet {
         }
       })
     }
-    if (!(this.IsEmptyData(data['Id']))) {
+    if (!(this.IsEmptyData(data['ADTRangeGroupID']))) {
       adtrangeNameList.Data.forEach((x: any) => {
-        if (x['ADTRangeGroupID'] == data['Id']) {
+        if (x['ADTRangeGroupID'] == data['ADTRangeGroupID']) {
           configdetailData.push({
             ADTLevelID: this.IsEmptyData(x['Id']) ? 0 : x['Id'],
             ADTLevelName: x['ADT Range Name'],
@@ -75,7 +75,7 @@ export class AdtRangeName extends Sheet {
     }
 
     let result: any = {
-      ADTRangeGroupID: this.IsEmptyData(data['Id']) ? 0 : data['Id'],
+      ADTRangeGroupID: this.IsEmptyData(data['ADTRangeGroupID']) ? 0 : data['ADTRangeGroupID'],
       ADTRangeGroupName: data['ADT Range Group'],
       ADTLevels: configdetailData,
       UserID: '1',
