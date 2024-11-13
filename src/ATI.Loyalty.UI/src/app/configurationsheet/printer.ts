@@ -39,8 +39,7 @@ export class Printer extends Sheet {
       v1.Id = guid;
       v1.Headers = { 'UserId': environment.userid };
       v1.Method = HttpMethod[HttpMethod.Post];
-      v1.Url = 'https://localhost:60770/api/v1/Printer'
-      //`${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
+      v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
       v1.Body = printerAddRequestBody
       bulkRequest.Requests.push(v1);
     }

@@ -88,11 +88,9 @@ export class InitializerService {
       const responsedata = this.externalservice.GetUserGroupData(urlname);
       const getallResponse: any = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
 
-      if (getallResponse != undefined) {
-        console.log(getallResponse);
+      if (getallResponse != undefined) {        
         let permission = getallResponse.Result.UserFunctions.find((x: any) => x.FunctionName === Configuiconstant.VIEWAUTOCONFIGURATION)
-        if (permission != undefined) {
-          console.log(environment);
+        if (permission != undefined) {          
           environment.userid = getallResponse.Result.UserId;          
           if(this.authService.user!=null)
           {
