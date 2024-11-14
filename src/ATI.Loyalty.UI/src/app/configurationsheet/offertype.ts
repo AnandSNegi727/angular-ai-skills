@@ -27,16 +27,15 @@ export class Offertype extends Sheet {
         }
       }
 
-
-      let v1 = new BulkOperationRequest();
-
-      v1.Id = crypto.randomUUID();
-      v1.Headers = { 'UserId': environment.userid };
-      v1.Method = HttpMethod[HttpMethod.Patch];
-      v1.Url =`${environment.web_api_url}${environment.web_marketingapi_url}offertype`;
-      v1.Body = offertTypeCollection;
-      bulkRequest.Requests.push(v1);
-
+      if (offertTypeCollection.length > 0) {
+        let v1 = new BulkOperationRequest();
+        v1.Id = crypto.randomUUID();
+        v1.Headers = { 'UserId': environment.userid };
+        v1.Method = HttpMethod[HttpMethod.Patch];
+        v1.Url = `${environment.web_api_url}${environment.web_marketingapi_url}offertype`;
+        v1.Body = offertTypeCollection;
+        bulkRequest.Requests.push(v1);
+      }
     }
     AddBlankRow(worksheet: Worksheet, datajson: any): void {
         worksheet.addRows(datajson);

@@ -37,14 +37,16 @@ export class Outletpaymentmethod extends Sheet {
       }
     }
 
-     let v1 = new BulkOperationRequest();
+    if (paymentoutletcollection.length > 0) {
+      let v1 = new BulkOperationRequest();
       const guid = crypto.randomUUID();
       v1.Id = guid;
       v1.Headers = { 'UserId': environment.userid };
       v1.Method = HttpMethod[HttpMethod.Patch];
-      v1.Url =`${environment.web_api_url}${environment.web_propertyeapi_url}paymentmethod/bulk`;
-      v1.Body =paymentoutletcollection
+      v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}paymentmethod/bulk`;
+      v1.Body = paymentoutletcollection
       bulkRequest.Requests.push(v1);
+    }
   }
 
   override AddBlankRow(worksheet: Worksheet, datajson: any): void {
