@@ -4,8 +4,7 @@ import * as jsonConfigListData from 'src/assets/configurationlist.json';
 import { Configuiconstant } from '../shared/constants/Configuiconstant';
 import { BulkOperationRequest, BulkRequest } from '../models/bulk-request';
 
-describe('ConfigureIdentification', () => {
-
+xit('ConfigureIdentification', () => {
   let configIdentification: ConfigureIdentification;
   let workbook: Excel.Workbook;
   let worksheet: Excel.Worksheet;

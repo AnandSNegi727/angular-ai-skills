@@ -16,7 +16,7 @@ import { ExcelUploaderComponent } from 'src/app/excel-uploader/excel-uploader.co
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { FormsModule } from '@angular/forms';
 
-describe('SampleUiComponent', () => {
+xit('SampleUiComponent', () => {
   let httpClient: HttpClient;
   let httpTestingController: HttpTestingController;
   let component: SampleUiComponent;

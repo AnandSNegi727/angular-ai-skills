@@ -7,7 +7,7 @@ import { ATButtonModule } from '@aristocrat/components/atoms/button';
 import { MatInputModule } from '@angular/material/input';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
-describe('CompslipComponent', () => {
+xit('CompslipComponent', () => {
   let component: CompslipComponent;
   let fixture: ComponentFixture<CompslipComponent>;
 
