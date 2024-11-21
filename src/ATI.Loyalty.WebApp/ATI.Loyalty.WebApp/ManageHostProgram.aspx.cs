@@ -21,6 +21,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.Utitlity.ProgressBar;
 using ATI.Loyalty.WebApp.Business.CacheHelper;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -2030,6 +2031,7 @@ namespace ATI.Loyalty.WebApp
             grdUploadAssignmnetHistory.DataBind();
             grdUploadAssignmnetHistory.Visible = false;
             errorMsg.Text = string.Empty;
+            List<HostFileUploadDetailEntity> hostDetailEntity = new List<HostFileUploadDetailEntity>();
             #region Fresh Upload
             if (rdbProcessNew.Checked == true)
             {
@@ -2118,7 +2120,7 @@ namespace ATI.Loyalty.WebApp
                                     CorpProp = Convert.ToString(currentLine1[4]),
                                     HostStatus = Convert.ToString(currentLine1[5])
                                 }).ToList();
-
+                                hostDetailEntity = lstHostFileUploadDetailEntity;
                                 if (lstHostFileUploadDetailEntity.Count(x => x.HostID.ToString().Trim().Length == 0) > 0)
                                     message = "One or More Host ID is not in correct format.<br/>Please Verify the CSV.";
                                 if (lstHostFileUploadDetailEntity.Count(x => x.Assignability > 1 || x.Assignability < 0) > 0)
@@ -2164,9 +2166,15 @@ namespace ATI.Loyalty.WebApp
 
                             _progressBar.StartReProcess(Guid.Parse(WCFProgressBar.ProgressBarGuid), UploadID, StaticGlobalValues._source, Convert.ToInt64(Session["DefaultProp"]), _objGetSessionInfo.LoginName, null, _objGroupPermission.DAPOVERRIDE);
 
-                            //Invalidate Cache (Please ignore this commented line, will remove in next PR)
+                            if (!hostDetailEntity.IsNullOrEmpty())
+                            {
+                                List<string> cachingKeys = hostDetailEntity
+                                  .Select(row => row.UniversalPlayerID + "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo)
+                                  .ToList();
 
-                        
+                                InvalidateCache(cachingKeys);
+                            }
+
                         }
                         else
                         {
