@@ -1088,24 +1088,12 @@ namespace ATI.Loyalty.WebApp
         }
         private List<ActiveDirectoryGroupInfo> GetActiveDirectoryGroupsFromOAuth(IEnumerable<System.Security.Claims.Claim> claims, string domain)
         {
-            LoginManager objLoginManager = new LoginManager();
-            ConfigDetailsManager objConfigDetailManager = new ConfigDetailsManager();
-
-            ADConfigSettingsInfo objConfigDetails = objLoginManager.getADSettingsDetails(domain);
-            GroupPrefix = objConfigDetails.ADGroupFilter;
 
             List<ActiveDirectoryGroupInfo> lstActiveDirectoryGroups = new List<ActiveDirectoryGroupInfo>();
             var idClaims = claims.Where(x => x.Type == "role")?.Select(x => x.Value);
-            //below is the same logic to get the group names from AD in earlier version.
             foreach (string groupNameFromClaims in idClaims)
             {
-                GroupPrefixes.ForEach(delegate (string X)
-                {
-                    if ((X.StartsWith("*") && groupNameFromClaims.EndsWith(X.Replace("*", ""), StringComparison.CurrentCultureIgnoreCase)) || (X.EndsWith("*") && groupNameFromClaims.StartsWith(X.Replace("*", ""), StringComparison.CurrentCultureIgnoreCase)) || (X.StartsWith("*") && X.EndsWith("*")))
-                    {
-                        lstActiveDirectoryGroups.Add(new ActiveDirectoryGroupInfo { GroupName = groupNameFromClaims });
-                    }
-                });
+                lstActiveDirectoryGroups.Add(new ActiveDirectoryGroupInfo { GroupName = groupNameFromClaims });
             }
             return lstActiveDirectoryGroups;
         }
@@ -1291,8 +1279,8 @@ namespace ATI.Loyalty.WebApp
                     CacheHelper.CacheManager.Set(AppConstants.IDToken_key, idToken, shouldExpire: true);
                 }
 
-                //get the user domain, since we don't get the domain from IDS in the claims so splitting it using email.
-                var domain = result.Identity.Claims.Where(x => x.Type == "email").FirstOrDefault()?.ToString().Split('@')?[1];                
+                //This code is not yet checked-in because IDS changes for sending below claim needs to be fixed.
+                var domain = result.Identity.Claims.Where(x => x.Type == "domain_name").FirstOrDefault()?.Value;
 
                 var accessTokenClaim = result.Properties.Dictionary
                 .FirstOrDefault(x => x.Key == "access_token");
