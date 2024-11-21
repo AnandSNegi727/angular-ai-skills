@@ -20,6 +20,7 @@ using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.Utitlity.ProgressBar;
+using ATI.Loyalty.WebApp.Business.CacheHelper;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -835,6 +836,11 @@ namespace ATI.Loyalty.WebApp
             {
                 saved = _playerHostDAL.PlayerHost_Update(playerHostId, playerId, Convert.ToInt64(ddlPlayerType.SelectedValue), false, _objGetSessionInfo.LoginName);
             }
+
+            InvalidateCache(new List<string>
+                                    {
+                                        lblPlayerUnvID.Text.Trim() + "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo
+                                    });
             return saved;
         }
 
@@ -894,6 +900,11 @@ namespace ATI.Loyalty.WebApp
                 lblPlayerMessage.ForeColor = saved < 0 ? Color.Red : Color.Green;
                 BindPlayerHostList(Convert.ToInt64(hidPlayerID.Value));
                 BindUnassignedHost();
+
+                InvalidateCache(new List<string>
+                                    {
+                                        lblPlayerUnvID.Text.Trim() + "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo
+                                    });
             }
         }
 
@@ -2153,6 +2164,9 @@ namespace ATI.Loyalty.WebApp
 
                             _progressBar.StartReProcess(Guid.Parse(WCFProgressBar.ProgressBarGuid), UploadID, StaticGlobalValues._source, Convert.ToInt64(Session["DefaultProp"]), _objGetSessionInfo.LoginName, null, _objGroupPermission.DAPOVERRIDE);
 
+                            //Invalidate Cache (Please ignore this commented line, will remove in next PR)
+
+                        
                         }
                         else
                         {
@@ -2354,6 +2368,15 @@ namespace ATI.Loyalty.WebApp
                             {
                                 lblPrimaryHostUpload.Text = SUCCESS_PROCESSED_MESSAGE;
                                 lblPrimaryHostUpload.ForeColor = Color.Green;
+
+                                if (dtPrimaryHosts != null && dtPrimaryHosts.Rows?.Count > 0)
+                                {
+                                    List<string> cachingKeys = dtPrimaryHosts.AsEnumerable()
+                                      .Select(row => row.Field<string>("UniversalPlayerId")+"-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo)
+                                      .ToList();
+                                    
+                                    InvalidateCache(cachingKeys);
+                                }
                             }
                         }
                         else
@@ -2607,6 +2630,19 @@ namespace ATI.Loyalty.WebApp
         protected void ddlPreviousAssignments_SelectedIndexChanged(object sender, EventArgs e)
         {
             hidPrevAssignedHostUploadID.Value = ddlPreviousAssignments.SelectedValue;
+        }
+
+        private void InvalidateCache(List<string> cacheKey)
+        {
+            //Invalidating Cache          
+            try
+            {
+                CachingHelper.InvalidatePlayerInfoCache(cacheKey);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog($"Invalidating cache - SyncPlayer for key {string.Join(",", cacheKey)}", GetType().Name, ex.Message);
+            }
         }
     }
 }
