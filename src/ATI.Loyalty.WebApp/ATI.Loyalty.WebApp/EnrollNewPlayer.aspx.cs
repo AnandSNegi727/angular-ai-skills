@@ -9,6 +9,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Rewards.DAL.Utilities;
 using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Business.CacheHelper;
 using ATI.Loyalty.WebApp.Business.DAL;
 using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.Common;
@@ -4986,6 +4987,7 @@ namespace ATI.Loyalty.WebApp
                                     UpdateContactInformationDAL.UpdateContactInfoSocial(newPreferredInfo);
                                     hdnSelectedPrefferedTypeId.Value = newPreferredInfo.SocialTypeID.ToString();
                                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlSocialType','rbtPreferred')", true);
+                                    InvalidateCache();
                                 }
                             }
 
@@ -5022,6 +5024,7 @@ namespace ATI.Loyalty.WebApp
                                     UpdateContactInformationDAL.UpdateContactInfoSMS(newPreferredInfo);
                                     hdnSelectedPrefferedTypeId.Value = newPreferredInfo.SmsTypeID.ToString();
                                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlSMSType','rbtPreferred')", true);
+                                    InvalidateCache();
                                 }
                             }
 
@@ -5045,6 +5048,22 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        private void InvalidateCache()
+        {
+            //Invalidating Cache
+            List<string> cacheKey = new List<string>
+                                    {
+                                        UniversalPlayerId.Trim() + "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo
+                                    };
+            try
+            {
+                CachingHelper.InvalidatePlayerInfoCache(cacheKey);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog($"Invalidating cache - SyncPlayer for key {string.Join(",", cacheKey)}", GetType().Name, ex.Message);
+            }
+        }
 
         /// <summary>
         /// Validates the identification.
