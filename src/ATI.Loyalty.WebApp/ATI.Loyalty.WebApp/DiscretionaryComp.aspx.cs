@@ -41,7 +41,7 @@ namespace ATI.Loyalty.WebApp
             get => (ViewState["AdtGroupRanges"] != null) ? (List<ADTGroup>)ViewState["AdtGroupRanges"] : new List<ADTGroup>();
             set => ViewState["AdtGroupRanges"] = value;
         }
-        enum RowIndex { No = 0, Delete = 7, AdtRangeId = 1, AdtRangeName = 2, AdtRangeDescription = 3, AdtMin = 4, AdtMax = 5, Active = 6 }
+        enum RowIndex { No = 0, Delete = 8, AdtRangeId = 1, AdtRangeName = 2, AdtRangeDescription = 3, AdtMin = 4, AdtMax = 5, Active = 6, Extensions = 7 }
         #endregion
 
         #region Page Load
@@ -576,6 +576,7 @@ namespace ATI.Loyalty.WebApp
                 //Hiding the ADTLevelId column & Active Column
                 e.Row.Cells[(int)RowIndex.AdtRangeId].Visible = false;
                 e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                e.Row.Cells[(int)RowIndex.Extensions].Visible = false;
 
                 e.Row.Cells[(int)RowIndex.Delete].Width = Unit.Percentage(5);
                 e.Row.Cells[(int)RowIndex.AdtRangeName].Width = Unit.Percentage(20);
@@ -594,6 +595,7 @@ namespace ATI.Loyalty.WebApp
                 //Hiding the ADTLevelId column & Active Column
                 e.Row.Cells[(int)RowIndex.AdtRangeId].Visible = false;
                 e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                e.Row.Cells[(int)RowIndex.Extensions].Visible = false;
 
                 e.Row.Cells[(int)RowIndex.Delete].Width = Unit.Percentage(5);
                 e.Row.Cells[(int)RowIndex.AdtRangeName].Width = Unit.Percentage(20);
@@ -606,6 +608,7 @@ namespace ATI.Loyalty.WebApp
                 //Hiding the ADTLevelId column & Active Column
                 e.Row.Cells[(int)RowIndex.AdtRangeId].Visible = false;
                 e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                e.Row.Cells[(int)RowIndex.Extensions].Visible = false;
 
                 e.Row.Cells[(int)RowIndex.Delete].Width = Unit.Percentage(5);
                 e.Row.Cells[(int)RowIndex.AdtRangeName].Width = Unit.Percentage(20);
