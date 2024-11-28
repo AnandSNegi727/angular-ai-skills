@@ -409,7 +409,7 @@ namespace ATI.Loyalty.WebApp
             //Invalidating Cache
             List<string> cacheKey = new List<string>
                                     {
-                                        Session["str_UniversalPlayerId"] != null ? Session["str_UniversalPlayerId"].ToString().Trim() :"" + "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo
+                                        Session["str_UniversalPlayerId"] != null ? Session["str_UniversalPlayerId"].ToString().Trim()+ "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo :""
                                     };
             try
             {
