@@ -60,20 +60,26 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 return;
             }
 
+            ClientManager.OverrideType = ClientManager.OverRideType.PinUpdate;
+            AuthorizationBox.Visibility = Visibility.Visible;            
+        }
+
+        private void AuthorizationBox_UserConfirmed()
+        {
             if (!string.IsNullOrEmpty(NewPinTextBox.Password) && !string.IsNullOrEmpty(VerifyPinTextBox.Password))
             {
                 ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
                 ClientManager clientManager = new ClientManager();
                 objPin = clientManager.GetPlayerPin(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), ClientManager.EncryptionKey);
-                if(!string.IsNullOrEmpty(objPin.Pin) && OldPinTextBox.Visibility == Visibility.Visible)
+                if (!string.IsNullOrEmpty(objPin.Pin) && OldPinTextBox.Visibility == Visibility.Visible)
                 {
-                    if(OldPinTextBox.Password != objPin.Pin && App.PinEntryMode == 2)
+                    if (OldPinTextBox.Password != objPin.Pin && App.PinEntryMode == 2)
                     {
                         txtError.Text = "Old PIN not valid, Cannot Process PIN Change";
                         #region Bad Pin Update
                         //update Bad Pin Count
                         objPin.BadPinCount++;
-                        clientManager.UpdateBadPinCount(objPin.PinID, ClientManager.objPlayerSearch.UniversalPlayerId, ClientManager.LogedInUser, objPin.BadPinCount, ClientManager.PropertyID,"Loyalty Lite", ClientManager.LogedInUser);
+                        clientManager.UpdateBadPinCount(objPin.PinID, ClientManager.objPlayerSearch.UniversalPlayerId, ClientManager.LogedInUser, objPin.BadPinCount, ClientManager.PropertyID, "Loyalty Lite", ClientManager.LogedInUser);
                         if (objPin.BadPinCount >= clientManager.getBadPinLimitValidate())
                         {
                             List<TypeInfo> lstTransType = clientManager.GetType("UNIVERSEPINUPDATE");
@@ -106,9 +112,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         else
                         {
 
-                            if(PinCreateUpdate(objPin))
+                            if (PinCreateUpdate(objPin))
                             {
-                                ClientManager.Message = "PIN Inserted Successfully";
+                                ClientManager.Message = "PIN Updated Successfully";
                                 App.PinStatus = "RESET PIN";
                                 UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                             }
@@ -120,8 +126,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                     }
                 }
-                
-                else if(string.IsNullOrEmpty(objPin.Pin) && objPin.PinID != 0 && OldPinTextBox.Visibility == Visibility.Visible)
+
+                else if (string.IsNullOrEmpty(objPin.Pin) && objPin.PinID != 0 && OldPinTextBox.Visibility == Visibility.Visible)
                 {
                     string validateMessage = ValidatePin();
                     if (!string.IsNullOrEmpty(validateMessage))
@@ -142,8 +148,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             ClientManager.Message = "The process did not complete successfully";
                             UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                         }
-                      
-                    }             
+
+                    }
                 }
                 else
                 {
@@ -155,7 +161,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        if(PinCreateUpdate(objPin))
+                        if (PinCreateUpdate(objPin))
                         {
                             ClientManager.Message = "PIN Inserted Successfully";
                             App.PinStatus = "RESET PIN";
@@ -165,11 +171,29 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             ClientManager.Message = "The process did not complete successfully";
                             UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                        }                                           }
-                }              
+                        }
+                    }
+                }
             }
         }
-
+        private void AuthorizationBox_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            try
+            {
+                if (AuthorizationBox.Visibility == Visibility.Visible)
+                {
+                    DialogPanel.IsEnabled = false;
+                }
+                else
+                {
+                    DialogPanel.IsEnabled = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlAddPlayerPin AuthorizationBox_IsVisibleChanged -->" + ex.Message);
+            }
+        }
         private bool PinCreateUpdate(ATI.Loyalty.PlayerPin.PlayerPin objPin)
         {
             bool result = true;
