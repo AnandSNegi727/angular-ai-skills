@@ -159,20 +159,21 @@
                 }
             }
         }
-
         function OnChange(Ctrl, evt) {
             evt = (evt) ? evt : window.event;
             var charCode = (evt.which) ? evt.which : evt.keyCode;
-
-            if ((charCode >= 48 && charCode <= 57) || (charCode >= 96 && charCode <= 105)) {
-                if (document.getElementById(Ctrl).value.length == 3 || document.getElementById(Ctrl).value.length == 6) {
-                    document.getElementById(Ctrl).value = document.getElementById(Ctrl).value + "-";
-                } else {
+            if ((!evt.shiftKey && charCode >= 48 && charCode <= 57) || (charCode >= 96 && charCode <= 105) || charCode == 8 || charCode == 9 || charCode == 46 || (!evt.shiftKey && charCode == 189) || charCode == 109
+                || (evt.ctrlKey && charCode == 65) || (evt.shiftKey && charCode==36)) {
+                if (charCode == 8 || (!evt.shiftKey && charCode == 189) || charCode == 109 || charCode == 46 || charCode == 9) { return true; }
+                else if (document.getElementById(Ctrl).value.length == 3 || document.getElementById(Ctrl).value.length == 6) {
+                    document.getElementById(Ctrl).value = document.getElementById(Ctrl).value + "-";                    
+                }
+                else {
                     return true;
                 }
             }
             else {
-                return true
+                return false;
             }
         }
         function SetScrollerPosition() {
@@ -453,7 +454,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                                         <div class="col-sm-9">
                                                             <div class="row">
                                                                 <div class="col-6">
-                                                                    <asp:TextBox runat="server" ID="txtSSN" Text="XXX-XX-XXXX" onkeydown="OnChange(this.id, event);"                                                                          
+                                                                    <asp:TextBox oncontextmenu="return false;" runat="server" ID="txtSSN" Text="XXX-XX-XXXX" onkeydown="return OnChange(this.id, event);"                                                                          
                                                                     onmouseup="OnMouseUp(this.id,'XXX-XX-XXXX');" onblur="OnBlur(this.id,'XXX-XX-XXXX');" 
                                                                         MaxLength="11" CssClass="W250 form-control form-control-sm"/>
                                                                     <span id ="spanOpenIcon" runat="server">

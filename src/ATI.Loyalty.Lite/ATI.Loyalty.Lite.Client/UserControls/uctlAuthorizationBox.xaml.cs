@@ -458,6 +458,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     AuthReasonCodeComboBox.DisplayMemberPath = REASON_DESCRIPTION;
                     AuthReasonCodeComboBox.SelectedValuePath = REASONCODE_ID;
                     break;
+                case ClientManager.OverRideType.PinUpdate:
+                    AuthReasonCodeComboBox.ItemsSource = App.ReasonCodePinUpdate;
+                    AuthReasonCodeComboBox.DisplayMemberPath = REASON_DESCRIPTION;
+                    AuthReasonCodeComboBox.SelectedValuePath = REASONCODE_ID;
+                    break;
                 default:
                     AuthReasonCodeComboBox.ItemsSource = null;
                     AuthReasonCodeComboBox.DisplayMemberPath = REASON_DESCRIPTION;

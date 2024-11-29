@@ -957,7 +957,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             var sms = stkpnlSMS.Children.OfType<uctlPlayerSMS>().ToList();
             var preferredPhone = sms.FirstOrDefault(t => t.HdnSMSPrimaryID == smsId).Preferred.IsChecked = true;
-        }       
+        }
         public void updatePreferredAddress(long addressId)
         {
             var address = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();
@@ -3032,7 +3032,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             txtSocialSecurity.IsEnabled = isSSNTextShouldBeEnabled;
             if (isSSNTextShouldBeEnabled)
             {
-                
+
                 if (ClientManager.EnrollmentMode == EditMode)
                 {
                     btnOpenSSN.Visibility = Visibility.Visible;
@@ -3073,7 +3073,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private string MapPasswordFieldToSSNTextBox(string ssn)
         {
             return string.IsNullOrWhiteSpace(ssn) ? ssnMaskedValue :
-                ssn.Length > 3  && ssn.Length < 6 ? string.Format("{0}-{1}", ssn.Substring(0, 3), ssn.Substring(3, ssn.Length-3)) :
+                ssn.Length > 3 && ssn.Length < 6 ? string.Format("{0}-{1}", ssn.Substring(0, 3), ssn.Substring(3, ssn.Length - 3)) :
                 ssn.Length > 6 ? string.Format("{0}-{1}-{2}", ssn.Substring(0, 3), ssn.Substring(3, 2), ssn.Substring(5)) : ssn;
         }
 
@@ -3120,6 +3120,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (!string.IsNullOrWhiteSpace(txtSocialSecurity.Text) && (!e.Changes.IsNullOrEmpty<TextChange>() && e.Changes.FirstOrDefault().RemovedLength == 0) && (txtSocialSecurity.Text.Length == 3 || txtSocialSecurity.Text.Length == 6))
             {
+                txtSocialSecurity.Text = txtSocialSecurity.Text.Replace("--", "-");
                 txtSocialSecurity.Text += "-";
                 txtSocialSecurity.CaretIndex = txtSocialSecurity.Text.Length;
             }
@@ -3426,6 +3427,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 this.txtSocialSecurity.Text = ssnMaskedValue;
             else
                 this.txtSocialSecurity.Text = this.PasswordTextBox.Password;
+        }
+        private void txtSocialSecurity_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.V)
+            {
+                e.Handled = true;
+                txtSocialSecurity.Text = string.Empty;
+                PasswordTextBox.Password = string.Empty;
+            }
+        }      
+
+        private void txtSocialSecurity_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            e.Handled = true;
+            PasswordTextBox.ContextMenu = null;
+            txtSocialSecurity.ContextMenu = null;
         }
     }
 }

@@ -362,7 +362,9 @@
   <ItemGroup>
     <Compile Include="BulkBalanceExpirationsDAL.cs" />
     <Compile Include="BalanceExpirationsDAL.cs" />
+    <Compile Include="BusinessCommon\APIHandler.cs" />
     <Compile Include="CacheHelper\CacheHelper.cs" />
+    <Compile Include="CacheHelper\CachingHelper.cs" />
     <Compile Include="Config\ConnectionString.cs" />
     <Compile Include="ApplicationEnum.cs" />
     <Compile Include="BucketDAL.cs" />

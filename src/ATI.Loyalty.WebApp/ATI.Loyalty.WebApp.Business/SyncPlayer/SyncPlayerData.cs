@@ -15,6 +15,7 @@ using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.Common.Shared.Constants.Patron.Logix;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Business.CacheHelper;
 using ATI.Loyalty.WebApp.Entity;
 using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 
@@ -114,6 +115,19 @@ namespace BUSINESS.SyncPlayer
                     {
                         ErrorLoggerDAL.ErrorLog("SyncPlayer", GetType().Name, ex.Message);
                     }
+                }
+                //Invalidating Cache
+                List<string> cacheKey = new List<string>
+                {
+                    UniversalPlayerId.Trim() + "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo
+                };
+                try
+                {
+                    CachingHelper.InvalidatePlayerInfoCache(cacheKey);
+                }
+                catch (Exception ex)
+                {
+                    ErrorLoggerDAL.ErrorLog($"Invalidating cache - SyncPlayer for key {string.Join(",", cacheKey)}", GetType().Name, ex.Message);
                 }
             }
             catch (Exception ex)
