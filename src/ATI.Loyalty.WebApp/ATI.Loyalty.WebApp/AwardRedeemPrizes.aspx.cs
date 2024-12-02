@@ -856,7 +856,7 @@ namespace ATI.Loyalty.WebApp
                     var prizes = dt.AsEnumerable().Where(x => x.Field<short>("BucketViewId") == bucketViewId).Select(y => y.Field<string>("PrizeName")).First();
                     if (bucketBalance != null)
                     {
-                        var maxBucketBalance = bucketBalance.PropertiesBucketBalanceInfoList.Select(x => x.TotalBalance).FirstOrDefault();
+                        var maxBucketBalance = bucketBalance.PropertiesBucketBalanceInfoList.Sum(x => x.TotalBalance);
                         if (redeemableAmount > maxBucketBalance)
                         {
                             var list = new List<KeyValuePair<string, string>>();
