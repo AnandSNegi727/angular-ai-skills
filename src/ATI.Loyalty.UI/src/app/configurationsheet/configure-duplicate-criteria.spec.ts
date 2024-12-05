@@ -40,6 +40,59 @@ describe('ConfigureDuplicateCriteria', () => {
     expect(validationmodel.D2.error).toEqual('Please select valid value from dropdown');
   });  
 
+  it('TestProcessData', () => {
+    let bulkData:any[]=[];
+    let filterSecondOrderData:any[]=[];
+    let ImportdataProcess: any;
+    let bulkRequest: BulkRequest=new BulkRequest();
+    let bulkOperationRequest: BulkOperationRequest[] = [];
+    bulkRequest.Requests=bulkOperationRequest;
+    let datajson:any;
+    let actualdat:any=DummyData()
+    datajson =[{ 'Information Available': 'FirstName', 'Duplicate Criteria': true, 'Add/Update': true, 'Id': 1 },
+      { 'Information Available': 'FirstName', 'Duplicate Criteria': true, 'Add/Update': false, 'Id': 1 },
+      { 'Information Available': 'Gender', 'Duplicate Criteria': true, 'Add/Update': false, 'Id': 1 },
+      { 'Information Available': 'Identification', 'Duplicate Criteria': true, 'Add/Update': false, 'Id': 1 },
+      { 'Information Available': 'LastName', 'Duplicate Criteria': true, 'Add/Update': false, 'Id': 1 },
+      { 'Information Available': 'State', 'Duplicate Criteria': true, 'Add/Update': false, 'Id': 1 },
+      { 'Information Available': 'City', 'Duplicate Criteria': true, 'Add/Update': false, 'Id': 1 },
+      { 'Information Available': 'Birthday', 'Duplicate Criteria': true, 'Add/Update': false, 'Id': 1 },
+      { 'Information Available': 'Archived', 'Duplicate Criteria': true, 'Add/Update': false, 'Id': 1 },
+      { 'Information Available': 'Address', 'Duplicate Criteria': true, 'Add/Update': false, 'Id': 1 }
+
+    ]
+    bulkData.push({ 'Data': datajson, 'DataCount': 1, 'Order': 2, 'SheetName': Configuiconstant.CONFIGUREDUPLICATECRITERIA });
+    ImportdataProcess=filterSecondOrderData=bulkData;
+    let compiteminstance = new ConfigureDuplicateCriteria();
+    compiteminstance.ProcessData(filterSecondOrderData,0,bulkData,ImportdataProcess,bulkRequest);
+     expect(bulkRequest.Requests.length).toBeGreaterThan(0);
+  });
+
+  it('MapAPIResponse', () => {
+    let expectedRowCount:number=103;
+    let d1 = new ConfigureDuplicateCriteria();
+    const workbook = new Excel.Workbook();
+    let worksheet: Excel.Worksheet;
+    let datajson:any;
+    let confgiList: any = jsonConfigListData;
+    datajson={
+      "EnrollmentDuplicateCriteriaID": 1,
+      "FirstName": true,
+      "LastName": true,
+      "Birthday": true,
+      "Gender": true,
+      "City": true,
+      "State": true,
+      "Address": true,
+      "Archived": true,
+      "Identification": true,
+      "Extensions": []
+    }
+    worksheet = workbook.addWorksheet('sheet1'); 
+    let v1=d1.MapAPIResponse(datajson);
+    expect(v1.length).toEqual(9);
+  });
+
   function DummyData():any
   {
     return [
