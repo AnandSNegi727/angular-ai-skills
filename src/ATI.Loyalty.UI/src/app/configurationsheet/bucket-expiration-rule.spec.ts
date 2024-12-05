@@ -123,6 +123,261 @@ describe('BucketExpirationRule', () => {
     expect(v1.length).toEqual(2);
   });
 
+  it('GetSheduleMonthByName', () => {
+    let expectedRowCount:number=103;
+    let d1 = new BucketExpirationRule();
+  
+    let v1=d1.GetSheduleMonthByName('December');
+    expect(v1).toEqual(12);
+  });
+
+  it('MapAPIResponse_TimePeriodId', () => {
+    let expectedRowCount:number=103;
+    let d1 = new BucketExpirationRule();
+    const workbook = new Excel.Workbook();
+    let worksheet: Excel.Worksheet;
+    let datajson:any;
+    let confgiList: any = jsonConfigListData;
+    datajson=[
+      {
+        "BalanceExpirationRuleId": 2,
+            "BalanceExpirationRuleName": "TierExpire_Sah",
+            "ExpirationRuleTypeId": 2,
+            "BucketViewId": 101,
+            "Value": "10",
+            "TimePeriodId": 1,
+            "IsActive": false,
+            "ExpirationSchedule": {
+                "ExpirationScheduleId": 2,
+                "BalanceExpirationRuleId": 2,
+                "ScheduleTypeID": 2,
+                "ScheduleDate": null,
+                "ScheduleTime": "01:00:00",
+                "Value": null,
+                "TimePeriodId": null,
+                "ScheduleMonth": null,
+                "Frequency": 1,
+                "ScheduleTypeName": "DailyFrequency",
+                "Extensions": []
+            },
+            "ExpirationBucketSeeding": null,
+            "ExecutionDTO": "2023-08-01T01:09:03.4819536-07:00",
+            "Status": "P",
+            "BucketViewDisplayName": "Tier Points",
+            "ExpirationRuleTypeName": "Rolling",
+            "Extensions": []}    
+    ];
+    worksheet = workbook.addWorksheet('sheet1'); 
+    let v1=d1.MapAPIResponse(datajson);
+    expect(v1.length).toBeGreaterThan(0);
+  });
+
+  it('MapAPIResponse_TimePeriodId', () => {
+    let expectedRowCount:number=103;
+    let d1 = new BucketExpirationRule();
+    const workbook = new Excel.Workbook();
+    let worksheet: Excel.Worksheet;
+    let datajson:any;
+    let confgiList: any = jsonConfigListData;
+    datajson=[
+      {
+        "BalanceExpirationRuleId": 2,
+            "BalanceExpirationRuleName": "TierExpire_Sah",
+            "ExpirationRuleTypeId": 2,
+            "BucketViewId": 101,
+            "Value": "10",
+            "TimePeriodId": 2,
+            "IsActive": false,
+            "ExpirationSchedule": {
+                "ExpirationScheduleId": 2,
+                "BalanceExpirationRuleId": 2,
+                "ScheduleTypeID": 2,
+                "ScheduleDate": null,
+                "ScheduleTime": "01:00:00",
+                "Value": null,
+                "TimePeriodId": null,
+                "ScheduleMonth": null,
+                "Frequency": 1,
+                "ScheduleTypeName": "DailyFrequency",
+                "Extensions": []
+            },
+            "ExpirationBucketSeeding": null,
+            "ExecutionDTO": "2023-08-01T01:09:03.4819536-07:00",
+            "Status": "P",
+            "BucketViewDisplayName": "Tier Points",
+            "ExpirationRuleTypeName": "Rolling",
+            "Extensions": []}  ,
+            {
+              "BalanceExpirationRuleId": 2,
+                  "BalanceExpirationRuleName": "TierExpire_Sah",
+                  "ExpirationRuleTypeId": 2,
+                  "BucketViewId": 101,
+                  "Value": "10",
+                  "TimePeriodId": 5,
+                  "IsActive": false,
+                  "ExpirationSchedule": {
+                      "ExpirationScheduleId": 2,
+                      "BalanceExpirationRuleId": 2,
+                      "ScheduleTypeID": 2,
+                      "ScheduleDate": null,
+                      "ScheduleTime": "01:00:00",
+                      "Value": null,
+                      "TimePeriodId": null,
+                      "ScheduleMonth": null,
+                      "Frequency": 1,
+                      "ScheduleTypeName": "DailyFrequency",
+                      "Extensions": []
+                  },
+                  "ExpirationBucketSeeding": null,
+                  "ExecutionDTO": "2023-08-01T01:09:03.4819536-07:00",
+                  "Status": "P",
+                  "BucketViewDisplayName": "Tier Points",
+                  "ExpirationRuleTypeName": "Rolling",
+                  "Extensions": []}  ,
+                  {
+                    "BalanceExpirationRuleId": 2,
+                        "BalanceExpirationRuleName": "TierExpire_Sah",
+                        "ExpirationRuleTypeId": 2,
+                        "BucketViewId": 101,
+                        "Value": "10",
+                        "TimePeriodId": 3,
+                        "IsActive": false,
+                        "ExpirationSchedule": {
+                            "ExpirationScheduleId": 2,
+                            "BalanceExpirationRuleId": 2,
+                            "ScheduleTypeID": 2,
+                            "ScheduleDate": null,
+                            "ScheduleTime": "01:00:00",
+                            "Value": null,
+                            "TimePeriodId": null,
+                            "ScheduleMonth": null,
+                            "Frequency": 1,
+                            "ScheduleTypeName": "DailyFrequency",
+                            "Extensions": []
+                        },
+                        "ExpirationBucketSeeding": null,
+                        "ExecutionDTO": "2023-08-01T01:09:03.4819536-07:00",
+                        "Status": "P",
+                        "BucketViewDisplayName": "Tier Points",
+                        "ExpirationRuleTypeName": "Rolling",
+                        "Extensions": []},
+                        {
+                          "BalanceExpirationRuleId": 2,
+                              "BalanceExpirationRuleName": "TierExpire_Sah",
+                              "ExpirationRuleTypeId": 2,
+                              "BucketViewId": 101,
+                              "Value": "10",
+                              "TimePeriodId": 3,
+                              "IsActive": false,
+                              "ExpirationSchedule": {
+                                  "ExpirationScheduleId": 2,
+                                  "BalanceExpirationRuleId": 2,
+                                  "ScheduleTypeID": 2,
+                                  "ScheduleDate": null,
+                                  "ScheduleTime": "01:00:00",
+                                  "Value": null,
+                                  "TimePeriodId": null,
+                                  "ScheduleMonth": null,
+                                  "Frequency": 1,
+                                  "ScheduleTypeName": "Fixed",
+                                  "Extensions": []
+                              },
+                              "ExpirationBucketSeeding": null,
+                              "ExecutionDTO": "2023-08-01T01:09:03.4819536-07:00",
+                              "Status": "P",
+                              "BucketViewDisplayName": "Tier Points",
+                              "ExpirationRuleTypeName": "Rolling",
+                              "Extensions": []},
+
+                              {
+                                "BalanceExpirationRuleId": 2,
+                                    "BalanceExpirationRuleName": "TierExpire_Sah",
+                                    "ExpirationRuleTypeId": 2,
+                                    "BucketViewId": 101,
+                                    "Value": "10",
+                                    "TimePeriodId": 3,
+                                    "IsActive": false,
+                                    "ExpirationSchedule": {
+                                        "ExpirationScheduleId": 2,
+                                        "BalanceExpirationRuleId": 2,
+                                        "ScheduleTypeID": 2,
+                                        "ScheduleDate": null,
+                                        "ScheduleTime": "01:00:00",
+                                        "Value": null,
+                                        "TimePeriodId": null,
+                                        "ScheduleMonth": null,
+                                        "Frequency": 1,
+                                        "ScheduleTypeName": "WeeklyFrequency",
+                                        "Extensions": []
+                                    },
+                                    "ExpirationBucketSeeding": null,
+                                    "ExecutionDTO": "2023-08-01T01:09:03.4819536-07:00",
+                                    "Status": "P",
+                                    "BucketViewDisplayName": "Tier Points",
+                                    "ExpirationRuleTypeName": "Rolling",
+                                    "Extensions": []},
+
+                                    {
+                                      "BalanceExpirationRuleId": 2,
+                                          "BalanceExpirationRuleName": "TierExpire_Sah",
+                                          "ExpirationRuleTypeId": 2,
+                                          "BucketViewId": 101,
+                                          "Value": "10",
+                                          "TimePeriodId": 3,
+                                          "IsActive": false,
+                                          "ExpirationSchedule": {
+                                              "ExpirationScheduleId": 2,
+                                              "BalanceExpirationRuleId": 2,
+                                              "ScheduleTypeID": 2,
+                                              "ScheduleDate": null,
+                                              "ScheduleTime": "01:00:00",
+                                              "Value": null,
+                                              "TimePeriodId": null,
+                                              "ScheduleMonth": null,
+                                              "Frequency": 1,
+                                              "ScheduleTypeName": "MonthlyFrequency",
+                                              "Extensions": []
+                                          },
+                                          "ExpirationBucketSeeding": null,
+                                          "ExecutionDTO": "2023-08-01T01:09:03.4819536-07:00",
+                                          "Status": "P",
+                                          "BucketViewDisplayName": "Tier Points",
+                                          "ExpirationRuleTypeName": "Rolling",
+                                          "Extensions": []},
+
+                                          {
+                                            "BalanceExpirationRuleId": 2,
+                                                "BalanceExpirationRuleName": "TierExpire_Sah",
+                                                "ExpirationRuleTypeId": 2,
+                                                "BucketViewId": 101,
+                                                "Value": "10",
+                                                "TimePeriodId": 3,
+                                                "IsActive": false,
+                                                "ExpirationSchedule": {
+                                                    "ExpirationScheduleId": 2,
+                                                    "BalanceExpirationRuleId": 2,
+                                                    "ScheduleTypeID": 2,
+                                                    "ScheduleDate": null,
+                                                    "ScheduleTime": "01:00:00",
+                                                    "Value": null,
+                                                    "TimePeriodId": null,
+                                                    "ScheduleMonth": null,
+                                                    "Frequency": 1,
+                                                    "ScheduleTypeName": "Yearly",
+                                                    "Extensions": []
+                                                },
+                                                "ExpirationBucketSeeding": null,
+                                                "ExecutionDTO": "2023-08-01T01:09:03.4819536-07:00",
+                                                "Status": "P",
+                                                "BucketViewDisplayName": "Tier Points",
+                                                "ExpirationRuleTypeName": "Rolling",
+                                                "Extensions": []}
+    ];
+    worksheet = workbook.addWorksheet('sheet1'); 
+    let v1=d1.MapAPIResponse(datajson);
+    expect(v1.length).toBeGreaterThan(0);
+  });
+
   function DummyData():any
   {
     return [{

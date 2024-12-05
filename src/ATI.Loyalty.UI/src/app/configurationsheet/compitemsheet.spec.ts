@@ -48,7 +48,10 @@ describe('Compitemsheet', () => {
     let bulkOperationRequest: BulkOperationRequest[] = [];
     bulkRequest.Requests=bulkOperationRequest;
     let datajson:any;
-    datajson = DummyData();
+    datajson = [{
+      Id: '1', 'Add/Update': true, 'Comp Item': 'Infogenesis', 'Description': 'Infogenesis', 'OutletID': '1', 'Outlet Name':'Anand6',
+      'Bucket View': 'Comps,Discretionary Comps', 'CMSCompID': 'X', 'Customer Comp Value': '10.00', 'Internal Comp Value': '10.00',Active:'true'
+    }]
     bulkData.push({ 'Data': datajson, 'DataCount': 1, 'Order': 4, 'SheetName': Configuiconstant.COMPITEMSHEETNAME });
     ImportdataProcess=filterSecondOrderData=bulkData;
     let compiteminstance = new Compitemsheet();

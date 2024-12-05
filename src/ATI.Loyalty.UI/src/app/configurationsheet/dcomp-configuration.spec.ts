@@ -57,6 +57,20 @@ describe('DcompConfiguration', () => {
      expect(bulkRequest.Requests.length).toBeGreaterThan(0);
   });
 
+  it('MapAPIResponse', () => {
+    let expectedRowCount:number=103;
+    let d1 = new DcompConfiguration();
+    const workbook = new Excel.Workbook();
+    let worksheet: Excel.Worksheet;
+    let datajson:any;
+    let confgiList: any = jsonConfigListData;
+    datajson=[{"CompParamID":1,"PropertyID":2,"BucketViewID":120,"BucketViewDisplayName":"Discretionary Comp","CorpProp":"B4","CompBasisID":2,"CompBasisDesc":"Trip Days","CompMethodID":1,"CompMethodDesc":"Actual Win","ConsiderQty":10,"BasisQty":10,"Active":true}  
+    ];
+    worksheet = workbook.addWorksheet('sheet1'); 
+    let v1=d1.MapAPIResponse(datajson);
+    expect(v1.length).toBeGreaterThan(0);
+  });
+
   function DummyData():any
   {
     return [{
