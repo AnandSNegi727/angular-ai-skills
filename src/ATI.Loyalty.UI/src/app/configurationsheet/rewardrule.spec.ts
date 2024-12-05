@@ -48,7 +48,20 @@ describe('Rewardrule', () => {
     let bulkOperationRequest: BulkOperationRequest[] = [];
     bulkRequest.Requests=bulkOperationRequest;
     let datajson:any;
-    datajson = DummyData();
+    datajson = [{
+      Id: '1', 'Add/Update': true, 'Rule Name': '', 'Rule Description': '', 'Status': 'In Development', 'FromDate': '', 'ToDate': '', 'Pre Action': '', 
+      'Rule': '', 'Post Action': '', 'CombinableFlag': '', 'BaseRule': '', 'SortOrder': ''
+    },
+    {
+      Id: '2', 'Add/Update': true, 'Rule Name': '', 'Rule Description': '', 'Status': 'Awaiting Approval', 'FromDate': '', 'ToDate': '', 'Pre Action': '', 
+      'Rule': '', 'Post Action': '', 'CombinableFlag': '', 'BaseRule': '', 'SortOrder': ''
+    },
+    {
+      Id: '2', 'Add/Update': true, 'Rule Name': '', 'Rule Description': '', 'Status': 'Pending', 'FromDate': '', 'ToDate': '', 'Pre Action': '', 
+      'Rule': '', 'Post Action': '', 'CombinableFlag': '', 'BaseRule': '', 'SortOrder': ''
+    }
+ 
+  ];
     bulkData.push({ 'Data': datajson, 'DataCount': 1, 'Order': 2, 'SheetName': Configuiconstant.REWARDRULE });
     ImportdataProcess=filterSecondOrderData=bulkData;
     let compiteminstance = new Rewardrule();

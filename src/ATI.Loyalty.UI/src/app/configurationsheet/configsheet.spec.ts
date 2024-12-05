@@ -56,6 +56,49 @@ describe('Configsheet', () => {
      expect(bulkRequest.Requests.length).toBeGreaterThan(0);
   });
 
+  it('MapAPIResponse', () => {
+    let expectedRowCount:number=103;
+    let d1 = new Configsheet();
+    const workbook = new Excel.Workbook();
+    let worksheet: Excel.Worksheet;
+    let datajson:any;
+    let confgiList: any = jsonConfigListData;
+    datajson=[{"Config": {
+                "CacheId": null,
+                "ConfigID": 103,
+                "ConfigCode": "GamingDayStartTime",
+                "ConfigDescription": "Gaming Day Start time",
+                "ConfigValue1": "13:00",
+                "ConfigValue2": null,
+                "GroupFlag": false,
+                "GroupDictionary": null
+            },
+            "ConfigDetails": [],
+            "ConfigPropDetails": [
+                {
+                    "CacheId": null,
+                    "ConfigPropDetailID": 11,
+                    "ConfigID": 103,
+                    "ConfigCode": null,
+                    "PropertyID": 1,
+                    "CorpProp": "E4",
+                    "ActiveFlag": true,
+                    "ConfigValue1": "13",
+                    "ConfigValue2": null,
+                    "ConfigValue3": "Y",
+                    "ConfigValue4": null,
+                    "ConfigValue5": null,
+                    "ConfigValue6": null,
+                    "Extensions": []
+                }
+            ],
+            "Extensions": [] }    
+    ];
+    worksheet = workbook.addWorksheet('sheet1'); 
+    let v1=d1.MapAPIResponse(datajson);
+    expect(v1.length).toEqual(1);
+  });
+
   function DummyData():any
   {
     return [{

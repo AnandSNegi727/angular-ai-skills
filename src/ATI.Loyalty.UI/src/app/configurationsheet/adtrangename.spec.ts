@@ -49,7 +49,12 @@ describe('AdtRangeName', () => {
     let bulkOperationRequest: BulkOperationRequest[] = [];
     bulkRequest.Requests=bulkOperationRequest;
     let datajson:any;
-    datajson = DummyData();
+    datajson = [{
+      Id: '1',ADTRangeGroupID:'1', 'Add/Update': true, 'ADT Range Group': '', 'ADT Range Name': '', 'ADT Range Description': '', 'Minimum ADT Range': '', 'Maximum ADT Range': '', 'Active': ''
+    },
+    {
+      Id: '1',ADTRangeGroupID:'', 'Add/Update': true, 'ADT Range Group': '', 'ADT Range Name': '', 'ADT Range Description': '', 'Minimum ADT Range': '', 'Maximum ADT Range': '', 'Active': ''
+    }];
     bulkData.push({ 'Data': datajson, 'DataCount': 1, 'Order': 2, 'SheetName': Configuiconstant.ADTRANGENAMESHEETNAME });
     ImportdataProcess=filterSecondOrderData=bulkData;
     let compiteminstance = new AdtRangeName();

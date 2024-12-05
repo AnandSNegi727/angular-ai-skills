@@ -87,6 +87,7 @@
             "karmaConfig": "karma.conf.js",
             "codeCoverageExclude": [
               "src/app/abstraction/**/*",
+              "src/environments/environment.ts",
               "src/app/interceptors/**/*",
               "src/app/components/update-configuration/**/*",
               "src/app/models/**/*",

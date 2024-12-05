@@ -47,8 +47,11 @@ describe('Printer', () => {
     let bulkOperationRequest: BulkOperationRequest[] = [];
     bulkRequest.Requests=bulkOperationRequest;
     let datajson:any;
-    datajson = DummyData();
-    bulkData.push({ 'Data': datajson, 'DataCount': 1, 'Order': 1, 'SheetName': Configuiconstant.PRINTER });
+    datajson =  [
+      {Id: '1', 'Add/Update': true, 'Printer Path': '', 'Property Code': '' },
+      {Id: undefined, 'Add/Update': true, 'Printer Path': '', 'Property Code': '' }
+  ]
+    bulkData.push({ 'Data': datajson, 'DataCount': 1, 'Order': 2, 'SheetName': Configuiconstant.PRINTER });
     ImportdataProcess=filterSecondOrderData=bulkData;
     let compiteminstance = new Printer();
     compiteminstance.ProcessData(filterSecondOrderData,0,bulkData,ImportdataProcess,bulkRequest);
@@ -76,7 +79,8 @@ describe('Printer', () => {
   {
     return [{
       Id: '1', 'Add/Update': true, 'Printer Path': '', 'Property Code': ''
-    }];
+    }
+  ];
   }
 
 });
