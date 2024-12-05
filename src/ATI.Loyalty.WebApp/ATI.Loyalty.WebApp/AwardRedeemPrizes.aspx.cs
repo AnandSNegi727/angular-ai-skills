@@ -198,12 +198,12 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 #region Validate Permission against logged in USER				
-             
+
                 if (Session[DEFAULT_PROP] != null)
                 {
                     _propertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
                 }
-              
+
                 if (this.ValidatePageOnInitialization("AWA_REDEEMPRIZES", "REDEEM PRIZES", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
 
@@ -335,7 +335,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="universalPlayerId"></param>
         private void BindPlayerEvents(string universalPlayerId)
         {
-            BindBucketBalanceByProperty(isForceLoad : true);
+            BindBucketBalanceByProperty(isForceLoad: true);
             var ds = _dal.GetPlayerEvents(universalPlayerId);
             if (ds != null && ds.Tables.Count > 0)
             {
