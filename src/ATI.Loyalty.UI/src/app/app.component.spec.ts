@@ -1,30 +1,30 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppComponent } from './app.component';
+import { AuthService } from '@aristocrat/components/auth';
 
-xit('AppComponent', () => {
-  beforeEach(() => TestBed.configureTestingModule({
+describe('AppComponent', () => {
+  let component: AppComponent;
+  let fixture: ComponentFixture<AppComponent>;
+
+  beforeEach(() => {
+    const Dummy_BulkOperationService = jasmine.createSpyObj('AuthService', ['verifyAuthentication', 'notifyOtherTabs','signout','logoutFromOtherApp']);    
+    TestBed.configureTestingModule({    
     imports: [RouterTestingModule],
-    declarations: [AppComponent]
-  }));
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have as title 'ATI.Loyalty.UI'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('ATI.Loyalty.UI');
-  });
-
-  it('ChildNodeExist', () => {
-    const fixture = TestBed.createComponent(AppComponent);
+    declarations: [AppComponent],
+    providers:[{provide:AuthService,useValue: Dummy_BulkOperationService}]    
+})
+    fixture = TestBed.createComponent(AppComponent);
+    component = fixture.componentInstance;
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    const result:any= compiled.querySelector('.content nav')?.hasChildNodes();
-    expect(result).toBeTrue()
-  });
+});
+
+  it('should create the app', () => {  
+    expect(component).toBeTruthy();
+  });  
+
+  it('HandleLogout', () => {  
+    component.handleLogout(false);
+    expect(component).toBeTruthy();
+  });  
 });

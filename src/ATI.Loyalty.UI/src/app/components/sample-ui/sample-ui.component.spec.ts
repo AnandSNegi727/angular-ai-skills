@@ -15,19 +15,27 @@ import { CheckboxListComponent } from 'src/app/checkbox-list/checkbox-list.compo
 import { ExcelUploaderComponent } from 'src/app/excel-uploader/excel-uploader.component';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '@aristocrat/components/auth';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
-xit('SampleUiComponent', () => {
+describe('SampleUiComponent', () => {
   let httpClient: HttpClient;
   let httpTestingController: HttpTestingController;
   let component: SampleUiComponent;
   let fixture: ComponentFixture<SampleUiComponent>;
 
   beforeEach(() => {
+    const Dummy_BulkOperationService = jasmine.createSpyObj('AuthService', ['verifyAuthentication', 'notifyOtherTabs','signout','logoutFromOtherApp']);    
     TestBed.configureTestingModule({
       declarations: [SampleUiComponent, ExcelUploaderComponent,
                     CheckboxListComponent],
       imports: [HttpClientTestingModule ,MatSnackBarModule,MatCardModule,ATDropDownModule,ATButtonModule,ATFileUploaderModule,
-                BrowserAnimationsModule,MatSidenavModule,MatToolbarModule,MatCheckboxModule,FormsModule]
+                BrowserAnimationsModule,MatSidenavModule,MatToolbarModule,MatCheckboxModule,FormsModule,MatDialogModule,MatIconModule,
+                MatFormFieldModule 
+              ],
+      providers:[{provide:AuthService,useValue: Dummy_BulkOperationService}]   
     });
     httpClient = TestBed.inject(HttpClient);
     httpTestingController = TestBed.inject(HttpTestingController);

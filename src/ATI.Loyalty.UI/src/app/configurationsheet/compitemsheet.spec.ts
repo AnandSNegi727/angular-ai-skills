@@ -7,6 +7,7 @@ describe('Compitemsheet', () => {
   it('TestInstanceCreation', () => {
     expect(new Compitemsheet()).toBeTruthy();
   });
+
   it('TestAddBlankRow', () => {
     let expectedRowCount:number=103;
     let d1 = new Compitemsheet();
@@ -54,6 +55,30 @@ describe('Compitemsheet', () => {
     compiteminstance.ProcessData(filterSecondOrderData,0,bulkData,ImportdataProcess,bulkRequest);
      expect(bulkRequest.Requests.length).toBeGreaterThan(0);
   });
+
+
+  it('MapAPIResponse', () => {
+    let expectedRowCount:number=103;
+    let d1 = new Compitemsheet();
+    const workbook = new Excel.Workbook();
+    let worksheet: Excel.Worksheet;
+    let datajson:any;
+    let confgiList: any = jsonConfigListData;
+    datajson=[{
+      ID: '1', 'Name': 'Test1','Description':'DCompRange','OutletID':'1',
+      'OutletName':'test','BucketViews':[{'BucketViewDisplayName':'test2'}],'CMSCompID':2, 'CustomerValue':1,
+      'InternalValue':2,
+      'Active': true },
+      {
+        ID: '2', 'Name': 'Test1','Description':'DCompRange1','OutletID':'2',
+        'OutletName':'test','BucketViews':[{'BucketViewDisplayName':'test3'}],'CMSCompID':2, 'CustomerValue':1,
+        'InternalValue':2, 'Active': true }    
+    ];
+    worksheet = workbook.addWorksheet('sheet1'); 
+    let v1=d1.MapAPIResponse(datajson);
+    expect(v1.length).toEqual(2);
+  });
+
   function DummyData():any
   {
     return [{

@@ -21,4 +21,16 @@ describe('CheckboxListComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+  it('Check Uncheck All', () => {
+    component.items=[{label:'test',isChecked:true}];
+    component.isMasterSelect=true;
+    component.checkUncheckAll()
+    expect(component).toBeTruthy();
+  });
+  it('Is All Selected', () => {
+    component.items=[{label:'test',isChecked:true},{label:'test1',isChecked:true}];
+    component.isAllSelected()
+    expect(component).toBeTruthy();
+  });
+
 });
