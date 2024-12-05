@@ -88,7 +88,7 @@
             "codeCoverageExclude": [
               "src/app/abstraction/**/*",
               "src/app/interceptors/**/*",
-              "src/app/update-configuration/**/*",
+              "src/app/components/update-configuration/**/*",
               "src/app/models/**/*",
               "src/app/helpers/**/*",
               "src/app/shared-components/**/*",
