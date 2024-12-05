@@ -57,6 +57,54 @@ describe('Configdetailsheet', () => {
     expect(bulkRequest.Requests.length).toBeGreaterThan(0);
   });
 
+  it('MapAPIResponse', () => {
+    let expectedRowCount:number=103;
+    let d1 = new Configdetailsheet();
+    const workbook = new Excel.Workbook();
+    let worksheet: Excel.Worksheet;
+    let datajson:any;
+    let confgiList: any = jsonConfigListData;
+    datajson=[{"Config": {
+                "CacheId": null,
+                "ConfigID": 21,
+                "ConfigCode": "ADDOMAIN",
+                "ConfigDescription": "Active Directory Domain",
+                "ConfigValue1": "ADDomain",
+                "ConfigValue2": "",
+                "GroupFlag": false,
+                "GroupDictionary": ""
+            },
+            "ConfigDetails": [
+                {
+                    "CacheId": null,
+                    "ConfigDetailID": 79,
+                    "ConfigID": 21,
+                    "ActiveFlag": true,
+                    "ConfigValue1": "dev.local",
+                    "ConfigValue2": "haservice",
+                    "ConfigValue3": "f/XYKTelwsysJQkebgWFiCs73PdihI9IMlYLhy8XX3k=",
+                    "ConfigValue4": "UC",
+                    "ConfigValue5": "LDAP://10.144.64.121/DC=dev,DC=local",
+                    "ConfigValue6": "test",
+                    "ConfigValue7": null,
+                    "ConfigValue8": null,
+                    "ConfigValue9": null,
+                    "ConfigValue10": null,
+                    "CreatedDate": "06/01/2023 01:03:58",
+                    "CreatedBy": "Install",
+                    "UpdatedDate": "12/03/2024 23:02:26",
+                    "UpdatedBy": "oladmin",
+                    "Extensions": []
+                }
+            ],
+            "ConfigPropDetails": [],
+            "Extensions": [] }    
+    ];
+    worksheet = workbook.addWorksheet('sheet1'); 
+    let v1=d1.MapAPIResponse(datajson);
+    expect(v1.length).toEqual(1);
+  });
+
   function DummyData(): any {
     return [{
       Id: '1', 'ConfigId': '5', 'Add/Update': true, 'ConfigCode': 'AuthPassword', 'ConfigValue1': 'xps card printer', 'ConfigValue2': '1',
