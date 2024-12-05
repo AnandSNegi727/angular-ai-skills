@@ -335,7 +335,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="universalPlayerId"></param>
         private void BindPlayerEvents(string universalPlayerId)
         {
-            BindBucketBalanceByProperty(isForceLoad: true);
+            BindBucketBalanceByProperty();
             var ds = _dal.GetPlayerEvents(universalPlayerId);
             if (ds != null && ds.Tables.Count > 0)
             {
@@ -856,7 +856,7 @@ namespace ATI.Loyalty.WebApp
                     var prizes = dt.AsEnumerable().Where(x => x.Field<short>("BucketViewId") == bucketViewId).Select(y => y.Field<string>("PrizeName")).First();
                     if (bucketBalance != null)
                     {
-                        var maxBucketBalance = bucketBalance.PropertiesBucketBalanceInfoList.Select(x => x.TotalBalance).FirstOrDefault();
+                        var maxBucketBalance = bucketBalance.PropertiesBucketBalanceInfoList.Sum(x => x.TotalBalance);
                         if (redeemableAmount > maxBucketBalance)
                         {
                             var list = new List<KeyValuePair<string, string>>();
@@ -916,11 +916,12 @@ namespace ATI.Loyalty.WebApp
             return true;
         }
 
-        private void BindBucketBalanceByProperty(bool isForceLoad = false)
+        private void BindBucketBalanceByProperty()
         {
             long PropertyID = Session[DEFAULT_PROPERTY] != null ? Convert.ToInt64(Session[DEFAULT_PROPERTY]) : 1;
             // getting bucket balance by property
-            if ((_propertyBucketViewBalance == null || isForceLoad) && PlayerId > 0)
+            //Null check is skipping the balance refresh even after change in balance and causing old balance to be used
+            if (PlayerId > 0)
             {
                 _propertyBucketViewBalance = BucketApiHandler.ApiAccess.GetAllBucketViewBalanceByProperty(PlayerId, PropertyID);
             }
