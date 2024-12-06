@@ -84,7 +84,7 @@ export class InitializerService {
       //Fetching userpermission
       let userName: string | undefined
       userName = this.authService.user?.profile.name;
-      let urlname: string = `${environment.web_backendeapi_url}UserFunction/UserFunction/${userName}/${this.authService.user?.profile.email?.split('@')[1]}`
+      let urlname: string = `${environment.web_backendeapi_url}UserFunction/UserFunction/${userName}/${this.authService.user?.profile['domain_name']}`
       const responsedata = this.externalservice.GetUserGroupData(urlname);
       const getallResponse: any = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
 
