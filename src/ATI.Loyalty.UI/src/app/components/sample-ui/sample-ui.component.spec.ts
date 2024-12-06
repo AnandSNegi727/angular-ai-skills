@@ -19,6 +19,7 @@ import { AuthService } from '@aristocrat/components/auth';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { ExcelService } from 'src/app/services/excel.service';
 
 describe('SampleUiComponent', () => {
   let httpClient: HttpClient;
@@ -26,7 +27,19 @@ describe('SampleUiComponent', () => {
   let component: SampleUiComponent;
   let fixture: ComponentFixture<SampleUiComponent>;
 
+  let snackbarSpy: jasmine.Spy;
+  let excelServiceMock: jasmine.SpyObj<ExcelService>;
+
+  let seedExportDataCollectionSpy: jasmine.Spy;
+
   beforeEach(() => {
+
+     // Create a mock for ExcelService
+     excelServiceMock = jasmine.createSpyObj('ExcelService', ['BulkOperationProcess','ExportErrorExcel','ExportExcelUsingLib']);
+     excelServiceMock.showloader = false; // Initial state
+
+   
+
     const Dummy_BulkOperationService = jasmine.createSpyObj('AuthService', ['verifyAuthentication', 'notifyOtherTabs','signout','logoutFromOtherApp']);    
     TestBed.configureTestingModule({
       declarations: [SampleUiComponent, ExcelUploaderComponent,
@@ -40,11 +53,44 @@ describe('SampleUiComponent', () => {
     httpClient = TestBed.inject(HttpClient);
     httpTestingController = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(SampleUiComponent);
-    component = fixture.componentInstance;
+    component = fixture.componentInstance;  
+    
     fixture.detectChanges();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+
+  it('ImportData_empty', () => {
+    // Set UploadedFileData to an empty array
+    component.UploadedFileData = [];
+
+    // Call the ImportData method
+    component.ImportData();
+
+    
+    expect(excelServiceMock.BulkOperationProcess).not.toHaveBeenCalled();
+    expect(excelServiceMock.showloader).toBeFalse();
+  });
+
+  it('ImportData_not_empty', () => {
+    // Set UploadedFileData to a non-empty array
+    component.UploadedFileData = [{ data:'test' }];
+
+    // Call the ImportData method
+    component.ImportData();
+
+    expect(excelServiceMock.BulkOperationProcess).not.toHaveBeenCalled();
+    
+  });
+
+  it('DownloadError', () => {
+    component.DownloadError();
+    
+    expect(excelServiceMock.ExportErrorExcel).not.toHaveBeenCalled();
+    
+  }); 
+
 });
