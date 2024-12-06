@@ -29,6 +29,27 @@ describe('ExcelService', () => {
     service = TestBed.inject(ExcelService);
     Mock_BulkOperationservice = TestBed.inject(BulkOperationService) as jasmine.SpyObj<BulkOperationService>;
     service.exhelper = Mock_ExcelDataValidationHelper;
+
+    service.errorList = [
+      { requestcorelationid: '123', errormessge: 'Error message 1' },
+      { requestcorelationid: '456', errormessge: 'Error message 2' }
+    ];
+    service.importdataCache = [
+      {
+        Data: [
+          { CorrelationId: '123', someOtherField: 'data1' },
+          { CorrelationId: '789', someOtherField: 'data2' }
+        ]
+      },
+      {
+        Data: [
+          { CorrelationId: '456', someOtherField: 'data3' },
+          { CorrelationId: '123', someOtherField: 'data4' }
+        ]
+      }
+    ];
+
+
   });
 
   it('TestInstanceCreation', () => {
@@ -565,6 +586,25 @@ describe('ExcelService', () => {
     expect(service.errorList.length).toEqual(0);
   }));
 
+
+  it('should update importdataCache and call ExportExcelUsingLib when errors are found', () => {
+    // Spy on the ExportExcelUsingLib method to check if it's called
+    spyOn(service, 'ExportExcelUsingLib');
+
+    // Call the method
+    service.ExportErrorExcel();
+
+    // Verify the modifications to importdataCache
+    expect(service.importdataCache[0].Data[0][Configuiconstant.EXCELERRORCOLUMN]).toBe('Error message 1');
+    expect(service.importdataCache[1].Data[0][Configuiconstant.EXCELERRORCOLUMN]).toBe('Error message 2');
+
+    // Verify that the CorrelationId is deleted
+    expect(service.importdataCache[0].Data[0].CorrelationId).toBeUndefined();
+    expect(service.importdataCache[1].Data[0].CorrelationId).toBeUndefined();
+
+    // Verify that ExportExcelUsingLib was called with the correct arguments
+    expect(service.ExportExcelUsingLib).toHaveBeenCalledWith(service.importdataCache, true);
+  });
 
   function DummyData(): any {
     return [{
