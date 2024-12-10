@@ -37,7 +37,8 @@ export class Propertysheet extends Sheet {
         v1.Id = guid;
         v1.Headers = { 'UserId': environment.userid };
         v1.Method = filterOrderFirstData[index].Data[index1].Id == undefined || filterOrderFirstData[index].Data[index1].Id === '' ? HttpMethod[HttpMethod.Post] : HttpMethod[HttpMethod.Put];
-        v1.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyInfo`;
+        v1.Url = 'https://localhost:49976/api/v1/propertyInfo'
+        //`${environment.web_api_url}${environment.web_propertyeapi_url}propertyInfo`;
         v1.Body = this.GetDataPropertyBody(filterOrderFirstData[index].Data[index1], guid);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(v1);

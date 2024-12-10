@@ -198,12 +198,12 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 #region Validate Permission against logged in USER				
-             
+
                 if (Session[DEFAULT_PROP] != null)
                 {
                     _propertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
                 }
-              
+
                 if (this.ValidatePageOnInitialization("AWA_REDEEMPRIZES", "REDEEM PRIZES", ref _objGetSessionInfo, ref _objGroupPermission, CommonPopup))
                 {
 
@@ -922,7 +922,7 @@ namespace ATI.Loyalty.WebApp
             // getting bucket balance by property
             //Null check is skipping the balance refresh even after change in balance and causing old balance to be used
             if (PlayerId > 0)
-            { 
+            {
                 _propertyBucketViewBalance = BucketApiHandler.ApiAccess.GetAllBucketViewBalanceByProperty(PlayerId, PropertyID);
             }
         }
