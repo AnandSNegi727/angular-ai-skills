@@ -4287,7 +4287,7 @@
       "list": [
         {
           "sheetname": "Trip",
-          "order": 2,
+          "order": 3,
           "apiurl": "/loyalty.backendapi/api/v1/TripDefinition/TripDefinitionWithPropertyGroups",
           "excelheader": [
             {
@@ -4400,7 +4400,7 @@
         },
         {
           "sheetname": "Trip Start",
-          "order": 2,
+          "order": 3,
           "apiurl": "/loyalty.backendapi/api/v1/TripStart",
           "excelheader": [
             {
@@ -4435,7 +4435,7 @@
         },
         {
           "sheetname": "Trip Criteria",
-          "order": 2,
+          "order": 4, 
           "apiurl": "/loyalty.backendapi/api/v1/TripCriteria/GetAllTripCriteriaForAutoConfig",
           "excelheader": [
             {
