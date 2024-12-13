@@ -11,6 +11,7 @@ export class PropertyGroups extends Sheet {
         x.protection = { locked: false }
       }
     })
+    worksheet.protect('', {});
   }
   override AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {
     worksheet.addRows(datajson);
@@ -31,8 +32,7 @@ export class PropertyGroups extends Sheet {
         r.Id = guid;
         r.Headers = { 'UserId': environment.userid };
         r.Method = HttpMethod[HttpMethod.Post];
-        r.Url = 'https://localhost:49976/api/v1/propertyInfo/propertyGroupinfo'
-        // `${environment.web_api_url}${environment.web_propertyeapi_url}propertyinfo/propertyGroupinfo`;
+        r.Url = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyinfo/propertyGroupinfo`;
         r.Body = this.getPropertyGroupBody(filterOrderFirstData[index].Data[index1], guid);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(r);

@@ -36,6 +36,7 @@ export class ConfigureEnrolmentType extends Sheet {
         x.protection = { locked: false }
       }
     })
+    worksheet.protect('', {});
   }
 
   AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {
