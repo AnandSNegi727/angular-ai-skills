@@ -14,7 +14,7 @@ export class Outletsheet extends Sheet {
         let d1 = filterThirdOrderData[index].Data[index1];
         let d2 = crypto.randomUUID();
         let outletbodysend: any = {
-          Id: d1.Id == '' ? null : d1.Id,
+          Id: d1.Id == '' ? 0 : d1.Id,
           propertyID: 1, corpProp: d1['CorpProp'], name: d1['Outlet Name'], description: d1['Outlet Description'], formType: d1.Form,
           outletType: d1['Outlet Type'], autoSettle: d1['Auto Settle Comps'], posid: d1['POS Id'],
           printerPath: d1.Printer, active: d1.Active,
@@ -37,6 +37,12 @@ export class Outletsheet extends Sheet {
   }
   override AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {
     worksheet.addRows(datajson);
+    worksheet.addRow({
+      Id: '', 'Add/Update': '', 'Outlet Name': '', 'Outlet Description': '', 'POS Id': '',
+      'Form': '','CorpProp':'','Printer':'','Outlet Type':'','Auto Settle comps':'','Active':''
+    });
+    const lastRow: any = worksheet.lastRow?.number
+    worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
   }
   override ApplyValidation(worksheet: Excel.Worksheet): void {
     worksheet.eachColumnKey((x: Excel.Column) => {
