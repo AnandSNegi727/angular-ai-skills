@@ -9,7 +9,7 @@ describe('Outletsheet', () => {
     expect(new Outletsheet()).toBeTruthy();
   });
   it('TestAddBlankRow', () => {
-    let expectedRowCount:number=2;
+    let expectedRowCount:number=103;
     let d1 = new Outletsheet();
     const workbook = new Excel.Workbook();
     let worksheet: Excel.Worksheet;

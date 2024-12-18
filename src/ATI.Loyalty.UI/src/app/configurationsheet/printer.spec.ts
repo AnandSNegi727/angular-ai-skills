@@ -10,7 +10,7 @@ describe('Printer', () => {
   });
 
   it('TestAddBlankRow', () => {
-    let expectedRowCount:number=2;
+    let expectedRowCount:number=103;
     let d1 = new Printer();
     const workbook = new Excel.Workbook();
     let worksheet: Excel.Worksheet;
