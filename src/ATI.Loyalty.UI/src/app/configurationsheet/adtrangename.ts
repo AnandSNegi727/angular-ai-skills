@@ -27,7 +27,6 @@ export class AdtRangeName extends Sheet {
         bulkRequest.Requests.push(v1);
       }
     }
-    console.log(bulkRequest.Requests);
   }
 
   private GetADTRangeGroupData(data: any, guildid: string, bulkData: any[]) {
