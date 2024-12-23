@@ -8,21 +8,21 @@ import { environment } from "src/environments/environment";
 export class AdtRangeName extends Sheet {
 
   ProcessData(filterOrderSecondData: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest) {
-    for (let index1 = 0; index1 < filterOrderSecondData[index].Data.length; index1++) {
+    for (let index1 = 0; index1 < bulkData[index].Data.length; index1++) {
       let v1 = new BulkOperationRequest();
-      if (filterOrderSecondData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
-        const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.ADTRANGENAMESHEETNAME;
+      if (bulkData[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+        const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.ADTRANGEGROUPSHEETNAME;
         let indexget = bulkData.findIndex(isLargeNumber);
         const guid = crypto.randomUUID();
         v1.Id = guid;
         v1.Headers = { 'UserId':  environment.userid};
-        v1.Method = filterOrderSecondData[index].Data[index1].Id !== undefined && filterOrderSecondData[index].Data[index1].Id.length != 0 ? HttpMethod[HttpMethod.Put] : HttpMethod[HttpMethod.Post];
+        v1.Method = bulkData[index].Data[index1].Id !== undefined && bulkData[index].Data[index1].Id.length != 0 ? HttpMethod[HttpMethod.Put] : HttpMethod[HttpMethod.Post];
         let urlextension: string = '';
-        if (filterOrderSecondData[index].Data[index1].Id !== undefined && filterOrderSecondData[index].Data[index1].Id.length != 0) {
-          urlextension = `/${filterOrderSecondData[index].Data[index1].Id}`;
+        if (bulkData[index].Data[index1].Id !== undefined && bulkData[index].Data[index1].Id.length != 0) {
+          urlextension = `/${bulkData[index].Data[index1].Id}`;
         }
         v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}ADTLevel${urlextension}`;
-        v1.Body = this.GetADTRangeGroupData(filterOrderSecondData[index].Data[index1], guid, filterOrderSecondData);
+        v1.Body = this.GetADTRangeGroupData(bulkData[index].Data[index1], guid, filterOrderSecondData);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(v1);
       }
@@ -32,7 +32,7 @@ export class AdtRangeName extends Sheet {
   private GetADTRangeGroupData(data: any, guildid: string, bulkData: any[]) {
     let configdetailData: any[] = [];
     let adtrangeNameList = bulkData.find(e => e.SheetName === Configuiconstant.ADTRANGENAMESHEETNAME);   
-    if (this.IsEmptyData(data['ADTRangeGroupID'])) {
+    if (this.IsEmptyData(data['Id'])) {
       adtrangeNameList.Data.forEach((x: any) => {
         if (x['ADT Range Group'] == data['ADT Range Group']) {
           configdetailData.push({
@@ -47,9 +47,9 @@ export class AdtRangeName extends Sheet {
         }
       })
     }
-    if (!(this.IsEmptyData(data['ADTRangeGroupID']))) {
+    if (!(this.IsEmptyData(data['Id']))) {
       adtrangeNameList.Data.forEach((x: any) => {
-        if (x['ADTRangeGroupID'] == data['ADTRangeGroupID']) {
+        if (x['ADTRangeGroupID'] == data['Id']) {
           configdetailData.push({
             ADTLevelID: this.IsEmptyData(x['Id']) ? 0 : x['Id'],
             ADTLevelName: x['ADT Range Name'],
@@ -75,7 +75,7 @@ export class AdtRangeName extends Sheet {
     }
 
     let result: any = {
-      ADTRangeGroupID: this.IsEmptyData(data['ADTRangeGroupID']) ? 0 : data['ADTRangeGroupID'],
+      ADTRangeGroupID: this.IsEmptyData(data['Id']) ? 0 : data['Id'],
       ADTRangeGroupName: data['ADT Range Group'],
       ADTLevels: configdetailData,
       UserID: '1',
