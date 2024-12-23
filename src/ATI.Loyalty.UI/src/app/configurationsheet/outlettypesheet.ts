@@ -41,7 +41,8 @@ export class Outlettypesheet extends Sheet {
         x.protection = { locked: false }
       }
     })
-    worksheet.protect('', {});
+    this.exhelper.addvalidationforTrueFalseColumn(worksheet,['Active','External', 'Freeplay'])
+    worksheet.protect('', {});   
   }
   MapAPIResponse(dataJson: any):any {
     return this.CustomMap(dataJson, (r1: any) => ({

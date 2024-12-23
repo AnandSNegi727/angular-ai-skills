@@ -50,7 +50,8 @@ export class Outletsheet extends Sheet {
         x.protection = { locked: false }
       }
     })
-    worksheet.protect('', {});
+    this.exhelper.addvalidationforTrueFalseColumn(worksheet,['Auto Settle comps', 'Active'])
+    worksheet.protect('', {});   
   }
   MapAPIResponse(datajson: any):any {
     return this.CustomMap(datajson, (r1: any) => ({
