@@ -8060,7 +8060,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                             HasDapPlan = (DBUtil.Parse<bool>(row[GlobalConstants.IS_DAP]) || DBUtil.Parse<bool>(row[GlobalConstants.IS_SELF_EXCLUSION])) ? true : false,
                             Status = CommonMethods.GetAccountStatusString(row),
                             PlayerID = DBUtil.Parse<Int64>(row[GlobalConstants.PLAYER_ID_CONST]),
-                            PlayerIdentificationID = DBUtil.Parse<Int64>(row[PLAYERIDENTIFICATIONID])
+                            PlayerIdentificationID = DBUtil.Parse<string>(row[PLAYERIDENTIFICATIONID],string.Empty)
                         });
                     }
                 }
