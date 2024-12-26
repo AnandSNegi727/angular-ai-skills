@@ -143,7 +143,8 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// Not Applicable
         /// </summary>
         private const string NOT_APPLICABLE = "N/A";
-        private const string PLAYERIDENTIFICATIONID = "PlayerIdentificationID";
+        private const string PLAYERIDENTIFICATIONNUMBER = "IDNumber";
+        private const string Primary = "Primary";
 
         private const string YES = "Y";
         #endregion
@@ -8040,8 +8041,10 @@ namespace ATI.Loyalty.Lite.Client.Manager
                 ds = ATILoyaltyLiteService.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address, identificationType, identificationId);
                 if (ds.HasData())
                 {
+                    string encryptedIdNumber;
                     foreach (DataRow row in ds.Tables[0].Rows)
                     {
+                        encryptedIdNumber = DBUtil.Parse<string>(row[PLAYERIDENTIFICATIONNUMBER], string.Empty);
                         duplicate.Add(new PlayerDuplicateAccount
                         {
                             AccountNumber = DBUtil.Parse<string>(row[GlobalConstants.UNIVERSAL_PLAYER_ID], string.Empty),
@@ -8060,7 +8063,8 @@ namespace ATI.Loyalty.Lite.Client.Manager
                             HasDapPlan = (DBUtil.Parse<bool>(row[GlobalConstants.IS_DAP]) || DBUtil.Parse<bool>(row[GlobalConstants.IS_SELF_EXCLUSION])) ? true : false,
                             Status = CommonMethods.GetAccountStatusString(row),
                             PlayerID = DBUtil.Parse<Int64>(row[GlobalConstants.PLAYER_ID_CONST]),
-                            PlayerIdentificationID = DBUtil.Parse<string>(row[PLAYERIDENTIFICATIONID],string.Empty)
+                            PlayerIdentificationNumber = string.IsNullOrEmpty(encryptedIdNumber) ? encryptedIdNumber :
+                            DBUtil.Parse<bool>(row[Primary], false) ? EncryptionUtil.Decrypt(encryptedIdNumber, EncryptionKey) : string.Empty
                         });
                     }
                 }

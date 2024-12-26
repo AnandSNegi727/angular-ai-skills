@@ -8,6 +8,7 @@ using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Rewards.DAL.Utilities;
 using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Business.CacheHelper;
 using ATI.Loyalty.WebApp.Business.DAL;
@@ -3403,6 +3404,8 @@ namespace ATI.Loyalty.WebApp
             {
                 if (dBUtil.HasData(duplicateAccountDetails))
                 {
+                    string encryptedIdNumber;
+                    string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                     duplicateAccountDetails.Tables[0].Columns.Add(GlobalConstants.ACCOUNT_STATUS, typeof(string)); //Add Account Status Column
                     duplicateAccountDetails.Tables[0].Columns[GlobalConstants.ACCOUNT_STATUS].DefaultValue = string.Empty;
                     duplicateAccountDetails.Tables[0].Columns.Add(GlobalConstants.HAS_DAP_PLAN, typeof(int)); //Add HasDapPlan Column.
@@ -3422,6 +3425,12 @@ namespace ATI.Loyalty.WebApp
                             row[GlobalConstants.HAS_DAP_PLAN] = 0;
                         }
 
+                        //Decrypting ID Number
+                        encryptedIdNumber = Convert.ToString(row[AppConstants.IDNumber]);
+                        if (!string.IsNullOrEmpty(encryptedIdNumber))
+                        {
+                            row[AppConstants.IDNumber] = Convert.ToBoolean(row[AppConstants.Primary]) ? EncryptionUtil.Decrypt(encryptedIdNumber, encryptionKey) : string.Empty;
+                        }
                         duplicateAccountDetails.Tables[0].AcceptChanges();
                     }
                 }

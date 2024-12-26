@@ -74,7 +74,7 @@
                                 <ig:TextColumn CellStyle="{StaticResource GridHeaderStyle}" Key="City" HeaderText="City" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn CellStyle="{StaticResource GridHeaderStyle}" Key="State" HeaderText="State" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn CellStyle="{StaticResource GridHeaderStyle}" Key="Tier" HeaderText="Tier Name" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn CellStyle="{StaticResource GridHeaderStyle}" Key="PlayerIdentificationID" HeaderText="Player Identity" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn CellStyle="{StaticResource GridHeaderStyle}" Key="PlayerIdentificationNumber" HeaderText="Player Identity" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn CellStyle="{StaticResource GridHeaderStyle}" Key="Matches" HeaderText="Match %" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn CellStyle="{StaticResource GridHeaderStyle}" Key="HasDapPlan" HeaderText="HasDapPlan" Visibility="Hidden" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             </ig:XamGrid.Columns>

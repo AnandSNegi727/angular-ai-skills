@@ -37,7 +37,7 @@ namespace ATI.Loyalty.Lite.Entity
 
         public string Status { get; set; } = string.Empty;
         public bool HasDapPlan { get; set; }
-        public string PlayerIdentificationID { get; set; }
+        public string PlayerIdentificationNumber { get; set; }
 
     }
 }
