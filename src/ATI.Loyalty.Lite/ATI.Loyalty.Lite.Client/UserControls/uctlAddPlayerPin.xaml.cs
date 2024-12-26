@@ -208,7 +208,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (dsPinCrUp != null && dsPinCrUp.Tables.Count > 0 && dsPinCrUp.Tables[0].Rows.Count > 0)
             {
                 long transactionid = Convert.ToInt64(dsPinCrUp.Tables[0].Rows[0][0]);
-                _clientManager.InsertOverridingLog(string.Empty, string.Empty, ClientManager.LogedInUser, ClientManager.LogedInUser, string.Empty, string.Empty, Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), ClientManager.PropertyID, ClientManager.OverRideType.PinUpdate, ClientManager.LogedInUser, transactionid, 0, false);
+                _clientManager.InsertOverridingLog(string.Empty, ClientManager.ValidateComments, ClientManager.LogedInUser, ClientManager.LogedInUser, string.Empty, string.Empty, Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), ClientManager.PropertyID, ClientManager.OverRideType.PinUpdate, ClientManager.LogedInUser, transactionid, ClientManager.ConfirmReasonCodeId, ClientManager.ValidatePasswordEntered);
                 int playerMod = (int)(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId)) % _clientManager.getLawsModConfig();
                 List<TypeInfo> lstTransType = _clientManager.GetType("UNIVERSEPINUPDATE");
                 List<TypeInfo> lstUniverseProp = _clientManager.GetUniversePropCode(true);

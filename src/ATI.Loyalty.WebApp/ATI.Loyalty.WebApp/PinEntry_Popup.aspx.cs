@@ -19,6 +19,9 @@ namespace ATI.Loyalty.WebApp
     {
         #region Private Members
         private PlayerPin.PlayerPin _objPin;
+        private const string AUTH_REASON = "AuthReason";
+        private const string AUTH_COMMENTS = "AuthComments";
+        private const string AUTH_PASSWORD = "AuthPassword";
         private long PinEntryMode
         {
             get { return (long)ViewState["PinEntryMode"]; }
@@ -134,7 +137,7 @@ namespace ATI.Loyalty.WebApp
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), "Timer", js, true);
                     }
                     else
-                    {
+                    {                       
                         AddUpdatePlayerPin();
                     }
 
@@ -241,7 +244,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             long transactionid = Convert.ToInt64(dsPinCrUp.Tables[0].Rows[0][0]);
                             ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('PIN Updated successfully');", true);
-                            FormDAL.InsertOverridingLog(Request.UserHostAddress, string.Empty, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session["PlayerId"]), propertyID, OverRideType.PinUpdate, objSessionInfo.LoginName, transactionid, 0, 0);
+                            FormDAL.InsertOverridingLog(Request.UserHostAddress, Session[AUTH_COMMENTS] as string, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session["PlayerId"]), propertyID, OverRideType.PinUpdate, objSessionInfo.LoginName, transactionid, FormDAL.longornull(Session[AUTH_REASON]), FormDAL.longornull(Session[AUTH_PASSWORD]));
                             objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                             if (objInfo != null)
                             {
@@ -289,7 +292,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         long transactionid = Convert.ToInt64(dsPinCrUp.Tables[0].Rows[0][0]);
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('PIN Inserted successfully');", true);
-                        FormDAL.InsertOverridingLog(Request.UserHostAddress, string.Empty, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session["PlayerId"]), propertyID, OverRideType.PinUpdate, objSessionInfo.LoginName, transactionid, 0, 0);
+                        FormDAL.InsertOverridingLog(Request.UserHostAddress, Session[AUTH_COMMENTS] as string, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session["PlayerId"]), propertyID, OverRideType.PinUpdate, objSessionInfo.LoginName, transactionid, FormDAL.longornull(Session[AUTH_REASON]), FormDAL.longornull(Session[AUTH_PASSWORD]));
                         objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                         if (objInfo != null)
                         {
@@ -336,7 +339,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         long transactionid = Convert.ToInt64(dsPinCrUp.Tables[0].Rows[0][0]);
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('PIN Inserted successfully');", true);
-                        FormDAL.InsertOverridingLog(Request.UserHostAddress, string.Empty, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session["PlayerId"]), propertyID, OverRideType.PinUpdate, objSessionInfo.LoginName, transactionid, 0, 0);
+                        FormDAL.InsertOverridingLog(Request.UserHostAddress, Session[AUTH_COMMENTS] as string, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session["PlayerId"]), propertyID, OverRideType.PinUpdate, objSessionInfo.LoginName, transactionid, FormDAL.longornull(Session[AUTH_REASON]), FormDAL.longornull(Session[AUTH_PASSWORD]));
                         objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                         if (objInfo != null)
                         {
