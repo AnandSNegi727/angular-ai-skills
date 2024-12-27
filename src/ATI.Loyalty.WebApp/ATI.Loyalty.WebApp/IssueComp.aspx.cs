@@ -2302,14 +2302,19 @@ namespace ATI.Loyalty.WebApp
         {
             int adGroupId = 0;
             List<ActiveDirectoryGroupInfo> adGroupList = GetActiveDirectoryGroupInfos();
-            if (!adGroupList.IsNullOrEmpty())
+            if (adGroupList != null && adGroupList.Any())
             {
-                var groupsName = objSessionInfo.ADGroups.TrimEnd(',').Split(',');
-                var adGroup = adGroupList.Where(x => x.GroupName == groupsName[0]).FirstOrDefault();
-                if (adGroup != null)
+                string [] groupsName = objSessionInfo.ADGroups.TrimEnd(',').Split(',');
+                foreach (string AdGroup in groupsName)
                 {
-                    adGroupId = Convert.ToInt32(adGroup.GroupId);
+                    var adGroup = adGroupList.Where(x => x.GroupName == AdGroup).FirstOrDefault();
+                    if (adGroup != null)
+                    {
+                        adGroupId = Convert.ToInt32(adGroup.GroupId);
+                        break;
+                    }
                 }
+
             }
             return adGroupId;
         }
