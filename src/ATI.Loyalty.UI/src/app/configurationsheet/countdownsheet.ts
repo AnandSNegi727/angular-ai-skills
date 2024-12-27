@@ -78,7 +78,7 @@ export class Countdownsheet extends Sheet {
       active:data['Active'],
       name:'CountDown Rule',
       description:'CountDown Rule Desc',
-      Extensions: [{ "name": "UniqueIdentifier", "value": guildid }]
+      Extensions: [{ "name": "UniqueIdentifier", "value": guildid }, { "name": "CorpProp", "value": environment.propertyCode }]
     }
     return result;
   }
