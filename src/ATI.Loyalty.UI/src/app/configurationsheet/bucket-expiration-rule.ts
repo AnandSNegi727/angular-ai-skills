@@ -154,7 +154,8 @@ export class BucketExpirationRule extends Sheet {
         "ExpirationScheduleId": this.IsEmptyData(data['ExpirationScheduleId']) ? 0 : data['ExpirationScheduleId']
       },
       "extensions": [
-        { "name": "UniqueIdentifier", "value": guid }
+        { "name": "UniqueIdentifier", "value": guid },
+        { "name": "CorpProp", "value": environment.propertyCode }
       ]
     }
     return result;
