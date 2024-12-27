@@ -47,7 +47,7 @@
             <%--<div style="width:550px;overflow:auto;">--%>
             <ig:WebDataGrid ID="wdgDuplicateAccount" runat="server" Height="320" Width="100%"  EnableDataViewState="true" EnableViewState="true"
                 border="1" CellSpacing="0" cellpadding="0" StyleSetName="Default" ItemCssClass="item-row" DataKeyFields="PlayerID,UniversalPlayerID"
-                AltItemCssClass="alternate-row" AutoGenerateColumns="false"  OnInitializeRow="wdgDuplicateAccount_InitializeRow" OnPageIndexChanged="wdgDuplicateAccount_PageIndexChanged" >
+                AltItemCssClass="alternate-row" AutoGenerateColumns="false" OnInitializeRow="wdgDuplicateAccount_InitializeRow" OnPageIndexChanged="wdgDuplicateAccount_PageIndexChanged">                 
                 <Columns>
                     <ig:TemplateDataField Key="UniversalPlayerID">
                         <ItemTemplate>
@@ -82,7 +82,7 @@
                          Width="70">
                         <Header Text="<%$Resources:Global, TierName %>" CssClass="grid-header header"></Header>
                     </ig:BoundDataField>
-                    <ig:BoundDataField DataFieldName="IDNumber" Key="IDNumber" Header-Text="PlayerIdentity" Width="70">
+                    <ig:BoundDataField DataFieldName="IDNumber" Key="IDNumber" Header-Text="PlayerIdentity" Width="120">
                         <Header Text="<%$Resources:Global, PlayerIdentity %>" CssClass="grid-header header"></Header>
                     </ig:BoundDataField>
                     <ig:BoundDataField DataFieldName="HasDapPlan" Key="HasDapPlan" Hidden="true" HtmlEncode="false">                                          
