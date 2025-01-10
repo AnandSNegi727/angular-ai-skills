@@ -1,0 +1,9 @@
+.modal-title
+{
+    text-transform: uppercase !important;
+}
+.bg-warning
+{
+    padding: 0.25rem .5rem 0.25rem .5rem !important;
+    background-color: #ffc107 !important;
+}

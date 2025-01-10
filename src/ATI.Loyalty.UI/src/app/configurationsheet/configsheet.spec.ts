@@ -1,0 +1,108 @@
+import { Configsheet } from './configsheet';
+import * as Excel from 'exceljs';
+import * as jsonConfigListData from 'src/assets/configurationlist.json'
+import { Configuiconstant } from '../shared/constants/Configuiconstant';
+import { BulkOperationRequest, BulkRequest } from '../models/bulk-request';
+
+describe('Configsheet', () => {
+  it('should create an instance', () => {
+    expect(new Configsheet()).toBeTruthy();
+  });
+
+  it('TestAddBlankRow', () => {
+    let expectedRowCount:number=103;
+    let d1 = new Configsheet();
+    const workbook = new Excel.Workbook();
+    let worksheet: Excel.Worksheet;
+    let datajson:any;
+    let confgiList: any = jsonConfigListData;
+    datajson=DummyData();
+    worksheet = workbook.addWorksheet('sheet1');
+    d1.AddColumnInSheet(false, worksheet, confgiList, Configuiconstant.CONFIG)
+    d1.AddBlankRow(worksheet,datajson);
+    expect(worksheet.rowCount).toEqual(expectedRowCount);
+  });
+
+  it('TestApplyValidation', () => {
+    let d1 = new Configsheet();
+    const workbook = new Excel.Workbook();
+    let worksheet: Excel.Worksheet;
+    let datajson:any;
+    let confgiList: any = jsonConfigListData;
+    datajson=DummyData();
+    worksheet = workbook.addWorksheet('sheet1');
+    d1.AddColumnInSheet(false, worksheet, confgiList, Configuiconstant.CONFIG)
+    worksheet.addRows(datajson);
+    d1.ApplyValidation(worksheet);
+    let worksheetwithvalidation:any= worksheet;
+    let validationmodel: any = worksheetwithvalidation.dataValidations.model; 
+    expect(validationmodel.G2.type).toEqual('list');
+    expect(validationmodel.G2.error).toEqual('Please select valid value from dropdown');
+  });
+
+  it('TestProcessData', () => {
+    let bulkData:any[]=[];
+    let filterSecondOrderData:any[]=[];
+    let ImportdataProcess: any;
+    let bulkRequest: BulkRequest=new BulkRequest();
+    let bulkOperationRequest: BulkOperationRequest[] = [];
+    bulkRequest.Requests=bulkOperationRequest;
+    let datajson:any;
+    datajson = DummyData();
+    bulkData.push({ 'Data': datajson, 'DataCount': 1, 'Order': 1, 'SheetName': Configuiconstant.CONFIGPROPDETAIL });
+    ImportdataProcess=filterSecondOrderData=bulkData;
+    let compiteminstance = new Configsheet();
+    compiteminstance.ProcessData(filterSecondOrderData,0,bulkData,ImportdataProcess,bulkRequest);
+     expect(bulkRequest.Requests.length).toBeGreaterThan(0);
+  });
+
+  it('MapAPIResponse', () => {
+    let expectedRowCount:number=103;
+    let d1 = new Configsheet();
+    const workbook = new Excel.Workbook();
+    let worksheet: Excel.Worksheet;
+    let datajson:any;
+    let confgiList: any = jsonConfigListData;
+    datajson=[{"Config": {
+                "CacheId": null,
+                "ConfigID": 103,
+                "ConfigCode": "GamingDayStartTime",
+                "ConfigDescription": "Gaming Day Start time",
+                "ConfigValue1": "13:00",
+                "ConfigValue2": null,
+                "GroupFlag": false,
+                "GroupDictionary": null
+            },
+            "ConfigDetails": [],
+            "ConfigPropDetails": [
+                {
+                    "CacheId": null,
+                    "ConfigPropDetailID": 11,
+                    "ConfigID": 103,
+                    "ConfigCode": null,
+                    "PropertyID": 1,
+                    "CorpProp": "E4",
+                    "ActiveFlag": true,
+                    "ConfigValue1": "13",
+                    "ConfigValue2": null,
+                    "ConfigValue3": "Y",
+                    "ConfigValue4": null,
+                    "ConfigValue5": null,
+                    "ConfigValue6": null,
+                    "Extensions": []
+                }
+            ],
+            "Extensions": [] }    
+    ];
+    worksheet = workbook.addWorksheet('sheet1'); 
+    let v1=d1.MapAPIResponse(datajson);
+    expect(v1.length).toEqual(1);
+  });
+
+  function DummyData():any
+  {
+    return [{
+      Id: '1', 'Add/Update': true, ConfigCode: '', ConfigDescription: '', ConfigValue1: '', ConfigValue2: '', GroupFlag: '', GroupDictionary: ''
+    }];
+  }
+});

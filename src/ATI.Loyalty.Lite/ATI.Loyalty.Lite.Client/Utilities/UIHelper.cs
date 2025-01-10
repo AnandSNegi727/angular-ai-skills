@@ -125,6 +125,8 @@ namespace ATI.Loyalty.Lite.Client.Utilities
         public const string PlayerGroupsFlagTypePopup = @"Usercontrols\uctlFlagPlayerGroupParticipationTypePopup.xaml";
         public const string ContactVerificationPopup = @"Usercontrols\uctlContactVerification.xaml";
         public const string MobileAccountPopup =  @"Usercontrols\uctlFlagMobileAccountPopUp.xaml";
+        public const string TransationArchivingPopup = @"Usercontrols\uctlFlagTransationArchivingPopup.xaml";
+        public const string BucketBalanceExpiration = @"Usercontrols\uctlFlagBucketBalanceExpirationPopup.xaml";
         /// <summary>
         /// The player frozen account
         /// </summary>

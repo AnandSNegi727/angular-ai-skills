@@ -1043,6 +1043,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ddlIssueComp.Style.Add(DISPLAY, NONE);
                     ddlBucketReason.Style.Add(DISPLAY, NONE);
                     ddlAdjustGroupRewardBalanceReason.Style.Add(DISPLAY, NONE);
+                    ddlPinReason.Style.Add(DISPLAY, NONE);
 
                     //Overriding for Issue Comp as Secondary Auth is required in case the Limits are exhausted.
                     if (Session[PLAYER_FUNCTION] != null)
@@ -1136,6 +1137,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                         case OverRideType.AdjustCorporateRewardBalance:
                             ddlAdjustGroupRewardBalanceReason.Style.Add(DISPLAY, BLOCK);
                             break;
+                        case OverRideType.PinUpdate:
+                            ddlPinReason.Style.Add(DISPLAY, BLOCK);
+                            break;
                     }
                 }
                 catch (Exception ex)
@@ -1171,7 +1175,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             BindOverRideReasons(ddlIssueComp, OverRideType.IssueComp, overridereasonsList);
             BindOverRideReasons(ddlBucketReason, OverRideType.BucketActivation, overridereasonsList);
             BindOverRideReasons(ddlAdjustGroupRewardBalanceReason, OverRideType.AdjustCorporateRewardBalance, overridereasonsList);
-
+            BindOverRideReasons(ddlPinReason, OverRideType.PinUpdate, overridereasonsList);
             ddlTierReason.DataSource = objPlayerManager.GetTierReasonLookup();
             ddlTierReason.DataTextField = "TierReason";
             ddlTierReason.DataValueField = REASON_ID;
@@ -1649,6 +1653,15 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                         break;
 
+                    case OverRideType.PinUpdate:
+                        string popupHeaderTitlePinUpdate = func.FunctionValue4;
+                        string pageNamePinUpdate = "PinEntry_Popup";
+                        string popupHeightPinUpdate = func.FunctionValue5;
+                        StringBuilder jsScriptBuilderPinUpdate = new StringBuilder();
+                        jsScriptBuilderPinUpdate.Append($"parent.showModelPopup('{popupHeaderTitlePinUpdate}', '{pageNamePinUpdate}.aspx?Child=0','','','','{popupHeightPinUpdate}')");
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "Adjust", jsScriptBuilderPinUpdate.ToString(), true);
+                        break;
+
                     case OverRideType.AdjustBucketBalance:
                         if (func.FunctionValue2 != GlobalConstants.ZERO)
                             ScriptManager.RegisterStartupScript(Page, this.GetType(), TIMER, "launchWindow('#dialog1','AdjustBucketValue_Popup.aspx?Child=15','ADJUST BUCKET VALUE'," + lnPlayerId.ToString() + ");", true);
@@ -1889,6 +1902,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         return ddlBucketReason.SelectedValue;
                     case OverRideType.AdjustCorporateRewardBalance:
                         return ddlAdjustGroupRewardBalanceReason.SelectedValue;
+                    case OverRideType.PinUpdate:
+                        return ddlPinReason.SelectedValue;
 
                     default:
                         return GlobalConstants.ZERO;

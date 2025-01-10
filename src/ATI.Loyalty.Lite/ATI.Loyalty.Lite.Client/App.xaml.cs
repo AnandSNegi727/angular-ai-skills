@@ -136,6 +136,7 @@ namespace ATI.Loyalty.Lite.Client
         public delegate void getReasonSecondaryAuthorization();
         public delegate void getReasonAdjustPromoDollars();
         public delegate void getReasonAdjustBucketBalance();
+        public delegate void getReasonPinUpdate();
         #endregion
 
         #region Static Data list
@@ -575,6 +576,7 @@ namespace ATI.Loyalty.Lite.Client
         public static List<ReasonCodeInfo> ReasonAddPlayerExclusion { get; set; } = new List<ReasonCodeInfo>();
         public static List<ReasonCodeInfo> ReasonRemovePlayerExclusion { get; set; } = new List<ReasonCodeInfo>();
         public static List<ReasonCodeInfo> ReasonCodeAdjustBucketBalance { get; set; } = new List<ReasonCodeInfo>();
+        public static List<ReasonCodeInfo> ReasonCodePinUpdate { get; set; } = new List<ReasonCodeInfo>();
 
         /// <summary>
         /// Gets or sets the enrollment type criteria list.
@@ -866,6 +868,9 @@ namespace ATI.Loyalty.Lite.Client
 
                 getReasonAdjustBucketBalance getReasonAdjustBucketBalance = new getReasonAdjustBucketBalance(LoadReasonCodeAdjustBucketBalance);
                 getReasonAdjustBucketBalance.BeginInvoke(new AsyncCallback(LoadComplete), null);
+
+                getReasonPinUpdate getReasonPinUpdate = new getReasonPinUpdate(LoadReasonCodePinUpdate);
+                getReasonPinUpdate.BeginInvoke(new AsyncCallback(LoadComplete), null);
 
                 if (System.Configuration.ConfigurationManager.AppSettings["ApplicationMode"] == "Floating")
                     ApplicationMode = AppMode.Floating;
@@ -1285,6 +1290,17 @@ namespace ATI.Loyalty.Lite.Client
             catch (Exception ex)
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  App LoadReasonCodeAddPlayerExclusion :: " + ex.Message);
+            }
+        }
+        private void LoadReasonCodePinUpdate()
+        {
+            try
+            {
+                ReasonCodePinUpdate = clientManager.getOverrideReasonCodes((int)ClientManager.OverRideType.PinUpdate);
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  App LoadReasonCodePinUpdate :: " + ex.Message);
             }
         }
 

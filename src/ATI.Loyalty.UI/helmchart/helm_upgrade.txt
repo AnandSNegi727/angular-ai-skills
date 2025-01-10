@@ -1,0 +1,6 @@
+helm upgrade -i loyaltyui . \
+--set-file \
+tlsCertificate.certificate=loyaltyui.pem,\
+tlsCertificate.key=loyaltyui.pem.key,\
+rootCertificate.certificate=AristocratRootCertificate.pem,\
+privateRegistry.registryPasswd=registryPasswd.txt

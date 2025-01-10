@@ -32,6 +32,7 @@ using ATI.Loyalty.Common.Shared.Enum;
 using ScreenScrapingDLL.Class;
 using static ATI.Loyalty.Lite.Client.Manager.ClientManager;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -245,7 +246,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// The sc unlinkplayer
         /// </summary>
         private const string SC_UNLINKPLAYER = "SC_UNLINKPLAYER";
-        
+
         /// <summary>
         /// The sc viewcomptransactions
         /// </summary>
@@ -466,6 +467,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// MobileAccount flag
         /// </summary>
         private const string MobileAccount = "MobileAccount";
+        private const string TransactionArchivingFlag = "Transaction Archiving";
+
         #endregion
 
 
@@ -551,7 +554,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// <param name="pwdExpNotifyPeriods">The password exp notify periods.</param>
         /// <returns><c>true</c> if XXXX, <c>false</c> otherwise.</returns>
         public delegate bool authenticateUserdel(string userName, string password, string domainName, out propertyIdDet objprop, out List<ADGroupFunctions> objFunctions, out List<propertyIdDet> objAssignedProperties, out long pwdExpNotifyPeriods, out bool isRestrictTransaction);
-        
+
         /// <summary>
         /// Delegate showdel
         /// </summary>
@@ -587,6 +590,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         LoyaltyConfiguration _kioskManager;
 
         private List<PlayerGroupParticipationFlags> _participationFlags = new List<PlayerGroupParticipationFlags>();
+
+        private List<BucketBalanceExpiration> _bucketbalanceExpiration = new List<BucketBalanceExpiration>();
+
         /// <summary>
         /// Initializes a new instance of the <see cref="UctlHome"/> class.
         /// </summary>
@@ -747,7 +753,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 ViewPromoTransactionsTextBlock.Text = String.Format($"{App.PromoBucketViewInfo.DisplayName} Transactions");
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in UpdateBucketText: " + ex.ToString());
             }
@@ -1551,7 +1557,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     {
                                         brdIsConfigurableExclusion.Visibility = Visibility.Collapsed;
                                     }
-                                    brdIsDap.Visibility = objPlayerSearch.HasDAPPlan ? Visibility.Visible : Visibility.Collapsed;                                    
+                                    brdIsDap.Visibility = objPlayerSearch.HasDAPPlan ? Visibility.Visible : Visibility.Collapsed;
                                 }
                                 else
                                     StrMenuStatus = "";
@@ -1572,7 +1578,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             CollapseMenu();
                             this.SetProfitabilityTabVisibility();
-                           ATI.Loyalty.PlayerPin.PlayerPin objPin = ClientManager.GetPlayerPin(Convert.ToInt64(objPlayerSearch.PlayerId), EncryptionKey);
+                            ATI.Loyalty.PlayerPin.PlayerPin objPin = ClientManager.GetPlayerPin(Convert.ToInt64(objPlayerSearch.PlayerId), EncryptionKey);
                             if (objPin != null && !String.IsNullOrWhiteSpace(objPin.Pin))
                             {
                                 ADGroupFunctions function = objFunctions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_RESETPIN);
@@ -1687,7 +1693,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             App.SelectedBucket = App.PromoBucketDisplayNameObj;
                             Show_UserControl(UIHelper.ADJUSTBUCKETVALUE);
                         }
-                        break;                                    
+                        break;
                     case "ADJUSTPLAYERSTATUS":
                         if (ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId)
                            || ClientManager.IsTempPlayer(ClientManager.AccountDetails.PlayerId)
@@ -1707,7 +1713,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             Show_UserControl(UIHelper.ADJUSTPLAYERSTATUS);
                         }
-                        break;                   
+                        break;
                     case "LINKPLAYER":
                         if (ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId) || ClientManager.IsTempPlayer(ClientManager.AccountDetails.PlayerId) || ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
                         {
@@ -1751,7 +1757,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 Show_UserControl(UIHelper.UNLINKPLAYER);
                             }
                         }
-                        break;                                        
+                        break;
                     case "VIEWCOMPTRANSACTIONSHIST":
                         Show_UserControl(UIHelper.CHOICECOMPTRANSACTIONS);
                         break;
@@ -1809,7 +1815,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         break;
                     case "VIEWPLAYEROFFERS":
                         Show_UserControl(UIHelper.PLAYEROFFERS);
-                        break;                   
+                        break;
                     case "PLAYERINFORMATIONSYNC":
                         if (ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId) || ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
                         {
@@ -2493,7 +2499,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             LoadIdVerificationPopup(playerId);
                             LoadExpiredIDPopup(ClientManager.objPlayerSearch);
                             LoadCommentPopup(ClientManager.objPlayerSearch);
-                            DashBoardLoading(ClientManager.objPlayerSearch, true);                            
+                            DashBoardLoading(ClientManager.objPlayerSearch, true);
                             DockableControl.IsPlayerSelected = true;
                             ClientManager.logEvent(LogLevel.INFO, "Player Information loaded into the dashboard.");
                         }
@@ -2618,7 +2624,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ModalPopUpHolder.Visibility = Visibility.Visible;
                 UIHelper.LoadComponent(ModalPopUpHolderInner, UIHelper.IdVerification);
             }
-                
+
         }
         /// <summary>
         /// Loads the comment popup.
@@ -2705,8 +2711,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var flagNames = _clientManager.GetPlayerFlagNames(PlayerID);
                 brdMergeError.Visibility = flagNames.Any(x => x.Equals(GlobalConstants.MergeErrorFlag, StringComparison.InvariantCultureIgnoreCase)) ? Visibility.Visible : Visibility.Collapsed;
                 btnMA.Visibility = flagNames.Any(x => x.Equals(MobileAccount, StringComparison.InvariantCultureIgnoreCase)) ? Visibility.Visible : Visibility.Collapsed;
+                btnTA.Visibility = flagNames.Any(x => x.Equals(TransactionArchivingFlag, StringComparison.InvariantCultureIgnoreCase)) ? Visibility.Visible : Visibility.Collapsed;
 
-                DataSet dsPropDap = _clientManager.GetDapPlan(PlayerID);                
+                DataSet dsPropDap = _clientManager.GetDapPlan(PlayerID);
                 PlayerEnrollmentInfo lstPlayerInfo = _clientManager.GetPlayerInfo(PlayerID);
                 List<PlayerExclusionFlagStatus> playerExclusionStatus = _clientManager.GetPatronExclusionStatus(PlayerID, DateTimeOffset.Now);
 
@@ -2716,6 +2723,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 btnGp.Visibility = _participationFlags.Any(x => x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value) ? Visibility.Visible : Visibility.Collapsed;
                 btnGr.Visibility = _participationFlags.Any(x => x.IsRedeemer.HasValue && x.IsRedeemer.Value) ? Visibility.Visible : Visibility.Collapsed;
                 btnGe.Visibility = _participationFlags.Any(x => x.IsEarner.HasValue && x.IsEarner.Value) ? Visibility.Visible : Visibility.Collapsed;
+
+                _bucketbalanceExpiration = _clientManager.GetBucketBalanceExpirationByPlayerId(PlayerID);
+                btnBE.Visibility = _bucketbalanceExpiration.Any()? Visibility.Visible : Visibility.Collapsed;               
 
 
                 if (isFirstSearch)
@@ -2813,9 +2823,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                         else
                             brdTr.Visibility = Visibility.Collapsed;
-                        
+
                         bdrInterest.Visibility = objAccountDetailsInfo.IsPlayerIntrested ? Visibility.Visible : Visibility.Collapsed;
-                        brdIsDap.Visibility = objPlayerSearch.HasDAPPlan ? Visibility.Visible : Visibility.Collapsed;                        
+                        brdIsDap.Visibility = objPlayerSearch.HasDAPPlan ? Visibility.Visible : Visibility.Collapsed;
                         brdIsMerged.Visibility = objPlayerSearch.IsPlayerMerged ? Visibility.Visible : Visibility.Collapsed;
                         if (playerExclusionStatus != null && playerExclusionStatus.Any())
                         {
@@ -2897,7 +2907,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             bdrInHouse.Visibility = Visibility.Collapsed;
                         }
-                        
+
                         // validates and updates the ctrl visibility
                         this.ValidateAndUpdateValidCtrlVisibility(PlayerID);
 
@@ -3077,7 +3087,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }));
 
                 //show IsPromoFz if account is Frozen account
-                IsPromoFz.Visibility = ClientManager.FrozenBuckets.Any() ? Visibility.Visible : Visibility.Collapsed;    
+                IsPromoFz.Visibility = ClientManager.FrozenBuckets.Any() ? Visibility.Visible : Visibility.Collapsed;
                 btnGF.Visibility = ClientManager.FrozenGroups.Any() ? Visibility.Visible : Visibility.Collapsed;
             }
             catch (Exception ex)
@@ -3098,7 +3108,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void ValidateAndUpdateValidCtrlVisibility(long playerID)
         {
             var playerFlags = ClientManager.GetPlayerExternalFlags(playerID);
-            
+
             bdrWallet.Visibility = !playerFlags.IsNullOrEmpty()
                                     && playerFlags.Any(x => x.Equals(PlayerFlagType.Wallet.GetDescription(),
                                                                     StringComparison.InvariantCultureIgnoreCase))
@@ -3875,7 +3885,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (balance.Contains("-"))
             {
-                controlId.Content = $"({ balance.Replace("-", string.Empty) })";
+                controlId.Content = $"({balance.Replace("-", string.Empty)})";
                 controlId.Foreground = Brushes.Red;
             }
             else
@@ -3888,7 +3898,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (balance.Contains("-"))
             {
-                controlId.Header = $"{displayName}: ({ balance.Replace("-", string.Empty) })";
+                controlId.Header = $"{displayName}: ({balance.Replace("-", string.Empty)})";
                 controlId.Foreground = Brushes.Red;
             }
             else
@@ -3973,6 +3983,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             ClientManager.PlayerGroupParticipationFlags = _participationFlags.Where(x => x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value).ToList();
             Show_UserControl(UIHelper.PlayerGroupsFlagTypePopup);
         }
+        private void BE_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            ClientManager.BucketBalanceExpirationList = _bucketbalanceExpiration;
+            Show_UserControl(UIHelper.BucketBalanceExpiration);
+        }
         private void GR_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             ClientManager.PlayerGroupParticipationFlags = _participationFlags.Where(x => x.IsRedeemer.HasValue && x.IsRedeemer.Value).ToList();
@@ -3982,11 +3997,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             ClientManager.PlayerGroupParticipationFlags = _participationFlags.Where(x => x.IsEarner.HasValue && x.IsEarner.Value).ToList();
             Show_UserControl(UIHelper.PlayerGroupsFlagTypePopup);
-        }        
+        }
 
         private void MA_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             Show_UserControl(UIHelper.MobileAccountPopup);
+        }
+        private void TA_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            Show_UserControl(UIHelper.TransationArchivingPopup);
         }
     }
 }

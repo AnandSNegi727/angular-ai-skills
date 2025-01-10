@@ -1,4 +1,4 @@
-using Ati.Buckets.Models.BO;
+using Model=Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.BucketView;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
@@ -830,16 +830,16 @@ namespace ATI.Loyalty.WebApp
                 }
             }
         }
-        private ExpirationBucketSeeding GetExpirationBucketSeeding()
+        private Model.ExpirationBucketSeeding GetExpirationBucketSeeding()
         {
-            List<ConfigureExpirationRange> lstconfigureExpirationRang = new List<ConfigureExpirationRange>();
-            ExpirationBucketSeeding expirationBucketSeeding = new ExpirationBucketSeeding();
-            ConfigureExpirationRange configureExpirationRange;
+            List<Model.ConfigureExpirationRange> lstconfigureExpirationRang = new List<Model.ConfigureExpirationRange>();
+            Model.ExpirationBucketSeeding expirationBucketSeeding = new Model.ExpirationBucketSeeding();
+            Model.ConfigureExpirationRange configureExpirationRange;
             try
             {
                 foreach (var rule in ListSeedBuckets)
                 {
-                    configureExpirationRange = new ConfigureExpirationRange()
+                    configureExpirationRange = new Model.ConfigureExpirationRange()
                     {
                         TypeID = rule.BucketSeedingRuleID,
                         TierID = rule.TierID,

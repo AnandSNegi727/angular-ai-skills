@@ -1,0 +1,161 @@
+
+.downloaderrorlink {
+  color: red;
+}
+
+.loading-indicator {
+  position: fixed;
+  z-index: 999;
+  height: 2em;
+  width: 2em;
+  overflow: show;
+  margin: auto;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+}
+
+  .loading-indicator:before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+
+.mat-toolbar.mat-primary {
+  background: lightskyblue;
+  color: black;
+}
+
+.example-is-mobile .example-toolbar {
+  position: fixed;
+  z-index: 2;
+}
+
+h1.example-app-name {
+  margin-left: 8px;
+}
+
+.example-container {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.two-column-section {
+  display: flex;
+  justify-content: space-between;
+}
+
+.mobile-column {
+  flex: 1;
+  padding: 15px;
+}
+
+
+@media screen and (min-width: 768px) {
+  .content-container {
+    display: flex;
+    height: calc(100vh - 64px); /* Adjust for your header height */
+  }
+
+  .column {
+    flex: 1;
+    padding: 0 10px;
+    overflow: auto;
+  }
+}
+
+.sidenav-container {
+  flex-direction: column;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+}
+
+.sidenav {
+  width: 180px;
+  background-color: #353a40
+}
+
+
+.desk-column {
+  overflow: hidden;
+}
+
+.export-main-section {
+  height: 100%;
+  width: 100%;
+  padding-top: 2%;
+  padding-bottom: 5%;
+  padding-left: 2%;
+}
+
+  .export-main-section .sectionone {
+    height: 2%;
+    width: 100%;
+  }
+
+  .export-main-section .sectiontwo {
+    height: 81%;
+    width: 100%;
+  }
+
+  .export-main-section .sectionthree {
+    height: 7%;
+    width: 98%;
+    padding-top: 2%;
+  }
+
+.import-main-section {
+  height: 100%;
+  padding-top: 2%;
+  padding-bottom: 5%;
+  padding-right: 2%;
+}
+
+  .import-main-section .sectionone {
+    height: 2%;
+    width: 100%;
+  }
+
+  .import-main-section .sectiontwo {
+    height: 80%;
+    width: 100%;
+    padding-top: 3%;
+  }
+
+  .import-main-section .sectionthree {
+    height: 7%;
+    width: 100%;
+    padding-top: 2%;
+  }
+
+.button-right {
+  float: right;
+}
+
+.import-button {
+  float: right;
+  margin-top: 2%
+}
+
+.content-center-align{
+    text-align:center;
+}
+.example-spacer {
+  flex: 1 1 auto;
+}

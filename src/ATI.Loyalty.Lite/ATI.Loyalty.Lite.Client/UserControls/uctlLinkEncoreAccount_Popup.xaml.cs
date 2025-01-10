@@ -1,16 +1,13 @@
+using ATI.Loyalty.Common.CardReader;
+using ATI.Loyalty.Lite.Client.Factory;
+using ATI.Loyalty.Lite.Client.Interfaces;
 using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Serial;
+using ATI.Loyalty.Lite.Client.ViewModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
-using ATI.Loyalty.Common.CardReader.Interface;
-using ATI.Loyalty.Common.CardReader;
-using ATI.Loyalty.Lite.Client.ViewModel;
-using ATI.Loyalty.Common.CardReader.Factory;
-using ATI.Loyalty.Common.CardReader.Serial;
-using ATI.Loyalty.Common.CardReader.Parser;
-using ATI.Loyalty.Lite.Client.Utilities;
 using System.Windows.Media;
-using System.Data;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

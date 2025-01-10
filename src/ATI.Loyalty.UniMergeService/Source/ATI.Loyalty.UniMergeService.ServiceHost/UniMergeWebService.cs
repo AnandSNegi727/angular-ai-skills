@@ -1156,8 +1156,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         /// <returns></returns>
         public bool AuthorizeUser(string userId, string password, string domain, out string groupList, out List<string> permissions, out long defaultProperty, out bool isRestrictTransaction, [CoreWCF.Injected] HttpContext httpContext)
         {
-            _logger.Info("UniMergeWebService - AuthorizeUser - Start");
-            _logger.Log(string.Format("AuthorizeUser Request UserID = {0}, Password = {1}, Domain = {2}", userId, password, domain));
+            _logger.Info("UniMergeWebService - AuthorizeUser - Start");            
             permissions = new List<string>();
             defaultProperty = 0;
             isRestrictTransaction = false;

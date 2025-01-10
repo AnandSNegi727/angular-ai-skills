@@ -1,0 +1,105 @@
+<div *ngIf="isMobile; else desktopView" class="example-container">
+  <mat-sidenav-container class="example-sidenav-container">
+    <mat-sidenav-content>
+      <mat-toolbar color="primary" class="example-toolbar">
+        <h1 class="example-app-name">Auto Configuration</h1>
+      </mat-toolbar>
+      <mat-tab-group mat-stretch-tabs="true" mat-align-tabs="center">
+        <mat-tab label="Export">
+          <div class="two-column-section">
+            <div class="mobile-column">
+              <h4> Export Files</h4>
+              <app-checkbox-list [items]="checkboxItems" [isMobileView]="true" (selectedItems)="getSelectedItems($event)"></app-checkbox-list>
+              <at-button type="raised" color="primary" class="button-right" (handleClick)="ExportData()" id="btnExport">Export</at-button>
+              <mat-spinner class="loading-indicator" id="spinnerexport" *ngIf="isExportDone"></mat-spinner>
+            </div>
+          </div>
+        </mat-tab>
+        <mat-tab label="Import">
+          <div class="two-column-section">
+            <div class="mobile-column">
+              <h4> Import Files</h4>
+              <app-excel-uploader [isMobileView]="true" (uploadedFile)="getUploadedFile($event)"></app-excel-uploader>
+              <at-button type="raised" color="primary" (handleClick)="ImportData()" class="import-button" id="btnImport">Import</at-button>
+              <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="excelService.showloader"></mat-spinner>
+              <mat-card-actions class="content-center-align">
+                <a [routerLink]="['']" id="btnDownloadError" class="downloaderrorlink" *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>
+              </mat-card-actions>
+            </div>
+          </div>
+
+        </mat-tab>
+      </mat-tab-group>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
+
+
+<ng-template #desktopView>
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav-content class="sidenav-content">
+      <mat-toolbar color="primary" class="example-toolbar">
+        <h1 class="example-app-name">Auto Configuration</h1>      
+        <span class="example-spacer"></span>
+
+        <mat-icon>person</mat-icon>
+        <mat-label style="font-size:medium; font-weight: lighter; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; " >         
+          {{loggedinusername}}                    
+        </mat-label>
+   
+      </mat-toolbar>
+      <div class="content-container">
+        <div class="column desk-column">
+          <div class="export-main-section">
+            <div class="sectionone">
+              <h4> Export Files</h4>
+            </div>
+            <div class="sectiontwo">
+              <app-checkbox-list [items]="checkboxItems" [isMobileView]="false" (selectedItems)="getSelectedItems($event)"></app-checkbox-list>
+
+            </div>
+            <div class="sectionthree">
+              <at-button type="raised" color="primary" class="button-right" (handleClick)="ExportData()" id="btnExport">Export</at-button>
+            </div>
+            <mat-spinner class="loading-indicator" id="spinnerexport" *ngIf="isExportDone"></mat-spinner>
+          </div>
+        </div>
+        <div class="column desk-column">
+          <div class="import-main-section">
+            <div class="sectionone">
+              <h4 *ngIf="!showcompslip else elseblock"> Import Files</h4>
+              <ng-template #elseblock><h4>Comp Slip Preview</h4></ng-template>
+            </div>
+            <div class="sectiontwo">
+              <app-excel-uploader [isMobileView]="false" (uploadedFile)="getUploadedFile($event)" *ngIf="!showcompslip"  ></app-excel-uploader>
+              <app-compslip  *ngIf="showcompslip" [compSlipTemplate]="printTemplate" (compslipremoved)="isCompslipPreviewRemoved($event)" ></app-compslip>
+            </div>
+            <div class="sectionthree" *ngIf="!showcompslip">
+              <a [routerLink]="['']" id="btnDownloadError" class="downloaderrorlink" *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>             
+              <at-button type="raised" class="button-right" color="primary" (handleClick)="ImportData()" id="btnImport">Import</at-button>                                
+            </div>
+
+
+            <div style="text-align: center; margin-top: 2%;" *ngIf="showcompslip">
+              <table style="width: 100%;">
+                <tr>
+                  <td style="width: 50%; text-align: right;">
+                    <at-button type="raised" color="primary" (handleClick)="previewcompslip()"  id="btnImport">Preview</at-button>
+                  </td>
+                  <td style="width: 50%; text-align: left;">
+                    <at-button type="raised" color="primary" (handleClick)="closecompslippreview()"
+                      id="btnClose">Close</at-button>
+                  </td>
+                </tr>
+              </table>
+            </div>
+
+
+            <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="excelService.showloader"></mat-spinner>
+          </div>
+        </div>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+
+</ng-template>

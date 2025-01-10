@@ -309,6 +309,13 @@ input.playerFlag
     color: #000000 !important;
 }
 
+.playerFlagBE {
+    background-color: #7a1f3d;
+}
+/* Player Flag Transaction Archiving*/
+.playerFlagTA {
+    background-color: #b16d58;
+}
 .card.card-tabs.card-outline .nav-item {
     text-align: left;
     border-bottom: 1px solid rgba(0,0,0,.125);

@@ -8,7 +8,9 @@ using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Rewards.DAL.Utilities;
 using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Business.CacheHelper;
 using ATI.Loyalty.WebApp.Business.DAL;
 using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.Common;
@@ -3402,6 +3404,8 @@ namespace ATI.Loyalty.WebApp
             {
                 if (dBUtil.HasData(duplicateAccountDetails))
                 {
+                    string encryptedIdNumber;
+                    string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                     duplicateAccountDetails.Tables[0].Columns.Add(GlobalConstants.ACCOUNT_STATUS, typeof(string)); //Add Account Status Column
                     duplicateAccountDetails.Tables[0].Columns[GlobalConstants.ACCOUNT_STATUS].DefaultValue = string.Empty;
                     duplicateAccountDetails.Tables[0].Columns.Add(GlobalConstants.HAS_DAP_PLAN, typeof(int)); //Add HasDapPlan Column.
@@ -3421,6 +3425,12 @@ namespace ATI.Loyalty.WebApp
                             row[GlobalConstants.HAS_DAP_PLAN] = 0;
                         }
 
+                        //Decrypting ID Number
+                        encryptedIdNumber = Convert.ToString(row[AppConstants.IDNumber]);
+                        if (!string.IsNullOrEmpty(encryptedIdNumber))
+                        {
+                            row[AppConstants.IDNumber] = Convert.ToBoolean(row[AppConstants.Primary]) ? EncryptionUtil.Decrypt(encryptedIdNumber, encryptionKey) : string.Empty;
+                        }
                         duplicateAccountDetails.Tables[0].AcceptChanges();
                     }
                 }
@@ -4986,6 +4996,7 @@ namespace ATI.Loyalty.WebApp
                                     UpdateContactInformationDAL.UpdateContactInfoSocial(newPreferredInfo);
                                     hdnSelectedPrefferedTypeId.Value = newPreferredInfo.SocialTypeID.ToString();
                                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlSocialType','rbtPreferred')", true);
+                                    InvalidateCache();
                                 }
                             }
 
@@ -5022,6 +5033,7 @@ namespace ATI.Loyalty.WebApp
                                     UpdateContactInformationDAL.UpdateContactInfoSMS(newPreferredInfo);
                                     hdnSelectedPrefferedTypeId.Value = newPreferredInfo.SmsTypeID.ToString();
                                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "resetPrefferdId", "resetPrefferdId('ddlSMSType','rbtPreferred')", true);
+                                    InvalidateCache();
                                 }
                             }
 
@@ -5045,6 +5057,22 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        private void InvalidateCache()
+        {
+            //Invalidating Cache
+            List<string> cacheKey = new List<string>
+                                    {
+                                        UniversalPlayerId.Trim() + "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo
+                                    };
+            try
+            {
+                CachingHelper.InvalidatePlayerInfoCache(cacheKey);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog($"Invalidating cache - SyncPlayer for key {string.Join(",", cacheKey)}", GetType().Name, ex.Message);
+            }
+        }
 
         /// <summary>
         /// Validates the identification.

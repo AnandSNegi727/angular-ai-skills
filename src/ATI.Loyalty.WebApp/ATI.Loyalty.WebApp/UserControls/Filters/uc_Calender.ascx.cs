@@ -152,7 +152,10 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
                     lblfromdate.Text = (string)GetLocalResourceObject(FilterInfo.Attributes[ReportAttribute.TransactionFrom]);
                     if (string.IsNullOrEmpty(txtStartDate.Text))
                     {
-                        defaultFromDate = txtStartDate.Text = PropertyGamingDateTime.AddDays(-2).ToString(dateFormatWithoutTime);
+                        //For any report where we want to configure a starting gaming date, please add the ReportParameterAttributes "DefaultValue" for the "Calendar" Parameter.”     
+                        int previousDays = (FilterInfo.Attributes.ContainsKey(ReportAttribute.DefaultValue)
+                                            && Convert.ToInt32(FilterInfo.Attributes[ReportAttribute.DefaultValue]) > 0) ? Convert.ToInt32(FilterInfo.Attributes[ReportAttribute.DefaultValue]) : 2;
+                        defaultFromDate = txtStartDate.Text = PropertyGamingDateTime.AddDays(-previousDays).ToString(dateFormatWithoutTime);
                     }
                     if (string.IsNullOrEmpty(txtEndDate.Text))
                     {

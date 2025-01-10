@@ -126,6 +126,9 @@
   <data name="DominantProperty" xml:space="preserve">
     <value>Dominant Property</value>
   </data>
+  <data name="EarnedProperty" xml:space="preserve">
+    <value>Earned Property</value>
+  </data>
   <data name="ExcludedProperty" xml:space="preserve">
     <value>Excluded Property</value>
   </data>

@@ -299,6 +299,8 @@
 		<row><td>ISCHECKFORPRODUCTUPDATES</td><td>1</td></row>
 		<row><td>ISSHOWMSILOG</td><td>1</td></row>
 		<row><td>IS_ELASTICSEARCH</td><td>1</td></row>
+		<row><td>IS_ELASTICSEARCH1</td><td>1</td></row>
+		<row><td>IS_IDS_ENABLE</td><td>1</td></row>
 		<row><td>LAUNCHPROGRAM</td><td>1</td></row>
 		<row><td>LAUNCHREADME</td><td>1</td></row>
 		<row><td>SKIPCERTI</td><td>1</td></row>
@@ -438,27 +440,30 @@
 		<row><td>AppPoolConfigurationSettings</td><td>Text3</td><td>Text</td><td>30</td><td>79</td><td>99</td><td>10</td><td>65539</td><td>NewProperty12</td><td>##NEW_STRING22##</td><td/><td/><td/><td/><td/><td/></row>
 		<row><td>AppPoolConfigurationSettings</td><td>Text4</td><td>Text</td><td>30</td><td>124</td><td>263</td><td>10</td><td>65539</td><td>NewProperty13</td><td>##NEW_STRING23##</td><td/><td/><td/><td/><td/><td/></row>
 		<row><td>AppPoolConfigurationSettings</td><td>Text5</td><td>Text</td><td>30</td><td>163</td><td>263</td><td>10</td><td>65539</td><td>NewProperty14</td><td>##NEW_STRING24##</td><td/><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>IDSURLlable</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Text6</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Edit5</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfigurationSettings</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Edit1</td><td>Edit</td><td>162</td><td>80</td><td>187</td><td>19</td><td>5</td><td>IIS_WEBSITE_NAME</td><td>##NEW_STRING29##</td><td>Text3</td><td>##NEW_STRING49##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Edit2</td><td>Edit</td><td>162</td><td>106</td><td>187</td><td>19</td><td>7</td><td>IIS_APPLICATION_NAME</td><td>##NEW_STRING42##</td><td>Edit5</td><td>##NEW_STRING50##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Edit5</td><td>Edit</td><td>162</td><td>133</td><td>187</td><td>19</td><td>7</td><td>IIS_HOST_NAME</td><td>##NEW_STRING46##</td><td>HTTPPort</td><td>##NEW_STRING53##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Edit</td><td>162</td><td>158</td><td>53</td><td>19</td><td>7</td><td>IIS_PORT</td><td/><td>HTTPS</td><td>##NEW_STRING54##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Edit</td><td>162</td><td>182</td><td>53</td><td>19</td><td>7</td><td>IIS_SECURE_PORT</td><td>##NEW_STRING19##</td><td>Next</td><td>##NEW_STRING52##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Edit1</td><td>Edit</td><td>162</td><td>61</td><td>187</td><td>19</td><td>5</td><td>IIS_WEBSITE_NAME</td><td>##NEW_STRING29##</td><td>Text3</td><td>##NEW_STRING49##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Edit2</td><td>Edit</td><td>162</td><td>86</td><td>187</td><td>19</td><td>7</td><td>IIS_APPLICATION_NAME</td><td>##NEW_STRING42##</td><td>Cancel</td><td>##NEW_STRING50##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Edit5</td><td>Edit</td><td>162</td><td>113</td><td>187</td><td>19</td><td>7</td><td>IIS_HOST_NAME</td><td>##NEW_STRING46##</td><td>Text5</td><td>##NEW_STRING53##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Edit</td><td>162</td><td>139</td><td>53</td><td>19</td><td>7</td><td>IIS_PORT</td><td/><td>HTTPS</td><td>##NEW_STRING54##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Edit</td><td>162</td><td>163</td><td>53</td><td>19</td><td>7</td><td>IIS_SECURE_PORT</td><td>##NEW_STRING19##</td><td>Next</td><td>##NEW_STRING52##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>IDSURLlable</td><td>Text</td><td>24</td><td>208</td><td>121</td><td>16</td><td>65539</td><td>NewProperty53</td><td>##NEW_STRING123##</td><td>Text6</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>IsIDSLogincheckbox</td><td>CheckBox</td><td>24</td><td>186</td><td>104</td><td>16</td><td>3</td><td>IS_IDS_ENABLE</td><td>##NEW_STRING121##</td><td>TxtIDSUrl</td><td>##NEW_STRING122##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>PushButton</td><td>232</td><td>244</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Text1</td><td>Text</td><td>13</td><td>9</td><td>151</td><td>16</td><td>65539</td><td>NewProperty5</td><td>##NEW_STRING10##</td><td/><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Text2</td><td>Text</td><td>25</td><td>83</td><td>122</td><td>15</td><td>65539</td><td>NewProperty19</td><td>##NEW_STRING28##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Text3</td><td>Text</td><td>25</td><td>109</td><td>72</td><td>15</td><td>65539</td><td>NewProperty24</td><td>##NEW_STRING41##</td><td>Text4</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Text4</td><td>Text</td><td>25</td><td>161</td><td>71</td><td>16</td><td>65539</td><td>NewProperty8</td><td>##NEW_STRING17##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Text5</td><td>Text</td><td>25</td><td>185</td><td>101</td><td>16</td><td>65539</td><td>NewProperty9</td><td>##NEW_STRING18##</td><td>Edit2</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Text6</td><td>Text</td><td>25</td><td>136</td><td>122</td><td>15</td><td>65539</td><td>NewProperty26</td><td>##NEW_STRING45##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Text2</td><td>Text</td><td>25</td><td>64</td><td>122</td><td>15</td><td>65539</td><td>NewProperty19</td><td>##NEW_STRING28##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Text3</td><td>Text</td><td>25</td><td>89</td><td>72</td><td>15</td><td>65539</td><td>NewProperty24</td><td>##NEW_STRING41##</td><td>Text4</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Text4</td><td>Text</td><td>25</td><td>142</td><td>71</td><td>16</td><td>65539</td><td>NewProperty8</td><td>##NEW_STRING17##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Text5</td><td>Text</td><td>25</td><td>166</td><td>101</td><td>16</td><td>65539</td><td>NewProperty9</td><td>##NEW_STRING18##</td><td>IsIDSLogincheckbox</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Text6</td><td>Text</td><td>25</td><td>116</td><td>122</td><td>15</td><td>65539</td><td>NewProperty26</td><td>##NEW_STRING45##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Text7</td><td>Text</td><td>13</td><td>25</td><td>178</td><td>15</td><td>65539</td><td>NewProperty28</td><td>##NEW_STRING48##</td><td/><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Text8</td><td>Text</td><td>228</td><td>184</td><td>135</td><td>24</td><td>65539</td><td>NewProperty37</td><td>##NEW_STRING75##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Text8</td><td>Text</td><td>228</td><td>164</td><td>135</td><td>24</td><td>65539</td><td>NewProperty37</td><td>##NEW_STRING75##</td><td>Edit2</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfigurationSettings</td><td>TxtIDSUrl</td><td>Edit</td><td>159</td><td>206</td><td>193</td><td>22</td><td>3</td><td>IDS_HOSTNAME</td><td>##NEW_STRING125##</td><td>HTTPPort</td><td>##NEW_STRING124##</td><td/><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Icon</td><td>Icon</td><td>15</td><td>15</td><td>24</td><td>24</td><td>5242881</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary4</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>PushButton</td><td>135</td><td>57</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS__IsCancelDlg_No##</td><td>Yes</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Text2</td><td>Text</td><td>48</td><td>15</td><td>194</td><td>30</td><td>131075</td><td/><td>##IDS__IsCancelDlg_ConfirmCancel##</td><td/><td/><td>0</td><td/><td/><td/></row>
@@ -922,6 +927,10 @@
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Enable</td><td>TRANSPORT=1 OR IS_HTTP_PORT_DISABLED="False"</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Disable</td><td>TRANSPORT=1 OR IS_CERTI_VALID="False"</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Enable</td><td>IS_CERTI_VALID="True"</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>IDSURLlable</td><td>Disable</td><td>IS_IDS_ENABLE&lt;&gt;1</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>IDSURLlable</td><td>Enable</td><td>IS_IDS_ENABLE=1</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>TxtIDSUrl</td><td>Disable</td><td>IS_IDS_ENABLE&lt;&gt;1</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>TxtIDSUrl</td><td>Enable</td><td>IS_IDS_ENABLE=1</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>Disable</td><td>SKIPCERTI&lt;&gt;1 And CERTIPFXFILEPATH="&lt;Path to certificate file&gt;"</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>Enable</td><td>SKIPCERTI=1 OR CERTIPFXFILEPATH&lt;&gt;"&lt;Path to certificate file&gt;" OR CERTIFICATE_OPTION=1</td></row>
 		<row><td>CertificateInstall</td><td>RadioButtonGroup1</td><td>Disable</td><td>SKIPCERTI=1</td></row>
@@ -1095,7 +1104,7 @@
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>DoAction</td><td>NullValueCheckHostName</td><td>1</td><td>3</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>DoAction</td><td>ValidateHostName</td><td>IS_APP_NAME_VALID="True" AND IS_PORT_VALID="True" </td><td>4</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>DoAction</td><td>ValidateIISPort</td><td>IS_APP_NAME_VALID="True"</td><td>2</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>AppPoolConfigurationSettings</td><td>IS_APP_NAME_VALID="True" AND IS_PORT_VALID="True" AND IS_HOSTNAME_VALID="True" AND IS_FIELDVALID="True"</td><td>5</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>AppPoolConfigurationSettings</td><td>(IS_IDS_ENABLE &lt;&gt; "1" OR (IS_IDS_ENABLE = "1" AND IDS_HOSTNAME &lt;&gt; "" AND IS_APP_NAME_VALID="True" AND IS_PORT_VALID="True" AND IS_HOSTNAME_VALID="True" AND IS_FIELDVALID="True")) AND IIS_HOST_NAME&lt;&gt;""</td><td>5</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>DoAction</td><td>ISSetupFilesCleanup</td><td>1</td><td>200</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
@@ -2100,13 +2109,32 @@ end if
 strUpdatedText=Replace(strText,"Data Source=**DBSERVER**;Initial Catalog=**DBNAME**;User ID=**DBUSER**;Password=**DBPASSWORD**",connectionString)
 strUpdatedText=Replace(strUpdatedText,"**APPVERSION**",Session.Property("ProductVersion"))
 
+secureport = Session.Property("IIS_SECURE_PORT")
+httpport = Session.Property("IIS_PORT")
+hostname = Session.Property("IIS_HOST_NAME")
+appname = Session.Property("APPLICATION_NAME")
 
 If Session.Property("IS_CERTI_VALID") = "True" Then
-	securitymode="Transport"        
+	securitymode="Transport" 
+	webapphostport = "https://" &amp; hostname &amp; ":" &amp; secureport &amp; "/" &amp; appname &amp; "/"
+	
 Else
-	securitymode="None"        
+	securitymode="None"
+	webapphostport = "http://" &amp; hostname &amp; ":" &amp; httpport &amp; "/" &amp; appname &amp; "/"
+	    
 End If 
+
 strUpdatedText=Replace(strUpdatedText,"**SECURITY_MODE**", securitymode)
+
+If Session.Property("IS_IDS_ENABLE") = "1" Then
+	idsloginenabled="Y" 
+	strUpdatedText=Replace(strUpdatedText,"**IDSAUTHORITY**",Session.Property("IDS_HOSTNAME"))
+	strUpdatedText=Replace(strUpdatedText,"**WEBAPPHOSTNAMEPORT**",webapphostport)       
+Else
+	idsloginenabled="N"        
+End If 
+
+strUpdatedText=Replace(strUpdatedText,"**IDSLOGINENABLED**", idsloginenabled)
 
 
 Set objFile = objFSO.OpenTextFile(strFileName, 2)
@@ -2131,6 +2159,11 @@ Else
 	Session.Property("IS_FIELDVALID") = "True"
 End If
 
+If Session.Property("IS_IDS_ENABLE") = "1" Then
+	If Session.Property("IDS_HOSTNAME") = "" Then
+		MsgBox "Please enter Identity Server URL before proceeding further.", 16 , APPLICATION_NAME
+	End If
+End If
 
 Function IsBlank(Value)
 on error resume next
@@ -5723,6 +5756,11 @@ end function</td><td/><td/></row>
 		<row><td>NEW_STRING119</td><td>1033</td><td>{&amp;MSSansBold8}Website Configuration Settings</td><td>0</td><td/><td>1823089779</td></row>
 		<row><td>NEW_STRING12</td><td>1033</td><td>WebSite</td><td>0</td><td/><td>-970735508</td></row>
 		<row><td>NEW_STRING120</td><td>1033</td><td>Please select an existing Website or Create a new Website.</td><td>0</td><td/><td>1823095923</td></row>
+		<row><td>NEW_STRING121</td><td>1033</td><td>Is IDS Login Enabled</td><td>0</td><td/><td>-1926484946</td></row>
+		<row><td>NEW_STRING122</td><td>1033</td><td>Check to enable IDS configuration|</td><td>0</td><td/><td>-1926458322</td></row>
+		<row><td>NEW_STRING123</td><td>1033</td><td>Identitiy Server URL</td><td>0</td><td/><td>-1926443954</td></row>
+		<row><td>NEW_STRING124</td><td>1033</td><td>Please enter hostname for IDS|</td><td>0</td><td/><td>-1926464434</td></row>
+		<row><td>NEW_STRING125</td><td>1033</td><td/><td>0</td><td/><td>-1926435858</td></row>
 		<row><td>NEW_STRING13</td><td>1033</td><td>WebApplication</td><td>0</td><td/><td>-970735508</td></row>
 		<row><td>NEW_STRING14</td><td>1033</td><td>Host Name:</td><td>0</td><td/><td>-970735508</td></row>
 		<row><td>NEW_STRING15</td><td>1033</td><td>Application Name:</td><td>0</td><td/><td>-299651855</td></row>
@@ -6438,6 +6476,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>ExistingWebSite</td><td>1</td><td/></row>
 		<row><td>FINAL_APPLICATION_LINK</td><td/><td/></row>
 		<row><td>GET_PRODUCT_LIST</td><td/><td/></row>
+		<row><td>IDS_HOSTNAME</td><td/><td/></row>
 		<row><td>IIS_APPLICATION_NAME</td><td>OasisLoyalty</td><td/></row>
 		<row><td>IIS_APP_NAME</td><td>0</td><td/></row>
 		<row><td>IIS_APP_POOL_NAME</td><td>OasisLoyaltyAppPool</td><td/></row>
@@ -6477,6 +6516,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>IS_ELASTICSEARCH</td><td/><td/></row>
 		<row><td>IS_HOSTNAME_VALID</td><td>"True"</td><td/></row>
 		<row><td>IS_HTTP_PORT_DISABLED</td><td>True</td><td/></row>
+		<row><td>IS_IDS_ENABLE</td><td/><td/></row>
 		<row><td>IS_LOGTYPE_EXIST</td><td>True</td><td/></row>
 		<row><td>IS_PORT_VALID</td><td>"False"</td><td/></row>
 		<row><td>IS_PREVENT_DOWNGRADE_EXIT</td><td>##IDS_PREVENT_DOWNGRADE_EXIT##</td><td/></row>
@@ -6497,6 +6537,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>KBINSTALLED</td><td>FALSE</td><td/></row>
 		<row><td>LOGSTASHHOSTNAME</td><td/><td/></row>
 		<row><td>LOGSTASH_HOSTNAME</td><td>**hostname**</td><td/></row>
+		<row><td>LOGSTASH_HOSTNAME1</td><td>0</td><td/></row>
 		<row><td>LOGSTASH_PORT</td><td>5044</td><td/></row>
 		<row><td>Manufacturer</td><td>##COMPANY_NAME##</td><td/></row>
 		<row><td>NEW_WEBSITE</td><td>1</td><td/></row>
@@ -6548,6 +6589,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>NewProperty50</td><td>0</td><td/></row>
 		<row><td>NewProperty51</td><td>0</td><td/></row>
 		<row><td>NewProperty52</td><td>0</td><td/></row>
+		<row><td>NewProperty53</td><td>0</td><td/></row>
 		<row><td>NewProperty6</td><td>0</td><td/></row>
 		<row><td>NewProperty7</td><td>0</td><td/></row>
 		<row><td>NewProperty8</td><td>0</td><td/></row>
@@ -6595,7 +6637,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>SKIPCERTI</td><td/><td/></row>
 		<row><td>SQL_AUTH_PASSWORD</td><td/><td/></row>
 		<row><td>SQL_AUTH_USER_NAME</td><td/><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;CERTIFICATEPASSWORD;SKIPCERTI;IIS_PORT;IIS_SECURE_PORT;IIS_APP_POOL_NAME;IIS_APP_POOL_USERNAME;IIS_APP_POOL_PASSWORD;INSTALLDIR;IISROOTFOLDER;CERTIPFXFILEPATH;IIS_ORGNL_WEB_APPLICATION_NAME;DATA_SOURCE;INITIAL_CATALOG;DATABASE_SECURITY;IIS_WEBSITE_NAME;IIS_APPLICATION_NAME;IIS_HOST_NAME;IIS_WEBSITE_LIST;TEXT_WEBSITE_NAME;EXISTING_WEBSITE;IE_EXPLORER_PATH;CHKBOX_TC;ISSHOWMSILOG;CERTIFICATE_OPTION;EXISTING_CERTIFICATE_LIST;AUTHENTICATIONTYPE;SQL_AUTH_USER_NAME;SQL_AUTH_PASSWORD;IIS_VERSION;IS_ELASTICSEARCH;LOGSTASH_HOSTNAME;LOGSTASH_PORT;TRANSPORT</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;CERTIFICATEPASSWORD;SKIPCERTI;IIS_PORT;IIS_SECURE_PORT;IIS_APP_POOL_NAME;IIS_APP_POOL_USERNAME;IIS_APP_POOL_PASSWORD;INSTALLDIR;IISROOTFOLDER;CERTIPFXFILEPATH;IIS_ORGNL_WEB_APPLICATION_NAME;DATA_SOURCE;INITIAL_CATALOG;DATABASE_SECURITY;IIS_WEBSITE_NAME;IIS_APPLICATION_NAME;IIS_HOST_NAME;IIS_WEBSITE_LIST;TEXT_WEBSITE_NAME;EXISTING_WEBSITE;IE_EXPLORER_PATH;CHKBOX_TC;ISSHOWMSILOG;CERTIFICATE_OPTION;EXISTING_CERTIFICATE_LIST;AUTHENTICATIONTYPE;SQL_AUTH_USER_NAME;SQL_AUTH_PASSWORD;IIS_VERSION;IS_ELASTICSEARCH;LOGSTASH_HOSTNAME;LOGSTASH_PORT;TRANSPORT;IS_ELASTICSEARCH1;IDS_HOSTNAME;IS_IDS_ENABLE</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>TEXT_WEBSITE_NAME</td><td/><td/></row>
 		<row><td>TRANSPORT</td><td>2</td><td/></row>

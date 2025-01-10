@@ -32,6 +32,7 @@ using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 {
@@ -1703,6 +1704,9 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <returns></returns>
         [OperationContract]
         List<FlagType> GetPlayerStatusFlagsList(long playerid);
+        [OperationContract]
+
+        List<Models.BO.Flag.PlayerFlag> GetPlayerFlags(long playerid);
 
         /// <summary>
         /// Updates the player status flags.
@@ -3205,6 +3209,8 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 
         [OperationContract]
         (long, decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID);
+        [OperationContract]
+        List<BucketBalanceExpiration> GetBucketBalanceExpirationByPlayerId(long playerId);
 
     }
 }
