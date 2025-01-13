@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using Ati.Buckets.Models.BO;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace BUSINESS.Interfaces
 {
@@ -271,5 +272,7 @@ namespace BUSINESS.Interfaces
         /// <returns></returns>
         List<PlayerGroupParticipationFlags> GetPlayerGroupParticipationFlags(long playerId, DateTime todayDate, bool isActive);
         int GetActivePlayersInGroup(int groupMasterId);
+        List<BucketBalanceExpiration> GetPlayerBucketExpirationDetails(long playerId,TimeZoneInfo timeZoneInfo);
+
     }
 }

@@ -33,6 +33,27 @@ describe('ExcelUploaderComponent', () => {
   });
 
   it('should create', () => {
+
+    component.validateExcel({name:'test.xlsx'})
+
+    component.onDeleteFile()
+
+    const mockEvent = {
+      preventDefault: jasmine.createSpy('preventDefault'),
+      dataTransfer: {
+        files: [new File([''], 'test.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })]
+      }
+    } as any;
+
+    component.onDropFile(mockEvent);
+
+    component.onDragOver(mockEvent);
+
+    component.HandleFileUploaderEvents(mockEvent);
+
+    // Verify that preventDefault was called
+    expect(mockEvent.preventDefault).toHaveBeenCalled();
+
     expect(component).toBeTruthy();
   });
 });

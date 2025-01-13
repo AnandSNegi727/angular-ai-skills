@@ -58,3 +58,18 @@
 .mat-simple-snackbar-action {
   color: black;
 }
+
+
+.mat-dialog-container {
+  display: block;
+  padding: 0 !important;
+  padding-top: 0% !important;
+  padding-bottom: 4% !important;
+  border-radius: 4px;
+  box-sizing: border-box;    
+  overflow: hidden !important;
+  outline: 0;
+  width: 100% !important;
+  height: 100% !important;
+
+}

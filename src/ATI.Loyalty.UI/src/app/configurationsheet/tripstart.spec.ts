@@ -54,6 +54,14 @@ describe('TripStart', () => {
     expect(bulkRequest.Requests.length).toBeGreaterThan(0);
   });
 
+  it('TestMapAPIResponse', () => {
+    let apiData = DummyData();
+    let tripstart: TripStart;
+    tripstart=new TripStart();
+    let mappedData = tripstart.MapAPIResponse(apiData);
+    expect(mappedData.length).toBeGreaterThan(0);
+  });
+
   function DummyData(): any {
     return [{
       Id: '1', 'Add/Update': true, 'Trip Name': 'test', 'Trip Type': 'test', 'Trip Events':'a1,b1'

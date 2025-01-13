@@ -22,7 +22,7 @@ export class AdtRangeName extends Sheet {
           urlextension = `/${bulkData[index].Data[index1].Id}`;
         }
         v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}ADTLevel${urlextension}`;
-        v1.Body = this.GetADTRangeGroupData(bulkData[index].Data[index1], guid, bulkData);
+        v1.Body = this.GetADTRangeGroupData(bulkData[index].Data[index1], guid, filterOrderSecondData);
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
         bulkRequest.Requests.push(v1);
       }

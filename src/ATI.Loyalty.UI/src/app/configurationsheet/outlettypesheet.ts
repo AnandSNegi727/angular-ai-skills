@@ -16,7 +16,7 @@ export class Outlettypesheet extends Sheet {
         v1.Headers = { 'UserId': environment.userid };
         v1.Method = filterOrderFirstData[index].Data[index1].Id == undefined || filterOrderFirstData[index].Data[index1].Id === '' ? HttpMethod[HttpMethod.Post] : HttpMethod[HttpMethod.Put];
         let urlextension: string = '';
-        if (filterOrderFirstData[index].Data[index1].Id !== undefined) {
+        if (!this.IsEmptyData(filterOrderFirstData[index].Data[index1].Id)) {
           urlextension = `/${filterOrderFirstData[index].Data[index1].Id}`;
         }
         v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}outlettype${urlextension}`;
@@ -28,6 +28,12 @@ export class Outlettypesheet extends Sheet {
   }
   override AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {
     worksheet.addRows(datajson);
+    worksheet.addRow({
+      Id: '', 'Add/Update': '', 'Outlet Type': '', 'Description': '', 'Active': '',
+      'External': '','Freeplay':''
+    });
+    const lastRow: any = worksheet.lastRow?.number
+    worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
   }
   override ApplyValidation(worksheet: Excel.Worksheet): void {
     worksheet.eachColumnKey((x: Excel.Column) => {
@@ -35,7 +41,8 @@ export class Outlettypesheet extends Sheet {
         x.protection = { locked: false }
       }
     })
-    worksheet.protect('', {});
+    this.exhelper.addvalidationforTrueFalseColumn(worksheet,['Active','External', 'Freeplay'])
+    worksheet.protect('', {});   
   }
   MapAPIResponse(dataJson: any):any {
     return this.CustomMap(dataJson, (r1: any) => ({

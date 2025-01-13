@@ -12,6 +12,7 @@ export class TripCriteria extends Sheet {
         x.protection = { locked: false }
       }
     });
+    worksheet.protect('', {});
   }
 
   override AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {

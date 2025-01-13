@@ -23,14 +23,17 @@ export class PromoExpirationRule extends Sheet {
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index1]['CorrelationId'] = guid; }
       }
     }
-    let v1 = new BulkOperationRequest();
 
-    v1.Id = crypto.randomUUID();
-    v1.Headers = { 'UserId': environment.userid };
-    v1.Method = HttpMethod[HttpMethod.Patch];
-    v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}PromoExpirationRule`
-    v1.Body = promoexpirationrulecollection;
-    bulkRequest.Requests.push(v1);
+    if (promoexpirationrulecollection.length > 0) {
+      let v1 = new BulkOperationRequest();
+
+      v1.Id = crypto.randomUUID();
+      v1.Headers = { 'UserId': environment.userid };
+      v1.Method = HttpMethod[HttpMethod.Patch];
+      v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}PromoExpirationRule`
+      v1.Body = promoexpirationrulecollection;
+      bulkRequest.Requests.push(v1);
+    }
   }
 
   AddBlankRow(worksheet: Worksheet, datajson: any): void {

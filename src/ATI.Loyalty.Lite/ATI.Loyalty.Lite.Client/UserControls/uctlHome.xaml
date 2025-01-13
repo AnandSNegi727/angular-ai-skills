@@ -378,6 +378,9 @@
                                                     <Border Height="25" Width="25" Background="#aed6f1" Margin="5" Name="btnMA" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="MA" FontWeight="Bold" ToolTip="Mobile Account" MouseLeftButtonUp="MA_MouseLeftButtonUp"></TextBlock>
                                                     </Border>
+                                                    <Border Height="25" Width="25" Background="#7a1f3d" Margin="5" Name="btnBE" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="BE"  FontWeight="Bold" ToolTip="Group Participant" MouseLeftButtonUp="BE_MouseLeftButtonUp"/>
+                                                    </Border>
                                                 </StackPanel>
                                                 <Grid >
                                                     <Grid.ColumnDefinitions>

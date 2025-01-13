@@ -1038,7 +1038,7 @@ namespace GiftPointsRedemptionClient.Entities
         {            
             get
             {
-                _calculatingBucketBalance = App.objBucketBalances.Where(x => x.BucketViewId == _bucketViewId).Select(x => x.PropertiesBucketBalanceInfoList.Select( y => y.TotalBalance).FirstOrDefault()).FirstOrDefault();                
+                _calculatingBucketBalance = App.objBucketBalances.Where(x => x.BucketViewId == _bucketViewId).Select(x => x.PropertiesBucketBalanceInfoList.Sum( y => y.TotalBalance)).FirstOrDefault();                
                 return _calculatingBucketBalance - App.ObjAwardPurchasesDetail.ShoppingCart.Where(x => x.CartIndex != App.ObjAwardPurchasesDetail.ActivePrizeInfo.CartIndex && x.BucketViewId == _bucketViewId).Select(m => m.CostOfPurchase).Sum();
             }
             set

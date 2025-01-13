@@ -37,7 +37,35 @@ describe('DCompBucketConfiguration', () => {
       "CalculationBasis": "L",
       "CalculationType": "S",
       "Extensions": []
-    }];
+    },
+    {
+      "BucketViewID": 161,
+      "BucketViewDisplayName": "Dcomps",
+      "ADTRangeGroupName": "global",
+      "ADTRangeGroupID": 1,
+      "CalculationBasis": "R",
+      "CalculationType": "S",
+      "Extensions": []
+    },
+    {
+      "BucketViewID": 161,
+      "BucketViewDisplayName": "Dcomps",
+      "ADTRangeGroupName": "global",
+      "ADTRangeGroupID": 1,
+      "CalculationBasis": "G",
+      "CalculationType": "S",
+      "Extensions": []
+    },
+    {
+      "BucketViewID": 161,
+      "BucketViewDisplayName": "Dcomps",
+      "ADTRangeGroupName": "global",
+      "ADTRangeGroupID": 1,
+      "CalculationBasis": "A",
+      "CalculationType": "S",
+      "Extensions": []
+    }
+  ];
   }
 
   it('TestInstanceCreation', () => {
@@ -64,7 +92,25 @@ describe('DCompBucketConfiguration', () => {
   });
 
   it('TestProcessData', () => {
-    const bulkData = [{ 'Data': datajson, 'DataCount': 1, 'Order': 2, 'SheetName': Configuiconstant.DCOMPBUCKETCONFIGURATION }];
+    const bulkData = [{ 'Data': [{
+      Id: '161', 'Add/Update': true, 'Bucket View': 'Dcomps', 'ADT Range Group': 'global',
+      'Calculation Basis': 'Local', 'Calculation Type': 'Average'
+    },
+    {
+      Id: '161', 'Add/Update': true, 'Bucket View': 'Dcomps', 'ADT Range Group': 'global',
+      'Calculation Basis': 'Regional', 'Calculation Type': 'Average'
+    },
+    {
+      Id: '161', 'Add/Update': true, 'Bucket View': 'Dcomps', 'ADT Range Group': 'global',
+      'Calculation Basis': 'Global', 'Calculation Type': 'Average'
+    },
+    {
+      Id: '161', 'Add/Update': true, 'Bucket View': 'Dcomps', 'ADT Range Group': 'global',
+      'Calculation Basis': 'Standard', 'Calculation Type': 'Average'
+    },
+    
+    
+  ], 'DataCount': 1, 'Order': 2, 'SheetName': Configuiconstant.DCOMPBUCKETCONFIGURATION }];
     const bulkRequest = new BulkRequest();
     const bulkOperationRequest: BulkOperationRequest[] = [];
     bulkRequest.Requests = bulkOperationRequest;

@@ -3,7 +3,6 @@ import { Sheet } from "../abstraction/sheet";
 import { BulkOperationRequest, BulkRequest, HttpMethod } from "../models/bulk-request";
 import { Configuiconstant } from "../shared/constants/Configuiconstant";
 import { environment } from "src/environments/environment";
-import { DatePipe } from '@angular/common';
 export class CompSlip  extends Sheet {
   override ProcessData(filterOrderFirstData: any[], index: number, bulkData: any[], ImportdataProcess: any, bulkRequest: BulkRequest): void {
     for (let index1 = 0; index1 < filterOrderFirstData[index].Data.length; index1++) {

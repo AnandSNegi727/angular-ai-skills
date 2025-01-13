@@ -11,6 +11,7 @@ export class PropertyGroups extends Sheet {
         x.protection = { locked: false }
       }
     })
+    worksheet.protect('', {});
   }
   override AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {
     worksheet.addRows(datajson);

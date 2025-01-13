@@ -12,6 +12,8 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Threading.Tasks;
 using System.Configuration;
 using System.Web;
+using ATI.Loyalty.Common.Data.Helper;
+using ATI.Loyalty.WebApp.App_Constants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -98,7 +100,8 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    HttpContext.Current.GetOwinContext().Authentication.Challenge();
+                    string idTokenFromCache = CacheHelper.CacheManager.Get<string>(AppConstants.IDToken_key);
+                    notification.ProtocolMessage.IdTokenHint = idTokenFromCache;                    
                 }
             }
         }

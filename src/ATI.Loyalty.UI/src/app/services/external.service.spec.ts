@@ -21,4 +21,16 @@ describe('ExternalService', () => {
   it('should be created', () => {
     expect(service).toBeTruthy();
   });
+
+  it('should be created1', () => {
+
+    service.GetAllData('dummyurl')
+
+    service.UpdateSystemSetting('dummyurl','testdata')
+
+    service.GetUserGroupData('dummyurl')
+
+    expect(service).toBeTruthy();
+  });
+
 });

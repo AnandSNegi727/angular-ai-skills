@@ -13,6 +13,8 @@ using System.Drawing;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.WebApp.Business.CacheHelper;
+using System.Collections.Generic;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -194,6 +196,7 @@ namespace ATI.Loyalty.WebApp
                     BindHostsByPlayerId(PlayerId, false);
                     lblSaveMessage.Text = GlobalConstants.SuccessMessage;
                     lblSaveMessage.ForeColor = Color.Green;
+                    InvalidateCache();
                 }
                 else
                 {
@@ -401,6 +404,21 @@ namespace ATI.Loyalty.WebApp
             return string.IsNullOrEmpty(Convert.ToString(Session[sessionValue])) ? false : (bool)Session[sessionValue];
         }
 
-		
-	}
+        private void InvalidateCache()
+        {
+            //Invalidating Cache
+            List<string> cacheKey = new List<string>
+                                    {
+                                        Session["str_UniversalPlayerId"] != null ? Session["str_UniversalPlayerId"].ToString().Trim()+ "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo :""
+                                    };
+            try
+            {
+                CachingHelper.InvalidatePlayerInfoCache(cacheKey);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog($"Invalidating cache - SyncPlayer for key {string.Join(",", cacheKey)}", GetType().Name, ex.Message);
+            }
+        }
+    }
 }

@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
+        xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"        
         mc:Ignorable="d"
         Height="Auto" Width="Auto">
     <Grid>
@@ -58,5 +58,6 @@
             </Border>
 
         </Grid>
-    </Grid>
+        <local:uctlAuthorizationBox x:Name="AuthorizationBox" AuthorizationConfirmed="AuthorizationBox_UserConfirmed" IsVisibleChanged="AuthorizationBox_IsVisibleChanged" Visibility="Hidden"></local:uctlAuthorizationBox>
+    </Grid>    
 </UserControl>

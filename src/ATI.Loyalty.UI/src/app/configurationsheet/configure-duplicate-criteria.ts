@@ -3,7 +3,6 @@ import { Configuiconstant } from '../shared/constants/Configuiconstant';
 import { environment } from 'src/environments/environment';
 import { BulkOperationRequest, BulkRequest, HttpMethod } from '../models/bulk-request';
 import { Sheet } from '../abstraction/sheet';
-import { ExcelDataValidationHelper } from '../helpers/ExcelDataValidationHelper';
 import { Worksheet } from 'exceljs';
 
 export class ConfigureDuplicateCriteria extends Sheet {
@@ -12,33 +11,32 @@ export class ConfigureDuplicateCriteria extends Sheet {
         let request: any;
 
         for (let index1 = 0; index1 < datajsonfilter[index].Data.length; index1++) {
-            if (datajsonfilter[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true)
-  {
-            request = {
-                EnrollmentDuplicateCriteriaID: datajsonfilter[0].Data[0]['Id'],
-                FirstName: datajsonfilter[0].Data[0]['Duplicate Criteria'],
-                LastName: datajsonfilter[0].Data[1]['Duplicate Criteria'],
-                Birthday: datajsonfilter[0].Data[2]['Duplicate Criteria'],
-                Gender: datajsonfilter[0].Data[3]['Duplicate Criteria'],
-                City: datajsonfilter[0].Data[4]['Duplicate Criteria'],
-                State: datajsonfilter[0].Data[5]['Duplicate Criteria'],
-                Address: datajsonfilter[0].Data[6]['Duplicate Criteria'],
-                Archived: datajsonfilter[0].Data[7]['Duplicate Criteria'],
-                Identification: datajsonfilter[0].Data[8]['Duplicate Criteria']
+            if (datajsonfilter[index].Data[index1][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+                request = {
+                    EnrollmentDuplicateCriteriaID: datajsonfilter[index].Data[0]['Id'],
+                    FirstName: datajsonfilter[index].Data[0]['Duplicate Criteria'],
+                    LastName: datajsonfilter[index].Data[1]['Duplicate Criteria'],
+                    Birthday: datajsonfilter[index].Data[2]['Duplicate Criteria'],
+                    Gender: datajsonfilter[index].Data[3]['Duplicate Criteria'],
+                    City: datajsonfilter[index].Data[4]['Duplicate Criteria'],
+                    State: datajsonfilter[index].Data[5]['Duplicate Criteria'],
+                    Address: datajsonfilter[index].Data[6]['Duplicate Criteria'],
+                    Archived: datajsonfilter[index].Data[7]['Duplicate Criteria'],
+                    Identification: datajsonfilter[index].Data[8]['Duplicate Criteria']
 
+                }
+                let bulkRequestToSend = new BulkOperationRequest();
+
+                const guid = crypto.randomUUID();
+                bulkRequestToSend.Id = guid;
+                bulkRequestToSend.Headers = { 'UserId': environment.userid };
+                bulkRequestToSend.Method = HttpMethod[HttpMethod.Patch];
+                bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}MetaData/UpdateEnrollmentDuplicateCriteria`;
+                bulkRequestToSend.Body = request;
+                bulkRequest.Requests.push(bulkRequestToSend);
+                break;
             }
-            let bulkRequestToSend = new BulkOperationRequest();
-
-            const guid = crypto.randomUUID();
-            bulkRequestToSend.Id = guid;
-            bulkRequestToSend.Headers = { 'UserId': environment.userid };
-            bulkRequestToSend.Method = HttpMethod[HttpMethod.Patch];
-            bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}MetaData/UpdateEnrollmentDuplicateCriteria`;
-            bulkRequestToSend.Body = request;
-            bulkRequest.Requests.push(bulkRequestToSend);
-            break;
         }
-    }
     }
     override AddBlankRow(worksheet: Worksheet, datajson: any): void {
         worksheet.addRows(datajson);

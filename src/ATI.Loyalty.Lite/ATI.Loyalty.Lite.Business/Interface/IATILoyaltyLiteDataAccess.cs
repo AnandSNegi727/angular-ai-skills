@@ -13,6 +13,7 @@ using System.Data;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using DomainInfo = ATI.Loyalty.Lite.Entity.DomainInfo;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.Lite.Business.Interface
 {
@@ -492,6 +493,7 @@ namespace ATI.Loyalty.Lite.Business.Interface
         bool CheckTempAddressFlag(long PlayerID);
         DataSet GetPlayerFlagsDetail(long playerid, int flagTypeId, bool fetchHistory);
         (long, decimal) GetTransactionToVoid(long? GroupTransactionID, long? EBTransactionID);
+        List<BucketBalanceExpiration> GetBucketBalanceExpirationByPlayerId(long playerid);
 
     }
 }
