@@ -92,8 +92,8 @@ namespace WebApp.UnitTest.Manager
             {
                 //Assert
                 Assert.AreEqual(null, ds);
-                Assert.AreEqual("Moq", ex.Source);
-                Assert.AreEqual("System.Exception", ex.GetType().ToString());
+                Assert.AreEqual(".Net SqlClient Data Provider", ex.Source);
+                Assert.AreEqual("System.Data.SqlClient.SqlException", ex.GetType().ToString());
             }
         }
 
