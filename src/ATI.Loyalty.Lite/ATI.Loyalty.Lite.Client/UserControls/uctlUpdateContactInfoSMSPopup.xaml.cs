@@ -6,8 +6,10 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Business;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
@@ -188,6 +190,21 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     _sms.UpdatedBy = split[0].ToString();
                     _sms.UpdatedDate = Convert.ToDateTime(DateTime.Now);
                     clientManager.UpdateContactInfoSMS(_sms);
+                    List<string> cacheKeys = new List<string>() { ClientManager.AccountDetails.UniversalId.Trim() + "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo };
+                    try
+                    {
+                        AtiBackendApiHelper.AccessApi(ClientManager.LoggedInUserId).InvalidateCache(cacheKeys, ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLogInfo objErr = new ErrorLogInfo();
+                        objErr.Active = true;
+                        objErr.LogDate = DateTime.Now;
+                        objErr.LogMessage = ex.Message;
+                        objErr.LogType = "UpdateContactInfoSMSPopup";
+                        objErr.SourceType = "LoyaltyLiteClient";
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
+                    }
                 }
                 uctlManagePlayerContactInformation.ManageSetAction("SMStxt");
                 UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ManagePlayerContactInformation);

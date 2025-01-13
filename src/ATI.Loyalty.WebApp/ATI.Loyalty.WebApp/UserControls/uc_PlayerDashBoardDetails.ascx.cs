@@ -48,6 +48,8 @@ using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using Ati.Buckets.Models.BO.Transactions;
 using PlayerFrozenBucket = Entity.PlayerFrozenBucket;
+using Ati.Buckets.Models.BO.BucketStore;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -434,6 +436,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ? (List<PlayerGroupParticipationFlags>)ViewState["playerGroupFlags"]
                     : new List<PlayerGroupParticipationFlags>();
             set => ViewState["playerGroupFlags"] = value;
+        }
+
+        private List<BucketBalanceExpiration> playerBucketExpirationInfo
+        {
+            get => (ViewState["playerBucketExpirationInfo"] != null)
+                    ? (List<BucketBalanceExpiration>)ViewState["playerBucketExpirationInfo"]
+                    : null;
+            set => ViewState["playerBucketExpirationInfo"] = value;
         }
 
         protected List<PopupBucketViewBalance> _bucketAwardBalances
@@ -1175,6 +1185,22 @@ namespace ATI.Loyalty.WebApp.UserControls
                     DateTime todaysDate = DateTime.Now;
                     DateTime.TryParseExact(todaysDate.ToString(GlobalConstants.MM_DD_YYYY_DateFormat), GlobalConstants.MM_DD_YYYY_DateFormat, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out todaysDate);
                     playerGroupFlags = objPlayerManager.GetPlayerGroupParticipationFlags(playerID, todaysDate, true);
+                    TimeZoneInfo timeZone = null;
+                    if (base.Session[Time_Zone] != null)
+                    {
+                        timeZone = TimeZoneInfo.FindSystemTimeZoneById(base.Session[Time_Zone].ToString());
+                    }
+                    playerBucketExpirationInfo = objPlayerManager.GetPlayerBucketExpirationDetails(playerID, timeZone);
+
+                    if (playerBucketExpirationInfo.Count > 0)
+                    {
+                        btnBE.Visible = true;
+                    }
+                    else
+                    {
+                        btnBE.Visible = false;
+                    }
+
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFlagParticipantTypeDetails end");
 
                     btnGp.Visible = playerGroupFlags.Any(x=> x.IsEarner.HasValue && !x.IsEarner.Value && x.IsRedeemer.HasValue && !x.IsRedeemer.Value);
@@ -1353,6 +1379,41 @@ namespace ATI.Loyalty.WebApp.UserControls
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "showPlayerGroupsModelPopup", "showPlayerGroupsModelPopup('"+Localize("PlayerGroups")+"');", true);
             UpdatePanePlayerGroups.Update();
         }
+        protected void btnShowBucketExpiration_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                BucketInfo bucketInfoDetail = null;
+                foreach (var bucketBalExpiration in playerBucketExpirationInfo)
+                {
+                    var bucketInfo = BucketViewCollection.Where(x => x.DisplayName.Equals(bucketBalExpiration.BucketViewDisplayName, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                    var primaryBucketId = bucketInfo.BucketInfo.FirstOrDefault(x => x.IsPrimaryBucket).Id;
+                    bucketInfoDetail = _bucketInfoCollection.FirstOrDefault(b => b.ID == primaryBucketId);
+
+                    bucketBalExpiration.ExpiredAmount = FormatUtility.GetFormattedAmount(
+                    bucketInfoDetail.CurrencySymbol ?? string.Empty,
+                    Convert.ToDecimal(
+                        !string.IsNullOrEmpty(bucketInfoDetail.CurrencySymbol)
+                            ? bucketBalExpiration.ExpiredAmount.Replace(bucketInfoDetail.CurrencySymbol, string.Empty)
+                            : bucketBalExpiration.ExpiredAmount),
+                    bucketInfoDetail.DataPrecision);
+
+
+                }
+                repeaterBucketExpiration.DataSource = playerBucketExpirationInfo;
+                repeaterBucketExpiration.DataBind();
+
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "showBucketExpirationModelPopup",
+                    "showBucketExpirationModelPopup('" + Localize("BucketExpirationDetails") + "');", true);
+
+                UpdatePaneBucketExpiration.Update();
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteInfo("An error occurred in btnShowBucketExpiration_Click: " + ex.Message);
+            }
+        }
+
         protected void btnGf_Click(object sender, EventArgs e)
         {
             string _GroupList = string.Empty;

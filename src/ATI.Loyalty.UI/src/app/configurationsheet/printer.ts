@@ -14,7 +14,7 @@ export class Printer extends Sheet {
         let indexget = bulkData.findIndex(isLargeNumber);
         let d1 = filterSecondOrderData[index].Data[index1];
         let d2 = crypto.randomUUID();
-        if (d1.Id == undefined) {
+        if (this.IsEmptyData(d1.Id)) {
           let printerAddBodySend: any = {
             PrinterPath: d1['Printer Path'], PropertyCode: d1['Property Code'],
             extensions: [{ "name": "UniqueIdentifier", "value": d2 }]
@@ -39,8 +39,7 @@ export class Printer extends Sheet {
       v1.Id = guid;
       v1.Headers = { 'UserId': environment.userid };
       v1.Method = HttpMethod[HttpMethod.Post];
-      v1.Url = 'https://localhost:60770/api/v1/Printer'
-      //`${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
+      v1.Url = `${environment.web_api_url}${environment.web_backendeapi_url}Printer`;
       v1.Body = printerAddRequestBody
       bulkRequest.Requests.push(v1);
     }
@@ -58,6 +57,11 @@ export class Printer extends Sheet {
   }
   override AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {
     worksheet.addRows(datajson);
+    worksheet.addRow({
+      Id: '', 'Add/Update': '', 'Printer Path': '', 'Property Code': ''
+    });
+    const lastRow: any = worksheet.lastRow?.number
+    worksheet.duplicateRow(lastRow, Configuiconstant.DEFAULTBLANKROWCOUNT, true);
   }
   override ApplyValidation(worksheet: Excel.Worksheet): void {
     worksheet.eachColumnKey((x: Excel.Column) => {

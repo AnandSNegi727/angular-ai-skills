@@ -65,6 +65,7 @@ using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
 using UnityContainer = ATI.Loyalty.Common.Container.Unity;
 using ATI.Loyalty.Common.Data2.Helper;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.Lite.Service
 {
@@ -11299,6 +11300,26 @@ namespace ATI.Loyalty.Lite.Service
             return (output, amount);
         }
 
+        public List<BucketBalanceExpiration> GetBucketBalanceExpirationByPlayerId(long playerId)
+        {
+            List<BucketBalanceExpiration> objInfo = new List<BucketBalanceExpiration>();
+
+            try
+            {
+                objInfo = _dataAccessLayer.GetBucketBalanceExpirationByPlayerId(playerId);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return objInfo;            
+        }
 
         #endregion
     }

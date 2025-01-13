@@ -13,35 +13,47 @@ export class EnrollmentOther extends Sheet {
     let UniqueIdentifier_DefaultCountError: string = crypto.randomUUID();
     let UniqueIdentifier_MinAgeError: string = crypto.randomUUID();
     let UniqueIdentifier_AddressTypeError: string = crypto.randomUUID();
+    let isCallApi=false;
 
     const isLargeNumber = (element1: any) => element1.SheetName == Configuiconstant.CONFIGUREENROLLMENTOTHER;
     let indexget = bulkData.findIndex(isLargeNumber);
+
+    if (datajsonfilter[index].Data[0][Configuiconstant.EXCELFIRSTCOLNAME] == true || datajsonfilter[index].Data[1][Configuiconstant.EXCELFIRSTCOLNAME] == true ||
+      datajsonfilter[index].Data[2][Configuiconstant.EXCELFIRSTCOLNAME] == true || datajsonfilter[index].Data[3][Configuiconstant.EXCELFIRSTCOLNAME] == true ||
+      datajsonfilter[index].Data[4][Configuiconstant.EXCELFIRSTCOLNAME] == true ||
+      datajsonfilter[index].Data[6][Configuiconstant.EXCELFIRSTCOLNAME] == true || datajsonfilter[index].Data[7][Configuiconstant.EXCELFIRSTCOLNAME] == true
+    ) {
+      isCallApi = true;
+    }
 
     if (datajsonfilter[index].Data.length > postdataindex) {
       for (let index2 = propertyageexceptionindex; index2 < datajsonfilter[index].Data.length; index2++) {
         const guildidnew = crypto.randomUUID();
         if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[index2]['CorrelationId'] = guildidnew; }
 
-        if (datajsonfilter[0].Data[index2][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+        if (datajsonfilter[index].Data[index2][Configuiconstant.EXCELFIRSTCOLNAME] == true) {
+          isCallApi = true;
           enrollmentExceptionData.push({
-            corpProp: datajsonfilter[index].Data.length > 8 ? datajsonfilter[0].Data[index2]['Enrollment Configuration'].toString() :
-              datajsonfilter[0].Data[index2]['Id'] == undefined ? datajsonfilter[0].Data[index2]['Enrollment Configuration'].toString() :
-                JSON.parse(datajsonfilter[0].Data[index2]['OldValue']).CorpProp.toString(),
+            corpProp: datajsonfilter[index].Data.length > 8 ? datajsonfilter[index].Data[index2]['Enrollment Configuration'].toString() :
+              datajsonfilter[index].Data[index2]['Id'] == undefined ? datajsonfilter[index].Data[index2]['Enrollment Configuration'].toString() :
+                JSON.parse(datajsonfilter[index].Data[index2]['OldValue']).CorpProp.toString(),
 
-            age: datajsonfilter[index].Data.length > 8 ? this.IsEmptyData(datajsonfilter[0].Data[index2]['Value']) ? 0 : datajsonfilter[0].Data[index2]['Value'] :
-              datajsonfilter[0].Data[index2]['Id'] == undefined ? this.IsEmptyData(datajsonfilter[0].Data[index2]['Value']) ? 0 : datajsonfilter[0].Data[index2]['Value'] :
-                this.IsEmptyData(JSON.parse(datajsonfilter[0].Data[index2]['OldValue']).Age) ? 0 : JSON.parse(datajsonfilter[0].Data[index2]['OldValue']).Age,
-            active: this.IsEmptyData(datajsonfilter[0].Data[index2][Configuiconstant.ACTIONCOLNAME]) ? false : datajsonfilter[0].Data[index2][Configuiconstant.ACTIONCOLNAME],
-            EnrollmentExceptionID: this.IsEmptyData(datajsonfilter[0].Data[index2]['Id'])?0:datajsonfilter[0].Data[index2]['Id'],
+            age: datajsonfilter[index].Data.length > 8 ? this.IsEmptyData(datajsonfilter[index].Data[index2]['Value']) ? 0 : datajsonfilter[index].Data[index2]['Value'] :
+              datajsonfilter[index].Data[index2]['Id'] == undefined ? this.IsEmptyData(datajsonfilter[index].Data[index2]['Value']) ? 0 : datajsonfilter[index].Data[index2]['Value'] :
+                this.IsEmptyData(JSON.parse(datajsonfilter[index].Data[index2]['OldValue']).Age) ? 0 : JSON.parse(datajsonfilter[index].Data[index2]['OldValue']).Age,
+            active: this.IsEmptyData(datajsonfilter[index].Data[index2][Configuiconstant.ACTIONCOLNAME]) ? false : datajsonfilter[index].Data[index2][Configuiconstant.ACTIONCOLNAME],
+            EnrollmentExceptionID: this.IsEmptyData(datajsonfilter[index].Data[index2]['Id'])?0:datajsonfilter[index].Data[index2]['Id'],
             Extensions: [{ "name": "UniqueIdentifier", "value": guildidnew }]
           }
           )
         }
       }
     }
+
+
     const guid = crypto.randomUUID();
     request = {
-      EnrollmentOtherCriteriaID: datajsonfilter[0].Data[0]['Id'],
+      EnrollmentOtherCriteriaID: datajsonfilter[index].Data[0]['Id'],
       EnableContactPreference: datajsonfilter[index].Data[0][Configuiconstant.EXCELFIRSTCOLNAME] == true ? datajsonfilter[index].Data[0]['Value'] : datajsonfilter[index].Data[0]['OldValue'],
       DefaultOptIn: datajsonfilter[index].Data[1][Configuiconstant.EXCELFIRSTCOLNAME] == true ? datajsonfilter[index].Data[1]['Value'] : datajsonfilter[index].Data[1]['OldValue'],
       EnableDuplicateCheck: datajsonfilter[index].Data[2][Configuiconstant.EXCELFIRSTCOLNAME] == true ? datajsonfilter[index].Data[2]['Value'] : datajsonfilter[index].Data[2]['OldValue'],
@@ -69,16 +81,20 @@ export class EnrollmentOther extends Sheet {
       ],
       IsConfigUI: true
     }
+
     if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[6]['CorrelationId'] = UniqueIdentifier_DefaultCountError; }
     if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[7]['CorrelationId'] = UniqueIdentifier_MinAgeError; }
     if (ImportdataProcess[indexget] != undefined) { ImportdataProcess[indexget].Data[4]['CorrelationId'] = UniqueIdentifier_AddressTypeError; }
-    let bulkRequestToSend = new BulkOperationRequest();
-    bulkRequestToSend.Id = guid;
-    bulkRequestToSend.Headers = { 'UserId': environment.userid };
-    bulkRequestToSend.Method = HttpMethod[HttpMethod.Patch];
-    bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}MetaData/UpdateEnrollmentOtherConfiguration`;
-    bulkRequestToSend.Body = request;
-    bulkRequest.Requests.push(bulkRequestToSend);
+
+    if (isCallApi == true) {
+      let bulkRequestToSend = new BulkOperationRequest();
+      bulkRequestToSend.Id = guid;
+      bulkRequestToSend.Headers = { 'UserId': environment.userid };
+      bulkRequestToSend.Method = HttpMethod[HttpMethod.Patch];
+      bulkRequestToSend.Url = `${environment.web_api_url}${environment.web_backendeapi_url}MetaData/UpdateEnrollmentOtherConfiguration`;
+      bulkRequestToSend.Body = request;
+      bulkRequest.Requests.push(bulkRequestToSend);
+    }
   }
 
   override AddBlankRow(worksheet: Excel.Worksheet, datajson: any): void {

@@ -1,5 +1,7 @@
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Lite.Business;
 using ATI.Loyalty.Lite.Client.BusinessLogics;
 using ATI.Loyalty.Lite.Client.Interfaces;
 using ATI.Loyalty.Lite.Client.Manager;
@@ -129,6 +131,21 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         BindHostsByPlayerId(true, true);
                         lblSaveMessage.Content = GlobalConstants.SuccessMessage;
+                        List<string> cacheKeys = new List<string>() { ClientManager.objPlayerSearch.UniversalPlayerId.Trim() + "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo };
+                        try
+                        {
+                            AtiBackendApiHelper.AccessApi(ClientManager.LoggedInUserId).InvalidateCache(cacheKeys, ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
+                        }
+                        catch (Exception ex)
+                        {
+                            ErrorLogInfo objErr = new ErrorLogInfo();
+                            objErr.Active = true;
+                            objErr.LogDate = DateTime.Now;
+                            objErr.LogMessage = ex.Message;
+                            objErr.LogType = "PlayerPrimaryHostUpdate";
+                            objErr.SourceType = "LoyaltyLiteClient";
+                            ATILoyaltyLiteDataAccess.LogError(objErr);
+                        }
                     }
                     else
                     {

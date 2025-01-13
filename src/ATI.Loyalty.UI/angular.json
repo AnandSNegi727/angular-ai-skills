@@ -84,6 +84,21 @@
               "zone.js/testing"
             ],
             "tsConfig": "tsconfig.spec.json",
+            "karmaConfig": "karma.conf.js",
+            "codeCoverageExclude": [
+              "src/app/abstraction/**/*",
+              "src/environments/environment.ts",
+              "src/app/interceptors/**/*",
+              "src/app/components/update-configuration/**/*",
+              "src/app/models/**/*",
+              "src/app/helpers/**/*",
+              "src/app/shared-components/**/*",
+              "src/app/shared/constants/**/*",
+              "src/app/services/base-api.service.ts",
+              "src/app/services/bulk-operation.service.ts",
+              "src/app/services/errorhandler.service.ts",
+              "src/app/services/initializer.service.ts"            
+            ],
             "assets": [
               "src/favicon.ico",
               "src/assets"

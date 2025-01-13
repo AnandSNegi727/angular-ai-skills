@@ -38,6 +38,7 @@ export class DCompBucketConfiguration extends Sheet {
         x.protection = { locked: false }
       }
     })
+    worksheet.protect('', {});
   }
   override MapAPIResponse(datajson: any) {
     return this.CustomMap(datajson, (r1: any) => ({

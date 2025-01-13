@@ -1,5 +1,7 @@
+using Ati.Buckets.Models.BO.CardPrint;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.DAL;
 using ATI.Loyalty.Common.Data.Interface;
@@ -11,12 +13,13 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Business.Interface;
+using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Lite.Entity.Enum;
 using ATI.Loyalty.Lite.ScreenScraper;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using HALo.SideCar.Business;
 using HALo.SideCar.Business.SideCarTableAdapters;
 using HALo.SideCar.Business.SpyderService;
-using ATI.Loyalty.Lite.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using Microsoft.SqlServer.Server;
@@ -40,10 +43,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
-using Ati.Buckets.Models.BO.CardPrint;
-using ATI.Loyalty.Models.Enums.Player.ContactInformation;
-using ATI.Loyalty.Common.Business.System.Configuration;
-using ATI.Loyalty.Shared.Entities;
+using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -1107,7 +1107,7 @@ namespace ATI.Loyalty.Lite.Business
                 if (objInfo.CurrentDate.DateTime == DateTime.MinValue)
                 {
                     objInfo.CurrentDate = DateTimeOffset.Now;
-                }                
+                }
 
                 DataSet ds = new DataSet();
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -1132,7 +1132,7 @@ namespace ATI.Loyalty.Lite.Business
                     db.AddInParameter(dbCommand, "@PhoneNumber", DbType.String, objInfo.PhoneNumber);
                 if (objInfo.InHouse != "-1")
                     db.AddInParameter(dbCommand, "@IsInHousePlayer", DbType.String, objInfo.InHouse);
-                
+
                 if (objInfo.RecordCount != 0)
                     db.AddInParameter(dbCommand, "@recordCount", DbType.Int32, objInfo.RecordCount);
                 else
@@ -19784,5 +19784,44 @@ namespace ATI.Loyalty.Lite.Business
             }
             return lstObjContactVerificationStatus;
         }
+
+        public List<BucketBalanceExpiration> GetBucketBalanceExpirationByPlayerId(long playerid)
+        {
+            List<BucketBalanceExpiration> propList = new List<BucketBalanceExpiration>();
+            try
+            {
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+                DbCommand dbCommand = null;
+                dbCommand = db.GetStoredProcCommand("EB.usp_BucketBalanceExpiry_sel");
+                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerid);
+                using (var reader = db.ExecuteReader(dbCommand))
+                {
+                    while (reader.Read())
+                    {
+                        BucketBalanceExpiration objpr = new BucketBalanceExpiration();                                                                    
+
+                        objpr.ExpirationDateTime = TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(DBUtil.Parse<DateTimeOffset>(reader["ExpirationDateTime"], DateTimeOffset.MinValue).UtcDateTime), TimeZoneInfo.Local);                         
+                        objpr.BucketViewDisplayName = DBUtil.Parse<string>(reader["BucketViewName"], string.Empty);
+                        objpr.ExpiredAmount = DBUtil.Parse<decimal>(reader["ExpiredAmount"], 0).ToString();
+                        propList.Add(objpr);
+                    }
+                    reader.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+            return propList;
+        }
+
+
     }
 }

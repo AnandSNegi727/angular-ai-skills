@@ -160,6 +160,7 @@
                                 <asp:DropDownList CssClass="form-control  form-control-sm" ClientIDMode="Static" ID="ddlAddExclusion" runat="server"></asp:DropDownList>
                                 <asp:DropDownList CssClass="form-control  form-control-sm" ClientIDMode="Static" ID="ddlRemoveExclusion" runat="server"></asp:DropDownList>
                                 <asp:DropDownList CssClass="form-control  form-control-sm" ClientIDMode="Static" ID="ddlAdjustGroupRewardBalanceReason" runat="server"></asp:DropDownList>
+                                <asp:DropDownList CssClass="form-control  form-control-sm" ClientIDMode="Static" ID="ddlPinReason" runat="server"></asp:DropDownList>
                                 <asp:Label ID="reqReason" Text="<%$Resources:Global, Required%>" runat="server" CssClass="error" ClientIDMode="Static"></asp:Label>
                             </asp:Panel>
                             <asp:Panel ID="pnlComment" runat="server" CssClass="col-6 col-md-6 text-left" ClientIDMode="Static">

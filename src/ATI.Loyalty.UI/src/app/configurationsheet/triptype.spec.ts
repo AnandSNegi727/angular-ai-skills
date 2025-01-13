@@ -53,6 +53,39 @@ describe('TripType', () => {
     expect(bulkRequest.Requests.length).toBeGreaterThan(0);
   });
 
+  it('MapAPIResponse', () => {
+    let expectedRowCount:number=103;
+    let d1 = new TripType();
+    const workbook = new Excel.Workbook();
+    let worksheet: Excel.Worksheet;
+    let datajson:any;
+    let confgiList: any = jsonConfigListData;
+    datajson=[{
+      "ID": 1,
+      "Name": "Default",
+      "Description": "Default",
+      "CreatedBy": "Install",
+      "UpdatedBy": null,
+      "CreatedDate": "2023-06-01T01:04:15.417",
+      "UpdatedDate": "0001-01-01T00:00:00",
+      "Extensions": []
+  },
+  {
+      "ID": 2,
+      "Name": "Local",
+      "Description": "Local",
+      "CreatedBy": "oladmin",
+      "UpdatedBy": null,
+      "CreatedDate": "2023-09-12T06:14:09.863",
+      "UpdatedDate": "0001-01-01T00:00:00",
+      "Extensions": []
+  } 
+    ];
+    worksheet = workbook.addWorksheet('sheet1'); 
+    let v1=d1.MapAPIResponse(datajson);
+    expect(v1.length).toEqual(2);
+  });
+
   function DummyData(): any {
     return [{
       Id: '1', 'Add/Update': true, 'Trip Type': 'test', 'Trip Description': 'test'

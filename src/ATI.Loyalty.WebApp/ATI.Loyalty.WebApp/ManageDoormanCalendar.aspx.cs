@@ -166,7 +166,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         if (Session["PlayerId"] != null)
                             Session["PlayerId"] = null;
-
+                        BindBuckets();
                         BindBucketName();
 
                         BindProperty();
@@ -182,7 +182,7 @@ namespace ATI.Loyalty.WebApp
                         btnNormal_Click(null, null);
                         ddlLocation2_SelectedIndexChanged(null, null);
                         ddlLocationList_SelectedIndexChanged(null, null);
-                        BindBuckets();
+                        
                     }
                     lblMessage.Text = "";
                     lblMessage2.Text = "";

@@ -1,6 +1,7 @@
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Data.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.NetworkSubnet;
 using ATI.Loyalty.WebApp.App_Constants;
@@ -85,7 +86,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDAL.ErrorLog("Page_Load", "Login", ex.Message);
+                        ErrorLoggerDAL.ErrorLog("Page_Load", "Login", ex.ToString());
                     }
 
                     #endregion populate domains
@@ -206,7 +207,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ImgbtnNo_Click", "Login", ex.Message);
+                ErrorLoggerDAL.ErrorLog("ImgbtnNo_Click", "Login", ex.ToString());
             }
             finally
             {
@@ -319,7 +320,7 @@ namespace ATI.Loyalty.WebApp
                         }
                         catch (Exception ex)
                         {
-                            ErrorLoggerDAL.ErrorLog("GetUsers()", "Login", ex.Message);
+                            ErrorLoggerDAL.ErrorLog("GetUsers()", "Login", ex.ToString());
                         }
 
                         ConfigDetailsManager objConfigDetailsManager = new ConfigDetailsManager();
@@ -337,7 +338,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetUsers()", "Login", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetUsers()", "Login", ex.ToString());
             }
             finally
             {
@@ -411,7 +412,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Page_Load", "Login", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Page_Load", "Login", ex.ToString());
             }
         }
 
@@ -547,7 +548,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "set Global Privileg", ex.Message);
+                        ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "set Global Privileg", ex.ToString());
                     }
                     if (dsProperty != null && dsProperty.Tables[0] != null && dsProperty.Tables[0].Rows.Count == 0)
                     {
@@ -621,7 +622,7 @@ namespace ATI.Loyalty.WebApp
                         }
                         catch (Exception ex)
                         {
-                            ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", ex.Message);
+                            ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", ex.ToString());
                         }
                     }
                     else
@@ -675,7 +676,7 @@ namespace ATI.Loyalty.WebApp
                         }
                         catch (Exception ex)
                         {
-                            ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", ex.Message);
+                            ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", ex.ToString());
                         }
                     }
 
@@ -691,8 +692,8 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                //Response.Write("Error occured : " + ex.Message);
-                ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", ex.Message);
+                //Response.Write("Error occured : " + ex.ToString());
+                ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", ex.ToString());
                 lblError.Text = "Invalid User ID or Password";
                 ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", "Invalid Username or Password");
                 //objWebLogger.WebLog(string.Empty, "Login", "btnSubmit_Click", "Login Failure", "ADLogin with userid=" + txtUserame.Text.Trim() + " and password=*****", "Failure");
@@ -703,7 +704,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetActiveDirectoryUsers", "Login", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetActiveDirectoryUsers", "Login", ex.ToString());
             }
 
             return redirectflag;
@@ -770,7 +771,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 catch (Exception ex)
                 {
-                    ErrorLoggerDAL.ErrorLog("LoginSuccess", "Login", ex.Message);
+                    ErrorLoggerDAL.ErrorLog("LoginSuccess", "Login", ex.ToString());
                 }
             }
             return redirectflag;
@@ -916,7 +917,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetVisitorIpAddress", "Login.aspx.cs", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetVisitorIpAddress", "Login.aspx.cs", ex.ToString());
             }
             return ipAddressOctets;
         }
@@ -991,7 +992,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetConfigInfoByProp", "Login.aspx.cs", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetConfigInfoByProp", "Login.aspx.cs", ex.ToString());
             }
             return objConfigInfo;
         }
@@ -1087,24 +1088,12 @@ namespace ATI.Loyalty.WebApp
         }
         private List<ActiveDirectoryGroupInfo> GetActiveDirectoryGroupsFromOAuth(IEnumerable<System.Security.Claims.Claim> claims, string domain)
         {
-            LoginManager objLoginManager = new LoginManager();
-            ConfigDetailsManager objConfigDetailManager = new ConfigDetailsManager();
-
-            ADConfigSettingsInfo objConfigDetails = objLoginManager.getADSettingsDetails(domain);
-            GroupPrefix = objConfigDetails.ADGroupFilter;
 
             List<ActiveDirectoryGroupInfo> lstActiveDirectoryGroups = new List<ActiveDirectoryGroupInfo>();
             var idClaims = claims.Where(x => x.Type == "role")?.Select(x => x.Value);
-            //below is the same logic to get the group names from AD in earlier version.
             foreach (string groupNameFromClaims in idClaims)
             {
-                GroupPrefixes.ForEach(delegate (string X)
-                {
-                    if ((X.StartsWith("*") && groupNameFromClaims.EndsWith(X.Replace("*", ""), StringComparison.CurrentCultureIgnoreCase)) || (X.EndsWith("*") && groupNameFromClaims.StartsWith(X.Replace("*", ""), StringComparison.CurrentCultureIgnoreCase)) || (X.StartsWith("*") && X.EndsWith("*")))
-                    {
-                        lstActiveDirectoryGroups.Add(new ActiveDirectoryGroupInfo { GroupName = groupNameFromClaims });
-                    }
-                });
+                lstActiveDirectoryGroups.Add(new ActiveDirectoryGroupInfo { GroupName = groupNameFromClaims });
             }
             return lstActiveDirectoryGroups;
         }
@@ -1142,6 +1131,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     lblError.Text = "You don't have privileges to login";
                     ViewState[AUTHORIZATION_SESSION_KEY] = string.Empty;
+                    ErrorLoggerDAL.ErrorLog("IDS-GetActiveDirectoryUsers", "GetActiveDirectoryGroupsFromOAuth","No UserGroups returned");
                 }
                 else if (lstActiveDirGrpInfo.Count > 0)
                 {
@@ -1230,7 +1220,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "set Global Privileg", ex.Message);
+                        ErrorLoggerDAL.ErrorLog("GetActiveDirectoryUsers", "Getting default property", ex.ToString());
                     }
                     if (dsProperty != null && dsProperty.Tables[0] != null && dsProperty.Tables[0].Rows.Count == 0)
                     {
@@ -1249,12 +1239,12 @@ namespace ATI.Loyalty.WebApp
                 {
                     lblError.Text = "Invalid User ID or Password";
                     ViewState[AUTHORIZATION_SESSION_KEY] = string.Empty;
-                    ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", "Invalid Username or Password");
+                    ErrorLoggerDAL.ErrorLog("IDS-GetActiveDirectoryUsers", "Login", "No User Groups returned from AD - IDS");
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", ex.Message);
+                ErrorLoggerDAL.ErrorLog("IDS-GetActiveDirectoryUsers", "Login", ex.ToString());
                 lblError.Text = "Invalid User ID or Password";
                 ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "Login", "Invalid Username or Password");
             }
@@ -1264,13 +1254,14 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetActiveDirectoryUsers", "Login", ex.Message);
+                ErrorLoggerDAL.ErrorLog("IDS-GetActiveDirectoryUsers", "LoginSuccess", ex.ToString());
             }
 
             return redirectflag;
         }
         private void IDSLoginEnabled()
         {
+            LoggingManager.WriteInfo("IDS login is enabled. Entering IDS login");
             if (!Request.IsAuthenticated)
             {
                 HttpContext.Current.GetOwinContext().Authentication.Challenge();
@@ -1287,11 +1278,11 @@ namespace ATI.Loyalty.WebApp
                     var idToken = idTokenClaim.Value;
                     var handler = new JwtSecurityTokenHandler();
                     var token = handler.ReadJwtToken(idToken);
+                    CacheHelper.CacheManager.Set(AppConstants.IDToken_key, idToken, shouldExpire: true);
                 }
 
-                //get the user domain, since we don't get the domain from IDS in the claims so splitting it using email.
-                var domain = result.Identity.Claims.Where(x => x.Type == "email").FirstOrDefault()?.ToString().Split('@')?[1];                
-
+                var domain = result.Identity.Claims.Where(x => x.Type == "domain_name").FirstOrDefault()?.Value;
+                
                 var accessTokenClaim = result.Properties.Dictionary
                 .FirstOrDefault(x => x.Key == "access_token");
                 if (accessTokenClaim.Value != null)
@@ -1348,7 +1339,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDAL.ErrorLog("GetUsers()", "Login", ex.Message);
+                        ErrorLoggerDAL.ErrorLog("IDS - GetUsers()", "Login", ex.ToString());
                     }
 
                     ConfigDetailsManager objConfigDetailsManager = new ConfigDetailsManager();
@@ -1365,7 +1356,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetUsers()", "Login", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetUsers()", "Login", ex.ToString());
             }
             finally
             {

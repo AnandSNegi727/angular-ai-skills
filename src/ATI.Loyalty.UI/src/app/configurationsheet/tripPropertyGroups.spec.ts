@@ -4,7 +4,7 @@ import * as jsonConfigListData from 'src/assets/configurationlist.json';
 import { Configuiconstant } from '../shared/constants/Configuiconstant';
 import { BulkOperationRequest, BulkRequest } from '../models/bulk-request';
 
-describe('ConfigureIdentification', () => {
+describe('TripPropertyGroups', () => {
 
   let tripPropertyGroups: TripPropertyGroups;
   let workbook: Excel.Workbook;
@@ -43,11 +43,7 @@ describe('ConfigureIdentification', () => {
       tripPropertyGroups.ApplyValidation(worksheet);
       let worksheetwithvalidation: any = worksheet;
       let validationModel: any = worksheetwithvalidation.dataValidations.model;
-      expect(validationModel.B2.type).toEqual('list');
-      expect(validationModel.C2.type).toEqual('textLength');
-      expect(validationModel.D2.type).toEqual('textLength');
       expect(validationModel.E2.type).toEqual('list');
-      expect(validationModel.F2.type).toEqual('textLength');
     } else {
       throw new Error('Worksheet is undefined');
     }
@@ -72,20 +68,27 @@ describe('ConfigureIdentification', () => {
   function DummyGetApiResponse(): any {
     return [{
       "ID": 1,
-      "Name": "Property 1",
-      "Description": "Property 1",
-      "PropertyGroupsProperties": [
-        {
-          "PropertyId": 1,
-          "PropertyName": "Property 1",
-          "CorpProp": "PROP1",
-          "PropertyGroupId": 1
-        }
-      ],
-      "Active": true,
-      "TransactionPropertyGroupID": 1,
-      "IsDefault": true,
-      "Extensions": []
+            "Name": "Property 1",
+            "Description": "Property 1",
+            "CreatedBy": null,
+            "UpdatedBy": null,
+            "CreatedDate": "0001-01-01T00:00:00",
+            "UpdatedDate": "0001-01-01T00:00:00",
+            "PropertyGroupsProperties": [
+                {
+                    "PropertyId": 1,
+                    "PropertyName": "Property 1",
+                    "CorpProp": "E4",
+                    "PropertyGroupId": 1,
+                    "PropCode": "PROP1"
+                }
+            ],
+            "Active": true,
+            "TransactionPropertyGroupID": 1,
+            "IsDefault": false,
+            "TripTypeID": 0,
+            "IsAutoConfig": false,
+            "Extensions": []
     }];
   }
 

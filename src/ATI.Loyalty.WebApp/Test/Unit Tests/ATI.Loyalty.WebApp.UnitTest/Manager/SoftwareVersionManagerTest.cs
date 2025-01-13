@@ -38,7 +38,7 @@ namespace WebApp.UnitTest.Manager
         public static void SoftwareVersionManagerTestInitializer(TestContext context)
         {
             softwareVersionDAL = new Mock<ISoftwareVersionDAL>();
-            softwareVersionManager = new SoftwareVersionManager();
+            softwareVersionManager = new SoftwareVersionManager(softwareVersionDAL.Object);
         }
         #endregion
         

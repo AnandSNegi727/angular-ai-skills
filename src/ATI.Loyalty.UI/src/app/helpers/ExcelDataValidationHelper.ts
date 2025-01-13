@@ -75,6 +75,18 @@ export class ExcelDataValidationHelper {
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue1', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'ConfigValue2', 'lessThanOrEqual');
     this.ApplyDataValidation(worksheet, 'textLength', [255], 'Max length is 255', 'GroupDictionary', 'lessThanOrEqual');
+    this.ChangeStyleOfCellToText(worksheet,['E']);
+  }
+
+
+  //Changing style of cell of Type text
+  ChangeStyleOfCellToText(worksheet: Excel.Worksheet, cellPrefix: string[]) {
+    let noOfRowsCount: number = worksheet.lastRow == undefined ? Configuiconstant.DEFAULTBLANKROWCOUNT : worksheet.lastRow?.number;
+    for (let index = 2; index < noOfRowsCount; index++) {
+      for (let cellindex = 0; cellindex < cellPrefix.length; cellindex++) {
+        worksheet.getCell(cellPrefix[cellindex] + index + '').numFmt = '@';        
+      }      
+    }
   }
 
 
