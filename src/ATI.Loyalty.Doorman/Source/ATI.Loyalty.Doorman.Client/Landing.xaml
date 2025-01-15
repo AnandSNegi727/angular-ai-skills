@@ -56,7 +56,7 @@
                                 <ToggleButton IsTabStop="False" Name="TglBtnVoidDoorman" Grid.Column="0" IsThreeState="False" Style="{StaticResource stlToggleVoidPlay}" Height="41" Width="369" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0">
                                 </ToggleButton>
                                 <StackPanel Visibility="{Binding LastDoormanEntryVisibility}" Grid.Column="1" Orientation="Vertical">
-                                    <Label Content="Lounge access granted to:" Style="{StaticResource StlBoldStyle}"></Label>
+                                    <Label Content="Doorman access granted to:" Style="{StaticResource StlBoldStyle}"></Label>
                                     <Label Content="{Binding LastDoormanEntryAllowed}" Style="{StaticResource StlBoldStyle}"></Label>
                                 </StackPanel>
                             </Grid>
