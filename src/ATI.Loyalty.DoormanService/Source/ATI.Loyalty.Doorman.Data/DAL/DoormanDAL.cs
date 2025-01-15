@@ -580,7 +580,7 @@ namespace ATI.Loyalty.Doorman.Data.DAL
                 {
                     while (reader.Read())
                     {
-                        if (reader["OverrideType"].ToString().Contains("Lounge Access"))
+                        if (reader["OverrideType"].ToString().Contains("Doorman Access"))
                         {
                             data.RequireComment = Convert.ToBoolean(reader["RequireComment"]);
                             data.ShowComment = Convert.ToBoolean(reader["ShowComment"]);

@@ -159,7 +159,7 @@ namespace ATI.Loyalty.WebApp
                 }
               
 
-                if (this.ValidatePageOnInitialization("MANAGELOUNGE", "MANAGE DOORMAN CALENDAR", ref objSessionInfo, ref objGroupPermission, CommonPopup))
+                if (this.ValidatePageOnInitialization("MANAGEDOORMAN", "MANAGE DOORMAN CALENDAR", ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
 
                     if (!Page.IsPostBack)
