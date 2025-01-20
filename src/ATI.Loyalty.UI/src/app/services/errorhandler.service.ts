@@ -23,20 +23,19 @@ export class ErrorhandlerService {
   private handleServerError(error: HttpErrorResponse): void {
     switch (error.status) {
       case 401:
-        // Handle unauthorized error
+        console.error('Authentication failed '+error.message);
         break;
       case 403:
-        // Handle forbidden error
+        console.error('Forbidden error '+error.message);
         break;
       case 404:
-        // Handle not found error
+        console.error('Not Found '+error.message);
         break;
       case 500:
-        // Handle internal server error
+        console.error('Internal server error '+error.message);
         break;
-      // Add more cases as needed
       default:
-        // Handle other errors
+        console.error('Exception occured '+error.message);
         break;
     }
   }

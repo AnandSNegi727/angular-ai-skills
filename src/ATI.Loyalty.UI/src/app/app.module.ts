@@ -3,7 +3,6 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { UpdateConfigurationComponent } from './components/update-configuration/update-configuration.component';
 import {ATTitleModule} from '@aristocrat/components/atoms/title';
  import { HttpClientModule } from '@angular/common/http';
 import {ATFileUploaderModule} from '@aristocrat/components/molecules/file-uploader'
@@ -57,8 +56,7 @@ export function initializerFactory(initializer: InitializerService) {
 
 @NgModule({
   declarations: [
-    AppComponent,
-    UpdateConfigurationComponent,
+    AppComponent,    
     SampleUiComponent,
     ExcelUploaderComponent,
     CheckboxListComponent,

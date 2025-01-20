@@ -1,7 +1,7 @@
 <div class="drop-area" (dragover)="onDragOver($event)"
      (drop)="onDropFile($event)" [ngStyle]="{'height': (isMobileView==true) ? '' : '100%'}">
   <div class="drop-area-padding">
-    <img src="assets/uploadicon.svg"><br />
+    <img src="assets/uploadicon.svg" alt="Upload icon" ><br />
     <div class="container">
       <span class="text">{{selectedFileName}}</span>
       <i class="material-icons delete-icon" (click)="onDeleteFile()" *ngIf="selectedFileName != ''">delete</i>
