@@ -81,7 +81,9 @@
 
 
             <div style="text-align: center; margin-top: 2%;" *ngIf="showcompslip">
-              <table style="width: 100%;">
+              <table style="width: 100%;" aria-describedby="Comp slip Actions" >
+                <th style="display: none;">                
+                </th>
                 <tr>
                   <td style="width: 50%; text-align: right;">
                     <at-button type="raised" color="primary" (handleClick)="previewcompslip()"  id="btnImport">Preview</at-button>

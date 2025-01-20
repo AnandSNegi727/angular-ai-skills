@@ -81,8 +81,8 @@ export class TripStart extends Sheet {
       data.map((item: any) => {
         name.push(item.TripEventName);
       })
-      name.join(', ');
-      return name.toString();
+      let output:string=name.join(', ');
+      return output;
     } else
       return '';
   }

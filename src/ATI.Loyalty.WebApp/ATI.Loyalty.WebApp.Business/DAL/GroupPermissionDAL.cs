@@ -308,23 +308,23 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         {
                             ObjGroupPermissionInfo.FNISSUEDISCOMPNEG = true;
                         }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGEOVERRIDE")
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITDOORMANOVERRIDE")
                         {
                             ObjGroupPermissionInfo.EDITLOUNGEOVERRIDE = true;
                         }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGESCHEDULE")
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITDOORMANSCHEDULE")
                         {
                             ObjGroupPermissionInfo.EDITLOUNGESCHEDULE = true;
                         }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGES")
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITDOORMANS")
                         {
                             ObjGroupPermissionInfo.EDITLOUNGES = true;
                         }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGETIER")
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITDOORMANTIER")
                         {
                             ObjGroupPermissionInfo.EDITLOUNGETIER = true;
                         }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGELIST")
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITDOORMANLIST")
                         {
                             ObjGroupPermissionInfo.EDITLOUNGELIST = true;
                         }
@@ -1363,7 +1363,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CONFIGURETIEREXPIRATION") { ObjGroupPermissionInfo.CONFIGURETIEREXPIRATION = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWCCONFIGURATIONPROPERTY") { ObjGroupPermissionInfo.VIEWCCONFIGURATIONPROPERTY = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITBASEREINVESTMENT") { ObjGroupPermissionInfo.EDITBASEREINVESTMENT = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGELOUNGE") { ObjGroupPermissionInfo.MANAGELOUNGE = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEDOORMAN") { ObjGroupPermissionInfo.MANAGELOUNGE = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "RAINMAKERPROPERTYCONFIGURATIONMENU") { ObjGroupPermissionInfo.RAINMAKERPROPERTYCONFIGURATIONMENU = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "BALANCEEXPIRATIONBULKFLAG") { ObjGroupPermissionInfo.BALANCEEXPIRATIONBULKFLAG = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWEXPIRATIONRULES") { ObjGroupPermissionInfo.VIEWEXPIRATIONRULES = true; }

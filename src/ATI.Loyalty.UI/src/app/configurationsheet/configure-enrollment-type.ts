@@ -134,8 +134,8 @@ export class ConfigureEnrolmentType extends Sheet {
       data.map((item: any) => {
         name.push(item.CorpProp);
       })
-      name.join(', ');
-      return name.toString();
+      let corppropcommaseperated:string= name.join(', ');
+      return corppropcommaseperated;
     } else
       return '';
   }

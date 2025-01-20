@@ -103,8 +103,8 @@ export class Compitemsheet extends Sheet {
       data.map((item: any) => {
         name.push(item.BucketViewDisplayName);
       })
-      name.join(', ');
-      return name.toString();
+      let accountidscommaseperated:string= name.join(', ');
+      return accountidscommaseperated;
     } else
       return '';
   }
