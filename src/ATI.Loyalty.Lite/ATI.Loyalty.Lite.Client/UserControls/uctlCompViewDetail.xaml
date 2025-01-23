@@ -85,7 +85,7 @@
                         <Label Grid.Row="11" Width="130" HorizontalAlignment="Left" HorizontalContentAlignment="Right">Property:</Label>
                         <TextBlock Grid.Row="11" Name="txtProperty" Width="190" HorizontalAlignment="Right" Background="White"></TextBlock>
                         <Label Grid.Row="12" Height="10"></Label>
-                        <Label Grid.Row="13" Width="130" HorizontalAlignment="Left" HorizontalContentAlignment="Right">Outlet/EGM:</Label>
+                        <Label Grid.Row="13" Width="130" HorizontalAlignment="Left" HorizontalContentAlignment="Right">Outlet/Asset Number:</Label>
                         <TextBlock Grid.Row="13" Name="txtOutletName" Width="190" HorizontalAlignment="Right" Background="White"></TextBlock>
                         <Label Grid.Row="14" Height="10"></Label>
                         <Label Grid.Row="15" Width="130" HorizontalAlignment="Left" HorizontalContentAlignment="Right">Voided By:</Label>
