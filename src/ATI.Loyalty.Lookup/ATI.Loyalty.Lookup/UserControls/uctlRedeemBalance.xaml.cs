@@ -107,7 +107,7 @@ namespace Lookup.UserControls
             try
             {
                 ClearNotification.Background = NotificationGrid.Background = Brushes.LightYellow;
-
+                string requestorId = Convert.ToString(System.Configuration.ConfigurationManager.AppSettings["RequestorID"]);
                 if (string.IsNullOrEmpty(txtDocumentId.Text.Trim()))
                 {
                     SetMessge(string.Empty, MessageConstants.MsgEnterBarcode);
@@ -119,14 +119,13 @@ namespace Lookup.UserControls
                     RedeemCouponEntity _out = RedeemCouponDAL.GetOfferByBarCode(new RedeemCouponEntity
                     {
                         BarCode = txtDocumentId.Text,
-                        RequestorId =
-                            Convert.ToString(System.Configuration.ConfigurationManager.AppSettings["RequestorID"])
+                        RequestorId = requestorId
                     });
 
                     if (_out != null && _out.ResponseMessage != null)
                     {
                         _out.ResponseMessage = _out.ResponseMessage.Replace("\\n", "\n");
-                        _out.ResponseMessage = _out.ResponseMessage.Replace("<Location>", Environment.MachineName);
+                        _out.ResponseMessage = _out.ResponseMessage.Replace("<Location>", requestorId);
                         _out.ResponseMessage = _out.ResponseMessage.Replace("<LOCATIONDATETIME>",
                             DateTime.Now.ToString("MMMM dd, yyyy hh:mm:ss"));
                     }
@@ -199,6 +198,7 @@ namespace Lookup.UserControls
                     }
                     else
                     {
+                        string requestorId = Convert.ToString(System.Configuration.ConfigurationManager.AppSettings["RequestorID"]);
                         var one = client.RedeemOffer(sessionid, new PlayerOfferSettlementRequest
                         {
                             accountBalance = 0,
@@ -209,8 +209,8 @@ namespace Lookup.UserControls
                             offerDesc = entity.OfferDescription,
                             offerExpDate = entity.ExpirationDate,
                             offerGross = Convert.ToInt64(entity.Amount) * 100000,
-                            offerLocId = Environment.MachineName,
-                            offerMemo = string.Format("Redeeemed at {0}", Environment.MachineName),
+                            offerLocId = requestorId,
+                            offerMemo = string.Format("Redeeemed at {0}", requestorId),
                             offerName = entity.OfferName,
                             offerQuantity = entity.Quantity,
                             offerStatus = "settled",
