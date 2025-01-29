@@ -57,7 +57,7 @@ namespace Lookup
                 lblOfferLongText.Text = OfferName;
                 lblPlayerLongText.Text = PlayerName;
                 lblPlayerIDLong.Text = PlayerId;
-                lblLocationLong.Text = Environment.MachineName;
+                lblLocationLong.Text = Convert.ToString(System.Configuration.ConfigurationManager.AppSettings["RequestorID"]);
                 lblRedeemDatetimeLong.Text = RedeemDateTime.ToString();
                 lblStartLong.Text = StartDate.ToShortDateString();
                 lblEndLong.Text = EndDate.ToShortDateString();
