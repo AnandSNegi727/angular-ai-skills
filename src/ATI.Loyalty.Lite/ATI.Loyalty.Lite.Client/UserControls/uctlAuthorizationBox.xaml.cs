@@ -253,6 +253,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         App.CompIssueInfo.SupervisorAdGroupIds = GetADGroupsIds(adGroups);
                         App.CompIssueInfo.SupervisorComments = App.Comment;
                         App.CompIssueInfo.UserId = sessionUserId;
+                        if (AuthReasonCodeComboBox.SelectedIndex > -1)
+                            App.CompIssueInfo.SupervisorReasonID = Convert.ToInt64(AuthReasonCodeComboBox.SelectedValue);
                         //success = IssueComp(App.IsComp, UserIDTextBox.Text, string.Join(",", adGroups), App.CompValue, App.CompAvailable);
                         var isChargelessPermission = functions?.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ISSUECASHLESSCOMP") != null;
                         success = IssueComp(App.CompValue, App.CompAvailable, App.IsChargelessComp, isChargelessPermission);

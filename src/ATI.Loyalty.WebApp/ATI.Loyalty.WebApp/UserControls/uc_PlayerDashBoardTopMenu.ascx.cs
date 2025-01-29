@@ -1540,6 +1540,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                             func.CompIssueInfo.SupervisorComments = TxtAuthComment.Text.Trim();
                             func.CompIssueInfo.SupervisorUserId = details.UserId;
                             func.CompIssueInfo.UserId = details.UserId;
+                            if (ddlIssueComp.SelectedIndex > -1)
+                                func.CompIssueInfo.SupervisorReasonID = Convert.ToInt64(ddlIssueComp.SelectedValue);
                             Session["PlayerFunction"] = func;
 
                             //Overriding the Secondary Auth functionality for Issue Comp.
@@ -1937,7 +1939,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 _timeZoneWrapper = new TimeZoneWrapper();
                 long.TryParse(func.CompIssueInfo.PropertyId, out long propertyId);
                 var gamingDate = _timeZoneWrapper.GetPropertyGamingDate(propertyId, DateTimeOffset.Now);
-                var adgroupCompLimitDetails = (new OutletDAL()).GetPlayerCompLimits(playerId, func.CompIssueInfo.SupervisorAdGroupIds, func.CompIssueInfo.BucketViewId, gamingDate, func.CompIssueInfo.SupervisorUserId);                
+                var adgroupCompLimitDetails = (new OutletDAL()).GetPlayerCompLimits(playerId, func.CompIssueInfo.SupervisorAdGroupIds, func.CompIssueInfo.BucketViewId, gamingDate, func.CompIssueInfo.SupervisorUserId);
 
                 decimal userRemainingLimit = adgroupCompLimitDetails != null && adgroupCompLimitDetails.Count > 0 ? adgroupCompLimitDetails.Where(item => item.CompDollarUserLimitOverride == true).OrderByDescending(item => item.CompDollarUserLimit).FirstOrDefault()?.CompDollarUserLimit ?? 0 : 0;
                 decimal guestRemainingimit = adgroupCompLimitDetails != null && adgroupCompLimitDetails.Count > 0 ? adgroupCompLimitDetails.Where(item => item.CompDollarGuestLimitOverride == true).OrderByDescending(item => item.CompDollarGuestLimit).FirstOrDefault()?.CompDollarGuestLimit ?? 0 : 0;
