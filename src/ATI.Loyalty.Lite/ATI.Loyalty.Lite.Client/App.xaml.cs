@@ -175,7 +175,7 @@ namespace ATI.Loyalty.Lite.Client
         /// The Is Chargeless Comp.
         /// </value>
         public static bool IsChargelessComp { get; set; } = false;
-        
+
         /// <summary>
         /// Gets or sets the comp item identifier.
         /// </summary>
@@ -772,45 +772,63 @@ namespace ATI.Loyalty.Lite.Client
                 TierInfo objTier = new TierInfo();
                 getDomaindel objgetDomaindel = new getDomaindel(loadDomain);
                 IAsyncResult AsyncgetDomainResult = objgetDomaindel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetDomaindel.EndInvoke(AsyncgetDomainResult);
 
                 getPropertyListdel objgetPropertyListdel = new getPropertyListdel(loadProperty);
                 IAsyncResult AsyncgetPropertyListResult = objgetPropertyListdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetPropertyListdel.EndInvoke(AsyncgetPropertyListResult);
 
                 getTierListdel objgetTierListdel = new getTierListdel(loadTier);
                 IAsyncResult AsyncgetTierListdelResult = objgetTierListdel.BeginInvoke(objTier, new AsyncCallback(LoadComplete), null);
+                objgetTierListdel.EndInvoke(AsyncgetTierListdelResult);
 
                 getStatesdel objgetStatesdel = new getStatesdel(loadStates);
                 IAsyncResult AsyncgetStatesdelResult = objgetStatesdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetStatesdel.EndInvoke(AsyncgetStatesdelResult);
 
                 getReasonCodesdel objgetReasonCodesdel = new getReasonCodesdel(loadReasonCode);
                 IAsyncResult AsyncgetReasonCodesdelResult = objgetReasonCodesdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetReasonCodesdel.EndInvoke(AsyncgetReasonCodesdelResult);
 
                 getOverrideTypesdel objgetOverrideTypesdel = new getOverrideTypesdel(loadOverrideTypes);
                 IAsyncResult AsyncgetOverrideTypesdelResult = objgetOverrideTypesdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetOverrideTypesdel.EndInvoke(AsyncgetOverrideTypesdelResult);
 
                 getReasonAdjustdel objgetReasonAdjustdel = new getReasonAdjustdel(loadReasonAdjust);
                 IAsyncResult AsyncgetReasonAdjustdelResult = objgetReasonAdjustdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetReasonAdjustdel.EndInvoke(AsyncgetReasonAdjustdelResult);
 
                 getSideCarMessagesdel objgetSideCarMessagesdel = new getSideCarMessagesdel(loadSideCarMessages);
                 IAsyncResult AsyncgetSideCarMessagesdelResult = objgetSideCarMessagesdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetSideCarMessagesdel.EndInvoke(AsyncgetSideCarMessagesdelResult);
+
 
                 getLockTypedel objgetLockTypedel = new getLockTypedel(loadLockTypes);
                 IAsyncResult AsyncgetLockTypedelResult = objgetLockTypedel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetLockTypedel.EndInvoke(AsyncgetLockTypedelResult);
+
 
                 getReasonLinkdel objgetReasonLinkdel = new getReasonLinkdel(loadReasonLink);
                 IAsyncResult AsyncgetReasonLinkdelResult = objgetReasonLinkdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetReasonLinkdel.EndInvoke(AsyncgetReasonLinkdelResult);
 
                 getReasonCashbackPointdel objgetReasonCashbackPointdel = new getReasonCashbackPointdel(loadReasonCashbackPoints);
                 IAsyncResult AsyncgetReasonCashbackPointdelResult = objgetReasonCashbackPointdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetReasonCashbackPointdel.EndInvoke(AsyncgetReasonCashbackPointdelResult);
 
                 getReasonAdjustEntriesdel objgetReasonAdjustEntriesdel = new getReasonAdjustEntriesdel(loadReasonAdjustEntries);
                 IAsyncResult AsyncgetReasonAdjustEntriesdelResult = objgetReasonAdjustEntriesdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetReasonAdjustEntriesdel.EndInvoke(AsyncgetReasonAdjustEntriesdelResult);
+
 
                 getReasonLinkdel objgetReasonAddPromotiondel = new getReasonLinkdel(loadReasonPlayerPromotion);
                 IAsyncResult AsyncgetReasonAddPromotiondelResult = objgetReasonAddPromotiondel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetReasonAddPromotiondel.EndInvoke(AsyncgetReasonAddPromotiondelResult);
+
 
                 getATIScreenDefdel objgetATIScreenDef = new getATIScreenDefdel(loadATIScreenDef);
                 IAsyncResult AsyncgetATIScreenDef = objgetATIScreenDef.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetATIScreenDef.EndInvoke(AsyncgetATIScreenDef);
 
                 getBucketDisplayNameDel objgetBucketDisplayNameDef = new getBucketDisplayNameDel(loadBucketNameDef);
                 IAsyncResult AsyncgetBucketNameDef = objgetBucketDisplayNameDef.BeginInvoke(new AsyncCallback(LoadComplete), null);
