@@ -833,47 +833,82 @@ namespace ATI.Loyalty.Lite.Client
                 getBucketDisplayNameDel objgetBucketDisplayNameDef = new getBucketDisplayNameDel(loadBucketNameDef);
                 IAsyncResult AsyncgetBucketNameDef = objgetBucketDisplayNameDef.BeginInvoke(new AsyncCallback(LoadComplete), null);
 
+                objgetBucketDisplayNameDef.EndInvoke(AsyncgetBucketNameDef);
+
+
                 getReasonOffersdel objgetReasonOfferdel = new getReasonOffersdel(loadReasonAssignOffers);
                 IAsyncResult AsynchgetReasonOffersdelResult = objgetReasonOfferdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+
+                objgetReasonOfferdel.EndInvoke(AsynchgetReasonOffersdelResult);
 
                 getTheoEarningCredit objgetTheoEarningCredit = new getTheoEarningCredit(loadReasonCodeTheoEarningCredit);
                 IAsyncResult AsyncgetTheoEarningCreditResult = objgetTheoEarningCredit.BeginInvoke(new AsyncCallback(LoadComplete), null);
 
+                objgetTheoEarningCredit.EndInvoke(AsyncgetTheoEarningCreditResult);
+
+
                 getVoidDCompCode objgetVoidDCompCode = new getVoidDCompCode(loadReasonCodeForVoidBucketBalance);
                 IAsyncResult AsyncgetVoidDCompCodeResult = objgetVoidDCompCode.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetVoidDCompCode.EndInvoke(AsyncgetVoidDCompCodeResult);
+
 
                 getReasonViewPendingEarningdel objgetReasonViewPendingEarningdel = new getReasonViewPendingEarningdel(LoadReasonCodeViewPendingEarningList);
                 IAsyncResult AsyncgetViewPendingEarningdelResult = objgetReasonViewPendingEarningdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetReasonViewPendingEarningdel.EndInvoke(AsyncgetViewPendingEarningdelResult);
+
 
                 getLinkypesdel objgetLinktypesdel = new getLinkypesdel(loadLinkTypes);
                 IAsyncResult AsyncgetLinktypesdelResult = objgetLinktypesdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
 
+                objgetLinktypesdel.EndInvoke(AsyncgetLinktypesdelResult);
+
+
                 getReasonAdjustGiftdel objgetReasonCodeAdjustGiftPoints = new getReasonAdjustGiftdel(loadReasonCodeAdjustGiftPoints);
                 IAsyncResult AsyncgetReasonCodeAdjustGiftPoints = objgetReasonCodeAdjustGiftPoints.BeginInvoke(new AsyncCallback(LoadComplete), null);
 
+                objgetReasonCodeAdjustGiftPoints.EndInvoke(AsyncgetReasonCodeAdjustGiftPoints);
+
+
                 GetReasonArchive objGetArchiveReasonCode = new GetReasonArchive(LoadReasonCodeOfArchive);
                 IAsyncResult asyncGetArchiveReasonCode = objGetArchiveReasonCode.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objGetArchiveReasonCode.EndInvoke(asyncGetArchiveReasonCode);
 
-                GetReasonRecover objGetRecoverReasonCode = new GetReasonRecover(LoadReasonCodeOfRecover);
+
+                                GetReasonRecover objGetRecoverReasonCode = new GetReasonRecover(LoadReasonCodeOfRecover);
                 IAsyncResult asyncGetRecoverReasonCode = objGetRecoverReasonCode.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objGetRecoverReasonCode.EndInvoke(asyncGetRecoverReasonCode);
+
 
                 getReasonViewPendingEarningdel objgetReasonViewReassigndel = new getReasonViewPendingEarningdel(LoadReasonCodeViewReassignList);
                 IAsyncResult AsyncgetViewReassigndelResult = objgetReasonViewReassigndel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetReasonViewReassigndel.EndInvoke(AsyncgetViewReassigndelResult);
 
                 getReasonViewPendingEarningdel objgetReasonViewReinstatedel = new getReasonViewPendingEarningdel(LoadReasonCodeViewReinstateList);
                 IAsyncResult AsyncgetViewReinstatedelResult = objgetReasonViewReinstatedel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetReasonViewReinstatedel.EndInvoke(AsyncgetViewReinstatedelResult);
 
                 getReasonEventBlock objgetEventBlock = new getReasonEventBlock(LoadReasonCodeEventBlockList);
                 IAsyncResult AsyncgetEventBlockResult = objgetEventBlock.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetEventBlock.EndInvoke(AsyncgetEventBlockResult);
+
+
 
                 getReasonEventBlockStatus objgetEventBlockStatus = new getReasonEventBlockStatus(LoadReasonCodeEventBlockStatusList);
                 IAsyncResult AsyncgetEventBlockStatusResult = objgetEventBlockStatus.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetEventBlockStatus.EndInvoke(AsyncgetEventBlockStatusResult);
+
 
                 getReasonSecondaryAuthorization objgetReasonSecondaryAuthorization = new getReasonSecondaryAuthorization(loadReasonCodeSecondaryUserAuthorization);
                 IAsyncResult AsyncgetReasonSecondaryAuthorization = objgetReasonSecondaryAuthorization.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                objgetReasonSecondaryAuthorization.EndInvoke(AsyncgetReasonSecondaryAuthorization);
+
+
 
                 getReasonAdjustPromoDollars objGetAdjustPromoDollar = new getReasonAdjustPromoDollars(LoadReasonCodeAdjustPromoDollars);
                 IAsyncResult AsyncgetAdjustPromoDollarsResult = objGetAdjustPromoDollar.BeginInvoke(new AsyncCallback(LoadComplete), null);
+
+                objGetAdjustPromoDollar.EndInvoke(AsyncgetAdjustPromoDollarsResult);
+
 
                 getReasonCodeIssueComp objGetIssueCompReason = new getReasonCodeIssueComp(LoadReasonCodeIssueComp);
                 objGetIssueCompReason.BeginInvoke(new AsyncCallback(LoadComplete), null);
