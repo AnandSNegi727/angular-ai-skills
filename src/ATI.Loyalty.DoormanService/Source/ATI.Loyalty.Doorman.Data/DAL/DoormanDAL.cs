@@ -428,7 +428,7 @@ namespace ATI.Loyalty.Doorman.Data.DAL
                 response = _repositoryHelper.Query<ValidateResponse>(connection,
                     "LNG.usp_UC_PL_ValidateLoungePlayer", dynamicParameters, commandType: CommandType.StoredProcedure)?.ToList();
             }
-            if (response.Count > 0)
+            if (response != null && response?.Count > 0)
                 return response[0];
             else
                 return null;

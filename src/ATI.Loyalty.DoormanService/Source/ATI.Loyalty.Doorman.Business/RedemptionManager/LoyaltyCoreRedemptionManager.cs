@@ -155,7 +155,7 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
                 groups.Add(activeDirectoryGroupInfo);
             }
 
-            string grpname = groups.FirstOrDefault().GroupName;
+            string grpname = groups.FirstOrDefault()?.GroupName;
             long adGroupID = 0;
             var dataset = db.getActiveDirectoryGroups();
 

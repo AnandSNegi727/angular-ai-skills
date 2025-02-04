@@ -65,7 +65,7 @@ namespace ATI.Loyalty.Doorman.PlayerInfoGatewayClient
             try
             {
                 var cfg = _config.GetConfigDetailValue(Constants.DontAllowExcluded);
-                if (String.IsNullOrWhiteSpace(cfg) && cfg.ToUpper() != "Y" && cfg.ToUpper() != "N")
+                if (String.IsNullOrWhiteSpace(cfg) && cfg?.ToUpper() != "Y" && cfg?.ToUpper() != "N")
                 {
                     _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Error, String.Format("IsPlayerExcluded Exception Retrieving Exclusion Type Configuration {0} is Missing or Invalid", Constants.DontAllowExcluded));
                     result.IsExcluded = true; //Exclude all as a safety gap.
@@ -79,7 +79,7 @@ namespace ATI.Loyalty.Doorman.PlayerInfoGatewayClient
                 }
 
                 cfg = _config.GetConfigDetailValue(Constants.DontAllowSuspended);
-                if (String.IsNullOrWhiteSpace(cfg) && cfg.ToUpper() != "Y" && cfg.ToUpper() != "N")
+                if (String.IsNullOrWhiteSpace(cfg) && cfg?.ToUpper() != "Y" && cfg?.ToUpper() != "N")
                 {
                     _logger.LogMessage(ATI.Loyalty.Doorman.Common.Entity.LogLevel.Error, String.Format("IsPlayerExcluded Exception Retrieving Exclusion Type Configuration {0} is Missing or Invalid", Constants.DontAllowSuspended));
                     result.IsExcluded = true; //Exclude all as a safety gap.
