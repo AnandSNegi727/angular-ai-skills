@@ -3089,12 +3089,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             DashBoardNextTierPanel.Visibility = Visibility.Collapsed;
                             DashboardTierPoints.Visibility = Visibility.Collapsed;
                             DashboardTierRetainPoints.Visibility = Visibility.Collapsed;
+                            StatusLabel.Visibility = Visibility.Collapsed;
                         }
                         else
                         {
                             DashBoardNextTierPanel.Visibility = Visibility.Visible;
                             DashboardTierPoints.Visibility = Visibility.Visible;
                             DashboardTierRetainPoints.Visibility = Visibility.Visible;
+                            StatusLabel.Visibility = Visibility.Visible;
                         }
 
                         ClientManager.logEvent(LogLevel.INFO, ResourceFile.DashboardLoaded);
