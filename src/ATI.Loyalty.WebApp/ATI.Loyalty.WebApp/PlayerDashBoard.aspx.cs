@@ -517,10 +517,62 @@ namespace ATI.Loyalty.WebApp
 
             if (Request.QueryString[UNIVERSAL_PLAYER_ID] != null)
             {
-                str_UniversalPlayerID = Request.QueryString[UNIVERSAL_PLAYER_ID];
-
+                str_UniversalPlayerID = Request.QueryString[UNIVERSAL_PLAYER_ID];                
                 try
                 {
+                    #region HidingTierInfoInCaseOfExclusion
+                    playerID = Convert.ToInt64(Session["PlayerId"].ToString());
+                    // DAP Player    
+                    DateTime clientTime = DateTime.Now;
+                    if (Session["TimeZone"] != null)
+                    {
+                        {
+                            TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
+                            clientTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, localZone);
+                        }
+                        _manager = new ExclusionManagementManager();
+
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx GetPatronExclusionsPlanStatus start for hiding tier info");
+                        List<PlayerExclusionFlagStatus> exclusionFlagStatus = _manager.GetPatronExclusionsPlanStatus(playerID, clientTime);
+
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx GetPatronExclusionsPlanStatus end for hiding tier info");
+                        if (exclusionFlagStatus != null && exclusionFlagStatus.Any())
+                        {
+                            var dapStatus = exclusionFlagStatus.Where(x => x.IsPlayerExclusion == true && x.IsLocalExclusion == false && x.IsConfigurableExclusion == false).FirstOrDefault();
+                            if (dapStatus != null)
+                            {
+                                _Dap = true;
+                                Session["AccessDap"] = true;
+                                accessDAP = true;
+                            }
+                        }
+                        else
+                        {
+                            _Dap = false;
+                            Session["AccessDap"] = false;
+                            accessDAP = false;
+                        }
+                    }
+                    // Deceased Player
+                    _Deceased = objPlayerManager.PlayerDeceased(Convert.ToInt64(Session[PLAYER_ID]));
+                    //Archived                    
+                    PlayerArchivalStatusDAL objPlayerArchivalStatus = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());
+                    DataTable dtPlayerArchivalStatus = null;
+                    dtPlayerArchivalStatus = objPlayerArchivalStatus.FetchPlayerArchivalStatus(playerID);
+                    if ((dtPlayerArchivalStatus?.Rows?.Count ?? 0) > 0)
+                    {
+                        Archived = String.IsNullOrEmpty(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString()) ? false : Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString());
+                    }
+                    if (_Dap || _Deceased || Archived)
+                    {
+                        UcPlayerDashBoardDetails.ControlTierDetailsDisplay(false);
+                    }
+                    else
+                    {
+                        UcPlayerDashBoardDetails.ControlTierDetailsDisplay(true);
+                    }                    
+                    #endregion
+
                     if (Request.QueryString[PLAYER_ID] != null && Request.QueryString[PLAYER_ID] != GlobalConstants.ZERO)
                     {
                         playerID = Convert.ToInt64(Request.QueryString[PLAYER_ID]);

@@ -149,7 +149,7 @@
                                                             </div>
                                                         </div>
 
-                                                        <div class="row">
+                                                        <div id="divTierImg" class="row" runat="server">
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
                                                                     <b><%=Localize("CURRENT_TIER") %></b>
@@ -165,7 +165,7 @@
                                                             </div>
                                                         </div>
 
-                                                        <div class="row">
+                                                        <div id="divTierPointDetails" class="row" runat="server">
                                                             <div class="col-6 col-sm-6 fill">
                                                                 <asp:Image ID="imgTierImage" runat="server" Height="75px" Width="145px" />
                                                             </div>

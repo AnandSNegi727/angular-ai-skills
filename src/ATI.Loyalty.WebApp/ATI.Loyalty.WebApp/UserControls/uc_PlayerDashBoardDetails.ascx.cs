@@ -5164,6 +5164,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
         }
+        public void ControlTierDetailsDisplay(bool visible)
+        {
+            divTierPointDetails.Visible = visible;
+            divTierImg.Visible = visible;
+        }
 
     }
 }

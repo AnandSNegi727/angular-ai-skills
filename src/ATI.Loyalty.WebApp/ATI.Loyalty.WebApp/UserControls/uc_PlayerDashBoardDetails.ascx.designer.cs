@@ -141,6 +141,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.Label lblAccountType;
 
         /// <summary>
+        /// divTierImg control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTierImg;
+
+        /// <summary>
         /// lbViewTierDetails control.
         /// </summary>
         /// <remarks>
@@ -157,6 +166,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTierPoints;
+
+        /// <summary>
+        /// divTierPointDetails control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTierPointDetails;
 
         /// <summary>
         /// imgTierImage control.
