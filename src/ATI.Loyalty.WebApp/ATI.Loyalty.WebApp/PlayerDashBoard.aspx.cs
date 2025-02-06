@@ -563,7 +563,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         Archived = String.IsNullOrEmpty(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString()) ? false : Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString());
                     }
-                    if ((_Dap & !objGroupPermission.DAPOVERRIDE) || _Deceased || Archived)
+                    if (_Dap || _Deceased || Archived)
                     {
                         UcPlayerDashBoardDetails.ControlTierDetailsDisplay(false);
                     }

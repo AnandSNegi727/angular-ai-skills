@@ -3084,7 +3084,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
 
                         //Hiding Tier Information in case of exclusion, archival and deceased                       
-                        if (checkDeceased || archived || (objPlayerSearch.HasDAPPlan && !HasDapOverridePermissionGranted))
+                        if (checkDeceased || archived || objPlayerSearch.HasDAPPlan)
                         {
                             DashBoardNextTierPanel.Visibility = Visibility.Collapsed;
                             DashboardTierPoints.Visibility = Visibility.Collapsed;
