@@ -3083,8 +3083,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             OasisCompBucketAwardsPanel.Visibility = Visibility.Collapsed;
                         }
 
-                        //Hiding Tier Information in case of exclusion, archival and deceased
-                        if(checkDeceased || archived || objPlayerSearch.HasDAPPlan)
+                        //Hiding Tier Information in case of exclusion, archival and deceased                       
+                        if (checkDeceased || archived || (objPlayerSearch.HasDAPPlan && !HasDapOverridePermissionGranted))
                         {
                             DashBoardNextTierPanel.Visibility = Visibility.Collapsed;
                             DashboardTierPoints.Visibility = Visibility.Collapsed;
