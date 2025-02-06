@@ -586,7 +586,7 @@ namespace ATI.Loyalty.WebApp
                             select new
                             {
                                 UniversalPlayerID = patronId.UniversalPlayerId.Trim(),
-                                Reason = patronId.Reason.Trim()
+                                Reason = patronId.Reason?.Trim()
                             }).ToList();
                 DataTable dtUniversalIds = ATI.Loyalty.Common.Shared.Helpers.ListExtensions.ToDataTable(data);
                 ExclusionPlan plan = SetExclusionDetails(exclusionPlanId, comment);
