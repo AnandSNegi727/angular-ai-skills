@@ -9,6 +9,7 @@ namespace ATI.Loyalty.WebApp.DBO
         public string ArchivalDeletionBatchRunningStatus { get; set; }
         public short InactivityPeriod { get; set; }
         public long DeletionBatchSize { get; set; }
+        public long EligibleUsageBatchSize { get; set; }
         public string ExcludedStartTime { get; set; }
         public string ExcludedEndTime { get; set; }
 
