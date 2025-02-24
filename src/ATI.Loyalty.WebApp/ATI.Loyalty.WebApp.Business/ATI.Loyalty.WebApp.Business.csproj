@@ -90,7 +90,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.4.0.0-9\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data2, Version=6.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.6.0.0-1\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.6.0.0-2\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Enrollment, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Enrollment.6.0.0-2\lib\netstandard2.0\ATI.Loyalty.Common.Enrollment.dll</HintPath>
