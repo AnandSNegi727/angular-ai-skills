@@ -13,6 +13,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Threading.Tasks;
 using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 
@@ -57,7 +58,7 @@ namespace ATI.Loyalty.WebApp
             PopulateData();
         }
 
-        protected void btnSave_Click(object sender, EventArgs e)
+        protected  void btnSave_Click(object sender, EventArgs e)
         {
             try
             {
@@ -120,9 +121,10 @@ namespace ATI.Loyalty.WebApp
                     IList<SystemSettings> settings = new List<SystemSettings>() { archivalSetting };
 
                     SystemSettingRepository repo = new SystemSettingRepository(ContainerUnity.Resolve<IRepositoryHelper>());
+                    Task.Run(() => repo.UpdateSettingsValueAsync(settings, "updated TransactionArchivingRule.", userId)).GetAwaiter().GetResult();
 
-                    repo.UpdateSettingsValueAsync(settings, "updated TransactionArchivingRule.", userId);
 
+                    new SystemSettingsDal(loyaltyDBConnectionString, true); // calling it invalidate the cache after update 
 
                     lblUpdateMessage.Text = "Player transaction archival configuration saved successfully";
                     lblUpdateMessage.ForeColor = System.Drawing.Color.Green;
