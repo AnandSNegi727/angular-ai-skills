@@ -1,4 +1,5 @@
 ﻿using Api.ResponseModel;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Filter.Group;
 using ATI.Loyalty.Models.BO.Group;
@@ -19,6 +20,8 @@ namespace ATI.Loyalty.WebApp.UserControls
     public partial class uc_MasterOptions : BaseUserControl
     {
         private const string MasterOptions = "O";
+        private const string GROUPTYPEMETADATA = "GroupTypeMetaData";
+        private const string PropertyInfo = "PropertyInfo";
         private const string MasterOptionConfiguration = "C";
         private const string GroupType = "G";
 
@@ -322,6 +325,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         }
                         MasterGroupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new GroupTypeFilter() { ForceReload = true })?.ToList();
                         BindListBox(MasterGroupTypes, "GroupTypeName", "GroupTypeID");
+                        InvalidateCache();
                         ResetControls();
                     }
                     lblErrorMessage.Text = selectedValue > 0 ? Localize("UPDATESUCCESS") : Localize("SAVESUCCESS");
@@ -603,6 +607,22 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
             }
             return isChanged;
+        }
+
+        private void InvalidateCache()
+        {
+            #region Invalidate cache
+            List<string> cacheKeys = new List<string>();
+            cacheKeys.Add(GROUPTYPEMETADATA);
+            try
+            {
+                ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PropertyInfo);
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString());
+            }
+            #endregion
         }
     }
 }
