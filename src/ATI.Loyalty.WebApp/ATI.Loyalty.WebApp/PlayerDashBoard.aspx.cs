@@ -561,7 +561,7 @@ namespace ATI.Loyalty.WebApp
                     dtPlayerArchivalStatus = objPlayerArchivalStatus.FetchPlayerArchivalStatus(playerID);
                     if ((dtPlayerArchivalStatus?.Rows?.Count ?? 0) > 0)
                     {
-                        Archived = String.IsNullOrEmpty(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString()) ? false : Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString());
+                        Archived = String.IsNullOrEmpty(dtPlayerArchivalStatus?.Rows[0]["Archived"].ToString()) ? false : Convert.ToBoolean(dtPlayerArchivalStatus?.Rows[0]["Archived"].ToString());
                     }
                     if (_Dap || _Deceased || Archived)
                     {
