@@ -124,7 +124,12 @@ namespace ATI.Loyalty.WebApp
                     Task.Run(() => repo.UpdateSettingsValueAsync(settings, "updated TransactionArchivingRule.", userId)).GetAwaiter().GetResult();
 
 
-                    new SystemSettingsDal(loyaltyDBConnectionString, true); // calling it invalidate the cache after update 
+                    var systemsetting = new SystemSettingsDal(loyaltyDBConnectionString, true); // calling it invalidate the cache after update 
+
+                    if (systemsetting == null)
+                    {
+                        throw new ArgumentException($"{nameof(systemsetting)} is corrupted");
+                    }
 
                     lblUpdateMessage.Text = "Player transaction archival configuration saved successfully";
                     lblUpdateMessage.ForeColor = System.Drawing.Color.Green;

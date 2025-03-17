@@ -1670,7 +1670,7 @@
                         <div class="row table-responsive p-0 gridview">
                             <asp:Repeater ID="repeaterBucketExpiration" runat="server">
                                 <HeaderTemplate>
-                                    <table style="width: 100%; table-layout: fixed;" class="table table-head-fixed text-nowrap">
+                                    <table aria-describedby="Bucket Expiration" style="width: 100%; table-layout: fixed;" class="table table-head-fixed text-nowrap">
                                         <tr>
                                             <th><%= Localize("BucketViewName") %></th>
                                             <th><%= Localize("ExpirationDate") %></th>
