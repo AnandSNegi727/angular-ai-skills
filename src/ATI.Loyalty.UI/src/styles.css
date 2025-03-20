@@ -73,3 +73,20 @@
   height: 100% !important;
 
 }
+
+
+.at-dropdown
+{
+  width: 40% !important;
+  float: right !important;
+  height: 10% !important;
+}
+
+
+.searchbar-medium
+{
+  border: 1px solid  lightslategray !important;  
+  border-radius: 6px !important;
+  height: 38px !important;
+  
+}

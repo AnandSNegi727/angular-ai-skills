@@ -13,7 +13,11 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "allowedCommonJsDependencies":["exceljs","file-saver","oidc-client"],
+            "allowedCommonJsDependencies": [
+              "exceljs",
+              "file-saver",
+              "oidc-client"
+            ],
             "outputPath": "dist/ati.loyalty.ui",
             "index": "src/index.html",
             "main": "src/main.ts",
@@ -24,10 +28,23 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "ignore": [
+                  "**/test/*"
+                ],
+                "output": "/assets/"
+              },
+              {
+                "glob": "**/*",
+                "input": "node_modules/@aristocrat/components/src/assets",
+                "output": "assets"
+              }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "node_modules/@aristocrat/theme/src/lib/assets/ati-theme.scss"
             ],
             "scripts": []
           },
@@ -97,14 +114,15 @@
               "src/app/services/base-api.service.ts",
               "src/app/services/bulk-operation.service.ts",
               "src/app/services/errorhandler.service.ts",
-              "src/app/services/initializer.service.ts"            
+              "src/app/services/initializer.service.ts"
             ],
             "assets": [
               "src/favicon.ico",
               "src/assets"
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "node_modules/@aristocrat/theme/src/lib/assets/ati-theme.scss"
             ],
             "scripts": []
           }

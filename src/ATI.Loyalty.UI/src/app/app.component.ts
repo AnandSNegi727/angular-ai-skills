@@ -1,3 +1,12 @@
+import { ILauncherCard } from '@aristocrat/components/molecules/card';
+import { ISideNavConfig } from '@aristocrat/components/organisms/shell/sidenav';
+import { Router } from '@angular/router';
+import { IFooter } from '@aristocrat/components/organisms/shell/footer/src/footer.component';
+import { SnackbarService } from '@aristocrat/components/services/snackbar';
+import { ATStorageService } from '@aristocrat/components/services/storage';
+import { IHeaderConfig, IHandleClickDataInterface, IHeaderChild } from '@aristocrat/components/organisms/shell/header';
+import { CommonTranslateService } from 'src/common/services/common-translate.service';
+import { TranslateService } from '@ngx-translate/core';
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@aristocrat/components/auth';
@@ -7,20 +16,99 @@ import { environment } from 'src/environments/environment';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent {
+export class AppComponent { headerConfig!: IHeaderConfig;
+    footerConfig!: IFooter;
+    sideNavConfig!: ISideNavConfig;
+
+     constructor(
+       private translate: TranslateService,
+       private storage: ATStorageService,
+       private common: CommonTranslateService,
+       private snackbar: SnackbarService,
+       private router: Router,
+       private authService: AuthService
+     ) {}
+
+     ngOnInit(): void {
+       this.translate.get('global').subscribe((res: any) => {
+         this.headerConfig = res['headerConfig'];
+         this.footerConfig = res['footerConfig'];
+         this.sideNavConfig = res['sideNavConfig'];
+         console.log(this.sideNavConfig)
+       });
+     }
+
+     handleHeaderEvents(event: IHandleClickDataInterface): void {
+       if (event.data?.id === 'theme') {
+         this.handleChangeTheme();
+       }
+       if (event.data?.id === 'logout') {
+         this.handleLogout();
+       }
+       if (event.data?.type === 'changeLanguage') {
+         this.handleChangeLanguage(event.data);
+         return;
+       }
+       if (event.type === 'link') {
+         return this.handleHeaderLinks(event);
+       }
+     }
+
+     handleChangeTheme() {
+       const theme = window.localStorage.getItem('theme') || 'light-mode';
+       const snackbarConfig = {
+         type: 'success',
+         message: this.common.globalTranslations.global.theme[theme],
+         buttonText: 'Close',
+         hideAfter: 5000,
+       };
+       this.snackbar.openSnackBar(snackbarConfig);
+     }
+
+     handleChangeLanguage(data: IHeaderChild) {
+       this.storage.ls.setItem('language', data.value!, false);
+       window.location.reload();
+     }
+
+     handleLogout() {
+
+
+     }
+
+     handleHeaderLinks(_event: IHandleClickDataInterface) {
+       if (_event.data.redirectPage) {
+         window.location = _event.data.url;
+       }
+     }
+       
+     handleSidenavEvents(event: IHandleClickDataInterface): void {
+    if (event.type === 'link') {
+      this.sideNavConfig?.menu.forEach((item: any) => {
+        item.selected = item.id === event.data.id;
+      });
+      this.handleSidenavLinks(event.data.url);
+    }
+  }
+
+  navigateRouter(url: string): void {
+    this.router.navigateByUrl(url);
+  }
+
+  handleSidenavLinks(url: string): void {
+    this.navigateRouter(url);
+  }
   title = 'ATI.Loyalty.UI';
   apiUrl: string = 'Comp'
-  constructor(private authService: AuthService, private route: ActivatedRoute) {    
-  }
+
 
   ngOnInIt() {
     this.authService.logoutFromOtherApp.subscribe(() => {
-      this.handleLogout(true);
+      this.handleLogoutviaids(true);
       this.authService.verifyAuthentication();
     });
   }
 
-  handleLogout(otherTab = false) {
+  handleLogoutviaids(otherTab = false) {
     if (!otherTab) {
       this.authService.notifyOtherTabs();
       this.authService.signout();

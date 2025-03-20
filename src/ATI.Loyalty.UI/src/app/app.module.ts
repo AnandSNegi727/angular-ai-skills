@@ -1,9 +1,21 @@
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+
+import { ATHeaderModule } from '@aristocrat/components/organisms/shell/header';
+import { ATShellModule } from '@aristocrat/components/organisms/shell/at-shell';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { HttpClient } from '@angular/common/http';
+import { CommonTranslateService } from 'src/common/services/common-translate.service';
+import { AtiTranslationLoader } from 'src/common/translate.loader';
+
+import { ATSnackbarModule } from '@aristocrat/components/organisms/snackbar';
+import { ATFooterModule } from '@aristocrat/components/organisms/shell/footer';
+import { ATSidenavModule } from '@aristocrat/components/organisms/shell/sidenav';
+import { ATInputFieldModule } from '@aristocrat/components/atoms/input-field';import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import {ATTitleModule} from '@aristocrat/components/atoms/title';
+import {ATSearchBarModule} from '@aristocrat/components/atoms/search-bar';
  import { HttpClientModule } from '@angular/common/http';
 import {ATFileUploaderModule} from '@aristocrat/components/molecules/file-uploader'
 import {ATButtonModule} from '@aristocrat/components/atoms/button'
@@ -48,12 +60,16 @@ import { AuthModule } from '@aristocrat/components/auth';
 import { InitializerService } from './services/initializer.service';
 import { environment } from 'src/environments/environment';
 import { PermissionDialogComponent } from './shared-components/permission-dialog/permission-dialog.component';
+import { RewardRuleListComponent } from './components/rewardRuleList/rewardRuleList.component';
 
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
 }
 
 
+export function customTranslateLoader(http: HttpClient, commonTranslate: CommonTranslateService) {
+  return new AtiTranslationLoader(http, './assets/i18n', '/global/', commonTranslate);
+}
 @NgModule({
   declarations: [
     AppComponent,    
@@ -61,10 +77,10 @@ export function initializerFactory(initializer: InitializerService) {
     ExcelUploaderComponent,
     CheckboxListComponent,
     CompslipComponent,
-    PermissionDialogComponent
+    PermissionDialogComponent,
+    RewardRuleListComponent
   ],
-  imports: [
-    CommonModule,
+  imports: [CommonModule,
     MatTabsModule,
     FlexLayoutModule,
     MatListModule,
@@ -80,7 +96,7 @@ export function initializerFactory(initializer: InitializerService) {
     ATFileUploaderModule,
     ATButtonModule,
     MatProgressSpinnerModule,
-    MatInputModule,
+    ATSearchBarModule,
     MatFormFieldModule,
     MatSelectModule,
     BrowserAnimationsModule,
@@ -97,10 +113,28 @@ export function initializerFactory(initializer: InitializerService) {
     AuthModule.forRoot({
       settings: environment.OIDC_CLIENT_SETTINGS,
       appName: environment.appName,
-    }),
-  ],
+    }),HttpClientModule,
+    ATHeaderModule,
+    ATShellModule,
+    BrowserAnimationsModule,
+    CommonModule,
+    MatToolbarModule,
+    ATButtonModule,
+    ATFooterModule,
+    ATSidenavModule,
+    ATInputFieldModule,
+    ATSnackbarModule,
+    TranslateModule.forRoot({
+      defaultLanguage: environment.language || 'en-US',
+      loader: {
+        provide: TranslateLoader,
+        useFactory: customTranslateLoader,
+        deps: [HttpClient, CommonTranslateService],
+      },
+    })],
   providers: [
-    {provide: APP_INITIALIZER,useFactory: initializerFactory,deps: [InitializerService],multi: true,},
+    {provide: APP_INITIALIZER,useFactory: initializerFactory,
+      deps: [InitializerService],multi: true,},
     {provide: HTTP_INTERCEPTORS, useClass: HttpRequestInterceptor,multi:true},AuthService
   ],
   bootstrap: [AppComponent]
