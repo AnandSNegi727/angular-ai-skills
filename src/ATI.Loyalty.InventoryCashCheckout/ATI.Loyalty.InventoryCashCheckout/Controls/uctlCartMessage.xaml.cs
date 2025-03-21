@@ -255,15 +255,18 @@ namespace GiftPointsRedemptionClient.Controls
             var pInventory = PrizeDal.GetPrizeInventory(csv);
             string error = string.Empty;
 
-            
+
             #region  Inventory Defined
+
+            //Validating balance limit irrespective of OnHandLimit or DropShipLimit defined for prize inventory.
+            error = ValidatePrizes(App.ObjAwardPurchasesDetail);
+
             if (pInventory.Any(x => !x.OnHandNoLimit && !x.DropShipNoLimit))
             {
                 inventoryAdjustmentRequired = true;
                 int cartItemCount = App.ObjAwardPurchasesDetail.ShoppingCart.Count;
 
                 #region max adjustment for balance
-                error = ValidatePrizes(App.ObjAwardPurchasesDetail);
                 if (string.IsNullOrEmpty(error))
                 {
                     error = ValidatePrizesByDropShip(App.ObjAwardPurchasesDetail);
@@ -383,7 +386,8 @@ namespace GiftPointsRedemptionClient.Controls
                 string prizeName = string.Empty;
                 string bucketViewName = objAwardPurchasesDetail.ShoppingCart.Where(x => x.BucketViewId == item.BucketViewId).Select(y => y.BucketViewName).FirstOrDefault();
                 decimal totalCost = item.TotalCost;
-                decimal maxAdjustment = App.objBucketBalances.Where(x => x.BucketViewId == item.BucketViewId).Select(y => y.PropertiesBucketBalanceInfoList.Select(z => z.TotalBalance).FirstOrDefault()).FirstOrDefault();
+                decimal maxAdjustment = App.objBucketBalances.Where(x => x.BucketViewId == item.BucketViewId)
+                    .Select(y => y.PropertiesBucketBalanceInfoList.Sum(z => z.TotalBalance)).FirstOrDefault();
                 
                 if(totalCost > maxAdjustment)
                 {                   
