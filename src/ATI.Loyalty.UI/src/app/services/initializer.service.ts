@@ -87,8 +87,9 @@ export class InitializerService {
       let urlname: string = `${environment.web_backendeapi_url}UserFunction/UserFunction/${userName}/${this.authService.user?.profile['domain_name']}`
       const responsedata = this.externalservice.GetUserGroupData(urlname);
       const getallResponse: any = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
-
-      if (getallResponse != undefined) {        
+      
+      if (getallResponse != undefined) {
+        environment.usergroupPermission=getallResponse.Result.UserFunctions;        
         let permission = getallResponse.Result.UserFunctions.find((x: any) => x.FunctionName === Configuiconstant.VIEWAUTOCONFIGURATION)
         if (permission != undefined) {          
           environment.userid = getallResponse.Result.UserId;          

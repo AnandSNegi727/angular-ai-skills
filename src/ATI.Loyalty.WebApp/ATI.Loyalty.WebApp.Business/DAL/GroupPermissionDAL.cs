@@ -999,7 +999,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWCONTACTINFOTAB") { ObjGroupPermissionInfo.VIEWCONTACTINFOTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGESOCIALTYPES") { ObjGroupPermissionInfo.MANAGESOCIALTYPES = true; }
                         //Entity for Flex rule
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWFLEXRULES") { ObjGroupPermissionInfo.VIEWREWARDSRULES = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWREWARDRULES") { ObjGroupPermissionInfo.VIEWREWARDSRULES = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPFLEXRULES") { ObjGroupPermissionInfo.VIEWPROPREWARDSRULES = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "BUILDPROPRULES") { ObjGroupPermissionInfo.BUILDPROPRULES = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "APPROVEPROPRULE") { ObjGroupPermissionInfo.APPROVEPROPRULE = true; }
