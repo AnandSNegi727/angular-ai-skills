@@ -4,7 +4,7 @@
       <strong style="font-size: 30px; font-family: Arial, Helvetica, sans-serif;">Rules</strong>
     </td>
     <td>
-      <at-button style="float: right;" type="primary" ariaLabel="Default Button" color="undefined" size="medium">
+      <at-button style="float: right;" type="primary" ariaLabel="Default Button" [isDisabled]="!buildRulePermission" color="undefined" size="medium">
         <mat-label style="font-family: Arial, Helvetica, sans-serif;">
           Create Rule
         </mat-label>
@@ -13,17 +13,36 @@
   </tr>
 </table>
 <br>
-<table style="width: 100% !important;">
-  <tr>
-    <td>
-      <at-search-bar style="border:black !important;" [searchBarConfig]="searchBarConfig"
-        (handleSearchEvent)="handleSearchEventemit($event)"></at-search-bar>
-    </td>
-    <td>
-      <at-button style="float: right;" type="primary" [isDisabled]="true" ariaLabel="Default Button" color="undefined"
-        size="small">
-        Bulk Action
-      </at-button>
-    </td>
-  </tr>
-</table>
+<div class="container">
+  <!-- Textbox on the left -->
+  <div class="left-section">
+    <at-search-bar [searchBarConfig]="searchBarConfig" id="txtsearchbar"
+  (handleSearchEvent)="handleeventofsearchbox($event)"></at-search-bar>
+  </div>
+
+  <!-- Label, dropdown, and button on the right -->
+  <div class="right-section">
+    <label for="dropdown">Show Only</label>
+    <at-dropdown id="ddlStatus"  [config]="configdropdown" 
+  (handleEvents)="handleEventofselectlist($event)"></at-dropdown>
+    
+  <at-button type="primary" [isDisabled]="true" ariaLabel="Default Button" color="undefined" size="small">
+    Bulk Action
+  </at-button>
+  </div>
+</div>
+
+
+
+<div class="modal-overlay" *ngIf="!isVisible">
+  <div class="modal-content">
+    <button class="close-btn" (click)="unauthorizedpopclose()">X</button>
+    <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="lock"></mat-icon>
+
+    <h2 style="font-family: Arial, Helvetica, sans-serif; font-size: large;">Alert</h2>
+    <p style="font-family: Arial, Helvetica, sans-serif; font-size:small;">
+      UnAuthorized Access! Please contact your IT Administrator!
+    </p>
+    <button class="ok-btn" (click)="unauthorizedpopclose()">OK</button>
+  </div>
+</div>

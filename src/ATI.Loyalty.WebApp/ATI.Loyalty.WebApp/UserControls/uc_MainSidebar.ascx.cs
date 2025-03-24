@@ -52,6 +52,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public IEnumerable<MenuDetailsInfo> MenuDetailsInfos;
         public static bool _Dap = false, _Deceased = false, _TempPlayer, _IsPropertyDap = false, _IsPinLocked = false, Archived = false;
         public static bool _IsMergeVictim = false;
+        private string BaseUrl = string.Empty;
 
         #region " Variables "
         SessionInfo sessionInfo = new SessionInfo();
@@ -70,8 +71,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             _IsPropertyDap = false;
             _IsPinLocked = false;
             Archived = false;
-             _objGroupPermission = new GroupPermissionInfo();
- 
+            _objGroupPermission = new GroupPermissionInfo();
+
             if (base.Session[USER_SESSION_DATA] == null)
             {
                 Response.Redirect("~/Login.aspx");
@@ -111,7 +112,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         LoggingManager.WriteInfo("uc_MainSidebar PlayerDeceased start");
                         _Deceased = objPlayerManager.PlayerDeceased(PlayerId);
                         LoggingManager.WriteInfo("uc_MainSidebar PlayerDeceased end and IsTempPlayer start ");
-                        
+
                         _TempPlayer = objPlayerManager.IsTempPlayer(PlayerId);
                         LoggingManager.WriteInfo("uc_MainSidebar IsTempPlayer end and IsPlayerPinLocked start ");
                         _IsPinLocked = objPlayerManager.IsPlayerPinLocked(PlayerId);
@@ -159,6 +160,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                 LoggingManager.WriteInfo("uc_MainSidebar SetCardArtImageToMenuSideBar start ");
                 SetCardArtImageToMenuSideBar();
                 LoggingManager.WriteInfo("uc_MainSidebar SetCardArtImageToMenuSideBar end ");
+
+                #region Get Config UI URL
+                string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+                SystemSettingsDal systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
+                BaseUrl = systemSettingDal.GetSettingByName("AutoConfig.Address");
+                #endregion
             }
             LoggingManager.WriteInfo("uc_MainSidebar load end");
 
@@ -180,7 +187,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (menuDetails.HasSubMenu)
             {
                 menuBuilder.Append("<li class='nav-item' menutype='child'>");
-                menuBuilder.Append($"<a href='#' class='nav-link' title='{ childMenuToolTip}'>");
+                menuBuilder.Append($"<a href='#' class='nav-link' title='{childMenuToolTip}'>");
                 //menuBuilder.Append("<i class='far fa-circle nav-icon'></i>");
 
                 if (menuDetails.MenuName.Equals("Earning Management/Configurations", StringComparison.InvariantCultureIgnoreCase))
@@ -571,8 +578,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (menuDetails.MenuName.ContainsCaseCompared("_Popup"))
             {
                 if (
-                    (!_TempPlayer && !_Deceased && !_IsMergeVictim && ((!IsMenuRestricted(menuDetails.MenuName)  && !Archived) || menuDetails.MenuName.ContainsCaseCompared("PropertyPlay_Popup"))) ||
-                    (menuDetails.MenuName.IsIn("PushPlayerEnrollment_Popup","SelectPrintCardNumber_Popup") && !_Deceased && !IsMenuRestricted(menuDetails.MenuName) && !Archived) 
+                    (!_TempPlayer && !_Deceased && !_IsMergeVictim && ((!IsMenuRestricted(menuDetails.MenuName) && !Archived) || menuDetails.MenuName.ContainsCaseCompared("PropertyPlay_Popup"))) ||
+                    (menuDetails.MenuName.IsIn("PushPlayerEnrollment_Popup", "SelectPrintCardNumber_Popup") && !_Deceased && !IsMenuRestricted(menuDetails.MenuName) && !Archived)
                    )
                 {
                     if (IsMergeBlocked(menuDetails.MenuName))
@@ -820,7 +827,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     else if (menuDetails.MenuName.ContainsCaseCompared("BalanceExpiration") && !menuDetails.MenuName.ContainsCaseCompared("BulkBalanceExpiration"))
                     {
-                        if((_Dap && !_objGroupPermission.DAPOVERRIDE) || _Deceased || _IsMergeVictim || Archived)
+                        if ((_Dap && !_objGroupPermission.DAPOVERRIDE) || _Deceased || _IsMergeVictim || Archived)
                         {
                             string message = RestrictedMessage(menuDetails.MenuName);
                             var popupMenuUrl = GetWarningModalPopupMenu(Globalize("Alert"), message, childMenuName, childMenuToolTip, isSubChild);
@@ -842,11 +849,18 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     else if (menuDetails.MenuName.Equals("AutoConfigurations", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-                        var systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
-                        var autoConfigurl = systemSettingDal.GetSettingByName("AutoConfig.Address");
+                        menuBuilder.Append($"<a href='{BaseUrl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
+                        menuBuilder.Append($"<p>{childMenuName}</p> </a>");
+                    }
+                    else if (menuDetails.MenuName.Equals("ManageRewardsRuleList", StringComparison.InvariantCultureIgnoreCase))
+                    {
+                    #if DEBUG
+                        string manageRewardRuleUrl = $"http://localhost:4200/ati.loyaltyui/rewardrulelist";
+                    #else
+                        string manageRewardRuleUrl = $"{BaseUrl}/rewardrulelist";
+                    #endif
 
-                        menuBuilder.Append($"<a href='{autoConfigurl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
+                        menuBuilder.Append($"<a href='{manageRewardRuleUrl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
                         menuBuilder.Append($"<p>{childMenuName}</p> </a>");
                     }
                     else
@@ -1081,7 +1095,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         break;
                     case "manageplayerinterests_popup":
                         restriction = Restrictions.PlayerInterest;
-                        break;                    
+                        break;
                 }
 
                 PlayerRestriction playerRestriction = restriction.HasValue ? IsExcluded(restriction.Value, _propertyId, PlayerId, _objGroupPermission.DAPOVERRIDE) : new PlayerRestriction() { IsRestricted = false };
@@ -1141,7 +1155,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         break;
                     case "manageplayerinterests_popup":
                         restriction = Restrictions.PlayerInterest;
-                        break;                    
+                        break;
                 }
 
                 PlayerRestriction playerRestriction = restriction.HasValue ? IsExcluded(restriction.Value, _propertyId, PlayerId, _objGroupPermission.DAPOVERRIDE) : new PlayerRestriction() { IsRestricted = false };
@@ -1193,7 +1207,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             //Get All files from folder and read
             var filesInfolder = Directory.GetFiles(imageFilePath);
-           
+
             //when images are more than default 
             if (filesInfolder.Length > 1)
             {

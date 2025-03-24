@@ -54,16 +54,8 @@
     },
     "sideNavConfig": {
       "opened": true,
-      "menu": [        
-        {
-          "id": "autoconfgmenu",
-          "title": "Auto Configuration",
-          "type": "link",
-          "url": "/updateconfiguration",
-          "icon": "at-on-property",
-          "selected": false,
-          "identifier": "VIEW_CONFIGURATION"
-        },
+      "menu": [   
+      
         {
           "id": "rewardlistgmenu",
           "title": "Rules",

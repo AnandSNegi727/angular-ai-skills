@@ -1,6 +1,7 @@
 
 import { ATHeaderModule } from '@aristocrat/components/organisms/shell/header';
 import { ATShellModule } from '@aristocrat/components/organisms/shell/at-shell';
+import { ATModalDialogModule } from '@aristocrat/components/organisms/modal-dialog'
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { CommonTranslateService } from 'src/common/services/common-translate.service';
@@ -81,6 +82,7 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     RewardRuleListComponent
   ],
   imports: [CommonModule,
+    ATModalDialogModule,
     MatTabsModule,
     FlexLayoutModule,
     MatListModule,
