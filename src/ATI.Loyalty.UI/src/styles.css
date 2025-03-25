@@ -93,7 +93,20 @@
 
 #ate-search-bar
 {
-  height: 60px !important;
+    height: 35px !important;
+    width: 188px !important;
+}
+
+#txtsearchbar .mat-mdc-form-field.searchbar-medium .mat-mdc-form-field-icon-suffix
+{
+  margin-right: 119px !important;
+  margin-bottom: 1px;
+  cursor: pointer;
+}
+
+#txtsearchbar .mat-mdc-form-field.searchbar-medium .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix
+{
+  padding-left: 0% !important;
 }
 
 #ddlStatus .mat-mdc-form-field
