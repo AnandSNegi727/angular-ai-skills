@@ -849,7 +849,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     else if (menuDetails.MenuName.Equals("AutoConfigurations", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        menuBuilder.Append($"<a href='{BaseUrl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
+#if DEBUG
+                        string autoCinfigUrl = $"http://localhost:4200/ati.loyaltyui/updateconfiguration";
+#else
+                        string autoCinfigUrl = $"{BaseUrl}/updateconfiguration";
+#endif
+                        menuBuilder.Append($"<a href='{autoCinfigUrl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
                         menuBuilder.Append($"<p>{childMenuName}</p> </a>");
                     }
                     else if (menuDetails.MenuName.Equals("ManageRewardsRuleList", StringComparison.InvariantCultureIgnoreCase))
