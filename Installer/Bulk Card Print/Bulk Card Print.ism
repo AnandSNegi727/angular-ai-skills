@@ -292,7 +292,10 @@
 		<row><td>CHKBOX_TC</td><td>0</td></row>
 		<row><td>ISCHECKFORPRODUCTUPDATES</td><td>1</td></row>
 		<row><td>LAUNCHPROGRAM</td><td>1</td></row>
+		<row><td>MHOPPER_ENABLED</td><td>1</td></row>
+		<row><td>MHOPPER_ENABLED1</td><td>1</td></row>
 		<row><td>OCP_ENABLED</td><td>1</td></row>
+		<row><td>OCP_ENABLED1</td><td>1</td></row>
 	</table>
 
 	<table name="Class">
@@ -414,26 +417,27 @@
 		<row><td>ApplicationConfiguration</td><td>Branding1</td><td>Text</td><td>4</td><td>304</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Branding2</td><td>Text</td><td>3</td><td>302</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>PushButton</td><td>299</td><td>317</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Text6</td><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>CheckBox1</td><td>CheckBox</td><td>18</td><td>155</td><td>133</td><td>11</td><td>3</td><td>OCP_ENABLED</td><td>##NEW_STRING41##</td><td>OCP_IP</td><td>##NEW_STRING44##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>CheckBox1</td><td>CheckBox</td><td>20</td><td>136</td><td>133</td><td>11</td><td>3</td><td>OCP_ENABLED</td><td>##NEW_STRING41##</td><td>Text1</td><td>##NEW_STRING44##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>CheckBox2</td><td>CheckBox</td><td>32</td><td>275</td><td>133</td><td>11</td><td>3</td><td>MHOPPER_ENABLED</td><td>##NEW_STRING45##</td><td>OCP_IP</td><td>##NEW_STRING46##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgDesc</td><td>Text</td><td>13</td><td>22</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT2_DESCRIPTION##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>308</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>122</td><td>70</td><td>230</td><td>15</td><td>7</td><td>EDIT_BACKEND_URL</td><td/><td>Edit2</td><td>##NEW_STRING27##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit2</td><td>Edit</td><td>122</td><td>90</td><td>230</td><td>15</td><td>7</td><td>EDIT_IDSERVER_URL</td><td/><td>Edit3</td><td>##NEW_STRING28##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit3</td><td>Edit</td><td>122</td><td>110</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_CLIENT_SECRET</td><td/><td>CheckBox1</td><td>##NEW_STRING29##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>GroupBox1</td><td>GroupBox</td><td>15</td><td>170</td><td>343</td><td>123</td><td>3</td><td/><td>##NEW_STRING40##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit3</td><td>Edit</td><td>122</td><td>110</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_CLIENT_SECRET</td><td/><td>CheckBox2</td><td>##NEW_STRING29##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>GroupBox1</td><td>GroupBox</td><td>18</td><td>151</td><td>343</td><td>148</td><td>3</td><td/><td>##NEW_STRING40##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>317</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>OCP_ETX</td><td>Edit</td><td>124</td><td>260</td><td>220</td><td>15</td><td>7</td><td>OCP_ETX</td><td/><td>Next</td><td>##NEW_STRING43##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>OCP_IP</td><td>Edit</td><td>124</td><td>190</td><td>220</td><td>15</td><td>7</td><td>OCP_HOST</td><td/><td>OCP_PORT</td><td>##NEW_STRING37##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>OCP_PORT</td><td>Edit</td><td>124</td><td>210</td><td>220</td><td>15</td><td>23</td><td>OCP_PORT</td><td/><td>OCP_STX</td><td>##NEW_STRING38##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>OCP_STX</td><td>Edit</td><td>124</td><td>230</td><td>220</td><td>15</td><td>7</td><td>OCP_STX</td><td/><td>OCP_ETX</td><td>##NEW_STRING39##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_ETX</td><td>Edit</td><td>127</td><td>241</td><td>220</td><td>15</td><td>7</td><td>OCP_ETX</td><td/><td>Next</td><td>##NEW_STRING43##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_IP</td><td>Edit</td><td>127</td><td>171</td><td>220</td><td>15</td><td>7</td><td>OCP_HOST</td><td/><td>OCP_PORT</td><td>##NEW_STRING37##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_PORT</td><td>Edit</td><td>127</td><td>191</td><td>220</td><td>15</td><td>23</td><td>OCP_PORT</td><td/><td>OCP_STX</td><td>##NEW_STRING38##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_STX</td><td>Edit</td><td>127</td><td>211</td><td>220</td><td>15</td><td>7</td><td>OCP_STX</td><td/><td>OCP_ETX</td><td>##NEW_STRING39##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>18</td><td>71</td><td>75</td><td>15</td><td>65539</td><td/><td>##NEW_STRING8##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text2</td><td>Text</td><td>18</td><td>91</td><td>75</td><td>15</td><td>65539</td><td>NewProperty5</td><td>##NEW_STRING11##</td><td>Text7</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text3</td><td>Text</td><td>18</td><td>112</td><td>75</td><td>15</td><td>65539</td><td>NewProperty7</td><td>##NEW_STRING12##</td><td>Cancel</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text5</td><td>Text</td><td>25</td><td>190</td><td>95</td><td>15</td><td>65539</td><td>NewProperty21</td><td>##NEW_STRING34##</td><td>GroupBox1</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text6</td><td>Text</td><td>25</td><td>210</td><td>75</td><td>15</td><td>65539</td><td>NewProperty22</td><td>##NEW_STRING35##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text7</td><td>Text</td><td>24</td><td>230</td><td>75</td><td>21</td><td>65539</td><td>NewProperty23</td><td>##NEW_STRING36##</td><td>Text1</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text8</td><td>Text</td><td>25</td><td>260</td><td>75</td><td>21</td><td>65539</td><td>NewProperty24</td><td>##NEW_STRING42##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text5</td><td>Text</td><td>28</td><td>171</td><td>95</td><td>15</td><td>65539</td><td>NewProperty21</td><td>##NEW_STRING34##</td><td>GroupBox1</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text6</td><td>Text</td><td>28</td><td>191</td><td>75</td><td>15</td><td>65539</td><td>NewProperty22</td><td>##NEW_STRING35##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text7</td><td>Text</td><td>27</td><td>211</td><td>75</td><td>21</td><td>65539</td><td>NewProperty23</td><td>##NEW_STRING36##</td><td>CheckBox1</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text8</td><td>Text</td><td>28</td><td>241</td><td>75</td><td>21</td><td>65539</td><td>NewProperty24</td><td>##NEW_STRING42##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Icon</td><td>Icon</td><td>15</td><td>15</td><td>24</td><td>24</td><td>5242881</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary4</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>PushButton</td><td>135</td><td>57</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS__IsCancelDlg_No##</td><td>Yes</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Text</td><td>Text</td><td>48</td><td>15</td><td>194</td><td>30</td><td>131075</td><td/><td>##IDS__IsCancelDlg_ConfirmCancel##</td><td/><td/><td>0</td><td/><td/><td/></row>
@@ -1090,6 +1094,7 @@ On error resume next
 Dim strFileName
 Dim strText
 Dim strUpdatedText
+Dim multi_hopper_enabled
 
 Session.Property("ApplicationName") = "ATI.Loyalty.BulkCardPrint"
 
@@ -1105,6 +1110,15 @@ strText = objFile.ReadAll
 objFile.Close
 
 strUpdatedText=Replace(strText,"**CLIENTSECRET**", Session.Property("ENCRYPTED_CLIENT_SECRET"))
+
+
+If Session.Property("MHOPPER_ENABLED") = "1" Then
+    multi_hopper_enabled = "Y"
+Else
+    multi_hopper_enabled = "N"
+End If
+
+strUpdatedText=Replace(strUpdatedText,"**IsMultiHopperEnabled**", multi_hopper_enabled)
 
 
 Set objFile = objFSO.OpenTextFile(strFileName, 2)
@@ -6371,6 +6385,8 @@ Set objFSO = nothing</td><td/><td/></row>
 		<row><td>NEW_STRING42</td><td>1033</td><td>End of Text Character (ETX)</td><td>0</td><td/><td>363510734</td></row>
 		<row><td>NEW_STRING43</td><td>1033</td><td>End of Text Character|</td><td>0</td><td/><td>363465902</td></row>
 		<row><td>NEW_STRING44</td><td>1033</td><td>Check this, if you like to configure Open Card Printer detail|</td><td>0</td><td/><td>363522383</td></row>
+		<row><td>NEW_STRING45</td><td>1033</td><td>Is Multi Hopper Enabled</td><td>0</td><td/><td>-911351157</td></row>
+		<row><td>NEW_STRING46</td><td>1033</td><td>Check this, if you like to enable Multi Hopper in app.config|</td><td>0</td><td/><td>-911400116</td></row>
 		<row><td>NEW_STRING5</td><td>1033</td><td>Service User's Password</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING6</td><td>1033</td><td>Please enter the Passowrd of the above user.|</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING7</td><td>1033</td><td/><td>0</td><td/><td>2091031664</td></row>
@@ -7496,13 +7512,13 @@ Set objFSO = nothing</td><td/><td/></row>
 		<row><td>FindRelatedProducts</td><td>NOT ISSETUPDRIVEN</td><td>420</td><td>FindRelatedProducts</td><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
 		<row><td>ISSearchReplaceCosting</td><td/><td>1500</td><td/><td/></row>
-		<row><td>ISSearchReplaceFinalize</td><td/><td>6604</td><td/><td/></row>
+		<row><td>ISSearchReplaceFinalize</td><td/><td>6605</td><td/><td/></row>
 		<row><td>ISSearchReplaceInstall</td><td/><td>5201</td><td/><td/></row>
 		<row><td>ISSearchReplaceRollback</td><td/><td>1502</td><td/><td/></row>
 		<row><td>ISSearchReplaceUninstall</td><td/><td>3499</td><td/><td/></row>
 		<row><td>ISSelfRegisterCosting</td><td/><td>2201</td><td/><td/></row>
 		<row><td>ISSelfRegisterFiles</td><td/><td>5601</td><td/><td/></row>
-		<row><td>ISSelfRegisterFinalize</td><td/><td>6603</td><td/><td/></row>
+		<row><td>ISSelfRegisterFinalize</td><td/><td>6604</td><td/><td/></row>
 		<row><td>ISUnSelfRegisterFiles</td><td/><td>2202</td><td/><td/></row>
 		<row><td>InstallFiles</td><td/><td>4000</td><td>InstallFiles</td><td/></row>
 		<row><td>InstallFinalize</td><td/><td>6600</td><td>InstallFinalize</td><td/></row>
@@ -7961,6 +7977,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>IS_SQLSERVER_SERVER</td><td/><td/></row>
 		<row><td>IS_SQLSERVER_USERNAME</td><td>sa</td><td/></row>
 		<row><td>InstallChoice</td><td>AR</td><td/></row>
+		<row><td>MHOPPER_ENABLED</td><td/><td/></row>
 		<row><td>MSIFASTINSTALL</td><td>1</td><td/></row>
 		<row><td>Manufacturer</td><td>##COMPANY_NAME##</td><td/></row>
 		<row><td>NewProperty1</td><td>0</td><td/></row>
@@ -7988,6 +8005,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>NewProperty8</td><td>0</td><td/></row>
 		<row><td>NewProperty9</td><td>0</td><td/></row>
 		<row><td>OCP_ENABLED</td><td/><td/></row>
+		<row><td>OCP_ENABLED1</td><td>0</td><td/></row>
 		<row><td>OCP_ETX</td><td>3E</td><td/></row>
 		<row><td>OCP_HOST</td><td>localhost</td><td/></row>
 		<row><td>OCP_PORT</td><td>9100</td><td/></row>
@@ -8029,7 +8047,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>ReinstallModeText</td><td>omus</td><td/></row>
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_BACKEND_URL;EDIT_IDSERVER_URL;EDIT_CLIENT_SECRET;NEW_DIRECTORY1;IISROOTFOLDER;OCP_HOST;OCP_PORT;OCP_STX;DOTNETVERSIONCHECK;OCP_ENABLED;OCP_ETX</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_BACKEND_URL;EDIT_IDSERVER_URL;EDIT_CLIENT_SECRET;NEW_DIRECTORY1;IISROOTFOLDER;OCP_HOST;OCP_PORT;OCP_STX;DOTNETVERSIONCHECK;OCP_ENABLED;OCP_ETX;OCP_ENABLED1;MHOPPER_ENABLED</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>UpgradeCode</td><td>{B10429B4-C762-4DEE-AEFF-FABAA3FFF60B}</td><td/></row>
 		<row><td>_IsMaintenance</td><td>Change</td><td/></row>
