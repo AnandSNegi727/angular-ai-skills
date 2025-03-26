@@ -5,7 +5,7 @@ import { SampleUiComponent } from './components/sample-ui/sample-ui.component';
 import { RewardRuleListComponent } from './components/rewardRuleList/rewardRuleList.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'updateconfiguration', pathMatch: 'full' },  
+  { path: '', redirectTo: 'rewardrulelist', pathMatch: 'full' },  
   { path: 'updateconfiguration', component: SampleUiComponent },
   { path: 'rewardrulelist', component: RewardRuleListComponent }
 ];

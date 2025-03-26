@@ -146,3 +146,8 @@
 {
   margin-right: 0px !important;
 }
+
+#ddlStatus .at-dropdown.ng-star-inserted 
+{
+  padding: 0 !important;
+}
