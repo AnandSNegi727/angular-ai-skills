@@ -798,6 +798,8 @@
 		<col key="yes" def="s50">Control_</col>
 		<col key="yes" def="s50">Action</col>
 		<col key="yes" def="s255">Condition</col>
+		<row><td>ApplicationConfiguration</td><td>CheckBox2</td><td>Disable</td><td>OCP_ENABLED&lt;&gt;1</td></row>
+		<row><td>ApplicationConfiguration</td><td>CheckBox2</td><td>Enable</td><td>OCP_ENABLED=1</td></row>
 		<row><td>ApplicationConfiguration</td><td>OCP_ETX</td><td>Disable</td><td>OCP_ENABLED &lt;&gt; "1"</td></row>
 		<row><td>ApplicationConfiguration</td><td>OCP_ETX</td><td>Enable</td><td>OCP_ENABLED = "1"</td></row>
 		<row><td>ApplicationConfiguration</td><td>OCP_IP</td><td>Disable</td><td>OCP_ENABLED &lt;&gt; "1"</td></row>
