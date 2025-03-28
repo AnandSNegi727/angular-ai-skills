@@ -360,16 +360,16 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="BulkBalanceExpirationsDAL.cs" />
-    <Compile Include="BalanceExpirationsDAL.cs" />
-    <Compile Include="BusinessCommon\APIHandler.cs" />
+    <Compile Include="BulkBalanceExpirationsDal.cs" />
+    <Compile Include="BalanceExpirationsDal.cs" />
+    <Compile Include="BusinessCommon\ApiHandler.cs" />
     <Compile Include="CacheHelper\CacheHelper.cs" />
     <Compile Include="CacheHelper\CachingHelper.cs" />
     <Compile Include="Config\ConnectionString.cs" />
     <Compile Include="ApplicationEnum.cs" />
     <Compile Include="BucketDAL.cs" />
     <Compile Include="Config\Config.cs" />
-    <Compile Include="DAL\ADGroupDepartmentDAL.cs" />
+    <Compile Include="DAL\ADGroupDepartmentDal.cs" />
     <Compile Include="DAL\ADGroupLocationDAL.cs" />
     <Compile Include="DAL\AdministrationReportDAL.cs" />
     <Compile Include="DAL\AgreementOfferDAL.cs" />

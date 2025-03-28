@@ -366,7 +366,7 @@ namespace ATI.Loyalty.WebApp
                 LstNonSelectedLocation.Items.Clear();
                 LstSelectedLocation.Items.Clear();
                 var objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                var objAdGroupDepartmentDal = new ADGroupDepartmentDAL();
+                var objAdGroupDepartmentDal = new ADGroupDepartmentDal();
                 if (objSessionInfo.GlobalPrivilege)
                 {
                     DataSet dsDeptAll = objAdGroupDepartmentDal.GetAllDepartment();
@@ -871,7 +871,7 @@ namespace ATI.Loyalty.WebApp
                         lblMessage.ForeColor = System.Drawing.Color.Red;
                     }
                 }
-                ADGroupDepartmentDAL adGroupDepartmentDal = new ADGroupDepartmentDAL();
+                ADGroupDepartmentDal adGroupDepartmentDal = new ADGroupDepartmentDal();
                 AccessControlManager objAccessControlManager = new AccessControlManager();
 
                 long sourceAdgroupId = 0;
@@ -1426,7 +1426,7 @@ namespace ATI.Loyalty.WebApp
                     strDepartmentIds = strDepartmentIds.Substring(0, strDepartmentIds.Length - 1);
                 }
 
-                ADGroupDepartmentDAL objADGroupDepartmentDAL = new ADGroupDepartmentDAL();
+                ADGroupDepartmentDal objADGroupDepartmentDAL = new ADGroupDepartmentDal();
 
                 saved = objADGroupDepartmentDAL.ADGroupDepartmentXref_InsAndUpdate(Convert.ToInt64(ddlUsergrp.SelectedValue.ToString()), strDepartmentIds, UserName);
                 GetDept();

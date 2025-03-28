@@ -6,7 +6,7 @@ using System.Configuration;
 
 namespace ATI.Loyalty.WebApp.Business.BusinessCommon
 {
-    public  static class APIHandler
+    public  static class ApiHandler
     {
         public static string ConnectionString { get; } =
            ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
