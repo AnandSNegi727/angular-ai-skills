@@ -537,7 +537,7 @@ namespace ATI.Loyalty.WebApp
                 if (returnValue > 0)
                 {
                     FormDAL.InsertOverridingLog(Request.UserHostAddress, string.Empty, txtLogin.Text, _objSessionInfo.LoginName, "", "", _playerId, _lnPropId, OverRideType.RedeemOffer, _objSessionInfo.LoginName, returnValue, Convert.ToInt64(ddlReason.SelectedValue.ToString()), null);
-                    lblOverrideConfirmText.Text = string.Format(OFFER_REDEEMED_FOR, OfferName, txtValueToRedeem.Text, Session[UPLAYERID].ToString());
+                    lblOverrideConfirmText.Text = string.Format(OFFER_REDEEMED_FOR, OfferName, System.Net.WebUtility.HtmlEncode(txtValueToRedeem.Text), Session[UPLAYERID].ToString());
                     RedeemPanel.Visible = true;
                     AuthorizationPanel.Visible = false;
                     RedeemArea.Visible = false;
