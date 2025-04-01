@@ -18,6 +18,10 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ClosedXML.Excel;
 using System.IO;
+using ATI.Loyalty.Common.Data2.DAL.Abstractions;
+using ATI.Loyalty.Common.Data2.DAL.Repositories;
+using ATI.Loyalty.Common.Data2.Helper;
+using System.Configuration;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -1309,7 +1313,14 @@ namespace ATI.Loyalty.WebApp
                 List<MenuDetailsInfo> lstMenuDetailsInfo = new List<MenuDetailsInfo>();
                 MenuManager ObjMenu = new MenuManager();
                 lstMenuDetailsInfo = ObjMenu.getAccessMenu(_AdGroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
-                RemoveExtraMenuLink(lstMenuDetailsInfo);
+
+
+                string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+                IUserLoginDAL userLoginDAL = new UserLoginDAL(loyaltyDBConnectionString, ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>());
+
+                var userFunc = userLoginDAL.GetUserFunctions(_AdGroupList)?.Where(x => x.FunctionName.Equals("VIEWREWARDRULES")).FirstOrDefault();
+
+                RemoveExtraMenuLink(lstMenuDetailsInfo, userFunc == null ? 0 : userFunc.FunctionID);
                 Session["MenuDetails"] = lstMenuDetailsInfo;
             }
             catch (Exception ex)
@@ -1318,13 +1329,13 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private void RemoveExtraMenuLink(List<MenuDetailsInfo> lstMenuDetailsInfo)
+        private void RemoveExtraMenuLink(List<MenuDetailsInfo> lstMenuDetailsInfo, int funcId = 0)
         {
             try
             {
                 var index = 1;
                 var archivalMenulst = lstMenuDetailsInfo.Where(i => i.MenuName == "PlayerArchivalStatus_Popup").ToList();
-                var rewardRuleList = lstMenuDetailsInfo.Where(i => i.MenuName == "ManageRewardsRuleList" && i.HasAccess == "Y").ToList();
+                var rewardRuleList = lstMenuDetailsInfo.Where(i => i.MenuName == "ManageRewardsRuleList").ToList();
                 if (archivalMenulst.Count() > 1)
                 {
                     foreach (var archival in archivalMenulst)
@@ -1339,7 +1350,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     foreach (var reward in rewardRuleList)
                     {
-                        if (rewardRuleList.Count() > index)
+                        if (reward.FunctionId != funcId)
                             lstMenuDetailsInfo.Remove(reward);
                         index = index + 1;
                     }
