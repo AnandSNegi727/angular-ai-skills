@@ -1,34 +1,47 @@
 <table style="width: 100% !important;">
   <tr>
     <td>
-      <strong style="font-size: 30px; font-family: Arial, Helvetica, sans-serif;">Rules</strong>
+      <h4 style="font-size: 24px; font-family: Plus Jakarta Sans; font-weight: 600; line-height: 100%; 
+          letter-spacing: 0%; vertical-align: middle; color: rgba(55, 71, 79, 1);
+          height: 30px; width: 63px;
+          ">
+        Rules
+      </h4>
     </td>
     <td>
-      <at-button style="float: right;" type="primary" ariaLabel="Default Button" [isDisabled]="!buildRulePermission" color="undefined" size="medium">
-        <mat-label style="font-family: Arial, Helvetica, sans-serif;">
+      <at-button style="float: right;" type="primary" ariaLabel="Default Button" [isDisabled]="!buildRulePermission"
+        color="undefined" size="medium">
+        <mat-label style="font-family: Plus Jakarta Sans; font-weight: 600; font-size: 16px; line-height: 100%; letter-spacing: 0%; vertical-align: middle;
+          height: 12px; width: 90px; color: rgba(255, 255, 255, 1); text-align: center;">
           Create Rule
         </mat-label>
       </at-button>
     </td>
   </tr>
 </table>
-<br>
+
 <div class="container">
   <!-- Textbox on the left -->
   <div class="left-section">
     <at-search-bar [searchBarConfig]="searchBarConfig" id="txtsearchbar"
-  (handleSearchEvent)="handleeventofsearchbox($event)"></at-search-bar>
+      (handleSearchEvent)="handleeventofsearchbox($event)"></at-search-bar>
   </div>
 
   <!-- Label, dropdown, and button on the right -->
   <div class="right-section">
-    <label for="dropdown">Show Only</label>
-    <at-dropdown id="ddlStatus"  [config]="configdropdown" 
-  (handleEvents)="handleEventofselectlist($event)"></at-dropdown>
-    
-  <at-button type="primary" [isDisabled]="true" ariaLabel="Default Button" color="undefined" size="small">
-    Bulk Action
-  </at-button>
+    <label for="dropdown"
+      style="font-family: Plus Jakarta Sans; font-weight: 400; font-size: 13px; 
+    line-height:100%; letter-spacing: 0%; vertical-align: middle; height: 16px; width: 66px; color: rgba(55, 71, 79, 1);margin-top: 4px;">Show
+      Only</label>
+
+
+    <at-dropdown id="ddlStatus1" [config]="configdropdown"
+      (handleEvents)="handleEventofselectlist($event)"></at-dropdown>
+
+    <at-button id="btnbulkaction" type="secondary" [isDisabled]="true" ariaLabel="Default Button" color="undefined"
+      size="small">
+      Bulk Action
+    </at-button>
   </div>
 </div>
 
