@@ -32,7 +32,8 @@ export class RewardRuleListComponent implements OnInit {
   }
   configdropdown: IDropdownConfig = {
     suffixIcon: 'at-down',
-    placeholder: '',
+    placeholder: 'Select',
+    pagination:true,
     dropdownControl: new FormControl(''),
     showSearch: false,
     multiple: false,    
