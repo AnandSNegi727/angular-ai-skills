@@ -1,27 +1,24 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using BUSINESS.DAL;
+using ClosedXML.Excel;
+using Infragistics.Web.UI.GridControls;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using BUSINESS.DAL;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.BUSINESS;
-using ATI.Loyalty.WebApp.Entity;
-using Infragistics.Web.UI.GridControls;
-using System.Reflection;
-using ATI.Loyalty.WebApp.CommonBase;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ClosedXML.Excel;
-using System.IO;
-using ATI.Loyalty.Common.Data2.DAL.Abstractions;
-using ATI.Loyalty.Common.Data2.DAL.Repositories;
-using ATI.Loyalty.Common.Data2.Helper;
-using System.Configuration;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -1313,14 +1310,9 @@ namespace ATI.Loyalty.WebApp
                 List<MenuDetailsInfo> lstMenuDetailsInfo = new List<MenuDetailsInfo>();
                 MenuManager ObjMenu = new MenuManager();
                 lstMenuDetailsInfo = ObjMenu.getAccessMenu(_AdGroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+                var funcId = WebAppPageHelper.GetFunctionIdByName("VIEWREWARDRULES", _AdGroupList);
 
-
-                string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-                IUserLoginDAL userLoginDAL = new UserLoginDAL(loyaltyDBConnectionString, ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>());
-
-                var userFunc = userLoginDAL.GetUserFunctions(_AdGroupList)?.Where(x => x.FunctionName.Equals("VIEWREWARDRULES")).FirstOrDefault();
-
-                RemoveExtraMenuLink(lstMenuDetailsInfo, userFunc == null ? 0 : userFunc.FunctionID);
+                RemoveExtraMenuLink(lstMenuDetailsInfo, funcId);
                 Session["MenuDetails"] = lstMenuDetailsInfo;
             }
             catch (Exception ex)

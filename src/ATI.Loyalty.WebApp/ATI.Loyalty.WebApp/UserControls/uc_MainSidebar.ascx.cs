@@ -1,5 +1,6 @@
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
@@ -7,6 +8,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
@@ -19,9 +21,6 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Common.Data;
-using ATI.Loyalty.Common.Data2.Helper;
-using ATI.Loyalty.Common.Data2.DAL.Abstractions;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -939,19 +938,17 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void GetNavigationMenus(string adGroupList)
         {
             List<MenuDetailsInfo> lstMenuDetailsInfo;
-            string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-            IUserLoginDAL userLoginDAL = new ATI.Loyalty.Common.Data2.DAL.Repositories.UserLoginDAL(loyaltyDBConnectionString, ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>());
-            var userFunc = userLoginDAL.GetUserFunctions(adGroupList)?.Where(x => x.FunctionName.Equals("VIEWREWARDRULES")).FirstOrDefault();
+            var funcId = WebAppPageHelper.GetFunctionIdByName("VIEWREWARDRULES", adGroupList);
             if (Session[MENU_DETAILS] == null)
             {
                 lstMenuDetailsInfo = (new MenuManager()).getAccessMenu(adGroupList, Convert.ToBoolean(Session[ATI.Loyalty.Common.Shared.GlobalConstants.IsRestrictedPermission]));
-                RemoveExtraMenuLink(lstMenuDetailsInfo, userFunc == null ? 0 : userFunc.FunctionID);
+                RemoveExtraMenuLink(lstMenuDetailsInfo, funcId);
                 Session[MENU_DETAILS] = lstMenuDetailsInfo;
             }
             else
             {
                 lstMenuDetailsInfo = (List<MenuDetailsInfo>)Session[MENU_DETAILS];
-                RemoveExtraMenuLink(lstMenuDetailsInfo, userFunc == null ? 0 : userFunc.FunctionID);
+                RemoveExtraMenuLink(lstMenuDetailsInfo, funcId);
             }
         }
 
