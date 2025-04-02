@@ -1,19 +1,16 @@
-﻿using Microsoft.IdentityModel.Protocols.OpenIdConnect;
+﻿using ATI.Loyalty.Common.Data.Helper;
+using ATI.Loyalty.WebApp.App_Constants;
+using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.Owin;
-using Microsoft.Owin.Extensions;
+using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.Cookies;
 using Microsoft.Owin.Security.Notifications;
 using Microsoft.Owin.Security.OpenIdConnect;
-using Microsoft.Owin.Security;
 using Owin;
 using System;
+using System.Configuration;
 using System.IdentityModel.Tokens.Jwt;
 using System.Threading.Tasks;
-using System.Configuration;
-using System.Web;
-using ATI.Loyalty.Common.Data.Helper;
-using ATI.Loyalty.WebApp.App_Constants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -28,14 +25,19 @@ namespace ATI.Loyalty.WebApp
         private readonly string _responseType = ConfigurationManager.AppSettings["Oidc:ResponseType"];
         private readonly string _authenticationType = ConfigurationManager.AppSettings["Oidc:AuthenticationType"];
         private readonly string _signInAsAuthenticationType = ConfigurationManager.AppSettings["Oidc:SignInAsAuthenticationType"];
-
+        private readonly string _expireTimeInMin = ConfigurationManager.AppSettings["Oidc:ExpireTimeInMin"];
         protected void ConfigureAuth(IAppBuilder app)
         {
+            double defaultExpireTimeInMinute;
+            if (!Double.TryParse(_expireTimeInMin, out defaultExpireTimeInMinute))
+                defaultExpireTimeInMinute = 1440;//Default value in minute(24 hr)
+
+
             app.SetDefaultSignInAsAuthenticationType(_signInAsAuthenticationType);
             app.UseCookieAuthentication(new CookieAuthenticationOptions()
             {
                 AuthenticationType = _signInAsAuthenticationType,
-                ExpireTimeSpan = TimeSpan.FromMinutes(10),
+                ExpireTimeSpan = TimeSpan.FromMinutes(defaultExpireTimeInMinute),
                 SlidingExpiration = false,
                 CookieName = "idsrv.session"
             });
@@ -101,7 +103,7 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     string idTokenFromCache = CacheHelper.CacheManager.Get<string>(AppConstants.IDToken_key);
-                    notification.ProtocolMessage.IdTokenHint = idTokenFromCache;                    
+                    notification.ProtocolMessage.IdTokenHint = idTokenFromCache;
                 }
             }
         }
