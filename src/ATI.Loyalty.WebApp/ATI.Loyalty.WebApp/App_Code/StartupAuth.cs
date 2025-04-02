@@ -1,5 +1,9 @@
 ﻿using ATI.Loyalty.Common.Data.Helper;
+using ATI.Loyalty.Common.Data2.DAL.Repositories;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Owin.Security;
@@ -25,20 +29,15 @@ namespace ATI.Loyalty.WebApp
         private readonly string _responseType = ConfigurationManager.AppSettings["Oidc:ResponseType"];
         private readonly string _authenticationType = ConfigurationManager.AppSettings["Oidc:AuthenticationType"];
         private readonly string _signInAsAuthenticationType = ConfigurationManager.AppSettings["Oidc:SignInAsAuthenticationType"];
-        private readonly string _expireTimeInMin = ConfigurationManager.AppSettings["Oidc:ExpireTimeInMin"];
         protected void ConfigureAuth(IAppBuilder app)
         {
-            double defaultExpireTimeInMinute;
-            if (!Double.TryParse(_expireTimeInMin, out defaultExpireTimeInMinute))
-                defaultExpireTimeInMinute = 1440;//Default value in minute(24 hr)
-
-
+            ConfigInfo info = ConfigDetailsDAL.Get("AppTimeOut");
             app.SetDefaultSignInAsAuthenticationType(_signInAsAuthenticationType);
             app.UseCookieAuthentication(new CookieAuthenticationOptions()
             {
                 AuthenticationType = _signInAsAuthenticationType,
-                ExpireTimeSpan = TimeSpan.FromMinutes(defaultExpireTimeInMinute),
-                SlidingExpiration = false,
+                ExpireTimeSpan = TimeSpan.FromMinutes(info == null ? 30 : info.AppTimeOut),
+                SlidingExpiration = true,
                 CookieName = "idsrv.session"
             });
 
@@ -100,11 +99,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     notification.ProtocolMessage.IdTokenHint = idToken;
                 }
-                else
-                {
-                    string idTokenFromCache = CacheHelper.CacheManager.Get<string>(AppConstants.IDToken_key);
-                    notification.ProtocolMessage.IdTokenHint = idTokenFromCache;
-                }
+
             }
         }
     }
