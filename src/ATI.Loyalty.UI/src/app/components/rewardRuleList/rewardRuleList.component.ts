@@ -11,7 +11,7 @@ const statusList = [
   { label: 'All', value: 'All' },
   { label: 'Active', value: 'Active' },
   { label: 'Inactive', value: 'Inactive' },
-  { label: 'Pending For Approval', value: 'Pending' },
+  { label: 'Awaiting approval', value: 'Pending' },
 ];
 
 @Component({

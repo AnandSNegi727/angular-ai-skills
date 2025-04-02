@@ -6,17 +6,10 @@
       "logo": {
         "imageUrl": "assets/Logo2.svg",
         "logoAltText": "Company logo",
-        "url": "https://www.aristocrat.com"
+        "url": ""
       },
       "menu": [        
-        {
-          "id": "logout",
-          "title": "logout",
-          "type": "function",
-          "icon": "",
-          "ariaLabel": "Close",
-          "url":"/updateconfiguration"
-        }
+        
       ],
       "showLogo": true
     },
