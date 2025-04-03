@@ -114,8 +114,9 @@
 }
 #txtsearchbar .mat-mdc-form-field
 {
-  border: 1px solid grey !important; 
+  border: 1px solid rgba(176, 190, 197, 1) !important; 
   border-radius: 6px !important;
+  gap: 6px !important;
 }
 #txtsearchbar path
 {
@@ -174,6 +175,8 @@ div.mat-mdc-select-panel
 {
   height: 34px !important;
   width: 103px !important;
+  gap: 8px !important;
+  color: rgba(255, 255, 255, 1) !important;
 }
 
 #ddlStatus1 .mdc-notched-outline
@@ -238,11 +241,11 @@ font-size: 16px !important;
 
 #btnbulkaction .at-button
 {
-  border-color:grey !important
+  border-color:rgba(144, 164, 174, 1) !important;
+  width: 103px !important;  
 }
 #btnbulkaction .mat-mdc-button .mdc-button__label
-{
-  
+{  
   font-family: "Plus Jakarta Sans";
   font-weight: 600;
   font-size: 13px;
@@ -254,4 +257,35 @@ font-size: 16px !important;
  letter-spacing: 0%;
 }
 
+#btnCreateRule .mat-mdc-button .mdc-button__label
+{  
+  font-family: "Plus Jakarta Sans";
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 100%;    
+  vertical-align: middle;
+  height: 12px;
+  width: 90px;
+ color: rgba(255, 255, 255, 1);
+ letter-spacing: 0%;
+ bottom: 2px;
+}
 
+
+#btnCreateRule .btn-medium
+{
+  padding: 16px 20px 16px 20px !important;  
+  border-radius: 8px !important;
+  color: rgba(85, 119, 255, 1) !important;
+  gap: 6px !important;
+}
+
+#ddlStatus1 .mat-mdc-form-field.pagination-select
+{
+  border-radius: 6px !important;
+  border: 1px solid rgba(176, 190, 197, 1) !important;
+}
+
+.at-shell.with-nav .app-container .main-content.viewport-height-with-header {
+  margin-top: 30px !important;
+}
