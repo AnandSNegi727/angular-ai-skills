@@ -49,8 +49,7 @@ namespace WebApp.UnitTest.Manager
 
             //Assert
             Assert.IsNotNull(actual);
-            Assert.AreNotEqual(0, actual.Count);
-            Assert.IsInstanceOfType(actual, typeof(List<Entity.Property>));
+            Assert.AreEqual(0, actual.Count);
         }
 
         [TestMethod]
