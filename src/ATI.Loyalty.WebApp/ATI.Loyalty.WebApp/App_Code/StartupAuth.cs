@@ -1,19 +1,20 @@
-﻿using Microsoft.IdentityModel.Protocols.OpenIdConnect;
+﻿using ATI.Loyalty.Common.Data.Helper;
+using ATI.Loyalty.Common.Data2.DAL.Repositories;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.Owin;
-using Microsoft.Owin.Extensions;
+using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.Cookies;
 using Microsoft.Owin.Security.Notifications;
 using Microsoft.Owin.Security.OpenIdConnect;
-using Microsoft.Owin.Security;
 using Owin;
 using System;
+using System.Configuration;
 using System.IdentityModel.Tokens.Jwt;
 using System.Threading.Tasks;
-using System.Configuration;
-using System.Web;
-using ATI.Loyalty.Common.Data.Helper;
-using ATI.Loyalty.WebApp.App_Constants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -28,15 +29,15 @@ namespace ATI.Loyalty.WebApp
         private readonly string _responseType = ConfigurationManager.AppSettings["Oidc:ResponseType"];
         private readonly string _authenticationType = ConfigurationManager.AppSettings["Oidc:AuthenticationType"];
         private readonly string _signInAsAuthenticationType = ConfigurationManager.AppSettings["Oidc:SignInAsAuthenticationType"];
-
         protected void ConfigureAuth(IAppBuilder app)
         {
+            ConfigInfo info = ConfigDetailsDAL.Get("AppTimeOut");
             app.SetDefaultSignInAsAuthenticationType(_signInAsAuthenticationType);
             app.UseCookieAuthentication(new CookieAuthenticationOptions()
             {
                 AuthenticationType = _signInAsAuthenticationType,
-                ExpireTimeSpan = TimeSpan.FromMinutes(10),
-                SlidingExpiration = false,
+                ExpireTimeSpan = TimeSpan.FromMinutes(info == null ? 30 : info.AppTimeOut),
+                SlidingExpiration = true,
                 CookieName = "idsrv.session"
             });
 
@@ -98,11 +99,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     notification.ProtocolMessage.IdTokenHint = idToken;
                 }
-                else
-                {
-                    string idTokenFromCache = CacheHelper.CacheManager.Get<string>(AppConstants.IDToken_key);
-                    notification.ProtocolMessage.IdTokenHint = idTokenFromCache;                    
-                }
+
             }
         }
     }
