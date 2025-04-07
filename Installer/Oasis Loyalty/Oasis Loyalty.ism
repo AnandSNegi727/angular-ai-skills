@@ -4046,7 +4046,7 @@ end function</td><td/><td/></row>
 		<row><td>ISIISProperty28</td><td>IisItem3</td><td/><td>RecycleMinutes</td><td/><td/><td/><td/><td>0</td><td>0</td><td>0</td></row>
 		<row><td>ISIISProperty29</td><td>IisItem3</td><td/><td>RecycleRequests</td><td/><td/><td/><td/><td>-1</td><td>0</td><td>0</td></row>
 		<row><td>ISIISProperty3</td><td>IisItem1</td><td/><td>ContentIndexed</td><td/><td/><td/><td/><td>1</td><td>0</td><td>0</td></row>
-		<row><td>ISIISProperty30</td><td>IisItem3</td><td/><td>IdleTimeout</td><td/><td/><td/><td/><td>0</td><td>0</td><td>0</td></row>
+		<row><td>ISIISProperty30</td><td>IisItem3</td><td/><td>IdleTimeout</td><td/><td/><td/><td/><td>20</td><td>0</td><td>0</td></row>
 		<row><td>ISIISProperty31</td><td>IisItem3</td><td/><td>QueueLimit</td><td/><td/><td/><td/><td>4000</td><td>0</td><td>0</td></row>
 		<row><td>ISIISProperty32</td><td>IisItem3</td><td/><td>CPUMon</td><td/><td/><td/><td/><td/><td>0</td><td>0</td></row>
 		<row><td>ISIISProperty33</td><td>IisItem3</td><td/><td>MaxProc</td><td/><td/><td/><td/><td>1</td><td>0</td><td>0</td></row>
