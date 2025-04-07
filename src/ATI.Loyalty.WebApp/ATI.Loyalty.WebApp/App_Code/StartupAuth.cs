@@ -29,14 +29,20 @@ namespace ATI.Loyalty.WebApp
         private readonly string _responseType = ConfigurationManager.AppSettings["Oidc:ResponseType"];
         private readonly string _authenticationType = ConfigurationManager.AppSettings["Oidc:AuthenticationType"];
         private readonly string _signInAsAuthenticationType = ConfigurationManager.AppSettings["Oidc:SignInAsAuthenticationType"];
+        private readonly string _DefaultTimeInMinToBeAdd = ConfigurationManager.AppSettings["DefaultTimeInMinToBeAdd"];
         protected void ConfigureAuth(IAppBuilder app)
         {
+            int DefaultTimeInMinAdd;
+            if(!int.TryParse(_DefaultTimeInMinToBeAdd, out DefaultTimeInMinAdd))
+            {
+                DefaultTimeInMinAdd = 60;
+            }
             ConfigInfo info = ConfigDetailsDAL.Get("AppTimeOut");
             app.SetDefaultSignInAsAuthenticationType(_signInAsAuthenticationType);
             app.UseCookieAuthentication(new CookieAuthenticationOptions()
             {
                 AuthenticationType = _signInAsAuthenticationType,
-                ExpireTimeSpan = TimeSpan.FromMinutes(info == null ? 30 : info.AppTimeOut),
+                ExpireTimeSpan = TimeSpan.FromMinutes((info == null ? 60 : info.AppTimeOut) + DefaultTimeInMinAdd),
                 SlidingExpiration = true,
                 CookieName = "idsrv.session"
             });
@@ -97,9 +103,17 @@ namespace ATI.Loyalty.WebApp
                 string idToken = string.Empty;
                 if (auth != null && auth.Properties.Dictionary.TryGetValue("id_token", out idToken))
                 {
+                    LoggingManager.WriteInfo("Auth cookie value found in SetIdTokenHintOnLogout()");
                     notification.ProtocolMessage.IdTokenHint = idToken;
                 }
-
+                else
+                {
+                    LoggingManager.WriteInfo("Auth cookie value not found in SetIdTokenHintOnLogout()");
+                }
+            }
+            else
+            {
+                LoggingManager.WriteInfo("PostLogoutRedirectUri is blank in SetIdTokenHintOnLogout()");
             }
         }
     }
