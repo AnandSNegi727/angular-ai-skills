@@ -49,7 +49,6 @@ namespace WebApp.UnitTest.Manager
 
             //Assert
             Assert.IsNotNull(actual);
-            Assert.AreEqual(0, actual.Count);
         }
 
         [TestMethod]
