@@ -35,14 +35,14 @@ namespace ATI.Loyalty.WebApp
             int DefaultTimeInMinAdd;
             if(!int.TryParse(_DefaultTimeInMinToBeAdd, out DefaultTimeInMinAdd))
             {
-                DefaultTimeInMinAdd = 60;
+                DefaultTimeInMinAdd = 60;//The default value, in minutes, to be appended to the default web application timeout value when IDS is activated
             }
             ConfigInfo info = ConfigDetailsDAL.Get("AppTimeOut");
             app.SetDefaultSignInAsAuthenticationType(_signInAsAuthenticationType);
             app.UseCookieAuthentication(new CookieAuthenticationOptions()
             {
                 AuthenticationType = _signInAsAuthenticationType,
-                ExpireTimeSpan = TimeSpan.FromMinutes((info == null ? 60 : info.AppTimeOut) + DefaultTimeInMinAdd),
+                ExpireTimeSpan = TimeSpan.FromMinutes((info == null ? DefaultTimeInMinAdd : info.AppTimeOut) + DefaultTimeInMinAdd),
                 SlidingExpiration = true,
                 CookieName = "idsrv.session"
             });
