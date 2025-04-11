@@ -16,12 +16,12 @@ using ATI.Loyalty.Common.Shared;
 
 namespace BUSINESS.DAL
 {
-    public class ADGroupDepartmentDAL
+    public class ADGroupDepartmentDal
     {
         public readonly Database _db;
         public readonly LogDAL _logger;
 
-        public ADGroupDepartmentDAL()
+        public ADGroupDepartmentDal()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);

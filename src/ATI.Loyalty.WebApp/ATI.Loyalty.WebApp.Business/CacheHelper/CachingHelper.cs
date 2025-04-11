@@ -15,7 +15,7 @@ namespace ATI.Loyalty.WebApp.Business.CacheHelper
             {
                 try
                 {
-                    APIHandler.RestApiAccess.InvalidateCache(cacheKeys, routingKey);
+                    ApiHandler.RestApiAccess.InvalidateCache(cacheKeys, routingKey);
                 }
                 catch (Exception ex)
                 {

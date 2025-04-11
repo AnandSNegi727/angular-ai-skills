@@ -1001,7 +1001,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             dvComment.RowFilter = GRID_FILTER;
                             DataTable dt = dvComment.ToTable();
 
-                            ADGroupDepartmentDAL departmentDal = new ADGroupDepartmentDAL();
+                            ADGroupDepartmentDal departmentDal = new ADGroupDepartmentDal();
                             LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetADGroupDepartmentXref start");
                             var departments = departmentDal.GetADGroupDepartmentXref(null, objSessionInfo.ADGroups);
 

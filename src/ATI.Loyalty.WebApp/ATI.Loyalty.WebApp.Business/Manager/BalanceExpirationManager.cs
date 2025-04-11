@@ -28,7 +28,7 @@ namespace BUSINESS.Manager
         /// </summary>
         public BalanceExpirationManager()
         {
-            _balanceExpirationDAL = new BalanceExpirationsDAL();
+            _balanceExpirationDAL = new BalanceExpirationsDal();
             _logger = new LogDAL();
         }
         /// <summary>
