@@ -870,7 +870,8 @@ namespace ATI.Loyalty.Lite.Client
                 getReasonAdjustBucketBalance.BeginInvoke(new AsyncCallback(LoadComplete), null);
 
                 getReasonPinUpdate getReasonPinUpdate = new getReasonPinUpdate(LoadReasonCodePinUpdate);
-                getReasonPinUpdate.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                IAsyncResult getReasonPinUpdateResult = getReasonPinUpdate.BeginInvoke(new AsyncCallback(LoadComplete), null);
+                getReasonPinUpdate.EndInvoke(getReasonPinUpdateResult);
 
                 if (System.Configuration.ConfigurationManager.AppSettings["ApplicationMode"] == "Floating")
                     ApplicationMode = AppMode.Floating;
