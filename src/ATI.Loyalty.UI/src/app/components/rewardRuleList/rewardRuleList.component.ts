@@ -11,7 +11,7 @@ const statusList = [
   { label: 'All', value: 'All' },
   { label: 'Active', value: 'Active' },
   { label: 'Inactive', value: 'Inactive' },
-  { label: 'Pending For Approval', value: 'Pending' },
+  { label: 'Awaiting approval', value: 'Pending' },
 ];
 
 @Component({
@@ -32,7 +32,8 @@ export class RewardRuleListComponent implements OnInit {
   }
   configdropdown: IDropdownConfig = {
     suffixIcon: 'at-down',
-    placeholder: '',
+    placeholder: 'Select',
+    pagination:true,
     dropdownControl: new FormControl(''),
     showSearch: false,
     multiple: false,    

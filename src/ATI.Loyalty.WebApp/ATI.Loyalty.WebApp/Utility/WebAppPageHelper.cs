@@ -16,6 +16,7 @@ using System.Data;
 using System.Linq;
 using System.Reflection;
 using System.Web.UI.WebControls;
+using Data2 = ATI.Loyalty.Common.Data2.DAL.Abstractions;
 
 namespace ATI.Loyalty.WebApp.Utils
 {
@@ -548,7 +549,7 @@ namespace ATI.Loyalty.WebApp.Utils
                     RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
                     RatingTypeName = RatingTypesEnum.Tables.ToString()
                 }
-            });           
+            });
 
             return dataPointsAndRatingMappings;
         }
@@ -624,6 +625,15 @@ namespace ATI.Loyalty.WebApp.Utils
         public static bool IsIDSLoginEnabled()
         {
             return ConfigurationManager.AppSettings["IsIDSLoginEnabled"] == "Y" ? true : false;
+        }
+
+        public static int GetFunctionIdByName(string functionName, string adGroupList)
+        {
+            string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+            Data2.IUserLoginDAL userLoginDAL = new ATI.Loyalty.Common.Data2.DAL.Repositories.UserLoginDAL(loyaltyDBConnectionString, ATI.Loyalty.Common.Container.Unity.Resolve<Loyalty.Common.Data2.Helper.IRepositoryHelper>());
+            var userFunc = userLoginDAL.GetUserFunctions(adGroupList)?.Where(x => x.FunctionName.Equals(functionName)).FirstOrDefault();
+
+            return userFunc == null ? 0 : userFunc.FunctionID;
         }
     }
 }

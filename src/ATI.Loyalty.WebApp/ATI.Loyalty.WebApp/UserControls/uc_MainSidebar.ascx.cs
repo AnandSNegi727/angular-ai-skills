@@ -1,5 +1,6 @@
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
@@ -7,6 +8,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
@@ -19,7 +21,6 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Common.Data;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -52,8 +53,6 @@ namespace ATI.Loyalty.WebApp.UserControls
         public IEnumerable<MenuDetailsInfo> MenuDetailsInfos;
         public static bool _Dap = false, _Deceased = false, _TempPlayer, _IsPropertyDap = false, _IsPinLocked = false, Archived = false;
         public static bool _IsMergeVictim = false;
-        private string BaseUrl = string.Empty;
-
         #region " Variables "
         SessionInfo sessionInfo = new SessionInfo();
         GroupPermissionInfo _objGroupPermission;
@@ -160,12 +159,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 LoggingManager.WriteInfo("uc_MainSidebar SetCardArtImageToMenuSideBar start ");
                 SetCardArtImageToMenuSideBar();
                 LoggingManager.WriteInfo("uc_MainSidebar SetCardArtImageToMenuSideBar end ");
-
-                #region Get Config UI URL
-                string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-                SystemSettingsDal systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
-                BaseUrl = systemSettingDal.GetSettingByName("AutoConfig.Address");
-                #endregion
             }
             LoggingManager.WriteInfo("uc_MainSidebar load end");
 
@@ -849,21 +842,20 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     else if (menuDetails.MenuName.Equals("AutoConfigurations", StringComparison.InvariantCultureIgnoreCase))
                     {
-#if DEBUG
-                        string autoCinfigUrl = $"http://localhost:4200/ati.loyaltyui/updateconfiguration";
-#else
-                        string autoCinfigUrl = $"{BaseUrl}/updateconfiguration";
-#endif
-                        menuBuilder.Append($"<a href='{autoCinfigUrl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
+                        string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+                        SystemSettingsDal systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
+                        string autoConfigUrl = systemSettingDal.GetSettingByName("AutoConfig.Address");
+                        autoConfigUrl = $"{autoConfigUrl}/updateconfiguration";
+
+                        menuBuilder.Append($"<a href='{autoConfigUrl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
                         menuBuilder.Append($"<p>{childMenuName}</p> </a>");
                     }
                     else if (menuDetails.MenuName.Equals("ManageRewardsRuleList", StringComparison.InvariantCultureIgnoreCase))
-                    {
-                    #if DEBUG
-                        string manageRewardRuleUrl = $"http://localhost:4200/ati.loyaltyui/rewardrulelist";
-                    #else
-                        string manageRewardRuleUrl = $"{BaseUrl}/rewardrulelist";
-                    #endif
+                    {                 
+                        string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+                        SystemSettingsDal systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
+                        string manageRewardRuleUrl = systemSettingDal.GetSettingByName("AutoConfig.Address");
+                        manageRewardRuleUrl = $"{manageRewardRuleUrl}/rewardrulelist";
 
                         menuBuilder.Append($"<a href='{manageRewardRuleUrl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
                         menuBuilder.Append($"<p>{childMenuName}</p> </a>");
@@ -946,16 +938,17 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void GetNavigationMenus(string adGroupList)
         {
             List<MenuDetailsInfo> lstMenuDetailsInfo;
+            var funcId = WebAppPageHelper.GetFunctionIdByName("VIEWREWARDRULES", adGroupList);
             if (Session[MENU_DETAILS] == null)
             {
                 lstMenuDetailsInfo = (new MenuManager()).getAccessMenu(adGroupList, Convert.ToBoolean(Session[ATI.Loyalty.Common.Shared.GlobalConstants.IsRestrictedPermission]));
-                RemoveExtraMenuLink(lstMenuDetailsInfo);
+                RemoveExtraMenuLink(lstMenuDetailsInfo, funcId);
                 Session[MENU_DETAILS] = lstMenuDetailsInfo;
             }
             else
             {
                 lstMenuDetailsInfo = (List<MenuDetailsInfo>)Session[MENU_DETAILS];
-                RemoveExtraMenuLink(lstMenuDetailsInfo);
+                RemoveExtraMenuLink(lstMenuDetailsInfo, funcId);
             }
         }
 
@@ -963,11 +956,12 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// Removes the extra menu link.
         /// </summary>
         /// <param name="lstMenuDetailsInfo">The LST menu details information.</param>
-        private void RemoveExtraMenuLink(List<MenuDetailsInfo> lstMenuDetailsInfo)
+        private void RemoveExtraMenuLink(List<MenuDetailsInfo> lstMenuDetailsInfo,int funcId=0)
         {
             var index = 1;
             var archivalMenulst = lstMenuDetailsInfo.Where(i => i.MenuName == "PlayerArchivalStatus_Popup" && i.HasAccess == "Y").ToList();
-            var rewardRuleList = lstMenuDetailsInfo.Where(i => i.MenuName == "ManageRewardsRuleList" && i.HasAccess == "Y").ToList();
+
+            var rewardRuleList = lstMenuDetailsInfo.Where(i => i.MenuName == "ManageRewardsRuleList").ToList();
             if (archivalMenulst.Count() > 1)
             {
                 foreach (var archival in archivalMenulst)
@@ -982,21 +976,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 foreach (var reward in rewardRuleList)
                 {
-                    if (rewardRuleList.Count() > index)
+                    if (reward.FunctionId != funcId)
                         lstMenuDetailsInfo.Remove(reward);
                     index = index + 1;
                 }
-            }
-            index = 1;
-            if (rewardRuleList.Count() > 1)
-            {
-                foreach (var reward in rewardRuleList)
-                {
-                    if (rewardRuleList.Count() > index)
-                        lstMenuDetailsInfo.Remove(reward);
-                    index = index + 1;
-                }
-            }
+            }           
         }
 
         private PlayerRestriction IsExcluded(Restrictions restriction, long propertyId, long playerId, bool overrideRestriction)

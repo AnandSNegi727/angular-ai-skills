@@ -11,9 +11,22 @@
   .right-section {
     display: flex;
     align-items: center;
-    gap: 10px;   
+    gap: 10px;  
+    margin-right: 0.5%; 
+    margin-bottom: 0.1%; 
   }
   
+
+  /* Large screens: Right-aligned */
+@media screen and  (min-width: 993px){ 
+  #cdk-overlay-0
+  {
+    width: 250.667px  !important;
+    top: 31.7%  !important;
+    left: 69.7% !important;
+    position: relative !important;
+  }
+}
 
   /*Unauthorized Pop style start*/
  .modal-overlay {

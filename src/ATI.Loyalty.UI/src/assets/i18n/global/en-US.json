@@ -4,19 +4,12 @@
     "language": "en-US",
     "headerConfig": {
       "logo": {
-        "imageUrl": "assets/Logo.svg",
+        "imageUrl": "assets/Logo2.svg",
         "logoAltText": "Company logo",
-        "url": "https://www.aristocrat.com"
+        "url": ""
       },
       "menu": [        
-        {
-          "id": "logout",
-          "title": "logout",
-          "type": "function",
-          "icon": "",
-          "ariaLabel": "Close",
-          "url":"/updateconfiguration"
-        }
+        
       ],
       "showLogo": true
     },
@@ -55,14 +48,14 @@
     "sideNavConfig": {
       "opened": true,
       "menu": [   
-      
         {
           "id": "rewardlistgmenu",
           "title": "Rules",
           "type": "link",
           "url": "/rewardrulelist",
-          "icon": "at-ruleicon",
-          "selected": false
+          "icon": "",
+          "selected": false,
+          "image":"assets/at-ruleiconnew.svg"
         }
        
       ],
@@ -74,7 +67,9 @@
         "ariaLabel": "search input field",
         "readonly": false,
         "showError": false,
-        "icon": "fa fa-search fa-1"
+        "icon": "fa fa-search fa-1",
+        "hamburger":true,
+        "image":"assets/at-arrow.svg"
       }
     }
   }
