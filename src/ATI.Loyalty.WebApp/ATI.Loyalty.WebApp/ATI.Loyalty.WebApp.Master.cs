@@ -880,7 +880,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     else if (_lstBlockDetails != null && _lstBlockDetails.Count > 0 && _lstBlockDetails.FirstOrDefault().Available < Convert.ToInt16(TicketsToPick.Text))
                     {
-                        PickUpTicketsError.Text = TicketsToPick.Text + TICKETS_UNAVAILABLE_ERROR + _lstBlockDetails.FirstOrDefault().Available;
+                        PickUpTicketsError.Text = System.Net.WebUtility.HtmlEncode(TicketsToPick.Text) + TICKETS_UNAVAILABLE_ERROR + _lstBlockDetails.FirstOrDefault().Available;
                     }
                     else if (_lstBlockDetails != null && _lstBlockDetails.Count > 0 && _lstBlockDetails.FirstOrDefault().MaxAllowedPerPlayer < Convert.ToInt16(TicketsToPick.Text))
                     {
