@@ -896,7 +896,7 @@ namespace ATI.Loyalty.WebApp
                         }
                         else
                         {
-                            PickUpTicketsError.Text = TicketsToPick.Text + TICKETS_UNAVAILABLE_ERROR + _lstBlockDetails.FirstOrDefault().MaxAllowedPerPlayer;
+                            PickUpTicketsError.Text = System.Net.WebUtility.HtmlEncode(TicketsToPick.Text) + TICKETS_UNAVAILABLE_ERROR + _lstBlockDetails.FirstOrDefault().MaxAllowedPerPlayer;
                         }
                     }
                     else

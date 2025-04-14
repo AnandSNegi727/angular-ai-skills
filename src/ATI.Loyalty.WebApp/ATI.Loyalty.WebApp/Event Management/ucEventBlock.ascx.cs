@@ -586,7 +586,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
         {
             try
             {
-                string currentPageFileName = new FileInfo(this.Request.Url.LocalPath).Name;
+                string currentPageFileName = Path.GetFileName(this.Request.Url.LocalPath);
                 if (currentPageFileName == "EVTManageEventsEdit.aspx")
                 {
                     var award = (EVTManageEventsEdit)this.Page;

@@ -13,6 +13,7 @@ using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.CommonBase;
+using System.Net;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -365,7 +366,7 @@ namespace ATI.Loyalty.WebApp
 
 						if (dsOfferDetails.Tables[0].Rows[0]["IsExpired"].ToString() == "True")
 						{
-							lblMessage.Text = String.Format("Offer: {0} has been expired", txtOfferName.Text);
+							lblMessage.Text = String.Format("Offer: {0} has been expired", WebUtility.HtmlEncode(txtOfferName.Text));
 						}
 
 						var objP = dsOfferDetails.Tables[0].Rows[0]["Properties"] == DBNull.Value ? string.Empty : Convert.ToString(dsOfferDetails.Tables[0].Rows[0]["Properties"]);
