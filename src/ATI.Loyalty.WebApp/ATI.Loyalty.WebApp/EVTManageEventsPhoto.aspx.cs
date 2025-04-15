@@ -13,6 +13,7 @@ using System.Text;
 using Infragistics.Web.UI.GridControls;
 using System.IO;
 using System.Collections.Generic;
+using System.Net;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -376,7 +377,7 @@ namespace ATI.Loyalty.WebApp
             PhotoId =Convert.ToInt64(eventPhoto.EventPhotoId);
             hdnFileName.Value = eventPhoto.FileName.ToString();
             ImgPhoto = eventPhoto.PhotoImage;
-            lblfileName.Text = txtName.Text;
+            lblfileName.Text = WebUtility.HtmlEncode(txtName.Text);
 
         }
         private void ClearControls()

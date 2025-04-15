@@ -22,6 +22,7 @@ using ATI.Loyalty.WebApp.Common;
 using System.Collections.Concurrent;
 using System.Threading.Tasks;
 using System.Diagnostics;
+using System.Net;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -370,7 +371,7 @@ namespace ATI.Loyalty.WebApp
                     Factor = txtFactor.Text.Trim() != "" ? Convert.ToDecimal(txtFactor.Text.Trim()) : 0,
                     Active = Convert.ToBoolean(chkPointName.Checked)
                 };
-                lblPointMultiplier.Text = txtPointName.Text.Trim();
+                lblPointMultiplier.Text = WebUtility.HtmlEncode(txtPointName.Text.Trim());
                 UpdatePanel1.Update();
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divPointMultiplierPopup');", true);
             }

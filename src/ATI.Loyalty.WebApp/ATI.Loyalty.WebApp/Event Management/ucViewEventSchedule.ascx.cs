@@ -196,7 +196,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
 
         protected void btnAddChange_Click(object sender, EventArgs e)
         {
-            string currentPageFileName = new FileInfo(this.Request.Url.LocalPath).Name;
+            string currentPageFileName = Path.GetFileName(this.Request.Url.LocalPath);
             if (currentPageFileName == "EVTEventScheduleSummary.aspx")
             {
                 var eventSchedule = (EVTEventScheduleSummary)this.Page;
@@ -308,7 +308,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
 
         protected void btnAddEvent_Click(object sender, EventArgs e)
         {
-            string currentPageFileName = new FileInfo(this.Request.Url.LocalPath).Name;
+            string currentPageFileName = Path.GetFileName(this.Request.Url.LocalPath);
             if (currentPageFileName == "EVTEventScheduleSummary.aspx")
             {
                 var eventSchedule = (EVTEventScheduleSummary)this.Page;
