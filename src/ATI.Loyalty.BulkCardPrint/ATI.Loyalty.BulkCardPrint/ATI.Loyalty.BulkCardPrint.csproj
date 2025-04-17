@@ -53,7 +53,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.3.0.0-5\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.CardPrinter, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.CardPrinter.1.0.0-7-Daily\lib\net462\ATI.Loyalty.Common.CardPrinter.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.CardPrinter.1.0.0-8-Daily\lib\net462\ATI.Loyalty.Common.CardPrinter.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.3.0.0-5\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
