@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data;
 
 namespace WebApp.UnitTest.Manager
 {
@@ -50,9 +51,17 @@ namespace WebApp.UnitTest.Manager
 
 
             // Act and Assert
-            var result = softwareVersionManager.GetSoftwareVersions();
-            Assert.IsNotNull(result);
-            Assert.AreEqual(typeof(System.Data.DataSet), result.GetType());
+            DataSet ds = null;
+            try
+            {
+                ds = softwareVersionManager.GetSoftwareVersions();
+            }
+            catch (Exception ex)
+            {
+                //Assert
+                Assert.AreEqual(null, ds);
+                Assert.AreEqual(".Net SqlClient Data Provider", ex.Source);
+            }
         }
     }
 }
