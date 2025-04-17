@@ -1278,7 +1278,6 @@ namespace ATI.Loyalty.WebApp
                     var idToken = idTokenClaim.Value;
                     var handler = new JwtSecurityTokenHandler();
                     var token = handler.ReadJwtToken(idToken);
-                    CacheHelper.CacheManager.Set(AppConstants.IDToken_key, idToken, shouldExpire: true);
                 }
 
                 var domain = result.Identity.Claims.Where(x => x.Type == "domain_name").FirstOrDefault()?.Value;
