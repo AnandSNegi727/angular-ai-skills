@@ -63,8 +63,6 @@ import { environment } from 'src/environments/environment';
 import { PermissionDialogComponent } from './shared-components/permission-dialog/permission-dialog.component';
 import { RewardRuleListComponent } from './components/rewardRuleList/rewardRuleList.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { NgxMatDatetimePickerModule, NgxMatTimepickerModule, NgxMatNativeDateModule } from '@angular-material-components/datetime-picker';
-import { NgxMatMomentModule } from '@angular-material-components/moment-adapter';
 import { ATDatePickerModule } from '@aristocrat/components/atoms/date-picker'
 import { ATCheckboxModule } from '@aristocrat/components/atoms/checkbox'
 import { RewardruleformComponent } from './components/rewardruleform/rewardruleform.component';
@@ -121,12 +119,8 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     MatMenuModule,
     MatDialogModule,
     ATDatePickerModule,
-    NgxMatMomentModule,
     ReactiveFormsModule,
     ATCheckboxModule,
-    NgxMatTimepickerModule,
-    NgxMatDatetimePickerModule,
-    NgxMatNativeDateModule,
     AuthModule.forRoot({
       settings: environment.OIDC_CLIENT_SETTINGS,
       appName: environment.appName,
