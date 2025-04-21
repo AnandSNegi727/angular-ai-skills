@@ -14,7 +14,6 @@
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
             "allowedCommonJsDependencies": [
-              "moment",
               "exceljs",
               "file-saver",
               "oidc-client"
@@ -54,7 +53,7 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "3.5mb",
+                  "maximumWarning": "3mb",
                   "maximumError": "5mb"
                 },
                 {
