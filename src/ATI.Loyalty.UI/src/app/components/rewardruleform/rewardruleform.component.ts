@@ -6,12 +6,13 @@ import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dr
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { IDatePickerConfig } from '@aristocrat/components/atoms/date-picker';
 import { DatePipe } from '@angular/common';
-import { ActivationSchedule, Properties, RewardRule, RewardRuleRestriction, RewardruleService, Single } from '../../services/rewardrule.service';
+import { ActivationSchedule, Properties, RewardRule, RewardRuleRestriction, Single } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { SnackbarService } from '@aristocrat/components/services/snackbar';
 import { Configuiconstant } from '../../shared/constants/Configuiconstant';
 import { NavigationEnd, Router } from '@angular/router';
+import { RewardruleService } from '../../services/rewardrule.service';
 
 @Component({
   selector: 'app-rewardruleform',
@@ -24,7 +25,7 @@ export class RewardruleformComponent implements OnInit {
   snackbarConfig = {
     type: "success",
     message: "Reward rule created successfully !!!",
-    buttonText: "Savita",
+    buttonText: "",
     hideAfter: 4000,
   };
   errorSnackbarConfig = {
@@ -33,7 +34,7 @@ export class RewardruleformComponent implements OnInit {
     buttonText: "",
     hideAfter: 4000,
   };
-  propertyProfiles$: Observable<Single[]>;
+  propertyProfiles: Observable<Single[]>;
   weekdaysBetween: string[];
   isAllSelected: boolean = false;
   isAddDayWiseSchedule: boolean = false;
@@ -98,7 +99,7 @@ export class RewardruleformComponent implements OnInit {
   visibleRestrictionRows: boolean[] = [true, false, false, false, false, false, false, false, false, false];
   enabledDays: string[] = [];
   buildRulePermission: boolean;
-  constructor(private renderer: Renderer2, private router: Router, private snackbar: SnackbarService, private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper, public authService: AuthService) {
+  constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper, public authService: AuthService) {
   }
 
   ngOnInit() {
@@ -624,7 +625,7 @@ export class RewardruleformComponent implements OnInit {
 
   getProperties() {
     let urlname: string = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyinfo`;
-    this.propertyProfiles$ = this.rewardRuleService.GetAllProperty(urlname).pipe(
+    this.propertyProfiles = this.rewardRuleService.GetAllProperty(urlname).pipe(
       map((res: Properties) => {
         const first = res;
         return first?.result?.single ?? [];
@@ -633,7 +634,7 @@ export class RewardruleformComponent implements OnInit {
         return of([]);
       })
     );
-    this.propertyProfiles$.forEach(x => {
+    this.propertyProfiles.forEach(x => {
       x.forEach(y => {
         this.dropdownConfig.list?.push({ label: y.propertyProfile.propertyName, value: y.propertyProfile.propertyName });
       })
