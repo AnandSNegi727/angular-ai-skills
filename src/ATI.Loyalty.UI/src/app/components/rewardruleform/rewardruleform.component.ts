@@ -60,7 +60,7 @@ export class RewardruleformComponent implements OnInit {
       viewValue: "label",
       value: "value"
     },
-    "list": []
+    list: []
   }
   rewardRuleStartDtConfig: IDatePickerConfig = {
     id: "datepicker",
