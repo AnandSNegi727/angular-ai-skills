@@ -62,6 +62,11 @@ import { InitializerService } from './services/initializer.service';
 import { environment } from 'src/environments/environment';
 import { PermissionDialogComponent } from './shared-components/permission-dialog/permission-dialog.component';
 import { RewardRuleListComponent } from './components/rewardRuleList/rewardRuleList.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { ATDatePickerModule } from '@aristocrat/components/atoms/date-picker'
+import { ATCheckboxModule } from '@aristocrat/components/atoms/checkbox'
+import { RewardruleformComponent } from './components/rewardruleform/rewardruleform.component';
+
 
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
@@ -79,7 +84,8 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     CheckboxListComponent,
     CompslipComponent,
     PermissionDialogComponent,
-    RewardRuleListComponent
+    RewardRuleListComponent,
+    RewardruleformComponent
   ],
   imports: [CommonModule,
     ATModalDialogModule,
@@ -112,6 +118,9 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     MatInputModule,
     MatMenuModule,
     MatDialogModule,
+    ATDatePickerModule,
+    ReactiveFormsModule,
+    ATCheckboxModule,
     AuthModule.forRoot({
       settings: environment.OIDC_CLIENT_SETTINGS,
       appName: environment.appName,

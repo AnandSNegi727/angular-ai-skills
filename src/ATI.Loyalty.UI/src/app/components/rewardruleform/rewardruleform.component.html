@@ -1,0 +1,707 @@
+<div class="page-container">
+  <h3 class="section-title">Overview & Schedule</h3>
+  <form [formGroup]="rewardRuleOverviewForm">
+
+    <div class="container">
+      <div class="form-section">
+        <div class="row g-3">
+          <div class="col-md-5">
+            <label class="form-label control-label">Rule Name</label>
+            <at-input-field [config]="inputConfig"></at-input-field>
+            <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('ruleName')?.touched && rewardRuleOverviewForm.get('ruleName')?.hasError('required')">
+              Rule Name is required.
+            </div>
+            <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('ruleName')?.touched && rewardRuleOverviewForm.get('ruleName')?.hasError('maxlength')">
+              Rule Name exceeds the maximum allowed length of 150 characters.
+            </div>
+          </div>
+          <div class="col-md-5">
+            <label class="form-label control-label">Properties</label>
+            <at-dropdown [config]="dropdownConfig" (handleEvents)="getCorprops($event)"></at-dropdown>
+            <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('corprop')?.value?.length == 0 && (rewardRuleOverviewForm.get('corprop')?.dirty || rewardRuleOverviewForm.get('corprop')?.touched)">
+              Property Name is required.
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 mt-2">
+          <div class="col-md-3">
+            <label class="form-label control-label">Start Date & Time</label>
+            <at-date-picker [config]="rewardRuleStartDtConfig" (handleDateChangeEvent)="setRewardRuleStartDate($event)"></at-date-picker>
+          </div>
+          <div class="col-md-2 ml-4">
+            <label class="form-label">&nbsp;</label>
+            <input type="time" class="form-control" formControlName="rewardRuleStartTime" [class.is-invalid]="rewardRuleOverviewForm.get('rewardRuleStartTime')?.invalid && (rewardRuleOverviewForm.get('rewardRuleStartTime')?.dirty || rewardRuleOverviewForm.get('rewardRuleStartTime')?.touched)">
+            <div class="invalid-feedback">
+              Reward Rule Start Time is required.
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label control-label">End Date & Time</label>
+            <at-date-picker [config]="rewardRuleEndDtConfig" (handleDateChangeEvent)="setRewardRuleEndDate($event)"></at-date-picker>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">&nbsp;</label>
+            <input [class.is-invalid]="rewardRuleOverviewForm.get('rewardRuleEndTime')?.invalid && (rewardRuleOverviewForm.get('rewardRuleEndTime')?.dirty || rewardRuleOverviewForm.get('rewardRuleEndTime')?.touched)" type="time" class="form-control" formControlName="rewardRuleEndTime">
+            <div class="invalid-feedback">
+              Reward Rule End Time is required.
+            </div>
+          </div>
+        </div>
+        <div class="error-msg" *ngIf="rewardRuleOverviewForm.errors?.['dateRangeInvalid'] && rewardRuleOverviewForm.touched">
+          Reward Rule Start Date Time must be lesser than Reward Rule End Date Time.
+        </div>
+        <div class="row g-3 mt-2">
+          <label class="form-label">Active Days</label>
+          <div class="error-msg" *ngIf="activationSchedule?.errors?.['noDayActive'] && activationSchedule?.touched">
+            At least one active day must be selected within selected date range.
+          </div>
+          <div class="button-container">
+            <at-button *ngFor="let day of getWeekdays(); let i = index" [isDisabled]="activationSchedule.controls[i].get('isDisable')?.value"
+                       type="raised" color="primary" [ngClass]="activationSchedule.controls[i].get('isActive')?.value ? 'selected' : 'unSelected'"
+                       size="small" (handleClick)="toggleDayActive(i)">
+              {{ day }}
+            </at-button>
+            <at-checkbox [disabled]="disableSelectAllCheckbox" [checked]="isAllSelected" [label]="checkboxLabel" [indeterminate]="false" (checkboxChange)="selectAll($event)"></at-checkbox>
+          </div>
+        </div>
+        <div class="row g-3 mt-2">
+          <at-checkbox [disabled]="false" [label]="scheduleLabel" [checked]="isAddDayWiseSchedule" [indeterminate]="false" (checkboxChange)="addDayWiseSchedule($event)"></at-checkbox>
+
+          <div formArrayName="activationSchedule">
+            <div *ngFor="let schedule of activationSchedule.controls; let i=index">
+              <div [formGroupName]="i" *ngIf="schedule.get('isActive')?.value && isAddDayWiseSchedule">
+                <div class="scheduler-grid mt-2">
+                  <div class="scheduler-item">
+                    <label class="scheduler-label">{{ schedule.get('day')?.value }}</label>
+                  </div>
+                  <div class="time-picker">
+                    <label class="time-label control-label">Start Time</label>
+                    <input [class.is-invalid]="(schedule.get('startTime')?.invalid || schedule.errors?.['timeRangeInvalid']) && (schedule.get('startTime')?.dirty || schedule.get('startTime')?.touched)" type="time" formControlName="startTime" class="form-control" />
+                    <div class="invalid-feedback" *ngIf="schedule.get('startTime')?.touched &&schedule.get('startTime')?.hasError('required')">
+                      Start Time is required.
+                    </div>
+                  </div>
+                  <div class="time-picker">
+                    <label class="time-label control-label">End Time</label>
+                    <input [class.is-invalid]="(schedule.get('endTime')?.invalid || schedule.errors?.['timeRangeInvalid']) && (schedule.get('endTime')?.dirty || schedule.get('endTime')?.touched)" type="time" formControlName="endTime" class="form-control" />
+                    <div class="invalid-feedback" *ngIf="schedule.get('endTime')?.touched &&schedule.get('startTime')?.hasError('required')">
+                      End Time is required.
+                    </div>
+                  </div>
+                </div>
+                <div class="error-msg" *ngIf="schedule.errors?.['timeRangeInvalid'] && schedule.touched">
+                  Activation Schedule Start Time must be lesser than Activation Schedule End Time.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    <div class="container mt-4">
+      <div class="form-section">
+        <at-checkbox [disabled]="false" [label]="restrictLabel" [indeterminate]="false" (checkboxChange)="addBlackoutDays($event)"></at-checkbox>
+        <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('rewardRuleRestrictions')?.errors?.['overlap']" style="margin-top: 10px;">
+          There should not be Overlapping between Reward Rule Restriction Dates.
+        </div>
+        <div formArrayName="rewardRuleRestrictions" *ngIf="isAddRestriction">
+          <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[0]" [formGroupName]="0">
+            <div class="col-md-3">
+              <label class="form-label control-label">Start Date & Time Restriction</label>
+              <at-date-picker [config]="restriction1StartDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 0, 'restrictionStartDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2 ml-4">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[0].get('restrictionStartTime')?.invalid && (rewardRuleRestrictions.controls[0].get('restrictionStartTime')?.dirty || rewardRuleRestrictions.controls[0].get('restrictionStartTime')?.touched)" type="time" class="form-control" formControlName="restrictionStartTime">
+              <div class="invalid-feedback">
+                Restriction Start Time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label control-label" control-label>End Date & Time Restriction</label>
+              <at-date-picker [config]="restriction1EndDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 0, 'restrictionEndDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[0].get('restrictionEndTime')?.invalid && (rewardRuleRestrictions.controls[0].get('restrictionEndTime')?.dirty || rewardRuleRestrictions.controls[0].get('restrictionEndTime')?.touched)" type="time" class="form-control" formControlName="restrictionEndTime">
+              <div class="invalid-feedback">
+                Restriction End Time is required.
+              </div>
+            </div>
+            <div class="col-md-2">
+              <div class="d-flex justify-content-center gap-3">
+                <at-button type="icon"
+                           ariaLabel="Remove"
+                           color="red"
+                           size="large"
+                           [isDanger]="true"
+                           [isDisabled]="activeRowCount <= 1"
+                           (handleClick)="removeRestriction(0)">
+                  <mat-icon>delete</mat-icon>
+                </at-button>
+
+                <at-button *ngIf="lastVisibleRowIndex === 0"
+                           type="icon"
+                           ariaLabel="Add"
+                           color="primary"
+                           size="large"
+                           (handleClick)="addRestriction()">
+                  <mat-icon>add_circle_outline</mat-icon>
+                </at-button>
+              </div>
+            </div>
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[0].errors?.['resdateRangeInvalid'] && rewardRuleRestrictions.controls[0].touched">
+            Restriction Start Date Time must be lesser than Restriction End Date Time.
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[0].errors?.['outOfRange'] && rewardRuleRestrictions.controls[0].touched">
+            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+          </div>
+          <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[1]" [formGroupName]="1">
+            <div class="col-md-3">
+              <label class="form-label control-label">Start Date & Time Restriction</label>
+              <at-date-picker [config]="restriction2StartDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 1, 'restrictionStartDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2 ml-4">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[1].get('restrictionStartTime')?.invalid && (rewardRuleRestrictions.controls[1].get('restrictionStartTime')?.dirty || rewardRuleRestrictions.controls[1].get('restrictionStartTime')?.touched)" type="time" class="form-control" formControlName="restrictionStartTime">
+              <div class="invalid-feedback">
+                Restriction Start Time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label control-label">End Date & Time Restriction</label>
+              <at-date-picker [config]="restriction2EndDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 1, 'restrictionEndDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[1].get('restrictionEndTime')?.invalid && (rewardRuleRestrictions.controls[1].get('restrictionEndTime')?.dirty || rewardRuleRestrictions.controls[1].get('restrictionEndTime')?.touched)" type="time" class="form-control" formControlName="restrictionEndTime">
+              <div class="invalid-feedback">
+                Restriction End Time is required.
+              </div>
+            </div>
+            <div class="col-md-2">
+              <div class="d-flex justify-content-center gap-3">
+                <at-button type="icon"
+                           ariaLabel="Remove"
+                           color="red"
+                           size="large"
+                           [isDanger]="true"
+                           [isDisabled]="activeRowCount <= 1"
+                           (handleClick)="removeRestriction(1)">
+                  <mat-icon>delete</mat-icon>
+                </at-button>
+
+                <at-button *ngIf="lastVisibleRowIndex === 1"
+                           type="icon"
+                           ariaLabel="Add"
+                           color="primary"
+                           size="large"
+                           (handleClick)="addRestriction()">
+                  <mat-icon>add_circle_outline</mat-icon>
+                </at-button>
+              </div>
+            </div>
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[1].errors?.['resdateRangeInvalid'] && rewardRuleRestrictions.controls[1].touched">
+            Restriction Start Date Time must be lesser than Restriction End Date Time.
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[1].errors?.['outOfRange'] && rewardRuleRestrictions.controls[1].touched">
+            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+          </div>
+          <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[2]" [formGroupName]="2">
+            <div class="col-md-3">
+              <label class="form-label control-label">Start Date & Time Restriction</label>
+              <at-date-picker [config]="restriction3StartDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 2, 'restrictionStartDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2 ml-4">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[2].get('restrictionStartTime')?.invalid && (rewardRuleRestrictions.controls[2].get('restrictionStartTime')?.dirty || rewardRuleRestrictions.controls[2].get('restrictionStartTime')?.touched)" type="time" class="form-control" formControlName="restrictionStartTime">
+              <div class="invalid-feedback">
+                Restriction Start Time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label control-label">End Date & Time Restriction</label>
+              <at-date-picker [config]="restriction3EndDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 2, 'restrictionEndDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[2].get('restrictionEndTime')?.invalid && (rewardRuleRestrictions.controls[2].get('restrictionEndTime')?.dirty || rewardRuleRestrictions.controls[2].get('restrictionEndTime')?.touched)" type="time" class="form-control" formControlName="restrictionEndTime">
+              <div class="invalid-feedback">
+                Restriction End Time is required.
+              </div>
+            </div>
+            <div class="col-md-2">
+              <div class="d-flex justify-content-center gap-3">
+                <at-button type="icon"
+                           ariaLabel="Remove"
+                           color="red"
+                           size="large"
+                           [isDanger]="true"
+                           [isDisabled]="activeRowCount <= 1"
+                           (handleClick)="removeRestriction(2)">
+                  <mat-icon>delete</mat-icon>
+                </at-button>
+
+                <at-button *ngIf="lastVisibleRowIndex === 2"
+                           type="icon"
+                           ariaLabel="Add"
+                           color="primary"
+                           size="large"
+                           (handleClick)="addRestriction()">
+                  <mat-icon>add_circle_outline</mat-icon>
+                </at-button>
+              </div>
+            </div>
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[2].errors?.['resdateRangeInvalid'] && rewardRuleRestrictions.controls[2].touched">
+            Restriction Start Date Time must be lesser than Restriction End Date Time.
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[2].errors?.['outOfRange'] && rewardRuleRestrictions.controls[2].touched">
+            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+          </div>
+          <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[3]" [formGroupName]="3">
+            <div class="col-md-3">
+              <label class="form-label control-label">Start Date & Time Restriction</label>
+              <at-date-picker [config]="restriction4StartDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 3, 'restrictionStartDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2 ml-4">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[3].get('restrictionStartTime')?.invalid && (rewardRuleRestrictions.controls[3].get('restrictionStartTime')?.dirty || rewardRuleRestrictions.controls[3].get('restrictionStartTime')?.touched)" type="time" class="form-control" formControlName="restrictionStartTime">
+              <div class="invalid-feedback">
+                Restriction Start Time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label control-label">End Date & Time Restriction</label>
+              <at-date-picker [config]="restriction4EndDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 3, 'restrictionEndDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[3].get('restrictionEndTime')?.invalid && (rewardRuleRestrictions.controls[3].get('restrictionEndTime')?.dirty || rewardRuleRestrictions.controls[3].get('restrictionEndTime')?.touched)" type="time" class="form-control" formControlName="restrictionEndTime">
+              <div class="invalid-feedback">
+                Restriction End Time is required.
+              </div>
+            </div>
+            <div class="col-md-2">
+              <div class="d-flex justify-content-center gap-3">
+                <at-button type="icon"
+                           ariaLabel="Remove"
+                           color="red"
+                           size="large"
+                           [isDanger]="true"
+                           [isDisabled]="activeRowCount <= 1"
+                           (handleClick)="removeRestriction(3)">
+                  <mat-icon>delete</mat-icon>
+                </at-button>
+
+                <at-button *ngIf="lastVisibleRowIndex === 3"
+                           type="icon"
+                           ariaLabel="Add"
+                           color="primary"
+                           size="large"
+                           (handleClick)="addRestriction()">
+                  <mat-icon>add_circle_outline</mat-icon>
+                </at-button>
+              </div>
+            </div>
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[3].errors?.['resdateRangeInvalid'] && rewardRuleRestrictions.controls[3].touched">
+            Restriction Start Date Time must be lesser than Restriction End Date Time.
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[3].errors?.['outOfRange'] && rewardRuleRestrictions.controls[3].touched">
+            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+          </div>
+          <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[4]" [formGroupName]="4">
+            <div class="col-md-3">
+              <label class="form-label control-label">Start Date & Time Restriction</label>
+              <at-date-picker [config]="restriction5StartDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 4, 'restrictionStartDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2 ml-4">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[4].get('restrictionStartTime')?.invalid && (rewardRuleRestrictions.controls[4].get('restrictionStartTime')?.dirty || rewardRuleRestrictions.controls[4].get('restrictionStartTime')?.touched)" type="time" class="form-control" formControlName="restrictionStartTime">
+              <div class="invalid-feedback">
+                Restriction Start Time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label control-label">End Date & Time Restriction</label>
+              <at-date-picker [config]="restriction5EndDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 4, 'restrictionEndDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[4].get('restrictionEndTime')?.invalid && (rewardRuleRestrictions.controls[4].get('restrictionEndTime')?.dirty || rewardRuleRestrictions.controls[4].get('restrictionEndTime')?.touched)" type="time" class="form-control" formControlName="restrictionEndTime">
+              <div class="invalid-feedback">
+                Restriction End Time is required.
+              </div>
+            </div>
+            <div class="col-md-2">
+              <div class="d-flex justify-content-center gap-3">
+                <at-button type="icon"
+                           ariaLabel="Remove"
+                           color="red"
+                           size="large"
+                           [isDanger]="true"
+                           [isDisabled]="activeRowCount <= 1"
+                           (handleClick)="removeRestriction(4)">
+                  <mat-icon>delete</mat-icon>
+                </at-button>
+
+                <at-button *ngIf="lastVisibleRowIndex === 4"
+                           type="icon"
+                           ariaLabel="Add"
+                           color="primary"
+                           size="large"
+                           (handleClick)="addRestriction()">
+                  <mat-icon>add_circle_outline</mat-icon>
+                </at-button>
+              </div>
+            </div>
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[4].errors?.['resdateRangeInvalid'] && rewardRuleRestrictions.controls[4].touched">
+            Restriction Start Date Time must be lesser than Restriction End Date Time.
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[4].errors?.['outOfRange'] && rewardRuleRestrictions.controls[4].touched">
+            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+          </div>
+          <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[5]" [formGroupName]="5">
+            <div class="col-md-3">
+              <label class="form-label control-label">Start Date & Time Restriction</label>
+              <at-date-picker [config]="restriction6StartDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 5, 'restrictionStartDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2 ml-4">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[5].get('restrictionStartTime')?.invalid && (rewardRuleRestrictions.controls[5].get('restrictionStartTime')?.dirty || rewardRuleRestrictions.controls[5].get('restrictionStartTime')?.touched)" type="time" class="form-control" formControlName="restrictionStartTime">
+              <div class="invalid-feedback">
+                Restriction Start Time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label control-label">End Date & Time Restriction</label>
+              <at-date-picker [config]="restriction6EndDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 5, 'restrictionEndDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[5].get('restrictionEndTime')?.invalid && (rewardRuleRestrictions.controls[5].get('restrictionEndTime')?.dirty || rewardRuleRestrictions.controls[5].get('restrictionEndTime')?.touched)" type="time" class="form-control" formControlName="restrictionEndTime">
+              <div class="invalid-feedback">
+                Restriction End Time is required.
+              </div>
+            </div>
+            <div class="col-md-2">
+              <div class="d-flex justify-content-center gap-3">
+                <at-button type="icon"
+                           ariaLabel="Remove"
+                           color="red"
+                           size="large"
+                           [isDanger]="true"
+                           [isDisabled]="activeRowCount <= 1"
+                           (handleClick)="removeRestriction(5)">
+                  <mat-icon>delete</mat-icon>
+                </at-button>
+
+                <at-button *ngIf="lastVisibleRowIndex === 5"
+                           type="icon"
+                           ariaLabel="Add"
+                           color="primary"
+                           size="large"
+                           (handleClick)="addRestriction()">
+                  <mat-icon>add_circle_outline</mat-icon>
+                </at-button>
+              </div>
+            </div>
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[5].errors?.['resdateRangeInvalid'] && rewardRuleRestrictions.controls[5].touched">
+            Restriction Start Date Time must be lesser than Restriction End Date Time.
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[5].errors?.['outOfRange'] && rewardRuleRestrictions.controls[5].touched">
+            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+          </div>
+          <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[6]" [formGroupName]="6">
+            <div class="col-md-3">
+              <label class="form-label control-label">Start Date & Time Restriction</label>
+              <at-date-picker [config]="restriction7StartDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 6, 'restrictionStartDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2 ml-4">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[6].get('restrictionStartTime')?.invalid && (rewardRuleRestrictions.controls[6].get('restrictionStartTime')?.dirty || rewardRuleRestrictions.controls[6].get('restrictionStartTime')?.touched)" type="time" class="form-control" formControlName="restrictionStartTime">
+              <div class="invalid-feedback">
+                Restriction Start Time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label control-label">End Date & Time Restriction</label>
+              <at-date-picker [config]="restriction7EndDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 6, 'restrictionEndDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[6].get('restrictionEndTime')?.invalid && (rewardRuleRestrictions.controls[6].get('restrictionEndTime')?.dirty || rewardRuleRestrictions.controls[6].get('restrictionEndTime')?.touched)" type="time" class="form-control" formControlName="restrictionEndTime">
+              <div class="invalid-feedback">
+                Restriction End Time is required.
+              </div>
+            </div>
+            <div class="col-md-2">
+              <div class="d-flex justify-content-center gap-3">
+                <at-button type="icon"
+                           ariaLabel="Remove"
+                           color="red"
+                           size="large"
+                           [isDanger]="true"
+                           [isDisabled]="activeRowCount <= 1"
+                           (handleClick)="removeRestriction(6)">
+                  <mat-icon>delete</mat-icon>
+                </at-button>
+
+                <at-button *ngIf="lastVisibleRowIndex === 6"
+                           type="icon"
+                           ariaLabel="Add"
+                           color="primary"
+                           size="large"
+                           (handleClick)="addRestriction()">
+                  <mat-icon>add_circle_outline</mat-icon>
+                </at-button>
+              </div>
+            </div>
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[6].errors?.['resdateRangeInvalid'] && rewardRuleRestrictions.controls[6].touched">
+            Restriction Start Date Time must be lesser than Restriction End Date Time.
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[6].errors?.['outOfRange'] && rewardRuleRestrictions.controls[6].touched">
+            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+          </div>
+          <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[7]" [formGroupName]="7">
+            <div class="col-md-3">
+              <label class="form-label control-label">Start Date & Time Restriction</label>
+              <at-date-picker [config]="restriction8StartDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 7, 'restrictionStartDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2 ml-4">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[7].get('restrictionStartTime')?.invalid && (rewardRuleRestrictions.controls[7].get('restrictionStartTime')?.dirty || rewardRuleRestrictions.controls[7].get('restrictionStartTime')?.touched)" type="time" class="form-control" formControlName="restrictionStartTime">
+              <div class="invalid-feedback">
+                Restriction Start Time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label control-label">End Date & Time Restriction</label>
+              <at-date-picker [config]="restriction8EndDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 7, 'restrictionEndDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[7].get('restrictionEndTime')?.invalid && (rewardRuleRestrictions.controls[7].get('restrictionEndTime')?.dirty || rewardRuleRestrictions.controls[7].get('restrictionEndTime')?.touched)" type="time" class="form-control" formControlName="restrictionEndTime">
+              <div class="invalid-feedback">
+                Restriction End Time is required.
+              </div>
+            </div>
+            <div class="col-md-2">
+              <div class="d-flex justify-content-center gap-3">
+                <at-button type="icon"
+                           ariaLabel="Remove"
+                           color="red"
+                           size="large"
+                           [isDanger]="true"
+                           [isDisabled]="activeRowCount <= 1"
+                           (handleClick)="removeRestriction(7)">
+                  <mat-icon>delete</mat-icon>
+                </at-button>
+
+                <at-button *ngIf="lastVisibleRowIndex === 7"
+                           type="icon"
+                           ariaLabel="Add"
+                           color="primary"
+                           size="large"
+                           (handleClick)="addRestriction()">
+                  <mat-icon>add_circle_outline</mat-icon>
+                </at-button>
+              </div>
+            </div>
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[7].errors?.['resdateRangeInvalid'] && rewardRuleRestrictions.controls[7].touched">
+            Restriction Start Date Time must be lesser than Restriction End Date Time.
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[7].errors?.['outOfRange'] && rewardRuleRestrictions.controls[7].touched">
+            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+          </div>
+          <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[8]" [formGroupName]="8">
+            <div class="col-md-3">
+              <label class="form-label control-label">Start Date & Time Restriction</label>
+              <at-date-picker [config]="restriction9StartDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 8, 'restrictionStartDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2 ml-4">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[8].get('restrictionStartTime')?.invalid && (rewardRuleRestrictions.controls[8].get('restrictionStartTime')?.dirty || rewardRuleRestrictions.controls[8].get('restrictionStartTime')?.touched)" type="time" class="form-control" formControlName="restrictionStartTime">
+              <div class="invalid-feedback">
+                Restriction Start Time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label control-label">End Date & Time Restriction</label>
+              <at-date-picker [config]="restriction9EndDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 8, 'restrictionEndDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[8].get('restrictionEndTime')?.invalid && (rewardRuleRestrictions.controls[8].get('restrictionEndTime')?.dirty || rewardRuleRestrictions.controls[8].get('restrictionEndTime')?.touched)" type="time" class="form-control" formControlName="restrictionEndTime">
+              <div class="invalid-feedback">
+                Restriction End Time is required.
+              </div>
+            </div>
+            <div class="col-md-2">
+              <div class="d-flex justify-content-center gap-3">
+                <at-button type="icon"
+                           ariaLabel="Remove"
+                           color="red"
+                           size="large"
+                           [isDanger]="true"
+                           [isDisabled]="activeRowCount <= 1"
+                           (handleClick)="removeRestriction(8)">
+                  <mat-icon>delete</mat-icon>
+                </at-button>
+
+                <at-button *ngIf="lastVisibleRowIndex === 8"
+                           type="icon"
+                           ariaLabel="Add"
+                           color="primary"
+                           size="large"
+                           (handleClick)="addRestriction()">
+                  <mat-icon>add_circle_outline</mat-icon>
+                </at-button>
+              </div>
+            </div>
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[8].errors?.['resdateRangeInvalid'] && rewardRuleRestrictions.controls[8].touched">
+            Restriction Start Date Time must be lesser than Restriction End Date Time.
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[8].errors?.['outOfRange'] && rewardRuleRestrictions.controls[8].touched">
+            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+          </div>
+          <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[9]" [formGroupName]="9">
+            <div class="col-md-3">
+              <label class="form-label control-label">Start Date & Time Restriction</label>
+              <at-date-picker [config]="restriction10StartDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 9, 'restrictionStartDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2 ml-4">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[9].get('restrictionStartTime')?.invalid && (rewardRuleRestrictions.controls[9].get('restrictionStartTime')?.dirty || rewardRuleRestrictions.controls[9].get('restrictionStartTime')?.touched)" type="time" class="form-control" formControlName="restrictionStartTime">
+              <div class="invalid-feedback">
+                Restriction Start Time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label control-label">End Date & Time Restriction</label>
+              <at-date-picker [config]="restriction10EndDtConfig"
+                              (handleDateChangeEvent)="onDateChange($event, 9, 'restrictionEndDateTime')">
+              </at-date-picker>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">&nbsp;</label>
+              <input [class.is-invalid]="rewardRuleRestrictions.controls[9].get('restrictionEndTime')?.invalid && (rewardRuleRestrictions.controls[9].get('restrictionEndTime')?.dirty || rewardRuleRestrictions.controls[9].get('restrictionEndTime')?.touched)" type="time" class="form-control" formControlName="restrictionEndTime">
+              <div class="invalid-feedback">
+                Restriction End Time is required.
+              </div>
+            </div>
+            <div class="col-md-2">
+              <div class="d-flex justify-content-center gap-3">
+                <at-button type="icon"
+                           ariaLabel="Remove"
+                           color="red"
+                           size="large"
+                           [isDanger]="true"
+                           [isDisabled]="activeRowCount <= 1"
+                           (handleClick)="removeRestriction(9)">
+                  <mat-icon>delete</mat-icon>
+                </at-button>
+
+                <at-button *ngIf="lastVisibleRowIndex === 9"
+                           type="icon"
+                           ariaLabel="Add"
+                           color="primary"
+                           size="large"
+                           [isDisabled]="activeRowCount >= 10"
+                           (handleClick)="addRestriction()">
+                  <mat-icon>add_circle_outline</mat-icon>
+                </at-button>
+              </div>
+            </div>
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[9].errors?.['resdateRangeInvalid'] && rewardRuleRestrictions.controls[9].touched">
+            Restriction Start Date Time must be lesser than Restriction End Date Time.
+          </div>
+          <div class="error-msg" *ngIf="rewardRuleRestrictions.controls[9].errors?.['outOfRange'] && rewardRuleRestrictions.controls[9].touched">
+            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+  </form>
+
+
+
+
+</div>
+<div class="fixed-buttons">
+  <div id="save-snackbar-wrapper">
+    <at-snackbar [config]="snackbarConfig" style="visibility: hidden;"></at-snackbar>
+  </div>
+  <div id="error-snackbar-wrapper">
+    <at-snackbar [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
+  </div>
+  <at-button type="primary" size="small" [routerLink]="'/rewardrulelist'">Cancel</at-button>
+  <at-button type="primary" size="small" (handleClick)="onSubmit()">Save & Next</at-button>
+</div>
+
+<div class="modal-overlay" *ngIf="!buildRulePermission">
+  <div class="modal-content">
+    <button class="close-btn" [routerLink]="'/rewardrulelist'">X</button>
+    <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="lock"></mat-icon>
+
+    <h2 style="font-family: Arial, Helvetica, sans-serif; font-size: large;">Alert</h2>
+    <p style="font-family: Arial, Helvetica, sans-serif; font-size:small;">
+      You do not have permission to create a reward rule.
+    </p>
+    <button class="ok-btn" [routerLink]="'/rewardrulelist'">OK</button>
+  </div>
+</div>
