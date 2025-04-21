@@ -44,35 +44,35 @@ export class RewardruleformComponent implements OnInit {
   scheduleLabel: string = "Add Day wise schedule";
   restrictLabel: string = "Add Restriction period";
   inputConfig: IInputFieldConfig = {
-    "id": "inputField",
-    "size": "large",
-    "disabled": false,
-    "showError": false,
-    "control": new FormControl(),
+    id: "inputField",
+    size: "large",
+    disabled: false,
+    showError: false,
+    control: new FormControl(),
   }
   dropdownConfig: IDropdownConfig = {
-    "suffixIcon": "at-down",
-    "placeholder": "Select",
-    "dropdownControl": new FormControl(),
-    "multiple": true,
-    "showSearch": true,
-    "valueSelector": {
+    suffixIcon: "at-down",
+    placeholder: "Select",
+    dropdownControl: new FormControl(),
+    multiple: true,
+    showSearch: true,
+    valueSelector: {
       viewValue: "label",
       value: "value"
     },
     "list": []
   }
   rewardRuleStartDtConfig: IDatePickerConfig = {
-    "id": "datepicker",
-    "placeholder": "Select Date",
-    "dateFormat": "MM/DD/YYYY",
-    "control": new FormControl()
+    id: "datepicker",
+    placeholder: "Select Date",
+    dateFormat: "MM/DD/YYYY",
+    control: new FormControl()
   }
   rewardRuleEndDtConfig: IDatePickerConfig = {
-    "id": "datepicker",
-    "placeholder": "Select Date",
-    "dateFormat": "MM/DD/YYYY",
-    "control": new FormControl()
+    id: "datepicker",
+    placeholder: "Select Date",
+    dateFormat: "MM/DD/YYYY",
+    control: new FormControl()
   }
   rewardRuleOverviewForm: FormGroup;
   restriction1StartDtConfig: IDatePickerConfig;
