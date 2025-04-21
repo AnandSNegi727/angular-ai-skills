@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
+import { Router } from '@angular/router';
 import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dropdown';
 import { ISearchBarConfig } from '@aristocrat/components/atoms/search-bar';
 import { AuthService } from '@aristocrat/components/auth';
@@ -48,7 +49,7 @@ export class RewardRuleListComponent implements OnInit {
   isVisible: boolean = false;
   buildRulePermission: boolean;
 
-  constructor(public rewardruleHelper: RewardRuleHelper, public authService: AuthService) {
+  constructor(private router: Router, public rewardruleHelper: RewardRuleHelper, public authService: AuthService) {
   }
   ngOnInit() {
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
@@ -65,5 +66,7 @@ export class RewardRuleListComponent implements OnInit {
   unauthorizedpopclose() {
     this.authService.signout()
   }
-
+  createRule() {
+    this.router.navigate(['/rewardruleform']);
+  }
 }

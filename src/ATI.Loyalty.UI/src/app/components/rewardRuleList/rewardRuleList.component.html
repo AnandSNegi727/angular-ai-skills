@@ -10,7 +10,7 @@
     </td>
     <td>
       <at-button style="float: right;" type="primary" id="btnCreateRule" ariaLabel="Default Button" [isDisabled]="!buildRulePermission"
-        color="undefined" size="medium">
+        color="undefined" size="medium" (handleClick)="createRule()">
         Create Rule
       </at-button>
     </td>
