@@ -4,7 +4,12 @@
     justify-content: space-between;
     align-items: center;
     padding: 1px;
-  }  
+  }
+.table-container {
+  justify-content: space-between;
+  align-items: center;
+  padding: 1px;
+}  
   .left-section {
     flex: 1;
   }

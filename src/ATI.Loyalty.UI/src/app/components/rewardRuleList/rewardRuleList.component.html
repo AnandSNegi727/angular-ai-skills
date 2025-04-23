@@ -41,7 +41,11 @@
     </at-button>
   </div>
 </div>
-
+<div class="table-container">
+  <div *ngIf="tableData?.length == 0">No Rule Found</div>
+  <at-table [tableData]="tableData" [columnDefinitions]="columnDefinition" [checkboxRequired]="true">
+  </at-table>
+</div>
 
 
 <div class="modal-overlay" *ngIf="!isVisible">

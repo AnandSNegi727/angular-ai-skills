@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Properties, RewardRule, RewardRuleResponse } from '../models/rewardrule';
+import { Properties, RewardRule, RewardRuleListResponse, RewardRuleResponse } from '../models/rewardrule';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +14,32 @@ export class RewardruleService {
     return this.httpClient.get<Properties>(apiurl);
   }
 
+  GetRewardRules(apiurl: string,filters: { [key: string]: any }, top: number = 0, skip: number = 0) {
+    let params = new HttpParams();
+
+    // Construct $search query
+    const searchParams: string[] = [];
+
+    for (const key in filters) {
+      if (filters[key] !== undefined && filters[key] !== null && filters[key] !== '') {
+        const value = Array.isArray(filters[key]) ? filters[key].join(',') : filters[key];
+        searchParams.push(`${key}=${value}`);
+      }
+    }
+
+    if (searchParams.length) {
+      params = params.set('$search', searchParams.join(','));
+    }
+
+    // Paging params
+    params = params.set('$top', top.toString());
+    params = params.set('$skip', skip.toString());
+
+    return this.httpClient.get<RewardRuleListResponse>(apiurl, { params });
+  }
+
   postRewardRule(apiurl: string, rewardRuleObj: RewardRule): Observable<RewardRuleResponse> {
     return this.httpClient.post<RewardRuleResponse>(`${apiurl}`, rewardRuleObj);
   }
 }
+
