@@ -113,7 +113,6 @@ export class RewardRuleListComponent implements OnInit {
   }
   handleEventofselectlist(dropdowneventdata: IDropdownEvent) {
     this.selectedStatus = dropdowneventdata?.data?.value;
-    console.log("this.selectedStatus:", this.selectedStatus);
     this.getRewardRules(this.selectedStatus);
     //TODO
   }
@@ -153,15 +152,12 @@ export class RewardRuleListComponent implements OnInit {
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
 
     this.rewardRuleService.GetRewardRules(urlname, filters, 100, 0).subscribe(response => {
-      console.log('API response:', response?.result?.single[0]?.right);
       this.tableData = response?.result?.single[0]?.right;
       this.tableData.forEach(item => {
-        /*item.ruleStatus = this.setRuleStatus(item.ruleStatus);*/
         item.startDateTime = this.datePipe.transform(item.startDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
         item.endDateTime = this.datePipe.transform(item.endDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
         item.propertyNames = item.properties.join(", ");
       })
-      console.log("this.tableData:", this.tableData);
     });
 
   }

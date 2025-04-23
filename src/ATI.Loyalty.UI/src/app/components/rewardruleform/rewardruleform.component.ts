@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, Renderer2, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { AuthService } from '@aristocrat/components/auth';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
@@ -9,9 +9,7 @@ import { DatePipe } from '@angular/common';
 import { ActivationSchedule, Properties, PropertySingle, RewardRule, RewardRuleRestriction } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
-import { SnackbarService } from '@aristocrat/components/services/snackbar';
 import { Configuiconstant } from '../../shared/constants/Configuiconstant';
-import { NavigationEnd, Router } from '@angular/router';
 import { RewardruleService } from '../../services/rewardrule.service';
 
 @Component({
@@ -391,8 +389,7 @@ export class RewardruleformComponent implements OnInit {
         this.rewardRuleRestrictions.updateValueAndValidity();
       }
       if (this.rewardRuleOverviewForm.valid) {
-        console.log('valid Form submitted:', this.rewardRuleOverviewForm);
-        //this.saveRewardRule();
+        this.saveRewardRule();
       }
     } else {
       this.rewardRuleOverviewForm.get('ruleName')?.markAsTouched();
@@ -430,7 +427,6 @@ export class RewardruleformComponent implements OnInit {
         this.rewardRuleRestrictions.setValidators([this.dateTimeOverlapValidator.bind(this)]);
         this.rewardRuleRestrictions.updateValueAndValidity();
       }
-      console.log('Invalid Form submitted:', this.rewardRuleOverviewForm);
     }
   }
 
@@ -585,7 +581,6 @@ export class RewardruleformComponent implements OnInit {
     rewardRuleObj.activationSchedule = activationSchedule;
     rewardRuleObj.rewardRuleRestrictions = restrictionSchedule;
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
-    console.log("rewardRuleObj:", rewardRuleObj);
     this.rewardRuleService.postRewardRule(urlname, rewardRuleObj).pipe(
       catchError((error) => {
         return throwError(() => error);
