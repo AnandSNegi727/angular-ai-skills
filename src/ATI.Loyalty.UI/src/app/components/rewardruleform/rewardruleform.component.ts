@@ -40,7 +40,7 @@ export class RewardruleformComponent implements OnInit {
   disableSelectAllCheckbox: boolean = true;
   checkboxLabel: string = "Select All";
   scheduleLabel: string = "Add Day wise schedule";
-  restrictLabel: string = "Add Restriction period";
+  restrictLabel: string = "Add Restriction Period";
   inputConfig: IInputFieldConfig = {
     id: "inputField",
     size: "large",

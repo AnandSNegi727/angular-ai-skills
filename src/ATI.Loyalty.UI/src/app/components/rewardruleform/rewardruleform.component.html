@@ -51,7 +51,7 @@
           Reward Rule Start Date Time must be lesser than Reward Rule End Date Time.
         </div>
         <div class="row g-3 mt-2">
-          <label class="form-label">Active Days</label>
+          <label class="active-form-label control-label">Active Days</label>
           <div class="error-msg" *ngIf="activationSchedule?.errors?.['noDayActive'] && activationSchedule?.touched">
             At least one active day must be selected.
           </div>
@@ -61,16 +61,18 @@
                        size="small" (handleClick)="toggleDayActive(i)">
               {{ day }}
             </at-button>
-            <at-checkbox [checked]="isAllSelected" [label]="checkboxLabel" [indeterminate]="false" (checkboxChange)="selectAll($event)"></at-checkbox>
+            <div class="select-all-checkbox">
+              <at-checkbox [checked]="isAllSelected" [label]="checkboxLabel" [indeterminate]="false" (checkboxChange)="selectAll($event)"></at-checkbox>
+            </div>
           </div>
         </div>
-        <div class="row g-3 mt-2">
+        <div class="row g-3">
           <at-checkbox [disabled]="false" [label]="scheduleLabel" [checked]="isAddDayWiseSchedule" [indeterminate]="false" (checkboxChange)="addDayWiseSchedule($event)"></at-checkbox>
 
-          <div formArrayName="activationSchedule">
+          <div class="day-wise-schedule" formArrayName="activationSchedule">
             <div *ngFor="let schedule of activationSchedule.controls; let i=index">
-              <div [formGroupName]="i" *ngIf="schedule.get('isActive')?.value && isAddDayWiseSchedule">
-                <div class="scheduler-grid mt-2">
+              <div [formGroupName]="i" *ngIf="schedule.get('isActive')?.value && isAddDayWiseSchedule" class="mt-4">
+                <div class="scheduler-grid">
                   <div class="scheduler-item">
                     <label class="scheduler-label">{{ schedule.get('day')?.value }}</label>
                   </div>
