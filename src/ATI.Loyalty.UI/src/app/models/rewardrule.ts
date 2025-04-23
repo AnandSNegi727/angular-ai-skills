@@ -1,141 +1,153 @@
+import { BaseResponse, Extension, IndexedPage } from "./common";
 
 
-export interface Properties {
-  success: boolean
-  correlationId: string
-  errors: Error[]
-  result: Result
+export type RewardRuleListResponse = BaseResponse<RewardRuleListResult>;
+export type Properties = BaseResponse<PropertiesResult>;
+export type RewardRuleResponse = BaseResponse<RewardRuleResult>;
+
+export interface RewardRuleListSearchFilter {
+  ruleName: string;
+  RewardRuleStatusNames: string[];
+  startDate: string;
+  endDate: string
+}
+export interface RewardRuleListResult {
+  modelType: string;
+  single: RewardRuleListSingle[];
+  indexedPage: IndexedPage;
 }
 
-export interface Result {
-  modelType: string
-  single: Single[]
-  indexedPage: any
+export interface RewardRuleListSingle {
+  state: string;
+  right: RewardRuleListRight[];
+  left: any;
 }
 
-export interface Single {
-  propertyProfile: PropertyProfile
-  propertyAddresses: any
-  propertyCapabilities: any
-  propertyDepartments: any
-  propertyJobCodes: any
-  propertyAccounts: any
-  propertyTags: any
-  propertyAttributes: any
-  propertyGeographics: any
-  propertyClubs: any
-  propertyGroups: any
-  propertyCompLocs: any
-  propertyCompItems: any
-  propertyCompPurposes: any
-  propertyAreas: any
-  propertyZones: any
-  propertySections: any
-  propertyGames: any
-  propertyThemes: any
-  propertyPaytables: any
-  propertyMultiGroups: any
-  propertyJunkets: any
-  propertyJunketReps: any
-  propertyPrograms: any
-  propertyChipSets: any
-  propertyShifts: any
-  propertyCeqs: any
-  propertyCalculations: any
-  extensions: Extension[]
+export interface RewardRuleListRight {
+  ruleId: number;
+  ruleName: string;
+  ruleStatus: string;
+  startDateTime: string;
+  endDateTime: string;
+  properties: string[];
+  propertyNames: string;
+}
+
+export interface PropertiesResult {
+  modelType: string;
+  single: PropertySingle[];
+  indexedPage: IndexedPage;
+}
+
+export interface PropertySingle {
+  propertyProfile: PropertyProfile;
+  propertyAddresses: any;
+  propertyCapabilities: any;
+  propertyDepartments: any;
+  propertyJobCodes: any;
+  propertyAccounts: any;
+  propertyTags: any;
+  propertyAttributes: any;
+  propertyGeographics: any;
+  propertyClubs: any;
+  propertyGroups: any;
+  propertyCompLocs: any;
+  propertyCompItems: any;
+  propertyCompPurposes: any;
+  propertyAreas: any;
+  propertyZones: any;
+  propertySections: any;
+  propertyGames: any;
+  propertyThemes: any;
+  propertyPaytables: any;
+  propertyMultiGroups: any;
+  propertyJunkets: any;
+  propertyJunketReps: any;
+  propertyPrograms: any;
+  propertyChipSets: any;
+  propertyShifts: any;
+  propertyCeqs: any;
+  propertyCalculations: any;
+  extensions: Extension[];
 }
 
 export interface PropertyProfile {
-  propertyName: string
-  foreignSupport: boolean
-  currencyCode: string
-  localeCode: string
-  timeZone: string
-  endOfDay: string
-  egmLocFormat: string
-  kioskLocFormat: string
-  cageLocFormat: string
-  tableLocFormat: string
-  signLocFormat: string
-  propertyType: string
-  brandId: string
-  brandName: string
-  brandOperator: string
-  openingDate: string
-  closingDate: string
-  startingTime: string
-  endingTime: string
-  size: number
-  sizeUom: string
-  occupancy: number
-  revenueClass: string
-  gpsLatitude: number
-  gpsLongitude: number
-  physWorldMktId: string
-  physCountryMktId: string
-  physStateProvMktId: string
-  physCityMktId: string
-  physDistrictMktId: string
-  logWorldMktId: string
-  logCountryMktId: string
-  logStateProvMktId: string
-  logCityMktId: string
-  logDistrictMktId: string
-  accountingId: string
-  webSite: string
-  photoLink: string
-  buildingLink: string
-  floorLink: string
-  governmentLink: string
-  ipSchemaLink: string
-  systemAccessLink: string
-  propertyActive: boolean
-  parentPropertyName: string
-  propertyDesc: string
-  region: string
-  corpProp: string
-  corpPropMsg: string
-  calcTierPoints: boolean
-  calcComps: boolean
-  calcPoints: boolean
-  includeFreePlay: boolean
-  timeZoneDiff: number
-  updatedBy: string
-  dayLightSavingEnabled: boolean
-  compOnDAP: boolean
-  compXchEnabled: boolean
-  discretionaryCompsEnabled: boolean
-  compXchContributeForeign: boolean
-  compXchLevel: string
-  isNonCasino: boolean
-  universalPromoMethod: string
-  oasisCasinoCode: string
-  s2sClientURL: string
-  listenerServiceURL: string
-  childProperty: boolean
-  zipCode: string
-  propCode: string
-  includePromoPlayed: boolean
-  extensions: any[]
+  propertyName: string;
+  foreignSupport: boolean;
+  currencyCode: string;
+  localeCode: string;
+  timeZone: string;
+  endOfDay: string;
+  egmLocFormat: string;
+  kioskLocFormat: string;
+  cageLocFormat: string;
+  tableLocFormat: string;
+  signLocFormat: string;
+  propertyType: string;
+  brandId: string;
+  brandName: string;
+  brandOperator: string;
+  openingDate: string;
+  closingDate: string;
+  startingTime: string;
+  endingTime: string;
+  size: number;
+  sizeUom: string;
+  occupancy: number;
+  revenueClass: string;
+  gpsLatitude: number;
+  gpsLongitude: number;
+  physWorldMktId: string;
+  physCountryMktId: string;
+  physStateProvMktId: string;
+  physCityMktId: string;
+  physDistrictMktId: string;
+  logWorldMktId: string;
+  logCountryMktId: string;
+  logStateProvMktId: string;
+  logCityMktId: string;
+  logDistrictMktId: string;
+  accountingId: string;
+  webSite: string;
+  photoLink: string;
+  buildingLink: string;
+  floorLink: string;
+  governmentLink: string;
+  ipSchemaLink: string;
+  systemAccessLink: string;
+  propertyActive: boolean;
+  parentPropertyName: string;
+  propertyDesc: string;
+  region: string;
+  corpProp: string;
+  corpPropMsg: string;
+  calcTierPoints: boolean;
+  calcComps: boolean;
+  calcPoints: boolean;
+  includeFreePlay: boolean;
+  timeZoneDiff: number;
+  updatedBy: string;
+  dayLightSavingEnabled: boolean;
+  compOnDAP: boolean;
+  compXchEnabled: boolean;
+  discretionaryCompsEnabled: boolean;
+  compXchContributeForeign: boolean;
+  compXchLevel: string;
+  isNonCasino: boolean;
+  universalPromoMethod: string;
+  oasisCasinoCode: string;
+  s2sClientURL: string;
+  listenerServiceURL: string;
+  childProperty: boolean;
+  zipCode: string;
+  propCode: string;
+  includePromoPlayed: boolean;
+  extensions: any[];
 }
-
-export interface Extension {
-  name: string
-  type: string
-  value: any
-}
-
-export interface RewardRuleResponse {
-  success: boolean;
-  correlationId: string;
-  errors: Error[];
-  result: RewardRuleResult;
-}
-
 export interface RewardRuleResult {
   modelType: string;
   single: RewardRuleSingle[];
-  indexedPage: any;
+  indexedPage: IndexedPage;
 }
 
 export interface RewardRuleSingle {
@@ -209,13 +221,4 @@ export interface MultiPlierReward {
 export interface TierMultiplierDefinitionsValue {
   tierId: number;
   maxEarning: number;
-}
-
-export interface Error {
-  httpStatus: number
-  responseCode: number
-  errorCode: string
-  message: string
-  detail: string
-  errorInfoUrl: any
 }

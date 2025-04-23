@@ -69,7 +69,7 @@
 .time-picker {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .time-label {
@@ -165,7 +165,7 @@ input[type="time"] {
     border-radius: 8px !important;
     border: 1px solid var(--grey-c200) !important;
     background: var(--grey-c50) !important;
-    width: 100% !important;
+    width: 455px !important;
     height: 2.80em !important;
   }
 
