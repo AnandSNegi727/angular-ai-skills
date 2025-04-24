@@ -33,23 +33,23 @@
 
 .fixed-buttons {
   position: fixed;
-  bottom: 20px;
+  bottom: .1px;
   right: 20px;
   display: flex;
   gap: 10px;
   justify-content: flex-end;
-  padding: 20px;
+  padding-top: 50px;
   z-index: 1000;
 }
 
 .button-container {
   display: flex;
-  gap: 10px;
+  gap: 16px;
 }
 
 .scheduler-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: .2fr .3fr .3fr;
   width: 60%;
   gap: 15px;
   align-items: center;
@@ -80,6 +80,8 @@
 }
 
 input[type="time"] {
+  color: #37474F !important;
+  font-weight:400;
   background: #ECEFF1 !important;
   border-radius: 8px !important;
   border: 1px solid #B0BEC5 !important;
@@ -102,6 +104,14 @@ input[type="time"] {
   color: #546E7A;
   margin-bottom: 8px;
   display: block;
+}
+
+.active-form-label {
+  font-size: 13px;
+  font-weight: 400;
+  color: #546E7A;
+  display: block;
+  margin-bottom: -7px;
 }
 
 .form-control {
@@ -145,14 +155,18 @@ input[type="time"] {
   height: 34px !important;
 }
 
+.selected :hover {
+  border-radius: 17px !important;
+}
+
+.unSelected :hover {
+  border-radius: 17px !important;
+}
+
 .mdc-text-field--no-label:not(.mdc-text-field--textarea) .mat-mdc-form-field-input-control.mdc-text-field__input, .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
   height: auto;
   padding-left: 10px !important;
   margin-top: 0px !important;
-}
-
-.mat-mdc-select-placeholder {
-  padding-left: 13px !important;
 }
 
 .at-dropdown.ng-star-inserted {
@@ -215,7 +229,6 @@ input[type="time"] {
   font-size: 16px !important;
   font-weight: 400 !important;
   line-height: normal !important;
-  padding: 10px !important;
 }
 
 #mat-select-value-1.mat-mdc-select-value {
@@ -277,4 +290,32 @@ input[type="time"] {
 }
 .at-dropdown {
   display: contents !important;
+}
+.mat-mdc-button:not(:disabled) {
+  color: #FFFFFF !important;
+}
+.at-dropdown .flex-alignment .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
+  padding: 11px 16px !important;
+}
+.day-wise-schedule {
+  margin-top: -15px;
+  margin-left: 8px;
+}
+.at-inputfield .mat-mdc-form-field-infix .input-text-large {
+  font-family: Plus Jakarta Sans !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+}
+.at-inputfield .mat-mdc-form-field-infix .mat-mdc-input-element:not(:placeholder-shown) {
+  color: #37474F !important;
+}
+.mat-mdc-select-placeholder {
+  font-size: 16px !important;
+  color: #37474F !important;
+}
+.unSelected .at-button .mat-mdc-button:not(:disabled) {
+  color: var(--mdc-text-button-label-text-color, inherit) !important;
+}
+.select-all-checkbox{
+    margin-top:-7px;
 }
