@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dropdown';
@@ -26,10 +26,13 @@ const statusList = [
   selector: 'app-rewardRuleList',
   templateUrl: './rewardRuleList.component.html',
   styleUrls: ['./rewardRuleList.component.css'],
-  providers: [RewardRuleHelper, DatePipe]
+  providers: [RewardRuleHelper, DatePipe],
+  encapsulation: ViewEncapsulation.None
 })
 export class RewardRuleListComponent implements OnInit {
+  showLoader: boolean = false;
   selectedStatus: string;
+  rulename: string = "";
   draftLabel: string = '<at-label state="draft" [solid]="false" label="Draft"></at-label>';
   activeLabel: string = '<at-label state="approved" [solid]="false" label="Active"></at-label>';
   approvedLabel: string = '<at-label state="approved" [solid]="false" label="Approved"></at-label>';
@@ -40,13 +43,13 @@ export class RewardRuleListComponent implements OnInit {
       "field": "ruleName",
       "header": "Name",
       "type": "text",
-      "width": "20%"
+      "width": "30%"
     },
     {
       "field": "ruleStatus",
       "header": "Status",
       "type": "text",
-      "width": "10%"
+      "width": "15%"
     },
     {
       "field": "startDateTime",
@@ -64,7 +67,7 @@ export class RewardRuleListComponent implements OnInit {
       "field": "propertyNames",
       "header": "Property",
       "type": "text",
-      "width": "25%"
+      "width": "15%"
     },
     {
       "field": "action",
@@ -107,18 +110,22 @@ export class RewardRuleListComponent implements OnInit {
     this.getRewardRules();
   }
 
-
-  handleeventofsearchbox(searcheventData: any) {
-    //TODO
+  onInputEvent(searcheventData: any) {
+    if (searcheventData != "") {
+      this.rulename = searcheventData;
+      this.getRewardRules(this.selectedStatus);
+    }
   }
+
   handleEventofselectlist(dropdowneventdata: IDropdownEvent) {
     this.selectedStatus = dropdowneventdata?.data?.value;
     this.getRewardRules(this.selectedStatus);
-    //TODO
   }
+
   unauthorizedpopclose() {
     this.authService.signout()
   }
+
   createRule() {
     this.router.navigate(['/rewardruleform']);
   }
@@ -144,19 +151,20 @@ export class RewardRuleListComponent implements OnInit {
 
   getRewardRules(selectedStatus:string = "") {
     var filters: RewardRuleListSearchFilter = {
-      ruleName: '',
+      ruleName: this.rulename,
       RewardRuleStatusNames: this.getStatusFilters(selectedStatus),
       startDate: '',
       endDate: ''
     };
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
-
+    this.showLoader = true;
     this.rewardRuleService.GetRewardRules(urlname, filters, 100, 0).subscribe(response => {
+      this.showLoader = false;
       this.tableData = response?.result?.single[0]?.right;
       this.tableData.forEach(item => {
         item.startDateTime = this.datePipe.transform(item.startDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
         item.endDateTime = this.datePipe.transform(item.endDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
-        item.propertyNames = item.properties.join(", ");
+        item.propertyNames = this.setProperties(item.properties.join(", "));
       })
     });
 
@@ -176,5 +184,20 @@ export class RewardRuleListComponent implements OnInit {
         return this.activeLabel;
     }
     return "";
+  }
+
+  setProperties(value:string) {
+    let input = value;
+    let limit = 2;
+
+    let values = input.split(',');
+    let visible = values.slice(0, limit);
+    let hiddenCount = values.length - visible.length;
+
+    let displayText = visible.join(', ');
+    if (hiddenCount > 0) {
+      displayText += ` +(${hiddenCount})`;
+    }
+    return displayText;
   }
 }

@@ -34,7 +34,6 @@ export class AppComponent { headerConfig!: IHeaderConfig;
          this.headerConfig = res['headerConfig'];
          this.footerConfig = res['footerConfig'];
          this.sideNavConfig = res['sideNavConfig'];
-         console.log(this.sideNavConfig)
        });
      }
 
