@@ -3,7 +3,7 @@
 <%@ Register assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" namespace="Infragistics.Web.UI.LayoutControls" tagprefix="ig" %>
 <%@ Register src="ucAVCriteria.ascx" tagname="ucAVCriteria" tagprefix="uc1" %>
 <%@ Register assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" namespace="Infragistics.Web.UI.DisplayControls" tagprefix="ig" %>
-<asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
+<%--<asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
     <link href="CSS/FancyButton.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript">
@@ -70,12 +70,12 @@
             $('div.cblWeeks').fancycheckbox();
         });
 </script>
-</asp:Content>
+</asp:Content>--%>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
         <asp:ScriptManager ID="ScriptManager1" runat="server" />
 <div class="WFull HFull" style="border:1px solid black; height:500px;">
 <div class="SubHeader RevColor H26"><span>Add/Edit Achiever</span></div>
-<asp:Panel ID="pnlAV" runat="server" style="width:200px; height:200px; float:left; padding:9px; border:1px solid black; border-collapse: collapse;">
+<%--<asp:Panel ID="pnlAV" runat="server" style="width:200px; height:200px; float:left; padding:9px; border:1px solid black; border-collapse: collapse;">
     <asp:Label ID="lblAVName" runat="server" CssClass="WEXFieldLeft" Text="Name"></asp:Label>
     <asp:TextBox ID="txtAVName" runat="server" CssClass="WEXFieldLeft H20"></asp:TextBox>
     <asp:Label ID="lblAVDescription" runat="server" CssClass="WEXFieldLeft" Text="Description"></asp:Label>
@@ -98,10 +98,10 @@
          />
     </div>
 </asp:Panel>
-</asp:Panel>
+</asp:Panel>--%>
 <div style="width:500px; float:left">
 <div class="SubHeader RevColor H26">
-     <asp:ImageButton style="float:left; padding-top:0px; padding-right:0px; margin-left:-5px;" 
+     <%--<asp:ImageButton style="float:left; padding-top:0px; padding-right:0px; margin-left:-5px;" 
             ID="btnAVSchedule" runat="server" 
             ImageUrl="~/Images/Achiever/buttonAchieverSchedule.png" 
         onclick="btnAVSchedule_Click" />
@@ -112,9 +112,9 @@
      <asp:ImageButton style="float:left; padding-top:0px; padding-right:0px; margin-left:-40px;" 
             ID="btnAVConfiguration" runat="server" 
             ImageUrl="~/Images/Achiever/buttonAchieverConfiguration.png" 
-        onclick="btnAVConfiguration_Click" />
+        onclick="btnAVConfiguration_Click" />--%>
 </div>
-<asp:Panel ID="pnlAVSchedule" runat="server" CssClass="GoLeft WAV M4 P10">
+<%--<asp:Panel ID="pnlAVSchedule" runat="server" CssClass="GoLeft WAV M4 P10">
     <asp:Label ID="lblAVStatus" runat="server" CssClass="WEXFieldLeft" Text="Status" style="padding-left:82px; padding-bottom:5px;"></asp:Label>
     <asp:Label ID="Label30" Text="" runat="server" CssClass="GoLeft TextRight" style="width:80px;"></asp:Label>
     <asp:DropDownList ID="ddlAVStatus" runat="server" CssClass="WEXFieldMiddle H24"></asp:DropDownList>
@@ -128,8 +128,8 @@
     <asp:TextBox ID="txtAVToDate" runat="server" CssClass="GoLeft" style="width:80px;"></asp:TextBox>
     <asp:Label ID="lblAVToAt" Text="at" runat="server" CssClass="GoLeft TextRight" style="width:20px;"></asp:Label>
     <asp:TextBox ID="txtAVToTime" runat="server" CssClass="GoLeft" style="width:60px;"></asp:TextBox>
-</asp:Panel>
-<asp:Panel ID="pnlAVCriteria" runat="server" CssClass="GoLeft WAV">
+</asp:Panel>--%>
+<%--<asp:Panel ID="pnlAVCriteria" runat="server" CssClass="GoLeft WAV">
 <div class="SubHeader RevColor H26"><span>Add Criteria</span>
     <asp:ImageButton ID="btnAddAVCriteria" runat="server" style="float:right; "
                      ImageUrl="~/Images/AddEvent.png" Height="20px" Width="20px" 
@@ -156,14 +156,14 @@
     <HeaderStyle CssClass="RevColor" />
     </asp:GridView>
     </div>
-</asp:Panel>
-<asp:Panel ID="pnlAVConfiguration" runat="server" CssClass="GoLeft WAV P10">
+</asp:Panel>--%>
+<%--<asp:Panel ID="pnlAVConfiguration" runat="server" CssClass="GoLeft WAV P10">
 <asp:Label ID="lblAVRedemptionType" runat="server" Text="Redemption Type" CssClass="WEXFieldMiddle"></asp:Label>
 <asp:DropDownList ID="ddlAVRedemptionType" runat="server" CssClass="WEXFieldMiddle H24"></asp:DropDownList>
 <asp:Label ID="lblRedemptionExpiration" runat="server" Text="Available Achiever Expires After" CssClass="WEXFieldMiddle"></asp:Label>
 <asp:TextBox ID="txtAVRedemptionExpirationPeriod" runat="server" CssClass="WEXtxtMonth" style="height:16px;"></asp:TextBox>
 <asp:DropDownList ID="ddlAVRedemptionExpirationPeriodType" runat="server" CssClass="WEXddlMonth H24"></asp:DropDownList>
-</asp:Panel>
+</asp:Panel>--%>
 </div>
 <div class="NewLine"></div>
 <div class="SubHeader RevColor H26">
@@ -378,7 +378,7 @@
 
 </div>
 
-<div class="NewLine"></div>
+<%--<div class="NewLine"></div>
 <asp:HiddenField ID="hidEventID" runat="server" />
 <asp:HiddenField ID="hidAchieverID" runat="server" />
 <asp:HiddenField ID="hidAVCriteriaID" runat="server" />
@@ -387,10 +387,10 @@
 <asp:HiddenField ID="hidAVPanel" runat="server" />
 <asp:HiddenField ID="hidEVPanel" runat="server" />
 <asp:HiddenField ID="hidDebug" runat="server" />
-<asp:HiddenField ID="hidAVChanged" runat="server" />
+<asp:HiddenField ID="hidAVChanged" runat="server" />--%>
 
-<div class="NewLine"></div>
-    <ig:WebDialogWindow ID="wdwAVCriteria" runat="server" Height="300px" 
+<%--<div class="NewLine"></div>--%>
+    <%--<ig:WebDialogWindow ID="wdwAVCriteria" runat="server" Height="300px" 
         InitialLocation="Centered" Modal="True" Width="400px" WindowState="Hidden">
         <ContentPane>
             <Template>
@@ -695,7 +695,7 @@
             <CloseBox Visible="False">
             </CloseBox>
         </Header>
-    </ig:WebDialogWindow>
+    </ig:WebDialogWindow>--%>
 
 
 </asp:Content>

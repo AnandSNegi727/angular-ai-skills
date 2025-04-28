@@ -89,7 +89,7 @@ namespace BUSINESS.DAL
         {
             List<LookupInfo> list = new List<LookupInfo>();
 
-            DbCommand dbCommand = _db.GetStoredProcCommand("flx.usp_UC_X_AccrualBasisType_Get");
+            DbCommand dbCommand = _db.GetStoredProcCommand("RewardRule.usp_UC_X_AccrualBasisType_Get");
             _db.AddInParameter(dbCommand, "@ID", DbType.Int64, DBNull.Value);
 
             try
@@ -120,7 +120,7 @@ namespace BUSINESS.DAL
         {
             List<TheoWinRange> list = new List<TheoWinRange>();
 
-            DbCommand dbCommand = _db.GetStoredProcCommand("flx.usp_UC_X_TheoWinRange_Get");
+            DbCommand dbCommand = _db.GetStoredProcCommand("RewardRule.usp_UC_X_TheoWinRange_Get");
             _db.AddInParameter(dbCommand, "@ID", DbType.Int64, ID);
 
             try
@@ -153,7 +153,7 @@ namespace BUSINESS.DAL
         {
             List<BaseReinvestmentMatrix> brmList = new List<BaseReinvestmentMatrix>();
 
-            DbCommand dbCommand = _db.GetStoredProcCommand("flx.usp_UC_X_BaseReinvestmentMatrix_Get");
+            DbCommand dbCommand = _db.GetStoredProcCommand("RewardRule.usp_UC_X_BaseReinvestmentMatrix_Get");
             _db.AddInParameter(dbCommand, "@ID", DbType.Int64, ID);
 
             try
@@ -194,11 +194,11 @@ namespace BUSINESS.DAL
             {
                 if (isAll)
                 {
-                    dbCommand = _db.GetStoredProcCommand("flx.USP_UC_X_GameCode_GetActive");
+                    dbCommand = _db.GetStoredProcCommand("RewardRule.USP_UC_X_GameCode_GetActive");
                 }
                 else
                 {
-                    dbCommand = _db.GetStoredProcCommand("FLX.usp_UCXBaseReinvestmentGameCode_sel");
+                    dbCommand = _db.GetStoredProcCommand("RewardRule.usp_UCXBaseReinvestmentGameCode_sel");
                     _db.AddInParameter(dbCommand, "@BaseReinvestmentID", DbType.Int64, BaseTypeId);
                 }
                 ds = _db.ExecuteDataSet(dbCommand);
@@ -216,7 +216,7 @@ namespace BUSINESS.DAL
             var ds = new DataSet();
             try
             {
-                DbCommand dbCommand = _db.GetStoredProcCommand("FLX.usp_UCXBaseReinvestment_sel");
+                DbCommand dbCommand = _db.GetStoredProcCommand("RewardRule.usp_UCXBaseReinvestment_sel");
                 _db.AddInParameter(dbCommand, "@ID", DbType.Int64, BaseTypeId);
                 ds = _db.ExecuteDataSet(dbCommand);
             }
@@ -242,7 +242,7 @@ namespace BUSINESS.DAL
             transaction = con.BeginTransaction();
             try
             {
-                using (SqlCommand cmd = new SqlCommand("FLX.usp_UCXBaseReinvestment_mrg", con, transaction))
+                using (SqlCommand cmd = new SqlCommand("RewardRule.usp_UCXBaseReinvestment_mrg", con, transaction))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
                     SqlParameter parameter = new SqlParameter("@ID", SqlDbType.BigInt, 250)
@@ -307,7 +307,7 @@ namespace BUSINESS.DAL
             transaction = con.BeginTransaction();
             try
             {
-                using (SqlCommand cmd = new SqlCommand("FLX.usp_UCXBaseReinvestmentMatrix_mrg", con, transaction))
+                using (SqlCommand cmd = new SqlCommand("RewardRule.usp_UCXBaseReinvestmentMatrix_mrg", con, transaction))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@BaseReinvestmentID", baseReinvestmentId);

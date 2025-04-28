@@ -171,35 +171,35 @@ namespace ATI.Loyalty.Rewards.DAL
         /// Gets the tasks.
         /// </summary>
         /// <returns></returns>
-        public List<Task> GetTasks()
-        {
-            List<Task> result = null;
+        //public List<Task> GetTasks()
+        //{
+        //    List<Task> result = null;
 
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.USP_UC_RE_SEL_TASKS);
+        //    try
+        //    {
+        //        var cmd = db.GetStoredProcCommand(DBCommands.USP_UC_RE_SEL_TASKS);
 
-                result = new List<Task>();
+        //        result = new List<Task>();
 
-                using (var reader = db.ExecuteReader(cmd))
-                {
-                    while (reader.Read())
-                    {
-                        Task task = new Task();
-                        task.TaskID = SafeDataUtil.SafeLong(reader["TaskID"]);
-                        task.TaskName = SafeDataUtil.SafeString(reader["TaskName"]);
+        //        using (var reader = db.ExecuteReader(cmd))
+        //        {
+        //            while (reader.Read())
+        //            {
+        //                Task task = new Task();
+        //                task.TaskID = SafeDataUtil.SafeLong(reader["TaskID"]);
+        //                task.TaskName = SafeDataUtil.SafeString(reader["TaskName"]);
 
-                        result.Add(task);
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                //RSTD: Exception
-            }
+        //                result.Add(task);
+        //            }
+        //        }
+        //    }
+        //    catch (Exception)
+        //    {
+        //        //RSTD: Exception
+        //    }
 
-            return result;
-        }
+        //    return result;
+        //}
 
         /// <summary>
         /// Updates the rule sort order.

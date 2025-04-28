@@ -14,10 +14,10 @@ namespace BUSINESS.DAL
     {
         #region Procs
 
-        private const string UspUcPlMultipliersMrg = "FLX.usp_UCXPointMultiplier_mrg";
-        private const string UspUcXPointMultipliersSel = "FLX.usp_UCXPointMultiplier_sel";
-        private const string UspUcXPointMultiplierScheduleGet = "FLX.USP_UC_X_PointMultiplierSchedule_Get";
-        private const string UspUcXPointPointMultiplierScheduleInsert = "FLX.usp_UCXPointMultiplierSchedule_mrg";
+        private const string UspUcPlMultipliersMrg = "RewardRule.usp_UCXPointMultiplier_mrg";
+        private const string UspUcXPointMultipliersSel = "RewardRule.usp_UCXPointMultiplier_sel";
+        private const string UspUcXPointMultiplierScheduleGet = "RewardRule.USP_UC_X_PointMultiplierSchedule_Get";
+        private const string UspUcXPointPointMultiplierScheduleInsert = "RewardRule.usp_UCXPointMultiplierSchedule_mrg";
 
         #endregion Procs
 

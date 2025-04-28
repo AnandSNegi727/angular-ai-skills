@@ -3,7 +3,7 @@
 <%@ Register assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" namespace="Infragistics.Web.UI.LayoutControls" tagprefix="ig" %>
 <%@ Register src="ucAVCriteria.ascx" tagname="ucAVCriteria" tagprefix="uc1" %>
 <%@ Register assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" namespace="Infragistics.Web.UI.DisplayControls" tagprefix="ig" %>
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+<%--<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
     <link href="CSS/FancyButton.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript">
@@ -71,7 +71,7 @@
         });
 </script>
 </asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">--%>
 <div class="WFull" style="border:1px solid black;">
 <div class="SubHeader RevColor H26"><span class="GoLeft">Add/Edit Achiever</span></div>
 <asp:Panel ID="pnlAV" runat="server" style="width:200px; height:200px; float:left; padding:9px; border:none; border-collapse: collapse;">
@@ -389,7 +389,7 @@
 
 </div>
 
-<div class="NewLine"></div>
+<%--<div class="NewLine"></div>
 <asp:HiddenField ID="hidEventID" runat="server" />
 <asp:HiddenField ID="hidAchieverID" runat="server" />
 <asp:HiddenField ID="hidAVCriteriaID" runat="server" />
@@ -401,8 +401,8 @@
 <asp:HiddenField ID="hidAVChanged" runat="server" />
 <asp:HiddenField ID="hidReadOnly" runat="server" />
 
-<div class="NewLine"></div>
-    <ig:WebDialogWindow ID="wdwAVCriteria" runat="server" Height="300px" 
+<div class="NewLine"></div>--%>
+    <%--<ig:WebDialogWindow ID="wdwAVCriteria" runat="server" Height="300px" 
         InitialLocation="Centered" Modal="True" Width="400px" WindowState="Hidden">
         <ContentPane>
             <Template>
@@ -708,8 +708,8 @@
             <CloseBox Visible="False">
             </CloseBox>
         </Header>
-    </ig:WebDialogWindow>
+    </ig:WebDialogWindow>--%>
 
 
     
-</asp:Content>
+<%--</asp:Content>--%>
