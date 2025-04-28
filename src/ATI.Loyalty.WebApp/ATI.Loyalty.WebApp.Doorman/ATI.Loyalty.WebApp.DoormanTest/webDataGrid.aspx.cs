@@ -26,18 +26,4 @@ namespace DoormanTest
             Session["BlackList"] = false;
         }
     }
-
-
-    //public class CustomerLogic
-    //{
-    //    private AchieverDAL dal = new AchieverDAL();
-    //    public List<PlayerAchieverEventInvitation> GetSubsetOfEmployees(int startRows, int maxRows, long EventID, Boolean Blacklist)
-    //    {
-    //        return dal.ListInvitedPlayers(EventID, Blacklist, maxRows, startRows / maxRows + 1);
-    //    }
-    //    public int GetEmployeeCount(long EventID, Boolean Blacklist)
-    //    {
-    //        return 5019;
-    //    }
-    //}
 }

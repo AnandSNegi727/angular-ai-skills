@@ -2790,12 +2790,9 @@
     <Content Include="Images\NoImage.png" />
     <Content Include="Images\PreviousMonth.png" />
     <Content Include="JS\jquery.min.js" />
-    <Content Include="ManageAchiever.aspx" />
-    <Content Include="ManageAchieverList.aspx" />
     <Content Include="ManageRewardsRule.aspx" />
     <Content Include="ManageRewardsRuleList.aspx" />
     <Content Include="ManageDoormanCalendar.aspx" />
-    <Content Include="ManagePrize.aspx" />
     <Content Include="ProgressTest.aspx" />
     <Content Include="RadioButton.aspx" />
     <Content Include="RuleIcons\AddRecord.gif" />
@@ -2872,7 +2869,6 @@
     <Content Include="Scripts\jquery-1.4.1-vsdoc.js" />
     <Content Include="Scripts\jquery-1.4.1.js" />
     <Content Include="Scripts\jquery-1.4.1.min.js" />
-    <Content Include="ucAVCriteria.ascx" />
     <Content Include="UCConfig\ucExchangeDefinition.ascx" />
     <Content Include="UCConfig\ucExchangeComp.ascx" />
     <Content Include="UCConfig\ucExchangeFreeTableBet.ascx" />
@@ -2887,7 +2883,6 @@
       <DependentUpon>Web.config</DependentUpon>
     </Content>
     <Content Include="webDataGrid.aspx" />
-    <Content Include="webDialog.aspx" />
     <Content Include="WebGrid.aspx" />
     <Content Include="webTime.aspx" />
   </ItemGroup>
@@ -3037,20 +3032,6 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="htmlDay.cs" />
-    <Compile Include="ManageAchiever.aspx.cs">
-      <DependentUpon>ManageAchiever.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManageAchiever.aspx.designer.cs">
-      <DependentUpon>ManageAchiever.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ManageAchieverList.aspx.cs">
-      <DependentUpon>ManageAchieverList.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManageAchieverList.aspx.designer.cs">
-      <DependentUpon>ManageAchieverList.aspx</DependentUpon>
-    </Compile>
     <Compile Include="ManageRewardsRule.aspx.cs">
       <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3064,13 +3045,6 @@
     </Compile>
     <Compile Include="ManageRewardsRuleList.aspx.designer.cs">
       <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ManagePrize.aspx.cs">
-      <DependentUpon>ManagePrize.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManagePrize.aspx.designer.cs">
-      <DependentUpon>ManagePrize.aspx</DependentUpon>
     </Compile>
     <Compile Include="ProgressTest.aspx.cs">
       <DependentUpon>ProgressTest.aspx</DependentUpon>
@@ -3094,26 +3068,12 @@
     <Content Include="Site.Master.designer.cs">
       <DependentUpon>Site.Master</DependentUpon>
     </Content>
-    <Compile Include="ucAVCriteria.ascx.cs">
-      <DependentUpon>ucAVCriteria.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ucAVCriteria.ascx.designer.cs">
-      <DependentUpon>ucAVCriteria.ascx</DependentUpon>
-    </Compile>
     <Compile Include="webDataGrid.aspx.cs">
       <DependentUpon>webDataGrid.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="webDataGrid.aspx.designer.cs">
       <DependentUpon>webDataGrid.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="webDialog.aspx.cs">
-      <DependentUpon>webDialog.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="webDialog.aspx.designer.cs">
-      <DependentUpon>webDialog.aspx</DependentUpon>
     </Compile>
     <Compile Include="WebGrid.aspx.cs">
       <DependentUpon>WebGrid.aspx</DependentUpon>
