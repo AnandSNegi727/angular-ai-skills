@@ -12,11 +12,6 @@ namespace ATI.Loyalty.Rewards.DAL
         public static readonly string USP_UC_RE_DEL_RULE = "RewardRule.usp_UC_RE_DEL_Rule";
         public static readonly string USP_UC_RE_SEL_DERIVEDVARIABLECATEGORY = "RewardRule.usp_UC_RE_SEL_DerivedVariableCategory";
         public static readonly string USP_UC_RE_SEL_VARIABLESFORVALIDATION = "RewardRule.usp_UC_RE_SEL_VariablesForValidation";
-        public static readonly string usp_UC_AV_AchieverEventClearPeriodConfig = "flx.usp_UC_AV_AchieverEventClearPeriodConfig";
-
-
-        public static readonly string usp_UC_AV_InvitedPatronsRun_Get = "flx.usp_UC_AV_InvitedPatronsRun_Get";
-        public static readonly string usp_UC_AV_InvitedPatronsRun_Insert = "flx.usp_UC_AV_InvitedPatronsRun_Insert";
 
         public static readonly string usp_UC_AV_FindPlayerID = "RewardRule.usp_UC_AV_FindPlayerID";
 
