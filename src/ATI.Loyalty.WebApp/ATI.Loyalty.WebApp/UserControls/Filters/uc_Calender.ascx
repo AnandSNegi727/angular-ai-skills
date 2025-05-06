@@ -414,7 +414,9 @@
             manageErrorByJSON('<%= FilterInfo.ParameterName %>Error', false);
             return false;
         }
-        else if (parsedStartDate == "Invalid Date" && document.getElementById("<%=txtStartDate.ClientID%>").value.trim() != "") {
+        else if (parsedStartDate == "Invalid Date"
+            && document.getElementById("<%=txtStartDate.ClientID%>").value.trim() != ""
+            && document.getElementById("<%=txtStartDate.ClientID%>").value.trim() != "1/1/1900") {
             $('#<%= messageDiv.ClientID %>').css("display", "block");
             $('#<%= lblEBMessage.ClientID %>').css("color", "red");
             $('#<%= lblEBMessage.ClientID %>').text("<%=(string)GetLocalResourceObject("EnterValidFromDate")%>");
