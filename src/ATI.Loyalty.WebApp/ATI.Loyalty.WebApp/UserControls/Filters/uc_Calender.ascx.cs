@@ -8,6 +8,11 @@ using System.Web.UI;
 using DAL = BUSINESS.DAL;
 using System.Linq;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using Newtonsoft.Json.Linq;
+using Newtonsoft.Json;
+using BUSINESS.ReportFilterHelper;
+using ATI.Loyalty.WebApp.Business;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp.UserControls.Filters
 {
@@ -176,8 +181,27 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
                     divEndTime.Visible = true;
                     lbltotime.Visible = true;
                     lblfromtime.Visible = true;
-
-                    lblfromdate.Text = (string)GetLocalResourceObject(FilterInfo.Attributes[(FilterInfo.Attributes.ContainsKey(ReportAttribute.TransactionFrom) && !string.IsNullOrEmpty(FilterInfo.Attributes[ReportAttribute.TransactionFrom])) ? ReportAttribute.TransactionFrom : ReportAttribute.DateFrom]);
+                    //TransactionFrom:  We are expecting the JSON value in TransactionFrom, such as {"Key":"CreatedFromDate","Value":"1900-01-01"}, to set the default value
+                    //in the FromDate textbox. The processing of this JSON is implemented only when IsGaming is set to false.
+                    if (FilterInfo.Attributes.ContainsKey(ReportAttribute.TransactionFrom) && !string.IsNullOrEmpty(FilterInfo.Attributes[ReportAttribute.TransactionFrom]))
+                    {
+                        string attValue = FilterInfo.Attributes[ReportAttribute.TransactionFrom];
+                        if (IsValidJson(attValue))
+                        {
+                            UserControlJSON objTransactionFrom = ReportFilterCommandFactory.JsonDeserialize<UserControlJSON>(attValue);
+                            lblfromdate.Text = (string)GetLocalResourceObject(objTransactionFrom?.Key);
+                            defaultFromDate = txtStartDate.Text = Convert.ToDateTime(objTransactionFrom?.Value).ToString(dateFormatWithoutTime);
+                            txtStartTime.Text = displayStartTime;
+                        }
+                        else
+                        {
+                            lblfromdate.Text = (string)GetLocalResourceObject(FilterInfo.Attributes[ReportAttribute.TransactionFrom]);
+                        }
+                    }
+                    else
+                    {
+                        lblfromdate.Text = (string)GetLocalResourceObject(FilterInfo.Attributes[ReportAttribute.DateFrom]);
+                    }
                     lblfromtime.Text = (string)GetLocalResourceObject(FilterInfo.Attributes[(FilterInfo.Attributes.ContainsKey(ReportAttribute.TransactionFromTime) && !string.IsNullOrEmpty(FilterInfo.Attributes[ReportAttribute.TransactionFromTime])) ? ReportAttribute.TransactionFromTime : ReportAttribute.DateFromTime]);
                     lbltodate.Text = (string)GetLocalResourceObject(FilterInfo.Attributes[(FilterInfo.Attributes.ContainsKey(ReportAttribute.TransactionTo) && !string.IsNullOrEmpty(FilterInfo.Attributes[ReportAttribute.TransactionTo])) ? ReportAttribute.TransactionTo : ReportAttribute.DateTo]);
                     lbltotime.Text = (string)GetLocalResourceObject(FilterInfo.Attributes[(FilterInfo.Attributes.ContainsKey(ReportAttribute.TransactionToTime) && !string.IsNullOrEmpty(FilterInfo.Attributes[ReportAttribute.TransactionToTime])) ? ReportAttribute.TransactionToTime : ReportAttribute.DateToTime]);
@@ -194,6 +218,36 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
                         txtEndTime.Text = displayEndTime;
                     }
                 }
+            }
+        }
+
+        private bool IsValidJson(string strInput)
+        {
+            if (string.IsNullOrWhiteSpace(strInput)) { return false; }
+            strInput = strInput.Trim();
+            if ((strInput.StartsWith("{") && strInput.EndsWith("}")) || //For object
+                (strInput.StartsWith("[") && strInput.EndsWith("]"))) //For array
+            {
+                try
+                {
+                    var obj = JToken.Parse(strInput);
+                    return true;
+                }
+                catch (JsonReaderException jex)
+                {
+                    //Exception in parsing json
+                    ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, jex.ToString());
+                    return false;
+                }
+                catch (Exception ex) //some other exception
+                {
+                    ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                    return false;
+                }
+            }
+            else
+            {
+                return false;
             }
         }
 
