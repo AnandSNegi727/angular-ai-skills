@@ -39,7 +39,7 @@ export class RewardruleformComponent implements OnInit {
   isAddRestriction: boolean = false;
   disableSelectAllCheckbox: boolean = true;
   checkboxLabel: string = "Select All";
-  scheduleLabel: string = "Add Day wise schedule";
+  scheduleLabel: string = "Daily Scheduling";
   restrictLabel: string = "Add Restriction Period";
   inputConfig: IInputFieldConfig = {
     id: "inputField",
@@ -631,10 +631,10 @@ export class RewardruleformComponent implements OnInit {
         return throwError(() => error);
       })
     ).subscribe({
-      next: (res) => {
+      next: (res:any) => {
         (document.querySelector('#save-snackbar-wrapper button') as HTMLElement).click();
       },
-      error: (err) => {
+      error: (err: any) => {
         if (err.status == 400) {
           if (err.error.errors?.length > 0) {
             this.errorSnackbarConfig.message = err.error.errors[0].detail;
