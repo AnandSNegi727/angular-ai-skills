@@ -181,10 +181,12 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
                     divEndTime.Visible = true;
                     lbltotime.Visible = true;
                     lblfromtime.Visible = true;
-                    if (!string.IsNullOrEmpty(FilterInfo.Attributes[ReportAttribute.TransactionFrom]) && FilterInfo.Attributes.ContainsKey(ReportAttribute.TransactionFrom))
+                    //TransactionFrom:  We are expecting the JSON value in TransactionFrom, such as {"Key":"CreatedFromDate","Value":"1900-01-01"}, to set the default value
+                    //in the FromDate textbox. The processing of this JSON is implemented only when IsGaming is set to false.
+                    if (FilterInfo.Attributes.ContainsKey(ReportAttribute.TransactionFrom) && !string.IsNullOrEmpty(FilterInfo.Attributes[ReportAttribute.TransactionFrom]))
                     {
                         string attValue = FilterInfo.Attributes[ReportAttribute.TransactionFrom];
-                        if (IsValidJson(attValue) == true)
+                        if (IsValidJson(attValue))
                         {
                             UserControlJSON objTransactionFrom = ReportFilterCommandFactory.JsonDeserialize<UserControlJSON>(attValue);
                             lblfromdate.Text = (string)GetLocalResourceObject(objTransactionFrom?.Key);
@@ -234,7 +236,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
                 catch (JsonReaderException jex)
                 {
                     //Exception in parsing json
-                    ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, jex.Message);
+                    ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, jex.ToString());
                     return false;
                 }
                 catch (Exception ex) //some other exception
