@@ -11,6 +11,8 @@ using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
 using BUSINESS.ReportFilterHelper;
+using ATI.Loyalty.WebApp.Business;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp.UserControls.Filters
 {
@@ -217,8 +219,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
             }
         }
 
-
-        private static bool IsValidJson(string strInput)
+        private bool IsValidJson(string strInput)
         {
             if (string.IsNullOrWhiteSpace(strInput)) { return false; }
             strInput = strInput.Trim();
@@ -233,12 +234,12 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
                 catch (JsonReaderException jex)
                 {
                     //Exception in parsing json
-                    Console.WriteLine(jex.Message);
+                    ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, jex.Message);
                     return false;
                 }
                 catch (Exception ex) //some other exception
                 {
-                    Console.WriteLine(ex.ToString());
+                    ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                     return false;
                 }
             }
