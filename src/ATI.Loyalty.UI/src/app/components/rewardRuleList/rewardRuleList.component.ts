@@ -167,6 +167,7 @@ export class RewardRuleListComponent implements OnInit {
         item.propertyNames = this.setProperties(item.properties.join(", "));
       })
     });
+    this.showLoader = false;
 
   }
 

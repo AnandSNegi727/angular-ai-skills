@@ -47,7 +47,7 @@
 
 
 .list-time-label {
-  font-size: 12px;
+  font-size: 13px;
   color: #6c757d;
   margin-right: 10px;
   margin-top: 10px;
@@ -137,4 +137,7 @@
 }
 .p-paginator {
   padding: 0px !important;
+}
+.mat-mdc-form-field {
+  border: 1px solid #B0BEC5 !important;
 }

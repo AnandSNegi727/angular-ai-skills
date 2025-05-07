@@ -114,7 +114,6 @@
 }
 #txtsearchbar .mat-mdc-form-field
 {
-  border: 1px solid rgba(176, 190, 197, 1) !important; 
   border-radius: 6px !important;
   gap: 6px !important;
 }
