@@ -181,7 +181,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
                     divEndTime.Visible = true;
                     lbltotime.Visible = true;
                     lblfromtime.Visible = true;
-                    if (FilterInfo.Attributes.ContainsKey(ReportAttribute.TransactionFrom))
+                    if (!string.IsNullOrEmpty(FilterInfo.Attributes[ReportAttribute.TransactionFrom]) && FilterInfo.Attributes.ContainsKey(ReportAttribute.TransactionFrom))
                     {
                         string attValue = FilterInfo.Attributes[ReportAttribute.TransactionFrom];
                         if (IsValidJson(attValue) == true)
