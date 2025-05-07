@@ -186,7 +186,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
                         {
                             UserControlJSON objTransactionFrom = ReportFilterCommandFactory.JsonDeserialize<UserControlJSON>(attValue);
                             lblfromdate.Text = (string)GetLocalResourceObject(objTransactionFrom?.Key);
-                            defaultFromDate = txtStartTime.Text = Convert.ToDateTime(objTransactionFrom?.Value).ToString(dateFormatWithoutTime);
+                            defaultFromDate = txtStartDate.Text = Convert.ToDateTime(objTransactionFrom?.Value).ToString(dateFormatWithoutTime);
                             txtStartTime.Text = displayStartTime;
                         }
                         else
