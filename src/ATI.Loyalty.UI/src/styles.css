@@ -13,7 +13,7 @@
 .mat-flat-button.mat-primary, .mat-raised-button.mat-primary, .mat-fab.mat-primary, .mat-mini-fab.mat-primary {
   background-color: #17a2b8 !important;
 }
-.at-dropdown.ng-star-inserted
+#ddlStatus1 .at-dropdown.ng-star-inserted
 {
   border: 1px solid #ced4da!important;
   padding: 1px !important;
@@ -287,4 +287,10 @@ font-size: 16px !important;
 
 .at-shell.with-nav .app-container .main-content.viewport-height-with-header {
   margin-top: 30px !important;
+}
+body.light-mode .mat-drawer-container {
+  background: transparent !important;
+}
+.pagination-box {
+  height: 65px !important;
 }

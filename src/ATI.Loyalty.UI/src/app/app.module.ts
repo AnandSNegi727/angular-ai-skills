@@ -70,6 +70,9 @@ import { ATLabelModule } from '@aristocrat/components/atoms/label';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { RewardruleformComponent } from './components/rewardruleform/rewardruleform.component';
 
+import { ATPaginationModule } from '@aristocrat/components/molecules/pagination';
+import { AtCustomTableModule } from '@aristocrat/components/molecules/customtable';
+
 
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
@@ -91,6 +94,8 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     RewardruleformComponent
   ],
   imports: [CommonModule,
+    ATPaginationModule,
+    AtCustomTableModule,
     ATModalDialogModule,
     MatTabsModule,
     FlexLayoutModule,

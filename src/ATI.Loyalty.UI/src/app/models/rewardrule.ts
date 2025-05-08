@@ -31,6 +31,8 @@ export interface RewardRuleListRight {
   endDateTime: string;
   properties: string[];
   propertyNames: string;
+  state:string;
+  label:string
 }
 
 export interface PropertiesResult {

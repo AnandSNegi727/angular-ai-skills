@@ -6,9 +6,11 @@
       Create Rule
     </at-button>
   </div>
+
   <div class="list-scheduler-grid">
     <div class="list-scheduler-item">
-      <at-search-bar [searchBarConfig]="searchBarConfig" id="txtsearchbar" (focusout)="onInputEvent(searchBarConfig.control?.value)" (keyup.enter)="onInputEvent(searchBarConfig.control?.value)"></at-search-bar>
+      <at-search-bar [searchBarConfig]="searchBarConfig" id="txtsearchbar" (focusout)="onInputEvent(searchBarConfig.control?.value)" 
+      (keyup.enter)="onInputEvent(searchBarConfig.control?.value)"></at-search-bar>
     </div>
     <div class="list-time-picker">
       <label class="list-time-label">Show Only</label>
@@ -23,9 +25,23 @@
       </at-button>
     </div>
   </div>
+
   <div class="list-container mt-3">
-    <at-table [tableData]="tableData" [columnDefinitions]="columnDefinition" [checkboxRequired]="true">
-    </at-table>
+    <at-custom-table [tableData]="tableData" [columnDefinitions]="columnDefinition" 
+    [paginationRequired]="false" [checkboxRequired]="true" [ishighlight]="true"
+    (UpdateStatus)="updateRuleStatus($event)">      
+    </at-custom-table>
     <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>
   </div>
+</div>
+
+<div class="paginatorbottom">
+
+  <at-pagination [config]="config" (handleEvents)="handlePaginationEvent($event)"></at-pagination>
+</div>
+<div id="save-snackbar-wrapper" style="display: none;">
+  <at-snackbar [config]="snackbarConfig"></at-snackbar>
+</div>
+<div id="error-snackbar-wrapper" style="display: none;">
+  <at-snackbar [config]="errorSnackbarConfig"></at-snackbar>
 </div>
