@@ -219,7 +219,6 @@ export class RewardRuleListComponent implements OnInit {
       this.tableDataorignal=this.tableData;
       let d1=this.take(this.tableDataorignal,this.defaultpagepagesize);     
       this.tableData=d1;
-      console.log(this.tableData)
     });
     this.showLoader = false;
   }
@@ -312,8 +311,7 @@ export class RewardRuleListComponent implements OnInit {
         },
         error: (err: any) => {
           if (err.status == 400) {
-            if (err.error.errors?.length > 0) {
-              console.log(err.error.errors[0].detail)
+            if (err.error.errors?.length > 0) {              
               this.errorSnackbarConfig.message = err.error.errors[0].detail;
             }
           }
