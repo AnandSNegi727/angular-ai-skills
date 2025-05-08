@@ -141,3 +141,17 @@
 .mat-mdc-form-field {
   border: 1px solid #B0BEC5 !important;
 }
+
+.paginatorbottom {
+  position: fixed;
+  bottom: .1px;
+  left: 4%;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 50px;
+  z-index: 1000;
+}
+
+.p-button.p-button-rounded {
+  padding-left: 40% !important;
+}

@@ -64,13 +64,15 @@ export class RewardruleformComponent implements OnInit {
     id: "datepicker",
     placeholder: "Select Date",
     dateFormat: "MM/DD/YYYY",
-    control: new FormControl()
+    control: new FormControl(),
+    isDefaultValueBlank:true
   }
   rewardRuleEndDtConfig: IDatePickerConfig = {
     id: "datepicker",
     placeholder: "Select Date",
     dateFormat: "MM/DD/YYYY",
-    control: new FormControl()
+    control: new FormControl(),
+    isDefaultValueBlank:true
   }
   rewardRuleOverviewForm: FormGroup;
   restriction1StartDtConfig: IDatePickerConfig;
@@ -236,6 +238,7 @@ export class RewardruleformComponent implements OnInit {
       placeholder: 'Select date',
       control: group.get(field) as FormControl,
       dateFormat: 'MM/DD/YYYY',
+      isDefaultValueBlank:true
     };
   }
 
