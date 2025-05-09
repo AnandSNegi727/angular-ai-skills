@@ -45,7 +45,7 @@ namespace BUSINESS.DAL
                     command.Parameters.Add(new SqlParameter { ParameterName = "@IsAssetFilterEnabled", Value = bucketEarningMultiplier.IsAssetFilterEnabled, SqlDbType = SqlDbType.Bit });
                     command.Parameters.Add(new SqlParameter { ParameterName = "@IsGameFilterEnabled", Value = bucketEarningMultiplier.IsGameFilterEnabled, SqlDbType = SqlDbType.Bit });
                     command.Parameters.Add(new SqlParameter { ParameterName = "@IsUserGroupFilterEnabled", Value = bucketEarningMultiplier.IsUserGroupFilterEnabled, SqlDbType = SqlDbType.Bit });
-                    command.Parameters.Add(new SqlParameter { ParameterName = "@PointMultiplierTiers", Value = bucketEarningMultiplier.bucketEarningMultiplierTiers.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "FLX.tPointMultiplierTiers" });
+                    command.Parameters.Add(new SqlParameter { ParameterName = "@PointMultiplierTiers", Value = bucketEarningMultiplier.bucketEarningMultiplierTiers.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "RewardRule.tPointMultiplierTiers" });
 
                     if (string.IsNullOrEmpty(bucketEarningMultiplier.GameFilterText))
                     {

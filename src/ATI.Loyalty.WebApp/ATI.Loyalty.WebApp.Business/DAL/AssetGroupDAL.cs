@@ -250,7 +250,7 @@ namespace BUSINESS.DAL
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
-            dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_AssetGroupAssetRef_Insert");
+            dbCommand = db.GetStoredProcCommand("RewardRule.usp_UC_X_AssetGroupAssetRef_Insert");
             try
             {
                 db.AddInParameter(dbCommand, "@AssetGroupID", DbType.Int64, AssetGroupID);
