@@ -99,6 +99,7 @@ export class RewardruleformComponent implements OnInit {
   visibleRestrictionRows: boolean[] = [false, false, false, false, false, false, false, false, false, false];
   enabledDays: string[] = [];
   buildRulePermission: boolean;
+  ruleName: FormControl;
   constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper, public authService: AuthService) {
   }
 
@@ -147,6 +148,7 @@ export class RewardruleformComponent implements OnInit {
       }
     });
     this.inputConfig.control = this.rewardRuleOverviewForm.get('ruleName') as FormControl;
+    this.ruleName = this.inputConfig.control;
     this.dropdownConfig.dropdownControl = this.rewardRuleOverviewForm.get('corprop') as FormControl;
     this.rewardRuleStartDtConfig.control = this.rewardRuleOverviewForm.get('rewardRuleStartDate') as FormControl;
     this.rewardRuleEndDtConfig.control = this.rewardRuleOverviewForm.get('rewardRuleEndDate') as FormControl;

@@ -7,8 +7,7 @@
         <div class="row g-3">
           <div class="col-md-4">
             <label class="form-label control-label">Rule Name</label>
-            <input type="text" class="form-control" formControlName="ruleName" [class.is-invalid]="rewardRuleOverviewForm.get('ruleName')?.touched && (rewardRuleOverviewForm.get('ruleName')?.hasError('required') || rewardRuleOverviewForm.get('ruleName')?.hasError('maxlength'))">
-           <!-- <at-input-field [ngClass]="{'invalid-border': rewardRuleOverviewForm.get('ruleName')?.touched && (rewardRuleOverviewForm.get('ruleName')?.hasError('required') || rewardRuleOverviewForm.get('ruleName')?.hasError('maxlength'))}" [config]="inputConfig"></at-input-field>-->
+            <at-input-field [inputControl]="ruleName" [ngClass]="{'invalid-border': rewardRuleOverviewForm.get('ruleName')?.touched && (rewardRuleOverviewForm.get('ruleName')?.hasError('required') || rewardRuleOverviewForm.get('ruleName')?.hasError('maxlength'))}" [config]="inputConfig"></at-input-field>
             <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('ruleName')?.touched && rewardRuleOverviewForm.get('ruleName')?.hasError('required')">
               Rule Name is required.
             </div>
@@ -18,7 +17,7 @@
           </div>
           <div class="col-md-4 dd-wrapper">
             <label class="form-label control-label">Properties</label>
-            <at-dropdown [ngClass]="{'invalid-border': rewardRuleOverviewForm.get('corprop')?.value?.length == 0 && (rewardRuleOverviewForm.get('corprop')?.dirty || rewardRuleOverviewForm.get('corprop')?.touched)}" [config]="dropdownConfig" (handleEvents)="getCorprops($event)"></at-dropdown>
+            <at-dropdown [ngClass]="{'invalid-border-dd': rewardRuleOverviewForm.get('corprop')?.value?.length == 0 && (rewardRuleOverviewForm.get('corprop')?.dirty || rewardRuleOverviewForm.get('corprop')?.touched)}" [config]="dropdownConfig" (handleEvents)="getCorprops($event)"></at-dropdown>
             <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('corprop')?.value?.length == 0 && (rewardRuleOverviewForm.get('corprop')?.dirty || rewardRuleOverviewForm.get('corprop')?.touched)">
               Property Name is required.
             </div>
