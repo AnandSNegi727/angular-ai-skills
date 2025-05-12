@@ -39,7 +39,7 @@ export class RewardruleformComponent implements OnInit {
   isAddRestriction: boolean = false;
   disableSelectAllCheckbox: boolean = true;
   checkboxLabel: string = "Select All";
-  scheduleLabel: string = "Daily Scheduling";
+  scheduleLabel: string = "Add Daily Schedule";
   restrictLabel: string = "Add Restriction Period";
   inputConfig: IInputFieldConfig = {
     id: "inputField",
@@ -345,6 +345,10 @@ export class RewardruleformComponent implements OnInit {
     const nextIndex = this.visibleRestrictionRows.findIndex(v => !v);
     if (nextIndex !== -1) {
       this.visibleRestrictionRows[nextIndex] = true;
+      var restrictionGroup: FormControl = this.rewardRuleRestrictions.controls[nextIndex] as FormControl;
+      restrictionGroup.reset();
+      (this as any)[`restriction${nextIndex + 1}StartDtConfig`].control.reset();
+      (this as any)[`restriction${nextIndex + 1}EndDtConfig`].control.reset();
       this.setValidatorForRestrictionStartEndTime(this.rewardRuleRestrictions.controls[nextIndex] as FormControl);
       this.updateValueAndValidityForRestrictionStartEndTime(this.rewardRuleRestrictions.controls[nextIndex] as FormControl);
 
@@ -357,6 +361,10 @@ export class RewardruleformComponent implements OnInit {
   removeRestriction(index: number) {
     if (this.visibleRestrictionRows.filter(v => v).length > 1) {
       this.visibleRestrictionRows[index] = false;
+      var restrictionGroup: FormControl = this.rewardRuleRestrictions.controls[index] as FormControl;
+      restrictionGroup.reset();
+      (this as any)[`restriction${index + 1}StartDtConfig`].control.reset();
+      (this as any)[`restriction${index + 1}EndDtConfig`].control.reset();
       this.clearValidatorForRestrictionStartEndTime(this.rewardRuleRestrictions.controls[index] as FormControl);
       this.updateValueAndValidityForRestrictionStartEndTime(this.rewardRuleRestrictions.controls[index] as FormControl);
     }
@@ -694,4 +702,19 @@ export class RewardruleformComponent implements OnInit {
       this.rewardRuleRestrictions.controls[i].errors?.['resdateRangeInvalid'] ||
       this.rewardRuleRestrictions.controls[i].errors?.['outOfRange']
   }
+  atLeastOneRowVisible() {
+    if (this.visibleRestrictionRows.lastIndexOf(true) > -1) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  atLeastOneDaySelected() {
+    const hasActiveEnabledDay = this.activationSchedule.controls.some(group =>
+      group.get('isActive')?.value === true
+    );
+    return hasActiveEnabledDay;
+  }
+
 }
