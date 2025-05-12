@@ -78,10 +78,10 @@
             </div>
           </div>
         </div>
-        <div class="row g-3">
+        <div class="row g-3" *ngIf="atLeastOneDaySelected()">
           <at-checkbox *ngIf="atLeastOneDaySelected()" [disabled]="false" [label]="scheduleLabel" [checked]="isAddDayWiseSchedule" [indeterminate]="false" (checkboxChange)="addDayWiseSchedule($event)"></at-checkbox>
 
-          <div class="day-wise-schedule" formArrayName="activationSchedule">
+          <div *ngIf="isAddDayWiseSchedule" class="day-wise-schedule" formArrayName="activationSchedule">
             <div *ngFor="let schedule of activationSchedule.controls; let i=index">
               <div [formGroupName]="i" *ngIf="schedule.get('isActive')?.value && isAddDayWiseSchedule" class="mt-4">
                 <div class="scheduler-grid">
@@ -117,12 +117,12 @@
 
 
     <div class="overview-container mt-4">
-      <div class="form-section">
+      <div class="form-section" style="padding-top:10px;padding-bottom:10px">
         <at-checkbox [disabled]="false" [label]="restrictLabel" [indeterminate]="false" (checkboxChange)="addBlackoutDays($event)"></at-checkbox>
         <div class="error-msg" *ngIf="isAddRestriction && atLeastOneRowVisible() && rewardRuleOverviewForm.get('rewardRuleRestrictions')?.errors?.['overlap']" style="margin-top: 10px;">
           There should not be Overlapping between Reward Rule Restriction Dates.
         </div>
-        <div formArrayName="rewardRuleRestrictions" *ngIf="isAddRestriction">
+        <div formArrayName="rewardRuleRestrictions" *ngIf="isAddRestriction" style="margin-top:-10px">
           <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[0]" [formGroupName]="0">
             <div class="col-md-2">
               <label class="form-label control-label">Start Date & Time Restriction</label>
