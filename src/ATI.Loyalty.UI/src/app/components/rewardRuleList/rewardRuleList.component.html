@@ -1,35 +1,43 @@
 <div class="list-page-container">
-  <div class="list-section-title">
-    Rules
-    <at-button style="float: right;" type="primary" id="btnCreateRule" ariaLabel="Default Button" [isDisabled]="!buildRulePermission"
-               color="undefined" size="medium" (handleClick)="createRule()">
-      Create Rule
-    </at-button>
+  <div class="heading-container">
+    <label class="list-section-title">Rules</label>
+    <at-button type="primary" class="outline-save-button" size="small" [isDisabled]="!buildRulePermission"
+               (handleClick)="createRule()">Create Rule</at-button>
   </div>
-
   <div class="list-scheduler-grid">
-    <div class="list-scheduler-item">
-      <at-search-bar [searchBarConfig]="searchBarConfig" id="txtsearchbar" (focusout)="onInputEvent(searchBarConfig.control?.value)" 
-      (keyup.enter)="onInputEvent(searchBarConfig.control?.value)"></at-search-bar>
+    <div class="left-section">
+      <at-search-bar [searchBarConfig]="searchBarConfig"
+                     id="txtsearchbar"
+                     (focusout)="onInputEvent(searchBarConfig.control?.value)"
+                     (keyup.enter)="onInputEvent(searchBarConfig.control?.value)">
+      </at-search-bar>
     </div>
-    <div class="list-time-picker">
-      <label class="list-time-label">Show Only</label>
-      <at-dropdown id="ddlStatus1" [config]="configdropdown"
-                   (handleEvents)="handleEventofselectlist($event)"></at-dropdown>
+    <div class="right-section">
+      <div class="list-time-picker">
+        <label class="list-time-label">Show Only</label>
+        <at-dropdown id="ddlStatus1"
+                     [config]="configdropdown"
+                     (handleEvents)="handleEventofselectlist($event)">
+        </at-dropdown>
+      </div>
 
-    </div>
-    <div class="list-time-picker">
-      <at-button id="btnbulkaction" type="secondary" [isDisabled]="true" ariaLabel="Default Button" color="undefined"
-                 size="small">
-        Bulk Action
-      </at-button>
+      <div class="list-time-picker">
+        <at-button id="btnbulkaction"
+                   type="secondary"
+                   [isDisabled]="true"
+                   ariaLabel="Default Button"
+                   color="undefined"
+                   size="small">
+          Bulk Action
+        </at-button>
+      </div>
     </div>
   </div>
 
   <div class="list-container mt-3">
-    <at-custom-table [tableData]="tableData" [columnDefinitions]="columnDefinition" 
-    [paginationRequired]="false" [checkboxRequired]="true" [ishighlight]="true"
-    (UpdateStatus)="updateRuleStatus($event)">      
+    <at-custom-table [tableData]="tableData" [columnDefinitions]="columnDefinition"
+                     [paginationRequired]="false" [checkboxRequired]="true" [ishighlight]="true"
+                     (UpdateStatus)="updateRuleStatus($event)">
     </at-custom-table>
     <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>
   </div>

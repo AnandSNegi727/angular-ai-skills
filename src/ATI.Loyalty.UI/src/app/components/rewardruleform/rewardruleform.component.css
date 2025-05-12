@@ -183,19 +183,19 @@ input[type="time"] {
   margin-top: -4px !important;
 }
 
-.at-dropdown.ng-star-inserted {
+.overview-page-container .at-dropdown.ng-star-inserted {
   border: none !important;
   padding: 0px !important;
   border-radius: 0px !important;
 }
 
-  .at-dropdown .ng-star-inserted.mat-mdc-form-field {
-    border-radius: 8px !important;
-    border: none;
-    background: var(--grey-c50) !important;
-    width: 100% !important;
-    height: 40px !important;
-  }
+.overview-page-container .at-dropdown .ng-star-inserted.mat-mdc-form-field {
+  border-radius: 8px !important;
+  border: none;
+  background: #ECEFF1 !important;
+  width: 100% !important;
+  height: 40px !important;
+}
 
 .at-inputfield .datepicker {
   width: 100% !important;
@@ -460,4 +460,20 @@ body .mat-mdc-icon-button.mat-mdc-button-base {
   }
 .overview-page-container .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
   padding: 9px 0 !important;
+}
+.invalid-border-dd .at-dropdown .mdc-notched-outline__leading {
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+.invalid-border-dd .at-dropdown .mdc-notched-outline__trailing {
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+.invalid-border-dd .at-dropdown .mdc-notched-outline__notch {
+  border-top: none !important;
+  border-bottom: none !important;
 }

@@ -147,9 +147,9 @@ div.mat-mdc-select-panel
   padding: 0 0 !important;
 }
 
-#ate-dropdown-ddlstatus1-panel .mat-mdc-option .mdc-list-item__primary-text
-{
-  font-size: 16px !important;
+#ate-dropdown-ddlstatus1-panel .mat-mdc-option .mdc-list-item__primary-text {
+  font-size: 13px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
 
 
@@ -209,7 +209,7 @@ font-size: 16px !important;
 
 #ddlStatus1 .mat-mdc-select-value-text
 {
-  font-size: 16px !important;
+  font-size: 13px !important;
 }
 #mat-select-value-1.mat-mdc-select-value
 {
@@ -241,19 +241,18 @@ font-size: 16px !important;
 #btnbulkaction .at-button
 {
   border-color:rgba(144, 164, 174, 1) !important;
-  width: 103px !important;  
+  width: 103px !important;
 }
-#btnbulkaction .mat-mdc-button .mdc-button__label
-{  
-  font-family: "Plus Jakarta Sans";
+#btnbulkaction .mat-mdc-button .mdc-button__label {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
   font-weight: 600;
   font-size: 13px;
-  line-height: 100%;    
+  line-height: 100%;
   vertical-align: middle;
   height: 10px;
-  width: 71px;
- color: rgba(144, 164, 174, 1);
- letter-spacing: 0%;
+  width: 72px;
+  color: rgba(144, 164, 174, 1);
+  letter-spacing: 0%;
 }
 
 #btnCreateRule .mat-mdc-button .mdc-button__label
@@ -275,7 +274,7 @@ font-size: 16px !important;
 {
   padding: 16px 20px 16px 20px !important;  
   border-radius: 8px !important;
-  color: rgba(85, 119, 255, 1) !important;
+  color: #5577FF !important;
   gap: 6px !important;
 }
 
