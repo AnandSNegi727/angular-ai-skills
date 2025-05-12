@@ -477,3 +477,7 @@ body .mat-mdc-icon-button.mat-mdc-button-base {
   border-top: none !important;
   border-bottom: none !important;
 }
+
+.overview-page-container .mat-mdc-form-field.searchbar-medium .mat-mdc-text-field-wrapper {
+  padding: 0px !important;
+}

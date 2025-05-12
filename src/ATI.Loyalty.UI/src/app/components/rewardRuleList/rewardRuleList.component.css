@@ -4,7 +4,7 @@
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-.list-page-container at-search-bar .mdc-text-field--no-label:not(.mdc-text-field--textarea) .mat-mdc-form-field-input-control.mdc-text-field__input, .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
+.list-page-container .at-search-bar .mdc-text-field--no-label:not(.mdc-text-field--textarea) .mat-mdc-form-field-input-control.mdc-text-field__input {
   height: auto;
   margin-top: 0px !important;
 }
@@ -213,4 +213,7 @@
 }
 .paginatorbottom .pagination-box[_ngcontent-ng-c1479858147] {
    background: none !important; 
+}
+.list-page-container .mat-mdc-form-field.searchbar-medium .mat-mdc-text-field-wrapper {
+  padding: 0px !important;
 }
