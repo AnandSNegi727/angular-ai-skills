@@ -23,6 +23,7 @@
 }
 .list-container {
   border-radius: 10px;
+  overflow-y: hidden;
 }
 .list-page-container .list-scheduler-grid {
     margin-top:17px;
