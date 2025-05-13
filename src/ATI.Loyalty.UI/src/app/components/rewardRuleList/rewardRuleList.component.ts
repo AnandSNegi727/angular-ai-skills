@@ -15,6 +15,11 @@ import { IPaginationConfig, IPaginationEvent, PAGINATION_EVENTS } from '@aristoc
 import { catchError, throwError } from 'rxjs';
 const statusList = [
   { label: 'All', value: 'all' },
+  { label: 'Active', value: 'active' },
+  { label: 'Approved', value: 'approved' },
+  { label: 'Awaiting approval', value: 'awaiting approval' },
+  { label: 'In Draft', value: 'draft' },
+  { label: 'Inactive ', value: 'inactive' },
 ];
 
 @Component({
@@ -29,7 +34,7 @@ export class RewardRuleListComponent implements OnInit {
   sortStateData: any;  
   headerCheckboxChecked: boolean = false;
   highlight: boolean = true;
-  defaultTopValue: number = 100;
+  defaultTopValue: number = 1000;
   selectdata: any[] = [];  
   approvedStatusDetail: any = {
     actionName: 'Approved',
@@ -129,12 +134,12 @@ export class RewardRuleListComponent implements OnInit {
   isVisible: boolean = false;
   isApprovePermission: boolean = false;
   buildRulePermission: boolean;
-  defaultpagepagesize: number = 25
-  config: IPaginationConfig = {
+  defaultPageSize: number = 25
+  paginationConfig: IPaginationConfig = {
     previousButtonDisabled: false,
     nextButtonDisabled: false,
-    totalResults: 100,
-    pageSize: this.defaultpagepagesize,
+    totalResults: this.defaultTopValue,
+    pageSize: this.defaultPageSize,
     pageOffsets: [25, 50, 75, 100],
     pageNumber: 1,
     changePageImmediately: true,
@@ -170,31 +175,10 @@ export class RewardRuleListComponent implements OnInit {
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
     this.isVisible = this.rewardruleHelper.isPermissionExist(Configuiconstant.VIEWREWARDRULES);
     this.isApprovePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.APPROVERULE);
-    this.getRewardRules();
-    this.getAllRuleStatus('all');//TODO
+    this.getRewardRules(); 
     this.approvedStatusDetail.actionDisabled = !this.isApprovePermission;
     this.inactiveStatusDetail.actionDisabled = !this.rewardruleHelper.isPermissionExist(Configuiconstant.INACTIVATERULES);
-  }
-  getAllRuleStatus(allStatus: string) {
-    var filters: RewardRuleListSearchFilter = {
-      ruleName: this.rulename,
-      RewardRuleStatusNames: this.getStatusFilters(allStatus),
-      startDate: '',
-      endDate: ''
-    };
-    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
-    this.showLoader = true;
-    this.rewardRuleService.GetRewardRules(urlname, filters, this.defaultTopValue, 0).subscribe(response => {
-      this.showLoader = false;
-      let resultData = response?.result?.single[0]?.right;
-      let allDistinctStatus = resultData?.map(obj => obj.ruleStatus).filter((value, index, self) => self.indexOf(value) === index);
-      if (allDistinctStatus != undefined && allDistinctStatus != null && allDistinctStatus.length > 0) {
-        for (let index = 0; index < allDistinctStatus.length; index++) {
-          this.configdropdown.list?.push({ label: allDistinctStatus[index], value: allDistinctStatus[index].toLowerCase() })
-        }
-      }
-    });
-  }
+  }      
   onInputEvent(searcheventData: any) {
     if (searcheventData != "") {
       this.rulename = searcheventData;
@@ -235,9 +219,10 @@ export class RewardRuleListComponent implements OnInit {
     };
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
     this.showLoader = true;
-    this.rewardRuleService.GetRewardRules(urlname, filters, 100, 0).subscribe(response => {
+    this.rewardRuleService.GetRewardRules(urlname, filters, this.defaultTopValue, 0).subscribe(response => {
       this.showLoader = false;
       this.tableData = response?.result?.single[0]?.right;
+       this.paginationConfig.totalResults=this.tableData.length;
       this.tableData.forEach(item => {
         item.startDateTime = this.datePipe.transform(item.startDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
         item.endDateTime = this.datePipe.transform(item.endDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
@@ -257,7 +242,7 @@ export class RewardRuleListComponent implements OnInit {
         }
       })
       this.tableDataorignal = this.tableData;
-      let d1 = this.take(this.tableDataorignal, this.defaultpagepagesize);
+      let d1 = this.take(this.tableDataorignal, this.defaultPageSize);
       this.tableData = d1;
     });
     this.showLoader = false;
@@ -282,21 +267,22 @@ export class RewardRuleListComponent implements OnInit {
       this.tableData = d1;
     }
     else {
-      if (paginationeventdetails.data.pageNumber == 1) {
-        let d1 = this.take(this.tableDataorignal, 25);
-        this.tableData = d1;
-      }
-      else if (paginationeventdetails.data.pageNumber == 2) {
-        let d1 = this.skip(this.tableDataorignal, 25);
-        this.tableData = this.take(d1, 25);
-      }
-      else if (paginationeventdetails.data.pageNumber == 3) {
-        let d1 = this.skip(this.tableDataorignal, 50);
-        this.tableData = this.take(d1, 50);
-      }
-      else if (paginationeventdetails.data.pageNumber == 4) {
-        let d1 = this.skip(this.tableDataorignal, 75);
-        this.tableData = this.take(d1, 75);
+      if (this.paginationConfig.pageOffsets != undefined) {
+        let pageOffset = this.paginationConfig.pageOffsets;
+        for (let index = 0; index < pageOffset.length; index++) {         
+
+          if (paginationeventdetails.data.pageNumber == 1) {
+            let finalData = this.take(this.tableDataorignal, paginationeventdetails.data.pageSize);
+            this.tableData = finalData;
+          }
+          else {
+            let calculatedPageNumber = (paginationeventdetails.data.pageNumber - 1);
+            if (paginationeventdetails.data.pageSize != undefined) {
+              let finalresult = this.skip(this.tableDataorignal, calculatedPageNumber * paginationeventdetails.data.pageSize);
+              this.tableData = this.take(finalresult, paginationeventdetails.data.pageSize);
+            }
+          }
+        }
       }
     }
 
@@ -316,9 +302,9 @@ export class RewardRuleListComponent implements OnInit {
         });
       }
     }
-
-
-    this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue)
+    
+    if (this.sortStateData != undefined)
+      this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue)
   }
   sortData(field: string, state: string) {
     if (state === 'default') {

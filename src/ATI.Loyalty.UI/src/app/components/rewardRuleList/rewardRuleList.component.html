@@ -35,19 +35,19 @@
   </div>
 
   <div class="list-container mt-3">
-    <at-custom-table [tableData]="tableData" [columnDefinitions]="columnDefinition" 
-    [paginationRequired]="false" [checkboxRequired]="true" [ishighlight]="highlight" (selectAllCheckbox)="handleHeaderCheckboxEvent($event)" 
-    [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" (emitSortStateWithField)="getSortStateWithField($event)"
-    [colValue]="ruleStatusColField" 
-    (UpdateStatus)="updateRuleStatus($event)">      
-    </at-custom-table> 
+      <at-custom-table [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
+        [checkboxRequired]="true" [ishighlight]="highlight" (selectAllCheckbox)="handleHeaderCheckboxEvent($event)"
+        [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission"
+        (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField"
+        [colDateTimeValue]="ruleStartDateTimeColField" (UpdateStatus)="updateRuleStatus($event)">
+      </at-custom-table>
     <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>
   </div>
 </div>
 
 <div class="paginatorbottom">
 
-  <at-pagination id="ddlrulepagination" [config]="config" (handleEvents)="handlePaginationEvent($event)"></at-pagination>
+  <at-pagination id="ddlrulepagination" [config]="paginationConfig" (handleEvents)="handlePaginationEvent($event)"></at-pagination>
 </div>
 <div id="save-snackbar-wrapper" style="display: none;">
   <at-snackbar [config]="snackbarConfig"></at-snackbar>
