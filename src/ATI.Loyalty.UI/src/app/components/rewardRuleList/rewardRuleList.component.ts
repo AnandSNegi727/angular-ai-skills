@@ -231,9 +231,6 @@ export class RewardRuleListComponent implements OnInit {
     return displayText;
   }
   handlePaginationEvent(paginationeventdetails: IPaginationEvent) {
-
-     console.log(this.headerCheckboxChecked)
-
       if (paginationeventdetails.type === 'PREVIOUS' || paginationeventdetails.type === 'NEXT') {
       if (this.headerCheckboxChecked) {
         this.handleHeaderCheckboxEvent(this.headerCheckboxChecked);
