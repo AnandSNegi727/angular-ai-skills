@@ -146,7 +146,7 @@ export class RewardRuleListComponent implements OnInit {
     this.isApprovePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.APPROVERULE);
     this.getRewardRules(); 
     this.approvedStatusDetail.actionDisabled = !this.isApprovePermission;
-    this.inactiveStatusDetail.actionDisabled = !this.rewardruleHelper.isPermissionExist(Configuiconstant.INACTIVATERULES);
+    this.inactiveStatusDetail.actionDisabled = !this.rewardruleHelper.isPermissionExist(Configuiconstant.INACTIVATERULES);    
   }      
   onInputEvent(searcheventData: any) {
     if (searcheventData != "") {
@@ -188,32 +188,38 @@ export class RewardRuleListComponent implements OnInit {
     };
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
     this.showLoader = true;
-    this.rewardRuleService.GetRewardRules(urlname, filters, this.defaultTopValue, 0).subscribe(response => {
-      this.showLoader = false;
-      this.tableData = response?.result?.single[0]?.right;
-       this.paginationConfig.totalResults=this.tableData.length;
-      this.tableData.forEach(item => {
-        item.startDateTime = this.datePipe.transform(item.startDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
-        item.endDateTime = this.datePipe.transform(item.endDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
-        item.propertyNames = this.setProperties(item.properties.join(", "));
-        item.label = item.ruleStatus;
-        if (item.ruleStatus === 'Inactive') {
-          item.state = 'rejected'
-        }
-        else if (item.ruleStatus === 'Draft') {
-          item.state = 'draft'
-        }
-        else if (item.ruleStatus === 'Active' || item.ruleStatus === 'Approved') {
-          item.state = 'approved'
-        }
-        else if (item.ruleStatus === 'Awaiting approval') {
-          item.state = 'pending'
-        }
-      })
-      this.tableDataorignal = this.tableData;
-      let d1 = this.take(this.tableDataorignal, this.defaultPageSize);
-      this.tableData = d1;
-    });
+    if (!this.isVisible) {
+      this.tableData = [];
+      this.tableDataorignal=[];
+    }
+    else {
+      this.rewardRuleService.GetRewardRules(urlname, filters, this.defaultTopValue, 0).subscribe(response => {
+        this.showLoader = false;
+        this.tableData = response?.result?.single[0]?.right;
+        this.paginationConfig.totalResults = this.tableData.length;
+        this.tableData.forEach(item => {
+          item.startDateTime = this.datePipe.transform(item.startDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
+          item.endDateTime = this.datePipe.transform(item.endDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
+          item.propertyNames = this.setProperties(item.properties.join(", "));
+          item.label = item.ruleStatus;
+          if (item.ruleStatus === 'Inactive') {
+            item.state = 'rejected'
+          }
+          else if (item.ruleStatus === 'Draft') {
+            item.state = 'draft'
+          }
+          else if (item.ruleStatus === 'Active' || item.ruleStatus === 'Approved') {
+            item.state = 'approved'
+          }
+          else if (item.ruleStatus === 'Awaiting approval') {
+            item.state = 'pending'
+          }
+        })
+        this.tableDataorignal = this.tableData;
+        let d1 = this.take(this.tableDataorignal, this.defaultPageSize);
+        this.tableData = d1;
+      });
+  }
     this.showLoader = false;
   }
   setProperties(value: string) {
