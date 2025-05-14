@@ -29,8 +29,7 @@ const statusList = [
   providers: [RewardRuleHelper, DatePipe],
   encapsulation: ViewEncapsulation.None
 })
-export class RewardRuleListComponent implements OnInit {
-  
+export class RewardRuleListComponent implements OnInit {  
   sortStateData: any;  
   headerCheckboxChecked: boolean = false;
   highlight: boolean = true;
@@ -69,52 +68,22 @@ export class RewardRuleListComponent implements OnInit {
   ruleStatusColField: string = 'ruleStatus'
   ruleStartDateTimeColField: string = 'startDateTime'
   columnDefinition: ColumnDefinition[] = [
-    {
-      "field": "ruleName",
-      "header": "Name",
-      "type": "text",
-      "width": "20%"
-    },
-    {
-      "field": "ruleStatus",
-      "header": "Status",
-      type: "label",
-      "width": "15%"
-    },
-    {
-      "field": "startDateTime",
-      "header": "Start Date/Time",
-      "type": "text",
-      "width": "15%"
-    },
-    {
-      "field": "endDateTime",
-      "header": "End Date/Time",
-      "type": "text",
-      "width": "15%"
-    },
-    {
-      "field": "propertyNames",
-      "header": "Property",
-      "type": "text",
-      "width": "15%"
-    },
-    {
-      "field": "action",
-      "header": "Action",
-      "type": "action",
-      "width": "10%"
-    }
+    {field: "ruleName",header: "Name",type: "text",width: "30%"},
+    {field: "ruleStatus",header: "Status",type: "label",width: "10%"},
+    {field: "startDateTime",header: "Start Date/Time",type: "text",width: "15%"},
+    {field: "endDateTime",header: "End Date/Time",type: "text",width: "15%" },
+    {field: "propertyNames",header: "Property",type: "text",width: "15%" },
+    {field: "action",header: "Action",type: "action",width: "10%"}
   ];
   tableData: RewardRuleListRight[] = [];
   tableDataorignal: RewardRuleListRight[] = [];
   searchBarConfig: ISearchBarConfig = {
-    "id": "search-bar",
-    "placeholder": "Search",
-    "type": "text",
-    "size": "medium",
-    "color": "grey",
-    "disabled": false,
+    id: "search-bar",
+    placeholder: "Search",
+    type: "text",
+    size: "medium",
+    color: "grey",
+    disabled: false,
     control: new FormControl()
   }
   configdropdown: IDropdownConfig = {
@@ -234,7 +203,7 @@ export class RewardRuleListComponent implements OnInit {
         else if (item.ruleStatus === 'Draft') {
           item.state = 'draft'
         }
-        else if (item.ruleStatus === 'Active') {
+        else if (item.ruleStatus === 'Active' || item.ruleStatus === 'Approved') {
           item.state = 'approved'
         }
         else if (item.ruleStatus === 'Awaiting approval') {
@@ -262,6 +231,25 @@ export class RewardRuleListComponent implements OnInit {
     return displayText;
   }
   handlePaginationEvent(paginationeventdetails: IPaginationEvent) {
+
+     console.log(this.headerCheckboxChecked)
+
+      if (paginationeventdetails.type === 'PREVIOUS' || paginationeventdetails.type === 'NEXT') {
+      if (this.headerCheckboxChecked) {
+        this.handleHeaderCheckboxEvent(this.headerCheckboxChecked);
+      }
+      else {
+        this.tableDataorignal?.forEach((row: any) => {
+          if (this.selectdata.length > 0) {
+            const index = this.selectdata.indexOf(row)
+            if (index > -1) {
+              row.selected = true;
+            }
+          }
+        });
+      }
+    }
+
     if (paginationeventdetails.type === PAGINATION_EVENTS.DROPDOWN_CHANGE) {
       let d1 = this.take(this.tableDataorignal, paginationeventdetails.data.pageSize);
       this.tableData = d1;
@@ -283,23 +271,6 @@ export class RewardRuleListComponent implements OnInit {
             }
           }
         }
-      }
-    }
-
-
-    if (paginationeventdetails.type === 'PREVIOUS' || paginationeventdetails.type === 'NEXT') {
-      if (this.headerCheckboxChecked) {
-        this.handleHeaderCheckboxEvent(this.headerCheckboxChecked);
-      }
-      else {
-        this.tableData?.forEach((row: any) => {
-          if (this.selectdata.length > 0) {
-            const index = this.selectdata.indexOf(row)
-            if (index > -1) {
-              row.selected = true;
-            }
-          }
-        });
       }
     }
     
@@ -373,7 +344,7 @@ export class RewardRuleListComponent implements OnInit {
   }
   handleHeaderCheckboxEvent(checked: any) {
     this.headerCheckboxChecked = checked;
-    this.tableData?.forEach((row: any) => {
+    this.tableDataorignal?.forEach((row: any) => {
       (row.selected = checked)
       if (this.highlight) {
         if (row.selected) {
