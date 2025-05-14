@@ -12,7 +12,6 @@
     Namespace="Infragistics.UltraChart.Data" TagPrefix="igchartdata" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="igE" %>
-<%@ Register Src="~/ucDashboardAchiever.ascx" TagName="ucDashboardAchiever" TagPrefix="uc1" %>
 <%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2" Namespace="Infragistics.UltraChart.Resources.Appearance"
     TagPrefix="igchartprop" %>
 <%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2" Namespace="Infragistics.UltraChart.Data"

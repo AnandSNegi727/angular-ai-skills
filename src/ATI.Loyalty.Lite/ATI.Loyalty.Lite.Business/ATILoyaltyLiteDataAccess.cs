@@ -674,8 +674,8 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         private const string PROC_STOPMODIFYBALLYOUTBOUND = "";
 
-        private const string FLX_UC_PL_RatingOtherGames_getbyId = "FLX.UC_PL_RatingOtherGames_getbyId";
-        private const string FLX_UC_PL_RatingHotel_getbyId = "FLX.UC_PL_RatingHotel_getbyId";
+        private const string FLX_UC_PL_RatingOtherGames_getbyId = "RewardRule.UC_PL_RatingOtherGames_getbyId";
+        private const string FLX_UC_PL_RatingHotel_getbyId = "RewardRule.UC_PL_RatingHotel_getbyId";
         private const string USP_UC_PL_PlayerHostDetail_Primary_Update = "dbo.USP_UC_PL_PlayerHostDetail_Primary_Update";
         private const string USP_PLAYERPINREPEATVALIDATE_SEL = "dbo.usp_PlayerPINRepeatValidate_sel";
         private const string USP_GroupTransactionToVoid_sel = "[Groups].[usp_GroupTransactionToVoid_sel]";
@@ -19140,7 +19140,7 @@ namespace ATI.Loyalty.Lite.Business
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
                 Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-                DbCommand dbCommand = db.GetStoredProcCommand("flx.usp_UC_RE_SEL_Rules");
+                DbCommand dbCommand = db.GetStoredProcCommand("RewardRule.usp_UC_RE_SEL_Rules");
 
                 db.AddInParameter(dbCommand, "@ActiveFlag", DbType.Boolean, activeFlag);
                 db.AddInParameter(dbCommand, "@EditableFlag", DbType.Boolean, editableFlag);
