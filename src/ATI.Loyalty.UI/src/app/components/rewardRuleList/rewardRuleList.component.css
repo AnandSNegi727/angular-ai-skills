@@ -144,7 +144,7 @@
 .p-paginator {
   padding: 0px !important;
 }
-.mat-mdc-form-field {
+.list-page-container .mat-mdc-form-field {
   border: 1px solid #B0BEC5 !important;
 }
 
