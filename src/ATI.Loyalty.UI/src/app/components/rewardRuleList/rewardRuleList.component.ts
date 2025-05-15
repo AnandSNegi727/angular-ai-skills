@@ -164,7 +164,7 @@ export class RewardRuleListComponent implements OnInit {
   }
 
   createRule() {
-    this.router.navigate(['/rewardruleform']);
+    this.router.navigate(['/rewardrule']);
   }
 
   getStatusFilters(selectedStatus: string = "") {

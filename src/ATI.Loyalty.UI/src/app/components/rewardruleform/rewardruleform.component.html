@@ -826,16 +826,3 @@
   <at-button type="primary" class="outline-cancel-button" size="small" [routerLink]="'/rewardrulelist'">Cancel</at-button>
   <at-button type="primary" class="outline-save-button" size="small" (handleClick)="onSubmit()">Save & Next</at-button>
 </div>
-
-<div class="modal-overlay" *ngIf="!buildRulePermission">
-  <div class="modal-content">
-    <button class="close-btn" [routerLink]="'/rewardrulelist'">X</button>
-    <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="lock"></mat-icon>
-
-    <h2 style="font-family: Arial, Helvetica, sans-serif; font-size: large;">Alert</h2>
-    <p style="font-family: Arial, Helvetica, sans-serif; font-size:small;">
-      You do not have permission to create a reward rule.
-    </p>
-    <button class="ok-btn" [routerLink]="'/rewardrulelist'">OK</button>
-  </div>
-</div>

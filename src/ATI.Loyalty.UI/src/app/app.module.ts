@@ -72,7 +72,9 @@ import { RewardruleformComponent } from './components/rewardruleform/rewardrulef
 
 import { ATPaginationModule } from '@aristocrat/components/molecules/pagination';
 import { AtCustomTableModule } from '@aristocrat/components/molecules/customtable';
-
+import { RewardRuleEligibilityComponent } from './components/reward-rule-eligibility/reward-rule-eligibility.component';
+import { RewardruleComponent } from './components/rewardrule/rewardrule.component';
+import { ATRadioButtonModule } from '@aristocrat/components/atoms/radio-button';
 
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
@@ -91,12 +93,15 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     CompslipComponent,
     PermissionDialogComponent,
     RewardRuleListComponent,
-    RewardruleformComponent
+    RewardruleformComponent,
+    RewardRuleEligibilityComponent,
+    RewardruleComponent
   ],
   imports: [CommonModule,
     ATPaginationModule,
     AtCustomTableModule,
     ATModalDialogModule,
+    ATRadioButtonModule,
     MatTabsModule,
     FlexLayoutModule,
     MatListModule,

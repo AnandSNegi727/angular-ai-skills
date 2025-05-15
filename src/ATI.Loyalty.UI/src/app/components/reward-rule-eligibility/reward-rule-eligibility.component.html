@@ -1,0 +1,61 @@
+<div class="eligibility-page-container">
+  <h3 class="section-title">Player Eligibility</h3>
+
+  <div style="display:flex;gap:10px">
+    <div class="eligibility-container1">
+      <div class="form-section">
+        <at-search-bar [searchBarConfig]="eligibilitySearchBarConfig">
+        </at-search-bar>
+
+        <h3 class="section-title1">{{categoryName}}</h3>
+        <app-checkbox-list [items]="checkboxItems" [isSelectAll]="false" (selectedItems)="getSelectedItems($event)"></app-checkbox-list>
+      </div>
+    </div>
+    <div class="eligibility-container2">
+      <div class="form-section">
+        <at-radio-button [options]="customOptions"></at-radio-button>
+        <div class="customlabel mt-3">
+          <label>Select all the conditions/rules you want to use in the campaign from the left panel</label>
+        </div>
+        <div style="margin-top:19px">
+          <div *ngFor="let key of getFilteredGroupedKeys()" class="mb-2">
+            <label class="form-label" style="margin-left:13px;">{{ key }}</label>
+
+            <div class="row g-3 align-items-center" style="margin-left:4px;">
+              <ng-container *ngFor="let field of getCheckedFields(key)">
+                <div [ngClass]="getColumnClass(field.displayName, field.controlType)">
+                  <ng-container [ngSwitch]="field.controlType">
+                    <at-dropdown *ngSwitchCase="'DropDown'" [config]="field.dropdownConfig"></at-dropdown>
+                    <at-input-field *ngSwitchCase="'TextBox'" [config]="field.inputConfig"></at-input-field>
+                    <at-date-picker *ngSwitchCase="'DateTime'" [config]="field.dtConfig"></at-date-picker>
+                    <div *ngSwitchDefault>Unsupported control</div>
+                  </ng-container>
+                </div>
+              </ng-container>
+              <div class="col-md-1 d-flex align-items-center justify-content-center">
+                <at-button type="icon"
+                           ariaLabel="Remove"
+                           color="red"
+                           size="large"
+                           [isDanger]="true"
+                           (handleClick)="removeEligibilityControl(key)">
+                  <img src="assets/deleteiconfigma.svg" style="width:24px; height:24px; margin-top:-13px;" />
+                </at-button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="eligibility-fixed-buttons">
+  <div class="left-buttons">
+    <at-button type="primary" class="outline-cancel-button" size="small" (handleClick)="backFromEligibility()">Back</at-button>
+  </div>
+
+  <div class="right-buttons">
+    <at-button type="primary" class="outline-cancel-button" size="small" [routerLink]="'/rewardrulelist'">Cancel</at-button>
+    <at-button type="primary" class="outline-save-button" size="small">Save & Next</at-button>
+  </div>
+</div>

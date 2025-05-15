@@ -6,6 +6,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   styleUrls: ['./checkbox-list.component.css']
 })
 export class CheckboxListComponent {
+  @Input() isSelectAll: boolean = true;
   @Input() isMobileView: boolean = false;
   @Input() items: { label: string, isChecked: boolean }[] = [];
   @Output() selectedItems = new EventEmitter<{ label: string, isChecked: boolean }[]>();

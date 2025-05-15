@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewEncapsulation } from '@angular/core';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { AuthService } from '@aristocrat/components/auth';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
@@ -20,6 +20,7 @@ import { RewardruleService } from '../../services/rewardrule.service';
   encapsulation: ViewEncapsulation.None
 })
 export class RewardruleformComponent implements OnInit {
+  @Output() saveOverview = new EventEmitter<void>();
   snackbarConfig = {
     type: "success",
     message: "Reward rule created successfully !!!",
@@ -653,6 +654,7 @@ export class RewardruleformComponent implements OnInit {
     ).subscribe({
       next: (res:any) => {
         (document.querySelector('#save-snackbar-wrapper button') as HTMLElement).click();
+        this.saveOverview.emit();
       },
       error: (err: any) => {
         if (err.status == 400) {

@@ -79,11 +79,14 @@
 
 
 
-#ate-search-bar
-{
-    height: 35px !important;
-    width: 188px !important;
-    padding-top: 0px !important;
+#ate-search-bar {
+  height: 35px !important;
+  width: 188px !important;
+  padding-top: 0px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  color: #78909C !important;
+  font-weight: 400 !important;
 }
 
 #txtsearchbar .searchbar-medium
