@@ -32,8 +32,9 @@ const statusList = [
 export class RewardRuleListComponent implements OnInit {  
   sortStateData: any;  
   headerCheckboxChecked: boolean = false;
+  paginationeventdetail:IPaginationEvent;
   highlight: boolean = true;
-  defaultTopValue: number = 1000;
+  defaultTopValue: number = 2000;
   selectdata: any[] = [];  
   approvedStatusDetail: any = {
     actionName: 'Approved',
@@ -100,9 +101,9 @@ export class RewardRuleListComponent implements OnInit {
     },
     list: [...statusList]
   };
-  isVisible: boolean = false;
-  isApprovePermission: boolean = false;
-  buildRulePermission: boolean;
+  isViewRewardRulePermission: boolean = false;
+  isApproveRulePermission: boolean = false;
+  isBuildRulePermission: boolean;
   defaultPageSize: number = 25
   paginationConfig: IPaginationConfig = {
     previousButtonDisabled: false,
@@ -136,22 +137,24 @@ export class RewardRuleListComponent implements OnInit {
     buttonText: '',
     hideAfter: 1000
   }
+isloadingData: boolean=true;
   constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,
     public rewardruleHelper: RewardRuleHelper, public authService: AuthService) {
-
   }
   ngOnInit() {
-    this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
-    this.isVisible = this.rewardruleHelper.isPermissionExist(Configuiconstant.VIEWREWARDRULES);
-    this.isApprovePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.APPROVERULE);
-    this.getRewardRules(); 
-    this.approvedStatusDetail.actionDisabled = !this.isApprovePermission;
-    this.inactiveStatusDetail.actionDisabled = !this.rewardruleHelper.isPermissionExist(Configuiconstant.INACTIVATERULES);    
+    this.isBuildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
+    this.isViewRewardRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.VIEWREWARDRULES);
+    this.isApproveRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.APPROVERULE);
+    this.approvedStatusDetail.actionDisabled = !this.isApproveRulePermission;
+    this.inactiveStatusDetail.actionDisabled = !this.rewardruleHelper.isPermissionExist(Configuiconstant.INACTIVATERULES); 
+    this.getRewardRules();      
   }      
   onInputEvent(searcheventData: any) {
     if (searcheventData != "") {
       this.rulename = searcheventData;
-      this.getRewardRules('all');
+      if (this.rulename != '' && this.rulename != undefined && this.rulename != null) {
+        this.getRewardRules('all');
+      }
     }
   }
   handleEventofselectlist(dropdowneventdata: IDropdownEvent) {
@@ -184,18 +187,20 @@ export class RewardRuleListComponent implements OnInit {
       ruleName: this.rulename,
       RewardRuleStatusNames: this.getStatusFilters(selectedStatus),
       startDate: '',
-      endDate: ''
+      endDate: '',
+      isTopPaginationConfigRequired:false
     };
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
     this.showLoader = true;
-    if (!this.isVisible) {
+    if (!this.isViewRewardRulePermission) {
       this.tableData = [];
       this.tableDataorignal=[];
+      this.isloadingData=false
     }
     else {
-      this.rewardRuleService.GetRewardRules(urlname, filters, this.defaultTopValue, 0).subscribe(response => {
-        this.showLoader = false;
+      this.rewardRuleService.GetRewardRules(urlname, filters, this.defaultTopValue, 0).subscribe(response => {            
         this.tableData = response?.result?.single[0]?.right;
+        this.paginationConfig.pageNumber=1;
         this.paginationConfig.totalResults = this.tableData.length;
         this.tableData.forEach(item => {
           item.startDateTime = this.datePipe.transform(item.startDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
@@ -215,16 +220,23 @@ export class RewardRuleListComponent implements OnInit {
             item.state = 'pending'
           }
         })
+        this.tableDataorignal=[];
         this.tableDataorignal = this.tableData;
-        let d1 = this.take(this.tableDataorignal, this.defaultPageSize);
-        this.tableData = d1;
+
+         if (this.sortStateData != undefined)
+          this.tableDataorignal=this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue, this.tableDataorignal)
+
+        let finalData = this.take(this.tableDataorignal, this.defaultPageSize);
+        this.tableData = finalData;
+        this.isloadingData=false       
       });
   }
     this.showLoader = false;
+    this.rulename='';
   }
   setProperties(value: string) {
     let input = value;
-    let limit = 1;
+    let limit = 2;
 
     let values = input.split(',');
     let visible = values.slice(0, limit);
@@ -237,7 +249,12 @@ export class RewardRuleListComponent implements OnInit {
     return displayText;
   }
   handlePaginationEvent(paginationeventdetails: IPaginationEvent) {
-      if (paginationeventdetails.type === 'PREVIOUS' || paginationeventdetails.type === 'NEXT') {
+     if (this.sortStateData != undefined)
+      this.tableDataorignal=this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue,this.tableDataorignal)
+
+
+    this.paginationeventdetail=paginationeventdetails;
+      if (paginationeventdetails.type === PAGINATION_EVENTS.PREVIOUS || paginationeventdetails.type === PAGINATION_EVENTS.NEXT) {
       if (this.headerCheckboxChecked) {
         this.handleHeaderCheckboxEvent(this.headerCheckboxChecked);
       }
@@ -252,60 +269,25 @@ export class RewardRuleListComponent implements OnInit {
         });
       }
     }
-
     if (paginationeventdetails.type === PAGINATION_EVENTS.DROPDOWN_CHANGE) {
-      let d1 = this.take(this.tableDataorignal, paginationeventdetails.data.pageSize);
-      this.tableData = d1;
+      let renderData = this.take(this.tableDataorignal, paginationeventdetails.data.pageSize);
+      this.tableData = renderData;
+    }
+    else if (paginationeventdetails.data.pageNumber == 1) {
+      let finalData = this.take(this.tableDataorignal, paginationeventdetails.data.pageSize);
+      this.tableData = finalData;
     }
     else {
-      if (this.paginationConfig.pageOffsets != undefined) {
-        let pageOffset = this.paginationConfig.pageOffsets;
-        for (let index = 0; index < pageOffset.length; index++) {         
-
-          if (paginationeventdetails.data.pageNumber == 1) {
-            let finalData = this.take(this.tableDataorignal, paginationeventdetails.data.pageSize);
-            this.tableData = finalData;
-          }
-          else {
-            let calculatedPageNumber = (paginationeventdetails.data.pageNumber - 1);
-            if (paginationeventdetails.data.pageSize != undefined) {
-              let finalresult = this.skip(this.tableDataorignal, calculatedPageNumber * paginationeventdetails.data.pageSize);
-              this.tableData = this.take(finalresult, paginationeventdetails.data.pageSize);
-            }
-          }
-        }
+      let calculatedPageNumber = (paginationeventdetails.data.pageNumber - 1);
+      if (paginationeventdetails.data.pageSize != undefined) {
+        let finalresult = this.skip(this.tableDataorignal, calculatedPageNumber * paginationeventdetails.data.pageSize);
+        this.tableData = this.take(finalresult, paginationeventdetails.data.pageSize);
       }
-    }
-    
-    if (this.sortStateData != undefined)
-      this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue)
-  }
-  sortData(field: string, state: string) {
-    if (state === 'default') {
-      return;
-    }
-    const ascending = state === 'ascending';
+    }  
+   
+  }  
 
-    if (field === 'startDateTime') {
-      if (ascending) {
-        this.tableData = [...this.tableData].sort((a: any, b: any) => new Date(a[field]).getTime() - new Date(b[field]).getTime());
-      }
-      else {
-        this.tableData = [...this.tableData].sort((a: any, b: any) => new Date(b[field]).getTime() - new Date(a[field]).getTime());
-      }
-    }
-    else {
-      this.tableData = [...this.tableData].sort((a: any, b: any) => {
-        if (a[field] == null) return 1;
-        if (b[field] == null) return -1;
-        if (typeof a[field] === 'string' && typeof b[field] === 'string') {
-          return ascending ? a[field]?.localeCompare(b[field]) : b[field]?.localeCompare(a[field]);
-        }
-        return ascending ? (a[field] > b[field] ? 1 : -1) : a[field] < b[field] ? 1 : -1;
-      });
-    }
 
-  }
   take<T>(array: T[], count: number | undefined): T[] {
     return array.slice(0, count);
   }
@@ -343,7 +325,14 @@ export class RewardRuleListComponent implements OnInit {
       });
   }
   getSortStateWithField(details: any) {
+    this.sortStateData='';
     this.sortStateData = details;
+
+    if (this.sortStateData != undefined)
+      this.tableDataorignal=this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue,this.tableDataorignal);
+
+    this.handlePaginationAfterSorting(this.tableDataorignal);
+
   }
   handleHeaderCheckboxEvent(checked: any) {
     this.headerCheckboxChecked = checked;
@@ -367,5 +356,77 @@ export class RewardRuleListComponent implements OnInit {
   }
    unAuthorizedPopUpClose() {
     this.authService.signout()
+  }
+  handlePaginationAfterSorting(resultData:RewardRuleListRight[])
+  {
+    if(this.paginationeventdetail!=undefined)
+    {
+    if (this.paginationeventdetail.type === PAGINATION_EVENTS.PREVIOUS || this.paginationeventdetail.type === PAGINATION_EVENTS.NEXT) {
+        if (this.headerCheckboxChecked) {
+          this.handleHeaderCheckboxEvent(this.headerCheckboxChecked);
+        }
+        else {
+          this.tableDataorignal?.forEach((row: any) => {
+            if (this.selectdata.length > 0) {
+              const index = this.selectdata.indexOf(row)
+              if (index > -1) {
+                row.selected = true;
+              }
+            }
+          });
+        }
+      }
+      if (this.paginationeventdetail.type === PAGINATION_EVENTS.DROPDOWN_CHANGE) {
+        let d1 = this.take(resultData, this.paginationeventdetail.data.pageSize);
+        this.tableData = d1;
+      }
+      else {
+        if (this.paginationeventdetail.data.pageNumber == 1) {
+          let finalData = this.take(resultData, this.paginationeventdetail.data.pageSize);
+          this.tableData = finalData;
+        }
+        else {
+          let calculatedPageNumber = (this.paginationeventdetail.data.pageNumber - 1);
+          if (this.paginationeventdetail.data.pageSize != undefined) {
+            let finalresult = this.skip(resultData, calculatedPageNumber * this.paginationeventdetail.data.pageSize);
+            this.tableData = this.take(finalresult, this.paginationeventdetail.data.pageSize);
+          }
+        }
+      }
+    }
+    else
+    {
+      let d1 = this.take(resultData, this.defaultPageSize);
+      this.tableData = d1;
+    }
+  }
+
+
+
+  sortData(field: string, state: string,resultData:RewardRuleListRight[]):RewardRuleListRight[] {
+    if (state === 'default') {
+      return resultData;
+    }
+    const ascending = state === 'ascending';
+
+    if (field === 'startDateTime') {
+      if (ascending) {
+        resultData = [...resultData].sort((a: any, b: any) => new Date(a[field]).getTime() - new Date(b[field]).getTime());
+      }
+      else {
+        resultData = [...resultData].sort((a: any, b: any) => new Date(b[field]).getTime() - new Date(a[field]).getTime());
+      }
+    }
+    else {
+      resultData = [...resultData].sort((a: any, b: any) => {
+        if (a[field] == null) return 1;
+        if (b[field] == null) return -1;
+        if (typeof a[field] === 'string' && typeof b[field] === 'string') {
+          return ascending ? a[field]?.localeCompare(b[field]) : b[field]?.localeCompare(a[field]);
+        }
+        return ascending ? (a[field] > b[field] ? 1 : -1) : a[field] < b[field] ? 1 : -1;
+      });
+    }
+     return resultData;
   }
 }

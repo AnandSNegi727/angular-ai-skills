@@ -298,3 +298,13 @@ body.light-mode .mat-drawer-container {
 .pagination-box {
   height: 65px !important;
 }
+.at-custom-table .no-data-message {
+    font-size: 18px !important;
+    font-family: Plus Jakarta Sans !important;
+    font-style: normal;
+    font-weight: 400;   
+  }
+
+  .p-datatable>.p-datatable-wrapper {
+    overflow: hidden !important;
+}

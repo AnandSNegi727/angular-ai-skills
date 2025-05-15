@@ -218,3 +218,8 @@
 .list-page-container .mat-mdc-form-field.searchbar-medium .mat-mdc-text-field-wrapper {
   padding: 0px !important;
 }
+
+  .highlighted-row {
+    background-color:rgba(254, 198, 0, 0.1) !important; /* Or any color you prefer */
+  }
+
