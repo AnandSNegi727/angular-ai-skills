@@ -1,7 +1,7 @@
 <div class="list-page-container">
   <div class="heading-container">
     <label class="list-section-title">Rules</label>
-    <at-button type="primary" class="outline-save-button" size="small" [isDisabled]="!buildRulePermission"
+    <at-button type="primary" class="outline-save-button" size="small" [isDisabled]="!isBuildRulePermission"
                (handleClick)="createRule()">Create Rule</at-button>
   </div>
   <div class="list-scheduler-grid">
@@ -37,8 +37,8 @@
   <div class="list-container mt-3">
       <at-custom-table [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
         [checkboxRequired]="true" [ishighlight]="highlight" (selectAllCheckbox)="handleHeaderCheckboxEvent($event)"
-        [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission"
-        (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField"
+        [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" [colspanValue]="7" [isLoading]="isloadingData"
+        (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField" [defaultMinNoOfRowsNeedToHighLight]="0"
         [colDateTimeValue]="ruleStartDateTimeColField" (UpdateStatus)="updateRuleStatus($event)">
       </at-custom-table>
     <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>
@@ -57,7 +57,7 @@
 </div>
 
 
-<div class="modal-overlay" *ngIf="!isVisible">
+<div class="modal-overlay" *ngIf="!isViewRewardRulePermission">
   <div class="modal-content">
     <button class="close-btn" (click)="unAuthorizedPopUpClose()">X</button>
     <mat-icon aria-hidden="false" aria-label="Example home icon" svgIcon="at-popup-danger"></mat-icon>
