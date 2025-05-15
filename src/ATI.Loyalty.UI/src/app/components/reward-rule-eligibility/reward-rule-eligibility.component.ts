@@ -139,14 +139,9 @@ export class RewardRuleEligibilityComponent {
   }
 
 
-  getSelectedItems(value: any) {
-    this.configureselection = [];
-    this.configureselection.push(value);
-    console.log("configureselection", this.configureselection);
-    const flatChecked = this.configureselection.flat();
-
+  getSelectedItems() {
     this.CategoryDetail.forEach(field => {
-      const match = flatChecked.find(cf => cf.label === field.displayName);
+      const match = this.checkboxItems.find(cf => cf.label === field.displayName && cf.isChecked === true);
       field.isChecked = match ? match.isChecked : false;
     });
   }

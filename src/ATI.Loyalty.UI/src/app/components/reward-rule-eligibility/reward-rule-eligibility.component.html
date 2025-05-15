@@ -8,7 +8,11 @@
         </at-search-bar>
 
         <h3 class="section-title1">{{categoryName}}</h3>
-        <app-checkbox-list [items]="checkboxItems" [isSelectAll]="false" (selectedItems)="getSelectedItems($event)"></app-checkbox-list>
+        <div style="margin-top:-17px">
+          <div *ngFor="let item of checkboxItems" style="margin-top:-7px">
+            <at-checkbox [checked]="item.isChecked" [label]="item.label" [indeterminate]="false" (checkboxChange)="item.isChecked = $event;getSelectedItems()"></at-checkbox>
+          </div>
+        </div>
       </div>
     </div>
     <div class="eligibility-container2">
