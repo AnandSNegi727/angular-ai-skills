@@ -248,6 +248,7 @@ export interface CategoryDetail {
   datatype?: string
   controlSortOrder: string
   dataValue?: DataValue[]
+  dataValueCustom: any[] | null
   dropdownConfig: IDropdownConfig
   inputConfig: IInputFieldConfig
   dtConfig: IDatePickerConfig

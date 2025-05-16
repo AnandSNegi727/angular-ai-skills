@@ -235,3 +235,53 @@
 .eligibility-container1 .at-checkbox[_ngcontent-ng-c1381775737] .mdc-form-field {
    gap: 4px !important; 
 }
+
+.validation-message {
+  display: block;
+  height: 20px;
+  font-size: 13px;
+  color: red;
+  margin-top: 2px;
+}
+.invalid-border .mat-mdc-form-field .mdc-notched-outline__leading {
+  border-radius: 8px 0 0 8px !important;
+  border-width: 1px !important;
+  border-color: #f44336 !important;
+}
+.age-wrapper at-input-field {
+  width: 100%;
+}
+
+  .age-wrapper at-input-field:first-child {
+    margin-right: 8px;
+  }
+.enrollClass{
+    margin-top:40px;
+}
+.deleteBtnAlign1 {
+  margin-top: -19px;
+  margin-bottom: 7px;
+}
+
+.deleteBtnAlign2 {
+  margin-top: -19px;
+  margin-bottom: 3px;
+}
+.deleteBtnAlign3 {
+  margin-top: -1px;
+  margin-bottom: 7px;
+}
+
+.deleteBtnAlign4 {
+  margin-top: -1px;
+  margin-bottom: 3px;
+}
+.deleteBtnAlign5 {
+  margin-top: -1px;
+  margin-bottom: 7px;
+}
+
+.deleteBtnAlign6 {
+  margin-top: -1px;
+  margin-bottom: 3px;
+}
