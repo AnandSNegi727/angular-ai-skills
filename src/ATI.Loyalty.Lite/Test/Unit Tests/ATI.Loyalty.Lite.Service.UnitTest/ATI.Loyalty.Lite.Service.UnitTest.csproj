@@ -65,11 +65,11 @@
     <Reference Include="ATI.Loyalty.Common.Business, Version=6.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Business.6.0.0-1\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.4.0.0-10\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-227-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data2, Version=6.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.6.0.0-1\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-142-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=6.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.6.0.0-1\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>

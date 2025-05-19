@@ -3064,7 +3064,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     tbAchieverInfo.Visible = true;
                     LblShowLinks.Visible = false;
                     lbLinkedPlayer.Visible = false;
-                    GetAchieverInfo();
                 }
 
             }
@@ -3152,52 +3151,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("GetPlayerInfo", "PlayerDashBoardDetails", ex.Message);
-            }
-        }
-
-        void GetAchieverInfo()
-        {
-            try
-            {
-                PlayerDAL ObjPlayerInfo = new PlayerDAL();
-                List<PlayerInfo> lstPlayerTierInfo = new List<PlayerInfo>();
-                lstPlayerTierInfo = PlayerDAL.getPlayerTierInfo(str_UniversalPlayerID.Trim());
-
-                AchieverDAL dal = new AchieverDAL();
-                long EarnedAchieverCount = dal.GetEarnedAchieverEventsCount(str_UniversalPlayerID);
-                lblAchieverInfo.Text = string.Format("Points to next: {0}<br />Available: {1}", dal.GetNextAchieverPoint(playerID), EarnedAchieverCount);
-                GroupPermissionInfo objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                if (objGroupPermission.VOIDACHIEVER && EarnedAchieverCount > 0)
-                {
-                    pnlVoidAchiever.Visible = true;
-                    pnlAchieverInfo.Visible = false;
-                }
-                else
-                {
-                    pnlAchieverInfo.Visible = true;
-                    pnlVoidAchiever.Visible = false;
-                }
-
-                //if (lstPlayerInfo.Count > 0)
-                //{
-                //    //lblAchieverName.Text = lstPlayerInfo[0].MIDDLENAME;
-                //    lblAchieverId.Text = lstPlayerInfo[0].IdentificationValue;
-                //    BtnShowAchiever.Visible = true;
-                //}
-
-                //lblAchiever.Text = Convert.ToString(dal.GetEarnedAchieverEventsCount(str_UniversalPlayerID));
-                //lblAchieverPoints.Text = string.Format("{0:F0}", dal.GetNextAchieverPoint(playerID));
-                //BtnShowAchiever.Visible = (lblAchiever.Text != "0");
-
-                //if (lstPlayerTierInfo.Count > 0)
-                //{
-                //    //lblPlayerTier.Text = lstPlayerTierInfo[0].TITLE;
-                //    imgAchiever.ImageUrl = "images/" + lstPlayerTierInfo[0].TITLE + ".png";
-                //}
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetAchieverInfo", "PlayerDashBoardDetails", ex.Message);
             }
         }
 

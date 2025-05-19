@@ -13,7 +13,6 @@ import { DatePipe } from '@angular/common';
 import { ColumnDefinition } from '@aristocrat/components/molecules/table/src/table.entity';
 import { IPaginationConfig, IPaginationEvent, PAGINATION_EVENTS } from '@aristocrat/components/molecules/pagination';
 import { catchError, throwError } from 'rxjs';
-
 const statusList = [
   { label: 'All', value: 'all' },
   { label: 'Active', value: 'active' },
@@ -30,87 +29,87 @@ const statusList = [
   providers: [RewardRuleHelper, DatePipe],
   encapsulation: ViewEncapsulation.None
 })
-export class RewardRuleListComponent implements OnInit {
+export class RewardRuleListComponent implements OnInit {  
+  sortStateData: any;  
+  headerCheckboxChecked: boolean = false;
+  paginationeventdetail:IPaginationEvent;
+  highlight: boolean = true;
+  defaultTopValue: number = 2000;
+  selectdata: any[] = [];  
+  approvedStatusDetail: any = {
+    actionName: 'Approved',
+    actionDisabled: false
+  }
+  inactiveStatusDetail: any = {
+    actionName: 'Inactive',
+    actionDisabled: false
+  }
+  draftStatusDetail: any = {
+    actionName: 'Draft',
+    actionDisabled: false
+  }
+  activeStatusDetail: any = {
+    actionName: 'Active',
+    actionDisabled: false
+  }
+  awaitingapprovalStatusDetail: any = {
+    actionName: 'Awaiting approval',
+    actionDisabled: false
+  }
+  ruleStatusRecordWithPermission: Record<string, any[]> = {
+    'Approved': [this.activeStatusDetail, this.inactiveStatusDetail],
+    'Draft': [this.awaitingapprovalStatusDetail, this.inactiveStatusDetail],
+    'Awaiting approval': [this.draftStatusDetail, this.approvedStatusDetail, this.inactiveStatusDetail],
+    'Active': [this.inactiveStatusDetail],
+    'Inactive': [this.draftStatusDetail],
+  };
   showLoader: boolean = false;
   selectedStatus: string;
   rulename: string = "";
-  draftLabel: string = '<at-label state="draft" [solid]="false" label="Draft"></at-label>';
-  activeLabel: string = '<at-label state="approved" [solid]="false" label="Active"></at-label>';
-  approvedLabel: string = '<at-label state="approved" [solid]="false" label="Approved"></at-label>';
-  awaitingApprovalLabel: string = '<at-label state="pending" [solid]="false" label="Awaiting Approval"></at-label>';
-  inActiveLabel: string = '<at-label state="rejected" [solid]="false" label="In Active"></at-label>';
+  ruleStatusColField: string = 'ruleStatus'
+  ruleStartDateTimeColField: string = 'startDateTime'
   columnDefinition: ColumnDefinition[] = [
-    {
-      "field": "ruleName",
-      "header": "Name",
-      "type": "text",
-      "width": "20%"
-    },
-    {
-      "field": "ruleStatus",
-      "header": "Status",
-      type: "label",
-      "width": "15%"
-    },
-    {
-      "field": "startDateTime",
-      "header": "Start Date/Time",
-      "type": "text",
-      "width": "15%"
-    },
-    {
-      "field": "endDateTime",
-      "header": "End Date/Time",
-      "type": "text",
-      "width": "15%"
-    },
-    {
-      "field": "propertyNames",
-      "header": "Property",
-      "type": "text",
-      "width": "15%"
-    },
-    {
-      "field": "action",
-      "header": "Action",
-      "type": "action",
-      "width": "10%"
-    }
+    {field: "ruleName",header: "Name",type: "text",width: "30%"},
+    {field: "ruleStatus",header: "Status",type: "label",width: "10%"},
+    {field: "startDateTime",header: "Start Date/Time",type: "text",width: "15%"},
+    {field: "endDateTime",header: "End Date/Time",type: "text",width: "15%" },
+    {field: "propertyNames",header: "Property",type: "text",width: "15%" },
+    {field: "action",header: "Action",type: "action",width: "10%"}
   ];
   tableData: RewardRuleListRight[] = [];
-  tableDataorignal:RewardRuleListRight[] = [];
+  tableDataorignal: RewardRuleListRight[] = [];
   searchBarConfig: ISearchBarConfig = {
-    "id": "search-bar",
-    "placeholder": "Search",
-    "type": "text",
-    "size": "medium",
-    "color": "grey",
-    "disabled": false,
-    control:new FormControl()
+    id: "search-bar",
+    placeholder: "Search",
+    type: "text",
+    size: "medium",
+    color: "grey",
+    disabled: false,
+    control: new FormControl()
   }
   configdropdown: IDropdownConfig = {
     suffixIcon: 'at-down',
     placeholder: 'Select',
-    pagination:true,
+    pagination: true,
+    defaultValue: 'active',
     dropdownControl: new FormControl(''),
     showSearch: false,
-    multiple: false,    
-
+    multiple: false,
     valueSelector: {
       viewValue: 'label',
       value: 'value',
     },
     list: [...statusList]
   };
-  isVisible: boolean = false;
-  buildRulePermission: boolean;
-  defaultpagepagesize:number=25
-
-  config: IPaginationConfig= {
+  isViewRewardRulePermission: boolean = false;
+  isApproveRulePermission: boolean = false;
+  isBuildRulePermission: boolean;
+  defaultPageSize: number = 25
+  paginationConfig: IPaginationConfig = {
     previousButtonDisabled: false,
     nextButtonDisabled: false,
-    totalResults: 100,
-    pageSize: this.defaultpagepagesize,
+    totalResults: this.defaultTopValue,
+    pageSize: this.defaultPageSize,
     pageOffsets: [25, 50, 75, 100],
     pageNumber: 1,
     changePageImmediately: true,
@@ -125,48 +124,46 @@ export class RewardRuleListComponent implements OnInit {
     inputAriaLabel: 'Page number',
     pageLabel: '',
     idPrefix: 'storybook-',
-  };  
-  snackbarConfig:any= {
+  };
+  snackbarConfig: any = {
     type: 'success',
     message: 'Success Message',
-    buttonText: '',  
-    hideafter:2000
+    buttonText: '',
+    hideAfter: 1000
   }
-  errorSnackbarConfig:any= {
+  errorSnackbarConfig: any = {
     type: 'error',
     message: 'Error Message',
     buttonText: '',
-    hideafter:2000    
+    hideAfter: 1000
   }
-
-  constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router, public rewardruleHelper: RewardRuleHelper, public authService: AuthService) {
+isloadingData: boolean=true;
+  constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,
+    public rewardruleHelper: RewardRuleHelper, public authService: AuthService) {
   }
   ngOnInit() {
-    this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
-    this.isVisible = this.rewardruleHelper.isPermissionExist(Configuiconstant.VIEWREWARDRULES);
-    this.getRewardRules();
-  }
-
+    this.isBuildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
+    this.isViewRewardRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.VIEWREWARDRULES);
+    this.isApproveRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.APPROVERULE);
+    this.approvedStatusDetail.actionDisabled = !this.isApproveRulePermission;
+    this.inactiveStatusDetail.actionDisabled = !this.rewardruleHelper.isPermissionExist(Configuiconstant.INACTIVATERULES); 
+    this.getRewardRules();      
+  }      
   onInputEvent(searcheventData: any) {
     if (searcheventData != "") {
       this.rulename = searcheventData;
-      this.getRewardRules(this.selectedStatus);
+      if (this.rulename != '' && this.rulename != undefined && this.rulename != null) {
+        this.getRewardRules('all');
+      }
     }
   }
-
   handleEventofselectlist(dropdowneventdata: IDropdownEvent) {
     this.selectedStatus = dropdowneventdata?.data?.value;
     this.getRewardRules(this.selectedStatus);
-  }
-
-  unauthorizedpopclose() {
-    this.authService.signout()
-  }
-
+  } 
   createRule() {
     this.router.navigate(['/rewardrule']);
   }
-
   getStatusFilters(selectedStatus: string = "") {
     switch (selectedStatus) {
       case "all":
@@ -185,61 +182,59 @@ export class RewardRuleListComponent implements OnInit {
         return ['active'];
     }
   }
-
   getRewardRules(selectedStatus: string = "") {
     var filters: RewardRuleListSearchFilter = {
       ruleName: this.rulename,
       RewardRuleStatusNames: this.getStatusFilters(selectedStatus),
       startDate: '',
-      endDate: ''
+      endDate: '',
+      isTopPaginationConfigRequired:false
     };
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
     this.showLoader = true;
-    this.rewardRuleService.GetRewardRules(urlname, filters, 100, 0).subscribe(response => {
-      this.showLoader = false;
-      this.tableData = response?.result?.single[0]?.right;
-      this.tableData.forEach(item => {
-        item.startDateTime = this.datePipe.transform(item.startDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
-        item.endDateTime = this.datePipe.transform(item.endDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
-        item.propertyNames = this.setProperties(item.properties.join(", "));
-        item.label = item.ruleStatus;
-        if (item.ruleStatus === 'Inactive') {
-          item.state = 'rejected'
-        }
-        else if (item.ruleStatus === 'Draft') {
-          item.state = 'draft'
-        }
-        else if (item.ruleStatus === 'Active') {
-          item.state = 'approved'
-        }
-        else if (item.ruleStatus === 'Awaiting approval') {
-          item.state = 'pending'
-        }
-      })
-      this.tableDataorignal=this.tableData;
-      let d1=this.take(this.tableDataorignal,this.defaultpagepagesize);     
-      this.tableData=d1;
-    });
-    this.showLoader = false;
-  }
-
-  setRuleStatus(ruleStatus:string) {
-    switch (ruleStatus) {
-      case 'Draft':
-        return this.draftLabel;
-      case 'Awaiting approval':
-        return this.awaitingApprovalLabel;
-      case 'Inactive':
-        return this.inActiveLabel;
-      case 'Approved':
-        return this.approvedLabel;
-      case 'Active':
-        return this.activeLabel;
+    if (!this.isViewRewardRulePermission) {
+      this.tableData = [];
+      this.tableDataorignal=[];
+      this.isloadingData=false
     }
-    return "";
-  }
+    else {
+      this.rewardRuleService.GetRewardRules(urlname, filters, this.defaultTopValue, 0).subscribe(response => {            
+        this.tableData = response?.result?.single[0]?.right;
+        this.paginationConfig.pageNumber=1;
+        this.paginationConfig.totalResults = this.tableData.length;
+        this.tableData.forEach(item => {
+          item.startDateTime = this.datePipe.transform(item.startDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
+          item.endDateTime = this.datePipe.transform(item.endDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
+          item.propertyNames = this.setProperties(item.properties.join(", "));
+          item.label = item.ruleStatus;
+          if (item.ruleStatus === 'Inactive') {
+            item.state = 'rejected'
+          }
+          else if (item.ruleStatus === 'Draft') {
+            item.state = 'draft'
+          }
+          else if (item.ruleStatus === 'Active' || item.ruleStatus === 'Approved') {
+            item.state = 'approved'
+          }
+          else if (item.ruleStatus === 'Awaiting approval') {
+            item.state = 'pending'
+          }
+        })
+        this.tableDataorignal=[];
+        this.tableDataorignal = this.tableData;
 
-  setProperties(value:string) {
+         if (this.sortStateData != undefined)
+          this.tableDataorignal=this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue, this.tableDataorignal)
+
+        let finalData = this.take(this.tableDataorignal, this.defaultPageSize);
+        this.tableData = finalData;
+        this.isloadingData=false       
+      });
+  }
+    this.showLoader = false;
+    this.rulename='';
+  }
+  setProperties(value: string) {
     let input = value;
     let limit = 2;
 
@@ -249,55 +244,64 @@ export class RewardRuleListComponent implements OnInit {
 
     let displayText = visible.join(', ');
     if (hiddenCount > 0) {
-      displayText += ` +(${hiddenCount})`;
+      displayText += ` (+${hiddenCount})`;
     }
     return displayText;
   }
-  handlePaginationEvent(paginationeventdetails: IPaginationEvent) {  
+  handlePaginationEvent(paginationeventdetails: IPaginationEvent) {
+     if (this.sortStateData != undefined)
+      this.tableDataorignal=this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue,this.tableDataorignal)
+
+
+    this.paginationeventdetail=paginationeventdetails;
+      if (paginationeventdetails.type === PAGINATION_EVENTS.PREVIOUS || paginationeventdetails.type === PAGINATION_EVENTS.NEXT) {
+      if (this.headerCheckboxChecked) {
+        this.handleHeaderCheckboxEvent(this.headerCheckboxChecked);
+      }
+      else {
+        this.tableDataorignal?.forEach((row: any) => {
+          if (this.selectdata.length > 0) {
+            const index = this.selectdata.indexOf(row)
+            if (index > -1) {
+              row.selected = true;
+            }
+          }
+        });
+      }
+    }
     if (paginationeventdetails.type === PAGINATION_EVENTS.DROPDOWN_CHANGE) {
-      let d1 = this.take(this.tableDataorignal, paginationeventdetails.data.pageSize);
-      this.tableData = d1;
+      let renderData = this.take(this.tableDataorignal, paginationeventdetails.data.pageSize);
+      this.tableData = renderData;
+    }
+    else if (paginationeventdetails.data.pageNumber == 1) {
+      let finalData = this.take(this.tableDataorignal, paginationeventdetails.data.pageSize);
+      this.tableData = finalData;
     }
     else {
-  
-      if (paginationeventdetails.data.pageNumber == 1) {
-        let d1 = this.take(this.tableDataorignal, 25);
-        this.tableData = d1;
+      let calculatedPageNumber = (paginationeventdetails.data.pageNumber - 1);
+      if (paginationeventdetails.data.pageSize != undefined) {
+        let finalresult = this.skip(this.tableDataorignal, calculatedPageNumber * paginationeventdetails.data.pageSize);
+        this.tableData = this.take(finalresult, paginationeventdetails.data.pageSize);
       }
-      else if (paginationeventdetails.data.pageNumber == 2) {
-        let d1 = this.skip(this.tableDataorignal, 25);
-        this.tableData = this.take(d1, 25);
-      }
-      else if (paginationeventdetails.data.pageNumber == 3) {
-        let d1 = this.skip(this.tableDataorignal, 50);
-        this.tableData = this.take(d1, 50);
-      }
-      else if (paginationeventdetails.data.pageNumber == 4) {
-        let d1 = this.skip(this.tableDataorignal, 75);
-        this.tableData = this.take(d1, 75);
-      }
-    } 
-  }
-  take<T>(array: T[], count: number|undefined): T[] {
+    }  
+   
+  }  
+
+
+  take<T>(array: T[], count: number | undefined): T[] {
     return array.slice(0, count);
   }
-  
   skip<T>(array: T[], count: number): T[] {
     return array.slice(count);
   }
-
-  updateRuleStatus(d1: any) {
+  updateRuleStatus(ruleDetail: any) {
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
     this.showLoader = true;
     let RuleStatus: any[] = [{
-      ruleid: d1.currentrowvalue.ruleId,
-      RewardRuleStatus: d1.selectedvalue.innerText
+      ruleid: ruleDetail.currentrowvalue.ruleId,
+      RewardRuleStatus: ruleDetail.selectedvalue.innerText
     }]
-    let RuleStatus1: any[] = [{
-      ruleid: 1,
-      RewardRuleStatus: d1.selectedvalue.innerText
-    }]
-    this.rewardRuleService.UpdateRewardRuleStatus(urlname, RuleStatus1)
+    this.rewardRuleService.UpdateRewardRuleStatus(urlname, RuleStatus)
       .pipe(
         catchError((error) => {
           this.showLoader = false;
@@ -311,7 +315,7 @@ export class RewardRuleListComponent implements OnInit {
         },
         error: (err: any) => {
           if (err.status == 400) {
-            if (err.error.errors?.length > 0) {              
+            if (err.error.errors?.length > 0) {
               this.errorSnackbarConfig.message = err.error.errors[0].detail;
             }
           }
@@ -319,5 +323,110 @@ export class RewardRuleListComponent implements OnInit {
           this.showLoader = false;
         }
       });
+  }
+  getSortStateWithField(details: any) {
+    this.sortStateData='';
+    this.sortStateData = details;
+
+    if (this.sortStateData != undefined)
+      this.tableDataorignal=this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue,this.tableDataorignal);
+
+    this.handlePaginationAfterSorting(this.tableDataorignal);
+
+  }
+  handleHeaderCheckboxEvent(checked: any) {
+    this.headerCheckboxChecked = checked;
+    this.tableDataorignal?.forEach((row: any) => {
+      (row.selected = checked)
+      if (this.highlight) {
+        if (row.selected) {
+          const index = this.selectdata.indexOf(row)
+          if (index == -1) {
+            this.selectdata.push(row);
+          }
+        }
+        else {
+          const index = this.selectdata.indexOf(row)
+          if (index > -1) { // only splice array when item is found
+            this.selectdata.splice(index, 1); // 2nd parameter means remove one item only
+          }
+        }
+      }
+    });
+  }
+   unAuthorizedPopUpClose() {
+    this.authService.signout()
+  }
+  handlePaginationAfterSorting(resultData:RewardRuleListRight[])
+  {
+    if(this.paginationeventdetail!=undefined)
+    {
+    if (this.paginationeventdetail.type === PAGINATION_EVENTS.PREVIOUS || this.paginationeventdetail.type === PAGINATION_EVENTS.NEXT) {
+        if (this.headerCheckboxChecked) {
+          this.handleHeaderCheckboxEvent(this.headerCheckboxChecked);
+        }
+        else {
+          this.tableDataorignal?.forEach((row: any) => {
+            if (this.selectdata.length > 0) {
+              const index = this.selectdata.indexOf(row)
+              if (index > -1) {
+                row.selected = true;
+              }
+            }
+          });
+        }
+      }
+      if (this.paginationeventdetail.type === PAGINATION_EVENTS.DROPDOWN_CHANGE) {
+        let d1 = this.take(resultData, this.paginationeventdetail.data.pageSize);
+        this.tableData = d1;
+      }
+      else {
+        if (this.paginationeventdetail.data.pageNumber == 1) {
+          let finalData = this.take(resultData, this.paginationeventdetail.data.pageSize);
+          this.tableData = finalData;
+        }
+        else {
+          let calculatedPageNumber = (this.paginationeventdetail.data.pageNumber - 1);
+          if (this.paginationeventdetail.data.pageSize != undefined) {
+            let finalresult = this.skip(resultData, calculatedPageNumber * this.paginationeventdetail.data.pageSize);
+            this.tableData = this.take(finalresult, this.paginationeventdetail.data.pageSize);
+          }
+        }
+      }
+    }
+    else
+    {
+      let d1 = this.take(resultData, this.defaultPageSize);
+      this.tableData = d1;
+    }
+  }
+
+
+
+  sortData(field: string, state: string,resultData:RewardRuleListRight[]):RewardRuleListRight[] {
+    if (state === 'default') {
+      return resultData;
+    }
+    const ascending = state === 'ascending';
+
+    if (field === 'startDateTime') {
+      if (ascending) {
+        resultData = [...resultData].sort((a: any, b: any) => new Date(a[field]).getTime() - new Date(b[field]).getTime());
+      }
+      else {
+        resultData = [...resultData].sort((a: any, b: any) => new Date(b[field]).getTime() - new Date(a[field]).getTime());
+      }
+    }
+    else {
+      resultData = [...resultData].sort((a: any, b: any) => {
+        if (a[field] == null) return 1;
+        if (b[field] == null) return -1;
+        if (typeof a[field] === 'string' && typeof b[field] === 'string') {
+          return ascending ? a[field]?.localeCompare(b[field]) : b[field]?.localeCompare(a[field]);
+        }
+        return ascending ? (a[field] > b[field] ? 1 : -1) : a[field] < b[field] ? 1 : -1;
+      });
+    }
+     return resultData;
   }
 }

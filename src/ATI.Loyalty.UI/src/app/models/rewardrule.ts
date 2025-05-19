@@ -13,7 +13,8 @@ export interface RewardRuleListSearchFilter {
   ruleName: string;
   RewardRuleStatusNames: string[];
   startDate: string;
-  endDate: string
+  endDate: string;
+  isTopPaginationConfigRequired:boolean
 }
 export interface RewardRuleListResult {
   modelType: string;

@@ -16,7 +16,7 @@ namespace BUSINESS.DAL
 {
     public class PointMultiplierDAL : IPointMultiplierDAL
     {
-        private const string USP_UC_PL_ReprocessPointMultipliers_MRG = "FLX.USP_UC_PL_ReprocessPointMultipliers_MRG";
+        private const string USP_UC_PL_ReprocessPointMultipliers_MRG = "RewardRule.USP_UC_PL_ReprocessPointMultipliers_MRG";
 
         /// <summary>
         /// Gets the asset identifier.
@@ -27,7 +27,7 @@ namespace BUSINESS.DAL
             List<AssetsIdentifier> events = new List<AssetsIdentifier>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_Asset_GetAll");
+            DbCommand dbCommand = db.GetStoredProcCommand("RewardRule.usp_UC_X_Asset_GetAll");
             try
             {
                 using (IDataReader reader = db.ExecuteReader(dbCommand))
@@ -60,7 +60,7 @@ namespace BUSINESS.DAL
             var lstReturn = new List<PointMultiplier>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_PointMultiplier_GetAll");
+            DbCommand dbCommand = db.GetStoredProcCommand("RewardRule.usp_UC_X_PointMultiplier_GetAll");
             if (objEntity.PointMultiplierID > 0)
                 db.AddInParameter(dbCommand, "@PointMultiplierID", DbType.Int64, objEntity.PointMultiplierID);
 
@@ -161,7 +161,7 @@ namespace BUSINESS.DAL
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             DataSet ds = new DataSet();
-            dbCommand = db.GetStoredProcCommand("[FLX].[USP_UC_X_PointMultiplier_EarningTimeframe_Get]");
+            dbCommand = db.GetStoredProcCommand("[RewardRule].[USP_UC_X_PointMultiplier_EarningTimeframe_Get]");
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, active);
             try
             {
@@ -183,7 +183,7 @@ namespace BUSINESS.DAL
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             DataSet ds = new DataSet();
-            dbCommand = db.GetStoredProcCommand("[FLX].[usp_UC_X_PointMultiplierStatus_GetAll]");
+            dbCommand = db.GetStoredProcCommand("[RewardRule].[usp_UC_X_PointMultiplierStatus_GetAll]");
             try
             {
                 ds = db.ExecuteDataSet(dbCommand);

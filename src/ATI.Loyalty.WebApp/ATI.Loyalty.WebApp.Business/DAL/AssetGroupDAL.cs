@@ -46,7 +46,7 @@ namespace BUSINESS.DAL
             List<AssetGroup> assetGroups = new List<AssetGroup>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("[FLX].[usp_UC_X_AssetGroup_Get]");
+            DbCommand dbCommand = db.GetStoredProcCommand("[RewardRule].[usp_UC_X_AssetGroup_Get]");
             if (assetGroup.AssetGroupID > 0)
                 db.AddInParameter(dbCommand, "@AssetGroupID", DbType.Int64, assetGroup.AssetGroupID);
             db.AddInParameter(dbCommand, "@Name", DbType.String, assetGroup.Name);
@@ -79,7 +79,7 @@ namespace BUSINESS.DAL
             List<AssetsIdentifier> properties = new List<AssetsIdentifier>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("[FLX].[usp_UC_X_Asset_Get]");
+            DbCommand dbCommand = db.GetStoredProcCommand("[RewardRule].[usp_UC_X_Asset_Get]");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, assetGroup.PropertyID);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, 1);
             try
@@ -111,7 +111,7 @@ namespace BUSINESS.DAL
             List<AssetGroup> assetGroups = new List<AssetGroup>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("[FLX].[usp_UC_X_AssetGroup_Get]");
+            DbCommand dbCommand = db.GetStoredProcCommand("[RewardRule].[usp_UC_X_AssetGroup_Get]");
             db.AddInParameter(dbCommand, "@AssetGroupID", DbType.Int64, assetGroupId);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyID);
             try
@@ -145,7 +145,7 @@ namespace BUSINESS.DAL
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
-            dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_AssetGroup_Insert");
+            dbCommand = db.GetStoredProcCommand("RewardRule.usp_UC_X_AssetGroup_Insert");
             try
             {
                 db.AddInParameter(dbCommand, "@Name", DbType.String, Name);
@@ -165,7 +165,7 @@ namespace BUSINESS.DAL
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
-            dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_AssetGroupAssetRef_Delete");
+            dbCommand = db.GetStoredProcCommand("RewardRule.usp_UC_X_AssetGroupAssetRef_Delete");
             try
             {
                 db.AddInParameter(dbCommand, "@AssetGroupID", DbType.Int64, assetGroup.AssetGroupID);
@@ -187,7 +187,7 @@ namespace BUSINESS.DAL
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
                 Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = null;
-                dbCommand = db.GetStoredProcCommand("FLX.USP_UC_PL_BulkProcess_Insert");
+                dbCommand = db.GetStoredProcCommand("RewardRule.USP_UC_PL_BulkProcess_Insert");
                 db.AddInParameter(dbCommand, "@ImportFilePath", DbType.String, ImportFilePath);
                 db.AddInParameter(dbCommand, "@AssetGroupID", DbType.Int64, AssetGroupID);
                 db.AddInParameter(dbCommand, "@CsvDataString", DbType.String, CsvDataString);
@@ -212,7 +212,7 @@ namespace BUSINESS.DAL
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
                 Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = null;
-                dbCommand = db.GetStoredProcCommand("FLX.USP_UC_PL_BulkInsertStatus_Update");
+                dbCommand = db.GetStoredProcCommand("RewardRule.USP_UC_PL_BulkInsertStatus_Update");
                 db.AddInParameter(dbCommand, "@ID", DbType.Int64, ID);
                 iret = Convert.ToInt64(db.ExecuteScalar(dbCommand));
             }
@@ -229,7 +229,7 @@ namespace BUSINESS.DAL
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
-            dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_AssetGroup_Update");
+            dbCommand = db.GetStoredProcCommand("RewardRule.usp_UC_X_AssetGroup_Update");
             try
             {
                 db.AddInParameter(dbCommand, "@AssetGroupID", DbType.Int64, assetGroup.AssetGroupID);
@@ -250,7 +250,7 @@ namespace BUSINESS.DAL
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
-            dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_AssetGroupAssetRef_Insert");
+            dbCommand = db.GetStoredProcCommand("RewardRule.usp_UC_X_AssetGroupAssetRef_Insert");
             try
             {
                 db.AddInParameter(dbCommand, "@AssetGroupID", DbType.Int64, AssetGroupID);
