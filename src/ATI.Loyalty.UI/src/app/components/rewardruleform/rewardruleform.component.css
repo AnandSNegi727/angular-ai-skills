@@ -383,7 +383,7 @@ body .mat-mdc-icon-button.mat-mdc-button-base {
   border-width: 1px !important;
   border-color: #f44336 !important;
 }
-.invalid-border .at-inputfield .flex-alignment .mat-mdc-form-field {
+.overview-page-container .invalid-border .at-inputfield .flex-alignment .mat-mdc-form-field {
   border-color: #f44336 !important;
 }
 .invalid-border .mat-mdc-form-field .mdc-notched-outline__trailing {

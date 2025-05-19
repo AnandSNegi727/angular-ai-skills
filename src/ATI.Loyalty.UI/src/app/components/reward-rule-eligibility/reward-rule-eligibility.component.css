@@ -212,7 +212,9 @@
 .eligibility-container2 .mat-mdc-form-field.mat-focused {
   border: 1px solid #B0BEC5 !important;
 }
-
+.eligibility-container2 .invalid-border .mat-mdc-form-field.mat-focused {
+  border: none !important;
+}
 .eligibility-container2 .at-inputfield .flex-alignment .mat-mdc-form-field {
   height: 40px !important;
   width: 100% !important;
