@@ -10,10 +10,6 @@ export class RewardruleService {
   constructor(private httpClient: HttpClient) {
   }
 
-  GetRewardRuleEligibility(apiurl: string): Observable<EligibilityResponse> {
-    return this.httpClient.get<EligibilityResponse>(apiurl);
-  }
-
   GetAllProperty(apiurl: string): Observable<Properties> {
     return this.httpClient.get<Properties>(apiurl);
   }
@@ -45,9 +41,14 @@ export class RewardruleService {
   postRewardRule(apiurl: string, rewardRuleObj: RewardRule): Observable<RewardRuleResponse> {
     return this.httpClient.post<RewardRuleResponse>(`${apiurl}`, rewardRuleObj);
   }
+
   UpdateRewardRuleStatus(apiurl: string, rewardRuleObj: any[]): Observable<any[]>
   {    
     return this.httpClient.patch<any[]>(`${apiurl}`, rewardRuleObj);
+  }
+
+  GetRewardRuleEligibility(apiurl: string): Observable<EligibilityResponse> {
+    return this.httpClient.get<EligibilityResponse>(apiurl);
   }
 }
 

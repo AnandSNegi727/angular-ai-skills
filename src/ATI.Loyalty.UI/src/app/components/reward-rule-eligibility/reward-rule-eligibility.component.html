@@ -85,7 +85,13 @@
   </div>
 
   <div class="right-buttons">
-    <at-button type="primary" class="outline-cancel-button" size="small" [routerLink]="'/rewardrulelist'">Cancel</at-button>
+    <at-button type="primary" class="outline-cancel-button" size="small" (handleClick)="cancelFromEligibility()">Cancel</at-button>
     <at-button type="primary" class="outline-save-button" size="small" (handleClick)="submitForm()">Save & Next</at-button>
   </div>
+</div>
+<div id="cancel-button-modal">
+  <at-modal-dialog [popUpConfig]="cancelPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="cancelConfirmation($event)"></at-modal-dialog>
+</div>
+<div id="back-button-modal">
+  <at-modal-dialog [popUpConfig]="backPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="backConfirmation($event)"></at-modal-dialog>
 </div>

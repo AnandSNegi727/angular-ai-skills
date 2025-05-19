@@ -20,7 +20,6 @@ export class RewardruleComponent {
   }
 
   onSaveFromRewardRuleOverview() {
-    console.log("i ma here");
     this.componentToShow = "eligibility";
   }
   onBackFromEligibility() {

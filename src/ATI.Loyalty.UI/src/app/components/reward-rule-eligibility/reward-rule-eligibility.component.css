@@ -287,3 +287,55 @@
   margin-top: -1px;
   margin-bottom: 3px;
 }
+
+#ate-discard.btn-medium {
+  background-color: transparent !important;
+  border: 1px solid #5577FF;
+  color: #5577FF !important;
+  font-weight: 600;
+  font-size: 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+  #ate-discard.btn-medium:hover {
+    background-color: rgba(33, 150, 243, 0.1);
+  }
+
+#ate-saveasdraft.btn-medium {
+  background-color: transparent !important;
+  border: 1px solid #5577FF;
+  color: #5577FF !important;
+  font-weight: 600;
+  font-size: 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+  #ate-saveasdraft.btn-medium:hover {
+    background-color: rgba(33, 150, 243, 0.1);
+  }
+
+#ate-cancel.btn-medium {
+  background-color: #5577FF !important;
+  border: 1px solid #5577FF;
+  color: #FFFFFF !important;
+  font-weight: 600;
+  font-size: 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+  #ate-cancel.btn-medium:hover {
+    background-color: #5577FF;
+  }
+
+#ate-save.btn-medium {
+  background-color: #5577FF !important;
+  border: 1px solid #5577FF;
+  color: #FFFFFF !important;
+  font-weight: 600;
+  font-size: 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+  #ate-save.btn-medium:hover {
+    background-color: #5577FF;
+  }
