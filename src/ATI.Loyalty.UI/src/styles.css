@@ -308,3 +308,15 @@ body.light-mode .mat-drawer-container {
   .p-datatable>.p-datatable-wrapper {
     overflow: hidden !important;
 }
+
+.mat-mdc-dialog-container .ng-star-inserted .mdc-dialog__title {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 19px !important;
+}
+
+.mat-mdc-dialog-container .ng-star-inserted .mdc-dialog__content {
+  font-family: 'Plus Jakarta Sans' sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+}
