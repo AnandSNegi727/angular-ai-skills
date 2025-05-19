@@ -27,10 +27,10 @@
               <label class="form-label" style="margin-left:13px;" *ngIf="key != 'Age' && key != 'Club Enrollment Date'">{{ key }}</label>
 
               <div class="row g-3 align-items-center" style="margin-left:4px;">
-                <div class="col-md-1 form-label" style="margin-right:-10px" *ngIf="key == 'Age'">
+                <div class="col-md-1 form-label" style="margin-right: -10px; margin-top: 31px" *ngIf="key == 'Age'">
                   {{key}}
                 </div>
-                <div class="col-md-3 form-label" style="margin-right:-10px" *ngIf="key == 'Club Enrollment Date'">
+                <div class="col-md-2 form-label" style="margin-right: -10px; margin-top: 31px" *ngIf="key == 'Club Enrollment Date'">
                   {{key}}
                 </div>
                 <ng-container *ngFor="let field of getCheckedFields(key)">

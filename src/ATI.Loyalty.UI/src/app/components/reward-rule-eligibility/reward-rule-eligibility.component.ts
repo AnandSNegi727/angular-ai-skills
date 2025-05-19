@@ -164,7 +164,7 @@ export class RewardRuleEligibilityComponent {
   }
 
   getColumnClass(displayName: string,controlType:string): string {
-    if (['Birthday', 'Last Play Date'].includes(displayName)) {
+    if (['Birthday', 'Last Play Date', 'Age'].includes(displayName)) {
       return 'col-md-3 mt-3';
     }
     if (['Trip Count'].includes(displayName)) {
@@ -174,9 +174,6 @@ export class RewardRuleEligibilityComponent {
       if (controlType === 'DropDown' || controlType === 'DateTime') {
         return 'col-md-3 mt-3';
       }
-    }
-    if (displayName === 'Age') {
-      return 'col-md-3 mt-3';
     }
     if (displayName === 'Club Enrollment Date') {
       return 'col-md-3 enrollClass';
