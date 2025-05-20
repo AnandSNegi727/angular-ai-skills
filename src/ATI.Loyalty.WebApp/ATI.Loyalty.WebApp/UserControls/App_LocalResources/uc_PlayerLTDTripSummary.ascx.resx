@@ -207,4 +207,17 @@
   <data name="GO_TO_PAGE" xml:space="preserve">
     <value>Go To Page</value>
   </data>
+  <data name="FROM_DATE" xml:space="preserve">
+    <value>From Date</value>
+  </data>
+  <data name="TO_DATE" xml:space="preserve">
+    <value>To Date</value>
+  </data>
+
+	<data name="EmptyDateErr" xml:space="preserve">
+    <value>Provide valid From and To Date. </value>
+  </data>
+	<data name="InvalidDateErr" xml:space="preserve">
+    <value>From Date should be lesser than To Date. </value>
+  </data>
 </root>
