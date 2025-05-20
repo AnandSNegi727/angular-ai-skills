@@ -162,7 +162,7 @@ isloadingData: boolean=true;
     this.getRewardRules(this.selectedStatus);
   } 
   createRule() {
-    this.router.navigate(['/rewardruleform']);
+    this.router.navigate(['/rewardrule']);
   }
   getStatusFilters(selectedStatus: string = "") {
     switch (selectedStatus) {

@@ -1,7 +1,11 @@
+import { IDropdownConfig } from "@aristocrat/components/atoms/dropdown";
 import { BaseResponse, Extension, IndexedPage } from "./common";
+import { IDatePickerConfig } from "@aristocrat/components/atoms/date-picker";
+import { IInputFieldConfig } from "@aristocrat/components/atoms/input-field";
 
 
 export type RewardRuleListResponse = BaseResponse<RewardRuleListResult>;
+export type EligibilityResponse = BaseResponse<EligibilityResult>;
 export type Properties = BaseResponse<PropertiesResult>;
 export type RewardRuleResponse = BaseResponse<RewardRuleResult>;
 
@@ -224,4 +228,35 @@ export interface MultiPlierReward {
 export interface TierMultiplierDefinitionsValue {
   tierId: number;
   maxEarning: number;
+}
+
+
+
+export interface EligibilityResult {
+  modelType: string
+  single: EligibilitySingle[]
+  indexedPage: any
+}
+export interface EligibilitySingle {
+  category: string
+  categoryDetails: CategoryDetail[]
+}
+
+export interface CategoryDetail {
+  name: string
+  displayName: string
+  controlType: string
+  datatype?: string
+  controlSortOrder: string
+  dataValue?: DataValue[]
+  dataValueCustom: any[] | null
+  dropdownConfig: IDropdownConfig
+  inputConfig: IInputFieldConfig
+  dtConfig: IDatePickerConfig
+  isChecked: boolean
+}
+
+export interface DataValue {
+  UniqueID: string
+  Value: string
 }

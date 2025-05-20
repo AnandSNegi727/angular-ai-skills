@@ -1,0 +1,97 @@
+<div class="eligibility-page-container">
+  <h3 class="section-title">Player Eligibility</h3>
+
+  <div style="display:flex;gap:10px">
+    <div class="eligibility-container1">
+      <div class="form-section">
+        <at-search-bar [searchBarConfig]="eligibilitySearchBarConfig" (handleSearchEvent)="onSearch($event)">
+        </at-search-bar>
+
+        <h3 class="section-title1">{{categoryName}}</h3>
+        <div style="margin-top:-17px">
+          <div *ngFor="let item of checkboxItems" style="margin-top:-7px">
+            <at-checkbox [checked]="item.isChecked" [label]="item.label" [indeterminate]="false" (checkboxChange)="item.isChecked = $event;getSelectedItems()"></at-checkbox>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="eligibility-container2">
+      <div class="form-section">
+        <at-radio-button [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
+        <div class="customlabel mt-3">
+          <label>Select all the conditions/rules you want to use in the campaign from the left panel</label>
+        </div>
+        <form [formGroup]="eligibilityDynamicForm" (ngSubmit)="submitForm()">
+          <div style="margin-top:19px">
+            <div *ngFor="let key of getFilteredGroupedKeys()" class="mb-2">
+              <label class="form-label" style="margin-left:13px;" *ngIf="key != 'Age' && key != 'Club Enrollment Date'">{{ key }}</label>
+
+              <div class="row g-3 align-items-center" style="margin-left:4px;">
+                <div class="col-md-1 form-label" style="margin-right: -10px; margin-top: 31px" *ngIf="key == 'Age'">
+                  {{key}}
+                </div>
+                <div class="col-md-2 form-label" style="margin-right: -10px; margin-top: 31px" *ngIf="key == 'Club Enrollment Date'">
+                  {{key}}
+                </div>
+                <ng-container *ngFor="let field of getCheckedFields(key)">
+                  <div [ngClass]="getColumnClass(field.displayName, field.controlType)">
+                    <ng-container [ngSwitch]="field.controlType">
+                      <label [ngStyle]="{ 'margin-top': field.controlType == 'DateTime' ? '-23px' : '' }" style="margin-top:-11px" class="form-label" *ngIf="(field.name == '@Age' || field.name == '@EnrollmentDate' || field.name == '@Birthday' || field.name == '@LastPlayDate') && (field.controlType == 'DateTime' || field.controlType == 'TextBox')">{{ setCustomLabel(field.name,field.controlSortOrder) }}</label>
+                      <label [ngStyle]="{ 'margin-top': field.controlType == 'DateTime' ? '-23px' : '' }" style="margin-top:-11px" class="form-label" *ngIf="field.name == '@fn_NumberOfTrips' && field.controlType == 'DateTime'">{{ setCustomLabel(field.name,field.controlSortOrder) }}</label>
+                      <at-dropdown [ngClass]="{'invalid-border-dd': getControlName(field).touched && getControlName(field).hasError('required')}" *ngSwitchCase="'DropDown'" [config]="field.dropdownConfig" (handleEvents)="onChangeDropdownValue(field,$event)"></at-dropdown>
+                      <at-input-field [ngClass]="{'invalid-border': getControlName(field).touched && getControlName(field).hasError('required')}" *ngSwitchCase="'TextBox'" [inputControl]="getControlName(field)" [config]="field.inputConfig"></at-input-field>
+                      <at-date-picker [ngClass]="{'invalid-border': (getControlName(field).touched || getDtConfigTouchedValue(field)) && (getControlName(field).hasError('required') || getControlName(field).errors?.['invalidDate'] || getControlName(field).errors?.['dateRangeInvalid'])}" *ngSwitchCase="'DateTime'" [config]="field.dtConfig" (handleDateChangeEvent)="dateChange(field,$event)"></at-date-picker>
+                      <div *ngSwitchDefault>Unsupported control</div>
+                    </ng-container>
+                    <div class="validation-message" [ngStyle]="(getControlName(field).touched || getDtConfigTouchedValue(field)) && (getControlName(field).hasError('required') || getControlName(field).errors?.['invalidDate']) ? {} : {'margin-bottom': '-10px'}">
+                      <span *ngIf="(getControlName(field)?.touched || getDtConfigTouchedValue(field)) && getControlName(field)?.hasError('required')">
+                        {{ field.displayName }} is required.
+                      </span>
+                      <span *ngIf="getControlName(field)?.errors?.['invalidDate']">
+                        Invalid Date.
+                      </span>
+                    </div>
+                  </div>
+                </ng-container>
+                <div class="col-md-1 d-flex align-items-center justify-content-center">
+                  <at-button type="icon"
+                             ariaLabel="Remove"
+                             color="red"
+                             size="large"
+                             [isDanger]="true"
+                             (handleClick)="removeEligibilityControl(key)">
+                    <img src="assets/deleteiconfigma.svg" *ngIf="key != 'Age' && key != 'Club Enrollment Date'" [ngClass]="getControlByDisplayName(key) ? 'deleteBtnAlign1' : 'deleteBtnAlign2'" style="width:24px; height:24px;" />
+                    <img src="assets/deleteiconfigma.svg" *ngIf="key == 'Age' || key == 'Club Enrollment Date'" [ngClass]="getControlByDisplayName(key) ? 'deleteBtnAlign3' : 'deleteBtnAlign4'" style="width:24px; height:24px;" />
+                  </at-button>
+                </div>
+
+                <div class="validation-message" *ngIf="getFormControlByDisplay(key)?.errors?.['dateRangeInvalid']">
+                  <span *ngIf="getFormControlByDisplay(key)?.errors?.['dateRangeInvalid']">
+                    {{key}} From date should be lesser than {{key}} To date.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="eligibility-fixed-buttons">
+  <div class="left-buttons">
+    <at-button type="primary" class="outline-cancel-button" size="small" (handleClick)="backFromEligibility()">Back</at-button>
+  </div>
+
+  <div class="right-buttons">
+    <at-button type="primary" class="outline-cancel-button" size="small" (handleClick)="cancelFromEligibility()">Cancel</at-button>
+    <at-button type="primary" class="outline-save-button" size="small" (handleClick)="submitForm()">Save & Next</at-button>
+  </div>
+</div>
+<div id="cancel-button-modal">
+  <at-modal-dialog [popUpConfig]="cancelPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="cancelConfirmation($event)"></at-modal-dialog>
+</div>
+<div id="back-button-modal">
+  <at-modal-dialog [popUpConfig]="backPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="backConfirmation($event)"></at-modal-dialog>
+</div>
