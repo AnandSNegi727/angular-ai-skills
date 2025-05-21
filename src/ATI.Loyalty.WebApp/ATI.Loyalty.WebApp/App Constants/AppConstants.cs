@@ -181,6 +181,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string MTD = "MTD";
         public const string YTD = "YTD";
         public const string LTD = "LTD";
+        public const string Custom = "Custom";
         public const int ComparisionPeriodCount = 6;
         public const int MaxDataPointsCount = 12;
         public const string PropertySettingKey = "Property";
@@ -212,7 +213,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const int DetailViewMaxLastMonthAllowed = 18;
 
         public const int DetailViewOverrideMaxLastDaysAllowed = 1825;
-        public const int DetailViewOverrideMaxLastMonthAllowed = 60;
+        public const int DetailViewOverrideMaxLastMonthAllowed = 18;
 
         public const string TRIP_SUMMARY_VIEW_CACHE_CONFIG = "TripSummaryViewCacheConfig";
         public const string TRIP_SELECTED_RATING_TYPE = "TripSelectedRatingTypes";

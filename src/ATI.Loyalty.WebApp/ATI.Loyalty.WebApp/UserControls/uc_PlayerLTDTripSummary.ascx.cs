@@ -20,6 +20,7 @@ using ATI.Loyalty.WebApp.Utils;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlTypes;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -516,7 +517,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 ddldbTripsDateRange.DataTextField = "TripPeriodAttributeDisplayName";
                 ddldbTripsDateRange.DataValueField = "TripPeriodAttributeID";
-                ddldbTripsDateRange.DataSource = TripPeriodAttributes.ExcludeDateRange(new List<string> { AppConstants.LTD });
+                ddldbTripsDateRange.DataSource = TripPeriodAttributes;
                 ddldbTripsDateRange.DataBind();
             }
         }
@@ -726,13 +727,16 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else if (ddlSelectedItemText.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
-                txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-999");
+                txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-999"); 
             }
         }
 
         private void ShowHidePeriodValueControl()
         {
             dvTripPeriod.Attributes.CssStyle.Add("display", "none");
+            dvFromDate.Attributes.CssStyle.Add("display", "none");
+            dvToDate.Attributes.CssStyle.Add("display", "none");
+        
             if (ddldbTripsDateRange.SelectedItem != null)
             {
                 var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
@@ -743,7 +747,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                         case AppConstants.LastDaysPeriodAttribute:
                         case AppConstants.LastMonthPeriodAttribute:
                         case AppConstants.LastTripPeriodAttribute:
-                            dvTripPeriod.Attributes.CssStyle.Add("display", "block");
+                            dvTripPeriod.Attributes.CssStyle.Add("display", "block");                                                 
+                            break;
+                        case AppConstants.Custom :
+                            dvFromDate.Visible = true;
+                            dvToDate.Visible = true;
+                            dvToDate.Attributes.CssStyle.Add("display", "block");
+                            dvFromDate.Attributes.CssStyle.Add("display", "block");
                             break;
 
                         default:
@@ -791,8 +801,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 case AppConstants.LastTripPeriodAttribute:
                 case AppConstants.CURRENT_TRIP:
-                case AppConstants.LTD:
                     startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
+                    break;
+                case AppConstants.LTD:
+                    startDate = (DateTime)SqlDateTime.MinValue;
+
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
                     startDate = currentPropertyDateTime.AddMonths(-value);
@@ -805,6 +818,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
                 case AppConstants.YTD:
                     startDate = new DateTime(currentPropertyDateTime.Year, 1, 1);
+                    break;
+                case AppConstants.Custom:
+                    startDate = DateTime.Parse(txtFromDate.Text);
+                    tripEndDate = DateTime.Parse(txtToDate.Text);
                     break;
                 default:
                     startDate = currentPropertyDateTime;
@@ -960,7 +977,20 @@ namespace ATI.Loyalty.WebApp.UserControls
                     lblMessage.Text = Localize("MSG_DATE_RANGE_ZERO_NOT_ALLOWED");
                 }
             }
+            if(ddldbTripsDateRange.SelectedItem.Text== AppConstants.Custom)
 
+            {
+                if (string.IsNullOrEmpty(txtFromDate.Text) || string.IsNullOrEmpty(txtToDate.Text))
+                {
+                    isValid = false;
+                    lblMessage.Text = Localize("EmptyDateErr");
+                }
+                if (DateTime.Parse(txtFromDate.Text) > DateTime.Parse(txtToDate.Text))
+                {
+                    isValid = false;
+                    lblMessage.Text = Localize("InvalidDateErr");
+                }
+            }
             if (!isValid)
             {
                 lblMessage.Attributes.Add("class", "error");
