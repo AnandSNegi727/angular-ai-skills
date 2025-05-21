@@ -6,7 +6,7 @@ import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dr
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { IDatePickerConfig } from '@aristocrat/components/atoms/date-picker';
 import { DatePipe } from '@angular/common';
-import { ActivationSchedule, Properties, PropertySingle, RewardRule, RewardRuleRestriction } from '../../models/rewardrule';
+import { ActivationSchedule, Properties, PropertySingle, RewardRule, RewardRuleResponse, RewardRuleRestriction } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { Configuiconstant } from '../../shared/constants/Configuiconstant';
@@ -20,7 +20,7 @@ import { RewardruleService } from '../../services/rewardrule.service';
   encapsulation: ViewEncapsulation.None
 })
 export class RewardruleformComponent implements OnInit {
-  @Output() saveOverview = new EventEmitter<void>();
+  @Output() saveOverview = new EventEmitter<RewardRule>();
   snackbarConfig = {
     type: "success",
     message: "Reward rule created successfully !!!",
@@ -452,7 +452,7 @@ export class RewardruleformComponent implements OnInit {
         this.rewardRuleRestrictions.updateValueAndValidity();
       }
       if (this.rewardRuleOverviewForm.valid) {
-        this.saveRewardRule();
+       this.saveRewardRule();
       }
     } else {
       this.rewardRuleOverviewForm.get('ruleName')?.markAsTouched();
@@ -652,9 +652,9 @@ export class RewardruleformComponent implements OnInit {
         return throwError(() => error);
       })
     ).subscribe({
-      next: (res:any) => {
+      next: (res: RewardRuleResponse) => {
         (document.querySelector('#save-snackbar-wrapper button') as HTMLElement).click();
-        this.saveOverview.emit();
+        this.saveOverview.emit(res?.result?.single[0]?.right);
       },
       error: (err: any) => {
         if (err.status == 400) {

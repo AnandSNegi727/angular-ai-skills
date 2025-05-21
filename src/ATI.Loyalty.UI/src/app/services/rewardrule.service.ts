@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { EligibilityResponse, Properties, RewardRule, RewardRuleListResponse, RewardRuleResponse } from '../models/rewardrule';
+import { EligibilityResponse, EnrollmentOtherConfigurationResponse, Properties, RewardRule, RewardRuleListResponse, RewardRuleResponse } from '../models/rewardrule';
 
 @Injectable({
   providedIn: 'root'
@@ -49,6 +49,14 @@ export class RewardruleService {
 
   GetRewardRuleEligibility(apiurl: string): Observable<EligibilityResponse> {
     return this.httpClient.get<EligibilityResponse>(apiurl);
+  }
+
+  GetEnrollmentOtherConfiguration(apiurl: string): Observable<EnrollmentOtherConfigurationResponse> {
+    return this.httpClient.get<EnrollmentOtherConfigurationResponse>(apiurl);
+  }
+
+  putRewardRule(apiurl: string, rewardRuleObj: RewardRule): Observable<RewardRuleResponse> {
+    return this.httpClient.put<RewardRuleResponse>(`${apiurl}`, rewardRuleObj);
   }
 }
 

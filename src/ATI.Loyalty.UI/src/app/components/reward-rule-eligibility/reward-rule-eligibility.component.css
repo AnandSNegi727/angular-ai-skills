@@ -339,3 +339,25 @@
   #ate-save.btn-medium:hover {
     background-color: #5577FF;
   }
+.deleteBtnAlign1 {
+  margin-top: -7px;
+}
+
+.deleteBtnAlign2 {
+  margin-top: -7px;
+}
+
+.deleteBtnAlign3 {
+  margin-top: 3px;
+}
+
+.deleteBtnAlign4 {
+  margin-top: 5px;
+  margin-bottom: 3px;
+}
+
+.control-label:after {
+  content: "*";
+  color: red;
+  margin-left: 3px;
+}
