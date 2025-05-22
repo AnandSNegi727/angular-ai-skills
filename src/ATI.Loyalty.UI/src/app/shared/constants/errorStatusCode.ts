@@ -1,0 +1,4 @@
+export const ErrorStatusCode ={
+    UNAUTHORIZEDSTATUSCODE: 401,
+    BADREQUESTSTATUSCODE: 401,
+}

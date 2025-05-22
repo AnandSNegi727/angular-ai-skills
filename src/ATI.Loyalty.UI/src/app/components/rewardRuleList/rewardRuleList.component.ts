@@ -13,6 +13,7 @@ import { DatePipe } from '@angular/common';
 import { ColumnDefinition } from '@aristocrat/components/molecules/table/src/table.entity';
 import { IPaginationConfig, IPaginationEvent, PAGINATION_EVENTS } from '@aristocrat/components/molecules/pagination';
 import { catchError, throwError } from 'rxjs';
+import { ErrorStatusCode } from 'src/app/shared/constants/errorStatusCode';
 const statusList = [
   { label: 'All', value: 'all' },
   { label: 'Active', value: 'active' },
@@ -248,7 +249,7 @@ isloadingData: boolean=true;
           this.showLoader = false;
         },
         error: (err: any) => {
-          if (err.status == 401) {
+          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
             this.authService.signout();
           }         
           this.showLoader = false;
@@ -338,7 +339,7 @@ isloadingData: boolean=true;
           this.showLoader = false
         },
         error: (err: any) => {
-          if (err.status == 400) {
+          if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
             if (err.error.errors?.length > 0) {
               this.errorSnackbarConfig.message = err.error.errors[0].detail;
             }
