@@ -24,7 +24,7 @@
     "@angular/platform-browser": "^16.2.0",
     "@angular/platform-browser-dynamic": "^16.2.0",
     "@angular/router": "^16.2.0",    
-    "@aristocrat/components": "0.1.1-168-Daily",
+    "@aristocrat/components": "0.1.1-177-Daily",
     "@aristocrat/theme": "0.1.1-42-Daily",
     "@ngx-translate/core": "^15.0.0",
     "bootstrap": "^5.2.0",

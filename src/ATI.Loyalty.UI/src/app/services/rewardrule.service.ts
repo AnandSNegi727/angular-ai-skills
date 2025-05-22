@@ -34,7 +34,7 @@ export class RewardruleService {
     // Paging params
     params = params.set('$top', top.toString());
     params = params.set('$skip', skip.toString());
-
+    apiurl='https://localhost:15001/api/v1/rewardrule';
     return this.httpClient.get<RewardRuleListResponse>(apiurl, { params });
   }
 
@@ -44,6 +44,7 @@ export class RewardruleService {
 
   UpdateRewardRuleStatus(apiurl: string, rewardRuleObj: any[]): Observable<any[]>
   {    
+    apiurl='https://localhost:15001/api/v1/rewardrule';
     return this.httpClient.patch<any[]>(`${apiurl}`, rewardRuleObj);
   }
 
