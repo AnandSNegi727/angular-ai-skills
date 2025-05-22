@@ -8,7 +8,7 @@
     <div class="left-section">
       <at-search-bar [searchBarConfig]="searchBarConfig"
                      id="txtsearchbar"
-                     (focusout)="onInputEvent(searchBarConfig.control?.value)"
+                     (handleSearchEvent)="handleSearchEventEmit($event)"                                         
                      (keyup.enter)="onInputEvent(searchBarConfig.control?.value)">
       </at-search-bar>
     </div>
@@ -38,10 +38,10 @@
       <at-custom-table [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
         [checkboxRequired]="true" [ishighlight]="highlight" (selectAllCheckbox)="handleHeaderCheckboxEvent($event)"
         [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" [colspanValue]="7" [isLoading]="isloadingData"
-        (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField" [defaultMinNoOfRowsNeedToHighLight]="0"
+        (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField" [defaultMinNoOfRowsNeedToHighLight]="0" 
         [colDateTimeValue]="ruleStartDateTimeColField" (UpdateStatus)="updateRuleStatus($event)">
       </at-custom-table>
-    <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>
+    <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>  
   </div>
 </div>
 
@@ -50,10 +50,10 @@
   <at-pagination id="ddlrulepagination" [config]="paginationConfig" (handleEvents)="handlePaginationEvent($event)"></at-pagination>
 </div>
 <div id="save-snackbar-wrapper" style="display: none;">
-  <at-snackbar [config]="snackbarConfig"></at-snackbar>
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="snackbarConfig"></at-snackbar>
 </div>
 <div id="error-snackbar-wrapper" style="display: none;">
-  <at-snackbar [config]="errorSnackbarConfig"></at-snackbar>
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig"></at-snackbar>
 </div>
 
 

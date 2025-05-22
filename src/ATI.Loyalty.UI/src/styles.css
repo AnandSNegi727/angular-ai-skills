@@ -176,6 +176,8 @@ div.mat-mdc-select-panel
   width: 103px !important;
   gap: 8px !important;
   color: rgba(255, 255, 255, 1) !important;
+  min-width: 103px !important;
+  min-height:34px !important;
 }
 
 #ddlStatus1 .mdc-notched-outline
@@ -286,7 +288,7 @@ font-size: 16px !important;
 #ddlStatus1 .mat-mdc-form-field.pagination-select
 {
   border-radius: 6px !important;
-  border: 1px solid rgba(176, 190, 197, 1) !important;
+  border: 1px solid rgba(176, 190, 197, 1) !important;  
 }
 
 .at-shell.with-nav .app-container .main-content.viewport-height-with-header {
@@ -297,13 +299,9 @@ body.light-mode .mat-drawer-container {
 }
 .pagination-box {
   height: 65px !important;
+  background: none !important;
 }
-.at-custom-table .no-data-message {
-    font-size: 18px !important;
-    font-family: Plus Jakarta Sans !important;
-    font-style: normal;
-    font-weight: 400;   
-  }
+
 
   .p-datatable>.p-datatable-wrapper {
     overflow: hidden !important;
@@ -319,4 +317,14 @@ body.light-mode .mat-drawer-container {
   font-family: 'Plus Jakarta Sans' sans-serif !important;
   font-size: 16px !important;
   font-weight: 400 !important;
+}
+
+.no-data-message {
+  font-weight: bold;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-family: 'Plus Jakarta Sans' sans-serif ;
+}
+#ddlrulepagination .mat-mdc-form-field {
+  min-width: 85px !important;
 }
