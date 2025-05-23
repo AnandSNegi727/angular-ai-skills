@@ -8,9 +8,23 @@ import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog'
 import { DatePipe } from '@angular/common';
 import { catchError, throwError } from 'rxjs';
 import { Router } from '@angular/router';
+import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 const dropdownControlType: string = "DropDown";
 const textControlType: string = "TextBox";
 const dateTimeControlType: string = "DateTime";
+const currentTier: string = "@Tier";
+const dominantProperty: string = "@DominantProperty";
+const groupName: string = "@fn_IsPlayerInGroup";
+const age: string = "@Age";
+const birthday: string = "@Birthday";
+const lastPlayDate: string = "@LastPlayDate";
+const tripCount: string = "@fn_NumberOfTrips";
+const enrollmentDate: string = "@EnrollmentDate";
+const birthdayDisplayName: string = "Birthday";
+const lastPlayDateDisplayName: string = "Last Play Date";
+const ageDisplayName: string = "Age";
+const clubEnrollmentDateDisplayName: string = "Club Enrollment Date";
+const tripCountDisplayName: string = "Trip Count";
 
 @Component({
   selector: 'app-reward-rule-eligibility',
@@ -24,7 +38,7 @@ export class RewardRuleEligibilityComponent {
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   @Output() backEligibility = new EventEmitter<void>();
   selectedRadioOption: string = "AND";
-  minimumEnrollmentAge: number = 0;
+  minimumEnrollmentAge: number = 18;
   snackbarConfig = {
     type: "success",
     message: "Reward rule updated successfully !!!",
@@ -91,7 +105,7 @@ export class RewardRuleEligibilityComponent {
         type: "primary",
         size: "medium"
       }, {
-        label: "Discard",
+        label: "Don 't Save",
         disabled: false,
         color: "primary",
         show: true,
@@ -165,7 +179,7 @@ export class RewardRuleEligibilityComponent {
             suffixIcon: "at-down",
             placeholder: "Select",
             dropdownControl: new FormControl(),
-            multiple: (item.name == '@Tier' || item.name == '@DominantProperty' || item.name == '@fn_IsPlayerInGroup') ? true : false,
+            multiple: (item.name == currentTier || item.name == dominantProperty || item.name == groupName) ? true : false,
             showSearch: true,
             valueSelector: {
               viewValue: "label",
@@ -276,7 +290,7 @@ export class RewardRuleEligibilityComponent {
   getSelectedItems(displayname: string, isChecked: boolean) {
     var categoryItems: CategoryDetail[] = this.CategoryDetail.filter(item => item.displayName == displayname);
     if (isChecked) {
-      if (displayname == 'Birthday' || displayname == 'Last Play Date') {
+      if (displayname == birthdayDisplayName || displayname == lastPlayDateDisplayName) {
         categoryItems.forEach(x => {
           if (x.controlType == dateTimeControlType) {
             x.isChecked = false;
@@ -292,7 +306,7 @@ export class RewardRuleEligibilityComponent {
             this.addCustomValidators(x.controlType, control);
           }
         })
-      } else if (displayname == 'Age') {
+      } else if (displayname == ageDisplayName) {
 
         categoryItems.forEach(x => {
           x.isChecked = true;
@@ -341,21 +355,10 @@ export class RewardRuleEligibilityComponent {
   }
 
   getColumnClass(displayName: string, controlType: string): string {
-    if (['Birthday', 'Last Play Date', 'Age'].includes(displayName)) {
-      return 'col-md-3 mt-3';
-    }
-    if (['Trip Count'].includes(displayName)) {
-      if (controlType === textControlType) {
-        return 'col-md-2 mt-3';
-      }
-      if (controlType === dropdownControlType || controlType === dateTimeControlType) {
-        return 'col-md-3 mt-3';
-      }
-    }
-    if (displayName === 'Club Enrollment Date') {
+    if (displayName === clubEnrollmentDateDisplayName) {
       return 'col-md-3 enrollClass';
     }
-    return 'col-md-6 mt-3';
+    return 'col-md-3 mt-3';
   }
 
   removeEligibilityControl(key: string) {
@@ -377,11 +380,9 @@ export class RewardRuleEligibilityComponent {
     this.checkboxItems[index].isChecked = false;
   }
 
-  submitForm() {
-    console.log("this.eligibilityDynamicForm.valid:", this.eligibilityDynamicForm.valid);
-    console.log("this.eligibilityDynamicForm.controls:", this.eligibilityDynamicForm.controls);
-    if (this.eligibilityDynamicForm.valid) {
-      this.setDataForSave();
+  submitForm(isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
+   if (this.eligibilityDynamicForm.valid) {
+      this.setDataForSave(isFromCancelButton, isFromBackButton);
     } else {
       this.CategoryDetail.forEach(item => {
         if (item.isChecked) {
@@ -445,16 +446,16 @@ export class RewardRuleEligibilityComponent {
   }
 
   setCustomLabel(name: string, controlSortOrder: string): string {
-    if (name == '@Age') {
-      var controls: CategoryDetail[] = this.CategoryDetail.filter(x => x.name == name && x.controlType == textControlType);
+    if (name == age || name == enrollmentDate) {
+      var controls: CategoryDetail[] = this.CategoryDetail.filter(x => x.name == name);
       controls.sort((a, b) => Number(a.controlSortOrder) - Number(b.controlSortOrder));
       if (controls.length === 2) {
         if (controls[0].name == name && controls[0].controlSortOrder == controlSortOrder)
-          return 'From';
+          return `${controls[0].displayName}` + ' - From ';
         if (controls[1].name == name && controls[1].controlSortOrder == controlSortOrder)
-          return 'To';
+          return `${controls[0].displayName}` + ' - To ';
       }
-    } else if (name == '@EnrollmentDate' || name == '@Birthday' || name == '@LastPlayDate' || name == '@fn_NumberOfTrips') {
+    } else if (name == birthday || name == lastPlayDate || name == tripCount) {
       var controls: CategoryDetail[] = this.CategoryDetail.filter(x => x.name == name && x.controlType == dateTimeControlType);
       controls.sort((a, b) => Number(a.controlSortOrder) - Number(b.controlSortOrder));
       if (controls.length === 2) {
@@ -490,7 +491,7 @@ export class RewardRuleEligibilityComponent {
   }
 
   applyDateRangeValidators() {
-    const dateRangeFields = ['Birthday', 'Last Play Date', 'Club Enrollment Date', 'Trip Count'];
+    const dateRangeFields = [birthdayDisplayName, lastPlayDateDisplayName, clubEnrollmentDateDisplayName, tripCountDisplayName];
 
     dateRangeFields.forEach((label) => {
       const fields = this.CategoryDetail
@@ -554,7 +555,7 @@ export class RewardRuleEligibilityComponent {
 
   onChangeDropdownValue(field: CategoryDetail, data: any): any {
     switch (field.name) {
-      case '@Birthday':
+      case birthday:
         if (field.dropdownConfig.dropdownControl?.value == 'Select date range') {
           this.CategoryDetail?.forEach(item => {
             if (item.name == field.name && item.controlType == dateTimeControlType) {
@@ -579,7 +580,7 @@ export class RewardRuleEligibilityComponent {
           });
         }
         break;
-      case '@LastPlayDate':
+      case lastPlayDate:
         if (field.dropdownConfig.dropdownControl?.value == 'In-between') {
           this.CategoryDetail?.forEach(item => {
             if (item.name == field.name && item.controlType == dateTimeControlType) {
@@ -614,11 +615,28 @@ export class RewardRuleEligibilityComponent {
   }
 
   cancelConfirmation(value: any) {
-    /*need to implement*/
+    switch (value?.Action) {
+      case "Yes Cancel":
+        this.router.navigate(['/rewardrulelist']);
+        break;
+      case 'Save as Draft':
+        this.submitForm(true,false);
+        break;
+    }
   }
 
   backConfirmation(value: any) {
-    /*need to implement*/
+    switch (value?.Action)
+    {
+      case 'Cancel':
+        break;
+      case "Don 't Save":
+        this.backEligibility.emit();
+        break;
+      case 'Save':
+        this.submitForm(false,true);
+        break;
+    }
   }
 
   backFromEligibility() {
@@ -637,7 +655,7 @@ export class RewardRuleEligibilityComponent {
     }
   }
 
-  setDataForSave() {
+  setDataForSave(isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
     this.finalSaveString = [];
     this.groupAndSortCategoryDetails(this.CategoryDetail);
 
@@ -656,58 +674,59 @@ export class RewardRuleEligibilityComponent {
 
         let condition = "";
 
-        if (['@Tier', '@DominantProperty', '@fn_IsPlayerInGroup'].includes(field.name)) {
+        if ([currentTier, dominantProperty, groupName].includes(field.name)) {
           if (Array.isArray(value) && value.length > 0) {
             condition = value.map(v => `${field.name} = ${v}`).join(" OR ");
             handledFields.add(field.name);
           }
 
-        } else if (field.name === '@Birthday') {
+        }
+        else if (field.name === birthday) {
           const dropdownVal = this.eligibilityDynamicForm.get(`@Birthday_2`)?.value;
           if (dropdownVal === 'Select date range') {
             const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@Birthday_3`)?.value, 'YYYY-MM-dd');
             const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@Birthday_4`)?.value, 'YYYY-MM-dd');
             if (from && to) {
-              condition = `@Birthday > ${from} AND @Birthday < ${to}`;
+              condition = `${birthday} > ${from} AND ${birthday} < ${to}`;
               handledFields.add(field.name);
             }
           } else if (dropdownVal) {
-            condition = `@Birthday = ${dropdownVal}`;
+            condition = `${birthday} = ${dropdownVal}`;
             handledFields.add(field.name);
           }
 
-        } else if (field.name === '@LastPlayDate') {
+        } else if (field.name === lastPlayDate) {
           const operator = this.eligibilityDynamicForm.get(`@LastPlayDate_2`)?.value;
           const date = this.datePipe.transform(this.eligibilityDynamicForm.get(`@LastPlayDate_3`)?.value, 'YYYY-MM-dd');
           if (operator && date) {
-            condition = `@LastPlayDate ${operator} ${date}`;
+            condition = `${lastPlayDate} ${operator} ${date}`;
             handledFields.add(field.name);
           }
 
-        } else if (field.name === '@fn_NumberOfTrips') {
+        } else if (field.name === tripCount) {
           const operator = this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_2`)?.value;
           const textValue = this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_3`)?.value;
           const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_4`)?.value, 'YYYY-MM-dd');
           const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_5`)?.value, 'YYYY-MM-dd');
 
           if (from && to && operator && textValue) {
-            condition = `@fn_NumberOfTrips > ${from} AND @fn_NumberOfTrips < ${to} AND @fn_NumberOfTrips ${operator} ${textValue}`;
+            condition = `${tripCount} > ${from} AND ${tripCount}  < ${to} AND ${tripCount}  ${operator} ${textValue}`;
             handledFields.add(field.name);
           }
 
-        } else if (field.name === '@EnrollmentDate') {
+        } else if (field.name === enrollmentDate) {
           const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@EnrollmentDate_2`)?.value, 'YYYY-MM-dd');
           const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@EnrollmentDate_3`)?.value, 'YYYY-MM-dd');
           if (from && to) {
-            condition = `@EnrollmentDate > ${from} AND @EnrollmentDate < ${to}`;
+            condition = `${enrollmentDate}  > ${from} AND ${enrollmentDate} < ${to}`;
             handledFields.add(field.name);
           }
 
-        } else if (field.name === '@Age') {
+        } else if (field.name === age) {
           const from = this.eligibilityDynamicForm.get(`@Age_2`)?.value;
           const to = this.eligibilityDynamicForm.get(`@Age_3`)?.value;
           if (from && to) {
-            condition = `@Age > ${from} AND @Age < ${to}`;
+            condition = `${age} > ${from} AND ${age} < ${to}`;
             handledFields.add(field.name);
           }
 
@@ -721,7 +740,7 @@ export class RewardRuleEligibilityComponent {
         }
       }
     }
-    this.savePlayerEligibility(this.finalSaveString);
+    this.savePlayerEligibility(this.finalSaveString, isFromCancelButton, isFromBackButton);
     const value = this.finalSaveString.map(cond => `(${cond})`).join(' ' + this.selectedRadioOption + ' ');
   }
 
@@ -777,7 +796,7 @@ export class RewardRuleEligibilityComponent {
     return keys;
   }
 
-  savePlayerEligibility(data: string[]) {
+  savePlayerEligibility(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
     var rewardRuleObj: RewardRule = {} as RewardRule;
     rewardRuleObj = this.rewardRuleData;
     var playerEligibilityObj: PlayerEligibility = {} as PlayerEligibility;
@@ -794,15 +813,19 @@ export class RewardRuleEligibilityComponent {
         this.eligibilityDynamicForm.markAsPristine();
         this.eligibilityDynamicForm.markAsUntouched();
         this.eligibilityDynamicForm.updateValueAndValidity();
-        (document.querySelector('#save-snackbar-wrapper button') as HTMLElement).click();
+        (document.querySelector('#save-eligibility-snackbar-wrapper button') as HTMLElement).click();
+        if (isFromCancelButton)
+          this.router.navigate(['/rewardrulelist']);
+        else if (isFromBackButton)
+          this.backEligibility.emit();
       },
       error: (err: any) => {
-        if (err.status == 400) {
+        if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
           if (err.error.errors?.length > 0) {
             this.errorSnackbarConfig.message = err.error.errors[0].detail;
           }
         }
-        (document.querySelector('#error-snackbar-wrapper button') as HTMLElement).click();
+        (document.querySelector('#error-eligibility-snackbar-wrapper button') as HTMLElement).click();
       }
     });
   }

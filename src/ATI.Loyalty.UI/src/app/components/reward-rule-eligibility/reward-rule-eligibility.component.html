@@ -18,7 +18,7 @@
       <div class="form-section">
         <at-radio-button [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
         <div class="customlabel mt-3">
-          <label>Select all the conditions/rules you want to use in the campaign from the left panel</label>
+          <label>Select the eligibility & conditions  you want to use from the left panel</label>
         </div>
         <form [formGroup]="eligibilityDynamicForm" (ngSubmit)="submitForm()">
           <div style="margin-top:19px">
@@ -26,12 +26,6 @@
               <label class="form-label control-label" style="margin-left:13px;" *ngIf="key != 'Age' && key != 'Club Enrollment Date'">{{ key }}</label>
 
               <div class="row g-3 align-items-center" style="margin-left:4px;">
-                <div class="col-md-1 form-label" style="margin-right: -10px; margin-top: 31px" *ngIf="key == 'Age'">
-                  {{key}}
-                </div>
-                <div class="col-md-2 form-label" style="margin-right: -10px; margin-top: 31px" *ngIf="key == 'Club Enrollment Date'">
-                  {{key}}
-                </div>
                 <ng-container *ngFor="let field of getCheckedFields(key)">
                   <div [ngClass]="getColumnClass(field.displayName, field.controlType)">
                     <ng-container [ngSwitch]="field.controlType">
@@ -79,11 +73,11 @@
     </div>
   </div>
 </div>
-<div id="save-snackbar-wrapper">
-  <at-snackbar [config]="snackbarConfig" style="visibility: hidden;"></at-snackbar>
+<div id="save-eligibility-snackbar-wrapper">
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="snackbarConfig" style="visibility: hidden;"></at-snackbar>
 </div>
-<div id="error-snackbar-wrapper">
-  <at-snackbar [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
+<div id="error-eligibility-snackbar-wrapper">
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
 </div>
 <div class="eligibility-fixed-buttons">
   <div class="left-buttons">

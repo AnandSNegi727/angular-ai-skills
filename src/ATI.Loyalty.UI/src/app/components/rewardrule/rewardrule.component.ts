@@ -21,11 +21,10 @@ export class RewardruleComponent {
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
   }
 
-  onSaveFromRewardRuleOverview(value: RewardRule) {
-    this.componentToShow = "eligibility";
-    this.rewardRuleData = value;
-  }
-  onBackFromEligibility() {
-    this.componentToShow = "rewardruleoverview";
+  onSaveChildComponent(componantName: string, value: RewardRule) {
+    if (componantName === "rewardruleoverview") {
+      this.componentToShow = "eligibility";
+      this.rewardRuleData = value;
+    }
   }
 }

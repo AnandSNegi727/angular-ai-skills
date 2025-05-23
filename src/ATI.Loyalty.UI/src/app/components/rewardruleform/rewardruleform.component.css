@@ -46,7 +46,7 @@
 
 .fixed-buttons {
   position: fixed;
-  bottom: .1px;
+  bottom: 10px;
   right: 20px;
   display: flex;
   gap: 10px;
@@ -147,6 +147,7 @@ input[type="time"] {
   width: 100% !important;
   background: #ECEFF1 !important;
   border-radius: 8px !important;
+  border: 1px solid #B0BEC5 !important;
 }
 
 .datetime-wrapper .at-inputfield .flex-alignment .mat-mdc-form-field {
@@ -189,13 +190,13 @@ input[type="time"] {
   border-radius: 0px !important;
 }
 
-.overview-page-container .at-dropdown .ng-star-inserted.mat-mdc-form-field {
-  border-radius: 8px !important;
-  border: none;
-  background: #ECEFF1 !important;
-  width: 100% !important;
-  height: 40px !important;
-}
+  .overview-page-container .at-dropdown .ng-star-inserted.mat-mdc-form-field {
+    border-radius: 8px !important;
+    border: 1px solid #B0BEC5 !important;
+    background: #ECEFF1 !important;
+    width: 100% !important;
+    height: 40px !important;
+  }
 
 .at-inputfield .datepicker {
   width: 100% !important;
@@ -304,9 +305,9 @@ input[type="time"] {
 .button-container .mat-mdc-button:not(:disabled) {
   color: #FFFFFF !important;
 }
-  .at-dropdown .flex-alignment .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
-    padding: 9px 16px !important;
-  }
+.at-dropdown .flex-alignment .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
+  padding: 9px 16px !important;
+}
 .day-wise-schedule {
   margin-top: -15px;
   margin-left: 3px;
@@ -484,4 +485,36 @@ body .mat-mdc-icon-button.mat-mdc-button-base {
 
 .overview-page-container .mdc-notched-outline {
   opacity: 1 !important
+}
+
+.overview-page-container .at-inputfield .mat-mdc-form-field.input-formfield-large .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex {
+  height: 40px !important;
+}
+
+.overview-page-container [_nghost-ng-c1345053476] .at-inputfield[_ngcontent-ng-c1345053476] .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex, [_nghost-ng-c1345053476] .at-inputfield[_ngcontent-ng-c1345053476] .mat-mdc-form-field.white-background .mat-mdc-form-field-flex {
+  border-radius: 8px !important;
+  border: 1px solid #B0BEC5 !important;
+  background: #ECEFF1 !important;
+}
+
+
+.overview-page-container .invalid-border .at-inputfield[_ngcontent-ng-c1345053476] .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex, [_nghost-ng-c1345053476] .at-inputfield[_ngcontent-ng-c1345053476] .mat-mdc-form-field.white-background .mat-mdc-form-field-flex {
+  border-radius: 8px !important;
+  border: 1px solid red !important;
+  background: #ECEFF1 !important;
+}
+
+.overview-page-container [_nghost-ng-c1345053476] .at-inputfield[_ngcontent-ng-c1345053476] .mat-mdc-form-field.input-formfield-large .mat-mdc-form-field-infix .mat-mdc-input-element.input-text-large {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-style: normal !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  color: #37474F !important;
+  margin-left: -17px !important;
+  margin-top: 1px !important;
+}
+
+.overview-page-container .mat-mdc-form-field.mat-focused {
+  outline: none !important;
+  border: none !important;
 }
