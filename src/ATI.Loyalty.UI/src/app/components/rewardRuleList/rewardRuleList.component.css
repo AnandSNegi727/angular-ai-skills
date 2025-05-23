@@ -53,11 +53,11 @@
 }
 
 
-.list-time-label {
-  font-size: 13px;
-  color: #37474F;
-  margin-right: 10px;
-  margin-top: 10px;
+.list-page-container .list-scheduler-grid .right-section .list-time-picker .list-time-label {
+  font-size: 13px !important;
+  color: #37474F !important;
+  margin-right: 10px !important;
+  margin-top: 10px !important;
 }
 
 .modal-overlay {
@@ -223,3 +223,9 @@
     background-color:rgba(254, 198, 0, 0.1) !important; /* Or any color you prefer */
   }
 
+
+
+  .paginatorbottom .at-dropdown .mat-mdc-form-field.pagination-select .mat-mdc-select-value-text
+  {
+    font-size: 13px !important;
+  }

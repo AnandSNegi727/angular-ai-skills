@@ -71,7 +71,6 @@ export class RewardRuleListComponent implements OnInit {
   };
   showLoader: boolean = false;
   selectedStatus: string;
-  rulename: string = "";
   ruleStatusColField: string = 'ruleStatus'
   ruleStartDateTimeColField: string = 'startDateTime'
   columnDefinition: ColumnDefinition[] = [
@@ -156,13 +155,10 @@ isloadingData: boolean=true;
     this.getRewardRules(); 
   }      
   onInputEvent(searcheventData: any) {
-    if (searcheventData != "") {
-      this.rulename = searcheventData;
-      if (this.rulename != '' && this.rulename != undefined && this.rulename != null) {       
-        this.configdropdown.dropdownControl?.setValue('all');
-        this.getRewardRules('all');           
-      }
-    }       
+    if (searcheventData != '' && searcheventData != undefined && searcheventData != null) {
+      this.configdropdown.dropdownControl?.setValue('all');
+      this.getRewardRules('all');
+    }
   }
   handleEventofselectlist(dropdowneventdata: IDropdownEvent) {
     this.selectedStatus = dropdowneventdata?.data?.value;
@@ -191,7 +187,7 @@ isloadingData: boolean=true;
   }
   getRewardRules(selectedStatus: string = "") {
     var filters: RewardRuleListSearchFilter = {
-      ruleName: this.rulename,
+      ruleName: this.searchBarConfig.control?.value,
       RewardRuleStatusNames: this.getStatusFilters(selectedStatus),
       startDate: '',
       endDate: '',
@@ -255,9 +251,7 @@ isloadingData: boolean=true;
           this.showLoader = false;
         }
       });
-
-  }
-    this.rulename='';
+  }    
   }
   setProperties(value: string) {
     let input = value;
