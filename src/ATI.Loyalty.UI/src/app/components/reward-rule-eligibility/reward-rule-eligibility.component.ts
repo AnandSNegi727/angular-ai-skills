@@ -505,6 +505,14 @@ export class RewardRuleEligibilityComponent {
         this.applyFlatDateRangeValidator(fromKey, toKey);
       }
     });
+
+    const ageFields = this.CategoryDetail.filter(x => x.displayName == ageDisplayName && x.controlType == textControlType)
+    if (ageFields?.length == 2) {
+      const sortedFields = [...ageFields].sort((a, b) => +a.controlSortOrder - +b.controlSortOrder);
+      const fromKey = `${sortedFields[0].name}_${sortedFields[0].controlSortOrder}`;
+      const toKey = `${sortedFields[1].name}_${sortedFields[1].controlSortOrder}`;
+      this.ageRangeValidator(fromKey, toKey);
+    }
   }
 
   applyFlatDateRangeValidator(fromKey: string, toKey: string) {
@@ -828,5 +836,46 @@ export class RewardRuleEligibilityComponent {
         (document.querySelector('#error-eligibility-snackbar-wrapper button') as HTMLElement).click();
       }
     });
+  }
+
+  ageRangeValidator(fromKey: string, toKey: string) {
+    this.eligibilityDynamicForm.valueChanges.subscribe(() => {
+      const fromCtrl = this.eligibilityDynamicForm.get(fromKey);
+      const toCtrl = this.eligibilityDynamicForm.get(toKey);
+      const min = fromCtrl?.value;
+      const max = toCtrl?.value;
+      if (!min || !max) {
+        if (fromCtrl?.errors?.['minGreaterThanMax']) {
+          const updatedFromErrors = { ...fromCtrl.errors };
+          delete updatedFromErrors['minGreaterThanMax'];
+          fromCtrl.setErrors(Object.keys(updatedFromErrors).length ? updatedFromErrors : null);
+        }
+
+        if (toCtrl?.errors?.['minGreaterThanMax']) {
+          const updatedToErrors = { ...toCtrl.errors };
+          delete updatedToErrors['minGreaterThanMax'];
+          toCtrl.setErrors(Object.keys(updatedToErrors).length ? updatedToErrors : null);
+        }
+        return;
+      }
+
+
+      if (min > max) {
+        fromCtrl?.setErrors({ ...fromCtrl.errors, minGreaterThanMax: true });
+        toCtrl?.setErrors({ ...toCtrl.errors, minGreaterThanMax: true });
+      } else {
+        if (fromCtrl?.errors?.['minGreaterThanMax']) {
+          const updatedFromErrors = { ...fromCtrl.errors };
+          delete updatedFromErrors['minGreaterThanMax'];
+          fromCtrl.setErrors(Object.keys(updatedFromErrors).length ? updatedFromErrors : null);
+        }
+
+        if (toCtrl?.errors?.['minGreaterThanMax']) {
+          const updatedToErrors = { ...toCtrl.errors };
+          delete updatedToErrors['minGreaterThanMax'];
+          toCtrl.setErrors(Object.keys(updatedToErrors).length ? updatedToErrors : null);
+        }
+      }
+    })
   }
 }

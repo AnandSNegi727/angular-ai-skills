@@ -32,7 +32,7 @@
                       <label [ngStyle]="{ 'margin-top': field.controlType == 'DateTime' ? '-23px' : '' }" style="margin-top:-11px" class="form-label control-label" *ngIf="(field.name == '@Age' || field.name == '@EnrollmentDate' || field.name == '@Birthday' || field.name == '@LastPlayDate') && (field.controlType == 'DateTime' || field.controlType == 'TextBox')">{{ setCustomLabel(field.name,field.controlSortOrder) }}</label>
                       <label [ngStyle]="{ 'margin-top': field.controlType == 'DateTime' ? '-23px' : '' }" style="margin-top:-11px" class="form-label control-label" *ngIf="field.name == '@fn_NumberOfTrips' && field.controlType == 'DateTime'">{{ setCustomLabel(field.name,field.controlSortOrder) }}</label>
                       <at-dropdown [ngClass]="{'invalid-border-dd': getControlName(field).touched && getControlName(field).hasError('required')}" *ngSwitchCase="'DropDown'" [config]="field.dropdownConfig" (handleEvents)="onChangeDropdownValue(field,$event)"></at-dropdown>
-                      <at-input-field [ngClass]="{'invalid-border': getControlName(field).touched && (getControlName(field).hasError('required') || getControlName(field).errors?.['minValue'])}" *ngSwitchCase="'TextBox'" [inputControl]="getControlName(field)" [config]="field.inputConfig"></at-input-field>
+                      <at-input-field [ngClass]="{'invalid-border': getControlName(field).touched && (getControlName(field).hasError('required') || getControlName(field).errors?.['minValue'] || getControlName(field).errors?.['minGreaterThanMax'])}" *ngSwitchCase="'TextBox'" [inputControl]="getControlName(field)" [config]="field.inputConfig"></at-input-field>
                       <at-date-picker [ngClass]="{'invalid-border': (getControlName(field).touched || getDtConfigTouchedValue(field)) && (getControlName(field).hasError('required') || getControlName(field).errors?.['invalidDate'] || getControlName(field).errors?.['dateRangeInvalid'])}" *ngSwitchCase="'DateTime'" [config]="field.dtConfig" (handleDateChangeEvent)="dateChange(field,$event)"></at-date-picker>
                       <div *ngSwitchDefault>Unsupported control</div>
                     </ng-container>
@@ -58,6 +58,11 @@
                 </div>
                 <div class="validation-message" *ngIf="!isGroupRequiredInvalid(getControlGroupKeys(key)) && isGroupInvalidDate(getControlGroupKeys(key))">
                   Invalid Date.
+                </div>
+                <div class="validation-message" *ngIf="!isAgeMinimum(getControlGroupKeys(key)) && getFormControlByDisplay(key)?.errors?.['minGreaterThanMax']">
+                  <span *ngIf="!isAgeMinimum(getControlGroupKeys(key)) && getFormControlByDisplay(key)?.errors?.['minGreaterThanMax']">
+                    Min Age should be lesser than Max Age.
+                  </span>
                 </div>
                 <div class="validation-message" *ngIf="!getFormControlByDisplay(key)?.errors?.['invalidDate'] && getFormControlByDisplay(key)?.errors?.['dateRangeInvalid']">
                   <span *ngIf="!getFormControlByDisplay(key)?.errors?.['invalidDate'] && getFormControlByDisplay(key)?.errors?.['dateRangeInvalid']">
