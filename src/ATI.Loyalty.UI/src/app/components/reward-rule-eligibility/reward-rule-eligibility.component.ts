@@ -673,83 +673,90 @@ export class RewardRuleEligibilityComponent {
       const categoryDetails = this.groupedFields[displayName];
 
       for (const field of categoryDetails) {
-        if (!field.isChecked) continue;
-        if (handledFields.has(field.name)) continue; // Skip duplicates
+        if (!field.isChecked || handledFields.has(field.name)) continue;
 
-        const controlKey = `${field.name}_${field.controlSortOrder}`;
-        const value = this.eligibilityDynamicForm.get(controlKey)?.value;
-        if (!value) continue;
-
-        let condition = "";
-
-        if ([currentTier, dominantProperty, groupName].includes(field.name)) {
-          if (Array.isArray(value) && value.length > 0) {
-            condition = value.map(v => `${field.name} = ${v}`).join(" OR ");
-            handledFields.add(field.name);
-          }
-
-        }
-        else if (field.name === birthday) {
-          const dropdownVal = this.eligibilityDynamicForm.get(`@Birthday_2`)?.value;
-          if (dropdownVal === 'Select date range') {
-            const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@Birthday_3`)?.value, 'YYYY-MM-dd');
-            const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@Birthday_4`)?.value, 'YYYY-MM-dd');
-            if (from && to) {
-              condition = `${birthday} > ${from} AND ${birthday} < ${to}`;
-              handledFields.add(field.name);
-            }
-          } else if (dropdownVal) {
-            condition = `${birthday} = ${dropdownVal}`;
-            handledFields.add(field.name);
-          }
-
-        } else if (field.name === lastPlayDate) {
-          const operator = this.eligibilityDynamicForm.get(`@LastPlayDate_2`)?.value;
-          const date = this.datePipe.transform(this.eligibilityDynamicForm.get(`@LastPlayDate_3`)?.value, 'YYYY-MM-dd');
-          if (operator && date) {
-            condition = `${lastPlayDate} ${operator} ${date}`;
-            handledFields.add(field.name);
-          }
-
-        } else if (field.name === tripCount) {
-          const operator = this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_2`)?.value;
-          const textValue = this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_3`)?.value;
-          const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_4`)?.value, 'YYYY-MM-dd');
-          const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_5`)?.value, 'YYYY-MM-dd');
-
-          if (from && to && operator && textValue) {
-            condition = `${tripCount} > ${from} AND ${tripCount}  < ${to} AND ${tripCount}  ${operator} ${textValue}`;
-            handledFields.add(field.name);
-          }
-
-        } else if (field.name === enrollmentDate) {
-          const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@EnrollmentDate_2`)?.value, 'YYYY-MM-dd');
-          const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@EnrollmentDate_3`)?.value, 'YYYY-MM-dd');
-          if (from && to) {
-            condition = `${enrollmentDate}  > ${from} AND ${enrollmentDate} < ${to}`;
-            handledFields.add(field.name);
-          }
-
-        } else if (field.name === age) {
-          const from = this.eligibilityDynamicForm.get(`@Age_2`)?.value;
-          const to = this.eligibilityDynamicForm.get(`@Age_3`)?.value;
-          if (from && to) {
-            condition = `${age} > ${from} AND ${age} < ${to}`;
-            handledFields.add(field.name);
-          }
-
-        } else {
-          condition = `${field.name} = ${value}`;
-          handledFields.add(field.name);
-        }
-
+        const condition = this.buildCondition(field);
         if (condition) {
           this.finalSaveString.push(condition);
+          handledFields.add(field.name);
         }
       }
     }
+
     this.savePlayerEligibility(this.finalSaveString, isFromCancelButton, isFromBackButton);
-    const value = this.finalSaveString.map(cond => `(${cond})`).join(' ' + this.selectedRadioOption + ' ');
+    const value = this.finalSaveString.map(cond => `(${cond})`).join(` ${this.selectedRadioOption} `);
+  }
+
+  buildCondition(field: any): string {
+    const controlKey = `${field.name}_${field.controlSortOrder}`;
+    const value = this.eligibilityDynamicForm.get(controlKey)?.value;
+    if (!value) return '';
+
+    switch (field.name) {
+      case currentTier:
+      case dominantProperty:
+      case groupName:
+        if (Array.isArray(value) && value.length > 0) {
+          return value.map(v => `${field.name} = ${v}`).join(' OR ');
+        }
+        break;
+
+      case birthday: {
+        const dropdownVal = this.eligibilityDynamicForm.get(`@Birthday_2`)?.value;
+        const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@Birthday_3`)?.value, 'YYYY-MM-dd');
+        const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@Birthday_4`)?.value, 'YYYY-MM-dd');
+
+        if (dropdownVal === 'Select date range' && from && to) {
+          return `${birthday} > ${from} AND ${birthday} < ${to}`;
+        } else if (dropdownVal) {
+          return `${birthday} = ${dropdownVal}`;
+        }
+        break;
+      }
+
+      case lastPlayDate: {
+        const operator = this.eligibilityDynamicForm.get(`@LastPlayDate_2`)?.value;
+        const date = this.datePipe.transform(this.eligibilityDynamicForm.get(`@LastPlayDate_3`)?.value, 'YYYY-MM-dd');
+        if (operator && date) {
+          return `${lastPlayDate} ${operator} ${date}`;
+        }
+        break;
+      }
+
+      case tripCount: {
+        const operator = this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_2`)?.value;
+        const textValue = this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_3`)?.value;
+        const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_4`)?.value, 'YYYY-MM-dd');
+        const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_5`)?.value, 'YYYY-MM-dd');
+        if (from && to && operator && textValue) {
+          return `${tripCount} > ${from} AND ${tripCount} < ${to} AND ${tripCount} ${operator} ${textValue}`;
+        }
+        break;
+      }
+
+      case enrollmentDate: {
+        const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@EnrollmentDate_2`)?.value, 'YYYY-MM-dd');
+        const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@EnrollmentDate_3`)?.value, 'YYYY-MM-dd');
+        if (from && to) {
+          return `${enrollmentDate} > ${from} AND ${enrollmentDate} < ${to}`;
+        }
+        break;
+      }
+
+      case age: {
+        const from = this.eligibilityDynamicForm.get(`@Age_2`)?.value;
+        const to = this.eligibilityDynamicForm.get(`@Age_3`)?.value;
+        if (from && to) {
+          return `${age} > ${from} AND ${age} < ${to}`;
+        }
+        break;
+      }
+
+      default:
+        return `${field.name} = ${value}`;
+    }
+
+    return '';
   }
 
   isGroupRequiredInvalid(groupKeys: string[]): boolean {
