@@ -656,11 +656,7 @@ export class RewardRuleEligibilityComponent {
   }
 
   cancelFromEligibility() {
-    if (this.eligibilityDynamicForm.dirty && this.eligibilityDynamicForm.touched) {
-      (document.querySelector('#cancel-button-modal button') as HTMLElement).click();
-    } else {
-      this.router.navigate(['/rewardrulelist']); 
-    }
+   (document.querySelector('#cancel-button-modal button') as HTMLElement).click();
   }
 
   setDataForSave(isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
