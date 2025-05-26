@@ -209,9 +209,7 @@
 .paginatorbottom .pagination-wrapper[_ngcontent-ng-c1479858147] .label[_ngcontent-ng-c1479858147] {
   font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
-.paginatorbottom .mat-mdc-form-field.pagination-select .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
-  padding: 5px 8px 9px 12px !important;
-}
+
 .paginatorbottom .pagination-box[_ngcontent-ng-c1479858147] {
    background: none !important; 
 }
@@ -223,9 +221,30 @@
     background-color:rgba(254, 198, 0, 0.1) !important; /* Or any color you prefer */
   }
 
-
-
   .paginatorbottom .at-dropdown .mat-mdc-form-field.pagination-select .mat-mdc-select-value-text
   {
     font-size: 13px !important;
   }
+#ate-storybook-pagination-pageNumber
+{
+  width: 10px !important;
+}
+
+#ate-storybook-pagination-of-label
+{
+   width: 25px !important;
+}
+#ate-storybook-pagination-totalPages
+{
+  width: 20px !important;
+}
+
+.pagination-wrapper[_ngcontent-ng-c2245208465] .pagination[_ngcontent-ng-c2245208465] .page-details
+{
+  width: 67px !important;
+}
+
+.at-dropdown .mat-mdc-form-field.pagination-select .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix
+{
+  padding: 3px 8px 1px 12px !important;
+}
