@@ -25,6 +25,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Web.UI;
+using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
 using CommonDataHelper = ATI.Loyalty.Common.Data.Helper;
 using CommonShared = ATI.Loyalty.Common.Shared;
@@ -922,7 +923,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 //copies the first element of each word
                 shortTimeZone += element[0];
             }
-            return shortTimeZone;
+            return shortTimeZone; 
         }
 
         private decimal GetFormattedAmount(decimal amount, int tierPointDataPrecision)
@@ -985,7 +986,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     isValid = false;
                     lblMessage.Text = Localize("EmptyDateErr");
                 }
-                if (DateTime.Parse(txtFromDate.Text) > DateTime.Parse(txtToDate.Text))
+                if (!txtFromDate.Text.IsNullOrEmpty() && !txtToDate.Text.IsNullOrEmpty() && DateTime.Parse(txtFromDate.Text) > DateTime.Parse(txtToDate.Text))
                 {
                     isValid = false;
                     lblMessage.Text = Localize("InvalidDateErr");
@@ -994,6 +995,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (!isValid)
             {
                 lblMessage.Attributes.Add("class", "error");
+                divNoTripData.Visible = false;
+                divNoTripDataHistory.Visible = false;
+            }
+            else
+            {
+
+                divNoTripData.Visible = true;
+                divNoTripDataHistory.Visible = true;
             }
             return isValid;
         }
