@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { AuthService } from '@aristocrat/components/auth';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { Configuiconstant } from '../../shared/constants/Configuiconstant';
+import { RewardRule } from '../../models/rewardrule';
 
 @Component({
   selector: 'app-rewardrule',
@@ -12,6 +13,7 @@ import { Configuiconstant } from '../../shared/constants/Configuiconstant';
 export class RewardruleComponent {
   buildRulePermission: boolean;
   componentToShow: string = "rewardruleoverview";
+  rewardRuleData: RewardRule = {} as RewardRule;
   constructor(public rewardruleHelper: RewardRuleHelper, public authService: AuthService) {
   }
 
@@ -19,10 +21,10 @@ export class RewardruleComponent {
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
   }
 
-  onSaveFromRewardRuleOverview() {
-    this.componentToShow = "eligibility";
-  }
-  onBackFromEligibility() {
-    this.componentToShow = "rewardruleoverview";
+  onSaveChildComponent(componantName: string, value: RewardRule) {
+    if (componantName === "rewardruleoverview") {
+      this.componentToShow = "eligibility";
+      this.rewardRuleData = value;
+    }
   }
 }

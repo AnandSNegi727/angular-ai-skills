@@ -6,11 +6,12 @@ import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dr
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { IDatePickerConfig } from '@aristocrat/components/atoms/date-picker';
 import { DatePipe } from '@angular/common';
-import { ActivationSchedule, Properties, PropertySingle, RewardRule, RewardRuleRestriction } from '../../models/rewardrule';
+import { ActivationSchedule, Properties, PropertySingle, RewardRule, RewardRuleResponse, RewardRuleRestriction } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { Configuiconstant } from '../../shared/constants/Configuiconstant';
 import { RewardruleService } from '../../services/rewardrule.service';
+import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 
 @Component({
   selector: 'app-rewardruleform',
@@ -20,7 +21,8 @@ import { RewardruleService } from '../../services/rewardrule.service';
   encapsulation: ViewEncapsulation.None
 })
 export class RewardruleformComponent implements OnInit {
-  @Output() saveOverview = new EventEmitter<void>();
+  @Output() saveOverview = new EventEmitter<RewardRule>();
+  ruleId: number = 0;
   snackbarConfig = {
     type: "success",
     message: "Reward rule created successfully !!!",
@@ -646,25 +648,35 @@ export class RewardruleformComponent implements OnInit {
     rewardRuleObj.rewardRuleEndDateTime = rewardEndDateIsoString;
     rewardRuleObj.activationSchedule = activationSchedule;
     rewardRuleObj.rewardRuleRestrictions = restrictionSchedule;
-    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
-    this.rewardRuleService.postRewardRule(urlname, rewardRuleObj).pipe(
-      catchError((error) => {
-        return throwError(() => error);
-      })
-    ).subscribe({
-      next: (res:any) => {
-        (document.querySelector('#save-snackbar-wrapper button') as HTMLElement).click();
-        this.saveOverview.emit();
-      },
-      error: (err: any) => {
-        if (err.status == 400) {
-          if (err.error.errors?.length > 0) {
-            this.errorSnackbarConfig.message = err.error.errors[0].detail;
+    if (this.rewardRuleOverviewForm.dirty && this.rewardRuleOverviewForm.touched) {
+      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
+      this.rewardRuleService.postRewardRule(urlname, rewardRuleObj).pipe(
+        catchError((error) => {
+          return throwError(() => error);
+        })
+      ).subscribe({
+        next: (res: RewardRuleResponse) => {
+          this.rewardRuleOverviewForm.markAsPristine();
+          this.rewardRuleOverviewForm.markAsUntouched();
+          this.rewardRuleOverviewForm.updateValueAndValidity();
+          (document.querySelector('#save-snackbar-wrapper button') as HTMLElement)?.click();
+          rewardRuleObj.ruleId = res?.result?.single[0]?.right.ruleId;
+          this.ruleId = rewardRuleObj.ruleId;
+          this.saveOverview.emit(res?.result?.single[0]?.right);
+        },
+        error: (err: any) => {
+          if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
+            if (err.error.errors?.length > 0) {
+              this.errorSnackbarConfig.message = err.error.errors[0].detail;
+            }
           }
+          (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
         }
-        (document.querySelector('#error-snackbar-wrapper button') as HTMLElement).click();
-      }
-    });
+      });
+    } else {
+      rewardRuleObj.ruleId = this.ruleId;
+      this.saveOverview.emit(rewardRuleObj);
+    }
   }
 
   addCustomClassForRewardRuleStartDate(): boolean {

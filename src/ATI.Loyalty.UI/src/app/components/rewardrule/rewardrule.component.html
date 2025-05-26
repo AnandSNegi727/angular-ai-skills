@@ -1,5 +1,5 @@
-<app-rewardruleform *ngIf="componentToShow === 'rewardruleoverview'" (saveOverview)="onSaveFromRewardRuleOverview()"></app-rewardruleform>
-<app-reward-rule-eligibility *ngIf="componentToShow === 'eligibility'" (backEligibility)="onBackFromEligibility()"></app-reward-rule-eligibility>
+<app-rewardruleform [hidden]="componentToShow !== 'rewardruleoverview'" (saveOverview)="onSaveChildComponent('rewardruleoverview',$event)"></app-rewardruleform>
+<app-reward-rule-eligibility [hidden]="componentToShow !== 'eligibility'" [rewardRuleData]="rewardRuleData" (backEligibility)="componentToShow = 'rewardruleoverview'"></app-reward-rule-eligibility>
 
 <div class="modal-overlay" *ngIf="!buildRulePermission">
   <div class="modal-content">

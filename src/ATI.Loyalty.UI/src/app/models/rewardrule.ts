@@ -260,3 +260,45 @@ export interface DataValue {
   UniqueID: string
   Value: string
 }
+export interface EnrollmentOtherConfigurationResponse {
+  CorrelationId: string
+  IsSuccess: boolean
+  ModelType: string
+  Result: EnrollmentOtherConfiguration[]
+}
+
+export interface EnrollmentOtherConfiguration {
+  EnrollmentOtherCriteriaID: number
+  EnableContactPreference: boolean
+  EnablePrintCard: boolean
+  PromptDefault: boolean
+  DefaultCount: number
+  PromptUserDefined: boolean
+  DisplaySSN: boolean
+  EnableDuplicateCheck: boolean
+  DisablePOBox: boolean
+  DefaultEnrollmentCountry: any
+  EnableTempAddress: boolean
+  MinEnrollmentAge: number
+  ExceptionCount: number
+  POBox: string
+  CreatedBy: string
+  DefaultOptIn: boolean
+  MaxActiveCards: number
+  MaxActiveCardsNoLimit: boolean
+  MenuId: number
+  UserId: number
+  enrollmentException: EnrollmentException[]
+  IsConfigUI: boolean
+  Extensions: any[]
+}
+
+export interface EnrollmentException {
+  EnrollmentExceptionID: number
+  PropertyID: number
+  CorpProp: string
+  Age: number
+  Active: boolean
+  CreatedBy: string
+  Extensions: any[]
+}

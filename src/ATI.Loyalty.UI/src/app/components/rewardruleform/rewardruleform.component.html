@@ -6,7 +6,7 @@
       <div class="form-section">
         <div class="row g-3">
           <div class="col-md-4">
-            <label class="form-label control-label">Rule Name</label>
+            <label class="form-label control-label" style="margin-bottom:11px">Rule Name</label>
             <at-input-field [inputControl]="ruleName" [ngClass]="{'invalid-border': rewardRuleOverviewForm.get('ruleName')?.touched && (rewardRuleOverviewForm.get('ruleName')?.hasError('required') || rewardRuleOverviewForm.get('ruleName')?.hasError('maxlength'))}" [config]="inputConfig"></at-input-field>
             <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('ruleName')?.touched && rewardRuleOverviewForm.get('ruleName')?.hasError('required')">
               Rule Name is required.
@@ -818,10 +818,10 @@
 </div>
 <div class="fixed-buttons">
   <div id="save-snackbar-wrapper">
-    <at-snackbar [config]="snackbarConfig" style="visibility: hidden;"></at-snackbar>
+    <at-snackbar [config]="snackbarConfig" [showOpenSnackbarButton]="true" style="visibility: hidden;"></at-snackbar>
   </div>
   <div id="error-snackbar-wrapper">
-    <at-snackbar [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
+    <at-snackbar [config]="errorSnackbarConfig" [showOpenSnackbarButton]="true" style="visibility: hidden;"></at-snackbar>
   </div>
   <at-button type="primary" class="outline-cancel-button" size="small" [routerLink]="'/rewardrulelist'">Cancel</at-button>
   <at-button type="primary" class="outline-save-button" size="small" (handleClick)="onSubmit()">Save & Next</at-button>
