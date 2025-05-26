@@ -424,7 +424,7 @@
                                 <%}
                                     else
                                     {  %>
-                                <div class="row form-group">
+                                <div id="divNoTripDataHistory" runat="server" visible="true" class="row form-group">
                                     <div class="col-12 col-md-12 text-center">
                                         <span class="error"><%= Localize("NO_TRIP_DATA") %></span>
                                     </div>
@@ -838,7 +838,7 @@
                                 <%} %>
                                 <% else
                                     {%>
-                                <div class="row form-group">
+                                <div id="divNoTripData" runat="server" visible="true" class="row form-group">
                                     <div class="col-12 col-md-12 text-center">
                                         <span class="error"><%= Localize("NO_TRIP_DATA") %></span>
                                     </div>
