@@ -325,7 +325,7 @@ input[type="time"] {
   font-family: 'Plus Jakarta Sans', sans-serif !important;
   color: #78909C !important;
 }
-.mat-mdc-option.mdc-list-item .mdc-list-item__primary-text {
+.overview-page-container .mat-mdc-option.mdc-list-item .mdc-list-item__primary-text {
   font-size: 16px !important;
   font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
@@ -396,7 +396,7 @@ body .mat-mdc-icon-button.mat-mdc-button-base {
 .mat-mdc-form-field .mdc-notched-outline__notch {
   display: none !important;
 }
-.justify-content-center {
+.overview-page-container .justify-content-center {
   justify-content: left !important;
 }
 .invalid-border-dd .at-dropdown .ng-star-inserted.mat-mdc-form-field {
