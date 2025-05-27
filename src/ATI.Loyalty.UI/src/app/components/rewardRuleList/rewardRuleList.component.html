@@ -39,7 +39,7 @@
         [checkboxRequired]="true" [ishighlight]="highlight" (selectAllCheckbox)="handleHeaderCheckboxEvent($event)"
         [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" [colspanValue]="7" [isLoading]="isloadingData"
         (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField" [defaultMinNoOfRowsNeedToHighLight]="0" [allSelected]="allSelectedheaderChkBox" 
-        [colDateTimeValue]="ruleStartDateTimeColField" (UpdateStatus)="updateRuleStatus($event)" [noDataFoundMessage]="blankmessage"
+        [colDateTimeValue]="ruleStartDateTimeColField" (UpdateStatus)="updateRuleStatus($event)" [isInterdeterminateRequired]="false"  [noDataFoundMessage]="blankmessage"
         (selectAllCheckbox)="selectDesectAllChkBox($event)"  >
       </at-custom-table>
     <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>  

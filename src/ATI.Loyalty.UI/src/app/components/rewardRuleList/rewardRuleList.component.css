@@ -248,3 +248,13 @@
 {
   padding: 3px 8px 1px 12px !important;
 }
+
+.list-page-container .p-button {
+  border: none !important;
+}
+  .list-page-container .p-button:focus {
+    box-shadow: none !important;
+  }
+ .list-page-container .p-button.p-button-text:enabled:hover {
+  background: none !important;
+}
