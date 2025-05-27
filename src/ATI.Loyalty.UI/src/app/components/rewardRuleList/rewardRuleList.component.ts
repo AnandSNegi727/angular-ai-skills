@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, Optional, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, HostListener, Inject, OnInit, Optional, ViewChild, ViewEncapsulation } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dropdown';
@@ -31,21 +31,16 @@ const statusList = [
   providers: [RewardRuleHelper, DatePipe],
   encapsulation: ViewEncapsulation.None
 })
-export class RewardRuleListComponent implements OnInit {  
+export class RewardRuleListComponent implements OnInit {
 
-allSelectedheaderChkBox: boolean;
-blankmessage: string='Loading..'
-  handleSearchEventEmit($event: ISearchBarEvent) {
-    if ($event.data === '') {
-      this.getRewardRules('all');
-    }
-  }  
-  sortStateData: any;  
+  allSelectedheaderChkBox: boolean;
+  blankmessage: string = 'Loading..'  
+  sortStateData: any;
   headerCheckboxChecked: boolean = false;
-  paginationeventdetail:IPaginationEvent;
+  paginationeventdetail: IPaginationEvent;
   highlight: boolean = true;
   defaultTopValue: number = 2000;
-  selectdata: any[] = [];  
+  selectdata: any[] = [];
   approvedStatusDetail: any = {
     actionName: 'Approved',
     actionDisabled: false
@@ -78,12 +73,12 @@ blankmessage: string='Loading..'
   ruleStatusColField: string = 'ruleStatus'
   ruleStartDateTimeColField: string = 'startDateTime'
   columnDefinition: ColumnDefinition[] = [
-    {field: "ruleName",header: "Name",type: "text",width: "30%"},
-    {field: "ruleStatus",header: "Status",type: "label",width: "10%"},
-    {field: "startDateTime",header: "Start Date/Time",type: "text",width: "15%"},
-    {field: "endDateTime",header: "End Date/Time",type: "text",width: "15%" },
-    {field: "propertyNames",header: "Property",type: "text",width: "15%" },
-    {field: "action",header: "Action",type: "action",width: "10%"}
+    { field: "ruleName", header: "Name", type: "text", width: "30%" },
+    { field: "ruleStatus", header: "Status", type: "label", width: "10%" },
+    { field: "startDateTime", header: "Start Date/Time", type: "text", width: "15%" },
+    { field: "endDateTime", header: "End Date/Time", type: "text", width: "15%" },
+    { field: "propertyNames", header: "Property", type: "text", width: "15%" },
+    { field: "action", header: "Action", type: "action", width: "10%" }
   ];
   tableData: RewardRuleListRight[] = [];
   tableDataorignal: RewardRuleListRight[] = [];
@@ -146,19 +141,24 @@ blankmessage: string='Loading..'
     buttonText: '',
     hideAfter: 1000
   }
-isloadingData: boolean=false;
-  constructor (private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,
-    public rewardruleHelper: RewardRuleHelper, public authService: AuthService ) {
+  isloadingData: boolean = false;
+  constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,
+    public rewardruleHelper: RewardRuleHelper, public authService: AuthService) {
   }
   ngOnInit() {
     this.isBuildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
     this.isViewRewardRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.VIEWREWARDRULES);
     this.isApproveRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.APPROVERULE);
-    this.approvedStatusDetail.actionDisabled=this.activeStatusDetail.actionDisabled = !this.isApproveRulePermission;
-    this.inactiveStatusDetail.actionDisabled = !this.rewardruleHelper.isPermissionExist(Configuiconstant.INACTIVATERULES); 
-    this.getRewardRules(); 
+    this.approvedStatusDetail.actionDisabled = this.activeStatusDetail.actionDisabled = !this.isApproveRulePermission;
+    this.inactiveStatusDetail.actionDisabled = !this.rewardruleHelper.isPermissionExist(Configuiconstant.INACTIVATERULES);
+    this.getRewardRules();
   }
-
+  windowWidth: number;
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.windowWidth = event.target.innerWidth;
+    this.getRewardRules(this.configdropdown.dropdownControl?.value);
+  }
   onInputEvent(searcheventData: any) {
     if (searcheventData != '' && searcheventData != undefined && searcheventData != null) {
       this.configdropdown.dropdownControl?.setValue('all');
@@ -168,7 +168,7 @@ isloadingData: boolean=false;
   handleEventofselectlist(dropdowneventdata: IDropdownEvent) {
     this.selectedStatus = dropdowneventdata?.data?.value;
     this.getRewardRules(this.selectedStatus);
-  } 
+  }
   createRule() {
     this.router.navigate(['/rewardrule']);
   }
@@ -191,37 +191,33 @@ isloadingData: boolean=false;
     }
   }
   getRewardRules(selectedStatus: string = "") {
-    this.blankmessage='Loading..'
+    this.blankmessage = 'Loading..'
     var filters: RewardRuleListSearchFilter = {
       ruleName: this.searchBarConfig.control?.value,
       RewardRuleStatusNames: this.getStatusFilters(selectedStatus),
       startDate: '',
       endDate: '',
-      isTopPaginationConfigRequired:false
+      isTopPaginationConfigRequired: false
     };
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
     this.showLoader = true;
     if (!this.isViewRewardRulePermission) {
-      this.blankmessage='No Record Found'
+      this.blankmessage = 'No Record Found'
       this.tableData = [];
-      this.tableDataorignal=[];
-      this.isloadingData=false
+      this.tableDataorignal = [];
+      this.isloadingData = false
     }
     else {
       this.selectDesectAllChkBox(false);
       this.rewardRuleService.GetRewardRules(urlname, filters, this.defaultTopValue, 0).subscribe({
         next: (response: any) => {
-          this.tableData = response?.result?.single[0]?.right;         
+          this.tableData = response?.result?.single[0]?.right;
 
           if (this.tableData.length == 0) {
             this.blankmessage = 'No Record Found'
           }
-          
-           this.paginationConfig.totalResults = this.tableData.length;          
+          this.paginationConfig.totalResults = this.tableData.length;
           this.paginationConfig.pageNumber = 1;
-
-          
-
           this.tableData.forEach(item => {
             item.startDateTime = this.datePipe.transform(item.startDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
             item.endDateTime = this.datePipe.transform(item.endDateTime, 'MM/dd/YYYY hh:mm a') ?? "";
@@ -246,8 +242,7 @@ isloadingData: boolean=false;
           if (this.sortStateData != undefined)
             this.tableDataorignal = this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue, this.tableDataorignal)
 
-
-          let finalData:any;
+          let finalData: any;
           if (this.paginationeventdetail != undefined) {
             finalData = this.take(this.tableDataorignal, this.paginationeventdetail.data.pageSize);
           }
@@ -261,14 +256,14 @@ isloadingData: boolean=false;
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
             this.authService.signout();
-          }         
+          }
+          this.blankmessage = 'No Record Found'
           this.showLoader = false;
         }
       });
-  }    
+    }
   }
-  setProperties(value: string) { 
-
+  setProperties(value: string) {    
     const screenWidth = window.innerWidth;
     const screenWidth1 = window.innerHeight;
     let l1: number;
@@ -283,9 +278,9 @@ isloadingData: boolean=false;
       s1 = 15;
     }
 
-    let input = value;   
+    let input = value;
 
-    let values = input.split(',');   
+    let values = input.split(',');
 
     if (value.length >= l1) {
       value = value.substring(0, s1);
@@ -304,11 +299,10 @@ isloadingData: boolean=false;
       hiddenCount = values.length - n1;
     }
 
-    if (hiddenCount == 0 && value.length<l1) {
+    if (hiddenCount == 0 && value.length < l1) {
       value = value;
     }
-    else if (hiddenCount == 0)
-    {
+    else if (hiddenCount == 0) {
       value = value + '..';
     }
     else {
@@ -318,12 +312,12 @@ isloadingData: boolean=false;
     return value;
   }
   handlePaginationEvent(paginationeventdetails: IPaginationEvent) {
-     if (this.sortStateData != undefined)
-      this.tableDataorignal=this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue,this.tableDataorignal)
+    if (this.sortStateData != undefined)
+      this.tableDataorignal = this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue, this.tableDataorignal)
 
 
-    this.paginationeventdetail=paginationeventdetails;
-      if (paginationeventdetails.type === PAGINATION_EVENTS.PREVIOUS || paginationeventdetails.type === PAGINATION_EVENTS.NEXT) {
+    this.paginationeventdetail = paginationeventdetails;
+    if (paginationeventdetails.type === PAGINATION_EVENTS.PREVIOUS || paginationeventdetails.type === PAGINATION_EVENTS.NEXT) {
       if (this.headerCheckboxChecked) {
         this.handleHeaderCheckboxEvent(this.headerCheckboxChecked);
       }
@@ -352,11 +346,9 @@ isloadingData: boolean=false;
         let finalresult = this.skip(this.tableDataorignal, calculatedPageNumber * paginationeventdetails.data.pageSize);
         this.tableData = this.take(finalresult, paginationeventdetails.data.pageSize);
       }
-    }  
-   
-  }  
+    }
 
-
+  }
   take<T>(array: T[], count: number | undefined): T[] {
     return array.slice(0, count);
   }
@@ -394,11 +386,11 @@ isloadingData: boolean=false;
       });
   }
   getSortStateWithField(details: any) {
-    this.sortStateData='';
+    this.sortStateData = '';
     this.sortStateData = details;
 
     if (this.sortStateData != undefined)
-      this.tableDataorignal=this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue,this.tableDataorignal);
+      this.tableDataorignal = this.sortData(this.sortStateData.fieldName, this.sortStateData.sortStateValue, this.tableDataorignal);
 
     this.handlePaginationAfterSorting(this.tableDataorignal);
 
@@ -423,14 +415,12 @@ isloadingData: boolean=false;
       }
     });
   }
-   unAuthorizedPopUpClose() {
+  unAuthorizedPopUpClose() {
     this.authService.signout()
   }
-  handlePaginationAfterSorting(resultData:RewardRuleListRight[])
-  {
-    if(this.paginationeventdetail!=undefined)
-    {
-    if (this.paginationeventdetail.type === PAGINATION_EVENTS.PREVIOUS || this.paginationeventdetail.type === PAGINATION_EVENTS.NEXT) {
+  handlePaginationAfterSorting(resultData: RewardRuleListRight[]) {
+    if (this.paginationeventdetail != undefined) {
+      if (this.paginationeventdetail.type === PAGINATION_EVENTS.PREVIOUS || this.paginationeventdetail.type === PAGINATION_EVENTS.NEXT) {
         if (this.headerCheckboxChecked) {
           this.handleHeaderCheckboxEvent(this.headerCheckboxChecked);
         }
@@ -463,14 +453,12 @@ isloadingData: boolean=false;
         }
       }
     }
-    else
-    {
+    else {
       let d1 = this.take(resultData, this.defaultPageSize);
       this.tableData = d1;
     }
   }
-
-  sortData(field: string, state: string,resultData:RewardRuleListRight[]):RewardRuleListRight[] {
+  sortData(field: string, state: string, resultData: RewardRuleListRight[]): RewardRuleListRight[] {
     if (state === 'default') {
       return resultData;
     }
@@ -494,10 +482,14 @@ isloadingData: boolean=false;
         return ascending ? (a[field] > b[field] ? 1 : -1) : a[field] < b[field] ? 1 : -1;
       });
     }
-     return resultData;
+    return resultData;
   }
-  selectDesectAllChkBox(checked: any) {    
-    this.allSelectedheaderChkBox = checked;    
-  }  
-
+  selectDesectAllChkBox(checked: any) {
+    this.allSelectedheaderChkBox = checked;
+  }
+  handleSearchEventEmit($event: ISearchBarEvent) {
+    if ($event.data === '') {
+      this.getRewardRules('all');
+    }
+  }
 }
