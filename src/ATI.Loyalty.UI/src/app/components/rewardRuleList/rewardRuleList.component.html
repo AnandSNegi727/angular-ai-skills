@@ -21,13 +21,13 @@
         </at-dropdown>
       </div>
 
-      <div class="list-time-picker">
+      <div class="list-time-picker">        
         <at-button id="btnbulkaction"
                    type="secondary"
-                   [isDisabled]="true"
+                   [isDisabled]="false"
                    ariaLabel="Default Button"
-                   color="undefined"
-                   size="small">
+                   color="rgba(85, 119, 255, 1)"
+                   size="small" (handleClick)="handlebulkaction()">
           Bulk Action
         </at-button>
       </div>
@@ -40,7 +40,7 @@
         [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" [colspanValue]="7" [isLoading]="isloadingData"
         (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField" [defaultMinNoOfRowsNeedToHighLight]="0" [allSelected]="allSelectedheaderChkBox" 
         [colDateTimeValue]="ruleStartDateTimeColField" (UpdateStatus)="updateRuleStatus($event)" [isInterdeterminateRequired]="false"  [noDataFoundMessage]="blankmessage"
-        (selectAllCheckbox)="selectDesectAllChkBox($event)"  >
+        (selectAllCheckbox)="selectDesectAllChkBox($event)">
       </at-custom-table>
     <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>  
   </div>

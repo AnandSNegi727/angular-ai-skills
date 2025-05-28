@@ -1,4 +1,4 @@
-import { Component, HostListener, Inject, OnInit, Optional, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, HostListener, OnInit, ViewEncapsulation } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dropdown';
@@ -14,6 +14,9 @@ import { ColumnDefinition } from '@aristocrat/components/molecules/table/src/tab
 import { IPaginationConfig, IPaginationEvent, PAGINATION_EVENTS } from '@aristocrat/components/molecules/pagination';
 import { catchError, throwError } from 'rxjs';
 import { ErrorStatusCode } from 'src/app/shared/constants/errorStatusCode';
+import { ExcelService } from 'src/app/services/excel.service';
+import { Sheet } from 'src/app/abstraction/sheet';
+import { Sheetfactory } from 'src/app/models/sheetfactory';
 
 const statusList = [
   { label: 'All', value: 'all' },
@@ -32,7 +35,6 @@ const statusList = [
   encapsulation: ViewEncapsulation.None
 })
 export class RewardRuleListComponent implements OnInit {
-
   allSelectedheaderChkBox: boolean;
   blankmessage: string = 'Loading..'  
   sortStateData: any;
@@ -143,7 +145,7 @@ export class RewardRuleListComponent implements OnInit {
   }
   isloadingData: boolean = false;
   constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,
-    public rewardruleHelper: RewardRuleHelper, public authService: AuthService) {
+    public rewardruleHelper: RewardRuleHelper, public authService: AuthService,public excelService: ExcelService) {
   }
   ngOnInit() {
     this.isBuildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
@@ -191,6 +193,9 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
   getRewardRules(selectedStatus: string = "") {
+    this.selectdata=[];
+    this.tableData = [];
+    this.tableDataorignal = [];
     this.blankmessage = 'Loading..'
     var filters: RewardRuleListSearchFilter = {
       ruleName: this.searchBarConfig.control?.value,
@@ -202,9 +207,7 @@ export class RewardRuleListComponent implements OnInit {
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
     this.showLoader = true;
     if (!this.isViewRewardRulePermission) {
-      this.blankmessage = 'No Record Found'
-      this.tableData = [];
-      this.tableDataorignal = [];
+      this.blankmessage = 'No Record Found'      
       this.isloadingData = false
     }
     else {
@@ -235,8 +238,7 @@ export class RewardRuleListComponent implements OnInit {
             else if (item.ruleStatus === 'Awaiting approval') {
               item.state = 'pending'
             }
-          })
-          this.tableDataorignal = [];
+          })          
           this.tableDataorignal = this.tableData;
 
           if (this.sortStateData != undefined)
@@ -492,4 +494,19 @@ export class RewardRuleListComponent implements OnInit {
       this.getRewardRules('all');
     }
   }
+  handlebulkaction() {  
+    //TODO  
+    let sheetclass: Sheetfactory = new Sheetfactory();
+    let sheetinstance: Sheet;
+    sheetinstance = sheetclass.CresteSheetInstance(Configuiconstant.RewardRuleCollection);
+    const propertyResult: any = sheetinstance.MapAPIResponse(this.tableData);
+    const date = new Date();
+    const formattedDateTime = date.toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: true });
+    let sheetName: string = 'RewardRule_' + formattedDateTime + '.xlsx';
+    this.excelService.ExportExcelUsingLib([{ Data: propertyResult, SheetName: 'Reward Rule Collection' }], false, sheetName);
+  }
+  toggleTdSelection($event: any) {
+    console.log($event);
+    this.allSelectedheaderChkBox = $event;
+  } 
 }

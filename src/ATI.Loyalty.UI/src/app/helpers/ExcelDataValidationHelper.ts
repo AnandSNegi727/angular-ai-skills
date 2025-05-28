@@ -8,7 +8,8 @@ export class ExcelDataValidationHelper {
   constructor() {
   }
 
-  ApplyDataValidation(worksheet: Excel.Worksheet, type: string, formula: any[], error: string, columnKey: string, datavalidOperator?: DataValidationOperator) {
+  ApplyDataValidation(worksheet: Excel.Worksheet, type: string, formula: any[], error: string, columnKey: string=Configuiconstant.EXCELFIRSTCOLNAME, 
+                    datavalidOperator?: DataValidationOperator) {
     switch (type) {
       case 'list':
         worksheet.getColumnKey(columnKey).eachCell((x: Excel.Cell, ron: number) => {
@@ -174,8 +175,10 @@ export class ExcelDataValidationHelper {
     else {
       worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
     }
+    if (worksheet.name != Configuiconstant.RewardRuleCollection) {
+      this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, Configuiconstant.EXCELFIRSTCOLNAME);
+    }
 
-    this.ApplyDataValidation(worksheet, 'list', this.GetTrueFalseFormula(), Configuiconstant.LISTDATAVALIDATIONERROR, Configuiconstant.EXCELFIRSTCOLNAME);
   }
   IncreaseBucketExpirationRuleSheetColumnWidth(worksheet: Excel.Worksheet) {
     if (worksheet.name === Configuiconstant.BUCKETEXPIRATIONRULE || worksheet.name === Configuiconstant.BUCKETEXPIRATIONRULE + '(E)') {

@@ -46,6 +46,7 @@ import { BucketExpirationRule } from "../configurationsheet/bucket-expiration-ru
 import { PromoExpirationRule } from "../configurationsheet/promoexpirationrule";
 import { CompslipComponent } from "../components/compslip/compslip.component";
 import { CompSlip } from "../configurationsheet/comp-slip";
+import { RewardRuleCollection } from "../components/rewardRuleList/rewardRuleCollection";
 
 
 export class Sheetfactory {
@@ -186,6 +187,9 @@ export class Sheetfactory {
     }
     else if (sheetname === 'Comp Slip') {
       return new CompSlip();
+    }
+     else if (sheetname === Configuiconstant.RewardRuleCollection) {
+      return new RewardRuleCollection();
     }
     else {
       throw new Error('Invalid sheet type');
