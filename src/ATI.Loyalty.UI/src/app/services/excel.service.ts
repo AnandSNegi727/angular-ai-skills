@@ -33,7 +33,7 @@ export class ExcelService {
   constructor(private bulkOperationService: BulkOperationService, private _snackBar: MatSnackBar) {
   }
 
-  ExportExcelUsingLib(dataJson: any[], iserror: boolean) {
+  ExportExcelUsingLib(dataJson: any[], iserror: boolean,excelName:string=Configuiconstant.VALIDEXCELNAME) {
     dataJson = this.SortExcelDataByOrderThenSheetName(dataJson);
     const workbook = new Excel.Workbook();
     let sheetinstance: Sheet;
@@ -53,7 +53,9 @@ export class ExcelService {
       sheetinstance.ApplyValidation(worksheet);
       this.exhelper.ApplyCommonFunctionaltyInSheet(worksheet, iserror, element);
     }
-    const filename: string = iserror ? Configuiconstant.ERROREXCELNAME : Configuiconstant.VALIDEXCELNAME;
+
+   
+    const filename: string = iserror ? Configuiconstant.ERROREXCELNAME : excelName;
     workbook.xlsx.writeBuffer()
       .then(buffer => FileSaver.saveAs(new Blob([buffer]), filename))
       .catch(err => console.log('Error writing excel export', err));
