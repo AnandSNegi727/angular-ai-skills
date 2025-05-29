@@ -21,13 +21,21 @@
         </at-dropdown>
       </div>
 
-      <div class="list-time-picker">        
-        <at-button id="btnbulkaction"
+      <div class="list-time-picker"> 
+        <at-button 
                    type="secondary"
                    [isDisabled]="false"
                    ariaLabel="Default Button"
                    color="rgba(85, 119, 255, 1)"
-                   size="small" (handleClick)="handlebulkaction()">
+                   size="small" (handleClick)="ExportToExcel()" >
+          Export
+        </at-button>       
+        <at-button id="btnbulkaction"
+                   type="secondary"
+                   [isDisabled]="isBulkActionDisable"
+                   ariaLabel="Default Button"
+                   color="rgba(85, 119, 255, 1)"
+                   size="small"  (handleClick)="handlebulkaction()">
           Bulk Action
         </at-button>
       </div>

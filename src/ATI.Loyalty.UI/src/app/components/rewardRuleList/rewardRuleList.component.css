@@ -38,7 +38,7 @@
 }
 .list-page-container .right-section {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
 }
 .list-scheduler-item {
@@ -50,6 +50,8 @@
 .list-time-picker {
   display: flex;
   align-items: flex-start;
+  padding-right: 7px;
+  gap: 20px;
 }
 
 
