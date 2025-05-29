@@ -344,7 +344,7 @@ input[type="time"] {
 .overview-page-container at-dropdown .mat-mdc-form-field-icon-suffix > .mat-icon {
   margin-top: -10px !important;
 }
-.mat-mdc-option .mdc-list-item__primary-text {
+.mat-mdc-select-panel .mat-mdc-option .mdc-list-item__primary-text {
   font-size: 16px !important;
   font-family: 'Plus Jakarta Sans', sans-serif !important;
   font-weight: 400 !important;

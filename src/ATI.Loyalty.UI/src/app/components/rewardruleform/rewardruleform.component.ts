@@ -23,12 +23,6 @@ import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 export class RewardruleformComponent implements OnInit {
   @Output() saveOverview = new EventEmitter<RewardRule>();
   ruleId: number = 0;
-  snackbarConfig = {
-    type: "success",
-    message: "Reward rule created successfully !!!",
-    buttonText: "",
-    hideAfter: 4000,
-  };
   errorSnackbarConfig = {
     type: "error",
     message: "Something went wrong.",
@@ -659,7 +653,6 @@ export class RewardruleformComponent implements OnInit {
           this.rewardRuleOverviewForm.markAsPristine();
           this.rewardRuleOverviewForm.markAsUntouched();
           this.rewardRuleOverviewForm.updateValueAndValidity();
-          (document.querySelector('#save-snackbar-wrapper button') as HTMLElement)?.click();
           rewardRuleObj.ruleId = res?.result?.single[0]?.right.ruleId;
           this.ruleId = rewardRuleObj.ruleId;
           this.saveOverview.emit(res?.result?.single[0]?.right);
