@@ -17,11 +17,12 @@ import { ErrorStatusCode } from 'src/app/shared/constants/errorStatusCode';
 import { ExcelService } from 'src/app/services/excel.service';
 import { Sheet } from 'src/app/abstraction/sheet';
 import { Sheetfactory } from 'src/app/models/sheetfactory';
+import { RewardRuleContant } from 'src/app/shared/constants/rewardRuleContant';
+import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 
 const statusList = [
   { label: 'All', value: 'all' },
-  { label: 'Active', value: 'active' },
-  { label: 'Approved', value: 'approved' },
+  { label: 'Active', value: 'active' },  
   { label: 'Awaiting approval', value: 'awaiting approval' },
   { label: 'In Draft', value: 'draft' },
   { label: 'Inactive ', value: 'inactive' },
@@ -35,6 +36,7 @@ const statusList = [
   encapsulation: ViewEncapsulation.None
 })
 export class RewardRuleListComponent implements OnInit {
+finalDataToSave:any[];  
   allSelectedheaderChkBox: boolean;
   blankmessage: string = 'Loading..'  
   sortStateData: any;
@@ -43,10 +45,6 @@ export class RewardRuleListComponent implements OnInit {
   highlight: boolean = true;
   defaultTopValue: number = 2000;
   selectdata: any[] = [];
-  approvedStatusDetail: any = {
-    actionName: 'Approved',
-    actionDisabled: false
-  }
   inactiveStatusDetail: any = {
     actionName: 'Inactive',
     actionDisabled: false
@@ -63,12 +61,11 @@ export class RewardRuleListComponent implements OnInit {
     actionName: 'Awaiting approval',
     actionDisabled: false
   }
-  ruleStatusRecordWithPermission: Record<string, any[]> = {
-    'Approved': [this.activeStatusDetail, this.inactiveStatusDetail],
-    'Draft': [this.awaitingapprovalStatusDetail, this.inactiveStatusDetail],
-    'Awaiting approval': [this.draftStatusDetail, this.approvedStatusDetail, this.inactiveStatusDetail],
+  ruleStatusRecordWithPermission: Record<string, any[]> = {    
     'Active': [this.inactiveStatusDetail],
-    'Inactive': [this.draftStatusDetail],
+    'Awaiting approval': [this.activeStatusDetail, this.inactiveStatusDetail],
+    'Draft': [this.awaitingapprovalStatusDetail, this.inactiveStatusDetail],    
+    'Inactive': [this.draftStatusDetail,this.awaitingapprovalStatusDetail],
   };
   showLoader: boolean = false;
   selectedStatus: string;
@@ -144,14 +141,26 @@ export class RewardRuleListComponent implements OnInit {
     hideAfter: 1000
   }
   isloadingData: boolean = false;
+  actionWithPerm: any[] = [    
+    { action: 'Active', disabledAction: false },
+    { action: 'Inactive', disabledAction: false },
+    { action: 'Awaiting approval', disabledAction: false },
+    { action: 'Draft', disabledAction: false }    
+  ]
+totalRuleCount: any;
+eligibleRuleCount: any;
+notEligibleRuleCount: any;
+isBulkActionDisable: boolean=true;
+
+
   constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,
     public rewardruleHelper: RewardRuleHelper, public authService: AuthService,public excelService: ExcelService) {
   }
   ngOnInit() {
     this.isBuildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
     this.isViewRewardRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.VIEWREWARDRULES);
-    this.isApproveRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.APPROVERULE);
-    this.approvedStatusDetail.actionDisabled = this.activeStatusDetail.actionDisabled = !this.isApproveRulePermission;
+    this.isApproveRulePermission =this.rewardruleHelper.isPermissionExist(Configuiconstant.APPROVERULE);
+    this.activeStatusDetail.actionDisabled = !this.isApproveRulePermission;
     this.inactiveStatusDetail.actionDisabled = !this.rewardruleHelper.isPermissionExist(Configuiconstant.INACTIVATERULES);
     this.getRewardRules();
   }
@@ -177,11 +186,9 @@ export class RewardRuleListComponent implements OnInit {
   getStatusFilters(selectedStatus: string = "") {
     switch (selectedStatus) {
       case "all":
-        return ['draft', 'active', 'inactive', 'approved', 'awaiting approval'];
+        return ['draft', 'active', 'inactive', 'awaiting approval'];
       case "active":
         return ['active'];
-      case "approved":
-        return ['approved'];
       case "awaiting approval":
         return ['awaiting approval'];
       case "draft":
@@ -193,6 +200,10 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
   getRewardRules(selectedStatus: string = "") {
+    this.isBulkActionDisable = false;
+    if (selectedStatus === 'all') {
+      this.isBulkActionDisable = true;
+    }
     this.selectdata=[];
     this.tableData = [];
     this.tableDataorignal = [];
@@ -232,7 +243,7 @@ export class RewardRuleListComponent implements OnInit {
             else if (item.ruleStatus === 'Draft') {
               item.state = 'draft'
             }
-            else if (item.ruleStatus === 'Active' || item.ruleStatus === 'Approved') {
+            else if (item.ruleStatus === 'Active') {
               item.state = 'approved'
             }
             else if (item.ruleStatus === 'Awaiting approval') {
@@ -495,7 +506,17 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
   handlebulkaction() {  
-    //TODO  
+    //TODO      
+  }
+  toggleTdSelection($event: any) {    
+    this.allSelectedheaderChkBox = $event;
+  } 
+
+  
+  handleActionClickWork($event: any) {
+    //TODO
+  }
+  ExportToExcel() {
     let sheetclass: Sheetfactory = new Sheetfactory();
     let sheetinstance: Sheet;
     sheetinstance = sheetclass.CresteSheetInstance(Configuiconstant.RewardRuleCollection);
@@ -505,8 +526,47 @@ export class RewardRuleListComponent implements OnInit {
     let sheetName: string = 'RewardRule_' + formattedDateTime + '.xlsx';
     this.excelService.ExportExcelUsingLib([{ Data: propertyResult, SheetName: 'Reward Rule Collection' }], false, sheetName);
   }
-  toggleTdSelection($event: any) {
-    console.log($event);
-    this.allSelectedheaderChkBox = $event;
-  } 
+  
+
+  UpdateRulestatusInBulk($event: any) {    
+    if ($event.Action === 'Yes') {
+      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
+      this.showLoader = true;
+      let RuleStatus: any[] = [];
+
+      if (this.finalDataToSave != undefined && this.finalDataToSave.length > 0) {
+        for (let index = 0; index < this.finalDataToSave.length; index++) {
+          const element = this.finalDataToSave[index];
+          RuleStatus.push({
+            ruleid: element.ruleId,
+            RewardRuleStatus: element.ruleStatus
+          });
+
+        }
+      }
+      this.rewardRuleService.UpdateRewardRuleStatus(urlname, RuleStatus)
+        .pipe(
+          catchError((error) => {
+            this.showLoader = false;
+            return throwError(() => error);
+          })
+        ).subscribe({
+          next: (res: any) => {
+            this.getRewardRules(this.configdropdown.dropdownControl?.value);
+            (document.querySelector('#save-snackbar-wrapper button') as HTMLElement).click();
+            this.showLoader = false
+          },
+          error: (err: any) => {
+            if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
+              if (err.error.errors?.length > 0) {
+                this.errorSnackbarConfig.message = err.error.errors[0].detail;
+              }
+            }
+            (document.querySelector('#error-snackbar-wrapper button') as HTMLElement).click();
+            this.showLoader = false;
+          }
+        });
+    }
+  }
+
 }
