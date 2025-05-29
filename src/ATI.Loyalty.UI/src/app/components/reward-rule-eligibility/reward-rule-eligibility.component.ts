@@ -9,22 +9,6 @@ import { DatePipe } from '@angular/common';
 import { catchError, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
-const dropdownControlType: string = "DropDown";
-const textControlType: string = "TextBox";
-const dateTimeControlType: string = "DateTime";
-const currentTier: string = "@Tier";
-const dominantProperty: string = "@DominantProperty";
-const groupName: string = "@fn_IsPlayerInGroup";
-const age: string = "@Age";
-const birthday: string = "@Birthday";
-const lastPlayDate: string = "@LastPlayDate";
-const tripCount: string = "@fn_NumberOfTrips";
-const enrollmentDate: string = "@EnrollmentDate";
-const birthdayDisplayName: string = "Birthday";
-const lastPlayDateDisplayName: string = "Last Play Date";
-const ageDisplayName: string = "Age";
-const clubEnrollmentDateDisplayName: string = "Club Enrollment Date";
-const tripCountDisplayName: string = "Trip Count";
 
 @Component({
   selector: 'app-reward-rule-eligibility',
@@ -62,11 +46,11 @@ export class RewardRuleEligibilityComponent {
   cancelPopupModelConfig: IPopUpDialogData = {
     crossIcon: true,
     popupTitleIcon: "at-popup-danger",
-    title: "Are you sure you want to cancel",
-    body: "All your progress will be deleted",
+    title: "Are you sure you want to cancel?",
+    body: "All your progress will be lost.",
     buttons: [
       {
-        label: "Yes Cancel",
+        label: "Yes",
         disabled: false,
         color: "primary",
         show: true,
@@ -92,8 +76,8 @@ export class RewardRuleEligibilityComponent {
   backPopupModelConfig: IPopUpDialogData = {
     crossIcon: true,
     popupTitleIcon: "at-popup-danger",
-    title: "Unsaved Changes",
-    body: "Do you want to save changes before leaving ?",
+    title: "Save your changes?",
+    body: "Your changes will be lost if you don’t save them.",
     buttons: [
       {
         label: "Save",
@@ -127,6 +111,22 @@ export class RewardRuleEligibilityComponent {
   CategoryDetail: CategoryDetail[];
   groupedFields: { [displayName: string]: CategoryDetail[] } = {};
   eligibilityDynamicForm!: FormGroup;
+  dropdownControlType: string = "DropDown";
+  textControlType: string = "TextBox";
+  dateTimeControlType: string = "DateTime";
+  currentTier: string = "@Tier";
+  dominantProperty: string = "@DominantProperty";
+  groupName: string = "@fn_IsPlayerInGroup";
+  age: string = "@Age";
+  birthday: string = "@Birthday";
+  lastPlayDate: string = "@LastPlayDate";
+  tripCount: string = "@fn_NumberOfTrips";
+  enrollmentDate: string = "@EnrollmentDate";
+  birthdayDisplayName: string = "Birthday";
+  lastPlayDateDisplayName: string = "Last Play Date";
+  ageDisplayName: string = "Age";
+  clubEnrollmentDateDisplayName: string = "Club Enrollment Date";
+  tripCountDisplayName: string = "Trip Count";
   constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder) {
   }
   ngOnInit() {
@@ -146,7 +146,7 @@ export class RewardRuleEligibilityComponent {
       const uniqueControlName = `${field.name}_${field.controlSortOrder}`;
       this.controlNames.push(uniqueControlName);
       this.eligibilityDynamicForm.addControl(uniqueControlName, new FormControl(''));
-      if (field.controlType == textControlType) {
+      if (field.controlType == this.textControlType) {
         this.eligibilityDynamicForm.get(uniqueControlName)?.valueChanges.subscribe((value: string) => {
           const numericValue = value?.replace(/[^0-9]/g, '');
           const trimmedValue = numericValue?.slice(0, this.maxlength);
@@ -167,19 +167,19 @@ export class RewardRuleEligibilityComponent {
       this.CategoryDetail = response?.result?.single[0]?.categoryDetails;
       this.categoryName = response?.result?.single[0]?.category;
       this.CategoryDetail?.forEach(item => {
-        if (item.controlType == dropdownControlType) {
+        if (item.controlType == this.dropdownControlType) {
           item.dataValueCustom = item.dataValue?.map(itm => ({
             label: itm.Value,
             value: itm.UniqueID
           })) ?? null;
         }
         item.isChecked = false;
-        if (item.controlType == dropdownControlType) {
+        if (item.controlType == this.dropdownControlType) {
           item.dropdownConfig = {
             suffixIcon: "at-down",
             placeholder: "Select",
             dropdownControl: new FormControl(),
-            multiple: (item.name == currentTier || item.name == dominantProperty || item.name == groupName) ? true : false,
+            multiple: (item.name == this.currentTier || item.name == this.dominantProperty || item.name == this.groupName) ? true : false,
             showSearch: true,
             valueSelector: {
               viewValue: "label",
@@ -188,7 +188,7 @@ export class RewardRuleEligibilityComponent {
             list: item.dataValueCustom
           };
         }
-        if (item.controlType == textControlType) {
+        if (item.controlType == this.textControlType) {
           item.inputConfig = {
             id: "inputField",
             size: "large",
@@ -197,7 +197,7 @@ export class RewardRuleEligibilityComponent {
             control: new FormControl(),
           }
         }
-        if (item.controlType == dateTimeControlType) {
+        if (item.controlType == this.dateTimeControlType) {
           item.dtConfig = {
             isDefaultValueBlank: true,
             id: "datepicker",
@@ -218,10 +218,10 @@ export class RewardRuleEligibilityComponent {
 
       this.buildEligibilityDynamicForm();
       this.CategoryDetail.forEach(x => {
-        if (x.controlType == dropdownControlType) {
+        if (x.controlType == this.dropdownControlType) {
           x.dropdownConfig.dropdownControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
         }
-        if (x.controlType == dateTimeControlType) {
+        if (x.controlType == this.dateTimeControlType) {
           x.dtConfig.control = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
         }
       })
@@ -260,11 +260,11 @@ export class RewardRuleEligibilityComponent {
   }
 
   addCustomValidators(controlType: string, controlName: FormControl) {
-    if (controlType == dateTimeControlType) {
+    if (controlType == this.dateTimeControlType) {
       controlName.setValidators([Validators.required, this.validDateValidator]);
       controlName.updateValueAndValidity();
     }
-    else if (controlType == textControlType) {
+    else if (controlType == this.textControlType) {
       controlName.setValidators([Validators.required, Validators.maxLength(3)])
       controlName.updateValueAndValidity();
     } else {
@@ -290,15 +290,15 @@ export class RewardRuleEligibilityComponent {
   getSelectedItems(displayname: string, isChecked: boolean) {
     var categoryItems: CategoryDetail[] = this.CategoryDetail.filter(item => item.displayName == displayname);
     if (isChecked) {
-      if (displayname == birthdayDisplayName || displayname == lastPlayDateDisplayName) {
+      if (displayname == this.birthdayDisplayName || displayname == this.lastPlayDateDisplayName) {
         categoryItems.forEach(x => {
-          if (x.controlType == dateTimeControlType) {
+          if (x.controlType == this.dateTimeControlType) {
             x.isChecked = false;
             x.dtConfig.control?.reset();
             var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
             control.reset();
             this.removeCustomValidators(x.controlType, control);
-          } else if (x.controlType == dropdownControlType) {
+          } else if (x.controlType == this.dropdownControlType) {
             x.isChecked = true;
             x.dropdownConfig.dropdownControl?.reset();
             var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
@@ -306,13 +306,13 @@ export class RewardRuleEligibilityComponent {
             this.addCustomValidators(x.controlType, control);
           }
         })
-      } else if (displayname == ageDisplayName) {
+      } else if (displayname == this.ageDisplayName) {
 
         categoryItems.forEach(x => {
           x.isChecked = true;
-          if (x.controlType == dateTimeControlType)
+          if (x.controlType == this.dateTimeControlType)
             x.dtConfig.control.reset();
-          else if (x.controlType == dropdownControlType)
+          else if (x.controlType == this.dropdownControlType)
             x.dropdownConfig.dropdownControl?.reset();
           var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
           control.reset();
@@ -333,9 +333,9 @@ export class RewardRuleEligibilityComponent {
       else {
         categoryItems.forEach(x => {
           x.isChecked = true;
-          if (x.controlType == dateTimeControlType)
+          if (x.controlType == this.dateTimeControlType)
             x.dtConfig.control.reset();
-          else if (x.controlType == dropdownControlType)
+          else if (x.controlType == this.dropdownControlType)
             x.dropdownConfig.dropdownControl?.reset();
           var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
           control.reset();
@@ -355,17 +355,17 @@ export class RewardRuleEligibilityComponent {
   }
 
   getColumnClass(displayName: string, controlType: string): string {
-    if (displayName === clubEnrollmentDateDisplayName) {
+    if (displayName === this.ageDisplayName || displayName === this.clubEnrollmentDateDisplayName) {
       return 'col-md-3 enrollClass';
     }
-    return 'col-md-3 mt-3';
+    return 'col-md-3 common';
   }
 
   removeEligibilityControl(key: string) {
     this.CategoryDetail?.forEach(field => {
       if (field.displayName === key) {
         field.isChecked = false;
-        const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: field.name, controlSortOrder: field.controlSortOrder, controlType: dateTimeControlType })[0] as CategoryDetail;
+        const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: field.name, controlSortOrder: field.controlSortOrder, controlType: this.dateTimeControlType })[0] as CategoryDetail;
         filteredData?.dtConfig.control.reset();
         filteredData?.dtConfig.control.updateValueAndValidity();
         var control: FormControl = this.eligibilityDynamicForm?.get(`${field.name}_${field.controlSortOrder}`) as FormControl;
@@ -386,7 +386,7 @@ export class RewardRuleEligibilityComponent {
     } else {
       this.CategoryDetail.forEach(item => {
         if (item.isChecked) {
-          if (item.controlType == dateTimeControlType) {
+          if (item.controlType == this.dateTimeControlType) {
             item.dtConfig.control.markAllAsTouched();
           }
           var control: FormControl = this.eligibilityDynamicForm?.get(`${item.name}_${item.controlSortOrder}`) as FormControl;
@@ -406,7 +406,7 @@ export class RewardRuleEligibilityComponent {
   }
 
   getDtConfigTouchedValue(field: CategoryDetail): boolean {
-    const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: field.name, controlSortOrder: field.controlSortOrder, controlType: dateTimeControlType })[0] as CategoryDetail;
+    const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: field.name, controlSortOrder: field.controlSortOrder, controlType: this.dateTimeControlType })[0] as CategoryDetail;
     return filteredData?.dtConfig.control.touched;
   }
 
@@ -446,7 +446,7 @@ export class RewardRuleEligibilityComponent {
   }
 
   setCustomLabel(name: string, controlSortOrder: string): string {
-    if (name == age || name == enrollmentDate) {
+    if (name == this.age || name == this.enrollmentDate) {
       var controls: CategoryDetail[] = this.CategoryDetail.filter(x => x.name == name);
       controls.sort((a, b) => Number(a.controlSortOrder) - Number(b.controlSortOrder));
       if (controls.length === 2) {
@@ -455,8 +455,8 @@ export class RewardRuleEligibilityComponent {
         if (controls[1].name == name && controls[1].controlSortOrder == controlSortOrder)
           return `${controls[0].displayName}` + ' - To ';
       }
-    } else if (name == birthday || name == lastPlayDate || name == tripCount) {
-      var controls: CategoryDetail[] = this.CategoryDetail.filter(x => x.name == name && x.controlType == dateTimeControlType);
+    } else if (name == this.birthday || name == this.lastPlayDate || name == this.tripCount) {
+      var controls: CategoryDetail[] = this.CategoryDetail.filter(x => x.name == name && x.controlType == this.dateTimeControlType);
       controls.sort((a, b) => Number(a.controlSortOrder) - Number(b.controlSortOrder));
       if (controls.length === 2) {
         if (controls[0].name == name && controls[0].controlSortOrder == controlSortOrder)
@@ -474,7 +474,7 @@ export class RewardRuleEligibilityComponent {
 
     if (matchedField && matchedField.name) {
       var data: FormControl = this.eligibilityDynamicForm.get(`${matchedField.name}_${matchedField.controlSortOrder}`) as FormControl;
-      if (data?.invalid && (matchedField.controlType == dateTimeControlType ? matchedField.dtConfig.control.touched : data?.touched))
+      if (data?.invalid && (matchedField.controlType == this.dateTimeControlType ? matchedField.dtConfig.control.touched : data?.touched))
         return true;
     }
 
@@ -491,11 +491,11 @@ export class RewardRuleEligibilityComponent {
   }
 
   applyDateRangeValidators() {
-    const dateRangeFields = [birthdayDisplayName, lastPlayDateDisplayName, clubEnrollmentDateDisplayName, tripCountDisplayName];
+    const dateRangeFields = [this.birthdayDisplayName, this.lastPlayDateDisplayName, this.clubEnrollmentDateDisplayName, this.tripCountDisplayName];
 
     dateRangeFields.forEach((label) => {
       const fields = this.CategoryDetail
-        .filter(f => f.displayName === label && f.controlType === dateTimeControlType);
+        .filter(f => f.displayName === label && f.controlType === this.dateTimeControlType);
 
       if (fields.length === 2) {
         const sortedFields = [...fields].sort((a, b) => +a.controlSortOrder - +b.controlSortOrder);
@@ -506,7 +506,7 @@ export class RewardRuleEligibilityComponent {
       }
     });
 
-    const ageFields = this.CategoryDetail.filter(x => x.displayName == ageDisplayName && x.controlType == textControlType)
+    const ageFields = this.CategoryDetail.filter(x => x.displayName == this.ageDisplayName && x.controlType == this.textControlType)
     if (ageFields?.length == 2) {
       const sortedFields = [...ageFields].sort((a, b) => +a.controlSortOrder - +b.controlSortOrder);
       const fromKey = `${sortedFields[0].name}_${sortedFields[0].controlSortOrder}`;
@@ -563,12 +563,12 @@ export class RewardRuleEligibilityComponent {
 
   onChangeDropdownValue(field: CategoryDetail, data: any): any {
     switch (field.name) {
-      case birthday:
+      case this.birthday:
         if (field.dropdownConfig.dropdownControl?.value == 'Select date range') {
           this.CategoryDetail?.forEach(item => {
-            if (item.name == field.name && item.controlType == dateTimeControlType) {
+            if (item.name == field.name && item.controlType == this.dateTimeControlType) {
               item.isChecked = true;
-              const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: item.name, controlSortOrder: item.controlSortOrder, controlType: dateTimeControlType })[0] as CategoryDetail;
+              const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: item.name, controlSortOrder: item.controlSortOrder, controlType: this.dateTimeControlType })[0] as CategoryDetail;
               filteredData?.dtConfig.control.reset();
               var control: FormControl = this.eligibilityDynamicForm?.get(`${item.name}_${item.controlSortOrder}`) as FormControl;
               control.reset();
@@ -577,9 +577,9 @@ export class RewardRuleEligibilityComponent {
           });
         } else {
           this.CategoryDetail?.forEach(item => {
-            if (item.displayName == field.displayName && item.controlType == dateTimeControlType) {
+            if (item.displayName == field.displayName && item.controlType == this.dateTimeControlType) {
               item.isChecked = false;
-              const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: item.name, controlSortOrder: item.controlSortOrder, controlType: dateTimeControlType })[0] as CategoryDetail;
+              const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: item.name, controlSortOrder: item.controlSortOrder, controlType: this.dateTimeControlType })[0] as CategoryDetail;
               filteredData?.dtConfig.control.reset();
               var control: FormControl = this.eligibilityDynamicForm?.get(`${item.name}_${item.controlSortOrder}`) as FormControl;
               control.reset();
@@ -588,12 +588,12 @@ export class RewardRuleEligibilityComponent {
           });
         }
         break;
-      case lastPlayDate:
+      case this.lastPlayDate:
         if (field.dropdownConfig.dropdownControl?.value == 'In-between') {
           this.CategoryDetail?.forEach(item => {
-            if (item.name == field.name && item.controlType == dateTimeControlType) {
+            if (item.name == field.name && item.controlType == this.dateTimeControlType) {
               item.isChecked = true;
-              const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: item.name, controlSortOrder: item.controlSortOrder, controlType: dateTimeControlType })[0] as CategoryDetail;
+              const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: item.name, controlSortOrder: item.controlSortOrder, controlType: this.dateTimeControlType })[0] as CategoryDetail;
               filteredData?.dtConfig.control.reset();
               var control: FormControl = this.eligibilityDynamicForm?.get(`${item.name}_${item.controlSortOrder}`) as FormControl;
               control.reset();
@@ -601,7 +601,7 @@ export class RewardRuleEligibilityComponent {
             }
           });
         } else {
-          var filteredData: CategoryDetail[] = this.CategoryDetail.filter(x => x.name == field.name && x.controlType == dateTimeControlType);
+          var filteredData: CategoryDetail[] = this.CategoryDetail.filter(x => x.name == field.name && x.controlType == this.dateTimeControlType);
           filteredData.sort((a, b) => Number(a.controlSortOrder) - Number(b.controlSortOrder));
           if (filteredData.length === 2) {
             filteredData[0].isChecked = true;
@@ -689,61 +689,61 @@ export class RewardRuleEligibilityComponent {
     if (!value) return '';
 
     switch (field.name) {
-      case currentTier:
-      case dominantProperty:
-      case groupName:
+      case this.currentTier:
+      case this.dominantProperty:
+      case this.groupName:
         if (Array.isArray(value) && value.length > 0) {
           return value.map(v => `${field.name} = ${v}`).join(' OR ');
         }
         break;
 
-      case birthday: {
+      case this.birthday: {
         const dropdownVal = this.eligibilityDynamicForm.get(`@Birthday_2`)?.value;
         const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@Birthday_3`)?.value, 'YYYY-MM-dd');
         const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@Birthday_4`)?.value, 'YYYY-MM-dd');
 
         if (dropdownVal === 'Select date range' && from && to) {
-          return `${birthday} > ${from} AND ${birthday} < ${to}`;
+          return `${this.birthday} > ${from} AND ${this.birthday} < ${to}`;
         } else if (dropdownVal) {
-          return `${birthday} = ${dropdownVal}`;
+          return `${this.birthday} = ${dropdownVal}`;
         }
         break;
       }
 
-      case lastPlayDate: {
+      case this.lastPlayDate: {
         const operator = this.eligibilityDynamicForm.get(`@LastPlayDate_2`)?.value;
         const date = this.datePipe.transform(this.eligibilityDynamicForm.get(`@LastPlayDate_3`)?.value, 'YYYY-MM-dd');
         if (operator && date) {
-          return `${lastPlayDate} ${operator} ${date}`;
+          return `${this.lastPlayDate} ${operator} ${date}`;
         }
         break;
       }
 
-      case tripCount: {
+      case this.tripCount: {
         const operator = this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_2`)?.value;
         const textValue = this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_3`)?.value;
         const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_4`)?.value, 'YYYY-MM-dd');
         const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_5`)?.value, 'YYYY-MM-dd');
         if (from && to && operator && textValue) {
-          return `${tripCount} > ${from} AND ${tripCount} < ${to} AND ${tripCount} ${operator} ${textValue}`;
+          return `${this.tripCount} > ${from} AND ${this.tripCount} < ${to} AND ${this.tripCount} ${operator} ${textValue}`;
         }
         break;
       }
 
-      case enrollmentDate: {
+      case this.enrollmentDate: {
         const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@EnrollmentDate_2`)?.value, 'YYYY-MM-dd');
         const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@EnrollmentDate_3`)?.value, 'YYYY-MM-dd');
         if (from && to) {
-          return `${enrollmentDate} > ${from} AND ${enrollmentDate} < ${to}`;
+          return `${this.enrollmentDate} > ${from} AND ${this.enrollmentDate} < ${to}`;
         }
         break;
       }
 
-      case age: {
+      case this.age: {
         const from = this.eligibilityDynamicForm.get(`@Age_2`)?.value;
         const to = this.eligibilityDynamicForm.get(`@Age_3`)?.value;
         if (from && to) {
-          return `${age} > ${from} AND ${age} < ${to}`;
+          return `${this.age} > ${from} AND ${this.age} < ${to}`;
         }
         break;
       }
@@ -763,7 +763,7 @@ export class RewardRuleEligibilityComponent {
       const sortOrder = key.substring(lastUnderscoreIndex + 1);
       const matchedField = this.CategoryDetail.find(field => field.name === fieldName && field.controlSortOrder == sortOrder) ?? {} as CategoryDetail;
 
-      const isTouched = matchedField.controlType === dateTimeControlType
+      const isTouched = matchedField.controlType === this.dateTimeControlType
         ? this.getDtConfigTouchedValue(matchedField)
         : control?.touched;
 
@@ -779,7 +779,7 @@ export class RewardRuleEligibilityComponent {
       const sortOrder = key.substring(lastUnderscoreIndex + 1);
       const matchedField = this.CategoryDetail.find(field => field.name === fieldName && field.controlSortOrder == sortOrder) ?? {} as CategoryDetail;
 
-      const isTouched = matchedField.controlType === dateTimeControlType
+      const isTouched = matchedField.controlType === this.dateTimeControlType
         ? this.getDtConfigTouchedValue(matchedField)
         : control?.touched;
 

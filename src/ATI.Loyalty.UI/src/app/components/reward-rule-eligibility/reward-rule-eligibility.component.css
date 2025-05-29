@@ -209,9 +209,6 @@
 .eligibility-container2 .mat-mdc-form-field.mat-focused {
   border: 1px solid #B0BEC5 !important;
 }
-.eligibility-container2 .invalid-border .mat-mdc-form-field.mat-focused {
-  border: none !important;
-}
 .eligibility-container2 .at-inputfield .flex-alignment .mat-mdc-form-field {
   height: 40px !important;
   width: 100% !important;
@@ -252,37 +249,17 @@
   .age-wrapper at-input-field:first-child {
     margin-right: 8px;
   }
-.enrollClass{
-  margin-top:40px;
+.enrollClass {
+  margin-top: 17px;
+  margin-bottom: 10px;
 }
-.deleteBtnAlign1 {
-  margin-top: -19px;
-  margin-bottom: 7px;
+.tripcount {
+  margin-bottom: 15px;
+  margin-top: 5px;
 }
-
-.deleteBtnAlign2 {
-  margin-top: -19px;
-  margin-bottom: 3px;
+.common {
+  margin-top: 5px;
 }
-.deleteBtnAlign3 {
-  margin-top: -1px;
-  margin-bottom: 7px;
-}
-
-.deleteBtnAlign4 {
-  margin-top: -1px;
-  margin-bottom: 3px;
-}
-.deleteBtnAlign5 {
-  margin-top: -1px;
-  margin-bottom: 7px;
-}
-
-.deleteBtnAlign6 {
-  margin-top: -1px;
-  margin-bottom: 3px;
-}
-
 #ate-discard.btn-medium {
   background-color: transparent !important;
   border: 1px solid #5577FF;
@@ -335,20 +312,19 @@
     background-color: #5577FF;
   }
 .deleteBtnAlign1 {
-  margin-top: -7px;
+  margin-top: -13px;
 }
 
 .deleteBtnAlign2 {
-  margin-top: -7px;
+  margin-top: -13px;
 }
 
 .deleteBtnAlign3 {
-  margin-top: 3px;
+  margin-top: -3px;
 }
 
 .deleteBtnAlign4 {
-  margin-top: 5px;
-  margin-bottom: 3px;
+  margin-top: -3px;
 }
 
 .control-label:after {

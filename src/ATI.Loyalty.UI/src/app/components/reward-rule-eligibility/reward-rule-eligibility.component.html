@@ -22,15 +22,15 @@
         </div>
         <form [formGroup]="eligibilityDynamicForm" (ngSubmit)="submitForm()">
           <div style="margin-top:19px">
-            <div *ngFor="let key of getFilteredGroupedKeys()" class="mb-2">
-              <label class="form-label control-label" style="margin-left:13px;" *ngIf="key != 'Age' && key != 'Club Enrollment Date'">{{ key }}</label>
+            <div *ngFor="let key of getFilteredGroupedKeys()" class="mb-3">
+              <label class="form-label control-label" style="margin-left:13px;" [ngStyle]="{ 'margin-bottom': key == tripCountDisplayName ? '15px' : '' }" *ngIf="key != ageDisplayName && key != clubEnrollmentDateDisplayName">{{ key }}</label>
 
               <div class="row g-3 align-items-center" style="margin-left:4px;">
                 <ng-container *ngFor="let field of getCheckedFields(key)">
                   <div [ngClass]="getColumnClass(field.displayName, field.controlType)">
                     <ng-container [ngSwitch]="field.controlType">
-                      <label [ngStyle]="{ 'margin-top': field.controlType == 'DateTime' ? '-23px' : '' }" style="margin-top:-11px" class="form-label control-label" *ngIf="(field.name == '@Age' || field.name == '@EnrollmentDate' || field.name == '@Birthday' || field.name == '@LastPlayDate') && (field.controlType == 'DateTime' || field.controlType == 'TextBox')">{{ setCustomLabel(field.name,field.controlSortOrder) }}</label>
-                      <label [ngStyle]="{ 'margin-top': field.controlType == 'DateTime' ? '-23px' : '' }" style="margin-top:-11px" class="form-label control-label" *ngIf="field.name == '@fn_NumberOfTrips' && field.controlType == 'DateTime'">{{ setCustomLabel(field.name,field.controlSortOrder) }}</label>
+                      <label [ngStyle]="{ 'margin-top': (field.name == lastPlayDate || field.name == birthday) ? '-19px' : '' }" class="form-label control-label" *ngIf="(field.name == age || field.name == enrollmentDate || field.name == birthday || field.name == lastPlayDate) && (field.controlType == dateTimeControlType || field.controlType == textControlType)">{{ setCustomLabel(field.name,field.controlSortOrder) }}</label>
+                      <label [ngStyle]="{ 'margin-top': field.name == tripCount ? '-19px' : '' }" class="form-label control-label" *ngIf="field.name == tripCount && field.controlType == dateTimeControlType">{{ setCustomLabel(field.name,field.controlSortOrder) }}</label>
                       <at-dropdown [ngClass]="{'invalid-border-dd': getControlName(field).touched && getControlName(field).hasError('required')}" *ngSwitchCase="'DropDown'" [config]="field.dropdownConfig" (handleEvents)="onChangeDropdownValue(field,$event)"></at-dropdown>
                       <at-input-field [ngClass]="{'invalid-border': getControlName(field).touched && (getControlName(field).hasError('required') || getControlName(field).errors?.['minValue'] || getControlName(field).errors?.['minGreaterThanMax'])}" *ngSwitchCase="'TextBox'" [inputControl]="getControlName(field)" [config]="field.inputConfig"></at-input-field>
                       <at-date-picker [ngClass]="{'invalid-border': (getControlName(field).touched || getDtConfigTouchedValue(field)) && (getControlName(field).hasError('required') || getControlName(field).errors?.['invalidDate'] || getControlName(field).errors?.['dateRangeInvalid'])}" *ngSwitchCase="'DateTime'" [config]="field.dtConfig" (handleDateChangeEvent)="dateChange(field,$event)"></at-date-picker>
@@ -45,8 +45,8 @@
                              size="large"
                              [isDanger]="true"
                              (handleClick)="removeEligibilityControl(key)">
-                    <img src="assets/deleteiconfigma.svg" *ngIf="key != 'Age' && key != 'Club Enrollment Date'" [ngClass]="getControlByDisplayName(key) ? 'deleteBtnAlign1' : 'deleteBtnAlign2'" style="width:24px; height:24px;" />
-                    <img src="assets/deleteiconfigma.svg" *ngIf="key == 'Age' || key == 'Club Enrollment Date'" [ngClass]="getControlByDisplayName(key) ? 'deleteBtnAlign3' : 'deleteBtnAlign4'" style="width:24px; height:24px;" />
+                    <img src="assets/deleteiconfigma.svg" *ngIf="key != ageDisplayName && key != clubEnrollmentDateDisplayName" [ngClass]="getControlByDisplayName(key) ? 'deleteBtnAlign1' : 'deleteBtnAlign2'" style="width:24px; height:24px;" />
+                    <img src="assets/deleteiconfigma.svg" *ngIf="key == ageDisplayName || key == clubEnrollmentDateDisplayName" [ngClass]="getControlByDisplayName(key) ? 'deleteBtnAlign3' : 'deleteBtnAlign4'" style="width:24px; height:24px;" />
                   </at-button>
                 </div>
                 <div class="validation-message" *ngIf="isGroupRequiredInvalid(getControlGroupKeys(key))">
@@ -54,7 +54,7 @@
                 </div>
 
                 <div class="validation-message" *ngIf="!isGroupRequiredInvalid(getControlGroupKeys(key)) && isAgeMinimum(getControlGroupKeys(key))">
-                  Minimum Enrollment Age should be - {{minimumEnrollmentAge}}
+                  Minimum Enrollment Age should be {{minimumEnrollmentAge}}
                 </div>
                 <div class="validation-message" *ngIf="!isGroupRequiredInvalid(getControlGroupKeys(key)) && isGroupInvalidDate(getControlGroupKeys(key))">
                   Invalid Date.
