@@ -7,14 +7,410 @@
         .hidecolumn {
             display: none;
         }
+        .pnlConversionPanelCss {
+        border-color: #e6e6e6;
+        border-width: 1px;
+        border-style: Solid;
+        border-radius: 5px;
+        padding: 25px 5px 25px 5px;
+        position: relative;
+        }
+ 
+        .lblConversionRatioCss {
+            position: absolute;
+            background: #ffff;
+            margin-top: -28px;
+            position: absolute;
+            top: 15px;
+            left: 5px;
+            background: white;
+        }
+ 
+        .select2-selection__rendered {
+            padding-right:10px !important;
+        }
     </style>
     <script src="js/jquery.limitkeypress.min.js" type="text/javascript"></script>
 
     <script type="text/javascript">
+        let allowedDates = [];
+        let suppressValidation = false;
 
         $(document).ready(function () {
             $(".numeric").limitkeypress({ rexp: /^[0-9]\d*$/ });
-        });
+
+           $('#<%= ddlDays.ClientID %>').change(function () {
+                 debugger
+                 const selectedDayIndex = parseInt($(this).val());
+                 const dayName = moment().day(selectedDayIndex).format('dddd');
+                 setValidDay(dayName);
+            });
+
+            $('#<%= txtMontDays.ClientID %>').on('change keyup', function () {
+                console.log("hit aa gyi guys");
+                suppressValidation = true;
+
+                restrictCalendarDates(); 
+               
+                setTimeout(() => suppressValidation = false, 100);
+            });
+
+           $('#<%= txtRunDays.ClientID %>').on('change keyup', function () {
+                const value = $(this).val().trim();
+                const selectedOption = $('#<%= ddlOptions.ClientID %>').val();
+
+               if (selectedOption === "1" && value) {
+                   suppressValidation = true;
+                   setDatePickerToTodayOnly();
+                   setTimeout(() => suppressValidation = false, 100);
+               }
+               else if (selectedOption === "1" && value === "") {
+                   $('#<%=  txtCommonDateTime.ClientID %>').val(String.empty);
+               }
+                
+            });
+
+
+          $('#<%= ddlOptions.ClientID %>').change(function () {
+                $('#<%= txtMontDays.ClientID %>').val(String.empty);
+                $('#<%= ddlDays.ClientID %>').val(String.empty);
+               $('#<%=  txtCommonDateTime.ClientID %>').val(String.empty);
+            });
+
+
+            $('#commonDateTime').on("change.datetimepicker", function (e) {
+                validateCommonDateTime();
+            });
+
+            $('#commonDateTime').on("dp.hide", function () {
+                validateCommonDateTime();
+            });
+
+            $('#<%= txtCommonDateTime.ClientID %>').on('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+
+            $('#<%= ddlMonth.ClientID %>, #<%= txtMonthDays.ClientID %>').on('change keyup', function () {
+    const selectedMonth = parseInt($('#<%= ddlMonth.ClientID %>').val());
+               const dayValue = parseInt($('#<%= txtMonthDays.ClientID %>').val());
+
+               if (!selectedMonth || isNaN(dayValue) || dayValue < 1 || dayValue > 31) {
+                   return; // Invalid input
+               }
+
+               const now = moment().startOf('day');
+               let startYear = now.year();
+
+               const selectedDateThisYear = moment({ year: startYear, month: selectedMonth - 1, day: dayValue });
+
+               // If selected date has already passed this year, start from next year
+               if (selectedDateThisYear.isBefore(now, 'day')) {
+                   startYear += 1;
+               }
+
+               const enabledDates = [];
+
+               // Generate only valid dates for the selected day/month over next 5 years
+               for (let i = 0; i < 5; i++) {
+                   const year = startYear + i;
+                   const date = moment({ year, month: selectedMonth - 1, day: dayValue });
+
+                   if (date.isValid()) {
+                       enabledDates.push(date);
+                   }
+               }
+
+               if (enabledDates.length === 0) {
+                   return;
+               }
+
+               allowedDates = enabledDates;
+               suppressValidation = true;
+
+               const maxDate = enabledDates[enabledDates.length - 1]; // last allowed date
+               const minDate = enabledDates[0]; // first allowed date
+
+               $('#commonDateTime').datetimepicker('destroy');
+               $('#commonDateTime').datetimepicker({
+                   format: 'DD/MM/YYYY',
+                   minDate: minDate,
+                   maxDate: maxDate,
+                   enabledDates: allowedDates,
+                   icons: {
+                       time: 'far fa-clock',
+                       date: 'far fa-calendar-alt',
+                       up: 'fas fa-arrow-up',
+                       down: 'fas fa-arrow-down',
+                       previous: 'fas fa-chevron-left',
+                       next: 'fas fa-chevron-right',
+                       today: 'far fa-calendar-check',
+                       clear: 'far fa-trash-alt',
+                       close: 'far fa-times-circle'
+                   }
+               });
+
+               // Set to the first upcoming allowed date (today or later)
+               const initialDate = allowedDates.find(d => d.isSameOrAfter(now));
+               if (initialDate) {
+                   $('#commonDateTime').datetimepicker('date', initialDate);
+               }
+
+               setTimeout(() => suppressValidation = false, 100);
+           });
+
+
+
+
+            $('#<%= ddlMonth.ClientID %>').change(function () {
+                $('#<%=  txtCommonDateTime.ClientID %>').val(String.empty);
+            });
+         });
+
+        function setDatePickerToTodayOnly() {
+            suppressValidation = true;
+
+            const startDate = moment().startOf('day');
+            const endDate = moment().add(5, 'years').endOf('day');
+
+            allowedDates = [];
+            let tempDate = startDate.clone();
+            while (tempDate.isSameOrBefore(endDate, 'day')) {
+                allowedDates.push(tempDate.clone());
+                tempDate.add(1, 'days');
+            }
+
+            $('#commonDateTime').datetimepicker('destroy');
+            $('#commonDateTime').datetimepicker({
+                format: 'DD/MM/YYYY',
+                minDate: startDate,
+                maxDate: endDate,
+                icons: {
+                    time: 'far fa-clock',
+                    date: 'far fa-calendar-alt',
+                    up: 'fas fa-arrow-up',
+                    down: 'fas fa-arrow-down',
+                    previous: 'fas fa-chevron-left',
+                    next: 'fas fa-chevron-right',
+                    today: 'far fa-calendar-check',
+                    clear: 'far fa-trash-alt',
+                    close: 'far fa-times-circle'
+                }
+            });
+
+            $('#commonDateTime').datetimepicker('date', startDate);
+
+            setTimeout(() => suppressValidation = false, 100);
+        }
+
+
+        function validateCommonDateTime() {
+            if (suppressValidation) return;
+            const isDaily = $('#<%= rbDaily.ClientID %>').prop('checked');
+            const isYearly = $('#<%= rbYearly.ClientID %>').prop('checked'); 
+            const inputVal = $('#<%= txtCommonDateTime.ClientID %>').val();
+           const m = moment(inputVal, 'DD/MM/YYYY', true);
+
+           if (!m.isValid()) return;
+
+           const selectedOption = $('#<%= ddlOptions.ClientID %>').val();
+
+            if (selectedOption === "2") {
+                // Monthly 
+                const isValid = allowedDates.some(d => moment(d).isSame(m, 'day'));
+
+                if (!isValid) {
+                    if (allowedDates.length > 0) {
+                        suppressValidation = true;
+                        $('#commonDateTime').datetimepicker('date', allowedDates[0]);
+
+                        setTimeout(() => suppressValidation = false, 100);
+                    } else {
+                        $('#<%= txtCommonDateTime.ClientID %>').val('');
+                    }
+                }
+
+            }
+            else if (selectedOption === "3") {
+                //weekly
+                const dayOfWeek = m.day();
+                if (dayOfWeek !== allowedDay) {
+                    suppressValidation = true;
+                    const correctedDate = moment().day(allowedDay);
+                    if (correctedDate.isBefore(moment(), 'day')) {
+                        correctedDate.add(1, 'weeks');
+                    }
+
+                    $('#commonDateTime').datetimepicker('date', correctedDate);
+                    setTimeout(() => suppressValidation = false, 100);
+                }
+
+            }
+            else if (isDaily && selectedOption === "1") {
+                //daily
+                const isValid = allowedDates.some(d => moment(d).isSame(m, 'day'));
+
+                if (!isValid) {
+                    suppressValidation = true;
+
+                    if (allowedDates.length > 0) {
+                        $('#commonDateTime').datetimepicker('date', allowedDates[0]);
+                    } else {
+                        $('#<%= txtCommonDateTime.ClientID %>').val('');
+                    }
+
+                    setTimeout(() => suppressValidation = false, 100);
+                }
+
+            }
+            else if (isYearly) {
+                 const currentYear = moment().year();
+                 const yearLimit = currentYear + 5;
+
+                 const inputDay = m.date();         
+                 const inputMonth = m.month();      
+                 const inputYear = m.year();
+
+                 const isValidYear = inputYear >= currentYear && inputYear <= yearLimit;
+                 const isValidDayMonth = allowedDates.some(d => {
+                     const allowed = moment(d);
+                     return allowed.date() === inputDay && allowed.month() === inputMonth;
+                 });
+
+                 if (!isValidYear || !isValidDayMonth) {
+
+                     if (allowedDates.length > 0) {
+                         suppressValidation = true;
+
+                         // Pick first allowed date from future (max 5 years)
+                         const fallbackDate = allowedDates.find(d => {
+                             const date = moment(d);
+                             const testYear = moment().year();
+                             for (let y = testYear; y <= yearLimit; y++) {
+                                 const testDate = moment({ year: y, month: date.month(), date: date.date() });
+                                 if (testDate.isSameOrAfter(moment(), 'day')) return true;
+                             }
+                             return false;
+                         });
+
+                         if (fallbackDate) {
+                             // Set first valid fallback date (with current or future year)
+                             const fallbackMoment = moment(fallbackDate);
+                             const today = moment();
+                             let corrected = moment({ year: today.year(), month: fallbackMoment.month(), date: fallbackMoment.date() });
+
+                             if (corrected.isBefore(today, 'day')) {
+                                 corrected.add(1, 'year');
+                             }
+
+                             $('#commonDateTime').datetimepicker('date', corrected);
+                         } else {
+                             $('#<%= txtCommonDateTime.ClientID %>').val('');
+                         }
+
+                         setTimeout(() => suppressValidation = false, 100);
+                     } else {
+                         $('#<%= txtCommonDateTime.ClientID %>').val('');
+                     }
+                 }
+            }
+
+            
+        }
+
+
+
+        function restrictCalendarDates() {
+            if (allowedDates.length) {
+                suppressValidation = true;
+                $('#commonDateTime').datetimepicker('date', allowedDates[0]);
+                setTimeout(() => suppressValidation = false, 100);
+            }
+            const selectedOption = $('#<%= ddlOptions.ClientID %>').val();
+            const endYear = moment().year() + 5;
+            const maxDate = moment().endOf('year').year(endYear);
+            if (selectedOption === "2") {
+                const dayOfMonth = parseInt($('#<%= txtMontDays.ClientID %>').val());
+                allowedDates = generateMonthlyPickableDates(dayOfMonth, endYear);
+                if (isNaN(dayOfMonth) || dayOfMonth < 1 || dayOfMonth > 31) {
+                    allowedDates = []; 
+                    return;
+                }
+
+                const disabledDates = generateDisabledDatesExcept(dayOfMonth, endYear);
+
+                $('#commonDateTime').datetimepicker('destroy');
+
+                $('#commonDateTime').datetimepicker({
+                    format: 'DD/MM/YYYY',
+                    minDate: moment().startOf('day'),
+                    maxDate: maxDate,
+                    icons: {
+                        time: 'far fa-clock',
+                        date: 'far fa-calendar-alt',
+                        up: 'fas fa-arrow-up',
+                        down: 'fas fa-arrow-down',
+                        previous: 'fas fa-chevron-left',
+                        next: 'fas fa-chevron-right',
+                        today: 'far fa-calendar-check',
+                        clear: 'far fa-trash-alt',
+                        close: 'far fa-times-circle'
+                    },
+                    disabledDates: disabledDates
+                });
+                if (allowedDates.length) {
+                    $('#commonDateTime').datetimepicker('date', allowedDates[0]);
+                }
+            }
+        }
+        function generateMonthlyPickableDates(dayOfMonth, endYear) {
+            const allowed = [];
+            let cur = moment().startOf('month').date(dayOfMonth);
+
+            if (moment().isAfter(cur, 'day')) {
+                cur.add(1, 'month');
+            }
+
+            while (cur.year() <= endYear) {
+                let d = cur.clone();
+                if (d.date() !== dayOfMonth) {
+                    d = d.clone().endOf('month');
+                }
+                allowed.push(d);
+                cur.add(1, 'month').date(dayOfMonth);
+            }
+            return allowed;
+        }
+
+
+        function generateDisabledDatesExcept(dayOfMonth, endYear) {
+            const disabledDates = [];
+            const today = moment();
+            let current = today.clone().startOf('month');
+
+            while (current.year() <= endYear) {
+                const daysInMonth = current.daysInMonth();
+
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const date = current.clone().date(d);
+
+                    if (date.isBefore(today, 'day')) continue;
+
+                    if (d !== dayOfMonth) {
+                        disabledDates.push(date);
+                    }
+                }
+
+                current.add(1, 'month').startOf('month');
+            }
+
+            return disabledDates;
+        }
+
+
+
 
         function ExpirationRulesSearchList() {
 
@@ -35,6 +431,57 @@
             });
             $el.empty().append(newOptions);
         };
+
+
+        function setValidDay(dayName) {
+            const daysMap = {
+                "Sunday": 0,
+                "Monday": 1,
+                "Tuesday": 2,
+                "Wednesday": 3,
+                "Thursday": 4,
+                "Friday": 5,
+                "Saturday": 6
+            };
+            allowedDay = daysMap[dayName];
+            $('#commonDateTime').datetimepicker('destroy');
+
+            $('#commonDateTime').datetimepicker({
+                format: 'DD/MM/YYYY',
+                minDate: moment(),
+                icons: {
+                    time: 'far fa-clock',
+                    date: 'far fa-calendar-alt',
+                    up: 'fas fa-arrow-up',
+                    down: 'fas fa-arrow-down',
+                    previous: 'fas fa-chevron-left',
+                    next: 'fas fa-chevron-right',
+                    today: 'far fa-calendar-check',
+                    clear: 'far fa-trash-alt',
+                    close: 'far fa-times-circle'
+                },
+                daysOfWeekDisabled: [0, 1, 2, 3, 4, 5, 6].filter(d => d !== allowedDay)
+            });
+        }
+
+
+  
+
+        function validateDate(sender, args) {
+            var isOneTime = document.getElementById('<%= rbOneTime.ClientID %>').checked;
+            var commonDateTimeVal = document.getElementById('<%= txtCommonDateTime.ClientID %>').value.trim();
+
+            if (isOneTime) {
+                args.IsValid = true; 
+                $('#lblMessage').text('');
+            } 
+            else if (!isOneTime && commonDateTimeVal === '') {
+                args.IsValid = false;
+                $('#lblMessage').text('Start Date is required.');
+            } 
+           
+          }
+
     </script>
 
 </asp:Content>
@@ -75,7 +522,7 @@
                                         <div class="card-header">
                                             <ul class="card-title nav nav-pills">
                                                 <li class="nav-item">
-                                                    <asp:LinkButton ID="btnDfneExprtn" runat="server" CssClass="nav-link" Text="Define Expiration" OnClick="btnDfneExprtn_Click" />
+                                                    <asp:LinkButton ID="btnDfneExprtn" runat="server" CssClass="nav-link" Text="Define Expiration" OnClick="btnDfneExprtn_Click" CausesValidation="false" />
                                                 </li>
                                                 <li class="nav-item">
                                                     <asp:LinkButton ID="btnSchdle" runat="server" CssClass="nav-link" Text="Schedule" OnClick="btnSchdle_Click" />
@@ -196,7 +643,7 @@
                                             <asp:Panel ID="pnlTab2" runat="server">
                                                 <div class="row">
                                                     <div class="form-group col-3 col-md-3">
-                                                        <asp:RadioButton ID="rbOneTime" GroupName="ExpireScheduleOption" Text="<%$ Resources: SpanOntimeOcc %>" runat="server" OnCheckedChanged="rbOneTime_CheckedChanged" AutoPostBack="true" />
+                                                        <asp:RadioButton ID="rbOneTime" GroupName="ExpireScheduleOption" Text="<%$ Resources: SpanOntimeOcc %>" runat="server" OnCheckedChanged="rbOneTime_CheckedChanged" AutoPostBack="true"/>
                                                     </div>
 
                                                     <div class="form-group col-4 col-md-4">
@@ -217,17 +664,18 @@
                                                         </div>
                                                     </div>
                                                 </div>
-
+                                                <asp:Panel ID="pnlConversionPanel12" runat="server" CssClass="pnlConversionPanelCss">
+                                                 <asp:Label ID="lblConver" runat="server" Text="Schedule occurence" ToolTip="" CssClass="lblConversionRatioCss" />
                                                 <div class="row">
                                                     <div class="form-group col-3 col-md-3">
                                                         <asp:RadioButton ID="rbDaily" GroupName="ExpireScheduleOption" Text="<%$ Resources: FrequencyRunEveryDay %>" runat="server" OnCheckedChanged="rbDaily_CheckedChanged" AutoPostBack="true" />
                                                     </div>
 
                                                     <div class="form-group col-1 col-md-1">
-                                                        <asp:TextBox ID="txtRunDays" runat="server" CssClass="form-control form-control-sm numeric"></asp:TextBox>
+                                                        <asp:TextBox ID="txtRunDays" runat="server" CssClass="form-control form-control-sm numeric" ></asp:TextBox>
                                                     </div>
 
-                                                    <div class="form-group col-3 col-md-3">
+                                                    <div class="form-group col-2 col-md-2">
                                                         <asp:DropDownList ID="ddlOptions" runat="server" CssClass="form-control form-control-sm searchable" AutoPostBack="true" OnSelectedIndexChanged="ddlOptions_SelectedIndexChanged">
                                                             <asp:ListItem Text="Days at" Value="1" />
                                                             <asp:ListItem Text="Month on" Value="2" />
@@ -240,14 +688,14 @@
                                                     </div>
 
                                                     <div id="dvddlDays" runat="server" class="form-group col-2 col-md-2">
-                                                        <asp:DropDownList ID="ddlDays" runat="server" CssClass="form-control form-control-sm">
-                                                            <asp:ListItem Text="<%$ Resources: WeekDay1 %>" Value="0" />
-                                                            <asp:ListItem Text="<%$ Resources: WeekDay2 %>" Value="1" />
-                                                            <asp:ListItem Text="<%$ Resources: WeekDay3 %>" Value="2" />
-                                                            <asp:ListItem Text="<%$ Resources: WeekDay4 %>" Value="3" />
-                                                            <asp:ListItem Text="<%$ Resources: WeekDay5 %>" Value="4" />
-                                                            <asp:ListItem Text="<%$ Resources: WeekDay6 %>" Value="5" />
-                                                            <asp:ListItem Text="<%$ Resources: WeekDay7 %>" Value="6" />
+                                                        <asp:DropDownList ID="ddlDays" runat="server" CssClass="form-control form-control-sm" >
+                                                            <asp:ListItem Text="<%$ Resources: WeekDay1 %>" Value="1" />
+                                                            <asp:ListItem Text="<%$ Resources: WeekDay2 %>" Value="2" />
+                                                            <asp:ListItem Text="<%$ Resources: WeekDay3 %>" Value="3" />
+                                                            <asp:ListItem Text="<%$ Resources: WeekDay4 %>" Value="4" />
+                                                            <asp:ListItem Text="<%$ Resources: WeekDay5 %>" Value="5" />
+                                                            <asp:ListItem Text="<%$ Resources: WeekDay6 %>" Value="6" />
+                                                            <asp:ListItem Text="<%$ Resources: WeekDay7 %>" Value="7" />
                                                         </asp:DropDownList>
                                                     </div>
 
@@ -259,6 +707,8 @@
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    <div class="form-group col-1 col-md-1">
+                                                    </div>
                                                 </div>
 
                                                 <div class="row">
@@ -266,7 +716,7 @@
                                                         <asp:RadioButton ID="rbYearly" GroupName="ExpireScheduleOption" runat="server" OnCheckedChanged="rbYearly_CheckedChanged" AutoPostBack="true" />
                                                         <span><%=Localize("FrequencyRunEveryYear") %></span>
                                                     </div>
-
+                                                    
                                                     <div class="form-group col-2 col-md-2">
                                                         <asp:DropDownList ID="ddlMonth" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm searchable" OnSelectedIndexChanged="ddlMonth_SelectedIndexChanged">
                                                             <asp:ListItem Text="<%$ Resources: Month1 %>" Value="1" Selected="True" />
@@ -283,20 +733,20 @@
                                                             <asp:ListItem Text="<%$ Resources: Month12 %>" Value="12" />
                                                         </asp:DropDownList>
                                                     </div>
-
-                                                    <div class="form-group col0 col-md0">
+                                                    
+                                                    <div class="form-group col-1 col-md-1">
                                                         <span>on</span>
                                                     </div>
 
-                                                    <div class="form-group col-2 col-md-2">
-                                                        <asp:TextBox ID="txtMonthDays" type="number" min="1" Width="125px" CssClass="form-control form-control-sm numeric" runat="server" MaxLength="2" autocomplete="off" />
+                                                    <div class="form-group col-1 col-md-1">
+                                                        <asp:TextBox ID="txtMonthDays" type="number" min="1" CssClass="form-control form-control-sm numeric" runat="server" MaxLength="2" autocomplete="off" />
                                                     </div>
 
-                                                    <div class="form-group col0 col-md0">
+                                                    <div class="form-group col-1 col-md-1">
                                                         <span>at</span>
                                                     </div>
 
-                                                    <div class="form-group col-4 col-md-4">
+                                                    <div class="form-group col-2 col-md-2">
                                                         <div class="input-group date timePicker" id="startDtMonthTime" data-target-input="nearest">
                                                             <asp:TextBox ID="txtTmDtMonthDatewise" Width="270px" CssClass="form-control form-control-sm datetimepicker-input timepicker" runat="server" data-target="#startDtMonthTime"></asp:TextBox>
                                                             <div class="input-group-append" data-target="#startDtMonthTime" data-toggle="datetimepicker">
@@ -304,7 +754,24 @@
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    <div class="form-group col-2 col-md-2" style="margin-top:-25px;">
+                                                        <asp:CustomValidator ID="cvCommonDateTime" runat="server"
+                                                             ControlToValidate="txtCommonDateTime"
+                                                             ErrorMessage=""
+                                                             Display="None"
+                                                             ForeColor="Red"
+                                                             ClientValidationFunction="validateDate"
+                                                             ValidateEmptyText="true" />
+                                                        <div class="input-group date datePicker" id="commonDateTime" data-target-input="nearest">
+                                                            <asp:TextBox ID="txtCommonDateTime" CssClass="form-control form-control-sm datetimepicker-input datepicker" runat="server" data-target="#commonDateTime"></asp:TextBox>
+                                                            <div class="input-group-append" data-target="#commonDateTime" data-toggle="datetimepicker">
+                                                                <div class="input-group-text"><i class="far fa-calendar-alt"></i></div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
+
+                                                </asp:Panel>
                                             </asp:Panel>
 
                                             <asp:Panel ID="pnlTab3" runat="server">
@@ -356,6 +823,7 @@
                                                 </div>
                                             </div>
                                         </div>
+                                   
 
                                         <div class="card-footer text-right">
                                             <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:btnCancel %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
