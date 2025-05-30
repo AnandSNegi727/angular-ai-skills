@@ -33,7 +33,7 @@ export class RewardRuleEligibilityComponent {
     type: "error",
     message: "Something went wrong.",
     buttonText: "",
-    hideAfter: 1000000
+    hideAfter: 0
   };
   eligibilitySearchBarConfig: ISearchBarConfig = {
     id: "search-bar",
