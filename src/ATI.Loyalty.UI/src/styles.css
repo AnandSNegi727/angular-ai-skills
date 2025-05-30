@@ -327,3 +327,6 @@ body.light-mode .mat-drawer-container {
 #ddlrulepagination .mat-mdc-form-field {
   min-width: 85px !important;
 }
+.myspanclass {
+  font-size: 12px !important;
+}

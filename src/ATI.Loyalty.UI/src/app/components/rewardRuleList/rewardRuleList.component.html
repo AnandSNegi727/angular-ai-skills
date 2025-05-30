@@ -1,7 +1,7 @@
 <div class="list-page-container">
   <div class="heading-container">
     <label class="list-section-title">Rules</label>
-    <at-button type="primary" class="outline-save-button" size="small" [isDisabled]="!isBuildRulePermission"
+    <at-button type="primary" class="outline-save-button" size="medium" [isDisabled]="!isBuildRulePermission"
                (handleClick)="createRule()">Create Rule</at-button>
   </div>
   <div class="list-scheduler-grid">
@@ -21,7 +21,7 @@
         </at-dropdown>
       </div>
 
-      <div class="list-time-picker"> 
+      <div class="list-time-pickerNew"> 
         <at-button 
                    type="secondary"
                    [isDisabled]="false"
@@ -35,7 +35,7 @@
                    [isDisabled]="isBulkActionDisable"
                    ariaLabel="Default Button"
                    color="rgba(85, 119, 255, 1)"
-                   size="small"  (handleClick)="handlebulkaction()">
+                   size="small" [isMatMenuRequired]="true" [defaultActionWithPermission]="actionWithPerm" (actionClickEventHandler)="UpdateRulestatusInBulk($event)">
           Bulk Action
         </at-button>
       </div>
@@ -48,7 +48,7 @@
         [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" [colspanValue]="7" [isLoading]="isloadingData"
         (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField" [defaultMinNoOfRowsNeedToHighLight]="0" [allSelected]="allSelectedheaderChkBox" 
         [colDateTimeValue]="ruleStartDateTimeColField" (UpdateStatus)="updateRuleStatus($event)" [isInterdeterminateRequired]="false"  [noDataFoundMessage]="blankmessage"
-        (selectAllCheckbox)="selectDesectAllChkBox($event)">
+        (selectAllCheckbox)="selectDesectAllChkBox($event)" (toggleAllCheckBox)="toggleTdSelection($event)" >
       </at-custom-table>
     <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>  
   </div>
