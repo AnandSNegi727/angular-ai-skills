@@ -41,17 +41,21 @@
   gap: 10px;
   align-items: center;
 }
-.list-scheduler-item {
+.list-page-container .list-scheduler-item {
   display: flex;
   justify-content: flex-start;
   align-items: center;
 }
 
-.list-time-picker {
+.list-page-container .list-time-picker {
+  display: flex;
+  align-items: flex-start; 
+}
+.list-page-container .list-time-pickerNew {
   display: flex;
   align-items: flex-start;
-  padding-right: 7px;
-  gap: 20px;
+  padding-right: 6px;
+  gap: 12px;
 }
 
 
@@ -259,4 +263,7 @@
   }
  .list-page-container .p-button.p-button-text:enabled:hover {
   background: none !important;
+}
+ .list-page-container .at-custom-table .table-row-icons {
+    height: 17px !important   
 }
