@@ -624,7 +624,7 @@ export class RewardRuleEligibilityComponent {
 
   cancelConfirmation(value: any) {
     switch (value?.Action) {
-      case "Yes Cancel":
+      case "Yes":
         this.router.navigate(['/rewardrulelist']);
         break;
       case 'Save as Draft':
