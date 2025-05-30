@@ -47,9 +47,16 @@
             });
 
             $('#<%= txtMontDays.ClientID %>').on('change keyup', function () {
-                console.log("hit aa gyi guys");
                 suppressValidation = true;
+                let val = parseInt($(this).val(), 10);
 
+                if (!isNaN(val)) {
+                    if (val < 1) {
+                        $(this).val(1);
+                    } else if (val > 31) {
+                        $(this).val(31);
+                    }
+                }
                 restrictCalendarDates(); 
                
                 setTimeout(() => suppressValidation = false, 100);
@@ -135,7 +142,7 @@
 
                $('#commonDateTime').datetimepicker('destroy');
                $('#commonDateTime').datetimepicker({
-                   format: 'DD/MM/YYYY',
+                   format: 'MM/DD/YYYY',
                    minDate: minDate,
                    maxDate: maxDate,
                    enabledDates: allowedDates,
@@ -184,7 +191,7 @@
 
             $('#commonDateTime').datetimepicker('destroy');
             $('#commonDateTime').datetimepicker({
-                format: 'DD/MM/YYYY',
+                format: 'MM/DD/YYYY',
                 minDate: startDate,
                 maxDate: endDate,
                 icons: {
@@ -211,14 +218,14 @@
             const isDaily = $('#<%= rbDaily.ClientID %>').prop('checked');
             const isYearly = $('#<%= rbYearly.ClientID %>').prop('checked'); 
             const inputVal = $('#<%= txtCommonDateTime.ClientID %>').val();
-           const m = moment(inputVal, 'DD/MM/YYYY', true);
+           const m = moment(inputVal, 'MM/DD/YYYY', true);
 
            if (!m.isValid()) return;
 
            const selectedOption = $('#<%= ddlOptions.ClientID %>').val();
 
             if (selectedOption === "2") {
-                // Monthly 
+                // Here we are handling Monthly frequency which is selectedOption - 2
                 const isValid = allowedDates.some(d => moment(d).isSame(m, 'day'));
 
                 if (!isValid) {
@@ -234,7 +241,7 @@
 
             }
             else if (selectedOption === "3") {
-                //weekly
+                //Here we are handling weekly frequency which is selectedOption - 3
                 const dayOfWeek = m.day();
                 if (dayOfWeek !== allowedDay) {
                     suppressValidation = true;
@@ -344,7 +351,7 @@
                 $('#commonDateTime').datetimepicker('destroy');
 
                 $('#commonDateTime').datetimepicker({
-                    format: 'DD/MM/YYYY',
+                    format: 'MM/DD/YYYY',
                     minDate: moment().startOf('day'),
                     maxDate: maxDate,
                     icons: {
@@ -447,7 +454,7 @@
             $('#commonDateTime').datetimepicker('destroy');
 
             $('#commonDateTime').datetimepicker({
-                format: 'DD/MM/YYYY',
+                format: 'MM/DD/YYYY',
                 minDate: moment(),
                 icons: {
                     time: 'far fa-clock',
@@ -477,7 +484,7 @@
             } 
             else if (!isOneTime && commonDateTimeVal === '') {
                 args.IsValid = false;
-                $('#lblMessage').text('Start Date is required.');
+                $('#lblMessage').html("<span style='color:red;'>Start Date is required.</span>");
             } 
            
           }
@@ -754,22 +761,32 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="form-group col-2 col-md-2" style="margin-top:-25px;">
-                                                        <asp:CustomValidator ID="cvCommonDateTime" runat="server"
-                                                             ControlToValidate="txtCommonDateTime"
-                                                             ErrorMessage=""
-                                                             Display="None"
-                                                             ForeColor="Red"
-                                                             ClientValidationFunction="validateDate"
-                                                             ValidateEmptyText="true" />
-                                                        <div class="input-group date datePicker" id="commonDateTime" data-target-input="nearest">
-                                                            <asp:TextBox ID="txtCommonDateTime" CssClass="form-control form-control-sm datetimepicker-input datepicker" runat="server" data-target="#commonDateTime"></asp:TextBox>
-                                                            <div class="input-group-append" data-target="#commonDateTime" data-toggle="datetimepicker">
-                                                                <div class="input-group-text"><i class="far fa-calendar-alt"></i></div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
                                                 </div>
+                                                    
+
+                                                     <div class="row">
+                                         <div class="form-group col-3 col-md-3">
+                                             <span>Start Date</span>
+                                         </div>
+     
+                                         <div class="form-group col-2 col-md-2">
+                                             <asp:CustomValidator ID="cvCommonDateTime" runat="server"
+                                                     ControlToValidate="txtCommonDateTime"
+                                                     ErrorMessage=""
+                                                     Display="None"
+                                                     ForeColor="Red"
+                                                     ClientValidationFunction="validateDate"
+                                                     ValidateEmptyText="true" />
+                                                  <div class="input-group date datePicker" id="commonDateTime" data-target-input="nearest">
+                                                <asp:TextBox ID="txtCommonDateTime" CssClass="form-control form-control-sm datetimepicker-input datepicker" runat="server" data-target="#commonDateTime"></asp:TextBox>
+                                                <div class="input-group-append" data-target="#commonDateTime" data-toggle="datetimepicker">
+                                                    <div class="input-group-text"><i class="far fa-calendar-alt"></i></div>
+                                                </div>
+                                            </div>
+                                         </div>
+     
+                                    </div>
+
 
                                                 </asp:Panel>
                                             </asp:Panel>

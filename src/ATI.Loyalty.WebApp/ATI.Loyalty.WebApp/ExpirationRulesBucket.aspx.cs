@@ -326,18 +326,6 @@ namespace ATI.Loyalty.WebApp
                             rbYearly.Checked = false;
                             txtScheduleStartDate.Enabled = true;
                             txtScheduleStartTime.Enabled = true;
-                            if (expirationRule?.ExpirationSchedule?.ScheduleDate != null)
-                            {
-                                txtCommonDateTime.Text = expirationRule.ExpirationSchedule.ScheduleDate.Value.ToShortDateString();
-                            }
-                            else if (expirationRule?.ExecutionDTO != null)
-                            {
-                                txtCommonDateTime.Text = expirationRule.ExecutionDTO.Value.Date.ToShortDateString();
-                            }
-                            else
-                            {
-                                txtCommonDateTime.Text = string.Empty;
-                            }
                             txtScheduleStartDate.Text = expirationSchedule.ScheduleDate.Value.Date.ToShortDateString();
                             txtScheduleStartTime.Text = expirationSchedule.ScheduleTime.ToString();
                             OptionVisibilityOnConditional();
@@ -347,19 +335,7 @@ namespace ATI.Loyalty.WebApp
                             rbOneTime.Checked = false;
                             rbYearly.Checked = false;
                             txtRunDays.Enabled = true;
-                            if (expirationRule?.ExpirationSchedule?.ScheduleDate != null)
-                            {
-                                txtCommonDateTime.Text = expirationRule.ExpirationSchedule.ScheduleDate.Value.ToShortDateString();
-                            }
-                            else if (expirationRule?.ExecutionDTO != null)
-                            {
-                                txtCommonDateTime.Text = expirationRule.ExecutionDTO.Value.Date.ToShortDateString();
-                            }
-                            else
-                            {
-                                txtCommonDateTime.Text = string.Empty;
-                            }
-
+                            txtCommonDateTime.Text = SetCommonDateTime(expirationRule);
                             txtStartRollingTime.Enabled = true;
                             txtRunDays.Text = expirationSchedule.Frequency.ToString();
                             txtStartRollingTime.Text = expirationSchedule.ScheduleTime.ToString();
@@ -372,19 +348,7 @@ namespace ATI.Loyalty.WebApp
                             ddlOptions.SelectedIndex = 1;
                             txtRunDays.Enabled = true;
                             txtMontDays.Enabled = false;
-                            if (expirationRule?.ExpirationSchedule?.ScheduleDate != null)
-                            {
-                                txtCommonDateTime.Text = expirationRule.ExpirationSchedule.ScheduleDate.Value.ToShortDateString();
-                            }
-                            else if (expirationRule?.ExecutionDTO != null)
-                            {
-                                txtCommonDateTime.Text = expirationRule.ExecutionDTO.Value.Date.ToShortDateString();
-                            }
-                            else
-                            {
-                                txtCommonDateTime.Text = string.Empty;
-                            }
-
+                            txtCommonDateTime.Text = SetCommonDateTime(expirationRule);
                             txtStartRollingTime.Enabled = true;
                             txtRunDays.Text = expirationSchedule.Frequency.ToString();
                             txtMontDays.Text = expirationSchedule.Value.ToString();
@@ -397,18 +361,7 @@ namespace ATI.Loyalty.WebApp
                             rbOneTime.Checked = false;
                             rbYearly.Checked = false;
                             ddlOptions.SelectedIndex = 2;
-                            if (expirationRule?.ExpirationSchedule?.ScheduleDate != null)
-                            {
-                                txtCommonDateTime.Text = expirationRule.ExpirationSchedule.ScheduleDate.Value.ToShortDateString();
-                            }
-                            else if (expirationRule?.ExecutionDTO != null)
-                            {
-                                txtCommonDateTime.Text = expirationRule.ExecutionDTO.Value.Date.ToShortDateString();
-                            }
-                            else
-                            {
-                                txtCommonDateTime.Text = string.Empty;
-                            }
+                            txtCommonDateTime.Text = SetCommonDateTime(expirationRule);
                             txtRunDays.Text = expirationSchedule.Frequency.ToString();
                             ddlDays.SelectedIndex = ddlDays.Items.IndexOf(ddlDays.Items.FindByText(expirationSchedule.Value));
                             txtStartRollingTime.Text = expirationSchedule.ScheduleTime.ToString();
@@ -422,18 +375,7 @@ namespace ATI.Loyalty.WebApp
                             ddlMonth.Enabled = true;
                             txtMonthDays.Enabled = false;
                             txtTmDtMonthDatewise.Enabled = true;
-                            if (expirationRule?.ExpirationSchedule?.ScheduleDate != null)
-                            {
-                                txtCommonDateTime.Text = expirationRule.ExpirationSchedule.ScheduleDate.Value.ToShortDateString();
-                            }
-                            else if (expirationRule?.ExecutionDTO != null)
-                            {
-                                txtCommonDateTime.Text = expirationRule.ExecutionDTO.Value.Date.ToShortDateString();
-                            }
-                            else
-                            {
-                                txtCommonDateTime.Text = string.Empty;
-                            }
+                            txtCommonDateTime.Text = SetCommonDateTime(expirationRule);
                             ddlMonth.SelectedValue = Convert.ToString(expirationSchedule.ScheduleMonth);
                             txtMonthDays.Text = expirationSchedule.Value.ToString();
                             txtTmDtMonthDatewise.Text = expirationSchedule.ScheduleTime.ToString();
@@ -525,6 +467,17 @@ namespace ATI.Loyalty.WebApp
             rbdNone.Checked = true;
             rdRecBucketExp.Checked = true;
             rdResetTier.Checked = false;
+        }
+
+        private string SetCommonDateTime(Ati.Buckets.Models.BO.ExpirationRule expirationRule)
+        {
+            if (expirationRule?.ExpirationSchedule?.ScheduleDate != null)
+                return expirationRule.ExpirationSchedule.ScheduleDate.Value.ToString();
+
+            if (expirationRule?.ExecutionDTO != null)
+                return expirationRule.ExecutionDTO.Value.Date.ToString();
+
+            return string.Empty;
         }
 
         private void SearchExpirationRule()
@@ -864,7 +817,7 @@ namespace ATI.Loyalty.WebApp
                 int loginUserId = Convert.ToInt32(Session["LoginUserId"]);
 
                 //Save the expiration Rules
-                DateTime.TryParseExact(txtCommonDateTime.Text, "dd/MM/yyyy", null, System.Globalization.DateTimeStyles.None, out DateTime parsedDate);
+                DateTime.TryParseExact(txtCommonDateTime.Text, "MM/dd/yyyy", null, System.Globalization.DateTimeStyles.None, out DateTime parsedDate);
                 int result = dal.SaveExpirationRule(expirationRule, dtPlayers, loginUserId, menuIdValue, isUpdate, parsedDate);
 
                 string errmsg = result == 1 ? Localize("ExpRuleErrMsg1")
