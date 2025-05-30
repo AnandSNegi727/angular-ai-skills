@@ -33,7 +33,7 @@ export class RewardRuleEligibilityComponent {
     type: "error",
     message: "Something went wrong.",
     buttonText: "",
-    hideAfter: 4000,
+    hideAfter: 0
   };
   eligibilitySearchBarConfig: ISearchBarConfig = {
     id: "search-bar",
@@ -185,7 +185,7 @@ export class RewardRuleEligibilityComponent {
               viewValue: "label",
               value: "value"
             },
-            list: item.dataValueCustom
+            list: item.dataValueCustom?.sort((a, b) => a.label.localeCompare(b.label)) ?? null
           };
         }
         if (item.controlType == this.textControlType) {
@@ -358,7 +358,11 @@ export class RewardRuleEligibilityComponent {
     if (displayName === this.ageDisplayName || displayName === this.clubEnrollmentDateDisplayName) {
       return 'col-md-3 enrollClass';
     }
-    return 'col-md-3 common';
+    if (displayName === this.tripCountDisplayName && controlType === this.dateTimeControlType) {
+      return 'col-md-2 common';
+    } else {
+      return 'col-md-3 common';
+    }
   }
 
   removeEligibilityControl(key: string) {
