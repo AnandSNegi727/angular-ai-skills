@@ -1,7 +1,7 @@
-<div class="list-page-container">
+<div class="list-page-container" *ngIf="isViewRewardRulePermission">
   <div class="heading-container">
     <label class="list-section-title">Rules</label>
-    <at-button type="primary" class="outline-save-button" size="medium" [isDisabled]="!isBuildRulePermission"
+    <at-button id="btnCreateRule" type="primary" class="outline-save-button" size="medium" [isDisabled]="!isBuildRulePermission"
                (handleClick)="createRule()">Create Rule</at-button>
   </div>
   <div class="list-scheduler-grid">
@@ -24,18 +24,20 @@
       <div class="list-time-pickerNew"> 
         <at-button 
                    type="secondary"
-                   [isDisabled]="false"
+                   [isDisabled]="isExportActionDisable"
                    ariaLabel="Default Button"
                    color="rgba(85, 119, 255, 1)"
                    size="small" (handleClick)="ExportToExcel()" >
           Export
         </at-button>       
-        <at-button id="btnbulkaction"
+        <at-button disabledInteractive [title]="bulkActionTooltip" id="btnbulkaction"
                    type="secondary"
                    [isDisabled]="isBulkActionDisable"
                    ariaLabel="Default Button"
                    color="rgba(85, 119, 255, 1)"
-                   size="small" [isMatMenuRequired]="true" [defaultActionWithPermission]="actionWithPerm" (actionClickEventHandler)="UpdateRulestatusInBulk($event)">
+                   size="small" [isMatMenuRequired]="true" 
+                   [defaultActionWithPermission]="actionWithPerm" 
+                   (actionClickEventHandler)="UpdateRulestatusInBulk($event)">
           Bulk Action
         </at-button>
       </div>
@@ -48,14 +50,12 @@
         [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" [colspanValue]="7" [isLoading]="isloadingData"
         (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField" [defaultMinNoOfRowsNeedToHighLight]="0" [allSelected]="allSelectedheaderChkBox" 
         [colDateTimeValue]="ruleStartDateTimeColField" (UpdateStatus)="updateRuleStatus($event)" [isInterdeterminateRequired]="false"  [noDataFoundMessage]="blankmessage"
-        (selectAllCheckbox)="selectDesectAllChkBox($event)" (toggleAllCheckBox)="toggleTdSelection($event)" >
+        (toggleAllCheckBox)="toggleTdSelection($event)" >
       </at-custom-table>
     <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>  
   </div>
 </div>
-
-<div class="paginatorbottom">
-
+<div class="paginatorbottom" *ngIf="isViewRewardRulePermission">
   <at-pagination id="ddlrulepagination" [config]="paginationConfig" (handleEvents)="handlePaginationEvent($event)"></at-pagination>
 </div>
 <div id="save-snackbar-wrapper" style="display: none;">
@@ -66,15 +66,6 @@
 </div>
 
 
-<div class="modal-overlay" *ngIf="!isViewRewardRulePermission">
-  <div class="modal-content">
-    <button class="close-btn" (click)="unAuthorizedPopUpClose()">X</button>
-    <mat-icon aria-hidden="false" aria-label="Example home icon" svgIcon="at-popup-danger"></mat-icon>
-
-    <h2 style="font-family: Arial, Helvetica, sans-serif; font-size: large;">Alert</h2>
-    <p style="font-family: Arial, Helvetica, sans-serif; font-size:small;">
-      UnAuthorized Access! Please contact your IT Administrator!
-    </p>
-    <button class="ok-btn" (click)="unAuthorizedPopUpClose()">OK</button>
-  </div>
+<div *ngIf="!isViewRewardRulePermission">
+  <app-permissiondenied></app-permissiondenied>
 </div>

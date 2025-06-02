@@ -1,7 +1,8 @@
-<div id="myDiv" class="access-denied-container">
+<div class="access-denied-container">
     <mat-icon aria-hidden="false" aria-label="Example home icon" svgIcon="at-popup-danger"></mat-icon>
-    <p class="message">You dont have permission to access this page</p> 
+    <p class="message">You don’t have permission to access this page</p> 
 </div>
 
-<div class="horizontal-rule"></div>
-<at-footer [footerConfig]="footerConfig" (handleFooterEvent)="anand123($event)" (handleClick)="handleClick($event)"></at-footer>
+<!-- <div class="horizontal-rule"> -->
+<at-footer id="btnfooter" [footerConfig]="footerConfig" (handleFooterEvent)="handleButtonClick($event)"></at-footer>
+<!-- </div> -->

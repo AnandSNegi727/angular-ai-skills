@@ -141,32 +141,31 @@ export class RewardRuleHelper {
         }
         return errorSnackBar;
     }
-    getBulkActionActionsByRuleStatus(ruleStatus:string)
+    getBulkActionActionsByRuleStatus(ruleStatus:string,disableActiveAction:boolean=false,disableInactiveAction:boolean=false)
     {
-        let ruleStatusWithPerm:any[]=[];
-        let message:string='Not Available For This Rule Status'//TODO
-
-        switch (ruleStatus) {
-            case RewardRuleContant.ACTIVESTATUS.toLowerCase():
-                ruleStatusWithPerm.push({ action: RewardRuleContant.INACTIVE, disabledAction: false })
-                ruleStatusWithPerm.push({ action: RewardRuleContant.AWAITINGAPPROVAL, disabledAction: true,disableMessage:message })
-                ruleStatusWithPerm.push({ action: RewardRuleContant.DRAFT, disabledAction: true,disableMessage:message })
+        let ruleStatusWithPerm: any[] = [];
+        let message: string = 'Not Available For This Rule Status';
+        switch (ruleStatus) {            
+              case RewardRuleContant.ACTIVESTATUS.toLowerCase():
+                ruleStatusWithPerm.push({ action: RewardRuleContant.DRAFT, disabledAction: true, disableMessage: message })
+                ruleStatusWithPerm.push({ action: RewardRuleContant.MAKEINACTIVE, disabledAction: disableInactiveAction })                
+                ruleStatusWithPerm.push({ action: RewardRuleContant.SENDFORAPPROVAL, disabledAction: true, disableMessage: message })          
+                         
                 break;
             case RewardRuleContant.AWAITINGAPPROVAL.toLowerCase():
-                ruleStatusWithPerm.push({ action: RewardRuleContant.ACTIVESTATUS, disabledAction: false })
-                ruleStatusWithPerm.push({ action: RewardRuleContant.INACTIVE, disabledAction: false })                
-                ruleStatusWithPerm.push({ action: RewardRuleContant.DRAFT, disabledAction: true,disableMessage:message })
+                ruleStatusWithPerm.push({ action: RewardRuleContant.DRAFT, disabledAction: true, disableMessage: message })
+                ruleStatusWithPerm.push({ action: RewardRuleContant.MAKEACTIVE, disabledAction: disableActiveAction })                
+                ruleStatusWithPerm.push({ action: RewardRuleContant.MAKEINACTIVE, disabledAction: disableInactiveAction })                
                 break;
-
             case RewardRuleContant.DRAFT.toLowerCase():
-                ruleStatusWithPerm.push({ action: RewardRuleContant.AWAITINGAPPROVAL, disabledAction: false })
-                ruleStatusWithPerm.push({ action: RewardRuleContant.INACTIVE, disabledAction: false })
-                ruleStatusWithPerm.push({ action: RewardRuleContant.ACTIVESTATUS, disabledAction: true,disableMessage:message })
+                ruleStatusWithPerm.push({ action: RewardRuleContant.MAKEACTIVE, disabledAction: true, disableMessage: message })
+                ruleStatusWithPerm.push({ action: RewardRuleContant.MAKEINACTIVE, disabledAction: disableInactiveAction })                
+                ruleStatusWithPerm.push({ action: RewardRuleContant.SENDFORAPPROVAL, disabledAction: false })                
                 break;
             case RewardRuleContant.INACTIVE.toLowerCase():
-                ruleStatusWithPerm.push({ action: RewardRuleContant.AWAITINGAPPROVAL, disabledAction: false })
-                ruleStatusWithPerm.push({ action: RewardRuleContant.ACTIVESTATUS, disabledAction: true,disableMessage:message })
-                ruleStatusWithPerm.push({ action: RewardRuleContant.DRAFT, disabledAction: true,disableMessage:message })
+                ruleStatusWithPerm.push({ action: RewardRuleContant.DRAFT, disabledAction: false })
+                ruleStatusWithPerm.push({ action: RewardRuleContant.MAKEACTIVE, disabledAction: true, disableMessage: message })
+                ruleStatusWithPerm.push({ action: RewardRuleContant.SENDFORAPPROVAL, disabledAction: false })                                
                 break;
             default:
                 break;

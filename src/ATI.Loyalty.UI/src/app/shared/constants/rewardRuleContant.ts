@@ -14,5 +14,9 @@ export const RewardRuleContant = {
     PENDINGSTATE: 'Pending',
     DEFAULTTOPVALUE: 2000,
     DEFAULTPAGESIZEVALUE: 25,
-    DATETIMEFORMAT:'MM/dd/YYYY hh:mm a'
+    DATETIMEFORMAT:'MM/dd/YYYY hh:mm a',
+    MAKEINACTIVE:'Make Inactive',
+    MAKEACTIVE:'Make Active',
+    SENDFORAPPROVAL:'Send for Approval',
+    GENERICERRORMESSAGE:'Something went wrong, please check logs'
 }

@@ -9,8 +9,7 @@ const routes: Routes = [
   { path: '', redirectTo: 'rewardrulelist', pathMatch: 'full' },  
   { path: 'updateconfiguration', component: SampleUiComponent },
   { path: 'rewardrulelist', component: RewardRuleListComponent },
-  { path: 'rewardrule', component: RewardruleComponent },
-  { path: 'permissiondenied', component: PermissiondeniedComponent }
+  { path: 'rewardrule', component: RewardruleComponent }
 ];
 
 @NgModule({
