@@ -199,7 +199,7 @@ namespace BUSINESS
             return null;
         }
 
-        public int SaveExpirationRule(Ati.Buckets.Models.BO.ExpirationRule expirationRule,DataTable dtPlayers, int userId, long menuId, bool IsUpdate)
+        public int SaveExpirationRule(Ati.Buckets.Models.BO.ExpirationRule expirationRule,DataTable dtPlayers, int userId, long menuId, bool IsUpdate, DateTime ScheduleDate)
         {
             int result = 0;
            
@@ -211,6 +211,7 @@ namespace BUSINESS
                 if (balanceRuleExpirationId > 0)
                 {
                     expirationRule.ExpirationSchedule.BalanceExpirationRuleId = balanceRuleExpirationId;
+                    expirationRule.ExpirationSchedule.ScheduleDate = ScheduleDate;
                     long balanceScheduleRuleId = objExpirationRulesBucketManager.InsertExpirationSchedule(expirationRule.ExpirationSchedule, userId, menuId, IsUpdate);
 
                     if (expirationRule.ExpirationBucketSeeding != null) 
