@@ -328,5 +328,40 @@ body.light-mode .mat-drawer-container {
   min-width: 85px !important;
 }
 .myspanclass {
-  font-size: 12px !important;
+  font-size: 10px !important;
+  line-height: 16px;
+  display: block;
+  font-family: 'Plus Jakarta Sans' !important;
+}
+
+.spandisablemessage {
+  font-size: 10px !important;
+  line-height: 100%;
+  display: block;
+  font-family: 'Plus Jakarta Sans' !important;
+}
+
+/* .mat-mdc-menu-content,
+.mat-mdc-menu-content .mat-mdc-menu-item  */
+.mat-mdc-menu-item-text {
+  font-family: 'Plus Jakarta Sans' !important;
+  font-size: 16px !important;
+  line-height: 100% !important;
+  vertical-align: middle !important;
+  font-weight: 400 !important;
+}
+
+.mat-mdc-menu-item {
+  min-height: 44px !important;
+}
+
+.mat-mdc-menu-panel {
+  max-width: 180px !important;
+}
+#btnfooter .at-footer-bottom {
+  border-top: 1px solid rgba(207, 216, 220, 1) !important;
+}
+
+#btnCreateRule .at-button {
+  padding-right: 4px !important;
 }
