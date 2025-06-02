@@ -22,6 +22,7 @@ using ATI.Loyalty.Common.Data2.DAL.Repositories;
 using Microsoft.Extensions.Configuration;
 using ATI.Loyalty.API.Common;
 using ILogger = Serilog.ILogger;
+using ATI.Loyalty.UniMergeService.Business.Publisher;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -76,6 +77,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             UnityContainer.Unity.CheckRegistered<IBalanceDAL>(new BalanceDAL(connectionString, UnityContainer.Unity.Resolve<IRepositoryHelper>()));           
             UnityContainer.Unity.CheckRegistered<IExclusionManager>(new ExclusionManager(connectionString, GlobalConstants.MERGEDAPACCOUNT_PERMISSION));
             UnityContainer.Unity.CheckRegistered<IPlayerMergeS2SMessage151>(new PlayerMergeS2SMessage151(_logger, UnityContainer.Unity.Resolve<IRepositoryHelper>(), _busFactory));
+            UnityContainer.Unity.CheckRegistered<IOutboundMessagePublisher>(new OutboundMessagePublisher(_busFactory));
         }
 
         private void InitializeCache()
