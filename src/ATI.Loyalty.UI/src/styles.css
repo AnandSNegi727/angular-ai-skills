@@ -99,13 +99,13 @@
 
 }
 #txtsearchbar .mat-mdc-form-field.searchbar-medium .mat-mdc-form-field-icon-prefix {
-  padding-top: 5px !important;
+  padding-top: 18px !important;
   margin-left: 10px !important;
 }
 #txtsearchbar .mat-mdc-form-field.searchbar-medium .mat-mdc-form-field-icon-suffix
 {
-  margin-right: 119px !important;
-  margin-bottom: 1px;
+  margin-right: 0 !important;
+  margin-bottom: -12px;
   cursor: pointer;
 }
 #txtsearchbar .mat-mdc-form-field.searchbar-medium .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix
