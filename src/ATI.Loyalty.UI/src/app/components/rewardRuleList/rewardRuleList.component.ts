@@ -129,14 +129,19 @@ export class RewardRuleListComponent implements OnInit {
   getRewardRules(selectedStatus: string = "") {     
     this.isBulkActionDisable = false;
     this.bulkActionTooltip=''
-     if (!this.isApproveRulePermission && !this.rewardruleHelper.isPermissionExist(Configuiconstant.INACTIVATERULES)) {
+    if (this.isApproveRulePermission || this.isInactiveRulePermission) {
+      this.isBulkActionDisable = false;      
+    }
+    else {
+      this.isBulkActionDisable = true;
+      this.bulkActionTooltip = 'Not Available Due To Permission'
+    }
+
+    //Checking show only filter if All or not
+    if (this.configdropdown.dropdownControl?.value === RewardRuleContant.AllSTATUS.toLowerCase()) {
       this.isBulkActionDisable = true;
       this.bulkActionTooltip='Not Available Due To Show All filter'
     }
-    else if (this.configdropdown.dropdownControl?.value === RewardRuleContant.AllSTATUS.toLowerCase()) {
-      this.isBulkActionDisable = true;
-      this.bulkActionTooltip='Not Available Due To Show All filter'
-    }    
     this.actionWithPerm=this.rewardruleHelper.
                             getBulkActionActionsByRuleStatus(selectedStatus===''?RewardRuleContant.ACTIVESTATUS.toLowerCase():selectedStatus,
                             !this.isApproveRulePermission,!this.isInactiveRulePermission);
