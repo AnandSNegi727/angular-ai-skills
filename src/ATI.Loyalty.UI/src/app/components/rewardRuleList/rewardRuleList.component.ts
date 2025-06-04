@@ -16,7 +16,7 @@ import { ErrorStatusCode } from 'src/app/shared/constants/errorStatusCode';
 import { ExcelService } from 'src/app/services/excel.service';
 import { Sheet } from 'src/app/abstraction/sheet';
 import { Sheetfactory } from 'src/app/models/sheetfactory';
-import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleContant';
+import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 
 
 @Component({

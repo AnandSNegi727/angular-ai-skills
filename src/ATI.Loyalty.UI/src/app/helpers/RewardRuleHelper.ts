@@ -1,5 +1,5 @@
 import { environment } from "src/environments/environment";
-import { RewardRuleConstant } from "../shared/constants/rewardRuleContant";
+import { RewardRuleConstant } from "../shared/constants/rewardRuleConstant";
 import { ISearchBarConfig } from "@aristocrat/components/atoms/search-bar";
 import { FormControl } from "@angular/forms";
 import { IDropdownConfig } from "@aristocrat/components/atoms/dropdown";
