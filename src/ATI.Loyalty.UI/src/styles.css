@@ -365,3 +365,52 @@ body.light-mode .mat-drawer-container {
 #btnCreateRule .at-button {
   padding-right: 4px !important;
 }
+
+.radio-button-container *,
+.radio-button-container {
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+.mdc-radio__outer-circle,
+.mdc-radio__inner-circle,
+.mdc-radio__background {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+.mdc-radio__native-control {
+  pointer-events: auto !important;
+  opacity: 0 !important;
+  cursor: pointer !important;
+  width: 24px !important;
+  height: 24px !important;
+  position: absolute !important;
+  top: 10px !important;
+  left: 10px !important;
+  z-index: 2 !important;
+}
+
+.at-checkbox *,
+.at-checkbox {
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+.mdc-checkbox__background {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+.mdc-checkbox__native-control {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  opacity: 0 !important;
+  position: absolute;
+  width: 24px !important;
+  height: 24px !important;
+  position: absolute !important;
+  top: 10px !important;
+  left: 10px !important;
+  z-index: 2 !important;
+}

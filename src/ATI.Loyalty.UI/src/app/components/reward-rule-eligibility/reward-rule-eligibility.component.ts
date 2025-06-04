@@ -355,14 +355,25 @@ export class RewardRuleEligibilityComponent {
         })
       } else {
         categoryItems.forEach(x => {
-          x.isChecked = false;
+          x.isChecked = true;
+          if (x.controlType == this.dateTimeControlType)
+            x.dtConfig.control.reset();
+          else if (x.controlType == this.dropdownControlType)
+            x.dropdownConfig.dropdownControl?.reset();
           var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
           control.reset();
-          this.removeCustomValidators(x.controlType, control);
-          control.clearValidators();
-          control.updateValueAndValidity();
+          this.addCustomValidators(x.controlType, control);
         })
       }
+    } else {
+      categoryItems.forEach(x => {
+        x.isChecked = false;
+        var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
+        control.reset();
+        this.removeCustomValidators(x.controlType, control);
+        control.clearValidators();
+        control.updateValueAndValidity();
+      })
     }
   }
 

@@ -71,7 +71,7 @@
 }
 
 .eligibility-page-container .form-section {
-  padding: 20px;
+  padding: 16px;
 }
 
 .eligibility-fixed-buttons .outline-cancel-button .btn-medium {
@@ -423,15 +423,4 @@
   font-weight: 400 !important;
   font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
-.radio-button-container *,
-.radio-button-container {
-  pointer-events: none;
-  cursor: default !important;
-}
 
-.mdc-radio__native-control,
-.mdc-radio__outer-circle,
-.mdc-radio__inner-circle {
-  pointer-events: auto;
-  cursor: pointer !important;
-}
