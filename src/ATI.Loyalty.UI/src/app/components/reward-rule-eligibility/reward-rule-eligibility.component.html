@@ -39,7 +39,7 @@
                   </div>
                 </ng-container>
                 <div class="col-md-1">
-                  <at-button type="icon"
+                  <at-button class="delete-icon-button" type="icon"
                              ariaLabel="Remove"
                              color="red"
                              size="large"
@@ -53,15 +53,19 @@
                   {{ key }} is required.
                 </div>
 
-                <div class="validation-message" *ngIf="!isGroupRequiredInvalid(getControlGroupKeys(key)) && isAgeMinimum(getControlGroupKeys(key))">
+                <div class="validation-message" *ngIf="key == ageDisplayName && !isGroupRequiredInvalid(getControlGroupKeys(key)) && isAgeMinimum(getControlGroupKeys(key))">
                   Minimum Enrollment Age should be {{minimumEnrollmentAge}}
+                </div>
+
+                <div class="validation-message" *ngIf="key != ageDisplayName && !isGroupRequiredInvalid(getControlGroupKeys(key)) && isMinimumNumericValue(getControlGroupKeys(key))">
+                  Please Enter Valid Numeric Value.
                 </div>
                 <div class="validation-message" *ngIf="!isGroupRequiredInvalid(getControlGroupKeys(key)) && isGroupInvalidDate(getControlGroupKeys(key))">
                   Invalid Date.
                 </div>
                 <div class="validation-message" *ngIf="!isAgeMinimum(getControlGroupKeys(key)) && getFormControlByDisplay(key)?.errors?.['minGreaterThanMax']">
                   <span *ngIf="!isAgeMinimum(getControlGroupKeys(key)) && getFormControlByDisplay(key)?.errors?.['minGreaterThanMax']">
-                    Min Age should be lesser than Max Age.
+                    From Age should be less than To Age.
                   </span>
                 </div>
                 <div class="validation-message" *ngIf="!getFormControlByDisplay(key)?.errors?.['invalidDate'] && getFormControlByDisplay(key)?.errors?.['dateRangeInvalid']">
@@ -86,12 +90,12 @@
 </div>
 <div class="eligibility-fixed-buttons">
   <div class="left-buttons">
-    <at-button type="primary" class="outline-cancel-button" size="small" (handleClick)="backFromEligibility()">Back</at-button>
+    <at-button type="primary" class="outline-cancel-button" size="medium" (handleClick)="backFromEligibility()">Back</at-button>
   </div>
 
   <div class="right-buttons">
-    <at-button type="primary" class="outline-cancel-button" size="small" (handleClick)="cancelFromEligibility()">Cancel</at-button>
-    <at-button type="primary" class="outline-save-button" size="small" (handleClick)="submitForm()">Save & Next</at-button>
+    <at-button type="primary" class="outline-cancel-button" size="medium" (handleClick)="cancelFromEligibility()">Cancel</at-button>
+    <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="submitForm()">Save & Next</at-button>
   </div>
 </div>
 <div id="cancel-button-modal">
