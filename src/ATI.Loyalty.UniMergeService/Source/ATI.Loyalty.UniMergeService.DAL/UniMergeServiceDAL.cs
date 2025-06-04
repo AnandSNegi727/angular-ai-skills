@@ -1392,7 +1392,7 @@ namespace OasisLoyalty.UniMergeService.DAL
                 {
                     for (int i = 0; i < activeDirectoryGroupInfos.Count; i++)
                     {
-                        adsgroup += activeDirectoryGroupInfos[i];
+                        adsgroup += activeDirectoryGroupInfos[i].GroupName;
                         adsgroup += ",";
                     }
 
