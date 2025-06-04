@@ -1,9 +1,10 @@
 import { environment } from "src/environments/environment";
-import { RewardRuleContant } from "../shared/constants/rewardRuleContant";
+import { RewardRuleConstant } from "../shared/constants/rewardRuleConstant";
 import { ISearchBarConfig } from "@aristocrat/components/atoms/search-bar";
 import { FormControl } from "@angular/forms";
 import { IDropdownConfig } from "@aristocrat/components/atoms/dropdown";
 import { IPaginationConfig } from "@aristocrat/components/molecules/pagination";
+import { ColumnDefinition } from "@aristocrat/components/molecules/customtable";
 
 export class RewardRuleHelper {
     permissionList: any = environment.usergroupPermission;
@@ -18,15 +19,15 @@ export class RewardRuleHelper {
     }
     getFilterBySelectedStatus(selectedStatus: string = "") {
         if (selectedStatus === '') {
-            selectedStatus = RewardRuleContant.ACTIVESTATUS.toLowerCase()
+            selectedStatus = RewardRuleConstant.ACTIVESTATUS.toLowerCase()
         }
         switch (selectedStatus) {
-            case RewardRuleContant.AllSTATUS.toLowerCase():
+            case RewardRuleConstant.AllSTATUS.toLowerCase():
                 return [
-                    RewardRuleContant.DRAFT.toLowerCase(),
-                    RewardRuleContant.ACTIVESTATUS.toLowerCase(),
-                    RewardRuleContant.INACTIVE.toLowerCase(),
-                    RewardRuleContant.AWAITINGAPPROVAL.toLowerCase()
+                    RewardRuleConstant.DRAFT.toLowerCase(),
+                    RewardRuleConstant.ACTIVESTATUS.toLowerCase(),
+                    RewardRuleConstant.INACTIVE.toLowerCase(),
+                    RewardRuleConstant.AWAITINGAPPROVAL.toLowerCase()
                 ];
             default:
                 return [selectedStatus];
@@ -36,17 +37,17 @@ export class RewardRuleHelper {
         let rleStatus: string = '';
 
         switch (ruleStatus) {
-            case RewardRuleContant.INACTIVE:
-                rleStatus = RewardRuleContant.REJECTEDSTATE.toLowerCase()
+            case RewardRuleConstant.INACTIVE:
+                rleStatus = RewardRuleConstant.REJECTEDSTATE.toLowerCase()
                 break;
-            case RewardRuleContant.DRAFT:
-                rleStatus = RewardRuleContant.DRAFT.toLowerCase()
+            case RewardRuleConstant.DRAFT:
+                rleStatus = RewardRuleConstant.DRAFT.toLowerCase()
                 break;
-            case RewardRuleContant.ACTIVESTATUS:
-                rleStatus = RewardRuleContant.APPROVEDSTATE.toLowerCase()
+            case RewardRuleConstant.ACTIVESTATUS:
+                rleStatus = RewardRuleConstant.APPROVEDSTATE.toLowerCase()
                 break;
-            case RewardRuleContant.AWAITINGAPPROVAL:
-                rleStatus = RewardRuleContant.PENDINGSTATE.toLowerCase()
+            case RewardRuleConstant.AWAITINGAPPROVAL:
+                rleStatus = RewardRuleConstant.PENDINGSTATE.toLowerCase()
                 break;
             default:
                 break;
@@ -87,8 +88,8 @@ export class RewardRuleHelper {
         let defaultDropDownConfig: IPaginationConfig = {
             previousButtonDisabled: false,
             nextButtonDisabled: false,
-            totalResults: RewardRuleContant.DEFAULTTOPVALUE,
-            pageSize: RewardRuleContant.DEFAULTPAGESIZEVALUE,
+            totalResults: RewardRuleConstant.DEFAULTTOPVALUE,
+            pageSize: RewardRuleConstant.DEFAULTPAGESIZEVALUE,
             pageOffsets: [25, 50, 75, 100],
             pageNumber: 1,
             changePageImmediately: true,
@@ -109,11 +110,11 @@ export class RewardRuleHelper {
     getDefaultStatusList() {
         let statsList: any[] = [];
         statsList = [
-            { label: RewardRuleContant.AllSTATUS, value: 'all' },
-            { label: RewardRuleContant.ACTIVESTATUS, value: 'active' },
-            { label: RewardRuleContant.AWAITINGAPPROVAL, value: 'awaiting approval' },
-            { label: RewardRuleContant.INDRAFT, value: 'draft' },
-            { label: RewardRuleContant.INACTIVE, value: 'inactive' },
+            { label: RewardRuleConstant.AllSTATUS, value: 'all' },
+            { label: RewardRuleConstant.ACTIVESTATUS, value: 'active' },
+            { label: RewardRuleConstant.AWAITINGAPPROVAL, value: 'awaiting approval' },
+            { label: RewardRuleConstant.INDRAFT, value: 'draft' },
+            { label: RewardRuleConstant.INACTIVE, value: 'inactive' },
         ]
         return statsList
     }
@@ -146,26 +147,26 @@ export class RewardRuleHelper {
         let ruleStatusWithPerm: any[] = [];
         let message: string = 'Not Available For This Rule Status';
         switch (ruleStatus) {            
-              case RewardRuleContant.ACTIVESTATUS.toLowerCase():
-                ruleStatusWithPerm.push({ action: RewardRuleContant.DRAFT, disabledAction: true, disableMessage: message })
-                ruleStatusWithPerm.push({ action: RewardRuleContant.MAKEINACTIVE, disabledAction: disableInactiveAction })                
-                ruleStatusWithPerm.push({ action: RewardRuleContant.SENDFORAPPROVAL, disabledAction: true, disableMessage: message })          
+              case RewardRuleConstant.ACTIVESTATUS.toLowerCase():
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.DRAFT, disabledAction: true, disableMessage: message })
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.MAKEINACTIVE, disabledAction: disableInactiveAction })                
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.SENDFORAPPROVAL, disabledAction: true, disableMessage: message })          
                          
                 break;
-            case RewardRuleContant.AWAITINGAPPROVAL.toLowerCase():
-                ruleStatusWithPerm.push({ action: RewardRuleContant.DRAFT, disabledAction: true, disableMessage: message })
-                ruleStatusWithPerm.push({ action: RewardRuleContant.MAKEACTIVE, disabledAction: disableActiveAction })                
-                ruleStatusWithPerm.push({ action: RewardRuleContant.MAKEINACTIVE, disabledAction: disableInactiveAction })                
+            case RewardRuleConstant.AWAITINGAPPROVAL.toLowerCase():
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.DRAFT, disabledAction: true, disableMessage: message })
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.MAKEACTIVE, disabledAction: disableActiveAction })                
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.MAKEINACTIVE, disabledAction: disableInactiveAction })                
                 break;
-            case RewardRuleContant.DRAFT.toLowerCase():
-                ruleStatusWithPerm.push({ action: RewardRuleContant.MAKEACTIVE, disabledAction: true, disableMessage: message })
-                ruleStatusWithPerm.push({ action: RewardRuleContant.MAKEINACTIVE, disabledAction: disableInactiveAction })                
-                ruleStatusWithPerm.push({ action: RewardRuleContant.SENDFORAPPROVAL, disabledAction: false })                
+            case RewardRuleConstant.DRAFT.toLowerCase():
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.MAKEACTIVE, disabledAction: true, disableMessage: message })
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.MAKEINACTIVE, disabledAction: disableInactiveAction })                
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.SENDFORAPPROVAL, disabledAction: false })                
                 break;
-            case RewardRuleContant.INACTIVE.toLowerCase():
-                ruleStatusWithPerm.push({ action: RewardRuleContant.DRAFT, disabledAction: false })
-                ruleStatusWithPerm.push({ action: RewardRuleContant.MAKEACTIVE, disabledAction: true, disableMessage: message })
-                ruleStatusWithPerm.push({ action: RewardRuleContant.SENDFORAPPROVAL, disabledAction: false })                                
+            case RewardRuleConstant.INACTIVE.toLowerCase():
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.DRAFT, disabledAction: false })
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.MAKEACTIVE, disabledAction: true, disableMessage: message })
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.SENDFORAPPROVAL, disabledAction: false })                                
                 break;
             default:
                 break;

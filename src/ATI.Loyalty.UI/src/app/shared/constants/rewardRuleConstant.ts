@@ -1,4 +1,4 @@
-export const RewardRuleContant = {
+export const RewardRuleConstant = {
     EXPORTACTION: 'Export',
     AllSTATUS: 'All',
     ACTIVESTATUS: 'Active',
@@ -18,5 +18,12 @@ export const RewardRuleContant = {
     MAKEINACTIVE:'Make Inactive',
     MAKEACTIVE:'Make Active',
     SENDFORAPPROVAL:'Send for Approval',
-    GENERICERRORMESSAGE:'Something went wrong, please check logs'
+    GENERICERRORMESSAGE:'Something went wrong, please check logs',
+    RULESTATUSCOLFIELD:'ruleStatus',
+    RULESTARTDATETIMECOLFIELD:'startDateTime',
+    BULKACTIONTOOLTIPSHOWALLFILTER:'Not Available Due To Show All filter',
+    BULKACTIONTOOLTIPPERMISSION:'Not Available Due To Permission',
+    REWARDRULELISTSHEETNAME:'Reward Rule Collection',
+    REWARDRULESORTSTATDEFAULT:'default',
+    REWARDRULESORTSTATASC:'ascending'
 }

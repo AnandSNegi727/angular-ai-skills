@@ -1,5 +1,4 @@
 import { Component, HostListener, OnInit, ViewEncapsulation } from '@angular/core';
-import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dropdown';
 import { ISearchBarConfig, ISearchBarEvent } from '@aristocrat/components/atoms/search-bar';
@@ -17,7 +16,7 @@ import { ErrorStatusCode } from 'src/app/shared/constants/errorStatusCode';
 import { ExcelService } from 'src/app/services/excel.service';
 import { Sheet } from 'src/app/abstraction/sheet';
 import { Sheetfactory } from 'src/app/models/sheetfactory';
-import { RewardRuleContant } from 'src/app/shared/constants/rewardRuleContant';
+import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 
 
 @Component({
@@ -30,7 +29,7 @@ import { RewardRuleContant } from 'src/app/shared/constants/rewardRuleContant';
 export class RewardRuleListComponent implements OnInit {
   finalDataToSave: any[];
   allSelectedheaderChkBox: boolean;
-  blankmessage: string = RewardRuleContant.LOADINGMESSAGE
+  blankmessage: string = RewardRuleConstant.LOADINGMESSAGE
   sortStateData: any;
   headerCheckboxChecked: boolean = false;
   paginationeventdetail: IPaginationEvent;
@@ -60,16 +59,16 @@ export class RewardRuleListComponent implements OnInit {
   };
   showLoader: boolean = false;
   selectedStatus: string;
-  ruleStatusColField: string = 'ruleStatus'
-  ruleStartDateTimeColField: string = 'startDateTime'
-  columnDefinition: ColumnDefinition[] = [
-    { field: "ruleName", header: "Name", type: "text", width: "30%" },
-    { field: "ruleStatus", header: "Status", type: "label", width: "10%" },
-    { field: "startDateTime", header: "Start Date/Time", type: "text", width: "15%" },
-    { field: "endDateTime", header: "End Date/Time", type: "text", width: "15%" },
-    { field: "propertyNames", header: "Property", type: "text", width: "15%" },
-    { field: "action", header: "Action", type: "action", width: "10%" }
-  ];
+  ruleStatusColField: string = RewardRuleConstant.RULESTATUSCOLFIELD;
+  ruleStartDateTimeColField: string = RewardRuleConstant.RULESTARTDATETIMECOLFIELD;
+  columnDefinition: ColumnDefinition[]=[
+            { field: "ruleName", header: "Name", type: "text", width: "30%" },
+            { field: "ruleStatus", header: "Status", type: "label", width: "10%" },
+            { field: "startDateTime", header: "Start Date/Time", type: "text", width: "15%" },
+            { field: "endDateTime", header: "End Date/Time", type: "text", width: "15%" },
+            { field: "propertyNames", header: "Property", type: "text", width: "15%" },
+            { field: "action", header: "Action", type: "action", width: "10%" }
+        ];
   tableData: RewardRuleListRight[] = [];
   tableDataorignal: RewardRuleListRight[] = [];
   searchBarConfig: ISearchBarConfig;
@@ -85,7 +84,7 @@ export class RewardRuleListComponent implements OnInit {
   actionWithPerm: any[];
   isBulkActionDisable: boolean = false;
   isExportActionDisable: boolean = false;
-  bulkActionTooltip: string='';
+  bulkActionTooltip: string = '';
 
   constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,
     public rewardruleHelper: RewardRuleHelper, public authService: AuthService, public excelService: ExcelService) {
@@ -95,14 +94,14 @@ export class RewardRuleListComponent implements OnInit {
     if (this.isViewRewardRulePermission) {
       this.isBuildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
       this.isApproveRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.APPROVERULE);
-      this.isInactiveRulePermission=this.rewardruleHelper.isPermissionExist(Configuiconstant.INACTIVATERULES);
+      this.isInactiveRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.INACTIVATERULES);
       this.activeStatusDetail.actionDisabled = !this.isApproveRulePermission;
       this.inactiveStatusDetail.actionDisabled = !this.isInactiveRulePermission;
       this.searchBarConfig = this.rewardruleHelper.getDefaultSearbarConfig();
       this.configdropdown = this.rewardruleHelper.getDefaultDropDownConfig();
       this.paginationConfig = this.rewardruleHelper.getDefaultPaginationConfig();
       this.snackbarConfig = this.rewardruleHelper.getDefaultSuccessSnabarConfig();
-      this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig();
+      this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig();      
       this.getRewardRules();
     }
   }
@@ -112,43 +111,43 @@ export class RewardRuleListComponent implements OnInit {
     this.windowWidth = event.target.innerWidth;
     this.getRewardRules(this.configdropdown.dropdownControl?.value);
   }
-  onInputEvent(searcheventData: any) {
-    if (searcheventData != '' && searcheventData != undefined && searcheventData != null) {
-      this.configdropdown.dropdownControl?.setValue(RewardRuleContant.AllSTATUS.toLowerCase());
-      this.getRewardRules(RewardRuleContant.AllSTATUS.toLowerCase());
+  onInputEvent(searcheventData: any) {    
+    if (searcheventData != '' && searcheventData != undefined && searcheventData != null) {      
+      this.configdropdown.dropdownControl?.setValue(RewardRuleConstant.AllSTATUS.toLowerCase());
+      this.getRewardRules(RewardRuleConstant.AllSTATUS.toLowerCase());
     }
   }
   handleEventofselectlist(dropdowneventdata: IDropdownEvent) {
-    this.selectedStatus = dropdowneventdata?.data?.value; 
+    this.selectedStatus = dropdowneventdata?.data?.value;
     this.getRewardRules(this.selectedStatus);
   }
   createRule() {
-    this.router.navigate([`/${RewardRuleContant.REWARDRULE.toLowerCase()}`]);
+    this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
   }
 
-  getRewardRules(selectedStatus: string = "") {     
+  getRewardRules(selectedStatus: string = "") {
     this.isBulkActionDisable = false;
-    this.bulkActionTooltip=''
+    this.bulkActionTooltip = ''
     if (this.isApproveRulePermission || this.isInactiveRulePermission) {
-      this.isBulkActionDisable = false;      
+      this.isBulkActionDisable = false;
     }
     else {
       this.isBulkActionDisable = true;
-      this.bulkActionTooltip = 'Not Available Due To Permission'
+      this.bulkActionTooltip = RewardRuleConstant.BULKACTIONTOOLTIPPERMISSION;
     }
 
     //Checking show only filter if All or not
-    if (this.configdropdown.dropdownControl?.value === RewardRuleContant.AllSTATUS.toLowerCase()) {
+    if (this.configdropdown.dropdownControl?.value === RewardRuleConstant.AllSTATUS.toLowerCase()) {
       this.isBulkActionDisable = true;
-      this.bulkActionTooltip='Not Available Due To Show All filter'
+      this.bulkActionTooltip = RewardRuleConstant.BULKACTIONTOOLTIPSHOWALLFILTER;
     }
-    this.actionWithPerm=this.rewardruleHelper.
-                            getBulkActionActionsByRuleStatus(selectedStatus===''?RewardRuleContant.ACTIVESTATUS.toLowerCase():selectedStatus,
-                            !this.isApproveRulePermission,!this.isInactiveRulePermission);
+    this.actionWithPerm = this.rewardruleHelper.
+      getBulkActionActionsByRuleStatus(selectedStatus === '' ? RewardRuleConstant.ACTIVESTATUS.toLowerCase() : selectedStatus,
+        !this.isApproveRulePermission, !this.isInactiveRulePermission);
     this.selectdata = [];
     this.tableData = [];
     this.tableDataorignal = [];
-    this.blankmessage = RewardRuleContant.LOADINGMESSAGE
+    this.blankmessage = RewardRuleConstant.LOADINGMESSAGE
     var filters: RewardRuleListSearchFilter = {
       ruleName: this.searchBarConfig.control?.value,
       RewardRuleStatusNames: this.rewardruleHelper.getFilterBySelectedStatus(selectedStatus),
@@ -156,30 +155,30 @@ export class RewardRuleListComponent implements OnInit {
       endDate: '',
       isTopPaginationConfigRequired: false
     };
-   
+
     if (!this.isViewRewardRulePermission) {
-      this.blankmessage = RewardRuleContant.NODATAFOUNDMESSAGE
+      this.blankmessage = RewardRuleConstant.NODATAFOUNDMESSAGE
       this.isloadingData = false
     }
     else {
-      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}${RewardRuleContant.REWARDRULE}`;
+      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}${RewardRuleConstant.REWARDRULE}`;
       this.showLoader = true;
       this.selectDesectAllChkBox(false);
-      this.rewardRuleService.GetRewardRules(urlname, filters, RewardRuleContant.DEFAULTTOPVALUE, 0).subscribe({
+      this.rewardRuleService.GetRewardRules(urlname, filters, RewardRuleConstant.DEFAULTTOPVALUE, 0).subscribe({
         next: (response: any) => {
           this.tableData = response?.result?.single[0]?.right;
           if (this.tableData.length == 0) {
-            this.blankmessage = RewardRuleContant.NODATAFOUNDMESSAGE
+            this.blankmessage = RewardRuleConstant.NODATAFOUNDMESSAGE
             this.showLoader = false;
-            this.isExportActionDisable=true;
-            this.isBulkActionDisable=true;
+            this.isExportActionDisable = true;
+            this.isBulkActionDisable = true;
           }
           else {
             this.paginationConfig.totalResults = this.tableData.length;
             this.paginationConfig.pageNumber = 1;
             this.tableData.forEach(item => {
-              item.startDateTime = this.datePipe.transform(item.startDateTime, RewardRuleContant.DATETIMEFORMAT) ?? "";
-              item.endDateTime = this.datePipe.transform(item.endDateTime, RewardRuleContant.DATETIMEFORMAT) ?? "";
+              item.startDateTime = this.datePipe.transform(item.startDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
+              item.endDateTime = this.datePipe.transform(item.endDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
               item.propertyNames = this.setProperties(item.properties.join(", "));
               item.label = item.ruleStatus;
               item.state = this.rewardruleHelper.getRuleStateByStatus(item.ruleStatus);
@@ -194,19 +193,19 @@ export class RewardRuleListComponent implements OnInit {
               finalData = this.rewardruleHelper.take(this.tableDataorignal, this.paginationeventdetail.data.pageSize);
             }
             else {
-              finalData = this.rewardruleHelper.take(this.tableDataorignal, RewardRuleContant.DEFAULTPAGESIZEVALUE);
+              finalData = this.rewardruleHelper.take(this.tableDataorignal, RewardRuleConstant.DEFAULTPAGESIZEVALUE);
             }
             this.tableData = finalData;
             this.isloadingData = false
             this.showLoader = false;
-            this.isExportActionDisable=false;
+            this.isExportActionDisable = false;
           }
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
             this.authService.signout();
           }
-          this.blankmessage = 'No Record Found'
+          this.blankmessage = RewardRuleConstant.NODATAFOUNDMESSAGE
           this.showLoader = false;
         }
       });
@@ -299,7 +298,7 @@ export class RewardRuleListComponent implements OnInit {
 
   }
   updateRuleStatus(ruleDetail: any) {
-    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}${RewardRuleContant.REWARDRULE}`;
+    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}${RewardRuleConstant.REWARDRULE}`;
     this.showLoader = true;
     let RuleStatus: any[] = [{
       ruleid: ruleDetail.currentrowvalue.ruleId,
@@ -320,7 +319,7 @@ export class RewardRuleListComponent implements OnInit {
         error: (err: any) => {
           if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
             if (err.error.errors?.length > 0) {
-              this.errorSnackbarConfig.message = RewardRuleContant.GENERICERRORMESSAGE
+              this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE
             }
           }
           (document.querySelector('#error-snackbar-wrapper button') as HTMLElement).click();
@@ -395,17 +394,17 @@ export class RewardRuleListComponent implements OnInit {
       }
     }
     else {
-      let d1 = this.rewardruleHelper.take(resultData, RewardRuleContant.DEFAULTPAGESIZEVALUE);
-      this.tableData = d1;
+      let result = this.rewardruleHelper.take(resultData, RewardRuleConstant.DEFAULTPAGESIZEVALUE);
+      this.tableData = result;
     }
   }
   sortData(field: string, state: string, resultData: RewardRuleListRight[]): RewardRuleListRight[] {
-    if (state === 'default') {
+    if (state === RewardRuleConstant.REWARDRULESORTSTATDEFAULT) {
       return resultData;
     }
-    const ascending = state === 'ascending';
+    const ascending = state === RewardRuleConstant.REWARDRULESORTSTATASC
 
-    if (field === 'startDateTime') {
+    if (field === RewardRuleConstant.RULESTARTDATETIMECOLFIELD) {
       if (ascending) {
         resultData = [...resultData].sort((a: any, b: any) => new Date(a[field]).getTime() - new Date(b[field]).getTime());
       }
@@ -430,7 +429,8 @@ export class RewardRuleListComponent implements OnInit {
   }
   handleSearchEventEmit($event: ISearchBarEvent) {
     if ($event.data === '') {
-      this.getRewardRules(RewardRuleContant.AllSTATUS.toLowerCase());
+      this.configdropdown.dropdownControl?.setValue(RewardRuleConstant.AllSTATUS.toLowerCase());
+      this.getRewardRules(RewardRuleConstant.AllSTATUS.toLowerCase());
     }
   }
   toggleTdSelection($event: any) {
@@ -451,17 +451,17 @@ export class RewardRuleListComponent implements OnInit {
     const date = new Date();
     const formattedDateTime = date.toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: true });
     let sheetName: string = 'RewardRule_' + formattedDateTime + '.xlsx';
-    this.excelService.ExportExcelUsingLib([{ Data: finalExportData, SheetName: 'Reward Rule Collection' }], false, sheetName);
+    this.excelService.ExportExcelUsingLib([{ Data: finalExportData, SheetName: RewardRuleConstant.REWARDRULELISTSHEETNAME }], false, sheetName);
   }
-  UpdateRulestatusInBulk(selectedAction:any) {
-    let newStatus=this.getSelectedStatus(selectedAction.innerText.replaceAll('\n', ''));    
-     if (this.selectdata.length > 0) {
+  UpdateRulestatusInBulk(selectedAction: any) {
+    let newStatus = this.getSelectedStatus(selectedAction.innerText.replaceAll('\n', ''));
+    if (this.selectdata.length > 0) {
       this.finalDataToSave = this.selectdata;
     }
     else {
       this.finalDataToSave = this.tableDataorignal;
     }
-    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}${RewardRuleContant.REWARDRULE}`;
+    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}${RewardRuleConstant.REWARDRULE}`;
     this.showLoader = true;
     let RuleStatus: any[] = [];
 
@@ -490,7 +490,7 @@ export class RewardRuleListComponent implements OnInit {
         error: (err: any) => {
           if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
             if (err.error.errors?.length > 0) {
-              this.errorSnackbarConfig.message = RewardRuleContant.GENERICERRORMESSAGE
+              this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE
             }
           }
           (document.querySelector('#error-snackbar-wrapper button') as HTMLElement).click();
@@ -498,18 +498,18 @@ export class RewardRuleListComponent implements OnInit {
         }
       });
   }
-  getSelectedStatus(innerText: any):string {
-    let statusRule:string=RewardRuleContant.DRAFT
+  getSelectedStatus(innerText: any): string {
+    let statusRule: string = RewardRuleConstant.DRAFT
     switch (innerText) {
-      case RewardRuleContant.MAKEACTIVE:
-        statusRule=RewardRuleContant.ACTIVESTATUS;
+      case RewardRuleConstant.MAKEACTIVE:
+        statusRule = RewardRuleConstant.ACTIVESTATUS;
         break;
-         case RewardRuleContant.MAKEINACTIVE:
-        statusRule=RewardRuleContant.INACTIVE;
+      case RewardRuleConstant.MAKEINACTIVE:
+        statusRule = RewardRuleConstant.INACTIVE;
         break;
-         case RewardRuleContant.SENDFORAPPROVAL:
-        statusRule=RewardRuleContant.AWAITINGAPPROVAL;
-        break;    
+      case RewardRuleConstant.SENDFORAPPROVAL:
+        statusRule = RewardRuleConstant.AWAITINGAPPROVAL;
+        break;
       default:
         break;
     }
