@@ -22,6 +22,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared;
+using System.Globalization;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -36,6 +37,7 @@ namespace ATI.Loyalty.WebApp
         ExpirationRuleDAL dal = new ExpirationRuleDAL();
         DataTable dtPlayers = new DataTable();
         private const string DefaultDropDownItem = "- Select -";
+        private const string Date_Format = "MM/dd/yyyy";
         private List<SeedingTypes> ListSeedingTypes
         {
             get => (ViewState["SeedingTypes"] != null)
@@ -472,10 +474,10 @@ namespace ATI.Loyalty.WebApp
         private string SetCommonDateTime(Ati.Buckets.Models.BO.ExpirationRule expirationRule)
         {
             if (expirationRule?.ExpirationSchedule?.ScheduleDate != null)
-                return expirationRule.ExpirationSchedule.ScheduleDate.Value.ToString();
+                return expirationRule.ExpirationSchedule.ScheduleDate.Value.ToString(Date_Format);
 
             if (expirationRule?.ExecutionDTO != null)
-                return expirationRule.ExecutionDTO.Value.Date.ToString();
+                return expirationRule.ExecutionDTO.Value.Date.ToString(Date_Format);
 
             return string.Empty;
         }
@@ -817,7 +819,7 @@ namespace ATI.Loyalty.WebApp
                 int loginUserId = Convert.ToInt32(Session["LoginUserId"]);
 
                 //Save the expiration Rules
-                DateTime.TryParseExact(txtCommonDateTime.Text, "MM/dd/yyyy", null, System.Globalization.DateTimeStyles.None, out DateTime parsedDate);
+                DateTime.TryParseExact(txtCommonDateTime.Text, Date_Format, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsedDate);
                 int result = dal.SaveExpirationRule(expirationRule, dtPlayers, loginUserId, menuIdValue, isUpdate, parsedDate);
 
                 string errmsg = result == 1 ? Localize("ExpRuleErrMsg1")
@@ -1786,7 +1788,7 @@ namespace ATI.Loyalty.WebApp
                 if (daysToAdd == 0) daysToAdd = 7;
                 DateTime nextDay = today.AddDays(daysToAdd);
 
-                txtCommonDateTime.Text = nextDay.ToString("dd/MM/yyyy");
+                txtCommonDateTime.Text = nextDay.ToString(Date_Format);
                 ddlDays.SelectedValue = ((int)defaultDay).ToString();
 
                 string script = $@"
