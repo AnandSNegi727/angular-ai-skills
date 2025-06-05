@@ -1374,7 +1374,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <param name="defaultProperty"></param>
         /// <param name="isRestrictTransaction"></param>
         /// <returns></returns>
-        public bool AuthorizeUser(string userId, string password, string domain, out string groupList, out List<string> permissions, out long defaultProperty, out bool isRestrictTransaction, string iPAddress)
+        public bool AuthorizeUser(string userId, string password, string domain, out List<string> permissions, out long defaultProperty, out bool isRestrictTransaction, string iPAddress, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos)
         {
             _logger.Information($"Call {nameof(AuthorizeUser)}");
             bool authorized = false;
@@ -1385,14 +1385,8 @@ namespace OasisLoyalty.UniMergeService.DAL
 
             try
             {
-                string connString = _helper.DbConnectionString;
-
-                ADSHelperFactory adsHelperFactory = new ADSHelperFactory(connString);
+                string connString = _helper.DbConnectionString;                
                 PermissionListFactory permissionsFactory = new PermissionListFactory(connString);
-
-                var adsHelper = adsHelperFactory.Create(domain);
-
-                List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = GetUserGroups(adsHelper, userId);
 
                 if (activeDirectoryGroupInfos != null && activeDirectoryGroupInfos.Count > 0)
                 {
@@ -1425,28 +1419,10 @@ namespace OasisLoyalty.UniMergeService.DAL
                 _logger.Error(ex.ToString());
                 ErrorLog(AUTHORISE_USER, UNIMERGE_MERGE_DAL, ex.ToString());
                 authorized = false;
-            }
-
-            groupList = adsgroup;
+            }            
 
             return authorized;
-        }
-
-        public List<ActiveDirectoryGroupInfo> GetUserGroups(IADSHelper adsHelper, string userId)
-        {
-            var groups = adsHelper.GetGroups(userId);            
-            List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();
-            if (groups != null)
-            {
-                foreach (var usergroup in groups)
-                {
-                    ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
-                    activeDirectoryGroupInfos.Add(activeDirectoryGroupInfo);
-                }
-            }
-
-            return activeDirectoryGroupInfos;
-        }
+        } 
 
         /// <summary>
         /// Ads the group user property access.
