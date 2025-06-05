@@ -54,7 +54,7 @@
                 </div>
 
                 <div class="validation-message" *ngIf="key == ageDisplayName && !isGroupRequiredInvalid(getControlGroupKeys(key)) && isAgeMinimum(getControlGroupKeys(key))">
-                  Minimum Enrollment Age should be {{minimumEnrollmentAge}}
+                  Minimum Enrollment Age should be {{minimumEnrollmentAge}}.
                 </div>
 
                 <div class="validation-message" *ngIf="key != ageDisplayName && !isGroupRequiredInvalid(getControlGroupKeys(key)) && isMinimumNumericValue(getControlGroupKeys(key))">
