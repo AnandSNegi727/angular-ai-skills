@@ -155,7 +155,7 @@ input[type="time"] {
 }
 
 .form-section {
-  padding: 20px;
+  padding: 16px;
 }
 
 .selected {
@@ -435,7 +435,7 @@ body .mat-mdc-icon-button.mat-mdc-button-base {
   font-size: 16px !important;
   line-height: 16px;
 }
-.outline-cancel-button .btn-small {
+.outline-cancel-button .btn-medium {
   background-color: transparent !important;
   border: 1px solid #5577FF;
   color: #5577FF !important;
@@ -444,10 +444,10 @@ body .mat-mdc-icon-button.mat-mdc-button-base {
   font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
 
-  .outline-cancel-button .btn-small:hover {
+  .outline-cancel-button .btn-medium:hover {
     background-color: rgba(33, 150, 243, 0.1);
   }
-.outline-save-button .btn-small {
+.outline-save-button .btn-medium {
   background-color: #5577FF !important;
   border: 1px solid #5577FF;
   color: #FFFFFF !important;
@@ -456,7 +456,7 @@ body .mat-mdc-icon-button.mat-mdc-button-base {
   font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
 
-  .outline-save-button .btn-small:hover {
+  .outline-save-button .btn-medium:hover {
     background-color: #5577FF;
   }
 .overview-page-container .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
@@ -517,4 +517,51 @@ body .mat-mdc-icon-button.mat-mdc-button-base {
 .overview-page-container .mat-mdc-form-field.mat-focused {
   outline: none !important;
   border: none !important;
+}
+
+.overview-page-container .at-checkbox {
+  pointer-events: none;
+}
+
+  .overview-page-container .at-checkbox .mdc-checkbox {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .overview-page-container .at-checkbox .mdc-label,
+  .overview-page-container .at-checkbox .mat-mdc-checkbox-touch-target {
+    pointer-events: none;
+    cursor: default;
+  }
+
+.overview-page-container .mat-datepicker-toggle button {
+  cursor: default !important;
+  pointer-events: none !important;
+}
+
+  .overview-page-container .mat-datepicker-toggle button svg {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+  }
+
+.overview-page-container .mat-datepicker-toggle {
+  pointer-events: none !important;
+}
+
+.overview-page-container .delete-icon-button button {
+  pointer-events: none !important;
+}
+
+.overview-page-container .delete-icon-button img {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+.overview-page-container .add-icon-button button {
+  pointer-events: none !important;
+}
+
+.overview-page-container .add-icon-button img {
+  pointer-events: auto !important;
+  cursor: pointer !important;
 }

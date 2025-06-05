@@ -23,6 +23,7 @@ export class RewardRuleEligibilityComponent {
   @Output() backEligibility = new EventEmitter<void>();
   selectedRadioOption: string = "AND";
   minimumEnrollmentAge: number = 18;
+  minimumNumericValue: number = 1;
   snackbarConfig = {
     type: "success",
     message: "Reward rule updated successfully !!!",
@@ -89,7 +90,7 @@ export class RewardRuleEligibilityComponent {
         type: "primary",
         size: "medium"
       }, {
-        label: "Don 't Save",
+        label: "Don't Save",
         disabled: false,
         color: "primary",
         show: true,
@@ -224,6 +225,9 @@ export class RewardRuleEligibilityComponent {
         if (x.controlType == this.dateTimeControlType) {
           x.dtConfig.control = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
         }
+        if (x.controlType == this.textControlType) {
+          x.inputConfig.control = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
+        }
       })
     });
   }
@@ -329,8 +333,27 @@ export class RewardRuleEligibilityComponent {
           ]);
           control.updateValueAndValidity();
         }
-      }
-      else {
+      } else if (displayname == this.tripCountDisplayName) {
+
+        categoryItems.forEach(x => {
+          x.isChecked = true;
+          if (x.controlType == this.dateTimeControlType)
+            x.dtConfig.control.reset();
+          else if (x.controlType == this.dropdownControlType)
+            x.dropdownConfig.dropdownControl?.reset();
+          var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
+          control.reset();
+          this.addCustomValidators(x.controlType, control);
+          if (x.controlType == this.textControlType && x.displayName == this.tripCountDisplayName) {
+            const existingValidators = control.validator ? [control.validator] : [];
+            control.setValidators([
+              ...existingValidators,
+              this.minValueValidator(this.minimumNumericValue)
+            ]);
+            control.updateValueAndValidity();
+          }
+        })
+      } else {
         categoryItems.forEach(x => {
           x.isChecked = true;
           if (x.controlType == this.dateTimeControlType)
@@ -642,7 +665,7 @@ export class RewardRuleEligibilityComponent {
     {
       case 'Cancel':
         break;
-      case "Don 't Save":
+      case "Don't Save":
         this.backEligibility.emit();
         break;
       case 'Save':
@@ -792,6 +815,20 @@ export class RewardRuleEligibilityComponent {
   }
 
   isAgeMinimum(groupKeys: string[]): boolean {
+    return groupKeys.some(key => {
+      const control = this.eligibilityDynamicForm.get(key);
+      const lastUnderscoreIndex = key.lastIndexOf("_");
+      const fieldName = key.substring(0, lastUnderscoreIndex);
+      const sortOrder = key.substring(lastUnderscoreIndex + 1);
+      const matchedField = this.CategoryDetail.find(field => field.name === fieldName && field.controlSortOrder == sortOrder) ?? {} as CategoryDetail;
+
+      const isTouched = control?.touched;
+
+      return control && isTouched && !control.hasError('required') && control.hasError('minValue');
+    });
+  }
+
+  isMinimumNumericValue(groupKeys: string[]): boolean {
     return groupKeys.some(key => {
       const control = this.eligibilityDynamicForm.get(key);
       const lastUnderscoreIndex = key.lastIndexOf("_");
