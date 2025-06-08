@@ -100,6 +100,8 @@
                 }
             });
 
+               
+
             $('#<%= ddlMonth.ClientID %>, #<%= txtMonthDays.ClientID %>').on('change keyup', function () {
     const selectedMonth = parseInt($('#<%= ddlMonth.ClientID %>').val());
                const dayValue = parseInt($('#<%= txtMonthDays.ClientID %>').val());
@@ -174,7 +176,10 @@
             $('#<%= ddlMonth.ClientID %>').change(function () {
                 $('#<%=  txtCommonDateTime.ClientID %>').val(String.empty);
             });
+
+          
          });
+        
 
         function setDatePickerToTodayOnly() {
             suppressValidation = true;
@@ -220,7 +225,17 @@
             const inputVal = $('#<%= txtCommonDateTime.ClientID %>').val();
            const m = moment(inputVal, 'MM/DD/YYYY', true);
 
-           if (!m.isValid()) return;
+           if (!m.isValid() && inputVal !== '')
+           {
+               if (allowedDates.length > 0) {
+                suppressValidation = true;
+                $('#commonDateTime').datetimepicker('date', allowedDates[0]);
+                setTimeout(() => suppressValidation = false, 100);
+            } else {
+                $('#<%= txtCommonDateTime.ClientID %>').val('');
+            }
+            return;
+           }
 
            const selectedOption = $('#<%= ddlOptions.ClientID %>').val();
 

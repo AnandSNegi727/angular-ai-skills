@@ -203,7 +203,7 @@ namespace BUSINESS
         {
             int result = 0;
            
-            ExpirationRulesBucketManager objExpirationRulesBucketManager = new ExpirationRulesBucketManager();
+            ExpirationRulesBucketManager objExpirationRulesBucketManager = new ExpirationRulesBucketManager(); 
             ExpirationRulesDAL ObjExpiration = new ExpirationRulesDAL();
             try
             {
@@ -211,7 +211,10 @@ namespace BUSINESS
                 if (balanceRuleExpirationId > 0)
                 {
                     expirationRule.ExpirationSchedule.BalanceExpirationRuleId = balanceRuleExpirationId;
-                    expirationRule.ExpirationSchedule.ScheduleDate = ScheduleDate;
+                    if (ScheduleDate != DateTime.MinValue)
+                    {
+                        expirationRule.ExpirationSchedule.ScheduleDate = ScheduleDate;
+                    }
                     long balanceScheduleRuleId = objExpirationRulesBucketManager.InsertExpirationSchedule(expirationRule.ExpirationSchedule, userId, menuId, IsUpdate);
 
                     if (expirationRule.ExpirationBucketSeeding != null) 
