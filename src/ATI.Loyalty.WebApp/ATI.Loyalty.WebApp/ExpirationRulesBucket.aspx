@@ -220,127 +220,120 @@
 
         function validateCommonDateTime() {
             if (suppressValidation) return;
-            const isDaily = $('#<%= rbDaily.ClientID %>').prop('checked');
-            const isYearly = $('#<%= rbYearly.ClientID %>').prop('checked'); 
-            const inputVal = $('#<%= txtCommonDateTime.ClientID %>').val();
-           const m = moment(inputVal, 'MM/DD/YYYY', true);
 
-           if (!m.isValid() && inputVal !== '')
-           {
-               if (allowedDates.length > 0) {
+            const isDaily = $('#<%= rbDaily.ClientID %>').prop('checked');
+            const isYearly = $('#<%= rbYearly.ClientID %>').prop('checked');
+            const inputVal = $('#<%= txtCommonDateTime.ClientID %>').val();
+            const inputMoment = moment(inputVal, 'MM/DD/YYYY', true);
+
+            if (!inputMoment.isValid() && inputVal !== '') {
+                if (allowedDates.length > 0) {
+                    suppressValidation = true;
+                    $('#commonDateTime').datetimepicker('date', allowedDates[0]);
+                    setTimeout(() => suppressValidation = false, 100);
+                } else {
+                    $('#<%= txtCommonDateTime.ClientID %>').val('');
+                }
+                return;
+            }
+
+            const selectedOption = $('#<%= ddlOptions.ClientID %>').val();
+
+    if (selectedOption === "2") {
+        // Monthly frequency
+        const isValid = allowedDates.some(d => moment(d).isSame(inputMoment, 'day'));
+
+        if (!isValid) {
+            if (allowedDates.length > 0) {
                 suppressValidation = true;
                 $('#commonDateTime').datetimepicker('date', allowedDates[0]);
                 setTimeout(() => suppressValidation = false, 100);
             } else {
                 $('#<%= txtCommonDateTime.ClientID %>').val('');
             }
-            return;
-           }
-
-           const selectedOption = $('#<%= ddlOptions.ClientID %>').val();
-
-            if (selectedOption === "2") {
-                // Here we are handling Monthly frequency which is selectedOption - 2
-                const isValid = allowedDates.some(d => moment(d).isSame(m, 'day'));
-
-                if (!isValid) {
-                    if (allowedDates.length > 0) {
-                        suppressValidation = true;
-                        $('#commonDateTime').datetimepicker('date', allowedDates[0]);
-
-                        setTimeout(() => suppressValidation = false, 100);
-                    } else {
-                        $('#<%= txtCommonDateTime.ClientID %>').val('');
-                    }
-                }
-
-            }
-            else if (selectedOption === "3") {
-                //Here we are handling weekly frequency which is selectedOption - 3
-                const dayOfWeek = m.day();
-                if (dayOfWeek !== allowedDay) {
-                    suppressValidation = true;
-                    const correctedDate = moment().day(allowedDay);
-                    if (correctedDate.isBefore(moment(), 'day')) {
-                        correctedDate.add(1, 'weeks');
-                    }
-
-                    $('#commonDateTime').datetimepicker('date', correctedDate);
-                    setTimeout(() => suppressValidation = false, 100);
-                }
-
-            }
-            else if (isDaily && selectedOption === "1") {
-                //daily
-                const isValid = allowedDates.some(d => moment(d).isSame(m, 'day'));
-
-                if (!isValid) {
-                    suppressValidation = true;
-
-                    if (allowedDates.length > 0) {
-                        $('#commonDateTime').datetimepicker('date', allowedDates[0]);
-                    } else {
-                        $('#<%= txtCommonDateTime.ClientID %>').val('');
-                    }
-
-                    setTimeout(() => suppressValidation = false, 100);
-                }
-
-            }
-            else if (isYearly) {
-                 const currentYear = moment().year();
-                 const yearLimit = currentYear + 5;
-
-                 const inputDay = m.date();         
-                 const inputMonth = m.month();      
-                 const inputYear = m.year();
-
-                 const isValidYear = inputYear >= currentYear && inputYear <= yearLimit;
-                 const isValidDayMonth = allowedDates.some(d => {
-                     const allowed = moment(d);
-                     return allowed.date() === inputDay && allowed.month() === inputMonth;
-                 });
-
-                 if (!isValidYear || !isValidDayMonth) {
-
-                     if (allowedDates.length > 0) {
-                         suppressValidation = true;
-
-                         // Pick first allowed date from future (max 5 years)
-                         const fallbackDate = allowedDates.find(d => {
-                             const date = moment(d);
-                             const testYear = moment().year();
-                             for (let y = testYear; y <= yearLimit; y++) {
-                                 const testDate = moment({ year: y, month: date.month(), date: date.date() });
-                                 if (testDate.isSameOrAfter(moment(), 'day')) return true;
-                             }
-                             return false;
-                         });
-
-                         if (fallbackDate) {
-                             // Set first valid fallback date (with current or future year)
-                             const fallbackMoment = moment(fallbackDate);
-                             const today = moment();
-                             let corrected = moment({ year: today.year(), month: fallbackMoment.month(), date: fallbackMoment.date() });
-
-                             if (corrected.isBefore(today, 'day')) {
-                                 corrected.add(1, 'year');
-                             }
-
-                             $('#commonDateTime').datetimepicker('date', corrected);
-                         } else {
-                             $('#<%= txtCommonDateTime.ClientID %>').val('');
-                         }
-
-                         setTimeout(() => suppressValidation = false, 100);
-                     } else {
-                         $('#<%= txtCommonDateTime.ClientID %>').val('');
-                     }
-                 }
-            }
-
-            
         }
+
+    } else if (selectedOption === "3") {
+        // Weekly frequency
+        const dayOfWeek = inputMoment.day();
+        if (dayOfWeek !== allowedDay) {
+            suppressValidation = true;
+            const correctedDate = moment().day(allowedDay);
+            if (correctedDate.isBefore(moment(), 'day')) {
+                correctedDate.add(1, 'weeks');
+            }
+
+            $('#commonDateTime').datetimepicker('date', correctedDate);
+            setTimeout(() => suppressValidation = false, 100);
+        }
+
+    } else if (isDaily && selectedOption === "1") {
+        // Daily
+        const isValid = allowedDates.some(d => moment(d).isSame(inputMoment, 'day'));
+
+        if (!isValid) {
+            suppressValidation = true;
+
+            if (allowedDates.length > 0) {
+                $('#commonDateTime').datetimepicker('date', allowedDates[0]);
+            } else {
+                $('#<%= txtCommonDateTime.ClientID %>').val('');
+            }
+
+            setTimeout(() => suppressValidation = false, 100);
+        }
+
+    } else if (isYearly) {
+        const currentYear = moment().year();
+        const yearLimit = currentYear + 5;
+
+        const inputDay = inputMoment.date();
+        const inputMonth = inputMoment.month();
+        const inputYear = inputMoment.year();
+
+        const isValidYear = inputYear >= currentYear && inputYear <= yearLimit;
+        const isValidDayMonth = allowedDates.some(d => {
+            const allowed = moment(d);
+            return allowed.date() === inputDay && allowed.month() === inputMonth;
+        });
+
+        if (!isValidYear || !isValidDayMonth) {
+
+            if (allowedDates.length > 0) {
+                suppressValidation = true;
+
+                const fallbackDate = allowedDates.find(d => {
+                    const date = moment(d);
+                    const testYear = moment().year();
+                    for (let y = testYear; y <= yearLimit; y++) {
+                        const testDate = moment({ year: y, month: date.month(), date: date.date() });
+                        if (testDate.isSameOrAfter(moment(), 'day')) return true;
+                    }
+                    return false;
+                });
+
+                if (fallbackDate) {
+                    const fallbackMoment = moment(fallbackDate);
+                    const today = moment();
+                    let corrected = moment({ year: today.year(), month: fallbackMoment.month(), date: fallbackMoment.date() });
+
+                    if (corrected.isBefore(today, 'day')) {
+                        corrected.add(1, 'year');
+                    }
+
+                    $('#commonDateTime').datetimepicker('date', corrected);
+                } else {
+                    $('#<%= txtCommonDateTime.ClientID %>').val('');
+                }
+
+                setTimeout(() => suppressValidation = false, 100);
+            } else {
+                        $('#<%= txtCommonDateTime.ClientID %>').val('');
+                    }
+                }
+            }
+        }
+
 
 
 
