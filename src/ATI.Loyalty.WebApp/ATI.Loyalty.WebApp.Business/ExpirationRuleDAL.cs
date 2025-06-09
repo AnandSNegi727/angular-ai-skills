@@ -8,6 +8,7 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.WebApp.Business;
+using Ati.Buckets.Models.BO.Cache.ExpirationRules;
 
 namespace BUSINESS
 {
@@ -211,7 +212,16 @@ namespace BUSINESS
                 if (balanceRuleExpirationId > 0)
                 {
                     expirationRule.ExpirationSchedule.BalanceExpirationRuleId = balanceRuleExpirationId;
-                    if (ScheduleDate != DateTime.MinValue)
+                    var scheduleTypes = GetExpirationScheduleTypes();
+
+                    var currentScheduleType = scheduleTypes?
+                            .FirstOrDefault(x => x.ScheduleTypeID == expirationRule.ExpirationSchedule.ScheduleTypeID);
+
+                    // If the name is not "Fixed", then assign ScheduleDate
+                    if (currentScheduleType != null &&
+                        !string.Equals(currentScheduleType.ScheduleTypeName,
+                                       Ati.Buckets.Models.Enums.ExpirationScheduleTypesEnum.Fixed.ToString(),
+                                       StringComparison.OrdinalIgnoreCase))
                     {
                         expirationRule.ExpirationSchedule.ScheduleDate = ScheduleDate;
                     }
