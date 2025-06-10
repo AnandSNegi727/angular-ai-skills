@@ -29,6 +29,10 @@
         .select2-selection__rendered {
             padding-right:10px !important;
         }
+        .input-group-text {
+            font-size: .875rem !important;
+            z-index: 10;
+        }
     </style>
     <script src="js/jquery.limitkeypress.min.js" type="text/javascript"></script>
 
@@ -680,7 +684,7 @@
                                                     </div>
                                                 </div>
                                                 <asp:Panel ID="pnlConversionPanel12" runat="server" CssClass="pnlConversionPanelCss">
-                                                 <asp:Label ID="lblConver" runat="server" Text="Schedule occurence" ToolTip="" CssClass="lblConversionRatioCss" />
+                                                 <asp:Label ID="lblConver" runat="server" Text="Schedule occurrence" ToolTip="" CssClass="lblConversionRatioCss" />
                                                 <div class="row">
                                                     <div class="form-group col-3 col-md-3">
                                                         <asp:RadioButton ID="rbDaily" GroupName="ExpireScheduleOption" Text="<%$ Resources: FrequencyRunEveryDay %>" runat="server" OnCheckedChanged="rbDaily_CheckedChanged" AutoPostBack="true" />

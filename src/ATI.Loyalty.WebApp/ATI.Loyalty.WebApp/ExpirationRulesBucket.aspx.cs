@@ -38,6 +38,7 @@ namespace ATI.Loyalty.WebApp
         DataTable dtPlayers = new DataTable();
         private const string DefaultDropDownItem = "- Select -";
         private const string Date_Format = "MM/dd/yyyy";
+        private static readonly string[] formats = { "MM/dd/yyyy", "M/d/yyyy" };
         private List<SeedingTypes> ListSeedingTypes
         {
             get => (ViewState["SeedingTypes"] != null)
@@ -819,7 +820,7 @@ namespace ATI.Loyalty.WebApp
                 int loginUserId = Convert.ToInt32(Session["LoginUserId"]);
 
                 //Save the expiration Rules
-                DateTime.TryParseExact(txtCommonDateTime.Text, Date_Format, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsedDate);
+                DateTime.TryParseExact(txtCommonDateTime.Text, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsedDate);
                 int result = dal.SaveExpirationRule(expirationRule, dtPlayers, loginUserId, menuIdValue, isUpdate, parsedDate);
 
                 string errmsg = result == 1 ? Localize("ExpRuleErrMsg1")
