@@ -151,5 +151,5 @@
 }
 .input-group-text {
     font-size: .875rem !important;
-    z-index: 10;
+    z-index: 1000;
 }

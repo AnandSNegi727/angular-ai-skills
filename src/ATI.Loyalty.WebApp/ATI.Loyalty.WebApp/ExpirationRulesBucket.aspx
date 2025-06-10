@@ -29,6 +29,10 @@
         .select2-selection__rendered {
             padding-right:10px !important;
         }
+        .input-group-text {
+            font-size: .875rem !important;
+            z-index: 10;
+        }
     </style>
     <script src="js/jquery.limitkeypress.min.js" type="text/javascript"></script>
 
