@@ -656,6 +656,13 @@ export class RewardRuleEligibilityComponent {
           }
         }
         break;
+      case this.tripCount:
+        if (field.dropdownConfig.dropdownControl?.value == '=' || field.dropdownConfig.dropdownControl?.value == '<') {
+          this.updateMinValueForTripCount(1);
+        } else {
+          this.updateMinValueForTripCount(0);
+        }
+        break;
 
     }
   }
@@ -933,6 +940,49 @@ export class RewardRuleEligibilityComponent {
           delete updatedToErrors['minGreaterThanMax'];
           toCtrl.setErrors(Object.keys(updatedToErrors).length ? updatedToErrors : null);
         }
+      }
+    })
+  }
+
+  onInput(field: CategoryDetail, event: any) {
+    console.log("Input event:", event);
+    const input = event.target;
+    let value = input.value;
+
+    value = value.replace(/\D/g, '');
+
+    if (value.length > 3) {
+      value = value.slice(0, 3);
+    }
+
+    const numValue = Number(value);
+    if (numValue > 999) {
+      value = '999';
+    }
+
+    input.value = value;
+
+    var control: FormControl = this.eligibilityDynamicForm?.get(`${field.name}_${field.controlSortOrder}`) as FormControl;
+    control.setValue(input.value, {
+      emitEvent: false,
+      emitModelToViewChange: false
+    });
+  }
+
+  updateMinValueForTripCount(newMin: number) {
+    var categoryItems: CategoryDetail[] = this.CategoryDetail.filter(item => item.displayName == this.tripCountDisplayName);
+    this.minimumNumericValue = newMin;
+    categoryItems.forEach(x => {
+      if (x.controlType == this.textControlType) {
+        var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
+        control.clearValidators();
+        this.addCustomValidators(x.controlType, control);
+        const existingValidators = control.validator ? [control.validator] : [];
+        control.setValidators([
+          ...existingValidators,
+          this.minValueValidator(this.minimumNumericValue)
+        ]);
+        control.updateValueAndValidity();
       }
     })
   }
