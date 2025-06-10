@@ -33,7 +33,7 @@
   }
 
 .eligibility-container1 {
-  width:20%; 
+  width:20%;
   min-height: 100vh;
   background: #ffffff;
   border-radius: 10px;
@@ -41,7 +41,7 @@
 }
 
 .eligibility-container2 {
-  width:80%;  
+  width:80%;
   min-height: 100vh;
   background: #ffffff;
   border-radius: 10px;
@@ -198,12 +198,11 @@
   height: 40px !important;
 }
 
-.form-label {
-  font-size: 13px;
-  font-weight: 400;
-  color: #546E7A;
-  margin-bottom: 8px;
-  display: block;
+.eligibility-container2 .form-label {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #546E7A !important;
+  display: block !important;
 }
 .eligibility-container2 .mat-mdc-form-field-icon-suffix > .mat-icon {
   margin-bottom: 15px !important;
@@ -241,7 +240,7 @@
   height: 20px;
   font-size: 13px;
   color: red;
-  margin-top: 2px;
+  margin-top: -5px;
 }
 .invalid-border .mat-mdc-form-field .mdc-notched-outline__leading {
   border-radius: 8px 0 0 8px !important;
@@ -255,17 +254,6 @@
   .age-wrapper at-input-field:first-child {
     margin-right: 8px;
   }
-.enrollClass {
-  margin-top: 17px;
-  margin-bottom: 10px;
-}
-.tripcount {
-  margin-bottom: 15px;
-  margin-top: 5px;
-}
-.common {
-  margin-top: 5px;
-}
 #ate-discard.btn-medium {
   background-color: transparent !important;
   border: 1px solid #5577FF;
@@ -317,23 +305,6 @@
   #ate-save.btn-medium:hover {
     background-color: #5577FF;
   }
-.deleteBtnAlign1 {
-  margin-top: -13px;
-  margin-bottom: 3px;
-}
-
-.deleteBtnAlign2 {
-  margin-top: -13px;
-  margin-bottom:3px;
-}
-
-.deleteBtnAlign3 {
-  margin-top: -3px;
-}
-
-.deleteBtnAlign4 {
-  margin-top: -3px;
-}
 
 .control-label:after {
   content: "*";
@@ -439,17 +410,35 @@
   align-items: center;
 }
 
+.eligibility-container2 .mat-mdc-icon-button .mat-mdc-button-persistent-ripple {
+  display: none !important;
+}
 
-.eligibility-page-container .mat-datepicker-toggle button {
+.eligibility-container2 .mat-datepicker-toggle .mat-mdc-icon-button svg {
+  color: var(--grey-c500) !important;
+  margin-top: -5px !important;
+  margin-bottom: 3px !important;
+}
+
+
+.eligibility-container2 .mat-datepicker-toggle button {
   cursor: default !important;
   pointer-events: none !important;
 }
 
-.eligibility-page-container .mat-datepicker-toggle button svg {
+  .eligibility-container2 .mat-datepicker-toggle button svg {
     cursor: pointer !important;
     pointer-events: auto !important;
   }
 
-.eligibility-page-container .mat-datepicker-toggle {
+.eligibility-container2 .mat-datepicker-toggle {
   pointer-events: none !important;
+}
+
+.custom-panel:not(.pagination) .mat-mdc-option .mdc-list-item__primary-text {
+  font-size: 16px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 400 !important;
+  color: #37474F !important;
+  font-style: normal !important;
 }
