@@ -17,36 +17,36 @@
     <div class="eligibility-container2">
       <div class="form-section">
         <at-radio-button [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
-        <div class="customlabel mt-3">
+        <div class="customlabel" style="margin-top:16px">
           <label>Select the eligibility & conditions  you want to use from the left panel</label>
         </div>
         <form [formGroup]="eligibilityDynamicForm" (ngSubmit)="submitForm()">
-          <div style="margin-top:19px">
-            <div *ngFor="let key of getFilteredGroupedKeys()" class="mb-3">
-              <label class="form-label control-label" style="margin-left:13px;" [ngStyle]="{ 'margin-bottom': key == tripCountDisplayName ? '15px' : '' }" *ngIf="key != ageDisplayName && key != clubEnrollmentDateDisplayName">{{ key }}</label>
+          <div style="margin-top:16px">
+            <div *ngFor="let key of getFilteredGroupedKeys()" class="mb-2">
+              <label class="form-label control-label" style="margin-left:13px;margin-bottom:3px" *ngIf="key != ageDisplayName && key != clubEnrollmentDateDisplayName">{{ key }}</label>
 
-              <div class="row g-3 align-items-center" style="margin-left:4px;">
+              <div class="row g-3" style="margin-left:4px;">
                 <ng-container *ngFor="let field of getCheckedFields(key)">
                   <div [ngClass]="getColumnClass(field.displayName, field.controlType)">
                     <ng-container [ngSwitch]="field.controlType">
-                      <label [ngStyle]="{ 'margin-top': (field.name == lastPlayDate || field.name == birthday) ? '-19px' : '' }" class="form-label control-label" *ngIf="(field.name == age || field.name == enrollmentDate || field.name == birthday || field.name == lastPlayDate) && (field.controlType == dateTimeControlType || field.controlType == textControlType)">{{ setCustomLabel(field.name,field.controlSortOrder) }}</label>
-                      <label [ngStyle]="{ 'margin-top': field.name == tripCount ? '-19px' : '' }" class="form-label control-label" *ngIf="field.name == tripCount && field.controlType == dateTimeControlType">{{ setCustomLabel(field.name,field.controlSortOrder) }}</label>
+                      <label [ngStyle]="{ 'margin-top': (field.name == lastPlayDate || field.name == birthday) ? '-19px' : '' }" style="margin-bottom:7px" class="form-label control-label" *ngIf="(field.name == age || field.name == enrollmentDate || field.name == birthday || field.name == lastPlayDate) && (field.controlType == dateTimeControlType || field.controlType == textControlType)">{{ setCustomLabel(field.name,field.controlSortOrder) }}</label>
+                      <label style="margin-bottom:7px;margin-top:-19px" class="form-label control-label" *ngIf="field.name == tripCount && field.controlType == dateTimeControlType">{{ setCustomLabel(field.name,field.controlSortOrder) }}</label>
                       <at-dropdown [ngClass]="{'invalid-border-dd': getControlName(field).touched && getControlName(field).hasError('required')}" *ngSwitchCase="'DropDown'" [config]="field.dropdownConfig" (handleEvents)="onChangeDropdownValue(field,$event)"></at-dropdown>
-                      <at-input-field [ngClass]="{'invalid-border': getControlName(field).touched && (getControlName(field).hasError('required') || getControlName(field).errors?.['minValue'] || getControlName(field).errors?.['minGreaterThanMax'])}" *ngSwitchCase="'TextBox'" [inputControl]="getControlName(field)" [config]="field.inputConfig"></at-input-field>
+                      <at-input-field (input)="onInput(field,$event)" [ngClass]="{'invalid-border': getControlName(field).touched && (getControlName(field).hasError('required') || getControlName(field).errors?.['minValue'] || getControlName(field).errors?.['minGreaterThanMax'])}" *ngSwitchCase="'TextBox'" [config]="field.inputConfig"></at-input-field>
                       <at-date-picker [ngClass]="{'invalid-border': (getControlName(field).touched || getDtConfigTouchedValue(field)) && (getControlName(field).hasError('required') || getControlName(field).errors?.['invalidDate'] || getControlName(field).errors?.['dateRangeInvalid'])}" *ngSwitchCase="'DateTime'" [config]="field.dtConfig" (handleDateChangeEvent)="dateChange(field,$event)"></at-date-picker>
                       <div *ngSwitchDefault>Unsupported control</div>
                     </ng-container>
                   </div>
                 </ng-container>
                 <div class="col-md-1">
+                  <label *ngIf="key == ageDisplayName || key == clubEnrollmentDateDisplayName">&nbsp;</label>
                   <at-button class="delete-icon-button" type="icon"
                              ariaLabel="Remove"
                              color="red"
                              size="large"
                              [isDanger]="true"
                              (handleClick)="removeEligibilityControl(key)">
-                    <img src="assets/deleteiconfigma.svg" *ngIf="key != ageDisplayName && key != clubEnrollmentDateDisplayName" [ngClass]="getControlByDisplayName(key) ? 'deleteBtnAlign1' : 'deleteBtnAlign2'" style="width:24px; height:24px;" />
-                    <img src="assets/deleteiconfigma.svg" *ngIf="key == ageDisplayName || key == clubEnrollmentDateDisplayName" [ngClass]="getControlByDisplayName(key) ? 'deleteBtnAlign3' : 'deleteBtnAlign4'" style="width:24px; height:24px;" />
+                    <img src="assets/deleteiconfigma.svg" style="width:24px; height:24px;" />
                   </at-button>
                 </div>
                 <div class="validation-message" *ngIf="isGroupRequiredInvalid(getControlGroupKeys(key))">
@@ -54,23 +54,23 @@
                 </div>
 
                 <div class="validation-message" *ngIf="key == ageDisplayName && !isGroupRequiredInvalid(getControlGroupKeys(key)) && isAgeMinimum(getControlGroupKeys(key))">
-                  Minimum Enrollment Age should be {{minimumEnrollmentAge}}.
+                  Minimum enrollment age should be {{minimumEnrollmentAge}}.
                 </div>
 
                 <div class="validation-message" *ngIf="key != ageDisplayName && !isGroupRequiredInvalid(getControlGroupKeys(key)) && isMinimumNumericValue(getControlGroupKeys(key))">
-                  Please Enter Valid Numeric Value.
+                  Please enter valid numeric value.
                 </div>
                 <div class="validation-message" *ngIf="!isGroupRequiredInvalid(getControlGroupKeys(key)) && isGroupInvalidDate(getControlGroupKeys(key))">
                   Invalid Date.
                 </div>
                 <div class="validation-message" *ngIf="!isAgeMinimum(getControlGroupKeys(key)) && getFormControlByDisplay(key)?.errors?.['minGreaterThanMax']">
                   <span *ngIf="!isAgeMinimum(getControlGroupKeys(key)) && getFormControlByDisplay(key)?.errors?.['minGreaterThanMax']">
-                    From Age should be less than To Age.
+                    From age should be less than to Age.
                   </span>
                 </div>
                 <div class="validation-message" *ngIf="!getFormControlByDisplay(key)?.errors?.['invalidDate'] && getFormControlByDisplay(key)?.errors?.['dateRangeInvalid']">
                   <span *ngIf="!getFormControlByDisplay(key)?.errors?.['invalidDate'] && getFormControlByDisplay(key)?.errors?.['dateRangeInvalid']">
-                    From date should be lesser than To date.
+                    From date should be lesser than to date.
                   </span>
                 </div>
               </div>
