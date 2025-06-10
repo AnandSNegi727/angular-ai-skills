@@ -945,7 +945,6 @@ export class RewardRuleEligibilityComponent {
   }
 
   onInput(field: CategoryDetail, event: any) {
-    console.log("Input event:", event);
     const input = event.target;
     let value = input.value;
 
