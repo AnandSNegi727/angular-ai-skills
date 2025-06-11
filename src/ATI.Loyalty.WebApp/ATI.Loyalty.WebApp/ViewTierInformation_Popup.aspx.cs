@@ -101,21 +101,15 @@ namespace ATI.Loyalty.WebApp
                 if (dsScheduledexpirations != null)
                 {
                     lblNextTierExpDate.Text = String.Format("{0:MM/dd/yyyy}", dsScheduledexpirations.Tables[0].Rows[0]["NextTierExpiration"]);
-                    var nextTierExpTime = String.Format("{0:t}", dsScheduledexpirations.Tables[0].Rows[0]["NextTierExpiration"]);
-
-                    if (!string.IsNullOrEmpty(lblNextTierExpDate.Text)
-                        && !string.IsNullOrEmpty(nextTierExpTime))
+                    if (!string.IsNullOrEmpty(lblNextTierExpDate.Text))
                     {
-                        lblNextTierExpDate.Text = $"{lblNextTierExpDate.Text} at {nextTierExpTime}";
+                        lblNextTierExpDate.Text = $"{lblNextTierExpDate.Text}";
                     }
 
                     lblNextTierPointExpDate.Text = String.Format("{0:MM/dd/yyyy}", dsScheduledexpirations.Tables[0].Rows[0]["NextTierPointExpiration"]);
-                    var nextTierPointExpTime = String.Format("{0:t}", dsScheduledexpirations.Tables[0].Rows[0]["NextTierPointExpiration"]);
-
-                    if (!string.IsNullOrEmpty(lblNextTierPointExpDate.Text)
-                       && !string.IsNullOrEmpty(nextTierPointExpTime))
+                    if (!string.IsNullOrEmpty(lblNextTierPointExpDate.Text))
                     {
-                        lblNextTierPointExpDate.Text = $"{lblNextTierPointExpDate.Text} at {nextTierPointExpTime}";
+                        lblNextTierPointExpDate.Text = $"{lblNextTierPointExpDate.Text}";
                     }
                 }
             }
