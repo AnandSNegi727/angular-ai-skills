@@ -78,6 +78,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             UnityContainer.Unity.CheckRegistered<IExclusionManager>(new ExclusionManager(connectionString, GlobalConstants.MERGEDAPACCOUNT_PERMISSION));
             UnityContainer.Unity.CheckRegistered<IPlayerMergeS2SMessage151>(new PlayerMergeS2SMessage151(_logger, UnityContainer.Unity.Resolve<IRepositoryHelper>(), _busFactory));
             UnityContainer.Unity.CheckRegistered<IOutboundMessagePublisher>(new OutboundMessagePublisher(_busFactory));
+            UnityContainer.Unity.CheckRegistered<IConfig>(new ConfigDAL(UnityContainer.Unity.Resolve<IRepositoryHelper>()));
         }
 
         private void InitializeCache()
