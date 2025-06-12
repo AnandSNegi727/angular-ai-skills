@@ -4790,11 +4790,7 @@
       "order": 1,
       "apiurl": "",
       "isSelected": false,
-      "excelheader": [
-        {
-          "header": "Id",
-          "key": "Id"
-        },
+      "excelheader": [       
         {
           "header": "Name",
           "key": "Name"
@@ -4814,10 +4810,6 @@
          {
           "header": "Property",
           "key": "Property"
-        },
-        {
-          "header": "Error",
-          "key": "Error"
         }
       ]
     }

@@ -9,17 +9,13 @@ export class RewardRuleCollection extends Sheet{
     override AddBlankRow(worksheet: Worksheet, datajson: any): void {
        worksheet.addRows(datajson);
         worksheet.addRow({
-          Id: '', 'Name': '', 'Status': '', 'Start Date/Time': '','End Date/Time': '','Property':''
+          'Name': '', 'Status': '', 'Start Date/Time': '','End Date/Time': '','Property':''
         });
     }
-    override ApplyValidation(worksheet: Worksheet): void {
-        
+    override ApplyValidation(worksheet: Worksheet): void {        
     }
     override MapAPIResponse(datajson: any) {
-
-
-         return this.CustomMap(datajson, (r1: any) => ({
-      Id: r1.ruleId,
+      return this.CustomMap(datajson, (r1: any) => ({      
       Name: r1.ruleName,
       Status: r1.ruleStatus,
       'Start Date/Time': r1.startDateTime,
