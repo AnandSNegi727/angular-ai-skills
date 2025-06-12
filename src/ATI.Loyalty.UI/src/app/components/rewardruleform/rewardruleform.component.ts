@@ -131,97 +131,100 @@ export class RewardruleformComponent implements OnInit {
     projectedContent: false,
     popUpType: "Message"
   }
+  isBuildRewardRulePermission: boolean = false;
   constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper) {
   }
 
   ngOnInit() {
-    this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
-    this.getProperties();
-    this.rewardRuleOverviewForm = this.fb.group({
-      ruleName: ['', [
-        Validators.required,
-        Validators.maxLength(150)
-      ]],
-      corprop: [[], Validators.required],
-      rewardRuleStartDate: ['', [Validators.required, this.validDateValidator]],
-      rewardRuleEndDate: ['', [Validators.required, this.validDateValidator]],
-      rewardRuleStartTime: ['', Validators.required],
-      rewardRuleEndTime: ['', Validators.required],
-      activationSchedule: this.fb.array(this.getWeekdaysFullName().map(day => this.fb.group({
-        day: [day],
-        isActive: [false],
-        isDisable: [true],
-        startTime: [''],
-        endTime: ['']
-      })),
+    this.isBuildRewardRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
+    if (this.isBuildRewardRulePermission) {
+      this.getProperties();
+      this.rewardRuleOverviewForm = this.fb.group({
+        ruleName: ['', [
+          Validators.required,
+          Validators.maxLength(this.maxLength)
+        ]],
+        corprop: [[], Validators.required],
+        rewardRuleStartDate: ['', [Validators.required, this.validDateValidator]],
+        rewardRuleEndDate: ['', [Validators.required, this.validDateValidator]],
+        rewardRuleStartTime: ['', Validators.required],
+        rewardRuleEndTime: ['', Validators.required],
+        activationSchedule: this.fb.array(this.getWeekdaysFullName().map(day => this.fb.group({
+          day: [day],
+          isActive: [false],
+          isDisable: [true],
+          startTime: [''],
+          endTime: ['']
+        })),
+          {
+            validators: this.atLeastOneEnabledDayActiveValidator.bind(this)
+          }),
+        rewardRuleRestrictions: this.fb.array([
+          this.createRestrictionGroup(),
+          this.createRestrictionGroup(),
+          this.createRestrictionGroup(),
+          this.createRestrictionGroup(),
+          this.createRestrictionGroup(),
+          this.createRestrictionGroup(),
+          this.createRestrictionGroup(),
+          this.createRestrictionGroup(),
+          this.createRestrictionGroup(),
+          this.createRestrictionGroup(),
+        ], this.dateTimeOverlapValidator.bind(this))
+      },
         {
-          validators: this.atLeastOneEnabledDayActiveValidator.bind(this)
-        }),
-      rewardRuleRestrictions: this.fb.array([
-        this.createRestrictionGroup(),
-        this.createRestrictionGroup(),
-        this.createRestrictionGroup(),
-        this.createRestrictionGroup(),
-        this.createRestrictionGroup(),
-        this.createRestrictionGroup(),
-        this.createRestrictionGroup(),
-        this.createRestrictionGroup(),
-        this.createRestrictionGroup(),
-        this.createRestrictionGroup(),
-      ], this.dateTimeOverlapValidator.bind(this))
-    },
-      {
-        validators: [this.rewardRuleStartAndEndDateRangeValidator.bind(this)]
+          validators: [this.rewardRuleStartAndEndDateRangeValidator.bind(this)]
+        });
+      this.rewardRuleOverviewForm.get('ruleName')?.valueChanges.subscribe((value: string) => {
+        if (value && value.length > this.maxLength) {
+          this.rewardRuleOverviewForm.get('ruleName')?.setValue(value.slice(0, this.maxLength), { emitEvent: false });
+        }
       });
-    this.rewardRuleOverviewForm.get('ruleName')?.valueChanges.subscribe((value: string) => {
-      if (value && value.length > this.maxLength) {
-        this.rewardRuleOverviewForm.get('ruleName')?.setValue(value.slice(0, this.maxLength), { emitEvent: false });
-      }
-    });
-    this.inputConfig.control = this.rewardRuleOverviewForm.get('ruleName') as FormControl;
-    this.ruleName = this.inputConfig.control;
-    this.dropdownConfig.dropdownControl = this.rewardRuleOverviewForm.get('corprop') as FormControl;
-    this.rewardRuleStartDtConfig.control = this.rewardRuleOverviewForm.get('rewardRuleStartDate') as FormControl;
-    this.rewardRuleEndDtConfig.control = this.rewardRuleOverviewForm.get('rewardRuleEndDate') as FormControl;
-    const controls = this.rewardRuleRestrictions.controls;
-    this.restriction1StartDtConfig = this.buildConfig(controls[0], 'restrictionStartDateTime', 'restrictionStartDateTime1');
-    this.restriction1EndDtConfig = this.buildConfig(controls[0], 'restrictionEndDateTime', 'restrictionEndDateTime1');
-    this.restriction2StartDtConfig = this.buildConfig(controls[1], 'restrictionStartDateTime', 'restrictionStartDateTime2');
-    this.restriction2EndDtConfig = this.buildConfig(controls[1], 'restrictionEndDateTime', 'restrictionEndDateTime2');
-    this.restriction3StartDtConfig = this.buildConfig(controls[2], 'restrictionStartDateTime', 'restrictionStartDateTime3');
-    this.restriction3EndDtConfig = this.buildConfig(controls[2], 'restrictionEndDateTime', 'restrictionEndDateTime3');
-    this.restriction4StartDtConfig = this.buildConfig(controls[3], 'restrictionStartDateTime', 'restrictionStartDateTime4');
-    this.restriction4EndDtConfig = this.buildConfig(controls[3], 'restrictionEndDateTime', 'restrictionEndDateTime4');
-    this.restriction5StartDtConfig = this.buildConfig(controls[4], 'restrictionStartDateTime', 'restrictionStartDateTime5');
-    this.restriction5EndDtConfig = this.buildConfig(controls[4], 'restrictionEndDateTime', 'restrictionEndDateTime5');
-    this.restriction6StartDtConfig = this.buildConfig(controls[5], 'restrictionStartDateTime', 'restrictionStartDateTime6');
-    this.restriction6EndDtConfig = this.buildConfig(controls[5], 'restrictionEndDateTime', 'restrictionEndDateTime6');
-    this.restriction7StartDtConfig = this.buildConfig(controls[6], 'restrictionStartDateTime', 'restrictionStartDateTime7');
-    this.restriction7EndDtConfig = this.buildConfig(controls[6], 'restrictionEndDateTime', 'restrictionEndDateTime7');
-    this.restriction8StartDtConfig = this.buildConfig(controls[7], 'restrictionStartDateTime', 'restrictionStartDateTime8');
-    this.restriction8EndDtConfig = this.buildConfig(controls[7], 'restrictionEndDateTime', 'restrictionEndDateTime8');
-    this.restriction9StartDtConfig = this.buildConfig(controls[8], 'restrictionStartDateTime', 'restrictionStartDateTime9');
-    this.restriction9EndDtConfig = this.buildConfig(controls[8], 'restrictionEndDateTime', 'restrictionEndDateTime9');
-    this.restriction10StartDtConfig = this.buildConfig(controls[9], 'restrictionStartDateTime', 'restrictionStartDateTime10');
-    this.restriction10EndDtConfig = this.buildConfig(controls[9], 'restrictionEndDateTime', 'restrictionEndDateTime10');
-    this.rewardRuleOverviewForm.get('rewardRuleStartDate')?.valueChanges.subscribe(() => {
-      this.revalidateRestrictions();
-      this.updateActivationDays();
-    });
+      this.inputConfig.control = this.rewardRuleOverviewForm.get('ruleName') as FormControl;
+      this.ruleName = this.inputConfig.control;
+      this.dropdownConfig.dropdownControl = this.rewardRuleOverviewForm.get('corprop') as FormControl;
+      this.rewardRuleStartDtConfig.control = this.rewardRuleOverviewForm.get('rewardRuleStartDate') as FormControl;
+      this.rewardRuleEndDtConfig.control = this.rewardRuleOverviewForm.get('rewardRuleEndDate') as FormControl;
+      const controls = this.rewardRuleRestrictions.controls;
+      this.restriction1StartDtConfig = this.buildConfig(controls[0], 'restrictionStartDateTime', 'restrictionStartDateTime1');
+      this.restriction1EndDtConfig = this.buildConfig(controls[0], 'restrictionEndDateTime', 'restrictionEndDateTime1');
+      this.restriction2StartDtConfig = this.buildConfig(controls[1], 'restrictionStartDateTime', 'restrictionStartDateTime2');
+      this.restriction2EndDtConfig = this.buildConfig(controls[1], 'restrictionEndDateTime', 'restrictionEndDateTime2');
+      this.restriction3StartDtConfig = this.buildConfig(controls[2], 'restrictionStartDateTime', 'restrictionStartDateTime3');
+      this.restriction3EndDtConfig = this.buildConfig(controls[2], 'restrictionEndDateTime', 'restrictionEndDateTime3');
+      this.restriction4StartDtConfig = this.buildConfig(controls[3], 'restrictionStartDateTime', 'restrictionStartDateTime4');
+      this.restriction4EndDtConfig = this.buildConfig(controls[3], 'restrictionEndDateTime', 'restrictionEndDateTime4');
+      this.restriction5StartDtConfig = this.buildConfig(controls[4], 'restrictionStartDateTime', 'restrictionStartDateTime5');
+      this.restriction5EndDtConfig = this.buildConfig(controls[4], 'restrictionEndDateTime', 'restrictionEndDateTime5');
+      this.restriction6StartDtConfig = this.buildConfig(controls[5], 'restrictionStartDateTime', 'restrictionStartDateTime6');
+      this.restriction6EndDtConfig = this.buildConfig(controls[5], 'restrictionEndDateTime', 'restrictionEndDateTime6');
+      this.restriction7StartDtConfig = this.buildConfig(controls[6], 'restrictionStartDateTime', 'restrictionStartDateTime7');
+      this.restriction7EndDtConfig = this.buildConfig(controls[6], 'restrictionEndDateTime', 'restrictionEndDateTime7');
+      this.restriction8StartDtConfig = this.buildConfig(controls[7], 'restrictionStartDateTime', 'restrictionStartDateTime8');
+      this.restriction8EndDtConfig = this.buildConfig(controls[7], 'restrictionEndDateTime', 'restrictionEndDateTime8');
+      this.restriction9StartDtConfig = this.buildConfig(controls[8], 'restrictionStartDateTime', 'restrictionStartDateTime9');
+      this.restriction9EndDtConfig = this.buildConfig(controls[8], 'restrictionEndDateTime', 'restrictionEndDateTime9');
+      this.restriction10StartDtConfig = this.buildConfig(controls[9], 'restrictionStartDateTime', 'restrictionStartDateTime10');
+      this.restriction10EndDtConfig = this.buildConfig(controls[9], 'restrictionEndDateTime', 'restrictionEndDateTime10');
+      this.rewardRuleOverviewForm.get('rewardRuleStartDate')?.valueChanges.subscribe(() => {
+        this.revalidateRestrictions();
+        this.updateActivationDays();
+      });
 
-    this.rewardRuleOverviewForm.get('rewardRuleEndDate')?.valueChanges.subscribe(() => {
-      this.revalidateRestrictions();
-      this.updateActivationDays();
-    });
-    this.rewardRuleOverviewForm.get('rewardRuleStartTime')?.valueChanges.subscribe(() => {
-      this.revalidateRestrictions();
-      this.updateActivationDays();
-    });
+      this.rewardRuleOverviewForm.get('rewardRuleEndDate')?.valueChanges.subscribe(() => {
+        this.revalidateRestrictions();
+        this.updateActivationDays();
+      });
+      this.rewardRuleOverviewForm.get('rewardRuleStartTime')?.valueChanges.subscribe(() => {
+        this.revalidateRestrictions();
+        this.updateActivationDays();
+      });
 
-    this.rewardRuleOverviewForm.get('rewardRuleEndTime')?.valueChanges.subscribe(() => {
-      this.revalidateRestrictions();
-      this.updateActivationDays();
-    });
+      this.rewardRuleOverviewForm.get('rewardRuleEndTime')?.valueChanges.subscribe(() => {
+        this.revalidateRestrictions();
+        this.updateActivationDays();
+      });
+    }
   }
 
   revalidateRestrictions() {

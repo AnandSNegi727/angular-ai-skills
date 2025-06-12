@@ -1,4 +1,4 @@
-<div class="overview-page-container">
+<div class="overview-page-container" *ngIf="isBuildRewardRulePermission">
   <h3 class="section-title">Overview & Schedule</h3>
   <form [formGroup]="rewardRuleOverviewForm">
 
@@ -886,13 +886,16 @@
 
 
 </div>
-<div class="fixed-buttons">
+<div class="fixed-buttons" *ngIf="isBuildRewardRulePermission">
   <div id="error-snackbar-wrapper">
     <at-snackbar [config]="errorSnackbarConfig" [showOpenSnackbarButton]="true" style="visibility: hidden;"></at-snackbar>
   </div>
   <at-button type="primary" class="outline-cancel-button" size="medium" (handleClick)="cancelFromOverview()">Cancel</at-button>
   <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="onSubmit()">Save & Next</at-button>
 </div>
-<div id="overview-cancel-button-modal">
+<div id="overview-cancel-button-modal" *ngIf="isBuildRewardRulePermission">
   <at-modal-dialog [popUpConfig]="overviewCancelPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="overviewCancelConfirmation($event)"></at-modal-dialog>
+</div>
+<div *ngIf="!isBuildRewardRulePermission">
+  <app-permissiondenied></app-permissiondenied>
 </div>
