@@ -13,6 +13,7 @@ import { RewardruleService } from '../../services/rewardrule.service';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { Router } from '@angular/router';
+import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
 
 @Component({
   selector: 'app-rewardruleform',
@@ -132,6 +133,35 @@ export class RewardruleformComponent implements OnInit {
     popUpType: "Message"
   }
   isBuildRewardRulePermission: boolean = false;
+  footerConfig: IFooter =
+    {
+      buttons: [
+        {
+          label: "Cancel",
+          ariaLabel: "Cancel Form",
+          disabled: false,
+          color: "secondary",
+          show: true,
+          actionType: "overview-cancel",
+          form: "myForm",
+          id: "overview-cancel",
+          type: "secondary",
+          size: "medium"
+        },
+        {
+          label: "Save & Next",
+          ariaLabel: "Submit Form",
+          disabled: false,
+          color: "primary",
+          show: true,
+          actionType: "overview-submit",
+          form: "myForm",
+          id: "overview-submit",
+          type: "primary",
+          size: "medium"
+        }
+      ]
+    };
   constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper) {
   }
 
@@ -926,6 +956,17 @@ export class RewardruleformComponent implements OnInit {
       this.dropdownConfig.list = this.originalProperties?.filter(item =>
         item.label.toLowerCase().includes(text)
       ) ?? [];
+    }
+  }
+
+  handleFooterClick(event: IFooterEvent) {
+    switch (event?.button?.actionType) {
+      case 'overview-submit':
+        this.onSubmit();
+        break;
+      case 'overview-cancel':
+        this.cancelFromOverview();
+        break;
     }
   }
 }

@@ -890,8 +890,9 @@
   <div id="error-snackbar-wrapper">
     <at-snackbar [config]="errorSnackbarConfig" [showOpenSnackbarButton]="true" style="visibility: hidden;"></at-snackbar>
   </div>
-  <at-button type="primary" class="outline-cancel-button" size="medium" (handleClick)="cancelFromOverview()">Cancel</at-button>
-  <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="onSubmit()">Save & Next</at-button>
+  <at-footer [footerConfig]="footerConfig"
+             (handleFooterEvent)="handleFooterClick($event)"></at-footer>
+
 </div>
 <div id="overview-cancel-button-modal" *ngIf="isBuildRewardRulePermission">
   <at-modal-dialog [popUpConfig]="overviewCancelPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="overviewCancelConfirmation($event)"></at-modal-dialog>
