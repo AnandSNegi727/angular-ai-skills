@@ -48,7 +48,7 @@ export class RewardRuleListComponent implements OnInit {
     actionDisabled: false
   }
   awaitingapprovalStatusDetail: any = {
-    actionName: 'Awaiting approval',
+    actionName: RewardRuleConstant.SENDFORAPPROVAL,
     actionDisabled: false
   }
   ruleStatusRecordWithPermission: Record<string, any[]> = {
@@ -108,8 +108,9 @@ export class RewardRuleListComponent implements OnInit {
   windowWidth: number;
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
-    this.windowWidth = event.target.innerWidth;
-    this.getRewardRules(this.configdropdown.dropdownControl?.value);
+    this.windowWidth = event.target.innerWidth;    
+    if (this.configdropdown != undefined)
+      this.getRewardRules(this.configdropdown.dropdownControl?.value);
   }
   onInputEvent(searcheventData: any) {    
     if (searcheventData != '' && searcheventData != undefined && searcheventData != null) {      
@@ -300,9 +301,10 @@ export class RewardRuleListComponent implements OnInit {
   updateRuleStatus(ruleDetail: any) {
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}${RewardRuleConstant.REWARDRULE}`;
     this.showLoader = true;
+    let newStatus = this.getSelectedStatus(ruleDetail.selectedvalue.innerText.replaceAll('\n', ''));
     let RuleStatus: any[] = [{
       ruleid: ruleDetail.currentrowvalue.ruleId,
-      RewardRuleStatus: ruleDetail.selectedvalue.innerText
+      RewardRuleStatus:  newStatus
     }]
     this.rewardRuleService.UpdateRewardRuleStatus(urlname, RuleStatus)
       .pipe(
@@ -317,12 +319,15 @@ export class RewardRuleListComponent implements OnInit {
           this.showLoader = false
         },
         error: (err: any) => {
-          if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
-            if (err.error.errors?.length > 0) {
-              this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE
-            }
+           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+            this.authService.signout();
           }
-          (document.querySelector('#error-snackbar-wrapper button') as HTMLElement).click();
+          else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
+            if (err.error.errors?.length > 0) {
+              this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+              (document.querySelector('#error-snackbar-wrapper button') as HTMLElement).click();              
+            }
+          }          
           this.showLoader = false;
         }
       });
@@ -488,18 +493,21 @@ export class RewardRuleListComponent implements OnInit {
           this.showLoader = false
         },
         error: (err: any) => {
-          if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
-            if (err.error.errors?.length > 0) {
-              this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE
-            }
+            if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+            this.authService.signout();
           }
-          (document.querySelector('#error-snackbar-wrapper button') as HTMLElement).click();
+          else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
+            if (err.error.errors?.length > 0) {
+              this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+              (document.querySelector('#error-snackbar-wrapper button') as HTMLElement).click();
+            }
+          }          
           this.showLoader = false;
         }
       });
   }
   getSelectedStatus(innerText: any): string {
-    let statusRule: string = RewardRuleConstant.DRAFT
+    let statusRule: string = innerText;
     switch (innerText) {
       case RewardRuleConstant.MAKEACTIVE:
         statusRule = RewardRuleConstant.ACTIVESTATUS;

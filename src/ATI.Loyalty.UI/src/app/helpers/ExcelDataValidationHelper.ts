@@ -153,7 +153,8 @@ export class ExcelDataValidationHelper {
     this.IncreaseBucketExpirationRuleSheetColumnWidth(worksheet);
 
     //Hiding id column in excel
-    worksheet.getColumn(1).hidden = true;
+    if (worksheet.name != Configuiconstant.RewardRuleCollection)
+      worksheet.getColumn(1).hidden = true;
 
     //Setting header fixed for all worksheet
     worksheet.views = [
@@ -172,7 +173,7 @@ export class ExcelDataValidationHelper {
     if (iserror && element.find((x: any) => x.Error != undefined && x.Error != '')) {
       worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = false;
     }
-    else {
+    else if (!worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN)==undefined){
       worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
     }
     if (worksheet.name != Configuiconstant.RewardRuleCollection) {

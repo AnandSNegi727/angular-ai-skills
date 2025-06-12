@@ -14,7 +14,7 @@ export abstract class Sheet {
   }
   AddColumnInSheet(iserror: boolean, worksheet: Excel.Worksheet, confgiList: any, sheetname: string): void {
     worksheet.columns = confgiList.configurations.find((x: any) => x.sheetname === sheetname).excelheader;
-    if (!iserror)
+    if (!iserror && !worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN)==undefined)
       worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
   }
   CustomMap<T, K>(array: T[], transform: (item: T) => K): K[] {
