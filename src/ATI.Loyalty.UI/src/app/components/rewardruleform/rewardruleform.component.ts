@@ -22,9 +22,6 @@ import { Router } from '@angular/router';
   encapsulation: ViewEncapsulation.None
 })
 export class RewardruleformComponent implements OnInit {
-  handleError(handleError: any) {
-      throw new Error('Method not implemented.');
-  }
   @Output() saveOverview = new EventEmitter<RewardRule>();
   ruleId: number = 0;
   errorSnackbarConfig = {
