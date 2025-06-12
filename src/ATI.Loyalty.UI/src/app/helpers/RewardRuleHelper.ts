@@ -11,8 +11,9 @@ export class RewardRuleHelper {
     constructor() {
     }
     isPermissionExist(permissionName: string): boolean {
-        let permissionExist: boolean = false;
-        let permission = this.permissionList.find((x: any) => x.FunctionName === permissionName)
+      let permissionExist: boolean = false;
+      if (!Array.isArray(this.permissionList)) return false;
+        let permission = this.permissionList?.find((x: any) => x.FunctionName === permissionName)
         if (permission != undefined)
             permissionExist = true;
         return permissionExist;

@@ -1,10 +1,9 @@
 import { Component, EventEmitter, OnInit, Output, ViewEncapsulation } from '@angular/core';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
-import { AuthService } from '@aristocrat/components/auth';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
 import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dropdown';
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
-import { IDatePickerConfig } from '@aristocrat/components/atoms/date-picker';
+import { CombinedDateFilter, IDatePickerConfig } from '@aristocrat/components/atoms/date-picker';
 import { DatePipe } from '@angular/common';
 import { ActivationSchedule, Properties, PropertySingle, RewardRule, RewardRuleResponse, RewardRuleRestriction } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
@@ -12,6 +11,8 @@ import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { Configuiconstant } from '../../shared/constants/Configuiconstant';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
+import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-rewardruleform',
@@ -21,6 +22,9 @@ import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
   encapsulation: ViewEncapsulation.None
 })
 export class RewardruleformComponent implements OnInit {
+  handleError(handleError: any) {
+      throw new Error('Method not implemented.');
+  }
   @Output() saveOverview = new EventEmitter<RewardRule>();
   ruleId: number = 0;
   errorSnackbarConfig = {
@@ -45,8 +49,11 @@ export class RewardruleformComponent implements OnInit {
     showError: false,
     control: new FormControl(),
   }
+  originalProperties: any[];
   dropdownConfig: IDropdownConfig = {
     suffixIcon: "at-down",
+    showSelectAll: true,
+    showSearchInput:true,
     placeholder: "Select Properties",
     dropdownControl: new FormControl(),
     multiple: true,
@@ -97,7 +104,37 @@ export class RewardruleformComponent implements OnInit {
   enabledDays: string[] = [];
   buildRulePermission: boolean;
   ruleName: FormControl;
-  constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper, public authService: AuthService) {
+  overviewCancelPopupModelConfig: IPopUpDialogData = {
+    crossIcon: true,
+    popupTitleIcon: "at-popup-danger",
+    title: "Are you sure you want to cancel?",
+    body: "All your progress will be lost.",
+    buttons: [
+      {
+        label: "Yes",
+        disabled: false,
+        color: "primary",
+        show: true,
+        actionType: "cancel",
+        id: "cancel",
+        type: "primary",
+        size: "medium"
+      }, {
+        label: "Save as Draft",
+        disabled: false,
+        color: "primary",
+        show: true,
+        actionType: "saveasdraft",
+        id: "saveasdraft",
+        type: "primary",
+        size: "medium"
+      }
+    ],
+    mobileButtonAlignment: "horizontal",
+    projectedContent: false,
+    popUpType: "Message"
+  }
+  constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper) {
   }
 
   ngOnInit() {
@@ -170,13 +207,23 @@ export class RewardruleformComponent implements OnInit {
     this.restriction9EndDtConfig = this.buildConfig(controls[8], 'restrictionEndDateTime', 'restrictionEndDateTime9');
     this.restriction10StartDtConfig = this.buildConfig(controls[9], 'restrictionStartDateTime', 'restrictionStartDateTime10');
     this.restriction10EndDtConfig = this.buildConfig(controls[9], 'restrictionEndDateTime', 'restrictionEndDateTime10');
-
     this.rewardRuleOverviewForm.get('rewardRuleStartDate')?.valueChanges.subscribe(() => {
       this.revalidateRestrictions();
+      this.updateActivationDays();
     });
 
     this.rewardRuleOverviewForm.get('rewardRuleEndDate')?.valueChanges.subscribe(() => {
       this.revalidateRestrictions();
+      this.updateActivationDays();
+    });
+    this.rewardRuleOverviewForm.get('rewardRuleStartTime')?.valueChanges.subscribe(() => {
+      this.revalidateRestrictions();
+      this.updateActivationDays();
+    });
+
+    this.rewardRuleOverviewForm.get('rewardRuleEndTime')?.valueChanges.subscribe(() => {
+      this.revalidateRestrictions();
+      this.updateActivationDays();
     });
   }
 
@@ -267,8 +314,8 @@ export class RewardruleformComponent implements OnInit {
   dateWithinParentRange(group: AbstractControl): { [key: string]: any } | null {
     if (this.rewardRuleOverviewForm?.get('rewardRuleStartDate')?.value != "" && this.rewardRuleOverviewForm?.get('rewardRuleEndDate')?.value != "" &&
       this.rewardRuleOverviewForm?.get('rewardRuleStartTime')?.value != "" && this.rewardRuleOverviewForm?.get('rewardRuleEndTime')?.value != "" &&
-      (group.get('restrictionStartDateTime')?.value?.value != "" || group.get('restrictionStartDateTime')?.value != "") &&
-      (group.get('restrictionEndDateTime')?.value?.value != "" || group.get('restrictionEndDateTime')?.value != "") &&
+      (!this.isEmptyValue(group.get('restrictionStartDateTime')?.value?.value) || !this.isEmptyValue(group.get('restrictionStartDateTime')?.value)) &&
+      (!this.isEmptyValue(group.get('restrictionEndDateTime')?.value?.value) || !this.isEmptyValue(group.get('restrictionEndDateTime')?.value)) &&
       group.get('restrictionStartTime')?.value != "" && group.get('restrictionEndTime')?.value != "") {
 
       const parentDate1 = `${this.datePipe.transform(this.rewardRuleOverviewForm?.get('rewardRuleStartDate')?.value, 'YYYY-MM-dd')}T${this.rewardRuleOverviewForm?.get('rewardRuleStartTime')?.value}`;
@@ -385,19 +432,23 @@ export class RewardruleformComponent implements OnInit {
     this.isAllSelected = event;
     if (this.isAllSelected) {
       this.activationSchedule.controls.forEach(x => {
-        x.get('isActive')?.setValue(true);
-        x.get('startTime')?.setValue("00:00");
-        x.get('endTime')?.setValue("23:59");
-        this.setValidatorForActivationStartEndTime(x as FormControl);
-        this.updateValueAndValidityForActivationStartEndTime(x as FormControl);
+        if (!x.get('isDisable')?.value) {
+          x.get('isActive')?.setValue(true);
+          x.get('startTime')?.setValue("00:00");
+          x.get('endTime')?.setValue("23:59");
+          this.setValidatorForActivationStartEndTime(x as FormControl);
+          this.updateValueAndValidityForActivationStartEndTime(x as FormControl);
+        }
       })
     } else {
       this.activationSchedule.controls.forEach(x => {
-        x.get('isActive')?.setValue(false);
-        x.get('startTime')?.setValue("");
-        x.get('endTime')?.setValue("");
-        this.clearValidatorForActivationStartEndTime(x as FormControl);
-        this.updateValueAndValidityForActivationStartEndTime(x as FormControl);
+        if (!x.get('isDisable')?.value) {
+          x.get('isActive')?.setValue(false);
+          x.get('startTime')?.setValue("");
+          x.get('endTime')?.setValue("");
+          this.clearValidatorForActivationStartEndTime(x as FormControl);
+          this.updateValueAndValidityForActivationStartEndTime(x as FormControl);
+        }
       })
     }
     this.rewardRuleOverviewForm.get('activationSchedule')?.markAsTouched();
@@ -423,8 +474,10 @@ export class RewardruleformComponent implements OnInit {
     }
     else {
       this.resetRestrictionSection();
-      this.clearValidatorForRestrictionStartEndTime(this.rewardRuleRestrictions.controls[0] as FormControl);
-      this.updateValueAndValidityForRestrictionStartEndTime(this.rewardRuleRestrictions.controls[0] as FormControl);
+      for (var i = 0; i < nextIndex; i++) {
+        this.clearValidatorForRestrictionStartEndTime(this.rewardRuleRestrictions.controls[i] as FormControl);
+        this.updateValueAndValidityForRestrictionStartEndTime(this.rewardRuleRestrictions.controls[i] as FormControl);
+      }
     }
   }
 
@@ -435,7 +488,7 @@ export class RewardruleformComponent implements OnInit {
     this.rewardRuleOverviewForm.controls['rewardRuleEndDate'].setValue(value?.value);
   }
 
-  onSubmit() {
+  onSubmit(isFromCancelButton: boolean = false) {
     if (this.rewardRuleOverviewForm.valid) {
       if (this.isAddRestriction) {
         this.visibleRestrictionRows.forEach((x, i) => {
@@ -448,7 +501,7 @@ export class RewardruleformComponent implements OnInit {
         this.rewardRuleRestrictions.updateValueAndValidity();
       }
       if (this.rewardRuleOverviewForm.valid) {
-        this.saveRewardRule();
+        this.saveRewardRule(isFromCancelButton);
       }
     } else {
       this.rewardRuleOverviewForm.get('ruleName')?.markAsTouched();
@@ -508,8 +561,8 @@ export class RewardruleformComponent implements OnInit {
 
   setValidatorForRestrictionStartEndTime(control: FormControl) {
     control?.setValidators([this.restrictionStartAndEndDateRangeValidator.bind(this), this.dateWithinParentRange.bind(this)]);
-    control?.get('restrictionStartDateTime')?.setValidators([Validators.required, this.validDateValidator]);
-    control?.get('restrictionEndDateTime')?.setValidators([Validators.required, this.validDateValidator]);
+    control?.get('restrictionStartDateTime')?.setValidators([Validators.required, this.validDateValidator, this.dateFilterValidator(this.dateFilter)]);
+    control?.get('restrictionEndDateTime')?.setValidators([Validators.required, this.validDateValidator, this.dateFilterValidator(this.dateFilter)]);
     control?.get('restrictionStartTime')?.setValidators(Validators.required);
     control?.get('restrictionEndTime')?.setValidators(Validators.required);
   }
@@ -600,12 +653,13 @@ export class RewardruleformComponent implements OnInit {
     this.propertyProfiles.forEach(x => {
       x.forEach(y => {
         if (y.propertyProfile.propertyName != "Loyalty Universe")
-          this.dropdownConfig.list?.push({ label: y.propertyProfile.propertyName, value: y.propertyProfile.propertyName });
+            this.dropdownConfig.list?.push({ label: y.propertyProfile.propertyName, value: y.propertyProfile.propertyName });
       })
     })
+    this.originalProperties = this.dropdownConfig.list ?? [];
   }
 
-  saveRewardRule() {
+  saveRewardRule(isFromCancelButton: boolean = false) {
     var rewardRuleObj: RewardRule = {} as RewardRule;
 
     var activationSchedule: ActivationSchedule[] = [] as ActivationSchedule[];
@@ -655,7 +709,11 @@ export class RewardruleformComponent implements OnInit {
           this.rewardRuleOverviewForm.updateValueAndValidity();
           rewardRuleObj.ruleId = res?.result?.single[0]?.right.ruleId;
           this.ruleId = rewardRuleObj.ruleId;
-          this.saveOverview.emit(res?.result?.single[0]?.right);
+
+          if (isFromCancelButton)
+            this.router.navigate(['/rewardrulelist']);
+          else
+            this.saveOverview.emit(res?.result?.single[0]?.right);
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
@@ -687,6 +745,7 @@ export class RewardruleformComponent implements OnInit {
   addCustomClassForRestrictionStartDate(i: number): boolean {
     return this.rewardRuleRestrictions.controls[i].get('restrictionStartDateTime')?.hasError('required') ||
       this.rewardRuleRestrictions.controls[i].get('restrictionStartDateTime')?.errors?.['invalidDate'] ||
+      this.rewardRuleRestrictions.controls[i].get('restrictionStartDateTime')?.errors?.['restrictedDate'] ||
       this.rewardRuleRestrictions.controls[i].errors?.['resdateRangeInvalid'] ||
       this.rewardRuleRestrictions.controls[i].errors?.['outOfRange']
   }
@@ -700,6 +759,7 @@ export class RewardruleformComponent implements OnInit {
   addCustomClassForRestrictionEndDate(i: number): boolean {
     return this.rewardRuleRestrictions.controls[i].get('restrictionEndDateTime')?.hasError('required') ||
       this.rewardRuleRestrictions.controls[i].get('restrictionEndDateTime')?.errors?.['invalidDate'] ||
+      this.rewardRuleRestrictions.controls[i].get('restrictionEndDateTime')?.errors?.['restrictedDate'] ||
       this.rewardRuleRestrictions.controls[i].errors?.['resdateRangeInvalid'] ||
       this.rewardRuleRestrictions.controls[i].errors?.['outOfRange']
   }
@@ -724,4 +784,148 @@ export class RewardruleformComponent implements OnInit {
     return hasActiveEnabledDay;
   }
 
+
+  updateActivationDays() {
+    if (this.rewardRuleOverviewForm.get('rewardRuleStartTime')?.value != "" && this.rewardRuleOverviewForm.get('rewardRuleEndTime')?.value != "") {
+      const startDate = `${this.datePipe.transform(this.rewardRuleOverviewForm.get('rewardRuleStartDate')?.value, 'YYYY-MM-dd')}T${this.rewardRuleOverviewForm.get('rewardRuleStartTime')?.value}`;
+      const endDate = `${this.datePipe.transform(this.rewardRuleOverviewForm.get('rewardRuleEndDate')?.value, 'YYYY-MM-dd')}T${this.rewardRuleOverviewForm.get('rewardRuleEndTime')?.value}`;
+
+      if (!startDate || !endDate) {
+        return;
+      }
+      const start = new Date(startDate);
+      const end = new Date(endDate);
+      const daysInRange = new Set<number>();
+
+      for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+        daysInRange.add(d.getDay());
+      }
+
+      const weekDays = this.rewardRuleOverviewForm.get('activationSchedule') as FormArray;
+
+      weekDays.controls.forEach((dayGroup: AbstractControl) => {
+        const weekdayName = dayGroup.get('day')?.value;
+        const weekdayIndex = this.getWeekdayIndex(weekdayName);
+
+        if (daysInRange.has(weekdayIndex)) {
+          dayGroup.get('isDisable')?.setValue(false);
+          dayGroup.get('isActive')?.setValue(true);
+          dayGroup.get('startTime')?.setValue("00:00");
+          dayGroup.get('endTime')?.setValue("23:59");
+        } else {
+          dayGroup.get('isDisable')?.setValue(true);
+          dayGroup.get('isActive')?.setValue(false);
+          dayGroup.get('startTime')?.setValue("");
+          dayGroup.get('endTime')?.setValue("");
+        }
+      });
+      this.getAllSelectedValue();
+    }
+  }
+  getWeekdayIndex(day: string): number {
+    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    return days.indexOf(day);
+  }
+
+  getAllSelectedValue() {
+    const weekDays = this.rewardRuleOverviewForm.get('activationSchedule') as FormArray;
+    if (weekDays.controls.filter((dayGroup: AbstractControl) => dayGroup.get('isActive')?.value == true)?.length == 7) {
+      this.isAllSelected = true;
+    } else
+      this.isAllSelected = false;
+  }
+
+  isDisableSelectAll(): boolean {
+    const weekDays = this.rewardRuleOverviewForm.get('activationSchedule') as FormArray;
+    if (weekDays.controls.filter((dayGroup: AbstractControl) => dayGroup.get('isDisable')?.value == false)?.length == 7) {
+      return false;
+    } else
+      return true;
+  }
+
+  getCalendarConfig() {
+    var calenderDateFilterConfig: CombinedDateFilter = {
+      weekDays: this.getActiveDays(),
+      range: {
+        fromDate: this.rewardRuleOverviewForm.get('rewardRuleStartDate')?.value,
+        toDate: this.rewardRuleOverviewForm.get('rewardRuleEndDate')?.value
+      }
+    }
+    return calenderDateFilterConfig;
+  }
+
+  getActiveDays(): number[] {
+    var activeDays: number[] = [];
+    this.activationSchedule.controls.forEach(x => {
+      if (x.get('isActive')?.value) {
+        activeDays.push(this.getWeekdayIndex(x.get('day')?.value));
+      }
+    })
+    return activeDays;
+  }
+  isEmptyValue(value: any): boolean {
+    return value === null || value === undefined || (typeof value === 'string' && value.trim() === '');
+  }
+
+  dateFilterValidator(filterFn: (date: Date | null) => boolean) {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const value = control.value?.value ?? control.value;
+
+      if (!value) return null;
+
+      const date = value instanceof Date ? value : new Date(value);
+
+
+      if (!filterFn(date)) {
+        return { restrictedDate: true };
+      }
+
+      return null;
+    };
+  }
+
+
+  dateFilter = (date: Date | null): boolean => {
+    if (!date || !this.getCalendarConfig()) return true;
+
+    const { range, weekDays, months, years } = this.getCalendarConfig();
+
+    if (range) {
+      const from = new Date(range.fromDate.setHours(0, 0, 0, 0));
+      const to = new Date(range.toDate.setHours(23, 59, 59, 999));
+      if (date < from || date > to) return false;
+    }
+
+    if (weekDays && !weekDays.includes(date.getDay())) return false;
+    if (months && !months.includes(date.getMonth())) return false;
+    if (years && !years.includes(date.getFullYear())) return false;
+
+    return true;
+  };
+
+  overviewCancelConfirmation(value: any) {
+    switch (value?.Action) {
+      case "Yes":
+        this.router.navigate(['/rewardrulelist']);
+        break;
+      case 'Save as Draft':
+        this.onSubmit(true);
+        break;
+    }
+  }
+
+  cancelFromOverview() {
+    (document.querySelector('#overview-cancel-button-modal button') as HTMLElement).click();
+  }
+
+  searchDropdownItems(event: any) {
+    const text = event?.data.trim().toLowerCase();
+    if (text === '') {
+      this.dropdownConfig.list = this.originalProperties;
+    } else {
+      this.dropdownConfig.list = this.originalProperties?.filter(item =>
+        item.label.toLowerCase().includes(text)
+      ) ?? [];
+    }
+  }
 }

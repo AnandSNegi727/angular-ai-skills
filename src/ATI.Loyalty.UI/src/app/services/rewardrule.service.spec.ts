@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 import { RewardruleService } from './rewardrule.service';
 
@@ -6,7 +7,10 @@ describe('RewardruleService', () => {
   let service: RewardruleService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],  // <-- Add this
+      providers: [RewardruleService]
+    });
     service = TestBed.inject(RewardruleService);
   });
 

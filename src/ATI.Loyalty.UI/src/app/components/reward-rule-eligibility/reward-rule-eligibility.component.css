@@ -442,3 +442,11 @@
   color: #37474F !important;
   font-style: normal !important;
 }
+.eligibility-container1 .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
+  height: auto;
+  margin-top: -4px !important;
+}
+.eligibility-container2 .mat-mdc-form-field[_ngcontent-ng-c2319618771] {
+  height: 40px !important;
+  min-width: 100% !important;
+}
