@@ -107,11 +107,13 @@
                
 
             $('#<%= ddlMonth.ClientID %>, #<%= txtMonthDays.ClientID %>').on('change keyup', function () {
-    const selectedMonth = parseInt($('#<%= ddlMonth.ClientID %>').val());
+                const selectedMonth = parseInt($('#<%= ddlMonth.ClientID %>').val());
                const dayValue = parseInt($('#<%= txtMonthDays.ClientID %>').val());
+                const $dayInput = $('#<%= txtMonthDays.ClientID %>');
 
-               if (!selectedMonth || isNaN(dayValue) || dayValue < 1 || dayValue > 31) {
-                   return; // Invalid input
+                if (!selectedMonth || isNaN(dayValue) || dayValue < 1 || dayValue > 31) {
+                    $('#<%=  txtCommonDateTime.ClientID %>').val(String.empty);
+                   return;
                }
 
                const now = moment().startOf('day');
@@ -122,7 +124,16 @@
                // If selected date has already passed this year, start from next year
                if (selectedDateThisYear.isBefore(now, 'day')) {
                    startYear += 1;
-               }
+                }
+
+
+                let daysInMonth;
+                if (selectedMonth === 2) {
+                    daysInMonth = 29; 
+                } else {
+                    daysInMonth = moment({ year: startYear, month: selectedMonth - 1 }).daysInMonth();
+                }
+                $dayInput.attr('max', daysInMonth);
 
                const enabledDates = [];
 
@@ -130,9 +141,11 @@
                for (let i = 0; i < 5; i++) {
                    const year = startYear + i;
                    const date = moment({ year, month: selectedMonth - 1, day: dayValue });
-
                    if (date.isValid()) {
                        enabledDates.push(date);
+                   }
+                   else {
+                       $('#<%=  txtCommonDateTime.ClientID %>').val(String.empty);
                    }
                }
 
@@ -691,7 +704,7 @@
                                                     </div>
 
                                                     <div class="form-group col-1 col-md-1">
-                                                        <asp:TextBox ID="txtRunDays" runat="server" CssClass="form-control form-control-sm numeric" ></asp:TextBox>
+                                                        <asp:TextBox ID="txtRunDays" type="number" min="1" runat="server" CssClass="form-control form-control-sm numeric" ></asp:TextBox>
                                                     </div>
 
                                                     <div class="form-group col-2 col-md-2">
