@@ -156,87 +156,10 @@ export class MultiplierscreenComponent implements OnInit {
   ngOnInit() {
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
     this.setControlDynamic();
+    this.createFormControls();
   }  
 
-  addValidationInTierCollection() {
-    let d2 = this.getAllTiers()
-    let d1 = this.rewardRuleMultiplierForm.get('tiercollection') as FormArray;
-    for (let index = 0; index < d2.length; index++) {
-      let inputConfignew: IInputFieldConfig = {
-        id: "inputField" + index + "",
-        size: "large",
-        disabled: false,
-        showError: false,
-        control: new FormControl(),
-      }
-      const element = d2[index];
-      this.dynamicVariables[element] = inputConfignew;
-
-      inputConfignew.control = d1.controls[index].get('maxearning') as FormControl;
-      if (this.isAddDayWiseSchedule) {
-        inputConfignew.control.setValidators([Validators.required, Validators.maxLength(this.multiplierMaxLength)])
-        inputConfignew.control.updateValueAndValidity();
-      }
-    }
-  } 
-  handleBaseBucketViewEvent(value: IDropdownEvent) {
-  //TODO
-  }
-  handleTierChecked(event: any) {
-    this.isAddDayWiseSchedule = event;
-    for (let index = 0; index < this.tiercollection.controls.length; index++) {
-      const element = this.tiercollection.controls[index];
-      element.get('maxearning')?.setValue("");
-      element.get('maxearning')?.clearValidators();
-      element.get('maxearning')?.updateValueAndValidity();
-      if (this.isAddDayWiseSchedule) {
-        element.get('maxearning')?.setValidators([Validators.required, Validators.maxLength(this.multiplierMaxLength)])
-        element.get('maxearning')?.updateValueAndValidity();
-      }
-    }
-    this.tiercollection.markAsPristine();
-    this.tiercollection.markAsUntouched();
-    this.tiercollection.updateValueAndValidity();
-  }
-  GetPointMultiplierData(): Reward {
-    let rewardInstance: Reward = {} as Reward;
-    rewardInstance.multiPlierReward = {} as MultiPlierReward
-    rewardInstance.multiPlierReward.multiplierPoints = this.rewardRuleMultiplierForm.get('multiplierpoint')?.value;
-    rewardInstance.multiPlierReward.maxBaseEarning = this.rewardRuleMultiplierForm.get('maxbaseearning')?.value;
-    rewardInstance.multiPlierReward.earningTimeframe = this.rewardRuleMultiplierForm.get('earningtimeframe')?.value;
-    rewardInstance.multiPlierReward.baseBucketViewId = this.rewardRuleMultiplierForm.get('basebucket')?.value;
-    rewardInstance.multiPlierReward.targetBucketViewId = this.rewardRuleMultiplierForm.get('targetbucket')?.value;
-    if (this.isAddDayWiseSchedule) {
-      rewardInstance.multiPlierReward.tierMultiplierDefinitionsValue = [];
-      for (let index = 0; index < this.tiercollection.controls.length; index++) {
-        const element = this.tiercollection.controls[index];
-        let me = element.get('maxearning')?.value;
-        rewardInstance.multiPlierReward.tierMultiplierDefinitionsValue.push({ tierId: 1, maxEarning: me })
-      }
-    }
-    return rewardInstance;
-
-  }
-  async setControlDynamic() {
-    let urlname: string = `${environment.web_propertyeapi_url}BucketInfo`;
-    const responsedata = this.externalService.GetAllData(urlname);
-    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
-    console.log(getallResponse.result.single);
-    if (getallResponse.result.single != undefined) {
-      getallResponse.result.single.forEach((element: any) => {
-        this.baseBucketViewConfig.list?.push({ label: element.accountName, value: element.accountName });
-        this.targetBucketView.list?.push({ label: element.accountName, value: element.accountName });
-      });
-    }
-    let urlname1: string = `${environment.web_propertyeapi_url}propertyinfo/clubranks`;
-    const responsedata1 = this.externalService.GetAllData(urlname1);
-    const getallResponse1 = await lastValueFrom(responsedata1).catch((error: HttpErrorResponse) => { });
-    if (getallResponse1.result.single != undefined) {
-      getallResponse1.result.single.forEach((element: any) => {
-        this.allActiveTiers.push(element.clubName)
-      });
-    }
-
+  private createFormControls() {
     this.rewardRuleMultiplierForm = this.fb.group({
       multiplierpoint: ['', [Validators.required, Validators.maxLength(this.multiplierMaxLength)]],
       maxbaseearning: ['', [Validators.required, Validators.maxLength(this.multiplierMaxLength)]],
@@ -257,7 +180,91 @@ export class MultiplierscreenComponent implements OnInit {
     this.targetBucketView.dropdownControl = this.rewardRuleMultiplierForm.get('targetbucket') as FormControl;
     this.rewardRuleMultiplierForm.get('earningtimeframe')?.valueChanges.subscribe((value: string) => {
     });
-    this.addValidationInTierCollection()
+    this.addValidationInTierCollection();
+  }
+
+  addValidationInTierCollection() {
+    let d2 = this.getAllTiers()
+    let d1 = this.rewardRuleMultiplierForm.get(RewardRuleConstant.TIERCOLLECTION) as FormArray;
+    for (let index = 0; index < d2.length; index++) {
+      let inputConfignew: IInputFieldConfig = {
+        id: "inputField" + index + "",
+        size: "large",
+        disabled: false,
+        showError: false,
+        control: new FormControl(),
+      }
+      const element = d2[index];
+      this.dynamicVariables[element] = inputConfignew;
+
+      inputConfignew.control = d1.controls[index].get(RewardRuleConstant.MAXEARNINGCONTROL) as FormControl;      
+      if (this.isAddDayWiseSchedule) {
+        d1.controls[index].get(RewardRuleConstant.MAXEARNINGCONTROL)?.valueChanges.subscribe((value: any) => {console.log(value)   });
+        inputConfignew.control.setValidators([Validators.required, Validators.maxLength(this.multiplierMaxLength)])
+        inputConfignew.control.updateValueAndValidity();
+      }
+    }
+  } 
+  handleBaseBucketViewEvent(value: IDropdownEvent) {
+  //TODO
+  }
+  handleTierChecked(event: any) {
+    this.isAddDayWiseSchedule = event;
+    let mbe:number = this.rewardRuleMultiplierForm.get('maxbaseearning')?.value;
+    for (let index = 0; index < this.tiercollection.controls.length; index++) {
+      const element = this.tiercollection.controls[index];
+      element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.setValue("");
+      element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.clearValidators();
+      element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.updateValueAndValidity();
+      if (this.isAddDayWiseSchedule) {
+        element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.valueChanges.subscribe((value: any) => {});
+        element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.setValidators([Validators.required, Validators.maxLength(this.multiplierMaxLength)])
+        element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.updateValueAndValidity();
+      }
+    }
+    this.tiercollection.markAsPristine();
+    this.tiercollection.markAsUntouched();
+    this.tiercollection.updateValueAndValidity();
+  }
+  GetPointMultiplierData(): Reward {
+    let rewardInstance: Reward = {} as Reward;
+    rewardInstance.multiPlierReward = {} as MultiPlierReward
+    rewardInstance.multiPlierReward.multiplierPoints = this.rewardRuleMultiplierForm.get('multiplierpoint')?.value;
+    rewardInstance.multiPlierReward.maxBaseEarning = this.rewardRuleMultiplierForm.get('maxbaseearning')?.value;
+    rewardInstance.multiPlierReward.earningTimeframe = this.rewardRuleMultiplierForm.get('earningtimeframe')?.value;
+    rewardInstance.multiPlierReward.baseBucketViewId = this.rewardRuleMultiplierForm.get('basebucket')?.value;
+    rewardInstance.multiPlierReward.targetBucketViewId = this.rewardRuleMultiplierForm.get('targetbucket')?.value;
+    if (this.isAddDayWiseSchedule) {
+      rewardInstance.multiPlierReward.tierMultiplierDefinitionsValue = [];
+      for (let index = 0; index < this.tiercollection.controls.length; index++) {
+        const element = this.tiercollection.controls[index];
+        let me = element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.value;
+        rewardInstance.multiPlierReward.tierMultiplierDefinitionsValue.push({ tierId: 1, maxEarning: me })
+      }
+    }
+    return rewardInstance;
+
+  }
+  async setControlDynamic() {
+    let urlname: string = `${environment.web_propertyeapi_url}BucketInfo`;
+    const responsedata = this.externalService.GetAllData(urlname);
+    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });    
+    if (getallResponse.result.single != undefined) {
+      getallResponse.result.single.forEach((element: any) => {
+        this.baseBucketViewConfig.list?.push({ label: element.accountName, value: element.accountName });
+        this.targetBucketView.list?.push({ label: element.accountName, value: element.accountName });
+      });
+    }
+    let urlname1: string = `${environment.web_propertyeapi_url}propertyinfo/clubranks`;
+    const responsedata1 = this.externalService.GetAllData(urlname1);
+    const getallResponse1 = await lastValueFrom(responsedata1).catch((error: HttpErrorResponse) => { });
+    if (getallResponse1.result.single != undefined) {
+      getallResponse1.result.single.forEach((element: any) => {
+        this.allActiveTiers.push(element.clubName)
+      });
+    }
+
+    this.createFormControls();
   }  
   getAllTiers() {    
     return this.allActiveTiers;  
@@ -306,7 +313,7 @@ export class MultiplierscreenComponent implements OnInit {
     })));
   }  
   get tiercollection(): FormArray {
-    return this.rewardRuleMultiplierForm.get("tiercollection") as FormArray
+    return this.rewardRuleMultiplierForm.get(RewardRuleConstant.TIERCOLLECTION) as FormArray
   }
     onSubmit() //TODO
     {

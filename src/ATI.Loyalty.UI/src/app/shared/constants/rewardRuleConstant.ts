@@ -28,5 +28,7 @@ export const RewardRuleConstant = {
     REWARDRULELISTSHEETNAME: 'Reward Rule Collection',
     REWARDRULESORTSTATDEFAULT: 'default',
     REWARDRULESORTSTATASC: 'ascending',
-    TIERCHECKBOXLABEL: 'Define for Each Tier'  
+    TIERCHECKBOXLABEL: 'Define for Each Tier',
+    MAXEARNINGCONTROL:'maxearning',
+    TIERCOLLECTION:'tiercollection'
 }
