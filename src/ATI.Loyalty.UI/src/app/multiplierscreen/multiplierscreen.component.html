@@ -1,0 +1,160 @@
+<div class="overview-page-container">
+  <h3 class="section-title">Rewards</h3>
+  <form [formGroup]="rewardRuleMultiplierForm">
+
+    <div class="overview-container">
+      <div class="form-section">
+
+        <div class="row g-3">
+             <div class="col-md-4">
+              <label style="font-family: 'Plus Jakarta Sans';font-weight: 600; font-size: 16px; line-height: 100%; vertical-align: middle;">Reward Type</label>             
+          </div>
+        </div>
+
+        <div class="row g-3" >
+             <div class="col-md-6" style="padding-left: 1px;">
+            <at-radio-button [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
+          </div>
+        </div>
+        
+
+        <div class="row g-3 mt-2">        
+            <div class="col-md-4">
+                <label class="form-label control-label" style="margin-bottom:11px">Multiplier Points</label>
+                <at-input-field
+                    [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('multiplierpoint')?.touched && (rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required') 
+                    || rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength'))}"
+                    [config]="multiplierPointConfig"></at-input-field>
+                <div class="error-msg"
+                    *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required')">
+                    Multiplier Points is required
+                </div>
+                <div class="error-msg"
+                    *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength')">
+                    Multiplier Points exceeds the maximum allowed length of {{multiplierMaxLength}} digits.
+                </div>
+            </div>
+            <div class="col-md-4 dd-wrapper">
+                <label class="form-label control-label" style="margin-bottom:11px">Max Base Earning</label>
+                <at-input-field
+                    [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('maxbaseearning')?.touched && (rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('required') 
+                    || rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('maxlength'))}"
+                    [config]="maxBaseEarningConfig"></at-input-field>
+                <div class="error-msg"
+                    *ngIf="rewardRuleMultiplierForm.get('maxbaseearning')?.touched && rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('required')">
+                   Max Base Earning
+                </div>
+                <div class="error-msg"
+                    *ngIf="rewardRuleMultiplierForm.get('maxbaseearning')?.touched && rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('maxlength')">
+                    Max Base Earning the maximum allowed length of {{multiplierMaxLength}} digits.
+                </div>        
+            </div>
+            <div class="col-md-4">
+                <label class="form-label control-label">Earning Timeframe</label>
+                <at-dropdown
+                    [ngClass]="{'invalid-border-dd': rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length == 0 && (rewardRuleMultiplierForm.get('earningtimeframe')?.dirty 
+                    || rewardRuleMultiplierForm.get('earningtimeframe')?.touched)}"
+                    [config]="earningTimeframeConfig"></at-dropdown>
+                <div class="error-msg"
+                    *ngIf="rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length == 0 && (rewardRuleMultiplierForm.get('earningtimeframe')?.dirty || rewardRuleMultiplierForm.get('earningtimeframe')?.touched)">
+                    Property Name is required.
+                </div>
+            </div>
+        </div>
+
+
+
+          <div class="row g-3 mt-2">
+             <div class="col-md-4">
+                <label class="form-label control-label">Base Bucket</label>
+                <at-dropdown
+                    [ngClass]="{'invalid-border-dd': rewardRuleMultiplierForm.get('basebucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('basebucket')?.dirty 
+                    || rewardRuleMultiplierForm.get('basebucket')?.touched)}"
+                    [config]="baseBucketViewConfig" (handleEvents)="handleBaseBucketViewEvent($event)"></at-dropdown>
+                <div class="error-msg"
+                    *ngIf="rewardRuleMultiplierForm.get('basebucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('basebucket')?.dirty || rewardRuleMultiplierForm.get('basebucket')?.touched)">
+                    Base bucket is required
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label control-label">Target Bucket</label>
+                <at-dropdown
+                    [ngClass]="{'invalid-border-dd': rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('targetbucket')?.dirty 
+                    || rewardRuleMultiplierForm.get('targetbucket')?.touched)}"
+                    [config]="targetBucketView"></at-dropdown>
+                <div class="error-msg"
+                    *ngIf="rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('targetbucket')?.dirty || rewardRuleMultiplierForm.get('targetbucket')?.touched)">
+                    Target bucket is required
+                </div>
+            </div>
+        </div>
+
+
+
+
+<!-- Extra -->
+
+
+
+
+
+        <div class="row g-3 mt-2" >
+          <at-checkbox  [disabled]="false" [label]="tierCheckboxlabel" [checked]="isAddDayWiseSchedule" [indeterminate]="false" 
+          (checkboxChange)="handleTierChecked($event)"></at-checkbox>
+
+          <div *ngIf="isAddDayWiseSchedule" class="day-wise-schedule" formArrayName="tiercollection">
+            <div *ngFor="let schedule of tiercollection.controls; let i=index">
+              <div [formGroupName]="i" *ngIf="schedule.get('isActive')?.value && isAddDayWiseSchedule" class="mt-4">
+
+                <div class="scheduler-grid">
+                  <div class="scheduler-item">
+                    <label class="scheduler-label">{{ schedule.get('day')?.value }}</label>
+                  </div>
+                  <div class="time-picker">
+                    <label class="time-label control-label">Max Earning</label>
+                    <at-input-field 
+                    [ngClass]="{'invalid-border': schedule.get('maxearning')?.touched && (schedule.get('maxearning')?.hasError('required') 
+                    || schedule.get('maxearning')?.hasError('maxlength'))}" [config]="dynamicVariables[schedule.get('day')?.value]"></at-input-field>
+                    <div class="error-msg"
+                    *ngIf="schedule.get('maxearning')?.touched && schedule.get('maxearning')?.hasError('required')">
+                    Max Earning is required
+                    </div>
+                   <div class="error-msg"
+                    *ngIf="schedule.get('maxearning')?.touched && schedule.get('maxearning')?.hasError('maxlength')">
+                        Max length is {{multiplierMaxLength}}
+                    </div>
+                  </div>           
+                </div>
+              
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+
+
+
+
+
+
+<div class="eligibility-fixed-buttons">
+  <div class="left-buttons">
+    <at-button type="secondary"  size="medium" (handleClick)="backFromEligibility()">Back</at-button>
+  </div>
+
+  <div class="right-buttons">
+    <at-button type="secondary" size="medium" (handleClick)="cancelFromEligibility()">Cancel</at-button>
+    <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="onSubmit()">Save & Next</at-button>
+  </div>
+</div>
+<div id="cancel-button-modal">
+  <at-modal-dialog  style="visibility: hidden;"  [popUpConfig]="cancelPopupModelConfig" (handlePopUpEvent)="cancelConfirmation($event)"></at-modal-dialog>
+</div>
+<div id="back-button-modal">
+  <at-modal-dialog style="visibility: hidden;" [popUpConfig]="backPopupModelConfig" (handlePopUpEvent)="backConfirmation($event)"></at-modal-dialog>
+</div>
+

@@ -1,3 +1,5 @@
+import { FormControl } from "@angular/forms";
+
 export const RewardRuleConstant = {
     EXPORTACTION: 'Export',
     AllSTATUS: 'All',
@@ -14,16 +16,17 @@ export const RewardRuleConstant = {
     PENDINGSTATE: 'Pending',
     DEFAULTTOPVALUE: 2000,
     DEFAULTPAGESIZEVALUE: 25,
-    DATETIMEFORMAT:'MM/dd/YYYY hh:mm a',
-    MAKEINACTIVE:'Make Inactive',
-    MAKEACTIVE:'Make Active',
-    SENDFORAPPROVAL:'Send for Approval',
-    GENERICERRORMESSAGE:'Something went wrong, please check logs',
-    RULESTATUSCOLFIELD:'ruleStatus',
-    RULESTARTDATETIMECOLFIELD:'startDateTime',
-    BULKACTIONTOOLTIPSHOWALLFILTER:'Not Available Due To Show All filter',
-    BULKACTIONTOOLTIPPERMISSION:'Not Available Due To Permission',
-    REWARDRULELISTSHEETNAME:'Reward Rule Collection',
-    REWARDRULESORTSTATDEFAULT:'default',
-    REWARDRULESORTSTATASC:'ascending'
+    DATETIMEFORMAT: 'MM/dd/YYYY hh:mm a',
+    MAKEINACTIVE: 'Make Inactive',
+    MAKEACTIVE: 'Make Active',
+    SENDFORAPPROVAL: 'Send for Approval',
+    GENERICERRORMESSAGE: 'Something went wrong, please check logs',
+    RULESTATUSCOLFIELD: 'ruleStatus',
+    RULESTARTDATETIMECOLFIELD: 'startDateTime',
+    BULKACTIONTOOLTIPSHOWALLFILTER: 'Not Available Due To Show All filter',
+    BULKACTIONTOOLTIPPERMISSION: 'Not Available Due To Permission',
+    REWARDRULELISTSHEETNAME: 'Reward Rule Collection',
+    REWARDRULESORTSTATDEFAULT: 'default',
+    REWARDRULESORTSTATASC: 'ascending',
+    TIERCHECKBOXLABEL: 'Define for Each Tier'  
 }

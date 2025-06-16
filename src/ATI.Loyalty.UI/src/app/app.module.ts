@@ -76,6 +76,7 @@ import { RewardRuleEligibilityComponent } from './components/reward-rule-eligibi
 import { RewardruleComponent } from './components/rewardrule/rewardrule.component';
 import { ATRadioButtonModule } from '@aristocrat/components/atoms/radio-button';
 import { PermissiondeniedComponent } from './components/permissiondenied/permissiondenied.component';
+import { MultiplierscreenComponent } from './multiplierscreen/multiplierscreen.component';
 
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
@@ -97,7 +98,8 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     RewardruleformComponent,
     RewardRuleEligibilityComponent,
     RewardruleComponent,
-    PermissiondeniedComponent
+    PermissiondeniedComponent,
+    MultiplierscreenComponent
   ],
   imports: [CommonModule,
     ATPaginationModule,
