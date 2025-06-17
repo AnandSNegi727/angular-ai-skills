@@ -18,9 +18,7 @@
  
         .lblConversionRatioCss {
             position: absolute;
-            background: #ffff;
             margin-top: -28px;
-            position: absolute;
             top: 15px;
             left: 5px;
             background: white;
