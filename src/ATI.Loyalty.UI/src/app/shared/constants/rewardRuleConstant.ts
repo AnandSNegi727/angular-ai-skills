@@ -30,5 +30,9 @@ export const RewardRuleConstant = {
     REWARDRULESORTSTATASC: 'ascending',
     TIERCHECKBOXLABEL: 'Define for Each Tier',
     MAXEARNINGCONTROL:'maxearning',
-    TIERCOLLECTION:'tiercollection'
+    TIERCOLLECTION:'tiercollection',
+    USERNAME:'UserName',
+    DOMAINNAME:'Domain',
+    STRINGTYPE:'stringType'
+
 }

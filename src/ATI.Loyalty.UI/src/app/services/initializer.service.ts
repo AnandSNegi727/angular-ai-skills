@@ -104,6 +104,7 @@ export class InitializerService {
           
           environment.isAutoConfigAllowed = true;
           environment.propertyCode=getallResponse.Result.DefaultCorpProp;
+          environment.domainname=this.authService.user?.profile['domain_name'];
         }
       }
     }
