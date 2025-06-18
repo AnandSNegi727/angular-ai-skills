@@ -846,15 +846,14 @@ export class RewardruleformComponent implements OnInit {
           dayGroup.get('startTime')?.setValue("00:00");
           dayGroup.get('endTime')?.setValue("23:59");
           this.setValidatorForActivationStartEndTime(dayGroup as FormControl);
-          this.updateValueAndValidityForActivationStartEndTime(dayGroup as FormControl);
         } else {
           dayGroup.get('isDisable')?.setValue(true);
           dayGroup.get('isActive')?.setValue(false);
           dayGroup.get('startTime')?.setValue("");
           dayGroup.get('endTime')?.setValue("");
           this.clearValidatorForActivationStartEndTime(dayGroup as FormControl);
-          this.updateValueAndValidityForActivationStartEndTime(dayGroup as FormControl);
         }
+        this.updateValueAndValidityForActivationStartEndTime(dayGroup as FormControl);
       });
       this.getAllSelectedValue();
     }
