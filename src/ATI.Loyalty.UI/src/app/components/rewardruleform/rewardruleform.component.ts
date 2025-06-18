@@ -825,9 +825,12 @@ export class RewardruleformComponent implements OnInit {
       }
       const start = new Date(startDate);
       const end = new Date(endDate);
+      const startDt = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      const endDt = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+
       const daysInRange = new Set<number>();
 
-      for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      for (let d = new Date(startDt); d <= endDt; d.setDate(d.getDate() + 1)) {
         daysInRange.add(d.getDay());
       }
 
@@ -842,12 +845,15 @@ export class RewardruleformComponent implements OnInit {
           dayGroup.get('isActive')?.setValue(true);
           dayGroup.get('startTime')?.setValue("00:00");
           dayGroup.get('endTime')?.setValue("23:59");
+          this.setValidatorForActivationStartEndTime(dayGroup as FormControl);
         } else {
           dayGroup.get('isDisable')?.setValue(true);
           dayGroup.get('isActive')?.setValue(false);
           dayGroup.get('startTime')?.setValue("");
           dayGroup.get('endTime')?.setValue("");
+          this.clearValidatorForActivationStartEndTime(dayGroup as FormControl);
         }
+        this.updateValueAndValidityForActivationStartEndTime(dayGroup as FormControl);
       });
       this.getAllSelectedValue();
     }
