@@ -170,8 +170,8 @@ export class MultiplierscreenComponent implements OnInit {
     const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
     if (getallResponse.result.single != undefined) {
       getallResponse.result.single.forEach((element: any) => {
-        this.baseBucketViewConfig.list?.push({ label: element.accountName, value: element.accountName });
-        this.targetBucketView.list?.push({ label: element.accountName, value: element.accountName });
+        //this.baseBucketViewConfig.list?.push({ label: element.accountName, value: element.accountName });
+        //this.targetBucketView.list?.push({ label: element.accountName, value: element.accountName });
       });
     }
     let urlname1: string = `${environment.web_propertyeapi_url}propertyinfo/clubranks`;
