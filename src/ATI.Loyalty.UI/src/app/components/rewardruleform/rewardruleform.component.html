@@ -63,7 +63,13 @@
           Reward Rule Start Date Time must be lesser than Reward Rule End Date Time.
         </div>
         <div class="row g-3 mt-2">
-          <label class="active-form-label control-label">Active Days</label>
+          <label class="active-form-label">
+            Active Days
+            <span class="asterisk">*</span>
+            <span class="info-icon active-tooltip-wrapper" data-tooltip="Days outside the rule period will be greyed out.">
+              <span class="material-icons" style="font-size: 16px;">info</span>
+            </span>
+          </label>
           <div class="error-msg" *ngIf="activationSchedule?.errors?.['noDayActive'] && activationSchedule?.touched">
             At least one active day must be selected.
           </div>
@@ -118,7 +124,12 @@
 
     <div class="overview-container mt-4">
       <div class="form-section" style="padding-top:10px;padding-bottom:10px">
-        <at-checkbox [disabled]="false" [label]="restrictLabel" [indeterminate]="false" (checkboxChange)="addBlackoutDays($event)"></at-checkbox>
+        <div style="display:flex">
+          <at-checkbox [disabled]="activationSchedule?.errors?.['noDayActive']" [label]="restrictLabel" [indeterminate]="false" (checkboxChange)="addBlackoutDays($event)"></at-checkbox>
+          <span *ngIf="isAddRestriction" class="info-icon restriction-tooltip-wrapper" data-tooltip="Calender dates which are not include in active days will be greyed out.">
+            <span style="margin-top: 14px; font-size: 16px;" class="material-icons">info</span>
+          </span>
+        </div>
         <div class="error-msg" *ngIf="isAddRestriction && atLeastOneRowVisible() && rewardRuleOverviewForm.get('rewardRuleRestrictions')?.errors?.['overlap']" style="margin-top: 10px;">
           There should not be Overlapping between Reward Rule Restriction Dates.
         </div>
@@ -196,7 +207,7 @@
             Restriction Start Date Time must be lesser than Restriction End Date Time.
           </div>
           <div class="error-msg" *ngIf="visibleRestrictionRows[0] && rewardRuleRestrictions.controls[0].errors?.['outOfRange'] && rewardRuleRestrictions.controls[0].touched">
-            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+            This date is outside the rule period.
           </div>
           <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[1]" [formGroupName]="1">
             <div class="col-md-2">
@@ -271,7 +282,7 @@
             Restriction Start Date Time must be lesser than Restriction End Date Time.
           </div>
           <div class="error-msg" *ngIf="visibleRestrictionRows[1] && rewardRuleRestrictions.controls[1].errors?.['outOfRange'] && rewardRuleRestrictions.controls[1].touched">
-            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+            This date is outside the rule period.
           </div>
           <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[2]" [formGroupName]="2">
             <div class="col-md-2">
@@ -346,7 +357,7 @@
             Restriction Start Date Time must be lesser than Restriction End Date Time.
           </div>
           <div class="error-msg" *ngIf="visibleRestrictionRows[2] && rewardRuleRestrictions.controls[2].errors?.['outOfRange'] && rewardRuleRestrictions.controls[2].touched">
-            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+            This date is outside the rule period.
           </div>
           <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[3]" [formGroupName]="3">
             <div class="col-md-2">
@@ -421,7 +432,7 @@
             Restriction Start Date Time must be lesser than Restriction End Date Time.
           </div>
           <div class="error-msg" *ngIf="visibleRestrictionRows[3] && rewardRuleRestrictions.controls[3].errors?.['outOfRange'] && rewardRuleRestrictions.controls[3].touched">
-            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+            This date is outside the rule period.
           </div>
           <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[4]" [formGroupName]="4">
             <div class="col-md-2">
@@ -496,7 +507,7 @@
             Restriction Start Date Time must be lesser than Restriction End Date Time.
           </div>
           <div class="error-msg" *ngIf="visibleRestrictionRows[4] && rewardRuleRestrictions.controls[4].errors?.['outOfRange'] && rewardRuleRestrictions.controls[4].touched">
-            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+            This date is outside the rule period.
           </div>
           <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[5]" [formGroupName]="5">
             <div class="col-md-2">
@@ -571,7 +582,7 @@
             Restriction Start Date Time must be lesser than Restriction End Date Time.
           </div>
           <div class="error-msg" *ngIf="visibleRestrictionRows[5] && rewardRuleRestrictions.controls[5].errors?.['outOfRange'] && rewardRuleRestrictions.controls[5].touched">
-            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+            This date is outside the rule period.
           </div>
           <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[6]" [formGroupName]="6">
             <div class="col-md-2">
@@ -646,7 +657,7 @@
             Restriction Start Date Time must be lesser than Restriction End Date Time.
           </div>
           <div class="error-msg" *ngIf="visibleRestrictionRows[6] && rewardRuleRestrictions.controls[6].errors?.['outOfRange'] && rewardRuleRestrictions.controls[6].touched">
-            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+            This date is outside the rule period.
           </div>
           <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[7]" [formGroupName]="7">
             <div class="col-md-2">
@@ -721,7 +732,7 @@
             Restriction Start Date Time must be lesser than Restriction End Date Time.
           </div>
           <div class="error-msg" *ngIf="visibleRestrictionRows[7] && rewardRuleRestrictions.controls[7].errors?.['outOfRange'] && rewardRuleRestrictions.controls[7].touched">
-            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+            This date is outside the rule period.
           </div>
           <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[8]" [formGroupName]="8">
             <div class="col-md-2">
@@ -796,7 +807,7 @@
             Restriction Start Date Time must be lesser than Restriction End Date Time.
           </div>
           <div class="error-msg" *ngIf="visibleRestrictionRows[8] && rewardRuleRestrictions.controls[8].errors?.['outOfRange'] && rewardRuleRestrictions.controls[8].touched">
-            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+            This date is outside the rule period.
           </div>
           <div class="row g-3 mt-2" *ngIf="visibleRestrictionRows[9]" [formGroupName]="9">
             <div class="col-md-2">
@@ -872,7 +883,7 @@
             Restriction Start Date Time must be lesser than Restriction End Date Time.
           </div>
           <div class="error-msg" *ngIf="visibleRestrictionRows[9] && rewardRuleRestrictions.controls[9].errors?.['outOfRange'] && rewardRuleRestrictions.controls[9].touched">
-            Restriction Start And End Date Time Range Should fall between Reward Rule Start And End Date Time Range.
+            This date is outside the rule period.
           </div>
         </div>
 
