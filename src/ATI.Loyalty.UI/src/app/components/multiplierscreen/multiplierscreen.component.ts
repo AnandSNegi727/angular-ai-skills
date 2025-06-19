@@ -61,6 +61,7 @@ export class MultiplierscreenComponent implements OnInit {
     disabled: false,
     showError: false,
     control: new FormControl(),
+    allowOnlyIntegers:true
   }
   maxBaseEarningConfig: IInputFieldConfig = {
     id: "inputField",
@@ -68,6 +69,7 @@ export class MultiplierscreenComponent implements OnInit {
     disabled: false,
     showError: false,
     control: new FormControl(),
+    allowOnlyIntegers:true
   }
   earningTimeframeConfig: IDropdownConfig = {
     suffixIcon: "at-down",
@@ -195,14 +197,17 @@ export class MultiplierscreenComponent implements OnInit {
   }
   private addValidationInTierCollection() {
     let tiers = this.getAllTiers()   
+    let tiercollectionControlData = this.rewardRuleMultiplierForm.get(RewardRuleConstant.TIERCOLLECTION) as FormArray;
     for (let index = 0; index < tiers.length; index++) {
       let inputConfignew: IInputFieldConfig = {
         id: "inputField" + index + "",
         size: "large",
         disabled: false,
         showError: false,
+        allowOnlyIntegers:true,        
         control: new FormControl(),
       }
+      inputConfignew.control = tiercollectionControlData.controls[index].get(RewardRuleConstant.MAXEARNINGCONTROL) as FormControl;
       const element = tiers[index];
       this.dynamicVariables[element] = inputConfignew;
     }
