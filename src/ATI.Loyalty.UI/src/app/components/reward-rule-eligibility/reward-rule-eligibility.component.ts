@@ -883,8 +883,7 @@ export class RewardRuleEligibilityComponent {
       next: (res: RewardRuleResponse) => {
         this.eligibilityDynamicForm.markAsPristine();
         this.eligibilityDynamicForm.markAsUntouched();
-        this.eligibilityDynamicForm.updateValueAndValidity();
-        (document.querySelector('#save-eligibility-snackbar-wrapper button') as HTMLElement).click();
+        this.eligibilityDynamicForm.updateValueAndValidity();        
         if (isFromCancelButton)
           this.router.navigate(['/rewardrulelist']);
         else if (isFromBackButton)

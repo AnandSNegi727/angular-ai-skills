@@ -33,6 +33,11 @@ export const RewardRuleConstant = {
     TIERCOLLECTION:'tiercollection',
     USERNAME:'UserName',
     DOMAINNAME:'Domain',
-    STRINGTYPE:'stringType'
-
+    STRINGTYPE:'stringType',
+    TIERNAMECONTROL:'tierName',
+    MULTIPLIERPOINTCONTROL:'multiplierpoint',
+    MAXBASEEARNINGCONTROL:'maxbaseearning',
+    EARNINGTIMEFRAMECONTROL:'earningtimeframe',
+    BASEBUCKETCONTROL:'basebucket',
+    TARGETBUCKETCONTROL:'targetbucket'
 }
