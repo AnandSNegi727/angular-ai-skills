@@ -1,8 +1,8 @@
-<div class="overview-page-container">
+<div class="multiplier-page-container">
   <h3 class="section-title">Rewards</h3>
   <form [formGroup]="rewardRuleMultiplierForm">
 
-    <div class="overview-container">
+    <div class="multiplier-container">
       <div class="form-section">
 
         <div class="row g-3">
@@ -51,10 +51,8 @@
             <at-dropdown [ngClass]="{'invalid-border-dd': rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0 
                                                           && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0
                                                           && rewardRuleMultiplierForm.get('earningtimeframe')?.touched &&  rewardRuleMultiplierForm.get('earningtimeframe')?.pristine
-                                                          }"
-              [config]="earningTimeframeConfig"></at-dropdown>
-            <div class="error-msg"
-              *ngIf="rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0 
+                                                          }" [config]="earningTimeframeConfig"></at-dropdown>
+            <div class="error-msg" *ngIf="rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0 
                       && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0
                       && rewardRuleMultiplierForm.get('earningtimeframe')?.touched &&  rewardRuleMultiplierForm.get('earningtimeframe')?.pristine
                      ">
@@ -86,27 +84,26 @@
               Target bucket is required
             </div>
           </div>
-        </div>   
+        </div>
 
 
 
 
 
         <div class="row g-3 mt-2">
-          <at-checkbox [disabled]="disabletierchlbox" [label]="tierCheckboxlabel" [checked]="isAddDayWiseSchedule"
+          <at-checkbox [disabled]="disabletierchlbox" [label]="tierCheckboxlabel" [checked]="isTierEnabled"
             [indeterminate]="false" (checkboxChange)="handleTierChecked($event)"></at-checkbox>
 
-          <div *ngIf="isAddDayWiseSchedule" class="day-wise-schedule" formArrayName="tiercollection">
+          <div *ngIf="isTierEnabled" class="day-wise-schedule" formArrayName="tiercollection">
             <div *ngFor="let schedule of tiercollection.controls; let i=index">
-              <div [formGroupName]="i" *ngIf="schedule.get('isActive')?.value && isAddDayWiseSchedule" class="mt-4">
-
+              <div [formGroupName]="i" *ngIf="isTierEnabled" class="mt-4">
                 <div class="scheduler-grid">
                   <div class="scheduler-item">
-                    <label class="scheduler-label">{{ schedule.get('day')?.value }}</label>
+                    <label class="scheduler-label">{{ schedule.get('tierName')?.value }}</label>
                   </div>
                   <div class="time-picker">
                     <label class="time-label">Max Earning</label>
-                    <at-input-field [config]="dynamicVariables[schedule.get('day')?.value]"></at-input-field>
+                    <at-input-field [config]="dynamicVariables[schedule.get('tierName')?.value]"></at-input-field>
                   </div>
                 </div>
               </div>
@@ -119,22 +116,22 @@
 </div>
 
 
-<div id="save-eligibility-snackbar-wrapper">
+<div id="save-multiplier-snackbar-wrapper">
   <at-snackbar [showOpenSnackbarButton]="true" [config]="snackbarConfig" style="visibility: hidden;"></at-snackbar>
 </div>
-<div id="error-eligibility-snackbar-wrapper">
+<div id="error-multiplier-snackbar-wrapper">
   <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
 </div>
 
 
-<div class="eligibility-fixed-buttons">
+<div class="multiplier-fixed-buttons">
   <div class="left-buttons">
     <at-button type="secondary" size="medium" (handleClick)="backFromEligibility()">Back</at-button>
   </div>
 
   <div class="right-buttons">
     <at-button type="secondary" size="medium" (handleClick)="cancelFromEligibility()">Cancel</at-button>
-    <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="onSubmit()">Save &
+    <at-button type="primary"  size="medium" (handleClick)="onSubmit()">Save &
       Next</at-button>
   </div>
 </div>
