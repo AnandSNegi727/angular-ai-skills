@@ -10,6 +10,7 @@ import { RewardRule } from '../../models/rewardrule';
   providers: [RewardRuleHelper],
 })
 export class RewardruleComponent {
+
   buildRulePermission: boolean;
   componentToShow: string = "rewardruleoverview";
   rewardRuleData: RewardRule = {} as RewardRule;
@@ -26,4 +27,14 @@ export class RewardruleComponent {
       this.rewardRuleData = value;
     }
   }
+
+
+  onSaveChildComponent123(compName: string, rewardyledata: RewardRule) {
+    if (compName === "eligibility") {
+      this.componentToShow = "multiplier";
+      this.rewardRuleData = rewardyledata;
+    }
+
+}
+
 }

@@ -125,21 +125,21 @@ export class RewardRuleHelper {
     skip<T>(array: T[], count: number): T[] {
         return array.slice(count);
     }
-    getDefaultSuccessSnabarConfig() {
+    getDefaultSuccessSnabarConfig(messageshow:string='Success Message',hideafterValue:number=1000) {
         let successSnackBar = {
             type: 'success',
-            message: 'Success Message',
+            message: messageshow,
             buttonText: '',
-            hideAfter: 1000
+            hideAfter: hideafterValue
         }
         return successSnackBar;
     }
-    getDefaultErrorSnabarConfig() {
+    getDefaultErrorSnabarConfig(messageshow:string='Error Message',hideafterValue:number=1000) {
         let errorSnackBar = {
             type: 'error',
             message: 'Error Message',
             buttonText: '',
-            hideAfter: 1000
+            hideAfter: hideafterValue
         }
         return errorSnackBar;
     }
@@ -174,5 +174,71 @@ export class RewardRuleHelper {
         }
 
         return ruleStatusWithPerm;
+    }
+
+    getDefaultCancelPopUpConfig() {
+        return {
+            crossIcon: true,
+            popupTitleIcon: "at-popup-danger",
+            title: "Are you sure you want to cancel?",
+            body: "All your progress will be lost.",
+            buttons: [
+                {
+                    label: "Yes",
+                    disabled: false,
+                    color: "primary",
+                    show: true,
+                    actionType: "cancel",
+                    id: "cancel",
+                    type: "primary",
+                    size: "medium"
+                }, {
+                    label: "Save as Draft",
+                    disabled: false,
+                    color: "primary",
+                    show: true,
+                    actionType: "saveasdraft",
+                    id: "saveasdraft",
+                    type: "primary",
+                    size: "medium"
+                }
+            ],
+            mobileButtonAlignment: "horizontal",
+            projectedContent: false,
+            popUpType: "Message"
+        }
+    }
+
+    getDefaultbackPopUpConfig() {
+        return {
+            crossIcon: true,
+            popupTitleIcon: "at-popup-danger",
+            title: "Save your changes?",
+            body: "Your changes will be lost if you don’t save them.",
+            buttons: [
+                {
+                    label: "Save",
+                    disabled: false,
+                    color: "primary",
+                    show: true,
+                    actionType: "save",
+                    id: "save",
+                    type: "primary",
+                    size: "medium"
+                }, {
+                    label: "Don't Save",
+                    disabled: false,
+                    color: "primary",
+                    show: true,
+                    actionType: "discard",
+                    id: "discard",
+                    type: "primary",
+                    size: "medium"
+                }
+            ],
+            mobileButtonAlignment: "horizontal",
+            projectedContent: false,
+            popUpType: "Message"
+        }
     }
 }
