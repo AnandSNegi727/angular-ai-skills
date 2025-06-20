@@ -9,10 +9,7 @@ export class ErrorhandlerService {
   constructor(private authService: AuthService) { }
   public handleError(error: HttpErrorResponse): void {
     let errorMsg = '';
-    if (error.status === 401) {
-      this.authService.signout();
-    }
-    else if (error.error instanceof ErrorEvent) {
+    if (error.error instanceof ErrorEvent) {
       // Client-side or network error
       console.error('An error occurred:', error.error.message);
     } else {
@@ -28,6 +25,7 @@ export class ErrorhandlerService {
     switch (error.status) {
       case 401:
         console.error('Authentication failed '+error.message);
+        this.authService.signout();
         break;
       case 403:
         console.error('Forbidden error '+error.message);

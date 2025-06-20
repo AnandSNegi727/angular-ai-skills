@@ -146,8 +146,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[0] && rewardRuleRestrictions.controls[0].get('restrictionStartDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[0] && rewardRuleRestrictions.controls[0].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[0].errors?.['outOfRange'] && visibleRestrictionRows[0] && rewardRuleRestrictions.controls[0].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2 ml-4">
@@ -168,8 +168,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[0] && rewardRuleRestrictions.controls[0].get('restrictionEndDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[0] && rewardRuleRestrictions.controls[0].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[0].errors?.['outOfRange'] && visibleRestrictionRows[0] && rewardRuleRestrictions.controls[0].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2">
@@ -221,8 +221,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[1] && rewardRuleRestrictions.controls[1].get('restrictionStartDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[1] && rewardRuleRestrictions.controls[1].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[1].errors?.['outOfRange'] && visibleRestrictionRows[1] && rewardRuleRestrictions.controls[1].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2 ml-4">
@@ -243,8 +243,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[1] && rewardRuleRestrictions.controls[1].get('restrictionEndDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[1] && rewardRuleRestrictions.controls[1].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[1].errors?.['outOfRange'] && visibleRestrictionRows[1] && rewardRuleRestrictions.controls[1].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2">
@@ -296,8 +296,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[2] && rewardRuleRestrictions.controls[2].get('restrictionStartDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[2] && rewardRuleRestrictions.controls[2].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[2].errors?.['outOfRange'] && visibleRestrictionRows[2] && rewardRuleRestrictions.controls[2].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2 ml-4">
@@ -318,8 +318,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[2] && rewardRuleRestrictions.controls[2].get('restrictionEndDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[2] && rewardRuleRestrictions.controls[2].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[2].errors?.['outOfRange'] && visibleRestrictionRows[2] && rewardRuleRestrictions.controls[2].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2">
@@ -371,8 +371,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[3] && rewardRuleRestrictions.controls[3].get('restrictionStartDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[3] && rewardRuleRestrictions.controls[3].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[2].errors?.['outOfRange'] && visibleRestrictionRows[3] && rewardRuleRestrictions.controls[3].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2 ml-4">
@@ -393,8 +393,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[3] && rewardRuleRestrictions.controls[3].get('restrictionEndDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[3] && rewardRuleRestrictions.controls[3].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[3].errors?.['outOfRange'] && visibleRestrictionRows[3] && rewardRuleRestrictions.controls[3].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2">
@@ -446,8 +446,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[4] && rewardRuleRestrictions.controls[4].get('restrictionStartDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[4] && rewardRuleRestrictions.controls[4].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[4].errors?.['outOfRange'] && visibleRestrictionRows[4] && rewardRuleRestrictions.controls[4].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2 ml-4">
@@ -468,8 +468,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[4] && rewardRuleRestrictions.controls[4].get('restrictionEndDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[4] && rewardRuleRestrictions.controls[4].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[4].errors?.['outOfRange'] && visibleRestrictionRows[4] && rewardRuleRestrictions.controls[4].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2">
@@ -521,8 +521,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[5] && rewardRuleRestrictions.controls[5].get('restrictionStartDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[5] && rewardRuleRestrictions.controls[5].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[5].errors?.['outOfRange'] && visibleRestrictionRows[5] && rewardRuleRestrictions.controls[5].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
+               This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2 ml-4">
@@ -543,8 +543,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[5] && rewardRuleRestrictions.controls[5].get('restrictionEndDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[5] && rewardRuleRestrictions.controls[5].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[5].errors?.['outOfRange'] && visibleRestrictionRows[5] && rewardRuleRestrictions.controls[5].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2">
@@ -596,8 +596,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[6] && rewardRuleRestrictions.controls[6].get('restrictionStartDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[6] && rewardRuleRestrictions.controls[6].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[6].errors?.['outOfRange'] && visibleRestrictionRows[6] && rewardRuleRestrictions.controls[6].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2 ml-4">
@@ -618,8 +618,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[6] && rewardRuleRestrictions.controls[6].get('restrictionEndDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[6] && rewardRuleRestrictions.controls[6].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[6].errors?.['outOfRange'] && visibleRestrictionRows[6] && rewardRuleRestrictions.controls[6].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2">
@@ -671,8 +671,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[7] && rewardRuleRestrictions.controls[7].get('restrictionStartDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[7] && rewardRuleRestrictions.controls[7].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[7].errors?.['outOfRange'] && visibleRestrictionRows[7] && rewardRuleRestrictions.controls[7].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2 ml-4">
@@ -693,8 +693,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[7] && rewardRuleRestrictions.controls[7].get('restrictionEndDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[7] && rewardRuleRestrictions.controls[7].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[7].errors?.['outOfRange'] && visibleRestrictionRows[7] && rewardRuleRestrictions.controls[7].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2">
@@ -746,8 +746,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[8] && rewardRuleRestrictions.controls[8].get('restrictionStartDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[8] && rewardRuleRestrictions.controls[8].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[8].errors?.['outOfRange'] && visibleRestrictionRows[8] && rewardRuleRestrictions.controls[8].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2 ml-4">
@@ -768,8 +768,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[8] && rewardRuleRestrictions.controls[8].get('restrictionEndDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[8] && rewardRuleRestrictions.controls[8].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[8].errors?.['outOfRange'] && visibleRestrictionRows[8] && rewardRuleRestrictions.controls[8].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2">
@@ -821,8 +821,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[9] && rewardRuleRestrictions.controls[9].get('restrictionStartDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[9] && rewardRuleRestrictions.controls[9].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[9].errors?.['outOfRange'] && visibleRestrictionRows[9] && rewardRuleRestrictions.controls[9].get('restrictionStartDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2 ml-4">
@@ -843,8 +843,8 @@
               <div class="error-msg" *ngIf="visibleRestrictionRows[9] && rewardRuleRestrictions.controls[9].get('restrictionEndDateTime')?.errors?.['invalidDate']">
                 Invalid Date
               </div>
-              <div class="error-msg" *ngIf="visibleRestrictionRows[9] && rewardRuleRestrictions.controls[9].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
-                Restriction allowed on active days only.
+              <div class="error-msg" *ngIf="!rewardRuleRestrictions.controls[9].errors?.['outOfRange'] && visibleRestrictionRows[9] && rewardRuleRestrictions.controls[9].get('restrictionEndDateTime')?.errors?.['restrictedDate']">
+                This date is falling out of selected active days.
               </div>
             </div>
             <div class="col-md-2">
