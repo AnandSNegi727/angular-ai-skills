@@ -1,14 +1,18 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { AuthService } from '@aristocrat/components/auth';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ErrorhandlerService {
-  constructor() { }
+  constructor(private authService: AuthService) { }
   public handleError(error: HttpErrorResponse): void {
     let errorMsg = '';
-    if (error.error instanceof ErrorEvent) {
+    if (error.status === 401) {
+      this.authService.signout();
+    }
+    else if (error.error instanceof ErrorEvent) {
       // Client-side or network error
       console.error('An error occurred:', error.error.message);
     } else {
