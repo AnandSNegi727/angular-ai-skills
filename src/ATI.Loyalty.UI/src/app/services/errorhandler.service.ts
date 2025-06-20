@@ -1,11 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { AuthService } from '@aristocrat/components/auth';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ErrorhandlerService {
-  constructor() { }
+  constructor(private authService: AuthService) { }
   public handleError(error: HttpErrorResponse): void {
     let errorMsg = '';
     if (error.error instanceof ErrorEvent) {
@@ -24,6 +25,7 @@ export class ErrorhandlerService {
     switch (error.status) {
       case 401:
         console.error('Authentication failed '+error.message);
+        this.authService.signout();
         break;
       case 403:
         console.error('Forbidden error '+error.message);

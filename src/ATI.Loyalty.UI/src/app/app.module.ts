@@ -77,7 +77,6 @@ import { RewardruleComponent } from './components/rewardrule/rewardrule.componen
 import { ATRadioButtonModule } from '@aristocrat/components/atoms/radio-button';
 import { PermissiondeniedComponent } from './components/permissiondenied/permissiondenied.component';
 import { MultiplierscreenComponent } from './components/multiplierscreen/multiplierscreen.component';
-
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
 }
@@ -165,7 +164,8 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     })],
   providers: [
     {provide: APP_INITIALIZER,useFactory: initializerFactory,
-      deps: [InitializerService],multi: true,},
+      deps: [InitializerService], multi: true,
+    },
     {provide: HTTP_INTERCEPTORS, useClass: HttpRequestInterceptor,multi:true},AuthService
   ],
   bootstrap: [AppComponent]
