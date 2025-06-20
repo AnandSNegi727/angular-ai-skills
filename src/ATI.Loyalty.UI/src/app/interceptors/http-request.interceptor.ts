@@ -46,7 +46,7 @@ export class HttpRequestInterceptor implements HttpInterceptor {
 
   private handleError(error: HttpErrorResponse) {
     if (error.status === 401) {
-      this.authService.signout(); // moved from AuthInterceptor
+      this.authService.signout();
     }
     this.errHandlerService.handleError(error);
   }
