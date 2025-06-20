@@ -31,7 +31,7 @@ export class HttpRequestInterceptor implements HttpInterceptor {
         });
 
         return next.handle(modifiedReqForNewAssets).pipe(catchError((error: HttpErrorResponse) => {
-          this.errHandlerService.handleError(error);
+          this.handleError(error);
           return throwError(() => error);
         }));
 
@@ -39,8 +39,15 @@ export class HttpRequestInterceptor implements HttpInterceptor {
     }
 
     return next.handle(modifiedReq).pipe(catchError((error: HttpErrorResponse) => {
-      this.errHandlerService.handleError(error);
+      this.handleError(error);
       return throwError(() => error);
     }));
+  }
+
+  private handleError(error: HttpErrorResponse) {
+    if (error.status === 401) {
+      this.authService.signout(); // moved from AuthInterceptor
+    }
+    this.errHandlerService.handleError(error);
   }
 }
