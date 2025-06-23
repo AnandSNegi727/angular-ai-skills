@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Authentication.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using UniMerge.Common;
@@ -203,11 +204,15 @@ namespace UniMerge.Controls
             {
                 using (new OverrideCursor(Cursors.Wait))
                 {
-                    string groupList;
+                    string groupList = string.Empty;
                     List<string> permissions = new List<string>();
                     bool isRestrictTransaction = false;
                     long defaultProperty = 0;
-                    loginSuccess = _serviceClient.AuthorizeUser(userId, password, domain, out groupList, out permissions, out defaultProperty, out isRestrictTransaction);
+                    List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos;
+
+                    GetAdGroups(userId, domain, ref groupList, out activeDirectoryGroupInfos);
+
+                    loginSuccess = _serviceClient.AuthorizeUser(userId, password, domain, out permissions, out defaultProperty, out isRestrictTransaction, activeDirectoryGroupInfos);
 
                     if (loginSuccess)
                     {
@@ -260,6 +265,51 @@ namespace UniMerge.Controls
                 _serviceClient.OverrideLogLoginResult(userId, UNIMERGE, FAILED, App.UserDefaultPropId, IpAddress);
                 MergeUtlity.ShowMessage(Constants.InvalidLogin);
             }
+        }
+
+        private void GetAdGroups(string userId, string domain, ref string groupList, out List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos)
+        {
+            activeDirectoryGroupInfos = null;
+            var adsHelper = _serviceClient.GetActiveDirectorySearcher(domain);
+            if (adsHelper != null)
+            {
+                activeDirectoryGroupInfos = GetUserGroups(adsHelper, userId);
+            }
+            else
+            {
+                _serviceClient.ErrorLog(SIGNIN_BUTTON_CLICK, UTCLLOGINPANEL, "Couldn't retrieve ADDomain info from database for domain: " + domain);
+                MergeUtlity.ShowMessage(Constants.InvalidLogin);
+                return;
+            }
+
+            if (activeDirectoryGroupInfos != null && activeDirectoryGroupInfos.Count > 0)
+            {
+                for (int i = 0; i < activeDirectoryGroupInfos.Count; i++)
+                {
+                    groupList += activeDirectoryGroupInfos[i].GroupName;
+                    groupList += ",";
+                }
+            }
+            else
+            {
+                _serviceClient.ErrorLog(SIGNIN_BUTTON_CLICK, UTCLLOGINPANEL, "No ADGroups found");
+            }
+        }
+
+        private List<ActiveDirectoryGroupInfo> GetUserGroups(IADSHelper adsHelper, string userId)
+        {
+            var groups = adsHelper.GetGroups(userId);
+            List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();
+            if (groups != null)
+            {
+                foreach (var usergroup in groups)
+                {
+                    ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
+                    activeDirectoryGroupInfos.Add(activeDirectoryGroupInfo);
+                }
+            }
+
+            return activeDirectoryGroupInfos;
         }
 
         /// <summary>
