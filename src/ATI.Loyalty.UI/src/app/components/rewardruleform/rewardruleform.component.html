@@ -127,7 +127,7 @@
         <div style="display:flex">
           <at-checkbox [disabled]="activationSchedule.errors?.['noDayActive']" [label]="restrictLabel" [indeterminate]="false" (checkboxChange)="addBlackoutDays($event)"></at-checkbox>
           <span *ngIf="isAddRestriction" class="info-icon restriction-tooltip-wrapper" data-tooltip="Dates falling out of selected active days and rule period will be greyed out.">
-            <span style="margin-top: 14px; font-size: 16px;" class="material-icons">info</span>
+            <span style="margin-top: 15px; font-size: 16px;" class="material-icons">info</span>
           </span>
         </div>
         <div class="error-msg" *ngIf="isAddRestriction && atLeastOneRowVisible() && rewardRuleOverviewForm.get('rewardRuleRestrictions')?.errors?.['overlap']" style="margin-top: 10px;">

@@ -322,7 +322,7 @@ input[type="time"] {
   color: #FFFFFF !important;
 }
 .at-dropdown .flex-alignment .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
-  padding: 8px 11px !important;
+  padding: 6px 11px !important;
 }
 .day-wise-schedule {
   margin-top: -15px;
@@ -641,8 +641,8 @@ input[type="time"] {
     border-radius: 6px;
     white-space: normal;
     word-wrap: break-word;
-    min-width: 120px;
-    max-width: 300px;
+    min-width: 180px;
+    max-width: 200px;
     text-align: center;
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -690,7 +690,7 @@ input[type="time"] {
     border-radius: 6px;
     white-space: normal;
     word-wrap: break-word;
-    min-width: 120px;
+    min-width: 300px;
     max-width: 300px;
     text-align: center;
     opacity: 0;
