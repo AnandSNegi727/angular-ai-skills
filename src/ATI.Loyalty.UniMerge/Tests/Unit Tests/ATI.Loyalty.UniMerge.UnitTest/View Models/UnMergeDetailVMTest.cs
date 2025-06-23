@@ -272,7 +272,7 @@ namespace UniMerge.UnitTest.View_Models
         public void Test_Exceute_Search__HasValue()
         {
             //Arrange
-            _unmergeDetailVM.StartDateFilter = DateTime.Now;
+            _unmergeDetailVM.StartDateFilter = DateTime.Now.AddHours(-1);
             _unmergeDetailVM.EndDateFilter = DateTime.Now.AddDays(1);
             _unmergeDetailVM.SelectedEndDate = DateTime.Now.ToString();
             _unmergeDetailVM.SelectedEndDate = DateTimeOffset.Now.ToString();
