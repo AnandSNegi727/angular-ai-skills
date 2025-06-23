@@ -167,13 +167,7 @@ namespace ATI.Loyalty.UniMergeService.Business.Foreign_Enrollment
         {
             get
             {
-                if (_publisher == null)
-                {
-                    if (UnityContainer.Unity.IsRegistered<IOutboundMessagePublisher>())
-                    {
-                        _publisher = UnityContainer.Unity.Resolve<IOutboundMessagePublisher>();
-                    }
-                }
+                _publisher ??= UnityContainer.Unity.Resolve<IOutboundMessagePublisher>();
                 return _publisher;
             }
         }
