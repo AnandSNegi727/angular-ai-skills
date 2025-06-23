@@ -36,7 +36,7 @@ export class RewardRuleListComponent implements OnInit {
   highlight: boolean = true;
   selectdata: any[] = [];
   inactiveStatusDetail: any = {
-    actionName: 'Inactive',
+    actionName: RewardRuleConstant.MAKEINACTIVE,
     actionDisabled: false
   }
   draftStatusDetail: any = {
@@ -104,8 +104,8 @@ export class RewardRuleListComponent implements OnInit {
         this.searchBarConfig = this.rewardruleHelper.getDefaultSearbarConfig();
         this.configdropdown = this.rewardruleHelper.getDefaultDropDownConfig();
         this.paginationConfig = this.rewardruleHelper.getDefaultPaginationConfig();
-        this.snackbarConfig = this.rewardruleHelper.getDefaultSuccessSnabarConfig();
-        this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig();
+        this.snackbarConfig = this.rewardruleHelper.getDefaultSuccessSnabarConfig(RewardRuleConstant.REWARDRULESTATUSUPDATED,4000);
+        this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE,0);
         this.getRewardRules();
       }
     }

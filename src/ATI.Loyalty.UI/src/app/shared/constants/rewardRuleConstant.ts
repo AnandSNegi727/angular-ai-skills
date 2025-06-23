@@ -20,7 +20,7 @@ export const RewardRuleConstant = {
     MAKEINACTIVE: 'Make Inactive',
     MAKEACTIVE: 'Make Active',
     SENDFORAPPROVAL: 'Send for Approval',
-    GENERICERRORMESSAGE: 'Something went wrong, please check logs',
+    GENERICERRORMESSAGE: 'Something went wrong.',
     RULESTATUSCOLFIELD: 'ruleStatus',
     RULESTARTDATETIMECOLFIELD: 'startDateTime',
     BULKACTIONTOOLTIPSHOWALLFILTER: 'Not Available Due To Show All filter',
@@ -39,5 +39,6 @@ export const RewardRuleConstant = {
     MAXBASEEARNINGCONTROL:'maxbaseearning',
     EARNINGTIMEFRAMECONTROL:'earningtimeframe',
     BASEBUCKETCONTROL:'basebucket',
-    TARGETBUCKETCONTROL:'targetbucket'
+    TARGETBUCKETCONTROL:'targetbucket',
+  REWARDRULESTATUSUPDATED:'Reward Rule Status Updated.'
 }

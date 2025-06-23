@@ -137,7 +137,7 @@ export class RewardRuleHelper {
     getDefaultErrorSnabarConfig(messageshow:string='Error Message',hideafterValue:number=1000) {
         let errorSnackBar = {
             type: 'error',
-            message: 'Error Message',
+            message: messageshow,
             buttonText: '',
             hideAfter: hideafterValue
         }
