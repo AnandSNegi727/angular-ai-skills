@@ -142,7 +142,7 @@ input[type="radio"] {
 }
 
 .select2-container {
-    /* width: 100% !important;*/
+     width: 100% !important;
 }
 
 .scroll-x {
