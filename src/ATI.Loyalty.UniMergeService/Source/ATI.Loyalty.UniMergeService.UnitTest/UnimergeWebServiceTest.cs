@@ -1211,11 +1211,11 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             List<string> permissions = null;
             bool isRestrictTransaction = false;
             long defaultProperty = 0;
-            _uniMergeServiceDAL.Setup(x => x.AuthorizeUser(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), out groupList, out permissions, out defaultProperty, out isRestrictTransaction, It.IsAny<string>())).Returns(true);
+            _uniMergeServiceDAL.Setup(x => x.AuthorizeUser(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), out permissions, out defaultProperty, out isRestrictTransaction, It.IsAny<string>(), It.IsAny<List<ActiveDirectoryGroupInfo>>())).Returns(true);
             var httpContext = new Mock<HttpContext>();
             httpContext.Setup(x => x.Connection.RemoteIpAddress).Returns(new IPAddress(16885952));
             //Act
-            bool authorizeUser = unimergeWebService.AuthorizeUser(string.Empty, string.Empty, string.Empty, out groupList, out permissions, out defaultProperty, out isRestrictTransaction, httpContext.Object);
+            bool authorizeUser = unimergeWebService.AuthorizeUser(string.Empty, string.Empty, string.Empty,  out permissions, out defaultProperty, out isRestrictTransaction, new List<ActiveDirectoryGroupInfo>(), httpContext.Object);
 
             //Assert
             Assert.IsNotNull(authorizeUser);
@@ -1235,11 +1235,11 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             long defaultProperty = 0;
             var httpContext = new Mock<HttpContext>();
             httpContext.Setup(x => x.Connection.RemoteIpAddress).Returns(new IPAddress(16885952));
-            _uniMergeServiceDAL.Setup(x => x.AuthorizeUser(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), out groupList, out permissions, out defaultProperty, out isRestrictTransaction, It.IsAny<string>())).Throws(new Exception());
+            _uniMergeServiceDAL.Setup(x => x.AuthorizeUser(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), out permissions, out defaultProperty, out isRestrictTransaction, It.IsAny<string>(), It.IsAny<List<ActiveDirectoryGroupInfo>>())).Throws(new Exception());
 
 
             //Act
-            bool authorizeUser = unimergeWebService.AuthorizeUser(string.Empty, string.Empty, string.Empty, out groupList, out permissions, out defaultProperty, out isRestrictTransaction, httpContext.Object);
+            bool authorizeUser = unimergeWebService.AuthorizeUser(string.Empty, string.Empty, string.Empty, out permissions, out defaultProperty, out isRestrictTransaction, new List<ActiveDirectoryGroupInfo>(), httpContext.Object);
 
             //Assert
             Assert.IsNotNull(authorizeUser);

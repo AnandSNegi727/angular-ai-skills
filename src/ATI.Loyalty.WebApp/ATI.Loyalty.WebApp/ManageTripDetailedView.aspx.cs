@@ -349,7 +349,7 @@ namespace ATI.Loyalty.WebApp
                 ddlDateRange.Items.Clear();
                 if (periodAttributes != null && periodAttributes.Count != 0)
                 {
-                    periodAttributes = periodAttributes.ExcludeDateRange(new List<string> { AppConstants.LTD });
+                    periodAttributes = periodAttributes.ExcludeDateRange(new List<string> { AppConstants.LTD,AppConstants.Custom });
                     ddlDateRange.DataSource = periodAttributes.OrderBy(p => p.TripPeriodAttributeDisplayName);
                     ddlDateRange.DataTextField = "TripPeriodAttributeDisplayName";
                     ddlDateRange.DataValueField = "TripPeriodAttributeID";

@@ -273,6 +273,88 @@ namespace UniMerge.UnitTest.View_Models
             //Assert
             Assert.IsNotNull(_mergeHistorySessionVM.MergeHistoryRecords);
         }
+
+        /// <summary>
+        /// Tests the exceute search when start date has no value.
+        /// </summary>
+        [TestMethod]
+        public void Test_Exceute_Search_WhenStartDateNotSent_HasValue()
+        {
+            //Arrange
+            _mergeHistorySessionVM.MergeOperationTypeFilter = MergeOperationType.All;
+            _mergeHistorySessionVM.Users = new ObservableCollection<CheckedListVM>();
+            CheckedListVM users = new CheckedListVM("oladmin");
+
+            _unimergeWebService.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DataTable>(), It.IsAny<int>(), out totalRecords, It.IsAny<long>(), It.IsAny<long>())).Returns(new List<MergeEnquiryHistory> { new MergeEnquiryHistory { MassMergeId = 10, Status = TEST } });
+            //Act
+            _mergeHistorySessionVM.SearchCommand.Execute(null);
+            //Assert
+            Assert.IsNotNull(_mergeHistorySessionVM.MergeHistoryRecords);
+        }
+
+        /// <summary>
+        /// Tests the exceute search when start date and enddate both have value.
+        /// </summary>
+        [TestMethod]
+        public void Test_Exceute_Search_WhenInvalidEndDate_HasValue()
+        {
+            //Arrange
+            _mergeHistorySessionVM.StartDateFilter = DateTime.Now;
+            _mergeHistorySessionVM.EndDateFilter = DateTime.Now;
+            _mergeHistorySessionVM.MergeOperationTypeFilter = MergeOperationType.All;
+            _mergeHistorySessionVM.Users = new ObservableCollection<CheckedListVM>();
+            CheckedListVM users = new CheckedListVM("oladmin");
+            var mockMergeUtility = new Mock<MergeUtlity>();
+            _unimergeWebService.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DataTable>(), It.IsAny<int>(), out totalRecords, It.IsAny<long>(), It.IsAny<long>())).Returns(new List<MergeEnquiryHistory> { new MergeEnquiryHistory { MassMergeId = 10, Status = TEST } });
+            //Act
+            _mergeHistorySessionVM.SearchCommand.Execute(null);
+            //Assert
+            Assert.IsNotNull(_mergeHistorySessionVM.MergeHistoryRecords);
+        }
+
+        /// <summary>
+        /// Tests the exceute search when start date and enddate both have value.
+        /// </summary>
+        [TestMethod]
+        public void Test_Exceute_Search_WhenUsersList_HasValue()
+        {
+            //Arrange
+            _mergeHistorySessionVM.StartDateFilter = DateTime.Now;
+            _mergeHistorySessionVM.EndDateFilter = DateTime.Now;
+            _mergeHistorySessionVM.MergeOperationTypeFilter = MergeOperationType.All;
+            _mergeHistorySessionVM.Users = new ObservableCollection<CheckedListVM>();
+            CheckedListVM users = new CheckedListVM("oladmin");
+            _mergeHistorySessionVM.Users.Add(users);
+            var mockMergeUtility = new Mock<MergeUtlity>();
+            _unimergeWebService.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DataTable>(), It.IsAny<int>(), out totalRecords, It.IsAny<long>(), It.IsAny<long>())).Returns(new List<MergeEnquiryHistory> { new MergeEnquiryHistory { MassMergeId = 10, Status = TEST } });
+            //Act
+            _mergeHistorySessionVM.SearchCommand.Execute(null);
+            //Assert
+            Assert.IsNotNull(_mergeHistorySessionVM.MergeHistoryRecords);
+        }
+
+        /// <summary>
+        /// Tests the exceute search when start date and enddate both have value.
+        /// </summary>
+        [TestMethod]
+        public void Test_Exceute_Search_WhenUsersListIsChecked_HasValue()
+        {
+            //Arrange
+            _mergeHistorySessionVM.StartDateFilter = DateTime.Now;
+            _mergeHistorySessionVM.EndDateFilter = DateTime.Now;
+            _mergeHistorySessionVM.MergeOperationTypeFilter = MergeOperationType.All;
+            _mergeHistorySessionVM.Users = new ObservableCollection<CheckedListVM>();
+            CheckedListVM users = new CheckedListVM("oladmin");
+            users.IsChecked = true;
+            _mergeHistorySessionVM.Users.Add(users);
+            var mockMergeUtility = new Mock<MergeUtlity>();
+            _unimergeWebService.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DataTable>(), It.IsAny<int>(), out totalRecords, It.IsAny<long>(), It.IsAny<long>())).Returns(new List<MergeEnquiryHistory> { new MergeEnquiryHistory { MassMergeId = 10, Status = TEST } });
+            //Act
+            _mergeHistorySessionVM.SearchCommand.Execute(null);
+            //Assert
+            Assert.IsNotNull(_mergeHistorySessionVM.MergeHistoryRecords);
+        }
+
         /// <summary>
         /// Tests the exceute search when get merge session history throws error.
         /// </summary>

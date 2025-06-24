@@ -25,6 +25,8 @@ using ATI.Loyalty.Models.BO.Flag;
 using ATI.Loyalty.Common.Data2.DAL.Abstractions;
 using Microsoft.AspNetCore.Http;
 using Ati.Buckets.Models.BO.Transactions;
+using ATI.Loyalty.Common.Authentication.Factory;
+using ATI.Loyalty.Common.Data2.Helper;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -1150,21 +1152,22 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         /// <param name="password">The password.</param>
         /// <param name="domain">The domain.</param>
         /// <param name="groupList">The group list.</param>
-        /// <param name="permissions"></param>
-        /// <param name="defaultProperty"></param>
-        /// <param name="isRestrictTransaction"></param>
+        /// <param name="permissions">permissions</param>
+        /// <param name="defaultProperty">defaultProperty</param>
+        /// <param name="isRestrictTransaction">isRestrictTransaction</param>
+        /// <param name="activeDirectoryGroupInfos">activeDirectoryGroupInfos</param>
+        /// <param name="httpContext"></param>
         /// <returns></returns>
-        public bool AuthorizeUser(string userId, string password, string domain, out string groupList, out List<string> permissions, out long defaultProperty, out bool isRestrictTransaction, [CoreWCF.Injected] HttpContext httpContext)
+        public bool AuthorizeUser(string userId, string password, string domain, out List<string> permissions, out long defaultProperty, out bool isRestrictTransaction, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos, [CoreWCF.Injected] HttpContext httpContext)
         {
             _logger.Info("UniMergeWebService - AuthorizeUser - Start");            
             permissions = new List<string>();
             defaultProperty = 0;
             isRestrictTransaction = false;
-            bool result = false;
-            groupList = null;
+            bool result = false;            
             try
             {
-                result = _uniMergeServiceDAL.AuthorizeUser(userId, password, domain, out groupList, out permissions, out defaultProperty, out isRestrictTransaction, GetClientIp(httpContext));
+                result = _uniMergeServiceDAL.AuthorizeUser(userId, password, domain, out permissions, out defaultProperty, out isRestrictTransaction, GetClientIp(httpContext), activeDirectoryGroupInfos);
                 ApplicationVariables.UserDefaultProperty = defaultProperty;
                 if (result)
                 {
@@ -1182,10 +1185,34 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
                 _logger.Error(ex.ToString());
             }
 
-            _logger.Log(string.Format("AuthorizeUser Response result = {0}, GroupList = {1}", result, groupList));
+            _logger.Log(string.Format("AuthorizeUser Response result = {0}", result));
             _logger.Info("UniMergeWebService - AuthorizeUser - End");
 
             return result;
+        }
+
+        /// <summary>
+        /// Return ADHelper object
+        /// </summary>
+        /// <param name="domain"></param>
+        /// <returns></returns>
+        public ADSHelper GetActiveDirectorySearcher(string domain)
+        {
+            _logger.Info("UniMergeWebService - GetActiveDirectorySearcher - Start");
+            ADSHelper adsHelper = null;
+            string connectionString = ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>().DbConnectionString;
+            try
+            {
+                ADSHelperFactory adsHelperFactory = new ADSHelperFactory(connectionString);
+                PermissionListFactory permissionsFactory = new PermissionListFactory(connectionString);
+                adsHelper = (ADSHelper)adsHelperFactory.Create(domain);
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex.ToString());
+            }
+            _logger.Info("UniMergeWebService - GetActiveDirectorySearcher - End");
+            return adsHelper;
         }
 
         /// <summary>
@@ -1214,7 +1241,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             catch (Exception ex)
             {
                 _logger.Error(ex.ToString());
-            }
+            }            
             return clientIp;
         }
 
@@ -2442,7 +2469,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             _logger.Info("UniMergeWebService - GetValidPlayer - End");
 
             return result;
-        }
+        }       
         #endregion
     }
 }

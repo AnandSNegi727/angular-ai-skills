@@ -18,6 +18,14 @@
 
             SetMultiselectDropdown();
         });
+
+        $('#dvFromDate').show();
+        $('#dvToDate').show();
+        var selectedText = $("#ddldbTripsDateRange option:selected").text();
+        if (selectedText != 'Custom') {
+            $('#dvFromDate').hide();
+            $('#dvToDate').hide();
+        }
     });
 
     function RenderMultiSelectDropDownRating() {
@@ -57,10 +65,19 @@
 
     function ShowWaitAnimation() {
         document.getElementById("pageSpinner").style.display = "block";
+
+        var selectedText = $("#ddldbTripsDateRange option:selected").text();
+
+        if (selectedText != 'Custom') {
+            $('#dvFromDate').hide();
+            $('#dvToDate').hide();
+        }
     }
 
     function DdldbTripsDateRange_OnChange() {
         $('#dvTripPeriod').hide();
+        $('#dvFromDate').hide();
+        $('#dvToDate').hide();
 
         var selectedText = $("#ddldbTripsDateRange option:selected").text();
 
@@ -70,6 +87,10 @@
                 case 'Last Month':
                 case 'Last Trip':
                     $('#dvTripPeriod').show();
+                    break;
+                case 'Custom':
+                    $('#dvFromDate').show();
+                    $('#dvToDate').show();
                     break;
                 default:
                     break;
@@ -84,7 +105,7 @@
         }
         else if (selectedText == "Last Month") {
             $("#txtTripPeriodValue").attr("maxlength", "2");
-            $("#txtTripPeriodValue").attr("placeholder", "Range 1-60");
+            $("#txtTripPeriodValue").attr("placeholder", "Range 1-18");
         }
         else if (selectedText == "Last Trip") {
             $("#txtTripPeriodValue").attr("placeholder", "Range 1-999");
@@ -92,6 +113,7 @@
 
         $('#txtTripPeriodValue').val('');
         $('#lblMessage').val('');
+        document.getElementById("lblMessage").innerHTML = '';
     }
 </script>
 
@@ -140,12 +162,33 @@
                                 <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm txtTripPeriodValue" MaxLength="3" />
                             </div>
 
-                            <div class="col-3 col-md-3">
+                            <div class="col col-md" id="dvFromDate" runat="server">
+                                <span><%= Localize("From_Date")%></span>
+                                <div class="input-group date datePicker" id="FrmDate" data-target-input="nearest">
+                                    <asp:TextBox ID="txtFromDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" onpaste="return false;" MaxLength="10" AutoPostBack="false" data-target="#FrmDate" />
+                                    <div class="input-group-append" data-target="#FrmDate" data-toggle="datetimepicker">
+                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md" id="dvToDate" runat="server">
+                                <span><%= Localize("To_Date")%></span>
+                                <div class="input-group date datePicker" id="ToDate" data-target-input="nearest">
+                                    <asp:TextBox ID="txtToDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" onpaste="return false;" MaxLength="10" AutoPostBack="false" data-target="#ToDate" />
+                                    <div class="input-group-append" data-target="#ToDate" data-toggle="datetimepicker">
+                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-2 col-md-2">
                                 <span><%= Localize("RATING_TYPE") %></span>
                                 <asp:ListBox ID="ddlTripRatingType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
 
-                            <div class="col-3 col-md-3">
+                            <div class="col-2 col-md-2">
                                 <span><%= Localize("PROPERTY") %></span>
                                 <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
@@ -264,7 +307,8 @@
 
                                         <%else if (buckets.BucketCategory.Equals("Points", StringComparison.InvariantCultureIgnoreCase))
                                             {%>
-                                        <% if (buckets.PointEarned !=0) { %>
+                                        <% if (buckets.PointEarned != 0)
+                                            { %>
 
                                         <%if (buckets.PointEarned < 0)
                                             {%>
@@ -380,7 +424,7 @@
                                 <%}
                                     else
                                     {  %>
-                                <div class="row form-group">
+                                <div id="divNoTripDataHistory" runat="server" visible="true" class="row form-group">
                                     <div class="col-12 col-md-12 text-center">
                                         <span class="error"><%= Localize("NO_TRIP_DATA") %></span>
                                     </div>
@@ -580,7 +624,7 @@
                                                     {%>
 
                                                 <% if (buckets.PointEarned != 0)
-                                                {%>
+                                                    {%>
                                                 <% if (buckets.PointEarned < 0)
                                                     { %>
                                                 <div class="row">
@@ -794,7 +838,7 @@
                                 <%} %>
                                 <% else
                                     {%>
-                                <div class="row form-group">
+                                <div id="divNoTripData" runat="server" visible="true" class="row form-group">
                                     <div class="col-12 col-md-12 text-center">
                                         <span class="error"><%= Localize("NO_TRIP_DATA") %></span>
                                     </div>

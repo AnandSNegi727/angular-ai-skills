@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data;
 using System.Windows;
+using System.ComponentModel;
 
 namespace UniMerge.UnitTest.View_Models
 {
@@ -256,6 +257,29 @@ namespace UniMerge.UnitTest.View_Models
             _unimergeWebService.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DataTable>(), It.IsAny<int>(), out totalRecords, It.IsAny<long>(), It.IsAny<long>())).Returns(new List<MergeEnquiryHistory> { new MergeEnquiryHistory { MassMergeId = 10, Status = TEST, UserName ="oladmin" } });
             _unmergeDetailVM.Users = new ObservableCollection<CheckedListVM>();
             CheckedListVM users = new CheckedListVM("oladmin");
+            _unmergeDetailVM.Users.Add(users);
+            App.CurrentUserId = "oladmin";
+            //Act
+            _unmergeDetailVM.SearchCommand.Execute(null);
+            //Assert
+            Assert.IsNotNull(_unmergeDetailVM.MergeHistoryRecords);
+        }
+
+        /// <summary>
+        /// Tests the exceute search when start date has value.
+        /// </summary>
+        [TestMethod]
+        public void Test_Exceute_Search__HasValue()
+        {
+            //Arrange
+            _unmergeDetailVM.StartDateFilter = DateTime.Now.AddHours(-1);
+            _unmergeDetailVM.EndDateFilter = DateTime.Now.AddDays(1);
+            _unmergeDetailVM.SelectedEndDate = DateTime.Now.ToString();
+            _unmergeDetailVM.SelectedEndDate = DateTimeOffset.Now.ToString();
+            _unimergeWebService.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DataTable>(), It.IsAny<int>(), out totalRecords, It.IsAny<long>(), It.IsAny<long>())).Returns(new List<MergeEnquiryHistory> { new MergeEnquiryHistory { MassMergeId = 10, Status = TEST, UserName = "oladmin" } });
+            _unmergeDetailVM.Users = new ObservableCollection<CheckedListVM>();
+            CheckedListVM users = new CheckedListVM("oladmin");
+            users.IsChecked = true;
             _unmergeDetailVM.Users.Add(users);
             App.CurrentUserId = "oladmin";
             //Act

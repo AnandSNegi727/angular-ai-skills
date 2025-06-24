@@ -397,6 +397,7 @@
     <Compile Include="Manager\ExpenseRevenueManagerTest.cs" />
     <Compile Include="Manager\UserSessionManagerTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReportFilterHelper\ApiCommandExecuterTests.cs" />
     <Compile Include="Utitlity\CardReaderTest.cs" />
     <Compile Include="Utitlity\ConversionHelperTest.cs" />
     <Compile Include="Utitlity\CurrencyHelperTest.cs" />
