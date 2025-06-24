@@ -141,6 +141,24 @@ namespace UniMerge.UnitTest
             _unimergeWebService.Verify(x => x.GetAllActiveTransactions(It.IsAny<int>(), It.IsAny<long?>(), It.IsAny<char?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>()), Times.Once);
             _unimergeWebService.Verify(x => x.ErrorLog(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
         }
+
+        [TestMethod]
+        public void TestProcessRetryAllWhenStatusIsSuccessWithRetry()
+        {
+            //Arrange
+            _unimergeWebService.Setup(x => x.GetAllActiveTransactions(It.IsAny<int>(), It.IsAny<long?>(), It.IsAny<char?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>())).Returns(new List<MergeTransactionDetail> {
+            { new MergeTransactionDetail { Status = "Success" } },
+            { new MergeTransactionDetail { Status = "Failed" } },
+            { new MergeTransactionDetail { Status = "InProgress" } }});
+            App.ConfigValues = new ConfigInfo();
+            App.ConfigValues.MaximumManualRetryCount = 0;
+            //Act
+            _mergeActionDetailVM.RetryAllCommand.Execute(null);
+            //Assert
+            _unimergeWebService.Verify(x => x.GetAllActiveTransactions(It.IsAny<int>(), It.IsAny<long?>(), It.IsAny<char?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>()), Times.Once);
+            _unimergeWebService.Verify(x => x.ErrorLog(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+        }
+
         /// <summary>
         /// Tests the process retry all when status is failed.
         /// </summary>

@@ -15,7 +15,8 @@
     <PackageReference Include="ATI.Loyalty.Models" Version="4.0.0-2" />	
 	<PackageReference Include="ATI.Loyalty.API.Common" Version="4.0.0-2" />	
 	<PackageReference Include="ATI.Loyalty.Shared" Version="4.0.0-2" />	
-	<PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="1.0.0-30-Daily" />
+	<PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="6.0.0-2" />	
+	<PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
   </ItemGroup>
 
   <ItemGroup>       

@@ -35,9 +35,9 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         #region Private Variables
         private MergeTransactionDetail _data;
         private ITransactionStatusUpdater _transactionUpdater;
-        private IUniMergeServiceDAL _uniMergeServiceDAL = null;
+        private IUniMergeServiceDAL _uniMergeServiceDAL;
         private IConfig _objCondigDAL;
-        private ILogger _logger = null;
+        private ILogger _logger;
         private IOutboundMessagePublisher _publisher;
         private int _deliveryTotalPlayerMOD;
         private int _deliveryTotalPropertyMOD;       
