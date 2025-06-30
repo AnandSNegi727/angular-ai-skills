@@ -86,7 +86,8 @@ export class RewardRuleHelper {
         return defaultDropDownConfig;
     }
     getDefaultPaginationConfig(): IPaginationConfig {
-        let defaultDropDownConfig: IPaginationConfig = {
+      let defaultDropDownConfig: IPaginationConfig = {
+        paginationPlacement: 'bottom',
             previousButtonDisabled: false,
             nextButtonDisabled: false,
             totalResults: RewardRuleConstant.DEFAULTTOPVALUE,

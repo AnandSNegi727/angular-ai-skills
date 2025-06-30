@@ -30,6 +30,8 @@ export class RewardruleformComponent implements OnInit {
     message: "Something went wrong.",
     buttonText: "",
     hideAfter: 4000,
+    horizontalPosition: "center",
+    verticalPosition: "top"
   };
   propertyProfiles: Observable<PropertySingle[]>;
   weekdaysBetween: string[];
@@ -50,12 +52,12 @@ export class RewardruleformComponent implements OnInit {
   originalProperties: any[];
   dropdownConfig: IDropdownConfig = {
     suffixIcon: "at-down",
-    showSelectAll: true,
-    showSearchInput:true,
     placeholder: "Select Properties",
     dropdownControl: new FormControl(),
     multiple: true,
     showSearch: true,
+    showSelectAll: true,
+    showSearchInput: true,
     valueSelector: {
       viewValue: "label",
       value: "value"
@@ -454,8 +456,6 @@ export class RewardruleformComponent implements OnInit {
 
   getCorprops(value: IDropdownEvent) {
     this.rewardRuleOverviewForm.get('corprop')?.setValue(value?.data?.value);
-    this.rewardRuleOverviewForm.get('corprop')?.markAsDirty();
-    this.rewardRuleOverviewForm.get('corprop')?.markAsTouched();
   }
 
   selectAll(event: any) {
@@ -591,8 +591,8 @@ export class RewardruleformComponent implements OnInit {
 
   setValidatorForRestrictionStartEndTime(control: FormControl) {
     control?.setValidators([this.restrictionStartAndEndDateRangeValidator.bind(this), this.dateWithinParentRange.bind(this)]);
-    control?.get('restrictionStartDateTime')?.setValidators([Validators.required, this.validDateValidator, this.dateFilterValidator(this.dateFilter)]);
-    control?.get('restrictionEndDateTime')?.setValidators([Validators.required, this.validDateValidator, this.dateFilterValidator(this.dateFilter)]);
+    control?.get('restrictionStartDateTime')?.setValidators([Validators.required, this.validDateValidator]);
+    control?.get('restrictionEndDateTime')?.setValidators([Validators.required, this.validDateValidator]);
     control?.get('restrictionStartTime')?.setValidators(Validators.required);
     control?.get('restrictionEndTime')?.setValidators(Validators.required);
   }
@@ -634,7 +634,7 @@ export class RewardruleformComponent implements OnInit {
   onDateChange(value: any, index: number, controlName: string) {
     const control = this.rewardRuleRestrictions.at(index).get(controlName);
     if (control) {
-      control.setValue(value);
+      control.setValue(value?.value);
       control.markAsTouched();
     }
   }
@@ -683,7 +683,7 @@ export class RewardruleformComponent implements OnInit {
     this.propertyProfiles.forEach(x => {
       x.forEach(y => {
         if (y.propertyProfile.propertyName != "Loyalty Universe")
-            this.dropdownConfig.list?.push({ label: y.propertyProfile.propertyName, value: y.propertyProfile.propertyName });
+          this.dropdownConfig.list?.push({ label: y.propertyProfile.propertyName, value: y.propertyProfile.propertyName });
       })
     })
     this.originalProperties = this.dropdownConfig.list ?? [];
@@ -827,7 +827,6 @@ export class RewardruleformComponent implements OnInit {
       const end = new Date(endDate);
       const startDt = new Date(start.getFullYear(), start.getMonth(), start.getDate());
       const endDt = new Date(end.getFullYear(), end.getMonth(), end.getDate());
-
       const daysInRange = new Set<number>();
 
       for (let d = new Date(startDt); d <= endDt; d.setDate(d.getDate() + 1)) {
@@ -879,17 +878,6 @@ export class RewardruleformComponent implements OnInit {
       return true;
   }
 
-  getCalendarConfig() {
-    var calenderDateFilterConfig: CombinedDateFilter = {
-      weekDays: this.getActiveDays(),
-      range: {
-        fromDate: this.rewardRuleOverviewForm.get('rewardRuleStartDate')?.value,
-        toDate: this.rewardRuleOverviewForm.get('rewardRuleEndDate')?.value
-      }
-    }
-    return calenderDateFilterConfig;
-  }
-
   getActiveDays(): number[] {
     var activeDays: number[] = [];
     this.activationSchedule.controls.forEach(x => {
@@ -919,25 +907,6 @@ export class RewardruleformComponent implements OnInit {
       return null;
     };
   }
-
-
-  dateFilter = (date: Date | null): boolean => {
-    if (!date || !this.getCalendarConfig()) return true;
-
-    const { range, weekDays, months, years } = this.getCalendarConfig();
-
-    if (range) {
-      const from = new Date(range.fromDate.setHours(0, 0, 0, 0));
-      const to = new Date(range.toDate.setHours(23, 59, 59, 999));
-      if (date < from || date > to) return false;
-    }
-
-    if (weekDays && !weekDays.includes(date.getDay())) return false;
-    if (months && !months.includes(date.getMonth())) return false;
-    if (years && !years.includes(date.getFullYear())) return false;
-
-    return true;
-  };
 
   overviewCancelConfirmation(value: any) {
     switch (value?.Action) {
@@ -975,4 +944,34 @@ export class RewardruleformComponent implements OnInit {
         break;
     }
   }
+
+  getCalendarConfig() {
+    var calenderDateFilterConfig: CombinedDateFilter = {
+      weekDays: this.getActiveDays(),
+      range: {
+        fromDate: this.rewardRuleOverviewForm.get('rewardRuleStartDate')?.value,
+        toDate: this.rewardRuleOverviewForm.get('rewardRuleEndDate')?.value
+      }
+    }
+    return calenderDateFilterConfig;
+  }
+
+
+  dateFilter = (date: Date | null): boolean => {
+    if (!date || !this.getCalendarConfig()) return true;
+
+    const { range, weekDays, months, years } = this.getCalendarConfig();
+
+    if (range) {
+      const from = new Date(range.fromDate.setHours(0, 0, 0, 0));
+      const to = new Date(range.toDate.setHours(23, 59, 59, 999));
+      if (date < from || date > to) return false;
+    }
+
+    if (weekDays && !weekDays.includes(date.getDay())) return false;
+    if (months && !months.includes(date.getMonth())) return false;
+    if (years && !years.includes(date.getFullYear())) return false;
+
+    return true;
+  };
 }

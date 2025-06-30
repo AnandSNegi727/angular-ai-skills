@@ -1,22 +1,16 @@
-* {
-  box-sizing: border-box;
-  font-style: normal;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-}
-
 .eligibility-page-container {
-  max-height: 100vh;
-  overflow-y: scroll;
-  padding-bottom: 160px;
+  position: relative;
+  height: calc(100vh - 160px);
+  overflow-y: auto;
   scrollbar-width: none;
 }
+
   .eligibility-page-container::-webkit-scrollbar {
-    display: none;
+    width: 0;
+    background: transparent;
   }
 
-
   .eligibility-page-container .section-title {
-    margin-top: 33px;
     color: #37474F;
     font-weight: 600;
     font-size: 19px;
@@ -25,27 +19,96 @@
 
   .eligibility-page-container .section-title1 {
     color: #37474F;
+    padding: 0px 0px 8px 12px;
     font-weight: 600;
     font-size: 16px;
     line-height: 24px;
-    color:#37474F!important;
-
+    color: #37474F !important;
   }
 
-.eligibility-container1 {
-  width:20%;
-  min-height: 100vh;
-  background: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  .eligibility-page-container .eligibility-container1 {
+    width: 20%;
+    min-height: 100vh;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .eligibility-page-container .eligibility-container2 {
+    width: 80%;
+    min-height: 100vh;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .eligibility-page-container .at-checkbox .mat-mdc-checkbox {
+    right: 0px !important;
+  }
+
+  .eligibility-page-container .form-section {
+    padding: 7px;
+  }
+
+  .eligibility-page-container .customlabel {
+    color: #78909C !important;
+    font-family: Plus Jakarta Sans !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    padding-left: 11px !important;
+    letter-spacing: 0px !important;
+    line-height: 100% !important
+  }
+
+  .eligibility-page-container .form-label {
+    font-size: 13px;
+    font-weight: 400;
+    color: #546E7A;
+    font-family: Plus Jakarta Sans;
+    white-space: nowrap;
+    display: block;
+    margin-bottom: 8px;
+    letter-spacing: 0px;
+  }
+
+  .eligibility-page-container .control-label:after {
+    content: "*";
+    color: red;
+    margin-left: 3px;
+  }
+
+.eligibility-container2 .mat-datepicker-toggle button {
+  cursor: default !important;
+  pointer-events: none !important;
 }
 
-.eligibility-container2 {
-  width:80%;
-  min-height: 100vh;
-  background: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  .eligibility-container2 .mat-datepicker-toggle button svg {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+  }
+
+.eligibility-container2 .mat-datepicker-toggle {
+  pointer-events: none !important;
+}
+
+.eligibility-container2 .delete-icon-button button {
+  pointer-events: none !important;
+}
+
+.eligibility-container2 .delete-icon-button img {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+.eligibility-container2 .error-msg {
+  font-size: 13px;
+  color: #EF0000;
+  font-weight: 400;
+  margin-top: -17px;
+  margin-bottom: 10px;
+  font-family: Plus Jakarta Sans !important;
+  line-height: 100% !important;
+  letter-spacing: 0px;
 }
 
 .eligibility-fixed-buttons {
@@ -69,11 +132,7 @@
 .left-buttons {
   display: flex;
   gap: 8px;
-  margin-left:59px;
-}
-
-.eligibility-page-container .form-section {
-  padding: 16px;
+  margin-left: 59px;
 }
 
 .eligibility-fixed-buttons .outline-cancel-button .btn-medium {
@@ -101,352 +160,3 @@
   .eligibility-fixed-buttons .outline-save-button .btn-medium:hover {
     background-color: #5577FF;
   }
-.eligibility-container1 .mat-mdc-form-field {
-  min-height: 34px !important;
-  max-height: 34px !important;
-  height: 34px !important;
-  width: 100% !important;
-  border-radius: 6px !important;
-  border: 1px solid #B0BEC5 !important;
-  background: #ECEFF1 !important;
-}
-.eligibility-container1 .mat-mdc-form-field-has-icon-prefix .mat-mdc-text-field-wrapper {
-  height: 34px !important;
-  width:100% !important;
-}
-.eligibility-container1 .mat-mdc-form-field.searchbar-medium .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex {
-  margin-top: 0px !important;
-}
-.eligibility-container1 .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
-  padding-left: 1px !important;
-}
-.eligibility-container1 .mat-mdc-form-field .mat-mdc-input-element:not(:placeholder-shown) {
-  height: auto;
-  padding-left: 1px !important;
-  margin-top: 7px !important;
-}
-.eligibility-container1 .mat-mdc-form-field.searchbar-medium .mat-mdc-text-field-wrapper {
-  padding: 0px !important;
-  padding-top: 8px !important;
-  padding-left: 10px !important;
-}
-
-.eligibility-container1 .checklist-group {
-  overflow: hidden !important;
-  margin-left:-11px !important;
-  margin-top:-15px !important;
-}
-
-.eligibility-container1 .checklist-group-item {
-  padding: 0px !important;
-  border: none !important;
-}
-.eligibility-container1 .mdc-checkbox .mdc-checkbox__native-control:enabled:not(:checked):not(:indeterminate):not([data-indeterminate=true]) ~ .mdc-checkbox__background {
-  border-color: #CFD8DC !important;
-  width:24px !important;
-  height:24px !important;
-  border-radius:4px !important;
-}
-.eligibility-container1 .mat-mdc-checkbox label {
-  font-size: 13px !important;
-  font-size: 16px;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-  font-weight: 400 !important;
-  color: #37474F !important;
-  padding-top:7px !important;
-}
-.eligibility-container1 .mat-mdc-checkbox:hover .mdc-checkbox__ripple,
-.eligibility-container1 .mat-mdc-checkbox:hover .mat-ripple,
-.eligibility-container1 .mat-mdc-checkbox .mat-mdc-checkbox-ripple {
-  display: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-.eligibility-container1 .mat-mdc-checkbox .mat-mdc-checkbox-ripple,
-.eligibility-container1 .mat-mdc-checkbox .mdc-checkbox__ripple {
-  display: none !important;
-}
-.eligibility-container1 .mat-mdc-checkbox .mdc-checkbox__background {
-  width: 24px !important;
-  height: 24px !important;
-  border: 1px solid #CFD8DC !important;
-  border-radius:4px !important;
-}
-.eligibility-container1 .mdc-checkbox .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background, .mdc-checkbox .mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background, .mdc-checkbox .mdc-checkbox__native-control[data-indeterminate=true]:enabled ~ .mdc-checkbox__background {
-  background-color: #5577FF !important;
-}
-.eligibility-container1 .mdc-checkbox .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background .mdc-checkbox__checkmark {
-  color: #FFFFFF !important;
-  padding: 4px !important;
-}
-.eligibility-container2 .at-radio-button[_ngcontent-ng-c66278014] .mdc-label {
-  color: #37474F !important;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-  font-size: 13px !important;
-  font-weight:400 !important;
-  padding-top:5px !important;
-}
-.customlabel {
-  color: #78909C !important;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-  font-size: 16px !important;
-  font-weight: 400 !important;
-  padding-left: 11px;
-}
-.eligibility-container2 .mat-mdc-form-field {
-  width: 100% !important;
-  height: 40px !important;
-}
-
-.eligibility-container2 .form-label {
-  font-size: 13px !important;
-  font-weight: 400 !important;
-  color: #546E7A !important;
-  display: block !important;
-}
-.eligibility-container2 .mat-mdc-form-field-icon-suffix > .mat-icon {
-  margin-bottom: 15px !important;
-}
-.eligibility-container2 .mdc-notched-outline {
-  opacity: unset !important
-}
-
-.eligibility-container2 .mat-mdc-form-field.mat-focused {
-  border: 1px solid #B0BEC5 !important;
-}
-.eligibility-container2 .at-inputfield .flex-alignment .mat-mdc-form-field {
-  height: 40px !important;
-  width: 100% !important;
-  background: #ECEFF1 !important;
-  border-radius: 8px !important;
-  border: 1px solid #B0BEC5 !important;
-}
-
-.eligibility-container2 .at-dropdown .flex-alignment .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
-  padding: 7px 11px !important;
-}
-.eligibility-container2 .mat-mdc-form-field .mat-mdc-text-field-wrapper {
-  height: 40px !important;
-}
-.eligibility-container1 .at-checkbox .mat-mdc-checkbox {
-  right: 10px !important;
-}
-.eligibility-container1 .at-checkbox[_ngcontent-ng-c1381775737] .mdc-form-field {
-  gap: 4px !important;
-}
-
-.validation-message {
-  display: block;
-  height: 20px;
-  font-size: 13px;
-  color: red;
-  margin-top: -5px;
-}
-.invalid-border .mat-mdc-form-field .mdc-notched-outline__leading {
-  border-radius: 8px 0 0 8px !important;
-  border-width: 1px !important;
-  border-color: #f44336 !important;
-}
-.age-wrapper at-input-field {
-  width: 100%;
-}
-
-  .age-wrapper at-input-field:first-child {
-    margin-right: 8px;
-  }
-#ate-discard.btn-medium {
-  background-color: transparent !important;
-  border: 1px solid #5577FF;
-  color: #5577FF !important;
-  font-weight: 600;
-  font-size: 16px;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-}
-
-  #ate-discard.btn-medium:hover {
-    background-color: rgba(33, 150, 243, 0.1);
-  }
-
-#ate-saveasdraft.btn-medium {
-  background-color: transparent !important;
-  border: 1px solid #5577FF;
-  color: #5577FF !important;
-  font-weight: 600;
-  font-size: 16px;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-}
-
-  #ate-saveasdraft.btn-medium:hover {
-    background-color: rgba(33, 150, 243, 0.1);
-  }
-
-#ate-cancel.btn-medium {
-  background-color: #5577FF !important;
-  border: 1px solid #5577FF;
-  color: #FFFFFF !important;
-  font-weight: 600;
-  font-size: 16px;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-}
-
-  #ate-cancel.btn-medium:hover {
-    background-color: #5577FF;
-  }
-
-#ate-save.btn-medium {
-  background-color: #5577FF !important;
-  border: 1px solid #5577FF;
-  color: #FFFFFF !important;
-  font-weight: 600;
-  font-size: 16px;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-}
-
-  #ate-save.btn-medium:hover {
-    background-color: #5577FF;
-  }
-
-.control-label:after {
-  content: "*";
-  color: red;
-  margin-left: 3px;
-}
-
-
-.eligibility-container2 .at-inputfield .mat-mdc-form-field.input-formfield-large .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex {
-  height: 40px !important;
-}
-
-.eligibility-container2 [_nghost-ng-c1345053476] .at-inputfield[_ngcontent-ng-c1345053476] .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex, [_nghost-ng-c1345053476] .at-inputfield[_ngcontent-ng-c1345053476] .mat-mdc-form-field.white-background .mat-mdc-form-field-flex {
-  border-radius: 8px !important;
-  border: 1px solid #B0BEC5 !important;
-  background: #ECEFF1 !important;
-}
-
-
-.eligibility-container2 .invalid-border .at-inputfield[_ngcontent-ng-c1345053476] .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex, [_nghost-ng-c1345053476] .at-inputfield[_ngcontent-ng-c1345053476] .mat-mdc-form-field.white-background .mat-mdc-form-field-flex {
-  border-radius: 8px !important;
-  border: 1px solid #f44336 !important;
-  background: #ECEFF1 !important;
-}
-
-.eligibility-container2 [_nghost-ng-c1345053476] .at-inputfield[_ngcontent-ng-c1345053476] .mat-mdc-form-field.input-formfield-large .mat-mdc-form-field-infix .mat-mdc-input-element.input-text-large {
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-  font-style: normal !important;
-  font-size: 16px !important;
-  font-weight: 400 !important;
-  color: #37474F !important;
-  margin-left: -17px !important;
-}
-
-.eligibility-container2 .invalid-border .at-inputfield .flex-alignment .mat-mdc-form-field {
-  height: 40px !important;
-  width: 100% !important;
-  background: #ECEFF1 !important;
-  border-radius: 8px !important;
-  border: 1px solid #f44336 !important;
-}
-
-.eligibility-container2 at-input-field .invalid-border .at-inputfield .mat-mdc-form-field.mat-focused {
-  outline: none !important;
-  border: none !important;
-}
-
-.eligibility-container2 at-input-field .at-inputfield .mat-mdc-form-field.mat-focused {
-  outline: none !important;
-  border: none !important;
-}
-
-.eligibility-container2 .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
-  padding-bottom: 0px !important;
-  padding-top: 7px !important;
-}
-
-
-.eligibility-container2 .invalid-border .mat-mdc-form-field.mat-focused {
-  border: 1px solid #f44336 !important;
-}
-
-.eligibility-container2 .mat-mdc-form-field[_ngcontent-ng-c944072874] {
-  height: 40px !important;
-  width: 100% !important;
-  min-width:100% !important;
-}
-.eligibility-container1 .mat-mdc-form-field.searchbar-medium .mat-mdc-form-field-icon-suffix .mat-icon {
-  padding: 15px !important;
-  padding-bottom: 17px !important;
-}
-.eligibility-container2 .mat-mdc-form-field[_ngcontent-ng-c719446463] {
-  height: 40px !important;
-  min-width:100% !important;
-}
-
-.eligibility-container2 .delete-icon-button button {
-  pointer-events: none !important;
-}
-
-.eligibility-container2 .delete-icon-button img {
-  pointer-events: auto !important;
-  cursor: pointer !important;
-}
-.eligibility-container1 .mat-mdc-form-field-has-icon-prefix .mat-mdc-text-field-wrapper {
-  min-width: 100% !important;
-}
-.eligibility-container1 .mat-mdc-form-field.searchbar-medium .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
-  padding-top: 0px !important;
-}
-.eligibility-container1 .input-text-medium[_ngcontent-ng-c2519602956] {
-  font-size: 13px !important;
-  font-weight: 400 !important;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-}
-
-.eligibility-container2 [_nghost-ng-c1345053476] .at-inputfield[_ngcontent-ng-c1345053476] .mat-mdc-form-field .mat-mdc-form-field-infix {
-  min-height: auto;
-  order: 2;
-  padding: 0 16px !important;
-  padding-top: 4px !important;
-  display: flex;
-  align-items: center;
-}
-
-.eligibility-container2 .mat-mdc-icon-button .mat-mdc-button-persistent-ripple {
-  display: none !important;
-}
-
-.eligibility-container2 .mat-datepicker-toggle .mat-mdc-icon-button svg {
-  color: var(--grey-c500) !important;
-  margin-top: -5px !important;
-  margin-bottom: 3px !important;
-}
-
-
-.eligibility-container2 .mat-datepicker-toggle button {
-  cursor: default !important;
-  pointer-events: none !important;
-}
-
-  .eligibility-container2 .mat-datepicker-toggle button svg {
-    cursor: pointer !important;
-    pointer-events: auto !important;
-  }
-
-.eligibility-container2 .mat-datepicker-toggle {
-  pointer-events: none !important;
-}
-
-.custom-panel:not(.pagination) .mat-mdc-option .mdc-list-item__primary-text {
-  font-size: 16px !important;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-  font-weight: 400 !important;
-  color: #37474F !important;
-  font-style: normal !important;
-}
-.eligibility-container1 .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
-  height: auto;
-  margin-top: -4px !important;
-}
-.eligibility-container2 .mat-mdc-form-field[_ngcontent-ng-c2319618771] {
-  height: 40px !important;
-  min-width: 100% !important;
-}

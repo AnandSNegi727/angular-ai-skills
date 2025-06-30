@@ -4,111 +4,99 @@
 
     <div class="multiplier-container">
       <div class="form-section">
-
-        <div class="row g-3">
-          <div class="col-md-4">
-            <label
-              style="font-family: 'Plus Jakarta Sans';font-weight: 600; font-size: 16px; line-height: 100%; vertical-align: middle;">Reward
-              Type</label>
-          </div>
+        <div class="row">
+          <div class="section-title1">Reward Type</div>
         </div>
-
-        <div class="row g-3">
-          <div class="col-md-6" style="padding-left: 1px;">
-            <at-radio-button [selectedOption]="selectedRadioOption" [options]="customOptions"
-              (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
-          </div>
+        <div class="row" style="margin-left:-25px">
+          <at-radio-button id="custom-radio-button" [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
         </div>
-
-
-        <div class="row g-3 mt-2">
-          <div class="col-md-4">
-            <label class="form-label control-label" style="margin-bottom:11px">Multiplier Points</label>
-            <at-input-field (handleKey)="AllowOnlyNumeric($event,'multiplierpoint')" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('multiplierpoint')?.touched && (rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required') 
-                    || rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength'))}"
-              [config]="multiplierPointConfig"></at-input-field>
+        <div class="row">
+          <div class="column">
+            <label class="form-label control-label">Multiplier Points</label>
+            <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,'multiplierpoint')" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('multiplierpoint')?.touched && (rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required')
+            || rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength'))}"
+                            [config]="multiplierPointConfig"></at-input-field>
             <div class="error-msg"
-              *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required')">
+                 *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required')">
               Multiplier Points is required
             </div>
             <div class="error-msg"
-              *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength')">
+                 *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength')">
               Multiplier Points exceeds the maximum allowed length of {{multiplierMaxLength}} digits.
             </div>
           </div>
-          <div class="col-md-4 dd-wrapper">
-            <label class="form-label" style="margin-bottom:11px">Max Base Earning</label>
-            <at-input-field (handleKey)="AllowOnlyNumeric($event,'maxbaseearning')" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('maxbaseearning')?.touched && (rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('required') 
-                    || rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('maxlength'))}"
-              [config]="maxBaseEarningConfig"></at-input-field>
+          <div class="column">
+            <label class="form-label">Max Base Earning</label>
+            <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,'maxbaseearning')" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('maxbaseearning')?.touched && (rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('required')
+          || rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('maxlength'))}"
+                            [config]="maxBaseEarningConfig"></at-input-field>
             <div class="error-msg"
-              *ngIf="rewardRuleMultiplierForm.get('maxbaseearning')?.touched && rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('maxlength')">
+                 *ngIf="rewardRuleMultiplierForm.get('maxbaseearning')?.touched && rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('maxlength')">
               Max Base Earning the maximum allowed length of {{multiplierMaxLength}} digits.
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="column">
             <label class="form-label">Earning Timeframe</label>
-            <at-dropdown [ngClass]="{'invalid-border-dd': rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0 
-                                                          && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0}" 
-                                                          [config]="earningTimeframeConfig"></at-dropdown>
-            <div class="error-msg" *ngIf="rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0 
-                      && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0">
+            <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0
+                                                 && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0}"
+                         [config]="earningTimeframeConfig"></at-dropdown>
+            <div class="error-msg" *ngIf="rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0
+             && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0">
               Earning Timeframe is required.
             </div>
           </div>
         </div>
-
-
-
-        <div class="row g-3 mt-2">
-          <div class="col-md-4">
+        <div class="row">
+          <div class="column">
             <label class="form-label control-label">Base Bucket</label>
-            <at-dropdown [ngClass]="{'invalid-border-dd': rewardRuleMultiplierForm.get('basebucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('basebucket')?.dirty 
+            <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('basebucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('basebucket')?.dirty
                     || rewardRuleMultiplierForm.get('basebucket')?.touched)}" [config]="baseBucketViewConfig"
-              (handleEvents)="handleBaseBucketViewEvent($event)"></at-dropdown>
+                         (handleEvents)="handleBaseBucketViewEvent($event)"></at-dropdown>
             <div class="error-msg"
-              *ngIf="rewardRuleMultiplierForm.get('basebucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('basebucket')?.dirty || rewardRuleMultiplierForm.get('basebucket')?.touched)">
+                 *ngIf="rewardRuleMultiplierForm.get('basebucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('basebucket')?.dirty || rewardRuleMultiplierForm.get('basebucket')?.touched)">
               Base bucket is required
             </div>
+
           </div>
-          <div class="col-md-4">
+          <div class="column">
             <label class="form-label control-label">Target Bucket</label>
-            <at-dropdown [ngClass]="{'invalid-border-dd': rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('targetbucket')?.dirty 
+            <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('targetbucket')?.dirty
                     || rewardRuleMultiplierForm.get('targetbucket')?.touched)}"
-              [config]="targetBucketView"></at-dropdown>
+                         [config]="targetBucketView"></at-dropdown>
             <div class="error-msg"
-              *ngIf="rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('targetbucket')?.dirty || rewardRuleMultiplierForm.get('targetbucket')?.touched)">
+                 *ngIf="rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('targetbucket')?.dirty || rewardRuleMultiplierForm.get('targetbucket')?.touched)">
               Target bucket is required
             </div>
           </div>
+          <div class="column">
+
+          </div>
         </div>
+        <div class="row">
+            <at-checkbox [disabled]="disabletierchlbox" [label]="tierCheckboxlabel" [checked]="isTierEnabled"
+                         [indeterminate]="false" (checkboxChange)="handleTierChecked($event)"></at-checkbox>
 
-        <div class="row g-3 mt-2">
-          <at-checkbox [disabled]="disabletierchlbox" [label]="tierCheckboxlabel" [checked]="isTierEnabled"
-            [indeterminate]="false" (checkboxChange)="handleTierChecked($event)"></at-checkbox>
-
-          <div *ngIf="isTierEnabled" class="day-wise-schedule" formArrayName="tiercollection">
-            <div *ngFor="let schedule of tiercollection.controls; let i=index">
-              <div [formGroupName]="i" *ngIf="isTierEnabled" class="mt-4">
-                <div class="scheduler-grid">
-                  <div class="scheduler-item">
-                    <label class="scheduler-label">{{ schedule.get('tierName')?.value }}</label>
-                  </div>
-                  <div class="time-picker">
-                    <label class="time-label">Max Earning</label>
-                    <at-input-field (handleKey)="AllowOnlyNumericInMaxEarning($event,schedule)" 
-                    [config]="dynamicVariables[schedule.get('tierName')?.value]"></at-input-field>
+            <div *ngIf="isTierEnabled" class="day-wise-schedule" formArrayName="tiercollection">
+              <div *ngFor="let schedule of tiercollection.controls; let i=index">
+                <div [formGroupName]="i" *ngIf="isTierEnabled" class="mt-4">
+                  <div class="scheduler-grid">
+                    <div class="scheduler-item">
+                      <label class="scheduler-label">{{ schedule.get('tierName')?.value }}</label>
+                    </div>
+                    <div class="time-picker">
+                      <label class="time-label">Max Earning</label>
+                      <at-input-field (handleKey)="AllowOnlyNumericInMaxEarning($event,schedule)"
+                                      [config]="dynamicVariables[schedule.get('tierName')?.value]"></at-input-field>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
         </div>
       </div>
     </div>
   </form>
 </div>
-
 
 <div id="save-multiplier-snackbar-wrapper">
   <at-snackbar [showOpenSnackbarButton]="true" [config]="snackbarConfig" style="visibility: hidden;"></at-snackbar>
@@ -116,24 +104,19 @@
 <div id="error-multiplier-snackbar-wrapper">
   <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
 </div>
-
-
 <div class="multiplier-fixed-buttons">
   <div class="left-buttons">
-    <at-button type="secondary" size="medium" (handleClick)="backFromEligibility()">Back</at-button>
+    <at-button type="secondary" class="outline-cancel-button" size="medium" (handleClick)="backFromEligibility()">Back</at-button>
   </div>
 
   <div class="right-buttons">
-    <at-button type="secondary" size="medium" (handleClick)="cancelFromEligibility()">Cancel</at-button>
-    <at-button type="primary"  size="medium" (handleClick)="onSubmit()">Save &
-      Next</at-button>
+    <at-button type="secondary" class="outline-cancel-button" size="medium" (handleClick)="cancelFromEligibility()">Cancel</at-button>
+    <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="onSubmit()">Save & Next</at-button>
   </div>
 </div>
 <div id="multiplier-cancel-button-modal">
-  <at-modal-dialog style="visibility: hidden;" [popUpConfig]="cancelPopupModelConfig"
-    (handlePopUpEvent)="cancelConfirmation($event)"></at-modal-dialog>
+  <at-modal-dialog [popUpConfig]="cancelPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="cancelConfirmation($event)"></at-modal-dialog>
 </div>
 <div id="multiplier-back-button-modal">
-  <at-modal-dialog style="visibility: hidden;" [popUpConfig]="backPopupModelConfig"
-    (handlePopUpEvent)="backConfirmation($event)"></at-modal-dialog>
+  <at-modal-dialog [popUpConfig]="backPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="backConfirmation($event)"></at-modal-dialog>
 </div>

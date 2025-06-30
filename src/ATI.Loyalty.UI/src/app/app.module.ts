@@ -67,7 +67,6 @@ import { ATDatePickerModule } from '@aristocrat/components/atoms/date-picker';
 import { ATCheckboxModule } from '@aristocrat/components/atoms/checkbox';
 import { ATTableModule } from '@aristocrat/components/molecules/table';
 import { ATLabelModule } from '@aristocrat/components/atoms/label';
-import { InputTextareaModule } from 'primeng/inputtextarea';
 import { RewardruleformComponent } from './components/rewardruleform/rewardruleform.component';
 
 import { ATPaginationModule } from '@aristocrat/components/molecules/pagination';
@@ -125,7 +124,6 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     MatFormFieldModule,
     MatSelectModule,
     BrowserAnimationsModule,
-    InputTextareaModule,
     MatCardModule
     ,MatToolbarModule,
     MatRadioModule,
