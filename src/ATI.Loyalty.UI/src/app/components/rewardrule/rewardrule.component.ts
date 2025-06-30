@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { Configuiconstant } from '../../shared/constants/Configuiconstant';
-import { RewardRule } from '../../models/rewardrule';
+import { Reward, RewardRule } from '../../models/rewardrule';
 
 @Component({
   selector: 'app-rewardrule',
@@ -29,7 +29,7 @@ export class RewardruleComponent {
   }
 
 
-  onSaveChildComponent123(compName: string, rewardyledata: RewardRule) {
+  onSaveChildEligibility(compName: string, rewardyledata: RewardRule) {
     if (compName === "eligibility") {
       this.componentToShow = "multiplier";
       this.rewardRuleData = rewardyledata;

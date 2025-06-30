@@ -24,7 +24,7 @@
         <div class="row g-3 mt-2">
           <div class="col-md-4">
             <label class="form-label control-label" style="margin-bottom:11px">Multiplier Points</label>
-            <at-input-field [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('multiplierpoint')?.touched && (rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required') 
+            <at-input-field (handleKey)="AllowOnlyNumeric($event,'multiplierpoint')" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('multiplierpoint')?.touched && (rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required') 
                     || rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength'))}"
               [config]="multiplierPointConfig"></at-input-field>
             <div class="error-msg"
@@ -38,7 +38,7 @@
           </div>
           <div class="col-md-4 dd-wrapper">
             <label class="form-label" style="margin-bottom:11px">Max Base Earning</label>
-            <at-input-field [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('maxbaseearning')?.touched && (rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('required') 
+            <at-input-field (handleKey)="AllowOnlyNumeric($event,'maxbaseearning')" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('maxbaseearning')?.touched && (rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('required') 
                     || rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('maxlength'))}"
               [config]="maxBaseEarningConfig"></at-input-field>
             <div class="error-msg"
@@ -49,13 +49,10 @@
           <div class="col-md-4">
             <label class="form-label">Earning Timeframe</label>
             <at-dropdown [ngClass]="{'invalid-border-dd': rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0 
-                                                          && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0
-                                                          && rewardRuleMultiplierForm.get('earningtimeframe')?.touched &&  rewardRuleMultiplierForm.get('earningtimeframe')?.pristine
-                                                          }" [config]="earningTimeframeConfig"></at-dropdown>
+                                                          && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0}" 
+                                                          [config]="earningTimeframeConfig"></at-dropdown>
             <div class="error-msg" *ngIf="rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0 
-                      && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0
-                      && rewardRuleMultiplierForm.get('earningtimeframe')?.touched &&  rewardRuleMultiplierForm.get('earningtimeframe')?.pristine
-                     ">
+                      && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0">
               Earning Timeframe is required.
             </div>
           </div>
@@ -86,10 +83,6 @@
           </div>
         </div>
 
-
-
-
-
         <div class="row g-3 mt-2">
           <at-checkbox [disabled]="disabletierchlbox" [label]="tierCheckboxlabel" [checked]="isTierEnabled"
             [indeterminate]="false" (checkboxChange)="handleTierChecked($event)"></at-checkbox>
@@ -103,7 +96,8 @@
                   </div>
                   <div class="time-picker">
                     <label class="time-label">Max Earning</label>
-                    <at-input-field [config]="dynamicVariables[schedule.get('tierName')?.value]"></at-input-field>
+                    <at-input-field (handleKey)="AllowOnlyNumericInMaxEarning($event,schedule)" 
+                    [config]="dynamicVariables[schedule.get('tierName')?.value]"></at-input-field>
                   </div>
                 </div>
               </div>

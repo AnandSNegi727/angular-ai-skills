@@ -1,7 +1,7 @@
 <app-rewardruleform [hidden]="componentToShow !== 'rewardruleoverview'" (saveOverview)="onSaveChildComponent('rewardruleoverview',$event)"></app-rewardruleform>
 <app-reward-rule-eligibility [hidden]="componentToShow !== 'eligibility'" [rewardRuleData]="rewardRuleData" 
 (backEligibility)="componentToShow = 'rewardruleoverview'"
-(saveOverview)="onSaveChildComponent123('eligibility',$event)"
+(saveOverview)="onSaveChildEligibility('eligibility',$event)"
 ></app-reward-rule-eligibility>
 
 

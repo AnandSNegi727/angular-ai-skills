@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { ISearchBarConfig } from '@aristocrat/components/atoms/search-bar';
-import { CategoryDetail, PlayerEligibility, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
+import { CategoryDetail, PlayerEligibility, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
@@ -874,6 +874,7 @@ export class RewardRuleEligibilityComponent {
     playerEligibilityObj.meetsAllConditions = this.selectedRadioOption == 'AND' ? true : false;
     playerEligibilityObj.playerEligibilityCriterias = data;
     rewardRuleObj.playerEligibility = playerEligibilityObj;
+    rewardRuleObj.reward={} as Reward;
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
       catchError((error) => {
