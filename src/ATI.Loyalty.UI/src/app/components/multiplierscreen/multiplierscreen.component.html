@@ -7,10 +7,10 @@
         <div class="row">
           <div class="section-title1">Reward Type</div>
         </div>
-        <div class="row" style="margin-left:-25px">
+        <div class="row" style="margin-left:-20px">
           <at-radio-button id="custom-radio-button" [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
         </div>
-        <div class="row">
+        <div class="row" style="margin-top:10px;">
           <div class="column">
             <label class="form-label control-label">Multiplier Points</label>
             <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,'multiplierpoint')" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('multiplierpoint')?.touched && (rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required')
@@ -83,27 +83,27 @@
           </div>
         </div>
         <div class="row">
-          <at-checkbox class="eachtier" [disabled]="disabletierchlbox" [label]="tierCheckboxlabel"
-                       [checked]="isTierEnabled" [indeterminate]="false"
-                       (checkboxChange)="handleTierChecked($event)"></at-checkbox>
-
-          <div *ngIf="isTierEnabled" class="day-wise-schedule" formArrayName="tiercollection">
-            <div *ngFor="let schedule of tiercollection.controls; let i=index">
-              <div [formGroupName]="i" *ngIf="isTierEnabled" class="mt-4">
-                <div class="scheduler-grid">
-                  <div class="scheduler-item">
-                    <label class="scheduler-label">{{ schedule.get('tierName')?.value }}</label>
-                  </div>
-                  <div class="time-picker">
-                    <label class="time-label">Max Earning</label>
-                    <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumericInMaxEarning($event,schedule)" [ngClass]="{'invalid-border':getTierMaxEarningCtrName(schedule).errors?.['minValue']
-                                || getTierMaxEarningCtrName(schedule).errors?.['maxValue']}" [config]="dynamicVariables[schedule.get('tierName')?.value]">
-                    </at-input-field>
-                    <div class="error-msg" *ngIf="getTierMaxEarningCtrName(schedule).errors?.['minValue']">
-                      Max earning should be greater than 0
+          <div class="column">
+            <at-checkbox class="eachtier" [disabled]="disabletierchlbox" [label]="tierCheckboxlabel"
+                         [checked]="isTierEnabled" [indeterminate]="false"
+                         (checkboxChange)="handleTierChecked($event)"></at-checkbox>
+            <div *ngIf="isTierEnabled" class="day-wise-schedule" formArrayName="tiercollection">
+              <div *ngFor="let schedule of tiercollection.controls; let i=index">
+                <div style="display: flex; flex-direction: column; padding: 10px 10px 15px 0px;" [formGroupName]="i" *ngIf="isTierEnabled">
+                  <div class="scheduler-grid">
+                    <div class="scheduler-item">
+                      <label class="scheduler-label">{{ schedule.get('tierName')?.value }}</label>
                     </div>
-                    <div class="error-msg" *ngIf="getTierMaxEarningCtrName(schedule).errors?.['maxValue']">
-                      Max earning should not be greater than max base earning
+                    <div class="time-picker">
+                      <label class="time-label control-label">Max Earning</label>
+                      <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumericInMaxEarning($event,schedule)" [ngClass]="{'invalid-border':getTierMaxEarningCtrName(schedule).errors?.['minValue'] || getTierMaxEarningCtrName(schedule).errors?.['maxValue']}" [config]="dynamicVariables[schedule.get('tierName')?.value]">
+                      </at-input-field>
+                      <div class="error-msg" *ngIf="getTierMaxEarningCtrName(schedule).errors?.['minValue']">
+                        Max earning should be greater than 0
+                      </div>
+                      <div class="error-msg" *ngIf="getTierMaxEarningCtrName(schedule).errors?.['maxValue']">
+                        Max earning should not be greater than max base earning
+                      </div>
                     </div>
                   </div>
                 </div>

@@ -94,7 +94,7 @@
         <div class="row" *ngIf="atLeastOneDaySelected()">
           <div class="column" style="padding-top:0px;padding-left:13px">
             <at-checkbox *ngIf="atLeastOneDaySelected()" [disabled]="false" [label]="scheduleLabel" [checked]="isAddDayWiseSchedule" [indeterminate]="false" (checkboxChange)="addDayWiseSchedule($event)"></at-checkbox>
-            <div style="padding-left:3px" *ngIf="isAddDayWiseSchedule" class="day-wise-schedule" formArrayName="activationSchedule">
+            <div style="padding-left:3px" *ngIf="isAddDayWiseSchedule" formArrayName="activationSchedule">
               <div *ngFor="let schedule of activationSchedule.controls; let i=index">
                 <div style="display: flex; flex-direction: column; padding: 10px 10px 15px 0px;" [formGroupName]="i" *ngIf="schedule.get('isActive')?.value && isAddDayWiseSchedule">
                   <div class="scheduler-grid">
@@ -130,7 +130,7 @@
 
 
 
-    <div class="overview-container mt-4">
+    <div class="overview-container" style="margin-top:20px">
       <div class="form-section" style="padding-top:10px;padding-bottom:10px">
         <div class="row">
           <div class="column">
