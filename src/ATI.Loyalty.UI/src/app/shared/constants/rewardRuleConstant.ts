@@ -43,5 +43,6 @@ export const RewardRuleConstant = {
   REWARDRULESTATUSUPDATED: 'Reward Rule Status Updated.',
   REWARDRULECHNAGEDATATEXT: 'rewardRuleData',
   TIERFILTERTEXT:'@Tier',
-  TIERINDEX:0
+  TIERINDEX:0,
+  DEFAULTMINVALUE:1,
 }

@@ -1,4 +1,4 @@
-.multiplier-page-container * {
+* .multiplier-page-container {
   box-sizing: border-box;
   font-style: normal;
   font-family: 'Plus Jakarta Sans', sans-serif;
@@ -66,9 +66,13 @@
 }
 
 .multiplier-page-container .scheduler-grid .scheduler-item .scheduler-label {
-  margin: 0;
-  margin-top: 17px;
-  font-size: 13px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  font-family: 'Plus Jakarta Sans';
+  color: rgba(84, 110, 122, 1)  
 }
 
 .multiplier-page-container .scheduler-grid .time-picker {
@@ -77,11 +81,38 @@
   align-items: flex-start;
 }
 
-.multiplier-page-container .scheduler-grid .time-picker .time-label {
-  margin-bottom: 5px;
-  text-align: center;
+.multiplier-page-container .eachtier
+{
   font-size: 13px;
-  color: #6c757d;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  font-family: 'Plus Jakarta Sans';
+  color:rgba(55, 71, 79, 1);  
+}
+
+.multiplier-page-container .rewardtypeoption
+{
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  font-family: 'Plus Jakarta Sans';
+  color: rgba(55, 71, 79, 1);  
+}
+
+
+
+.multiplier-page-container .scheduler-grid .time-picker .time-label {  
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  font-family: 'Plus Jakarta Sans';
+  color: rgba(84, 110, 122, 1)
 }
 
 input[type="time"] {
@@ -109,6 +140,9 @@ input[type="time"]:focus {
   color: rgba(84, 110, 122, 1);
   margin-bottom: 8px;
   font-family: 'Plus Jakarta Sans';
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
 }
 
 .multiplier-page-container .form-control {
@@ -187,7 +221,7 @@ input[type="time"]:focus {
   color: rgba(239, 0, 0, 1);
   font-weight: 400;
   line-height: 100%;
-  vertical-align: middle;
+  vertical-align: middle;  
 }
 
 .multiplier-page-container .control-label:after {
