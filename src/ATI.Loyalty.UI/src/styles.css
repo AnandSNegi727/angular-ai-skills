@@ -414,3 +414,8 @@ body.light-mode .mat-drawer-container {
   left: 10px !important;
   z-index: 2 !important;
 }
+
+ #rdbRewardType .at-radio-button[_ngcontent-ng-c66278014]  .mdc-label {
+    color: var(--text-primary)!important;
+    font-size: 13px !important;   
+}
