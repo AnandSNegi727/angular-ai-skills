@@ -41,14 +41,21 @@
                 "glob": "**/*",
                 "input": "node_modules/@aristocrat/components/src/assets",
                 "output": "assets"
+              },
+              {
+                "glob": "**/*",
+                "input": "node_modules/@aristocrat/theme/src/lib/assets",
+                "output": "assets"
               }
             ],
             "styles": [
               "src/styles.css",
-              
               "node_modules/@aristocrat/theme/src/lib/assets/ati-theme.scss",
-              "node_modules/primeng/resources/themes/lara-light-blue/theme.css",
-              "node_modules/primeng/resources/primeng.min.css"
+              "node_modules/@aristocrat/theme/src/lib/assets/tokens.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/ati-grid.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/typographytokens.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/figma-spacing.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/materialoverrides.scss"
             ],
             "scripts": []
           },
@@ -66,7 +73,13 @@
                   "maximumError": "20kb"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": true,
+              "sourceMap": false,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true
             },
             "development": {
               "buildOptimizer": false,
@@ -83,10 +96,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "ATI.Loyalty.UI:build:production"
+              "buildTarget": "ATI.Loyalty.UI:build:production"
             },
             "development": {
-              "browserTarget": "ATI.Loyalty.UI:build:development"
+              "buildTarget": "ATI.Loyalty.UI:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -94,7 +107,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "ATI.Loyalty.UI:build"
+            "buildTarget": "ATI.Loyalty.UI:build"
           }
         },
         "test": {
@@ -126,7 +139,12 @@
             ],
             "styles": [
               "src/styles.css",
-              "node_modules/@aristocrat/theme/src/lib/assets/ati-theme.scss"
+              "node_modules/@aristocrat/theme/src/lib/assets/ati-theme.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/tokens.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/ati-grid.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/typographytokens.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/figma-spacing.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/materialoverrides.scss"
             ],
             "scripts": []
           }

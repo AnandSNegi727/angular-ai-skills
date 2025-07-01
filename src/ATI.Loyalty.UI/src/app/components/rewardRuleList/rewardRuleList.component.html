@@ -1,58 +1,60 @@
 <div class="list-page-container" *ngIf="isViewRewardRulePermission">
-  <div class="heading-container">
-    <label class="list-section-title">Rules</label>
-    <at-button id="btnCreateRule" type="primary" class="outline-save-button" size="medium" [isDisabled]="!isBuildRulePermission"
-               (handleClick)="createRule()">Create Rule</at-button>
+  <div style="display:flex;">
+    <div class="list-container1">
+      <label class="list-section-title">Rules</label>
+    </div>
+    <div class="list-container2">
+      <at-button id="btnCreateRule" type="primary" class="outline-save-button" size="medium" [isDisabled]="!isBuildRulePermission"
+                 (handleClick)="createRule()">Create Rule</at-button>
+    </div>
   </div>
-  <div class="list-scheduler-grid">
-    <div class="left-section">
-      <at-search-bar [searchBarConfig]="searchBarConfig"
-                     id="txtsearchbar"
-                     (handleSearchEvent)="handleSearchEventEmit($event)"                                         
+  <div class="custom-row">
+    <div class="custom-col col-1">
+      <at-search-bar id="list-search-field" [searchBarConfig]="searchBarConfig"
+                     (handleSearchEvent)="handleSearchEventEmit($event)"
                      (keyup.enter)="onInputEvent(searchBarConfig.control?.value)">
       </at-search-bar>
     </div>
-    <div class="right-section">
-      <div class="list-time-picker">
-        <label class="list-time-label">Show Only</label>
-        <at-dropdown id="ddlStatus1" 
-                     [config]="configdropdown"
-                     (handleEvents)="handleEventofselectlist($event)">
-        </at-dropdown>
-      </div>
+    <div class="custom-col col-5">&nbsp;</div>
+    <div class="custom-col col-2" style="display: flex;justify-content:end;">
 
-      <div class="list-time-pickerNew"> 
-        <at-button 
-                   type="secondary"
-                   [isDisabled]="isExportActionDisable"
-                   ariaLabel="Default Button"
-                   color="rgba(85, 119, 255, 1)"
-                   size="small" (handleClick)="ExportToExcel()" >
-          Export
-        </at-button>       
-        <at-button disabledInteractive [title]="bulkActionTooltip" id="btnbulkaction"
-                   type="secondary"
-                   [isDisabled]="isBulkActionDisable"
-                   ariaLabel="Default Button"
-                   color="rgba(85, 119, 255, 1)"
-                   size="small" [isMatMenuRequired]="true" 
-                   [defaultActionWithPermission]="actionWithPerm" 
-                   (actionClickEventHandler)="UpdateRulestatusInBulk($event)">
-          Bulk Action
-        </at-button>
-      </div>
+      <label class="form-label">Show Only</label>
+      <at-dropdown id="list-dropdown-field"
+                   [config]="configdropdown"
+                   (handleEvents)="handleEventofselectlist($event)">
+      </at-dropdown>
+    </div>
+    <div class="custom-col col-3">
+      <at-button id="btnCreateRule" type="secondary"
+                 [isDisabled]="isExportActionDisable"
+                 ariaLabel="Default Button"
+                 color="rgba(85, 119, 255, 1)"
+                 size="small" (handleClick)="ExportToExcel()">
+        Export
+      </at-button>
+    </div>
+    <div class="custom-col col-4" style="padding-right:0px;">
+      <at-button disabledInteractive [title]="bulkActionTooltip" id="btnCreateRule"
+                 type="secondary"
+                 [isDisabled]="isBulkActionDisable"
+                 ariaLabel="Default Button"
+                 color="rgba(85, 119, 255, 1)"
+                 size="small" [isMatMenuRequired]="true"
+                 [defaultActionWithPermission]="actionWithPerm"
+                 (actionClickEventHandler)="UpdateRulestatusInBulk($event)">
+        Bulk Action
+      </at-button>
     </div>
   </div>
-
   <div class="list-container mt-3">
-      <at-custom-table [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
-        [checkboxRequired]="true" [ishighlight]="highlight" (selectAllCheckbox)="handleHeaderCheckboxEvent($event)"
-        [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" [colspanValue]="7" [isLoading]="isloadingData"
-        (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField" [defaultMinNoOfRowsNeedToHighLight]="0" [allSelected]="allSelectedheaderChkBox" 
-        [colDateTimeValue]="ruleStartDateTimeColField" (UpdateStatus)="updateRuleStatus($event)" [isInterdeterminateRequired]="false"  [noDataFoundMessage]="blankmessage"
-        (toggleAllCheckBox)="toggleTdSelection($event)" >
-      </at-custom-table>
-    <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>  
+    <at-custom-table [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
+                     [checkboxRequired]="true" [ishighlight]="highlight" (selectAllCheckbox)="handleHeaderCheckboxEvent($event)"
+                     [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" [colspanValue]="7" [isLoading]="isloadingData"
+                     (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField" [defaultMinNoOfRowsNeedToHighLight]="0" [allSelected]="allSelectedheaderChkBox"
+                     [colDateTimeValue]="ruleStartDateTimeColField" (UpdateStatus)="updateRuleStatus($event)" [isInterdeterminateRequired]="false" [noDataFoundMessage]="blankmessage"
+                     (toggleAllCheckBox)="toggleTdSelection($event)">
+    </at-custom-table>
+    <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>
   </div>
 </div>
 <div class="paginatorbottom" *ngIf="isViewRewardRulePermission">

@@ -31,18 +31,22 @@ export class RewardRuleEligibilityComponent {
     message: "Reward rule updated successfully !!!",
     buttonText: "",
     hideAfter: 4000,
+    horizontalPosition: "center",
+    verticalPosition: "top"
   };
   errorSnackbarConfig = {
     type: "error",
     message: "Something went wrong.",
     buttonText: "",
-    hideAfter: 0
+    hideAfter: 0,
+    horizontalPosition: "center",
+    verticalPosition: "top"
   };
   eligibilitySearchBarConfig: ISearchBarConfig = {
     id: "search-bar",
     placeholder: "Search",
     type: "text",
-    size: "medium",
+    size: "small",
     control: new FormControl()
   }
   finalSaveString: string[] = [];
@@ -175,70 +179,70 @@ export class RewardRuleEligibilityComponent {
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/eligibility`;
     this.rewardRuleService.GetRewardRuleEligibility(urlname).subscribe({
       next: (response: any) => {
-      this.CategoryDetail = response?.result?.single[0]?.categoryDetails;
-      this.categoryName = response?.result?.single[0]?.category;
-      this.CategoryDetail?.forEach(item => {
-        if (item.controlType == this.dropdownControlType) {
-          item.dataValueCustom = item.dataValue?.map(itm => ({
-            label: itm.Value,
-            value: itm.UniqueID
-          })) ?? null;
-        }
-        item.isChecked = false;
-        if (item.controlType == this.dropdownControlType) {
-          item.dropdownConfig = {
-            suffixIcon: "at-down",
-            placeholder: "Select",
-            dropdownControl: new FormControl(),
-            multiple: (item.name == this.currentTier || item.name == this.dominantProperty || item.name == this.groupName) ? true : false,
-            showSearch: true,
-            valueSelector: {
-              viewValue: "label",
-              value: "value"
-            },
-            list: item.dataValueCustom?.sort((a, b) => a.label.localeCompare(b.label)) ?? null
-          };
-        }
-        if (item.controlType == this.textControlType) {
-          item.inputConfig = {
-            id: "inputField",
-            size: "large",
-            disabled: false,
-            showError: false,
-            control: new FormControl(),
+        this.CategoryDetail = response?.result?.single[0]?.categoryDetails;
+        this.categoryName = response?.result?.single[0]?.category;
+        this.CategoryDetail?.forEach(item => {
+          if (item.controlType == this.dropdownControlType) {
+            item.dataValueCustom = item.dataValue?.map(itm => ({
+              label: itm.Value,
+              value: itm.UniqueID
+            })) ?? null;
           }
-        }
-        if (item.controlType == this.dateTimeControlType) {
-          item.dtConfig = {
-            isDefaultValueBlank: true,
-            id: "datepicker",
-            placeholder: "Select",
-            dateFormat: "MM/DD/YYYY",
-            control: new FormControl(),
+          item.isChecked = false;
+          if (item.controlType == this.dropdownControlType) {
+            item.dropdownConfig = {
+              suffixIcon: "at-down",
+              placeholder: "Select",
+              dropdownControl: new FormControl(),
+              multiple: (item.name == this.currentTier || item.name == this.dominantProperty || item.name == this.groupName) ? true : false,
+              showSearch: true,
+              valueSelector: {
+                viewValue: "label",
+                value: "value"
+              },
+              list: item.dataValueCustom?.sort((a, b) => a.label.localeCompare(b.label)) ?? null
+            };
           }
-        }
-      });
+          if (item.controlType == this.textControlType) {
+            item.inputConfig = {
+              id: "inputField",
+              size: "large",
+              disabled: false,
+              showError: false,
+              control: new FormControl(),
+            }
+          }
+          if (item.controlType == this.dateTimeControlType) {
+            item.dtConfig = {
+              isDefaultValueBlank: true,
+              id: "datepicker",
+              placeholder: "Select",
+              dateFormat: "MM/DD/YYYY",
+              control: new FormControl(),
+            }
+          }
+        });
 
-      this.CategoryDetail?.forEach(item => {
-        if (this.checkboxItems.filter(x => x.label === item.displayName)?.length == 0)
-          this.checkboxItems.push({ label: item.displayName, isChecked: false });
-      })
-      this.originalCheckboxItems = this.checkboxItems;
-      this.groupAndSortCategoryDetails(this.CategoryDetail);
+        this.CategoryDetail?.forEach(item => {
+          if (this.checkboxItems.filter(x => x.label === item.displayName)?.length == 0)
+            this.checkboxItems.push({ label: item.displayName, isChecked: false });
+        })
+        this.originalCheckboxItems = this.checkboxItems;
+        this.groupAndSortCategoryDetails(this.CategoryDetail);
 
 
-      this.buildEligibilityDynamicForm();
-      this.CategoryDetail.forEach(x => {
-        if (x.controlType == this.dropdownControlType) {
-          x.dropdownConfig.dropdownControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
-        }
-        if (x.controlType == this.dateTimeControlType) {
-          x.dtConfig.control = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
-        }
-        if (x.controlType == this.textControlType) {
-          x.inputConfig.control = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
-        }
-      })
+        this.buildEligibilityDynamicForm();
+        this.CategoryDetail.forEach(x => {
+          if (x.controlType == this.dropdownControlType) {
+            x.dropdownConfig.dropdownControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
+          }
+          if (x.controlType == this.dateTimeControlType) {
+            x.dtConfig.control = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
+          }
+          if (x.controlType == this.textControlType) {
+            x.inputConfig.control = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
+          }
+        })
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
@@ -884,12 +888,12 @@ export class RewardRuleEligibilityComponent {
       next: (res: RewardRuleResponse) => {
         this.eligibilityDynamicForm.markAsPristine();
         this.eligibilityDynamicForm.markAsUntouched();
-        this.eligibilityDynamicForm.updateValueAndValidity();        
+        this.eligibilityDynamicForm.updateValueAndValidity();
         if (isFromCancelButton)
           this.router.navigate(['/rewardrulelist']);
         else if (isFromBackButton)
           this.backEligibility.emit();
-        else 
+        else
           this.saveOverview.emit(res?.result?.single[0]?.right);
       },
       error: (err: any) => {
