@@ -39,16 +39,16 @@
   padding: 7px 16px 0px 16px;
 }
 
-.multiplier-page-container .form-label {
-  font-size: 13px;
-  font-weight: 400;
-  color: #546E7A;
-  font-family: Plus Jakarta Sans;
-  white-space: nowrap;
-  display: block;
-  margin-bottom: 8px;
-  letter-spacing: 0px;
-}
+  .multiplier-page-container .form-label {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(84, 110, 122, 1);
+    margin-bottom: 8px;
+    font-family: 'Plus Jakarta Sans';
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+  }
 
 .multiplier-page-container .control-label:after {
   content: "*";
@@ -144,4 +144,45 @@
   line-height: 24px;
   color: #37474F !important;
 }
+.multiplier-page-container .scheduler-grid .scheduler-item .scheduler-label {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  font-family: 'Plus Jakarta Sans';
+  color: rgba(84, 110, 122, 1)
+}
 
+.multiplier-page-container .scheduler-grid {
+  display: grid;
+  grid-template-columns: .2fr .3fr .3fr;
+  width: 60%;
+  gap: 15px;
+  align-items: center;
+}
+
+  .multiplier-page-container .scheduler-grid .scheduler-item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+.multiplier-page-container .eachtier {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  font-family: 'Plus Jakarta Sans';
+  color: rgba(55, 71, 79, 1);
+}
+.multiplier-page-container .scheduler-grid .time-picker .time-label {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  font-family: 'Plus Jakarta Sans';
+  color: rgba(84, 110, 122, 1)
+}

@@ -982,3 +982,8 @@ input[type="time"] {
 .at-button .mat-primary:not(.btn-primary-danger) {
   border: 1px solid #5577FF !important;
 }
+
+#rdbRewardType .at-radio-button[_ngcontent-ng-c66278014] .mdc-label {
+  color: var(--text-primary) !important;
+  font-size: 13px !important;
+}

@@ -3,7 +3,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { SampleUiComponent } from './components/sample-ui/sample-ui.component';
 import { RewardRuleListComponent } from './components/rewardRuleList/rewardRuleList.component';
 import { RewardruleComponent } from './components/rewardrule/rewardrule.component';
-import { MultiplierscreenComponent } from './components/multiplierscreen/multiplierscreen.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'rewardrulelist', pathMatch: 'full' },  

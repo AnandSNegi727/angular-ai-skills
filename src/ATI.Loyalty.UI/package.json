@@ -26,6 +26,7 @@
     "@aristocrat/components": "0.1.1-229-Daily",
     "@aristocrat/theme": "0.1.1-60-Daily",
     "@ngx-translate/core": "^15.0.0",
+    "bootstrap": "^5.3.3",
     "exceljs": "^4.4.0",
     "file-saver": "^2.0.5",
     "moment": "^2.30.1",
