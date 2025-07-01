@@ -17,10 +17,10 @@
   scrollbar-width: none;
 }
 
-  .multiplier-page-container::-webkit-scrollbar {
-    width: 0;
-    background: transparent;
-  }
+.multiplier-page-container::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
 
 .multiplier-page-container .section-title {
   color: #37474F;
@@ -28,33 +28,35 @@
   font-size: 19px;
   line-height: 24px;
 }
-  .multiplier-page-container .multiplier-container {
-    margin-top: 15px;
-    background: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  }
+
+.multiplier-page-container .multiplier-container {
+  margin-top: 15px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
 
 .multiplier-page-container .form-section {
   padding: 7px 16px 0px 16px;
 }
 
-  .multiplier-page-container .form-label {
-    font-size: 13px;
-    font-weight: 400;
-    color: #546E7A;
-    font-family: Plus Jakarta Sans;
-    white-space: nowrap;
-    display: block;
-    margin-bottom: 8px;
-    letter-spacing: 0px;
-  }
+.multiplier-page-container .form-label {
+  font-size: 13px;
+  font-weight: 400;
+  color: #546E7A;
+  font-family: Plus Jakarta Sans;
+  white-space: nowrap;
+  display: block;
+  margin-bottom: 8px;
+  letter-spacing: 0px;
+}
 
 .multiplier-page-container .control-label:after {
   content: "*";
   color: red;
   margin-left: 3px;
 }
+
 .multiplier-page-container .error-msg {
   padding-top: 5px;
   font-size: 13px;
@@ -75,16 +77,16 @@
   margin-left: -10px !important;
 }
 
-  .overview-page-container .at-checkbox .mdc-checkbox {
-    pointer-events: auto;
-    cursor: pointer;
-  }
+.overview-page-container .at-checkbox .mdc-checkbox {
+  pointer-events: auto;
+  cursor: pointer;
+}
 
-  .multiplier-page-container .at-checkbox .mdc-label,
-  .multiplier-page-container .at-checkbox .mat-mdc-checkbox-touch-target {
-    pointer-events: none;
-    cursor: default;
-  }
+.multiplier-page-container .at-checkbox .mdc-label,
+.multiplier-page-container .at-checkbox .mat-mdc-checkbox-touch-target {
+  pointer-events: none;
+  cursor: default;
+}
 
 .multiplier-fixed-buttons {
   position: fixed;
@@ -119,9 +121,9 @@
   font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
 
-  .multiplier-fixed-buttons .outline-cancel-button .btn-medium:hover {
-    background-color: rgba(33, 150, 243, 0.1);
-  }
+.multiplier-fixed-buttons .outline-cancel-button .btn-medium:hover {
+  background-color: rgba(33, 150, 243, 0.1);
+}
 
 .multiplier-fixed-buttons .outline-save-button .btn-medium {
   background-color: #5577FF !important;
@@ -132,9 +134,9 @@
   font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
 
-  .multiplier-fixed-buttons .outline-save-button .btn-medium:hover {
-    background-color: #5577FF;
-  }
+.multiplier-fixed-buttons .outline-save-button .btn-medium:hover {
+  background-color: #5577FF;
+}
 
 .multiplier-page-container .section-title1 {
   color: #37474F;
@@ -198,3 +200,26 @@
   letter-spacing: 0px !important;
 }
 
+.loading-multiplierindicator {
+  position: fixed;
+  z-index: 999;
+  height: 2em;
+  width: 2em;
+  overflow: show;
+  margin: auto;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+}
+
+.loading-multiplierindicator:before {
+  content: '';
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+}

@@ -88,6 +88,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   disabletierchlbox: boolean = true;
   dynamicTierList: { [key: string]: any } = {};
   ertframe: any[] = [];
+  showLoader: boolean=false;
   // #endregion
 
   // #region constructor
@@ -191,6 +192,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     }
   }
   private async setControlDynamic(tierids: number[] = [], tiercoll: any = '') {
+    this.showLoader=true
     let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=MultiplierEarningTimeframe,BucketView`;
     const responsedata = this.externalService.GetAllData(marketingMetaDataUrl);
     const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
@@ -247,6 +249,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       }))
     }
     this.addValidationInTierCollection();
+    this.showLoader=false;
   }
   private addValidationInTierCollection() {
     let tiers = this.getAllTiers()
@@ -262,6 +265,14 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       inputConfignew.control = tiercollectionControlData.controls[index].get(RewardRuleConstant.MAXEARNINGCONTROL) as FormControl;
       const element: any = tiers[index];
       this.dynamicVariables[element.tierName] = inputConfignew;
+
+
+      const tiermaxEarningCtrl = this.tiercollection.controls[index];      
+      tiermaxEarningCtrl.get(RewardRuleConstant.MAXEARNINGCONTROL)?.clearValidators();
+      tiermaxEarningCtrl.get(RewardRuleConstant.MAXEARNINGCONTROL)?.updateValueAndValidity();
+      const existingValidators = tiermaxEarningCtrl.validator ? [tiermaxEarningCtrl.validator] : [];
+      tiermaxEarningCtrl.setValidators([...existingValidators, this.minValueValidatorForTiermaxEarning(RewardRuleConstant.DEFAULTMINVALUE), this.maxValueValidator()])
+      tiermaxEarningCtrl.updateValueAndValidity();
     }
   } 
   private GetPointMultiplierData(): Reward {
@@ -331,7 +342,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.tiercollection.markAsUntouched();
     this.tiercollection.updateValueAndValidity();
   }
-  onSubmit() {
+  onSubmit(iscancel:boolean,isback:boolean) {
     if (this.rewardRuleMultiplierForm.valid) {
       var rewardRuleObj: RewardRule = {} as RewardRule;
       rewardRuleObj = this.rewardRuleData;
@@ -353,9 +364,9 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           this.rewardRuleMultiplierForm.markAsUntouched();
           this.rewardRuleMultiplierForm.updateValueAndValidity();
           (document.querySelector('#save-multiplier-snackbar-wrapper button') as HTMLElement).click();
-          if (this.cancelButtonClick)
+          if (iscancel)
             this.router.navigate(['/rewardrulelist']);
-          else if (this.backButtonClick)
+          else if (isback)
             this.backEligibility.emit();
         },
         error: (err: any) => {
@@ -382,23 +393,18 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       case "Don't Save":
         this.backEligibility.emit();
         break;
-      case 'Save':
-        this.submitForm(false, true);
+      case 'Save':        
+        this.onSubmit(false, true)
         break;
     }
-  }
-  submitForm(cancelButton: boolean, backButton: boolean) {
-    this.cancelButtonClick = cancelButton;
-    this.backButtonClick = backButton;
-    this.onSubmit();
-  }
+  } 
   cancelConfirmation(value: any) {
     switch (value?.Action) {
       case "Yes":
         this.router.navigate(['/rewardrulelist']);
         break;
-      case 'Save as Draft':
-        this.submitForm(true, false);
+      case 'Save as Draft':        
+        this.onSubmit(true, false)
         break;
     }
   }
