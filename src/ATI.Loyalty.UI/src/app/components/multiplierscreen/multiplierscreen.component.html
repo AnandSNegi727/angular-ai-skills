@@ -95,7 +95,7 @@
                       <label class="scheduler-label">{{ schedule.get('tierName')?.value }}</label>
                     </div>
                     <div class="time-picker">
-                      <label class="time-label control-label">Max Earning</label>
+                      <label class="time-label">Max Earning</label>
                       <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumericInMaxEarning($event,schedule)" [ngClass]="{'invalid-border':getTierMaxEarningCtrName(schedule).errors?.['minValue'] || getTierMaxEarningCtrName(schedule).errors?.['maxValue']}" [config]="dynamicVariables[schedule.get('tierName')?.value]">
                       </at-input-field>
                       <div class="error-msg" *ngIf="getTierMaxEarningCtrName(schedule).errors?.['minValue']">
@@ -113,6 +113,7 @@
         </div>
       </div>
     </div>
+    <mat-spinner class="loading-multiplierindicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>
   </form>
 </div>
 
@@ -124,12 +125,12 @@
 </div>
 <div class="multiplier-fixed-buttons">
   <div class="left-buttons">
-    <at-button type="secondary" class="outline-cancel-button" size="medium" (handleClick)="backFromEligibility()">Back</at-button>
+    <at-button type="secondary" [isDisabled]="showLoader" class="outline-cancel-button" size="medium" (handleClick)="backFromEligibility()">Back</at-button>
   </div>
 
   <div class="right-buttons">
-    <at-button type="secondary" class="outline-cancel-button" size="medium" (handleClick)="cancelFromEligibility()">Cancel</at-button>
-    <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="onSubmit()">Save & Next</at-button>
+    <at-button type="secondary" [isDisabled]="showLoader" class="outline-cancel-button" size="medium" (handleClick)="cancelFromEligibility()">Cancel</at-button>
+    <at-button type="primary"  [isDisabled]="showLoader" class="outline-save-button" size="medium" (handleClick)="onSubmit(false,false)">Save & Next</at-button>
   </div>
 </div>
 <div id="multiplier-cancel-button-modal">
