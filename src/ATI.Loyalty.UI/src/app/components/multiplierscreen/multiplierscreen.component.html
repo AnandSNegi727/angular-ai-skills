@@ -71,11 +71,14 @@
           </div>
           <div class="column">
             <label class="form-label control-label">Target Bucket</label>
-            <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('targetbucket')?.dirty
+            <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border': 
+                    rewardRuleMultiplierForm.get('targetbucket')?.value==null ||
+                    rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('targetbucket')?.dirty
                     || rewardRuleMultiplierForm.get('targetbucket')?.touched)}"
               [config]="targetBucketView"></at-dropdown>
             <div class="error-msg"
-              *ngIf="rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('targetbucket')?.dirty || rewardRuleMultiplierForm.get('targetbucket')?.touched)">
+              *ngIf="rewardRuleMultiplierForm.get('targetbucket')?.value==null||rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && 
+                                                                                  (rewardRuleMultiplierForm.get('targetbucket')?.dirty || rewardRuleMultiplierForm.get('targetbucket')?.touched)">
               Target bucket is required
             </div>
             <mat-spinner class="loading-multiplierindicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>

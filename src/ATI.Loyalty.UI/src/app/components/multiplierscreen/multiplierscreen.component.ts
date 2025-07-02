@@ -186,7 +186,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       const responsedata = this.externalService.GetAllData(urlname);
       const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
       if (getallResponse.result.single != undefined) {
-        this.targetBucketView.list = []
+        this.targetBucketView.list = [];
+        this.targetBucketView.dropdownControl?.reset();
         getallResponse.result.single.targetBucketViewList
           .forEach((element: any) => {
             this.targetBucketView.list?.push({ label: element.bucketViewDisplayName, value: element.bucketViewId });

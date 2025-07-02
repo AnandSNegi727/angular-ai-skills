@@ -283,3 +283,7 @@
   .multiplier-page-container .active-tooltip-wrapper[data-tooltip]:hover::before {
     opacity: 1;
   }
+  .multiplier-page-container .mat-mdc-form-field-icon-suffix, [dir=rtl] .mat-mdc-form-field-icon-prefix
+  {
+    margin-bottom: 15px !important;
+  }
