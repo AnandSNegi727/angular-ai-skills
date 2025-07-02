@@ -126,6 +126,9 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           this.setControlDynamic();
         }
       }
+      else if (rewardRuleChangeData.currentValue.playerEligibility != null) {
+        this.setControlDynamic();
+      }
     }
   }
   // #endregion
@@ -181,9 +184,10 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     if (value > 0) {
       let urlname: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&&bucketViewId=${value}`;
       const responsedata = this.externalService.GetAllData(urlname);
-      const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
+      const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
       if (getallResponse.result.single != undefined) {
-        this.targetBucketView.list = []
+        this.targetBucketView.list = [];
+        this.targetBucketView.dropdownControl?.reset();
         getallResponse.result.single.targetBucketViewList
           .forEach((element: any) => {
             this.targetBucketView.list?.push({ label: element.bucketViewDisplayName, value: element.bucketViewId });
@@ -195,7 +199,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.showLoader=true
     let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=MultiplierEarningTimeframe,BucketView`;
     const responsedata = this.externalService.GetAllData(marketingMetaDataUrl);
-    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { });
+    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
     if (getallResponse.result.single != undefined) {
       getallResponse.result.single.baseBucketViewList.forEach((element: any) => {
         this.baseBucketViewConfig.list?.push({ label: element.bucketViewDisplayName, value: element.bucketViewId });
@@ -207,7 +211,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     }
     let tierDataUrl: string = `${environment.web_propertyeapi_url}propertyinfo/clubranks`;
     const tierDataResponse = this.externalService.GetAllData(tierDataUrl);
-    const tierDataResult = await lastValueFrom(tierDataResponse).catch((error: HttpErrorResponse) => { });
+    const tierDataResult = await lastValueFrom(tierDataResponse).catch((error: HttpErrorResponse) => {error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
     let tierResponse = tierDataResult.result.single.filter((X: any) => X.clubActive === true)
     this.allActiveTiers = [];
     if (tierResponse != undefined) {
@@ -329,8 +333,18 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   handleTierChecked(event: any) {
     this.isTierEnabled = event;    
     for (let index = 0; index < this.tiercollection.controls.length; index++) {
-      const element = this.tiercollection.controls[index];
-      element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.setValue("");
+      const element = this.tiercollection.controls[index];      
+
+      if (this.isTierEnabled)
+      {
+        let maxbaseearningControl=this.rewardRuleMultiplierForm.get(RewardRuleConstant.MAXBASEEARNINGCONTROL) as FormControl;
+        element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.setValue(maxbaseearningControl.value);
+      }
+      else
+      {
+        element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.setValue('');
+      }
+
       element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.clearValidators();
       element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.updateValueAndValidity();
 
