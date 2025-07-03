@@ -20,14 +20,14 @@
               [config]="multiplierPointConfig"></at-input-field>
             <div class="error-msg"
               *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required')">
-              Multiplier Points is required
+              Multiplier Points is required.
             </div>
             <div class="error-msg"
               *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength')">
               Multiplier Points exceeds the maximum allowed length of {{multiplierMaxLength}} digits.
             </div>
             <div class="error-msg" *ngIf="getControlName('multiplierpoint').errors?.['minValue']">
-              Multiplier points should be greater than 0
+              Multiplier points should be greater than 0.
             </div>
           </div>
           <div class="column">
@@ -40,19 +40,24 @@
               Max Base Earning the maximum allowed length of {{multiplierMaxLength}} digits.
             </div>
             <div class="error-msg" *ngIf="getControlName('maxbaseearning').errors?.['minValue']">
-              Max base earning should be greater than 0
+              Max base earning should be greater than 0.
             </div>
           </div>
           <div class="column">
             <label class="form-label">Earning Timeframe</label>
-            <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0
+            <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border':               
+                rewardRuleMultiplierForm.get('earningtimeframe')?.value==null||
+                (rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0
               && rewardRuleMultiplierForm.get('maxbaseearning')?.value> 0
-              && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0}"
+              && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0)             
+
+              }"
               [config]="earningTimeframeConfig">
             </at-dropdown>
-            <div class="error-msg" *ngIf="rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0 
+            <div class="error-msg" *ngIf="rewardRuleMultiplierForm.get('earningtimeframe')?.value==null||
+            (rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0 
                                           && rewardRuleMultiplierForm.get('maxbaseearning')?.value> 0 
-                                          && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0">
+                                          && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0)">
               Earning Timeframe is required.
             </div>
           </div>
@@ -65,7 +70,7 @@
               (handleEvents)="handleBaseBucketViewEvent($event)"></at-dropdown>
             <div class="error-msg"
               *ngIf="rewardRuleMultiplierForm.get('basebucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('basebucket')?.dirty || rewardRuleMultiplierForm.get('basebucket')?.touched)">
-              Base bucket is required
+              Base bucket is required.
             </div>
 
           </div>
@@ -79,7 +84,7 @@
             <div class="error-msg"
               *ngIf="rewardRuleMultiplierForm.get('targetbucket')?.value==null||rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && 
                                                                                   (rewardRuleMultiplierForm.get('targetbucket')?.dirty || rewardRuleMultiplierForm.get('targetbucket')?.touched)">
-              Target bucket is required
+              Target bucket is required.
             </div>
             <mat-spinner class="loading-multiplierindicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>
           </div>
@@ -92,7 +97,7 @@
               [checked]="isTierEnabled" [indeterminate]="false" (checkboxChange)="handleTierChecked($event)">
             </at-checkbox>
             <div style="margin-left: 155px;
-                                    margin-top: -30px;">
+                                    margin-top: -31px;">
               <span class="info-icon active-tooltip-wrapper"
                 data-tooltip="If max earning for tier left blank it will be equal to max base earning.">
                 <span class="material-icons" style="font-size: 16px;">info</span>
@@ -114,10 +119,10 @@
                         [config]="dynamicVariables[schedule.get('tierName')?.value]">
                       </at-input-field>
                       <div class="error-msg" *ngIf="getTierMaxEarningCtrName(schedule).errors?.['minValue']">
-                        Max earning should be greater than 0
+                        Max earning should be greater than 0.
                       </div>
                       <div class="error-msg" *ngIf="getTierMaxEarningCtrName(schedule).errors?.['maxValue']">
-                        Max earning should not be greater than max base earning
+                        Max earning should not be greater than max base earning.
                       </div>
                     </div>
                   </div>
