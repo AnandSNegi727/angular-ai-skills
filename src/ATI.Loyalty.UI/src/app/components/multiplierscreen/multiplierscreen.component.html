@@ -27,7 +27,7 @@
               Multiplier Points exceeds the maximum allowed length of {{multiplierMaxLength}} digits.
             </div>
             <div class="error-msg" *ngIf="getControlName('multiplierpoint').errors?.['minValue']">
-              Multiplier points should be greater than 0.
+              Multiplier Points should be greater than 0.
             </div>
           </div>
           <div class="column">
@@ -40,7 +40,7 @@
               Max Base Earning the maximum allowed length of {{multiplierMaxLength}} digits.
             </div>
             <div class="error-msg" *ngIf="getControlName('maxbaseearning').errors?.['minValue']">
-              Max base earning should be greater than 0.
+              Max Base Earning should be greater than 0.
             </div>
           </div>
           <div class="column">
@@ -70,7 +70,7 @@
               (handleEvents)="handleBaseBucketViewEvent($event)"></at-dropdown>
             <div class="error-msg"
               *ngIf="rewardRuleMultiplierForm.get('basebucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('basebucket')?.dirty || rewardRuleMultiplierForm.get('basebucket')?.touched)">
-              Base bucket is required.
+              Base Bucket is required.
             </div>
 
           </div>
@@ -84,7 +84,7 @@
             <div class="error-msg"
               *ngIf="rewardRuleMultiplierForm.get('targetbucket')?.value==null||rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && 
                                                                                   (rewardRuleMultiplierForm.get('targetbucket')?.dirty || rewardRuleMultiplierForm.get('targetbucket')?.touched)">
-              Target bucket is required.
+              Target Bucket is required.
             </div>
             <mat-spinner class="loading-multiplierindicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>
           </div>
@@ -119,10 +119,10 @@
                         [config]="dynamicVariables[schedule.get('tierName')?.value]">
                       </at-input-field>
                       <div class="error-msg" *ngIf="getTierMaxEarningCtrName(schedule).errors?.['minValue']">
-                        Max earning should be greater than 0.
+                        Max Earning should be greater than 0.
                       </div>
                       <div class="error-msg" *ngIf="getTierMaxEarningCtrName(schedule).errors?.['maxValue']">
-                        Max earning should not be greater than max base earning.
+                        Max Earning should not be greater than max base earning.
                       </div>
                     </div>
                   </div>
