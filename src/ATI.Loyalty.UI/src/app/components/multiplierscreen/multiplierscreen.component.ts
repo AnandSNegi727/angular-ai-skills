@@ -156,6 +156,16 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       if (value.length > 0) {
         this.earningTimeframeConfig.dropdownControl?.enable();
         this.disabletierchlbox = false;
+        if (this.isTierEnabled) {
+          for (let index = 0; index < this.tiercollection.controls.length; index++) {
+            const element = this.tiercollection.controls[index];
+            element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.clearValidators();
+            element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.updateValueAndValidity();
+            const existingValidators = element.validator ? [element.validator] : [];
+            element.setValidators([...existingValidators, this.minValueValidatorForTiermaxEarning(RewardRuleConstant.DEFAULTMINVALUE), this.maxValueValidator()])
+            element.updateValueAndValidity();
+          }
+        }        
       }
       else if (value.length === 0) {
         this.earningTimeframeConfig.list = [];
