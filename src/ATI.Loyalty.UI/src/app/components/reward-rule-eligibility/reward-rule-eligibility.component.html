@@ -58,22 +58,22 @@
                   {{ key }} is required.
                 </div>
 
-                <div class="validation-message" *ngIf="key == ageDisplayName && !isGroupRequiredInvalid(getControlGroupKeys(key)) && isAgeMinimum(getControlGroupKeys(key))">
+                <div class="error-msg" *ngIf="key == ageDisplayName && !isGroupRequiredInvalid(getControlGroupKeys(key)) && isAgeMinimum(getControlGroupKeys(key))">
                   Minimum enrollment age should be {{minimumEnrollmentAge}}.
                 </div>
 
-                <div class="validation-message" *ngIf="key != ageDisplayName && !isGroupRequiredInvalid(getControlGroupKeys(key)) && isMinimumNumericValue(getControlGroupKeys(key))">
+                <div class="error-msg" *ngIf="key != ageDisplayName && !isGroupRequiredInvalid(getControlGroupKeys(key)) && isMinimumNumericValue(getControlGroupKeys(key))">
                   Please enter valid numeric value.
                 </div>
-                <div class="validation-message" *ngIf="!isGroupRequiredInvalid(getControlGroupKeys(key)) && isGroupInvalidDate(getControlGroupKeys(key))">
+                <div class="error-msg" *ngIf="!isGroupRequiredInvalid(getControlGroupKeys(key)) && isGroupInvalidDate(getControlGroupKeys(key))">
                   Invalid Date.
                 </div>
-                <div class="validation-message" *ngIf="!isAgeMinimum(getControlGroupKeys(key)) && getFormControlByDisplay(key)?.errors?.['minGreaterThanMax']">
+                <div class="error-msg" *ngIf="!isAgeMinimum(getControlGroupKeys(key)) && getFormControlByDisplay(key)?.errors?.['minGreaterThanMax']">
                   <span *ngIf="!isAgeMinimum(getControlGroupKeys(key)) && getFormControlByDisplay(key)?.errors?.['minGreaterThanMax']">
                     From age should be less than to Age.
                   </span>
                 </div>
-                <div class="validation-message" *ngIf="!getFormControlByDisplay(key)?.errors?.['invalidDate'] && getFormControlByDisplay(key)?.errors?.['dateRangeInvalid']">
+                <div class="error-msg" *ngIf="!getFormControlByDisplay(key)?.errors?.['invalidDate'] && getFormControlByDisplay(key)?.errors?.['dateRangeInvalid']">
                   <span *ngIf="!getFormControlByDisplay(key)?.errors?.['invalidDate'] && getFormControlByDisplay(key)?.errors?.['dateRangeInvalid']">
                     From date should be lesser than to date.
                   </span>
