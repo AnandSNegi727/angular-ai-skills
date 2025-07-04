@@ -609,7 +609,7 @@ export class RewardruleformComponent implements OnInit {
       });
     }
 
-    rewardRuleObj.ruleName = this.rewardRuleOverviewForm.controls['ruleName'].value;
+    rewardRuleObj.ruleName = (this.rewardRuleOverviewForm.controls['ruleName'].value).trim();
     rewardRuleObj.properties = this.rewardRuleOverviewForm.controls['corprop'].value;
     const rewardStartDateIsoString = `${this.datePipe.transform(this.rewardRuleOverviewForm.controls['rewardRuleStartDate'].value, 'YYYY-MM-dd')}T${this.rewardRuleOverviewForm.controls['rewardRuleStartTime'].value}`;
     rewardRuleObj.rewardRuleStartDateTime = rewardStartDateIsoString;
