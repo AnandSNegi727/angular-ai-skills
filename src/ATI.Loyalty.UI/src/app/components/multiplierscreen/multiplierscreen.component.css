@@ -179,7 +179,7 @@
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  margin-top: 23px;
+  margin-top: 18px;
 }
 
 .multiplier-page-container .scheduler-label {
@@ -196,7 +196,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 2px;
 }
 
 .multiplier-page-container .time-label {

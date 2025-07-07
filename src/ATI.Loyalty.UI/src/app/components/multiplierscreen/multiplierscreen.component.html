@@ -118,10 +118,10 @@
                         [ngClass]="{'invalid-border':getTierMaxEarningCtrName(schedule).errors?.['minValue'] || getTierMaxEarningCtrName(schedule).errors?.['maxValue']}"
                         [config]="dynamicVariables[schedule.get('tierName')?.value]">
                       </at-input-field>
-                      <div class="error-msg" *ngIf="getTierMaxEarningCtrName(schedule).errors?.['minValue']">
+                      <div class="error-msg" style="padding-top: 4px !important" *ngIf="getTierMaxEarningCtrName(schedule).errors?.['minValue']">
                         Max Earning should be greater than 0.
                       </div>
-                      <div class="error-msg" *ngIf="getTierMaxEarningCtrName(schedule).errors?.['maxValue']">
+                      <div class="error-msg" style="padding-top: 4px !important" *ngIf="getTierMaxEarningCtrName(schedule).errors?.['maxValue']">
                         Max Earning should not be greater than max base earning.
                       </div>
                     </div>
