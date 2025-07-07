@@ -194,7 +194,7 @@ export class RewardRuleListComponent implements OnInit {
               this.tableData.forEach(item => {
                 item.startDateTime = this.datePipe.transform(item.startDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
                 item.endDateTime = this.datePipe.transform(item.endDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
-                item.propertyNames = this.setProperties(item.properties.join(", "));
+                item.propertyNames = this.setProperties(item.properties.join(","));
                 item.label = item.ruleStatus;
                 item.state = this.rewardruleHelper.getRuleStateByStatus(item.ruleStatus);
               })
@@ -228,49 +228,51 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
   setProperties(value: string) {
-    const screenWidth = window.innerWidth;
-    const screenWidth1 = window.innerHeight;
-    let l1: number;
-    let s1: number;
+    if (value !== null && value != undefined && value != '') {
+      const screenWidth = window.innerWidth;
+      const screenWidth1 = window.innerHeight;
+      let l1: number;
+      let s1: number;
 
-    if (screenWidth >= 1900) {
-      l1 = 30;
-      s1 = 28;
-    }
-    else {
-      l1 = 21;
-      s1 = 15;
-    }
+      if (screenWidth >= 1900) {
+        l1 = 30;
+        s1 = 28;
+      }
+      else {
+        l1 = 21;
+        s1 = 15;
+      }
 
-    let input = value;
+      let input = value;
 
-    let values = input.split(',');
+      let values = input.split(',');
 
-    if (value.length >= l1) {
-      value = value.substring(0, s1);
-    }
-    if (value.endsWith(',')) {
-      value = value.slice(0, -1);
-    }
-    let hiddenCount: number = 0;
-    let n1: number = 1;
+      if (value.length >= l1) {
+        value = value.substring(0, s1);
+      }
+      if (value.endsWith(',')) {
+        value = value.slice(0, -1);
+      }
+      let hiddenCount: number = 0;
+      let n1: number = 1;
 
-    if (value.includes(',')) {
-      n1 = 2
-    }
+      if (value.includes(',')) {
+        n1 = 2
+      }
 
-    if (values.length > 1) {
-      hiddenCount = values.length - n1;
-    }
+      if (values.length > 1) {
+        hiddenCount = values.length - n1;
+      }
 
-    if (hiddenCount == 0 && value.length < l1) {
-      value = value;
-    }
-    else if (hiddenCount == 0) {
-      value = value + '..';
-    }
-    else {
-      value = value + '..' + `(+${hiddenCount})`;
+      if (hiddenCount == 0 && value.length < l1) {
+        value = value;
+      }
+      else if (hiddenCount == 0) {
+        value = value + '..';
+      }
+      else {
+        value = value + '..' + `(+${hiddenCount})`;
+      }
     }
 
     return value;
