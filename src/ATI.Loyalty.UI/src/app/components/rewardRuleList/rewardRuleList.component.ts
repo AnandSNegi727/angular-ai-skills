@@ -228,51 +228,62 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
   setProperties(value: string) {
-    const screenWidth = window.innerWidth;
-    const screenWidth1 = window.innerHeight;
-    let l1: number;
-    let s1: number;
+    if (value !== null && value != undefined && value != '') {   
 
-    if (screenWidth >= 1900) {
-      l1 = 30;
-      s1 = 28;
-    }
-    else {
-      l1 = 21;
-      s1 = 15;
-    }
+      let input = value;
+      const screenWidth = window.innerWidth;
+      const screenHeight = window.innerHeight;
+      let l1: number;
+      let s1: number;
 
-    let input = value;
+      if (screenWidth >= 1900) {
+        l1 = 30;
+        s1 = 28;
+      }
+      else {
+        l1 = 21;
+        s1 = 15;
+      }
 
-    let values = input.split(',');
+      let values = input.split(',');
 
-    if (value.length >= l1) {
-      value = value.substring(0, s1);
-    }
-    if (value.endsWith(',')) {
-      value = value.slice(0, -1);
-    }
-    let hiddenCount: number = 0;
-    let n1: number = 1;
+      if (value.length >= l1) {
+        value = value.substring(0, s1);
+      }
+      if (value.endsWith(',')) {
+        value = value.slice(0, -1);
+      }
+      else  if (value.endsWith(', ')) {
+        value = value.slice(0, -2);
+      }
 
-    if (value.includes(',')) {
-      n1 = 2
-    }
+      let hiddenCount: number = 0;
+      let n1: number = 1;
 
-    if (values.length > 1) {
-      hiddenCount = values.length - n1;
-    }
+      if (value.includes(',')) {
+        n1 = 2
+      }
 
-    if (hiddenCount == 0 && value.length < l1) {
-      value = value;
-    }
-    else if (hiddenCount == 0) {
-      value = value + '..';
-    }
-    else {
-      value = value + '..' + `(+${hiddenCount})`;
-    }
+      if (values.length > 1) {
+        hiddenCount = values.length - n1;
+      }
 
+      if (hiddenCount == 0 && value.length < l1 && input.length == l1) {
+        value = input;
+      }
+      else if (hiddenCount == 0 && value.length < l1 && input.length >= l1) {
+        value = value + '..';
+      }
+      else if (hiddenCount == 0 && value.length < l1) {
+        value = value;
+      }
+      else if (hiddenCount == 0) {
+        value = value + '..';
+      }
+      else {
+        value = value + '..' + `(+${hiddenCount})`;
+      }
+    }
     return value;
   }
   handlePaginationEvent(paginationeventdetails: IPaginationEvent) {
