@@ -194,7 +194,7 @@ export class RewardRuleListComponent implements OnInit {
               this.tableData.forEach(item => {
                 item.startDateTime = this.datePipe.transform(item.startDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
                 item.endDateTime = this.datePipe.transform(item.endDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
-                item.propertyNames = this.setProperties(item.properties.join(","));
+                item.propertyNames = this.setProperties(item.properties.join(", "));
                 item.label = item.ruleStatus;
                 item.state = this.rewardruleHelper.getRuleStateByStatus(item.ruleStatus);
               })
@@ -228,9 +228,11 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
   setProperties(value: string) {
-    if (value !== null && value != undefined && value != '') {
+    if (value !== null && value != undefined && value != '') {   
+
+      let input = value;
       const screenWidth = window.innerWidth;
-      const screenWidth1 = window.innerHeight;
+      const screenHeight = window.innerHeight;
       let l1: number;
       let s1: number;
 
@@ -243,8 +245,6 @@ export class RewardRuleListComponent implements OnInit {
         s1 = 15;
       }
 
-      let input = value;
-
       let values = input.split(',');
 
       if (value.length >= l1) {
@@ -253,6 +253,10 @@ export class RewardRuleListComponent implements OnInit {
       if (value.endsWith(',')) {
         value = value.slice(0, -1);
       }
+      else  if (value.endsWith(', ')) {
+        value = value.slice(0, -2);
+      }
+
       let hiddenCount: number = 0;
       let n1: number = 1;
 
@@ -264,7 +268,13 @@ export class RewardRuleListComponent implements OnInit {
         hiddenCount = values.length - n1;
       }
 
-      if (hiddenCount == 0 && value.length < l1) {
+      if (hiddenCount == 0 && value.length < l1 && input.length == l1) {
+        value = input;
+      }
+      else if (hiddenCount == 0 && value.length < l1 && input.length >= l1) {
+        value = value + '..';
+      }
+      else if (hiddenCount == 0 && value.length < l1) {
         value = value;
       }
       else if (hiddenCount == 0) {
@@ -274,7 +284,6 @@ export class RewardRuleListComponent implements OnInit {
         value = value + '..' + `(+${hiddenCount})`;
       }
     }
-
     return value;
   }
   handlePaginationEvent(paginationeventdetails: IPaginationEvent) {
