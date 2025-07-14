@@ -57,5 +57,9 @@ export class RewardruleService {
   putRewardRule(apiurl: string, rewardRuleObj: RewardRule): Observable<RewardRuleResponse> {
     return this.httpClient.put<RewardRuleResponse>(`${apiurl}`, rewardRuleObj);
   }
+
+  GetRewardRuleCriteria(apiurl: string): Observable<EligibilityResponse> {
+    return this.httpClient.get<EligibilityResponse>(apiurl);
+  }
 }
 

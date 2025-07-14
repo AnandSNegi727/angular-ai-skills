@@ -1,12 +1,17 @@
 <app-rewardruleform [hidden]="componentToShow !== 'rewardruleoverview'" (saveOverview)="onSaveChildComponent('rewardruleoverview',$event)"></app-rewardruleform>
-<app-reward-rule-eligibility [hidden]="componentToShow !== 'eligibility'" [rewardRuleData]="rewardRuleData" 
-(backEligibility)="componentToShow = 'rewardruleoverview'"
-(saveOverview)="onSaveChildEligibility('eligibility',$event)"
-></app-reward-rule-eligibility>
+
+<app-reward-rule-eligibility [hidden]="componentToShow !== 'eligibility'" [rewardRuleData]="rewardRuleData"
+                             (backEligibility)="componentToShow = 'rewardruleoverview'"
+                             (saveEligibility)="onSaveChildComponent('eligibility',$event)"></app-reward-rule-eligibility>
+
+<app-reward-rule-criteria [hidden]="componentToShow !== 'criteria'" [rewardRuleData]="rewardRuleData"
+                          (backCriteria)="componentToShow = 'eligibility'"
+                          (saveCriteria)="onSaveChildComponent('criteria',$event)"></app-reward-rule-criteria>
 
 
-<app-multiplierscreen [hidden]="componentToShow !== 'multiplier'" [rewardRuleData]="rewardRuleData" 
-(backEligibility)="componentToShow = 'eligibility'"></app-multiplierscreen>
+<app-multiplierscreen [hidden]="componentToShow !== 'multiplier'" [rewardRuleData]="rewardRuleData"
+                      (backMultiplier)="componentToShow = 'criteria'"
+                      (savemultiplier)="onSaveChildComponent('multiplier',$event)"></app-multiplierscreen>
 
 <div class="modal-overlay" *ngIf="!buildRulePermission">
   <div class="modal-content">

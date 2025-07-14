@@ -25,16 +25,11 @@ export class RewardruleComponent {
     if (componantName === "rewardruleoverview") {
       this.componentToShow = "eligibility";
       this.rewardRuleData = value;
+    } else if (componantName == "eligibility") {
+      this.componentToShow = "criteria";
+    } else if (componantName == "criteria") {
+      this.componentToShow = "multiplier";
+    } else if (componantName == "multiplier") {
     }
   }
-
-
-  onSaveChildEligibility(compName: string, rewardyledata: RewardRule) {
-    if (compName === "eligibility") {
-      this.componentToShow = "multiplier";
-      this.rewardRuleData = rewardyledata;
-    }
-
-}
-
 }

@@ -48,7 +48,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 
 import {MatMenuModule} from '@angular/material/menu';
 import {MatDialogModule} from '@angular/material/dialog';
-
+import { ATAccordionModule } from '@aristocrat/components/molecules/accordion';
 
 
 import { MatListModule } from '@angular/material/list';
@@ -77,6 +77,7 @@ import { ATRadioButtonModule } from '@aristocrat/components/atoms/radio-button';
 import { PermissiondeniedComponent } from './components/permissiondenied/permissiondenied.component';
 import { MultiplierscreenComponent } from './components/multiplierscreen/multiplierscreen.component';
 import { RewardrulepreviewComponent } from './components/rewardrulepreview/rewardrulepreview.component';
+import { RewardRuleCriteriaComponent } from './components/reward-rule-criteria/reward-rule-criteria.component';
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
 }
@@ -99,7 +100,8 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     RewardruleComponent,
     PermissiondeniedComponent,
     MultiplierscreenComponent,
-    RewardrulepreviewComponent
+    RewardrulepreviewComponent,
+    RewardRuleCriteriaComponent,
   ],
   imports: [CommonModule,
     ATPaginationModule,
@@ -140,6 +142,7 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     ATDatePickerModule,
     ReactiveFormsModule,
     ATCheckboxModule,
+    ATAccordionModule,
     AuthModule.forRoot({
       settings: environment.OIDC_CLIENT_SETTINGS,
       appName: environment.appName,

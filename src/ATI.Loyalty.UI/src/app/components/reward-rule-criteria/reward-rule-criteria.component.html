@@ -1,0 +1,127 @@
+<div class="criteria-page-container">
+  <h3 class="section-title">Select Criteria</h3>
+  <div style="display:flex;gap:10px;margin-top:17px">
+    <div class="criteria-container1">
+      <div class="form-section">
+        <at-search-bar class="custom-panel" [searchBarConfig]="criteriaSearchBarConfig" (handleSearchEvent)="onSearch($event)">
+        </at-search-bar>
+        <div class="section-title1" *ngFor="let item of singleDisplayCategories">{{item}}</div>
+        <at-accordion id="custom-accordion" [accordionConfig]="criteriaAccordionConfig">
+          <at-accordion-panel *ngFor="let category of filteredCategories"
+                              [config]="criteriaAccordionDetailConfig"
+                              [data]="category.category">
+            <div style="margin-top:-23px">
+              <div *ngFor="let displayName of category.uniqueDisplayNames" style="margin-top:-15px;margin-left:-34px">
+                <at-checkbox id="custom-checkbox" [checked]="displayName.isChecked" [label]="displayName.label" [indeterminate]="false" (checkboxChange)="displayName.isChecked = $event;toggleDisplayName(displayName.label,$event)"></at-checkbox>
+              </div>
+            </div>
+          </at-accordion-panel>
+        </at-accordion>
+      </div>
+    </div>
+    <div class="criteria-container2">
+      <div class="form-section">
+        <div class="row">
+          <at-radio-button id="custom-radio-button" [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
+        </div>
+        <div class="customlabel" style="margin-top:16px">
+          <label>Select the criteria & conditions you want to use from the left panel</label>
+        </div>
+        <form [formGroup]="categoryForm">
+          <div style="margin-top:16px">
+            <ng-container *ngFor="let displayName of checkedDisplayNamesInOrder">
+              <ng-container *ngIf="selectedDisplayNames.has(displayName)">
+                <ng-container *ngFor="let group of groupedCategoryDetails">
+                  <ng-container *ngIf="group.displayName === displayName">
+                    <label class="form-label control-label" style="padding:0px 0px 0px 13px">{{ group.displayName }}</label>
+                    <div class="row" style="margin-left:4px;">
+                      <ng-container *ngFor="let control of group.controls">
+                        <div *ngIf="control.controlType === 'TextBox' && shouldShowControl(group.displayName, control.controlName, 'TextBox')"
+                             [ngClass]="getColumnClass(control.displayName, control.controlType)"
+                             style="padding:0px 0px 20px 9px">
+                          <at-input-field (input)="control.dataType == 'Decimal' ? enforceDecimalRule(control.controlName, $event) : ''"
+                                          id="custom-input-field"
+                                          [ngClass]="{
+                                          'invalid-border': control.config.control.touched &&
+                                          (control.config.control.hasError('required') || categoryForm.errors?.['numericOrderInvalid_' + group.displayName])
+                                          }"
+                                          class="criteria-margin"
+                                          [config]="control.config">
+                          </at-input-field>
+                        </div>
+                        <div *ngIf="control.controlType === 'DropDown'"
+                             [ngClass]="getColumnClass(control.displayName, control.controlType)"
+                             style="padding:0px 0px 20px 9px">
+                          <at-dropdown (handleEvents)="onOperatorChange(group.displayName, $event)"
+                                       id="custom-dropdown-field"
+                                       [ngClass]="{
+                                       'invalid-border': control.config.dropdownControl.touched &&
+                                       control.config.dropdownControl.hasError('required')
+                                       }"
+                                       [config]="control.config">
+                          </at-dropdown>
+                        </div>
+                        <div *ngIf="control.controlType === 'DateTime' && shouldShowControl(group.displayName, control.controlName, 'DateTime')"
+                             [ngClass]="getColumnClass(control.displayName, control.controlType)"
+                             style="padding:0px 0px 20px 9px">
+                          <at-date-picker id="custom-date-field"
+                                          [ngClass]="{
+                                          'invalid-border': control.config.control.touched &&
+                                          (control.config.control.hasError('dateOutOfRange') ||
+                                          control.config.control.hasError('required') ||
+                                          categoryForm.errors?.['dateOrderInvalid_' + group.displayName])
+                                          }"
+                                          [config]="control.config">
+                          </at-date-picker>
+                        </div>
+
+                      </ng-container>
+                      <div class="col-md-1">
+                        <at-button class="delete-icon-button" type="icon"
+                                   ariaLabel="Remove"
+                                   color="red"
+                                   size="large"
+                                   [isDanger]="true"
+                                   (handleClick)="removeDisplayName(group.displayName)">
+                          <img src="assets/deleteiconfigma.svg" style="width:24px; height:24px;" />
+                        </at-button>
+                      </div>
+                    </div>
+                    <div class="error-msg" style="margin-left:14px;" *ngIf="isGroupInvalid(group)">
+                      {{ group.displayName }} is required.
+                    </div>
+                    <div class="error-msg" style="margin-left:14px;" *ngIf="hasDateInvalidError(group)">
+                      Invalid Date.
+                    </div>
+                    <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && categoryForm.errors?.['dateOrderInvalid_' + group.displayName]">
+                      Start Date must be less than End Date.
+                    </div>
+                    <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && categoryForm.errors?.['numericOrderInvalid_' + group.displayName]">
+                      Minimum value must be less than maximum value.
+                    </div>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="save-criteria-snackbar-wrapper">
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="snackbarConfig" style="visibility: hidden;"></at-snackbar>
+</div>
+<div id="error-criteria-snackbar-wrapper">
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
+</div>
+<div class="criteria-fixed-buttons">
+  <div class="left-buttons">
+    <at-button type="primary" class="outline-cancel-button" size="medium">Back</at-button>
+  </div>
+
+  <div class="right-buttons">
+    <at-button type="primary" class="outline-cancel-button" size="medium">Cancel</at-button>
+    <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="SaveCriterias()">Save & Next</at-button>
+  </div>
+</div>

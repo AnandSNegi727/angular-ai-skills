@@ -20,8 +20,9 @@ import { AuthService } from '@aristocrat/components/auth';
 })
 export class RewardRuleEligibilityComponent {
   maxlength: number = 3;
+
+  @Output() saveEligibility = new EventEmitter<RewardRule>();
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
-  @Output() saveOverview = new EventEmitter<RewardRule>();
   @Output() backEligibility = new EventEmitter<void>();
   selectedRadioOption: string = "AND";
   minimumEnrollmentAge: number = 18;
@@ -894,7 +895,7 @@ export class RewardRuleEligibilityComponent {
         else if (isFromBackButton)
           this.backEligibility.emit();
         else
-          this.saveOverview.emit(res?.result?.single[0]?.right);
+          this.saveEligibility.emit(res?.result?.single[0]?.right);
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
