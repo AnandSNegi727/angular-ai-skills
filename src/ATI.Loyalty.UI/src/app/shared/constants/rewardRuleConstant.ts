@@ -45,4 +45,9 @@ export const RewardRuleConstant = {
   TIERFILTERTEXT:'@Tier',
   TIERINDEX:0,
   DEFAULTMINVALUE:1,
+  REWARDRULERatingType: 'Rating Type',
+  REWARDRULEGamingActivity: 'Gaming Activity',
+  REWARDRULEFinancialSpendBehavior: 'Financial Spend Behavior',
+  REWARDRULERetailAndTransportationActivity: 'Retail And Transportation Activity',
+  REWARDRULEPropertyAndLocationBasedTargeting: 'Property And Location Based Targeting',
 }
