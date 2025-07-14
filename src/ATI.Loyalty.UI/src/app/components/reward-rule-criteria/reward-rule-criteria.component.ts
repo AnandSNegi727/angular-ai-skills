@@ -236,7 +236,7 @@ export class RewardRuleCriteriaComponent {
 
 
   getCriteriaControls() {
-    let urlname: string = "https://localhost:15001/api/v1/rewardrule/criteria";// `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/criteria`;
+    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/criteria`;
     this.rewardRuleService.GetRewardRuleCriteria(urlname).subscribe({
       next: (response: any) => {
         this.ControlsResult = response?.result?.single;
