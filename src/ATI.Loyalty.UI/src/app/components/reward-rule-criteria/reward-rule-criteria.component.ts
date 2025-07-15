@@ -446,6 +446,10 @@ export class RewardRuleCriteriaComponent {
 
   removeDisplayName(label: string): void {
     this.selectedDisplayNames.delete(label);
+    const index = this.checkedDisplayNamesInOrder.indexOf(label);
+    if (index > -1) {
+      this.checkedDisplayNamesInOrder.splice(index, 1);
+    }
     for (const category of this.categoriesWithUniqueDisplayNames) {
       const item = category.uniqueDisplayNames.find(d => d.label === label);
       if (item) {
@@ -461,6 +465,8 @@ export class RewardRuleCriteriaComponent {
       control?.setErrors(null);
       control?.updateValueAndValidity();
     });
+
+    this.categoryForm.updateValueAndValidity();
   }
 
   onSearch(data: any): void {
@@ -619,7 +625,7 @@ export class RewardRuleCriteriaComponent {
       const operator = this.operatorSelectionMap.get(displayName) || null;
       const fieldName = `${name.trim().startsWith('@') ? '' : '@'}${name.replace(/\s+/g, '')}`;
 
-      let dropDownValue: string | null = null;
+      const dropDownValue: string[] = [];
       const textBoxValues: any[] = [];
       const dateValues: string[] = [];
       const dropdownControls = group.controls.filter((c: any) => c.controlType === 'DropDown');
@@ -652,14 +658,13 @@ export class RewardRuleCriteriaComponent {
             const values = control.value
               .map((v: any) => (typeof v === 'string' ? v : v?.Value || v?.value))
               .filter((v: string) => v && v.trim().length > 0);
-
             if (values.length > 0) {
-              dropDownValue = values.join(',');
+              dropDownValue.push(...values);
             }
           } else {
-            dropDownValue = typeof control.value === 'string'
+            dropDownValue.push(typeof control.value === 'string'
               ? control.value
-              : control.value?.Value || control.value?.value;
+              : control.value?.Value || control.value?.value);
           }
         } else if (controlItem.controlType === 'TextBox') {
           textBoxValues.push(control.value);
@@ -676,17 +681,26 @@ export class RewardRuleCriteriaComponent {
         if (textBoxValues.length === 2) {
           const cond1 = `${fieldName} > ${textBoxValues[0]}`;
           const cond2 = `${fieldName} < ${textBoxValues[1]}`;
-          if (!addedConditions.has(cond1)) { conditions.push(cond1); addedConditions.add(cond1); }
-          if (!addedConditions.has(cond2)) { conditions.push(cond2); addedConditions.add(cond2); }
+          const combinedCond = `(${cond1} AND ${cond2})`;
+          if (!addedConditions.has(combinedCond)) {
+            conditions.push(combinedCond);
+            addedConditions.add(combinedCond);
+          }
         } else if (dateValues.length === 2) {
           const cond1 = `${fieldName} > ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
           const cond2 = `${fieldName} < ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
-          if (!addedConditions.has(cond1)) { conditions.push(cond1); addedConditions.add(cond1); }
-          if (!addedConditions.has(cond2)) { conditions.push(cond2); addedConditions.add(cond2); }
+          const combinedCond = `(${cond1} AND ${cond2})`;
+          if (!addedConditions.has(combinedCond)) {
+            conditions.push(combinedCond);
+            addedConditions.add(combinedCond);
+          }
         }
 
-        if (dropDownValue !== null) {
-          const eqCond = `${fieldName} = ${dropDownValue}`;
+        if (dropDownValue.length > 0) {
+          const conditionParts = dropDownValue.map(v => `${fieldName} = ${v}`);
+          const eqCond = conditionParts.length > 1
+            ? `(${conditionParts.join(' OR ')})`
+            : conditionParts[0];
           if (!addedConditions.has(eqCond)) {
             conditions.push(eqCond);
             addedConditions.add(eqCond);
@@ -707,8 +721,11 @@ export class RewardRuleCriteriaComponent {
             addedConditions.add(cond);
           }
         }
-        if (dropDownValue !== null) {
-          const eqCond = `${fieldName} = ${dropDownValue}`;
+        if (dropDownValue.length > 0) {
+          const conditionParts = dropDownValue.map(v => `${fieldName} = ${v}`);
+          const eqCond = conditionParts.length > 1
+            ? `(${conditionParts.join(' OR ')})`
+            : conditionParts[0];
           if (!addedConditions.has(eqCond)) {
             conditions.push(eqCond);
             addedConditions.add(eqCond);
@@ -716,15 +733,18 @@ export class RewardRuleCriteriaComponent {
         }
       }
 
-      if (!operator && dropDownValue !== null) {
-        const eqCond = `${fieldName} = ${dropDownValue}`;
+      if (!operator && dropDownValue.length > 0) {
+        const conditionParts = dropDownValue.map(v => `${fieldName} = ${v}`);
+        const eqCond = conditionParts.length > 1
+          ? `(${conditionParts.join(' OR ')})`
+          : conditionParts[0];
         if (!addedConditions.has(eqCond)) {
           conditions.push(eqCond);
           addedConditions.add(eqCond);
         }
       }
 
-      if (!operator && dropDownValue == null) {
+      if (!operator && dropDownValue.length == 0) {
         if (textBoxValues.length === 1) {
           const cond = `${fieldName} = ${textBoxValues[0]}`;
           if (!addedConditions.has(cond)) {
