@@ -5,7 +5,11 @@
       <div class="form-section">
         <at-search-bar class="custom-panel" [searchBarConfig]="criteriaSearchBarConfig" (handleSearchEvent)="onSearch($event)">
         </at-search-bar>
-        <div class="section-title1" *ngFor="let item of singleDisplayCategories">{{item}}</div>
+        <div class="section-title1" *ngFor="let item of singleDisplayCategories">
+          <label style="cursor:pointer" (click)="onSingleDisplayClick(item)">
+            {{item}}
+          </label>
+        </div>
         <at-accordion id="custom-accordion" [accordionConfig]="criteriaAccordionConfig">
           <at-accordion-panel *ngFor="let category of filteredCategories"
                               [config]="criteriaAccordionDetailConfig"
@@ -53,6 +57,7 @@
                              [ngClass]="getColumnClass(control.displayName, control.controlType)"
                              style="padding:0px 0px 20px 9px">
                           <at-dropdown (handleEvents)="onOperatorChange(group.displayName, $event)"
+                                       (handleDropDownSearchEvent)="searchDropdownItems($event,control.controlName)"
                                        id="custom-dropdown-field"
                                        [ngClass]="{
                                        'invalid-border': control.config.dropdownControl.touched &&
@@ -131,24 +136,3 @@
 <div id="criteria-back-button-modal">
   <at-modal-dialog [popUpConfig]="criteriaBackPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="backCriteriaConfirmation($event)"></at-modal-dialog>
 </div>
-
-
-
-
-<!--<div id="save-criteria-snackbar-wrapper">
-  <at-snackbar [showOpenSnackbarButton]="true" [config]="snackbarConfig" style="visibility: hidden;"></at-snackbar>
-</div>
-<div id="error-criteria-snackbar-wrapper">
-  <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
-</div>
-<div class="criteria-fixed-buttons">
-  <div class="left-buttons">
-    <at-button type="primary" class="outline-cancel-button" size="medium">Back</at-button>
-  </div>
-
-  <div class="right-buttons">
-    <at-button type="primary" class="outline-cancel-button" size="medium">Cancel</at-button>
-    <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="submitForm()">Save & Next</at-button>
-  </div>
-</div>
--->
