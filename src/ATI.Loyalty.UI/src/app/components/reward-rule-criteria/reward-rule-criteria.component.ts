@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ISearchBarConfig } from '@aristocrat/components/atoms/search-bar';
@@ -7,17 +7,20 @@ import { IAccordionConfig, IAccordionPanelConfig, IAccordionPanelData } from '@a
 import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
-import { EligibilitySingle, RewardRule } from '../../models/rewardrule';
+import { Criteria, DataValue, EligibilitySingle, PlayerEligibility, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
 import { IDatePickerConfig } from '@aristocrat/components/atoms/date-picker';
 import { IDropdownConfig } from '@aristocrat/components/atoms/dropdown';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
+import { catchError, throwError } from 'rxjs';
+import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 const minDate = new Date('1753-01-01');
 const maxDate = new Date('9999-12-31');
 
 @Component({
   selector: 'app-reward-rule-criteria',
   templateUrl: './reward-rule-criteria.component.html',
-  styleUrl: './reward-rule-criteria.component.css'
+  styleUrl: './reward-rule-criteria.component.css',
+  encapsulation: ViewEncapsulation.None
 })
 export class RewardRuleCriteriaComponent {
 
@@ -25,6 +28,11 @@ export class RewardRuleCriteriaComponent {
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   @Output() backCriteria = new EventEmitter<void>();
   ControlsResult: EligibilitySingle[];
+  operatorValues: DataValue[] = [
+    { UniqueID: "=", Value: "equals to" },
+    { UniqueID: ">", Value: "greater than" },
+    { UniqueID: "<", Value: "less than" },
+    { UniqueID: "In between", Value: "In between" }]
   snackbarConfig = {
     type: "success",
     message: "Reward rule updated successfully !!!",
@@ -83,6 +91,66 @@ export class RewardRuleCriteriaComponent {
   selectedDisplayNames: Set<string> = new Set();
   bucketEarningDisplayName: string = "Bucket Earnings";
   operatorSelectionMap: Map<string, string> = new Map();
+  criteriaCancelPopupModelConfig: IPopUpDialogData = {
+    crossIcon: true,
+    popupTitleIcon: "at-popup-danger",
+    title: "Are you sure you want to cancel?",
+    body: "All your progress will be lost.",
+    buttons: [
+      {
+        label: "Yes",
+        disabled: false,
+        color: "primary",
+        show: true,
+        actionType: "cancel",
+        id: "cancel",
+        type: "primary",
+        size: "medium"
+      }, {
+        label: "Save as Draft",
+        disabled: false,
+        color: "primary",
+        show: true,
+        actionType: "saveasdraft",
+        id: "saveasdraft",
+        type: "primary",
+        size: "medium"
+      }
+    ],
+    mobileButtonAlignment: "horizontal",
+    projectedContent: false,
+    popUpType: "Message"
+  }
+  criteriaBackPopupModelConfig: IPopUpDialogData = {
+    crossIcon: true,
+    popupTitleIcon: "at-popup-danger",
+    title: "Save your changes?",
+    body: "Your changes will be lost if you don’t save them.",
+    buttons: [
+      {
+        label: "Save",
+        disabled: false,
+        color: "primary",
+        show: true,
+        actionType: "save",
+        id: "save",
+        type: "primary",
+        size: "medium"
+      }, {
+        label: "Don't Save",
+        disabled: false,
+        color: "primary",
+        show: true,
+        actionType: "discard",
+        id: "discard",
+        type: "primary",
+        size: "medium"
+      }
+    ],
+    mobileButtonAlignment: "horizontal",
+    projectedContent: false,
+    popUpType: "Message"
+  }
   constructor(private router: Router, private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService) {
   }
 
@@ -184,54 +252,56 @@ export class RewardRuleCriteriaComponent {
     console.log("this.categoryForm:", this.categoryForm);
   }
   onOperatorChange(displayName: string, selectedValue: any): void {
-    const selectedOperator = selectedValue?.data?.value;
-    this.operatorSelectionMap.set(displayName, selectedOperator);
+    if (this.operatorValues.find(x => x.UniqueID == selectedValue?.data?.value)?.UniqueID) {
+      const selectedOperator = selectedValue?.data?.value;
+      this.operatorSelectionMap.set(displayName, selectedOperator);
 
-    const group = this.groupedCategoryDetails.find(g => g.displayName === displayName);
-    if (!group) return;
+      const group = this.groupedCategoryDetails.find(g => g.displayName === displayName);
+      if (!group) return;
 
-    let visibleDateControls = 0;
-    const dependentControlTypes = ['DateTime', 'TextBox'];
+      let visibleDateControls = 0;
+      const dependentControlTypes = ['DateTime', 'TextBox'];
 
-    group.controls
-      .filter((c: any) => dependentControlTypes.includes(c.controlType))
-      .forEach((controlItem: any) => {
-        const control = this.categoryForm.get(controlItem.controlName);
-        const willBeVisible = this.shouldShowControl(displayName, controlItem.controlName, controlItem.controlType);
+      group.controls
+        .filter((c: any) => dependentControlTypes.includes(c.controlType))
+        .forEach((controlItem: any) => {
+          const control = this.categoryForm.get(controlItem.controlName);
+          const willBeVisible = this.shouldShowControl(displayName, controlItem.controlName, controlItem.controlType);
 
-        if (control) {
-          if (willBeVisible) {
-            control.reset();
-            control.clearValidators();
-            control.setErrors(null);
+          if (control) {
+            if (willBeVisible) {
+              control.reset();
+              control.clearValidators();
+              control.setErrors(null);
 
-            if (controlItem.controlType === 'DateTime') {
-              visibleDateControls++;
-              control.setValidators([
-                Validators.required,
-                this.dateRangeValidator(minDate, maxDate)
-              ]);
-            } else if (controlItem.controlType === 'TextBox') {
-              const validators = [Validators.required];
-              if (controlItem.dataType === 'Int') {
-                validators.push(Validators.pattern(/^\d+$/));
-              } else if (controlItem.dataType === 'Decimal') {
-                validators.push(Validators.pattern(/^\d+(\.\d{1,2})?$/));
+              if (controlItem.controlType === 'DateTime') {
+                visibleDateControls++;
+                control.setValidators([
+                  Validators.required,
+                  this.dateRangeValidator(minDate, maxDate)
+                ]);
+              } else if (controlItem.controlType === 'TextBox') {
+                const validators = [Validators.required];
+                if (controlItem.dataType === 'Int') {
+                  validators.push(Validators.pattern(/^\d+$/));
+                } else if (controlItem.dataType === 'Decimal') {
+                  validators.push(Validators.pattern(/^\d+(\.\d{1,2})?$/));
+                }
+                control.setValidators(validators);
               }
-              control.setValidators(validators);
+
+              control.updateValueAndValidity();
+            } else {
+              control.reset();
+              control.clearValidators();
+              control.setErrors(null);
+              control.updateValueAndValidity();
             }
-
-            control.updateValueAndValidity();
-          } else {
-            control.reset();
-            control.clearValidators();
-            control.setErrors(null);
-            control.updateValueAndValidity();
           }
-        }
-      });
+        });
 
-    this.categoryForm.updateValueAndValidity();
+      this.categoryForm.updateValueAndValidity();
+    }
   }
 
 
@@ -500,83 +570,144 @@ export class RewardRuleCriteriaComponent {
       return Object.keys(errors).length > 0 ? errors : null;
     };
   }
-  buildEligibilityPayload(): any {
+  buildEligibilityPayload(): string[] {
     const criteriaList: string[] = [];
 
     this.groupedCategoryDetails.forEach(group => {
       const displayName = group.displayName;
-      const operator = this.operatorSelectionMap.get(displayName) || null;
-      const fieldName = `@${displayName.replace(/\s+/g, '')}`;
 
-      let dropDownValue: any = null;
+      if (!this.selectedDisplayNames.has(displayName)) return;
+
+      const nameControl = group.controls.find((ctrl: any) => ctrl.displayName === displayName);
+      const name = nameControl?.name || displayName;
+
+      const operator = this.operatorSelectionMap.get(displayName) || null;
+      const fieldName = `${name.trim().startsWith('@') ? '' : '@'}${name.replace(/\s+/g, '')}`;
+
+      let dropDownValue: string | null = null;
       const textBoxValues: any[] = [];
       const dateValues: string[] = [];
+
+      // Get all dropdown controls
+      const dropdownControls = group.controls.filter((c: any) => c.controlType === 'DropDown');
+
+      // Identify operator dropdown controls only if more than one dropdown control exists
+      const operatorDropdownControlNames = new Set<string>();
+      if (dropdownControls.length > 1 && operator) {
+        dropdownControls.forEach((c: any) => {
+          if (c.config?.list?.some((item: any) => item.Value?.toLowerCase() === operator.toLowerCase())) {
+            operatorDropdownControlNames.add(c.controlName);
+          }
+        });
+      }
+      if (dropdownControls.length == 1 && operator) {
+        dropdownControls.forEach((c: any) => {
+          if (c.config?.list?.some((item: DataValue) => item.UniqueID?.toLowerCase() === operator.toLowerCase())) {
+            operatorDropdownControlNames.add(c.controlName);
+          }
+        });
+      }
 
       group.controls.forEach((controlItem: any) => {
         const control = this.categoryForm.get(controlItem.controlName);
         const isVisible = this.shouldShowControl(displayName, controlItem.controlName, controlItem.controlType);
 
-        if (control && isVisible && control.value !== null && control.value !== '') {
-          const value = controlItem.controlType === 'DateTime'
-            ? new Date(control.value).toISOString().split('T')[0]
-            : control.value;
+        if (!control || !isVisible || control.value === null || control.value === '') return;
 
-          if (controlItem.controlType === 'DropDown') {
-            dropDownValue = value;
-          } else if (controlItem.controlType === 'TextBox') {
-            textBoxValues.push(value);
-          } else if (controlItem.controlType === 'DateTime') {
-            dateValues.push(value);
+        if (controlItem.controlType === 'DropDown') {
+          // Skip operator dropdown only if it is recognized as operator dropdown
+          if (operatorDropdownControlNames.has(controlItem.controlName)) return;
+
+          if (Array.isArray(control.value)) {
+            const values = control.value
+              .map((v: any) => (typeof v === 'string' ? v : v?.Value || v?.value))
+              .filter((v: string) => v && v.trim().length > 0);
+
+            if (values.length > 0) {
+              dropDownValue = values.join(',');
+            }
+          } else {
+            dropDownValue = typeof control.value === 'string'
+              ? control.value
+              : control.value?.Value || control.value?.value;
           }
+        } else if (controlItem.controlType === 'TextBox') {
+          textBoxValues.push(control.value);
+        } else if (controlItem.controlType === 'DateTime') {
+          const dateStr = new Date(control.value).toISOString().split('T')[0];
+          dateValues.push(dateStr);
         }
       });
 
       const conditions: string[] = [];
+      const addedConditions = new Set<string>();
 
-      // 1. Only Dropdown selected (Scenario 2)
-      if (dropDownValue !== null && !operator && textBoxValues.length === 0 && dateValues.length === 0) {
-        conditions.push(`${fieldName} = ${dropDownValue}`);
-      }
+      if (operator?.toLowerCase() === 'in between') {
+        if (textBoxValues.length === 2) {
+          const cond1 = `${fieldName} > ${textBoxValues[0]}`;
+          const cond2 = `${fieldName} < ${textBoxValues[1]}`;
+          if (!addedConditions.has(cond1)) { conditions.push(cond1); addedConditions.add(cond1); }
+          if (!addedConditions.has(cond2)) { conditions.push(cond2); addedConditions.add(cond2); }
+        } else if (dateValues.length === 2) {
+          const cond1 = `${fieldName} > ${dateValues[0]}`;
+          const cond2 = `${fieldName} < ${dateValues[1]}`;
+          if (!addedConditions.has(cond1)) { conditions.push(cond1); addedConditions.add(cond1); }
+          if (!addedConditions.has(cond2)) { conditions.push(cond2); addedConditions.add(cond2); }
+        }
 
-      // 2. Dropdown + Operator + 2 TextBox (Scenario 1)
-      if (dropDownValue !== null && operator?.toLowerCase() === 'in between' && textBoxValues.length === 2) {
-        conditions.push(`${fieldName} = ${dropDownValue}`);
-        conditions.push(`${fieldName} < ${textBoxValues[0]}`);
-        conditions.push(`${fieldName} > ${textBoxValues[1]}`);
-      }
-
-      // 3. Only Operator + 2 Dates (Scenario 3)
-      if (operator?.toLowerCase() === 'in between' && dateValues.length === 2) {
-        const date1 = new Date(dateValues[0]).toISOString().split('T')[0];
-        const date2 = new Date(dateValues[1]).toISOString().split('T')[0];
-        conditions.push(`${fieldName} > ${date1}`);
-        conditions.push(`${fieldName} < ${date2}`);
-      }
-
-      // 4. Only Operator + 2 TextBoxes (Scenario 4)
-      if (operator?.toLowerCase() === 'in between' && textBoxValues.length === 2) {
-        conditions.push(`${fieldName} > ${textBoxValues[0]}`);
-        conditions.push(`${fieldName} < ${textBoxValues[1]}`);
-      }
-
-      // 5. Only one Date (Scenario 5)
-      if (!operator && dateValues.length === 1) {
-        const date = new Date(dateValues[0]).toISOString().split('T')[0];
-        conditions.push(`${fieldName} = ${date}`);
-      }
-
-      // 6. Only one TextBox (Scenario 6)
-      if (!operator && textBoxValues.length === 1) {
-        conditions.push(`${fieldName} = ${textBoxValues[0]}`);
-      }
-
-      // 7. Single Operator with one date or textbox
-      if (operator?.toLowerCase() !== 'in between') {
+        if (dropDownValue !== null) {
+          const eqCond = `${fieldName} = ${dropDownValue}`;
+          if (!addedConditions.has(eqCond)) {
+            conditions.push(eqCond);
+            addedConditions.add(eqCond);
+          }
+        }
+      } else if (operator && operator?.toLowerCase() != 'in between') {
         if (textBoxValues.length === 1) {
-          conditions.push(`${fieldName} ${operator} ${textBoxValues[0]}`);
-        } else if (dateValues.length === 1) {
-          const date = new Date(dateValues[0]).toISOString().split('T')[0];
-          conditions.push(`${fieldName} ${operator} ${date}`);
+          const cond = `${fieldName} ${operator} ${textBoxValues[0]}`;
+          if (!addedConditions.has(cond)) {
+            conditions.push(cond);
+            addedConditions.add(cond);
+          }
+        }
+        if (dateValues.length === 1) {
+          const cond = `${fieldName} ${operator} ${dateValues[0]}`;
+          if (!addedConditions.has(cond)) {
+            conditions.push(cond);
+            addedConditions.add(cond);
+          }
+        }
+        if (dropDownValue !== null) {
+          const eqCond = `${fieldName} = ${dropDownValue}`;
+          if (!addedConditions.has(eqCond)) {
+            conditions.push(eqCond);
+            addedConditions.add(eqCond);
+          }
+        }
+      }
+
+      if (!operator && dropDownValue !== null) {
+        const eqCond = `${fieldName} = ${dropDownValue}`;
+        if (!addedConditions.has(eqCond)) {
+          conditions.push(eqCond);
+          addedConditions.add(eqCond);
+        }
+      }
+
+      if (!operator) {
+        if (textBoxValues.length === 1) {
+          const cond = `${fieldName} = ${textBoxValues[0]}`;
+          if (!addedConditions.has(cond)) {
+            conditions.push(cond);
+            addedConditions.add(cond);
+          }
+        }
+        if (dateValues.length === 1) {
+          const cond = `${fieldName} = ${dateValues[0]}`;
+          if (!addedConditions.has(cond)) {
+            conditions.push(cond);
+            addedConditions.add(cond);
+          }
         }
       }
 
@@ -584,18 +715,115 @@ export class RewardRuleCriteriaComponent {
         criteriaList.push(conditions.join(' AND '));
       }
     });
+    return criteriaList;
     console.log("criteriaList:", criteriaList);
-    return {
+
+  /*  return {
       meetsAllConditions: true,
-      playerEligibilityCriterias: criteriaList
-    };
+      criterias: criteriaList
+    };*/
   }
 
-  SaveCriterias() {
-    this.saveCriteria.emit(this.rewardRuleData);
+  SavePlayerCriteria(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
+    var rewardRuleObj: RewardRule = {} as RewardRule;
+    rewardRuleObj = this.rewardRuleData;
+    var crietriaObj: Criteria = {} as Criteria;
+    crietriaObj.meetsAllConditions = this.selectedRadioOption == 'AND' ? true : false;
+    crietriaObj.ruleCriterias = data;
+    rewardRuleObj.criteria = crietriaObj;
+    rewardRuleObj.reward = {} as Reward;
+    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
+    this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
+      catchError((error) => {
+        return throwError(() => error);
+      })
+    ).subscribe({
+      next: (res: RewardRuleResponse) => {
+        this.categoryForm.markAsPristine();
+        this.categoryForm.markAsUntouched();
+        this.categoryForm.updateValueAndValidity();
+        if (isFromCancelButton)
+          this.router.navigate(['/rewardrulelist']);
+        else if (isFromBackButton)
+          this.backCriteria.emit();
+        else
+          this.saveCriteria.emit(res?.result?.single[0]?.right);
+      },
+      error: (err: any) => {
+        if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+          this.authService.signout();
+        }
+        else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
+          if (err.error.errors?.length > 0) {
+            this.errorSnackbarConfig.message = err.error.errors[0].detail;
+          }
+        }
+        (document.querySelector('#error-criteria-snackbar-wrapper button') as HTMLElement).click();
+      }
+    });
   }
 
-  backFromCriertia() {
-    this.backCriteria.emit();
+  submitCriteriaForm(isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
+    if (this.categoryForm.valid) {
+      console.log("valid");
+      var data: string[];
+      data = this.buildEligibilityPayload();
+      this.SavePlayerCriteria(data, isFromCancelButton, isFromBackButton);
+    } else {
+      console.log("invalid");
+      this.selectedDisplayNames.forEach(displayName => {
+        const group = this.groupedCategoryDetails.find(g => g.displayName === displayName);
+        if (!group) return;
+
+        group.controls.forEach((controlItem:any) => {
+          const control = this.categoryForm.get(controlItem.controlName);
+          const isVisible = this.shouldShowControl(displayName, controlItem.controlName, controlItem.controlType);
+
+          if (control && isVisible) {
+            control.markAsTouched();
+            control.updateValueAndValidity();
+          }
+        });
+      });
+
+      this.categoryForm.updateValueAndValidity();
+    }
+  }
+
+
+  backFromCriteria() {
+    if (this.categoryForm.dirty && this.categoryForm.touched) {
+      (document.querySelector('#criteria-back-button-modal button') as HTMLElement).click();
+    } else {
+      this.backCriteria.emit();
+    }
+  }
+
+  cancelFromCriteria() {
+    (document.querySelector('#criteria-cancel-button-modal button') as HTMLElement).click();
+  }
+
+  cancelCriteriaConfirmation(value: any) {
+    switch (value?.Action) {
+      case "Yes":
+        this.router.navigate(['/rewardrulelist']);
+        break;
+      case 'Save as Draft':
+        this.submitCriteriaForm(true, false);
+        break;
+    }
+  }
+
+  backCriteriaConfirmation(value: any) {
+    switch (value?.Action) {
+      case 'Cancel':
+        break;
+      case "Don't Save":
+        this.backCriteria.emit();
+        break;
+      case 'Save':
+        this.submitCriteriaForm(false, true);
+        break;
+    }
   }
 }

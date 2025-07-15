@@ -18,6 +18,7 @@ export class RewardruleComponent {
   }
 
   ngOnInit() {
+    console.log("componentToShow:", this.componentToShow);
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
   }
 
@@ -27,9 +28,21 @@ export class RewardruleComponent {
       this.rewardRuleData = value;
     } else if (componantName == "eligibility") {
       this.componentToShow = "criteria";
+      this.rewardRuleData = value;
     } else if (componantName == "criteria") {
       this.componentToShow = "multiplier";
+      this.rewardRuleData = value;
     } else if (componantName == "multiplier") {
+    }
+  }
+
+  backFromCurrent(componantName: string, value: any) {
+    if (componantName == "eligibility") {
+      this.componentToShow = "rewardruleoverview";
+    } else if (componantName == "criteria") {
+      this.componentToShow = "eligibility";
+    } else if (componantName == "multiplier") {
+      this.componentToShow = "criteria";
     }
   }
 }
