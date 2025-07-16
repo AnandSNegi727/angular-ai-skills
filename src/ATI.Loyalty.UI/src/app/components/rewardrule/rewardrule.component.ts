@@ -18,7 +18,6 @@ export class RewardruleComponent {
   }
 
   ngOnInit() {
-    console.log("componentToShow:", this.componentToShow);
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
   }
 
