@@ -10,6 +10,7 @@ import { AuthService } from '@aristocrat/components/auth';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ExternalService } from 'src/app/services/external.service';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
+import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 
 @Component({
   selector: 'app-rewardrulepreview',
@@ -24,27 +25,13 @@ export class RewardrulepreviewComponent implements OnInit {
   @Output() saveOverview = new EventEmitter<RewardRule>();
   @Output() backEligibility = new EventEmitter<void>();
   criteriaData: any[] = [];
-  snackbarConfig = {
-    type: "success",
-    message: "Reward rule updated successfully !!!",
-    buttonText: "",
-    hideAfter: 4000,
-    horizontalPosition: "center",
-    verticalPosition: "top"
-  };
-  errorSnackbarConfig = {
-    type: "error",
-    message: "Something went wrong.",
-    buttonText: "",
-    hideAfter: 0,
-    horizontalPosition: "center",
-    verticalPosition: "top"
-  };
+  errorSnackbarConfig: any = {};
   previewerewardruledata: any;
-  constructor(private router: Router, private rewardRuleService: RewardruleService,
+  constructor(public rewardruleHelper: RewardRuleHelper, private router: Router, private rewardRuleService: RewardruleService,
      public authService: AuthService, private externalService: ExternalService) {
   }
   ngOnInit() {
+    this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.getPreviewRewardRuleData();
   }
   submitForm() {

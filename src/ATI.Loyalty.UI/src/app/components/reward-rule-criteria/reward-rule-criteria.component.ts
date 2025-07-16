@@ -7,15 +7,15 @@ import { IAccordionConfig, IAccordionPanelConfig, IAccordionPanelData } from '@a
 import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
-import { Criteria, DataValue, EligibilitySingle, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
+import { Criteria, DataValue, ControlsSingle, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
 import { IDatePickerConfig } from '@aristocrat/components/atoms/date-picker';
 import { IDropdownConfig } from '@aristocrat/components/atoms/dropdown';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
 import { catchError, throwError } from 'rxjs';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { DatePipe } from '@angular/common';
-const minDate = new Date('1753-01-01');
-const maxDate = new Date('9999-12-31');
+import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
+import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 
 @Component({
   selector: 'app-reward-rule-criteria',
@@ -29,28 +29,13 @@ export class RewardRuleCriteriaComponent {
   @Output() saveCriteria = new EventEmitter<RewardRule>();
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   @Output() backCriteria = new EventEmitter<void>();
-  ControlsResult: EligibilitySingle[];
+  ControlsResult: ControlsSingle[];
   operatorValues: DataValue[] = [
     { UniqueID: "=", Value: "equals to" },
     { UniqueID: ">", Value: "greater than" },
     { UniqueID: "<", Value: "less than" },
     { UniqueID: "In between", Value: "In between" }]
-  snackbarConfig = {
-    type: "success",
-    message: "Reward rule updated successfully !!!",
-    buttonText: "",
-    hideAfter: 4000,
-    horizontalPosition: "center",
-    verticalPosition: "top"
-  };
-  errorSnackbarConfig = {
-    type: "error",
-    message: "Something went wrong.",
-    buttonText: "",
-    hideAfter: 0,
-    horizontalPosition: "center",
-    verticalPosition: "top"
-  };
+  errorSnackbarConfig: any = {};
   criteriaSearchBarConfig: ISearchBarConfig = {
     id: "search-bar",
     placeholder: "Search",
@@ -154,10 +139,11 @@ export class RewardRuleCriteriaComponent {
     popUpType: "Message"
   }
   dropdownOriginalLists: { [controlName: string]: any[] } = {};
-  constructor(private datePipe: DatePipe, private router: Router, private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService) {
+  constructor(public rewardruleHelper: RewardRuleHelper, private datePipe: DatePipe, private router: Router, private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService) {
   }
 
   ngOnInit() {
+    this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.categoriesWithUniqueDisplayNames = [];
     this.singleDisplayCategories = [];
     this.getCriteriaControls();
@@ -312,7 +298,7 @@ export class RewardRuleCriteriaComponent {
                 visibleDateControls++;
                 control.setValidators([
                   Validators.required,
-                  this.dateRangeValidator(minDate, maxDate)
+                  this.dateRangeValidator(RewardRuleConstant.MINDATE, RewardRuleConstant.MAXDATE)
                 ]);
               } else if (controlItem.controlType === 'TextBox') {
                 const validators = [Validators.required];
@@ -402,7 +388,7 @@ export class RewardRuleCriteriaComponent {
       group?.controls.forEach((controlItem: any) => {
         const control = this.categoryForm.get(controlItem.controlName);
         if (controlItem.controlType == 'DateTime') {
-          control?.setValidators([Validators.required, this.dateRangeValidator(minDate, maxDate)]);
+          control?.setValidators([Validators.required, this.dateRangeValidator(RewardRuleConstant.MINDATE, RewardRuleConstant.MAXDATE)]);
           dateTimeCount++;
         }
         else if (controlItem.controlType === 'TextBox') {
@@ -761,14 +747,7 @@ export class RewardRuleCriteriaComponent {
         }
       }
       if (conditions.length > 0) {
-        const formattedConditions = conditions.map(cond => {
-          if (conditions.length > 1 && (cond.includes(' OR ') || cond.includes(' AND '))) {
-            return `(${cond})`;
-          }
-          return cond;
-        });
-
-        criteriaList.push(formattedConditions.join(' AND '));
+        criteriaList.push(conditions.join(' AND '));
       }
     });
     return criteriaList;
