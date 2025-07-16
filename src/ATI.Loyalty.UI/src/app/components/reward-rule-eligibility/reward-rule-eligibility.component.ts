@@ -10,6 +10,8 @@ import { catchError, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { AuthService } from '@aristocrat/components/auth';
+import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
+import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 
 @Component({
   selector: 'app-reward-rule-eligibility',
@@ -20,28 +22,14 @@ import { AuthService } from '@aristocrat/components/auth';
 })
 export class RewardRuleEligibilityComponent {
   maxlength: number = 3;
+
+  @Output() saveEligibility = new EventEmitter<RewardRule>();
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
-  @Output() saveOverview = new EventEmitter<RewardRule>();
   @Output() backEligibility = new EventEmitter<void>();
   selectedRadioOption: string = "AND";
   minimumEnrollmentAge: number = 18;
   minimumNumericValue: number = 1;
-  snackbarConfig = {
-    type: "success",
-    message: "Reward rule updated successfully !!!",
-    buttonText: "",
-    hideAfter: 4000,
-    horizontalPosition: "center",
-    verticalPosition: "top"
-  };
-  errorSnackbarConfig = {
-    type: "error",
-    message: "Something went wrong.",
-    buttonText: "",
-    hideAfter: 0,
-    horizontalPosition: "center",
-    verticalPosition: "top"
-  };
+  errorSnackbarConfig: any = {};
   eligibilitySearchBarConfig: ISearchBarConfig = {
     id: "search-bar",
     placeholder: "Search",
@@ -134,9 +122,10 @@ export class RewardRuleEligibilityComponent {
   ageDisplayName: string = "Age";
   clubEnrollmentDateDisplayName: string = "Club Enrollment Date";
   tripCountDisplayName: string = "Trip Count";
-  constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder,public authService: AuthService) {
+  constructor(public rewardruleHelper: RewardRuleHelper, private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder,public authService: AuthService) {
   }
   ngOnInit() {
+    this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.eligibilityDynamicForm = this.fb.group({});
     this.getPlayerProfileControl();
     this.getEnrollmentOtherConfiguration();
@@ -894,7 +883,7 @@ export class RewardRuleEligibilityComponent {
         else if (isFromBackButton)
           this.backEligibility.emit();
         else
-          this.saveOverview.emit(res?.result?.single[0]?.right);
+          this.saveEligibility.emit(res?.result?.single[0]?.right);
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {

@@ -8,7 +8,7 @@ import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { AuthService } from '@aristocrat/components/auth';
 import { ExternalService } from 'src/app/services/external.service';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
-import { RewardRuleHelper } from 'src/app/helpers/RewardRuleHelper';
+import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 
 @Component({
   selector: 'app-rewardrulepreview',

@@ -27,8 +27,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   multiplierMaxLength: number = 9;
   customOptions = [{ label: "Bucket Earning", value: "1" }, { label: "Periodic Award", value: "2" }, { label: "Multiplier", value: "3" }];
   selectedRadioOption: string = "3";
-  @Output() saveOverview = new EventEmitter<RewardRule>();
-  @Output() backEligibility = new EventEmitter<void>();
+  @Output() savemultiplier = new EventEmitter<RewardRule>();
+  @Output() backMultiplier = new EventEmitter<void>();
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   snackbarConfig: any = {};
   errorSnackbarConfig: any = {};
@@ -376,13 +376,12 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         next: (res: RewardRuleResponse) => {
           this.rewardRuleMultiplierForm.markAsPristine();
           this.rewardRuleMultiplierForm.markAsUntouched();
-          this.rewardRuleMultiplierForm.updateValueAndValidity();          
+          this.rewardRuleMultiplierForm.updateValueAndValidity();
+          (document.querySelector('#save-multiplier-snackbar-wrapper button') as HTMLElement).click();         
           if (iscancel)
             this.router.navigate(['/rewardrulelist']);
           else if (isback)
-            this.backEligibility.emit();
-          else
-            this.saveOverview.emit(res?.result?.single[0]?.right);
+            this.backMultiplier.emit();
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
@@ -406,7 +405,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       case 'Cancel':
         break;
       case "Don't Save":
-        this.backEligibility.emit();
+        this.backMultiplier.emit();
         break;
       case 'Save':        
         this.onSubmit(false, true)
@@ -430,7 +429,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     if (this.rewardRuleMultiplierForm.dirty && this.rewardRuleMultiplierForm.touched) {
       (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
     } else {
-      this.backEligibility.emit();
+      this.backMultiplier.emit();
     }
   }
   AllowOnlyNumeric(inputValue: any, ctName: string) {

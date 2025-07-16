@@ -14,6 +14,7 @@ import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { Router } from '@angular/router';
 import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
+import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 
 @Component({
   selector: 'app-rewardruleform',
@@ -25,14 +26,6 @@ import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/fo
 export class RewardruleformComponent implements OnInit {
   @Output() saveOverview = new EventEmitter<RewardRule>();
   ruleId: number = 0;
-  errorSnackbarConfig = {
-    type: "error",
-    message: "Something went wrong.",
-    buttonText: "",
-    hideAfter: 4000,
-    horizontalPosition: "center",
-    verticalPosition: "top"
-  };
   propertyProfiles: Observable<PropertySingle[]>;
   weekdaysBetween: string[];
   isAllSelected: boolean = false;
@@ -42,6 +35,7 @@ export class RewardruleformComponent implements OnInit {
   checkboxLabel: string = "Select All";
   scheduleLabel: string = "Add Daily Schedule";
   restrictLabel: string = "Add Restriction Period";
+  errorSnackbarConfig: any = {};
   inputConfig: IInputFieldConfig = {
     id: "inputField",
     size: "large",
@@ -213,6 +207,7 @@ export class RewardruleformComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.isBuildRewardRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
     if (this.isBuildRewardRulePermission) {
       this.getProperties();

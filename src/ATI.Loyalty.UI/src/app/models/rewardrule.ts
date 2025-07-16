@@ -5,7 +5,7 @@ import { IInputFieldConfig } from "@aristocrat/components/atoms/input-field";
 
 
 export type RewardRuleListResponse = BaseResponse<RewardRuleListResult>;
-export type EligibilityResponse = BaseResponse<EligibilityResult>;
+export type DynamicControlsResponse = BaseResponse<ControlsResult>;
 export type Properties = BaseResponse<PropertiesResult>;
 export type RewardRuleResponse = BaseResponse<RewardRuleResult>;
 
@@ -232,12 +232,12 @@ export interface TierMultiplierDefinitionsValue {
 
 
 
-export interface EligibilityResult {
+export interface ControlsResult {
   modelType: string
-  single: EligibilitySingle[]
+  single: ControlsSingle[]
   indexedPage: any
 }
-export interface EligibilitySingle {
+export interface ControlsSingle {
   category: string
   categoryDetails: CategoryDetail[]
 }
