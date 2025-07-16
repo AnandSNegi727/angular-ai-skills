@@ -376,8 +376,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         next: (res: RewardRuleResponse) => {
           this.rewardRuleMultiplierForm.markAsPristine();
           this.rewardRuleMultiplierForm.markAsUntouched();
-          this.rewardRuleMultiplierForm.updateValueAndValidity();
-          (document.querySelector('#save-multiplier-snackbar-wrapper button') as HTMLElement).click();
+          this.rewardRuleMultiplierForm.updateValueAndValidity();          
           if (iscancel)
             this.router.navigate(['/rewardrulelist']);
           else if (isback)
