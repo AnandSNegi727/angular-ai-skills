@@ -50,4 +50,5 @@ export const RewardRuleConstant = {
   REWARDRULEFinancialSpendBehavior: 'Financial Spend Behavior',
   REWARDRULERetailAndTransportationActivity: 'Retail And Transportation Activity',
   REWARDRULEPropertyAndLocationBasedTargeting: 'Property And Location Based Targeting',
+  REWARDRULECREATEDMESSAGE: 'Rule have been created successfully.',
 }

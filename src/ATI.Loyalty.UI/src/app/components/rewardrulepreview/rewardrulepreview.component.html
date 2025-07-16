@@ -1,21 +1,34 @@
 <div class="preview-page-container">
   <h3 class="section-title">Preview</h3>
-  <div style="display:flex;gap:15px;margin-top:17px">
 
+
+  <div class="loading-previewindicator" *ngIf="showLoader">
+    <mat-spinner id="spinnerimport"></mat-spinner>
+  </div>  
+
+  <div style="display:flex;gap:15px;margin-top:17px">
+  
     <div class="preview-container">
       <div class="section-previewmaintitle">Overview & Schedule</div>
       <div class="form-section" *ngIf="previewerewardruledata==undefined || previewerewardruledata==null">
         Loading...
       </div>
-      <div class="form-section"
-        *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null">
+      <div class="form-section" *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null">
         <div class="section-previewtitle">Rule Name</div>
         <div class="section-previewvalue">{{previewerewardruledata.overviewSchedule.ruleName}}</div>
         <div class="section-previewtitle">Schdule</div>
         <div class="section-previewvalue">{{previewerewardruledata.overviewSchedule.schedule}}</div>
         <div class="section-previewtitle">Properties</div>
-        <div class="section-previewvalue">{{previewerewardruledata.overviewSchedule.properties}}
-         </div>
+        <div class="section-previewvalue">{{modifiedProperty}}</div>
+        <div class="section-previewactionlink">
+          <!-- <at-button type="underlined" ariaLabel="Default Button" (handleClick)="viewAllProperties()" color="undefined"
+            size="small" [isDisabled]="false">View All</at-button> -->
+
+            <a href="javascript:void(0)" (click)="viewAllProperties()">
+                View All
+            </a>
+
+        </div>
         <div class="section-previewtitle">Active On</div>
         <div class="section-previewvalue">{{previewerewardruledata.overviewSchedule.activeOnDays}}</div>
         <div class="section-previewtitle">Day Wise schedule</div>
@@ -30,67 +43,83 @@
             <div class="table-cell">{{item.startTime}}</div>
             <div class="table-cell">{{item.endTime}}</div>
           </div>
-        </div>        
-        <div class="section-previewtitle">Restriction period</div>
-        <div class="days-table">
-          <div class="table-header">            
+        </div>
+
+        <div *ngIf="previewerewardruledata.overviewSchedule.restrictionPeriods!=null" class="section-previewtitle">Restriction period</div>
+        <div *ngIf="previewerewardruledata.overviewSchedule.restrictionPeriods!=null"  class="days-table">
+          <div class="table-header">
             <div class="table-cell">Start Date & time</div>
             <div class="table-cell">End Date & time</div>
           </div>
-          <div class="table-row" *ngFor="let item of previewerewardruledata.overviewSchedule.restrictionPeriods">
+          <div class="table-row" *ngFor="let item of modifiedRestrictionResult">
             <div class="table-cell">{{item.startDateTime}}</div>
             <div class="table-cell">{{item.endDateTime}}</div>
-          </div>
+          </div>    
         </div>
+               <div class="section-previewactionlink">
+            <a href="javascript:void(0)" (click)="viewAllRestriction()">
+                View All
+            </a>
+        </div>
+
       </div>
     </div>
-
+  
     <div class="preview-container">
       <div class="section-previewmaintitle">Player Eligibility</div>
-        <div class="form-section" *ngIf="previewerewardruledata==undefined || previewerewardruledata==null">
+      <div class="form-section" *ngIf="previewerewardruledata==undefined || previewerewardruledata==null">
         Loading...
       </div>
       <div class="form-section"
-        *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null">
+        *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.playerEligibilities!=undefined && previewerewardruledata.playerEligibilities!=null">
         <div *ngFor="let item of previewerewardruledata.playerEligibilities">
           <div class="section-previewtitle">{{item.eligibilityName}}</div>
           <div class="section-previewvalue">{{item.eligibilityValue}}</div>
-        </div>  
+        </div>
       </div>
     </div>
-
+  
     <div class="preview-container">
       <div class="section-previewmaintitle">Rules Criteria</div>
-        <div class="form-section" *ngIf="previewerewardruledata==undefined || previewerewardruledata==null">
+      <div class="form-section" *ngIf="previewerewardruledata==undefined || previewerewardruledata==null">
         Loading...
       </div>
-      <div class="form-section" *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null">
+      <div class="form-section"
+        *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.criterias!=undefined && previewerewardruledata.criterias!=null">
         <div *ngFor="let item of criteriaData">
           <div class="section-previewtitle">{{item.criterianame}}</div>
           <div class="section-previewvalue">{{item.criteriavalue}} </div>
         </div>
       </div>
     </div>
-
+  
     <div class="preview-container">
       <div class="section-previewmaintitle">Rewards</div>
       <div class="form-section" *ngIf="previewerewardruledata==undefined || previewerewardruledata==null">
         Loading...
       </div>
-      <div class="form-section" *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null">    
+      <div class="form-section"
+        *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.rewards!=undefined 
+        && previewerewardruledata.rewards!=null && previewerewardruledata.rewards.multiplier!=undefined && previewerewardruledata.rewards.multiplier!=null">
         <div class="section-previewtitle">Reward Type</div>
-        <div class="section-previewvalue">Multiplier</div> 
+        <div class="section-previewvalue">Multiplier</div>
         <div class="section-previewtitle">Reward Type</div>
-        <div class="section-previewvalue">{{previewerewardruledata.rewards.multiplier.multiplierPlainText}}</div>   
-        <div class="section-previewtitle">Max Base earning for each tier:</div>    
-        <div class="section-previewvalue" *ngFor="let item of previewerewardruledata.rewards.multiplier.multiplierTierEarning">
-          <div class="section-previewvalue" style="padding: 0px 0px 0px 1px;">{{item.tierName}} : {{item.maxEarning}}</div>
+        <div class="section-previewvalue">{{previewerewardruledata.rewards.multiplier.multiplierPlainText}}</div>
+        <div class="section-previewtitle">Max Base earning for each tier:</div>
+        <div class="section-previewvalue"
+          *ngFor="let item of previewerewardruledata.rewards.multiplier.multiplierTierEarning">
+          <div class="section-previewvalue" style="padding: 0px 0px 0px 1px;">{{item.tierName}} : {{item.maxEarning}}
+          </div>
         </div>
       </div>
     </div>
-
+  
   </div>
 </div>
+
+
+
+
 <div id="save-previewrewardrule-snackbar-wrapper">
   <at-snackbar [showOpenSnackbarButton]="true" [config]="snackbarConfig" style="visibility: hidden;"></at-snackbar>
 </div>
@@ -106,9 +135,9 @@
   <div class="right-buttons">
     <at-button type="primary" class="outline-cancel-button" size="medium"
       (handleClick)="cancelFromPreviewRewardRule()">Cancel</at-button>
-    <at-button type="primary" class="outline-cancel-button" size="medium" (handleClick)="submitForm()">Save as
-      Draft</at-button>
-    <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="submitForm()">Send for
-      approval</at-button>
+
+    <at-button type="primary" class="outline-cancel-button" size="medium" [isDisabled]="disabledsubmitaction" 
+    (handleClick)="updatePlayerStatusInPreview('draft')">Save as Draft</at-button>
+    <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="updatePlayerStatusInPreview('approved')">Send for approval</at-button>
   </div>
 </div>
