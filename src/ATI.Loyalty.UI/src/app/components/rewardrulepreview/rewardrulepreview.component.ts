@@ -27,7 +27,6 @@ export class RewardrulepreviewComponent implements OnInit {
   modifiedRestrictionResult: any[] = [];
   snackbarConfig:any;
   errorSnackbarConfig:any; 
-  errorSnackbarConfig: any = {};
   previewerewardruledata: any;
   disabledsubmitaction: boolean = false;
   showLoader: boolean = false;
