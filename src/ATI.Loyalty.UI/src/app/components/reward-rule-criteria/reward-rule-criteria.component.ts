@@ -681,7 +681,7 @@ export class RewardRuleCriteriaComponent {
         if (textBoxValues.length === 2) {
           const cond1 = `${fieldName} > ${textBoxValues[0]}`;
           const cond2 = `${fieldName} < ${textBoxValues[1]}`;
-          const combinedCond = `(${cond1} AND ${cond2})`;
+          const combinedCond = `${cond1} AND ${cond2}`;
           if (!addedConditions.has(combinedCond)) {
             conditions.push(combinedCond);
             addedConditions.add(combinedCond);
@@ -689,7 +689,7 @@ export class RewardRuleCriteriaComponent {
         } else if (dateValues.length === 2) {
           const cond1 = `${fieldName} > ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
           const cond2 = `${fieldName} < ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
-          const combinedCond = `(${cond1} AND ${cond2})`;
+          const combinedCond = `${cond1} AND ${cond2}`;
           if (!addedConditions.has(combinedCond)) {
             conditions.push(combinedCond);
             addedConditions.add(combinedCond);
@@ -699,7 +699,7 @@ export class RewardRuleCriteriaComponent {
         if (dropDownValue.length > 0) {
           const conditionParts = dropDownValue.map(v => `${fieldName} = ${v}`);
           const eqCond = conditionParts.length > 1
-            ? `(${conditionParts.join(' OR ')})`
+            ? `${conditionParts.join(' OR ')}`
             : conditionParts[0];
           if (!addedConditions.has(eqCond)) {
             conditions.push(eqCond);
@@ -724,7 +724,7 @@ export class RewardRuleCriteriaComponent {
         if (dropDownValue.length > 0) {
           const conditionParts = dropDownValue.map(v => `${fieldName} = ${v}`);
           const eqCond = conditionParts.length > 1
-            ? `(${conditionParts.join(' OR ')})`
+            ? `${conditionParts.join(' OR ')}`
             : conditionParts[0];
           if (!addedConditions.has(eqCond)) {
             conditions.push(eqCond);
@@ -736,7 +736,7 @@ export class RewardRuleCriteriaComponent {
       if (!operator && dropDownValue.length > 0) {
         const conditionParts = dropDownValue.map(v => `${fieldName} = ${v}`);
         const eqCond = conditionParts.length > 1
-          ? `(${conditionParts.join(' OR ')})`
+          ? `${conditionParts.join(' OR ')}`
           : conditionParts[0];
         if (!addedConditions.has(eqCond)) {
           conditions.push(eqCond);
@@ -760,9 +760,15 @@ export class RewardRuleCriteriaComponent {
           }
         }
       }
-
       if (conditions.length > 0) {
-        criteriaList.push(conditions.join(' AND '));
+        const formattedConditions = conditions.map(cond => {
+          if (conditions.length > 1 && (cond.includes(' OR ') || cond.includes(' AND '))) {
+            return `(${cond})`;
+          }
+          return cond;
+        });
+
+        criteriaList.push(formattedConditions.join(' AND '));
       }
     });
     return criteriaList;
