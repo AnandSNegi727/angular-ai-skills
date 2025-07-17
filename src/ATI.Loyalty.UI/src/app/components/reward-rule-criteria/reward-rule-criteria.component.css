@@ -1,8 +1,9 @@
 .criteria-page-container {
-  position: relative;
+  display: flex;
+  gap: 10px;
   height: calc(100vh - 160px);
-  overflow-y: auto;
-  scrollbar-width: none;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
   .criteria-page-container::-webkit-scrollbar {
@@ -10,7 +11,7 @@
     background: transparent;
   }
 
-  .criteria-page-container .section-title {
+  .section-title-criteria {
     color: #37474F;
     font-weight: 600;
     font-size: 19px;
@@ -26,22 +27,30 @@
     color: #37474F !important;
   }
 
-  .criteria-page-container .criteria-container1 {
-    width: 20%;
-    min-height: 100vh;
-    background: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  }
+.criteria-page-container .criteria-container1 {
+  overflow-y: auto;
+  max-height: calc(100vh - 190px);
+  width: 20%;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  scrollbar-width: none;
+}
 
-  .criteria-page-container .criteria-container2 {
-    width: 80%;
-    min-height: 100vh;
-    background: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  }
-
+.criteria-page-container .criteria-container2 {
+  overflow-y: auto;
+  max-height: calc(100vh - 190px);
+  width: 80%;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  scrollbar-width: none;
+}
+.criteria-container1::-webkit-scrollbar,
+.criteria-container2::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
   .criteria-page-container .at-checkbox .mat-mdc-checkbox {
     right: 0px !important;
   }
