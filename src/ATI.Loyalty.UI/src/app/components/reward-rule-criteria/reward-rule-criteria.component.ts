@@ -69,6 +69,7 @@ export class RewardRuleCriteriaComponent {
   }
   categoriesWithUniqueDisplayNames: { category: IAccordionPanelData; uniqueDisplayNames: { label: string, isChecked: boolean }[] }[] = [];
   filteredCategories: typeof this.categoriesWithUniqueDisplayNames = [];
+  filteredSingleDisplayCategories: string[] = [];
   singleDisplayCategories: string[] = [];
   categoryForm: FormGroup = new FormGroup({});
   selectedRadioOption: string = "AND";
@@ -146,6 +147,7 @@ export class RewardRuleCriteriaComponent {
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.categoriesWithUniqueDisplayNames = [];
     this.singleDisplayCategories = [];
+    this.filteredSingleDisplayCategories = [];
     this.getCriteriaControls();
     this.categoryForm.valueChanges.subscribe(() => {
       this.categoryForm.updateValueAndValidity({ emitEvent: false });
@@ -179,7 +181,7 @@ export class RewardRuleCriteriaComponent {
             size: 'large',
             disabled: false,
             showError: false,
-            allowOnlyIntegers: detail.datatype == 'Int' ? true : false,
+            allowOnlyIntegers: false,
             control: formControl
           } as IInputFieldConfig;
           break;
@@ -302,11 +304,6 @@ export class RewardRuleCriteriaComponent {
                 ]);
               } else if (controlItem.controlType === 'TextBox') {
                 const validators = [Validators.required];
-                if (controlItem.dataType === 'Int') {
-                  validators.push(Validators.pattern(/^\d+$/));
-                } else if (controlItem.dataType === 'Decimal') {
-                  validators.push(Validators.pattern(/^\d+(\.\d{1,2})?$/));
-                }
                 control.setValidators(validators);
               }
 
@@ -351,6 +348,7 @@ export class RewardRuleCriteriaComponent {
             });
           }
         });
+        this.filteredSingleDisplayCategories = this.singleDisplayCategories;
         this.filteredCategories = this.categoriesWithUniqueDisplayNames;
       },
       error: (err: any) => {
@@ -393,11 +391,6 @@ export class RewardRuleCriteriaComponent {
         }
         else if (controlItem.controlType === 'TextBox') {
           const validators = [Validators.required];
-          if (controlItem.dataType === 'Int') {
-            validators.push(Validators.pattern(/^\d+$/));
-          } else if (controlItem.dataType === 'Decimal') {
-            validators.push(Validators.pattern(/^\d+(\.\d{1,2})?$/));
-          }
           control?.setValidators(validators);
           textBoxCount++;
         }
@@ -415,7 +408,7 @@ export class RewardRuleCriteriaComponent {
       if (index > -1) {
         this.checkedDisplayNamesInOrder.splice(index, 1);
       }
-
+      this.operatorSelectionMap.delete(displayName);
       const group = this.groupedCategoryDetails.find(g => g.displayName === displayName);
       group?.controls.forEach((controlItem: any) => {
         const control = this.categoryForm.get(controlItem.controlName);
@@ -436,6 +429,7 @@ export class RewardRuleCriteriaComponent {
     if (index > -1) {
       this.checkedDisplayNamesInOrder.splice(index, 1);
     }
+    this.operatorSelectionMap.delete(label);
     for (const category of this.categoriesWithUniqueDisplayNames) {
       const item = category.uniqueDisplayNames.find(d => d.label === label);
       if (item) {
@@ -458,6 +452,7 @@ export class RewardRuleCriteriaComponent {
   onSearch(data: any): void {
     if (!data?.data || !data.data.trim()) {
       this.filteredCategories = this.categoriesWithUniqueDisplayNames;
+      this.filteredSingleDisplayCategories = this.singleDisplayCategories;
     } else {
       this.filteredCategories = this.categoriesWithUniqueDisplayNames
         .filter(category =>
@@ -471,6 +466,9 @@ export class RewardRuleCriteriaComponent {
             dn.label.toLowerCase().includes(data.data.toString().trim().toLowerCase())
           )
         }));
+      this.filteredSingleDisplayCategories = this.singleDisplayCategories.filter(category =>
+        category.toLowerCase().includes(data.data.toString().trim().toLowerCase())
+      );
     }
   }
 
@@ -494,9 +492,20 @@ export class RewardRuleCriteriaComponent {
     const group = this.groupedCategoryDetails.find(g => g.displayName === displayName);
     if (!group) return false;
 
-    const matchingControls = group.controls.filter((c: any) => c.controlType === controlType && c.controlName);
-
-    if (!operator || matchingControls.length === 0) return true;
+    const dependentControls = group.controls.filter((c:any) =>
+      ['TextBox', 'DateTime','Dropdown'].includes(c.controlType)
+    );
+    const hasOperatorDropdown = group.controls.some((c: any) =>
+      c.controlType === 'DropDown' && this.isOperator(c.config?.list || [])
+    );
+    const isOperatorControlled = hasOperatorDropdown && dependentControls.some((c: any) => c.controlName === controlName);
+    if (!isOperatorControlled) {
+      return true;
+    }
+    if (!operator) {
+      return false;
+    }
+    const matchingControls = dependentControls;
 
     const sorted = matchingControls
       .map((c: any) => {
@@ -527,21 +536,72 @@ export class RewardRuleCriteriaComponent {
     }
   }
 
+  handleInputChange(controlName: string, event: any, dataType: string): void {
+    if (dataType === 'Decimal') {
+      this.enforceDecimalRule(controlName, event);
+    } else if (dataType === 'Int') {
+      this.enforcePositiveIntegerRule(controlName, event);
+    } else {
+      this.enforceTextLimitRule(controlName, event)
+    }
+  }
+
+  enforcePositiveIntegerRule(controlName: any, event: any): void {
+    let value = event.target.value;
+    value = value.replace(/[^0-9]/g, '');
+    const numericValue = parseInt(value, 10);
+    if (!isNaN(numericValue) && numericValue > 0 && numericValue < 1000000000) {
+      event.target.value = numericValue.toString();
+    } else {
+      event.target.value = '';
+    }
+    const inputControlName = event.target.getAttribute(controlName);
+    if (inputControlName && this.categoryForm.controls[inputControlName]) {
+      this.categoryForm.controls[inputControlName].setValue(event.target.value, { emitEvent: false });
+    }
+  }
+
   enforceDecimalRule(controlName: any, event: any): void {
     let value = event.target.value;
     value = value.replace(/[^0-9.]/g, '');
     const parts = value.split('.');
-    if (parts.length > 2) {
-      value = parts[0] + '.' + parts[1];
+
+    let integerPart = parts[0] || '';
+    let decimalPart = parts[1] || '';
+
+    integerPart = integerPart.substring(0, 3);
+
+    if (parts.length > 1) {
+      decimalPart = decimalPart.substring(0, 4);
+      value = integerPart + '.' + decimalPart;
+    } else {
+      value = integerPart;
     }
-    if (parts.length === 2) {
-      parts[1] = parts[1].substring(0, 2);
-      value = parts[0] + '.' + parts[1];
+
+    const numericValue = parseFloat(value);
+    if (!isNaN(numericValue) && numericValue === 0 && /^0*\.?0*$/.test(value)) {
+      value = '';
+      event.target.value = '';
+    } else {
+      event.target.value = value;
     }
+    const inputControlName = event.target.getAttribute(controlName);
+    if (inputControlName && this.categoryForm.controls[inputControlName]) {
+      this.categoryForm.controls[inputControlName].setValue(value, { emitEvent: false });
+    }
+  }
+
+  enforceTextLimitRule(controlName: any, event: any): void {
+    let value = event.target.value;
+    value = value.trimStart();
+    if (value.length > 150) {
+      value = value.substring(0, 150);
+    }
+    value = value.trimEnd();
     event.target.value = value;
-    const inputControl = event.target.getAttribute(controlName);
-    if (inputControl && this.categoryForm.controls[inputControl]) {
-      this.categoryForm.controls[inputControl].setValue(value, { emitEvent: false });
+    const inputControlName = event.target.getAttribute(controlName);
+    if (inputControlName && this.categoryForm.controls[inputControlName]) {
+      this.categoryForm.controls[inputControlName].setValue(value, { emitEvent: false });
     }
   }
 
@@ -655,7 +715,7 @@ export class RewardRuleCriteriaComponent {
         } else if (controlItem.controlType === 'TextBox') {
           textBoxValues.push(control.value);
         } else if (controlItem.controlType === 'DateTime') {
-          const dateStr = new Date(control.value).toISOString().split('T')[0];
+          const dateStr = this.datePipe.transform(control.value, 'yyyy-MM-dd') ?? "";
           dateValues.push(dateStr);
         }
       });
@@ -665,16 +725,16 @@ export class RewardRuleCriteriaComponent {
 
       if (operator?.toLowerCase() === 'in between') {
         if (textBoxValues.length === 2) {
-          const cond1 = `${fieldName} > ${textBoxValues[0]}`;
-          const cond2 = `${fieldName} < ${textBoxValues[1]}`;
+          const cond1 = `${fieldName} >= ${textBoxValues[0]}`;
+          const cond2 = `${fieldName} <= ${textBoxValues[1]}`;
           const combinedCond = `${cond1} AND ${cond2}`;
           if (!addedConditions.has(combinedCond)) {
             conditions.push(combinedCond);
             addedConditions.add(combinedCond);
           }
         } else if (dateValues.length === 2) {
-          const cond1 = `${fieldName} > ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
-          const cond2 = `${fieldName} < ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
+          const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
+          const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
           const combinedCond = `${cond1} AND ${cond2}`;
           if (!addedConditions.has(combinedCond)) {
             conditions.push(combinedCond);
@@ -861,7 +921,7 @@ export class RewardRuleCriteriaComponent {
       if (index > -1) {
         this.checkedDisplayNamesInOrder.splice(index, 1);
       }
-
+      this.operatorSelectionMap.delete(displayName);
       const group = this.groupedCategoryDetails.find(g => g.displayName === displayName);
       group?.controls.forEach((controlItem:any) => {
         const control = this.categoryForm.get(controlItem.controlName);
