@@ -400,6 +400,8 @@ export class RewardRuleCriteriaComponent {
 
         control?.updateValueAndValidity();
       });
+      this.categoryForm.markAsPristine();
+      this.categoryForm.markAsUntouched();
 
       this.categoryForm.updateValueAndValidity();
     } else {
@@ -415,6 +417,8 @@ export class RewardRuleCriteriaComponent {
         control?.reset();
         control?.clearValidators();
         control?.setErrors(null);
+        control?.markAsDirty();
+        control?.markAsTouched();
         control?.updateValueAndValidity();
       });
 
@@ -443,6 +447,8 @@ export class RewardRuleCriteriaComponent {
       control?.reset();
       control?.clearValidators();
       control?.setErrors(null);
+      control?.markAsDirty();
+      control?.markAsTouched();
       control?.updateValueAndValidity();
     });
 
@@ -555,9 +561,8 @@ export class RewardRuleCriteriaComponent {
     } else {
       event.target.value = '';
     }
-    const inputControlName = event.target.getAttribute(controlName);
-    if (inputControlName && this.categoryForm.controls[inputControlName]) {
-      this.categoryForm.controls[inputControlName].setValue(event.target.value, { emitEvent: false });
+    if (controlName && this.categoryForm.controls[controlName]) {
+      this.categoryForm.controls[controlName].setValue(event.target.value, { emitEvent: false });
     }
   }
 
@@ -585,9 +590,8 @@ export class RewardRuleCriteriaComponent {
     } else {
       event.target.value = value;
     }
-    const inputControlName = event.target.getAttribute(controlName);
-    if (inputControlName && this.categoryForm.controls[inputControlName]) {
-      this.categoryForm.controls[inputControlName].setValue(value, { emitEvent: false });
+    if (controlName && this.categoryForm.controls[controlName]) {
+      this.categoryForm.controls[controlName].setValue(value, { emitEvent: false });
     }
   }
 
@@ -599,9 +603,8 @@ export class RewardRuleCriteriaComponent {
     }
     value = value.trimEnd();
     event.target.value = value;
-    const inputControlName = event.target.getAttribute(controlName);
-    if (inputControlName && this.categoryForm.controls[inputControlName]) {
-      this.categoryForm.controls[inputControlName].setValue(value, { emitEvent: false });
+    if (controlName && this.categoryForm.controls[controlName]) {
+      this.categoryForm.controls[controlName].setValue(value, { emitEvent: false });
     }
   }
 
