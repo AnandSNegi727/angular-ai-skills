@@ -13,6 +13,11 @@
                           (backMultiplier)="backFromCurrent('multiplier',$event)"
                       (savemultiplier)="onSaveChildComponent('multiplier',$event)"></app-multiplierscreen>
 
+<app-rewardrulepreview [hidden]="componentToShow !== 'previewrewardrule'" [rewardRuleData]="rewardRuleData"
+  (backPreviewRewardrule)="backFromCurrent('previewrewardrule',$event)"
+  (savePreviewRewardrule)="onSaveChildComponent('previewrewardrule',$event)">
+</app-rewardrulepreview>
+
 <div class="modal-overlay" *ngIf="!buildRulePermission">
   <div class="modal-content">
     <button class="close-btn" [routerLink]="'/rewardrulelist'">X</button>

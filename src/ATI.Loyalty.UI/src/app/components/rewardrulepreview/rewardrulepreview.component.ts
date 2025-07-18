@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, OnInit, Output, SimpleChanges, ViewEncapsulation } from '@angular/core';
 import { RewardRule, RewardRuleResponse } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
@@ -18,10 +18,9 @@ import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
   encapsulation: ViewEncapsulation.None
 })
 export class RewardrulepreviewComponent implements OnInit {
-
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
-  @Output() saveOverview = new EventEmitter<RewardRule>();
-  @Output() backEligibility = new EventEmitter<void>();
+  @Output() savePreviewRewardrule = new EventEmitter<RewardRule>();
+  @Output() backPreviewRewardrule = new EventEmitter<void>();
   criteriaData: any[] = [];
   restrictionResult: any[] = [];
   modifiedRestrictionResult: any[] = [];
@@ -34,6 +33,13 @@ export class RewardrulepreviewComponent implements OnInit {
   errorMessageToast: string = '#error-previewrewardrule-snackbar-wrapper button';
   actualProperty:string;
   modifiedProperty:string;
+  windowWidth: number;
+  propertylength: number;
+  restrictionLength:number = 2;
+  criteriaValueKeyValuePair: { [key: string]: [string,string] } = {};
+  desktopWidth:number=1900;
+  defaultDesktopMaxLength:number=110;
+  defaultOtherScreenMaxLength:number=60;
   
   /**
    * Constructor for the RewardrulepreviewComponent.
@@ -49,7 +55,26 @@ export class RewardrulepreviewComponent implements OnInit {
   /**
    * Initializes the component and sets up any necessary data or state.
    */
-  ngOnInit() {        
+  ngOnInit() {       
+  }   
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.windowWidth = event.target.innerWidth;
+    if (this.windowWidth > this.desktopWidth) {
+      this.propertylength = this.defaultDesktopMaxLength;
+    } else {
+      this.propertylength = this.defaultOtherScreenMaxLength;
+    }
+    if (this.actualProperty != undefined && this.actualProperty != '' && this.actualProperty.length > this.propertylength) {
+      this.modifiedProperty = this.actualProperty.substring(0, this.propertylength) + "...";
+    }
+    Object.keys(this.criteriaValueKeyValuePair).forEach(key => {
+      let modifiedValue = this.criteriaValueKeyValuePair[key][0];
+      if (modifiedValue.length > this.propertylength) {
+        modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+      }
+      this.criteriaValueKeyValuePair[key][1] = modifiedValue.toString().replace(/,/g, ', ');
+    });
   }
   /**
    * Handles changes to the input properties of the component.
@@ -102,52 +127,112 @@ export class RewardrulepreviewComponent implements OnInit {
       next: (response: any) => {
         let responseData = response.result.single;
         this.criteriaData = [];
-        this.restrictionResult=[];
+        this.restrictionResult=[];       
         this.previewerewardruledata = responseData;
         this.modifiedProperty =  this.actualProperty='';
         this.actualProperty =   this.previewerewardruledata.overviewSchedule.properties;        
         this.modifiedProperty = this.actualProperty;
-        if (this.actualProperty.length > 100) {
-          this.modifiedProperty = this.actualProperty.substring(0, 100) + "...";
+        this.windowWidth = window.innerWidth;
+        if (this.windowWidth > this.desktopWidth) {
+          this.propertylength = this.defaultDesktopMaxLength;
+        } else {
+          this.propertylength = this.defaultOtherScreenMaxLength;
         }
-        this.previewerewardruledata.overviewSchedule.restrictionPeriods.forEach((element: any) => {
-          this.restrictionResult.push({ startDateTime: element.startDateTime, endDateTime: element.endDateTime });
-        });
-
-        this.modifiedRestrictionResult=this.restrictionResult;
-        if (this.restrictionResult.length > 2) {
-          this.modifiedRestrictionResult = this.restrictionResult.slice(0, 2);
+        if (this.actualProperty.length > this.propertylength) {
+          this.modifiedProperty = this.actualProperty.substring(0, this.propertylength) + "...";
         }
-        this.previewerewardruledata.criterias.forEach((element: any) => {
-          if (element.criteriaComponentName === RewardRuleConstant.REWARDRULERatingType) {
-            element.criteria.forEach((element1: any) => {
-              this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 1 });
-            });
-          }
-          if (element.criteriaComponentName === RewardRuleConstant.REWARDRULEGamingActivity) {
-            element.criteria.forEach((element1: any) => {
-              this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 2 });
-            });
-          }
-          if (element.criteriaComponentName == RewardRuleConstant.REWARDRULEFinancialSpendBehavior) {
-            element.criteria.forEach((element1: any) => {
-              this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 3 });
-            });
-          }
 
-          if (element.criteriaComponentName == RewardRuleConstant.REWARDRULERetailAndTransportationActivity) {
-            element.criteria.forEach((element1: any) => {
-              this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 4 });
-            });
+        if (this.previewerewardruledata.overviewSchedule.restrictionPeriods != undefined || this.previewerewardruledata.overviewSchedule.restrictionPeriods != null) {
+          this.previewerewardruledata.overviewSchedule.restrictionPeriods.forEach((element: any) => {
+            this.restrictionResult.push({ startDateTime: element.startDateTime, endDateTime: element.endDateTime });
+          });
+          this.modifiedRestrictionResult = this.restrictionResult;
+          if (this.restrictionResult.length > this.restrictionLength) {
+            this.modifiedRestrictionResult = this.restrictionResult.slice(0, this.restrictionLength);
           }
+        }
 
-          if (element.criteriaComponentName == RewardRuleConstant.REWARDRULEPropertyAndLocationBasedTargeting) {
-            element.criteria.forEach((element1: any) => {
-              this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 5 });
-            });
-          }
-        });
-        this.criteriaData.sort((a, b) => a.sortorder - b.sortorder)
+        if (this.previewerewardruledata.criterias != undefined && this.previewerewardruledata.criterias != null && this.previewerewardruledata.criterias.length > 0) {
+          this.previewerewardruledata.criterias.forEach((element: any) => {
+            if (element.criteriaComponentName === RewardRuleConstant.REWARDRULERatingType) {
+              element.criteria.forEach((element1: any) => {
+                this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 1 });            
+
+                let modifiedValue = element1.criteriaValue;
+                if (modifiedValue.length > this.propertylength) {
+                  modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+                }
+
+                this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
+              });
+            }
+            if (element.criteriaComponentName === RewardRuleConstant.REWARDRULEGamingActivity) {
+              element.criteria.forEach((element1: any) => {
+                this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 2 });
+              
+
+                  let modifiedValue:string = element1.criteriaValue;
+                if (modifiedValue.length > this.propertylength) {
+                  modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+                }
+
+                this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
+
+              });
+            }
+            if (element.criteriaComponentName == RewardRuleConstant.REWARDRULEFinancialSpendBehavior) {
+              element.criteria.forEach((element1: any) => {
+                this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 3 });
+              
+
+              let modifiedValue = element1.criteriaValue;
+                if (modifiedValue.length > this.propertylength) {
+                  modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+                }
+                this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
+              });
+            }
+
+            if (element.criteriaComponentName == RewardRuleConstant.REWARDRULERetailAndTransportationActivity) {
+              element.criteria.forEach((element1: any) => {
+                this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 4 });               
+
+                  let modifiedValue = element1.criteriaValue;
+                if (modifiedValue.length > this.propertylength) {
+                  modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+                }
+                this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
+              });
+            }
+
+            if (element.criteriaComponentName == RewardRuleConstant.REWARDRULEPropertyAndLocationBasedTargeting) {
+              element.criteria.forEach((element1: any) => {
+                this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 5 });
+                
+
+                  let modifiedValue = element1.criteriaValue;
+                if (modifiedValue.length > this.propertylength) {
+                  modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+                }
+                this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
+              });
+            }
+          });
+          this.criteriaData.sort((a, b) => a.sortorder - b.sortorder)
+        }
+
+
+        if (this.previewerewardruledata.playerEligibilities != undefined && this.previewerewardruledata.playerEligibilities 
+          && this.previewerewardruledata.playerEligibilities.length > 0) {
+
+          this.previewerewardruledata.playerEligibilities.forEach((element:any) => {
+             let modifiedValue = element.eligibilityValue;
+                if (modifiedValue.length > this.propertylength) {
+                  modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+                }
+                this.criteriaValueKeyValuePair[element.eligibilityName] = [element.eligibilityValue, modifiedValue.toString().replace(/,/g, ', ')];            
+          });
+        }
         this.showLoader = false;
       },
       error: (err: any) => {
@@ -186,7 +271,7 @@ export class RewardrulepreviewComponent implements OnInit {
    * Navigates back to the eligibility page.
    */
   backFromPreviewRewardRule() {
-    this.backEligibility.emit();
+    this.backPreviewRewardrule.emit();
   }
   /**
    * Navigates back to the reward rule list.
@@ -194,14 +279,29 @@ export class RewardrulepreviewComponent implements OnInit {
   cancelFromPreviewRewardRule() {
     this.router.navigate(['/rewardrulelist']);
   }
-
+  showViewAllLink(key: any) {
+    let value = this.criteriaValueKeyValuePair[key];
+    this.criteriaValueKeyValuePair[key][1] = value[0].replace(/,/g, ', ');
+  }
+  getLength(dataResult: any): number {
+    this.windowWidth = window.innerWidth;
+   if (this.windowWidth > this.desktopWidth) {
+      this.propertylength = this.defaultDesktopMaxLength;
+    } else {
+      this.propertylength = this.defaultOtherScreenMaxLength;
+    }
+    return this.propertylength;
+  }
+  isMultiplierTierEarningValid(paramValue: any): boolean {
+    return paramValue != null && paramValue != undefined && paramValue.length > 0;
+  }
   private UpdateRewardRuleStatus(rewardRuleObj: RewardRule, urlname: string) {
     let RuleStatus: any[] = [{
       ruleid: rewardRuleObj.ruleId,
       RewardRuleStatus: RewardRuleConstant.AWAITINGAPPROVAL
     }];
     this.showLoader = true;    
-    urlname= `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
+    urlname=`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
     this.rewardRuleService.UpdateRewardRuleStatus(urlname, RuleStatus)
       .pipe(
         catchError((error) => {
@@ -242,7 +342,7 @@ export class RewardrulepreviewComponent implements OnInit {
   }
   // Helper functions for error handling and UI actions
   private handleSuccess = (res: RewardRuleResponse) => {
-    this.saveOverview.emit(res?.result?.single[0]?.right);
+    this.savePreviewRewardrule.emit(res?.result?.single[0]?.right);
     (document.querySelector(this.saveMessageToast) as HTMLElement).click();
   };
   private handleError = (err: any) => {

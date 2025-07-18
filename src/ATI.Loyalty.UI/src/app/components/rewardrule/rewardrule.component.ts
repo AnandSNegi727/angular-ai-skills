@@ -32,6 +32,8 @@ export class RewardruleComponent {
       this.componentToShow = "multiplier";
       this.rewardRuleData = value;
     } else if (componantName == "multiplier") {
+      this.componentToShow = "previewrewardrule";
+      this.rewardRuleData = value;
     }
   }
 
@@ -42,6 +44,8 @@ export class RewardruleComponent {
       this.componentToShow = "eligibility";
     } else if (componantName == "multiplier") {
       this.componentToShow = "criteria";
+    } else if (componantName == "previewrewardrule") {
+      this.componentToShow = "multiplier";
     }
   }
 }
