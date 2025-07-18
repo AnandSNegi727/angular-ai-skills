@@ -126,6 +126,7 @@ export class RewardrulepreviewComponent implements OnInit {
     this.externalService.GetAllData(urlname).subscribe({
       next: (response: any) => {
         let responseData = response.result.single;
+        this.criteriaValueKeyValuePair={};
         this.criteriaData = [];
         this.restrictionResult=[];       
         this.previewerewardruledata = responseData;
