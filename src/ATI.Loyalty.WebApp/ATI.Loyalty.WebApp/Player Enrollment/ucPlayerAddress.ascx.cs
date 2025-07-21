@@ -664,8 +664,6 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     Address2 = Convert.ToString(txtAddressLine2.Text),
                     City = Convert.ToString(txtCity.Text),
                     StateCodeID = (ddlState.SelectedValue != "" ? Convert.ToInt64(ddlState.SelectedValue) : 0),
-
-                    //StateCodeID = (SelectedState != "" ? Convert.ToInt64(SelectedState) : 0),
                     ZipCode = Convert.ToString(txtZipPostalCode.Text),
                     ZipPlusFour = Convert.ToString(txtZipPlusFour.Text),
                     CountryCodeID = Convert.ToInt32(ddlCountry.SelectedValue),
