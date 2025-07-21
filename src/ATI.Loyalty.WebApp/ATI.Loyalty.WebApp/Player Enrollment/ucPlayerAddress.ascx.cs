@@ -202,12 +202,11 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
         private void BindStateDropDown(DataSet countryCodes, Int64 countryCodeID)
         {
-            var countryId = Session[ClientID].ToString();
-
+    
             long CountryCodeID = 0;
-            if (Convert.ToInt64(countryId) > 0)
+            if (Session[ClientID]!=null && Convert.ToInt64(Session[ClientID]) > 0)
             {
-                CountryCodeID = Convert.ToInt64(countryId);
+                CountryCodeID = Convert.ToInt64(Session[ClientID]);
 
             }
             else
