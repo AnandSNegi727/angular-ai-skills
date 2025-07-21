@@ -188,7 +188,21 @@ export class RewardRuleCriteriaComponent {
 
         case 'DropDown':
           const isOperator = this.isOperator(detail.dataValue ?? []);
-          const originalList = detail.dataValue?.sort((a, b) => a.Value.localeCompare(b.Value)) || [];
+          let originalList:any[] = [];
+
+          if (Array.isArray(detail.dataValue) && detail.dataValue.length > 0) {
+            const sampleValue = detail.dataValue.find(item => item?.Value != null)?.Value;
+            const isNumeric = !isNaN(Number(sampleValue));
+
+            originalList = detail.dataValue.sort((a, b) => {
+              const aVal = a.Value ?? '';
+              const bVal = b.Value ?? '';
+
+              return isNumeric
+                ? Number(aVal) - Number(bVal)
+                : aVal.toString().localeCompare(bVal.toString());
+            });
+          }
           this.dropdownOriginalLists[controlName] = originalList;
           config = {
             suffixIcon: 'at-down',
