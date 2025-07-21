@@ -588,7 +588,7 @@ export class RewardRuleCriteriaComponent {
     let integerPart = parts[0] || '';
     let decimalPart = parts[1] || '';
 
-    integerPart = integerPart.substring(0, 3);
+    integerPart = integerPart.substring(0, 10);
 
     if (parts.length > 1) {
       decimalPart = decimalPart.substring(0, 4);
