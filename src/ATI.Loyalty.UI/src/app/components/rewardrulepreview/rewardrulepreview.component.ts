@@ -100,14 +100,16 @@ export class RewardrulepreviewComponent implements OnInit {
   /**
    * Fetches the reward rule status based on the current reward rule data.   
    */
-  getRewardRuleStatus() {
-    let urlname: string = `${environment.web_backendeapi_url}rewardrule?$search=rulename=${this.rewardRuleData.ruleName},RewardRuleStatusNames=draft,active,inactive,awaiting approval,IsTopPaginationConfigRequired=false&$top=100&$skip=0`;
+  getRewardRuleStatus() {//TODO: Need to refactor this function in Edit reward rule process
+    let urlname: string = `${environment.web_marketingapi_url}rewardrule?$search=rulename=${this.rewardRuleData.ruleName},RewardRuleStatusNames=draft,active,inactive,awaiting approval,IsTopPaginationConfigRequired=false&$top=100&$skip=0`;
     this.externalService.GetAllData(urlname).subscribe({
       next: (response: any) => {
         let resultDataForStatus = response?.result?.single[0]?.right;
-        const filteredById: any = resultDataForStatus.filter((item: any) => item.ruleId === this.rewardRuleData.ruleId);
-        if (filteredById.ruleStatus === RewardRuleConstant.DRAFT || filteredById.ruleStatus == RewardRuleConstant.INACTIVE) {
-          this.disabledsubmitaction = true;
+        let filteredById: any = resultDataForStatus.filter((item: any) => item.ruleId === this.rewardRuleData.ruleId);
+
+        if (filteredById!=undefined && filteredById!=null && filteredById[0].ruleStatus === RewardRuleConstant.DRAFT 
+            || filteredById[0].ruleStatus == RewardRuleConstant.AWAITINGAPPROVAL) {
+          this.disabledsubmitaction = false;
         }
         else {
           this.disabledsubmitaction = false;

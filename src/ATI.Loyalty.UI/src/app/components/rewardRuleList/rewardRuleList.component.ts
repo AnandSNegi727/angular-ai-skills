@@ -84,8 +84,7 @@ export class RewardRuleListComponent implements OnInit {
   isBulkActionDisable: boolean = false;
   isExportActionDisable: boolean = false;
   bulkActionTooltip: string = '';
-  rewardRuleData: any;
-
+  rewardRuleData: any = '';
   constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,
     public rewardruleHelper: RewardRuleHelper, public authService: AuthService, public excelService: ExcelService) {
     this.rewardRuleData = '';
@@ -171,11 +170,10 @@ export class RewardRuleListComponent implements OnInit {
       }
       else {        
         var filters: RewardRuleListSearchFilter = {
-          ruleName: this.rewardRuleData != undefined && this.rewardRuleData != null ? this.rewardRuleData.ruleName :
-            this.searchBarConfig.control?.value,
-          RewardRuleStatusNames: this.rewardRuleData != undefined && this.rewardRuleData != null ?
-            [this.rewardRuleData.status] :
-            this.rewardruleHelper.getFilterBySelectedStatus(selectedStatus),
+          ruleName: this.rewardRuleData != undefined && this.rewardRuleData != null && this.rewardRuleData != '' ?
+            this.rewardRuleData.ruleName : this.searchBarConfig.control?.value,
+          RewardRuleStatusNames: this.rewardRuleData != undefined && this.rewardRuleData != null && this.rewardRuleData != '' ?
+            [this.rewardRuleData.status] : this.rewardruleHelper.getFilterBySelectedStatus(selectedStatus),
           startDate: '',
           endDate: '',
           isTopPaginationConfigRequired: false
