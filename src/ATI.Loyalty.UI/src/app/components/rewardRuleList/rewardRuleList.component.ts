@@ -122,7 +122,6 @@ export class RewardRuleListComponent implements OnInit {
   onInputEvent(searcheventData: any) {
     if (searcheventData != '' && searcheventData != undefined && searcheventData != null) {
       this.configdropdown.dropdownControl?.setValue(RewardRuleConstant.AllSTATUS.toLowerCase());
-      this.configdropdown.dropdownControl?.updateValueAndValidity();
       this.getRewardRules(RewardRuleConstant.AllSTATUS.toLowerCase());
     }
   }
