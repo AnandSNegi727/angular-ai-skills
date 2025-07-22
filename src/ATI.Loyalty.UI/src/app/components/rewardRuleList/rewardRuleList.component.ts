@@ -18,7 +18,6 @@ import { Sheet } from 'src/app/abstraction/sheet';
 import { Sheetfactory } from 'src/app/models/sheetfactory';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 
-
 @Component({
   selector: 'app-rewardRuleList',
   templateUrl: './rewardRuleList.component.html',
@@ -61,14 +60,14 @@ export class RewardRuleListComponent implements OnInit {
   selectedStatus: string;
   ruleStatusColField: string = RewardRuleConstant.RULESTATUSCOLFIELD;
   ruleStartDateTimeColField: string = RewardRuleConstant.RULESTARTDATETIMECOLFIELD;
-  columnDefinition: ColumnDefinition[]=[
-            { field: "ruleName", header: "Name", type: "text", width: "30%" },
-            { field: "ruleStatus", header: "Status", type: "label", width: "10%" },
-            { field: "startDateTime", header: "Start Date/Time", type: "text", width: "15%" },
-            { field: "endDateTime", header: "End Date/Time", type: "text", width: "15%" },
-            { field: "propertyNames", header: "Property", type: "text", width: "15%" },
-            { field: "action", header: "Action", type: "action", width: "10%" }
-        ];
+  columnDefinition: ColumnDefinition[] = [
+    { field: "ruleName", header: "Name", type: "text", width: "30%" },
+    { field: "ruleStatus", header: "Status", type: "label", width: "10%" },
+    { field: "startDateTime", header: "Start Date/Time", type: "text", width: "15%" },
+    { field: "endDateTime", header: "End Date/Time", type: "text", width: "15%" },
+    { field: "propertyNames", header: "Property", type: "text", width: "15%" },
+    { field: "action", header: "Action", type: "action", width: "10%" }
+  ];
   tableData: RewardRuleListRight[] = [];
   tableDataorignal: RewardRuleListRight[] = [];
   searchBarConfig: ISearchBarConfig;
@@ -85,11 +84,14 @@ export class RewardRuleListComponent implements OnInit {
   isBulkActionDisable: boolean = false;
   isExportActionDisable: boolean = false;
   bulkActionTooltip: string = '';
+  rewardRuleData: any;
 
   constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,
     public rewardruleHelper: RewardRuleHelper, public authService: AuthService, public excelService: ExcelService) {
+    this.rewardRuleData = '';
+    this.rewardRuleData = this.rewardRuleService.getTempData();
   }
-  ngOnInit() {
+  ngOnInit() { 
     if (this.authService.user?.expired) {
       this.unAuthorizedPopUpClose();
     }
@@ -104,8 +106,8 @@ export class RewardRuleListComponent implements OnInit {
         this.searchBarConfig = this.rewardruleHelper.getDefaultSearbarConfig();
         this.configdropdown = this.rewardruleHelper.getDefaultDropDownConfig();
         this.paginationConfig = this.rewardruleHelper.getDefaultPaginationConfig();
-        this.snackbarConfig = this.rewardruleHelper.getDefaultSuccessSnabarConfig(RewardRuleConstant.REWARDRULESTATUSUPDATED,4000);
-        this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE,0);
+        this.snackbarConfig = this.rewardruleHelper.getDefaultSuccessSnabarConfig(RewardRuleConstant.REWARDRULESTATUSUPDATED, 4000);
+        this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
         this.getRewardRules();
       }
     }
@@ -113,13 +115,14 @@ export class RewardRuleListComponent implements OnInit {
   windowWidth: number;
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
-    this.windowWidth = event.target.innerWidth;    
+    this.windowWidth = event.target.innerWidth;
     if (this.configdropdown != undefined)
       this.getRewardRules(this.configdropdown.dropdownControl?.value);
   }
-  onInputEvent(searcheventData: any) {    
-    if (searcheventData != '' && searcheventData != undefined && searcheventData != null) {      
+  onInputEvent(searcheventData: any) {
+    if (searcheventData != '' && searcheventData != undefined && searcheventData != null) {
       this.configdropdown.dropdownControl?.setValue(RewardRuleConstant.AllSTATUS.toLowerCase());
+      this.configdropdown.dropdownControl?.updateValueAndValidity();
       this.getRewardRules(RewardRuleConstant.AllSTATUS.toLowerCase());
     }
   }
@@ -135,10 +138,9 @@ export class RewardRuleListComponent implements OnInit {
       this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
     }
   }
-
   getRewardRules(selectedStatus: string = "") {
     if (this.authService.user?.expired) {
-      this.unAuthorizedPopUpClose();
+      this.unAuthorizedPopUpClose();      
     }
     else {
       this.isBulkActionDisable = false;
@@ -162,20 +164,23 @@ export class RewardRuleListComponent implements OnInit {
       this.selectdata = [];
       this.tableData = [];
       this.tableDataorignal = [];
-      this.blankmessage = RewardRuleConstant.LOADINGMESSAGE
-      var filters: RewardRuleListSearchFilter = {
-        ruleName: this.searchBarConfig.control?.value,
-        RewardRuleStatusNames: this.rewardruleHelper.getFilterBySelectedStatus(selectedStatus),
-        startDate: '',
-        endDate: '',
-        isTopPaginationConfigRequired: false
-      };
+      this.blankmessage = RewardRuleConstant.LOADINGMESSAGE      
 
       if (!this.isViewRewardRulePermission) {
         this.blankmessage = RewardRuleConstant.NODATAFOUNDMESSAGE
-        this.isloadingData = false
+        this.isloadingData = false;
       }
-      else {
+      else {        
+        var filters: RewardRuleListSearchFilter = {
+          ruleName: this.rewardRuleData != undefined && this.rewardRuleData != null ? this.rewardRuleData.ruleName :
+            this.searchBarConfig.control?.value,
+          RewardRuleStatusNames: this.rewardRuleData != undefined && this.rewardRuleData != null ?
+            [this.rewardRuleData.status] :
+            this.rewardruleHelper.getFilterBySelectedStatus(selectedStatus),
+          startDate: '',
+          endDate: '',
+          isTopPaginationConfigRequired: false
+        };
         let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}${RewardRuleConstant.REWARDRULE}`;
         this.showLoader = true;
         this.selectDesectAllChkBox(false);
@@ -213,7 +218,16 @@ export class RewardRuleListComponent implements OnInit {
               this.tableData = finalData;
               this.isloadingData = false
               this.showLoader = false;
-              this.isExportActionDisable = false;
+              this.isExportActionDisable = false;             
+              if (this.rewardRuleData != undefined && this.rewardRuleData != null && this.rewardRuleData != '') {
+                this.configdropdown.dropdownControl?.setValue(this.rewardRuleData.status)
+                this.configdropdown.defaultValue = this.rewardRuleData.status;
+                const resultData = this.tableData.find(user => user.ruleId === this.rewardRuleData.ruleId);
+                if (resultData !== undefined && resultData != null) {
+                  this.selectdata.push(resultData);
+                  this.rewardRuleData='';
+                }                
+              }
             }
           },
           error: (err: any) => {
@@ -228,7 +242,7 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
   setProperties(value: string) {
-    if (value !== null && value != undefined && value != '') {   
+    if (value !== null && value != undefined && value != '') {
 
       let input = value;
       const screenWidth = window.innerWidth;
@@ -253,7 +267,7 @@ export class RewardRuleListComponent implements OnInit {
       if (value.endsWith(',')) {
         value = value.slice(0, -1);
       }
-      else  if (value.endsWith(', ')) {
+      else if (value.endsWith(', ')) {
         value = value.slice(0, -2);
       }
 
@@ -472,7 +486,7 @@ export class RewardRuleListComponent implements OnInit {
   toggleTdSelection($event: any) {
     this.allSelectedheaderChkBox = $event;
   }
-  ExportToExcel() {    
+  ExportToExcel() {
     if (this.authService.user?.expired) {
       this.unAuthorizedPopUpClose();
     }
