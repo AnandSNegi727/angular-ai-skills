@@ -760,7 +760,7 @@ namespace ATI.Loyalty.WebApp
                 Index = 0;
                 var exceptionPair = (from GridViewRow row in grdRedeemDetail.Rows
                                      select
-                                         new KeyValuePair<string, string>(txtPlayerId.Text,
+                                         new KeyValuePair<string, string>(UniversalPlayerId,
                                              message)).ToList();
 
                 if (exceptionPair.Any())
@@ -1076,14 +1076,15 @@ namespace ATI.Loyalty.WebApp
                 //Getting GroupMaster ID
                 long eventId;
                 var selectedID = lstEvents.SelectedValue;
-                var playerEventByUnivId = _dal.GetPlayerEvents(txtPlayerId.Text);
+                var playerEventByUnivId = _dal.GetPlayerEvents(UniversalPlayerId);
                 Int64.TryParse(selectedID, out eventId);
                 if (playerEventByUnivId != null && playerEventByUnivId.Tables.Count > 0)
                 {
                     var dataRows = playerEventByUnivId.Tables[0].Rows.Cast<DataRow>().FirstOrDefault(x => x.Field<long>(EVENT_ID) == eventId);
-                    if (dataRows[GroupMasterColumnName] != DBNull.Value)
+                    if (dataRows != null && dataRows[GroupMasterColumnName] != DBNull.Value)
                         groupMasterId = dataRows.Field<int>(GroupMasterColumnName);
                 }
+                
                 redemptionId = _dal.InsertPrizeRedemptions(PrizeRedemption, ref _errorcode, ref _errormessage, gamingDate, propDateTime, groupMasterId);
                 if (redemptionId > 0 && string.IsNullOrEmpty(_errormessage))
                 {
@@ -1726,7 +1727,7 @@ namespace ATI.Loyalty.WebApp
             {
 
                 EventName = hidEventName.Value,
-                UniversalPlayerId = txtPlayerId.Text.Trim(),
+                UniversalPlayerId = UniversalPlayerId,
                 GuestFullName = lblPlayerName.Text,
                 PropertyId = Convert.ToString(propertyID),
                 barCode = hidBarCode.Value
@@ -2005,7 +2006,7 @@ namespace ATI.Loyalty.WebApp
                         lstEvents.DataSource = null;
                         lstEvents.DataBind();
                         ShowAlertMessage(errorMsg, false);
-                        hidSearchPlayerId.Value = EMPTY_STRING;
+                        hidSearchPlayerId.Value = UniversalPlayerId = EMPTY_STRING;
                     }
                 }
             }
