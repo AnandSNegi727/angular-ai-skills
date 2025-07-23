@@ -57,7 +57,7 @@
  }
  .preview-page-container .preview-container {
    overflow-y: auto;
-   max-height: calc(100vh - 190px);
+   height: 68vh;
    width: 40%;
    background: #ffffff;
    border-radius: 10px;
