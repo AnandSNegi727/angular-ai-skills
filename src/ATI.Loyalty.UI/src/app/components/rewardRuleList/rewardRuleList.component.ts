@@ -85,6 +85,7 @@ export class RewardRuleListComponent implements OnInit {
   isExportActionDisable: boolean = false;
   bulkActionTooltip: string = '';
   rewardRuleData: any = '';
+  isBlueHighlightRequired: boolean=false;
   constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,
     public rewardruleHelper: RewardRuleHelper, public authService: AuthService, public excelService: ExcelService) {
     this.rewardRuleData = '';
@@ -137,6 +138,7 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
   getRewardRules(selectedStatus: string = "") {
+    this.isBlueHighlightRequired=false;
     if (this.authService.user?.expired) {
       this.unAuthorizedPopUpClose();      
     }
@@ -222,6 +224,7 @@ export class RewardRuleListComponent implements OnInit {
                 const resultData = this.tableData.find(user => user.ruleId === this.rewardRuleData.ruleId);
                 if (resultData !== undefined && resultData != null) {
                   this.selectdata.push(resultData);
+                  this.isBlueHighlightRequired=true;
                   this.rewardRuleData='';
                 }                
               }
