@@ -1968,7 +1968,7 @@ namespace ATI.Loyalty.WebApp
                     if (isParsed && !string.IsNullOrEmpty(uvPlayerId) && PlayerExists > 0)
                     {
                         UniversalPlayerId = uvPlayerId;
-                        hidSearchPlayerId.Value = UniversalPlayerId;
+                        hidSearchPlayerId.Value = txtPlayerId.Text = UniversalPlayerId;
 
                         BindPlayerBasicDetails(uvPlayerId);
                         PlayerManager objPM = new PlayerManager();
