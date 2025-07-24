@@ -189,6 +189,7 @@ export class RewardRuleListComponent implements OnInit {
               this.isBulkActionDisable = true;
             }
             else {
+              this.checkRewardRuleStatusSame(this.tableData);
               this.paginationConfig.totalResults = this.tableData.length;
               this.paginationConfig.pageNumber = 1;
               this.tableData.forEach(item => {
@@ -563,6 +564,17 @@ export class RewardRuleListComponent implements OnInit {
         break;
     }
     return statusRule;
+  }
+
+  checkRewardRuleStatusSame(tableData: RewardRuleListRight[]) {
+    if (!tableData || tableData.length === 0) {
+      this.isBulkActionDisable = true;
+    } 
+    const firstStatus = tableData[0].ruleStatus;
+    if (tableData.every(item => item.ruleStatus === firstStatus))
+      this.isBulkActionDisable = false;
+    else
+      this.isBulkActionDisable = true;
   }
   unAuthorizedPopUpClose() {
     this.authService.signout()

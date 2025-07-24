@@ -218,7 +218,7 @@ export interface BucketEarningReward {
 export interface MultiPlierReward {
   multiplierPoints: number;
   maxBaseEarning: number;
-  earningTimeframe: string;
+  maxCountPerDay: number;
   baseBucketViewId: number;
   targetBucketViewId: number;
   defineForEachTier: boolean;

@@ -50,15 +50,12 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     showError: false,
     control: new FormControl()
   }
-  earningTimeframeConfig: IDropdownConfig = {
-    suffixIcon: "at-down",
-    placeholder: "Select",
-    dropdownControl: new FormControl(),
-    valueSelector: {
-      viewValue: "label",
-      value: "value"
-    },
-    list: []
+  maxAwardCountPerDayConfig: IInputFieldConfig = {
+    id: "inputField",
+    size: "large",
+    disabled: false,
+    showError: false,
+    control: new FormControl()
   }
   baseBucketViewConfig: IDropdownConfig = {
     suffixIcon: "at-down",
@@ -87,7 +84,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   backButtonClick: boolean = false
   disabletierchlbox: boolean = true;
   dynamicTierList: { [key: string]: any } = {};
-  ertframe: any[] = [];
   showLoader: boolean=false;
   // #endregion
 
@@ -137,24 +133,18 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.rewardRuleMultiplierForm = this.rewaruleMultiplierBuilder.group({
       multiplierpoint: ['', [Validators.required, Validators.maxLength(this.multiplierMaxLength)]],
       maxbaseearning: ['', [Validators.maxLength(this.multiplierMaxLength)]],
-      earningtimeframe: [[],Validators.required],
+      maxawardcountperday: [''],
       basebucket: [[], Validators.required],
       targetbucket: [[], Validators.required],
       tiercollection: this.rewaruleMultiplierBuilder.array([])
     });
     this.multiplierPointConfig.control = this.rewardRuleMultiplierForm.get(RewardRuleConstant.MULTIPLIERPOINTCONTROL) as FormControl;
     this.maxBaseEarningConfig.control = this.rewardRuleMultiplierForm.get(RewardRuleConstant.MAXBASEEARNINGCONTROL) as FormControl;
-    this.earningTimeframeConfig.dropdownControl = this.rewardRuleMultiplierForm.get(RewardRuleConstant.EARNINGTIMEFRAMECONTROL) as FormControl;
+    this.maxAwardCountPerDayConfig.control = this.rewardRuleMultiplierForm.get(RewardRuleConstant.MAXAWARDCOUNTPERDAYCONTROL) as FormControl;
     this.baseBucketViewConfig.dropdownControl = this.rewardRuleMultiplierForm.get(RewardRuleConstant.BASEBUCKETCONTROL) as FormControl;
     this.targetBucketView.dropdownControl = this.rewardRuleMultiplierForm.get(RewardRuleConstant.TARGETBUCKETCONTROL) as FormControl;
-    this.rewardRuleMultiplierForm.get(RewardRuleConstant.EARNINGTIMEFRAMECONTROL)?.valueChanges.subscribe((value: string) => {
-    });
-    this.earningTimeframeConfig.dropdownControl.disable();
     this.rewardRuleMultiplierForm.get(RewardRuleConstant.MAXBASEEARNINGCONTROL)?.valueChanges.subscribe((value: any) => {
-      this.earningTimeframeConfig.list = [];
-      this.earningTimeframeConfig.list = [...this.ertframe]
       if (value.length > 0) {
-        this.earningTimeframeConfig.dropdownControl?.enable();
         this.disabletierchlbox = false;
         if (this.isTierEnabled) {
           for (let index = 0; index < this.tiercollection.controls.length; index++) {
@@ -168,11 +158,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         }        
       }
       else if (value.length === 0) {
-        this.earningTimeframeConfig.list = [];
-        this.earningTimeframeConfig.list = [...this.ertframe]
-        this.earningTimeframeConfig.dropdownControl?.setValue('')
-        this.earningTimeframeConfig.dropdownControl?.updateValueAndValidity()
-        this.earningTimeframeConfig.dropdownControl?.disable();
         this.disabletierchlbox = true;
         this.isTierEnabled = false
       }
@@ -181,6 +166,12 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     const existingValidators = this.maxBaseEarningConfig.control.validator ? [this.maxBaseEarningConfig.control.validator] : [];
     this.maxBaseEarningConfig.control.setValidators([
       ...existingValidators,
+      this.minValueValidator(RewardRuleConstant.DEFAULTMINVALUE)
+    ]);
+
+    const existingValidatorsForMaxCountPerDay = this.maxAwardCountPerDayConfig.control.validator ? [this.maxAwardCountPerDayConfig.control.validator] : [];
+    this.maxAwardCountPerDayConfig.control.setValidators([
+      ...existingValidatorsForMaxCountPerDay,
       this.minValueValidator(RewardRuleConstant.DEFAULTMINVALUE)
     ]);
 
@@ -215,11 +206,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       if (this.baseBucketViewConfig.list?.length === 0) {
         getallResponse.result.single.baseBucketViewList.forEach((element: any) => {
           this.baseBucketViewConfig.list?.push({ label: element.bucketViewDisplayName, value: element.bucketViewId });
-        });
-      }
-      if (this.earningTimeframeConfig.list?.length === 0) {
-        getallResponse.result.single.multiplierEarningTimeframe.forEach((element: any) => {
-          this.ertframe.push({ label: element.name, value: element.name });
         });
       }
     }
@@ -291,12 +277,15 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   } 
   private GetPointMultiplierData(): Reward {
     let maxbaseEarning: number = Number(this.rewardRuleMultiplierForm.get(RewardRuleConstant.MAXBASEEARNINGCONTROL)?.value);
+    let maxCountPerDay: number = Number(this.rewardRuleMultiplierForm.get(RewardRuleConstant.MAXAWARDCOUNTPERDAYCONTROL)?.value);
     let rewardInstance: Reward = {} as Reward;
     rewardInstance.multiPlierReward = {} as MultiPlierReward
     rewardInstance.multiPlierReward.multiplierPoints = Number(this.rewardRuleMultiplierForm.get(RewardRuleConstant.MULTIPLIERPOINTCONTROL)?.value);
     if (maxbaseEarning > 0) {
       rewardInstance.multiPlierReward.maxBaseEarning = maxbaseEarning;
-      rewardInstance.multiPlierReward.earningTimeframe = this.rewardRuleMultiplierForm.get(RewardRuleConstant.EARNINGTIMEFRAMECONTROL)?.value;
+    }
+    if (maxCountPerDay > 0) {
+      rewardInstance.multiPlierReward.maxCountPerDay = maxCountPerDay;
     }
     rewardInstance.multiPlierReward.baseBucketViewId = Number(this.rewardRuleMultiplierForm.get(RewardRuleConstant.BASEBUCKETCONTROL)?.value);
     rewardInstance.multiPlierReward.targetBucketViewId = Number(this.rewardRuleMultiplierForm.get(RewardRuleConstant.TARGETBUCKETCONTROL)?.value);

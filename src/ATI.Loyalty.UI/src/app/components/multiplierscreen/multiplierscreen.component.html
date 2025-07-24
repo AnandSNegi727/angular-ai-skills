@@ -17,13 +17,13 @@
             <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,'multiplierpoint')" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('multiplierpoint')?.touched && (rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required')
             || rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength'))
                     || getControlName('multiplierpoint').errors?.['minValue']}"
-              [config]="multiplierPointConfig"></at-input-field>
+                            [config]="multiplierPointConfig"></at-input-field>
             <div class="error-msg"
-              *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required')">
+                 *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required')">
               Multiplier Points is required.
             </div>
             <div class="error-msg"
-              *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength')">
+                 *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength')">
               Multiplier Points exceeds the maximum allowed length of {{multiplierMaxLength}} digits.
             </div>
             <div class="error-msg" *ngIf="getControlName('multiplierpoint').errors?.['minValue']">
@@ -31,62 +31,54 @@
             </div>
           </div>
           <div class="column">
-            <label class="form-label">Max Base Earning</label>
-            <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,'maxbaseearning')"
-              [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('maxbaseearning')?.touched && (rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('required')
-          || rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('maxlength')) || getControlName('maxbaseearning').errors?.['minValue']}" [config]="maxBaseEarningConfig"></at-input-field>
-            <div class="error-msg"
-              *ngIf="rewardRuleMultiplierForm.get('maxbaseearning')?.touched && rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('maxlength')">
-              Max Base Earning the maximum allowed length of {{multiplierMaxLength}} digits.
-            </div>
-            <div class="error-msg" *ngIf="getControlName('maxbaseearning').errors?.['minValue']">
-              Max Base Earning should be greater than 0.
-            </div>
-          </div>
-          <div class="column">
-            <label class="form-label">Earning Timeframe</label>
-            <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border':               
-                rewardRuleMultiplierForm.get('earningtimeframe')?.value==null||
-                (rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0
-              && rewardRuleMultiplierForm.get('maxbaseearning')?.value> 0
-              && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0)             
-
-              }"
-              [config]="earningTimeframeConfig">
-            </at-dropdown>
-            <div class="error-msg" *ngIf="rewardRuleMultiplierForm.get('earningtimeframe')?.value==null||
-            (rewardRuleMultiplierForm.get('maxbaseearning')?.value?.length > 0 
-                                          && rewardRuleMultiplierForm.get('maxbaseearning')?.value> 0 
-                                          && rewardRuleMultiplierForm.get('earningtimeframe')?.value?.length ===0)">
-              Earning Timeframe is required.
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="column">
             <label class="form-label control-label">Base Bucket</label>
             <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('basebucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('basebucket')?.dirty
-                    || rewardRuleMultiplierForm.get('basebucket')?.touched)}" [config]="baseBucketViewConfig"
-              (handleEvents)="handleBaseBucketViewEvent($event)"></at-dropdown>
+            || rewardRuleMultiplierForm.get('basebucket')?.touched)}" [config]="baseBucketViewConfig"
+                         (handleEvents)="handleBaseBucketViewEvent($event)"></at-dropdown>
             <div class="error-msg"
-              *ngIf="rewardRuleMultiplierForm.get('basebucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('basebucket')?.dirty || rewardRuleMultiplierForm.get('basebucket')?.touched)">
+                 *ngIf="rewardRuleMultiplierForm.get('basebucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('basebucket')?.dirty || rewardRuleMultiplierForm.get('basebucket')?.touched)">
               Base Bucket is required.
             </div>
 
           </div>
           <div class="column">
             <label class="form-label control-label">Target Bucket</label>
-            <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border': 
-                    rewardRuleMultiplierForm.get('targetbucket')?.value==null ||
-                    rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('targetbucket')?.dirty
-                    || rewardRuleMultiplierForm.get('targetbucket')?.touched)}"
-              [config]="targetBucketView"></at-dropdown>
+            <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border':
+             rewardRuleMultiplierForm.get('targetbucket')?.value==null ||
+             rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('targetbucket')?.dirty
+             || rewardRuleMultiplierForm.get('targetbucket')?.touched)}"
+                         [config]="targetBucketView"></at-dropdown>
             <div class="error-msg"
-              *ngIf="rewardRuleMultiplierForm.get('targetbucket')?.value==null||rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && 
-                                                                                  (rewardRuleMultiplierForm.get('targetbucket')?.dirty || rewardRuleMultiplierForm.get('targetbucket')?.touched)">
+                 *ngIf="rewardRuleMultiplierForm.get('targetbucket')?.value==null||rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 &&
+                                                                           (rewardRuleMultiplierForm.get('targetbucket')?.dirty || rewardRuleMultiplierForm.get('targetbucket')?.touched)">
               Target Bucket is required.
             </div>
             <mat-spinner class="loading-multiplierindicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>
+          </div>
+        </div>
+        <div class="row">
+
+          <div class="column">
+            <label class="form-label">Max Base Earning</label>
+            <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,'maxbaseearning')"
+                            [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('maxbaseearning')?.touched && (rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('required')
+          || rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('maxlength')) || getControlName('maxbaseearning').errors?.['minValue']}" [config]="maxBaseEarningConfig"></at-input-field>
+            <div class="error-msg"
+                 *ngIf="rewardRuleMultiplierForm.get('maxbaseearning')?.touched && rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('maxlength')">
+              Max Base Earning the maximum allowed length of {{multiplierMaxLength}} digits.
+            </div>
+            <div class="error-msg" *ngIf="getControlName('maxbaseearning').errors?.['minValue']">
+              Max Base Earning should be greater than 0.
+            </div>
+          </div>
+
+          <div class="column">
+            <label class="form-label">Max Award  Count Per Day</label>
+            <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,'maxawardcountperday')"
+                            [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('maxawardcountperday')?.touched && getControlName('maxawardcountperday').errors?.['minValue']}" [config]="maxAwardCountPerDayConfig"></at-input-field>
+            <div class="error-msg" *ngIf="getControlName('maxawardcountperday').errors?.['minValue']">
+              Max Award Count Per Day should be greater than 0.
+            </div>
           </div>
           <div class="column">
           </div>
