@@ -43,6 +43,10 @@ export class RewardrulepreviewComponent implements OnInit {
   defaultOtherScreenMaxLength:number=60;
   cancelPopupModelConfig: IPopUpDialogData;
   splitter: any[]= [];
+  meetEligibilityonditionText: string = '';
+  meetCriteriaConditionText: string = '';
+  meetallconditionsText: string = 'Meet all conditions';
+  meetanyconditionsText: string = 'Meet any of the following conditions';
   /**
    * Constructor for the RewardrulepreviewComponent.
    * @param router - The Angular Router for navigation.
@@ -125,7 +129,7 @@ export class RewardrulepreviewComponent implements OnInit {
   /**
    * Fetches the preview data for the reward rule based on the rule ID.
    */
-  getPreviewRewardRuleData() {
+  getPreviewRewardRuleData() {    
     this.showLoader = true;
     let urlname: string = `${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}/preview`;  
     this.externalService.GetAllData(urlname).subscribe({
@@ -133,9 +137,23 @@ export class RewardrulepreviewComponent implements OnInit {
         let responseData = response.result.single;
         this.criteriaValueKeyValuePair={};
         this.criteriaData = [];
-        this.restrictionResult=[];       
+        this.restrictionResult=[];      
+        this.meetEligibilityonditionText = '';
+        this.meetCriteriaConditionText = ''; 
+        if (this.rewardRuleData.playerEligibility.meetsAllConditions) {
+          this.meetEligibilityonditionText = this.meetallconditionsText;
+        }
+        else {
+          this.meetEligibilityonditionText = this.meetanyconditionsText;
+        }
+        if (this.rewardRuleData.criteria.meetsAllConditions) {
+          this.meetCriteriaConditionText = this.meetallconditionsText;
+        }
+        else {
+          this.meetCriteriaConditionText = this.meetanyconditionsText;
+        }       
         this.previewerewardruledata = responseData;
-        this.modifiedProperty =  this.actualProperty='';
+        this.modifiedProperty =  this.actualProperty='';        
         this.actualProperty =   this.previewerewardruledata.overviewSchedule.properties;        
         this.modifiedProperty = this.actualProperty;
         this.windowWidth = window.innerWidth;
@@ -267,6 +285,7 @@ export class RewardrulepreviewComponent implements OnInit {
    */
   viewAllRestriction() {
     this.modifiedRestrictionResult = this.restrictionResult;
+    this.restrictionResult=[];
   }
    /**
    * Navigates back to the eligibility page.

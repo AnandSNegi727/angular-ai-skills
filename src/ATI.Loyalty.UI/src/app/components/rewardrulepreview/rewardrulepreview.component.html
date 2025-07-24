@@ -16,7 +16,7 @@
       <div class="form-section" *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null">
         <div class="section-previewtitle">Rule Name</div>
         <div class="section-previewvalue">{{previewerewardruledata.overviewSchedule.ruleName}}</div>
-        <div class="section-previewtitle">Schdule</div>
+        <div class="section-previewtitle">Schedule</div>
         <div class="section-previewvalue">{{previewerewardruledata.overviewSchedule.schedule}}</div>
         <div class="section-previewtitle">Properties</div>
         <div class="section-previewvalue">{{modifiedProperty}}</div>
@@ -69,12 +69,17 @@
         Loading...
       </div>
       <div class="form-section"
-        *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.playerEligibilities!=undefined && previewerewardruledata.playerEligibilities!=null">
+        *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.playerEligibilities!=undefined 
+        && previewerewardruledata.playerEligibilities!=null">
+
+        <div class="section-previewvalue" style="padding-top: 15px;">{{meetEligibilityonditionText}}</div>
         <div *ngFor="let item of previewerewardruledata.playerEligibilities">
           <div class="section-previewtitle">{{item.eligibilityName}}</div>
           <div class="section-previewvalue">{{this.criteriaValueKeyValuePair[item.eligibilityName][1]}}</div>
           <div
-            *ngIf="item.eligibilityValue!=undefined && item.eligibilityValue!=null && item.eligibilityValue.length>getLength(item.eligibilityValue)"
+            *ngIf="item.eligibilityValue!=undefined && item.eligibilityValue!=null 
+            && item.eligibilityValue.length>getLength(item.eligibilityValue) 
+            && this.criteriaValueKeyValuePair[item.eligibilityName][1].includes('...')"
             class="section-previewactionlink">
             <a href="javascript:void(0)" (click)="showViewAllLink(item.eligibilityName)">
               View All
@@ -90,12 +95,16 @@
         Loading...
       </div>
       <div class="form-section"
-        *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.criterias!=undefined && previewerewardruledata.criterias!=null">
+        *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.criterias!=undefined 
+        && previewerewardruledata.criterias!=null">
+        <div class="section-previewvalue" style="padding-top: 15px;">{{meetCriteriaConditionText}}</div>
         <div *ngFor="let item of criteriaData">
           <div class="section-previewtitle">{{item.criterianame}}</div>
           <div class="section-previewvalue">{{this.criteriaValueKeyValuePair[item.criterianame][1]}} </div>
           <div
-            *ngIf="item.criteriavalue!=undefined && item.criteriavalue!=null && item.criteriavalue.length>getLength(item.criteriavalue)"
+            *ngIf="item.criteriavalue!=undefined && item.criteriavalue!=null && 
+            item.criteriavalue.length>getLength(item.criteriavalue)
+            && this.criteriaValueKeyValuePair[item.criterianame][1].includes('...')"
             class="section-previewactionlink">
             <a href="javascript:void(0)" (click)="showViewAllLink(item.criterianame)">
               View All
