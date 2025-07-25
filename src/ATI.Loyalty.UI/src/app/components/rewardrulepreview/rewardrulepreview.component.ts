@@ -99,6 +99,15 @@ export class RewardrulepreviewComponent implements OnInit {
         this.getRewardRuleStatus();
         this.getPreviewRewardRuleData();
       }
+      else if(this.rewardRuleData != undefined && this.rewardRuleData.reward != undefined &&
+        this.rewardRuleData.reward != null &&
+        this.rewardRuleData.reward.bucketEarningReward != undefined &&
+        this.rewardRuleData.reward.bucketEarningReward != null &&
+        this.rewardRuleData.ruleId != undefined)
+      {
+        this.getRewardRuleStatus();
+        this.getPreviewRewardRuleData();
+      }
     }
   }  
   /**
@@ -247,7 +256,9 @@ export class RewardrulepreviewComponent implements OnInit {
                 this.criteriaValueKeyValuePair[element.eligibilityName] = [element.eligibilityValue, modifiedValue.toString().replace(/,/g, ', ')];            
           });
         }
-        this.settingMultiplierText();
+        if (this.previewerewardruledata.rewards.multiplier != undefined && this.previewerewardruledata.rewards.multiplier != null)
+          this.settingMultiplierText();
+
         this.showLoader = false;
       },
       error: (err: any) => {

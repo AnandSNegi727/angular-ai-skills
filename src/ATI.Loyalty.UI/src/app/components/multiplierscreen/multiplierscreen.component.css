@@ -8,8 +8,6 @@
   flex: 1;
   padding: 10px 10px 10px 17px;
 }
-
-
 .multiplier-page-container {
   position: relative;
   height: calc(100vh - 160px);
@@ -294,4 +292,20 @@
   .multiplier-page-container .mat-mdc-form-field-icon-suffix, [dir=rtl] .mat-mdc-form-field-icon-prefix
   {
   margin-bottom: 15px !important;
+}
+
+.columnninputfield {
+  padding: 10px 10px 10px 17px;
+  flex: 1;
+  max-width: 96px; 
+}
+.columndropdown {
+  padding: 10px 10px 10px 17px;
+  flex: 1;
+  max-width: 200px; 
+}
+.columncustomformula {
+  padding: 10px 10px 10px 17px;
+  flex: 1;
+  max-width: 40%;
 }
