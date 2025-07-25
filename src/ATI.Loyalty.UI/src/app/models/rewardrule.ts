@@ -206,13 +206,18 @@ export interface Reward {
 }
 
 export interface BucketEarningReward {
+  isBaseRule: boolean;
   isPendingEarning: boolean;
   pendingHours: number;
-  bucketViewId: number;
-  isBucketEarningFixed: boolean;
-  value: number;
-  earningTimeframe: string;
-  valueType: string;
+  accountName: string;
+  earningValue: number;
+  rewardApplicationMethod: string;
+  variableName: string;
+  excluding:string;
+  variableValue:number;
+  reinvestmentRate:number;
+  isCustomFormula:boolean;
+  customFormula: string;
 }
 
 export interface MultiPlierReward {
