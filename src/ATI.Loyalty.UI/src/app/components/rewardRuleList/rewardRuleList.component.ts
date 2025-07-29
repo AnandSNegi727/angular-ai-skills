@@ -154,7 +154,7 @@ export class RewardRuleListComponent implements OnInit {
       }
 
       //Checking show only filter if All or not
-      if (this.configdropdown.dropdownControl?.value === RewardRuleConstant.AllSTATUS.toLowerCase()) {
+      if ((this.configdropdown.dropdownControl?.value === RewardRuleConstant.AllSTATUS.toLowerCase()) && (this.searchBarConfig.control?.value == null || this.searchBarConfig.control?.value == '')) {
         this.isBulkActionDisable = true;
         this.bulkActionTooltip = RewardRuleConstant.BULKACTIONTOOLTIPSHOWALLFILTER;
       }
@@ -585,10 +585,15 @@ export class RewardRuleListComponent implements OnInit {
       this.isBulkActionDisable = true;
     } 
     const firstStatus = tableData[0].ruleStatus;
-    if (tableData.every(item => item.ruleStatus === firstStatus))
+    if (tableData.every(item => item.ruleStatus === firstStatus)) {
       this.isBulkActionDisable = false;
-    else
+      this.actionWithPerm = this.rewardruleHelper.
+        getBulkActionActionsByRuleStatus(firstStatus.toLowerCase() === '' ? RewardRuleConstant.ACTIVESTATUS.toLowerCase() : firstStatus.toLowerCase(),
+          !this.isApproveRulePermission, !this.isInactiveRulePermission);
+    }
+    else {
       this.isBulkActionDisable = true;
+    }
   }
   unAuthorizedPopUpClose() {
     this.authService.signout()
