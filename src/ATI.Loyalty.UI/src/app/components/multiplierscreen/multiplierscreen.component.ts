@@ -30,6 +30,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   @Output() savemultiplier = new EventEmitter<RewardRule>();
   @Output() backMultiplier = new EventEmitter<void>();
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
+  baseBucketViewList: any[] = [];
   snackbarConfig: any = {};
   errorSnackbarConfig: any = {};
   cancelPopupModelConfig: IPopUpDialogData;
@@ -84,7 +85,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   backButtonClick: boolean = false
   disabletierchlbox: boolean = true;
   dynamicTierList: { [key: string]: any } = {};
-  showLoader: boolean=false;
   // #endregion
 
   // #region constructor
@@ -134,8 +134,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       multiplierpoint: ['', [Validators.required, Validators.maxLength(this.multiplierMaxLength)]],
       maxbaseearning: ['', [Validators.maxLength(this.multiplierMaxLength)]],
       maxawardcountperday: [''],
-      basebucket: [[], Validators.required],
-      targetbucket: [[], Validators.required],
+      basebucket: ['', Validators.required],
+      targetbucket: ['', Validators.required],
       tiercollection: this.rewaruleMultiplierBuilder.array([])
     });
     this.multiplierPointConfig.control = this.rewardRuleMultiplierForm.get(RewardRuleConstant.MULTIPLIERPOINTCONTROL) as FormControl;
@@ -192,20 +192,20 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         this.targetBucketView.dropdownControl?.reset();
         getallResponse.result.single.targetBucketViewList
           .forEach((element: any) => {
-            this.targetBucketView.list?.push({ label: element.bucketViewDisplayName, value: element.bucketViewId });
+            this.targetBucketView.list?.push({ label: element.bucketViewDisplayName, value: element.accountName });
           });
       }
     }
   }
   private async setControlDynamic(tierids: number[] = [], tiercoll: any = '') {
-    this.showLoader = true
     let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=MultiplierEarningTimeframe,BucketView`;
     const responsedata = this.externalService.GetAllData(marketingMetaDataUrl);
     const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
     if (getallResponse.result.single != undefined) {
       if (this.baseBucketViewConfig.list?.length === 0) {
         getallResponse.result.single.baseBucketViewList.forEach((element: any) => {
-          this.baseBucketViewConfig.list?.push({ label: element.bucketViewDisplayName, value: element.bucketViewId });
+          this.baseBucketViewConfig.list?.push({ label: element.bucketViewDisplayName, value: element.accountName });
+          this.baseBucketViewList?.push({ label: element.accountName, value: element.bucketViewId });
         });
       }
     }
@@ -251,7 +251,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       }))
     }
     this.addValidationInTierCollection();
-    this.showLoader = false;
   }
   private addValidationInTierCollection() {
     let tiers = this.getAllTiers()
@@ -287,8 +286,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     if (maxCountPerDay > 0) {
       rewardInstance.multiPlierReward.maxCountPerDay = maxCountPerDay;
     }
-    rewardInstance.multiPlierReward.baseBucketViewId = Number(this.rewardRuleMultiplierForm.get(RewardRuleConstant.BASEBUCKETCONTROL)?.value);
-    rewardInstance.multiPlierReward.targetBucketViewId = Number(this.rewardRuleMultiplierForm.get(RewardRuleConstant.TARGETBUCKETCONTROL)?.value);
+    rewardInstance.multiPlierReward.BaseAccountName = this.rewardRuleMultiplierForm.get(RewardRuleConstant.BASEBUCKETCONTROL)?.value;
+    rewardInstance.multiPlierReward.TargetAccountName = this.rewardRuleMultiplierForm.get(RewardRuleConstant.TARGETBUCKETCONTROL)?.value;
     rewardInstance.multiPlierReward.defineForEachTier = false;
     if (this.isTierEnabled && maxbaseEarning > 0) {
       rewardInstance.multiPlierReward.defineForEachTier = true;
@@ -300,7 +299,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           tierMaxEarning = rewardInstance.multiPlierReward.maxBaseEarning
         }
         let tierName = element.get(RewardRuleConstant.TIERNAMECONTROL)?.value;
-        rewardInstance.multiPlierReward.tierMultiplierDefinitionsValue.push({ tierId: Number(this.dynamicTierList[tierName]), maxEarning: tierMaxEarning })
+        rewardInstance.multiPlierReward.tierMultiplierDefinitionsValue.push({ TierName: tierName, maxEarning: tierMaxEarning })
       }
     }
     return rewardInstance;
@@ -322,7 +321,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   // #endregion
   // #region Public methods
   handleBaseBucketViewEvent(dropDownSelectedValue: IDropdownEvent) {
-    this.bindTargetBucketByBaseBucketViewId(dropDownSelectedValue.data.value);
+    var value: any = this.baseBucketViewList?.find(x => x.label === dropDownSelectedValue.data.value)?.value;
+    this.bindTargetBucketByBaseBucketViewId(value);
   }
   handleTierChecked(event: any) {
     this.isTierEnabled = event;    
