@@ -1,0 +1,162 @@
+<div class="row">
+  <div class="column">
+    <div style="display:flex; gap: 18px;">
+      <at-checkbox label="Is this pending bucket earning" [checked]="isPending" [disabled]="disbledPending"
+      (checkboxChange)="pendingEarningClick($event)" [indeterminate]="false">
+      </at-checkbox>
+      <at-checkbox label="Is this a base rule" [checked]="isbaserule" [disabled]="disbledPending"
+      (checkboxChange)="baseRuleClick($event)" [indeterminate]="false"></at-checkbox>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="columnninputfieldnew" *ngIf="isPending">
+    <label class="form-label control-label">Pending Hours</label>
+    <at-input-field id="custom-input-field" 
+    (handleKey)="AllowOnlyNumeric($event,pendingHourConfig,3)"
+    [ngClass]="{'invalid-border': 
+                    (pendingHourConfig.control?.touched && pendingHourConfig.control?.hasError('required'))
+                    || (pendingHourConfig.control?.touched &&  pendingHourConfig.control?.value!=null && pendingHourConfig.control?.value<=0) }"
+    [config]="pendingHourConfig"></at-input-field>
+    <div class="error-msg" style="padding-left: 4px;"
+      *ngIf="pendingHourConfig.control?.touched 
+            && pendingHourConfig.control?.hasError('required')">
+          Pending hour is required.
+    </div>
+    <div class="error-msg" style="padding-left: 4px;" 
+            *ngIf="pendingHourConfig.control?.touched 
+                && pendingHourConfig.control?.value!='' && pendingHourConfig.control?.value<=0">
+      Pending hour should be greater than 0.
+    </div>
+  </div>
+</div>
+<div class="loading-bucketearnigindicator" *ngIf="showLoader">
+    <mat-spinner id="spinnerimport"></mat-spinner>
+  </div>
+<div class="row">
+  <div class="columndropdownbucket">
+    <label class="form-label control-label" style="padding-left: 4px;">Bucket Type</label>
+    <at-dropdown id="custom-dropdown-field" [config]="bucketTypeConfig"
+     [ngClass]="{'invalid-border': bucketTypeConfig.dropdownControl?.touched 
+                    && bucketTypeConfig.dropdownControl?.hasError('required')}">
+    </at-dropdown>
+      <div class="error-msg" style="padding-left: 4px;"
+      *ngIf="bucketTypeConfig.dropdownControl?.touched && bucketTypeConfig.dropdownControl?.hasError('required')">
+          Bucket Type is required.
+    </div>
+  </div>
+  <div class="columnninputfield" *ngIf="showApplyandValue">
+  <label class="form-label">Value</label>
+    <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,valueConfig)"  
+    [ngClass]="{'invalid-border': earningvaluerequired}"  
+    [config]="valueConfig"></at-input-field>   
+    <div class="error-msg" style="padding-left: 4px;"
+      *ngIf="earningvaluerequired">
+         Value is required.
+    </div> 
+  </div>
+  <div class="columndropdown" *ngIf="showApplyandValue">
+    <label class="form-label control-label">Apply reward by</label>
+    <at-dropdown id="custom-dropdown-field" 
+    [ngClass]="{'invalid-border': applyAwardConfig.dropdownControl?.touched 
+                    && applyAwardConfig.dropdownControl?.hasError('required')}"
+    [config]="applyAwardConfig">
+    </at-dropdown>
+      <div class="error-msg" style="padding-left: 4px;"
+      *ngIf="applyAwardConfig.dropdownControl?.touched && applyAwardConfig.dropdownControl?.hasError('required')">
+         Apply reward by is required.
+    </div>
+  </div>
+  <div class="columndropdown" *ngIf="showApplyandValue && showvaraibleother">
+    <label class="form-label control-label">Variable</label>
+    <at-dropdown id="custom-dropdown-field" 
+     [ngClass]="{'invalid-border': varaibleConfig.dropdownControl?.touched 
+                    && varaibleConfig.dropdownControl?.hasError('required')}"
+    [config]="varaibleConfig">
+    </at-dropdown>
+      <div class="error-msg" style="padding-left: 4px;"
+      *ngIf="varaibleConfig.dropdownControl?.touched && varaibleConfig.dropdownControl?.hasError('required')">
+         Variable is required.
+    </div>
+  </div>
+  <div class="columndropdown" *ngIf="showApplyandValue && showvaraibleother && showwxclude">
+    <label class="form-label control-label">Exclude</label>
+    <at-dropdown id="custom-dropdown-field" 
+    [ngClass]="{'invalid-border': excludeConfig.dropdownControl?.touched 
+                    && excludeConfig.dropdownControl?.hasError('required')}"
+    [config]="excludeConfig">
+    </at-dropdown>
+       <div class="error-msg" style="padding-left: 4px;"
+      *ngIf="excludeConfig.dropdownControl?.touched && excludeConfig.dropdownControl?.hasError('required')">
+         Exclude is required.
+    </div>
+  </div>
+  <div class="columnninputfield" *ngIf="showApplyandValue && showvaraibleother && showvariablevalue">
+    <label class="form-label control-label">Value</label>
+    <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,variableValueConfig,3)"  
+    [ngClass]="{'invalid-border': (variableValueConfig.control?.touched 
+                    && variableValueConfig.control?.hasError('required'))}"
+    [config]="variableValueConfig">
+  </at-input-field>
+     <div class="error-msg" style="padding-left: 4px;"
+      *ngIf="variableValueConfig.control?.touched && variableValueConfig.control?.hasError('required')">
+         Variable value is required.
+    </div>
+        
+  </div>
+  <div class="columnninputfieldReinves" [ngStyle]="{ 'padding-left': paddingLeft }" *ngIf="showApplyandValue && showvaraibleother" >
+      <label class="form-label">Reinvestment Rate</label>
+    <at-input-field  id="custom-input-field"
+    (handleKey)="validateDecimalInput($event)" 
+     [ngClass]="{'invalid-border': reinvestmentRateValuerequired}"
+    [config]="reinvestmentRate">
+  </at-input-field>
+   <div class="error-msg" style="padding-left: 4px;"
+      *ngIf="reinvestmentRateValuerequired">
+         Reinvestment rate is required.
+    </div>
+  </div>
+  <div class="columnpreview" [ngStyle]="{ 'padding': paddingNew, 'margin-top': margintop }" *ngIf="showApplyandValue && showvaraibleother" 
+      style="font-size: 13px; font-family: sans-serif; font-weight: 600; letter-spacing: 0%;
+      align-items: center; justify-content: center; margin-top: 33px;cursor: pointer;">
+   <a href="javascript:void(0)" 
+   style="color:rgba(85, 119, 255, 1); 
+          text-decoration: none; 
+          cursor: pointer !important" 
+   role="button" 
+   (click)="showPreviewText()">Preview Reward</a>
+
+  </div>
+</div>
+<div class="row" *ngIf="previewclicked">
+  <div class="column" style="font-size: 13px; font-family: sans-serif; font-weight: 400; letter-spacing: 0%; ">     
+    {{earningplaintext}}
+  </div>
+</div>
+<div class="row">
+  <div class="column">
+    <div style="display:flex; gap: 18px;">
+      <at-checkbox label="Write Custom Formula" [checked]="iscustomformula" 
+      (checkboxChange)="customFormulaClick($event)" [indeterminate]="false"></at-checkbox>
+    </div>
+  </div>
+</div>
+<div class="row" *ngIf="showcustomformula">
+  <div class="columncustomformula" style="padding-top: 0px;">   
+    <at-input-field id="custom-input-textareafield" (handleKey)="customFormulaInput($event)" [config]="customFormulaTextConfig"
+     [ngClass]="{'invalid-border': showcustomformulaerror}">
+    </at-input-field>
+     <div class="error-msg" style="padding-left: 4px;"
+      *ngIf="showcustomformulaerror">
+         Custum formula is required.
+    </div>
+
+  </div>
+</div>
+<div class="row" *ngIf="showcustomformula" >
+  <div class="columncustomformula" style="padding-top: 0px;">   
+      <label class="form-label" 
+      style="color: rgba(255, 92, 0, 1); font-weight: 400; font-size: 10px; line-height: 13px;">
+        Custom formulas are not supported for multiplier rewards.</label>
+  </div>
+</div>

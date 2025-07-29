@@ -9,6 +9,7 @@ import { AuthService } from '@aristocrat/components/auth';
 import { ExternalService } from 'src/app/services/external.service';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
+import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 
 @Component({
   selector: 'app-rewardrulepreview',
@@ -40,7 +41,12 @@ export class RewardrulepreviewComponent implements OnInit {
   desktopWidth:number=1900;
   defaultDesktopMaxLength:number=110;
   defaultOtherScreenMaxLength:number=60;
-  
+  cancelPopupModelConfig: IPopUpDialogData;
+  splitter: any[]= [];
+  meetEligibilityonditionText: string = '';
+  meetCriteriaConditionText: string = '';
+  meetallconditionsText: string = 'Meet all conditions';
+  meetanyconditionsText: string = 'Meet any of the following conditions';
   /**
    * Constructor for the RewardrulepreviewComponent.
    * @param router - The Angular Router for navigation.
@@ -56,6 +62,7 @@ export class RewardrulepreviewComponent implements OnInit {
    * Initializes the component and sets up any necessary data or state.
    */
   ngOnInit() {       
+    this.cancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
   }   
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
@@ -92,19 +99,30 @@ export class RewardrulepreviewComponent implements OnInit {
         this.getRewardRuleStatus();
         this.getPreviewRewardRuleData();
       }
+      else if(this.rewardRuleData != undefined && this.rewardRuleData.reward != undefined &&
+        this.rewardRuleData.reward != null &&
+        this.rewardRuleData.reward.bucketEarningReward != undefined &&
+        this.rewardRuleData.reward.bucketEarningReward != null &&
+        this.rewardRuleData.ruleId != undefined)
+      {
+        this.getRewardRuleStatus();
+        this.getPreviewRewardRuleData();
+      }
     }
-  }
+  }  
   /**
    * Fetches the reward rule status based on the current reward rule data.   
    */
-  getRewardRuleStatus() {
-    let urlname: string = `${environment.web_api_url}${environment.web_backendeapi_url}rewardrule?$search=rulename=${this.rewardRuleData.ruleName},RewardRuleStatusNames=draft,active,inactive,awaiting approval,IsTopPaginationConfigRequired=false&$top=100&$skip=0`;
+  getRewardRuleStatus() {//TODO: Need to refactor this function in Edit reward rule process
+    let urlname: string = `${environment.web_marketingapi_url}rewardrule?$search=rulename=${this.rewardRuleData.ruleName},RewardRuleStatusNames=draft,active,inactive,awaiting approval,IsTopPaginationConfigRequired=false&$top=100&$skip=0`;
     this.externalService.GetAllData(urlname).subscribe({
       next: (response: any) => {
-        let d1 = response?.result?.single[0]?.right;
-        const filteredById: any = d1.filter((item: any) => item.ruleId === this.rewardRuleData.ruleId);
-        if (filteredById.ruleStatus === RewardRuleConstant.DRAFT || filteredById.ruleStatus == RewardRuleConstant.INACTIVE) {
-          this.disabledsubmitaction = true;
+        let resultDataForStatus = response?.result?.single[0]?.right;
+        let filteredById: any = resultDataForStatus.filter((item: any) => item.ruleId === this.rewardRuleData.ruleId);
+
+        if (filteredById!=undefined && filteredById!=null && filteredById[0].ruleStatus === RewardRuleConstant.DRAFT 
+            || filteredById[0].ruleStatus == RewardRuleConstant.AWAITINGAPPROVAL) {
+          this.disabledsubmitaction = false;
         }
         else {
           this.disabledsubmitaction = false;
@@ -120,17 +138,31 @@ export class RewardrulepreviewComponent implements OnInit {
   /**
    * Fetches the preview data for the reward rule based on the rule ID.
    */
-  getPreviewRewardRuleData() {
+  getPreviewRewardRuleData() {    
     this.showLoader = true;
-    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}/preview`;  
+    let urlname: string = `${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}/preview`;  
     this.externalService.GetAllData(urlname).subscribe({
       next: (response: any) => {
         let responseData = response.result.single;
         this.criteriaValueKeyValuePair={};
         this.criteriaData = [];
-        this.restrictionResult=[];       
+        this.restrictionResult=[];      
+        this.meetEligibilityonditionText = '';
+        this.meetCriteriaConditionText = ''; 
+        if (this.rewardRuleData.playerEligibility.meetsAllConditions) {
+          this.meetEligibilityonditionText = this.meetallconditionsText;
+        }
+        else {
+          this.meetEligibilityonditionText = this.meetanyconditionsText;
+        }
+        if (this.rewardRuleData.criteria.meetsAllConditions) {
+          this.meetCriteriaConditionText = this.meetallconditionsText;
+        }
+        else {
+          this.meetCriteriaConditionText = this.meetanyconditionsText;
+        }       
         this.previewerewardruledata = responseData;
-        this.modifiedProperty =  this.actualProperty='';
+        this.modifiedProperty =  this.actualProperty='';        
         this.actualProperty =   this.previewerewardruledata.overviewSchedule.properties;        
         this.modifiedProperty = this.actualProperty;
         this.windowWidth = window.innerWidth;
@@ -142,7 +174,6 @@ export class RewardrulepreviewComponent implements OnInit {
         if (this.actualProperty.length > this.propertylength) {
           this.modifiedProperty = this.actualProperty.substring(0, this.propertylength) + "...";
         }
-
         if (this.previewerewardruledata.overviewSchedule.restrictionPeriods != undefined || this.previewerewardruledata.overviewSchedule.restrictionPeriods != null) {
           this.previewerewardruledata.overviewSchedule.restrictionPeriods.forEach((element: any) => {
             this.restrictionResult.push({ startDateTime: element.startDateTime, endDateTime: element.endDateTime });
@@ -152,7 +183,6 @@ export class RewardrulepreviewComponent implements OnInit {
             this.modifiedRestrictionResult = this.restrictionResult.slice(0, this.restrictionLength);
           }
         }
-
         if (this.previewerewardruledata.criterias != undefined && this.previewerewardruledata.criterias != null && this.previewerewardruledata.criterias.length > 0) {
           this.previewerewardruledata.criterias.forEach((element: any) => {
             if (element.criteriaComponentName === RewardRuleConstant.REWARDRULERatingType) {
@@ -163,20 +193,16 @@ export class RewardrulepreviewComponent implements OnInit {
                 if (modifiedValue.length > this.propertylength) {
                   modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
                 }
-
                 this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
               });
             }
             if (element.criteriaComponentName === RewardRuleConstant.REWARDRULEGamingActivity) {
               element.criteria.forEach((element1: any) => {
                 this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 2 });
-              
-
                   let modifiedValue:string = element1.criteriaValue;
                 if (modifiedValue.length > this.propertylength) {
                   modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
                 }
-
                 this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
 
               });
@@ -193,7 +219,6 @@ export class RewardrulepreviewComponent implements OnInit {
                 this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
               });
             }
-
             if (element.criteriaComponentName == RewardRuleConstant.REWARDRULERetailAndTransportationActivity) {
               element.criteria.forEach((element1: any) => {
                 this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 4 });               
@@ -205,7 +230,6 @@ export class RewardrulepreviewComponent implements OnInit {
                 this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
               });
             }
-
             if (element.criteriaComponentName == RewardRuleConstant.REWARDRULEPropertyAndLocationBasedTargeting) {
               element.criteria.forEach((element1: any) => {
                 this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 5 });
@@ -221,8 +245,6 @@ export class RewardrulepreviewComponent implements OnInit {
           });
           this.criteriaData.sort((a, b) => a.sortorder - b.sortorder)
         }
-
-
         if (this.previewerewardruledata.playerEligibilities != undefined && this.previewerewardruledata.playerEligibilities 
           && this.previewerewardruledata.playerEligibilities.length > 0) {
 
@@ -234,6 +256,9 @@ export class RewardrulepreviewComponent implements OnInit {
                 this.criteriaValueKeyValuePair[element.eligibilityName] = [element.eligibilityValue, modifiedValue.toString().replace(/,/g, ', ')];            
           });
         }
+        if (this.previewerewardruledata.rewards.multiplier != undefined && this.previewerewardruledata.rewards.multiplier != null)
+          this.settingMultiplierText();
+
         this.showLoader = false;
       },
       error: (err: any) => {
@@ -243,30 +268,35 @@ export class RewardrulepreviewComponent implements OnInit {
       }
     });
   }
-
   /**
    * Updates the player status in preview based on the provided data.
    * @param data - The status to update the player eligibility (e.g., 'draft', 'approval').
    */
-
   updatePlayerStatusInPreview(data: string) {
     var rewardRuleObj: RewardRule = {} as RewardRule;
     rewardRuleObj = this.rewardRuleData;
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     if (data === RewardRuleConstant.DRAFT.toLowerCase()) {
       //Call update rule API
-      this.updateRewardRule(urlname, rewardRuleObj);
+      this.updateRewardRule(rewardRuleObj);
     }
     else if (data === RewardRuleConstant.APPROVEDSTATE.toLowerCase()) {
       //Call update status API
       this.UpdateRewardRuleStatus(rewardRuleObj, urlname);
     }
   }
+  /**
+   * Views all properties in the reward rule preview.
+   */
   viewAllProperties() {
     this.modifiedProperty = this.actualProperty;
   }
+  /**
+   * Views all restrictions in the reward rule preview.
+   */
   viewAllRestriction() {
     this.modifiedRestrictionResult = this.restrictionResult;
+    this.restrictionResult=[];
   }
    /**
    * Navigates back to the eligibility page.
@@ -278,8 +308,12 @@ export class RewardrulepreviewComponent implements OnInit {
    * Navigates back to the reward rule list.
    */
   cancelFromPreviewRewardRule() {
-    this.router.navigate(['/rewardrulelist']);
+    (document.querySelector('#preview-cancel-button-modal button') as HTMLElement).click();
   }
+  /**
+   * Shows the full value of a criteria key when clicked.
+   * @param key - The key of the criteria to show the full value for.
+   */
   showViewAllLink(key: any) {
     let value = this.criteriaValueKeyValuePair[key];
     this.criteriaValueKeyValuePair[key][1] = value[0].replace(/,/g, ', ');
@@ -311,8 +345,14 @@ export class RewardrulepreviewComponent implements OnInit {
         })
       ).subscribe({
         next: (res: any) => {
+          this.snackbarConfig.message=`${rewardRuleObj.ruleName} ${this.snackbarConfig.message}`;
           (document.querySelector(this.saveMessageToast) as HTMLElement).click();
           this.showLoader = false;
+          let rewardRuleResultFornavigation:any={ruleName: rewardRuleObj.ruleName,status: RewardRuleConstant.AWAITINGAPPROVAL.toLowerCase(),
+                                  ruleId: rewardRuleObj.ruleId};         
+
+          this.rewardRuleService.setTempData(rewardRuleResultFornavigation);
+          this.router.navigate(['/rewardrulelist']);
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
@@ -333,7 +373,9 @@ export class RewardrulepreviewComponent implements OnInit {
    * @param urlname - The URL to update the reward rule.
    * @param rewardRuleObj - The reward rule object to update.
    */
-  private updateRewardRule(urlname: string, rewardRuleObj: any): void {
+  private updateRewardRule(rewardRuleObj: any): void {
+    this.showLoader = true;    
+    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;    
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
       catchError(error => throwError(() => error))
     ).subscribe({
@@ -341,11 +383,27 @@ export class RewardrulepreviewComponent implements OnInit {
       error: this.handleError
     });
   }
-  // Helper functions for error handling and UI actions
+  /**
+   * Handles the success response from the API after updating the reward rule.
+   * Emits the updated reward rule and navigates to the reward rule list.
+   * @param res - The response from the API containing the updated reward rule.
+   */
   private handleSuccess = (res: RewardRuleResponse) => {
     this.savePreviewRewardrule.emit(res?.result?.single[0]?.right);
+    this.snackbarConfig.message = `${this.rewardRuleData.ruleName} ${this.snackbarConfig.message}`;
     (document.querySelector(this.saveMessageToast) as HTMLElement).click();
+    let rewardRuleResultForNavigation: any = {
+      ruleName: this.rewardRuleData.ruleName, status: RewardRuleConstant.DRAFT.toLowerCase()
+      , ruleId: this.rewardRuleData.ruleId
+    };
+    this.showLoader = false;
+    this.rewardRuleService.setTempData(rewardRuleResultForNavigation);
+    this.router.navigate(['/rewardrulelist']);
   };
+  /**
+   * Handles errors that occur during API calls.
+   * @param err - The error object from the API call.
+   */
   private handleError = (err: any) => {
     if (err.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
       this.authService.signout();
@@ -356,4 +414,40 @@ export class RewardrulepreviewComponent implements OnInit {
     }
     (document.querySelector(this.errorMessageToast) as HTMLElement).click();
   };  
+  /**
+   * Sets the text for the multiplier based on the preview reward rule data.
+   */
+  private settingMultiplierText() {//TODO: Need to refactor this function
+    this.splitter = [];
+    let match = this.previewerewardruledata.rewards.multiplier.multiplierPlainText.match(/gets (.*?) multiplier/);
+    let value = match ? match[1] : null;
+    this.splitter.push(value);
+    match = this.previewerewardruledata.rewards.multiplier.multiplierPlainText.match(/their (.*?) based/);
+    value = match ? match[1] : null;
+    this.splitter.push(value);
+    match = this.previewerewardruledata.rewards.multiplier.multiplierPlainText.match(/in (.*?),/);
+    value = match ? match[1] : null;
+    if (value == null || value == undefined) {
+      this.splitter.push('based on earning in ' + this.previewerewardruledata.rewards.multiplier.multiplierPlainText.match(/in (.+)/)[1] + '');
+    }
+    else {
+      match = this.previewerewardruledata.rewards.multiplier.multiplierPlainText.match(/\$\d+/);
+      value = match ? match[0] : null;
+      this.splitter.push('based on earning in ' + this.previewerewardruledata.rewards.multiplier.multiplierPlainText.match(/in (.*?),/)[1] + ', with max base earning of ' + value + '');
+    }
+  }
+  /**
+   * Handles the confirmation action for canceling the preview.
+   * @param value - The action value from the confirmation dialog.
+   */
+  cancelConfirmation(value: any) {
+    switch (value?.Action) {
+      case "Yes":
+        this.router.navigate(['/rewardrulelist']);
+        break;
+      case 'Save as Draft':
+        this.updateRewardRule(this.rewardRuleData);
+        break;
+    }
+  }
 }

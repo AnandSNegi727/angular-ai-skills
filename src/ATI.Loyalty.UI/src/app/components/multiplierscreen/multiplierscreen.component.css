@@ -8,8 +8,6 @@
   flex: 1;
   padding: 10px 10px 10px 17px;
 }
-
-
 .multiplier-page-container {
   position: relative;
   height: calc(100vh - 160px);

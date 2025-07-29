@@ -57,7 +57,7 @@
  }
  .preview-page-container .preview-container {
    overflow-y: auto;
-   max-height: calc(100vh - 190px);
+   height: 68vh;
    width: 40%;
    background: #ffffff;
    border-radius: 10px;
@@ -74,7 +74,7 @@
  }
  .preview-page-container .form-section {
    padding: 7px;
-   height: 55vh;
+   height: 59vh;
    overflow-y: auto;
    margin-right: 8px;
  }
@@ -189,4 +189,30 @@
    vertical-align: middle;
    font-style: semi-bold;
    color: rgba(85, 119, 255, 1);
+ }
+ .preview-page-container .section-previewvaluemultiplier {
+   padding: 0px 0px 8px 12px;
+   font-family: 'Plus Jakarta Sans', sans-serif !important;
+   font-weight: 400;
+   font-size: 13px;
+   line-height: 1.5;
+   letter-spacing: 0%;
+   vertical-align: middle;
+   color: rgba(55, 71, 79, 1);
+   margin-top: -4px;
+ }
+ .bold-text {
+  font-weight: bold;
+}
+.preview-page-container .section-previewtitlemultiplier {
+  padding: 10px 0px 8px 12px;
+   font-family: 'Plus Jakarta Sans', sans-serif !important;
+   font-weight: 600;
+   font-size: 13px;
+   line-height: 1.2;
+   letter-spacing: 0%;
+   vertical-align: middle;
+   font-style: semi-bold;
+   color: rgba(55, 71, 79, 1);
+   margin-top: -4px;
  }
