@@ -223,15 +223,15 @@ export interface BucketEarningReward {
 export interface MultiPlierReward {
   multiplierPoints: number;
   maxBaseEarning: number;
-  earningTimeframe: string;
-  baseBucketViewId: number;
-  targetBucketViewId: number;
+  maxCountPerDay: number;
+  BaseAccountName: string;
+  TargetAccountName: string;
   defineForEachTier: boolean;
   tierMultiplierDefinitionsValue: TierMultiplierDefinitionsValue[];
 }
 
 export interface TierMultiplierDefinitionsValue {
-  tierId: number;
+  TierName: string;
   maxEarning: number;
 }
 

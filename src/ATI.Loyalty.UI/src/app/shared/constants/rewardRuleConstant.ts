@@ -37,6 +37,7 @@ export const RewardRuleConstant = {
   TIERNAMECONTROL: 'tierName',
   MULTIPLIERPOINTCONTROL: 'multiplierpoint',
   MAXBASEEARNINGCONTROL: 'maxbaseearning',
+  MAXAWARDCOUNTPERDAYCONTROL: 'maxawardcountperday',
   EARNINGTIMEFRAMECONTROL: 'earningtimeframe',
   BASEBUCKETCONTROL: 'basebucket',
   TARGETBUCKETCONTROL: 'targetbucket',
