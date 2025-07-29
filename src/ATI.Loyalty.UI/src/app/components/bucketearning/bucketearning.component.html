@@ -10,17 +10,23 @@
   </div>
 </div>
 <div class="row">
-  <div class="columnninputfield" *ngIf="isPending">
+  <div class="columnninputfieldnew" *ngIf="isPending">
     <label class="form-label control-label">Pending Hours</label>
     <at-input-field id="custom-input-field" 
-    (handleKey)="AllowOnlyNumeric($event,pendingHourConfig)"
-    [ngClass]="{'invalid-border': pendingHourConfig.control?.touched 
-                    && pendingHourConfig.control?.hasError('required')}"
+    (handleKey)="AllowOnlyNumeric($event,pendingHourConfig,3)"
+    [ngClass]="{'invalid-border': 
+                    (pendingHourConfig.control?.touched && pendingHourConfig.control?.hasError('required'))
+                    || (pendingHourConfig.control?.touched &&  pendingHourConfig.control?.value!=null && pendingHourConfig.control?.value<=0) }"
     [config]="pendingHourConfig"></at-input-field>
     <div class="error-msg" style="padding-left: 4px;"
       *ngIf="pendingHourConfig.control?.touched 
             && pendingHourConfig.control?.hasError('required')">
           Pending hour is required.
+    </div>
+    <div class="error-msg" style="padding-left: 4px;" 
+            *ngIf="pendingHourConfig.control?.touched 
+                && pendingHourConfig.control?.value!='' && pendingHourConfig.control?.value<=0">
+      Pending hour should be greater than 0.
     </div>
   </div>
 </div>
@@ -28,7 +34,7 @@
     <mat-spinner id="spinnerimport"></mat-spinner>
   </div>
 <div class="row">
-  <div class="columndropdown">
+  <div class="columndropdownbucket">
     <label class="form-label control-label" style="padding-left: 4px;">Bucket Type</label>
     <at-dropdown id="custom-dropdown-field" [config]="bucketTypeConfig"
      [ngClass]="{'invalid-border': bucketTypeConfig.dropdownControl?.touched 
@@ -40,9 +46,14 @@
     </div>
   </div>
   <div class="columnninputfield" *ngIf="showApplyandValue">
-    <label class="form-label">Value</label>
-    <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,valueConfig)"    
-    [config]="valueConfig"></at-input-field>    
+  <label class="form-label">Value</label>
+    <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,valueConfig)"  
+    [ngClass]="{'invalid-border': earningvaluerequired}"  
+    [config]="valueConfig"></at-input-field>   
+    <div class="error-msg" style="padding-left: 4px;"
+      *ngIf="earningvaluerequired">
+         Value is required.
+    </div> 
   </div>
   <div class="columndropdown" *ngIf="showApplyandValue">
     <label class="form-label control-label">Apply reward by</label>
@@ -80,27 +91,41 @@
          Exclude is required.
     </div>
   </div>
-  <div class="columnninputfield" *ngIf="showApplyandValue && showvaraibleother">
+  <div class="columnninputfield" *ngIf="showApplyandValue && showvaraibleother && showvariablevalue">
     <label class="form-label control-label">Value</label>
-    <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,variableValueConfig)"  
-    [ngClass]="{'invalid-border': variableValueConfig.control?.touched 
-                    && variableValueConfig.control?.hasError('required')}"
+    <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,variableValueConfig,3)"  
+    [ngClass]="{'invalid-border': (variableValueConfig.control?.touched 
+                    && variableValueConfig.control?.hasError('required'))}"
     [config]="variableValueConfig">
   </at-input-field>
      <div class="error-msg" style="padding-left: 4px;"
       *ngIf="variableValueConfig.control?.touched && variableValueConfig.control?.hasError('required')">
          Variable value is required.
     </div>
+        
   </div>
-  <div class="columnninputfield" *ngIf="showApplyandValue && showvaraibleother">
-    <label class="form-label">Reinvestment Rate</label>
-    <at-input-field id="custom-input-field" (handleKey)="validateDecimalInput($event)"  [config]="reinvestmentRate"></at-input-field>
+  <div class="columnninputfieldReinves" [ngStyle]="{ 'padding-left': paddingLeft }" *ngIf="showApplyandValue && showvaraibleother" >
+      <label class="form-label">Reinvestment Rate</label>
+    <at-input-field  id="custom-input-field"
+    (handleKey)="validateDecimalInput($event)" 
+     [ngClass]="{'invalid-border': reinvestmentRateValuerequired}"
+    [config]="reinvestmentRate">
+  </at-input-field>
+   <div class="error-msg" style="padding-left: 4px;"
+      *ngIf="reinvestmentRateValuerequired">
+         Reinvestment rate is required.
+    </div>
   </div>
-  <div class="column" *ngIf="showApplyandValue && showvaraibleother" 
+  <div class="columnpreview" [ngStyle]="{ 'padding': paddingNew, 'margin-top': margintop }" *ngIf="showApplyandValue && showvaraibleother" 
       style="font-size: 13px; font-family: sans-serif; font-weight: 600; letter-spacing: 0%;
-      align-items: center; justify-content: center; margin-top: 33px;">
-    <a style="color:rgba(85, 119, 255, 1); text-decoration: none;" 
-    href="javascript:void(0)" (click)="showPreviewText()">Preview Record</a>
+      align-items: center; justify-content: center; margin-top: 33px;cursor: pointer;">
+   <a href="javascript:void(0)" 
+   style="color:rgba(85, 119, 255, 1); 
+          text-decoration: none; 
+          cursor: pointer !important" 
+   role="button" 
+   (click)="showPreviewText()">Preview Reward</a>
+
   </div>
 </div>
 <div class="row" *ngIf="previewclicked">
@@ -118,7 +143,14 @@
 </div>
 <div class="row" *ngIf="showcustomformula">
   <div class="columncustomformula" style="padding-top: 0px;">   
-    <at-input-field id="custom-input-field123" (handleKey)="customFormulaInput($event)" [config]="customFormulaTextConfig"></at-input-field>
+    <at-input-field id="custom-input-textareafield" (handleKey)="customFormulaInput($event)" [config]="customFormulaTextConfig"
+     [ngClass]="{'invalid-border': showcustomformulaerror}">
+    </at-input-field>
+     <div class="error-msg" style="padding-left: 4px;"
+      *ngIf="showcustomformulaerror">
+         Custum formula is required.
+    </div>
+
   </div>
 </div>
 <div class="row" *ngIf="showcustomformula" >
