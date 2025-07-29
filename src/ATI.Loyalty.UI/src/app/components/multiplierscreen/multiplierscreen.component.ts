@@ -30,7 +30,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   @Output() savemultiplier = new EventEmitter<RewardRule>();
   @Output() backMultiplier = new EventEmitter<void>();
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
-  baseBucketViewList: any[] = [];
   snackbarConfig: any = {};
   errorSnackbarConfig: any = {};
   cancelPopupModelConfig: IPopUpDialogData;
@@ -182,9 +181,9 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     ]);
 
   }
-  async bindTargetBucketByBaseBucketViewId(value: number) {
-    if (value > 0) {
-      let urlname: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&&bucketViewId=${value}`;
+  async bindTargetBucketByBaseBucketViewId(value: string) {
+    if (value != null && value != '') {
+      let urlname: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&&baseBucketAccountName=${value}`;
       const responsedata = this.externalService.GetAllData(urlname);
       const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
       if (getallResponse.result.single != undefined) {
@@ -205,7 +204,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       if (this.baseBucketViewConfig.list?.length === 0) {
         getallResponse.result.single.baseBucketViewList.forEach((element: any) => {
           this.baseBucketViewConfig.list?.push({ label: element.bucketViewDisplayName, value: element.accountName });
-          this.baseBucketViewList?.push({ label: element.accountName, value: element.bucketViewId });
         });
       }
     }
@@ -321,8 +319,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   // #endregion
   // #region Public methods
   handleBaseBucketViewEvent(dropDownSelectedValue: IDropdownEvent) {
-    var value: any = this.baseBucketViewList?.find(x => x.label === dropDownSelectedValue.data.value)?.value;
-    this.bindTargetBucketByBaseBucketViewId(value);
+    this.bindTargetBucketByBaseBucketViewId(dropDownSelectedValue.data.value);
   }
   handleTierChecked(event: any) {
     this.isTierEnabled = event;    
