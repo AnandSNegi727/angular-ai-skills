@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange, SimpleChanges, ViewChild, ViewEncapsulation } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dropdown';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
@@ -516,6 +516,24 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   }
   saveBucketEarning($event: RewardRule) {
     this.savemultiplier.emit($event);
+  }
+
+  onChangeRadioOption() {
+    switch (this.selectedRadioOption) {
+      case "1":
+        this.rewardRuleMultiplierForm.reset();
+        this.rewardRuleMultiplierForm.markAsPristine();
+        this.rewardRuleMultiplierForm.markAsUntouched();
+        this.rewardRuleMultiplierForm.updateValueAndValidity();
+        this.disabletierchlbox = true;
+        this.createFormControls();
+        this.setControlDynamic();
+        break;
+      case "2":
+        break;
+      case "3":
+        break;
+    }
   }
   // #endregion
 }
