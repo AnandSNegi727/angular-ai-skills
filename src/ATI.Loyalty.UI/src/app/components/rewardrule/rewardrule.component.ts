@@ -63,14 +63,6 @@ getComponentForStep(stepIndex: number): any {
     default: return null;
   }
 }
-getStepIndexFromComponent(component: any): number {
-  if (component === this.overviewComponent) return 0;
-  if (component === this.eligibilityComponent) return 1;
-  if (component === this.criteriaComponent) return 2;
-  if (component === this.multiplierComponent) return 3;
-  if (component === this.previewComponent) return 4;
-  return -1;
-}
 
 onStepClicked(index: number) {
   if (index > this.lastDirtyStep) return;
