@@ -97,7 +97,7 @@ export class RewardrulepreviewComponent implements OnInit {
         this.snackbarConfig=this.rewardruleHelper.getDefaultSuccessSnabarConfig(RewardRuleConstant.REWARDRULECREATEDMESSAGE,4000);
         this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE,0);
         this.getRewardRuleStatus();
-        this.getPreviewRewardRuleData();
+        this.getPreviewRewardRuleData();        
       }
       else if(this.rewardRuleData != undefined && this.rewardRuleData.reward != undefined &&
         this.rewardRuleData.reward != null &&
@@ -106,7 +106,7 @@ export class RewardrulepreviewComponent implements OnInit {
         this.rewardRuleData.ruleId != undefined)
       {
         this.getRewardRuleStatus();
-        this.getPreviewRewardRuleData();
+        this.getPreviewRewardRuleData();        
       }
     }
   }  
@@ -135,6 +135,7 @@ export class RewardrulepreviewComponent implements OnInit {
       }
     });
   }
+   plainTextbucketearning:string=''
   /**
    * Fetches the preview data for the reward rule based on the rule ID.
    */
@@ -256,6 +257,12 @@ export class RewardrulepreviewComponent implements OnInit {
                 this.criteriaValueKeyValuePair[element.eligibilityName] = [element.eligibilityValue, modifiedValue.toString().replace(/,/g, ', ')];            
           });
         }
+        let earningData:RewardRule=this.rewardRuleService.getTempData();    
+        let rewardRuleHelperInstance:RewardRuleHelper=new RewardRuleHelper();
+        let earningPlainText=rewardRuleHelperInstance.getPlainText(earningData);
+        this.plainTextbucketearning='';
+        this.plainTextbucketearning=earningPlainText.replace(/\s+/g, ' ').trim();  
+        this.rewardRuleService.setTempData(null);
         this.showLoader = false;
       },
       error: (err: any) => {

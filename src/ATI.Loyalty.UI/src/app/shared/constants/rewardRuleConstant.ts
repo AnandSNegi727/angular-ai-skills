@@ -53,5 +53,9 @@ export const RewardRuleConstant = {
   REWARDRULEPropertyAndLocationBasedTargeting: 'Property And Location Based Targeting',
   REWARDRULECREATEDMESSAGE: 'Rule have been created successfully.',
   MINDATE: new Date('1753-01-01'),
-  MAXDATE: new Date('9999-12-31')
+  MAXDATE: new Date('9999-12-31'),
+  MONEY:'Money',
+  NUMERIC:'Numeric',
+  ONEVERY:'On Every',
+  MULTIPLIED:'Multiplied'
 }

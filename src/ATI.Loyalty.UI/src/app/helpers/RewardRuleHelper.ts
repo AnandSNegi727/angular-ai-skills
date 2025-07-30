@@ -5,6 +5,7 @@ import { FormControl } from "@angular/forms";
 import { IDropdownConfig } from "@aristocrat/components/atoms/dropdown";
 import { IPaginationConfig } from "@aristocrat/components/molecules/pagination";
 import { ColumnDefinition } from "@aristocrat/components/molecules/customtable";
+import { BucketEarningReward, RewardRule } from "../models/rewardrule";
 
 export class RewardRuleHelper {
     permissionList: any = environment.usergroupPermission;
@@ -242,4 +243,88 @@ export class RewardRuleHelper {
             popUpType: "Message"
         }
     }
+    GetApplyText(value: any): string {
+        let result: any = value;
+        switch (value) {
+            case RewardRuleConstant.ONEVERY:
+                result = 'every'
+                break;
+            case RewardRuleConstant.MULTIPLIED:
+                result = 'times'
+                break;
+            default:
+                break;
+        }
+        return result;
+    }
+
+    getPlainText(tempData: RewardRule): string {
+        let plainText: string = '';
+
+        let bucketEarningrewardData:BucketEarningReward = tempData.reward.bucketEarningReward;
+
+        if (tempData.reward.bucketEarningReward.rewardApplicationMethod === RewardRuleConstant.MULTIPLIED) {
+            if (bucketEarningrewardData.excluding!=undefined && bucketEarningrewardData.excluding.length > 0) {            
+
+                plainText = `Player earns <span class='bold-text'>${bucketEarningrewardData.accountName} equal to 
+                                 ${bucketEarningrewardData.varibaleDisplayName} excluding ${bucketEarningrewardData.excludeDisplayNameList.join(', ')}  
+                                 ${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)} by 
+                                 ${bucketEarningrewardData.earningValue}</span>
+                                 ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'': 'at '+bucketEarningrewardData.reinvestmentRate+'% reinvestment rate'}${bucketEarningrewardData.isPendingEarning ? ' after ' + bucketEarningrewardData.pendingHours + ' hours of rating.' : '.'}`;
+            }
+
+
+            else {
+                if (bucketEarningrewardData.variableName === '@TimePlayed') {               
+
+                    plainText = `Player earns <span class='bold-text'>${bucketEarningrewardData.accountName} equal to 
+                                  ${bucketEarningrewardData.varibaleDisplayName} ${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)} 
+                                  by ${bucketEarningrewardData.earningValue}</span>
+                                ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'': 'at '+bucketEarningrewardData.reinvestmentRate+'% reinvestment rate'}${bucketEarningrewardData.isPendingEarning ? ' after ' + bucketEarningrewardData.pendingHours + ' hours of rating.' : '.'}`;
+                }
+                else {                 
+
+                     plainText = `Player earns <span class='bold-text'>${bucketEarningrewardData.accountName} equal to 
+                                  ${bucketEarningrewardData.varibaleDisplayName} ${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)} by ${bucketEarningrewardData.earningValue}</span>                            
+                                  ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'': 'at '+bucketEarningrewardData.reinvestmentRate+'% reinvestment rate'}${bucketEarningrewardData.isPendingEarning ? ' after ' + bucketEarningrewardData.pendingHours + ' hours of rating.' : '.'}`;
+                }
+            }
+
+        }
+        else {
+            if (bucketEarningrewardData.excluding!=undefined && bucketEarningrewardData.excluding.length > 0) {            
+
+                plainText = `Player earns <span class='bold-text'>${bucketEarningrewardData.earningValue} ${bucketEarningrewardData.accountName}</span> on
+                                    ${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)} ${bucketEarningrewardData.currencySymbol}${bucketEarningrewardData.variableValue}
+                                    of ${bucketEarningrewardData.varibaleDisplayName} excluding ${bucketEarningrewardData.excludeDisplayNameList.join(', ')} 
+                                    ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'': 'at '+bucketEarningrewardData.reinvestmentRate+'% reinvestment rate'}${bucketEarningrewardData.isPendingEarning ? ' after ' + bucketEarningrewardData.pendingHours + ' hours of rating.' : '.'}`;
+            }
+
+            else {
+                if (bucketEarningrewardData.variableName === '@TimePlayed') {
+
+                    plainText = `Player earns <span class='bold-text'> ${bucketEarningrewardData.earningValue}
+                                    in ${bucketEarningrewardData.accountName}</span> on
+                                    ${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)} 
+                                    ${bucketEarningrewardData.variableValue} minutes of
+                                    time played 
+                                    ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'': 'at '+bucketEarningrewardData.reinvestmentRate+'% reinvestment rate'}${bucketEarningrewardData.isPendingEarning ? ' after ' + bucketEarningrewardData.pendingHours + ' hours of rating.' : '.'}`;
+                }
+                else {                  
+
+                    plainText = `Player earns <span class='bold-text'> ${bucketEarningrewardData.earningValue} ${bucketEarningrewardData.currencySymbol} ${bucketEarningrewardData.accountName}</span> on
+                                    ${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)} $${bucketEarningrewardData.variableValue} 
+                                    of ${bucketEarningrewardData.varibaleDisplayName}
+                                    ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'': 'at '+bucketEarningrewardData.reinvestmentRate+'% reinvestment rate'}${bucketEarningrewardData.isPendingEarning ? ' after ' + bucketEarningrewardData.pendingHours + ' hours of rating.' : '.'}`;
+                }
+
+            }
+        }
+
+        return plainText;
+
+    }
+     isInvalid(value: any):boolean {
+    return value==undefined || value==null || value=='';
+  }
 }

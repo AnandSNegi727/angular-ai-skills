@@ -218,6 +218,9 @@ export interface BucketEarningReward {
   reinvestmentRate:number;
   isCustomFormula:boolean;
   customFormula: string;
+  currencySymbol:string;
+  varibaleDisplayName:string;
+  excludeDisplayNameList:string[]
 }
 
 export interface MultiPlierReward {
