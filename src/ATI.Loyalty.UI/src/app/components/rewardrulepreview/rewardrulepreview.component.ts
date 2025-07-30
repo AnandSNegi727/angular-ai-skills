@@ -256,9 +256,6 @@ export class RewardrulepreviewComponent implements OnInit {
                 this.criteriaValueKeyValuePair[element.eligibilityName] = [element.eligibilityValue, modifiedValue.toString().replace(/,/g, ', ')];            
           });
         }
-        if (this.previewerewardruledata.rewards.multiplier != undefined && this.previewerewardruledata.rewards.multiplier != null)
-          this.settingMultiplierText();
-
         this.showLoader = false;
       },
       error: (err: any) => {
@@ -414,28 +411,6 @@ export class RewardrulepreviewComponent implements OnInit {
     }
     (document.querySelector(this.errorMessageToast) as HTMLElement).click();
   };  
-  /**
-   * Sets the text for the multiplier based on the preview reward rule data.
-   */
-  private settingMultiplierText() {//TODO: Need to refactor this function
-    this.splitter = [];
-    let match = this.previewerewardruledata.rewards.multiplier.multiplierPlainText.match(/gets (.*?) multiplier/);
-    let value = match ? match[1] : null;
-    this.splitter.push(value);
-    match = this.previewerewardruledata.rewards.multiplier.multiplierPlainText.match(/their (.*?) based/);
-    value = match ? match[1] : null;
-    this.splitter.push(value);
-    match = this.previewerewardruledata.rewards.multiplier.multiplierPlainText.match(/in (.*?),/);
-    value = match ? match[1] : null;
-    if (value == null || value == undefined) {
-      this.splitter.push('based on earning in ' + this.previewerewardruledata.rewards.multiplier.multiplierPlainText.match(/in (.+)/)[1] + '');
-    }
-    else {
-      match = this.previewerewardruledata.rewards.multiplier.multiplierPlainText.match(/\$\d+/);
-      value = match ? match[0] : null;
-      this.splitter.push('based on earning in ' + this.previewerewardruledata.rewards.multiplier.multiplierPlainText.match(/in (.*?),/)[1] + ', with max base earning of ' + value + '');
-    }
-  }
   /**
    * Handles the confirmation action for canceling the preview.
    * @param value - The action value from the confirmation dialog.

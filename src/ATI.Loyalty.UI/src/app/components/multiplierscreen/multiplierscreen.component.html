@@ -9,7 +9,7 @@
         </div>
         <div class="row" style="margin-left:-20px">
           <at-radio-button id="custom-radio-button" [selectedOption]="selectedRadioOption" [options]="customOptions"
-            (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
+            (selectedValueChange)="selectedRadioOption = $event;onChangeRadioOption()"></at-radio-button>
         </div>
         <div *ngIf="selectedRadioOption=='3'">
           <div class="row" style="margin-top:10px;">
