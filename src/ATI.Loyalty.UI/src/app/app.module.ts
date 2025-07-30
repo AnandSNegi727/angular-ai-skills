@@ -66,9 +66,9 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { ATDatePickerModule } from '@aristocrat/components/atoms/date-picker';
 import { ATCheckboxModule } from '@aristocrat/components/atoms/checkbox';
 import { ATTableModule } from '@aristocrat/components/molecules/table';
+import {ATProgressStepperModule} from '@aristocrat/components/molecules/progress-stepper';
 import { ATLabelModule } from '@aristocrat/components/atoms/label';
 import { RewardruleformComponent } from './components/rewardruleform/rewardruleform.component';
-
 import { ATPaginationModule } from '@aristocrat/components/molecules/pagination';
 import { AtCustomTableModule } from '@aristocrat/components/molecules/customtable';
 import { RewardRuleEligibilityComponent } from './components/reward-rule-eligibility/reward-rule-eligibility.component';
@@ -125,6 +125,7 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     ATFileUploaderModule,
     ATButtonModule,
     ATTableModule,
+    ATProgressStepperModule,
     MatProgressSpinnerModule,
     ATSearchBarModule,
     MatFormFieldModule,

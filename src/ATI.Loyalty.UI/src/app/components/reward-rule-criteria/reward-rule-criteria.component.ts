@@ -28,7 +28,7 @@ export class RewardRuleCriteriaComponent {
 
   @Output() saveCriteria = new EventEmitter<RewardRule>();
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
-  @Output() backCriteria = new EventEmitter<void>();
+  @Output() backCriteria = new EventEmitter<boolean>();
   ControlsResult: ControlsSingle[];
   operatorValues: DataValue[] = [
     { UniqueID: "=", Value: "equals to" },
@@ -78,6 +78,9 @@ export class RewardRuleCriteriaComponent {
   checkedDisplayNamesInOrder: string[] = [];
   selectedDisplayNames: Set<string> = new Set();
   bucketEarningDisplayName: string = "Bucket Earnings";
+  @Output() confirmNavigation = new EventEmitter<boolean>();
+  //@Output() savedAfterPopup = new EventEmitter<boolean>();
+  @Output() savedAfterPopup  = new EventEmitter<{ saved: boolean, isvalid?: string }>();
   operatorSelectionMap: Map<string, string> = new Map();
   criteriaCancelPopupModelConfig: IPopUpDialogData = {
     crossIcon: true,
@@ -902,6 +905,16 @@ export class RewardRuleCriteriaComponent {
       this.backCriteria.emit();
     }
   }
+public checkDirtyAndConfirmNavigation() {
+  if (this.categoryForm.dirty && this.categoryForm.touched) {
+    (document.querySelector('#criteria-back-button-modal button') as HTMLElement).click();
+    this.confirmNavigation.emit(false); 
+    return false;
+  } else {
+    this.confirmNavigation.emit(true);
+    return true;
+  }
+}
 
   cancelFromCriteria() {
     (document.querySelector('#criteria-cancel-button-modal button') as HTMLElement).click();
@@ -921,12 +934,23 @@ export class RewardRuleCriteriaComponent {
   backCriteriaConfirmation(value: any) {
     switch (value?.Action) {
       case 'Cancel':
+        this.savedAfterPopup.emit({saved:false});
         break;
       case "Don't Save":
-        this.backCriteria.emit();
+        this.backCriteria.emit(false);
         break;
       case 'Save':
-        this.submitCriteriaForm(false, true);
+          if (this.categoryForm.invalid) {
+        this.savedAfterPopup.emit({ saved: false, isvalid : 'invalid' });
+          } else {
+            this.submitCriteriaForm(false, true);
+            this.savedAfterPopup.emit({ saved: true });
+          }
+        // this.submitCriteriaForm(false, true);
+        // this.savedAfterPopup.emit(true);
+        break;
+      case '':
+        this.savedAfterPopup.emit({saved:false});
         break;
     }
   }

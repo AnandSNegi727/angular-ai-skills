@@ -43,3 +43,47 @@
   border-radius: 5px;
   cursor: pointer;
 }
+::ng-deep .mat-horizontal-stepper-wrapper {
+  padding: 16px 80px !important;
+}
+
+::ng-deep .mat-horizontal-stepper-header-container {
+  justify-content: space-between !important;
+  padding: 0 16px !important;
+}
+
+
+::ng-deep .at-progress-stepper .custom-stepper.custom-stepper.custom-stepper {
+  padding: 0px !important;
+}
+
+::ng-deep .mat-step-header {
+  overflow: visible !important;
+  white-space: normal !important;
+  text-overflow: unset !important;
+  outline: none;
+  cursor: pointer;
+}
+
+::ng-deep .at-progress-stepper .step-title {
+  font-family: Arial, Helvetica, sans-serif !important;
+  letter-spacing: 1px !important;
+  word-wrap: break-word; 
+  white-space: normal !important;
+  overflow: visible !important;
+}
+
+:host .at-progress-stepper .mat-stepper-horizontal-line.mat-stepper-horizontal-line {
+  margin: 1px -27px !important;
+}
+
+::ng-deep .at-progress-stepper .mat-step-header.mat-focus-indicator:focus {
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;  
+}
+
+
+
+
+

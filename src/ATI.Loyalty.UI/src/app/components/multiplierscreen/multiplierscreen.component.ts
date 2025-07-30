@@ -29,7 +29,9 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   customOptions = [{ label: "Bucket Earning", value: "1" }, { label: "Periodic Award", value: "2" }, { label: "Multiplier", value: "3" }];
   selectedRadioOption: string = "1";
   @Output() savemultiplier = new EventEmitter<RewardRule>();
-  @Output() backMultiplier = new EventEmitter<void>();
+  @Output() backMultiplier = new EventEmitter<boolean>();
+  @Output() confirmNavigation = new EventEmitter<boolean>();
+  @Output() savedAfterPopup  = new EventEmitter<{ saved: boolean, isvalid?: string }>();
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   snackbarConfig: any = {};
   errorSnackbarConfig: any = {};
@@ -397,12 +399,21 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   backConfirmation(value: any) {
     switch (value?.Action) {
       case 'Cancel':
+        this.savedAfterPopup.emit({saved:false});
         break;
       case "Don't Save":
-        this.backMultiplier.emit();
+        this.backMultiplier.emit(false);
         break;
-      case 'Save':        
-        this.onSubmit(false, true)
+      case 'Save':   
+        if (this.rewardRuleMultiplierForm.invalid) {
+        this.savedAfterPopup.emit({ saved: false, isvalid : 'invalid' });
+        } else {
+          this.onSubmit(false, true);
+          this.savedAfterPopup.emit({ saved: true });
+        }
+        break;
+        case '':
+        this.savedAfterPopup.emit({saved:false});
         break;
     }
   } 
@@ -431,6 +442,16 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       }
     }
   }
+  public checkDirtyAndConfirmNavigation() {
+  if (this.rewardRuleMultiplierForm.dirty && this.rewardRuleMultiplierForm.touched) {
+    (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
+    this.confirmNavigation.emit(false); 
+    return false
+  } else {
+    this.confirmNavigation.emit(true);
+    return true;
+  }
+}
   AllowOnlyNumeric(inputValue: any, ctName: string) {
     let value: any = this.getValueFromInput(inputValue)
     var control: FormControl = this.rewardRuleMultiplierForm?.get(ctName) as FormControl;
