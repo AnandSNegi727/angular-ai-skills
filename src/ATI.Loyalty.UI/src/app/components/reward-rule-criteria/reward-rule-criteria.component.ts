@@ -946,8 +946,6 @@ public checkDirtyAndConfirmNavigation() {
             this.submitCriteriaForm(false, true);
             this.savedAfterPopup.emit({ saved: true });
           }
-        // this.submitCriteriaForm(false, true);
-        // this.savedAfterPopup.emit(true);
         break;
       case '':
         this.savedAfterPopup.emit({saved:false});
