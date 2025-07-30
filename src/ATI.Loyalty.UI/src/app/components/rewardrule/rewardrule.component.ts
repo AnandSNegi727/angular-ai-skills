@@ -39,7 +39,6 @@ export class RewardruleComponent {
 @ViewChild('stepperWrapper', { static: true }) stepperWrapper!: ElementRef;
 
 ngAfterViewInit() {
-  //this.attachClickListenersToSteps();
 }
 
   pendingStepIndex: number = -1;
