@@ -73,7 +73,6 @@ getStepIndexFromComponent(component: any): number {
 }
 
 onStepClicked(index: number) {
-  console.log("jhfiuerhgieurhg;n")
   if (index > this.lastDirtyStep) return;
 
   const currentComponentRef = this.getComponentForStep(this.currentStep);
@@ -93,7 +92,6 @@ onStepClicked(index: number) {
 }
 
 onChildSavedAfterPopup(componentName: string, event: { saved: boolean, isvalid?: string }) {
-  console.log(`${componentName} saved after popup confirmation`);
   const stepOrder = ['rewardruleoverview', 'eligibility', 'criteria', 'multiplier', 'previewrewardrule'];
 if (!event.saved && event.isvalid === 'invalid') {
       this.currentStep = stepOrder.indexOf(componentName);
