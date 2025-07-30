@@ -346,7 +346,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   }
   onSubmit(iscancel: boolean, isback: boolean) {
     if (this.selectedRadioOption === "1") {
-      this.childComponent.submitbucketearning(iscancel, isback);
+      this.childComponent.submitBucketEarning(iscancel, isback);
     }
     else if (this.selectedRadioOption === "3") {
       if (this.rewardRuleMultiplierForm.valid) {
@@ -421,7 +421,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   }
   backFromEligibility() {
     if (this.selectedRadioOption === "1") {
-      this.childComponent.backbuttonearning();
+      this.childComponent.backButtonEarning();
     }
     else if (this.selectedRadioOption === "3") {
       if (this.rewardRuleMultiplierForm.dirty && this.rewardRuleMultiplierForm.touched) {

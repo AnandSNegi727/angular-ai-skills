@@ -119,6 +119,16 @@
       <div class="form-section" *ngIf="previewerewardruledata==undefined || previewerewardruledata==null">
         Loading...
       </div>
+
+      <div class="form-section"
+        *ngIf="plainTextbucketearning!=undefined && plainTextbucketearning!=null">
+        <div class="section-previewtitle">Reward Type</div>
+        <div class="section-previewvalue">Bucket Earning</div>
+        <div class="section-previewtitle"></div>
+       <div class="section-previewvaluemultiplier" [innerHTML]="plainTextbucketearning">               
+      </div>       
+      </div>
+
       <div class="form-section"
            *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.rewards!=undefined
         && previewerewardruledata.rewards!=null && previewerewardruledata.rewards.multiplier!=undefined && previewerewardruledata.rewards.multiplier!=null">
