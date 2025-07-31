@@ -1,5 +1,5 @@
 import { Component, EventEmitter, HostListener, Input, OnInit, Output, SimpleChanges, ViewEncapsulation } from '@angular/core';
-import { RewardRule, RewardRuleResponse } from '../../models/rewardrule';
+import { BucketEarningReward, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { catchError, throwError } from 'rxjs';
@@ -47,6 +47,8 @@ export class RewardrulepreviewComponent implements OnInit {
   meetCriteriaConditionText: string = '';
   meetallconditionsText: string = 'Meet all conditions';
   meetanyconditionsText: string = 'Meet any of the following conditions';
+  bucketEarnigRewardData:Reward;
+  plainTextbucketearning:string|undefined=undefined;
   /**
    * Constructor for the RewardrulepreviewComponent.
    * @param router - The Angular Router for navigation.
@@ -89,6 +91,7 @@ export class RewardrulepreviewComponent implements OnInit {
    */
   ngOnChanges(changes: SimpleChanges) {
     if (changes[RewardRuleConstant.REWARDRULECHNAGEDATATEXT]) {
+      this.bucketEarnigRewardData= {} as Reward;
       if (this.rewardRuleData != undefined && this.rewardRuleData.reward != undefined &&
         this.rewardRuleData.reward != null &&
         this.rewardRuleData.reward.multiPlierReward != undefined &&
@@ -98,6 +101,7 @@ export class RewardrulepreviewComponent implements OnInit {
         this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE,0);
         this.getRewardRuleStatus();
         this.getPreviewRewardRuleData();        
+        this.bucketEarnigRewardData=this.rewardRuleData.reward;
       }
       else if(this.rewardRuleData != undefined && this.rewardRuleData.reward != undefined &&
         this.rewardRuleData.reward != null &&
@@ -105,6 +109,7 @@ export class RewardrulepreviewComponent implements OnInit {
         this.rewardRuleData.reward.bucketEarningReward != null &&
         this.rewardRuleData.ruleId != undefined)
       {
+        this.bucketEarnigRewardData=this.rewardRuleData.reward;
         this.getRewardRuleStatus();
         this.getPreviewRewardRuleData();        
       }
@@ -134,8 +139,7 @@ export class RewardrulepreviewComponent implements OnInit {
         }
       }
     });
-  }
-   plainTextbucketearning:string=''
+  }   
   /**
    * Fetches the preview data for the reward rule based on the rule ID.
    */
@@ -150,6 +154,7 @@ export class RewardrulepreviewComponent implements OnInit {
         this.restrictionResult=[];      
         this.meetEligibilityonditionText = '';
         this.meetCriteriaConditionText = ''; 
+        this.plainTextbucketearning = undefined;
         if (this.rewardRuleData.playerEligibility.meetsAllConditions) {
           this.meetEligibilityonditionText = this.meetallconditionsText;
         }
@@ -256,13 +261,15 @@ export class RewardrulepreviewComponent implements OnInit {
                 }
                 this.criteriaValueKeyValuePair[element.eligibilityName] = [element.eligibilityValue, modifiedValue.toString().replace(/,/g, ', ')];            
           });
+        }        
+        if (this.bucketEarnigRewardData!=null && this.bucketEarnigRewardData!=undefined && this.bucketEarnigRewardData.bucketEarningReward!=undefined 
+          && this.bucketEarnigRewardData.bucketEarningReward!=null  && !this.bucketEarnigRewardData.bucketEarningReward.isCustomFormula) {
+          let earningData: RewardRule = this.rewardRuleService.getTempData();
+          let rewardRuleHelperInstance: RewardRuleHelper = new RewardRuleHelper();
+          let earningPlainText = rewardRuleHelperInstance.getPlainText(earningData);          
+          this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
+          this.rewardRuleService.setTempData(null);
         }
-        let earningData:RewardRule=this.rewardRuleService.getTempData();    
-        let rewardRuleHelperInstance:RewardRuleHelper=new RewardRuleHelper();
-        let earningPlainText=rewardRuleHelperInstance.getPlainText(earningData);
-        this.plainTextbucketearning='';
-        this.plainTextbucketearning=earningPlainText.replace(/\s+/g, ' ').trim();  
-        this.rewardRuleService.setTempData(null);
         this.showLoader = false;
       },
       error: (err: any) => {
