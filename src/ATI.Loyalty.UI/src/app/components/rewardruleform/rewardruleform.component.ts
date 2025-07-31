@@ -25,6 +25,7 @@ import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 })
 export class RewardruleformComponent implements OnInit {
   @Output() saveOverview = new EventEmitter<RewardRule>();
+  
   ruleId: number = 0;
   propertyProfiles: Observable<PropertySingle[]>;
   weekdaysBetween: string[];

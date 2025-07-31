@@ -25,7 +25,9 @@ export class RewardRuleEligibilityComponent {
 
   @Output() saveEligibility = new EventEmitter<RewardRule>();
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
-  @Output() backEligibility = new EventEmitter<void>();
+  @Output() backEligibility = new EventEmitter<boolean>();
+  @Output() confirmNavigation = new EventEmitter<boolean>();
+  @Output() savedAfterPopup  = new EventEmitter<{ saved: boolean, isvalid?: string }>();
   selectedRadioOption: string = "AND";
   minimumEnrollmentAge: number = 18;
   minimumNumericValue: number = 1;
@@ -676,12 +678,21 @@ export class RewardRuleEligibilityComponent {
     switch (value?.Action)
     {
       case 'Cancel':
+        this.savedAfterPopup.emit({saved:false});
         break;
       case "Don't Save":
-        this.backEligibility.emit();
+        this.backEligibility.emit(false);
         break;
       case 'Save':
-        this.submitForm(false,true);
+        if (this.eligibilityDynamicForm.invalid) {
+        this.savedAfterPopup.emit({ saved: false, isvalid : 'invalid' });
+      } else {
+        this.submitForm(false, true);
+        this.savedAfterPopup.emit({ saved: true });
+      }
+        break;
+        case '':
+        this.savedAfterPopup.emit({ saved: false });
         break;
     }
   }
@@ -694,6 +705,16 @@ export class RewardRuleEligibilityComponent {
     }
   }
 
+  public checkDirtyAndConfirmNavigation() {
+  if (this.eligibilityDynamicForm.dirty && this.eligibilityDynamicForm.touched) {
+    (document.querySelector('#back-button-modal button') as HTMLElement).click();
+    this.confirmNavigation.emit(false); 
+    return false;
+  } else {
+    this.confirmNavigation.emit(true);
+    return true;
+  }
+}
   cancelFromEligibility() {
     (document.querySelector('#cancel-button-modal button') as HTMLElement).click();
   }

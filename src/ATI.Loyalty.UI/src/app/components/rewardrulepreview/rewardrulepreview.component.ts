@@ -22,6 +22,7 @@ export class RewardrulepreviewComponent implements OnInit {
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   @Output() savePreviewRewardrule = new EventEmitter<RewardRule>();
   @Output() backPreviewRewardrule = new EventEmitter<void>();
+
   criteriaData: any[] = [];
   restrictionResult: any[] = [];
   modifiedRestrictionResult: any[] = [];
@@ -308,6 +309,7 @@ export class RewardrulepreviewComponent implements OnInit {
   backFromPreviewRewardRule() {
     this.backPreviewRewardrule.emit();
   }
+
   /**
    * Navigates back to the reward rule list.
    */
