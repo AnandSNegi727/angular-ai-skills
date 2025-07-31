@@ -121,8 +121,7 @@ export class RewardRuleListComponent implements OnInit {
   }
   onInputEvent(searcheventData: any) {
     if (searcheventData != '' && searcheventData != undefined && searcheventData != null) {
-      this.configdropdown.dropdownControl?.setValue(RewardRuleConstant.AllSTATUS.toLowerCase());
-      this.getRewardRules(RewardRuleConstant.AllSTATUS.toLowerCase());
+      this.getRewardRules(this.selectedStatus);
     }
   }
   handleEventofselectlist(dropdowneventdata: IDropdownEvent) {
@@ -480,8 +479,7 @@ export class RewardRuleListComponent implements OnInit {
   }
   handleSearchEventEmit($event: ISearchBarEvent) {
     if ($event.data === '') {
-      this.configdropdown.dropdownControl?.setValue(RewardRuleConstant.AllSTATUS.toLowerCase());
-      this.getRewardRules(RewardRuleConstant.AllSTATUS.toLowerCase());
+      this.getRewardRules(this.selectedStatus);
     }
   }
   toggleTdSelection($event: any) {
