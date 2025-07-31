@@ -57,5 +57,11 @@ export const RewardRuleConstant = {
   MONEY:'Money',
   NUMERIC:'Numeric',
   ONEVERY:'On Every',
-  MULTIPLIED:'Multiplied'
+  MULTIPLIED:'Multiplied',
+  RATINGTYPEIDCRITERIATEXT:'@RatingTypeID',
+  TIMEPLAYEDVARIABLE:'@TimePlayed',
+  DOLLARPREFIXTEXT:'$',
+  PERCENTAGEPREFIXTEXT:'%',
+  MINPREFIXTEXT:'Min',
+  TOTALAMOUNTSPENT:'@TotalAmountSpent'
 }

@@ -6,6 +6,7 @@ import { IDropdownConfig } from "@aristocrat/components/atoms/dropdown";
 import { IPaginationConfig } from "@aristocrat/components/molecules/pagination";
 import { ColumnDefinition } from "@aristocrat/components/molecules/customtable";
 import { BucketEarningReward, RewardRule } from "../models/rewardrule";
+import { IInputFieldConfig } from "@aristocrat/components/atoms/input-field";
 
 export class RewardRuleHelper {
     permissionList: any = environment.usergroupPermission;
@@ -327,4 +328,33 @@ export class RewardRuleHelper {
      isInvalid(value: any):boolean {
     return value==undefined || value==null || value=='';
   }
+  getDefaultDropDownConfigWithParam(dataValue:any[]=[],multipleselection:boolean=false,showSearchInput:boolean=false): IDropdownConfig {
+      let defaultDropDownConfig: IDropdownConfig = {
+          suffixIcon: "at-down",
+          placeholder: "Select",
+          dropdownControl: new FormControl(),
+          multiple:multipleselection,
+          showSearchInput:showSearchInput,
+          valueSelector: {
+              viewValue: "label",
+              value: "value"
+          },
+          list: [...dataValue],
+      };
+        return defaultDropDownConfig;
+    }
+
+    getDefaultInputConfig(prefixTextValue: string|undefined, textAreaValue: boolean|undefined): IInputFieldConfig {
+        let defaultValue: IInputFieldConfig =
+        {
+            id: "inputField",
+            size: "small",
+            disabled: false,
+            showError: false,
+            prefixText: prefixTextValue,
+            textArea: textAreaValue,
+            control: new FormControl()
+        }
+        return defaultValue;
+    }
 }
