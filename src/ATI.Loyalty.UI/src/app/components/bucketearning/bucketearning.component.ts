@@ -127,7 +127,6 @@ export class BucketearningComponent {
     if (this.rewardRuleChangeBucketEarningData != undefined && this.rewardRuleChangeBucketEarningData != null) {
       this.Initialize();
     }
-    this.Initialize(9);
   }
   @HostListener('window:resize')
   onResize() { 
