@@ -68,12 +68,11 @@
 ::ng-deep .at-progress-stepper .step-title {
   font-family: Arial, Helvetica, sans-serif !important;
   letter-spacing: 1px !important;
-  word-wrap: break-word; 
-  white-space: normal !important;
+  display: contents !important;
   overflow: visible !important;
 }
 
-:host .at-progress-stepper .mat-stepper-horizontal-line.mat-stepper-horizontal-line {
+::ng-deep .at-progress-stepper .mat-stepper-horizontal-line.mat-stepper-horizontal-line {
   margin: 1px -27px !important;
 }
 

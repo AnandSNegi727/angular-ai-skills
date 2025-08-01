@@ -10,7 +10,7 @@
 }
 .multiplier-page-container {
   position: relative;
-  height: calc(100vh - 160px);
+  height: calc(100vh - 260px);
   overflow-y: auto;
   scrollbar-width: none;
 }

@@ -1115,3 +1115,24 @@ app-bucketearning .columnninputfieldReinves {
 }
 
 
+#stepperWrapper .mat-step-header:hover:not([aria-disabled]) {
+  background: none !important;
+}
+ 
+#stepperWrapper .mat-step-header.cdk-program-focused {
+  background: none !important;
+}
+ 
+#stepperWrapper .mat-step-header .mat-step-header-ripple {
+  display: none !important;
+}
+ 
+#stepperWrapper .at-progress-stepper .mat-step-header:nth-child(1) {
+  margin-left: -21px;
+  margin-right: -21px;
+}
+ 
+#stepperWrapper .at-progress-stepper .mat-step-header:nth-child(3) {
+  margin-left: -14px;
+  margin-right: -15px;
+}

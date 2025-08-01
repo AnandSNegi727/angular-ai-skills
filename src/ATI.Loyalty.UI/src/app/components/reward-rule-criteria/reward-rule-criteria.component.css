@@ -1,7 +1,7 @@
 .criteria-page-container {
   display: flex;
   gap: 10px;
-  height: calc(100vh - 160px);
+  height: calc(100vh - 260px);
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -29,7 +29,7 @@
 
 .criteria-page-container .criteria-container1 {
   overflow-y: auto;
-  max-height: calc(100vh - 190px);
+  max-height: calc(100vh - 290px);
   width: 20%;
   background: #ffffff;
   border-radius: 10px;
@@ -39,7 +39,7 @@
 
 .criteria-page-container .criteria-container2 {
   overflow-y: auto;
-  max-height: calc(100vh - 190px);
+  max-height: calc(100vh - 290px);
   width: 80%;
   background: #ffffff;
   border-radius: 10px;
