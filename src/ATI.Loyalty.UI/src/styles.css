@@ -1036,64 +1036,16 @@ input[type="time"] {
 
 
 
-
-
-app-bucketearning .columnninputfield {
-  padding: 10px 10px 10px 0px;
-  flex: 1;
-  max-width: 106px;
-}
-
 app-bucketearning .columnninputfieldnew {
   padding: 10px 10px 10px 17px;
   flex: 1;
   max-width: 96px;
 }
 
-app-bucketearning .columndropdownbucket {
-  padding: 10px 10px 10px 17px;
-  flex: 1;
-  max-width: 200px;
-}
-
-app-bucketearning .columndropdown {
-  padding: 10px 10px 10px 0px;
-  flex: 1;
-  max-width: 200px;
-}
-
 app-bucketearning .columncustomformula {
   padding: 10px 10px 10px 17px;
   flex: 1;
   max-width: 40%;
-}
-
-app-bucketearning .columnpreview {
-  padding: 18px 10px 10px 1px;
-  flex: 1;
-  max-width: 150px;
-} 
-
-app-bucketearning .columnpreview {
-  padding: 18px 10px 10px 1px;
-   flex: 1 1 150px; 
-  flex-basis: 100%;
-  height: 0;
-
-}
-
-app-bucketearning .columnninputfieldReinves {
-  padding: 10px 10px 10px 0px;
-  flex: 1;
-  max-width: 96px;
-}
-
-@media screen and (max-width: 1300px) {
-  app-bucketearning .columnninputfieldReinves {
-    padding: 10px 10px 10px 17px;
-    flex: 1;
-    max-width: 96px;
-  }
 }
 
 #custom-input-textareafield .at-inputfield .mat-mdc-form-field .mat-mdc-form-field-infix {

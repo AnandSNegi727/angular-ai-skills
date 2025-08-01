@@ -130,18 +130,17 @@
       </div>
 
       <div class="form-section"
-           *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.rewards!=undefined
-        && previewerewardruledata.rewards!=null && previewerewardruledata.rewards.multiplier!=undefined && previewerewardruledata.rewards.multiplier!=null">
+           *ngIf="previewMultiplierData!=undefined && previewMultiplierData!=null">
         <div class="section-previewtitle">Reward Type</div>
         <div class="section-previewvalue">Multiplier</div>
         <div class="section-previewtitle"></div>
-        <div class="section-previewvaluemultiplier" [innerHTML]="previewerewardruledata.rewards.multiplier.multiplierPlainText">
+        <div class="section-previewvaluemultiplier" [innerHTML]="previewMultiplierData">
         </div>
 
         <div *ngIf="isMultiplierTierEarningValid(previewerewardruledata.rewards.multiplier.multiplierTierEarning)"
              class="section-previewtitlemultiplier">Max Base earning for each tier:</div>
         <div class="section-previewvaluemultiplier"
-             *ngFor="let item of previewerewardruledata.rewards.multiplier.multiplierTierEarning">
+             *ngFor="let item of previewMultiplierTierData">
           <div class="section-previewvaluemultiplier" style="padding: 0px 0px 0px 1px;">
             {{item.tierName}} : <span class="bold-text">{{item.maxEarning}}</span>
           </div>
