@@ -476,6 +476,7 @@ export class RewardRuleListComponent implements OnInit {
   }
   selectDesectAllChkBox(checked: any) {
     this.allSelectedheaderChkBox = checked;
+    this.headerCheckboxChecked = checked;
   }
   handleSearchEventEmit($event: ISearchBarEvent) {
     if ($event.data === '') {
