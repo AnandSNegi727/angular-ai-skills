@@ -405,8 +405,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         this.backMultiplier.emit(false);
         break;
       case 'Save':   
-        if (this.rewardRuleMultiplierForm.invalid) {
-        this.savedAfterPopup.emit({ saved: false, isvalid : 'invalid' });
+        if (this.rewardRuleMultiplierForm.invalid && this.selectedRadioOption === '3') {
+          this.savedAfterPopup.emit({ saved: false, isvalid: 'invalid' });
         } else {
           this.onSubmit(false, true);
           this.savedAfterPopup.emit({ saved: true });

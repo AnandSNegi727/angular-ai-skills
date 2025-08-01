@@ -29,6 +29,8 @@ export class RewardrulepreviewComponent implements OnInit {
   snackbarConfig:any;
   errorSnackbarConfig:any; 
   previewerewardruledata: any;
+  previewMultiplierData:any;
+  previewMultiplierTierData:any[];
   disabledsubmitaction: boolean = false;
   showLoader: boolean = false;
   saveMessageToast: string = '#save-previewrewardrule-snackbar-wrapper button';
@@ -66,6 +68,8 @@ export class RewardrulepreviewComponent implements OnInit {
    */
   ngOnInit() {       
     this.cancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
+    this.snackbarConfig=this.rewardruleHelper.getDefaultSuccessSnabarConfig(RewardRuleConstant.REWARDRULECREATEDMESSAGE,4000);
+    this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE,0);
   }   
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
@@ -91,15 +95,16 @@ export class RewardrulepreviewComponent implements OnInit {
    * @param changes - The changes to the input properties.
    */
   ngOnChanges(changes: SimpleChanges) {
-    if (changes[RewardRuleConstant.REWARDRULECHNAGEDATATEXT]) {
+    if (changes[RewardRuleConstant.REWARDRULECHNAGEDATATEXT]) {     
+      this.plainTextbucketearning=undefined;
+      this.previewMultiplierData=undefined;
+      this.previewMultiplierTierData=[];
       this.bucketEarnigRewardData= {} as Reward;
       if (this.rewardRuleData != undefined && this.rewardRuleData.reward != undefined &&
         this.rewardRuleData.reward != null &&
         this.rewardRuleData.reward.multiPlierReward != undefined &&
         this.rewardRuleData.reward.multiPlierReward != null &&
         this.rewardRuleData.ruleId != undefined) {
-        this.snackbarConfig=this.rewardruleHelper.getDefaultSuccessSnabarConfig(RewardRuleConstant.REWARDRULECREATEDMESSAGE,4000);
-        this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE,0);
         this.getRewardRuleStatus();
         this.getPreviewRewardRuleData();        
         this.bucketEarnigRewardData=this.rewardRuleData.reward;
@@ -262,12 +267,21 @@ export class RewardrulepreviewComponent implements OnInit {
                 }
                 this.criteriaValueKeyValuePair[element.eligibilityName] = [element.eligibilityValue, modifiedValue.toString().replace(/,/g, ', ')];            
           });
-        }        
-        if (this.bucketEarnigRewardData!=null && this.bucketEarnigRewardData!=undefined && this.bucketEarnigRewardData.bucketEarningReward!=undefined 
+        }
+        
+        if (this.previewerewardruledata != undefined && this.previewerewardruledata != null && this.previewerewardruledata.rewards != undefined
+          && this.previewerewardruledata.rewards != null && this.previewerewardruledata.rewards.multiplier != undefined && this.previewerewardruledata.rewards.multiplier != null) {
+          this.previewMultiplierData = this.previewerewardruledata.rewards.multiplier.multiplierPlainText
+
+          if (this.isMultiplierTierEarningValid(this.previewerewardruledata.rewards.multiplier.multiplierTierEarning)) {
+            this.previewMultiplierTierData = this.previewerewardruledata.rewards.multiplier.multiplierTierEarning;
+          }
+        }
+        else if (this.bucketEarnigRewardData!=null && this.bucketEarnigRewardData!=undefined && this.bucketEarnigRewardData.bucketEarningReward!=undefined 
           && this.bucketEarnigRewardData.bucketEarningReward!=null  && !this.bucketEarnigRewardData.bucketEarningReward.isCustomFormula) {
           let earningData: RewardRule = this.rewardRuleService.getTempData();
           let rewardRuleHelperInstance: RewardRuleHelper = new RewardRuleHelper();
-          let earningPlainText = rewardRuleHelperInstance.getPlainText(earningData);          
+          let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(earningData);          
           this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
           this.rewardRuleService.setTempData(null);
         }
@@ -401,8 +415,7 @@ export class RewardrulepreviewComponent implements OnInit {
    * Emits the updated reward rule and navigates to the reward rule list.
    * @param res - The response from the API containing the updated reward rule.
    */
-  private handleSuccess = (res: RewardRuleResponse) => {
-    this.savePreviewRewardrule.emit(res?.result?.single[0]?.right);
+  private handleSuccess = (res: RewardRuleResponse) => {  
     this.snackbarConfig.message = `${this.rewardRuleData.ruleName} ${this.snackbarConfig.message}`;
     (document.querySelector(this.saveMessageToast) as HTMLElement).click();
     let rewardRuleResultForNavigation: any = {
