@@ -571,112 +571,120 @@ export class BucketearningComponent {
     return value;
   }
   submitBucketEarning(iscancel: boolean, isback: boolean) {
-    let valid: boolean = true;
-    if (this.bucketTypeConfig.dropdownControl?.invalid) {
-      valid = false;
-      this.bucketTypeConfig.dropdownControl?.markAsTouched();
-    }
-    if (this.valueConfig.control?.invalid) {
-      valid = false;
-      this.valueConfig.control?.markAsTouched();
-    }
-    if (this.applyAwardConfig.dropdownControl?.invalid) {
-      valid = false;
-      this.applyAwardConfig.dropdownControl?.markAsTouched();
-    }
-    if (this.varaibleConfig.dropdownControl?.invalid) {
-      valid = false;
-      this.varaibleConfig.dropdownControl?.markAsTouched();
-    }
-    if (this.variableValueConfig.control?.invalid) {
-      valid = false;
-      this.variableValueConfig.control?.markAsTouched();
-    }
-    if (this.isPending && this.pendingHourConfig.control?.invalid) {
-      valid = false;
-      this.pendingHourConfig.control?.markAsTouched();
-    }
-    if (this.showwxclude && this.excludeConfig.dropdownControl?.invalid) {
-      valid = false;
-      this.excludeConfig.dropdownControl?.markAsTouched();
-    }
-    if (this.reinvestmentRate.control?.invalid) {
-      valid = false;
-      this.reinvestmentRate.control?.markAsTouched();
-    }
-    if (this.showcustomformula && (this.textareacontent == undefined || this.textareacontent === '' || this.textareacontent === null)) {
-      valid = false;
-      this.showcustomformulaerror = true;
-    }
-    else if (valid == true) {
-      this.showLoader = true;
-      var rewardRuleObj: RewardRule = {} as RewardRule;
-      rewardRuleObj = this.rewardRuleData;
-      var bucketEarningData: Reward = {} as Reward;
-      var bucketEarningReward: BucketEarningReward = {} as BucketEarningReward;
-      bucketEarningReward.isBaseRule = this.isbaserule;
-      bucketEarningReward.isPendingEarning = this.isPending;
-      bucketEarningReward.customFormula = this.textareacontent;
-      bucketEarningReward.pendingHours = this.pendingHourConfig.control?.value;
-      bucketEarningReward.accountName = this.bucketTypeConfig.dropdownControl?.value,
-        bucketEarningReward.earningValue = this.valueConfig.control?.value;
-      bucketEarningReward.rewardApplicationMethod = this.applyAwardConfig.dropdownControl?.value;
-      bucketEarningReward.variableName = this.varaibleConfig.dropdownControl?.value;
-      if (this.showwxclude)
-        bucketEarningReward.excluding = this.excludeConfig.dropdownControl?.value.join(',');
-      bucketEarningReward.variableValue = this.variableValueConfig.control?.value;
-      bucketEarningReward.reinvestmentRate = this.reinvestmentRate.control?.value;
-      bucketEarningReward.isCustomFormula = this.iscustomformula;
-      if (!this.iscustomformula) {
-        let currencySymbol: string = 'point';
-        if (this.bucketwithCurrencyKeyValues[this.bucketTypeConfig.dropdownControl?.value][0] === RewardRuleConstant.MONEY) {
-          currencySymbol = ''
-        }
-        let variableDisplayName: string = this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][0];
-        let excludeName: any[] = this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][1];
-        excludeName = excludeName.map(x => x.displayName);
-        bucketEarningReward.varibaleDisplayName = variableDisplayName
-        bucketEarningReward.currencySymbol = currencySymbol;
-        bucketEarningReward.excludeDisplayNameList = excludeName;
+    try {
+      let valid: boolean = true;
+      if (this.bucketTypeConfig.dropdownControl?.invalid) {
+        valid = false;
+        this.bucketTypeConfig.dropdownControl?.markAsTouched();
       }
-
-      bucketEarningData.bucketEarningReward = bucketEarningReward;
-      rewardRuleObj.reward = bucketEarningData;
-      
-      this.rewardRuleService.setTempData(rewardRuleObj);
-      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
-      this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
-        catchError((error) => {
-          return throwError(() => error);
-        })
-      ).subscribe({
-        next: (res: RewardRuleResponse) => {
-          this.showLoader = false;
-          this.markPrestineAndUntouched();
-          if (iscancel)
-            this.router.navigate(['/rewardrulelist']);
-          else if (isback){
-            this.rewardRuleChangeBucketEarningData=res?.result?.single[0]?.right;
-            this.backbucketearning.emit();}
-          else
-          {
-            let earningResponse:any=res?.result?.single[0]?.right;
-            earningResponse.reward.bucketEarningReward.accountName=this.bucketTypeConfig.dropdownControl?.value;
-            this.savebucketearning.emit(earningResponse);
+      if (this.valueConfig.control?.invalid) {
+        valid = false;
+        this.valueConfig.control?.markAsTouched();
+      }
+      if (this.applyAwardConfig.dropdownControl?.invalid) {
+        valid = false;
+        this.applyAwardConfig.dropdownControl?.markAsTouched();
+      }
+      if (this.varaibleConfig.dropdownControl?.invalid) {
+        valid = false;
+        this.varaibleConfig.dropdownControl?.markAsTouched();
+      }
+      if (this.variableValueConfig.control?.invalid) {
+        valid = false;
+        this.variableValueConfig.control?.markAsTouched();
+      }
+      if (this.isPending && this.pendingHourConfig.control?.invalid) {
+        valid = false;
+        this.pendingHourConfig.control?.markAsTouched();
+      }
+      if (this.showwxclude && this.excludeConfig.dropdownControl?.invalid) {
+        valid = false;
+        this.excludeConfig.dropdownControl?.markAsTouched();
+      }
+      if (this.reinvestmentRate.control?.invalid) {
+        valid = false;
+        this.reinvestmentRate.control?.markAsTouched();
+      }
+      if (this.showcustomformula && (this.textareacontent == undefined || this.textareacontent === '' || this.textareacontent === null)) {
+        valid = false;
+        this.showcustomformulaerror = true;
+      }
+      else if (valid == true) {
+        this.showLoader = true;
+        var rewardRuleObj: RewardRule = {} as RewardRule;
+        rewardRuleObj = this.rewardRuleData;
+        var bucketEarningData: Reward = {} as Reward;
+        var bucketEarningReward: BucketEarningReward = {} as BucketEarningReward;
+        bucketEarningReward.isBaseRule = this.isbaserule;
+        bucketEarningReward.isPendingEarning = this.isPending;
+        bucketEarningReward.customFormula = this.textareacontent;
+        bucketEarningReward.pendingHours = this.pendingHourConfig.control?.value;
+        bucketEarningReward.accountName = this.bucketTypeConfig.dropdownControl?.value,
+          bucketEarningReward.earningValue = this.valueConfig.control?.value;
+        bucketEarningReward.rewardApplicationMethod = this.applyAwardConfig.dropdownControl?.value;
+        bucketEarningReward.variableName = this.varaibleConfig.dropdownControl?.value;
+        if (this.showwxclude)
+          bucketEarningReward.excluding = this.excludeConfig.dropdownControl?.value.join(',');
+        bucketEarningReward.variableValue = this.variableValueConfig.control?.value;
+        bucketEarningReward.reinvestmentRate = this.reinvestmentRate.control?.value;
+        bucketEarningReward.isCustomFormula = this.iscustomformula;
+        if (!this.iscustomformula) {
+          let currencySymbol: string = 'point';
+          if (this.bucketwithCurrencyKeyValues[this.bucketTypeConfig.dropdownControl?.value][0] === RewardRuleConstant.MONEY) {
+            currencySymbol = ''
           }
-        },
-        error: (err: any) => {
-          this.showLoader = false;
-          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-            this.authService.signout();
-          }
-          else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
-            if (err.error.errors?.length > 0) {
-            }
-          }
-          (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();
+          let variableDisplayName: string = this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][0];
+          let excludeName: any[] = this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][1];
+          excludeName = excludeName.map(x => x.displayName);
+          bucketEarningReward.varibaleDisplayName = variableDisplayName
+          bucketEarningReward.currencySymbol = currencySymbol;
+          bucketEarningReward.excludeDisplayNameList = excludeName;
         }
-      });
+
+        bucketEarningData.bucketEarningReward = bucketEarningReward;
+        rewardRuleObj.reward = bucketEarningData;
+
+        if (!iscancel && !isback) {
+          this.rewardRuleService.setTempData(rewardRuleObj);
+        }
+        let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
+        this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
+          catchError((error) => {
+            return throwError(() => error);
+          })
+        ).subscribe({
+          next: (res: RewardRuleResponse) => {
+            this.showLoader = false;
+            this.markPrestineAndUntouched();
+            if (iscancel) {
+              this.router.navigate(['/rewardrulelist']);
+            }
+            else if (isback) {
+              this.rewardRuleChangeBucketEarningData = res?.result?.single[0]?.right;
+              this.backbucketearning.emit();
+            }
+            else {
+              let earningResponse: any = res?.result?.single[0]?.right;
+              earningResponse.reward.bucketEarningReward.accountName = this.bucketTypeConfig.dropdownControl?.value;
+              this.savebucketearning.emit(earningResponse);
+            }
+          },
+          error: (err: any) => {
+            this.showLoader = false;
+            if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+              this.authService.signout();
+            }
+            else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
+              if (err.error.errors?.length > 0) {
+              }
+            }
+            (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();
+          }
+        });
+      }
+    } catch (error) {
+      this.showLoader = false;
+      (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();
     }
   }
   backButtonEarning() {

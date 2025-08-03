@@ -291,6 +291,9 @@ export class RewardrulepreviewComponent implements OnInit {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
           this.authService.signout();
         }
+        this.showLoader = false;
+        this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+        (document.querySelector(this.errorMessageToast) as HTMLElement).click();
       }
     });
   }
@@ -438,6 +441,7 @@ export class RewardrulepreviewComponent implements OnInit {
         this.errorSnackbarConfig.message = err.error.errors[0].detail;
       }
     }
+    this.showLoader = false;
     (document.querySelector(this.errorMessageToast) as HTMLElement).click();
   };  
   /**
