@@ -12,7 +12,6 @@ import { ExternalService } from '../../services/external.service';
 import { Router } from '@angular/router';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 import { AuthService } from '@aristocrat/components/auth';
-import { ElementSchemaRegistry } from '@angular/compiler';
 
 const applyRewardList = [
   { label: 'On Every', value: 'On Every' },
@@ -441,7 +440,7 @@ export class BucketearningComponent {
     this.isPending = $event; 
     this.pendingHourConfig.control?.reset();  
     if (this.isPending) {
-      this.pendingHourConfig.control?.setValidators([Validators.required]);
+      this.pendingHourConfig.control?.setValidators([Validators.required,this.minValueValidator(0)]);
       this.pendingHourConfig.control?.updateValueAndValidity();
     }
     else {
