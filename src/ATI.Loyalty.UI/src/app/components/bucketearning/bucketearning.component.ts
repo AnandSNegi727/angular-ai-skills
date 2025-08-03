@@ -587,7 +587,7 @@ export class BucketearningComponent {
         bucketEarningReward.customFormula = this.textareacontent;
         bucketEarningReward.pendingHours = this.pendingHourConfig.control?.value;
         bucketEarningReward.accountName = this.bucketTypeConfig.dropdownControl?.value,
-        bucketEarningReward.earningValue = this.valueConfig.control?.value.replace(/,/g, '');
+        bucketEarningReward.earningValue = this.valueConfig.control?.value?.replace(/,/g, '');
         bucketEarningReward.rewardApplicationMethod = this.applyAwardConfig.dropdownControl?.value;
         bucketEarningReward.variableName = this.varaibleConfig.dropdownControl?.value;
         if (this.showwxclude)
@@ -704,7 +704,7 @@ export class BucketearningComponent {
       }
     }
     var control: FormControl = ctl as FormControl; 
-     control.setValue(input, {
+     control.setValue(input.replace(/,/g, ''), {
       emitEvent: false,
       emitModelToViewChange: false
     });
