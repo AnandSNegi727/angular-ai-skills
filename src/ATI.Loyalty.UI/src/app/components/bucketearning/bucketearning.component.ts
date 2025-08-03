@@ -269,6 +269,7 @@ export class BucketearningComponent {
         this.varaibleConfig?.dropdownControl?.reset();
         this.varaibleConfig?.dropdownControl?.updateValueAndValidity();   
 
+        this.variableValueConfig.prefixText = undefined;
         this.variableValueConfig.control?.reset();
         this.variableValueConfig.control?.updateValueAndValidity();
 
@@ -279,7 +280,7 @@ export class BucketearningComponent {
         this.reinvestmentRate.control?.clearValidators();
         this.reinvestmentRate.control?.reset();
         this.reinvestmentRate.control?.updateValueAndValidity();
-        this.earningplaintext='';
+        this.earningplaintext='';        
       }     
     });  
 
@@ -301,7 +302,7 @@ export class BucketearningComponent {
         this.reinvestmentRate?.control?.setValidators([this.minValueValidator(0)]);
         this.reinvestmentRate?.control?.reset();
         this.reinvestmentRate?.control?.updateValueAndValidity();
-
+        this.variableValueConfig.prefixText = undefined;
         this.previewClickAlignment();
         if (value === RewardRuleConstant.ONEVERY) {          
           this.showvariablevalue = true;
@@ -465,8 +466,12 @@ export class BucketearningComponent {
     let ispointBucket: boolean = currencySymbol === RewardRuleConstant.POINT ? true : false;
 
     let variableDisplayName:string=this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][0];
-    let excludeName:any[]=this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][1];
-    excludeName=excludeName.map(x=>x.displayName);  
+    let excludeName:any[]=this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][1];  
+    if (this.showwxclude) {
+      const filterValues = this.excludeConfig.dropdownControl?.value.join(',');
+      const filteredItems = excludeName.filter(item => filterValues.includes(item.name));
+      excludeName = filteredItems.map(x => x.displayName);
+    }
 
     if (this.applyAwardConfig.dropdownControl?.value === RewardRuleConstant.MULTIPLIED) {
       if (this.showwxclude) {
@@ -597,10 +602,14 @@ export class BucketearningComponent {
           }
           let variableDisplayName: string = this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][0];
           let excludeName: any[] = this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][1];
-          excludeName = excludeName.map(x => x.displayName);
+          if (this.showwxclude) {
+            const filterValues = bucketEarningReward.excluding;
+            const filteredItems = excludeName.filter(item => filterValues.includes(item.name));
+            excludeName = filteredItems.map(x => x.displayName);
+            bucketEarningReward.excludeDisplayNameList = excludeName;
+          }
           bucketEarningReward.varibaleDisplayName = variableDisplayName
-          bucketEarningReward.currencySymbol = currencySymbol;
-          bucketEarningReward.excludeDisplayNameList = excludeName;
+          bucketEarningReward.currencySymbol = currencySymbol;          
         }
 
         bucketEarningData.bucketEarningReward = bucketEarningReward;
