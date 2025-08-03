@@ -230,7 +230,7 @@ export class BucketearningComponent {
  }
  minValueValidator(min: number): ValidatorFn {
      return (control: AbstractControl): ValidationErrors | null => {
-       const value: any = control.value === '' || control.value === undefined || control.value === null ? '' : Number(control.value.replace(',',''));
+       const value: any = control.value === '' || control.value === undefined || control.value === null ? '' : Number(control.value.replace(/,/g, ''));
        if (value === '') {
          return null;
        }
@@ -587,7 +587,7 @@ export class BucketearningComponent {
         bucketEarningReward.customFormula = this.textareacontent;
         bucketEarningReward.pendingHours = this.pendingHourConfig.control?.value;
         bucketEarningReward.accountName = this.bucketTypeConfig.dropdownControl?.value,
-          bucketEarningReward.earningValue = this.valueConfig.control?.value;
+        bucketEarningReward.earningValue = this.valueConfig.control?.value.replace(/,/g, '');
         bucketEarningReward.rewardApplicationMethod = this.applyAwardConfig.dropdownControl?.value;
         bucketEarningReward.variableName = this.varaibleConfig.dropdownControl?.value;
         if (this.showwxclude)
