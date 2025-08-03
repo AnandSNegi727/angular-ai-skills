@@ -381,13 +381,7 @@ export class BucketearningComponent {
       this.earningvaluerequired = false;
       this.earningplaintext='';
     });
-    this.reinvestmentRate.control?.valueChanges.subscribe((value: Number) => {
-      this.earningplaintext = '';      
-    });
-    this.pendingHourConfig.control?.valueChanges.subscribe((value: Number) => {
-      this.earningplaintext = '';
-    });
-
+    [this.variableValueConfig, this.reinvestmentRate, this.pendingHourConfig].forEach(cfg => cfg.control?.valueChanges.subscribe(() => this.earningplaintext = ''));
   }
   private previewClickAlignment() {
     this.margintop = '44px';
@@ -396,42 +390,32 @@ export class BucketearningComponent {
     }
   }
   clearvalueandvalidatorfromcontrol() {
-    this.bucketTypeConfig.dropdownControl?.clearValidators();
-    this.bucketTypeConfig.dropdownControl?.reset();
+    [
+      this.bucketTypeConfig.dropdownControl,
+      this.valueConfig.control,
+      this.applyAwardConfig.dropdownControl,
+      this.varaibleConfig.dropdownControl,
+      this.excludeConfig.dropdownControl,
+      this.variableValueConfig.control,
+      this.reinvestmentRate.control,
+      this.pendingHourConfig.control,
+    ].forEach(ctrl => {
+      ctrl?.clearValidators();
+      ctrl?.reset();
+      ctrl?.updateValueAndValidity();
+    });
     this.bucketTypeConfig.dropdownControl?.disable();
-    this.bucketTypeConfig.dropdownControl?.updateValueAndValidity();
-    this.valueConfig.control?.clearValidators();
-    this.valueConfig.control?.reset();
-    this.valueConfig.control?.updateValueAndValidity();
-    this.applyAwardConfig.dropdownControl?.clearValidators();
-    this.applyAwardConfig.dropdownControl?.reset();
-    this.applyAwardConfig.dropdownControl?.updateValueAndValidity();
-    this.varaibleConfig.dropdownControl?.clearValidators();
-    this.varaibleConfig.dropdownControl?.reset();
-    this.varaibleConfig.dropdownControl?.updateValueAndValidity();
-    this.excludeConfig.dropdownControl?.clearValidators();
-    this.excludeConfig.dropdownControl?.reset();
-    this.excludeConfig.dropdownControl?.updateValueAndValidity();
-    this.variableValueConfig.control?.clearValidators();
-    this.variableValueConfig.control?.reset();
-    this.variableValueConfig.control?.updateValueAndValidity();
-    this.reinvestmentRate.control?.clearValidators();
-    this.reinvestmentRate.control?.reset();
-    this.reinvestmentRate.control?.updateValueAndValidity();
-    this.earningplaintext = '';
-    this.isPending=false;
-    this.pendingHourConfig.control?.clearValidators();
-    this.pendingHourConfig.control?.reset();
-    this.pendingHourConfig.control?.updateValueAndValidity();
-    this.reinvestmentRate.control?.clearValidators();
-    this.reinvestmentRate.control?.reset();
-    this.reinvestmentRate.control?.updateValueAndValidity();
-    this.showApplyandValue=false;
-    this.showvariablevalue=false;
-    this.showvaraibleother=false;
-    this.showwxclude=false;     
-    this.textareacontent='';  
-    this.isbaserule=false;    
+
+    Object.assign(this, {
+      earningplaintext: '',
+      isPending: false,
+      showApplyandValue: false,
+      showvariablevalue: false,
+      showvaraibleother: false,
+      showwxclude: false,
+      textareacontent: '',
+      isbaserule: false
+    });
   }
   baseRuleClick($event: boolean) {
     this.isbaserule = $event;
@@ -451,43 +435,22 @@ export class BucketearningComponent {
   showPreviewText() {
     this.previewclicked = true;
     let valid: boolean = true;
-    if (this.valueConfig.control?.invalid) {
-      valid = false;
-      this.valueConfig.control?.markAsTouched();
-    }
-    if (this.bucketTypeConfig.dropdownControl?.invalid) {
-      valid = false;
-      this.bucketTypeConfig.dropdownControl?.markAsTouched();
-    }
-    if (this.applyAwardConfig.dropdownControl?.invalid) {
-      valid = false;
-      this.applyAwardConfig.dropdownControl?.markAsTouched();
-    }
-    if (this.varaibleConfig.dropdownControl?.invalid) {
-      valid = false;
-      this.varaibleConfig.dropdownControl?.markAsTouched();
-    }
-    if (this.variableValueConfig.control?.invalid) {
-      valid = false;
-      this.variableValueConfig.control?.markAsTouched();
-    }
-    if (this.isPending && this.pendingHourConfig.control?.invalid) {
-      valid = false;
-      this.pendingHourConfig.control?.markAsTouched();
-    }
-    if (this.showwxclude && this.excludeConfig.dropdownControl?.invalid) {
-      valid = false;
-      this.excludeConfig.dropdownControl?.markAsTouched();
-    }
-    if (this.reinvestmentRate.control?.invalid) {
-      valid = false;
-      this.reinvestmentRate.control?.markAsTouched();
-    }
-    if (this.iscustomformula && this.customFormulaTextConfig.control?.invalid) {
-      valid = false;
-      this.customFormulaTextConfig.control?.markAsTouched();
-    }
-   
+    [
+      this.valueConfig.control,
+      this.bucketTypeConfig.dropdownControl,
+      this.applyAwardConfig.dropdownControl,
+      this.varaibleConfig.dropdownControl,
+      this.variableValueConfig.control,
+      this.isPending ? this.pendingHourConfig.control : null,
+      this.showwxclude ? this.excludeConfig.dropdownControl : null,
+      this.reinvestmentRate.control,
+      this.iscustomformula ? this.customFormulaTextConfig.control : null
+    ].forEach(ctrl => {
+      if (ctrl?.invalid) {
+        valid = false;
+        ctrl.markAsTouched();
+      }
+    });   
     if (valid) {
       this.buildPreviewPlainText();
     }
@@ -628,7 +591,7 @@ export class BucketearningComponent {
         bucketEarningReward.reinvestmentRate = this.reinvestmentRate.control?.value;
         bucketEarningReward.isCustomFormula = this.iscustomformula;
         if (!this.iscustomformula) {
-          let currencySymbol: string = 'point';
+          let currencySymbol: string = RewardRuleConstant.POINT
           if (this.bucketwithCurrencyKeyValues[this.bucketTypeConfig.dropdownControl?.value][0] === RewardRuleConstant.MONEY) {
             currencySymbol = ''
           }

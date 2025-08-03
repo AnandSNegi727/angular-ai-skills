@@ -16,7 +16,7 @@
       [ngClass]="{'invalid-border': 
                     (pendingHourConfig.control?.touched && pendingHourConfig.control?.hasError('required'))
                     || (pendingHourConfig.control?.touched &&  pendingHourConfig.control?.errors?.['minValue']) }" [config]="pendingHourConfig"></at-input-field>
-    <div class="error-msg" style="padding-left: 4px;width: 120px;" *ngIf="pendingHourConfig.control?.touched 
+    <div class="error-msg" style="padding-left: 4px;width: 150px;" *ngIf="pendingHourConfig.control?.touched 
             && pendingHourConfig.control?.hasError('required')">
       Pending hour is required.
     </div>
@@ -36,6 +36,9 @@
     <at-dropdown id="custom-dropdown-field" [config]="bucketTypeConfig" [ngClass]="{'invalid-border': bucketTypeConfig.dropdownControl?.touched 
                     && bucketTypeConfig.dropdownControl?.hasError('required')}">
     </at-dropdown>
+     <div class="error-msg" style="padding-left: 4px;" *ngIf="bucketTypeConfig.dropdownControl?.touched && bucketTypeConfig.dropdownControl?.hasError('required')">
+      Bucket is requied
+    </div>
   </div>
   <div class="box" style="max-width: 106px;" *ngIf="showApplyandValue">
     <label class="form-label control-label">Value</label>
