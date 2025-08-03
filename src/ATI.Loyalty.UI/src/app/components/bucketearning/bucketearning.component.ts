@@ -182,7 +182,7 @@ export class BucketearningComponent {
        if (getallResponse.Result != undefined) {
          let result: any[] = getallResponse.Result;
          let ratingDetails: any = result.find(element => element.RatingTypeID === Number(ratingtypeid))
-         ratingTypeNameFromCriteria = ratingDetails.RatingTypeName;
+         ratingTypeNameFromCriteria = ratingDetails?.RatingTypeName;
           let ratingAttributeUrl: string = `${environment.web_marketingapi_url}rewardrule/ratingattributes/${ratingTypeNameFromCriteria}`
           this.externalService.GetAllData(ratingAttributeUrl).subscribe({
            next: (response: any) => {
