@@ -15,13 +15,13 @@
     <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,pendingHourConfig,3)"
       [ngClass]="{'invalid-border': 
                     (pendingHourConfig.control?.touched && pendingHourConfig.control?.hasError('required'))
-                    || (pendingHourConfig.control?.touched &&  pendingHourConfig.control?.value!=null && pendingHourConfig.control?.value<=0) }" [config]="pendingHourConfig"></at-input-field>
-    <div class="error-msg" style="padding-left: 4px;width: 120px;" *ngIf="pendingHourConfig.control?.touched 
+                    || (pendingHourConfig.control?.touched &&  pendingHourConfig.control?.errors?.['minValue']) }" [config]="pendingHourConfig"></at-input-field>
+    <div class="error-msg" style="padding-left: 4px;width: 150px;" *ngIf="pendingHourConfig.control?.touched 
             && pendingHourConfig.control?.hasError('required')">
       Pending hour is required.
     </div>
     <div class="error-msg" style="padding-left: 4px;width: 190px;" *ngIf="pendingHourConfig.control?.touched 
-                && pendingHourConfig.control?.value!='' && pendingHourConfig.control?.value<=0">
+                && pendingHourConfig.control?.errors?.['minValue']">
       Pending hour should be greater than 0.
     </div>
   </div>
@@ -36,6 +36,9 @@
     <at-dropdown id="custom-dropdown-field" [config]="bucketTypeConfig" [ngClass]="{'invalid-border': bucketTypeConfig.dropdownControl?.touched 
                     && bucketTypeConfig.dropdownControl?.hasError('required')}">
     </at-dropdown>
+     <div class="error-msg" style="padding-left: 4px;" *ngIf="bucketTypeConfig.dropdownControl?.touched && bucketTypeConfig.dropdownControl?.hasError('required')">
+      Bucket is required.
+    </div>
   </div>
   <div class="box" style="max-width: 106px;" *ngIf="showApplyandValue">
     <label class="form-label control-label">Value</label>
