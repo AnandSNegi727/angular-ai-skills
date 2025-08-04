@@ -252,14 +252,15 @@ export class BucketearningComponent {
     this.bucketTypeConfig?.dropdownControl?.valueChanges.subscribe((value: any) => {
       if (value) {
         this.showApplyandValue = true;
+        this.valueConfig.prefixText = undefined;
         this.valueConfig?.control?.setValidators([Validators.required,this.minValueValidator(0)]);
         this.valueConfig?.control?.reset();
-        this.valueConfig?.control?.updateValueAndValidity();
+        this.valueConfig?.control?.updateValueAndValidity();        
          if (this.bucketwithCurrencyKeyValues[value][0] === RewardRuleConstant.MONEY) {
-          this.valueConfig.prefixText = this.bucketwithCurrencyKeyValues[value][1];
+          this.valueConfig.prefixText = this.getprefixText(this.bucketwithCurrencyKeyValues[value][1]);          
         }
         else {
-          this.valueConfig.prefixText = '';
+          this.valueConfig.prefixText = undefined;
         }
         this.applyAwardConfig?.dropdownControl?.setValidators([Validators.required]);
         this.applyAwardConfig?.dropdownControl?.reset();
@@ -380,9 +381,20 @@ export class BucketearningComponent {
 
     this.valueConfig.control?.valueChanges.subscribe((value: any) => {
       this.earningvaluerequired = false;
-      this.earningplaintext='';
+      this.earningplaintext='';      
     });
     [this.variableValueConfig, this.reinvestmentRate, this.pendingHourConfig].forEach(cfg => cfg.control?.valueChanges.subscribe(() => this.earningplaintext = ''));
+  }
+  getprefixText(inputValue: string): string {
+    let output:string=inputValue;
+    switch (inputValue) {
+      case RewardRuleConstant.DOLLARPREFIXTEXT:
+        output = ' $';
+        break;
+      default:        
+        break;
+    }
+    return output;
   }
   private previewClickAlignment() {
     this.margintop = '44px';
@@ -462,9 +474,7 @@ export class BucketearningComponent {
     if (this.bucketwithCurrencyKeyValues[this.bucketTypeConfig.dropdownControl?.value][0] === RewardRuleConstant.MONEY) {
       currencySymbol = ''
     }
-
     let ispointBucket: boolean = currencySymbol === RewardRuleConstant.POINT ? true : false;
-
     let variableDisplayName:string=this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][0];
     let excludeName:any[]=this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][1];  
     if (this.showwxclude) {
