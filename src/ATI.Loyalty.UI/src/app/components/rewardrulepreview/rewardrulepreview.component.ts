@@ -285,6 +285,11 @@ export class RewardrulepreviewComponent implements OnInit {
           this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
           this.rewardRuleService.setTempData(null);
         }
+        else if (this.bucketEarnigRewardData != null && this.bucketEarnigRewardData != undefined && this.bucketEarnigRewardData.bucketEarningReward != undefined
+          && this.bucketEarnigRewardData.bucketEarningReward != null && this.bucketEarnigRewardData.bucketEarningReward.isCustomFormula) {
+          this.plainTextbucketearning = this.bucketEarnigRewardData.bucketEarningReward.customFormula.trim();
+          this.rewardRuleService.setTempData(null);
+        }
         this.showLoader = false;
       },
       error: (err: any) => {

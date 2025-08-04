@@ -118,7 +118,7 @@
   </div>
 </div>
 <div class="row" *ngIf="previewclicked">
-  <div class="column" style="font-size: 13px; font-family: sans-serif; font-weight: 400; letter-spacing: 0%; ">
+  <div class="column" style="font-size: 13px; font-family: Plus Jakarta Sans !important; font-weight: 400; letter-spacing: 0%; color: rgba(0, 0, 0, 1); ">
     {{earningplaintext}}
   </div>
 </div> 
@@ -136,7 +136,7 @@
       [config]="customFormulaTextConfig" [ngClass]="{'invalid-border': showcustomformulaerror}">
     </at-input-field>
     <div class="error-msg" style="padding-left: 4px;" *ngIf="showcustomformulaerror">
-      Custum formula is required.
+      Custom formula is required.
     </div>
 
   </div>
