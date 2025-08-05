@@ -80,7 +80,7 @@ export class RewardRuleCriteriaComponent {
   bucketEarningDisplayName: string = "Bucket Earnings";
   @Output() confirmNavigation = new EventEmitter<boolean>();
   //@Output() savedAfterPopup = new EventEmitter<boolean>();
-  @Output() savedAfterPopup  = new EventEmitter<{ saved: boolean, isvalid?: string }>();
+  @Output() savedAfterPopup = new EventEmitter<{ saved: boolean, isvalid?: string }>();
   operatorSelectionMap: Map<string, string> = new Map();
   criteriaCancelPopupModelConfig: IPopUpDialogData = {
     crossIcon: true,
@@ -191,7 +191,7 @@ export class RewardRuleCriteriaComponent {
 
         case 'DropDown':
           const isOperator = this.isOperator(detail.dataValue ?? []);
-          let originalList:any[] = [];
+          let originalList: any[] = [];
 
           if (Array.isArray(detail.dataValue) && detail.dataValue.length > 0) {
             const sampleValue = detail.dataValue.find(item => item?.Value != null)?.Value;
@@ -275,10 +275,10 @@ export class RewardRuleCriteriaComponent {
     const originalList = this.dropdownOriginalLists[controlName];
 
     const group = this.groupedCategoryDetails.find(g =>
-      g.controls.some((c:any) => c.controlName === controlName)
+      g.controls.some((c: any) => c.controlName === controlName)
     );
 
-    const controlItem = group?.controls.find((c:any) => c.controlName === controlName);
+    const controlItem = group?.controls.find((c: any) => c.controlName === controlName);
     if (!controlItem) return;
 
     if (searchText === '') {
@@ -515,8 +515,8 @@ export class RewardRuleCriteriaComponent {
     const group = this.groupedCategoryDetails.find(g => g.displayName === displayName);
     if (!group) return false;
 
-    const dependentControls = group.controls.filter((c:any) =>
-      ['TextBox', 'DateTime','Dropdown'].includes(c.controlType)
+    const dependentControls = group.controls.filter((c: any) =>
+      ['TextBox', 'DateTime', 'Dropdown'].includes(c.controlType)
     );
     const hasOperatorDropdown = group.controls.some((c: any) =>
       c.controlType === 'DropDown' && this.isOperator(c.config?.list || [])
@@ -882,7 +882,7 @@ export class RewardRuleCriteriaComponent {
         const group = this.groupedCategoryDetails.find(g => g.displayName === displayName);
         if (!group) return;
 
-        group.controls.forEach((controlItem:any) => {
+        group.controls.forEach((controlItem: any) => {
           const control = this.categoryForm.get(controlItem.controlName);
           const isVisible = this.shouldShowControl(displayName, controlItem.controlName, controlItem.controlType);
 
@@ -899,22 +899,41 @@ export class RewardRuleCriteriaComponent {
 
 
   backFromCriteria() {
-    if (this.categoryForm.dirty && this.categoryForm.touched) {
+     const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
+    if (hasUnsavedChanges || this.categoryForm.touched) {
       (document.querySelector('#criteria-back-button-modal button') as HTMLElement).click();
     } else {
       this.backCriteria.emit();
     }
   }
-public checkDirtyAndConfirmNavigation() {
-  if (this.categoryForm.dirty && this.categoryForm.touched) {
-    (document.querySelector('#criteria-back-button-modal button') as HTMLElement).click();
-    this.confirmNavigation.emit(false); 
-    return false;
-  } else {
-    this.confirmNavigation.emit(true);
-    return true;
+  public checkDirtyAndConfirmNavigation() {
+    const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
+    if (hasUnsavedChanges || this.categoryForm.touched) {
+      (document.querySelector('#criteria-back-button-modal button') as HTMLElement).click();
+      this.confirmNavigation.emit(false);
+      return false;
+    } else {
+      this.confirmNavigation.emit(true);
+      return true;
+    }
   }
-}
+
+  private hasVisibleDirtyOrInvalidControls(): boolean {
+    for (let displayName of this.selectedDisplayNames) {
+      const group = this.groupedCategoryDetails.find(g => g.displayName === displayName);
+      if (!group) {
+        continue;
+      }
+      for (let controlItem of group.controls) {
+        const control = this.categoryForm.get(controlItem.controlName);
+        const isVisible = this.shouldShowControl(displayName, controlItem.controlName, controlItem.controlType);
+        if (control && isVisible && (control.dirty || control.invalid)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
 
   cancelFromCriteria() {
     (document.querySelector('#criteria-cancel-button-modal button') as HTMLElement).click();
@@ -934,21 +953,23 @@ public checkDirtyAndConfirmNavigation() {
   backCriteriaConfirmation(value: any) {
     switch (value?.Action) {
       case 'Cancel':
-        this.savedAfterPopup.emit({saved:false});
+        this.savedAfterPopup.emit({ saved: false });
         break;
       case "Don't Save":
         this.backCriteria.emit(false);
         break;
       case 'Save':
-          if (this.categoryForm.invalid) {
-        this.savedAfterPopup.emit({ saved: false, isvalid : 'invalid' });
-          } else {
-            this.submitCriteriaForm(false, true);
-            this.savedAfterPopup.emit({ saved: true });
-          }
+        if (this.categoryForm.invalid) {
+                  this.categoryForm.markAllAsTouched();
+
+          this.savedAfterPopup.emit({ saved: false, isvalid: 'invalid' });
+        } else {
+          this.submitCriteriaForm(false, true);
+          this.savedAfterPopup.emit({ saved: true });
+        }
         break;
       case '':
-        this.savedAfterPopup.emit({saved:false});
+        this.savedAfterPopup.emit({ saved: false });
         break;
     }
   }
@@ -962,7 +983,7 @@ public checkDirtyAndConfirmNavigation() {
       }
       this.operatorSelectionMap.delete(displayName);
       const group = this.groupedCategoryDetails.find(g => g.displayName === displayName);
-      group?.controls.forEach((controlItem:any) => {
+      group?.controls.forEach((controlItem: any) => {
         const control = this.categoryForm.get(controlItem.controlName);
         control?.reset();
         control?.clearValidators();
@@ -977,7 +998,7 @@ public checkDirtyAndConfirmNavigation() {
       }
 
       const group = this.groupedCategoryDetails.find(g => g.displayName === displayName);
-      group?.controls.forEach((controlItem:any) => {
+      group?.controls.forEach((controlItem: any) => {
         const control = this.categoryForm.get(controlItem.controlName);
         control?.setValidators(Validators.required);
         control?.updateValueAndValidity();

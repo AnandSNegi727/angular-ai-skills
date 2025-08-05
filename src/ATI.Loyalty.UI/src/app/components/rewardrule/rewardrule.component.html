@@ -9,7 +9,9 @@
 ></at-progress-stepper>
 </div>
 
-<app-rewardruleform [hidden]="componentToShow !== 'rewardruleoverview'" (saveOverview)="onSaveChildComponent('rewardruleoverview',$event)"></app-rewardruleform>
+<app-rewardruleform #overviewComp [hidden]="componentToShow !== 'rewardruleoverview'"  
+  (proceedWithDontsave)="backFromCurrent('rewardruleoverview', $event)" (saveOverview)="onSaveChildComponent('rewardruleoverview',$event)"
+  (savedAfterPopup)="onChildSavedAfterPopup('rewardruleoverview', $event)"></app-rewardruleform>
 <app-reward-rule-eligibility #eligibilityComp [hidden]="componentToShow !== 'eligibility'" [rewardRuleData]="rewardRuleData"
                           (backEligibility)="backFromCurrent('eligibility',$event)"
                              (saveEligibility)="onSaveChildComponent('eligibility',$event)"

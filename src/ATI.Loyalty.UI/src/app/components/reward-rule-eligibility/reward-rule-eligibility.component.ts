@@ -27,7 +27,7 @@ export class RewardRuleEligibilityComponent {
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   @Output() backEligibility = new EventEmitter<boolean>();
   @Output() confirmNavigation = new EventEmitter<boolean>();
-  @Output() savedAfterPopup  = new EventEmitter<{ saved: boolean, isvalid?: string }>();
+  @Output() savedAfterPopup = new EventEmitter<{ saved: boolean, isvalid?: string }>();
   selectedRadioOption: string = "AND";
   minimumEnrollmentAge: number = 18;
   minimumNumericValue: number = 1;
@@ -124,7 +124,7 @@ export class RewardRuleEligibilityComponent {
   ageDisplayName: string = "Age";
   clubEnrollmentDateDisplayName: string = "Club Enrollment Date";
   tripCountDisplayName: string = "Trip Count";
-  constructor(public rewardruleHelper: RewardRuleHelper, private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder,public authService: AuthService) {
+  constructor(public rewardruleHelper: RewardRuleHelper, private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService) {
   }
   ngOnInit() {
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
@@ -136,7 +136,7 @@ export class RewardRuleEligibilityComponent {
   getEnrollmentOtherConfiguration() {
     let urlname: string = `${environment.web_api_url}${environment.web_backendeapi_url}MetaData/EnrollmentOtherConfiguration`;
     this.rewardRuleService.GetEnrollmentOtherConfiguration(urlname).subscribe({
-      next: (response: any) =>  {
+      next: (response: any) => {
         this.minimumEnrollmentAge = response?.Result[0]?.MinEnrollmentAge;
       },
       error: (err: any) => {
@@ -669,36 +669,48 @@ export class RewardRuleEligibilityComponent {
         this.router.navigate(['/rewardrulelist']);
         break;
       case 'Save as Draft':
-        this.submitForm(true,false);
+        this.submitForm(true, false);
         break;
     }
   }
 
   backConfirmation(value: any) {
-    switch (value?.Action)
-    {
+    switch (value?.Action) {
       case 'Cancel':
-        this.savedAfterPopup.emit({saved:false});
+        this.savedAfterPopup.emit({ saved: false });
         break;
       case "Don't Save":
         this.backEligibility.emit(false);
         break;
       case 'Save':
+        this.CategoryDetail.forEach(item => {
+          if (item.isChecked) {
+            if (item.controlType === this.dateTimeControlType && item.dtConfig?.control) {
+              item.dtConfig.control.markAllAsTouched();
+            }
+
+            const control = this.eligibilityDynamicForm.get(`${item.name}_${item.controlSortOrder}`) as FormControl;
+            if (control) {
+              control.markAllAsTouched();
+            }
+          }
+        });
         if (this.eligibilityDynamicForm.invalid) {
-        this.savedAfterPopup.emit({ saved: false, isvalid : 'invalid' });
-      } else {
-        this.submitForm(false, true);
-        this.savedAfterPopup.emit({ saved: true });
-      }
+          this.savedAfterPopup.emit({ saved: false, isvalid: 'invalid' });
+        } else {
+          this.submitForm(false, true);
+          this.savedAfterPopup.emit({ saved: true });
+        }
         break;
-        case '':
+      case '':
         this.savedAfterPopup.emit({ saved: false });
         break;
     }
   }
 
   backFromEligibility() {
-    if (this.eligibilityDynamicForm.dirty && this.eligibilityDynamicForm.touched) {
+    const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
+    if (hasUnsavedChanges || this.eligibilityDynamicForm.touched) {
       (document.querySelector('#back-button-modal button') as HTMLElement).click();
     } else {
       this.backEligibility.emit();
@@ -706,15 +718,37 @@ export class RewardRuleEligibilityComponent {
   }
 
   public checkDirtyAndConfirmNavigation() {
-  if (this.eligibilityDynamicForm.dirty && this.eligibilityDynamicForm.touched) {
-    (document.querySelector('#back-button-modal button') as HTMLElement).click();
-    this.confirmNavigation.emit(false); 
-    return false;
-  } else {
-    this.confirmNavigation.emit(true);
-    return true;
+    const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
+    if (hasUnsavedChanges || this.eligibilityDynamicForm.touched) {
+      (document.querySelector('#back-button-modal button') as HTMLElement).click();
+      this.confirmNavigation.emit(false);
+      return false;
+    } else {
+      this.confirmNavigation.emit(true);
+      return true;
+    }
   }
-}
+
+  private hasVisibleDirtyOrInvalidControls(): boolean {
+    return this.CategoryDetail.some(item => {
+      if (item.isChecked) {
+        let control: FormControl;
+        if (item.controlType === this.dateTimeControlType) {
+          if (item.dtConfig && item.dtConfig.control) {
+            const dtControl = item.dtConfig.control;
+            return dtControl.dirty || dtControl.invalid;
+          }
+        }
+        control = this.eligibilityDynamicForm.get(`${item.name}_${item.controlSortOrder}`) as FormControl;
+        if (control) {
+          return control.dirty || control.invalid;
+        }
+      }
+
+      return false;
+    });
+  }
+
   cancelFromEligibility() {
     (document.querySelector('#cancel-button-modal button') as HTMLElement).click();
   }
@@ -888,7 +922,7 @@ export class RewardRuleEligibilityComponent {
     playerEligibilityObj.meetsAllConditions = this.selectedRadioOption == 'AND' ? true : false;
     playerEligibilityObj.playerEligibilityCriterias = data;
     rewardRuleObj.playerEligibility = playerEligibilityObj;
-    rewardRuleObj.reward={} as Reward;
+    rewardRuleObj.reward = {} as Reward;
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
       catchError((error) => {

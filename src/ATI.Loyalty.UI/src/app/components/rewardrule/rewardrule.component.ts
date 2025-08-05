@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { Configuiconstant } from '../../shared/constants/Configuiconstant';
 import { Reward, RewardRule } from '../../models/rewardrule';
@@ -36,15 +36,13 @@ export class RewardruleComponent {
 @ViewChild('criteriaComp') criteriaComponent: RewardRuleCriteriaComponent;
 @ViewChild('multiplierComp') multiplierComponent: MultiplierscreenComponent;
 @ViewChild('previewComp') previewComponent: RewardrulepreviewComponent;
-@ViewChild('stepperWrapper', { static: true }) stepperWrapper!: ElementRef;
-
 ngAfterViewInit() {
 }
 
   pendingStepIndex: number = -1;
 
   rewardRuleData: RewardRule = {} as RewardRule;
-  constructor(public rewardruleHelper: RewardRuleHelper) {
+  constructor(public rewardruleHelper: RewardRuleHelper,private cdr: ChangeDetectorRef) {
   }
 
   ngOnInit() {
@@ -65,16 +63,18 @@ getComponentForStep(stepIndex: number): any {
 }
 
 onStepClicked(index: number) {
-  if (index > this.lastDirtyStep) return;
-
   const currentComponentRef = this.getComponentForStep(this.currentStep);
 
-  if (index < this.currentStep && currentComponentRef?.checkDirtyAndConfirmNavigation) {
+  if (currentComponentRef?.checkDirtyAndConfirmNavigation) {
     this.pendingStepIndex = index;
     const canNavigateImmediately = currentComponentRef.checkDirtyAndConfirmNavigation();
 
         if (canNavigateImmediately) {
           this.navigateToStep(index);
+        }
+        else
+        {
+          this.currentStep = index
         }
     }
     else 
@@ -83,8 +83,10 @@ onStepClicked(index: number) {
     }
 }
 
+
 onChildSavedAfterPopup(componentName: string, event: { saved: boolean, isvalid?: string }) {
   const stepOrder = ['rewardruleoverview', 'eligibility', 'criteria', 'multiplier', 'previewrewardrule'];
+  this.currentStep = stepOrder.indexOf(componentName);
 if (!event.saved && event.isvalid === 'invalid') {
       this.currentStep = stepOrder.indexOf(componentName);
       this.navigateToStep(this.currentStep)
@@ -92,17 +94,22 @@ if (!event.saved && event.isvalid === 'invalid') {
   }
   if(!event.saved)
   {
-    this.componentToShow =this.steps[this.pendingStepIndex].componentKey;
-    this.currentStep = this.pendingStepIndex;
+    this.componentToShow =this.steps[this.currentStep].componentKey;
+    this.currentStep = this.currentStep
     return
 
   }
-  if (this.pendingStepIndex !== -1) {
+  if(event.saved)
+  {
     if (!this.completedSteps.includes(this.currentStep)) {
         this.completedSteps.push(this.currentStep);
-      }
-        this.navigateToStep(this.pendingStepIndex);
-      }
+          if(componentName == 'multiplier')
+          {
+            this.completedSteps.push(this.currentStep + 1);
+          }
+        }
+    }
+    
 }
 
 
@@ -117,15 +124,16 @@ onStepConfirmNavigation(canNavigate: boolean) {
 navigateToStep(index: number) {
   this.currentStep = index;
   this.componentToShow = this.steps[index].componentKey;
-  if (index > this.lastDirtyStep) {
-    this.lastDirtyStep = index;
-  }
 }
 
 
  onSaveChildComponent(componantName: string, value: RewardRule) {
   if (!this.completedSteps.includes(this.currentStep)) {
     this.completedSteps.push(this.currentStep);
+    if(componantName == 'multiplier')
+    {
+      this.completedSteps.push(this.currentStep + 1);
+    }
   }
 
   this.rewardRuleData = value;
@@ -148,27 +156,16 @@ navigateToStep(index: number) {
   if (!this.clickedSteps.includes(nextStep)) {
     this.clickedSteps.push(nextStep);
   }
-  this.lastDirtyStep = nextStep;
 }
 
 backFromCurrent(componentName: string, value: any) {
   const stepOrder = ['rewardruleoverview', 'eligibility', 'criteria', 'multiplier', 'previewrewardrule'];
-
 const targetIndex = this.pendingStepIndex !== -1 
   ? this.pendingStepIndex
   : this.currentStep - 1;
 
   this.currentStep = targetIndex;
   this.componentToShow = stepOrder[targetIndex];
-
-  if (value === false) {
-    const currentIndex = stepOrder.indexOf(componentName);
-
-    const indexInCompleted = this.completedSteps.indexOf(currentIndex);
-    if (indexInCompleted !== -1) {
-      this.completedSteps.splice(indexInCompleted, 1);
-    }
-  }
 }
 
 
