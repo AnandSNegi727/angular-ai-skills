@@ -25,7 +25,11 @@ import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 })
 export class RewardruleformComponent implements OnInit {
   @Output() saveOverview = new EventEmitter<RewardRule>();
-  
+  @Output() confirmNavigation = new EventEmitter<boolean>();
+  @Output() savedAfterPopup = new EventEmitter<{ saved: boolean, isvalid?: string }>();
+  @Output() proceedWithDontsave = new EventEmitter<boolean>();
+
+
   ruleId: number = 0;
   propertyProfiles: Observable<PropertySingle[]>;
   weekdaysBetween: string[];
@@ -100,6 +104,36 @@ export class RewardruleformComponent implements OnInit {
         show: true,
         actionType: "saveasdraft",
         id: "saveasdraft",
+        type: "primary",
+        size: "medium"
+      }
+    ],
+    mobileButtonAlignment: "horizontal",
+    projectedContent: false,
+    popUpType: "Message"
+  }
+   backPopupModelConfig: IPopUpDialogData = {
+    crossIcon: true,
+    popupTitleIcon: "at-popup-danger",
+    title: "Save your changes?",
+    body: "Your changes will be lost if you don’t save them.",
+    buttons: [
+      {
+        label: "Save",
+        disabled: false,
+        color: "primary",
+        show: true,
+        actionType: "save",
+        id: "save",
+        type: "primary",
+        size: "medium"
+      }, {
+        label: "Don't Save",
+        disabled: false,
+        color: "primary",
+        show: true,
+        actionType: "discard",
+        id: "discard",
         type: "primary",
         size: "medium"
       }
@@ -794,6 +828,39 @@ export class RewardruleformComponent implements OnInit {
         break;
       case 'Save as Draft':
         this.onSubmit(true);
+        break;
+    }
+  }
+
+    public checkDirtyAndConfirmNavigation() {
+    if (this.rewardRuleOverviewForm.dirty) {
+      (document.querySelector('#overview-back-button-modal button') as HTMLElement).click();
+      this.confirmNavigation.emit(false);
+      return false;
+    } else {
+      this.confirmNavigation.emit(true);
+      return true;
+    }
+  }
+
+   proceedConfirmation(value: any) {
+    switch (value?.Action) {
+      case 'Cancel':
+        this.savedAfterPopup.emit({ saved: false });
+        break;
+      case "Don't Save":
+        this.proceedWithDontsave.emit();
+        break;
+      case 'Save':
+        if(this.rewardRuleOverviewForm.invalid)
+        {
+          this.savedAfterPopup.emit({ saved: false, isvalid: 'invalid' });
+        }
+        else
+        {
+          this.onSubmit()    
+          this.savedAfterPopup.emit({ saved: true });    
+        }
         break;
     }
   }

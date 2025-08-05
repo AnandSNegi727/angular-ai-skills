@@ -240,6 +240,14 @@
 <div id="overview-cancel-button-modal" *ngIf="isBuildRewardRulePermission">
   <at-modal-dialog [popUpConfig]="overviewCancelPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="overviewCancelConfirmation($event)"></at-modal-dialog>
 </div>
+
+
+<div id="overview-back-button-modal">
+  <at-modal-dialog [popUpConfig]="backPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="proceedConfirmation($event)"></at-modal-dialog>
+</div>
+
+
+
 <div *ngIf="!isBuildRewardRulePermission">
   <app-permissiondenied></app-permissiondenied>
 </div>

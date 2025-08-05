@@ -31,7 +31,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   @Output() savemultiplier = new EventEmitter<RewardRule>();
   @Output() backMultiplier = new EventEmitter<boolean>();
   @Output() confirmNavigation = new EventEmitter<boolean>();
-  @Output() savedAfterPopup  = new EventEmitter<{ saved: boolean, isvalid?: string }>();
+  @Output() savedAfterPopup = new EventEmitter<{ saved: boolean, isvalid?: string }>();
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   snackbarConfig: any = {};
   errorSnackbarConfig: any = {};
@@ -158,7 +158,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
             element.setValidators([...existingValidators, this.minValueValidatorForTiermaxEarning(RewardRuleConstant.DEFAULTMINVALUE), this.maxValueValidator()])
             element.updateValueAndValidity();
           }
-        }        
+        }
       }
       else if (value.length === 0) {
         this.disabletierchlbox = true;
@@ -189,7 +189,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     if (value != null && value != '') {
       let urlname: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&&baseBucketAccountName=${value}`;
       const responsedata = this.externalService.GetAllData(urlname);
-      const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => {error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+      const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
       if (getallResponse.result.single != undefined) {
         this.targetBucketView.list = [];
         this.targetBucketView.dropdownControl?.reset();
@@ -268,14 +268,14 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       inputConfignew.control = tiercollectionControlData.controls[index].get(RewardRuleConstant.MAXEARNINGCONTROL) as FormControl;
       const element: any = tiers[index];
       this.dynamicVariables[element.tierName] = inputConfignew;
-      const tiermaxEarningCtrl = this.tiercollection.controls[index];      
+      const tiermaxEarningCtrl = this.tiercollection.controls[index];
       tiermaxEarningCtrl.get(RewardRuleConstant.MAXEARNINGCONTROL)?.clearValidators();
       tiermaxEarningCtrl.get(RewardRuleConstant.MAXEARNINGCONTROL)?.updateValueAndValidity();
       const existingValidators = tiermaxEarningCtrl.validator ? [tiermaxEarningCtrl.validator] : [];
       tiermaxEarningCtrl.setValidators([...existingValidators, this.minValueValidatorForTiermaxEarning(RewardRuleConstant.DEFAULTMINVALUE), this.maxValueValidator()])
       tiermaxEarningCtrl.updateValueAndValidity();
     }
-  } 
+  }
   private GetPointMultiplierData(): Reward {
     let maxbaseEarning: number = Number(this.rewardRuleMultiplierForm.get(RewardRuleConstant.MAXBASEEARNINGCONTROL)?.value);
     let maxCountPerDay: number = Number(this.rewardRuleMultiplierForm.get(RewardRuleConstant.MAXAWARDCOUNTPERDAYCONTROL)?.value);
@@ -326,7 +326,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.bindTargetBucketByBaseBucketViewId(dropDownSelectedValue.data.value);
   }
   handleTierChecked(event: any) {
-    this.isTierEnabled = event;    
+    this.isTierEnabled = event;
     for (let index = 0; index < this.tiercollection.controls.length; index++) {
       const element = this.tiercollection.controls[index];
       if (this.isTierEnabled) {
@@ -399,30 +399,31 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   backConfirmation(value: any) {
     switch (value?.Action) {
       case 'Cancel':
-        this.savedAfterPopup.emit({saved:false});
+        this.savedAfterPopup.emit({ saved: false });
         break;
       case "Don't Save":
         this.backMultiplier.emit(false);
         break;
       case 'Save':   
         if (this.rewardRuleMultiplierForm.invalid && this.selectedRadioOption === '3') {
+          this.rewardRuleMultiplierForm.markAllAsTouched();
           this.savedAfterPopup.emit({ saved: false, isvalid: 'invalid' });
         } else {
           this.onSubmit(false, true);
           this.savedAfterPopup.emit({ saved: true });
         }
         break;
-        case '':
-        this.savedAfterPopup.emit({saved:false});
+      case '':
+        this.savedAfterPopup.emit({ saved: false });
         break;
     }
-  } 
+  }
   cancelConfirmation(value: any) {
     switch (value?.Action) {
       case "Yes":
         this.router.navigate(['/rewardrulelist']);
         break;
-      case 'Save as Draft':        
+      case 'Save as Draft':
         this.onSubmit(true, false)
         break;
     }
@@ -435,7 +436,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       this.childComponent.backButtonEarning();
     }
     else if (this.selectedRadioOption === "3") {
-      if (this.rewardRuleMultiplierForm.dirty && this.rewardRuleMultiplierForm.touched) {
+       const hasUnsavedChanges = this.hasDirtyOrInvalidMultiplierControls();
+    if (hasUnsavedChanges || this.rewardRuleMultiplierForm.touched) {
         (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
       } else {
         this.backMultiplier.emit();
@@ -443,15 +445,28 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     }
   }
   public checkDirtyAndConfirmNavigation() {
-  if (this.rewardRuleMultiplierForm.dirty && this.rewardRuleMultiplierForm.touched) {
-    (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
-    this.confirmNavigation.emit(false); 
-    return false
-  } else {
-    this.confirmNavigation.emit(true);
-    return true;
+    const hasUnsavedChanges = this.hasDirtyOrInvalidMultiplierControls();
+    if (hasUnsavedChanges || this.rewardRuleMultiplierForm.touched) {
+      (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
+      this.confirmNavigation.emit(false);
+      return false
+    } else {
+      this.confirmNavigation.emit(true);
+      return true;
+    }
   }
-}
+
+  private hasDirtyOrInvalidMultiplierControls(): boolean {
+    return Object.keys(this.rewardRuleMultiplierForm.controls).some(controlName => {
+      const control = this.rewardRuleMultiplierForm.get(controlName);
+      if (control) {
+        return control.dirty || control.invalid;
+      }
+
+      return false;
+    });
+  }
+
   AllowOnlyNumeric(inputValue: any, ctName: string) {
     let value: any = this.getValueFromInput(inputValue)
     var control: FormControl = this.rewardRuleMultiplierForm?.get(ctName) as FormControl;
@@ -506,7 +521,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   }
   maxValueValidator(): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
-      let max:any;
+      let max: any;
       let maxBaseEarningCtrl = this.rewardRuleMultiplierForm.get(RewardRuleConstant.MAXBASEEARNINGCONTROL) as FormControl;
       max = maxBaseEarningCtrl.value;
       const value: any = control.value.maxearning === '' ? '' : Number(control.value.maxearning);
