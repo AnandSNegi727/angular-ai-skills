@@ -64,7 +64,7 @@ export class BucketearningComponent {
   customFormulaTextConfig: IInputFieldConfig;
 
   ratingTypeKeyValues: { [key: string]: number }|undefined = undefined;
-  bucketwithCurrencyKeyValues: { [key: string]: [string, string] } = {};
+  bucketwithCurrencyKeyValues: { [key: string]: [string, string,string] } = {};
   variableKeyValues: { [key: string]: any } = {};
   variableKeyValuesnew: { [key: string]: [string, any[]] } = {};
   reinvestgreaterthanzero: boolean=false;
@@ -158,9 +158,9 @@ export class BucketearningComponent {
        this.bucketTypeConfig.list=[];
        if (getallResponse.result.single != undefined) {
          if (this.bucketTypeConfig.list?.length === 0) {
-           getallResponse.result.single.baseBucketViewList.forEach((element: any) => {
-             this.bucketTypeConfig.list?.push({ label: element.bucketViewDisplayName, value: element.accountName });
-             this.bucketwithCurrencyKeyValues[element.accountName] = [element.accountType, element.currencySymbol];
+           getallResponse.result.single.baseBucketViewList.forEach((element: any) => {             
+             this.bucketTypeConfig.list?.push({ label: element.bucketViewDisplayName, value: element.bucketViewDisplayName });
+             this.bucketwithCurrencyKeyValues[element.bucketViewDisplayName] = [element.accountType, element.currencySymbol, element.accountName];
            });
          }
        }
@@ -472,7 +472,7 @@ export class BucketearningComponent {
   private buildPreviewPlainText() {
     let currencySymbol: string = RewardRuleConstant.POINT;
     if (this.bucketwithCurrencyKeyValues[this.bucketTypeConfig.dropdownControl?.value][0] === RewardRuleConstant.MONEY) {
-      currencySymbol = ''
+      currencySymbol = this.bucketwithCurrencyKeyValues[this.bucketTypeConfig.dropdownControl?.value][1];
     }
     let ispointBucket: boolean = currencySymbol === RewardRuleConstant.POINT ? true : false;
     let variableDisplayName:string=this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][0];
@@ -482,52 +482,67 @@ export class BucketearningComponent {
       const filteredItems = excludeName.filter(item => filterValues.includes(item.name));
       excludeName = filteredItems.map(x => x.displayName);
     }
-
     if (this.applyAwardConfig.dropdownControl?.value === RewardRuleConstant.MULTIPLIED) {
       if (this.showwxclude) {
         this.earningplaintext = `Player earns ${this.bucketTypeConfig.dropdownControl?.value} equal to 
-                                  ${variableDisplayName} excluding ${excludeName.join(', ')} ${this.rewardruleHelper.GetApplyText(this.applyAwardConfig.dropdownControl?.value)} by ${this.valueConfig.control?.value}
-                                ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at '+this.reinvestmentRate.control?.value+'% reinvestment rate'}${this.isPending ? ' after ' + this.pendingHourConfig.control?.value + ' hours of rating.' : '.'}`;
+                                  ${variableDisplayName} excluding (${excludeName.join(', ')}) ${this.rewardruleHelper.GetApplyText(this.applyAwardConfig.dropdownControl?.value)} by ${this.valueConfig.control?.value}
+                                ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at reinvestment rate of '+this.reinvestmentRate.control?.value+'%'}${this.isPending ? ' after ' + this.pendingHourConfig.control?.value + ' hours post rating.' : '.'}`;
       }
       else {
         if (this.varaibleConfig.dropdownControl?.value === RewardRuleConstant.TIMEPLAYEDVARIABLE) {
            this.earningplaintext = `Player earns ${this.bucketTypeConfig.dropdownControl?.value} equal to 
                                   ${variableDisplayName} ${this.rewardruleHelper.GetApplyText(this.applyAwardConfig.dropdownControl?.value)} by ${this.valueConfig.control?.value}
-                                ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at '+this.reinvestmentRate.control?.value+'% reinvestment rate'}${this.isPending ? ' after ' + this.pendingHourConfig.control?.value + ' hours of rating.' : '.'}`;
+                                ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at reinvestment rate of '+this.reinvestmentRate.control?.value+'%'}${this.isPending ? ' after ' + this.pendingHourConfig.control?.value + ' hours post rating.' : '.'}`;
         }
         else {
                this.earningplaintext = `Player earns ${this.bucketTypeConfig.dropdownControl?.value} equal to 
                                   ${variableDisplayName} ${this.rewardruleHelper.GetApplyText(this.applyAwardConfig.dropdownControl?.value)} by ${this.valueConfig.control?.value}                            
-                                  ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at '+this.reinvestmentRate.control?.value+'% reinvestment rate'}${this.isPending ? ' after ' + this.pendingHourConfig.control?.value + ' hours of rating.' : '.'}`;
+                                  ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at reinvestment rate of '+this.reinvestmentRate.control?.value+'%'}${this.isPending ? ' after ' + this.pendingHourConfig.control?.value + ' hours post rating.' : '.'}`;
         }
       }
 
     }
     else {
       if (this.showwxclude) {
-        this.earningplaintext = `Player earns ${this.valueConfig.control?.value} ${currencySymbol} ${ispointBucket ? 'in' : ''} ${this.bucketTypeConfig.dropdownControl?.value} on
+        this.earningplaintext = `Player earns ${this.getValueConfigText(this.valueConfig.control?.value)} in ${this.bucketTypeConfig.dropdownControl?.value} bucket on
                                     ${this.rewardruleHelper.GetApplyText(this.applyAwardConfig.dropdownControl?.value)} ${this.variableValueConfig.prefixText}${this.variableValueConfig.control?.value}
-                                    of ${ variableDisplayName} excluding ${excludeName.join(', ')} 
-                                    ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at '+this.reinvestmentRate.control?.value+'% reinvestment rate'}${this.isPending ? ' after ' + this.pendingHourConfig.control?.value + ' hours of rating.' : '.'}`;
+                                    of ${ variableDisplayName}, excluding (${excludeName.join(', ')}) 
+                                    ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at reinvestment rate of '+this.reinvestmentRate.control?.value+'%'}${this.isPending ? ' after ' + this.pendingHourConfig.control?.value + ' hours post rating.' : '.'}`;
       }
 
       else {
         if (this.varaibleConfig.dropdownControl?.value === RewardRuleConstant.TIMEPLAYEDVARIABLE) {
-          this.earningplaintext = `Player earns ${this.valueConfig.control?.value} ${currencySymbol}
-                                    in ${this.bucketTypeConfig.dropdownControl?.value} on
+          this.earningplaintext = `Player earns ${this.getValueConfigText(this.valueConfig.control?.value)}
+                                    in ${this.bucketTypeConfig.dropdownControl?.value} bucket on
                                     ${this.rewardruleHelper.GetApplyText(this.applyAwardConfig.dropdownControl?.value)} 
                                     ${this.variableValueConfig.control?.value} minutes of
-                                    time played ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at '+this.reinvestmentRate.control?.value+'% reinvestment rate'}${this.isPending ? ' after ' + this.pendingHourConfig.control?.value + ' hours of rating.' : '.'}`;
+                                    time played ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at reinvestment rate of '+this.reinvestmentRate.control?.value+'%'}${this.isPending ? ' after ' + this.pendingHourConfig.control?.value + ' hours post rating.' : '.'}`;
         }
         else {
-          this.earningplaintext = `Player earns ${this.valueConfig.control?.value} ${currencySymbol} ${ispointBucket ? 'in' : ''} ${this.bucketTypeConfig.dropdownControl?.value} on
+          this.earningplaintext = `Player earns ${this.getValueConfigText(this.valueConfig.control?.value)} in ${this.bucketTypeConfig.dropdownControl?.value} bucket on
                                     ${this.rewardruleHelper.GetApplyText(this.applyAwardConfig.dropdownControl?.value)} ${this.variableValueConfig.prefixText}${this.variableValueConfig.control?.value} 
                                     of ${variableDisplayName} 
-                                    ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at '+this.reinvestmentRate.control?.value+'% reinvestment rate'}${this.isPending ? ' after ' + this.pendingHourConfig.control?.value + ' hours of rating.' : '.'}`;
+                                    ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at reinvestment rate of '+this.reinvestmentRate.control?.value+'%'}${this.isPending ? ' after ' + this.pendingHourConfig.control?.value + ' hours post rating.' : '.'}`;
         }
       }
     }
   }
+
+  getValueConfigText(configValue: number,): string {
+    let result: string = '';
+    let currSymbol: string;
+    let bucketWithCurrency = this.bucketwithCurrencyKeyValues[this.bucketTypeConfig.dropdownControl?.value];
+    let isPointBucket = bucketWithCurrency[0] == RewardRuleConstant.MONEY ? false : true;
+    if (bucketWithCurrency[0] === RewardRuleConstant.MONEY) {
+      currSymbol = bucketWithCurrency[1];
+    }
+    else {
+      currSymbol = RewardRuleConstant.POINT
+    }
+    result = isPointBucket ? configValue + ' ' + currSymbol : currSymbol + ' ' + configValue;
+    return result;
+  }
+
   isInvalid(value: any):boolean {
     return value==undefined || value==null || value=='';
   }
@@ -596,7 +611,7 @@ export class BucketearningComponent {
         bucketEarningReward.isPendingEarning = this.isPending;
         bucketEarningReward.customFormula = this.textareacontent;
         bucketEarningReward.pendingHours = this.pendingHourConfig.control?.value;
-        bucketEarningReward.accountName = this.bucketTypeConfig.dropdownControl?.value,
+        
         bucketEarningReward.earningValue = this.valueConfig.control?.value?.replace(/,/g, '');
         bucketEarningReward.rewardApplicationMethod = this.applyAwardConfig.dropdownControl?.value;
         bucketEarningReward.variableName = this.varaibleConfig.dropdownControl?.value;
@@ -608,7 +623,7 @@ export class BucketearningComponent {
         if (!this.iscustomformula) {
           let currencySymbol: string = RewardRuleConstant.POINT
           if (this.bucketwithCurrencyKeyValues[this.bucketTypeConfig.dropdownControl?.value][0] === RewardRuleConstant.MONEY) {
-            currencySymbol = ''
+            currencySymbol = this.bucketwithCurrencyKeyValues[this.bucketTypeConfig.dropdownControl?.value][1];
           }
           let variableDisplayName: string = this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][0];
           let excludeName: any[] = this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][1];
@@ -622,12 +637,14 @@ export class BucketearningComponent {
           bucketEarningReward.currencySymbol = currencySymbol;          
         }
 
+        bucketEarningReward.accountName =this.bucketTypeConfig.dropdownControl?.value;
         bucketEarningData.bucketEarningReward = bucketEarningReward;
         rewardRuleObj.reward = bucketEarningData;
-
         if (!iscancel && !isback) {
-          this.rewardRuleService.setTempData(rewardRuleObj);
-        }
+           let rewardRuleObjPreview=JSON.parse(JSON.stringify(rewardRuleObj));
+          this.rewardRuleService.setTempData(rewardRuleObjPreview);
+        }        
+        rewardRuleObj.reward.bucketEarningReward.accountName= this.bucketwithCurrencyKeyValues[this.bucketTypeConfig.dropdownControl?.value][2];
         let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
         this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
           catchError((error) => {
