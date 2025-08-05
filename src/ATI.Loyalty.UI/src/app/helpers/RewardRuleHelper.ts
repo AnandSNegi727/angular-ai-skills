@@ -251,7 +251,7 @@ export class RewardRuleHelper {
                 result = 'every'
                 break;
             case RewardRuleConstant.MULTIPLIED:
-                result = 'multiplied'
+                result = 'times'
                 break;
             default:
                 break;
@@ -266,12 +266,12 @@ export class RewardRuleHelper {
         if (tempData.reward.bucketEarningReward.rewardApplicationMethod === RewardRuleConstant.MULTIPLIED) {
             if (bucketEarningrewardData.excluding != undefined && bucketEarningrewardData.excluding.length > 0) {
                 plainText = `Player earns <span class='bold-text'>${bucketEarningrewardData.accountName}</span> equal to 
-                                    <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span> excluding 
+                                    <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span>, excluding 
                                     <span class='bold-text'>(${bucketEarningrewardData.excludeDisplayNameList.join(', ')})</span> 
                                     <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> by 
                                     <span class='bold-text'>${bucketEarningrewardData.earningValue}</span>
                                      ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveText(bucketEarningrewardData.reinvestmentRate)}
-                                    <span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ' after ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
+                                    <span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ',' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
             }
             else {
                 if (bucketEarningrewardData.variableName === RewardRuleConstant.TIMEPLAYEDVARIABLE) {
@@ -280,7 +280,7 @@ export class RewardRuleHelper {
                                 <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> 
                                 by <span class='bold-text'>${bucketEarningrewardData.earningValue}</span>
                                 ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveText(bucketEarningrewardData.reinvestmentRate)}
-                                <span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ' after ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
+                                <span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ',' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
                 }
                 else {
                     plainText = `Player earns <span class='bold-text'>${bucketEarningrewardData.accountName}</span> equal to 
@@ -288,7 +288,7 @@ export class RewardRuleHelper {
                                                         <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> 
                                                         by <span class='bold-text'>${bucketEarningrewardData.earningValue}</span>
                                                          ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveText(bucketEarningrewardData.reinvestmentRate)}
-                                                        <span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ' after ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
+                                                        <span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ',' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
                 }
             }
         }
@@ -298,10 +298,9 @@ export class RewardRuleHelper {
                                 in <span class='bold-text'>${bucketEarningrewardData.accountName} bucket</span> on 
                                 <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> 
                                 <span class='bold-text'>$${bucketEarningrewardData.variableValue}</span> 
-                                of <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span> 
-                                excluding <span class='bold-text'>(${bucketEarningrewardData.excludeDisplayNameList.join(', ')})</span> 
+                                of <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span>, excluding <span class='bold-text'>(${bucketEarningrewardData.excludeDisplayNameList.join(', ')})</span> 
                                 ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveText(bucketEarningrewardData.reinvestmentRate)}
-                                <span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ' after ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
+                                <span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ',' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
             }
             else {
                 if (bucketEarningrewardData.variableName === RewardRuleConstant.TIMEPLAYEDVARIABLE) {
@@ -311,7 +310,7 @@ export class RewardRuleHelper {
                                         <span class='bold-text'>${bucketEarningrewardData.variableValue}</span> minutes of 
                                         time played 
                                      ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveText(bucketEarningrewardData.reinvestmentRate)}
-                                    <span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ' after ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
+                                    <span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ',' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
 
 
                 }
@@ -322,7 +321,7 @@ export class RewardRuleHelper {
                                 <span class='bold-text'>$${bucketEarningrewardData.variableValue}</span> 
                                 of <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span> 
                                 ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveText(bucketEarningrewardData.reinvestmentRate)}
-                                <span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ' after ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
+                                <span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ',' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
                 }
             }
         }
