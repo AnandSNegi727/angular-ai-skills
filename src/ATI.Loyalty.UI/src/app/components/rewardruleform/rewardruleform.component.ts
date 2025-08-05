@@ -862,6 +862,9 @@ export class RewardruleformComponent implements OnInit {
           this.savedAfterPopup.emit({ saved: true });    
         }
         break;
+        case '':
+        this.savedAfterPopup.emit({ saved: false });
+        break;
     }
   }
 
