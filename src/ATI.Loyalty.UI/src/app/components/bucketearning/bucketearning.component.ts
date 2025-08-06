@@ -465,7 +465,7 @@ export class BucketearningComponent {
       }
     });   
     if (valid) {
-      this.buildPreviewPlainText();
+      this.buildPreviewPlainText();     
     }
   }
   
@@ -485,7 +485,7 @@ export class BucketearningComponent {
     if (this.applyAwardConfig.dropdownControl?.value === RewardRuleConstant.MULTIPLIED) {
       if (this.showwxclude) {
         this.earningplaintext = `Player earns ${this.rewardruleHelper.getMultipltext(ispointBucket)} in the ${this.bucketTypeConfig.dropdownControl?.value} Bucket equal to 
-                                  ${this.valueConfig.control?.value} ${this.rewardruleHelper.GetApplyText(this.applyAwardConfig.dropdownControl?.value)} ${variableDisplayName}, excluding (${excludeName.join(', ')})                                  
+                                  ${this.valueConfig.control?.value} ${this.rewardruleHelper.GetApplyText(this.applyAwardConfig.dropdownControl?.value)} ${variableDisplayName}, excluding (${this.rewardruleHelper.formatWithAnd(excludeName.join(', '))})                                  
                                   ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at a reinvestment rate of '+this.reinvestmentRate.control?.value+'%'}${this.isPending ? ', ' + this.pendingHourConfig.control?.value + ' hours post rating.' : '.'}`;
       }
       else {
@@ -506,7 +506,7 @@ export class BucketearningComponent {
       if (this.showwxclude) {
         this.earningplaintext = `Player earns ${this.getValueConfigText(this.valueConfig.control?.value)} in ${this.bucketTypeConfig.dropdownControl?.value} bucket on
                                     ${this.rewardruleHelper.GetApplyText(this.applyAwardConfig.dropdownControl?.value)} ${this.variableValueConfig.prefixText}${this.variableValueConfig.control?.value}
-                                    of ${ variableDisplayName}, excluding (${excludeName.join(', ')}) 
+                                    of ${ variableDisplayName}, excluding (${this.rewardruleHelper.formatWithAnd(excludeName.join(', '))}) 
                                     ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at reinvestment rate of '+this.reinvestmentRate.control?.value+'%'}${this.isPending ? ', ' + this.pendingHourConfig.control?.value + ' hours post rating.' : '.'}`;
       }
 
@@ -662,7 +662,8 @@ export class BucketearningComponent {
             }
             else {
               let earningResponse: any = res?.result?.single[0]?.right;
-              earningResponse.reward.bucketEarningReward.accountName = this.bucketTypeConfig.dropdownControl?.value;
+              if (this.bucketTypeConfig.dropdownControl?.value != undefined && this.bucketTypeConfig.dropdownControl?.value != null)
+                earningResponse.reward.bucketEarningReward.accountName = this.bucketwithCurrencyKeyValues[this.bucketTypeConfig.dropdownControl?.value][2];             
               this.savebucketearning.emit(earningResponse);
             }
           },
