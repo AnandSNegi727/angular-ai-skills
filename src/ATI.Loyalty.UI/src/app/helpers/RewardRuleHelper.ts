@@ -268,7 +268,7 @@ export class RewardRuleHelper {
                 plainText = `Player earns <span class='bold-text'>${this.getMultipltext(ispointBucket)}</span> in the <span class='bold-text'>${bucketEarningrewardData.accountName}</span> Bucket equal to 
                                     <span class='bold-text'>${bucketEarningrewardData.earningValue}</span> <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> 
                                     <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span>, excluding 
-                                    <span class='bold-text'>(${bucketEarningrewardData.excludeDisplayNameList.join(', ')})</span> ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveTextMultiplier(bucketEarningrewardData.reinvestmentRate)}<span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ', ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
+                                    <span class='bold-text'>(${this.formatWithAnd(bucketEarningrewardData.excludeDisplayNameList.join(', '))})</span> ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveTextMultiplier(bucketEarningrewardData.reinvestmentRate)}<span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ', ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
             }
             else {
                 if (bucketEarningrewardData.variableName === RewardRuleConstant.TIMEPLAYEDVARIABLE) {
@@ -291,7 +291,7 @@ export class RewardRuleHelper {
                                 in <span class='bold-text'>${bucketEarningrewardData.accountName} bucket</span> on 
                                 <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> 
                                 <span class='bold-text'>$${bucketEarningrewardData.variableValue}</span> 
-                                of <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span>, excluding <span class='bold-text'>(${bucketEarningrewardData.excludeDisplayNameList.join(', ')})</span> 
+                                of <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span>, excluding <span class='bold-text'>(${this.formatWithAnd(bucketEarningrewardData.excludeDisplayNameList.join(', '))})</span> 
                                 ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveText(bucketEarningrewardData.reinvestmentRate)}<span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ', ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
             }
             else {
@@ -316,6 +316,12 @@ export class RewardRuleHelper {
             }
         }
         return plainText;
+    }
+    formatWithAnd(str: string): string {
+        let parts = str.split(",").map(s => s.trim());
+        if (parts.length == 1) return str;
+        const last = parts.pop();
+        return `${parts.join(", ")} and ${last}`;
     }
     getMultipltext(ispointBucket: boolean): string {
         return ispointBucket ? RewardRuleConstant.POINT + '(s)' : 'comp(s)'
