@@ -64,5 +64,8 @@ export const RewardRuleConstant = {
   PERCENTAGEPREFIXTEXT:'%',
   MINPREFIXTEXT:'Min',
   TOTALAMOUNTSPENT:'@TotalAmountSpent',
-  POINT:'point'
+  POINT:'point',
+  TRIPCOUNTDISPLAYNAME: 'Trip Count',
+  BIRTHDAYDISPLAYNAME: 'Birthday',
+  RATINGTYPE: 'Rating Type',
 }

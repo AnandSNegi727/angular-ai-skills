@@ -14,21 +14,21 @@
         <div *ngIf="selectedRadioOption=='3'">
           <div class="row" style="margin-top:10px;">
             <div class="column">
-              <label class="form-label control-label">Multiplier Points</label>
+              <label class="form-label control-label">Multiplier</label>
               <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,'multiplierpoint')" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('multiplierpoint')?.touched && (rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required')
                     || rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength'))
                             || getControlName('multiplierpoint').errors?.['minValue']}"
                 [config]="multiplierPointConfig"></at-input-field>
               <div class="error-msg"
                 *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required')">
-                Multiplier Points is required.
+                Multiplier is required.
               </div>
               <div class="error-msg"
                 *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength')">
-                Multiplier Points exceeds the maximum allowed length of {{multiplierMaxLength}} digits.
+                Multiplier exceeds the maximum allowed length of {{multiplierMaxLength}} digits.
               </div>
               <div class="error-msg" *ngIf="getControlName('multiplierpoint').errors?.['minValue']">
-                Multiplier Points should be greater than 0.
+                Multiplier should be greater than 0.
               </div>
             </div>
           <div class="column">

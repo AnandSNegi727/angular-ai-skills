@@ -5,11 +5,6 @@
     <div class="form-section">
       <at-search-bar class="custom-panel" [searchBarConfig]="criteriaSearchBarConfig" (handleSearchEvent)="onSearch($event)">
       </at-search-bar>
-      <div class="section-title1" *ngFor="let item of filteredSingleDisplayCategories">
-        <label style="cursor:pointer" (click)="onSingleDisplayClick(item)">
-          {{item}}
-        </label>
-      </div>
       <at-accordion id="custom-accordion" [accordionConfig]="criteriaAccordionConfig">
         <at-accordion-panel *ngFor="let category of filteredCategories"
                             [config]="criteriaAccordionDetailConfig"
@@ -25,14 +20,45 @@
   </div>
   <div class="criteria-container2">
     <div class="form-section">
-      <div class="row">
+      <div class="row" style="margin-top:14px">
+        <ng-container *ngFor="let displayName of singleDisplayCategories">
+          <ng-container *ngFor="let group of groupedCategoryDetails">
+            <ng-container *ngIf="group.displayName === displayName">
+              <label class="form-label control-label" style="padding:0px 0px 0px 25px">{{ group.displayName }}</label>
+              <div class="row" style="margin-left:4px;">
+                <ng-container *ngFor="let control of group.controls">
+                  <div *ngIf="control.controlType === 'DropDown'"
+                       [ngClass]="getColumnClass(control.displayName, control.controlType)"
+                       style="padding:0px 0px 20px 9px">
+                    <at-dropdown (handleEvents)="onOperatorChange(group.displayName, $event)"
+                                 (handleDropDownSearchEvent)="searchDropdownItems($event, control.controlName)"
+                                 id="custom-dropdown-field"
+                                 [config]="control.config"
+                                 [ngClass]="{
+                'invalid-border': control.config.dropdownControl.touched &&
+                control.config.dropdownControl.hasError('required')
+              }">
+                    </at-dropdown>
+                  </div>
+                </ng-container>
+              </div>
+
+              <div class="error-msg" style="margin-left:14px;" *ngIf="isGroupInvalid(group)">
+                {{ group.displayName }} is required.
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </div>
+
+      <div class="row" style="margin-top:-9px">
         <at-radio-button id="custom-radio-button" [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
       </div>
-      <div class="customlabel" style="margin-top:16px">
+      <div class="customlabel" style="margin-top:10px">
         <label>Select the criteria & conditions you want to use from the left panel</label>
       </div>
       <form [formGroup]="categoryForm">
-        <div style="margin-top:16px">
+        <div style="margin-top:19px">
           <ng-container *ngFor="let displayName of checkedDisplayNamesInOrder">
             <ng-container *ngIf="selectedDisplayNames.has(displayName)">
               <ng-container *ngFor="let group of groupedCategoryDetails">
@@ -99,7 +125,7 @@
                     Invalid Date.
                   </div>
                   <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && categoryForm.errors?.['dateOrderInvalid_' + group.displayName]">
-                    Start Date must be less than End Date.
+                    From Date must be less To Date.
                   </div>
                   <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && categoryForm.errors?.['numericOrderInvalid_' + group.displayName]">
                     Minimum value must be less than maximum value.
