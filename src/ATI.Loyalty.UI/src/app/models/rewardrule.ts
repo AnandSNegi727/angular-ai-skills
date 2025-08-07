@@ -224,7 +224,7 @@ export interface BucketEarningReward {
 }
 
 export interface MultiPlierReward {
-  multiplierPoints: number;
+  multiplier: number;
   maxBaseEarning: number;
   maxCountPerDay: number;
   BaseAccountName: string;

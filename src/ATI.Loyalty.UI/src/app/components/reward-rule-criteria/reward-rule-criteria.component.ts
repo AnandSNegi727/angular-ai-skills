@@ -69,7 +69,6 @@ export class RewardRuleCriteriaComponent {
   }
   categoriesWithUniqueDisplayNames: { category: IAccordionPanelData; uniqueDisplayNames: { label: string, isChecked: boolean }[] }[] = [];
   filteredCategories: typeof this.categoriesWithUniqueDisplayNames = [];
-  filteredSingleDisplayCategories: string[] = [];
   singleDisplayCategories: string[] = [];
   categoryForm: FormGroup = new FormGroup({});
   selectedRadioOption: string = "AND";
@@ -77,9 +76,7 @@ export class RewardRuleCriteriaComponent {
   groupedCategoryDetails: any[] = [];
   checkedDisplayNamesInOrder: string[] = [];
   selectedDisplayNames: Set<string> = new Set();
-  bucketEarningDisplayName: string = "Bucket Earnings";
   @Output() confirmNavigation = new EventEmitter<boolean>();
-  //@Output() savedAfterPopup = new EventEmitter<boolean>();
   @Output() savedAfterPopup = new EventEmitter<{ saved: boolean, isvalid?: string }>();
   operatorSelectionMap: Map<string, string> = new Map();
   criteriaCancelPopupModelConfig: IPopUpDialogData = {
@@ -150,7 +147,6 @@ export class RewardRuleCriteriaComponent {
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.categoriesWithUniqueDisplayNames = [];
     this.singleDisplayCategories = [];
-    this.filteredSingleDisplayCategories = [];
     this.getCriteriaControls();
     this.categoryForm.valueChanges.subscribe(() => {
       this.categoryForm.updateValueAndValidity({ emitEvent: false });
@@ -182,6 +178,7 @@ export class RewardRuleCriteriaComponent {
           config = {
             id: "inputField",
             size: 'large',
+            placeholder: '',
             disabled: false,
             showError: false,
             allowOnlyIntegers: false,
@@ -211,7 +208,7 @@ export class RewardRuleCriteriaComponent {
             suffixIcon: 'at-down',
             placeholder: 'Select',
             dropdownControl: formControl,
-            multiple: !isOperator,
+            multiple: (detail.displayName != RewardRuleConstant.RATINGTYPE) && !isOperator,
             showSearch: !isOperator,
             showSelectAll: !isOperator,
             showSearchInput: !isOperator,
@@ -265,6 +262,36 @@ export class RewardRuleCriteriaComponent {
         return Number(a.controlName.split('_').pop()) - Number(b.controlName.split('_').pop());
       })
     }));
+    this.groupedCategoryDetails = Array.from(groupedMap.entries()).map(([displayName, controls]) => {
+      const controlTypeGroups = controls.reduce((acc, control) => {
+        const type = control.controlType;
+        if (!acc[type]) acc[type] = [];
+        acc[type].push(control);
+        return acc;
+      }, {} as { [type: string]: any[] });
+
+      Object.values(controlTypeGroups).forEach((group: any) => {
+        if (group.length === 2) {
+          const [first, second] = group.sort((a: any, b: any) => {
+            return Number(a.controlName.split('_').pop()) - Number(b.controlName.split('_').pop());
+          });
+
+          if (first?.config) {
+            if ('placeholder' in first.config) first.config.placeholder = 'From';
+          }
+          if (second?.config) {
+            if ('placeholder' in second.config) second.config.placeholder = 'To';
+          }
+        }
+      });
+
+      return {
+        displayName,
+        controls: controls.sort((a, b) => {
+          return Number(a.controlName.split('_').pop()) - Number(b.controlName.split('_').pop());
+        })
+      };
+    });
     this.categoryForm = new FormGroup(formControls);
     this.categoryForm.setValidators(this.combinedFormValidator());
     this.categoryForm.updateValueAndValidity();
@@ -352,6 +379,17 @@ export class RewardRuleCriteriaComponent {
             details[0].displayName.trim().toLowerCase() === category.category.trim().toLowerCase()
           ) {
             this.singleDisplayCategories.push(category.category);
+
+            this.singleDisplayCategories.forEach(displayName => {
+              const group = this.groupedCategoryDetails.find(g => g.displayName === displayName);
+              group?.controls.forEach((controlItem: any) => {
+                const control = this.categoryForm.get(controlItem.controlName);
+                if (control) {
+                  control.setValidators(Validators.required);
+                  control.updateValueAndValidity();
+                }
+              });
+            });
           } else {
             var uniqueDisplayNames: { label: string, isChecked: boolean }[] = [];
             const displayNames = Array.from(new Set(details.map(d => d.displayName)));
@@ -365,7 +403,6 @@ export class RewardRuleCriteriaComponent {
             });
           }
         });
-        this.filteredSingleDisplayCategories = this.singleDisplayCategories;
         this.filteredCategories = this.categoriesWithUniqueDisplayNames;
       },
       error: (err: any) => {
@@ -475,7 +512,6 @@ export class RewardRuleCriteriaComponent {
   onSearch(data: any): void {
     if (!data?.data || !data.data.trim()) {
       this.filteredCategories = this.categoriesWithUniqueDisplayNames;
-      this.filteredSingleDisplayCategories = this.singleDisplayCategories;
     } else {
       this.filteredCategories = this.categoriesWithUniqueDisplayNames
         .filter(category =>
@@ -489,18 +525,11 @@ export class RewardRuleCriteriaComponent {
             dn.label.toLowerCase().includes(data.data.toString().trim().toLowerCase())
           )
         }));
-      this.filteredSingleDisplayCategories = this.singleDisplayCategories.filter(category =>
-        category.toLowerCase().includes(data.data.toString().trim().toLowerCase())
-      );
     }
   }
 
   getColumnClass(displayName: string, controlType: string): string {
-    if (displayName === this.bucketEarningDisplayName) {
-      return 'col-md-2';
-    } else {
       return 'col-md-3';
-    }
   }
   isGroupInvalid(group: any): boolean {
     return group.controls.some((controlItem: any) => {
@@ -683,7 +712,7 @@ export class RewardRuleCriteriaComponent {
     this.groupedCategoryDetails.forEach(group => {
       const displayName = group.displayName;
 
-      if (!this.selectedDisplayNames.has(displayName)) return;
+      if (!this.selectedDisplayNames.has(displayName) && !this.singleDisplayCategories.includes(displayName)) return;
 
       const nameControl = group.controls.find((ctrl: any) => ctrl.displayName === displayName);
       const name = nameControl?.name || displayName;
@@ -887,6 +916,17 @@ export class RewardRuleCriteriaComponent {
           const isVisible = this.shouldShowControl(displayName, controlItem.controlName, controlItem.controlType);
 
           if (control && isVisible) {
+            control.markAsTouched();
+            control.updateValueAndValidity();
+          }
+        });
+      });
+
+      this.singleDisplayCategories.forEach(displayName => {
+        const group = this.groupedCategoryDetails.find(g => g.displayName === displayName);
+        group?.controls.forEach((controlItem: any) => {
+          const control = this.categoryForm.get(controlItem.controlName);
+          if (control) {
             control.markAsTouched();
             control.updateValueAndValidity();
           }

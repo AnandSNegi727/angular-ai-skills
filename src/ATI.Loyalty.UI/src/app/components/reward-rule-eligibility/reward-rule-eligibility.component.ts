@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { ISearchBarConfig } from '@aristocrat/components/atoms/search-bar';
-import { CategoryDetail, PlayerEligibility, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
+import { ControlsSingle, DataValue, PlayerEligibility, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
@@ -12,6 +12,10 @@ import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { AuthService } from '@aristocrat/components/auth';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
+import { IDatePickerConfig } from '@aristocrat/components/atoms/date-picker';
+import { IDropdownConfig } from '@aristocrat/components/atoms/dropdown';
+import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
+import { IAccordionPanelData } from '@aristocrat/components/molecules/accordion';
 
 @Component({
   selector: 'app-reward-rule-eligibility',
@@ -21,16 +25,21 @@ import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
   encapsulation: ViewEncapsulation.None
 })
 export class RewardRuleEligibilityComponent {
-  maxlength: number = 3;
-
   @Output() saveEligibility = new EventEmitter<RewardRule>();
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   @Output() backEligibility = new EventEmitter<boolean>();
   @Output() confirmNavigation = new EventEmitter<boolean>();
   @Output() savedAfterPopup = new EventEmitter<{ saved: boolean, isvalid?: string }>();
-  selectedRadioOption: string = "AND";
-  minimumEnrollmentAge: number = 18;
-  minimumNumericValue: number = 1;
+  ControlsResult: ControlsSingle[];
+  operatorValues: DataValue[] = [
+    { UniqueID: "=", Value: "equals to" },
+    { UniqueID: ">", Value: "greater than" },
+    { UniqueID: "<", Value: "less than" },
+    { UniqueID: "In between", Value: "In between" },
+    { UniqueID: "Select date range", Value: "Select date range" },
+    { UniqueID: "This week", Value: "This week" },
+    { UniqueID: "This month", Value: "This month" },
+    { UniqueID: "This day", Value: "This day" }]
   errorSnackbarConfig: any = {};
   eligibilitySearchBarConfig: ISearchBarConfig = {
     id: "search-bar",
@@ -39,8 +48,16 @@ export class RewardRuleEligibilityComponent {
     size: "small",
     control: new FormControl()
   }
-  finalSaveString: string[] = [];
-  cancelPopupModelConfig: IPopUpDialogData = {
+  eligibilityWithUniqueDisplayNames: { category: IAccordionPanelData; uniqueDisplayNames: { label: string, isChecked: boolean }[] }[] = [];
+  filteredCategories: typeof this.eligibilityWithUniqueDisplayNames = [];
+  eligibilityForm: FormGroup = new FormGroup({});
+  selectedRadioOption: string = "AND";
+  customOptions = [{ label: "Meets All Conditions", value: "AND" }, { label: "Meets Any of the Following Conditions", value: "OR" }];
+  groupedEligibilityDetails: any[] = [];
+  checkedDisplayNamesInOrder: string[] = [];
+  selectedDisplayNames: Set<string> = new Set();
+  operatorSelectionMap: Map<string, string> = new Map();
+  eligibilityCancelPopupModelConfig: IPopUpDialogData = {
     crossIcon: true,
     popupTitleIcon: "at-popup-danger",
     title: "Are you sure you want to cancel?",
@@ -70,7 +87,7 @@ export class RewardRuleEligibilityComponent {
     projectedContent: false,
     popUpType: "Message"
   }
-  backPopupModelConfig: IPopUpDialogData = {
+  eligibilityBackPopupModelConfig: IPopUpDialogData = {
     crossIcon: true,
     popupTitleIcon: "at-popup-danger",
     title: "Save your changes?",
@@ -100,37 +117,19 @@ export class RewardRuleEligibilityComponent {
     projectedContent: false,
     popUpType: "Message"
   }
-  controlNames: string[] = [];
-  categoryName: string = "";
-  customOptions = [{ label: "Meets All Conditions", value: "AND" }, { label: "Meets Any of the Following Conditions", value: "OR" }];
-  checkboxItems: { label: string, isChecked: boolean }[] = [];
-  originalCheckboxItems: { label: string, isChecked: boolean }[] = [];
-  CategoryDetail: CategoryDetail[];
-  groupedFields: { [displayName: string]: CategoryDetail[] } = {};
-  eligibilityDynamicForm!: FormGroup;
-  dropdownControlType: string = "DropDown";
-  textControlType: string = "TextBox";
-  dateTimeControlType: string = "DateTime";
-  currentTier: string = "@Tier";
-  dominantProperty: string = "@DominantProperty";
-  groupName: string = "@fn_IsPlayerInGroup";
-  age: string = "@Age";
-  birthday: string = "@Birthday";
-  lastPlayDate: string = "@LastPlayDate";
-  tripCount: string = "@fn_NumberOfTrips";
-  enrollmentDate: string = "@EnrollmentDate";
-  birthdayDisplayName: string = "Birthday";
-  lastPlayDateDisplayName: string = "Last Play Date";
-  ageDisplayName: string = "Age";
-  clubEnrollmentDateDisplayName: string = "Club Enrollment Date";
-  tripCountDisplayName: string = "Trip Count";
+  dropdownOriginalLists: { [controlName: string]: any[] } = {};
+  minimumEnrollmentAge: number = 18;
+  tempGroupedByDisplayAndType: { [key: string]: any[] } = {};
   constructor(public rewardruleHelper: RewardRuleHelper, private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService) {
   }
   ngOnInit() {
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
-    this.eligibilityDynamicForm = this.fb.group({});
-    this.getPlayerProfileControl();
+    this.eligibilityWithUniqueDisplayNames = [];
+    this.getEligibilityControls();
     this.getEnrollmentOtherConfiguration();
+    this.eligibilityForm.valueChanges.subscribe(() => {
+      this.eligibilityForm.updateValueAndValidity({ emitEvent: false });
+    });
   }
 
   getEnrollmentOtherConfiguration() {
@@ -146,94 +145,247 @@ export class RewardRuleEligibilityComponent {
       }
     });
   }
-  buildEligibilityDynamicForm() {
-    this.CategoryDetail.forEach((field, index) => {
-      const uniqueControlName = `${field.name}_${field.controlSortOrder}`;
-      this.controlNames.push(uniqueControlName);
-      this.eligibilityDynamicForm.addControl(uniqueControlName, new FormControl(''));
-      if (field.controlType == this.textControlType) {
-        this.eligibilityDynamicForm.get(uniqueControlName)?.valueChanges.subscribe((value: string) => {
-          const numericValue = value?.replace(/[^0-9]/g, '');
-          const trimmedValue = numericValue?.slice(0, this.maxlength);
-          if (value !== trimmedValue) {
-            this.eligibilityDynamicForm.get(uniqueControlName)?.setValue(trimmedValue, { emitEvent: false });
-          }
-        });
 
+  isOperator(dropdown: DataValue[]): boolean {
+    return dropdown?.every(opt => ['=', '>', '<', 'In between', 'Select date range', 'This week', 'This month', 'This day'].includes(opt.UniqueID));
+  }
+
+  groupControlsAndBuildForm() {
+    const allCategoryDetails = this.ControlsResult.flatMap(item => item.categoryDetails);
+
+    const groupedMap = new Map<string, any[]>();
+    const formControls: { [key: string]: FormControl } = {};
+
+    allCategoryDetails.forEach(detail => {
+      const controlName = `${detail.name}_${detail.controlSortOrder}`;
+      const formControl = new FormControl(null);
+      formControls[controlName] = formControl;
+
+      let config: any;
+      let controlType = detail.controlType;
+      let dataType = detail.datatype;
+      let name = detail.name;
+
+      switch (controlType) {
+        case 'TextBox':
+          config = {
+            id: "inputField",
+            size: 'large',
+            placeholder: '',
+            disabled: false,
+            showError: false,
+            allowOnlyIntegers: false,
+            control: formControl
+          } as IInputFieldConfig;
+          break;
+
+        case 'DropDown':
+          const isOperator = this.isOperator(detail.dataValue ?? []);
+          let originalList: any[] = [];
+
+          if (Array.isArray(detail.dataValue) && detail.dataValue.length > 0) {
+            const sampleValue = detail.dataValue.find(item => item?.Value != null)?.Value;
+            const isNumeric = !isNaN(Number(sampleValue));
+
+            originalList = detail.dataValue.sort((a, b) => {
+              const aVal = a.Value ?? '';
+              const bVal = b.Value ?? '';
+
+              return isNumeric
+                ? Number(aVal) - Number(bVal)
+                : aVal.toString().localeCompare(bVal.toString());
+            });
+          }
+          this.dropdownOriginalLists[controlName] = originalList;
+          const isBirthday = detail.displayName === RewardRuleConstant.BIRTHDAYDISPLAYNAME;
+
+          config = {
+            suffixIcon: 'at-down',
+            placeholder: 'Select',
+            dropdownControl: formControl,
+            multiple: !isOperator && !isBirthday,
+            showSearch: !isOperator && !isBirthday,
+            showSelectAll: !isOperator && !isBirthday,
+            showSearchInput: !isOperator && !isBirthday,
+            valueSelector: {
+              viewValue: 'Value',
+              value: 'UniqueID'
+            },
+            list: [...originalList],
+            ...(!isOperator && !isBirthday && {
+              handleDropDownSearchEvent: (event: any) => {
+                this.searchDropdownItems(event, controlName);
+              }
+            })
+          } as IDropdownConfig;
+          break;
+
+        case 'DateTime':
+          config = {
+            isDefaultValueBlank: true,
+            id: controlName,
+            placeholder: 'Select Date',
+            dateFormat: 'MM/DD/YYYY',
+            control: formControl
+          } as IDatePickerConfig;
+          break;
+
+        default:
+          config = {};
+          break;
       }
+
+      const controlItem = {
+        controlName,
+        controlType,
+        dataType,
+        name,
+        displayName: detail.displayName,
+        formControl,
+        config
+      };
+
+      if (!groupedMap.has(detail.displayName)) {
+        groupedMap.set(detail.displayName, []);
+      }
+      groupedMap.get(detail.displayName)?.push(controlItem);
     });
-    this.applyDateRangeValidators();
+
+    this.groupedEligibilityDetails = Array.from(groupedMap.entries()).map(([displayName, controls]) => ({
+      displayName,
+      controls: controls.sort((a, b) => {
+        return Number(a.controlName.split('_').pop()) - Number(b.controlName.split('_').pop());
+      })
+    }));
+    this.groupedEligibilityDetails = Array.from(groupedMap.entries()).map(([displayName, controls]) => {
+      const controlTypeGroups = controls.reduce((acc, control) => {
+        const type = control.controlType;
+        if (!acc[type]) acc[type] = [];
+        acc[type].push(control);
+        return acc;
+      }, {} as { [type: string]: any[] });
+
+      Object.values(controlTypeGroups).forEach((group: any) => {
+        if (group.length === 2) {
+          const [first, second] = group.sort((a: any, b: any) => {
+            return Number(a.controlName.split('_').pop()) - Number(b.controlName.split('_').pop());
+          });
+
+          if (first?.config) {
+            if ('placeholder' in first.config) first.config.placeholder = 'From';
+          }
+          if (second?.config) {
+            if ('placeholder' in second.config) second.config.placeholder = 'To';
+          }
+        }
+      });
+
+      return {
+        displayName,
+        controls: controls.sort((a, b) => {
+          return Number(a.controlName.split('_').pop()) - Number(b.controlName.split('_').pop());
+        })
+      };
+    });
+
+    this.eligibilityForm = new FormGroup(formControls);
+    this.eligibilityForm.setValidators(this.combinedFormValidator());
+    this.eligibilityForm.updateValueAndValidity();
   }
 
 
-  getPlayerProfileControl() {
-    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/eligibility`;
-    this.rewardRuleService.GetRewardRuleEligibility(urlname).subscribe({
-      next: (response: any) => {
-        this.CategoryDetail = response?.result?.single[0]?.categoryDetails;
-        this.categoryName = response?.result?.single[0]?.category;
-        this.CategoryDetail?.forEach(item => {
-          if (item.controlType == this.dropdownControlType) {
-            item.dataValueCustom = item.dataValue?.map(itm => ({
-              label: itm.Value,
-              value: itm.UniqueID
-            })) ?? null;
-          }
-          item.isChecked = false;
-          if (item.controlType == this.dropdownControlType) {
-            item.dropdownConfig = {
-              suffixIcon: "at-down",
-              placeholder: "Select",
-              dropdownControl: new FormControl(),
-              multiple: (item.name == this.currentTier || item.name == this.dominantProperty || item.name == this.groupName) ? true : false,
-              showSearch: true,
-              valueSelector: {
-                viewValue: "label",
-                value: "value"
-              },
-              list: item.dataValueCustom?.sort((a, b) => a.label.localeCompare(b.label)) ?? null
-            };
-          }
-          if (item.controlType == this.textControlType) {
-            item.inputConfig = {
-              id: "inputField",
-              size: "large",
-              disabled: false,
-              showError: false,
-              control: new FormControl(),
-            }
-          }
-          if (item.controlType == this.dateTimeControlType) {
-            item.dtConfig = {
-              isDefaultValueBlank: true,
-              id: "datepicker",
-              placeholder: "Select",
-              dateFormat: "MM/DD/YYYY",
-              control: new FormControl(),
+  searchDropdownItems(event: any, controlName: string): void {
+    const searchText = event?.data?.trim().toLowerCase() || '';
+    const originalList = this.dropdownOriginalLists[controlName];
+
+    const group = this.groupedEligibilityDetails.find(g =>
+      g.controls.some((c: any) => c.controlName === controlName)
+    );
+
+    const controlItem = group?.controls.find((c: any) => c.controlName === controlName);
+    if (!controlItem) return;
+
+    if (searchText === '') {
+      controlItem.config.list = [...originalList];
+    } else {
+      controlItem.config.list = originalList.filter(item =>
+        item.Value.toLowerCase().includes(searchText)
+      );
+    }
+  }
+
+  onOperatorChange(displayName: string, selectedValue: any): void {
+    if (this.operatorValues.find(x => x.UniqueID == selectedValue?.data?.value)?.UniqueID) {
+      const selectedOperator = selectedValue?.data?.value;
+      this.operatorSelectionMap.set(displayName, selectedOperator);
+
+      const group = this.groupedEligibilityDetails.find(g => g.displayName === displayName);
+      if (!group) return;
+
+      let visibleDateControls = 0;
+      var dependentControlTypes: any[] = [];
+      if (displayName === RewardRuleConstant.TRIPCOUNTDISPLAYNAME)
+        dependentControlTypes = ['TextBox'];
+      else
+        dependentControlTypes = ['DateTime', 'TextBox'];
+
+      group.controls
+        .filter((c: any) => dependentControlTypes.includes(c.controlType))
+        .forEach((controlItem: any) => {
+          const control = this.eligibilityForm.get(controlItem.controlName);
+          const willBeVisible = this.shouldShowControl(displayName, controlItem.controlName, controlItem.controlType);
+
+          if (control) {
+            if (willBeVisible) {
+              control.reset();
+              control.clearValidators();
+              control.setErrors(null);
+
+              if (controlItem.controlType === 'DateTime') {
+                visibleDateControls++;
+                control.setValidators([
+                  Validators.required,
+                  this.dateRangeValidator(RewardRuleConstant.MINDATE, RewardRuleConstant.MAXDATE)
+                ]);
+              } else if (controlItem.controlType === 'TextBox') {
+                const validators = [Validators.required];
+                control.setValidators(validators);
+              }
+
+              control.updateValueAndValidity();
+            } else {
+              control.reset();
+              control.clearValidators();
+              control.setErrors(null);
+              control.updateValueAndValidity();
             }
           }
         });
 
-        this.CategoryDetail?.forEach(item => {
-          if (this.checkboxItems.filter(x => x.label === item.displayName)?.length == 0)
-            this.checkboxItems.push({ label: item.displayName, isChecked: false });
-        })
-        this.originalCheckboxItems = this.checkboxItems;
-        this.groupAndSortCategoryDetails(this.CategoryDetail);
+      this.eligibilityForm.updateValueAndValidity();
+    }
+  }
 
-
-        this.buildEligibilityDynamicForm();
-        this.CategoryDetail.forEach(x => {
-          if (x.controlType == this.dropdownControlType) {
-            x.dropdownConfig.dropdownControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
-          }
-          if (x.controlType == this.dateTimeControlType) {
-            x.dtConfig.control = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
-          }
-          if (x.controlType == this.textControlType) {
-            x.inputConfig.control = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
-          }
-        })
+  getEligibilityControls() {
+    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/eligibility`;
+    this.rewardRuleService.GetRewardRuleCriteria(urlname).subscribe({
+      next: (response: any) => {
+        this.ControlsResult = response?.result?.single;
+        this.groupControlsAndBuildForm();
+        this.ControlsResult.forEach(category => {
+          const details = category.categoryDetails;
+          var uniqueDisplayNames: { label: string, isChecked: boolean }[] = [];
+          const displayNames = Array.from(new Set(details.map(d => d.displayName)));
+          displayNames.sort((a, b) => a.localeCompare(b));
+          displayNames?.forEach(item => {
+            uniqueDisplayNames.push({ label: item, isChecked: false });
+          })
+          this.eligibilityWithUniqueDisplayNames.push({
+            category: { id: 1, title: category.category },
+            uniqueDisplayNames
+          });
+        });
+        this.filteredCategories = this.eligibilityWithUniqueDisplayNames;
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
@@ -243,685 +395,453 @@ export class RewardRuleEligibilityComponent {
     });
   }
 
-  groupAndSortCategoryDetails(details: CategoryDetail[]) {
-    const grouped: { [displayName: string]: CategoryDetail[] } = {};
+  dateRangeValidator(min: Date, max: Date): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      if (!control.value) return null;
 
-    for (const item of details) {
-      const key = item.displayName;
-      if (!grouped[key]) {
-        grouped[key] = [];
-      }
-      grouped[key].push(item);
-    }
-    for (const key in grouped) {
-      grouped[key].sort((a, b) => Number(a.controlSortOrder) - Number(b.controlSortOrder));
-    }
+      const value = new Date(control.value);
+      if (isNaN(value.getTime())) return { invalidDate: true };
 
-    this.groupedFields = grouped;
-  }
+      if (value < min || value > max) return { dateOutOfRange: true };
 
-  getGroupedKeys(): string[] {
-    return Object.keys(this.groupedFields);
-  }
-
-  getFilteredGroupedKeys(): string[] {
-    return this.getGroupedKeys().filter(key =>
-      this.groupedFields[key]?.some(field => field.isChecked)
-    );
-  }
-
-  getCheckedFields(groupKey: string): CategoryDetail[] {
-    return this.groupedFields[groupKey]?.filter(field => field.isChecked);
-  }
-
-  addCustomValidators(controlType: string, controlName: FormControl) {
-    if (controlType == this.dateTimeControlType) {
-      controlName.setValidators([Validators.required, this.validDateValidator]);
-      controlName.updateValueAndValidity();
-    }
-    else if (controlType == this.textControlType) {
-      controlName.setValidators([Validators.required, Validators.maxLength(3)])
-      controlName.updateValueAndValidity();
-    } else {
-      controlName.setValidators([Validators.required])
-      controlName.updateValueAndValidity();
-    }
+      return null;
+    };
   }
 
   minValueValidator(min: number): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
+      if (control.value === null || control.value === '') return null;
       const value = Number(control.value);
-      if (isNaN(value)) return { minValue: { requiredMin: min, actual: control.value } };
-
-      return value < min ? { minValue: { requiredMin: min, actual: value } } : null;
+      return isNaN(value) || value < min ? { minValue: { requiredMin: min } } : null;
     };
   }
 
-  removeCustomValidators(controlType: string, controlName: FormControl) {
-    controlName.clearValidators();
-    controlName.updateValueAndValidity();
+  toggleDisplayName(displayName: string, checked: boolean): void {
+    if (checked) {
+      this.selectedDisplayNames.add(displayName);
+      if (!this.checkedDisplayNamesInOrder.includes(displayName)) {
+        this.checkedDisplayNamesInOrder.push(displayName);
+      }
+
+      const group = this.groupedEligibilityDetails.find(g => g.displayName === displayName);
+      let dateTimeCount = 0;
+      let textBoxCount = 0;
+
+      group?.controls.forEach((controlItem: any) => {
+        const control = this.eligibilityForm.get(controlItem.controlName);
+        if (controlItem.controlType == 'DateTime') {
+          control?.setValidators([Validators.required, this.dateRangeValidator(RewardRuleConstant.MINDATE, RewardRuleConstant.MAXDATE)]);
+          dateTimeCount++;
+        }
+        else if (controlItem.controlType === 'TextBox') {
+          const validators = [Validators.required];
+          const sortOrder = +controlItem.controlName.split('_').pop();
+          if (displayName === 'Age') {
+            const textBoxControls = group.controls
+              .filter((c: any) => c.controlType === 'TextBox');
+
+            const sortedBySortOrder = textBoxControls.sort((a: any, b: any) => {
+              const sortA = +a.controlName.split('_').pop();
+              const sortB = +b.controlName.split('_').pop();
+              return sortA - sortB;
+            });
+
+            const lowestSortOrderControlName = sortedBySortOrder[0]?.controlName;
+
+            if (controlItem.controlName === lowestSortOrderControlName) {
+              validators.push(this.minValueValidator(this.minimumEnrollmentAge)); // 👈 Your custom min value
+            }
+          }
+          control?.setValidators(validators);
+          textBoxCount++;
+        }
+        else {
+          control?.setValidators(Validators.required);
+        }
+
+        control?.updateValueAndValidity();
+      });
+      this.eligibilityForm.markAsPristine();
+      this.eligibilityForm.markAsUntouched();
+
+      this.eligibilityForm.updateValueAndValidity();
+    } else {
+      this.selectedDisplayNames.delete(displayName);
+      const index = this.checkedDisplayNamesInOrder.indexOf(displayName);
+      if (index > -1) {
+        this.checkedDisplayNamesInOrder.splice(index, 1);
+      }
+      this.operatorSelectionMap.delete(displayName);
+      const group = this.groupedEligibilityDetails.find(g => g.displayName === displayName);
+      group?.controls.forEach((controlItem: any) => {
+        const control = this.eligibilityForm.get(controlItem.controlName);
+        control?.reset();
+        control?.clearValidators();
+        control?.setErrors(null);
+        control?.markAsDirty();
+        control?.markAsTouched();
+        control?.updateValueAndValidity();
+      });
+
+      this.eligibilityForm.updateValueAndValidity();
+    }
   }
 
-  getSelectedItems(displayname: string, isChecked: boolean) {
-    var categoryItems: CategoryDetail[] = this.CategoryDetail.filter(item => item.displayName == displayname);
-    if (isChecked) {
-      if (displayname == this.birthdayDisplayName || displayname == this.lastPlayDateDisplayName) {
-        categoryItems.forEach(x => {
-          if (x.controlType == this.dateTimeControlType) {
-            x.isChecked = false;
-            x.dtConfig.control?.reset();
-            var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
-            control.reset();
-            this.removeCustomValidators(x.controlType, control);
-          } else if (x.controlType == this.dropdownControlType) {
-            x.isChecked = true;
-            x.dropdownConfig.dropdownControl?.reset();
-            var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
-            control.reset();
-            this.addCustomValidators(x.controlType, control);
-          }
-        })
-      } else if (displayname == this.ageDisplayName) {
-        categoryItems.forEach(x => {
-          x.isChecked = true;
-          if (x.controlType == this.dateTimeControlType)
-            x.dtConfig.control.reset();
-          else if (x.controlType == this.dropdownControlType)
-            x.dropdownConfig.dropdownControl?.reset();
-          var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
-          control.reset();
-          this.addCustomValidators(x.controlType, control);
-        })
-        categoryItems.sort((a, b) => Number(a.controlSortOrder) - Number(b.controlSortOrder));
-        if (categoryItems.length === 2) {
-          var control: FormControl = this.eligibilityDynamicForm?.get(`${categoryItems[0].name}_${categoryItems[0].controlSortOrder}`) as FormControl;
-          control.reset();
-          const existingValidators = control.validator ? [control.validator] : [];
-          control.setValidators([
-            ...existingValidators,
-            this.minValueValidator(this.minimumEnrollmentAge)
-          ]);
-          control.updateValueAndValidity();
-        }
-      } else if (displayname == this.tripCountDisplayName) {
-
-        categoryItems.forEach(x => {
-          x.isChecked = true;
-          if (x.controlType == this.dateTimeControlType)
-            x.dtConfig.control.reset();
-          else if (x.controlType == this.dropdownControlType)
-            x.dropdownConfig.dropdownControl?.reset();
-          var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
-          control.reset();
-          this.addCustomValidators(x.controlType, control);
-          if (x.controlType == this.textControlType && x.displayName == this.tripCountDisplayName) {
-            const existingValidators = control.validator ? [control.validator] : [];
-            control.setValidators([
-              ...existingValidators,
-              this.minValueValidator(this.minimumNumericValue)
-            ]);
-            control.updateValueAndValidity();
-          }
-        })
-      } else {
-        categoryItems.forEach(x => {
-          x.isChecked = true;
-          if (x.controlType == this.dateTimeControlType)
-            x.dtConfig.control.reset();
-          else if (x.controlType == this.dropdownControlType)
-            x.dropdownConfig.dropdownControl?.reset();
-          var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
-          control.reset();
-          this.addCustomValidators(x.controlType, control);
-        })
+  removeDisplayName(label: string): void {
+    this.selectedDisplayNames.delete(label);
+    const index = this.checkedDisplayNamesInOrder.indexOf(label);
+    if (index > -1) {
+      this.checkedDisplayNamesInOrder.splice(index, 1);
+    }
+    this.operatorSelectionMap.delete(label);
+    for (const category of this.eligibilityWithUniqueDisplayNames) {
+      const item = category.uniqueDisplayNames.find(d => d.label === label);
+      if (item) {
+        item.isChecked = false;
+        break;
       }
+    }
+    const group = this.groupedEligibilityDetails.find(g => g.displayName === label);
+    group?.controls.forEach((controlItem: any) => {
+      const control = this.eligibilityForm.get(controlItem.controlName);
+      control?.reset();
+      control?.clearValidators();
+      control?.setErrors(null);
+      control?.markAsDirty();
+      control?.markAsTouched();
+      control?.updateValueAndValidity();
+    });
+
+    this.eligibilityForm.updateValueAndValidity();
+  }
+
+  onSearch(data: any): void {
+    if (!data?.data || !data.data.trim()) {
+      this.filteredCategories = this.eligibilityWithUniqueDisplayNames;
     } else {
-      categoryItems.forEach(x => {
-        x.isChecked = false;
-        var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
-        control.reset();
-        this.removeCustomValidators(x.controlType, control);
-        control.clearValidators();
-        control.updateValueAndValidity();
-      })
+      this.filteredCategories = this.eligibilityWithUniqueDisplayNames
+        .filter(category =>
+          category.uniqueDisplayNames.some(dn =>
+            dn.label.toLowerCase().includes(data.data.toString().trim().toLowerCase())
+          )
+        )
+        .map(category => ({
+          category: category.category,
+          uniqueDisplayNames: category.uniqueDisplayNames.filter(dn =>
+            dn.label.toLowerCase().includes(data.data.toString().trim().toLowerCase())
+          )
+        }));
     }
   }
 
   getColumnClass(displayName: string, controlType: string): string {
-    if (displayName === this.tripCountDisplayName && controlType === this.dateTimeControlType) {
-      return 'col-md-2';
-    } else {
-      return 'col-md-3';
-    }
+    return 'col-md-3';
   }
 
-  removeEligibilityControl(key: string) {
-    this.CategoryDetail?.forEach(field => {
-      if (field.displayName === key) {
-        field.isChecked = false;
-        const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: field.name, controlSortOrder: field.controlSortOrder, controlType: this.dateTimeControlType })[0] as CategoryDetail;
-        filteredData?.dtConfig.control.reset();
-        filteredData?.dtConfig.control.updateValueAndValidity();
-        var control: FormControl = this.eligibilityDynamicForm?.get(`${field.name}_${field.controlSortOrder}`) as FormControl;
-        control.reset();
-        control.updateValueAndValidity();
-        this.removeCustomValidators(field.controlType, control);
-      }
+  isGroupInvalid(group: any): boolean {
+    return group.controls.some((controlItem: any) => {
+      const control = this.eligibilityForm.get(controlItem.controlName);
+      return control?.hasError('required') && (control.touched || control.dirty);
     });
-    const index = this.checkboxItems?.findIndex(item =>
-      item.label === key && item.isChecked === true
+  }
+
+  shouldShowControl(displayName: string, controlName: string, controlType: string): boolean {
+    const operator = this.operatorSelectionMap.get(displayName);
+
+    const group = this.groupedEligibilityDetails.find(g => g.displayName === displayName);
+    if (!group) return false;
+
+    const dependentControls = group.controls.filter((c: any) =>
+      ['TextBox', 'DateTime', 'Dropdown'].includes(c.controlType)
     );
-    this.checkboxItems[index].isChecked = false;
-  }
-
-  submitForm(isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
-    if (this.eligibilityDynamicForm.valid) {
-      this.setDataForSave(isFromCancelButton, isFromBackButton);
-    } else {
-      this.CategoryDetail.forEach(item => {
-        if (item.isChecked) {
-          if (item.controlType == this.dateTimeControlType) {
-            item.dtConfig.control.markAllAsTouched();
-          }
-          var control: FormControl = this.eligibilityDynamicForm?.get(`${item.name}_${item.controlSortOrder}`) as FormControl;
-          control.markAllAsTouched();
-        }
-      })
-    }
-  }
-
-  getControlName(field: any) {
-    return this.eligibilityDynamicForm?.get(`${field.name}_${field.controlSortOrder}`) as FormControl;
-  }
-
-  dateChange(field: CategoryDetail, value: any) {
-    var control: FormControl = this.eligibilityDynamicForm?.get(`${field.name}_${field.controlSortOrder}`) as FormControl;
-    control.setValue(value?.value);
-  }
-
-  getDtConfigTouchedValue(field: CategoryDetail): boolean {
-    const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: field.name, controlSortOrder: field.controlSortOrder, controlType: this.dateTimeControlType })[0] as CategoryDetail;
-    return filteredData?.dtConfig.control.touched;
-  }
-
-  filterByMultipleFields(array: any[], criteria: { [key: string]: any }) {
-    return array.filter(item =>
-      Object.entries(criteria).every(([key, value]) => item[key] === value)
+    const hasOperatorDropdown = group.controls.some((c: any) =>
+      c.controlType === 'DropDown' && this.isOperator(c.config?.list || [])
     );
-  }
+    const isOperatorControlled = hasOperatorDropdown && dependentControls.some((c: any) => c.controlName === controlName);
 
-  validDateValidator(control: AbstractControl): ValidationErrors | null {
-    const value = control.value;
-    if (!value) return null;
-
-    const date = new Date(value);
-    if (isNaN(date.getTime())) {
-      return { invalidDate: true };
-    }
-
-    const minDate = new Date('1753-01-01');
-    const maxDate = new Date('9999-12-31');
-
-    if (date < minDate || date > maxDate) {
-      return { invalidDate: true };
-    }
-
-    return null;
-  }
-
-  onSearch(data: any) {
-    if (!data?.data || !data.data.trim()) {
-      this.checkboxItems = [...this.originalCheckboxItems];
-    } else {
-      this.checkboxItems = this.originalCheckboxItems.filter(item =>
-        item.label.trim().toLowerCase().includes(data.data.toString().trim().toLowerCase())
-      );
-    }
-  }
-
-  setCustomLabel(name: string, controlSortOrder: string): string {
-    if (name == this.age || name == this.enrollmentDate) {
-      var controls: CategoryDetail[] = this.CategoryDetail.filter(x => x.name == name);
-      controls.sort((a, b) => Number(a.controlSortOrder) - Number(b.controlSortOrder));
-      if (controls.length === 2) {
-        if (controls[0].name == name && controls[0].controlSortOrder == controlSortOrder)
-          return `${controls[0].displayName}` + ' - From ';
-        if (controls[1].name == name && controls[1].controlSortOrder == controlSortOrder)
-          return `${controls[0].displayName}` + ' - To ';
-      }
-    } else if (name == this.birthday || name == this.lastPlayDate || name == this.tripCount) {
-      var controls: CategoryDetail[] = this.CategoryDetail.filter(x => x.name == name && x.controlType == this.dateTimeControlType);
-      controls.sort((a, b) => Number(a.controlSortOrder) - Number(b.controlSortOrder));
-      if (controls.length === 2) {
-        if (controls[0].name == name && controls[0].controlSortOrder == controlSortOrder)
-          return 'From';
-        if (controls[1].name == name && controls[1].controlSortOrder == controlSortOrder)
-          return 'To';
-      }
-
-    }
-    return '';
-  }
-
-  getControlByDisplayName(displayName: string): boolean {
-    const matchedField = this.CategoryDetail.find(field => field.displayName === displayName);
-
-    if (matchedField && matchedField.name) {
-      var data: FormControl = this.eligibilityDynamicForm.get(`${matchedField.name}_${matchedField.controlSortOrder}`) as FormControl;
-      if (data?.invalid && (matchedField.controlType == this.dateTimeControlType ? matchedField.dtConfig.control.touched : data?.touched))
-        return true;
-    }
-
-    return false;
-  }
-
-
-  getFormControlByDisplay(displayName: string): FormControl {
-    var control: FormControl = new FormControl();
-    const matchedField = this.CategoryDetail.find(field => field.displayName === displayName);
-    if (matchedField && matchedField.name)
-      return this.eligibilityDynamicForm.get(`${matchedField.name}_${matchedField.controlSortOrder}`) as FormControl;
-    return control;
-  }
-
-  applyDateRangeValidators() {
-    const dateRangeFields = [this.birthdayDisplayName, this.lastPlayDateDisplayName, this.clubEnrollmentDateDisplayName, this.tripCountDisplayName];
-
-    dateRangeFields.forEach((label) => {
-      const fields = this.CategoryDetail
-        .filter(f => f.displayName === label && f.controlType === this.dateTimeControlType);
-
-      if (fields.length === 2) {
-        const sortedFields = [...fields].sort((a, b) => +a.controlSortOrder - +b.controlSortOrder);
-        const fromKey = `${sortedFields[0].name}_${sortedFields[0].controlSortOrder}`;
-        const toKey = `${sortedFields[1].name}_${sortedFields[1].controlSortOrder}`;
-
-        this.applyFlatDateRangeValidator(fromKey, toKey);
-      }
-    });
-
-    const ageFields = this.CategoryDetail.filter(x => x.displayName == this.ageDisplayName && x.controlType == this.textControlType)
-    if (ageFields?.length == 2) {
-      const sortedFields = [...ageFields].sort((a, b) => +a.controlSortOrder - +b.controlSortOrder);
-      const fromKey = `${sortedFields[0].name}_${sortedFields[0].controlSortOrder}`;
-      const toKey = `${sortedFields[1].name}_${sortedFields[1].controlSortOrder}`;
-      this.ageRangeValidator(fromKey, toKey);
-    }
-  }
-
-  applyFlatDateRangeValidator(fromKey: string, toKey: string) {
-    this.eligibilityDynamicForm.valueChanges.subscribe(() => {
-      const fromCtrl = this.eligibilityDynamicForm.get(fromKey);
-      const toCtrl = this.eligibilityDynamicForm.get(toKey);
-
-      const fromValue = fromCtrl?.value;
-      const toValue = toCtrl?.value;
-
-      if (!fromValue || !toValue) {
-        if (fromCtrl?.errors?.['dateRangeInvalid']) {
-          const updatedFromErrors = { ...fromCtrl.errors };
-          delete updatedFromErrors['dateRangeInvalid'];
-          fromCtrl.setErrors(Object.keys(updatedFromErrors).length ? updatedFromErrors : null);
-        }
-
-        if (toCtrl?.errors?.['dateRangeInvalid']) {
-          const updatedToErrors = { ...toCtrl.errors };
-          delete updatedToErrors['dateRangeInvalid'];
-          toCtrl.setErrors(Object.keys(updatedToErrors).length ? updatedToErrors : null);
-        }
-
-        return;
-      }
-
-      const fromDate = new Date(fromValue);
-      const toDate = new Date(toValue);
-
-      if (fromDate > toDate) {
-        fromCtrl?.setErrors({ ...fromCtrl.errors, dateRangeInvalid: true });
-        toCtrl?.setErrors({ ...toCtrl.errors, dateRangeInvalid: true });
-      } else {
-        if (fromCtrl?.errors?.['dateRangeInvalid']) {
-          const updatedFromErrors = { ...fromCtrl.errors };
-          delete updatedFromErrors['dateRangeInvalid'];
-          fromCtrl.setErrors(Object.keys(updatedFromErrors).length ? updatedFromErrors : null);
-        }
-
-        if (toCtrl?.errors?.['dateRangeInvalid']) {
-          const updatedToErrors = { ...toCtrl.errors };
-          delete updatedToErrors['dateRangeInvalid'];
-          toCtrl.setErrors(Object.keys(updatedToErrors).length ? updatedToErrors : null);
-        }
-      }
-    });
-  }
-
-  onChangeDropdownValue(field: CategoryDetail, data: any): any {
-    switch (field.name) {
-      case this.birthday:
-        if (field.dropdownConfig.dropdownControl?.value == 'Select date range') {
-          this.CategoryDetail?.forEach(item => {
-            if (item.name == field.name && item.controlType == this.dateTimeControlType) {
-              item.isChecked = true;
-              const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: item.name, controlSortOrder: item.controlSortOrder, controlType: this.dateTimeControlType })[0] as CategoryDetail;
-              filteredData?.dtConfig.control.reset();
-              var control: FormControl = this.eligibilityDynamicForm?.get(`${item.name}_${item.controlSortOrder}`) as FormControl;
-              control.reset();
-              this.addCustomValidators(item.controlType, control);
-            }
-          });
-        } else {
-          this.CategoryDetail?.forEach(item => {
-            if (item.displayName == field.displayName && item.controlType == this.dateTimeControlType) {
-              item.isChecked = false;
-              const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: item.name, controlSortOrder: item.controlSortOrder, controlType: this.dateTimeControlType })[0] as CategoryDetail;
-              filteredData?.dtConfig.control.reset();
-              var control: FormControl = this.eligibilityDynamicForm?.get(`${item.name}_${item.controlSortOrder}`) as FormControl;
-              control.reset();
-              this.removeCustomValidators(item.controlType, control);
-            }
-          });
-        }
-        break;
-      case this.lastPlayDate:
-        if (field.dropdownConfig.dropdownControl?.value == 'In-between') {
-          this.CategoryDetail?.forEach(item => {
-            if (item.name == field.name && item.controlType == this.dateTimeControlType) {
-              item.isChecked = true;
-              const filteredData: CategoryDetail = this.filterByMultipleFields(this.CategoryDetail, { name: item.name, controlSortOrder: item.controlSortOrder, controlType: this.dateTimeControlType })[0] as CategoryDetail;
-              filteredData?.dtConfig.control.reset();
-              var control: FormControl = this.eligibilityDynamicForm?.get(`${item.name}_${item.controlSortOrder}`) as FormControl;
-              control.reset();
-              this.addCustomValidators(item.controlType, control);
-            }
-          });
-        } else {
-          var filteredData: CategoryDetail[] = this.CategoryDetail.filter(x => x.name == field.name && x.controlType == this.dateTimeControlType);
-          filteredData.sort((a, b) => Number(a.controlSortOrder) - Number(b.controlSortOrder));
-          if (filteredData.length === 2) {
-            filteredData[0].isChecked = true;
-            filteredData[0]?.dtConfig.control.reset();
-            var control: FormControl = this.eligibilityDynamicForm?.get(`${filteredData[0].name}_${filteredData[0].controlSortOrder}`) as FormControl;
-            control.reset();
-            this.addCustomValidators(filteredData[0].controlType, control);
-            //second field will show in case of between
-            filteredData[1].isChecked = false;
-            filteredData[1]?.dtConfig.control.reset();
-            var control: FormControl = this.eligibilityDynamicForm?.get(`${filteredData[1].name}_${filteredData[1].controlSortOrder}`) as FormControl;
-            control.reset();
-            this.removeCustomValidators(filteredData[1].controlType, control);
-          }
-        }
-        break;
-      case this.tripCount:
-        if (field.dropdownConfig.dropdownControl?.value == '=' || field.dropdownConfig.dropdownControl?.value == '<') {
-          this.updateMinValueForTripCount(1);
-        } else {
-          this.updateMinValueForTripCount(0);
-        }
-        break;
-
-    }
-  }
-
-  cancelConfirmation(value: any) {
-    switch (value?.Action) {
-      case "Yes":
-        this.router.navigate(['/rewardrulelist']);
-        break;
-      case 'Save as Draft':
-        this.submitForm(true, false);
-        break;
-    }
-  }
-
-  backConfirmation(value: any) {
-    switch (value?.Action) {
-      case 'Cancel':
-        this.savedAfterPopup.emit({ saved: false });
-        break;
-      case "Don't Save":
-        this.backEligibility.emit(false);
-        break;
-      case 'Save':
-        this.CategoryDetail.forEach(item => {
-          if (item.isChecked) {
-            if (item.controlType === this.dateTimeControlType && item.dtConfig?.control) {
-              item.dtConfig.control.markAllAsTouched();
-            }
-
-            const control = this.eligibilityDynamicForm.get(`${item.name}_${item.controlSortOrder}`) as FormControl;
-            if (control) {
-              control.markAllAsTouched();
-            }
-          }
-        });
-        if (this.eligibilityDynamicForm.invalid) {
-          this.savedAfterPopup.emit({ saved: false, isvalid: 'invalid' });
-        } else {
-          this.submitForm(false, true);
-          this.savedAfterPopup.emit({ saved: true });
-        }
-        break;
-      case '':
-        this.savedAfterPopup.emit({ saved: false });
-        break;
-    }
-  }
-
-  backFromEligibility() {
-    const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
-    if (hasUnsavedChanges || this.eligibilityDynamicForm.touched) {
-      (document.querySelector('#back-button-modal button') as HTMLElement).click();
-    } else {
-      this.backEligibility.emit();
-    }
-  }
-
-  public checkDirtyAndConfirmNavigation() {
-    const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
-    if (hasUnsavedChanges || this.eligibilityDynamicForm.touched) {
-      (document.querySelector('#back-button-modal button') as HTMLElement).click();
-      this.confirmNavigation.emit(false);
-      return false;
-    } else {
-      this.confirmNavigation.emit(true);
+    if (displayName === RewardRuleConstant.TRIPCOUNTDISPLAYNAME && controlType === 'DateTime') {
       return true;
     }
+    if (!isOperatorControlled) {
+      return true;
+    }
+    if (!operator) {
+      return false;
+    }
+    const matchingControls = dependentControls;
+
+    const sorted = matchingControls
+      .map((c: any) => {
+        const parts = c.controlName.split('_').pop()
+        const sortOrder = parts ? +parts[parts.length - 1] : NaN;
+        return {
+          controlName: c.controlName,
+          sortOrder
+        };
+      })
+      .filter((c: any) => !isNaN(c.sortOrder))
+      .sort((a: { sortOrder: number }, b: { sortOrder: number }) => a.sortOrder - b.sortOrder);
+
+    const controlParts = controlName.split('_').pop();
+    const currentSortOrder = controlParts ? +controlParts[controlParts.length - 1] : NaN;
+
+    if (isNaN(currentSortOrder) || sorted.length === 0) return true;
+
+    switch (operator.toLowerCase()) {
+      case 'in between':
+      case 'select date range':
+        return true;
+      case 'this week':
+      case 'this month':
+      case 'this day':
+        return false;
+      case '=':
+      case '>':
+      case '<':
+        return currentSortOrder === sorted[0].sortOrder;
+      default:
+        return true;
+    }
   }
 
-  private hasVisibleDirtyOrInvalidControls(): boolean {
-    return this.CategoryDetail.some(item => {
-      if (item.isChecked) {
-        let control: FormControl;
-        if (item.controlType === this.dateTimeControlType) {
-          if (item.dtConfig && item.dtConfig.control) {
-            const dtControl = item.dtConfig.control;
-            return dtControl.dirty || dtControl.invalid;
+  handleInputChange(controlName: string, event: any, dataType: string): void {
+    if (dataType === 'Int') {
+      this.enforcePositiveIntegerRule(controlName, event);
+    }
+  }
+
+  enforcePositiveIntegerRule(controlName: any, event: any): void {
+    let value = event.target.value;
+    value = value.replace(/[^0-9]/g, '');
+    const numericValue = parseInt(value, 10);
+    if (!isNaN(numericValue) && numericValue > 0 && numericValue < 1000000000) {
+      event.target.value = numericValue.toString();
+    } else {
+      event.target.value = '';
+    }
+    if (controlName && this.eligibilityForm.controls[controlName]) {
+      this.eligibilityForm.controls[controlName].setValue(event.target.value, { emitEvent: false });
+    }
+  }
+
+  hasDateInvalidError(group: any): boolean {
+    return group.controls.some((controlItem: any) => {
+      const control = this.eligibilityForm.get(controlItem.controlName);
+      return control?.hasError('dateOutOfRange');
+    });
+  }
+
+  hasMinValueError(group: any): boolean {
+    return group.controls.some((controlItem: any) => {
+      const control = this.eligibilityForm.get(controlItem.controlName);
+      return control?.hasError('minValue');
+    });
+  }
+
+  combinedFormValidator(): ValidatorFn {
+    return (formGroup: AbstractControl): ValidationErrors | null => {
+      if (this.selectedDisplayNames.size === 0) return null;
+
+      const errors: any = {};
+
+      this.selectedDisplayNames.forEach(displayName => {
+        const group = this.groupedEligibilityDetails.find(g => g.displayName === displayName);
+        if (!group) return;
+
+        const dateTimeControls = group.controls.filter((c: any) => c.controlType === 'DateTime');
+        if (dateTimeControls.length === 2) {
+          const control1 = formGroup.get(dateTimeControls[0].controlName);
+          const control2 = formGroup.get(dateTimeControls[1].controlName);
+
+          const val1 = control1?.value ? new Date(control1.value) : null;
+          const val2 = control2?.value ? new Date(control2.value) : null;
+
+          if (val1 && val2 && !isNaN(val1.getTime()) && !isNaN(val2.getTime())) {
+            if (val1 > val2) {
+              errors[`dateOrderInvalid_${displayName}`] = true;
+            }
           }
         }
-        control = this.eligibilityDynamicForm.get(`${item.name}_${item.controlSortOrder}`) as FormControl;
-        if (control) {
-          return control.dirty || control.invalid;
+
+        const textBoxControls = group.controls.filter((c: any) => c.controlType === 'TextBox');
+        if (textBoxControls.length === 2) {
+          const control1 = formGroup.get(textBoxControls[0].controlName);
+          const control2 = formGroup.get(textBoxControls[1].controlName);
+
+          const val1 = parseFloat(control1?.value);
+          const val2 = parseFloat(control2?.value);
+
+          if (!isNaN(val1) && !isNaN(val2)) {
+            if (val1 > val2) {
+              errors[`numericOrderInvalid_${displayName}`] = true;
+            }
+          }
         }
+      });
+
+      return Object.keys(errors).length > 0 ? errors : null;
+    };
+  }
+
+  buildEligibilityPayload(): string[] {
+    const eligibilityList: string[] = [];
+
+    this.groupedEligibilityDetails.forEach(group => {
+      const displayName = group.displayName;
+
+      if (!this.selectedDisplayNames.has(displayName)) return;
+
+      const nameControl = group.controls.find((ctrl: any) => ctrl.displayName === displayName);
+      const name = nameControl?.name || displayName;
+
+      const operator = this.operatorSelectionMap.get(displayName) || null;
+      const fieldName = `${name.trim().startsWith('@') ? '' : '@'}${name.replace(/\s+/g, '')}`;
+
+      const dropDownValue: string[] = [];
+      const textBoxValues: any[] = [];
+      const dateValues: string[] = [];
+      const dropdownControls = group.controls.filter((c: any) => c.controlType === 'DropDown');
+      const operatorDropdownControlNames = new Set<string>();
+      if (dropdownControls.length > 1 && operator) {
+        dropdownControls.forEach((c: any) => {
+          if (c.config?.list?.some((item: any) => item.Value?.toLowerCase() === operator.toLowerCase())) {
+            operatorDropdownControlNames.add(c.controlName);
+          }
+        });
+      }
+      if (dropdownControls.length == 1 && operator) {
+        dropdownControls.forEach((c: any) => {
+          if (c.config?.list?.some((item: DataValue) => item.UniqueID?.toLowerCase() === operator.toLowerCase())) {
+            operatorDropdownControlNames.add(c.controlName);
+          }
+        });
       }
 
-      return false;
+      group.controls.forEach((controlItem: any) => {
+        const control = this.eligibilityForm.get(controlItem.controlName);
+        const isVisible = this.shouldShowControl(displayName, controlItem.controlName, controlItem.controlType);
+
+        if (!control || !isVisible || control.value === null || control.value === '') return;
+
+        if (controlItem.controlType === 'DropDown') {
+          if (operatorDropdownControlNames.has(controlItem.controlName)) return;
+
+          if (Array.isArray(control.value)) {
+            const values = control.value
+              .map((v: any) => (typeof v === 'string' ? v : v?.Value || v?.value))
+              .filter((v: string) => v && v.trim().length > 0);
+            if (values.length > 0) {
+              dropDownValue.push(...values);
+            }
+          } else {
+            dropDownValue.push(typeof control.value === 'string'
+              ? control.value
+              : control.value?.Value || control.value?.value);
+          }
+        } else if (controlItem.controlType === 'TextBox') {
+          textBoxValues.push(control.value);
+        } else if (controlItem.controlType === 'DateTime') {
+          const dateStr = this.datePipe.transform(control.value, 'yyyy-MM-dd') ?? "";
+          dateValues.push(dateStr);
+        }
+      });
+
+      const conditions: string[] = [];
+      const addedConditions = new Set<string>();
+
+      if (operator?.toLowerCase() === 'in between' || operator?.toLowerCase() === 'select date range') {
+        if (textBoxValues.length === 2) {
+          const cond1 = `${fieldName} >= ${textBoxValues[0]}`;
+          const cond2 = `${fieldName} <= ${textBoxValues[1]}`;
+          const combinedCond = `${cond1} AND ${cond2}`;
+          if (!addedConditions.has(combinedCond)) {
+            conditions.push(combinedCond);
+            addedConditions.add(combinedCond);
+          }
+        }
+        if (dateValues.length === 2) {
+          const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
+          const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
+          const combinedCond = `${cond1} AND ${cond2}`;
+          if (!addedConditions.has(combinedCond)) {
+            conditions.push(combinedCond);
+            addedConditions.add(combinedCond);
+          }
+        }
+      } else if (operator && operator?.toLowerCase() != 'in between' && operator?.toLowerCase() != 'select date range') {
+        if (textBoxValues.length === 1) {
+          const cond = `${fieldName} ${operator} ${textBoxValues[0]}`;
+          if (!addedConditions.has(cond)) {
+            conditions.push(cond);
+            addedConditions.add(cond);
+          }
+        }
+        if (dateValues.length === 1) {
+          const cond = `${fieldName} ${operator} ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
+          if (!addedConditions.has(cond)) {
+            conditions.push(cond);
+            addedConditions.add(cond);
+          }
+        }
+        if (dateValues.length === 0) {
+          const cond = `${fieldName} = ${operator}`;
+          if (!addedConditions.has(cond)) {
+            conditions.push(cond);
+            addedConditions.add(cond);
+          }
+        }
+        if (dateValues.length === 2) {
+          const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
+          const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
+          const combinedCond = `${cond1} AND ${cond2}`;
+          if (!addedConditions.has(combinedCond)) {
+            conditions.push(combinedCond);
+            addedConditions.add(combinedCond);
+          }
+        }
+      }
+      if (!operator && textBoxValues.length === 2) {
+        const cond1 = `${fieldName} >= ${textBoxValues[0]}`;
+        const cond2 = `${fieldName} <= ${textBoxValues[1]}`;
+        const combinedCond = `${cond1} AND ${cond2}`;
+        if (!addedConditions.has(combinedCond)) {
+          conditions.push(combinedCond);
+          addedConditions.add(combinedCond);
+        }
+      }
+      if (!operator && dateValues.length === 2) {
+        const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
+        const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
+        const combinedCond = `${cond1} AND ${cond2}`;
+        if (!addedConditions.has(combinedCond)) {
+          conditions.push(combinedCond);
+          addedConditions.add(combinedCond);
+        }
+      }
+      if (!operator && dropDownValue.length > 0) {
+        const conditionParts = dropDownValue.map(v => `${fieldName} = ${v}`);
+        const eqCond = conditionParts.length > 1
+          ? `${conditionParts.join(' OR ')}`
+          : conditionParts[0];
+        if (!addedConditions.has(eqCond)) {
+          conditions.push(eqCond);
+          addedConditions.add(eqCond);
+        }
+      }
+      if (conditions.length > 0) {
+        eligibilityList.push(conditions.join(' AND '));
+      }
     });
+    return eligibilityList;
   }
 
-  cancelFromEligibility() {
-    (document.querySelector('#cancel-button-modal button') as HTMLElement).click();
-  }
-
-  setDataForSave(isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
-    this.finalSaveString = [];
-    this.groupAndSortCategoryDetails(this.CategoryDetail);
-
-    const handledFields = new Set<string>();
-
-    for (const displayName in this.groupedFields) {
-      const categoryDetails = this.groupedFields[displayName];
-
-      for (const field of categoryDetails) {
-        if (!field.isChecked || handledFields.has(field.name)) continue;
-
-        const condition = this.buildCondition(field);
-        if (condition) {
-          this.finalSaveString.push(condition);
-          handledFields.add(field.name);
-        }
-      }
-    }
-
-    this.savePlayerEligibility(this.finalSaveString, isFromCancelButton, isFromBackButton);
-    const value = this.finalSaveString.map(cond => `(${cond})`).join(` ${this.selectedRadioOption} `);
-  }
-
-  buildCondition(field: any): string {
-    const controlKey = `${field.name}_${field.controlSortOrder}`;
-    const value = this.eligibilityDynamicForm.get(controlKey)?.value;
-    if (!value) return '';
-
-    switch (field.name) {
-      case this.currentTier:
-      case this.dominantProperty:
-      case this.groupName:
-        if (Array.isArray(value) && value.length > 0) {
-          return value.map(v => `${field.name} = ${v}`).join(' OR ');
-        }
-        break;
-
-      case this.birthday: {
-        const dropdownVal = this.eligibilityDynamicForm.get(`@Birthday_2`)?.value;
-        const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@Birthday_3`)?.value, 'YYYY-MM-dd');
-        const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@Birthday_4`)?.value, 'YYYY-MM-dd');
-
-        if (dropdownVal === 'Select date range' && from && to) {
-          return `${this.birthday} > ${from} AND ${this.birthday} < ${to}`;
-        } else if (dropdownVal) {
-          return `${this.birthday} = ${dropdownVal}`;
-        }
-        break;
-      }
-
-      case this.lastPlayDate: {
-        const operator = this.eligibilityDynamicForm.get(`@LastPlayDate_2`)?.value;
-        const date = this.datePipe.transform(this.eligibilityDynamicForm.get(`@LastPlayDate_3`)?.value, 'YYYY-MM-dd');
-        if (operator && date) {
-          return `${this.lastPlayDate} ${operator} ${date}`;
-        }
-        break;
-      }
-
-      case this.tripCount: {
-        const operator = this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_2`)?.value;
-        const textValue = this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_3`)?.value;
-        const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_4`)?.value, 'YYYY-MM-dd');
-        const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@fn_NumberOfTrips_5`)?.value, 'YYYY-MM-dd');
-        if (from && to && operator && textValue) {
-          return `${this.tripCount} > ${from} AND ${this.tripCount} < ${to} AND ${this.tripCount} ${operator} ${textValue}`;
-        }
-        break;
-      }
-
-      case this.enrollmentDate: {
-        const from = this.datePipe.transform(this.eligibilityDynamicForm.get(`@EnrollmentDate_2`)?.value, 'YYYY-MM-dd');
-        const to = this.datePipe.transform(this.eligibilityDynamicForm.get(`@EnrollmentDate_3`)?.value, 'YYYY-MM-dd');
-        if (from && to) {
-          return `${this.enrollmentDate} > ${from} AND ${this.enrollmentDate} < ${to}`;
-        }
-        break;
-      }
-
-      case this.age: {
-        const from = this.eligibilityDynamicForm.get(`@Age_2`)?.value;
-        const to = this.eligibilityDynamicForm.get(`@Age_3`)?.value;
-        if (from && to) {
-          return `${this.age} > ${from} AND ${this.age} < ${to}`;
-        }
-        break;
-      }
-
-      default:
-        return `${field.name} = ${value}`;
-    }
-
-    return '';
-  }
-
-  isGroupRequiredInvalid(groupKeys: string[]): boolean {
-    return groupKeys.some(key => {
-      const control = this.eligibilityDynamicForm.get(key);
-      const lastUnderscoreIndex = key.lastIndexOf("_");
-      const fieldName = key.substring(0, lastUnderscoreIndex);
-      const sortOrder = key.substring(lastUnderscoreIndex + 1);
-      const matchedField = this.CategoryDetail.find(field => field.name === fieldName && field.controlSortOrder == sortOrder) ?? {} as CategoryDetail;
-
-      const isTouched = matchedField.controlType === this.dateTimeControlType
-        ? this.getDtConfigTouchedValue(matchedField)
-        : control?.touched;
-
-      return control && isTouched && control.hasError('required');
-    });
-  }
-
-  isGroupInvalidDate(groupKeys: string[]): boolean {
-    return groupKeys.some(key => {
-      const control = this.eligibilityDynamicForm.get(key);
-      const lastUnderscoreIndex = key.lastIndexOf("_");
-      const fieldName = key.substring(0, lastUnderscoreIndex);
-      const sortOrder = key.substring(lastUnderscoreIndex + 1);
-      const matchedField = this.CategoryDetail.find(field => field.name === fieldName && field.controlSortOrder == sortOrder) ?? {} as CategoryDetail;
-
-      const isTouched = matchedField.controlType === this.dateTimeControlType
-        ? this.getDtConfigTouchedValue(matchedField)
-        : control?.touched;
-
-      return control && isTouched && !control.hasError('required') && control.hasError('invalidDate');
-    });
-  }
-
-  isAgeMinimum(groupKeys: string[]): boolean {
-    return groupKeys.some(key => {
-      const control = this.eligibilityDynamicForm.get(key);
-      const lastUnderscoreIndex = key.lastIndexOf("_");
-      const fieldName = key.substring(0, lastUnderscoreIndex);
-      const sortOrder = key.substring(lastUnderscoreIndex + 1);
-      const matchedField = this.CategoryDetail.find(field => field.name === fieldName && field.controlSortOrder == sortOrder) ?? {} as CategoryDetail;
-
-      const isTouched = control?.touched;
-
-      return control && isTouched && !control.hasError('required') && control.hasError('minValue');
-    });
-  }
-
-  isMinimumNumericValue(groupKeys: string[]): boolean {
-    return groupKeys.some(key => {
-      const control = this.eligibilityDynamicForm.get(key);
-      const lastUnderscoreIndex = key.lastIndexOf("_");
-      const fieldName = key.substring(0, lastUnderscoreIndex);
-      const sortOrder = key.substring(lastUnderscoreIndex + 1);
-      const matchedField = this.CategoryDetail.find(field => field.name === fieldName && field.controlSortOrder == sortOrder) ?? {} as CategoryDetail;
-
-      const isTouched = control?.touched;
-
-      return control && isTouched && !control.hasError('required') && control.hasError('minValue');
-    });
-  }
-
-  getControlGroupKeys(baseName: string): string[] {
-    const matchedField = this.CategoryDetail.find(field => field.displayName === baseName) ?? {} as CategoryDetail;
-    const keys = Object.keys(this.eligibilityDynamicForm.controls).filter(key => key.startsWith(matchedField?.name ?? ""));
-    return keys;
-  }
-
-  savePlayerEligibility(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
+  SavePlayerEligibility(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
     var rewardRuleObj: RewardRule = {} as RewardRule;
     rewardRuleObj = this.rewardRuleData;
-    var playerEligibilityObj: PlayerEligibility = {} as PlayerEligibility;
-    playerEligibilityObj.meetsAllConditions = this.selectedRadioOption == 'AND' ? true : false;
-    playerEligibilityObj.playerEligibilityCriterias = data;
-    rewardRuleObj.playerEligibility = playerEligibilityObj;
+    var eligibilityObj: PlayerEligibility = {} as PlayerEligibility;
+    eligibilityObj.meetsAllConditions = this.selectedRadioOption == 'AND' ? true : false;
+    eligibilityObj.playerEligibilityCriterias = data;
+    rewardRuleObj.playerEligibility = eligibilityObj;
     rewardRuleObj.reward = {} as Reward;
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
@@ -930,9 +850,9 @@ export class RewardRuleEligibilityComponent {
       })
     ).subscribe({
       next: (res: RewardRuleResponse) => {
-        this.eligibilityDynamicForm.markAsPristine();
-        this.eligibilityDynamicForm.markAsUntouched();
-        this.eligibilityDynamicForm.updateValueAndValidity();
+        this.eligibilityForm.markAsPristine();
+        this.eligibilityForm.markAsUntouched();
+        this.eligibilityForm.updateValueAndValidity();
         if (isFromCancelButton)
           this.router.navigate(['/rewardrulelist']);
         else if (isFromBackButton)
@@ -954,86 +874,96 @@ export class RewardRuleEligibilityComponent {
     });
   }
 
-  ageRangeValidator(fromKey: string, toKey: string) {
-    this.eligibilityDynamicForm.valueChanges.subscribe(() => {
-      const fromCtrl = this.eligibilityDynamicForm.get(fromKey);
-      const toCtrl = this.eligibilityDynamicForm.get(toKey);
-      const min = fromCtrl?.value;
-      const max = toCtrl?.value;
-      if (!min || !max) {
-        if (fromCtrl?.errors?.['minGreaterThanMax']) {
-          const updatedFromErrors = { ...fromCtrl.errors };
-          delete updatedFromErrors['minGreaterThanMax'];
-          fromCtrl.setErrors(Object.keys(updatedFromErrors).length ? updatedFromErrors : null);
-        }
+  submitEligibilityForm(isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
+    if (this.eligibilityForm.valid) {
+      var data: string[];
+      data = this.buildEligibilityPayload();
+      this.SavePlayerEligibility(data, isFromCancelButton, isFromBackButton);
+    } else {
+      this.selectedDisplayNames.forEach(displayName => {
+        const group = this.groupedEligibilityDetails.find(g => g.displayName === displayName);
+        if (!group) return;
 
-        if (toCtrl?.errors?.['minGreaterThanMax']) {
-          const updatedToErrors = { ...toCtrl.errors };
-          delete updatedToErrors['minGreaterThanMax'];
-          toCtrl.setErrors(Object.keys(updatedToErrors).length ? updatedToErrors : null);
-        }
-        return;
-      }
+        group.controls.forEach((controlItem: any) => {
+          const control = this.eligibilityForm.get(controlItem.controlName);
+          const isVisible = this.shouldShowControl(displayName, controlItem.controlName, controlItem.controlType);
 
+          if (control && isVisible) {
+            control.markAsTouched();
+            control.updateValueAndValidity();
+          }
+        });
+      });
 
-      if (min > max) {
-        fromCtrl?.setErrors({ ...fromCtrl.errors, minGreaterThanMax: true });
-        toCtrl?.setErrors({ ...toCtrl.errors, minGreaterThanMax: true });
-      } else {
-        if (fromCtrl?.errors?.['minGreaterThanMax']) {
-          const updatedFromErrors = { ...fromCtrl.errors };
-          delete updatedFromErrors['minGreaterThanMax'];
-          fromCtrl.setErrors(Object.keys(updatedFromErrors).length ? updatedFromErrors : null);
-        }
-
-        if (toCtrl?.errors?.['minGreaterThanMax']) {
-          const updatedToErrors = { ...toCtrl.errors };
-          delete updatedToErrors['minGreaterThanMax'];
-          toCtrl.setErrors(Object.keys(updatedToErrors).length ? updatedToErrors : null);
-        }
-      }
-    })
+      this.eligibilityForm.updateValueAndValidity();
+    }
   }
 
-  onInput(field: CategoryDetail, event: any) {
-    const input = event.target;
-    let value = input.value;
 
-    value = value.replace(/\D/g, '');
-
-    if (value.length > 3) {
-      value = value.slice(0, 3);
+  backFromEligibility() {
+    if (this.eligibilityForm.dirty && this.eligibilityForm.touched) {
+      (document.querySelector('#eligibility-back-button-modal button') as HTMLElement).click();
+    } else {
+      this.backEligibility.emit();
     }
-
-    const numValue = Number(value);
-    if (numValue > 999) {
-      value = '999';
-    }
-
-    input.value = value;
-
-    var control: FormControl = this.eligibilityDynamicForm?.get(`${field.name}_${field.controlSortOrder}`) as FormControl;
-    control.setValue(input.value, {
-      emitEvent: false,
-      emitModelToViewChange: false
-    });
   }
 
-  updateMinValueForTripCount(newMin: number) {
-    var categoryItems: CategoryDetail[] = this.CategoryDetail.filter(item => item.displayName == this.tripCountDisplayName);
-    this.minimumNumericValue = newMin;
-    categoryItems.forEach(x => {
-      if (x.controlType == this.textControlType) {
-        var control: FormControl = this.eligibilityDynamicForm?.get(`${x.name}_${x.controlSortOrder}`) as FormControl;
-        control.clearValidators();
-        this.addCustomValidators(x.controlType, control);
-        const existingValidators = control.validator ? [control.validator] : [];
-        control.setValidators([
-          ...existingValidators,
-          this.minValueValidator(this.minimumNumericValue)
-        ]);
-        control.updateValueAndValidity();
-      }
-    })
+  cancelFromEligibility() {
+    (document.querySelector('#eligibility-cancel-button-modal button') as HTMLElement).click();
+  }
+
+  cancelEligibilityConfirmation(value: any) {
+    switch (value?.Action) {
+      case "Yes":
+        this.router.navigate(['/rewardrulelist']);
+        break;
+      case 'Save as Draft':
+        this.submitEligibilityForm(true, false);
+        break;
+    }
+  }
+
+  backEligibilityConfirmation(value: any) {
+    switch (value?.Action) {
+      case 'Cancel':
+        this.savedAfterPopup.emit({ saved: false });
+        break;
+      case "Don't Save":
+        this.backEligibility.emit(false);
+        break;
+      case 'Save':
+        if (this.eligibilityForm.invalid) {
+          this.savedAfterPopup.emit({ saved: false, isvalid: 'invalid' });
+        } else {
+          this.submitEligibilityForm(false, true);
+          this.savedAfterPopup.emit({ saved: true });
+        }
+        break;
+      case '':
+        this.savedAfterPopup.emit({ saved: false });
+        break;
+    }
+  }
+
+  isPartOfInvalidRange(groupName: string, controlName: string): boolean {
+    const errorKey = 'numericOrderInvalid_' + groupName;
+    const rangeError = this.eligibilityForm?.errors?.[errorKey];
+    if (!rangeError) return false;
+
+    const group = this.groupedEligibilityDetails.find(g => g.displayName === groupName);
+    if (!group) return false;
+
+    return group.controls.some((c: any) => c.controlName === controlName);
+  }
+
+  public checkDirtyAndConfirmNavigation() {
+    if (this.eligibilityForm.dirty && this.eligibilityForm.touched) {
+      (document.querySelector('#back-button-modal button') as HTMLElement).click();
+      this.confirmNavigation.emit(false);
+      return false;
+    } else {
+      this.confirmNavigation.emit(true);
+      return true;
+    }
   }
 }

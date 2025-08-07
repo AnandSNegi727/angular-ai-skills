@@ -281,7 +281,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     let maxCountPerDay: number = Number(this.rewardRuleMultiplierForm.get(RewardRuleConstant.MAXAWARDCOUNTPERDAYCONTROL)?.value);
     let rewardInstance: Reward = {} as Reward;
     rewardInstance.multiPlierReward = {} as MultiPlierReward
-    rewardInstance.multiPlierReward.multiplierPoints = Number(this.rewardRuleMultiplierForm.get(RewardRuleConstant.MULTIPLIERPOINTCONTROL)?.value);
+    rewardInstance.multiPlierReward.multiplier = Number(this.rewardRuleMultiplierForm.get(RewardRuleConstant.MULTIPLIERPOINTCONTROL)?.value);
     if (maxbaseEarning > 0) {
       rewardInstance.multiPlierReward.maxBaseEarning = maxbaseEarning;
     }
