@@ -6,6 +6,10 @@
     <link href="CSS/UploadPreview.css" rel="stylesheet" type="text/css" />
 
     <script src="JS/ajaxupload.js" type="text/javascript"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/blueimp-file-upload/10.32.0/js/vendor/jquery.ui.widget.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/blueimp-file-upload/10.32.0/js/jquery.fileupload.min.js"></script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
@@ -49,7 +53,7 @@
                                                 <asp:Image ID="imgTier" Height="100%" Width="80%" runat="server" CssClass="form-control form-control-sm" />
                                             </div>
                                         </div>
-
+                                        <input id="fileupload" type="file" name="files[]" accept=".jpg,.jpeg,.png,.gif" style="display:none;" />
                                         <div class="row form-group">
                                             <div class="col-12 col-md-12">
                                                 <button type="button" id="btnUploadImage" class="btn btn-sm btn-primary"><%= Localize("Upload") %></button>
@@ -97,27 +101,46 @@
     <asp:HiddenField ID="hidTierID" runat="server" />
     <script type="text/javascript">
 
-        new AjaxUpload('#btnUploadImage', {
-            action: 'Handlers/PreviewImage.ashx',
-            onComplete: function (file, response) {
-                $('#<%=imgTier.ClientID %>').attr('src', 'TempHostImages\\' + file);
-             },
-             onSubmit: function (file, ext) {
+        $(function () {
 
-                 var imgWidth = $('#<%=imgTier.ClientID %>').width();
-                 var imgHeight = $('#<%=imgTier.ClientID %>').height();
+            $('#btnUploadImage').on('click', function () {
+                $('#fileupload').click();
+            });
 
-                 if ((imgWidth < 120 || imgHeight < 85)) {
-                     alert('<%=Localize("ImageSizeValidation") %>');
-                     return false;
-                 }
-                 if (!(ext && /^(jpg|png|jpeg|gif)$/.test(ext))) {
-                     alert('<%=Localize("InvalidFileFormat") %>');
-                     return false;
-                 }
-             }
+            $('#fileupload').fileupload({
+                url: 'Handlers/PreviewImage.ashx', 
+                dataType: 'text',                   
+                autoUpload: false,                  
+                add: function (e, data) {
+                    const file = data.files[0];
+                    const ext = file.name.split('.').pop().toLowerCase();
+
+                    if (!/^(jpg|jpeg|png|gif)$/.test(ext)) {
+                        alert('<%=Localize("InvalidFileFormat") %>');
+                        return;
+                    }
+
+                    const img = new Image();
+                    const url = URL.createObjectURL(file);
+
+                    img.onload = function () {
+                        if (img.width < 120 || img.height < 85) {
+                            alert('<%=Localize("ImageSizeValidation") %>');
+                            URL.revokeObjectURL(url);
+                            return;
+                        }
+
+                        URL.revokeObjectURL(url);
+                        data.submit();
+                    };
+                    img.src = url;
+                },
+                done: function (e, data) {
+                const fileName = data.result || data.response().responseText;
+                $('#<%= imgTier.ClientID %>').attr('src', 'TempHostImages/' + fileName);
+                }
+            });
         });
-
 
         function SearchList() {
 
