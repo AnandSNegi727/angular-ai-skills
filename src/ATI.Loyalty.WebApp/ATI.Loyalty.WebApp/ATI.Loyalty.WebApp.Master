@@ -45,8 +45,6 @@
     <!-- jQuery -->
     <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
     <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
-    <script type="text/javascript" src="Themes/plugins/jquery/jquery.ui.widget.min.js"></script>
-    <script type="text/javascript" src="Themes/plugins/jquery/jquery.fileupload.min.js"></script>
     <!-- jQuery UI 1.11.4 -->
 
     <style type="text/css">
