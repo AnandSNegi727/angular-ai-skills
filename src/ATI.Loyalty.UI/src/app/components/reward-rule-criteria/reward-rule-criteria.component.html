@@ -125,7 +125,7 @@
                     Invalid Date.
                   </div>
                   <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && categoryForm.errors?.['dateOrderInvalid_' + group.displayName]">
-                    From Date must be less To Date.
+                    From Date must be less than To Date.
                   </div>
                   <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && categoryForm.errors?.['numericOrderInvalid_' + group.displayName]">
                     Minimum value must be less than maximum value.
