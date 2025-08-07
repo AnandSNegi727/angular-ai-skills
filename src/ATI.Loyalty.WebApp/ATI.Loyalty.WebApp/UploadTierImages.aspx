@@ -6,10 +6,10 @@
     <link href="CSS/UploadPreview.css" rel="stylesheet" type="text/css" />
 
     <script src="JS/ajaxupload.js" type="text/javascript"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/blueimp-file-upload/10.32.0/js/vendor/jquery.ui.widget.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/blueimp-file-upload/10.32.0/js/jquery.fileupload.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/jquery/jquery.ui.widget.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/jquery/jquery.fileupload.min.js"></script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
