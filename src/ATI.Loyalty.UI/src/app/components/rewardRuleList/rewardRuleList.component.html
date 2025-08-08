@@ -51,8 +51,8 @@
                      [checkboxRequired]="true" [ishighlight]="highlight" (selectAllCheckbox)="handleHeaderCheckboxEvent($event)"
                      [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" [colspanValue]="7" [isLoading]="isloadingData"
                      (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField" [defaultMinNoOfRowsNeedToHighLight]="0" [allSelected]="allSelectedheaderChkBox"
-                     [colDateTimeValue]="ruleStartDateTimeColField" [isBlueHighlightRequired]="isBlueHighlightRequired" 
-                     (UpdateStatus)="updateRuleStatus($event)" [isInterdeterminateRequired]="false" [noDataFoundMessage]="blankmessage"
+                     [colDateTimeValue]="ruleStartDateTimeColField" [isBlueHighlightRequired]="isBlueHighlightRequired"
+                     (UpdateStatus)="updateRuleStatus($event)" (handleLinkOpen)="openSummary($event)" [isInterdeterminateRequired]="false" [noDataFoundMessage]="blankmessage"
                      (toggleAllCheckBox)="toggleTdSelection($event)">
     </at-custom-table>
     <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>
@@ -71,4 +71,35 @@
 
 <div *ngIf="!isViewRewardRulePermission">
   <app-permissiondenied></app-permissiondenied>
+</div>
+
+<div class="overlay" [class.show]="isPanelOpen"></div>
+<div class="side-panel" [class.open]="isPanelOpen">
+  <div class="panel-header">
+    <span class="panel-title">{{ selectedItem?.ruleName }}</span>
+    <button class="sidepanel-close-btn" (click)="closePanel()"> <img src="assets/side-panel-close.svg" /></button>
+  </div>
+  <div class="panel-content">
+    <app-summary-screen *ngIf="isPanelOpen" [rewardRuleData]="rewardRuleDetail"></app-summary-screen>
+  </div>
+  <div id="tertiary-btn" style="display:flex;float:right;padding-right:12px;margin-top:-20px">
+    <at-button type="tertiary"
+               ariaLabel="Default Button"
+               color="undefined"
+               size="medium"
+               [isDisabled]="false"
+               [isDanger]="false">
+      <mat-icon svgIcon="at-copy"></mat-icon>
+      <span>Copy</span>
+    </at-button>
+    <at-button type="tertiary"
+               ariaLabel="Default Button"
+               color="undefined"
+               size="medium"
+               [isDisabled]="false"
+               [isDanger]="false">
+      <mat-icon svgIcon="at-edit"></mat-icon>
+      <span>Edit</span>
+    </at-button>
+  </div>
 </div>

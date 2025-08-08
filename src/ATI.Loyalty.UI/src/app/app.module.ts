@@ -79,6 +79,7 @@ import { MultiplierscreenComponent } from './components/multiplierscreen/multipl
 import { RewardrulepreviewComponent } from './components/rewardrulepreview/rewardrulepreview.component';
 import { RewardRuleCriteriaComponent } from './components/reward-rule-criteria/reward-rule-criteria.component';
 import { BucketearningComponent } from './components/bucketearning/bucketearning.component';
+import { SummaryScreenComponent } from './components/summary-screen/summary-screen.component';
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
 }
@@ -103,7 +104,8 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     MultiplierscreenComponent,
     RewardrulepreviewComponent,
     RewardRuleCriteriaComponent,
-    BucketearningComponent
+    BucketearningComponent,
+    SummaryScreenComponent
   ],
   imports: [CommonModule,
     ATPaginationModule,
