@@ -1025,6 +1025,8 @@
     <Content Include="Scripts\webapp.issue-comp.js" />
     <Content Include="SearchMasterEvent.aspx" />
     <Content Include="SecondaryInformationPopup.aspx" />
+    <Content Include="Themes\plugins\jquery\jquery.fileupload.min.js" />
+    <Content Include="Themes\plugins\jquery\jquery.ui.widget.min.js" />
     <Content Include="TransactionArchiving.aspx" />
     <Content Include="UserControls\App_LocalResources\uc_TripSummaryView.ascx.resx">
       <SubType>Designer</SubType>
