@@ -5,7 +5,7 @@ import { ISearchBarConfig, ISearchBarEvent } from '@aristocrat/components/atoms/
 import { AuthService } from '@aristocrat/components/auth';
 import { RewardRuleHelper } from 'src/app/helpers/RewardRuleHelper';
 import { Configuiconstant } from 'src/app/shared/constants/Configuiconstant';
-import { RewardRuleListRight, RewardRuleListSearchFilter } from '../../models/rewardrule';
+import { RewardRule, RewardRuleListRight, RewardRuleListSearchFilter } from '../../models/rewardrule';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { environment } from '../../../environments/environment';
 import { DatePipe } from '@angular/common';
@@ -26,6 +26,10 @@ import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant'
   encapsulation: ViewEncapsulation.None
 })
 export class RewardRuleListComponent implements OnInit {
+  selectedItem: any = null;
+  rewardRuleDetail: RewardRule;
+  errorMessageToast: string = '#error-previewrewardrule-snackbar-wrapper button';
+  isPanelOpen = false;
   finalDataToSave: any[];
   allSelectedheaderChkBox: boolean;
   blankmessage: string = RewardRuleConstant.LOADINGMESSAGE
@@ -61,7 +65,7 @@ export class RewardRuleListComponent implements OnInit {
   ruleStatusColField: string = RewardRuleConstant.RULESTATUSCOLFIELD;
   ruleStartDateTimeColField: string = RewardRuleConstant.RULESTARTDATETIMECOLFIELD;
   columnDefinition: ColumnDefinition[] = [
-    { field: "ruleName", header: "Name", type: "text", width: "30%" },
+    { field: "ruleName", header: "Name", type: "link", width: "30%" },
     { field: "ruleStatus", header: "Status", type: "label", width: "10%" },
     { field: "startDateTime", header: "Start Date/Time", type: "text", width: "15%" },
     { field: "endDateTime", header: "End Date/Time", type: "text", width: "15%" },
@@ -594,6 +598,37 @@ export class RewardRuleListComponent implements OnInit {
       this.isBulkActionDisable = true;
     }
   }
+
+  openSummary(ruleDetail: any) {
+    if (ruleDetail?.currentrowvalue?.ruleId > 0) {
+      this.selectedItem = ruleDetail?.currentrowvalue;
+      this.getRewardRuleData(ruleDetail?.currentrowvalue?.ruleId);
+    }
+  }
+
+  closePanel() {
+    this.isPanelOpen = false;
+    this.selectedItem = null;
+  }
+
+  getRewardRuleData(ruleId: number) {
+    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleId}`;
+    this.rewardRuleService.getRewardRuleById(urlname).subscribe({
+      next: (response: any) => {
+        let responseData = response.result.single;
+        this.rewardRuleDetail = responseData;
+        this.isPanelOpen = true;
+      },
+      error: (err: any) => {
+        if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+          this.authService.signout();
+        }
+        this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+        (document.querySelector(this.errorMessageToast) as HTMLElement).click();
+      }
+    });
+  }
+
   unAuthorizedPopUpClose() {
     this.authService.signout()
   }

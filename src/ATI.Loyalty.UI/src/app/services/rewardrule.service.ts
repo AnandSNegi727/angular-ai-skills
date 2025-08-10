@@ -41,6 +41,10 @@ export class RewardruleService {
     return this.httpClient.post<RewardRuleResponse>(`${apiurl}`, rewardRuleObj);
   }
 
+  getRewardRuleById(apiurl: string): Observable<RewardRuleResponse> {
+    return this.httpClient.get<RewardRuleResponse>(`${apiurl}`);
+  }
+
   UpdateRewardRuleStatus(apiurl: string, rewardRuleObj: any[]): Observable<any[]>
   { 
     return this.httpClient.patch<any[]>(`${apiurl}`, rewardRuleObj);

@@ -37,7 +37,7 @@ export interface RewardRuleListRight {
   properties: string[];
   propertyNames: string;
   state:string;
-  label:string
+  label: string;
 }
 
 export interface PropertiesResult {
