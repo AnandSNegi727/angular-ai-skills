@@ -234,7 +234,8 @@ export class BucketearningComponent {
                    this.variableKeyValues[element.name] = element.excludedAttributes
                    this.variableKeyValuesnew[element.name] = [element.displayName, element.excludedAttributes];
                  });
-                 this.originalVariableData = this.varaibleConfig.list ?? [];
+                 this.originalVariableData = this.varaibleConfig.list ?? [];              
+
                }
                this.showLoader = false;
              }
@@ -875,6 +876,15 @@ export class BucketearningComponent {
                 if (multiplierReward.isPendingEarning) {
                   this.pendingHourConfig.control?.setValue(multiplierReward.pendingHours)
                   this.isPending = multiplierReward.isPendingEarning
+                }
+                 this.showwxclude=false;
+                if (this.editResponseData.reward.bucketEarningReward.excluding != null && this.editResponseData.reward.bucketEarningReward.excluding != undefined) {
+                    this.showwxclude=true;
+                    let d1:any[]=[]
+                     this.editResponseData.reward.bucketEarningReward.excluding.split(',').forEach(x=>{
+                        d1.push(x.trim())
+                     })
+                    this.excludeConfig.dropdownControl?.setValue(d1)
                 }
               }
               this.isbaserule = multiplierReward.isBaseRule;

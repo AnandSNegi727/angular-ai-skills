@@ -84,7 +84,7 @@ export class RewardrulepreviewComponent implements OnInit {
               this.editResponseData = getallResponse.result.single;
               this.editResponseData.ruleStatus = ruleDetails.ruleStatus
 
-              if (this.editResponseData.reward.rewardType == 'Buket Earning') {
+              if (this.editResponseData.reward.rewardType == RewardRuleConstant.BUCKETEARNING) {
 
                 if (this.editResponseData.reward.bucketEarningReward.accountName != null && this.editResponseData.reward.bucketEarningReward.accountName != undefined) {
 

@@ -240,6 +240,8 @@ export class SummaryScreenComponent {
                   }
                 }
                 this.rewardRuleData.reward.bucketEarningReward.varibaleDisplayName = this.rewardruleHelper.formatTags(this.rewardRuleData.reward.bucketEarningReward.variableName)
+                if (this.rewardRuleData.reward.bucketEarningReward.excluding != null)
+                  this.rewardRuleData.reward.bucketEarningReward.excludeDisplayNameList = this.rewardruleHelper.formatTags(this.rewardRuleData.reward.bucketEarningReward.excluding).split(',');
                 let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(this.rewardRuleData);
                 this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
               }

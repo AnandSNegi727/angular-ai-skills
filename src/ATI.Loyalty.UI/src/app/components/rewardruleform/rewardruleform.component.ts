@@ -1012,6 +1012,8 @@ export class RewardruleformComponent implements OnInit {
           if (getallResponse.result.single != undefined) {
             this.editResponseData = getallResponse.result.single;            
             this.editResponseData.ruleStatus = ruleDetails.ruleStatus;
+            console.log(this.editResponseData)
+
             if (this.overviewCancelPopupModelConfig.buttons != undefined) {
               this.overviewCancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
               this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
