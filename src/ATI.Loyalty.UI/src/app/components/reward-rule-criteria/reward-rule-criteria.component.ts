@@ -16,6 +16,7 @@ import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog'
 import { DatePipe } from '@angular/common';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
+import { ExternalService } from 'src/app/services/external.service';
 
 @Component({
   selector: 'app-reward-rule-criteria',
@@ -30,6 +31,7 @@ export class RewardRuleCriteriaComponent {
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   @Output() backCriteria = new EventEmitter<boolean>();
   ControlsResult: ControlsSingle[];
+  editResponseData:RewardRule;
   operatorValues: DataValue[] = [
     { UniqueID: "=", Value: "equals to" },
     { UniqueID: ">", Value: "greater than" },
@@ -67,7 +69,7 @@ export class RewardRuleCriteriaComponent {
     iconTitle: "",
     iconLink: ""
   }
-  categoriesWithUniqueDisplayNames: { category: IAccordionPanelData; uniqueDisplayNames: { label: string, isChecked: boolean }[] }[] = [];
+  categoriesWithUniqueDisplayNames: { category: IAccordionPanelData;config:any; uniqueDisplayNames: { label: string, isChecked: boolean }[] }[] = [];
   filteredCategories: typeof this.categoriesWithUniqueDisplayNames = [];
   singleDisplayCategories: string[] = [];
   categoryForm: FormGroup = new FormGroup({});
@@ -140,7 +142,8 @@ export class RewardRuleCriteriaComponent {
     popUpType: "Message"
   }
   dropdownOriginalLists: { [controlName: string]: any[] } = {};
-  constructor(public rewardruleHelper: RewardRuleHelper, private datePipe: DatePipe, private router: Router, private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService) {
+  constructor(public rewardruleHelper: RewardRuleHelper, private datePipe: DatePipe, private router: Router, private rewardRuleService: RewardruleService, 
+    public authService: AuthService,private externalService: ExternalService) {
   }
 
   ngOnInit() {
@@ -336,7 +339,8 @@ export class RewardRuleCriteriaComponent {
 
           if (control) {
             if (willBeVisible) {
-              control.reset();
+              if (!this.rewardRuleService.isEditOrCopyModeEnable())
+                control.reset();
               control.clearValidators();
               control.setErrors(null);
 
@@ -353,7 +357,8 @@ export class RewardRuleCriteriaComponent {
 
               control.updateValueAndValidity();
             } else {
-              control.reset();
+              if (!this.rewardRuleService.isEditOrCopyModeEnable())
+                control.reset();
               control.clearValidators();
               control.setErrors(null);
               control.updateValueAndValidity();
@@ -399,11 +404,14 @@ export class RewardRuleCriteriaComponent {
             })
             this.categoriesWithUniqueDisplayNames.push({
               category: { id: 1, title: category.category },
+               config:this.setConfigDynamic(),
               uniqueDisplayNames
             });
           }
         });
         this.filteredCategories = this.categoriesWithUniqueDisplayNames;
+        if (this.rewardRuleService.isEditOrCopyModeEnable())
+          this.editModeProcessInCriteriaForm();
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
@@ -521,6 +529,7 @@ export class RewardRuleCriteriaComponent {
         )
         .map(category => ({
           category: category.category,
+          config:this.setConfigDynamic(),
           uniqueDisplayNames: category.uniqueDisplayNames.filter(dn =>
             dn.label.toLowerCase().includes(data.data.toString().trim().toLowerCase())
           )
@@ -864,13 +873,33 @@ export class RewardRuleCriteriaComponent {
 
   SavePlayerCriteria(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
     var rewardRuleObj: RewardRule = {} as RewardRule;
+     if (this.rewardRuleData.ruleId === undefined) {
+      this.rewardRuleData.activationSchedule = this.editResponseData.activationSchedule
+      this.rewardRuleData.properties = this.editResponseData.properties[0].split(',')
+      this.rewardRuleData.ruleName = this.editResponseData.ruleName
+      this.rewardRuleData.ruleId = this.editResponseData.ruleId
+      this.rewardRuleData.rewardRuleRestrictions = this.editResponseData.rewardRuleRestrictions
+      this.rewardRuleData.rewardRuleStartDateTime = this.editResponseData.rewardRuleStartDateTime
+      this.rewardRuleData.rewardRuleEndDateTime = this.editResponseData.rewardRuleEndDateTime
+      this.rewardRuleData.playerEligibility=this.editResponseData.playerEligibility
+    }
     rewardRuleObj = this.rewardRuleData;
     var crietriaObj: Criteria = {} as Criteria;
     crietriaObj.meetsAllConditions = this.selectedRadioOption == 'AND' ? true : false;
     crietriaObj.ruleCriterias = data;
     rewardRuleObj.criteria = crietriaObj;
-    rewardRuleObj.reward = {} as Reward;
-    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
+    if (!this.rewardRuleService.isEditOrCopyModeEnable()) {
+      rewardRuleObj.reward = {} as Reward;
+    }
+    else {
+      rewardRuleObj.reward = this.editResponseData.reward;
+        rewardRuleObj.extensions = [
+          { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+          { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+          { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
+        ]
+    }
+    let urlname: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
       catchError((error) => {
         return throwError(() => error);
@@ -984,7 +1013,7 @@ export class RewardRuleCriteriaComponent {
       case "Yes":
         this.router.navigate(['/rewardrulelist']);
         break;
-      case 'Save as Draft':
+      case this.cancelButtonPopUpLabel == undefined ? 'Save as Draft' : this.cancelButtonPopUpLabel:
         this.submitCriteriaForm(true, false);
         break;
     }
@@ -1046,4 +1075,154 @@ export class RewardRuleCriteriaComponent {
     }
     this.categoryForm.updateValueAndValidity();
   }
+  setConfigDynamic(): any {
+    let panelConfig: IAccordionPanelConfig = {
+      disabled: false,
+      defaultExpand: false,
+      hideToggle: false,
+      togglePosition: "after",
+      type: "simple",
+      seperator: false,
+      fontSize: "16",
+      font: "semibold",
+      height: "20",
+      showIcon: false,
+      expandStateBackgroundColor: "#ffffff",
+      collapseStateBackgroundColor: "#ffffff",
+      icon1: "at-expand",
+      icon2: "at-copy",
+      iconTitle: "",
+      iconLink: ""
+    }
+    return panelConfig;
+  }
+  getCategoryTitlesByLabel(dataArray: typeof this.categoriesWithUniqueDisplayNames, labelToFind: string) {
+    return dataArray
+      .filter(item =>
+        item.uniqueDisplayNames.some(display => display.label === labelToFind)
+      )
+      .map(item => item);
+  }  
+  cancelButtonPopUpLabel:string|undefined=undefined;
+  editModeProcessInCriteriaForm() {
+    try {
+      let ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+      let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`; 
+      this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl).subscribe({
+        next: (response: any) => {
+          let getallResponse = response;
+          if (getallResponse.result.single != undefined) {
+            this.editResponseData = getallResponse.result.single;
+            this.editResponseData.ruleStatus = ruleDetails.ruleStatus;
+            let outputCriteria = this.editResponseData.criteria;//Actual          
+
+            if (this.criteriaCancelPopupModelConfig.buttons != undefined) {
+              this.criteriaCancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+              this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+            }
+
+            const allCategoryDetails = this.ControlsResult.flatMap(item => item.categoryDetails);
+            const d123: any[] = this.groupedCategoryDetails.map(x => x.controls)
+
+            if (outputCriteria != null && outputCriteria != undefined && outputCriteria.ruleCriterias != undefined && outputCriteria.ruleCriterias != null) {
+              outputCriteria.ruleCriterias.forEach(element => {
+                let matches: any = element.match(/@\w+/g);
+                let varaibleName = matches[0];
+                const filtered = d123.flat().filter(item => item.name === varaibleName);
+                const filteredVariable = allCategoryDetails.flat().filter(item => item.name === varaibleName)
+                filteredVariable.sort((a, b) => Number(a.controlSortOrder) - Number(b.controlSortOrder));
+                if (filteredVariable != undefined) {
+                  for (let index = 0; index < filteredVariable.length; index++) {
+                    const controlDetail = filteredVariable[index];
+                    let ctrlName: string = `${controlDetail.name + '_' + controlDetail.controlSortOrder}`
+                    const result = this.getCategoryTitlesByLabel(this.filteredCategories, controlDetail.displayName);
+                    let configitem = result[0];
+                    if (configitem != undefined) {
+                      configitem.config.defaultExpand = true;
+                      let ischk = configitem.uniqueDisplayNames.filter(x => x.label === controlDetail.displayName);
+                      ischk[0].isChecked = true;
+                    }
+                    if (element.includes('@RatingTypeID')) {
+                      this.categoryForm.get(ctrlName)?.setValue(element.split('=')[1].trim())
+                    }
+                    else if ((element.includes('>') || element.includes('<') || element.includes('=')) && !element.includes('OR') && !element.includes('AND')) {
+                      this.toggleDisplayName(controlDetail.displayName, true);
+                      let selectedValueDetail: any = { data: { value: '=' }, type: 'SELECT' }
+                      this.onOperatorChange(controlDetail.displayName, selectedValueDetail);
+                      let operatorValue: string = '';
+
+                      operatorValue = element.includes('>') ? '>' : element.includes('<') ? '<' : element.includes('=') ? '=' : '';
+                      if (controlDetail.controlType === 'DropDown' && controlDetail.datatype == null) {
+                        let conditionExist: boolean | undefined = controlDetail.dataValue?.some(x => x.UniqueID === operatorValue);
+                        if (conditionExist != undefined && conditionExist == true) {
+                          this.categoryForm.get(ctrlName)?.setValue(operatorValue.trim())
+                        }
+                        else {
+                          conditionExist = controlDetail.dataValue?.some(x => x.Value === element.split('=')[1].trim());
+                          if (conditionExist)
+                            this.categoryForm.get(ctrlName)?.setValue([element.split('=')[1].trim()])
+                        }
+                      }
+                      else if (controlDetail.controlType === 'TextBox') {
+                        this.categoryForm.get(ctrlName)?.setValue(element.split(operatorValue)[1].trim())
+                        break;
+                      }
+                      else if (controlDetail.controlType === 'DateTime') {
+                        this.categoryForm.get(ctrlName)?.setValue(element.split(operatorValue)[1].trim())
+                        // continue;
+                      }
+                    }
+                    else if (element.includes('AND')) {
+                      this.toggleDisplayName(controlDetail.displayName, true);
+                      if (controlDetail.controlType === 'DropDown') {
+                        let selectedValueDetail: any = { data: { value: 'In between' }, type: 'SELECT' }
+                        this.onOperatorChange(controlDetail.displayName, selectedValueDetail);
+                        this.categoryForm.get(ctrlName)?.setValue('In between')
+                      }
+                      else if (controlDetail.controlType === 'TextBox' || controlDetail.controlType === 'DateTime') {
+                        let criteriaWithAnd: any[] = element.split('AND')
+
+                        if (controlDetail.controlSortOrder == "3" && (this.categoryForm.get(ctrlName)?.value == undefined || this.categoryForm.get(ctrlName)?.value == null)) {
+                          this.categoryForm.get(ctrlName)?.setValue(criteriaWithAnd[0].trim().split('>=')[1].trim())
+                        }
+                        if (controlDetail.controlSortOrder == "4" && (this.categoryForm.get(ctrlName)?.value == undefined || this.categoryForm.get(ctrlName)?.value == null)) {
+                          this.categoryForm.get(ctrlName)?.setValue(criteriaWithAnd[1].trim().split('<=')[1].trim())
+                        }
+
+                      }
+                    }
+                    else if (element.includes('OR')) {
+                      this.toggleDisplayName(controlDetail.displayName, true);
+                      let criteriaWithOR: any[] = element.split('OR');
+                      let dataDetails: any[] = [];
+                      criteriaWithOR.forEach(x => {
+                        let input = x.split('=')[1].replace(/["\\]/g, '').trim();
+                        dataDetails.push(input)
+                      })
+                      this.categoryForm.get(ctrlName)?.setValue(dataDetails);
+                    }
+                  }
+                }
+              });
+            }
+            this.categoryForm.markAsPristine();
+            this.categoryForm.markAsUntouched();
+            this.categoryForm.updateValueAndValidity();
+
+          }
+        },
+        error: (err: any) => {
+          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+            this.authService.signout();
+          }
+        }
+      });
+
+    } catch (error) {
+      this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+      (document.querySelector('#error-criteria-snackbar-wrapper button') as HTMLElement).click();
+    }
+
+  }
+  
 }

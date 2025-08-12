@@ -87,6 +87,7 @@
                ariaLabel="Default Button"
                color="undefined"
                size="medium"
+               (handleClick)="copyRule()"
                [isDisabled]="false"
                [isDanger]="false">
       <mat-icon svgIcon="at-copy"></mat-icon>
@@ -96,6 +97,7 @@
                ariaLabel="Default Button"
                color="undefined"
                size="medium"
+              (handleClick)="editRule()"
                [isDisabled]="false"
                [isDanger]="false">
       <mat-icon svgIcon="at-edit"></mat-icon>

@@ -1,5 +1,6 @@
 <div class="overview-page-container" *ngIf="isBuildRewardRulePermission">
   <h3 class="section-title">Overview & Schedule</h3>
+
   <form [formGroup]="rewardRuleOverviewForm">
 
     <div class="overview-container">
@@ -135,7 +136,7 @@
         <div class="row">
           <div class="column">
             <div style="display:flex">
-              <at-checkbox [disabled]="activationSchedule.errors?.['noDayActive']" [label]="restrictLabel" [indeterminate]="false" (checkboxChange)="addBlackoutDays($event)"></at-checkbox>
+              <at-checkbox [disabled]="activationSchedule.errors?.['noDayActive']" [checked]="restrictionchecked" [label]="restrictLabel" [indeterminate]="false" (checkboxChange)="addBlackoutDays($event)"></at-checkbox>
               <span *ngIf="isAddRestriction" class="info-icon restriction-tooltip-wrapper" data-tooltip="Dates falling out of selected active days and rule period will be greyed out.">
                 <span style="margin-top: 15px; font-size: 16px;" class="material-icons">info</span>
               </span>

@@ -173,8 +173,8 @@
       (handleClick)="cancelFromPreviewRewardRule()">Cancel</at-button>
 
     <at-button type="primary" class="outline-cancel-button" size="medium" [isDisabled]="disabledsubmitaction"
-      (handleClick)="updatePlayerStatusInPreview('draft')">Save as Draft</at-button>
+      (handleClick)="updatePlayerStatusInPreview(defaultDraftButtonText)">{{defaultDraftButtonText}}</at-button>
     <at-button type="primary" class="outline-save-button" size="medium"
-      (handleClick)="updatePlayerStatusInPreview('approved')">Send for Approval</at-button>
+      (handleClick)="updatePlayerStatusInPreview(defaultApprovalText)">{{defaultApprovalText}}</at-button>
   </div>
 </div>

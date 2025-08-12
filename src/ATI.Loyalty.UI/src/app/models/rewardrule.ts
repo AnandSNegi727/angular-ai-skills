@@ -175,6 +175,8 @@ export interface RewardRule {
   criteria: Criteria;
   reward: Reward;
   extensions: Extension[];
+  ruleStatus:string;
+  RewardType:string;
 }
 
 export interface ActivationSchedule {
@@ -203,6 +205,7 @@ export interface Criteria {
 export interface Reward {
   bucketEarningReward: BucketEarningReward;
   multiPlierReward: MultiPlierReward;
+  rewardType:string;
 }
 
 export interface BucketEarningReward {
@@ -227,14 +230,14 @@ export interface MultiPlierReward {
   multiplier: number;
   maxBaseEarning: number;
   maxCountPerDay: number;
-  BaseAccountName: string;
-  TargetAccountName: string;
+  baseAccountName: string;
+  targetAccountName: string;
   defineForEachTier: boolean;
   tierMultiplierDefinitionsValue: TierMultiplierDefinitionsValue[];
 }
 
 export interface TierMultiplierDefinitionsValue {
-  TierName: string;
+  tierName: string;
   maxEarning: number;
 }
 

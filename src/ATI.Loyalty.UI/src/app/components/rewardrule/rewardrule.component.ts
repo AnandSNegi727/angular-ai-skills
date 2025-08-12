@@ -7,6 +7,7 @@ import { RewardruleformComponent } from '../rewardruleform/rewardruleform.compon
 import { RewardRuleEligibilityComponent } from '../reward-rule-eligibility/reward-rule-eligibility.component';
 import { RewardrulepreviewComponent } from '../rewardrulepreview/rewardrulepreview.component';
 import { RewardRuleCriteriaComponent } from '../reward-rule-criteria/reward-rule-criteria.component';
+import { RewardruleService } from 'src/app/services/rewardrule.service';
 @Component({
   selector: 'app-rewardrule',
   templateUrl: './rewardrule.component.html',
@@ -16,157 +17,152 @@ import { RewardRuleCriteriaComponent } from '../reward-rule-criteria/reward-rule
 export class RewardruleComponent {
 
   buildRulePermission: boolean;
-    steps = [
-    { title: 'OVERVIEW & SCHEDULE' ,componentKey : 'rewardruleoverview'},
-    { title: 'PLAYER ELIGIBILITY', componentKey:'eligibility' },
-    { title: 'CRITERIA' , componentKey:'criteria'},
-    { title: 'REWARDS',componentKey:'multiplier' },
-    { title: 'PREVIEW', componentKey:'previewrewardrule'}
+  steps = [
+    { title: 'OVERVIEW & SCHEDULE', componentKey: 'rewardruleoverview' },
+    { title: 'PLAYER ELIGIBILITY', componentKey: 'eligibility' },
+    { title: 'CRITERIA', componentKey: 'criteria' },
+    { title: 'REWARDS', componentKey: 'multiplier' },
+    { title: 'PREVIEW', componentKey: 'previewrewardrule' }
   ];
   currentStep = 0;
   clickableSteps = true;
   showSelectedStepContent = true;
   componentToShow: string = "rewardruleoverview";
-  clickedSteps : number[] = [0];
-  lastDirtyStep : number = 0;
-  completedSteps : number[]=[];
-  
-@ViewChild('overviewComp') overviewComponent: RewardruleformComponent;
-@ViewChild('eligibilityComp') eligibilityComponent: RewardRuleEligibilityComponent;
-@ViewChild('criteriaComp') criteriaComponent: RewardRuleCriteriaComponent;
-@ViewChild('multiplierComp') multiplierComponent: MultiplierscreenComponent;
-@ViewChild('previewComp') previewComponent: RewardrulepreviewComponent;
-ngAfterViewInit() {
-}
+  clickedSteps: number[] = [0];
+  lastDirtyStep: number = 0;
+  completedSteps: number[] = [];
+
+  @ViewChild('overviewComp') overviewComponent: RewardruleformComponent;
+  @ViewChild('eligibilityComp') eligibilityComponent: RewardRuleEligibilityComponent;
+  @ViewChild('criteriaComp') criteriaComponent: RewardRuleCriteriaComponent;
+  @ViewChild('multiplierComp') multiplierComponent: MultiplierscreenComponent;
+  @ViewChild('previewComp') previewComponent: RewardrulepreviewComponent;
+  ngAfterViewInit() {
+  }
 
   pendingStepIndex: number = -1;
 
   rewardRuleData: RewardRule = {} as RewardRule;
-  constructor(public rewardruleHelper: RewardRuleHelper,private cdr: ChangeDetectorRef) {
+  constructor(public rewardruleHelper: RewardRuleHelper, private cdr: ChangeDetectorRef, private rewardRuleService: RewardruleService) {
   }
 
   ngOnInit() {
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
-  }
-
-
-
-getComponentForStep(stepIndex: number): any {
-  switch (stepIndex) {
-    case 0: return this.overviewComponent;
-    case 1: return this.eligibilityComponent;
-    case 2: return this.criteriaComponent;
-    case 3: return this.multiplierComponent;
-    case 4: return this.previewComponent;
-    default: return null;
-  }
-}
-
-onStepClicked(index: number) {
-  const currentComponentRef = this.getComponentForStep(this.currentStep);
-
-  if (currentComponentRef?.checkDirtyAndConfirmNavigation) {
-    this.pendingStepIndex = index;
-    const canNavigateImmediately = currentComponentRef.checkDirtyAndConfirmNavigation();
-
-        if (canNavigateImmediately) {
-          this.navigateToStep(index);
-        }
-        else
-        {
-          this.currentStep = index
-        }
+    if (this.rewardRuleService.isEditOrCopyModeEnable()) {
+      this.completedSteps = [0, 1, 2, 3, 4]
     }
-    else 
-    {
+  }
+
+
+
+  getComponentForStep(stepIndex: number): any {
+    switch (stepIndex) {
+      case 0: return this.overviewComponent;
+      case 1: return this.eligibilityComponent;
+      case 2: return this.criteriaComponent;
+      case 3: return this.multiplierComponent;
+      case 4: return this.previewComponent;
+      default: return null;
+    }
+  }
+
+  onStepClicked(index: number) {
+    const currentComponentRef = this.getComponentForStep(this.currentStep);
+
+    if (currentComponentRef?.checkDirtyAndConfirmNavigation) {
+      this.pendingStepIndex = index;
+      const canNavigateImmediately = currentComponentRef.checkDirtyAndConfirmNavigation();
+
+      if (canNavigateImmediately) {
+        this.navigateToStep(index);
+      }
+      else {
+        this.currentStep = index
+      }
+    }
+    else {
       this.navigateToStep(index);
     }
-}
+  }
 
 
-onChildSavedAfterPopup(componentName: string, event: { saved: boolean, isvalid?: string }) {
-  const stepOrder = ['rewardruleoverview', 'eligibility', 'criteria', 'multiplier', 'previewrewardrule'];
-  this.currentStep = stepOrder.indexOf(componentName);
-if (!event.saved && event.isvalid === 'invalid') {
+  onChildSavedAfterPopup(componentName: string, event: { saved: boolean, isvalid?: string }) {
+    const stepOrder = ['rewardruleoverview', 'eligibility', 'criteria', 'multiplier', 'previewrewardrule'];
+    this.currentStep = stepOrder.indexOf(componentName);
+    if (!event.saved && event.isvalid === 'invalid') {
       this.currentStep = stepOrder.indexOf(componentName);
       this.navigateToStep(this.currentStep)
-    return;
-  }
-  if(!event.saved)
-  {
-    this.componentToShow =this.steps[this.currentStep].componentKey;
-    this.currentStep = this.currentStep
-    return
+      return;
+    }
+    if (!event.saved) {
+      this.componentToShow = this.steps[this.currentStep].componentKey;
+      this.currentStep = this.currentStep
+      return
 
-  }
-  if(event.saved)
-  {
-    if (!this.completedSteps.includes(this.currentStep)) {
+    }
+    if (event.saved) {
+      if (!this.completedSteps.includes(this.currentStep)) {
         this.completedSteps.push(this.currentStep);
-          if(componentName == 'multiplier')
-          {
-            this.completedSteps.push(this.currentStep + 1);
-          }
+        if (componentName == 'multiplier') {
+          this.completedSteps.push(this.currentStep + 1);
         }
+      }
     }
-    
-}
 
-
-onStepConfirmNavigation(canNavigate: boolean) {
-  if (canNavigate && this.pendingStepIndex !== -1) {
-    this.navigateToStep(this.pendingStepIndex);
-    this.pendingStepIndex = -1;
   }
-}
 
 
-navigateToStep(index: number) {
-  this.currentStep = index;
-  this.componentToShow = this.steps[index].componentKey;
-}
-
-
- onSaveChildComponent(componantName: string, value: RewardRule) {
-  if (!this.completedSteps.includes(this.currentStep)) {
-    this.completedSteps.push(this.currentStep);
-    if(componantName == 'multiplier')
-    {
-      this.completedSteps.push(this.currentStep + 1);
+  onStepConfirmNavigation(canNavigate: boolean) {
+    if (canNavigate && this.pendingStepIndex !== -1) {
+      this.navigateToStep(this.pendingStepIndex);
+      this.pendingStepIndex = -1;
     }
   }
 
-  this.rewardRuleData = value;
 
-  if (componantName === "rewardruleoverview") {
-    this.navigateToStep(1);
-  } else if (componantName === "eligibility") {
-    this.navigateToStep(2);
-  } else if (componantName === "criteria") {
-    this.navigateToStep(3);
-  } else if (componantName === "multiplier") {
-    this.navigateToStep(4);
+  navigateToStep(index: number) {
+    this.currentStep = index;
+    this.componentToShow = this.steps[index].componentKey;
   }
 
-  this.onStepCompleted();
-}
+
+  onSaveChildComponent(componantName: string, value: RewardRule) {
+    if (!this.completedSteps.includes(this.currentStep)) {
+      this.completedSteps.push(this.currentStep);
+      if (componantName == 'multiplier') {
+        this.completedSteps.push(this.currentStep + 1);
+      }
+    }
+
+    this.rewardRuleData = value;
+
+    if (componantName === "rewardruleoverview") {
+      this.navigateToStep(1);
+    } else if (componantName === "eligibility") {
+      this.navigateToStep(2);
+    } else if (componantName === "criteria") {
+      this.navigateToStep(3);
+    } else if (componantName === "multiplier") {
+      this.navigateToStep(4);
+    }
+
+    this.onStepCompleted();
+  }
 
   onStepCompleted() {
-  const nextStep = this.currentStep;
-  if (!this.clickedSteps.includes(nextStep)) {
-    this.clickedSteps.push(nextStep);
+    const nextStep = this.currentStep;
+    if (!this.clickedSteps.includes(nextStep)) {
+      this.clickedSteps.push(nextStep);
+    }
   }
-}
 
-backFromCurrent(componentName: string, value: any) {
-  const stepOrder = ['rewardruleoverview', 'eligibility', 'criteria', 'multiplier', 'previewrewardrule'];
-const targetIndex = this.pendingStepIndex !== -1 
-  ? this.pendingStepIndex
-  : this.currentStep - 1;
+  backFromCurrent(componentName: string, value: any) {
+    const stepOrder = ['rewardruleoverview', 'eligibility', 'criteria', 'multiplier', 'previewrewardrule'];
+    const targetIndex = this.pendingStepIndex !== -1
+      ? this.pendingStepIndex
+      : this.currentStep - 1;
 
-  this.currentStep = targetIndex;
-  this.componentToShow = stepOrder[targetIndex];
-}
-
-
+    this.currentStep = targetIndex;
+    this.componentToShow = stepOrder[targetIndex];
+  }
 }

@@ -7,7 +7,7 @@
       </at-search-bar>
       <at-accordion id="custom-accordion" [accordionConfig]="criteriaAccordionConfig">
         <at-accordion-panel *ngFor="let category of filteredCategories"
-                            [config]="criteriaAccordionDetailConfig"
+                            [config]="category.config"
                             [data]="category.category">
           <div style="margin-top:-23px">
             <div *ngFor="let displayName of category.uniqueDisplayNames" style="margin-top:-15px;margin-left:-34px">

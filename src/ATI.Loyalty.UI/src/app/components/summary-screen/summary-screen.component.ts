@@ -57,7 +57,7 @@ export class SummaryScreenComponent {
    * @param rewardruleHelper - Helper service for reward rule related operations.
    */
   constructor(private rewardRuleService: RewardruleService,
-    public authService: AuthService, private externalService: ExternalService) {
+    public authService: AuthService, private externalService: ExternalService,private rewardruleHelper: RewardRuleHelper) {
   }
   /**
    * Initializes the component and sets up any necessary data or state.
@@ -67,22 +67,7 @@ export class SummaryScreenComponent {
     this.previewMultiplierData = undefined;
     this.previewMultiplierTierData = [];
     this.bucketEarnigRewardData = {} as Reward;
-    if (this.rewardRuleData != undefined && this.rewardRuleData.reward != undefined &&
-      this.rewardRuleData.reward != null &&
-      this.rewardRuleData.reward.multiPlierReward != undefined &&
-      this.rewardRuleData.reward.multiPlierReward != null &&
-      this.rewardRuleData.ruleId != undefined) {
-      this.getPreviewRewardRuleData();
-      this.bucketEarnigRewardData = this.rewardRuleData.reward;
-    }
-    else if (this.rewardRuleData != undefined && this.rewardRuleData.reward != undefined &&
-      this.rewardRuleData.reward != null &&
-      this.rewardRuleData.reward.bucketEarningReward != undefined &&
-      this.rewardRuleData.reward.bucketEarningReward != null &&
-      this.rewardRuleData.ruleId != undefined) {
-      this.bucketEarnigRewardData = this.rewardRuleData.reward;
-      this.getPreviewRewardRuleData();
-    }
+    this.getPreviewRewardRuleData();
   }
 
   @HostListener('window:resize', ['$event'])
@@ -107,6 +92,7 @@ export class SummaryScreenComponent {
 
   getPreviewRewardRuleData() {
    this.showLoader = true;
+   this.bucketEarnigRewardData.bucketEarningReward=this.rewardRuleData.reward.bucketEarningReward
     let urlname: string = `${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}/preview`;
     this.externalService.GetAllData(urlname).subscribe({
       next: (response: any) => {
@@ -235,12 +221,37 @@ export class SummaryScreenComponent {
           }
         }
         else if (this.bucketEarnigRewardData != null && this.bucketEarnigRewardData != undefined && this.bucketEarnigRewardData.bucketEarningReward != undefined
-          && this.bucketEarnigRewardData.bucketEarningReward != null && !this.bucketEarnigRewardData.bucketEarningReward.isCustomFormula) {
-          let earningData: RewardRule = this.rewardRuleService.getTempData();
+          && this.bucketEarnigRewardData.bucketEarningReward != null && !this.bucketEarnigRewardData.bucketEarningReward.isCustomFormula) {          
           let rewardRuleHelperInstance: RewardRuleHelper = new RewardRuleHelper();
-          let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(earningData);
-          this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
-          this.rewardRuleService.setTempData(null);
+          let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=BucketView`;
+          this.externalService.GetAllData(marketingMetaDataUrl).subscribe({
+            next: (response: any) => {
+              let getallResponse = response;
+              if (getallResponse.result.single != undefined) {
+
+                let bucketView = getallResponse.result.single.baseBucketViewList.filter((x: any) => x.bucketViewDisplayName === this.rewardRuleData.reward.bucketEarningReward.accountName)
+
+                if (bucketView.length > 0) {
+                  if (bucketView[0].currencySymbol == null) {
+                    this.rewardRuleData.reward.bucketEarningReward.currencySymbol = RewardRuleConstant.POINT;
+                  }
+                  else {
+                    this.rewardRuleData.reward.bucketEarningReward.currencySymbol = bucketView[0].currencySymbol;
+                  }
+                }
+                this.rewardRuleData.reward.bucketEarningReward.varibaleDisplayName = this.rewardruleHelper.formatTags(this.rewardRuleData.reward.bucketEarningReward.variableName)
+                let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(this.rewardRuleData);
+                this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
+              }
+            },
+            error: (err: any) => {
+              this.showLoader = false;
+              if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+                this.authService.signout();
+              }
+            }
+          });         
+          
         }
         else if (this.bucketEarnigRewardData != null && this.bucketEarnigRewardData != undefined && this.bucketEarnigRewardData.bucketEarningReward != undefined
           && this.bucketEarnigRewardData.bucketEarningReward != null && this.bucketEarnigRewardData.bucketEarningReward.isCustomFormula) {
