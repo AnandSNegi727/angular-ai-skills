@@ -105,10 +105,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.cancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
     this.backPopupModelConfig = this.rewardruleHelper.getDefaultbackPopUpConfig();
     this.createFormControls();
-    if(this.rewardRuleService.isEditOrCopyModeEnable())
-    {
+    if (this.rewardRuleService.isEditOrCopyModeEnable()) {
       this.setControlDynamic();
-      
     }
   }
   ngOnChanges(changes: SimpleChanges) {
@@ -264,7 +262,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       }))
     }
     this.addValidationInTierCollection();
-    this.editModeProcessInMultiplierForm();
+    if (this.rewardRuleService.isEditOrCopyModeEnable())
+      this.editModeProcessInMultiplierForm();
   }
   private addValidationInTierCollection() {
     let tiers = this.getAllTiers()
