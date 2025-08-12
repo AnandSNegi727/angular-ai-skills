@@ -16,6 +16,8 @@ import { IDatePickerConfig } from '@aristocrat/components/atoms/date-picker';
 import { IDropdownConfig } from '@aristocrat/components/atoms/dropdown';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
 import { IAccordionPanelData } from '@aristocrat/components/molecules/accordion';
+import { ExternalService } from 'src/app/services/external.service';
+import { Rewardrule } from 'src/app/configurationsheet/rewardrule';
 
 @Component({
   selector: 'app-reward-rule-eligibility',
@@ -120,7 +122,10 @@ export class RewardRuleEligibilityComponent {
   dropdownOriginalLists: { [controlName: string]: any[] } = {};
   minimumEnrollmentAge: number = 18;
   tempGroupedByDisplayAndType: { [key: string]: any[] } = {};
-  constructor(public rewardruleHelper: RewardRuleHelper, private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService) {
+  cancelButtonPopUpLabel:string|undefined=undefined;
+  editResponseData:RewardRule;
+  constructor(public rewardruleHelper: RewardRuleHelper, private router: Router, private datePipe: DatePipe, 
+    private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService,private externalService: ExternalService) {
   }
   ngOnInit() {
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
@@ -386,6 +391,8 @@ export class RewardRuleEligibilityComponent {
           });
         });
         this.filteredCategories = this.eligibilityWithUniqueDisplayNames;
+        if (this.rewardRuleService.isEditOrCopyModeEnable())
+          this.editModeProcessInEligibilityForm();
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
@@ -836,14 +843,37 @@ export class RewardRuleEligibilityComponent {
   }
 
   SavePlayerEligibility(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
+    
     var rewardRuleObj: RewardRule = {} as RewardRule;
+
+    if (this.rewardRuleData.ruleId === undefined) {
+      this.rewardRuleData.activationSchedule = this.editResponseData.activationSchedule
+      this.rewardRuleData.properties = this.editResponseData.properties[0].split(',')
+      this.rewardRuleData.ruleName = this.editResponseData.ruleName
+      this.rewardRuleData.ruleId = this.editResponseData.ruleId
+      this.rewardRuleData.rewardRuleRestrictions = this.editResponseData.rewardRuleRestrictions
+      this.rewardRuleData.rewardRuleStartDateTime = this.editResponseData.rewardRuleStartDateTime
+      this.rewardRuleData.rewardRuleEndDateTime = this.editResponseData.rewardRuleEndDateTime
+    }
+
     rewardRuleObj = this.rewardRuleData;
     var eligibilityObj: PlayerEligibility = {} as PlayerEligibility;
     eligibilityObj.meetsAllConditions = this.selectedRadioOption == 'AND' ? true : false;
     eligibilityObj.playerEligibilityCriterias = data;
     rewardRuleObj.playerEligibility = eligibilityObj;
-    rewardRuleObj.reward = {} as Reward;
-    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
+    if (!this.rewardRuleService.isEditOrCopyModeEnable()) {
+      rewardRuleObj.reward = {} as Reward;
+    }
+    else {      
+      rewardRuleObj.criteria = this.editResponseData.criteria;
+      rewardRuleObj.reward = this.editResponseData.reward;
+       rewardRuleObj.extensions = [
+          { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+          { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+          { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
+        ]
+    }
+    let urlname: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
       catchError((error) => {
         return throwError(() => error);
@@ -872,6 +902,7 @@ export class RewardRuleEligibilityComponent {
         (document.querySelector('#error-eligibility-snackbar-wrapper button') as HTMLElement).click();
       }
     });
+
   }
 
   submitEligibilityForm(isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
@@ -917,7 +948,7 @@ export class RewardRuleEligibilityComponent {
       case "Yes":
         this.router.navigate(['/rewardrulelist']);
         break;
-      case 'Save as Draft':
+      case this.cancelButtonPopUpLabel == undefined ? 'Save as Draft' : this.cancelButtonPopUpLabel:
         this.submitEligibilityForm(true, false);
         break;
     }
@@ -958,7 +989,7 @@ export class RewardRuleEligibilityComponent {
 
   public checkDirtyAndConfirmNavigation() {
     if (this.eligibilityForm.dirty && this.eligibilityForm.touched) {
-      (document.querySelector('#back-button-modal button') as HTMLElement).click();
+      (document.querySelector('#eligibility-back-button-modal button') as HTMLElement).click();
       this.confirmNavigation.emit(false);
       return false;
     } else {
@@ -966,4 +997,194 @@ export class RewardRuleEligibilityComponent {
       return true;
     }
   }
+  
+  editModeProcessInEligibilityForm() {
+    try {
+      let ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+      let marketingMetaDataUrl: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;
+      this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl).subscribe({
+        next: (response: any) => {
+          let getallResponse = response;
+          if (getallResponse.result.single != undefined) {
+            this.editResponseData = getallResponse.result.single;
+            this.editResponseData.ruleStatus = ruleDetails.ruleStatus;
+            let meetCondition: boolean = this.editResponseData.playerEligibility.meetsAllConditions;
+            this.selectedRadioOption = meetCondition ? 'AND' : 'OR';
+            let actualdatafromapi = this.editResponseData.playerEligibility.playerEligibilityCriterias;
+            this.bindcontrolwithdata(actualdatafromapi);
+            if (this.eligibilityCancelPopupModelConfig.buttons != undefined) {
+              this.eligibilityCancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+              this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+            }            
+
+             this.eligibilityForm.markAsPristine();
+            this.eligibilityForm.markAsUntouched();
+            this.eligibilityForm.updateValueAndValidity();
+
+          }
+        },
+        error: (err: any) => {
+          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+            this.authService.signout();
+          }
+        }
+      });
+    } catch (error) {
+      this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+      (document.querySelector('#error-eligibility-snackbar-wrapper button') as HTMLElement).click();
+    }
+  }
+  bindcontrolwithdata(actualdatafromapi: string[]) {
+    let unq = this.filteredCategories[0].uniqueDisplayNames;   
+    actualdatafromapi.forEach((element: string) => {
+      let matches: any = element.match(/@\w+/g);
+      let varaibleName = matches[0];
+      let n1 = this.groupedEligibilityDetails.filter(item => item.controls.some((display: any) => display.name === varaibleName)).map(item => item);
+      if (n1 != undefined && n1.length > 0) {
+        let dname = n1[0].displayName
+        let outputres: any = this.filteredCategories[0].uniqueDisplayNames.filter(x => x.label === dname)
+        this.filteredCategories[0].uniqueDisplayNames.forEach(element1 => {
+          if (element1.label == dname) {
+            element1.isChecked = true;
+          }
+        });
+        for (let index = 0; index < n1[0].controls.length; index++) {
+          const element123 = n1[0].controls[index];
+          if (element.includes('@fn_NumberOfTrips')) {
+            let d1 = element.split('AND')
+            if (d1.length > 3) {
+              if (element.includes('AND') && element123.controlType == 'DropDown') {
+                this.eligibilityForm.get(element123.controlName)?.setValue(element123.name == '@Birthday' ? 'Select date range' : 'In between')
+                let d2: any = { data: { value: 'In between' }, type: 'SELECT' }
+                this.onOperatorChange(dname, d2)
+              }
+              if (element.includes('AND') && (element123.controlType == 'DateTime' || element123.controlType == 'TextBox')) {
+                let d3 = element.split('AND');
+                let r1 = n1[0].controls.length > 2 ? index - 1 : index;
+                const elementnew = d3[r1];
+                if (elementnew != undefined) {
+                  if (elementnew.includes('>=')) {
+                    let d5: any = elementnew.split('>=')[1].trim();
+                    this.eligibilityForm.get(element123.controlName)?.setValue(d5);
+                  }
+                  if (elementnew.includes('<=')) {
+                    let d5: any = elementnew.split('<=')[1].trim();
+                    this.eligibilityForm.get(element123.controlName)?.setValue(d5)
+                  }
+                }
+              }
+            }
+            else {
+              if (element.includes('AND') && element123.controlType == 'DropDown') {
+                let d3 = element.split('AND');
+                let op1 = d3[0].includes('>') ? '>' : d3[0].includes('<') ? '<' : '=';
+                this.eligibilityForm.get(element123.controlName)?.setValue(op1)
+                let d2: any = { data: { value: op1 }, type: 'SELECT' }
+                this.onOperatorChange(dname, d2)
+                this.toggleDisplayName(dname, true)
+                this.shouldShowControl(dname, element123.controlName, element123.controlType)
+              }
+              else if (element.includes('AND') && (element123.controlType == 'DateTime' || element123.controlType == 'TextBox')) {
+                if (element123.controlName != '@fn_NumberOfTrips_4') {
+                  let d3 = element.split('AND');
+                  let r1 = n1[0].controls.length > 2 ? Number(element123.controlName.split('_')[2]) > 4 ? (index - 2) : (index - 1) : index;
+                  const elementnew = d3[r1];
+                  if (elementnew != undefined) {
+
+                    if (elementnew.includes('>=')) {
+                      let d5: any = elementnew.split('>=')[1].trim();
+                      this.eligibilityForm.get(element123.controlName)?.setValue(d5);
+                    }
+                    else if (elementnew.includes('<=')) {
+                      let d5: any = elementnew.split('<=')[1].trim();
+                      this.eligibilityForm.get(element123.controlName)?.setValue(d5)
+                    }
+                    else {
+                      let op1 = elementnew.includes('>') ? '>' : elementnew.includes('<') ? '<' : '=';
+                      if (elementnew.includes(op1)) {
+                        let d5: any = elementnew.split(op1)[1].trim();
+                        this.eligibilityForm.get(element123.controlName)?.setValue(d5);
+                      }
+                    }
+                  }
+                  //this.toggleDisplayName(dname, true)
+                  //this.shouldShowControl(dname, element123.controlName, element123.controlType)                 
+                }
+                else {
+                  this.eligibilityForm.get(element123.controlName)?.reset()
+                  this.eligibilityForm.get(element123.controlName)?.clearValidators()
+                  this.eligibilityForm.get(element123.controlName)?.setErrors(null);
+                }               
+              }
+            }            
+          }
+          else {
+            if (element.includes('OR')) {
+              let d3 = element.split('OR');
+              let d4: any[] = [];
+              d3.forEach(elementnew => {
+                let d5: any = elementnew.split('=')[1].trim();
+                d4.push(d5)
+              });
+              this.eligibilityForm.get(element123.controlName)?.setValue(d4)
+            }
+            else if (element.includes('AND') && element123.controlType == 'DropDown') {
+
+              this.eligibilityForm.get(element123.controlName)?.setValue(element123.name == '@Birthday' ? 'Select date range' : 'In between')
+              let d2: any = { data: { value: 'In between' }, type: 'SELECT' }
+              this.onOperatorChange(dname, d2)
+            }
+            else if (element.includes('AND') && (element123.controlType == 'DateTime' || element123.controlType == 'TextBox')) {
+              let d3 = element.split('AND');
+              let r1 = n1[0].controls.length > 2 ? index - 1 : index;
+              const elementnew = d3[r1];
+              if (elementnew != undefined) {
+                if (elementnew.includes('>=')) {
+                  let d5: any = elementnew.split('>=')[1].trim();
+                  this.eligibilityForm.get(element123.controlName)?.setValue(d5);
+                }
+                if (elementnew.includes('<=')) {
+                  let d5: any = elementnew.split('<=')[1].trim();
+                  this.eligibilityForm.get(element123.controlName)?.setValue(d5)
+                }
+              }
+            }
+            else if ((element.includes('=') || element.includes('<') || element.includes('>')) && !element.includes('OR') && !element.includes('AND')) {
+              if (element123.name == '@Birthday' && element123.controlType == 'DropDown') {
+                let a1 = element.split('=');
+                this.eligibilityForm.get(element123.controlName)?.setValue(a1[1].trim())
+
+              }
+              else {
+                let op23 = element.includes('>') ? '>' : element.includes('<') ? '<' : '=';
+                if (element123.config.list != undefined && element123.controlType == 'DropDown') {
+                  let t = this.operatorValues.filter(x => x.UniqueID === op23);
+                  let d45 = element123.config.list.some((display: any) => display.Value === 'In between');
+                  if (d45 == true) {
+                    this.eligibilityForm.get(element123.controlName)?.setValue(t[0].UniqueID)
+                    let d2: any = { data: { value: op23 }, type: 'SELECT' }
+                    this.onOperatorChange(dname, d2)
+                  }
+                  else {
+                    this.eligibilityForm.get(element123.controlName)?.setValue([element.split(op23)[1].trim()])
+                  }
+                 
+                }
+                else if (element123.controlType == 'Textbox' || element123.controlType == 'DateTime') {
+                  let a1 = element.split(op23);
+                  this.eligibilityForm.get(element123.controlName)?.setValue(a1[1].trim())
+                }
+
+              }
+            }
+
+            this.toggleDisplayName(dname, true)
+            this.shouldShowControl(dname, element123.controlName, element123.controlType)
+
+          }
+        }
+      }
+    });
+  }
+
 }

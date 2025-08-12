@@ -68,4 +68,7 @@ export const RewardRuleConstant = {
   TRIPCOUNTDISPLAYNAME: 'Trip Count',
   BIRTHDAYDISPLAYNAME: 'Birthday',
   RATINGTYPE: 'Rating Type',
+  EDITMODE:'Edit',
+  COPY:'Copy',
+  RuleUpdateStatus: 'RuleUpdateStatus'
 }

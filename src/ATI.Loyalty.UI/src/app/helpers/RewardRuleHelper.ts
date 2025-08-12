@@ -373,4 +373,55 @@ export class RewardRuleHelper {
         }
         return defaultValue;
     }
+    draftButtonTextModify(ruleStatus: string): string {
+        let buttonText: string = '';
+        switch (ruleStatus) {
+            case RewardRuleConstant.AWAITINGAPPROVAL:
+                buttonText = 'Save as Active'
+                break;
+            case RewardRuleConstant.DRAFT:
+                buttonText = 'Save as Inactive'
+                break;
+            case RewardRuleConstant.INACTIVE:
+                buttonText = 'Save as Draft'
+                break;
+            default:
+                break;
+        }
+        return buttonText;
+    }
+    cancelButtonTextModifyByRuleStatus(ruleStatus: string): string {
+        let buttonText: string = '';
+        switch (ruleStatus) {
+            case RewardRuleConstant.AWAITINGAPPROVAL:
+                buttonText = 'Send for Approval'
+                break;
+            case RewardRuleConstant.DRAFT:
+                buttonText = 'Save as Draft'
+                break;
+            case RewardRuleConstant.INACTIVE:
+                buttonText = 'Save as Inactive'
+                break;
+            default:
+                break;
+        }
+        return buttonText;
+    }
+    formatTag(tag: string): string {
+    // Remove '@' if it exists
+    const cleaned = tag.replace(/^@/, '');
+
+    // Insert space before capital letters (except the first one)
+    const spaced = cleaned.replace(/([a-z])([A-Z])/g, '$1 $2');
+
+    return spaced;
+  }
+
+  formatTags(input: string): string {
+  return input
+    .split(',') // Split by comma to get individual tags
+    .map(tag => tag.replace(/^@/, '') // Remove '@' from start
+                   .replace(/([a-z])([A-Z])/g, '$1 $2')) // Add space in camel case
+    .join(', '); // Join back with comma and space
+}
 }

@@ -5,7 +5,7 @@ import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { MultiPlierReward, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
 import { environment } from 'src/environments/environment';
-import { catchError, lastValueFrom, throwError } from 'rxjs';
+import { catchError, lastValueFrom, Observable, throwError } from 'rxjs';
 import { AuthService } from '@aristocrat/components/auth';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
@@ -33,6 +33,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   @Output() confirmNavigation = new EventEmitter<boolean>();
   @Output() savedAfterPopup = new EventEmitter<{ saved: boolean, isvalid?: string }>();
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
+  propertyProfiles: Observable<any[]>;
   snackbarConfig: any = {};
   errorSnackbarConfig: any = {};
   cancelPopupModelConfig: IPopUpDialogData;
@@ -104,6 +105,11 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.cancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
     this.backPopupModelConfig = this.rewardruleHelper.getDefaultbackPopUpConfig();
     this.createFormControls();
+    if(this.rewardRuleService.isEditOrCopyModeEnable())
+    {
+      this.setControlDynamic();
+      
+    }
   }
   ngOnChanges(changes: SimpleChanges) {
     if (changes[RewardRuleConstant.REWARDRULECHNAGEDATATEXT]) {
@@ -197,6 +203,11 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           .forEach((element: any) => {
             this.targetBucketView.list?.push({ label: element.bucketViewDisplayName, value: element.accountName });
           });
+
+        if (this.rewardRuleService.isEditOrCopyModeEnable()) {
+          let multiplierReward = this.editResponseData.reward.multiPlierReward;
+          this.rewardRuleMultiplierForm.get('targetbucket')?.setValue(multiplierReward.targetAccountName)
+        }
       }
     }
   }
@@ -253,6 +264,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       }))
     }
     this.addValidationInTierCollection();
+    this.editModeProcessInMultiplierForm();
   }
   private addValidationInTierCollection() {
     let tiers = this.getAllTiers()
@@ -288,8 +300,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     if (maxCountPerDay > 0) {
       rewardInstance.multiPlierReward.maxCountPerDay = maxCountPerDay;
     }
-    rewardInstance.multiPlierReward.BaseAccountName = this.rewardRuleMultiplierForm.get(RewardRuleConstant.BASEBUCKETCONTROL)?.value;
-    rewardInstance.multiPlierReward.TargetAccountName = this.rewardRuleMultiplierForm.get(RewardRuleConstant.TARGETBUCKETCONTROL)?.value;
+    rewardInstance.multiPlierReward.baseAccountName = this.rewardRuleMultiplierForm.get(RewardRuleConstant.BASEBUCKETCONTROL)?.value;
+    rewardInstance.multiPlierReward.targetAccountName = this.rewardRuleMultiplierForm.get(RewardRuleConstant.TARGETBUCKETCONTROL)?.value;
     rewardInstance.multiPlierReward.defineForEachTier = false;
     if (this.isTierEnabled && maxbaseEarning > 0) {
       rewardInstance.multiPlierReward.defineForEachTier = true;
@@ -301,7 +313,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           tierMaxEarning = rewardInstance.multiPlierReward.maxBaseEarning
         }
         let tierName = element.get(RewardRuleConstant.TIERNAMECONTROL)?.value;
-        rewardInstance.multiPlierReward.tierMultiplierDefinitionsValue.push({ TierName: tierName, maxEarning: tierMaxEarning })
+        rewardInstance.multiPlierReward.tierMultiplierDefinitionsValue.push({ tierName: tierName, maxEarning: tierMaxEarning })
       }
     }
     return rewardInstance;
@@ -353,15 +365,31 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     else if (this.selectedRadioOption === "3") {
       if (this.rewardRuleMultiplierForm.valid) {
         var rewardRuleObj: RewardRule = {} as RewardRule;
+        if (this.rewardRuleData.ruleId === undefined) {
+          this.rewardRuleData.activationSchedule = this.editResponseData.activationSchedule
+          this.rewardRuleData.properties = this.editResponseData.properties[0].split(',')
+          this.rewardRuleData.ruleName = this.editResponseData.ruleName
+          this.rewardRuleData.ruleId = this.editResponseData.ruleId
+          this.rewardRuleData.rewardRuleRestrictions = this.editResponseData.rewardRuleRestrictions
+          this.rewardRuleData.rewardRuleStartDateTime = this.editResponseData.rewardRuleStartDateTime
+          this.rewardRuleData.rewardRuleEndDateTime = this.editResponseData.rewardRuleEndDateTime
+          this.rewardRuleData.playerEligibility = this.editResponseData.playerEligibility
+          this.rewardRuleData.criteria = this.editResponseData.criteria
+        }
         rewardRuleObj = this.rewardRuleData;
         var pointMultiplierData: Reward = {} as Reward;
         pointMultiplierData = this.GetPointMultiplierData()
-        rewardRuleObj.reward = pointMultiplierData
+        pointMultiplierData.rewardType='Multiplier'
+        rewardRuleObj.reward = pointMultiplierData        
         rewardRuleObj.extensions = [
           { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
-          { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname }
+          { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname }          
         ]
-        let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
+        if(this.rewardRuleService.isEditOrCopyModeEnable())
+        {
+          rewardRuleObj.extensions.push({ name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus });
+        }
+        let urlname: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
         this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
           catchError((error) => {
             return throwError(() => error);
@@ -423,7 +451,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       case "Yes":
         this.router.navigate(['/rewardrulelist']);
         break;
-      case 'Save as Draft':
+      case this.cancelButtonPopUpLabel == undefined ? 'Save as Draft' : this.cancelButtonPopUpLabel:
         this.onSubmit(true, false)
         break;
     }
@@ -570,6 +598,70 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       case "3":
         break;
     }
+  }
+
+  editResponseData: RewardRule;
+  cancelButtonPopUpLabel:string|undefined=undefined;
+  editModeProcessInMultiplierForm() {
+    try {
+      let ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+      let marketingMetaDataUrl: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;
+      this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl).subscribe({
+        next: (response: any) => {
+          let getallResponse = response;
+          if (getallResponse.result.single != undefined) {
+            this.editResponseData = getallResponse.result.single;
+            this.editResponseData.ruleStatus = ruleDetails.ruleStatus;
+            if (this.cancelPopupModelConfig.buttons != undefined) {
+              this.cancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+              this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+            }
+            let multiplierReward = this.editResponseData.reward.multiPlierReward;           
+
+            if (multiplierReward != null && multiplierReward != undefined) {
+              this.selectedRadioOption = "3"
+              this.rewardRuleMultiplierForm.get('multiplierpoint')?.setValue(multiplierReward.multiplier)
+              this.rewardRuleMultiplierForm.get('maxbaseearning')?.setValue(multiplierReward.maxBaseEarning)
+              this.rewardRuleMultiplierForm.get('maxawardcountperday')?.setValue(multiplierReward.maxCountPerDay)
+              this.rewardRuleMultiplierForm.get('basebucket')?.setValue(multiplierReward.baseAccountName)
+              this.bindTargetBucketByBaseBucketViewId(multiplierReward.baseAccountName)
+
+              this.isTierEnabled = false;
+              if (multiplierReward.tierMultiplierDefinitionsValue != undefined && multiplierReward.tierMultiplierDefinitionsValue != null &&
+                multiplierReward.tierMultiplierDefinitionsValue.length > 0) {
+                this.isTierEnabled = true
+                this.disabletierchlbox = false;
+
+                const tierColl = this.tiercollection as FormArray;
+                for (let index = 0; index < tierColl.controls.length; index++) {
+                  const element = tierColl.controls[index];
+                  let dayvalue: any = element.get('tierName')?.value;
+                  let ctrlValue = multiplierReward.tierMultiplierDefinitionsValue.filter(x => x.tierName === dayvalue)
+                  if (ctrlValue == undefined) {
+                    this.tiercollection.removeAt(index)
+                  }
+                  else {
+                    element.get('maxearning')?.setValue(ctrlValue[0].maxEarning)
+                  }
+                }
+              }
+            }
+            else {
+              this.selectedRadioOption = "1"
+            }
+          }
+        },
+        error: (err: any) => {
+          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+            this.authService.signout();
+          }
+        }
+      });
+    } catch (error) {
+        this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+        (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();
+    }
+
   }
   // #endregion
 }

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { DynamicControlsResponse, EnrollmentOtherConfigurationResponse, Properties, RewardRule, RewardRuleListResponse, RewardRuleResponse } from '../models/rewardrule';
+import { RewardRuleConstant } from '../shared/constants/rewardRuleConstant';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +15,7 @@ export class RewardruleService {
   GetAllProperty(apiurl: string): Observable<Properties> {
     return this.httpClient.get<Properties>(apiurl);
   }
-  GetRewardRules(apiurl: string,filters: { [key: string]: any }, top: number = 0, skip: number = 0) {
+  GetRewardRules(apiurl: string, filters: { [key: string]: any }, top: number = 0, skip: number = 0) {
     let params = new HttpParams();
 
     // Construct $search query
@@ -36,7 +37,6 @@ export class RewardruleService {
     params = params.set('$skip', skip.toString());
     return this.httpClient.get<RewardRuleListResponse>(apiurl, { params });
   }
-
   postRewardRule(apiurl: string, rewardRuleObj: RewardRule): Observable<RewardRuleResponse> {
     return this.httpClient.post<RewardRuleResponse>(`${apiurl}`, rewardRuleObj);
   }
@@ -45,33 +45,61 @@ export class RewardruleService {
     return this.httpClient.get<RewardRuleResponse>(`${apiurl}`);
   }
 
-  UpdateRewardRuleStatus(apiurl: string, rewardRuleObj: any[]): Observable<any[]>
-  { 
+  UpdateRewardRuleStatus(apiurl: string, rewardRuleObj: any[]): Observable<any[]> {
     return this.httpClient.patch<any[]>(`${apiurl}`, rewardRuleObj);
   }
-
   GetRewardRuleEligibility(apiurl: string): Observable<DynamicControlsResponse> {
     return this.httpClient.get<DynamicControlsResponse>(apiurl);
   }
-
   GetEnrollmentOtherConfiguration(apiurl: string): Observable<EnrollmentOtherConfigurationResponse> {
     return this.httpClient.get<EnrollmentOtherConfigurationResponse>(apiurl);
   }
-
   putRewardRule(apiurl: string, rewardRuleObj: RewardRule): Observable<RewardRuleResponse> {
     return this.httpClient.put<RewardRuleResponse>(`${apiurl}`, rewardRuleObj);
   }
-
   GetRewardRuleCriteria(apiurl: string): Observable<DynamicControlsResponse> {
     return this.httpClient.get<DynamicControlsResponse>(apiurl);
-  }  
+  }
+  postCopyRewardRule(apiurl: string, ruleid: number): Observable<any> {
+    return this.httpClient.post<any>(`${apiurl}`, ruleid);
+  }
+
   setTempData(tempData: any) {
     this._navTempData = tempData;
   }
   getTempData(): any {
     const data = this._navTempData;
-    this._navTempData = null;  
+    this._navTempData = null;
     return data;
+  }
+
+  setRewardRuleEditDataInLocalStorage(key: string, value: any) {
+    localStorage.setItem(key, btoa(value.toString()))
+  }
+  getRewardRuleEditDataFromLocalStorage(keys: string[]): any {
+    let ruleDetail: any;
+    for (const key of keys) {
+      ruleDetail = localStorage.getItem(key);
+
+      if (ruleDetail != undefined && ruleDetail != null && ruleDetail != '') {
+        break;
+      }
+    }
+    return (ruleDetail != undefined && ruleDetail != null && ruleDetail != '') ? atob(ruleDetail) : ''
+  }
+  removeKeyFromLocalStorage(key: string) {
+    localStorage.removeItem(key);
+  }
+  isEditOrCopyModeEnable(): boolean {
+    let enable: boolean = false;
+    let ruleDetail: any = localStorage.getItem(RewardRuleConstant.EDITMODE)
+    enable = (ruleDetail != undefined && ruleDetail != null && ruleDetail != '') ? true : false;
+
+    if (!enable) {
+      ruleDetail = localStorage.getItem(RewardRuleConstant.COPY)
+      enable = (ruleDetail != undefined && ruleDetail != null && ruleDetail != '') ? true : false;
+    }
+    return enable;
   }
 
 }

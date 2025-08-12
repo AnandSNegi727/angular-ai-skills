@@ -52,6 +52,8 @@ export class RewardrulepreviewComponent implements OnInit {
   meetanyconditionsText: string = 'Meet any of the following conditions';
   bucketEarnigRewardData:Reward;
   plainTextbucketearning:string|undefined=undefined;
+  defaultDraftButtonText: string='Save as Draft'
+  defaultApprovalText: string='Send for Approval';
   /**
    * Constructor for the RewardrulepreviewComponent.
    * @param router - The Angular Router for navigation.
@@ -66,11 +68,113 @@ export class RewardrulepreviewComponent implements OnInit {
   /**
    * Initializes the component and sets up any necessary data or state.
    */
+  editResponseData: RewardRule;
   ngOnInit() {       
-    this.cancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
+    this.cancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();   
     this.snackbarConfig=this.rewardruleHelper.getDefaultSuccessSnabarConfig(RewardRuleConstant.REWARDRULECREATEDMESSAGE,4000);
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE,0);
-  }   
+    if (this.rewardRuleService.isEditOrCopyModeEnable()) {
+      try {
+        let ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+        let marketingMetaDataUrl: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;
+        this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl).subscribe({
+          next: (response: any) => {
+            let getallResponse = response;
+            if (getallResponse.result.single != undefined) {
+              this.editResponseData = getallResponse.result.single;
+              this.editResponseData.ruleStatus = ruleDetails.ruleStatus
+
+              if (this.editResponseData.reward.rewardType == 'Buket Earning') {
+
+                if (this.editResponseData.reward.bucketEarningReward.accountName != null && this.editResponseData.reward.bucketEarningReward.accountName != undefined) {
+
+                  if (this.editResponseData.reward.bucketEarningReward.variableName != null && this.editResponseData.reward.bucketEarningReward.variableName != undefined) {
+                    const input = this.editResponseData.reward.bucketEarningReward.variableName;
+                    const output = this.formatTags(input);
+                    this.editResponseData.reward.bucketEarningReward.varibaleDisplayName = output;
+                  }
+
+                  if (this.editResponseData.reward.bucketEarningReward.excluding != null)
+                    this.editResponseData.reward.bucketEarningReward.excludeDisplayNameList = this.formatTags(this.editResponseData.reward.bucketEarningReward.excluding).split(',');
+
+                  let bucketwithCurrencyKeyValues: { [key: string]: [string, string, string] } = {};
+                  let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=BucketView`;
+                  this.externalService.GetAllData(marketingMetaDataUrl).subscribe({
+                    next: (response: any) => {
+                      let getallResponse = response;
+                      if (getallResponse.result.single != undefined) {
+                        getallResponse.result.single.baseBucketViewList.forEach((element: any) => {
+                          bucketwithCurrencyKeyValues[element.bucketViewDisplayName] = [element.accountType, element.currencySymbol, element.accountName];
+                        });
+                      }
+                      if (bucketwithCurrencyKeyValues[this.editResponseData.reward.bucketEarningReward.accountName][0] === RewardRuleConstant.MONEY) {
+                        this.editResponseData.reward.bucketEarningReward.currencySymbol = bucketwithCurrencyKeyValues[this.editResponseData.reward.bucketEarningReward.accountName][1];
+                      }
+                      else {
+                        this.editResponseData.reward.bucketEarningReward.currencySymbol = RewardRuleConstant.POINT
+                      }
+
+
+                      if (this.cancelPopupModelConfig.buttons != undefined)
+                        this.cancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus);
+
+
+                      this.getRewardRuleStatus(this.editResponseData.ruleName, this.editResponseData.ruleId);
+                      this.getPreviewRewardRuleData(this.editResponseData.ruleId);
+
+                    },
+                    error: (err: any) => {
+                      this.showLoader = false;
+                      if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+                        this.authService.signout();
+                      }
+                    }
+                  });
+                }                
+              }
+              else {
+                  this.getRewardRuleStatus(this.editResponseData.ruleName, this.editResponseData.ruleId);
+                  this.getPreviewRewardRuleData(this.editResponseData.ruleId);
+                }
+
+            }
+          },
+          error: (err: any) => {
+            if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+              this.authService.signout();
+            }
+          }
+        });
+      } catch (error) {
+        this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+        (document.querySelector(this.errorMessageToast) as HTMLElement).click();
+      }
+
+    }
+  }  
+  
+  formatTag(tag: string): string {
+    // Remove '@' if it exists
+    const cleaned = tag.replace(/^@/, '');
+
+    // Insert space before capital letters (except the first one)
+    const spaced = cleaned.replace(/([a-z])([A-Z])/g, '$1 $2');
+
+    return spaced;
+  }
+
+  formatTags(input: string): string {
+  return input
+    .split(',') // Split by comma to get individual tags
+    .map(tag => tag.replace(/^@/, '') // Remove '@' from start
+                   .replace(/([a-z])([A-Z])/g, '$1 $2')) // Add space in camel case
+    .join(', '); // Join back with comma and space
+}
+
+
+
+
+  
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
     this.windowWidth = event.target.innerWidth;
@@ -124,12 +228,17 @@ export class RewardrulepreviewComponent implements OnInit {
   /**
    * Fetches the reward rule status based on the current reward rule data.   
    */
-  getRewardRuleStatus() {//TODO: Need to refactor this function in Edit reward rule process
-    let urlname: string = `${environment.web_marketingapi_url}rewardrule?$search=rulename=${this.rewardRuleData.ruleName},RewardRuleStatusNames=draft,active,inactive,awaiting approval,IsTopPaginationConfigRequired=false&$top=100&$skip=0`;
+  getRewardRuleStatus(ruleName:string|null=null,ruleid:number|null=null) {//TODO: Need to refactor this function in Edit reward rule process
+    let urlname: string = `${environment.web_marketingapi_url}rewardrule?$search=rulename=${ruleName ?? this.rewardRuleData.ruleName},RewardRuleStatusNames=draft,active,inactive,awaiting approval,IsTopPaginationConfigRequired=false&$top=100&$skip=0`;
     this.externalService.GetAllData(urlname).subscribe({
       next: (response: any) => {
         let resultDataForStatus = response?.result?.single[0]?.right;
-        let filteredById: any = resultDataForStatus.filter((item: any) => item.ruleId === this.rewardRuleData.ruleId);
+        let filteredById: any = resultDataForStatus.filter((item: any) => item.ruleId === (ruleid?? this.rewardRuleData.ruleId));
+
+        if (this.isEditMode()) {
+          this.defaultDraftButtonText = this.rewardruleHelper.draftButtonTextModify(filteredById[0].ruleStatus)
+          this.defaultApprovalText = this.approvedbuttontextmodify(filteredById[0].ruleStatus)
+        }
 
         if (filteredById!=undefined && filteredById!=null && filteredById[0].ruleStatus === RewardRuleConstant.DRAFT 
             || filteredById[0].ruleStatus == RewardRuleConstant.AWAITINGAPPROVAL) {
@@ -149,9 +258,9 @@ export class RewardrulepreviewComponent implements OnInit {
   /**
    * Fetches the preview data for the reward rule based on the rule ID.
    */
-  getPreviewRewardRuleData() {    
+  getPreviewRewardRuleData(ruleid:number|null=null) {    
     this.showLoader = true;
-    let urlname: string = `${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}/preview`;  
+    let urlname: string = `${environment.web_marketingapi_url}rewardrule/${ruleid ?? this.rewardRuleData.ruleId}/preview`;  
     this.externalService.GetAllData(urlname).subscribe({
       next: (response: any) => {
         let responseData = response.result.single;
@@ -161,18 +270,40 @@ export class RewardrulepreviewComponent implements OnInit {
         this.meetEligibilityonditionText = '';
         this.meetCriteriaConditionText = ''; 
         this.plainTextbucketearning = undefined;
-        if (this.rewardRuleData.playerEligibility.meetsAllConditions) {
-          this.meetEligibilityonditionText = this.meetallconditionsText;
+
+        
+        if (this.rewardRuleService.isEditOrCopyModeEnable() && this.rewardRuleData.playerEligibility==undefined) {
+          this.bucketEarnigRewardData=this.editResponseData.reward;
+          if (this.editResponseData.playerEligibility.meetsAllConditions) {
+            this.meetEligibilityonditionText = this.meetallconditionsText;
+          }
+          else {
+            this.meetEligibilityonditionText = this.meetanyconditionsText;
+          }
+          if (this.editResponseData.criteria.meetsAllConditions) {
+            this.meetCriteriaConditionText = this.meetallconditionsText;
+          }
+          else {
+            this.meetCriteriaConditionText = this.meetanyconditionsText;
+          }
+
         }
         else {
-          this.meetEligibilityonditionText = this.meetanyconditionsText;
+          if (this.rewardRuleData.playerEligibility.meetsAllConditions) {
+            this.meetEligibilityonditionText = this.meetallconditionsText;
+          }
+          else {
+            this.meetEligibilityonditionText = this.meetanyconditionsText;
+          }
+          if (this.rewardRuleData.criteria.meetsAllConditions) {
+            this.meetCriteriaConditionText = this.meetallconditionsText;
+          }
+          else {
+            this.meetCriteriaConditionText = this.meetanyconditionsText;
+          }
         }
-        if (this.rewardRuleData.criteria.meetsAllConditions) {
-          this.meetCriteriaConditionText = this.meetallconditionsText;
-        }
-        else {
-          this.meetCriteriaConditionText = this.meetanyconditionsText;
-        }       
+        
+
         this.previewerewardruledata = responseData;
         this.modifiedProperty =  this.actualProperty='';        
         this.actualProperty =   this.previewerewardruledata.overviewSchedule.properties;        
@@ -279,7 +410,8 @@ export class RewardrulepreviewComponent implements OnInit {
         }
         else if (this.bucketEarnigRewardData!=null && this.bucketEarnigRewardData!=undefined && this.bucketEarnigRewardData.bucketEarningReward!=undefined 
           && this.bucketEarnigRewardData.bucketEarningReward!=null  && !this.bucketEarnigRewardData.bucketEarningReward.isCustomFormula) {
-          let earningData: RewardRule = this.rewardRuleService.getTempData();
+           let data=this.rewardRuleService.getTempData(); 
+          let earningData: RewardRule = data!=undefined?data: this.rewardRuleService.isEditOrCopyModeEnable()?this.editResponseData:data;
           let rewardRuleHelperInstance: RewardRuleHelper = new RewardRuleHelper();
           let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(earningData);          
           this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
@@ -308,16 +440,21 @@ export class RewardrulepreviewComponent implements OnInit {
    */
   updatePlayerStatusInPreview(data: string) {
     var rewardRuleObj: RewardRule = {} as RewardRule;
+    if (this.rewardRuleData.ruleId === undefined) {
+      this.rewardRuleData.activationSchedule = this.editResponseData.activationSchedule
+      this.rewardRuleData.properties = this.editResponseData.properties[0].split(',')
+      this.rewardRuleData.ruleName = this.editResponseData.ruleName
+      this.rewardRuleData.ruleId = this.editResponseData.ruleId
+      this.rewardRuleData.rewardRuleRestrictions = this.editResponseData.rewardRuleRestrictions
+      this.rewardRuleData.rewardRuleStartDateTime = this.editResponseData.rewardRuleStartDateTime
+      this.rewardRuleData.rewardRuleEndDateTime = this.editResponseData.rewardRuleEndDateTime
+      this.rewardRuleData.playerEligibility = this.editResponseData.playerEligibility
+      this.rewardRuleData.criteria = this.editResponseData.criteria
+      this.rewardRuleData.reward = this.editResponseData.reward
+    }
     rewardRuleObj = this.rewardRuleData;
-    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
-    if (data === RewardRuleConstant.DRAFT.toLowerCase()) {
-      //Call update rule API
-      this.updateRewardRule(rewardRuleObj);
-    }
-    else if (data === RewardRuleConstant.APPROVEDSTATE.toLowerCase()) {
-      //Call update status API
-      this.UpdateRewardRuleStatus(rewardRuleObj, urlname);
-    }
+    let RStatus: string = this.getStatusData(data)
+    this.UpdateRewardRuleStatus(rewardRuleObj, RStatus);
   }
   /**
    * Views all properties in the reward rule preview.
@@ -365,13 +502,13 @@ export class RewardrulepreviewComponent implements OnInit {
   isMultiplierTierEarningValid(paramValue: any): boolean {
     return paramValue != null && paramValue != undefined && paramValue.length > 0;
   }
-  private UpdateRewardRuleStatus(rewardRuleObj: RewardRule, urlname: string) {
+  private UpdateRewardRuleStatus(rewardRuleObj: RewardRule, ruleStatus:string) {
+    let urlname=`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
     let RuleStatus: any[] = [{
-      ruleid: rewardRuleObj.ruleId,
-      RewardRuleStatus: RewardRuleConstant.AWAITINGAPPROVAL
+      ruleid: this.rewardRuleService.isEditOrCopyModeEnable()?this.editResponseData.ruleId: rewardRuleObj.ruleId,
+      RewardRuleStatus: ruleStatus
     }];
     this.showLoader = true;    
-    urlname=`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
     this.rewardRuleService.UpdateRewardRuleStatus(urlname, RuleStatus)
       .pipe(
         catchError((error) => {
@@ -380,10 +517,10 @@ export class RewardrulepreviewComponent implements OnInit {
         })
       ).subscribe({
         next: (res: any) => {
-          this.snackbarConfig.message=`${rewardRuleObj.ruleName} ${this.snackbarConfig.message}`;
+          this.snackbarConfig.message=`${rewardRuleObj.ruleName==undefined ? this.editResponseData.ruleName: rewardRuleObj.ruleName} ${this.snackbarConfig.message}`;
           (document.querySelector(this.saveMessageToast) as HTMLElement).click();
           this.showLoader = false;
-          let rewardRuleResultFornavigation:any={ruleName: rewardRuleObj.ruleName,status: RewardRuleConstant.AWAITINGAPPROVAL.toLowerCase(),
+          let rewardRuleResultFornavigation:any={ruleName: rewardRuleObj.ruleName==undefined ? this.editResponseData.ruleName: rewardRuleObj.ruleName,status: ruleStatus.toLowerCase(),
                                   ruleId: rewardRuleObj.ruleId};         
 
           this.rewardRuleService.setTempData(rewardRuleResultFornavigation);
@@ -403,52 +540,7 @@ export class RewardrulepreviewComponent implements OnInit {
         }
       });
   }
-  /**
-   * Updates the reward rule with the provided URL and reward rule object.
-   * @param urlname - The URL to update the reward rule.
-   * @param rewardRuleObj - The reward rule object to update.
-   */
-  private updateRewardRule(rewardRuleObj: any): void {
-    this.showLoader = true;    
-    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;    
-    this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
-      catchError(error => throwError(() => error))
-    ).subscribe({
-      next: this.handleSuccess,
-      error: this.handleError
-    });
-  }
-  /**
-   * Handles the success response from the API after updating the reward rule.
-   * Emits the updated reward rule and navigates to the reward rule list.
-   * @param res - The response from the API containing the updated reward rule.
-   */
-  private handleSuccess = (res: RewardRuleResponse) => {  
-    this.snackbarConfig.message = `${this.rewardRuleData.ruleName} ${this.snackbarConfig.message}`;
-    (document.querySelector(this.saveMessageToast) as HTMLElement).click();
-    let rewardRuleResultForNavigation: any = {
-      ruleName: this.rewardRuleData.ruleName, status: RewardRuleConstant.DRAFT.toLowerCase()
-      , ruleId: this.rewardRuleData.ruleId
-    };
-    this.showLoader = false;
-    this.rewardRuleService.setTempData(rewardRuleResultForNavigation);
-    this.router.navigate(['/rewardrulelist']);
-  };
-  /**
-   * Handles errors that occur during API calls.
-   * @param err - The error object from the API call.
-   */
-  private handleError = (err: any) => {
-    if (err.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-      this.authService.signout();
-    } else if (err.status === ErrorStatusCode.BADREQUESTSTATUSCODE) {
-      if (err.error.errors?.length > 0) {
-        this.errorSnackbarConfig.message = err.error.errors[0].detail;
-      }
-    }
-    this.showLoader = false;
-    (document.querySelector(this.errorMessageToast) as HTMLElement).click();
-  };  
+
   /**
    * Handles the confirmation action for canceling the preview.
    * @param value - The action value from the confirmation dialog.
@@ -458,9 +550,50 @@ export class RewardrulepreviewComponent implements OnInit {
       case "Yes":
         this.router.navigate(['/rewardrulelist']);
         break;
-      case 'Save as Draft':
-        this.updateRewardRule(this.rewardRuleData);
+      case this.isEditMode() ? this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus) : 'Save as Draft':
+        this.updatePlayerStatusInPreview(this.isEditMode() ? this.editResponseData.ruleStatus : 'Save as Draft');
         break;
     }
+  }
+
+  isEditMode():boolean
+  {
+    return this.rewardRuleService.isEditOrCopyModeEnable();
+  }
+
+  approvedbuttontextmodify(ruleStatus: string): string {
+    let d1: string = '';
+    switch (ruleStatus) {
+      case 'Awaiting approval':
+        d1 = 'Save as Inactive'
+        break;
+      case 'Draft':
+      case 'Inactive':
+        d1 = 'Send for Approval'
+        break;
+      default:
+        break;
+    }
+    return d1;
+  }
+  getStatusData(data: string): string {
+    let d1: string = '';
+    switch (data) {
+      case 'Save as Draft':
+        d1 = 'Draft'
+        break;
+      case 'Send for Approval':
+        d1 = 'Awaiting approval'
+        break;
+      case 'Save as Inactive':
+        d1 = 'Inactive'
+        break;
+      case 'Save as Active':
+        d1 = 'Active'
+        break;
+      default:
+        break;
+    }
+    return d1;
   }
 }
