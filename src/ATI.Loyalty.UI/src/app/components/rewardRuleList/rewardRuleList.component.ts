@@ -364,7 +364,7 @@ export class RewardRuleListComponent implements OnInit {
         if (actioName === RewardRuleConstant.EDITMODE || actioName === RewardRuleConstant.COPY) {
           let value: any = ''
           if (actioName === RewardRuleConstant.COPY) {
-            let urlname: string = `https://localhost:15001/api/v1/rewardrule/${ruleDetail.currentrowvalue.ruleId}/copy`;
+            let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetail.currentrowvalue.ruleId}/copy`;
             this.rewardRuleService.postCopyRewardRule(urlname, ruleDetail.currentrowvalue.ruleId).pipe(
               catchError((error) => {
                 return throwError(() => error);
@@ -396,7 +396,7 @@ export class RewardRuleListComponent implements OnInit {
           }
         }
         else {
-          let urlname: string = `https://localhost:15001/api/v1/${RewardRuleConstant.REWARDRULE}`;
+          let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}${RewardRuleConstant.REWARDRULE}`;
           this.showLoader = true;
           let newStatus = this.getSelectedStatus(ruleDetail.selectedvalue.innerText.replaceAll('\n', ''));
           let RuleStatus: any[] = [{
@@ -667,8 +667,7 @@ export class RewardRuleListComponent implements OnInit {
   }
 
   getRewardRuleData(ruleId: number) {
-    let urlname: string = 'https://localhost:15001/api/v1/rewardrule/' + ruleId + ''
-    //`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleId}`;
+    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleId}`;    
     this.rewardRuleService.getRewardRuleById(urlname).subscribe({
       next: (response: any) => {
         let responseData = response.result.single;
@@ -695,7 +694,7 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
   copyRule() {
-    let urlname: string = `https://localhost:15001/api/v1/rewardrule/${this.selectedItem.ruleId}/copy`;
+    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.selectedItem.ruleId}/copy`;
             this.rewardRuleService.postCopyRewardRule(urlname, this.selectedItem.ruleId).pipe(
               catchError((error) => {
                 return throwError(() => error);
