@@ -693,7 +693,7 @@ export class BucketearningComponent {
         bucketEarningReward.accountName =this.bucketTypeConfig.dropdownControl?.value;
         bucketEarningData.bucketEarningReward = bucketEarningReward;
         rewardRuleObj.reward = bucketEarningData;
-        rewardRuleObj.reward.rewardType='Buket Earning'        
+        rewardRuleObj.reward.rewardType=RewardRuleConstant.BUCKETEARNING      
         if (this.rewardRuleService.isEditOrCopyModeEnable()) {
           rewardRuleObj.extensions = [
             { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus },

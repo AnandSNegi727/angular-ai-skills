@@ -379,7 +379,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         rewardRuleObj = this.rewardRuleData;
         var pointMultiplierData: Reward = {} as Reward;
         pointMultiplierData = this.GetPointMultiplierData()
-        pointMultiplierData.rewardType='Multiplier'
+        pointMultiplierData.rewardType=RewardRuleConstant.MULTIPLIER  
         rewardRuleObj.reward = pointMultiplierData        
         rewardRuleObj.extensions = [
           { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },

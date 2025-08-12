@@ -231,11 +231,13 @@ export class SummaryScreenComponent {
 
                 let bucketView = getallResponse.result.single.baseBucketViewList.filter((x: any) => x.bucketViewDisplayName === this.rewardRuleData.reward.bucketEarningReward.accountName)
 
-                if (bucketView[0].currencySymbol == null) {
-                  this.rewardRuleData.reward.bucketEarningReward.currencySymbol = RewardRuleConstant.POINT;
-                }
-                else {
-                  this.rewardRuleData.reward.bucketEarningReward.currencySymbol = bucketView[0].currencySymbol;
+                if (bucketView.length > 0) {
+                  if (bucketView[0].currencySymbol == null) {
+                    this.rewardRuleData.reward.bucketEarningReward.currencySymbol = RewardRuleConstant.POINT;
+                  }
+                  else {
+                    this.rewardRuleData.reward.bucketEarningReward.currencySymbol = bucketView[0].currencySymbol;
+                  }
                 }
                 this.rewardRuleData.reward.bucketEarningReward.varibaleDisplayName = this.rewardruleHelper.formatTags(this.rewardRuleData.reward.bucketEarningReward.variableName)
                 let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(this.rewardRuleData);

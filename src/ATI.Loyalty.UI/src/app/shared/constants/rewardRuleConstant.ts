@@ -70,5 +70,7 @@ export const RewardRuleConstant = {
   RATINGTYPE: 'Rating Type',
   EDITMODE:'Edit',
   COPY:'Copy',
-  RuleUpdateStatus: 'RuleUpdateStatus'
+  RuleUpdateStatus: 'RuleUpdateStatus',
+  MULTIPLIER:'Multiplier',
+  BUCKETEARNING:'Bucket Earning'
 }
