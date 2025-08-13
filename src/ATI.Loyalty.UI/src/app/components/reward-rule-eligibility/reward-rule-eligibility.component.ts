@@ -848,7 +848,7 @@ export class RewardRuleEligibilityComponent {
 
     if (this.rewardRuleData.ruleId === undefined) {
       this.rewardRuleData.activationSchedule = this.editResponseData.activationSchedule
-      this.rewardRuleData.properties = this.editResponseData.properties[0].split(',')
+      this.rewardRuleData.properties = this.editResponseData.properties[0].split(',').map(str=>str.trim())
       this.rewardRuleData.ruleName = this.editResponseData.ruleName
       this.rewardRuleData.ruleId = this.editResponseData.ruleId
       this.rewardRuleData.rewardRuleRestrictions = this.editResponseData.rewardRuleRestrictions
@@ -1073,6 +1073,9 @@ export class RewardRuleEligibilityComponent {
                   }
                 }
               }
+
+              this.toggleDisplayName(dname, true)
+              this.shouldShowControl(dname, element123.controlName, element123.controlType)
             }
             else {
               if (element.includes('AND') && element123.controlType == 'DropDown') {
@@ -1090,7 +1093,6 @@ export class RewardRuleEligibilityComponent {
                   let r1 = n1[0].controls.length > 2 ? Number(element123.controlName.split('_')[2]) > 4 ? (index - 2) : (index - 1) : index;
                   const elementnew = d3[r1];
                   if (elementnew != undefined) {
-
                     if (elementnew.includes('>=')) {
                       let d5: any = elementnew.split('>=')[1].trim();
                       this.eligibilityForm.get(element123.controlName)?.setValue(d5);
@@ -1106,9 +1108,10 @@ export class RewardRuleEligibilityComponent {
                         this.eligibilityForm.get(element123.controlName)?.setValue(d5);
                       }
                     }
+                    //this.toggleDisplayName(dname, true)
+                    //this.shouldShowControl(dname, element123.controlName, element123.controlType)                 
                   }
-                  //this.toggleDisplayName(dname, true)
-                  //this.shouldShowControl(dname, element123.controlName, element123.controlType)                 
+                  
                 }
                 else {
                   this.eligibilityForm.get(element123.controlName)?.reset()
@@ -1152,7 +1155,8 @@ export class RewardRuleEligibilityComponent {
             else if ((element.includes('=') || element.includes('<') || element.includes('>')) && !element.includes('OR') && !element.includes('AND')) {
               if (element123.name == '@Birthday' && element123.controlType == 'DropDown') {
                 let a1 = element.split('=');
-                this.eligibilityForm.get(element123.controlName)?.setValue(a1[1].trim())
+                let trimValue=a1[1].trim();                
+                this.eligibilityForm.get(element123.controlName)?.setValue(trimValue)
 
               }
               else {

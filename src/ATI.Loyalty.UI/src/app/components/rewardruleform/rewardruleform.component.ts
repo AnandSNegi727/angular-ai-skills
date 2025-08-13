@@ -179,6 +179,7 @@ export class RewardruleformComponent implements OnInit {
   dummyConfigs: any[] = []; 
   isload: boolean=false;
   restrictionchecked: boolean=false;
+  showLoader: boolean=false;
   constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, 
     private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper,private externalService: ExternalService,public authService: AuthService) {
   }
@@ -912,7 +913,7 @@ export class RewardruleformComponent implements OnInit {
       (document.querySelector('#overview-back-button-modal button') as HTMLElement).click();
       this.confirmNavigation.emit(false);
       return false;
-    } else {
+    } else {      
       this.confirmNavigation.emit(true);
       return true;
     }
@@ -923,7 +924,7 @@ export class RewardruleformComponent implements OnInit {
       case 'Cancel':
         this.savedAfterPopup.emit({ saved: false });
         break;
-      case "Don't Save":
+      case "Don't Save":        
         this.proceedWithDontsave.emit();
         break;
       case 'Save':
@@ -1004,6 +1005,7 @@ export class RewardruleformComponent implements OnInit {
   }  
   editModeProcessInOverviewForm() {
     try {
+      this.showLoader=true;
       let ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
       let marketingMetaDataUrl: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;
       this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl).subscribe({
@@ -1065,14 +1067,17 @@ export class RewardruleformComponent implements OnInit {
             this.rewardRuleOverviewForm.markAsUntouched();
             this.rewardRuleOverviewForm.updateValueAndValidity();
           }
+          this.showLoader=false;
         },
         error: (err: any) => {
+          this.showLoader=false;
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
             this.authService.signout();
           }
         }
       });
     } catch (error) {
+      this.showLoader=false;
       this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
       (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
     }

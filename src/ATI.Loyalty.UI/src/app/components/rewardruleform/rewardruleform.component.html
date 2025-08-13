@@ -1,6 +1,10 @@
 <div class="overview-page-container" *ngIf="isBuildRewardRulePermission">
   <h3 class="section-title">Overview & Schedule</h3>
 
+    <div class="loading-previewindicator" *ngIf="showLoader">
+      <mat-spinner id="spinnerEditImport"></mat-spinner>
+    </div>
+
   <form [formGroup]="rewardRuleOverviewForm">
 
     <div class="overview-container">
@@ -127,10 +131,6 @@
         </div>
       </div>
     </div>
-
-
-
-
     <div class="overview-container" style="margin-top:20px">
       <div class="form-section" style="padding-top:10px;padding-bottom:10px">
         <div class="row">
