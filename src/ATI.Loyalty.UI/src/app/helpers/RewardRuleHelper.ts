@@ -391,20 +391,7 @@ export class RewardRuleHelper {
         return buttonText;
     }
     cancelButtonTextModifyByRuleStatus(ruleStatus: string): string {
-        let buttonText: string = '';
-        switch (ruleStatus) {
-            case RewardRuleConstant.AWAITINGAPPROVAL:
-                buttonText = 'Send for Approval'
-                break;
-            case RewardRuleConstant.DRAFT:
-                buttonText = 'Save as Draft'
-                break;
-            case RewardRuleConstant.INACTIVE:
-                buttonText = 'Save as Inactive'
-                break;
-            default:
-                break;
-        }
+        let buttonText: string = 'Save Changes';
         return buttonText;
     }
     formatTag(tag: string): string {

@@ -875,7 +875,7 @@ export class RewardRuleCriteriaComponent {
     var rewardRuleObj: RewardRule = {} as RewardRule;
      if (this.rewardRuleData.ruleId === undefined) {
       this.rewardRuleData.activationSchedule = this.editResponseData.activationSchedule
-      this.rewardRuleData.properties = this.editResponseData.properties[0].split(',')
+      this.rewardRuleData.properties = this.editResponseData.properties[0].split(',').map(str=>str.trim())
       this.rewardRuleData.ruleName = this.editResponseData.ruleName
       this.rewardRuleData.ruleId = this.editResponseData.ruleId
       this.rewardRuleData.rewardRuleRestrictions = this.editResponseData.rewardRuleRestrictions

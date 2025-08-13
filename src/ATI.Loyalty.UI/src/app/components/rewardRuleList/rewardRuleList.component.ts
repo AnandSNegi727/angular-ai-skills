@@ -17,6 +17,7 @@ import { ExcelService } from 'src/app/services/excel.service';
 import { Sheet } from 'src/app/abstraction/sheet';
 import { Sheetfactory } from 'src/app/models/sheetfactory';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
+import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 
 @Component({
   selector: 'app-rewardRuleList',
@@ -28,7 +29,7 @@ import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant'
 export class RewardRuleListComponent implements OnInit {
   selectedItem: any = null;
   rewardRuleDetail: RewardRule;
-  errorMessageToast: string = '#error-previewrewardrule-snackbar-wrapper button';
+  errorMessageToast: string = '#error-snackbar-wrapper button';
   isPanelOpen = false;
   finalDataToSave: any[];
   allSelectedheaderChkBox: boolean;
@@ -63,7 +64,7 @@ export class RewardRuleListComponent implements OnInit {
    actionDisabled: false
  }  
   ruleStatusRecordWithPermission: Record<string, any[]> = {
-    'Active': [this.inactiveStatusDetail,this.getAction(RewardRuleConstant.EDITMODE,true),this.getAction(RewardRuleConstant.COPY,true)],
+    'Active': [this.inactiveStatusDetail,this.getAction(RewardRuleConstant.EDITMODE,true),this.getAction(RewardRuleConstant.COPY,false)],
     'Awaiting approval': [this.activeStatusDetail, this.inactiveStatusDetail,this.editAction,this.copyAction],
     'Draft': [this.awaitingapprovalStatusDetail, this.inactiveStatusDetail,this.editAction,this.copyAction],
     'Inactive': [this.draftStatusDetail, this.awaitingapprovalStatusDetail,this.editAction,this.copyAction],
@@ -98,10 +99,18 @@ export class RewardRuleListComponent implements OnInit {
   bulkActionTooltip: string = '';
   rewardRuleData: any = '';
   isBlueHighlightRequired: boolean=false;
+  disableEditButtonByStatus: boolean=false;
+  copyPopupModelConfig: IPopUpDialogData;
   constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,
     public rewardruleHelper: RewardRuleHelper, public authService: AuthService, public excelService: ExcelService) {
     this.rewardRuleData = '';
     this.rewardRuleData = this.rewardRuleService.getTempData();
+    this.copyPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
+    this.copyPopupModelConfig.title='Are you sure you want to copy?'
+    this.copyPopupModelConfig.body=''
+    if (this.copyPopupModelConfig.buttons != undefined) {
+      this.copyPopupModelConfig.buttons[1].label = 'No'
+    }
   }
   ngOnInit() { 
     if (this.authService.user?.expired) {
@@ -364,30 +373,9 @@ export class RewardRuleListComponent implements OnInit {
         if (actioName === RewardRuleConstant.EDITMODE || actioName === RewardRuleConstant.COPY) {
           let value: any = ''
           if (actioName === RewardRuleConstant.COPY) {
-            let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetail.currentrowvalue.ruleId}/copy`;
-            this.rewardRuleService.postCopyRewardRule(urlname, ruleDetail.currentrowvalue.ruleId).pipe(
-              catchError((error) => {
-                return throwError(() => error);
-              })
-            ).subscribe({
-              next: (res: any) => {
-                let newruleid = res?.result?.single[0]?.right;
-                value = JSON.stringify({ ruleId: newruleid, ruleStatus: ruleDetail.currentrowvalue.ruleStatus })
-                this.rewardRuleService.setRewardRuleEditDataInLocalStorage(actioName, value);
-                this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
 
-              },
-              error: (err: any) => {
-                if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-                  this.authService.signout();
-                }
-                else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
-                  if (err.error.errors?.length > 0) {
-                    this.errorSnackbarConfig.message = err.error.errors[0].detail;
-                  }
-                }
-              }
-            });
+            this.selectedItem = ruleDetail?.currentrowvalue;
+            this.confirmForCopy();
           }
           else {
             value = JSON.stringify({ ruleId: ruleDetail.currentrowvalue.ruleId, ruleStatus: ruleDetail.currentrowvalue.ruleStatus })
@@ -656,8 +644,11 @@ export class RewardRuleListComponent implements OnInit {
 
   openSummary(ruleDetail: any) {
     if (ruleDetail?.currentrowvalue?.ruleId > 0) {
+      this.disableEditButtonByStatus = false;
       this.selectedItem = ruleDetail?.currentrowvalue;
-      this.getRewardRuleData(ruleDetail?.currentrowvalue?.ruleId);
+      this.getRewardRuleData(ruleDetail?.currentrowvalue?.ruleId);      
+      if (ruleDetail.currentrowvalue.ruleStatus === 'Active')
+        this.disableEditButtonByStatus = true;
     }
   }
 
@@ -695,33 +686,45 @@ export class RewardRuleListComponent implements OnInit {
   }
   copyRule() {
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.selectedItem.ruleId}/copy`;
-            this.rewardRuleService.postCopyRewardRule(urlname, this.selectedItem.ruleId).pipe(
-              catchError((error) => {
-                return throwError(() => error);
-              })
-            ).subscribe({
-              next: (res: any) => {
-                let newruleid = res?.result?.single[0]?.right;
-                let value = JSON.stringify({ ruleId: newruleid, ruleStatus: this.selectedItem.ruleStatus })
-                this.rewardRuleService.setRewardRuleEditDataInLocalStorage(RewardRuleConstant.COPY, value);
-                this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
+    this.rewardRuleService.postCopyRewardRule(urlname, this.selectedItem.ruleId).pipe(
+      catchError((error) => {
+        return throwError(() => error);
+      })
+    ).subscribe({
+      next: (res: any) => {
+        let newruleid = res?.result?.single[0]?.right;
+        let value = JSON.stringify({ ruleId: newruleid, ruleStatus: this.selectedItem.ruleStatus })
+        this.rewardRuleService.setRewardRuleEditDataInLocalStorage(RewardRuleConstant.COPY, value);
+        this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
 
-              },
-              error: (err: any) => {
-                if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-                  this.authService.signout();
-                }
-                else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
-                  if (err.error.errors?.length > 0) {
-                    this.errorSnackbarConfig.message = err.error.errors[0].detail;
-                  }
-                }
-              }
-            });
+      },
+      error: (err: any) => {
+        if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+          this.authService.signout();
+        }
+        else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
+          if (err.error.errors?.length > 0) {
+            this.errorSnackbarConfig.message = err.error.errors[0].detail;
+          }
+        }
+      }
+    });
   }
   editRule() {
     let value = JSON.stringify({ ruleId: this.selectedItem.ruleId, ruleStatus: this.selectedItem.ruleStatus })
     this.rewardRuleService.setRewardRuleEditDataInLocalStorage(RewardRuleConstant.EDITMODE, value);
     this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
+  }
+  confirmForCopy() {
+    (document.querySelector('#list-cancel-button-modal button') as HTMLElement).click();
+  }
+  copyConfirmation(value: any) {
+    switch (value?.Action) {
+      case "Yes":
+        this.copyRule();
+        break;
+      case 'No':
+        break;
+    }
   }
 }

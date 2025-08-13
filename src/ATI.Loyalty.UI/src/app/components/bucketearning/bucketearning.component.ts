@@ -5,13 +5,14 @@ import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
 import { BucketEarningReward, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
-import { catchError, throwError } from 'rxjs';
+import { catchError, lastValueFrom, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { ExternalService } from '../../services/external.service';
 import { Router } from '@angular/router';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 import { AuthService } from '@aristocrat/components/auth';
+import { HttpErrorResponse } from '@angular/common/http';
 
 const applyRewardList = [
   { label: 'On Every', value: 'On Every' },
@@ -170,93 +171,67 @@ export class BucketearningComponent {
     }
   }
  
-   private Initialize(ratingtypeid: number = 0) {
-   let ratingTypeNameFromCriteria: string = ''
-   this.showLoader = true;
-   this.iscustomformula=false;
-   this.showcustomformula=false;
-   this.disbledPending=false;
-   this.clearvalueandvalidatorfromcontrol();
-   this.enableAndApplyValidatorinControl();
+  private async Initialize(ratingtypeid: number = 0) {
+    let ratingTypeNameFromCriteria: string = ''
+    this.showLoader = true;
+    this.iscustomformula = false;
+    this.showcustomformula = false;
+    this.disbledPending = false;
+    this.clearvalueandvalidatorfromcontrol();
+    this.enableAndApplyValidatorinControl();
     let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=BucketView`;
-    this.externalService.GetAllData(marketingMetaDataUrl).subscribe({
-     next: (response: any) => {
-       let getallResponse = response;
-       this.bucketwithCurrencyKeyValues = {};
-       this.bucketTypeConfig.list=[];
-       if (getallResponse.result.single != undefined) {
-         if (this.bucketTypeConfig.list?.length === 0) {
-           getallResponse.result.single.baseBucketViewList.forEach((element: any) => {             
-             this.bucketTypeConfig.list?.push({ label: element.bucketViewDisplayName, value: element.bucketViewDisplayName });
-             this.bucketwithCurrencyKeyValues[element.bucketViewDisplayName] = [element.accountType, element.currencySymbol, element.accountName];
-           });          
-         }
-       }
-     },
-     error: (err: any) => {
-       this.showLoader = false;
-       if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-         this.authService.signout();
-       }
-     }
-   });
+    const responsedata = this.externalService.GetAllData(marketingMetaDataUrl);
+    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+    if (getallResponse.result.single != undefined) {
+      if (this.bucketTypeConfig.list?.length === 0) {
+        getallResponse.result.single.baseBucketViewList.forEach((element: any) => {
+          this.bucketTypeConfig.list?.push({ label: element.bucketViewDisplayName, value: element.bucketViewDisplayName });
+          this.bucketwithCurrencyKeyValues[element.bucketViewDisplayName] = [element.accountType, element.currencySymbol, element.accountName];
+        });
+      }
+    }
+    
+
     let ratingTypeUrl: string = `${environment.web_backendeapi_url}MetaData/GetAllRatingTypes`
-    this.externalService.GetAllData(ratingTypeUrl).subscribe({
-     next: (response: any) => {
-       let getallResponse = response;
-       this.variableKeyValues = {};
-       this.variableKeyValuesnew = {};
-       if (getallResponse.Result != undefined) {
-         let result: any[] = getallResponse.Result;
-         let ratingDetails: any = result.find(element => element.RatingTypeID === Number(ratingtypeid))
-         ratingTypeNameFromCriteria = ratingDetails?.RatingTypeName;
-          let ratingAttributeUrl: string = `${environment.web_marketingapi_url}rewardrule/ratingattributes/${ratingTypeNameFromCriteria}`
-          this.externalService.GetAllData(ratingAttributeUrl).subscribe({
-           next: (response: any) => {
-             let getallResponse = response;
-             if (getallResponse.result.single != undefined) {
-               let ratingAttributeDetails: any[] = getallResponse.result.single.ratingAttributes;
-               ratingAttributeDetails = ratingAttributeDetails.sort((a, b) => {
-                 if (a.displayName < b.displayName) {
-                   return -1; // a comes before b
-                 }
-                 if (a.displayName > b.displayName) {
-                   return 1; // a comes after b
-                 }
-                 return 0; // names are equal
-               });
+    const resultData=this.externalService.GetAllData(ratingTypeUrl);
+    const getallResponse1 = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+    this.variableKeyValues = {};
+    this.variableKeyValuesnew = {};
+    if (getallResponse1.Result != undefined) {
+      let result: any[] = getallResponse1.Result;
+      let ratingDetails: any = result.find(element => element.RatingTypeID === Number(ratingtypeid))
+      ratingTypeNameFromCriteria = ratingDetails?.RatingTypeName;
+      let ratingAttributeUrl: string = `${environment.web_marketingapi_url}rewardrule/ratingattributes/${ratingTypeNameFromCriteria}`
+      const d3 = this.externalService.GetAllData(ratingAttributeUrl);
 
-               this.varaibleConfig.list = []
-               this.originalVariableData=[];
-               if (this.varaibleConfig.list?.length === 0) {
-                 ratingAttributeDetails.forEach((element: any) => {
-                   this.varaibleConfig.list?.push({ label: element.displayName, value: element.name });
-                   this.variableKeyValues[element.name] = element.excludedAttributes
-                   this.variableKeyValuesnew[element.name] = [element.displayName, element.excludedAttributes];
-                 });
-                 this.originalVariableData = this.varaibleConfig.list ?? [];              
+      const d4 = await lastValueFrom(d3).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+      if (d4.result.single != undefined) {
+        let ratingAttributeDetails: any[] = d4.result.single.ratingAttributes;
+        ratingAttributeDetails = ratingAttributeDetails.sort((a, b) => {
+          if (a.displayName < b.displayName) {
+            return -1; // a comes before b
+          }
+          if (a.displayName > b.displayName) {
+            return 1; // a comes after b
+          }
+          return 0; // names are equal
+        });
 
-               }
-               this.showLoader = false;
-             }
-           },
-           error: (err: any) => {
-             this.showLoader = false;
-             if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-               this.authService.signout();
-             }
-           }
-         });
-       }
-     },
-     error: (err: any) => {
-       this.showLoader = false;
-       if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-         this.authService.signout();
-       }
-     }
-   });
- }
+        this.varaibleConfig.list = []
+        this.originalVariableData = [];
+        if (this.varaibleConfig.list?.length === 0) {
+          ratingAttributeDetails.forEach((element: any) => {
+            this.varaibleConfig.list?.push({ label: element.displayName, value: element.name });
+            this.variableKeyValues[element.name] = element.excludedAttributes
+            this.variableKeyValuesnew[element.name] = [element.displayName, element.excludedAttributes];
+          });
+          this.originalVariableData = this.varaibleConfig.list ?? [];
+
+        }
+        this.showLoader = false;
+      }
+    }    
+  }
  minValueValidator(min: number): ValidatorFn {
      return (control: AbstractControl): ValidationErrors | null => {
        const value: any = (control.value === '' || control.value === undefined || control.value === null) ? '' : Number(control.value);
@@ -328,10 +303,13 @@ export class BucketearningComponent {
         if (!editMode)
           this.varaibleConfig?.dropdownControl?.reset();
         this.varaibleConfig?.dropdownControl?.updateValueAndValidity();
-        this.showwxclude = false;
+        
         this.excludeConfig.dropdownControl?.clearValidators();
-        if (!editMode)
+        if (!editMode) {
+          this.showwxclude = false;
           this.excludeConfig.dropdownControl?.reset();
+        }
+
         this.excludeConfig.dropdownControl?.updateValueAndValidity();
         this.variableValueConfig.control?.clearValidators();
         this.showvaraibleother = true;
@@ -649,7 +627,7 @@ export class BucketearningComponent {
         var rewardRuleObj: RewardRule = {} as RewardRule;
         if (this.rewardRuleData.ruleId === undefined) {
           this.rewardRuleData.activationSchedule = this.editResponseData.activationSchedule
-          this.rewardRuleData.properties = this.editResponseData.properties[0].split(',')
+          this.rewardRuleData.properties = this.editResponseData.properties[0].split(',').map(str=>str.trim())
           this.rewardRuleData.ruleName = this.editResponseData.ruleName
           this.rewardRuleData.ruleId = this.editResponseData.ruleId
           this.rewardRuleData.rewardRuleRestrictions = this.editResponseData.rewardRuleRestrictions
@@ -846,7 +824,7 @@ export class BucketearningComponent {
       let ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY])) 
       let marketingMetaDataUrl: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;     
       this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl).subscribe({
-        next: (response: any) => {
+        next: async (response: any) => {
           let getallResponse = response;
           if (getallResponse.result.single != undefined) {
             this.editResponseData = getallResponse.result.single;
@@ -856,7 +834,7 @@ export class BucketearningComponent {
               ?.split('=')[1]
               ?.trim();
 
-              this.Initialize(ratingTypeId);
+            await this.Initialize(ratingTypeId);
 
             let multiplierReward = this.editResponseData.reward.bucketEarningReward;
             if (multiplierReward != undefined && multiplierReward != null) {
@@ -877,14 +855,15 @@ export class BucketearningComponent {
                   this.pendingHourConfig.control?.setValue(multiplierReward.pendingHours)
                   this.isPending = multiplierReward.isPendingEarning
                 }
-                 this.showwxclude=false;
+                this.showwxclude = false;
+                console.log(this.variableKeyValues)
                 if (this.editResponseData.reward.bucketEarningReward.excluding != null && this.editResponseData.reward.bucketEarningReward.excluding != undefined) {
-                    this.showwxclude=true;
-                    let d1:any[]=[]
-                     this.editResponseData.reward.bucketEarningReward.excluding.split(',').forEach(x=>{
-                        d1.push(x.trim())
-                     })
-                    this.excludeConfig.dropdownControl?.setValue(d1)
+                  this.showwxclude = true;
+                  let d1: any[] = []
+                  this.editResponseData.reward.bucketEarningReward.excluding.split(',').forEach(x => {
+                    d1.push(x.trim())
+                  })
+                  this.excludeConfig.dropdownControl?.setValue(d1)
                 }
               }
               this.isbaserule = multiplierReward.isBaseRule;

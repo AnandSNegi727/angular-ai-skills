@@ -87,8 +87,8 @@
                ariaLabel="Default Button"
                color="undefined"
                size="medium"
-               (handleClick)="copyRule()"
-               [isDisabled]="false"
+               (handleClick)="confirmForCopy()"
+               [isDisabled]="!isBuildRulePermission"
                [isDanger]="false">
       <mat-icon svgIcon="at-copy"></mat-icon>
       <span>Copy</span>
@@ -98,10 +98,15 @@
                color="undefined"
                size="medium"
               (handleClick)="editRule()"
-               [isDisabled]="false"
+               [isDisabled]="disableEditButtonByStatus || !isBuildRulePermission"
                [isDanger]="false">
       <mat-icon svgIcon="at-edit"></mat-icon>
       <span>Edit</span>
     </at-button>
   </div>
+</div>
+
+<div id="list-cancel-button-modal">
+  <at-modal-dialog [popUpConfig]="copyPopupModelConfig" style="visibility: hidden;"
+    (handlePopUpEvent)="copyConfirmation($event)"></at-modal-dialog>
 </div>

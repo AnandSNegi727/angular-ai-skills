@@ -276,15 +276,17 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         showError: false,
         control: new FormControl(),
       }
-      inputConfignew.control = tiercollectionControlData.controls[index].get(RewardRuleConstant.MAXEARNINGCONTROL) as FormControl;
-      const element: any = tiers[index];
-      this.dynamicVariables[element.tierName] = inputConfignew;
-      const tiermaxEarningCtrl = this.tiercollection.controls[index];
-      tiermaxEarningCtrl.get(RewardRuleConstant.MAXEARNINGCONTROL)?.clearValidators();
-      tiermaxEarningCtrl.get(RewardRuleConstant.MAXEARNINGCONTROL)?.updateValueAndValidity();
-      const existingValidators = tiermaxEarningCtrl.validator ? [tiermaxEarningCtrl.validator] : [];
-      tiermaxEarningCtrl.setValidators([...existingValidators, this.minValueValidatorForTiermaxEarning(RewardRuleConstant.DEFAULTMINVALUE), this.maxValueValidator()])
-      tiermaxEarningCtrl.updateValueAndValidity();
+      if (tiercollectionControlData.controls[index] != undefined) {
+        inputConfignew.control = tiercollectionControlData.controls[index].get(RewardRuleConstant.MAXEARNINGCONTROL) as FormControl;
+        const element: any = tiers[index];
+        this.dynamicVariables[element.tierName] = inputConfignew;
+        const tiermaxEarningCtrl = this.tiercollection.controls[index];
+        tiermaxEarningCtrl.get(RewardRuleConstant.MAXEARNINGCONTROL)?.clearValidators();
+        tiermaxEarningCtrl.get(RewardRuleConstant.MAXEARNINGCONTROL)?.updateValueAndValidity();
+        const existingValidators = tiermaxEarningCtrl.validator ? [tiermaxEarningCtrl.validator] : [];
+        tiermaxEarningCtrl.setValidators([...existingValidators, this.minValueValidatorForTiermaxEarning(RewardRuleConstant.DEFAULTMINVALUE), this.maxValueValidator()])
+        tiermaxEarningCtrl.updateValueAndValidity();
+      }
     }
   }
   private GetPointMultiplierData(): Reward {
@@ -366,7 +368,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         var rewardRuleObj: RewardRule = {} as RewardRule;
         if (this.rewardRuleData.ruleId === undefined) {
           this.rewardRuleData.activationSchedule = this.editResponseData.activationSchedule
-          this.rewardRuleData.properties = this.editResponseData.properties[0].split(',')
+          this.rewardRuleData.properties = this.editResponseData.properties[0].split(',').map(str=>str.trim())
           this.rewardRuleData.ruleName = this.editResponseData.ruleName
           this.rewardRuleData.ruleId = this.editResponseData.ruleId
           this.rewardRuleData.rewardRuleRestrictions = this.editResponseData.rewardRuleRestrictions
@@ -632,17 +634,30 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
                 this.disabletierchlbox = false;
 
                 const tierColl = this.tiercollection as FormArray;
-                for (let index = 0; index < tierColl.controls.length; index++) {
-                  const element = tierColl.controls[index];
+
+                const ctrlData:any[]=[];
+
+                tierColl.controls.forEach(element => {
+                  ctrlData.push(element)
+                });
+
+                const d1=tierColl.controls.length;
+                for (let index = 0; index < d1; index++) {
+                  const element = ctrlData[index];
                   let dayvalue: any = element.get('tierName')?.value;
-                  let ctrlValue = multiplierReward.tierMultiplierDefinitionsValue.filter(x => x.tierName === dayvalue)
-                  if (ctrlValue == undefined) {
-                    this.tiercollection.removeAt(index)
+                  let ctrlValue = multiplierReward.tierMultiplierDefinitionsValue.filter(x => x.tierName === dayvalue)                  
+
+                  if ((ctrlValue == undefined || ctrlValue.length==0)) {
+                    let removeControl= tierColl.controls.findIndex(x=>x.get('tierName')?.value==dayvalue)
+                    this.tiercollection.removeAt(removeControl)                    
                   }
                   else {
                     element.get('maxearning')?.setValue(ctrlValue[0].maxEarning)
                   }
-                }
+                }           
+
+
+
               }
             }
             else {
