@@ -55,8 +55,7 @@ export class RewardRuleEligibilityComponent {
   eligibilityForm: FormGroup = new FormGroup({});
   selectedRadioOption: string = "AND";
   customOptions = [{ label: "Meets All Conditions", value: "AND" }, { label: "Meets Any of the Following Conditions", value: "OR" }];
-  groupedEligibilityDetails: any[] = [];
-  groupedEligibilityDetailsNew: any[] = [];
+  groupedEligibilityDetails: any[] = [];  
   checkedDisplayNamesInOrder: string[] = [];
   selectedDisplayNames: Set<string> = new Set();
   operatorSelectionMap: Map<string, string> = new Map();
@@ -156,8 +155,7 @@ export class RewardRuleEligibilityComponent {
     return dropdown?.every(opt => ['=', '>', '<', 'In between', 'Select date range', 'This week', 'This month', 'This day'].includes(opt.UniqueID));
   }
 
-  groupControlsAndBuildForm() {
-    this.groupedEligibilityDetailsNew=[];
+  groupControlsAndBuildForm() {    
     const allCategoryDetails = this.ControlsResult.flatMap(item => item.categoryDetails);
 
     const groupedMap = new Map<string, any[]>();
@@ -295,10 +293,6 @@ export class RewardRuleEligibilityComponent {
       };
     });
 
-
-
-    this.groupedEligibilityDetailsNew=this.groupedEligibilityDetails
-
     this.eligibilityForm = new FormGroup(formControls);
     this.eligibilityForm.setValidators(this.combinedFormValidator());
     this.eligibilityForm.updateValueAndValidity();
@@ -349,8 +343,7 @@ export class RewardRuleEligibilityComponent {
           const willBeVisible = this.shouldShowControl(displayName, controlItem.controlName, controlItem.controlType);
 
           if (control) {
-            if (willBeVisible) {
-              //controlItem.config.placeholder = 'From';
+            if (willBeVisible) {              
               if (selectedOperator != 'In between' && selectedOperator != 'Select date range' && controlItem.controlName.includes('_3')) {
                 controlItem.config.placeholder = ''
               }
@@ -681,7 +674,7 @@ export class RewardRuleEligibilityComponent {
 
           if (val1 && val2 && !isNaN(val1.getTime()) && !isNaN(val2.getTime())) {
             if (val1 > val2) {
-              errors[`dateOrderInvalid_${dateTimeControls[0].controlName}`] = true;
+              errors[`dateOrderInvalid_${displayName}`] = true;
             }
           }
         }
@@ -696,8 +689,7 @@ export class RewardRuleEligibilityComponent {
 
           if (!isNaN(val1) && !isNaN(val2)) {
             if (val1 > val2) {
-              // errors[`numericOrderInvalid_${displayName}`] = true;
-              errors[`numericOrderInvalid_${textBoxControls[0].controlName}`] = true;
+             errors[`numericOrderInvalid_${displayName}`] = true;
             }
           }
         }
@@ -994,7 +986,7 @@ export class RewardRuleEligibilityComponent {
   }
 
   isPartOfInvalidRange(groupName: string, controlName: string): boolean {
-    const errorKey = 'numericOrderInvalid_' + controlName;
+    const errorKey = 'numericOrderInvalid_' + groupName;
     const rangeError = this.eligibilityForm?.errors?.[errorKey];
     if (!rangeError) return false;
 
