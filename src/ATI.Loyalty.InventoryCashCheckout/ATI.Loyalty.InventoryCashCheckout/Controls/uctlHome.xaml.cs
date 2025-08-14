@@ -303,7 +303,7 @@ namespace GiftPointsRedemptionClient.Controls
                                 App.ObjAwardPurchasesDetail.ErrorMessage = exclusionPlanError;
                                 _errFlashTimer.Start();
                             }
-                            else if (PlayerDal.IsPlayerDeceased(objPlayerInfo.PlayerId) || PlayerDal.IsPlayerMergeVictim(objPlayerInfo.PlayerId))
+                            else if (PlayerDal.IsPlayerDeceased(objPlayerInfo.PlayerId) || PlayerDal.IsPlayerMergeVictim(objPlayerInfo.PlayerId) || PlayerDal.IsPlayerArchived(objPlayerInfo.PlayerId))
                             {
                                 LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerExcluded, txtUniversalPlayerId.Text));
                                 App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgYouAreExcluded;
