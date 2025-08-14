@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { Router } from '@angular/router';
 import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dropdown';
 import { ISearchBarConfig, ISearchBarEvent } from '@aristocrat/components/atoms/search-bar';
@@ -101,6 +101,8 @@ export class RewardRuleListComponent implements OnInit {
   isBlueHighlightRequired: boolean=false;
   disableEditButtonByStatus: boolean=false;
   copyPopupModelConfig: IPopUpDialogData;
+  @ViewChild('popup') popupRef!: ElementRef;
+
   constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,
     public rewardruleHelper: RewardRuleHelper, public authService: AuthService, public excelService: ExcelService) {
     this.rewardRuleData = '';
@@ -144,6 +146,17 @@ export class RewardRuleListComponent implements OnInit {
     if (this.configdropdown != undefined)
       this.getRewardRules(this.configdropdown.dropdownControl?.value);
   }
+
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    const clickedInside = this.popupRef?.nativeElement.contains(event.target);
+    if (!clickedInside) {
+      this.isPanelOpen = false;
+    }
+  }
+
+
   onInputEvent(searcheventData: any) {
     if (searcheventData != '' && searcheventData != undefined && searcheventData != null) {
       this.getRewardRules(this.selectedStatus);
@@ -663,7 +676,7 @@ export class RewardRuleListComponent implements OnInit {
       next: (response: any) => {
         let responseData = response.result.single;
         this.rewardRuleDetail = responseData;
-        this.isPanelOpen = true;
+        this.isPanelOpen = true;       
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {

@@ -1,4 +1,10 @@
 <div class="list-page-container" *ngIf="isViewRewardRulePermission">
+
+
+  <div class="loading-indicator" *ngIf="showLoader">
+     <mat-spinner id="spinnerimport"></mat-spinner>
+  </div>
+
   <div style="display:flex;">
     <div class="list-container1">
       <label class="list-section-title">Rules</label>
@@ -55,10 +61,11 @@
                      (UpdateStatus)="updateRuleStatus($event)" (handleLinkOpen)="openSummary($event)" [isInterdeterminateRequired]="false" [noDataFoundMessage]="blankmessage"
                      (toggleAllCheckBox)="toggleTdSelection($event)">
     </at-custom-table>
-    <mat-spinner class="loading-indicator" id="spinnerimport" *ngIf="showLoader"></mat-spinner>
+   
   </div>
 </div>
-<div class="paginatorbottom" *ngIf="isViewRewardRulePermission">
+
+<div class="paginatorbottom" [ngStyle]="isPanelOpen ? {'pointer-events': 'none', 'opacity': '0.5'} : {}" *ngIf="isViewRewardRulePermission">
   <at-pagination id="ddlrulepagination" [config]="paginationConfig" (handleEvents)="handlePaginationEvent($event)"></at-pagination>
 </div>
 <div id="save-snackbar-wrapper" style="display: none;">
@@ -74,7 +81,7 @@
 </div>
 
 <div class="overlay" [class.show]="isPanelOpen"></div>
-<div class="side-panel" [class.open]="isPanelOpen">
+<div class="side-panel" [class.open]="isPanelOpen" #popup>
   <div class="panel-header">
     <span class="panel-title">{{ selectedItem?.ruleName }}</span>
     <button class="sidepanel-close-btn" (click)="closePanel()"> <img src="assets/side-panel-close.svg" /></button>
