@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild, ViewEncapsulation } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ISearchBarConfig } from '@aristocrat/components/atoms/search-bar';
@@ -145,6 +145,7 @@ export class RewardRuleCriteriaComponent {
   constructor(public rewardruleHelper: RewardRuleHelper, private datePipe: DatePipe, private router: Router, private rewardRuleService: RewardruleService, 
     public authService: AuthService,private externalService: ExternalService) {
   }
+  @ViewChild('searchcontainer') popupRef!: ElementRef;
 
   ngOnInit() {
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
@@ -158,6 +159,62 @@ export class RewardRuleCriteriaComponent {
   isOperator(dropdown: DataValue[]): boolean {
     return dropdown?.every(opt => ['=', '>', '<', 'In between'].includes(opt.UniqueID));
   }
+   @HostListener('document:click', ['$event'])
+   onDocumentClick(event: MouseEvent) {
+     const clickedInside = this.popupRef?.nativeElement.contains(event.target);
+     if (!clickedInside) {
+
+       const allCategoryDetails = this.ControlsResult.flatMap(item => item.categoryDetails);
+
+       allCategoryDetails.forEach(detail => {
+         const controlName = `${detail.name}_${detail.controlSortOrder}`;
+
+         let controlType = detail.controlType;
+
+         switch (controlType) {
+           case 'DropDown':
+             const isOperator = this.isOperator(detail.dataValue ?? []);
+             let originalList: any[] = [];
+
+             if (Array.isArray(detail.dataValue) && detail.dataValue.length > 0) {
+               const sampleValue = detail.dataValue.find(item => item?.Value != null)?.Value;
+               const isNumeric = !isNaN(Number(sampleValue));
+
+               originalList = detail.dataValue.sort((a, b) => {
+                 const aVal = a.Value ?? '';
+                 const bVal = b.Value ?? '';
+
+                 return isNumeric
+                   ? Number(aVal) - Number(bVal)
+                   : aVal.toString().localeCompare(bVal.toString());
+               });
+             }
+             const group = this.groupedCategoryDetails.find(g =>
+               g.controls.some((c: any) => c.controlName === controlName)
+             );
+
+             const controlItem = group?.controls.find((c: any) => c.controlName === controlName);
+             if (!controlItem) return;
+
+             if (controlItem.config.list.length == 0) {
+
+               controlItem.config.list = [...originalList];
+             }
+
+             break;
+           default:
+             break;
+         }
+
+
+       })
+
+
+
+
+
+     }
+   }
 
   groupControlsAndBuildForm() {
     const allCategoryDetails = this.ControlsResult.flatMap(item => item.categoryDetails);
@@ -314,7 +371,7 @@ export class RewardRuleCriteriaComponent {
       controlItem.config.list = [...originalList];
     } else {
        let ctrlValue=controlItem.formControl as FormControl;
-       ctrlValue.reset();
+      ctrlValue.reset();
       controlItem.config.list= originalList.filter(item =>
         item.Value.toLowerCase().includes(searchText)
       );  
