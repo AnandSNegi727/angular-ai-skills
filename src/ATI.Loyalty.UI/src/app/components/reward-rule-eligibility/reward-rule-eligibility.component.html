@@ -32,82 +32,90 @@
                   <label class="form-label control-label" style="padding:0px 0px 0px 13px">{{ group.displayName }}</label>
                   <div class="row" style="margin-left:4px;">
                     <ng-container *ngFor="let control of group.controls">
-                      <div *ngIf="control.controlType === 'TextBox' && shouldShowControl(group.displayName, control.controlName, 'TextBox')"
-                           [ngClass]="getColumnClass(control.displayName, control.controlType)"
-                           style="padding:0px 0px 20px 9px">
+                      <div
+                        *ngIf="control.controlType === 'TextBox' && shouldShowControl(group.displayName, control.controlName, 'TextBox')"
+                        [ngClass]="getColumnClass(control.displayName, control.controlType)" style="padding:0px 0px 20px 9px">
                         <at-input-field (input)="handleInputChange(control.controlName, $event, control.dataType)"
-                                        id="custom-input-field"
-                                        [ngClass]="{
-                                          'invalid-border': control.config.control.touched && (
-                                          control.config.control.hasError('required') ||
-                                          control.config.control.hasError('minValue') ||
-                                          isPartOfInvalidRange(group.displayName, control.controlName)
-                                          )
-                                          }"
-                                        class="criteria-margin"
-                                        [config]="control.config">
+                          id="custom-input-field" [ngClass]="{
+                                                'invalid-border': control.config.control.touched && (
+                                                control.config.control.hasError('required') ||
+                                                control.config.control.hasError('minValue') ||
+                                                isPartOfInvalidRange(group.displayName, control.controlName)
+                                                )
+                                                }" class="criteria-margin" [config]="control.config">
                         </at-input-field>
+      
+      
+                      <div class="error-msg" style="margin-left:5px;margin-top: 4px;" *ngIf="(eligibilityForm?.get(control.controlName)?.touched || eligibilityForm?.get(control.controlName)?.dirty) &&
+                                                  eligibilityForm?.get(control.controlName)?.hasError('required')">
+                        {{ group.displayName }} is required.
                       </div>
+                      
+                      <div class="error-msg" style="margin-left:5px;margin-top: 4px;"
+                        *ngIf="!isGroupInvalid(group) && eligibilityForm.errors?.['numericOrderInvalid_' + control.controlName]">
+                        Minimum value must be less than maximum value.
+                      </div>                  
+                      
+                      <div class="error-msg" style="margin-left:5px;margin-top: 4px;"
+                        *ngIf="!isGroupInvalid(group) && eligibilityForm?.get(control.controlName)?.hasError('minValue')">
+                        Minimum enrollment age should be {{minimumEnrollmentAge}}.
+                      </div>
+      
+                      </div>
+      
                       <div *ngIf="control.controlType === 'DropDown'"
-                           [ngClass]="getColumnClass(control.displayName, control.controlType)"
-                           style="padding:0px 0px 20px 9px">
+                        [ngClass]="getColumnClass(control.displayName, control.controlType)" style="padding:0px 0px 20px 9px">
                         <at-dropdown (handleEvents)="onOperatorChange(group.displayName, $event)"
-                                     (handleDropDownSearchEvent)="searchDropdownItems($event,control.controlName)"
-                                     id="custom-dropdown-field"
-                                     [ngClass]="{
-                              'invalid-border': control.config.dropdownControl.touched &&
-                              control.config.dropdownControl.hasError('required')
-                              }"
-                                     [config]="control.config">
+                          (handleDropDownSearchEvent)="searchDropdownItems($event,control.controlName)"
+                          id="custom-dropdown-field" [ngClass]="{
+                                    'invalid-border': control.config.dropdownControl.touched &&
+                                    control.config.dropdownControl.hasError('required')
+                                    }" [config]="control.config">
                         </at-dropdown>
+                        <div class="error-msg" style="margin-left:5px;margin-top: 4px;" 
+                            *ngIf="(eligibilityForm?.get(control.controlName)?.touched || eligibilityForm?.get(control.controlName)?.dirty) &&
+                                                  eligibilityForm?.get(control.controlName)?.hasError('required')">
+                          {{ group.displayName }} is required.
+                        </div>
+                         
                       </div>
+      
                       <div *ngIf="control.controlType === 'DateTime' && shouldShowControl(group.displayName, control.controlName, 'DateTime')"
-                           [ngClass]="getColumnClass(control.displayName, control.controlType)"
-                           style="padding:0px 0px 20px 9px">
-                        <at-date-picker id="custom-date-field"
-                                        [ngClass]="{
-                                 'invalid-border': control.config.control.touched &&
-                                 (control.config.control.hasError('dateOutOfRange') ||
-                                 control.config.control.hasError('required') ||
-                                 eligibilityForm.errors?.['dateOrderInvalid_' + group.displayName])
-                                 }"
-                                        [config]="control.config">
+                        [ngClass]="getColumnClass(control.displayName, control.controlType)" style="padding:0px 0px 20px 9px">
+                        <at-date-picker id="custom-date-field" [ngClass]="{
+                                                             'invalid-border': control.config.control.touched &&
+                                                             (control.config.control.hasError('dateOutOfRange') ||
+                                                             control.config.control.hasError('required') ||
+                                                             eligibilityForm.errors?.['dateOrderInvalid_' + control.controlName])
+                                                             }" [config]="control.config">
                         </at-date-picker>
-                      </div>
-
+                        <div class="error-msg" style="margin-left:5px;margin-top: 4px;" 
+                            *ngIf="isGroupInvalid(group)">                          
+                          Date is required.
+                        </div>
+                        <div class="error-msg" style="margin-left:5px;margin-top: 4px;"
+                          *ngIf="eligibilityForm?.get(control.controlName)?.hasError('dateOutOfRange')">
+                          Invalid Date.
+                        </div>
+                        <div class="error-msg" style="margin-left:5px;margin-top: 4px;"
+                          *ngIf="!isGroupInvalid(group) && !hasDateInvalidError(group) && eligibilityForm.errors?.['dateOrderInvalid_' + control.controlName]">
+                          From date should be less than to date.
+                        </div>
+                      </div>     
                     </ng-container>
                     <div class="col-md-1">
-                      <at-button class="delete-icon-button" type="icon"
-                                 ariaLabel="Remove"
-                                 color="red"
-                                 size="large"
-                                 [isDanger]="true"
-                                 (handleClick)="removeDisplayName(group.displayName)">
+                      <at-button class="delete-icon-button" type="icon" ariaLabel="Remove" color="red" size="large"
+                        [isDanger]="true" (handleClick)="removeDisplayName(group.displayName)">
                         <img src="assets/deleteiconfigma.svg" style="width:24px; height:24px;" />
                       </at-button>
                     </div>
-                  </div>
-                  <div class="error-msg" style="margin-left:14px;" *ngIf="isGroupInvalid(group)">
-                    {{ group.displayName }} is required.
-                  </div>
-                  <div class="error-msg" style="margin-left:14px;" *ngIf="hasDateInvalidError(group)">
-                    Invalid Date.
-                  </div>
-                  <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && !hasDateInvalidError(group) && eligibilityForm.errors?.['dateOrderInvalid_' + group.displayName]">
-                    From date should be less than to date.
-                  </div>
-                  <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName]">
-                    Minimum value must be less than maximum value.
-                  </div>
-                  <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && hasMinValueError(group)">
-                    Minimum enrollment age should be {{minimumEnrollmentAge}}.
-                  </div>
+                  </div>             
                 </ng-container>
               </ng-container>
             </ng-container>
           </ng-container>
         </div>
-
+      
       </form>
     </div>
   </div>

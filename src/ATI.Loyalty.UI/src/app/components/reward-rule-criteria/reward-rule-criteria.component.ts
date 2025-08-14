@@ -155,7 +155,6 @@ export class RewardRuleCriteriaComponent {
       this.categoryForm.updateValueAndValidity({ emitEvent: false });
     });
   }
-
   isOperator(dropdown: DataValue[]): boolean {
     return dropdown?.every(opt => ['=', '>', '<', 'In between'].includes(opt.UniqueID));
   }
@@ -314,9 +313,11 @@ export class RewardRuleCriteriaComponent {
     if (searchText === '') {
       controlItem.config.list = [...originalList];
     } else {
-      controlItem.config.list = originalList.filter(item =>
+       let ctrlValue=controlItem.formControl as FormControl;
+       ctrlValue.reset();
+      controlItem.config.list= originalList.filter(item =>
         item.Value.toLowerCase().includes(searchText)
-      );
+      );  
     }
   }
 

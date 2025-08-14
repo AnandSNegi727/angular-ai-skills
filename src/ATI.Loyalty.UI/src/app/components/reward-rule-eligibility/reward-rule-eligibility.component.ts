@@ -56,6 +56,7 @@ export class RewardRuleEligibilityComponent {
   selectedRadioOption: string = "AND";
   customOptions = [{ label: "Meets All Conditions", value: "AND" }, { label: "Meets Any of the Following Conditions", value: "OR" }];
   groupedEligibilityDetails: any[] = [];
+  groupedEligibilityDetailsNew: any[] = [];
   checkedDisplayNamesInOrder: string[] = [];
   selectedDisplayNames: Set<string> = new Set();
   operatorSelectionMap: Map<string, string> = new Map();
@@ -156,6 +157,7 @@ export class RewardRuleEligibilityComponent {
   }
 
   groupControlsAndBuildForm() {
+    this.groupedEligibilityDetailsNew=[];
     const allCategoryDetails = this.ControlsResult.flatMap(item => item.categoryDetails);
 
     const groupedMap = new Map<string, any[]>();
@@ -293,6 +295,10 @@ export class RewardRuleEligibilityComponent {
       };
     });
 
+
+
+    this.groupedEligibilityDetailsNew=this.groupedEligibilityDetails
+
     this.eligibilityForm = new FormGroup(formControls);
     this.eligibilityForm.setValidators(this.combinedFormValidator());
     this.eligibilityForm.updateValueAndValidity();
@@ -308,11 +314,13 @@ export class RewardRuleEligibilityComponent {
     );
 
     const controlItem = group?.controls.find((c: any) => c.controlName === controlName);
-    if (!controlItem) return;
+    if (!controlItem) return;   
 
     if (searchText === '') {
       controlItem.config.list = [...originalList];
     } else {
+       let ctrlValue=controlItem.formControl as FormControl;
+       ctrlValue.reset();
       controlItem.config.list = originalList.filter(item =>
         item.Value.toLowerCase().includes(searchText)
       );
@@ -322,7 +330,7 @@ export class RewardRuleEligibilityComponent {
   onOperatorChange(displayName: string, selectedValue: any): void {
     if (this.operatorValues.find(x => x.UniqueID == selectedValue?.data?.value)?.UniqueID) {
       const selectedOperator = selectedValue?.data?.value;
-      this.operatorSelectionMap.set(displayName, selectedOperator);
+      this.operatorSelectionMap.set(displayName, selectedOperator);      
 
       const group = this.groupedEligibilityDetails.find(g => g.displayName === displayName);
       if (!group) return;
@@ -342,6 +350,14 @@ export class RewardRuleEligibilityComponent {
 
           if (control) {
             if (willBeVisible) {
+              //controlItem.config.placeholder = 'From';
+              if (selectedOperator != 'In between' && selectedOperator != 'Select date range' && controlItem.controlName.includes('_3')) {
+                controlItem.config.placeholder = ''
+              }
+              else if (controlItem.controlName.includes('_3')) {
+                controlItem.config.placeholder = 'From'
+              }            
+
               control.reset();
               control.clearValidators();
               control.setErrors(null);
@@ -665,7 +681,7 @@ export class RewardRuleEligibilityComponent {
 
           if (val1 && val2 && !isNaN(val1.getTime()) && !isNaN(val2.getTime())) {
             if (val1 > val2) {
-              errors[`dateOrderInvalid_${displayName}`] = true;
+              errors[`dateOrderInvalid_${dateTimeControls[0].controlName}`] = true;
             }
           }
         }
@@ -680,7 +696,8 @@ export class RewardRuleEligibilityComponent {
 
           if (!isNaN(val1) && !isNaN(val2)) {
             if (val1 > val2) {
-              errors[`numericOrderInvalid_${displayName}`] = true;
+              // errors[`numericOrderInvalid_${displayName}`] = true;
+              errors[`numericOrderInvalid_${textBoxControls[0].controlName}`] = true;
             }
           }
         }
@@ -977,7 +994,7 @@ export class RewardRuleEligibilityComponent {
   }
 
   isPartOfInvalidRange(groupName: string, controlName: string): boolean {
-    const errorKey = 'numericOrderInvalid_' + groupName;
+    const errorKey = 'numericOrderInvalid_' + controlName;
     const rangeError = this.eligibilityForm?.errors?.[errorKey];
     if (!rangeError) return false;
 
