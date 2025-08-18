@@ -478,16 +478,18 @@ export class RewardruleformComponent implements OnInit {
   }
 
   getCorprops(value: IDropdownEvent) {
-    if (this.editResponseData != undefined && value.data == '') {
-      let output: any[]=[]
-      for (let index = 0; index < this.editResponseData.properties[0].split(',').length; index++) {
-        const element = this.editResponseData.properties[0].split(',')[index];
-        output.push(element.trim())
+    if (value?.type != "SEARCH") {
+      if (this.editResponseData != undefined && value.data == '') {
+        let output: any[]=[]
+        for (let index = 0; index < this.editResponseData.properties[0].split(',').length; index++) {
+          const element = this.editResponseData.properties[0].split(',')[index];
+          output.push(element.trim())
+        }
+        this.rewardRuleOverviewForm.get('corprop')?.setValue(output);
       }
-      this.rewardRuleOverviewForm.get('corprop')?.setValue(output);
-    }
-    else {
-      this.rewardRuleOverviewForm.get('corprop')?.setValue(value?.data?.value);
+      else {
+        this.rewardRuleOverviewForm.get('corprop')?.setValue(value?.data?.value);
+      }
     }
   }
 
