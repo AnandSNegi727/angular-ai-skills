@@ -680,17 +680,102 @@ export class RewardruleformComponent implements OnInit {
     rewardRuleObj.activationSchedule = activationSchedule;
     rewardRuleObj.rewardRuleRestrictions = restrictionSchedule;
 
-   // if (this.rewardRuleOverviewForm.dirty && this.rewardRuleOverviewForm.touched) {
-      if (this.rewardRuleService.isEditOrCopyModeEnable()) {
+    if (this.rewardRuleService.isEditOrCopyModeEnable()) {
+      rewardRuleObj.ruleId = this.editResponseData.ruleId;
+      rewardRuleObj.playerEligibility = this.editResponseData.playerEligibility;
+      rewardRuleObj.criteria = this.editResponseData.criteria;
+      rewardRuleObj.reward = this.editResponseData.reward;
+      rewardRuleObj.extensions = [
+        { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+        { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+        { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
+      ]
+      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${rewardRuleObj.ruleId}`;
+      this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
+        catchError((error) => {
+          return throwError(() => error);
+        })
+      ).subscribe({
+        next: (res: RewardRuleResponse) => {
+          this.rewardRuleOverviewForm.markAsPristine();
+          this.rewardRuleOverviewForm.markAsUntouched();
+          this.rewardRuleOverviewForm.updateValueAndValidity();
+          if (isFromCancelButton)
+            this.router.navigate(['/rewardrulelist']);
+          else
+            this.saveOverview.emit(res?.result?.single[0]?.right);
+        },
+        error: (err: any) => {
+          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+            this.authService.signout();
+          }
+          else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
+            if (err.error.errors?.length > 0) {
+              this.errorSnackbarConfig.message = err.error.errors[0].detail;
+            }
+          }
+          (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
+        }
+      });
+    }
+    else if (this.ruleId <= 0) {
+      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
+      this.rewardRuleService.postRewardRule(urlname, rewardRuleObj).pipe(
+        catchError((error) => {
+          return throwError(() => error);
+        })
+      ).subscribe({
+        next: (res: RewardRuleResponse) => {
+          this.rewardRuleOverviewForm.markAsPristine();
+          this.rewardRuleOverviewForm.markAsUntouched();
+          this.rewardRuleOverviewForm.updateValueAndValidity();
+          rewardRuleObj.ruleId = res?.result?.single[0]?.right.ruleId;
+          this.ruleId = rewardRuleObj.ruleId;
+
+          if (isFromCancelButton)
+            this.router.navigate(['/rewardrulelist']);
+          else
+            this.saveOverview.emit(res?.result?.single[0]?.right);
+        },
+        error: (err: any) => {
+          if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
+            if (err.error.errors?.length > 0) {
+              this.errorSnackbarConfig.message = err.error.errors[0].detail;
+            }
+          }
+          (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
+        }
+      });
+    }
+    else {
+
+      const runAsync = async () => {
+        let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.ruleId}`;
+        const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
+        const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
+          error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
+            this.authService.signout() : this.showLoader = false; null;
+        });
+        if (getallResponse.result.single != undefined) {
+          this.editResponseData = {} as RewardRule
+          this.editResponseData = getallResponse.result.single;
+          this.editResponseData.ruleStatus = RewardRuleConstant.DRAFT;
+        }
+      };
+      runAsync().then(x => {
+        if (this.overviewCancelPopupModelConfig.buttons != undefined) {
+          this.overviewCancelPopupModelConfig.buttons[1].label = 'Save as Draft'
+          this.cancelButtonPopUpLabel = undefined;
+        }
         rewardRuleObj.ruleId = this.editResponseData.ruleId;
-        rewardRuleObj.playerEligibility = this.editResponseData.playerEligibility;    
+        rewardRuleObj.playerEligibility = this.editResponseData.playerEligibility;
         rewardRuleObj.criteria = this.editResponseData.criteria;
         rewardRuleObj.reward = this.editResponseData.reward;
         rewardRuleObj.extensions = [
           { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
           { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
           { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
-        ]        
+        ]
         let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${rewardRuleObj.ruleId}`;
         this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
           catchError((error) => {
@@ -718,88 +803,8 @@ export class RewardruleformComponent implements OnInit {
             (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
           }
         });
-      }
-      else if(this.ruleId<=0) {     
-        let urlname: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
-        this.rewardRuleService.postRewardRule(urlname, rewardRuleObj).pipe(
-          catchError((error) => {
-            return throwError(() => error);
-          })
-        ).subscribe({
-          next: (res: RewardRuleResponse) => {
-            this.rewardRuleOverviewForm.markAsPristine();
-            this.rewardRuleOverviewForm.markAsUntouched();
-            this.rewardRuleOverviewForm.updateValueAndValidity();
-            rewardRuleObj.ruleId = res?.result?.single[0]?.right.ruleId;
-            this.ruleId = rewardRuleObj.ruleId;
-
-            if (isFromCancelButton)
-              this.router.navigate(['/rewardrulelist']);
-            else
-              this.saveOverview.emit(res?.result?.single[0]?.right);
-          },
-          error: (err: any) => {
-            if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
-              if (err.error.errors?.length > 0) {
-                this.errorSnackbarConfig.message = err.error.errors[0].detail;
-              }
-            }
-            (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
-          }
-        });
-      }
-      else
-      {
-          this.editModeProcessInOverviewForm().then(x => {
-
-            if (this.overviewCancelPopupModelConfig.buttons != undefined) {
-              this.overviewCancelPopupModelConfig.buttons[1].label = 'Save as Draft'
-              this.cancelButtonPopUpLabel = undefined;
-            }
-
-          rewardRuleObj.ruleId = this.editResponseData.ruleId;
-          rewardRuleObj.playerEligibility = this.editResponseData.playerEligibility;
-          rewardRuleObj.criteria = this.editResponseData.criteria;
-          rewardRuleObj.reward = this.editResponseData.reward;
-          rewardRuleObj.extensions = [
-            { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
-            { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
-            { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
-          ]
-          let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${rewardRuleObj.ruleId}`;
-          this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
-            catchError((error) => {
-              return throwError(() => error);
-            })
-          ).subscribe({
-            next: (res: RewardRuleResponse) => {
-              this.rewardRuleOverviewForm.markAsPristine();
-              this.rewardRuleOverviewForm.markAsUntouched();
-              this.rewardRuleOverviewForm.updateValueAndValidity();
-              if (isFromCancelButton)
-                this.router.navigate(['/rewardrulelist']);
-              else
-                this.saveOverview.emit(res?.result?.single[0]?.right);
-            },
-            error: (err: any) => {
-              if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-                this.authService.signout();
-              }
-              else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
-                if (err.error.errors?.length > 0) {
-                  this.errorSnackbarConfig.message = err.error.errors[0].detail;
-                }
-              }
-              (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
-            }
-          });
-        });
-      }
-    //} 
-    // else {
-    //   rewardRuleObj.ruleId = this.ruleId;
-    //   this.saveOverview.emit(rewardRuleObj);
-    // }
+      });
+    }
   }
 
   addCustomClassForRewardRuleStartDate(): boolean {

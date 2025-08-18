@@ -907,7 +907,14 @@ export class RewardRuleEligibilityComponent {
             this.backEligibility.emit(backRouteDetails);
         }
         else
-          this.saveEligibility.emit(res?.result?.single[0]?.right);
+        {
+          let responseData: RewardRule = res?.result?.single[0]?.right;
+          if (responseData.reward != null && responseData.reward != undefined && responseData.reward.bucketEarningReward != null 
+              && responseData.reward.bucketEarningReward != undefined) {
+            responseData.reward.bucketEarningReward.accountName = rewardRuleObj.reward.bucketEarningReward.accountName;
+          }
+          this.saveEligibility.emit(responseData);
+        }
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
