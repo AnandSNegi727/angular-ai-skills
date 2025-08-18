@@ -673,8 +673,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         if (multiplierReward != null && multiplierReward != undefined) {
           this.selectedRadioOption = "3"
           this.rewardRuleMultiplierForm.get('multiplierpoint')?.setValue(multiplierReward.multiplier)
-          this.rewardRuleMultiplierForm.get('maxbaseearning')?.setValue(multiplierReward.maxBaseEarning)
-          this.rewardRuleMultiplierForm.get('maxawardcountperday')?.setValue(multiplierReward.maxCountPerDay)
           this.rewardRuleMultiplierForm.get('basebucket')?.setValue(multiplierReward.baseAccountName)
           this.bindTargetBucketByBaseBucketViewId(multiplierReward.baseAccountName).then(x => {
             if (this.rewardRuleService.isEditOrCopyModeEnable()) {
@@ -683,9 +681,18 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
             }
           })
 
-          this.disabletierchlbox = false;
+          this.disabletierchlbox = true;
+          if (multiplierReward.maxBaseEarning != null && multiplierReward.maxBaseEarning != undefined) {
+            this.disabletierchlbox = false;
+            this.rewardRuleMultiplierForm.get('maxbaseearning')?.setValue(multiplierReward.maxBaseEarning)
+          }
+
+          if (multiplierReward.maxCountPerDay != null && multiplierReward.maxCountPerDay != undefined)
+            this.rewardRuleMultiplierForm.get('maxawardcountperday')?.setValue(multiplierReward.maxCountPerDay) 
+
+          
           this.isTierEnabled = false;
-          if (multiplierReward.tierMultiplierDefinitionsValue != undefined && multiplierReward.tierMultiplierDefinitionsValue != null &&
+          if (multiplierReward.defineForEachTier && multiplierReward.tierMultiplierDefinitionsValue != undefined && multiplierReward.tierMultiplierDefinitionsValue != null &&
             multiplierReward.tierMultiplierDefinitionsValue.length > 0) {
             this.isTierEnabled = true
             const tierColl = this.tiercollection as FormArray;
