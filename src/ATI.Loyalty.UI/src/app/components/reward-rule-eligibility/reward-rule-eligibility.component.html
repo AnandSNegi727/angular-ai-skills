@@ -47,6 +47,9 @@
                                         class="criteria-margin"
                                         [config]="control.config">
                         </at-input-field>
+                        <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && control.config.control.hasError('required') && (control.config.control.touched || control.config.control.dirty)">
+                          Trip Count is required.
+                        </div>
                       </div>
                       <div *ngIf="control.controlType === 'DropDown'"
                            [ngClass]="getColumnClass(control.displayName, control.controlType)"
@@ -60,6 +63,9 @@
                               }"
                                      [config]="control.config">
                         </at-dropdown>
+                        <div class="trip-msg" *ngIf="!isGroupInvalid(group) && eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName]">
+                          Minimum value must be less than maximum value.
+                        </div>
                       </div>
                       <div *ngIf="control.controlType === 'DateTime' && shouldShowControl(group.displayName, control.controlName, 'DateTime')"
                            [ngClass]="getColumnClass(control.displayName, control.controlType)"
@@ -73,8 +79,10 @@
                                  }"
                                         [config]="control.config">
                         </at-date-picker>
+                        <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && control.config.control.hasError('required') && (control.config.control.touched || control.config.control.dirty)">
+                          Trip Date is required.
+                        </div>
                       </div>
-
                     </ng-container>
                     <div class="col-md-1">
                       <at-button class="delete-icon-button" type="icon"
@@ -87,16 +95,16 @@
                       </at-button>
                     </div>
                   </div>
-                  <div class="error-msg" style="margin-left:14px;" *ngIf="isGroupInvalid(group)">
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="isGroupInvalid(group) && group.displayName != tripCountDisplayName">
                     {{ group.displayName }} is required.
                   </div>
                   <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && hasDateInvalidError(group)">
                     Invalid Date.
                   </div>
-                  <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && !hasDateInvalidError(group) && !eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName] && eligibilityForm.errors?.['dateOrderInvalid_' + group.displayName]">
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && !hasDateInvalidError(group) && eligibilityForm.errors?.['dateOrderInvalid_' + group.displayName]">
                     From date should be less than to date.
                   </div>
-                  <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && !hasDateInvalidError(group) && eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName]">
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="group.displayName != tripCountDisplayName && !isGroupInvalid(group) && !hasDateInvalidError(group) && eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName]">
                     Minimum value must be less than maximum value.
                   </div>
                   <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && hasMinValueError(group)">
