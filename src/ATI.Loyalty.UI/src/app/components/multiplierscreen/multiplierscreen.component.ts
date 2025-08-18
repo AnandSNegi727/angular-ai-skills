@@ -204,12 +204,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         getallResponse.result.single.targetBucketViewList
           .forEach((element: any) => {
             this.targetBucketView.list?.push({ label: element.bucketViewDisplayName, value: element.accountName });
-          });
-
-        if (this.rewardRuleService.isEditOrCopyModeEnable()) {
-          let multiplierReward = this.editResponseData.reward.multiPlierReward;
-          this.rewardRuleMultiplierForm.get('targetbucket')?.setValue(multiplierReward.targetAccountName)
-        }
+          });       
       }
     }
   }
@@ -681,22 +676,23 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           this.rewardRuleMultiplierForm.get('maxbaseearning')?.setValue(multiplierReward.maxBaseEarning)
           this.rewardRuleMultiplierForm.get('maxawardcountperday')?.setValue(multiplierReward.maxCountPerDay)
           this.rewardRuleMultiplierForm.get('basebucket')?.setValue(multiplierReward.baseAccountName)
-          this.bindTargetBucketByBaseBucketViewId(multiplierReward.baseAccountName)
+          this.bindTargetBucketByBaseBucketViewId(multiplierReward.baseAccountName).then(x => {
+            if (this.rewardRuleService.isEditOrCopyModeEnable()) {
+              let multiplierReward = this.editResponseData.reward.multiPlierReward;
+              this.rewardRuleMultiplierForm.get('targetbucket')?.setValue(multiplierReward.targetAccountName)
+            }
+          })
 
+          this.disabletierchlbox = false;
           this.isTierEnabled = false;
           if (multiplierReward.tierMultiplierDefinitionsValue != undefined && multiplierReward.tierMultiplierDefinitionsValue != null &&
             multiplierReward.tierMultiplierDefinitionsValue.length > 0) {
             this.isTierEnabled = true
-            this.disabletierchlbox = false;
-
             const tierColl = this.tiercollection as FormArray;
-
             const ctrlData: any[] = [];
-
             tierColl.controls.forEach(element => {
               ctrlData.push(element)
             });
-
             const d1 = tierColl.controls.length;
             for (let index = 0; index < d1; index++) {
               const element = ctrlData[index];
@@ -721,7 +717,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
       (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();
     }
-
   }
   // #endregion
 }
