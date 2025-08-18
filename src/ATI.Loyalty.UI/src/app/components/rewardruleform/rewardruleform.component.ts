@@ -7,7 +7,7 @@ import { CombinedDateFilter, IDatePickerConfig } from '@aristocrat/components/at
 import { DatePipe } from '@angular/common';
 import { ActivationSchedule, Properties, PropertySingle, RewardRule, RewardRuleResponse, RewardRuleRestriction } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
-import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { Observable, catchError, lastValueFrom, map, of, throwError } from 'rxjs';
 import { Configuiconstant } from '../../shared/constants/Configuiconstant';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
@@ -17,6 +17,7 @@ import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/fo
 import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 import { ExternalService } from 'src/app/services/external.service';
 import { AuthService } from '@aristocrat/components/auth';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-rewardruleform',
@@ -29,7 +30,7 @@ export class RewardruleformComponent implements OnInit {
   @Output() saveOverview = new EventEmitter<RewardRule>();
   @Output() confirmNavigation = new EventEmitter<boolean>();
   @Output() savedAfterPopup = new EventEmitter<{ saved: boolean, isvalid?: string }>();
-  @Output() proceedWithDontsave = new EventEmitter<boolean>();
+  @Output() proceedWithDontsave = new EventEmitter<any>();
 
 
   ruleId: number = 0;
@@ -180,6 +181,7 @@ export class RewardruleformComponent implements OnInit {
   isload: boolean=false;
   restrictionchecked: boolean=false;
   showLoader: boolean=false;
+  isStepperClick:boolean|undefined=undefined;
   constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, 
     private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper,private externalService: ExternalService,public authService: AuthService) {
   }
@@ -688,8 +690,7 @@ export class RewardruleformComponent implements OnInit {
           { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
           { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
           { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
-        ]
-        
+        ]        
         let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${rewardRuleObj.ruleId}`;
         this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
           catchError((error) => {
@@ -718,7 +719,7 @@ export class RewardruleformComponent implements OnInit {
           }
         });
       }
-      else {
+      else if(this.ruleId<=0) {     
         let urlname: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
         this.rewardRuleService.postRewardRule(urlname, rewardRuleObj).pipe(
           catchError((error) => {
@@ -745,6 +746,53 @@ export class RewardruleformComponent implements OnInit {
             }
             (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
           }
+        });
+      }
+      else
+      {
+          this.editModeProcessInOverviewForm().then(x => {
+
+            if (this.overviewCancelPopupModelConfig.buttons != undefined) {
+              this.overviewCancelPopupModelConfig.buttons[1].label = 'Save as Draft'
+              this.cancelButtonPopUpLabel = undefined;
+            }
+
+          rewardRuleObj.ruleId = this.editResponseData.ruleId;
+          rewardRuleObj.playerEligibility = this.editResponseData.playerEligibility;
+          rewardRuleObj.criteria = this.editResponseData.criteria;
+          rewardRuleObj.reward = this.editResponseData.reward;
+          rewardRuleObj.extensions = [
+            { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+            { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+            { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
+          ]
+          let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${rewardRuleObj.ruleId}`;
+          this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
+            catchError((error) => {
+              return throwError(() => error);
+            })
+          ).subscribe({
+            next: (res: RewardRuleResponse) => {
+              this.rewardRuleOverviewForm.markAsPristine();
+              this.rewardRuleOverviewForm.markAsUntouched();
+              this.rewardRuleOverviewForm.updateValueAndValidity();
+              if (isFromCancelButton)
+                this.router.navigate(['/rewardrulelist']);
+              else
+                this.saveOverview.emit(res?.result?.single[0]?.right);
+            },
+            error: (err: any) => {
+              if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+                this.authService.signout();
+              }
+              else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
+                if (err.error.errors?.length > 0) {
+                  this.errorSnackbarConfig.message = err.error.errors[0].detail;
+                }
+              }
+              (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
+            }
+          });
         });
       }
     //} 
@@ -911,6 +959,7 @@ export class RewardruleformComponent implements OnInit {
     public checkDirtyAndConfirmNavigation() {
     if (this.rewardRuleOverviewForm.dirty) {
       (document.querySelector('#overview-back-button-modal button') as HTMLElement).click();
+      this.isStepperClick=true;
       this.confirmNavigation.emit(false);
       return false;
     } else {      
@@ -924,8 +973,10 @@ export class RewardruleformComponent implements OnInit {
       case 'Cancel':
         this.savedAfterPopup.emit({ saved: false });
         break;
-      case "Don't Save":        
-        this.proceedWithDontsave.emit();
+      case "Don't Save":   
+        this.editModeProcessInOverviewForm().then(x=>{
+          this.proceedWithDontsave.emit({backCall:false});
+        })  
         break;
       case 'Save':
         if(this.rewardRuleOverviewForm.invalid)
@@ -999,91 +1050,133 @@ export class RewardruleformComponent implements OnInit {
 
     return true;
   };
-
-  getconsole(event: any) {
-    console.log(event);
-  }  
-  editModeProcessInOverviewForm() {
+  async editModeProcessInOverviewForm() {
     try {
-      this.showLoader=true;
-      let ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
-      let marketingMetaDataUrl: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;
-      this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl).subscribe({
-        next: (response: any) => {
-          let getallResponse = response;
-          if (getallResponse.result.single != undefined) {
-            this.editResponseData = getallResponse.result.single;            
-            this.editResponseData.ruleStatus = ruleDetails.ruleStatus;
-            console.log(this.editResponseData)
+      let ruleid: number;
+      let ruleDetails: any;
+      let rulestatus: string;
 
-            if (this.overviewCancelPopupModelConfig.buttons != undefined) {
-              this.overviewCancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
-              this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
-            }
-            let output: any[] = []
-            for (let index = 0; index < this.editResponseData.properties[0].split(',').length; index++) {
-              const element = this.editResponseData.properties[0].split(',')[index];
-              output.push(element.trim())
-            }
-            this.rewardRuleOverviewForm.get('corprop')?.setValue(output);
-            this.ruleName.setValue(this.editResponseData.ruleName)
-            const startDateTimeValue = this.editResponseData.rewardRuleStartDateTime;
-            const endDateTimeValue = this.editResponseData.rewardRuleEndDateTime;
-            const { formattedDate, timePart } = this.getDateAndTimePart(startDateTimeValue);
-            const dateObj = new Date(formattedDate);
-            this.setRewardRuleStartDate({ value: dateObj })
-            this.rewardRuleOverviewForm.get('rewardRuleStartTime')?.setValue(timePart);
-            let endDateAndTime = this.getDateAndTimePart(endDateTimeValue);
-            this.rewardRuleOverviewForm.get('rewardRuleEndTime')?.setValue(endDateAndTime.timePart);
-            this.setRewardRuleEndDate({ value: new Date(endDateAndTime.formattedDate) })
+      if (this.ruleId != undefined && this.ruleId != null && !this.rewardRuleService.isEditOrCopyModeEnable()) {
+        ruleid = this.ruleId;
+        rulestatus = RewardRuleConstant.DRAFT;
+      }
+      else {
+        ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+        ruleid = ruleDetails.ruleId;
+        rulestatus = ruleDetails.ruleStatus;
+      } 
 
-            const activationSchedule = this.rewardRuleOverviewForm.get("activationSchedule") as FormArray;
-            this.isAddDayWiseSchedule = true;
+      this.showLoader = true;
+      // ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+      let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+      const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
+      const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
+        error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
+        this.authService.signout() : this.showLoader = false; null;
+      });
 
-            for (let index = 0; index < activationSchedule.controls.length; index++) {
-              const element = activationSchedule.controls[index];
-              let dayvalue: any = element.get('day')?.value;
-              let result = this.editResponseData.activationSchedule.filter(x => x.day === dayvalue.toLowerCase())
-              if (result != undefined && result.length > 0) {
-                element.get('endTime')?.setValue(result[0].endTime.slice(0, 5))
-                element.get('startTime')?.setValue(result[0].startTime.slice(0, 5))
-              }
+      if (getallResponse.result.single != undefined) {
+        this.editResponseData={} as RewardRule
+        this.editResponseData = getallResponse.result.single;
+        this.editResponseData.ruleStatus = rulestatus;
+        if (this.overviewCancelPopupModelConfig.buttons != undefined) {
+          this.overviewCancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+          this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+        }
+        let output: any[] = []
+        for (let index = 0; index < this.editResponseData.properties[0].split(',').length; index++) {
+          const element = this.editResponseData.properties[0].split(',')[index];
+          output.push(element.trim())
+        }
+        this.rewardRuleOverviewForm.get('corprop')?.setValue(output);
+        this.ruleName.setValue(this.editResponseData.ruleName)
+        const startDateTimeValue = this.editResponseData.rewardRuleStartDateTime;
+        const endDateTimeValue = this.editResponseData.rewardRuleEndDateTime;
+        const { formattedDate, timePart } = this.getDateAndTimePart(startDateTimeValue);
+        const dateObj = new Date(formattedDate);
+        this.setRewardRuleStartDate({ value: dateObj })
+        if (timePart.includes(RewardRuleConstant.TIMEFORMAT)) {
+          this.rewardRuleOverviewForm.get('rewardRuleStartTime')?.setValue(this.extractTimeValue(startDateTimeValue));
+        }
+        else {
+          this.rewardRuleOverviewForm.get('rewardRuleStartTime')?.setValue(timePart);
+        }
+        let endDateAndTime = this.getDateAndTimePart(endDateTimeValue);
+
+        if (endDateAndTime.timePart.includes(RewardRuleConstant.TIMEFORMAT)) {
+          this.rewardRuleOverviewForm.get('rewardRuleEndTime')?.setValue(this.extractTimeValue(endDateTimeValue));
+        }
+        else {
+          this.rewardRuleOverviewForm.get('rewardRuleEndTime')?.setValue(endDateAndTime.timePart);
+        }
+        this.setRewardRuleEndDate({ value: new Date(endDateAndTime.formattedDate) })
+        const activationSchedule = this.activationSchedule;
+        this.isAddDayWiseSchedule = false;
+        for (let index = 0; index < activationSchedule.controls.length; index++) {
+          const element = activationSchedule.controls[index];
+          let dayvalue: any = element.get('day')?.value;
+          let result = this.editResponseData.activationSchedule.filter(x => x.day === dayvalue.toLowerCase())
+          if (result != undefined && result.length > 0) {
+            if (element.get('startTime')?.value!='' && element.get('endTime')?.value!='' && 
+                (result[0].startTime.slice(0, 5) != element.get('startTime')?.value || result[0].endTime.slice(0, 5) != element.get('endTime')?.value)) {
+              this.isAddDayWiseSchedule = true;
             }
-            if (this.editResponseData.rewardRuleRestrictions != undefined && this.editResponseData.rewardRuleRestrictions != null && this.editResponseData.rewardRuleRestrictions.length > 0) {
-              this.restrictionchecked = true;
-              for (let index = 0; index < this.editResponseData.rewardRuleRestrictions.length; index++) {
-                const element = this.editResponseData.rewardRuleRestrictions[index];
-                let restrictionStartDateTime = this.getDateAndTimePart(element.restrictionStartDateTime);
-                let restrictionEndDateTime = this.getDateAndTimePart(element.restrictionEndDateTime);
-                this.addBlackoutDays(true);
-                let slots = this.rewardRuleOverviewForm.get('rewardRuleRestrictions') as FormArray;
-                slots.controls[index].get('restrictionStartDateTime')?.setValue(new Date(restrictionStartDateTime.formattedDate));
-                slots.controls[index].get('restrictionStartTime')?.setValue(restrictionStartDateTime.timePart);
-                slots.controls[index].get('restrictionEndDateTime')?.setValue(new Date(restrictionEndDateTime.formattedDate));
-                slots.controls[index].get('restrictionEndTime')?.setValue(restrictionEndDateTime.timePart);
-              }
-            }
-            this.rewardRuleOverviewForm.markAsPristine();
-            this.rewardRuleOverviewForm.markAsUntouched();
-            this.rewardRuleOverviewForm.updateValueAndValidity();
+            element.get('endTime')?.setValue(result[0].endTime.slice(0, 5))
+            element.get('startTime')?.setValue(result[0].startTime.slice(0, 5))     
           }
-          this.showLoader=false;
-        },
-        error: (err: any) => {
-          this.showLoader=false;
-          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-            this.authService.signout();
+          else {
+            element.get('isActive')?.setValue(true);
+            this.toggleDayActive(index);
           }
         }
-      });
-    } catch (error) {
-      this.showLoader=false;
+        if (this.editResponseData.rewardRuleRestrictions != undefined && this.editResponseData.rewardRuleRestrictions != null && this.editResponseData.rewardRuleRestrictions.length > 0) {
+          //this.addBlackoutDays(false);
+          this.restrictionchecked = true;
+          this.isAddRestriction=true;
+          //this.resetRestrictionSection();
+          //this.timeSlots.clear();          
+          for (let index = 0; index < this.editResponseData.rewardRuleRestrictions.length; index++) {
+            const element = this.editResponseData.rewardRuleRestrictions[index];
+            let restrictionStartDateTime = this.getDateAndTimePart(element.restrictionStartDateTime);
+            let restrictionEndDateTime = this.getDateAndTimePart(element.restrictionEndDateTime);
+            //this.addBlackoutDays(true);
+            this.removeSlot(index);
+            this.addSlot();
+            let slots = this.rewardRuleRestrictions;// this.rewardRuleOverviewForm.get('rewardRuleRestrictions') as FormArray;
+            slots.controls[index].get('restrictionStartDateTime')?.setValue(new Date(restrictionStartDateTime.formattedDate));
+            if (restrictionStartDateTime.timePart.includes(RewardRuleConstant.TIMEFORMAT)) {
+              slots.controls[index].get('restrictionStartTime')?.setValue(this.extractTimeValue(element.restrictionStartDateTime));
+            }
+            else {
+              slots.controls[index].get('restrictionStartTime')?.setValue(restrictionStartDateTime.timePart);
+            }
+
+            slots.controls[index].get('restrictionEndDateTime')?.setValue(new Date(restrictionEndDateTime.formattedDate));
+
+            if (restrictionEndDateTime.timePart.includes(RewardRuleConstant.TIMEFORMAT)) {
+              slots.controls[index].get('restrictionEndTime')?.setValue(this.extractTimeValue(element.restrictionEndDateTime));
+            }
+            else {
+              slots.controls[index].get('restrictionEndTime')?.setValue(restrictionEndDateTime.timePart);
+            }
+          }
+        }
+        this.rewardRuleOverviewForm.markAsPristine();
+        this.rewardRuleOverviewForm.markAsUntouched();
+        this.rewardRuleOverviewForm.updateValueAndValidity();
+        this.showLoader = false;
+      }
+    }
+    catch (error) {
+      this.showLoader = false;
       this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
       (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
     }
   }
   private getDateAndTimePart(input: any): any {
-    const dateObj = new Date(input);    
+    const dateObj =
+    // input
+    new Date(input);    
     const datePart = dateObj.toLocaleDateString('en-US');
     // Extract time components
     const timePart = dateObj.toLocaleTimeString('en-US', {
@@ -1099,4 +1192,20 @@ export class RewardruleformComponent implements OnInit {
     const formattedDate = `${year}-${month}-${day}`;   
     return { formattedDate, timePart };
   }
+
+  private extractTimeValue(input: any):any {
+    const isoString = input;
+
+    // Parse into a Date object
+    const dateObj = new Date(isoString);
+
+    // Get hours and minutes in 24-hour format
+    const hours = String(dateObj.getHours()).padStart(2, '0');
+    const minutes = String(dateObj.getMinutes()).padStart(2, '0');
+
+    // Format as "HH:mm"
+    const time24 = `${hours}:${minutes}`;
+    return time24;
+  }
+
 }

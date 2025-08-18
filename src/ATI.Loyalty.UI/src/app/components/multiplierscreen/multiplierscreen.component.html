@@ -127,7 +127,7 @@
         </div>
         <div *ngIf="selectedRadioOption=='1'">
           <app-bucketearning [rewardRuleData]="rewardRuleData" (savebucketearning)="saveBucketEarning($event)"
-            (backbucketearning)="backBucketEarning()"></app-bucketearning>
+            (backbucketearning)="backBucketEarning($event)"></app-bucketearning>
         </div>
       </div>
     </div>

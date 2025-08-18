@@ -6,7 +6,7 @@ import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { DatePipe } from '@angular/common';
-import { catchError, throwError } from 'rxjs';
+import { catchError, lastValueFrom, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { AuthService } from '@aristocrat/components/auth';
@@ -18,6 +18,7 @@ import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
 import { IAccordionPanelData } from '@aristocrat/components/molecules/accordion';
 import { ExternalService } from 'src/app/services/external.service';
 import { Rewardrule } from 'src/app/configurationsheet/rewardrule';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-reward-rule-eligibility',
@@ -29,7 +30,7 @@ import { Rewardrule } from 'src/app/configurationsheet/rewardrule';
 export class RewardRuleEligibilityComponent {
   @Output() saveEligibility = new EventEmitter<RewardRule>();
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
-  @Output() backEligibility = new EventEmitter<boolean>();
+  @Output() backEligibility = new EventEmitter<any>();
   @Output() confirmNavigation = new EventEmitter<boolean>();
   @Output() savedAfterPopup = new EventEmitter<{ saved: boolean, isvalid?: string }>();
   ControlsResult: ControlsSingle[];
@@ -124,6 +125,8 @@ export class RewardRuleEligibilityComponent {
   tempGroupedByDisplayAndType: { [key: string]: any[] } = {};
   cancelButtonPopUpLabel:string|undefined=undefined;
   editResponseData:RewardRule;
+  isBackRoute:boolean=false;
+  isStepperClick:boolean|undefined=undefined;
   constructor(public rewardruleHelper: RewardRuleHelper, private router: Router, private datePipe: DatePipe, 
     private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService,private externalService: ExternalService) {
   }
@@ -851,10 +854,8 @@ export class RewardRuleEligibilityComponent {
     return eligibilityList;
   }
 
-  SavePlayerEligibility(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
-    
+  SavePlayerEligibility(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {    
     var rewardRuleObj: RewardRule = {} as RewardRule;
-
     if (this.rewardRuleData.ruleId === undefined) {
       this.rewardRuleData.activationSchedule = this.editResponseData.activationSchedule
       this.rewardRuleData.properties = this.editResponseData.properties[0].split(',').map(str=>str.trim())
@@ -875,12 +876,18 @@ export class RewardRuleEligibilityComponent {
     }
     else {      
       rewardRuleObj.criteria = this.editResponseData.criteria;
-      rewardRuleObj.reward = this.editResponseData.reward;
-       rewardRuleObj.extensions = [
-          { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
-          { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
-          { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
-        ]
+      if (this.editResponseData.reward != undefined && (this.editResponseData.reward.multiPlierReward == undefined || this.editResponseData.reward.multiPlierReward == null)) {
+        rewardRuleObj.reward = this.editResponseData.reward;
+      }
+      else {
+        rewardRuleObj.reward = {} as Reward;
+        rewardRuleObj.reward.rewardType = RewardRuleConstant.MULTIPLIER
+      }
+      rewardRuleObj.extensions = [
+        { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+        { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+        { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
+      ]
     }
     let urlname: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
@@ -895,7 +902,12 @@ export class RewardRuleEligibilityComponent {
         if (isFromCancelButton)
           this.router.navigate(['/rewardrulelist']);
         else if (isFromBackButton)
-          this.backEligibility.emit();
+        {
+            let backRouteDetails:any={backCall:isFromBackButton,rewardData:res?.result?.single[0]?.right,stepperClick:this.isStepperClick?this.isStepperClick:undefined};
+            //this.rewardRuleData=res?.result?.single[0]?.right;
+            //this.backEligibility.emit(isFromBackButton);
+            this.backEligibility.emit(backRouteDetails);
+        }
         else
           this.saveEligibility.emit(res?.result?.single[0]?.right);
       },
@@ -941,10 +953,13 @@ export class RewardRuleEligibilityComponent {
 
 
   backFromEligibility() {
-    if (this.eligibilityForm.dirty && this.eligibilityForm.touched) {
+    this.isBackRoute=true;
+    this.isStepperClick=undefined;
+    if (this.eligibilityForm.dirty && this.eligibilityForm.touched) {      
       (document.querySelector('#eligibility-back-button-modal button') as HTMLElement).click();
     } else {
-      this.backEligibility.emit();
+      this.backEligibility.emit({backCall: this.isBackRoute});
+       this.isBackRoute = false;
     }
   }
 
@@ -966,20 +981,31 @@ export class RewardRuleEligibilityComponent {
   backEligibilityConfirmation(value: any) {
     switch (value?.Action) {
       case 'Cancel':
+        this.isBackRoute = false;
+        this.isStepperClick=undefined;
         this.savedAfterPopup.emit({ saved: false });
         break;
       case "Don't Save":
-        this.backEligibility.emit(false);
+        this.editModeProcessInEligibilityForm().then(x => {
+          this.backEligibility.emit({backCall:this.isBackRoute,stepperClick:this.isStepperClick});
+          this.isBackRoute = false;
+          this.isStepperClick=undefined;
+        })
+       
         break;
-      case 'Save':
+      case 'Save':        
         if (this.eligibilityForm.invalid) {
+          this.isStepperClick=undefined;
           this.savedAfterPopup.emit({ saved: false, isvalid: 'invalid' });
         } else {
           this.submitEligibilityForm(false, true);
           this.savedAfterPopup.emit({ saved: true });
         }
+        this.isBackRoute = false;
         break;
       case '':
+        this.isBackRoute = false;
+        this.isStepperClick=undefined;
         this.savedAfterPopup.emit({ saved: false });
         break;
     }
@@ -999,6 +1025,7 @@ export class RewardRuleEligibilityComponent {
   public checkDirtyAndConfirmNavigation() {
     if (this.eligibilityForm.dirty && this.eligibilityForm.touched) {
       (document.querySelector('#eligibility-back-button-modal button') as HTMLElement).click();
+      this.isStepperClick=true;
       this.confirmNavigation.emit(false);
       return false;
     } else {
@@ -1007,37 +1034,54 @@ export class RewardRuleEligibilityComponent {
     }
   }
   
-  editModeProcessInEligibilityForm() {
-    try {
-      let ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
-      let marketingMetaDataUrl: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;
-      this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl).subscribe({
-        next: (response: any) => {
-          let getallResponse = response;
-          if (getallResponse.result.single != undefined) {
-            this.editResponseData = getallResponse.result.single;
-            this.editResponseData.ruleStatus = ruleDetails.ruleStatus;
-            let meetCondition: boolean = this.editResponseData.playerEligibility.meetsAllConditions;
-            this.selectedRadioOption = meetCondition ? 'AND' : 'OR';
-            let actualdatafromapi = this.editResponseData.playerEligibility.playerEligibilityCriterias;
-            this.bindcontrolwithdata(actualdatafromapi);
-            if (this.eligibilityCancelPopupModelConfig.buttons != undefined) {
-              this.eligibilityCancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
-              this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
-            }            
+  async editModeProcessInEligibilityForm() {
+    try {     
+      let ruleid:number;
+      let ruleDetails:any;
+      let rulestatus:string;
 
-             this.eligibilityForm.markAsPristine();
-            this.eligibilityForm.markAsUntouched();
-            this.eligibilityForm.updateValueAndValidity();
+      if (this.rewardRuleData != undefined && this.rewardRuleData != null && !this.rewardRuleService.isEditOrCopyModeEnable()) {
+        ruleid = this.rewardRuleData.ruleId;
+        rulestatus = RewardRuleConstant.DRAFT;
+      }
+      else {
+        ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+        ruleid = ruleDetails.ruleId;
+        rulestatus = ruleDetails.ruleStatus;
+      }      
 
-          }
-        },
-        error: (err: any) => {
-          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-            this.authService.signout();
-          }
-        }
+      let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+
+      const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
+      const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
+        error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
+          this.authService.signout() : null;
       });
+      if (getallResponse.result.single != undefined) {
+        if (this.filteredCategories != undefined && this.filteredCategories.length > 0) {
+          this.filteredCategories.forEach(element => {
+            element.uniqueDisplayNames.forEach(unqDName => {
+              unqDName.isChecked=false;
+              this.toggleDisplayName(unqDName.label, false)
+            });
+          });
+        }
+        this.editResponseData = getallResponse.result.single;
+        this.editResponseData.ruleStatus = rulestatus;
+        if (this.editResponseData.playerEligibility != undefined && this.editResponseData.playerEligibility != null) {
+          let meetCondition: boolean = this.editResponseData.playerEligibility.meetsAllConditions;
+          this.selectedRadioOption = meetCondition ? 'AND' : 'OR';
+          let actualdatafromapi = this.editResponseData.playerEligibility.playerEligibilityCriterias;
+          this.bindcontrolwithdata(actualdatafromapi);
+          if (this.eligibilityCancelPopupModelConfig.buttons != undefined) {
+            this.eligibilityCancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+            this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+          }
+          this.eligibilityForm.markAsPristine();
+          this.eligibilityForm.markAsUntouched();
+          this.eligibilityForm.updateValueAndValidity();
+        }
+      }
     } catch (error) {
       this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
       (document.querySelector('#error-eligibility-snackbar-wrapper button') as HTMLElement).click();
@@ -1139,12 +1183,15 @@ export class RewardRuleEligibilityComponent {
                 d4.push(d5)
               });
               this.eligibilityForm.get(element123.controlName)?.setValue(d4)
+                this.toggleDisplayName(dname, true)
+                this.shouldShowControl(dname, element123.controlName, element123.controlType)
             }
             else if (element.includes('AND') && element123.controlType == 'DropDown') {
-
               this.eligibilityForm.get(element123.controlName)?.setValue(element123.name == '@Birthday' ? 'Select date range' : 'In between')
               let d2: any = { data: { value: 'In between' }, type: 'SELECT' }
               this.onOperatorChange(dname, d2)
+                this.toggleDisplayName(dname, true)
+                this.shouldShowControl(dname, element123.controlName, element123.controlType)
             }
             else if (element.includes('AND') && (element123.controlType == 'DateTime' || element123.controlType == 'TextBox')) {
               let d3 = element.split('AND');
@@ -1160,12 +1207,16 @@ export class RewardRuleEligibilityComponent {
                   this.eligibilityForm.get(element123.controlName)?.setValue(d5)
                 }
               }
+              this.toggleDisplayName(dname, true)
+              this.shouldShowControl(dname, element123.controlName, element123.controlType)
             }
             else if ((element.includes('=') || element.includes('<') || element.includes('>')) && !element.includes('OR') && !element.includes('AND')) {
               if (element123.name == '@Birthday' && element123.controlType == 'DropDown') {
                 let a1 = element.split('=');
                 let trimValue=a1[1].trim();                
-                this.eligibilityForm.get(element123.controlName)?.setValue(trimValue)
+                this.eligibilityForm.get(element123.controlName)?.setValue(trimValue);
+                this.toggleDisplayName(dname, true)
+                this.shouldShowControl(dname, element123.controlName, element123.controlType)
 
               }
               else {
@@ -1181,18 +1232,26 @@ export class RewardRuleEligibilityComponent {
                   else {
                     this.eligibilityForm.get(element123.controlName)?.setValue([element.split(op23)[1].trim()])
                   }
+                   this.toggleDisplayName(dname, true)
+                  this.shouldShowControl(dname, element123.controlName, element123.controlType)
                  
                 }
                 else if (element123.controlType == 'Textbox' || element123.controlType == 'DateTime') {
                   let a1 = element.split(op23);
-                  this.eligibilityForm.get(element123.controlName)?.setValue(a1[1].trim())
+                  if (!a1[1].includes('This week') && !a1[1].includes('This month') && !a1[1].includes('This day')) {
+                    this.eligibilityForm.get(element123.controlName)?.setValue(a1[1].trim())
+                    this.toggleDisplayName(dname, true)
+                    this.shouldShowControl(dname, element123.controlName, element123.controlType)
+                  }
+                  else {
+                    this.eligibilityForm.get(element123.controlName)?.reset()
+                    this.eligibilityForm.get(element123.controlName)?.clearValidators()
+                    this.eligibilityForm.get(element123.controlName)?.setErrors(null);
+                  }                  
                 }
-
               }
             }
-
-            this.toggleDisplayName(dname, true)
-            this.shouldShowControl(dname, element123.controlName, element123.controlType)
+            
 
           }
         }

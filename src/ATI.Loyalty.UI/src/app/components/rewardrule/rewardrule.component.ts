@@ -48,9 +48,13 @@ export class RewardruleComponent {
 
   ngOnInit() {
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
-    if (this.rewardRuleService.isEditOrCopyModeEnable()) {
+    if (this.isEditModeEnable()) {
       this.completedSteps = [0, 1, 2, 3, 4]
     }
+  }
+
+  isEditModeEnable(): boolean {
+    return this.rewardRuleService.isEditOrCopyModeEnable();
   }
 
 
@@ -81,6 +85,7 @@ export class RewardruleComponent {
       }
     }
     else {
+      this.pendingStepIndex = index;
       this.navigateToStep(index);
     }
   }
@@ -133,11 +138,16 @@ export class RewardruleComponent {
         this.completedSteps.push(this.currentStep + 1);
       }
     }
-
     this.rewardRuleData = value;
 
+    let navigstep: any = 1;
+
+    if (this.currentStep == 0 && this.pendingStepIndex >0 && this.isEditModeEnable()) {
+      navigstep = this.pendingStepIndex;
+    }
+
     if (componantName === "rewardruleoverview") {
-      this.navigateToStep(1);
+      this.navigateToStep(navigstep);
     } else if (componantName === "eligibility") {
       this.navigateToStep(2);
     } else if (componantName === "criteria") {
@@ -158,9 +168,23 @@ export class RewardruleComponent {
 
   backFromCurrent(componentName: string, value: any) {
     const stepOrder = ['rewardruleoverview', 'eligibility', 'criteria', 'multiplier', 'previewrewardrule'];
-    const targetIndex = this.pendingStepIndex !== -1
+    let targetIndex = this.pendingStepIndex !== -1
       ? this.pendingStepIndex
       : this.currentStep - 1;
+
+
+    let extractvalue:any=value.backCall;
+
+    let stepperProcess:boolean=value.stepperClick;
+
+    if (value.rewardData != undefined) {
+      this.rewardRuleData = value.rewardData;
+    }
+
+    if (stepperProcess == undefined && (extractvalue || componentName == 'previewrewardrule')) {
+      const index = stepOrder.indexOf(componentName);
+      targetIndex = index - 1;
+    } 
 
     this.currentStep = targetIndex;
     this.componentToShow = stepOrder[targetIndex];
