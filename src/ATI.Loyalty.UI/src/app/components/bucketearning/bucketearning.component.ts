@@ -39,7 +39,7 @@ export class BucketearningComponent {
   iscustomformula: boolean = false
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   @Output() savebucketearning = new EventEmitter<RewardRule>();
-  @Output() backbucketearning = new EventEmitter<void>();
+  @Output() backbucketearning = new EventEmitter<any>();
   previewclicked: boolean = false;
   isPending: boolean = false;
   isbaserule: boolean = false;
@@ -69,6 +69,7 @@ export class BucketearningComponent {
   variableKeyValues: { [key: string]: any } = {};
   variableKeyValuesnew: { [key: string]: [string, any[]] } = {};
   reinvestgreaterthanzero: boolean=false;
+  isStepperClick:boolean|undefined=undefined;
   constructor(private rewardRuleService: RewardruleService, private externalService: ExternalService,
     private router: Router, public authService: AuthService,public rewardruleHelper: RewardRuleHelper) {
       this.setConfig();
@@ -123,10 +124,9 @@ export class BucketearningComponent {
           }
         }
       }
-
       else if (rewardRuleChangeData.currentValue.criteria != null &&
         rewardRuleChangeData.currentValue.reward != null &&
-        rewardRuleChangeData.currentValue.reward.bucketEarningReward != null) {
+        (rewardRuleChangeData.currentValue.reward.bucketEarningReward != null)) {
 
         const editRatingTypeId: any = this.editResponseData.criteria.ruleCriterias
           .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
@@ -583,7 +583,7 @@ export class BucketearningComponent {
     }
     return value;
   }
-  submitBucketEarning(iscancel: boolean, isback: boolean) {
+  submitBucketEarning(iscancel: boolean, isback: boolean,isStepper:boolean|undefined) {
     try {
       let valid: boolean = true;
       if (this.bucketTypeConfig.dropdownControl?.invalid) {
@@ -698,7 +698,8 @@ export class BucketearningComponent {
             }
             else if (isback) {
               this.rewardRuleChangeBucketEarningData = res?.result?.single[0]?.right;
-              this.backbucketearning.emit();
+              let backRouteDetails:any={backCall:isback,rewardData:res?.result?.single[0]?.right,stepperClick:isStepper?isStepper:undefined};
+              this.backbucketearning.emit(backRouteDetails);
             }
             else {
               let earningResponse: any = res?.result?.single[0]?.right;
@@ -734,7 +735,7 @@ export class BucketearningComponent {
       (document.querySelector(this.backPopUp) as HTMLElement).click();
     }
     else {
-      this.backbucketearning.emit();
+      this.backbucketearning.emit({backCall:true});
     }
   }
   customFormulaInput($event: any) {
@@ -819,68 +820,96 @@ export class BucketearningComponent {
 
 
   editResponseData: RewardRule;
-  editModeProcessInBucketEarningForm() {
+  public async editModeProcessInBucketEarningForm() {
     try {
-      let ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY])) 
-      let marketingMetaDataUrl: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;     
-      this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl).subscribe({
-        next: async (response: any) => {
-          let getallResponse = response;
-          if (getallResponse.result.single != undefined) {
-            this.editResponseData = getallResponse.result.single;
-            this.editResponseData.ruleStatus = ruleDetails.ruleStatus;  
-            const ratingTypeId: any = this.editResponseData.criteria.ruleCriterias
-              .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
-              ?.split('=')[1]
-              ?.trim();
+      let ruleid: number;
+      let ruleDetails: any;
+      let rulestatus: string;
 
-            await this.Initialize(ratingTypeId);
+      if (this.rewardRuleData != undefined && this.rewardRuleData != null && !this.rewardRuleService.isEditOrCopyModeEnable()) {
+        ruleid = this.rewardRuleData.ruleId;
+        rulestatus = RewardRuleConstant.DRAFT;
+      }
+      else {
+        ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+        ruleid = ruleDetails.ruleId;
+        rulestatus = ruleDetails.ruleStatus;
+      }
 
-            let multiplierReward = this.editResponseData.reward.bucketEarningReward;
-            if (multiplierReward != undefined && multiplierReward != null) {
-              if (multiplierReward.isCustomFormula) {
-                this.iscustomformula=true;
-                this.showcustomformula=true;
-                 this.textareacontent = multiplierReward.customFormula                
-              }
-              else {
-                this.bucketTypeConfig.dropdownControl?.setValue(multiplierReward.accountName)
-                this.valueConfig.control?.setValue(multiplierReward.earningValue)
-                this.applyAwardConfig.dropdownControl?.setValue(multiplierReward.rewardApplicationMethod)
-                this.varaibleConfig.dropdownControl?.setValue(multiplierReward.variableName)
-                this.variableValueConfig.control?.setValue(multiplierReward.variableValue)
-                this.reinvestmentRate.control?.setValue(multiplierReward.reinvestmentRate)
+      let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
 
-                if (multiplierReward.isPendingEarning) {
-                  this.pendingHourConfig.control?.setValue(multiplierReward.pendingHours)
-                  this.isPending = multiplierReward.isPendingEarning
-                }
-                this.showwxclude = false;
-                console.log(this.variableKeyValues)
-                if (this.editResponseData.reward.bucketEarningReward.excluding != null && this.editResponseData.reward.bucketEarningReward.excluding != undefined) {
-                  this.showwxclude = true;
-                  let d1: any[] = []
-                  this.editResponseData.reward.bucketEarningReward.excluding.split(',').forEach(x => {
-                    d1.push(x.trim())
-                  })
-                  this.excludeConfig.dropdownControl?.setValue(d1)
-                }
-              }
-              this.isbaserule = multiplierReward.isBaseRule;
-            }
-          }
-        },
-        error: (err: any) => {
-          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-            this.authService.signout();
-          }
-        }
+      const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
+      const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
+        error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
+          this.authService.signout() : null;
       });
 
-    } catch (error) {
-      
+      if (getallResponse.result.single != undefined) {
+        this.editResponseData = getallResponse.result.single;
+        this.editResponseData.ruleStatus = rulestatus;
+        if (this.editResponseData.criteria != undefined && this.editResponseData.criteria != null) {
+          const ratingTypeId: any = this.editResponseData.criteria.ruleCriterias
+            .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
+            ?.split('=')[1]
+            ?.trim();
 
+          await this.Initialize(ratingTypeId);
+
+          let bucketEarningAward = this.editResponseData.reward.bucketEarningReward;
+          if (bucketEarningAward != undefined && bucketEarningAward != null) {
+            if (bucketEarningAward.isCustomFormula) {
+              this.iscustomformula = true;
+              this.showcustomformula = true;
+              this.textareacontent = bucketEarningAward.customFormula
+            }
+            else {
+              this.bucketTypeConfig.dropdownControl?.setValue(bucketEarningAward.accountName)
+              this.valueConfig.control?.setValue(bucketEarningAward.earningValue)
+              this.applyAwardConfig.dropdownControl?.setValue(bucketEarningAward.rewardApplicationMethod)
+              this.varaibleConfig.dropdownControl?.setValue(bucketEarningAward.variableName)
+              this.variableValueConfig.control?.setValue(bucketEarningAward.variableValue)
+              this.reinvestmentRate.control?.setValue(bucketEarningAward.reinvestmentRate)
+
+              if (bucketEarningAward.isPendingEarning) {
+                this.pendingHourConfig.control?.setValue(bucketEarningAward.pendingHours)
+                this.isPending = bucketEarningAward.isPendingEarning
+              }
+              this.showwxclude = false;
+              if (this.editResponseData.reward.bucketEarningReward.excluding != null && this.editResponseData.reward.bucketEarningReward.excluding != undefined) {
+                this.showwxclude = true;
+                let d1: any[] = []
+                this.editResponseData.reward.bucketEarningReward.excluding.split(',').forEach(x => {
+                  d1.push(x.trim())
+                })
+                this.excludeConfig.dropdownControl?.setValue(d1)
+              }
+            }
+            this.isbaserule = bucketEarningAward.isBaseRule;
+          }
+        }
+      }
+
+    } catch (error) {
     }
 
   }
+
+  hasDirtyOrInvalidBucketEarningControls(): boolean {
+    const checks = [
+      this.bucketTypeConfig.dropdownControl,
+      this.valueConfig.control,
+      this.applyAwardConfig.dropdownControl,
+      this.varaibleConfig.dropdownControl,
+      this.variableValueConfig.control,
+      this.isPending ? this.pendingHourConfig.control : null,
+      this.showwxclude ? this.excludeConfig.dropdownControl : null,
+      this.reinvestmentRate.control,
+    ];
+
+    if (checks.some(ctrl => ctrl?.dirty || ctrl?.invalid)) return true;
+    if (this.showcustomformula && !this.textareacontent) return true;
+
+    return false;
+  }
+
 }

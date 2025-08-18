@@ -21,7 +21,7 @@ import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog'
 export class RewardrulepreviewComponent implements OnInit {
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   @Output() savePreviewRewardrule = new EventEmitter<RewardRule>();
-  @Output() backPreviewRewardrule = new EventEmitter<void>();
+  @Output() backPreviewRewardrule = new EventEmitter<any>();
 
   criteriaData: any[] = [];
   restrictionResult: any[] = [];
@@ -50,7 +50,7 @@ export class RewardrulepreviewComponent implements OnInit {
   meetCriteriaConditionText: string = '';
   meetallconditionsText: string = 'Meet all conditions';
   meetanyconditionsText: string = 'Meet any of the following conditions';
-  bucketEarnigRewardData:Reward;
+  rewardData:Reward;
   plainTextbucketearning:string|undefined=undefined;
   defaultDraftButtonText: string='Save as Draft'
   defaultApprovalText: string='Send for Approval';
@@ -84,10 +84,11 @@ export class RewardrulepreviewComponent implements OnInit {
               this.editResponseData = getallResponse.result.single;
               this.editResponseData.ruleStatus = ruleDetails.ruleStatus
 
+              if (this.cancelPopupModelConfig.buttons != undefined)
+                this.cancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus);
+
               if (this.editResponseData.reward.rewardType == RewardRuleConstant.BUCKETEARNING) {
-
                 if (this.editResponseData.reward.bucketEarningReward.accountName != null && this.editResponseData.reward.bucketEarningReward.accountName != undefined) {
-
                   if (this.editResponseData.reward.bucketEarningReward.variableName != null && this.editResponseData.reward.bucketEarningReward.variableName != undefined) {
                     const input = this.editResponseData.reward.bucketEarningReward.variableName;
                     const output = this.formatTags(input);
@@ -112,11 +113,7 @@ export class RewardrulepreviewComponent implements OnInit {
                       }
                       else {
                         this.editResponseData.reward.bucketEarningReward.currencySymbol = RewardRuleConstant.POINT
-                      }
-
-
-                      if (this.cancelPopupModelConfig.buttons != undefined)
-                        this.cancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus);
+                      }                   
 
 
                       this.getRewardRuleStatus(this.editResponseData.ruleName, this.editResponseData.ruleId);
@@ -170,10 +167,6 @@ export class RewardrulepreviewComponent implements OnInit {
                    .replace(/([a-z])([A-Z])/g, '$1 $2')) // Add space in camel case
     .join(', '); // Join back with comma and space
 }
-
-
-
-
   
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
@@ -203,7 +196,7 @@ export class RewardrulepreviewComponent implements OnInit {
       this.plainTextbucketearning=undefined;
       this.previewMultiplierData=undefined;
       this.previewMultiplierTierData=[];
-      this.bucketEarnigRewardData= {} as Reward;
+      this.rewardData= {} as Reward;
       if (this.rewardRuleData != undefined && this.rewardRuleData.reward != undefined &&
         this.rewardRuleData.reward != null &&
         this.rewardRuleData.reward.multiPlierReward != undefined &&
@@ -211,7 +204,7 @@ export class RewardrulepreviewComponent implements OnInit {
         this.rewardRuleData.ruleId != undefined) {
         this.getRewardRuleStatus();
         this.getPreviewRewardRuleData();        
-        this.bucketEarnigRewardData=this.rewardRuleData.reward;
+        this.rewardData=this.rewardRuleData.reward;
       }
       else if(this.rewardRuleData != undefined && this.rewardRuleData.reward != undefined &&
         this.rewardRuleData.reward != null &&
@@ -219,9 +212,16 @@ export class RewardrulepreviewComponent implements OnInit {
         this.rewardRuleData.reward.bucketEarningReward != null &&
         this.rewardRuleData.ruleId != undefined)
       {
-        this.bucketEarnigRewardData=this.rewardRuleData.reward;
+        this.rewardData=this.rewardRuleData.reward;
         this.getRewardRuleStatus();
         this.getPreviewRewardRuleData();        
+      }
+      else if (this.rewardRuleData != undefined && this.rewardRuleData != null &&
+        ((this.rewardRuleData.playerEligibility != null && this.rewardRuleData.playerEligibility != undefined)
+          || (this.rewardRuleData.criteria != null && this.rewardRuleData.criteria != undefined))) {
+        this.rewardData = this.rewardRuleData.reward;
+        this.getRewardRuleStatus();
+        this.getPreviewRewardRuleData();
       }
     }
   }  
@@ -273,20 +273,19 @@ export class RewardrulepreviewComponent implements OnInit {
 
         
         if (this.rewardRuleService.isEditOrCopyModeEnable() && this.rewardRuleData.playerEligibility==undefined) {
-          this.bucketEarnigRewardData=this.editResponseData.reward;
+          this.rewardData=this.editResponseData.reward;
           if (this.editResponseData.playerEligibility.meetsAllConditions) {
             this.meetEligibilityonditionText = this.meetallconditionsText;
           }
           else {
             this.meetEligibilityonditionText = this.meetanyconditionsText;
           }
-          if (this.editResponseData.criteria.meetsAllConditions) {
+          if (this.editResponseData.criteria!=null && this.editResponseData.criteria.meetsAllConditions) {
             this.meetCriteriaConditionText = this.meetallconditionsText;
           }
           else {
             this.meetCriteriaConditionText = this.meetanyconditionsText;
           }
-
         }
         else {
           if (this.rewardRuleData.playerEligibility.meetsAllConditions) {
@@ -295,7 +294,7 @@ export class RewardrulepreviewComponent implements OnInit {
           else {
             this.meetEligibilityonditionText = this.meetanyconditionsText;
           }
-          if (this.rewardRuleData.criteria.meetsAllConditions) {
+          if (this.rewardRuleData.criteria!=undefined && this.rewardRuleData.criteria!=null && this.rewardRuleData.criteria.meetsAllConditions) {
             this.meetCriteriaConditionText = this.meetallconditionsText;
           }
           else {
@@ -408,8 +407,8 @@ export class RewardrulepreviewComponent implements OnInit {
             this.previewMultiplierTierData = this.previewerewardruledata.rewards.multiplier.multiplierTierEarning;
           }
         }
-        else if (this.bucketEarnigRewardData!=null && this.bucketEarnigRewardData!=undefined && this.bucketEarnigRewardData.bucketEarningReward!=undefined 
-          && this.bucketEarnigRewardData.bucketEarningReward!=null  && !this.bucketEarnigRewardData.bucketEarningReward.isCustomFormula) {
+        else if (this.rewardData!=null && this.rewardData!=undefined && this.rewardData.bucketEarningReward!=undefined 
+          && this.rewardData.bucketEarningReward!=null  && !this.rewardData.bucketEarningReward.isCustomFormula) {
            let data=this.rewardRuleService.getTempData(); 
           let earningData: RewardRule = data!=undefined?data: this.rewardRuleService.isEditOrCopyModeEnable()?this.editResponseData:data;
           let rewardRuleHelperInstance: RewardRuleHelper = new RewardRuleHelper();
@@ -417,9 +416,9 @@ export class RewardrulepreviewComponent implements OnInit {
           this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
           this.rewardRuleService.setTempData(null);
         }
-        else if (this.bucketEarnigRewardData != null && this.bucketEarnigRewardData != undefined && this.bucketEarnigRewardData.bucketEarningReward != undefined
-          && this.bucketEarnigRewardData.bucketEarningReward != null && this.bucketEarnigRewardData.bucketEarningReward.isCustomFormula) {
-          this.plainTextbucketearning = this.bucketEarnigRewardData.bucketEarningReward.customFormula.trim();
+        else if (this.rewardData != null && this.rewardData != undefined && this.rewardData.bucketEarningReward != undefined
+          && this.rewardData.bucketEarningReward != null && this.rewardData.bucketEarningReward.isCustomFormula) {
+          this.plainTextbucketearning = this.rewardData.bucketEarningReward.customFormula.trim();
           this.rewardRuleService.setTempData(null);
         }
         this.showLoader = false;
@@ -473,7 +472,7 @@ export class RewardrulepreviewComponent implements OnInit {
    * Navigates back to the eligibility page.
    */
   backFromPreviewRewardRule() {
-    this.backPreviewRewardrule.emit();
+    this.backPreviewRewardrule.emit({backCall:true});
   }
 
   /**
@@ -517,6 +516,9 @@ export class RewardrulepreviewComponent implements OnInit {
         })
       ).subscribe({
         next: (res: any) => {
+          if (this.isEditMode()) {
+            this.snackbarConfig.message = RewardRuleConstant.REWARDRULEUPDATEDMESSAGE;
+          }
           this.snackbarConfig.message=`${rewardRuleObj.ruleName==undefined ? this.editResponseData.ruleName: rewardRuleObj.ruleName} ${this.snackbarConfig.message}`;
           (document.querySelector(this.saveMessageToast) as HTMLElement).click();
           this.showLoader = false;
@@ -580,15 +582,19 @@ export class RewardrulepreviewComponent implements OnInit {
     let d1: string = '';
     switch (data) {
       case 'Save as Draft':
+      case 'Draft':
         d1 = 'Draft'
         break;
       case 'Send for Approval':
+      case 'Awaiting approval':
         d1 = 'Awaiting approval'
         break;
       case 'Save as Inactive':
+      case 'Inactive':
         d1 = 'Inactive'
         break;
       case 'Save as Active':
+      case 'Active':
         d1 = 'Active'
         break;
       default:

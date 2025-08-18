@@ -72,5 +72,7 @@ export const RewardRuleConstant = {
   COPY:'Copy',
   RuleUpdateStatus: 'RuleUpdateStatus',
   MULTIPLIER:'Multiplier',
-  BUCKETEARNING:'Bucket Earning'
+  BUCKETEARNING:'Bucket Earning',
+  TIMEFORMAT:'24',
+  REWARDRULEUPDATEDMESSAGE: 'Rule have been updated successfully.',
 }
