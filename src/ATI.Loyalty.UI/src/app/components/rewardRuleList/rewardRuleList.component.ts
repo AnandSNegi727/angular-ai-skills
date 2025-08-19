@@ -148,15 +148,6 @@ export class RewardRuleListComponent implements OnInit {
   }
 
 
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent) {
-    const clickedInside = this.popupRef?.nativeElement.contains(event.target);
-    if (!clickedInside) {
-      this.isPanelOpen = false;
-    }
-  }
-
-
   onInputEvent(searcheventData: any) {
     if (searcheventData != '' && searcheventData != undefined && searcheventData != null) {
       this.getRewardRules(this.selectedStatus);

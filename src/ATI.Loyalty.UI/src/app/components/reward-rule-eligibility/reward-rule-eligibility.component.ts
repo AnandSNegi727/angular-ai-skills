@@ -34,6 +34,7 @@ export class RewardRuleEligibilityComponent {
   @Output() confirmNavigation = new EventEmitter<boolean>();
   @Output() savedAfterPopup = new EventEmitter<{ saved: boolean, isvalid?: string }>();
   ControlsResult: ControlsSingle[];
+  tripCountDisplayName: string = RewardRuleConstant.TRIPCOUNTDISPLAYNAME;
   operatorValues: DataValue[] = [
     { UniqueID: "=", Value: "equals to" },
     { UniqueID: ">", Value: "greater than" },
@@ -316,8 +317,6 @@ export class RewardRuleEligibilityComponent {
     if (searchText === '') {
       controlItem.config.list = [...originalList];
     } else {
-       let ctrlValue=controlItem.formControl as FormControl;
-       ctrlValue.reset();
       controlItem.config.list = originalList.filter(item =>
         item.Value.toLowerCase().includes(searchText)
       );
@@ -339,6 +338,7 @@ export class RewardRuleEligibilityComponent {
       else
         dependentControlTypes = ['DateTime', 'TextBox'];
 
+      const visibleControlsByType: { [type: string]: any[] } = {};
       group.controls
         .filter((c: any) => dependentControlTypes.includes(c.controlType))
         .forEach((controlItem: any) => {
@@ -346,17 +346,15 @@ export class RewardRuleEligibilityComponent {
           const willBeVisible = this.shouldShowControl(displayName, controlItem.controlName, controlItem.controlType);
 
           if (control) {
-            if (willBeVisible) {              
-              if (selectedOperator != 'In between' && selectedOperator != 'Select date range' && controlItem.controlName.includes('_3')) {
-                controlItem.config.placeholder = ''
-              }
-              else if (controlItem.controlName.includes('_3')) {
-                controlItem.config.placeholder = 'From'
-              }            
-
+            if (willBeVisible) { 
               control.reset();
               control.clearValidators();
               control.setErrors(null);
+
+              if (!visibleControlsByType[controlItem.controlType]) {
+                visibleControlsByType[controlItem.controlType] = [];
+              }
+              visibleControlsByType[controlItem.controlType].push(controlItem);
 
               if (controlItem.controlType === 'DateTime') {
                 visibleDateControls++;
@@ -379,6 +377,37 @@ export class RewardRuleEligibilityComponent {
           }
         });
 
+      if (selectedOperator === 'In between' || selectedOperator == 'Select date range') {
+        for (const controlType in visibleControlsByType) {
+          const visibleGroup = visibleControlsByType[controlType];
+
+          if (visibleGroup.length === 2) {
+            const sortedGroup = visibleGroup.sort((a, b) => {
+              return Number(a.controlName.split('_').pop()) - Number(b.controlName.split('_').pop());
+            });
+
+            const [first, second] = sortedGroup;
+
+            if (first?.config && 'placeholder' in first.config) {
+              first.config.placeholder = 'From';
+            }
+
+            if (second?.config && 'placeholder' in second.config) {
+              second.config.placeholder = 'To';
+            }
+          }
+        }
+      } else {
+
+        for (const controlType in visibleControlsByType) {
+          const visibleGroup = visibleControlsByType[controlType];
+          visibleGroup.forEach(controlItem => {
+            if (controlItem?.config && 'placeholder' in controlItem.config) {
+              controlItem.config.placeholder = ''; 
+            }
+          });
+        }
+      }
       this.eligibilityForm.updateValueAndValidity();
     }
   }

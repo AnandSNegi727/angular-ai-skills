@@ -65,7 +65,7 @@
   </div>
 </div>
 
-<div class="paginatorbottom" [ngStyle]="isPanelOpen ? {'pointer-events': 'none', 'opacity': '0.5'} : {}" *ngIf="isViewRewardRulePermission">
+<div class="paginatorbottom" *ngIf="isViewRewardRulePermission">
   <at-pagination id="ddlrulepagination" [config]="paginationConfig" (handleEvents)="handlePaginationEvent($event)"></at-pagination>
 </div>
 <div id="save-snackbar-wrapper" style="display: none;">
@@ -80,7 +80,7 @@
   <app-permissiondenied></app-permissiondenied>
 </div>
 
-<div class="overlay" [class.show]="isPanelOpen"></div>
+<div class="overlay" [class.show]="isPanelOpen" (click)="closePanel()"></div>
 <div class="side-panel" [class.open]="isPanelOpen" #popup>
   <div class="panel-header">
     <span class="panel-title">{{ selectedItem?.ruleName }}</span>

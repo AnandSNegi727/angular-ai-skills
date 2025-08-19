@@ -373,8 +373,6 @@ export class RewardRuleCriteriaComponent {
     if (searchText === '') {
       controlItem.config.list = [...originalList];
     } else {
-       let ctrlValue=controlItem.formControl as FormControl;
-      ctrlValue.reset();
       controlItem.config.list= originalList.filter(item =>
         item.Value.toLowerCase().includes(searchText)
       );  
@@ -392,6 +390,7 @@ export class RewardRuleCriteriaComponent {
       let visibleDateControls = 0;
       const dependentControlTypes = ['DateTime', 'TextBox'];
 
+      const visibleControlsByType: { [type: string]: any[] } = {};
       group.controls
         .filter((c: any) => dependentControlTypes.includes(c.controlType))
         .forEach((controlItem: any) => {
@@ -404,6 +403,11 @@ export class RewardRuleCriteriaComponent {
                 control.reset();
               control.clearValidators();
               control.setErrors(null);
+
+              if (!visibleControlsByType[controlItem.controlType]) {
+                visibleControlsByType[controlItem.controlType] = [];
+              }
+              visibleControlsByType[controlItem.controlType].push(controlItem);
 
               if (controlItem.controlType === 'DateTime') {
                 visibleDateControls++;
@@ -426,7 +430,37 @@ export class RewardRuleCriteriaComponent {
             }
           }
         });
+      if (selectedOperator === 'In between') {
+        for (const controlType in visibleControlsByType) {
+          const visibleGroup = visibleControlsByType[controlType];
 
+          if (visibleGroup.length === 2) {
+            const sortedGroup = visibleGroup.sort((a, b) => {
+              return Number(a.controlName.split('_').pop()) - Number(b.controlName.split('_').pop());
+            });
+
+            const [first, second] = sortedGroup;
+
+            if (first?.config && 'placeholder' in first.config) {
+              first.config.placeholder = 'From';
+            }
+
+            if (second?.config && 'placeholder' in second.config) {
+              second.config.placeholder = 'To';
+            }
+          }
+        }
+      } else {
+
+        for (const controlType in visibleControlsByType) {
+          const visibleGroup = visibleControlsByType[controlType];
+          visibleGroup.forEach(controlItem => {
+            if (controlItem?.config && 'placeholder' in controlItem.config) {
+              controlItem.config.placeholder = '';
+            }
+          });
+        }
+      }
       this.categoryForm.updateValueAndValidity();
     }
   }
