@@ -37,7 +37,7 @@ export class RewardRuleCriteriaComponent {
     { UniqueID: "=", Value: "equals to" },
     { UniqueID: ">", Value: "greater than" },
     { UniqueID: "<", Value: "less than" },
-    { UniqueID: "In between", Value: "In between" }]
+    { UniqueID: "in between", Value: "in between" }]
   errorSnackbarConfig: any = {};
   criteriaSearchBarConfig: ISearchBarConfig = {
     id: "search-bar",
@@ -164,7 +164,7 @@ export class RewardRuleCriteriaComponent {
   }
 
   isOperator(dropdown: DataValue[]): boolean {
-    return dropdown?.every(opt => ['=', '>', '<', 'In between'].includes(opt.UniqueID));
+    return dropdown?.every(opt => ['=', '>', '<', 'in between'].includes(opt.UniqueID));
   }
 
   groupControlsAndBuildForm() {
@@ -387,7 +387,7 @@ export class RewardRuleCriteriaComponent {
             }
           }
         });
-      if (selectedOperator === 'In between') {
+      if (selectedOperator === 'in between') {
         for (const controlType in visibleControlsByType) {
           const visibleGroup = visibleControlsByType[controlType];
 
@@ -1279,9 +1279,9 @@ export class RewardRuleCriteriaComponent {
                   else if (element.includes('AND')) {
                     this.toggleDisplayName(controlDetail.displayName, true);
                     if (controlDetail.controlType === 'DropDown') {
-                      let selectedValueDetail: any = { data: { value: 'In between' }, type: 'SELECT' }
+                      let selectedValueDetail: any = { data: { value: 'in between' }, type: 'SELECT' }
                       this.onOperatorChange(controlDetail.displayName, selectedValueDetail);
-                      this.categoryForm.get(ctrlName)?.setValue('In between')
+                      this.categoryForm.get(ctrlName)?.setValue('in between')
                     }
                     else if (controlDetail.controlType === 'TextBox' || controlDetail.controlType === 'DateTime') {
                       let criteriaWithAnd: any[] = element.split('AND')

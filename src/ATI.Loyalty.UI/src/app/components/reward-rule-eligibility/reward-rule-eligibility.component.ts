@@ -39,7 +39,7 @@ export class RewardRuleEligibilityComponent {
     { UniqueID: "=", Value: "equals to" },
     { UniqueID: ">", Value: "greater than" },
     { UniqueID: "<", Value: "less than" },
-    { UniqueID: "In between", Value: "In between" },
+    { UniqueID: "in between", Value: "in between" },
     { UniqueID: "Select date range", Value: "Select date range" },
     { UniqueID: "This week", Value: "This week" },
     { UniqueID: "This month", Value: "This month" },
@@ -156,7 +156,7 @@ export class RewardRuleEligibilityComponent {
   }
 
   isOperator(dropdown: DataValue[]): boolean {
-    return dropdown?.every(opt => ['=', '>', '<', 'In between', 'Select date range', 'This week', 'This month', 'This day'].includes(opt.UniqueID));
+    return dropdown?.every(opt => ['=', '>', '<', 'in between', 'Select date range', 'This week', 'This month', 'This day'].includes(opt.UniqueID));
   }
 
   groupControlsAndBuildForm() {    
@@ -377,7 +377,7 @@ export class RewardRuleEligibilityComponent {
           }
         });
 
-      if (selectedOperator === 'In between' || selectedOperator == 'Select date range') {
+      if (selectedOperator === 'in between' || selectedOperator == 'Select date range') {
         for (const controlType in visibleControlsByType) {
           const visibleGroup = visibleControlsByType[controlType];
 
@@ -1136,8 +1136,8 @@ export class RewardRuleEligibilityComponent {
             let d1 = element.split('AND')
             if (d1.length > 3) {
               if (element.includes('AND') && element123.controlType == 'DropDown') {
-                this.eligibilityForm.get(element123.controlName)?.setValue(element123.name == '@Birthday' ? 'Select date range' : 'In between')
-                let d2: any = { data: { value: 'In between' }, type: 'SELECT' }
+                this.eligibilityForm.get(element123.controlName)?.setValue(element123.name == '@Birthday' ? 'Select date range' : 'in between')
+                let d2: any = { data: { value: 'in between' }, type: 'SELECT' }
                 this.onOperatorChange(dname, d2)
               }
               if (element.includes('AND') && (element123.controlType == 'DateTime' || element123.controlType == 'TextBox')) {
@@ -1216,8 +1216,8 @@ export class RewardRuleEligibilityComponent {
                 this.shouldShowControl(dname, element123.controlName, element123.controlType)
             }
             else if (element.includes('AND') && element123.controlType == 'DropDown') {
-              this.eligibilityForm.get(element123.controlName)?.setValue(element123.name == '@Birthday' ? 'Select date range' : 'In between')
-              let d2: any = { data: { value: 'In between' }, type: 'SELECT' }
+              this.eligibilityForm.get(element123.controlName)?.setValue(element123.name == '@Birthday' ? 'Select date range' : 'in between')
+              let d2: any = { data: { value: 'in between' }, type: 'SELECT' }
               this.onOperatorChange(dname, d2)
                 this.toggleDisplayName(dname, true)
                 this.shouldShowControl(dname, element123.controlName, element123.controlType)
@@ -1252,7 +1252,7 @@ export class RewardRuleEligibilityComponent {
                 let op23 = element.includes('>') ? '>' : element.includes('<') ? '<' : '=';
                 if (element123.config.list != undefined && element123.controlType == 'DropDown') {
                   let t = this.operatorValues.filter(x => x.UniqueID === op23);
-                  let d45 = element123.config.list.some((display: any) => display.Value === 'In between');
+                  let d45 = element123.config.list.some((display: any) => display.Value === 'in between');
                   if (d45 == true) {
                     this.eligibilityForm.get(element123.controlName)?.setValue(t[0].UniqueID)
                     let d2: any = { data: { value: op23 }, type: 'SELECT' }
