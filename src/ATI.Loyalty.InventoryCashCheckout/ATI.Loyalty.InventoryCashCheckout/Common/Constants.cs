@@ -44,7 +44,8 @@ namespace GiftPointsRedemptionClient.Common
         public const string MsgReadyToCheckOut = "Are you sure you want to purchase these {0} items totaling {1}?";
         public const string MsgYouAreExcluded = "YOU ARE NOT RECOGNIZED, PLEASE CONTACT SERVICE DESK.\r\r";
         public const string MsgMaxAdjustment = "{0}, You need {1} more {2} to redeem.";
-
+        public const string MsgForInactivePlayer = "Function not allowed due to account status.";
+        public const string MsgPlayerNotFound = "Player not found.";
 
         public const string MsgRunOutOfItems = "SORRY, BUT WE HAVE RUN OUT OF ONE OR MORE OF YOUR ITEMS.\r\rPLEASE CLICK RETURN TO SHOPPING CART TO VIEW THE QUANTITIES WHICH HAVE BEEN REDUCED.\r\r";
         public const string MsgInsufficientBalance = "SORRY, BUT YOUR INVENTORY CASH BALANCE HAS CHANGED AND IS NO LONGER SUFFICIENT TO COMPLETE YOUR PURCHASE.\r\rPLEASE CLICK BELOW TO RETURN TO THE SHOPPING CART.\r\r";
