@@ -900,10 +900,10 @@ export class RewardRuleEligibilityComponent {
     eligibilityObj.meetsAllConditions = this.selectedRadioOption == 'AND' ? true : false;
     eligibilityObj.playerEligibilityCriterias = data;
     rewardRuleObj.playerEligibility = eligibilityObj;
-    if (!this.rewardRuleService.isEditOrCopyModeEnable()) {
+    if (!this.rewardRuleService.isEditOrCopyModeEnable() && (rewardRuleObj.reward==undefined || rewardRuleObj.reward==null)) {
       rewardRuleObj.reward = {} as Reward;
     }
-    else {      
+    else if(this.rewardRuleService.isEditOrCopyModeEnable()) {      
       rewardRuleObj.criteria = this.editResponseData.criteria;
       if (this.editResponseData.reward != undefined && (this.editResponseData.reward.multiPlierReward == undefined || this.editResponseData.reward.multiPlierReward == null)) {
         rewardRuleObj.reward = this.editResponseData.reward;
@@ -933,12 +933,17 @@ export class RewardRuleEligibilityComponent {
         else if (isFromBackButton)
         {
             let backRouteDetails:any={backCall:isFromBackButton,rewardData:res?.result?.single[0]?.right,stepperClick:this.isStepperClick?this.isStepperClick:undefined};
-            //this.rewardRuleData=res?.result?.single[0]?.right;
-            //this.backEligibility.emit(isFromBackButton);
             this.backEligibility.emit(backRouteDetails);
         }
         else
-          this.saveEligibility.emit(res?.result?.single[0]?.right);
+        {
+          let responseData: RewardRule = res?.result?.single[0]?.right;
+          if (responseData.reward != null && responseData.reward != undefined && responseData.reward.bucketEarningReward != null 
+              && responseData.reward.bucketEarningReward != undefined) {
+            responseData.reward.bucketEarningReward.accountName = rewardRuleObj.reward.bucketEarningReward.accountName;
+          }
+          this.saveEligibility.emit(responseData);
+        }
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {

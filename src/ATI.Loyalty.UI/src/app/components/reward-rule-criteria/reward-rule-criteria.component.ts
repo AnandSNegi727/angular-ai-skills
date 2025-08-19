@@ -154,7 +154,7 @@ export class RewardRuleCriteriaComponent {
     this.initializeComponent();
   }
 
-  private initializeComponent() {
+  private initializeComponent() {   
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.categoriesWithUniqueDisplayNames = [];
     this.singleDisplayCategories = [];
@@ -469,7 +469,7 @@ export class RewardRuleCriteriaComponent {
   getCriteriaControls() {
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/criteria`;
     this.rewardRuleService.GetRewardRuleCriteria(urlname).subscribe({
-      next: (response: any) => {
+      next: (response: any) => {        
         this.ControlsResult = response?.result?.single;
         this.groupControlsAndBuildForm();
         this.ControlsResult.forEach(category => {
@@ -504,7 +504,7 @@ export class RewardRuleCriteriaComponent {
             });
           }
         });
-        this.filteredCategories = this.categoriesWithUniqueDisplayNames;
+        this.filteredCategories = this.categoriesWithUniqueDisplayNames;    
         if (this.rewardRuleService.isEditOrCopyModeEnable())
           this.editModeProcessInCriteriaForm();
       },
@@ -983,10 +983,10 @@ export class RewardRuleCriteriaComponent {
     crietriaObj.meetsAllConditions = this.selectedRadioOption == 'AND' ? true : false;
     crietriaObj.ruleCriterias = data;
     rewardRuleObj.criteria = crietriaObj;
-    if (!this.rewardRuleService.isEditOrCopyModeEnable()) {
+    if (!this.rewardRuleService.isEditOrCopyModeEnable() && (rewardRuleObj.reward==undefined || rewardRuleObj.reward==null)) {
       rewardRuleObj.reward = {} as Reward;
     }
-    else {
+    else if(this.rewardRuleService.isEditOrCopyModeEnable()) {
       if (this.editResponseData.reward != undefined && (this.editResponseData.reward.multiPlierReward == undefined || this.editResponseData.reward.multiPlierReward == null)) {
         rewardRuleObj.reward = this.editResponseData.reward;
       }
@@ -1017,7 +1017,14 @@ export class RewardRuleCriteriaComponent {
           this.backCriteria.emit(backRouteDetails);
         }
         else
-          this.saveCriteria.emit(res?.result?.single[0]?.right);
+        {
+          let responseData: RewardRule = res?.result?.single[0]?.right;
+          if (responseData.reward != null && responseData.reward != undefined && responseData.reward.bucketEarningReward != null 
+              && responseData.reward.bucketEarningReward != undefined) {
+            responseData.reward.bucketEarningReward.accountName = rewardRuleObj.reward.bucketEarningReward.accountName;
+          }
+          this.saveCriteria.emit(responseData);
+        }          
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {

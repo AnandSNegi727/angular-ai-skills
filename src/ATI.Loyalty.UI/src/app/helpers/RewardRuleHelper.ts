@@ -380,8 +380,6 @@ export class RewardRuleHelper {
                 buttonText = 'Save as Active'
                 break;
             case RewardRuleConstant.DRAFT:
-                buttonText = 'Save as Inactive'
-                break;
             case RewardRuleConstant.INACTIVE:
                 buttonText = 'Save as Draft'
                 break;
