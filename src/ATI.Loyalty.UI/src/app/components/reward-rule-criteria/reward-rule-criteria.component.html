@@ -27,10 +27,10 @@
               <label class="form-label control-label" style="padding:0px 0px 0px 25px">{{ group.displayName }}</label>
               <div class="row" style="margin-left:4px;">
                 <ng-container *ngFor="let control of group.controls">
-                  <div *ngIf="control.controlType === 'DropDown'" #searchcontainer
+                  <div *ngIf="control.controlType === 'DropDown'"
                        [ngClass]="getColumnClass(control.displayName, control.controlType)"
                        style="padding:0px 0px 20px 9px">
-                    <at-dropdown (handleEvents)="onOperatorChange(group.displayName, $event)" 
+                    <at-dropdown (handleEvents)="onOperatorChange(group.displayName, $event)"
                                  (handleDropDownSearchEvent)="searchDropdownItems($event, control.controlName)"
                                  id="custom-dropdown-field"
                                  [config]="control.config"
