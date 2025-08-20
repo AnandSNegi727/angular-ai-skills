@@ -1049,10 +1049,8 @@ export class RewardruleformComponent implements OnInit {
         rulestatus = ruleDetails.ruleStatus;
       } 
 
-      this.showLoader = true;
-      // ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
-      let marketingMetaDataUrl: string = 'https://localhost:15001/api/v1/rewardrule/'+ruleid+''
-      //`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+      this.showLoader = true;      
+      let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
         error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
