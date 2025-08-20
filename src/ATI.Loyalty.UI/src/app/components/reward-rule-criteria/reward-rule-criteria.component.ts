@@ -924,40 +924,74 @@ export class RewardRuleCriteriaComponent {
   }
 
   SavePlayerCriteria(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
-    var rewardRuleObj: RewardRule = {} as RewardRule;
-     if (this.rewardRuleData.ruleId === undefined) {
-      this.rewardRuleData.activationSchedule = this.editResponseData.activationSchedule
-      this.rewardRuleData.properties = this.editResponseData.properties[0].split(',').map(str=>str.trim())
-      this.rewardRuleData.ruleName = this.editResponseData.ruleName
-      this.rewardRuleData.ruleId = this.editResponseData.ruleId
-      this.rewardRuleData.rewardRuleRestrictions = this.editResponseData.rewardRuleRestrictions
-      this.rewardRuleData.rewardRuleStartDateTime = this.editResponseData.rewardRuleStartDateTime
-      this.rewardRuleData.rewardRuleEndDateTime = this.editResponseData.rewardRuleEndDateTime
-      this.rewardRuleData.playerEligibility=this.editResponseData.playerEligibility
-    }
-    rewardRuleObj = this.rewardRuleData;
+    var rewardRuleObj: RewardRule = {} as RewardRule;   
     var crietriaObj: Criteria = {} as Criteria;
     crietriaObj.meetsAllConditions = this.selectedRadioOption == 'AND' ? true : false;
     crietriaObj.ruleCriterias = data;
-    rewardRuleObj.criteria = crietriaObj;
-    if (!this.rewardRuleService.isEditOrCopyModeEnable() && (rewardRuleObj.reward==undefined || rewardRuleObj.reward==null)) {
-      rewardRuleObj.reward = {} as Reward;
-    }
-    else if(this.rewardRuleService.isEditOrCopyModeEnable()) {
-      if (this.editResponseData.reward != undefined && (this.editResponseData.reward.multiPlierReward == undefined || this.editResponseData.reward.multiPlierReward == null)) {
-        rewardRuleObj.reward = this.editResponseData.reward;
-      }
-      else {
+
+    if(!this.rewardRuleService.isEditOrCopyModeEnable() && (this.rewardRuleData.criteria == undefined || this.rewardRuleData.criteria == null)) {
+      rewardRuleObj = this.rewardRuleData;      
+      if ((rewardRuleObj.reward == undefined || rewardRuleObj.reward == null)) {
         rewardRuleObj.reward = {} as Reward;
-        rewardRuleObj.reward.rewardType = RewardRuleConstant.MULTIPLIER
       }
-      rewardRuleObj.extensions = [
-        { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
-        { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
-        { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
-      ]
+      rewardRuleObj.criteria = crietriaObj;
+      this.saveCriteriaFinal(rewardRuleObj, isFromCancelButton, isFromBackButton);
     }
-    let urlname: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
+    else {
+      const runAsync = async () => {
+        let ruleid: number;
+        let ruleDetails: any;
+        let rulestatus: string;
+
+        if (this.rewardRuleData != undefined && this.rewardRuleData != null && !this.rewardRuleService.isEditOrCopyModeEnable()) {
+          ruleid = this.rewardRuleData.ruleId;
+          rulestatus = RewardRuleConstant.DRAFT;
+        }
+        else {
+          ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+          ruleid = ruleDetails.ruleId;
+          rulestatus = ruleDetails.ruleStatus;
+        }
+        
+        let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+        const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
+        const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
+          error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
+            this.authService.signout() : null;
+        });
+        if (getallResponse.result.single != undefined) {
+          this.editResponseData = {} as RewardRule
+          this.editResponseData = getallResponse.result.single;
+          this.editResponseData.ruleStatus = rulestatus;
+        }
+      };
+      runAsync().then(() => {
+        this.rewardRuleData.activationSchedule = this.editResponseData.activationSchedule
+        this.rewardRuleData.properties = this.editResponseData.properties[0].split(',').map(str => str.trim())
+        this.rewardRuleData.ruleName = this.editResponseData.ruleName
+        this.rewardRuleData.ruleId = this.editResponseData.ruleId
+        this.rewardRuleData.rewardRuleRestrictions = this.editResponseData.rewardRuleRestrictions
+        this.rewardRuleData.rewardRuleStartDateTime = this.editResponseData.rewardRuleStartDateTime
+        this.rewardRuleData.rewardRuleEndDateTime = this.editResponseData.rewardRuleEndDateTime
+        this.rewardRuleData.playerEligibility = this.editResponseData.playerEligibility
+
+        rewardRuleObj = this.rewardRuleData;
+
+        rewardRuleObj.criteria = crietriaObj;
+
+        rewardRuleObj.reward = this.editResponseData.reward;
+        rewardRuleObj.extensions = [
+          { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+          { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+          { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
+        ]
+        this.saveCriteriaFinal(rewardRuleObj, isFromCancelButton, isFromBackButton);
+      });
+    }
+  }
+
+  private saveCriteriaFinal(rewardRuleObj: RewardRule, isFromCancelButton: boolean, isFromBackButton: boolean) {
+    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
       catchError((error) => {
         return throwError(() => error);
@@ -970,18 +1004,17 @@ export class RewardRuleCriteriaComponent {
         if (isFromCancelButton)
           this.router.navigate(['/rewardrulelist']);
         else if (isFromBackButton) {
-          let backRouteDetails: any = { backCall: isFromBackButton, rewardData: res?.result?.single[0]?.right,stepperClick:this.isStepperClick?this.isStepperClick:undefined };
+          let backRouteDetails: any = { backCall: isFromBackButton, rewardData: res?.result?.single[0]?.right, stepperClick: this.isStepperClick ? this.isStepperClick : undefined };
           this.backCriteria.emit(backRouteDetails);
         }
-        else
-        {
+        else {
           let responseData: RewardRule = res?.result?.single[0]?.right;
-          if (responseData.reward != null && responseData.reward != undefined && responseData.reward.bucketEarningReward != null 
-              && responseData.reward.bucketEarningReward != undefined) {
+          if (responseData.reward != null && responseData.reward != undefined && responseData.reward.bucketEarningReward != null
+            && responseData.reward.bucketEarningReward != undefined) {
             responseData.reward.bucketEarningReward.accountName = rewardRuleObj.reward.bucketEarningReward.accountName;
           }
           this.saveCriteria.emit(responseData);
-        }          
+        }
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
@@ -1186,7 +1219,6 @@ export class RewardRuleCriteriaComponent {
   cancelButtonPopUpLabel:string|undefined=undefined;
   async editModeProcessInCriteriaForm() {
     try {
-
       let ruleid:number;
       let ruleDetails:any;
       let rulestatus:string;
@@ -1202,7 +1234,6 @@ export class RewardRuleCriteriaComponent {
       }
 
       let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
-
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
         error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?

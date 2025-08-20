@@ -883,42 +883,120 @@ export class RewardRuleEligibilityComponent {
     return eligibilityList;
   }
 
-  SavePlayerEligibility(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {    
-    var rewardRuleObj: RewardRule = {} as RewardRule;
-    if (this.rewardRuleData.ruleId === undefined) {
-      this.rewardRuleData.activationSchedule = this.editResponseData.activationSchedule
-      this.rewardRuleData.properties = this.editResponseData.properties[0].split(',').map(str=>str.trim())
-      this.rewardRuleData.ruleName = this.editResponseData.ruleName
-      this.rewardRuleData.ruleId = this.editResponseData.ruleId
-      this.rewardRuleData.rewardRuleRestrictions = this.editResponseData.rewardRuleRestrictions
-      this.rewardRuleData.rewardRuleStartDateTime = this.editResponseData.rewardRuleStartDateTime
-      this.rewardRuleData.rewardRuleEndDateTime = this.editResponseData.rewardRuleEndDateTime
-    }
-
-    rewardRuleObj = this.rewardRuleData;
+  SavePlayerEligibility(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
+    var rewardRuleObj: RewardRule = {} as RewardRule;    
     var eligibilityObj: PlayerEligibility = {} as PlayerEligibility;
     eligibilityObj.meetsAllConditions = this.selectedRadioOption == 'AND' ? true : false;
-    eligibilityObj.playerEligibilityCriterias = data;
-    rewardRuleObj.playerEligibility = eligibilityObj;
-    if (!this.rewardRuleService.isEditOrCopyModeEnable() && (rewardRuleObj.reward==undefined || rewardRuleObj.reward==null)) {
-      rewardRuleObj.reward = {} as Reward;
-    }
-    else if(this.rewardRuleService.isEditOrCopyModeEnable()) {      
-      rewardRuleObj.criteria = this.editResponseData.criteria;
-      if (this.editResponseData.reward != undefined && (this.editResponseData.reward.multiPlierReward == undefined || this.editResponseData.reward.multiPlierReward == null)) {
-        rewardRuleObj.reward = this.editResponseData.reward;
-      }
-      else {
+    eligibilityObj.playerEligibilityCriterias = data;    
+
+    if (!this.rewardRuleService.isEditOrCopyModeEnable() && (this.rewardRuleData.playerEligibility == undefined || this.rewardRuleData.playerEligibility == null)) {
+      rewardRuleObj = this.rewardRuleData;
+      eligibilityObj.playerEligibilityCriterias = data;
+      if ((rewardRuleObj.reward == undefined || rewardRuleObj.reward == null)) {
         rewardRuleObj.reward = {} as Reward;
-        rewardRuleObj.reward.rewardType = RewardRuleConstant.MULTIPLIER
       }
-      rewardRuleObj.extensions = [
-        { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
-        { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
-        { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
-      ]
+      rewardRuleObj.playerEligibility = eligibilityObj;
+      this.saveFinalData(rewardRuleObj, isFromCancelButton, isFromBackButton);
     }
-    let urlname: string =  `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
+    else {
+      const runAsync = async () => {
+        let ruleid: number;
+        let ruleDetails: any;
+        let rulestatus: string;
+
+        if (this.rewardRuleData != undefined && this.rewardRuleData != null && !this.rewardRuleService.isEditOrCopyModeEnable()) {
+          ruleid = this.rewardRuleData.ruleId;
+          rulestatus = RewardRuleConstant.DRAFT;
+        }
+        else {
+          ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+          ruleid = ruleDetails.ruleId;
+          rulestatus = ruleDetails.ruleStatus;
+        }
+        let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+        const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
+        const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
+          error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
+            this.authService.signout() : null;
+        });
+        if (getallResponse.result.single != undefined) {
+          this.editResponseData = {} as RewardRule
+          this.editResponseData = getallResponse.result.single;
+          this.editResponseData.ruleStatus = rulestatus;
+        }
+      };
+      runAsync().then(async () => {
+        this.rewardRuleData.activationSchedule = this.editResponseData.activationSchedule
+        this.rewardRuleData.properties = this.editResponseData.properties[0].split(',').map(str => str.trim())
+        this.rewardRuleData.ruleName = this.editResponseData.ruleName
+        this.rewardRuleData.ruleId = this.editResponseData.ruleId
+        this.rewardRuleData.rewardRuleRestrictions = this.editResponseData.rewardRuleRestrictions
+        this.rewardRuleData.rewardRuleStartDateTime = this.editResponseData.rewardRuleStartDateTime
+        this.rewardRuleData.rewardRuleEndDateTime = this.editResponseData.rewardRuleEndDateTime
+        rewardRuleObj = this.rewardRuleData;
+        rewardRuleObj.playerEligibility = eligibilityObj;
+        rewardRuleObj.criteria = this.editResponseData.criteria;
+        if (this.editResponseData.reward != undefined && (this.editResponseData.reward.multiPlierReward == undefined || this.editResponseData.reward.multiPlierReward == null)) {
+          rewardRuleObj.reward = this.editResponseData.reward;
+        }
+        else {
+          rewardRuleObj.reward = this.editResponseData.reward;
+          let d2 = this.editResponseData.reward;
+          let d3: any = data.find(x => x.includes('@Tier'));
+          if (d2 != undefined && d3 != undefined && d2.multiPlierReward.defineForEachTier) {
+
+            let tierDataUrl: string = `${environment.web_propertyeapi_url}propertyinfo/clubranks`;
+            const tierDataResponse = this.externalService.GetAllData(tierDataUrl);
+            const tierDataResult = await lastValueFrom(tierDataResponse).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+            let tierResponse = tierDataResult.result.single.filter((X: any) => X.clubActive === true)
+            let allActiveTiers = [];
+            if (tierResponse != undefined) {
+
+              let f1 = d3.split('OR');
+              let exstitier = d2.multiPlierReward
+              let persitExistingTier = exstitier.tierMultiplierDefinitionsValue;
+              exstitier.tierMultiplierDefinitionsValue=[];
+
+              console.log(exstitier.tierMultiplierDefinitionsValue);
+
+              for (let index = 0; index < f1.length; index++) {
+                const element = f1[index];
+                let f2 = element.split('=')
+                let tierId = f2[1].trim();
+                let newtier = tierResponse.find((x: any) => x.clubId == tierId);
+                let t1 = persitExistingTier.find((x: any) => x.tierName == newtier.clubName);
+                let earning: any;
+                if (t1 != undefined) {
+                  earning = t1.maxEarning;                  
+                }
+                exstitier.tierMultiplierDefinitionsValue.push({ tierName: newtier.clubName, maxEarning: earning == undefined ? exstitier.maxBaseEarning : earning });
+
+              }
+              persitExistingTier=[];
+
+              rewardRuleObj.reward.multiPlierReward.tierMultiplierDefinitionsValue = exstitier.tierMultiplierDefinitionsValue;             
+            }
+
+
+          }
+          else {
+            rewardRuleObj.reward = this.editResponseData.reward;            
+          }
+          
+        }
+        rewardRuleObj.extensions = [
+          { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+          { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+          { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
+        ]
+        this.saveFinalData(rewardRuleObj, isFromCancelButton, isFromBackButton);
+      });
+    }   
+
+  }
+
+  private saveFinalData(rewardRuleObj: RewardRule, isFromCancelButton: boolean, isFromBackButton: boolean) {
+    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
       catchError((error) => {
         return throwError(() => error);
@@ -930,16 +1008,14 @@ export class RewardRuleEligibilityComponent {
         this.eligibilityForm.updateValueAndValidity();
         if (isFromCancelButton)
           this.router.navigate(['/rewardrulelist']);
-        else if (isFromBackButton)
-        {
-            let backRouteDetails:any={backCall:isFromBackButton,rewardData:res?.result?.single[0]?.right,stepperClick:this.isStepperClick?this.isStepperClick:undefined};
-            this.backEligibility.emit(backRouteDetails);
+        else if (isFromBackButton) {
+          let backRouteDetails: any = { backCall: isFromBackButton, rewardData: res?.result?.single[0]?.right, stepperClick: this.isStepperClick ? this.isStepperClick : undefined };
+          this.backEligibility.emit(backRouteDetails);
         }
-        else
-        {
+        else {
           let responseData: RewardRule = res?.result?.single[0]?.right;
-          if (responseData.reward != null && responseData.reward != undefined && responseData.reward.bucketEarningReward != null 
-              && responseData.reward.bucketEarningReward != undefined) {
+          if (responseData.reward != null && responseData.reward != undefined && responseData.reward.bucketEarningReward != null
+            && responseData.reward.bucketEarningReward != undefined) {
             responseData.reward.bucketEarningReward.accountName = rewardRuleObj.reward.bucketEarningReward.accountName;
           }
           this.saveEligibility.emit(responseData);
@@ -957,7 +1033,6 @@ export class RewardRuleEligibilityComponent {
         (document.querySelector('#error-eligibility-snackbar-wrapper button') as HTMLElement).click();
       }
     });
-
   }
 
   submitEligibilityForm(isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
@@ -1085,7 +1160,6 @@ export class RewardRuleEligibilityComponent {
       }      
 
       let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
-
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
         error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
