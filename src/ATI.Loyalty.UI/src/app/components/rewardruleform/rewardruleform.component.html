@@ -42,7 +42,7 @@
           </div>
           <div class="column">
             <label class="form-label">&nbsp;</label>
-            <input type="time" class="form-control" formControlName="rewardRuleStartTime" [class.is-invalid]="(rewardRuleOverviewForm.errors?.['dateRangeInvalid'] || rewardRuleOverviewForm.get('rewardRuleStartTime')?.hasError('required')) && rewardRuleOverviewForm.get('rewardRuleStartTime')?.touched">
+            <input type="time" class="form-control" id="ruleStartTime" formControlName="rewardRuleStartTime" [class.is-invalid]="(rewardRuleOverviewForm.errors?.['dateRangeInvalid'] || rewardRuleOverviewForm.get('rewardRuleStartTime')?.hasError('required')) && rewardRuleOverviewForm.get('rewardRuleStartTime')?.touched">
             <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('rewardRuleStartTime')?.hasError('required') && rewardRuleOverviewForm.get('rewardRuleStartTime')?.touched">
               Reward Rule Start Time is required.
             </div>
@@ -59,7 +59,7 @@
           </div>
           <div class="column">
             <label class="form-label">&nbsp;</label>
-            <input [class.is-invalid]="(rewardRuleOverviewForm.get('rewardRuleEndTime')?.hasError('required') || rewardRuleOverviewForm.errors?.['dateRangeInvalid']) && rewardRuleOverviewForm.get('rewardRuleEndTime')?.touched" type="time" class="form-control" formControlName="rewardRuleEndTime">
+            <input id="ruleEndTime" [class.is-invalid]="(rewardRuleOverviewForm.get('rewardRuleEndTime')?.hasError('required') || rewardRuleOverviewForm.errors?.['dateRangeInvalid']) && rewardRuleOverviewForm.get('rewardRuleEndTime')?.touched" type="time" class="form-control" formControlName="rewardRuleEndTime">
             <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('rewardRuleEndTime')?.hasError('required') && rewardRuleOverviewForm.get('rewardRuleEndTime')?.touched">
               Reward Rule End Time is required.
             </div>

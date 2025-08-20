@@ -1300,7 +1300,7 @@ export class RewardRuleCriteriaComponent {
                         this.categoryForm.get(ctrlName)?.setValue(operatorValue.trim())
                       }
                       else {
-                        conditionExist = controlDetail.dataValue?.some(x => x.Value === element.split('=')[1].trim());
+                        conditionExist = controlDetail.dataValue?.some(x => x.UniqueID === element.split('=')[1].trim());
                         if (conditionExist)
                           this.categoryForm.get(ctrlName)?.setValue([element.split('=')[1].trim()])
                       }
