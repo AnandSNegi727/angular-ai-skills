@@ -181,13 +181,13 @@ namespace GiftPointsRedemptionClient.DAL
 
                 if ((dt?.Rows?.Count ?? 0) > 0)
                 {
-                    isArchived = string.IsNullOrEmpty(dt.Rows[0]["Archived"].ToString()) ? false : Convert.ToBoolean(dt.Rows[0]["Archived"].ToString());
+                    isArchived = string.IsNullOrEmpty(Convert.ToString(dt.Rows[0]["Archived"])) ? false : Convert.ToBoolean(dt.Rows[0]["Archived"].ToString());
                 }
 
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("IsPlayerMergeVictim", "GiftPointsRedemptionClient.PlayerDAL", ex.Message);
+                ErrorLoggerDal.ErrorLog("IsPlayerArchived", "GiftPointsRedemptionClient.PlayerDAL", ex.ToString());
                 return false;
             }
 
