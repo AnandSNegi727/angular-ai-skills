@@ -1,0 +1,133 @@
+<div class="section section-1">
+
+  <div class="section-previewmaintitle">Overview & Schedule</div>
+  <div class="form-section" *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null">
+    <div class="section-previewtitle">Rule Name</div>
+    <div class="section-previewvalue">{{previewerewardruledata.overviewSchedule.ruleName}}</div>
+    <div class="section-previewtitle">Schedule</div>
+    <div class="section-previewvalue">{{previewerewardruledata.overviewSchedule.schedule}}</div>
+    <div class="section-previewtitle">Properties</div>
+    <div class="section-previewvalue">{{modifiedProperty}}</div>
+    <div *ngIf="modifiedProperty.includes('...')" class="section-previewactionlink">
+      <a href="javascript:void(0)" (click)="viewAllProperties()">
+        View All
+      </a>
+    </div>
+    <div class="section-previewtitle">Active On</div>
+    <div class="section-previewvalue">{{previewerewardruledata.overviewSchedule.activeOnDays}}</div>
+    <div class="section-previewtitle">Day Wise schedule</div>
+    <div class="days-table">
+      <div class="table-header">
+        <div class="table-cell">Days</div>
+        <div class="table-cell">Start time</div>
+        <div class="table-cell">End time</div>
+      </div>
+      <div class="table-row" *ngFor="let item of previewerewardruledata.overviewSchedule.dayWiseSchedules">
+        <div class="table-cell">{{item.day}}</div>
+        <div class="table-cell">{{item.startTime}}</div>
+        <div class="table-cell">{{item.endTime}}</div>
+      </div>
+    </div>
+
+    <div *ngIf="previewerewardruledata.overviewSchedule.restrictionPeriods!=null" class="section-previewtitle">
+      Restriction period
+    </div>
+    <div *ngIf="previewerewardruledata.overviewSchedule.restrictionPeriods!=null" class="days-table">
+      <div class="table-header">
+        <div class="table-cell">Start Date & time</div>
+        <div class="table-cell">End Date & time</div>
+      </div>
+      <div class="table-row" *ngFor="let item of modifiedRestrictionResult">
+        <div class="table-cell">{{item.startDateTime}}</div>
+        <div class="table-cell">{{item.endDateTime}}</div>
+      </div>
+    </div>
+    <div *ngIf="restrictionResult!=undefined && restrictionResult!=null && restrictionResult.length>2"
+         class="section-previewactionlink">
+      <a href="javascript:void(0)" (click)="viewAllRestriction()">
+        View All
+      </a>
+    </div>
+
+  </div>
+</div>
+<div class="section section-2">
+  <div class="section-previewmaintitle">Player Eligibility</div>
+  <div class="form-section"
+       *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.playerEligibilities!=undefined
+        && previewerewardruledata.playerEligibilities!=null">
+
+    <div class="section-previewvalue" style="padding-top: 15px;">{{meetEligibilityonditionText}}</div>
+    <div *ngFor="let item of previewerewardruledata.playerEligibilities">
+      <div class="section-previewtitle">{{item.eligibilityName}}</div>
+      <div class="section-previewvalue">{{this.criteriaValueKeyValuePair[item.eligibilityName][1]}}</div>
+      <div *ngIf="item.eligibilityValue!=undefined && item.eligibilityValue!=null
+           && item.eligibilityValue.length>
+        getLength(item.eligibilityValue)
+        && this.criteriaValueKeyValuePair[item.eligibilityName][1].includes('...')"
+        class="section-previewactionlink">
+        <a href="javascript:void(0)" (click)="showViewAllLink(item.eligibilityName)">
+          View All
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="section section-3">
+
+  <div class="section-previewmaintitle">Rules Criteria</div>
+  <div class="form-section"
+       *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.criterias!=undefined
+        && previewerewardruledata.criterias!=null">
+    <div class="section-previewvalue" style="padding-top: 15px;">{{meetCriteriaConditionText}}</div>
+    <div *ngFor="let item of criteriaData">
+      <div class="section-previewtitle">{{item.criterianame}}</div>
+      <div class="section-previewvalue">{{this.criteriaValueKeyValuePair[item.criterianame][1]}} </div>
+      <div *ngIf="item.criteriavalue!=undefined && item.criteriavalue!=null &&
+           item.criteriavalue.length>
+        getLength(item.criteriavalue)
+        && this.criteriaValueKeyValuePair[item.criterianame][1].includes('...')"
+        class="section-previewactionlink">
+        <a href="javascript:void(0)" (click)="showViewAllLink(item.criterianame)">
+          View All
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="section section-4">
+
+  <div class="section-previewmaintitle">Rewards</div>
+  <div class="form-section"
+       *ngIf="plainTextbucketearning!=undefined && plainTextbucketearning!=null">
+    <div class="section-previewtitle">Reward Type</div>
+    <div class="section-previewvalue">Bucket Earning</div>
+    <div class="section-previewtitle"></div>
+    <div class="section-previewvaluemultiplier" [innerHTML]="plainTextbucketearning">
+    </div>
+  </div>
+
+  <div class="form-section"
+       *ngIf="previewMultiplierData!=undefined && previewMultiplierData!=null">
+    <div class="section-previewtitle">Reward Type</div>
+    <div class="section-previewvalue">Multiplier</div>
+    <div class="section-previewtitle"></div>
+    <div class="section-previewvaluemultiplier" [innerHTML]="previewMultiplierData">
+    </div>
+
+    <div *ngIf="isMultiplierTierEarningValid(previewerewardruledata.rewards.multiplier.multiplierTierEarning)"
+         class="section-previewtitlemultiplier">Max Base earning for each tier:</div>
+    <div class="section-previewvaluemultiplier"
+         *ngFor="let item of previewMultiplierTierData">
+      <div class="section-previewvaluemultiplier" style="padding: 0px 0px 0px 1px;">
+        {{item.tierName}} : <span class="bold-text">{{item.maxEarning}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="loading-previewindicator" *ngIf="showLoader">
+  <mat-spinner id="spinnerimport"></mat-spinner>
+</div>

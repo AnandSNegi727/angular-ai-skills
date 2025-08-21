@@ -82,11 +82,11 @@
     <Reference Include="ATI.Loyalty.Common.Business, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.4.0.0-1\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.4.0.0-9\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-227-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data2, Version=6.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.6.0.0-2\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-142-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.4.0.0-2\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
@@ -2972,6 +2972,8 @@
     <Content Include="Themes\plugins\toastr\toastr.css" />
     <Content Include="Themes\plugins\toastr\toastr.min.css" />
     <Content Include="Themes\plugins\toastr\toastr.min.js" />
+	<Content Include="Themes\plugins\jquery\jquery.fileupload.min.js" />
+    <Content Include="Themes\plugins\jquery\jquery.ui.widget.min.js" />
     <Content Include="Token.aspx" />
     <Content Include="TourSearch.aspx" />
     <Content Include="TransportationGroupPopup.aspx" />
@@ -3139,7 +3141,6 @@
     <Content Include="Images\RedeemChoice\buttonRedeemInactive.png" />
     <Content Include="Images\RedeemChoice\buttonStopBig.png" />
     <Content Include="Images\RedeemChoice\iconCheckbox.png" />
-    <Content Include="DashBoardAchiever_Popup.aspx" />
     <Content Include="Images\Achiever\buttonCancel.png" />
     <Content Include="Images\Achiever\buttonClose.png" />
     <Content Include="Images\buttonAdd.png" />
@@ -3202,8 +3203,6 @@
     <Content Include="Images\Rewards\buttonRewards_aster.png" />
     <Content Include="Images\Rewards\buttonRewards_divide.png" />
     <Content Include="LinkPlayer_Popup.aspx" />
-    <Content Include="ManageAchiever.aspx" />
-    <Content Include="ManageAchieverList.aspx" />
     <Content Include="ManageRewardsRule.aspx" />
     <Content Include="ManageRewardsRuleList.aspx" />
     <Content Include="RuleIcons\AddRecord.gif" />
@@ -3276,10 +3275,8 @@
     <Content Include="RuleIcons\Vista.gif" />
     <Content Include="SystemHealthMonitor.aspx" />
     <Content Include="TempHostImages\ReadMe.txt" />
-    <Content Include="ucAVCriteria.ascx" />
     <Content Include="UCConfig\ucExchangeDefinition.ascx" />
     <Content Include="UCConfig\ucExchangeFreeTableBet.ascx" />
-    <Content Include="ucDashboardAchiever.ascx" />
     <Content Include="ucDiscretionartyCompMatrixTier.ascx" />
     <Content Include="UnlinkPlayer_Popup.aspx" />
     <Content Include="CSS\FancyButton.css" />
@@ -3299,7 +3296,6 @@
     <Content Include="Images\logout.png" />
     <Content Include="Images\popoverBurst.jpg" />
     <Content Include="Images\search-btn.jpg" />
-    <Content Include="ManageAwardInventory.aspx" />
     <Content Include="ManageDoormanCalendar.aspx" />
     <Content Include="ConfigScreen.aspx" />
     <Content Include="UploadPropertyImage.aspx" />
@@ -5445,33 +5441,12 @@
     <Compile Include="SystemServiceMonitor.aspx.designer.cs">
       <DependentUpon>SystemServiceMonitor.aspx</DependentUpon>
     </Compile>
-    <Compile Include="DashBoardAchiever_Popup.aspx.cs">
-      <DependentUpon>DashBoardAchiever_Popup.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="DashBoardAchiever_Popup.aspx.designer.cs">
-      <DependentUpon>DashBoardAchiever_Popup.aspx</DependentUpon>
-    </Compile>
     <Compile Include="LinkPlayer_Popup.aspx.cs">
       <DependentUpon>LinkPlayer_Popup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="LinkPlayer_Popup.aspx.designer.cs">
       <DependentUpon>LinkPlayer_Popup.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ManageAchiever.aspx.cs">
-      <DependentUpon>ManageAchiever.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManageAchiever.aspx.designer.cs">
-      <DependentUpon>ManageAchiever.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ManageAchieverList.aspx.cs">
-      <DependentUpon>ManageAchieverList.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManageAchieverList.aspx.designer.cs">
-      <DependentUpon>ManageAchieverList.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManageRewardsRule.aspx.cs">
       <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
@@ -5494,13 +5469,6 @@
     <Compile Include="SystemHealthMonitor.aspx.designer.cs">
       <DependentUpon>SystemHealthMonitor.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ucAVCriteria.ascx.cs">
-      <DependentUpon>ucAVCriteria.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ucAVCriteria.ascx.designer.cs">
-      <DependentUpon>ucAVCriteria.ascx</DependentUpon>
-    </Compile>
     <Compile Include="UCConfig\pngOffViewer.ashx.cs">
       <DependentUpon>pngOffViewer.ashx</DependentUpon>
     </Compile>
@@ -5520,13 +5488,6 @@
     </Compile>
     <Compile Include="UCConfig\ucExchangeFreeTableBet.ascx.designer.cs">
       <DependentUpon>ucExchangeFreeTableBet.ascx</DependentUpon>
-    </Compile>
-    <Compile Include="ucDashboardAchiever.ascx.cs">
-      <DependentUpon>ucDashboardAchiever.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ucDashboardAchiever.ascx.designer.cs">
-      <DependentUpon>ucDashboardAchiever.ascx</DependentUpon>
     </Compile>
     <Compile Include="ucDiscretionartyCompMatrixTier.ascx.cs">
       <DependentUpon>ucDiscretionartyCompMatrixTier.ascx</DependentUpon>
@@ -5560,13 +5521,6 @@
     </Compile>
     <Compile Include="ImageHandler.ashx.cs">
       <DependentUpon>ImageHandler.ashx</DependentUpon>
-    </Compile>
-    <Compile Include="ManageAwardInventory.aspx.cs">
-      <DependentUpon>ManageAwardInventory.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManageAwardInventory.aspx.designer.cs">
-      <DependentUpon>ManageAwardInventory.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManageDoormanCalendar.aspx.cs">
       <DependentUpon>ManageDoormanCalendar.aspx</DependentUpon>

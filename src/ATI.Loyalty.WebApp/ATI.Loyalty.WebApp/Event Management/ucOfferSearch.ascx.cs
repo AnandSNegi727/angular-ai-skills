@@ -73,7 +73,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
         {
             // ScriptManager.RegisterStartupScript(Page, this.GetType(), "Cancel", "Cancel();", true);
 
-            string currentPageFileName = new FileInfo(this.Request.Url.LocalPath).Name;
+            string currentPageFileName = Path.GetFileName(this.Request.Url.LocalPath);
             if (currentPageFileName == "OfferTerminalGroupMapping.aspx")
             {
                 var objEvent = (OfferTerminalGroupMapping)this.Page;
@@ -163,7 +163,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
             {
                 GridRecord objgrd = grdCampaign.Behaviors.Selection.SelectedRows[0];
 
-                string currentPageFileName = new FileInfo(this.Request.Url.LocalPath).Name;
+                string currentPageFileName = Path.GetFileName(this.Request.Url.LocalPath);
 
                 if (currentPageFileName == "OfferTerminalGroupMapping.aspx")
                 {

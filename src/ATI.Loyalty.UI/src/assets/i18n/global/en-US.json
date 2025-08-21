@@ -4,58 +4,40 @@
     "language": "en-US",
     "headerConfig": {
       "logo": {
-        "imageUrl": "assets/Logo.svg",
+        "imageUrl": "assets/Logo2.svg",
         "logoAltText": "Company logo",
         "url": "https://www.aristocrat.com"
       },
-      "menu": [        
+      "menu": [
         {
-          "id": "logout",
-          "title": "logout",
-          "type": "function",
-          "icon": "",
-          "ariaLabel": "Close",
-          "url":"/updateconfiguration"
+          "title": "Apps",
+          "type": "link",
+          "icon": "at-all-apps",
+          "isWindowHref": false,
+          "ariaLabel": "Apps",
+          "positionLeft": true,
+          "visible": true
+        },
+        {
+          "title": "Application logo",
+          "type": "image",
+          "logo": {
+            "imageUrl": "assets/HeaderLogo.svg",
+            "logoAltText": "Application logo"
+          },
+          "ariaLabel": "",
+          "positionLeft": true,
+          "divider": true,
+          "visible": true
         }
       ],
       "showLogo": true
     },
-    "theme": {
-      "light-mode": "Switched to light theme.",
-      "dark-mode": "Switched to dark theme."
-    },
-    "footerConfig": {
-      "buttons": [
-        {
-          "label": "Export",
-          "ariaLabel": "Export Form",
-          "disabled": false,
-          "color": "secondary",
-          "show": true,
-          "actionType": "export",
-          "form": "myForm",
-          "id": "export",
-          "type": "secondary",
-          "size": "medium"
-        },
-        {
-          "label": "Import",
-          "ariaLabel": "Import Form",
-          "disabled": false,
-          "color": "primary",
-          "show": true,
-          "actionType": "import",
-          "form": "myForm",
-          "id": "import",
-          "type": "primary",
-          "size": "medium"
-        }
-      ]
-    },
-    "sideNavConfig": {
+
+
+  "sideNavConfig": {
       "opened": true,
-      "menu": [   
-      
+      "menu": [
         {
           "id": "rewardlistgmenu",
           "title": "Rules",
@@ -63,19 +45,10 @@
           "url": "/rewardrulelist",
           "icon": "at-ruleicon",
           "selected": false
+          
         }
-       
-      ],
-      "inputConfig": {
-        "type": "text",
-        "placeholder": "Search Menu",
-        "appearance": "outline",
-        "id": "search",
-        "ariaLabel": "search input field",
-        "readonly": false,
-        "showError": false,
-        "icon": "fa fa-search fa-1"
-      }
+      ]
     }
+
   }
 }

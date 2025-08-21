@@ -19,14 +19,14 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace BUSINESS
 {
-    public class BalanceExpirationsDAL : IBalanceExpirationDAL
+    public class BalanceExpirationsDal : IBalanceExpirationDAL
     {
         private readonly LogDAL _logger;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BalanceExpirationsDAL"/> class.
+        /// Initializes a new instance of the <see cref="BalanceExpirationsDal"/> class.
         /// </summary>
-        public BalanceExpirationsDAL()
+        public BalanceExpirationsDal()
         {
 
             _logger = new LogDAL();
@@ -34,9 +34,9 @@ namespace BUSINESS
         /// <summary>
         /// Save and upadate balance expiration exceptions
         /// </summary>
-        /// <param name="balanceExpirations">Balance expiration exceptions details</param>
+        /// <param name="balanceExpiration">Balance expiration exceptions details</param>
         /// <returns>result, save or update</returns>
-        public int ApplyExceptions(BalanceExpiration balanceExpirations)
+        public int ApplyExceptions(BalanceExpiration balanceExpiration)
         {
             using (TransactionScope scope = new TransactionScope())
             {
@@ -48,16 +48,16 @@ namespace BUSINESS
                     {
                         SqlCommand sqlCommand = new SqlCommand("dbo.usp_BalanceExpirationExceptions_mrg", objSqlCon);
                         sqlCommand.CommandType = CommandType.StoredProcedure;
-                        sqlCommand.Parameters.AddWithValue("@PlayerID", balanceExpirations.PlayerId);
-                        sqlCommand.Parameters.AddWithValue("@PropertyID", balanceExpirations.PropertyId);
-                        sqlCommand.Parameters.AddWithValue("@UserId", balanceExpirations.UserId);
-                        sqlCommand.Parameters.AddWithValue("@InterfaceID", balanceExpirations.InterFaceId);
+                        sqlCommand.Parameters.AddWithValue("@PlayerID", balanceExpiration.PlayerId);
+                        sqlCommand.Parameters.AddWithValue("@PropertyID", balanceExpiration.PropertyId);
+                        sqlCommand.Parameters.AddWithValue("@UserId", balanceExpiration.UserId);
+                        sqlCommand.Parameters.AddWithValue("@InterfaceID", balanceExpiration.InterFaceId);
 
                         DataTable tvpDatatable = new DataTable();
                         tvpDatatable.Columns.Add("BucketViewID", typeof(short));
-                        if (balanceExpirations.BucketViewIds!=null && balanceExpirations.BucketViewIds.Count > 0)
+                        if (balanceExpiration.BucketViewIds!=null && balanceExpiration.BucketViewIds.Count > 0)
                         {                            
-                            foreach (var bucket in balanceExpirations.BucketViewIds)
+                            foreach (var bucket in balanceExpiration.BucketViewIds)
                             {
                                 tvpDatatable.Rows.Add(bucket);
                             }
@@ -99,7 +99,7 @@ namespace BUSINESS
             catch (Exception ex)
             {
                 _logger.InsertLog("GetExceptions", this.GetType().Name, ex);
-                throw ex;
+                throw;
             }
         }
     }

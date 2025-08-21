@@ -1,0 +1,254 @@
+<div class="overview-page-container" *ngIf="isBuildRewardRulePermission">
+  <h3 class="section-title">Overview & Schedule</h3>
+
+    <div class="loading-previewindicator" *ngIf="showLoader">
+      <mat-spinner id="spinnerEditImport"></mat-spinner>
+    </div>
+
+  <form [formGroup]="rewardRuleOverviewForm">
+
+    <div class="overview-container">
+      <div class="form-section">
+        <div class="row">
+          <div class="column">
+            <label class="form-label control-label">Rule Name</label>
+            <at-input-field [inputControl]="ruleName" id="custom-input-field" [ngClass]="{'invalid-border': rewardRuleOverviewForm.get('ruleName')?.touched && (rewardRuleOverviewForm.get('ruleName')?.hasError('required') || rewardRuleOverviewForm.get('ruleName')?.hasError('maxlength'))}" [config]="inputConfig"></at-input-field>
+            <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('ruleName')?.touched && rewardRuleOverviewForm.get('ruleName')?.hasError('required')">
+              Rule Name is required.
+            </div>
+            <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('ruleName')?.touched && rewardRuleOverviewForm.get('ruleName')?.hasError('maxlength')">
+              Rule Name exceeds the maximum allowed length of 150 characters.
+            </div>
+          </div>
+          <div class="column">
+            <label class="form-label control-label">Properties</label>
+            <at-dropdown id="custom-dropdown-field" (handleDropDownSearchEvent)="searchDropdownItems($event)" [ngClass]="{'invalid-border': (rewardRuleOverviewForm.get('corprop')?.value ? rewardRuleOverviewForm.get('corprop')?.value?.length == 0 : true) && (rewardRuleOverviewForm.get('corprop')?.dirty || rewardRuleOverviewForm.get('corprop')?.touched)}" [config]="dropdownConfig" (handleEvents)="getCorprops($event)"></at-dropdown>
+            <div class="error-msg" *ngIf="(rewardRuleOverviewForm.get('corprop')?.value ? rewardRuleOverviewForm.get('corprop')?.value?.length == 0 : true) && (rewardRuleOverviewForm.get('corprop')?.dirty || rewardRuleOverviewForm.get('corprop')?.touched)">
+              Property Name is required.
+            </div>
+          </div>
+          <div class="column"></div>
+        </div>
+        <div class="row">
+          <div class="column">
+            <label class="form-label control-label">Start Date & Time</label>
+            <at-date-picker id="custom-date-field" [ngClass]="{'invalid-border': addCustomClassForRewardRuleStartDate() && rewardRuleStartDtConfig.control.touched}" [config]="rewardRuleStartDtConfig" (handleDateChangeEvent)="setRewardRuleStartDate($event)"></at-date-picker>
+            <div class="error-msg" *ngIf="rewardRuleStartDtConfig.control.touched && rewardRuleOverviewForm.get('rewardRuleStartDate')?.hasError('required')">
+              Reward Rule Start Date is required.
+            </div>
+            <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('rewardRuleStartDate')?.errors?.['invalidDate']">
+              Invalid Date
+            </div>
+          </div>
+          <div class="column">
+            <label class="form-label">&nbsp;</label>
+            <input type="time" class="form-control" id="ruleStartTime" formControlName="rewardRuleStartTime" [class.is-invalid]="(rewardRuleOverviewForm.errors?.['dateRangeInvalid'] || rewardRuleOverviewForm.get('rewardRuleStartTime')?.hasError('required')) && rewardRuleOverviewForm.get('rewardRuleStartTime')?.touched">
+            <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('rewardRuleStartTime')?.hasError('required') && rewardRuleOverviewForm.get('rewardRuleStartTime')?.touched">
+              Reward Rule Start Time is required.
+            </div>
+          </div>
+          <div class="column">
+            <label class="form-label control-label">End Date & Time</label>
+            <at-date-picker id="custom-date-field" [ngClass]="{'invalid-border':addCustomClassForRewardRuleEndDate() && rewardRuleEndDtConfig.control.touched}" [config]="rewardRuleEndDtConfig" (handleDateChangeEvent)="setRewardRuleEndDate($event)"></at-date-picker>
+            <div class="error-msg" *ngIf="rewardRuleEndDtConfig.control.touched && rewardRuleOverviewForm.get('rewardRuleEndDate')?.hasError('required')">
+              Reward Rule End Date is required.
+            </div>
+            <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('rewardRuleEndDate')?.errors?.['invalidDate']">
+              Invalid Date
+            </div>
+          </div>
+          <div class="column">
+            <label class="form-label">&nbsp;</label>
+            <input id="ruleEndTime" [class.is-invalid]="(rewardRuleOverviewForm.get('rewardRuleEndTime')?.hasError('required') || rewardRuleOverviewForm.errors?.['dateRangeInvalid']) && rewardRuleOverviewForm.get('rewardRuleEndTime')?.touched" type="time" class="form-control" formControlName="rewardRuleEndTime">
+            <div class="error-msg" *ngIf="rewardRuleOverviewForm.get('rewardRuleEndTime')?.hasError('required') && rewardRuleOverviewForm.get('rewardRuleEndTime')?.touched">
+              Reward Rule End Time is required.
+            </div>
+          </div>
+          <div class="column"></div>
+          <div class="column"></div>
+        </div>
+        <div class="error-msg" *ngIf="rewardRuleOverviewForm.errors?.['dateRangeInvalid'] && rewardRuleOverviewForm.touched">
+          Reward Rule Start Date Time must be lesser than Reward Rule End Date Time.
+        </div>
+        <div class="row">
+          <div class="column" style="padding-left:13px">
+            <label class="active-form-label">
+              Active Days
+              <span class="asterisk">*</span>
+              <span class="info-icon active-tooltip-wrapper" data-tooltip="Days outside the rule period will be greyed out.">
+                <span class="material-icons" style="font-size: 16px;">info</span>
+              </span>
+            </label>
+            <div class="error-msg" *ngIf="activationSchedule?.errors?.['noDayActive'] && activationSchedule?.touched">
+              At least one active day must be selected.
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="column" style="padding-top:0px;" [style.padding-bottom]="atLeastOneDaySelected() ? '0px' : ''">
+            <div class="button-container">
+              <at-button id="weekdays-button" *ngFor="let day of getWeekdays(); let i = index" [isDisabled]="activationSchedule.controls[i].get('isDisable')?.value"
+                         type="raised" color="primary" [ngClass]="activationSchedule.controls[i].get('isActive')?.value ? 'selected' : 'unSelected'"
+                         size="small" (handleClick)="toggleDayActive(i)">
+                {{ day }}
+              </at-button>
+              <at-checkbox style="margin-top:-6px;" [checked]="isAllSelected" [disabled]="isDisableSelectAll()" [label]="checkboxLabel" [indeterminate]="false" (checkboxChange)="selectAll($event)"></at-checkbox>
+            </div>
+          </div>
+        </div>
+        <div class="row" *ngIf="atLeastOneDaySelected()">
+          <div class="column" style="padding-top:0px;padding-left:13px">
+            <at-checkbox *ngIf="atLeastOneDaySelected()" [disabled]="false" [label]="scheduleLabel" [checked]="isAddDayWiseSchedule" [indeterminate]="false" (checkboxChange)="addDayWiseSchedule($event)"></at-checkbox>
+            <div style="padding-left:3px" *ngIf="isAddDayWiseSchedule" formArrayName="activationSchedule">
+              <div *ngFor="let schedule of activationSchedule.controls; let i=index">
+                <div style="display: flex; flex-direction: column; padding: 10px 10px 15px 0px;" [formGroupName]="i" *ngIf="schedule.get('isActive')?.value && isAddDayWiseSchedule">
+                  <div class="scheduler-grid">
+                    <div class="scheduler-item">
+                      <label class="scheduler-label">{{ schedule.get('day')?.value }}</label>
+                    </div>
+                    <div class="time-picker">
+                      <label class="time-label control-label">Start Time</label>
+                      <input [class.is-invalid]="(schedule.get('startTime')?.invalid || schedule.errors?.['timeRangeInvalid'] || schedule.get('startTime')?.hasError('required')) && schedule.get('startTime')?.touched" id="startTime" type="time" formControlName="startTime" class="form-control" />
+                      <div class="error-msg" *ngIf="schedule.get('startTime')?.touched && schedule.get('startTime')?.hasError('required')">
+                        Start Time is required.
+                      </div>
+                    </div>
+                    <div class="time-picker">
+                      <label class="time-label control-label">End Time</label>
+                      <input [class.is-invalid]="(schedule.get('endTime')?.invalid || schedule.errors?.['timeRangeInvalid'] || schedule.get('endTime')?.hasError('required')) && schedule.get('endTime')?.touched" id="endTime" type="time" formControlName="endTime" class="form-control" />
+                      <div class="error-msg" *ngIf="schedule.get('endTime')?.touched && schedule.get('endTime')?.hasError('required')">
+                        End Time is required.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="error-msg" *ngIf="schedule.errors?.['timeRangeInvalid'] && schedule.touched">
+                    Activation Schedule Start Time must be lesser than Activation Schedule End Time.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="overview-container" style="margin-top:20px">
+      <div class="form-section" style="padding-top:10px;padding-bottom:10px">
+        <div class="row">
+          <div class="column">
+            <div style="display:flex">
+              <at-checkbox [disabled]="activationSchedule.errors?.['noDayActive']" [checked]="restrictionchecked" [label]="restrictLabel" [indeterminate]="false" (checkboxChange)="addBlackoutDays($event)"></at-checkbox>
+              <span *ngIf="isAddRestriction" class="info-icon restriction-tooltip-wrapper" data-tooltip="Dates falling out of selected active days and rule period will be greyed out.">
+                <span style="margin-top: 15px; font-size: 16px;" class="material-icons">info</span>
+              </span>
+            </div>
+            <div formArrayName="rewardRuleRestrictions" *ngIf="rewardRuleRestrictions && rewardRuleRestrictions.length > 0" style="margin-top:-10px">
+              <div class="row" *ngFor="let slot of rewardRuleRestrictions.controls; let i = index" [formGroupName]="i">
+                <div class="column" style="padding-left:13px;">
+                  <label class="form-label control-label">Start Date & Time Restriction</label>
+                  <at-date-picker id="custom-date-field" *ngIf="dummyConfigs?.[i]?.startConfig" [ngClass]="{'invalid-border': addCustomClassForRestrictionStartDate(slot) && slot.get('restrictionStartDateTime')?.touched}" [filterConfig]="getCalendarConfig()" [config]="dummyConfigs[i]?.startConfig">
+                  </at-date-picker>
+                  <div class="error-msg" *ngIf="dummyConfigs[i]?.startConfig?.control.touched && slot.get('restrictionStartDateTime')?.hasError('required')">
+                    Restriction Start Date is required.
+                  </div>
+                  <div class="error-msg" *ngIf="slot.get('restrictionStartDateTime')?.errors?.['invalidDate']">
+                    Invalid Date
+                  </div>
+                  <div class="error-msg" *ngIf="slot.get('restrictionStartDateTime')?.errors?.['restrictedDate']">
+                    This date is falling out of selected active days.
+                  </div>
+                </div>
+                <div class="column">
+                  <label class="form-label">&nbsp;</label>
+                  <input [class.is-invalid]="addCustomClassForRestrictionStartTime(slot) && slot.get('restrictionStartTime')?.touched" type="time" class="form-control" formControlName="restrictionStartTime">
+                  <div class="error-msg" *ngIf="slot.get('restrictionStartTime')?.hasError('required') && slot.get('restrictionStartTime')?.touched">
+                    Restriction Start Time is required.
+                  </div>
+                </div>
+                <div class="column">
+                  <label class="form-label control-label">End Date & Time Restriction</label>
+                  <at-date-picker id="custom-date-field" *ngIf="dummyConfigs?.[i]?.endConfig" [ngClass]="{'invalid-border': addCustomClassForRestrictionEndDate(slot) && slot.get('restrictionEndDateTime')?.touched}" [filterConfig]="getCalendarConfig()" [config]="dummyConfigs[i]?.endConfig">
+                  </at-date-picker>
+                  <div class="error-msg" *ngIf="dummyConfigs[i]?.endConfig?.control.touched && slot.get('restrictionEndDateTime')?.hasError('required')">
+                    Restriction End Date is required.
+                  </div>
+                  <div class="error-msg" *ngIf="slot.get('restrictionEndDateTime')?.errors?.['invalidDate']">
+                    Invalid Date
+                  </div>
+                  <div class="error-msg" *ngIf="slot.get('restrictionEndDateTime')?.errors?.['restrictedDate']">
+                    This date is falling out of selected active days.
+                  </div>
+                </div>
+                <div class="column">
+                  <label class="form-label">&nbsp;</label>
+                  <input [class.is-invalid]="addCustomClassForRestrictionEndTime(slot) && slot.get('restrictionEndTime')?.touched" type="time" class="form-control" formControlName="restrictionEndTime">
+                  <div class="error-msg" *ngIf="slot.get('restrictionEndTime')?.hasError('required') && slot.get('restrictionEndTime')?.touched">
+                    Restriction End Time is required.
+                  </div>
+                </div>
+                <div class="column">
+                  <label>&nbsp;</label>
+                  <div class="restriction-btn-spacing">
+                    <at-button class="delete-icon-button" type="icon"
+                               ariaLabel="Remove"
+                               color="red"
+                               size="large"
+                               [isDanger]="true"
+                               *ngIf="rewardRuleRestrictions.length > 1"
+                               (handleClick)="removeSlot(i)">
+                      <img src="assets/deleteiconfigma.svg" />
+                    </at-button>
+
+                    <at-button class="add-icon-button" *ngIf="rewardRuleRestrictions && (i === timeSlots.length - 1)"
+                               type="icon"
+                               ariaLabel="Add"
+                               color="primary"
+                               size="large"
+                               (handleClick)="addSlot()">
+                      <img src="assets/addiconfigma.svg" />
+                    </at-button>
+                  </div>
+                </div>
+                <div class="column"></div>
+                <div class="error-msg" *ngIf="slot.errors?.['resdateRangeInvalid']">
+                  Restriction Start Date Time must be lesser than Restriction End Date Time.
+                </div>
+                <div class="error-msg" *ngIf="slot.errors?.['outOfRange']">
+                  This date is outside the rule period.
+                </div>
+                <div class="error-msg" *ngIf="slot.errors?.['overlapWithAnother']">
+                  There should not be Overlapping between Reward Rule Restriction Dates.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+
+
+
+</div>
+<div class="fixed-buttons" *ngIf="isBuildRewardRulePermission">
+  <div id="error-snackbar-wrapper">
+    <at-snackbar [config]="errorSnackbarConfig" [showOpenSnackbarButton]="true" style="visibility: hidden;"></at-snackbar>
+  </div>
+  <at-footer [footerConfig]="footerConfig"
+             (handleFooterEvent)="handleFooterClick($event)"></at-footer>
+
+</div>
+<div id="overview-cancel-button-modal" *ngIf="isBuildRewardRulePermission">
+  <at-modal-dialog [popUpConfig]="overviewCancelPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="overviewCancelConfirmation($event)"></at-modal-dialog>
+</div>
+
+
+<div id="overview-back-button-modal">
+  <at-modal-dialog [popUpConfig]="backPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="proceedConfirmation($event)"></at-modal-dialog>
+</div>
+
+
+
+<div *ngIf="!isBuildRewardRulePermission">
+  <app-permissiondenied></app-permissiondenied>
+</div>

@@ -508,7 +508,7 @@ namespace BulkCardPrint.Controls
                             one.Text = DateTime.Now.ToShortDateString();
                             break;
                         case "ExpirationDate":
-                            var canprint = CardBatchDAL.CanPrintExpireDate(_playerInfo.PlayerProfileId);
+                            var canprint = CardBatchDAL.CanPrintExpireDate(_playerInfo.PlayerProfileId, out string tierName);
                             if (canprint)
                                 one.Text = "Exp " + (_playerInfo.ExpirationDate == DateTime.MinValue ? "" : one.Text == "" ? _playerInfo.ExpirationDate.ToString() : _playerInfo.ExpirationDate.ToString(one.Text));
                             else

@@ -48,7 +48,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 
 import {MatMenuModule} from '@angular/material/menu';
 import {MatDialogModule} from '@angular/material/dialog';
-
+import { ATAccordionModule } from '@aristocrat/components/molecules/accordion';
 
 
 import { MatListModule } from '@angular/material/list';
@@ -62,7 +62,24 @@ import { InitializerService } from './services/initializer.service';
 import { environment } from 'src/environments/environment';
 import { PermissionDialogComponent } from './shared-components/permission-dialog/permission-dialog.component';
 import { RewardRuleListComponent } from './components/rewardRuleList/rewardRuleList.component';
-
+import { ReactiveFormsModule } from '@angular/forms';
+import { ATDatePickerModule } from '@aristocrat/components/atoms/date-picker';
+import { ATCheckboxModule } from '@aristocrat/components/atoms/checkbox';
+import { ATTableModule } from '@aristocrat/components/molecules/table';
+import {ATProgressStepperModule} from '@aristocrat/components/molecules/progress-stepper';
+import { ATLabelModule } from '@aristocrat/components/atoms/label';
+import { RewardruleformComponent } from './components/rewardruleform/rewardruleform.component';
+import { ATPaginationModule } from '@aristocrat/components/molecules/pagination';
+import { AtCustomTableModule } from '@aristocrat/components/molecules/customtable';
+import { RewardRuleEligibilityComponent } from './components/reward-rule-eligibility/reward-rule-eligibility.component';
+import { RewardruleComponent } from './components/rewardrule/rewardrule.component';
+import { ATRadioButtonModule } from '@aristocrat/components/atoms/radio-button';
+import { PermissiondeniedComponent } from './components/permissiondenied/permissiondenied.component';
+import { MultiplierscreenComponent } from './components/multiplierscreen/multiplierscreen.component';
+import { RewardrulepreviewComponent } from './components/rewardrulepreview/rewardrulepreview.component';
+import { RewardRuleCriteriaComponent } from './components/reward-rule-criteria/reward-rule-criteria.component';
+import { BucketearningComponent } from './components/bucketearning/bucketearning.component';
+import { SummaryScreenComponent } from './components/summary-screen/summary-screen.component';
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
 }
@@ -79,10 +96,22 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     CheckboxListComponent,
     CompslipComponent,
     PermissionDialogComponent,
-    RewardRuleListComponent
+    RewardRuleListComponent,
+    RewardruleformComponent,
+    RewardRuleEligibilityComponent,
+    RewardruleComponent,
+    PermissiondeniedComponent,
+    MultiplierscreenComponent,
+    RewardrulepreviewComponent,
+    RewardRuleCriteriaComponent,
+    BucketearningComponent,
+    SummaryScreenComponent
   ],
   imports: [CommonModule,
+    ATPaginationModule,
+    AtCustomTableModule,
     ATModalDialogModule,
+    ATRadioButtonModule,
     MatTabsModule,
     FlexLayoutModule,
     MatListModule,
@@ -97,6 +126,8 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     HttpClientModule,
     ATFileUploaderModule,
     ATButtonModule,
+    ATTableModule,
+    ATProgressStepperModule,
     MatProgressSpinnerModule,
     ATSearchBarModule,
     MatFormFieldModule,
@@ -106,12 +137,17 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     ,MatToolbarModule,
     MatRadioModule,
     MatDatepickerModule,
+    ATLabelModule,
     MatProgressBarModule,
     ATDropDownModule,
     MatSnackBarModule,
     MatInputModule,
     MatMenuModule,
     MatDialogModule,
+    ATDatePickerModule,
+    ReactiveFormsModule,
+    ATCheckboxModule,
+    ATAccordionModule,
     AuthModule.forRoot({
       settings: environment.OIDC_CLIENT_SETTINGS,
       appName: environment.appName,
@@ -136,7 +172,8 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     })],
   providers: [
     {provide: APP_INITIALIZER,useFactory: initializerFactory,
-      deps: [InitializerService],multi: true,},
+      deps: [InitializerService], multi: true,
+    },
     {provide: HTTP_INTERCEPTORS, useClass: HttpRequestInterceptor,multi:true},AuthService
   ],
   bootstrap: [AppComponent]

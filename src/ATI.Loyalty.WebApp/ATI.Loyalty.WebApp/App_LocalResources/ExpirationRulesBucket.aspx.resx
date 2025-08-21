@@ -475,7 +475,7 @@
     <value>Expire balance older than</value>
   </data>
     <data name="SpanOntimeOcc" xml:space="preserve">
-    <value>One time occurence</value>
+    <value>One time occurrence</value>
   </data>
     <data name="SpanRecalculate" xml:space="preserve">
     <value>Recalculate Tier Before Bucket Expiration</value>

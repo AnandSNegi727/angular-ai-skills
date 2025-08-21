@@ -25,7 +25,7 @@ namespace ATI.Loyalty.Rewards.DAL
         {
             List<TheoWinRange> list = new List<TheoWinRange>();
 
-            DbCommand dbCommand = db.GetStoredProcCommand("flx.usp_UC_X_TheoWinRange_Get");
+            DbCommand dbCommand = db.GetStoredProcCommand("RewardRule.usp_UC_X_TheoWinRange_Get");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, ID);
 
             try
@@ -55,7 +55,7 @@ namespace ATI.Loyalty.Rewards.DAL
 
         private TheoWinRange insertTheoWinRange(TheoWinRange one)
         {
-            DbCommand dbCommand = db.GetStoredProcCommand("flx.usp_UC_X_TheoWinRange_Insert");
+            DbCommand dbCommand = db.GetStoredProcCommand("RewardRule.usp_UC_X_TheoWinRange_Insert");
             db.AddInParameter(dbCommand, "@Name", DbType.String, one.Name);
             db.AddInParameter(dbCommand, "@FromValue", DbType.Decimal, one.FromValue);
             db.AddInParameter(dbCommand, "@ToValue", DbType.Decimal, one.ToValue);
@@ -83,7 +83,7 @@ namespace ATI.Loyalty.Rewards.DAL
 
         private TheoWinRange updateTheoWinRange(TheoWinRange one)
         {
-            DbCommand dbCommand = db.GetStoredProcCommand("flx.usp_UC_X_TheoWinRange_Update");
+            DbCommand dbCommand = db.GetStoredProcCommand("RewardRule.usp_UC_X_TheoWinRange_Update");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, one.ID);
             db.AddInParameter(dbCommand, "@Name", DbType.String, one.Name);
             db.AddInParameter(dbCommand, "@FromValue", DbType.Decimal, one.FromValue);
@@ -307,35 +307,35 @@ namespace ATI.Loyalty.Rewards.DAL
             return list;
         }
 
-        public List<LookupInfo> GetAccrualBasisTypeList()
-        {
-            List<LookupInfo> list = new List<LookupInfo>();
+        //public List<LookupInfo> GetAccrualBasisTypeList()
+        //{
+        //    List<LookupInfo> list = new List<LookupInfo>();
 
-            DbCommand dbCommand = db.GetStoredProcCommand("flx.usp_UC_X_AccrualBasisType_Get");
-            db.AddInParameter(dbCommand, "@ID", DbType.Int64, DBNull.Value);
+        //    DbCommand dbCommand = db.GetStoredProcCommand("flx.usp_UC_X_AccrualBasisType_Get");
+        //    db.AddInParameter(dbCommand, "@ID", DbType.Int64, DBNull.Value);
 
-            try
-            {
-                using (var reader = db.ExecuteReader(dbCommand))
-                {
-                    while (reader.Read())
-                    {
-                        var data = new LookupInfo();
+        //    try
+        //    {
+        //        using (var reader = db.ExecuteReader(dbCommand))
+        //        {
+        //            while (reader.Read())
+        //            {
+        //                var data = new LookupInfo();
 
-                        data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
-                        data.Name = reader.GetString(reader.GetOrdinal("Name"));
+        //                data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
+        //                data.Name = reader.GetString(reader.GetOrdinal("Name"));
 
-                        list.Add(data);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                logger.InsertLog("BaseReinvestmentDAL", "GetAccrualBasisTypeList", ex);
-            }
+        //                list.Add(data);
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        logger.InsertLog("BaseReinvestmentDAL", "GetAccrualBasisTypeList", ex);
+        //    }
 
-            return list;
-        }
+        //    return list;
+        //}
 
         public List<LookupInfo> GetPropertyList()
         {
@@ -478,41 +478,41 @@ namespace ATI.Loyalty.Rewards.DAL
             return true;
         }
 
-        public List<BaseReinvestmentMatrix> GetBaseReinvestmentMatrixList(long? ID)
-        {
-            List<BaseReinvestmentMatrix> brmList = new List<BaseReinvestmentMatrix>();
+        //public List<BaseReinvestmentMatrix> GetBaseReinvestmentMatrixList(long? ID)
+        //{
+        //    List<BaseReinvestmentMatrix> brmList = new List<BaseReinvestmentMatrix>();
 
-            DbCommand dbCommand = db.GetStoredProcCommand("flx.usp_UC_X_BaseReinvestmentMatrix_Get");
-            db.AddInParameter(dbCommand, "@ID", DbType.Int64, ID);
+        //    DbCommand dbCommand = db.GetStoredProcCommand("flx.usp_UC_X_BaseReinvestmentMatrix_Get");
+        //    db.AddInParameter(dbCommand, "@ID", DbType.Int64, ID);
 
-            try
-            {
-                using (var reader = db.ExecuteReader(dbCommand))
-                {
-                    while (reader.Read())
-                    {
-                        var data = new BaseReinvestmentMatrix();
+        //    try
+        //    {
+        //        using (var reader = db.ExecuteReader(dbCommand))
+        //        {
+        //            while (reader.Read())
+        //            {
+        //                var data = new BaseReinvestmentMatrix();
 
-                        data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
-                        data.BaseReinvestmentID = reader.GetInt64(reader.GetOrdinal("BaseReinvestmentID"));
-                        data.TheoWinRangeID = reader.GetInt64(reader.GetOrdinal("TheoWinRangeID"));
-                        data.TierID = reader.GetInt64(reader.GetOrdinal("TierID"));
-                        data.ReinvestmentValue = reader.GetDecimal(reader.GetOrdinal("ReinvestmentValue"));
-                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
+        //                data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
+        //                data.BaseReinvestmentID = reader.GetInt64(reader.GetOrdinal("BaseReinvestmentID"));
+        //                data.TheoWinRangeID = reader.GetInt64(reader.GetOrdinal("TheoWinRangeID"));
+        //                data.TierID = reader.GetInt64(reader.GetOrdinal("TierID"));
+        //                data.ReinvestmentValue = reader.GetDecimal(reader.GetOrdinal("ReinvestmentValue"));
+        //                data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
 
-                        data.ColName = reader.GetString(reader.GetOrdinal("ColName"));
-                        data.RowName = reader.GetString(reader.GetOrdinal("RowName"));
-                        brmList.Add(data);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                logger.InsertLog("BaseReinvestmentDAL", "GetBaseReinvestmentMatrixList", ex);
-            }
+        //                data.ColName = reader.GetString(reader.GetOrdinal("ColName"));
+        //                data.RowName = reader.GetString(reader.GetOrdinal("RowName"));
+        //                brmList.Add(data);
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        logger.InsertLog("BaseReinvestmentDAL", "GetBaseReinvestmentMatrixList", ex);
+        //    }
 
-            return brmList;
-        }
+        //    return brmList;
+        //}
 
         private bool insertBaseReinvestmentMatrix(BaseReinvestmentMatrix one)
         {

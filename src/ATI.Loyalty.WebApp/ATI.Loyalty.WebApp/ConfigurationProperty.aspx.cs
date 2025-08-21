@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Net;
 using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -431,11 +432,13 @@ namespace ATI.Loyalty.WebApp
             var prefixes = configurationPropertyManager.GetCardPrefix(null);
             if(prefixes?.Exists(x => x.CardPrefix.Equals(corpProp, StringComparison.InvariantCultureIgnoreCase)) == true)
             {
-                lblMessage.Text = string.Format(Localize(InvalidPropertyCode), corpProp);
+                string safeCorpProp = WebUtility.HtmlEncode(corpProp);
+                lblMessage.Text = string.Format(Localize(InvalidPropertyCode), safeCorpProp);
             }
             else if (prefixes?.Exists(x => x.CardPrefix.Equals(corpPropMessage, StringComparison.InvariantCultureIgnoreCase)) == true)
             {
-                lblMessage.Text = string.Format(Localize(InvalidPropertyCodeMessage), corpPropMessage);
+                string safeMessage = WebUtility.HtmlEncode(corpPropMessage);
+                lblMessage.Text = string.Format(Localize(InvalidPropertyCodeMessage), safeMessage);
             }
             else
             {

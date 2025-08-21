@@ -10,6 +10,7 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using ATI.Loyalty.WebApp.CommonBase;
+using System.Net;
 
 namespace ATI.Loyalty.WebApp.Event_Management
 {
@@ -677,7 +678,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
             hdnPhotoId.Value = eventPhoto.EventPhotoId.ToString();
             hdnFileName.Value = eventPhoto.FileName.ToString();
             ImgPhoto = eventPhoto.PhotoImage;
-            lblfileName.Text = txtName.Text;
+            lblfileName.Text = WebUtility.HtmlEncode(txtName.Text);
 
         }
         #endregion

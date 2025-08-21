@@ -16,8 +16,8 @@ namespace ATI.Loyalty.WebApp.Business
     {
         #region Constants
 
-        private const string FLX_UC_PL_RatingOtherGames_getbyId = "FLX.UC_PL_RatingOtherGames_getbyId";
-        private const string FLX_UC_PL_RatingHotel_getbyId = "FLX.UC_PL_RatingHotel_getbyId";
+        private const string FLX_UC_PL_RatingOtherGames_getbyId = "RewardRule.UC_PL_RatingOtherGames_getbyId";
+        private const string FLX_UC_PL_RatingHotel_getbyId = "RewardRule.UC_PL_RatingHotel_getbyId";
 
         #endregion
 

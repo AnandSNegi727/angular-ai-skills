@@ -612,7 +612,7 @@ namespace ATI.Loyalty.WebApp
 					}
 					if (Convert.ToString(dsCampaignDetails.Tables[0].Rows[0]["IsExpired"]) == "True" && Mode != "Copy")
 					{
-						lblMessage.Text = String.Format("Campaign: {0} has been expired", txtCampaignName.Text);
+						lblMessage.Text = String.Format("Campaign: {0} has been expired", System.Net.WebUtility.HtmlEncode(txtCampaignName.Text));
 						btnSave.Enabled = false;
 						btnCampaignDocument.Enabled = false;
 						btnCampaignImage.Enabled = false;

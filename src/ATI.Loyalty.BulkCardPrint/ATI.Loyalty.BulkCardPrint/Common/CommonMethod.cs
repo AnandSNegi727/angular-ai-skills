@@ -11,14 +11,21 @@ namespace BulkCardPrint.Common
         public static bool ProcessOpenCardPrint(string track1Number, string track2Number, PlayerInfo _playerInfo)
         {
             bool printResult;
+            string tierName = string.Empty;
             string OCPPrinterIP = ConfigurationManager.AppSettings["OCPPrinterIP"];
             string OCPPrinterPort = ConfigurationManager.AppSettings["OCPPrinterPort"];
             string OCP_STX = ConfigurationManager.AppSettings["STX"];
             string OCP_ETX = ConfigurationManager.AppSettings["ETX"];
             string OCP_DELIMITER = ConfigurationManager.AppSettings["DELIMITER"];
-            var canprint = CardBatchDAL.CanPrintExpireDate(_playerInfo.PlayerProfileId);
+            string hopperPrefix = ConfigurationManager.AppSettings["HOPPER_PREFIX"];
+            string isMultiHopperEnabled = ConfigurationManager.AppSettings["IsMultiHopperEnabled"];
+
+            var canprint = CardBatchDAL.CanPrintExpireDate(_playerInfo.PlayerProfileId, out tierName);
             var standardTierExpiration = GetTierExpirationDate_OCP(canprint, _playerInfo.ExpirationDate.ToString());
-            OpenCardPrinterProcessor openCardPrinter = new OpenCardPrinterProcessor(track1Number, track2Number, _playerInfo.MIDDLENAME, _playerInfo.IdentificationValue, standardTierExpiration, OCPPrinterIP, OCPPrinterPort, OCP_STX, OCP_ETX, OCP_DELIMITER);
+
+            string finalTierName = string.Equals(isMultiHopperEnabled, "Y", StringComparison.OrdinalIgnoreCase) ? hopperPrefix + tierName : "";
+
+            OpenCardPrinterProcessor openCardPrinter = new OpenCardPrinterProcessor(track1Number, track2Number, _playerInfo.MIDDLENAME, _playerInfo.IdentificationValue, standardTierExpiration, OCPPrinterIP, OCPPrinterPort, OCP_STX, OCP_ETX, OCP_DELIMITER, finalTierName);
             openCardPrinter.Print();
             printResult = true;
             CardBatchDAL.CardPrintAcitvityLog(Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId, false); //  logged the card print activity

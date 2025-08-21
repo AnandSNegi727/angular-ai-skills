@@ -578,8 +578,8 @@ namespace ATI.Loyalty.WebApp
         {
             errormessage.Visible = error;
             successmessage.Visible = success;
-            lblSuccessMessage.Text = success ? message : string.Empty;
-            lblErrorMessage.Text = error ? message : string.Empty;
+            lblSuccessMessage.Text = success ? System.Net.WebUtility.HtmlEncode(message) : string.Empty;
+            lblErrorMessage.Text = error ? System.Net.WebUtility.HtmlEncode(message) : string.Empty;
         }
 
     }

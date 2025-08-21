@@ -14,10 +14,10 @@ namespace BUSINESS.DAL
     {
         #region Procs
 
-        private const string UspUcPlMultipliersMrg = "FLX.usp_UCXPointMultiplier_mrg";
-        private const string UspUcXPointMultipliersSel = "FLX.usp_UCXPointMultiplier_sel";
-        private const string UspUcXPointMultiplierScheduleGet = "FLX.USP_UC_X_PointMultiplierSchedule_Get";
-        private const string UspUcXPointPointMultiplierScheduleInsert = "FLX.usp_UCXPointMultiplierSchedule_mrg";
+        private const string UspUcPlMultipliersMrg = "RewardRule.usp_UCXPointMultiplier_mrg";
+        private const string UspUcXPointMultipliersSel = "RewardRule.usp_UCXPointMultiplier_sel";
+        private const string UspUcXPointMultiplierScheduleGet = "RewardRule.USP_UC_X_PointMultiplierSchedule_Get";
+        private const string UspUcXPointPointMultiplierScheduleInsert = "RewardRule.usp_UCXPointMultiplierSchedule_mrg";
 
         #endregion Procs
 
@@ -45,7 +45,7 @@ namespace BUSINESS.DAL
                     command.Parameters.Add(new SqlParameter { ParameterName = "@IsAssetFilterEnabled", Value = bucketEarningMultiplier.IsAssetFilterEnabled, SqlDbType = SqlDbType.Bit });
                     command.Parameters.Add(new SqlParameter { ParameterName = "@IsGameFilterEnabled", Value = bucketEarningMultiplier.IsGameFilterEnabled, SqlDbType = SqlDbType.Bit });
                     command.Parameters.Add(new SqlParameter { ParameterName = "@IsUserGroupFilterEnabled", Value = bucketEarningMultiplier.IsUserGroupFilterEnabled, SqlDbType = SqlDbType.Bit });
-                    command.Parameters.Add(new SqlParameter { ParameterName = "@PointMultiplierTiers", Value = bucketEarningMultiplier.bucketEarningMultiplierTiers.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "FLX.tPointMultiplierTiers" });
+                    command.Parameters.Add(new SqlParameter { ParameterName = "@PointMultiplierTiers", Value = bucketEarningMultiplier.bucketEarningMultiplierTiers.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "RewardRule.tPointMultiplierTiers" });
 
                     if (string.IsNullOrEmpty(bucketEarningMultiplier.GameFilterText))
                     {

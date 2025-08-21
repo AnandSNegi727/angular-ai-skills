@@ -1,0 +1,142 @@
+<h3 class="section-title-eligibility">Player Eligibility</h3>
+<div class="eligibility-page-container" style="margin-top:17px">
+  <div class="eligibility-container1">
+    <div class="form-section">
+      <at-search-bar class="custom-panel" [searchBarConfig]="eligibilitySearchBarConfig" (handleSearchEvent)="onSearch($event)">
+      </at-search-bar>
+      <div class="section-title1" *ngFor="let category of filteredCategories">
+        {{category.category.title}}
+        <div style="margin-top:15px">
+          <div *ngFor="let displayName of category.uniqueDisplayNames">
+            <at-checkbox id="eligibility-checkbox" [checked]="displayName.isChecked" [label]="displayName.label" [indeterminate]="false" (checkboxChange)="displayName.isChecked = $event;toggleDisplayName(displayName.label,$event)"></at-checkbox>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="eligibility-container2">
+    <div class="form-section">
+      <div class="row">
+        <at-radio-button id="custom-radio-button" [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
+
+      </div>
+      <div class="customlabel" style="margin-top:16px">
+        <label>Select the eligibility & conditions  you want to use from the left panel</label>
+      </div>
+      <form [formGroup]="eligibilityForm">
+        <div style="margin-top:16px">
+          <ng-container *ngFor="let displayName of checkedDisplayNamesInOrder">
+            <ng-container *ngIf="selectedDisplayNames.has(displayName)">
+              <ng-container *ngFor="let group of groupedEligibilityDetails">
+                <ng-container *ngIf="group.displayName === displayName">
+                  <label class="form-label control-label" style="padding:0px 0px 0px 13px">{{ group.displayName }}</label>
+                  <div class="row" style="margin-left:4px;">
+                    <ng-container *ngFor="let control of group.controls">
+                      <div *ngIf="control.controlType === 'TextBox' && shouldShowControl(group.displayName, control.controlName, 'TextBox')"
+                           [ngClass]="getColumnClass(control.displayName, control.controlType)"
+                           style="padding:0px 0px 20px 9px">
+                        <at-input-field (input)="handleInputChange(control.controlName, $event, control.dataType)"
+                                        id="custom-input-field"
+                                        [ngClass]="{
+                                          'invalid-border': control.config.control.touched && (
+                                          control.config.control.hasError('required') ||
+                                          control.config.control.hasError('minValue') ||
+                                          isPartOfInvalidRange(group.displayName, control.controlName)
+                                          )
+                                          }"
+                                        class="criteria-margin"
+                                        [config]="control.config">
+                        </at-input-field>
+                        <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && control.config.control.hasError('required') && (control.config.control.touched || control.config.control.dirty)">
+                          Trip Count is required.
+                        </div>
+                      </div>
+                      <div *ngIf="control.controlType === 'DropDown'"
+                           [ngClass]="getColumnClass(control.displayName, control.controlType)"
+                           style="padding:0px 0px 20px 9px">
+                        <at-dropdown (handleEvents)="onOperatorChange(group.displayName, $event)"
+                                     (handleDropDownSearchEvent)="searchDropdownItems($event,control.controlName)"
+                                     id="custom-dropdown-field"
+                                     [ngClass]="{
+                              'invalid-border': control.config.dropdownControl.touched &&
+                              control.config.dropdownControl.hasError('required')
+                              }"
+                                     [config]="control.config">
+                        </at-dropdown>
+                        <div class="trip-msg" *ngIf="!isGroupInvalid(group) && eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName]">
+                          Minimum value must be less than maximum value.
+                        </div>
+                      </div>
+                      <div *ngIf="control.controlType === 'DateTime' && shouldShowControl(group.displayName, control.controlName, 'DateTime')"
+                           [ngClass]="getColumnClass(control.displayName, control.controlType)"
+                           style="padding:0px 0px 20px 9px">
+                        <at-date-picker id="custom-date-field"
+                                        [ngClass]="{
+                                 'invalid-border': control.config.control.touched &&
+                                 (control.config.control.hasError('dateOutOfRange') ||
+                                 control.config.control.hasError('required') ||
+                                 eligibilityForm.errors?.['dateOrderInvalid_' + group.displayName])
+                                 }"
+                                        [config]="control.config">
+                        </at-date-picker>
+                        <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && control.config.control.hasError('required') && (control.config.control.touched || control.config.control.dirty)">
+                          Trip Date is required.
+                        </div>
+                      </div>
+                    </ng-container>
+                    <div class="col-md-1">
+                      <at-button class="delete-icon-button" type="icon"
+                                 ariaLabel="Remove"
+                                 color="red"
+                                 size="large"
+                                 [isDanger]="true"
+                                 (handleClick)="removeDisplayName(group.displayName)">
+                        <img src="assets/deleteiconfigma.svg" style="width:24px; height:24px;" />
+                      </at-button>
+                    </div>
+                  </div>
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="isGroupInvalid(group) && group.displayName != tripCountDisplayName">
+                    {{ group.displayName }} is required.
+                  </div>
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && hasDateInvalidError(group)">
+                    Invalid Date.
+                  </div>
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && !hasDateInvalidError(group) && eligibilityForm.errors?.['dateOrderInvalid_' + group.displayName]">
+                    From date should be less than to date.
+                  </div>
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="group.displayName != tripCountDisplayName && !isGroupInvalid(group) && !hasDateInvalidError(group) && eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName]">
+                    Minimum value must be less than maximum value.
+                  </div>
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && hasMinValueError(group)">
+                    Minimum enrollment age should be {{minimumEnrollmentAge}}.
+                  </div>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</div>
+<div id="error-eligibility-snackbar-wrapper">
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
+</div>
+<div class="eligibility-fixed-buttons">
+  <div class="left-buttons">
+    <at-button type="primary" class="outline-cancel-button" size="medium" (handleClick)="backFromEligibility()">Back</at-button>
+  </div>
+
+  <div class="right-buttons">
+    <at-button type="primary" class="outline-cancel-button" size="medium" (handleClick)="cancelFromEligibility()">Cancel</at-button>
+    <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="submitEligibilityForm()">Save & Next</at-button>
+  </div>
+</div>
+<div id="eligibility-cancel-button-modal">
+  <at-modal-dialog [popUpConfig]="eligibilityCancelPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="cancelEligibilityConfirmation($event)"></at-modal-dialog>
+</div>
+<div id="eligibility-back-button-modal">
+  <at-modal-dialog [popUpConfig]="eligibilityBackPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="backEligibilityConfirmation($event)"></at-modal-dialog>
+</div>

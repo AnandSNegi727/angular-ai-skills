@@ -1,48 +1,119 @@
-<table style="width: 100% !important;">
-  <tr>
-    <td>
-      <strong style="font-size: 30px; font-family: Arial, Helvetica, sans-serif;">Rules</strong>
-    </td>
-    <td>
-      <at-button style="float: right;" type="primary" ariaLabel="Default Button" [isDisabled]="!buildRulePermission" color="undefined" size="medium">
-        <mat-label style="font-family: Arial, Helvetica, sans-serif;">
-          Create Rule
-        </mat-label>
-      </at-button>
-    </td>
-  </tr>
-</table>
-<br>
-<div class="container">
-  <!-- Textbox on the left -->
-  <div class="left-section">
-    <at-search-bar [searchBarConfig]="searchBarConfig" id="txtsearchbar"
-  (handleSearchEvent)="handleeventofsearchbox($event)"></at-search-bar>
+<div class="list-page-container" *ngIf="isViewRewardRulePermission">
+
+
+  <div class="loading-indicator" *ngIf="showLoader">
+     <mat-spinner id="spinnerimport"></mat-spinner>
   </div>
 
-  <!-- Label, dropdown, and button on the right -->
-  <div class="right-section">
-    <label for="dropdown">Show Only</label>
-    <at-dropdown id="ddlStatus"  [config]="configdropdown" 
-  (handleEvents)="handleEventofselectlist($event)"></at-dropdown>
-    
-  <at-button type="primary" [isDisabled]="true" ariaLabel="Default Button" color="undefined" size="small">
-    Bulk Action
-  </at-button>
+  <div style="display:flex;">
+    <div class="list-container1">
+      <label class="list-section-title">Rules</label>
+    </div>
+    <div class="list-container2">
+      <at-button id="btnCreateRule" type="primary" class="outline-save-button" size="medium" [isDisabled]="!isBuildRulePermission"
+                 (handleClick)="createRule()">Create Rule</at-button>
+    </div>
+  </div>
+  <div class="custom-row">
+    <div class="custom-col col-1">
+      <at-search-bar id="list-search-field" [searchBarConfig]="searchBarConfig"
+                     (handleSearchEvent)="handleSearchEventEmit($event)"
+                     (keyup.enter)="onInputEvent(searchBarConfig.control?.value)">
+      </at-search-bar>
+    </div>
+    <div class="custom-col col-5">&nbsp;</div>
+    <div class="custom-col col-2" style="display: flex;justify-content:end;">
+
+      <label class="form-label">Show Only</label>
+      <at-dropdown id="list-dropdown-field"
+                   [config]="configdropdown"
+                   (handleEvents)="handleEventofselectlist($event)">
+      </at-dropdown>
+    </div>
+    <div class="custom-col col-3">
+      <at-button id="btnCreateRule" type="secondary"
+                 [isDisabled]="isExportActionDisable"
+                 ariaLabel="Default Button"
+                 color="rgba(85, 119, 255, 1)"
+                 size="small" (handleClick)="ExportToExcel()">
+        Export
+      </at-button>
+    </div>
+    <div class="custom-col col-4" style="padding-right:0px;">
+      <at-button disabledInteractive [title]="bulkActionTooltip" id="btnCreateRule"
+                 type="secondary"
+                 [isDisabled]="isBulkActionDisable"
+                 ariaLabel="Default Button"
+                 color="rgba(85, 119, 255, 1)"
+                 size="small" [isMatMenuRequired]="true"
+                 [defaultActionWithPermission]="actionWithPerm"
+                 (actionClickEventHandler)="UpdateRulestatusInBulk($event)">
+        Bulk Action
+      </at-button>
+    </div>
+  </div>
+  <div class="list-container mt-3">
+    <at-custom-table [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
+                     [checkboxRequired]="true" [ishighlight]="highlight" (selectAllCheckbox)="handleHeaderCheckboxEvent($event)"
+                     [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" [colspanValue]="7" [isLoading]="isloadingData"
+                     (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField" [defaultMinNoOfRowsNeedToHighLight]="0" [allSelected]="allSelectedheaderChkBox"
+                     [colDateTimeValue]="ruleStartDateTimeColField" [isBlueHighlightRequired]="isBlueHighlightRequired"
+                     (UpdateStatus)="updateRuleStatus($event)" (handleLinkOpen)="openSummary($event)" [isInterdeterminateRequired]="false" [noDataFoundMessage]="blankmessage"
+                     (toggleAllCheckBox)="toggleTdSelection($event)">
+    </at-custom-table>
+   
   </div>
 </div>
 
+<div class="paginatorbottom" *ngIf="isViewRewardRulePermission">
+  <at-pagination id="ddlrulepagination" [config]="paginationConfig" (handleEvents)="handlePaginationEvent($event)"></at-pagination>
+</div>
+<div id="save-snackbar-wrapper" style="display: none;">
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="snackbarConfig"></at-snackbar>
+</div>
+<div id="error-snackbar-wrapper" style="display: none;">
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig"></at-snackbar>
+</div>
 
 
-<div class="modal-overlay" *ngIf="!isVisible">
-  <div class="modal-content">
-    <button class="close-btn" (click)="unauthorizedpopclose()">X</button>
-    <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="lock"></mat-icon>
+<div *ngIf="!isViewRewardRulePermission">
+  <app-permissiondenied></app-permissiondenied>
+</div>
 
-    <h2 style="font-family: Arial, Helvetica, sans-serif; font-size: large;">Alert</h2>
-    <p style="font-family: Arial, Helvetica, sans-serif; font-size:small;">
-      UnAuthorized Access! Please contact your IT Administrator!
-    </p>
-    <button class="ok-btn" (click)="unauthorizedpopclose()">OK</button>
+<div class="overlay" [class.show]="isPanelOpen" (click)="closePanel()"></div>
+<div class="side-panel" [class.open]="isPanelOpen" #popup>
+  <div class="panel-header">
+    <span class="panel-title">{{ selectedItem?.ruleName }}</span>
+    <button class="sidepanel-close-btn" (click)="closePanel()"> <img src="assets/side-panel-close.svg" /></button>
   </div>
+  <div class="panel-content">
+    <app-summary-screen *ngIf="isPanelOpen" [rewardRuleData]="rewardRuleDetail"></app-summary-screen>
+  </div>
+  <div id="tertiary-btn" style="display:flex;float:right;padding-right:12px;margin-top:-20px">
+    <at-button type="tertiary"
+               ariaLabel="Default Button"
+               color="undefined"
+               size="medium"
+               (handleClick)="confirmForCopy()"
+               [isDisabled]="!isBuildRulePermission"
+               [isDanger]="false">
+      <mat-icon svgIcon="at-copy"></mat-icon>
+      <span>Copy</span>
+    </at-button>
+    <at-button type="tertiary"
+               ariaLabel="Default Button"
+               color="undefined"
+               size="medium"
+              (handleClick)="editRule()"
+               [isDisabled]="disableEditButtonByStatus || !isBuildRulePermission"
+               [isDanger]="false">
+      <mat-icon svgIcon="at-edit"></mat-icon>
+      <span>Edit</span>
+    </at-button>
+  </div>
+</div>
+
+<div id="list-cancel-button-modal">
+  <at-modal-dialog [popUpConfig]="copyPopupModelConfig" style="visibility: hidden;"
+    (handlePopUpEvent)="copyConfirmation($event)"></at-modal-dialog>
 </div>
