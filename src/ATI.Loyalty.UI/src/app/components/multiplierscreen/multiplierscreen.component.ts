@@ -418,8 +418,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
               rulestatus = ruleDetails.ruleStatus;
             }
 
-            let marketingMetaDataUrl: string = 'https://localhost:15001/api/v1/rewardrule/'+ruleid+'';
-            //`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+            let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
             const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
             const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
               error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
@@ -468,8 +467,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     }
   }
   private saveFinalMultiplier(rewardRuleObj: RewardRule, iscancel: boolean, isback: boolean) {
-    let urlname: string = 'https://localhost:15001/api/v1/rewardrule/'+this.rewardRuleData.ruleId+''
-    //`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
+    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
       catchError((error) => {
         return throwError(() => error);
@@ -743,8 +741,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         rulestatus = ruleDetails.ruleStatus;
       }
 
-      let marketingMetaDataUrl: string ='https://localhost:15001/api/v1/rewardrule/'+ruleid+''
-      //`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+      let marketingMetaDataUrl: string =`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
 
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
