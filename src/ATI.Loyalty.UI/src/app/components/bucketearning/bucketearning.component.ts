@@ -10,7 +10,7 @@ import { environment } from 'src/environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { ExternalService } from '../../services/external.service';
 import { Router } from '@angular/router';
-import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
+import { EnumRewardType, RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 import { AuthService } from '@aristocrat/components/auth';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -142,6 +142,62 @@ export class BucketearningComponent {
           this.editModeProcessInBucketEarningForm();
         }
       }
+
+      else if (rewardRuleChangeData.currentValue.criteria != null &&
+        rewardRuleChangeData.currentValue.reward != null &&
+        (rewardRuleChangeData.currentValue.reward.bucketEarningReward == null || rewardRuleChangeData.currentValue.reward.bucketEarningReward == undefined)
+        ) 
+        
+        {
+       
+        const runAsync = async () => {
+          let ruleid: number;
+          let ruleDetails: any;
+          let rulestatus: string;
+
+          if (this.rewardRuleData != undefined && this.rewardRuleData != null && !this.rewardRuleService.isEditOrCopyModeEnable()) {
+            ruleid = this.rewardRuleData.ruleId;
+            rulestatus = RewardRuleConstant.DRAFT;
+          }
+          else {
+            ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+            ruleid = ruleDetails.ruleId;
+            rulestatus = ruleDetails.ruleStatus;
+          }
+
+          let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+          const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
+          const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
+            error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
+              this.authService.signout() : null;
+          });
+          if (getallResponse.result.single != undefined) {
+            this.editResponseData = {} as RewardRule
+            this.editResponseData = getallResponse.result.single;
+            this.editResponseData.ruleStatus = rulestatus;
+          }
+        };
+
+        runAsync().then(() => {
+
+          if (this.editResponseData.reward.bucketEarningReward == undefined || this.editResponseData.reward.bucketEarningReward == null) {
+
+            const ratingTypeId: any = rewardRuleChangeData.currentValue.criteria.ruleCriterias
+              .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
+              ?.split('=')[1]
+              ?.trim();
+
+            this.Initialize((ratingTypeId == undefined || ratingTypeId == null || ratingTypeId == '') ? 0 : ratingTypeId);
+          }
+
+        });
+
+        
+
+      }
+
+      
+      
     }
   }
   ngOnInit() {     
@@ -727,7 +783,7 @@ export class BucketearningComponent {
     bucketEarningReward.accountName = this.bucketTypeConfig.dropdownControl?.value;
     bucketEarningData.bucketEarningReward = bucketEarningReward;
     rewardRuleObj.reward = bucketEarningData;
-    rewardRuleObj.reward.rewardType = RewardRuleConstant.BUCKETEARNING;
+    rewardRuleObj.reward.rewardType =EnumRewardType.BucketEarning;
 
     if (this.rewardRuleService.isEditOrCopyModeEnable()) {
       rewardRuleObj.extensions = [
@@ -901,7 +957,10 @@ export class BucketearningComponent {
 
       if (getallResponse.result.single != undefined) {
         this.editResponseData = getallResponse.result.single;
-        this.editResponseData.ruleStatus = rulestatus;
+        this.editResponseData.ruleStatus = rulestatus;        
+        if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
+          this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+        }
         if (this.editResponseData.criteria != undefined && this.editResponseData.criteria != null) {
           const ratingTypeId: any = this.editResponseData.criteria.ruleCriterias
             .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))

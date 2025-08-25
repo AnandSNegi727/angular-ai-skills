@@ -49,7 +49,9 @@ export class RewardruleComponent {
   ngOnInit() {
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
     if (this.isEditModeEnable()) {
-      this.completedSteps = [0, 1, 2, 3, 4]
+      //this.completedSteps = [0, 1, 2, 3, 4]
+      this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4]
+      //this.completedSteps=this.rewardruleHelper.completedSteps
     }
   }
 
@@ -106,10 +108,10 @@ export class RewardruleComponent {
 
     }
     if (event.saved) {
-      if (!this.completedSteps.includes(this.currentStep)) {
-        this.completedSteps.push(this.currentStep);
+      if (!this.rewardruleHelper.completedSteps.includes(this.currentStep)) {
+        this.rewardruleHelper.completedSteps.push(this.currentStep);
         if (componentName == 'multiplier') {
-          this.completedSteps.push(this.currentStep + 1);
+          this.rewardruleHelper.completedSteps.push(this.currentStep + 1);
         }
       }
     }
@@ -132,10 +134,10 @@ export class RewardruleComponent {
 
 
   onSaveChildComponent(componantName: string, value: RewardRule) {
-    if (!this.completedSteps.includes(this.currentStep)) {
-      this.completedSteps.push(this.currentStep);
+    if (!this.rewardruleHelper.completedSteps.includes(this.currentStep)) {
+      this.rewardruleHelper.completedSteps.push(this.currentStep);
       if (componantName == 'multiplier') {
-        this.completedSteps.push(this.currentStep + 1);
+        this.rewardruleHelper.completedSteps.push(this.currentStep + 1);
       }
     }
     this.rewardRuleData = value;

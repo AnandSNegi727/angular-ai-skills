@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { AuthService } from '@aristocrat/components/auth';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
-import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
+import { EnumRewardType, RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 import { IDatePickerConfig } from '@aristocrat/components/atoms/date-picker';
 import { IDropdownConfig } from '@aristocrat/components/atoms/dropdown';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
@@ -923,6 +923,9 @@ export class RewardRuleEligibilityComponent {
           this.editResponseData = {} as RewardRule
           this.editResponseData = getallResponse.result.single;
           this.editResponseData.ruleStatus = rulestatus;
+          if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
+            this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+          }
         }
       };
       runAsync().then(async () => {
@@ -955,9 +958,7 @@ export class RewardRuleEligibilityComponent {
               let f1 = d3.split('OR');
               let exstitier = d2.multiPlierReward
               let persitExistingTier = exstitier.tierMultiplierDefinitionsValue;
-              exstitier.tierMultiplierDefinitionsValue=[];
-
-              console.log(exstitier.tierMultiplierDefinitionsValue);
+              exstitier.tierMultiplierDefinitionsValue=[];              
 
               for (let index = 0; index < f1.length; index++) {
                 const element = f1[index];
@@ -1175,7 +1176,10 @@ export class RewardRuleEligibilityComponent {
           });
         }
         this.editResponseData = getallResponse.result.single;
-        this.editResponseData.ruleStatus = rulestatus;
+        this.editResponseData.ruleStatus = rulestatus;   
+        if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
+          this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+        }     
         if (this.editResponseData.playerEligibility != undefined && this.editResponseData.playerEligibility != null) {
           let meetCondition: boolean = this.editResponseData.playerEligibility.meetsAllConditions;
           this.selectedRadioOption = meetCondition ? 'AND' : 'OR';
@@ -1358,8 +1362,7 @@ export class RewardRuleEligibilityComponent {
                   }                  
                 }
               }
-            }
-            
+            }        
 
           }
         }

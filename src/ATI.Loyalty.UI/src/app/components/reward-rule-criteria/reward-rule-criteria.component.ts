@@ -15,7 +15,7 @@ import { catchError, lastValueFrom, throwError } from 'rxjs';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { DatePipe } from '@angular/common';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
-import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
+import { EnumRewardType, RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 import { ExternalService } from 'src/app/services/external.service';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -145,6 +145,36 @@ export class RewardRuleCriteriaComponent {
   dropdownOriginalLists: { [controlName: string]: any[] } = {};
   isBackRoute:boolean=false;
   isStepperClick:boolean|undefined=undefined;
+   criteriaRatingTypeChnageModelConfig: IPopUpDialogData = {
+   crossIcon: true,
+   popupTitleIcon: "at-popup-danger",
+   title: "Save your changes?",
+   body: "Changing the rating type will clear your existing reward mapping. This action cannot be undone. Continue?",
+   buttons: [
+     {
+       label: "No",
+       disabled: false,
+       color: "primary",
+       show: true,
+       actionType: "save",
+       id: "save",
+       type: "primary",
+       size: "medium"
+     }, {
+       label: "Yes",
+       disabled: false,
+       color: "primary",
+       show: true,
+       actionType: "discard",
+       id: "discard",
+       type: "primary",
+       size: "medium"
+     }
+   ],
+   mobileButtonAlignment: "horizontal",
+   projectedContent: false,
+   popUpType: "Message"
+ }
   constructor(public rewardruleHelper: RewardRuleHelper, private datePipe: DatePipe, private router: Router, private rewardRuleService: RewardruleService, 
     public authService: AuthService,private externalService: ExternalService) {
   }
@@ -337,6 +367,20 @@ export class RewardRuleCriteriaComponent {
   }
 
   onOperatorChange(displayName: string, selectedValue: any): void {
+    if (this.rewardRuleService.isEditOrCopyModeEnable()
+      && displayName === RewardRuleConstant.REWARDRULERatingType && selectedValue.data != ''
+      && this.editResponseData.criteria != undefined && this.editResponseData.criteria != null) {
+      if (this.rewardruleHelper.completedSteps.length > 0) {
+        const editRatingTypeId: any = this.editResponseData.criteria.ruleCriterias
+          .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
+          ?.split('=')[1]
+          ?.trim();
+        if (editRatingTypeId != Number(selectedValue.data.value) && this.rewardruleHelper.completedSteps.length >= 4) {
+          (document.querySelector('#criteria-back-RatingType-modal button') as HTMLElement).click();
+        }      
+      }
+    }
+
     if (this.operatorValues.find(x => x.UniqueID == selectedValue?.data?.value)?.UniqueID) {
       const selectedOperator = selectedValue?.data?.value;
       this.operatorSelectionMap.set(displayName, selectedOperator);
@@ -953,7 +997,7 @@ export class RewardRuleCriteriaComponent {
           rulestatus = ruleDetails.ruleStatus;
         }
         
-        let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+        let marketingMetaDataUrl: string =`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
         const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
         const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
           error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
@@ -963,6 +1007,9 @@ export class RewardRuleCriteriaComponent {
           this.editResponseData = {} as RewardRule
           this.editResponseData = getallResponse.result.single;
           this.editResponseData.ruleStatus = rulestatus;
+          if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
+            this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+          }
         }
       };
       runAsync().then(() => {
@@ -974,17 +1021,20 @@ export class RewardRuleCriteriaComponent {
         this.rewardRuleData.rewardRuleStartDateTime = this.editResponseData.rewardRuleStartDateTime
         this.rewardRuleData.rewardRuleEndDateTime = this.editResponseData.rewardRuleEndDateTime
         this.rewardRuleData.playerEligibility = this.editResponseData.playerEligibility
-
         rewardRuleObj = this.rewardRuleData;
-
         rewardRuleObj.criteria = crietriaObj;
 
         rewardRuleObj.reward = this.editResponseData.reward;
+        if (this.rewardruleHelper.completedSteps.length < 4) {
+          rewardRuleObj.reward = {} as Reward;
+        }
+
         rewardRuleObj.extensions = [
           { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
           { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
           { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus }
         ]
+
         this.saveCriteriaFinal(rewardRuleObj, isFromCancelButton, isFromBackButton);
       });
     }
@@ -1127,10 +1177,12 @@ export class RewardRuleCriteriaComponent {
     switch (value?.Action) {
       case 'Cancel':
         this.isBackRoute=false;
-        this.isStepperClick=undefined;
+        this.isStepperClick=undefined;        
         this.savedAfterPopup.emit({ saved: false });
         break;
       case "Don't Save":
+        if (this.rewardruleHelper.completedSteps.length < 4)
+          this.resetRatingType();
         this.editModeProcessInCriteriaForm().then(x => {
           this.backCriteria.emit({backCall:this.isBackRoute,stepperClick:this.isStepperClick});
           this.isBackRoute = false;
@@ -1149,8 +1201,10 @@ export class RewardRuleCriteriaComponent {
         this.isBackRoute=false;
         break;
       case '':
-        this.isBackRoute=false;
-        this.isStepperClick=undefined;
+        if (this.rewardruleHelper.completedSteps.length < 4)
+          this.resetRatingType();
+        this.isBackRoute = false;
+        this.isStepperClick = undefined;       
         this.savedAfterPopup.emit({ saved: false });
         break;
     }
@@ -1252,6 +1306,13 @@ export class RewardRuleCriteriaComponent {
 
         this.editResponseData = getallResponse.result.single;
         this.editResponseData.ruleStatus = rulestatus;
+        if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
+          this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+        }
+
+        if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType == null) {
+          this.rewardruleHelper.completedSteps.splice(3, 2);
+        }
 
         if (this.editResponseData.criteria != undefined && this.editResponseData.criteria != null) {
           let meetCondition: boolean = this.editResponseData.criteria.meetsAllConditions;
@@ -1288,12 +1349,12 @@ export class RewardRuleCriteriaComponent {
                     this.categoryForm.get(ctrlName)?.setValue(element.split('=')[1].trim())
                   }
                   else if ((element.includes('>') || element.includes('<') || element.includes('=')) && !element.includes('OR') && !element.includes('AND')) {
-                    this.toggleDisplayName(controlDetail.displayName, true);
-                    let selectedValueDetail: any = { data: { value: '=' }, type: 'SELECT' }
-                    this.onOperatorChange(controlDetail.displayName, selectedValueDetail);
                     let operatorValue: string = '';
-
                     operatorValue = element.includes('>') ? '>' : element.includes('<') ? '<' : element.includes('=') ? '=' : '';
+                    this.toggleDisplayName(controlDetail.displayName, true);
+                    let selectedValueDetail: any = { data: { value: operatorValue }, type: 'SELECT' }
+                    this.onOperatorChange(controlDetail.displayName, selectedValueDetail);      
+                    
                     if (controlDetail.controlType === 'DropDown' && controlDetail.datatype == null) {
                       let conditionExist: boolean | undefined = controlDetail.dataValue?.some(x => x.UniqueID === operatorValue);
                       if (conditionExist != undefined && conditionExist == true) {
@@ -1361,5 +1422,46 @@ export class RewardRuleCriteriaComponent {
     const labelSet = new Set(fullList.map(item => item.UniqueID));
     const hasAnyMatch = labelSet.has(labels);
     return hasAnyMatch;
+  }
+  criteriaRatingTypeChangeConfirmation(value: any) {
+    switch (value?.Action) {
+      case "Yes":
+        this.rewardruleHelper.completedSteps.splice(3, 2);
+        break;
+      case 'No':
+        this.resetRatingType();
+
+        break;
+      default:
+
+        break;
+    }
+  }
+
+  private resetRatingType() {
+    const editRatingTypeId: any = this.editResponseData.criteria.ruleCriterias
+      .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
+      ?.split('=')[1]
+      ?.trim();
+
+    if (this.rewardruleHelper.completedSteps.length < 4) {
+      if(this.isBackRoute || this.isStepperClick)
+      {
+          this.rewardruleHelper.completedSteps.push(3);
+          this.rewardruleHelper.completedSteps.push(4);
+      }
+    }
+    else {
+      const allCategoryDetails = this.ControlsResult.flatMap(item => item.categoryDetails);
+      let ctrlId = allCategoryDetails.filter(x => x.name == '@RatingTypeID')[0];
+      if (ctrlId != undefined && ctrlId.datatype == null && ctrlId.controlType == 'DropDown') {
+        let ctrlName: string = `${ctrlId.name + '_' + ctrlId.controlSortOrder}`;
+        this.categoryForm.get(ctrlName)?.setValue(editRatingTypeId);
+        if (this.rewardruleHelper.completedSteps.length < 4) {
+          this.rewardruleHelper.completedSteps.push(3);
+          this.rewardruleHelper.completedSteps.push(4);
+        }
+      }
+    }
   }
 }

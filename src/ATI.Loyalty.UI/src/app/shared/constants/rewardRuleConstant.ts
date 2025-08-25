@@ -76,3 +76,9 @@ export const RewardRuleConstant = {
   TIMEFORMAT:'24',
   REWARDRULEUPDATEDMESSAGE: 'Rule have been updated successfully.',
 }
+
+export enum EnumRewardType{
+  BucketEarning = 'BucketEarning',
+  PeriodicAward = 'PeriodicAward',
+  Multiplier = 'Multiplier'  
+}
