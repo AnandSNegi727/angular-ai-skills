@@ -958,9 +958,7 @@ export class RewardRuleEligibilityComponent {
               let f1 = d3.split('OR');
               let exstitier = d2.multiPlierReward
               let persitExistingTier = exstitier.tierMultiplierDefinitionsValue;
-              exstitier.tierMultiplierDefinitionsValue=[];
-
-              console.log(exstitier.tierMultiplierDefinitionsValue);
+              exstitier.tierMultiplierDefinitionsValue=[];              
 
               for (let index = 0; index < f1.length; index++) {
                 const element = f1[index];
@@ -1162,8 +1160,7 @@ export class RewardRuleEligibilityComponent {
         rulestatus = ruleDetails.ruleStatus;
       }      
 
-      let marketingMetaDataUrl: string = 'https://localhost:15001/api/v1/rewardrule/'+ruleid+'';
-      //`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+      let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
         error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
