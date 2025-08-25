@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { AuthService } from '@aristocrat/components/auth';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
-import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
+import { EnumRewardType, RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 import { IDatePickerConfig } from '@aristocrat/components/atoms/date-picker';
 import { IDropdownConfig } from '@aristocrat/components/atoms/dropdown';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
@@ -923,6 +923,9 @@ export class RewardRuleEligibilityComponent {
           this.editResponseData = {} as RewardRule
           this.editResponseData = getallResponse.result.single;
           this.editResponseData.ruleStatus = rulestatus;
+          if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
+            this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+          }
         }
       };
       runAsync().then(async () => {
@@ -1159,7 +1162,8 @@ export class RewardRuleEligibilityComponent {
         rulestatus = ruleDetails.ruleStatus;
       }      
 
-      let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+      let marketingMetaDataUrl: string = 'https://localhost:15001/api/v1/rewardrule/'+ruleid+'';
+      //`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
         error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
@@ -1175,7 +1179,10 @@ export class RewardRuleEligibilityComponent {
           });
         }
         this.editResponseData = getallResponse.result.single;
-        this.editResponseData.ruleStatus = rulestatus;
+        this.editResponseData.ruleStatus = rulestatus;   
+        if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
+          this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+        }     
         if (this.editResponseData.playerEligibility != undefined && this.editResponseData.playerEligibility != null) {
           let meetCondition: boolean = this.editResponseData.playerEligibility.meetsAllConditions;
           this.selectedRadioOption = meetCondition ? 'AND' : 'OR';
@@ -1358,8 +1365,7 @@ export class RewardRuleEligibilityComponent {
                   }                  
                 }
               }
-            }
-            
+            }        
 
           }
         }

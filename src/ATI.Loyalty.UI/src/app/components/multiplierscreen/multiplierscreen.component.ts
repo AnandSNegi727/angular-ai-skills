@@ -9,7 +9,7 @@ import { catchError, lastValueFrom, Observable, throwError } from 'rxjs';
 import { AuthService } from '@aristocrat/components/auth';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
-import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
+import { EnumRewardType, RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { Router } from '@angular/router';
 import { ExternalService } from '../../services/external.service';
@@ -24,6 +24,7 @@ import { BucketearningComponent } from '../bucketearning/bucketearning.component
   encapsulation: ViewEncapsulation.None
 })
 export class MultiplierscreenComponent implements OnInit, OnChanges {
+
   // #region Public & private Members
   multiplierMaxLength: number = 9;
   customOptions = [{ label: "Bucket Earning", value: "1" }, { label: "Periodic Award", value: "2" }, { label: "Multiplier", value: "3" }];
@@ -91,6 +92,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   isStepperClick:boolean|undefined=undefined;
   isBackRoute:boolean=false;
   @ViewChild(BucketearningComponent) childComponent!: BucketearningComponent;
+  multiplierplaintext: string='';
   // #endregion
 
   // #region constructor
@@ -163,6 +165,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
               element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.updateValueAndValidity();
               const existingValidators = element.validator ? [element.validator] : [];
               element.setValidators([...existingValidators, this.minValueValidatorForTiermaxEarning(RewardRuleConstant.DEFAULTMINVALUE), this.maxValueValidator()])
+              this.clearPreviewTextByTier(element);
               element.updateValueAndValidity();
             }
           }
@@ -172,7 +175,18 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           this.isTierEnabled = false
         }
       }
+      this.multiplierplaintext='';
     });
+
+    [
+      RewardRuleConstant.MULTIPLIERPOINTCONTROL,
+      RewardRuleConstant.MAXAWARDCOUNTPERDAYCONTROL
+    ].forEach(control => {
+      this.rewardRuleMultiplierForm.get(control)?.valueChanges.subscribe(() => {
+        this.multiplierplaintext = '';
+      });
+    });
+
 
     const existingValidators = this.maxBaseEarningConfig.control.validator ? [this.maxBaseEarningConfig.control.validator] : [];
     this.maxBaseEarningConfig.control.setValidators([
@@ -192,7 +206,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       this.minValueValidator(RewardRuleConstant.DEFAULTMINVALUE)
     ]);
 
-  }
+  }  
+
   async bindTargetBucketByBaseBucketViewId(value: string) {
     if (value != null && value != '') {
       let urlname: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&&baseBucketAccountName=${value}`;
@@ -263,6 +278,10 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.addValidationInTierCollection();
     if (this.rewardRuleService.isEditOrCopyModeEnable())
       this.editModeProcessInMultiplierForm();
+
+
+    console.log( this.tiercollection.controls)
+
   }
   private addValidationInTierCollection() {
     let tiers = this.getAllTiers()
@@ -284,6 +303,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         tiermaxEarningCtrl.get(RewardRuleConstant.MAXEARNINGCONTROL)?.updateValueAndValidity();
         const existingValidators = tiermaxEarningCtrl.validator ? [tiermaxEarningCtrl.validator] : [];
         tiermaxEarningCtrl.setValidators([...existingValidators, this.minValueValidatorForTiermaxEarning(RewardRuleConstant.DEFAULTMINVALUE), this.maxValueValidator()])
+        this.clearPreviewTextByTier(tiermaxEarningCtrl);
         tiermaxEarningCtrl.updateValueAndValidity();
       }
     }
@@ -335,6 +355,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   // #endregion
   // #region Public methods
   handleBaseBucketViewEvent(dropDownSelectedValue: IDropdownEvent) {
+    this.multiplierplaintext='';
     this.bindTargetBucketByBaseBucketViewId(dropDownSelectedValue.data.value);
   }
   handleTierChecked(event: any) {
@@ -352,6 +373,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.updateValueAndValidity();
       const existingValidators = element.validator ? [element.validator] : [];
       element.setValidators([...existingValidators, this.minValueValidatorForTiermaxEarning(RewardRuleConstant.DEFAULTMINVALUE), this.maxValueValidator()])
+      this.clearPreviewTextByTier(element);
       element.updateValueAndValidity();
     }
     this.tiercollection.markAsPristine();
@@ -371,7 +393,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           rewardRuleObj = this.rewardRuleData;
           var pointMultiplierData: Reward = {} as Reward;
           pointMultiplierData = this.GetPointMultiplierData();
-          pointMultiplierData.rewardType = RewardRuleConstant.MULTIPLIER
+          pointMultiplierData.rewardType = EnumRewardType.Multiplier;
           rewardRuleObj.reward = pointMultiplierData
           rewardRuleObj.extensions = [
             { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
@@ -396,7 +418,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
               rulestatus = ruleDetails.ruleStatus;
             }
 
-            let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+            let marketingMetaDataUrl: string = 'https://localhost:15001/api/v1/rewardrule/'+ruleid+'';
+            //`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
             const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
             const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
               error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
@@ -423,7 +446,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
 
             var pointMultiplierData: Reward = {} as Reward;
             pointMultiplierData = this.GetPointMultiplierData();
-            pointMultiplierData.rewardType = RewardRuleConstant.MULTIPLIER
+            pointMultiplierData.rewardType =  EnumRewardType.Multiplier;
 
             rewardRuleObj.reward = pointMultiplierData
             rewardRuleObj.extensions = [
@@ -431,6 +454,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
               { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname }
             ]
             rewardRuleObj.extensions.push({ name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus });
+
+            console.log("rewardRuleObj", rewardRuleObj);
 
             this.saveFinalMultiplier(rewardRuleObj, iscancel, isback);
           });          
@@ -443,7 +468,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     }
   }
   private saveFinalMultiplier(rewardRuleObj: RewardRule, iscancel: boolean, isback: boolean) {
-    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
+    let urlname: string = 'https://localhost:15001/api/v1/rewardrule/'+this.rewardRuleData.ruleId+''
+    //`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
       catchError((error) => {
         return throwError(() => error);
@@ -672,13 +698,25 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   onChangeRadioOption() {
     switch (this.selectedRadioOption) {
       case "1":
-        this.rewardRuleMultiplierForm.reset();
-        this.rewardRuleMultiplierForm.markAsPristine();
-        this.rewardRuleMultiplierForm.markAsUntouched();
-        this.rewardRuleMultiplierForm.updateValueAndValidity();
-        this.disabletierchlbox = true;
-        this.createFormControls();
-        this.setControlDynamic();
+        // this.rewardRuleMultiplierForm.reset();
+        // this.rewardRuleMultiplierForm.markAsPristine();
+        // this.rewardRuleMultiplierForm.markAsUntouched();
+        // this.rewardRuleMultiplierForm.updateValueAndValidity();
+        // //console.log(this.allActiveTiers);
+        // //console.log(this.dynamicVariables)
+        //  this.disabletierchlbox = true;
+        //  this.isTierEnabled = false;
+        // // for (let index = 0; index < this.tiercollection.controls.length; index++) {
+        // //   const element = this.tiercollection.controls[index];
+        // //   element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.setValue('');
+        // //   element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.clearValidators();
+        // //   element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.updateValueAndValidity();
+        // //   const existingValidators = element.validator ? [element.validator] : [];
+        // //   element.setValidators([...existingValidators, this.minValueValidatorForTiermaxEarning(RewardRuleConstant.DEFAULTMINVALUE), this.maxValueValidator()])
+        // //   element.updateValueAndValidity();
+        // // }
+        // //this.createFormControls();
+        // this.setControlDynamic();
         break;
       case "2":
         break;
@@ -705,7 +743,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         rulestatus = ruleDetails.ruleStatus;
       }
 
-      let marketingMetaDataUrl: string =`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+      let marketingMetaDataUrl: string ='https://localhost:15001/api/v1/rewardrule/'+ruleid+''
+      //`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
 
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
@@ -762,6 +801,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
               }
               else {
                 element.get('maxearning')?.setValue(ctrlValue[0].maxEarning)
+                this.clearPreviewTextByTier(element);
               }
             }
           }
@@ -774,6 +814,36 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
       (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();
     }
+  }
+  showPreviewText() {
+    var rewardRuleObj: RewardRule = {} as RewardRule;
+
+    if (this.rewardRuleMultiplierForm.valid) {
+      //if (!this.rewardRuleService.isEditOrCopyModeEnable() && (this.rewardRuleData.reward == undefined || this.rewardRuleData.reward == null)) {
+      rewardRuleObj = this.rewardRuleData;
+      var pointMultiplierData: Reward = {} as Reward;
+      pointMultiplierData = this.GetPointMultiplierData();
+      pointMultiplierData.rewardType =  EnumRewardType.Multiplier;
+      rewardRuleObj.reward = pointMultiplierData
+
+      console.log(pointMultiplierData.multiPlierReward);
+
+      this.multiplierplaintext = this.rewardruleHelper.getMultiplierPreviewText(pointMultiplierData.multiPlierReward);
+
+      //this.saveFinalMultiplier(rewardRuleObj, iscancel, isback);
+      //}
+    }
+    else {
+      this.rewardRuleMultiplierForm.markAllAsTouched();
+    }
+  }
+  handleTargetBucketViewEvent(dropDownSelectedValue: IDropdownEvent) {
+    this.multiplierplaintext='';    
+  }
+  private clearPreviewTextByTier(element: AbstractControl<any, any>) {
+    element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.valueChanges.subscribe((tiermaxEarningValue: any) => {
+      this.multiplierplaintext = '';
+    });
   }
   // #endregion
 }

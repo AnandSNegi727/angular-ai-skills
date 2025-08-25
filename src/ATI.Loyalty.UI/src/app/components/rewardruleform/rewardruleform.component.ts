@@ -14,7 +14,7 @@ import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { Router } from '@angular/router';
 import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
-import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
+import { EnumRewardType, RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 import { ExternalService } from 'src/app/services/external.service';
 import { AuthService } from '@aristocrat/components/auth';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -725,6 +725,9 @@ export class RewardruleformComponent implements OnInit {
           this.editResponseData = {} as RewardRule
           this.editResponseData = getallResponse.result.single;
           this.editResponseData.ruleStatus = rulestatus;
+          if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
+            this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+          }
         }
       };
       runAsync().then(x => {       
@@ -1061,6 +1064,9 @@ export class RewardruleformComponent implements OnInit {
         this.editResponseData={} as RewardRule
         this.editResponseData = getallResponse.result.single;
         this.editResponseData.ruleStatus = rulestatus;
+        if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
+          this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+        }
         if (this.overviewCancelPopupModelConfig.buttons != undefined) {
           this.overviewCancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
           this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)

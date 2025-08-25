@@ -48,7 +48,8 @@
              rewardRuleMultiplierForm.get('targetbucket')?.value==null ||
              rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('targetbucket')?.dirty
              || rewardRuleMultiplierForm.get('targetbucket')?.touched)}"
-                         [config]="targetBucketView"></at-dropdown>
+                         [config]="targetBucketView" (handleEvents)="handleTargetBucketViewEvent($event)">
+                        </at-dropdown>
             <div class="error-msg"
                  *ngIf="rewardRuleMultiplierForm.get('targetbucket')?.value==null||rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 &&
                                                                            (rewardRuleMultiplierForm.get('targetbucket')?.dirty || rewardRuleMultiplierForm.get('targetbucket')?.touched)">
@@ -122,6 +123,54 @@
                   </div>
                 </div>
               </div>
+
+
+
+
+               <div style="display: flex; gap: 30px; margin-top: 20px;">
+                <div>
+                  <a href="javascript:void(0)" (click)="showPreviewText()" style="color:rgba(85, 119, 255, 1); 
+                                                      text-decoration: none; 
+                                                      cursor: pointer !important" role="button">Preview Reward</a>
+                </div>
+              
+                <div
+                  style="font-size: 13px; font-family: Plus Jakarta Sans !important; font-weight: 400; line-height: 19.5px; letter-spacing: 0%; color: rgba(0, 0, 0, 1); ">
+                  {{multiplierplaintext}}
+                </div>
+              </div> 
+
+              <div *ngIf="isTierEnabled && multiplierplaintext.length>0">
+                <div style="margin-top: 5px; margin-left: 150px;
+                            font-size: 13px; font-family: Plus Jakarta Sans !important; font-weight: 400; line-height: 19.5px; letter-spacing: 0%; color: rgba(0, 0, 0, 1); 
+                            ">
+                  Max Base earning for each tier:
+                </div>
+              
+                <div *ngFor="let schedule of tiercollection.controls; let i=index" style="margin-top: 5px; margin-left: 150px;
+                            font-size: 13px; font-family: Plus Jakarta Sans !important; font-weight: 400; line-height: 19.5px; letter-spacing: 0%; color: rgba(0, 0, 0, 1);
+                            ">
+                  {{ schedule.get('tierName')?.value }} : ${{ schedule.get('maxearning')?.value }}
+                </div>
+              </div>
+
+               <!-- <div class="scheduler-grid1">
+              
+                <div>
+                  <a href="javascript:void(0)" (click)="showPreviewText()" style="color:rgba(85, 119, 255, 1); 
+                                        text-decoration: none; 
+                                        cursor: pointer !important" role="button">Preview Reward</a>
+                </div>
+              
+              
+                <div  
+                   style="font-size: 13px; font-family: Plus Jakarta Sans !important; font-weight: 400; line-height: 19.5px; letter-spacing: 0%; color: rgba(0, 0, 0, 1); ">
+                  {{multiplierplaintext.trim()}}
+                </div>
+              </div>  -->
+
+        
+
             </div>
           </div>
         </div>

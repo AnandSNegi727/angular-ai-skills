@@ -5,11 +5,12 @@ import { FormControl } from "@angular/forms";
 import { IDropdownConfig } from "@aristocrat/components/atoms/dropdown";
 import { IPaginationConfig } from "@aristocrat/components/molecules/pagination";
 import { ColumnDefinition } from "@aristocrat/components/molecules/customtable";
-import { BucketEarningReward, RewardRule } from "../models/rewardrule";
+import { BucketEarningReward, MultiPlierReward, RewardRule } from "../models/rewardrule";
 import { IInputFieldConfig } from "@aristocrat/components/atoms/input-field";
 
 export class RewardRuleHelper {
     permissionList: any = environment.usergroupPermission;
+    completedSteps: number[] = [];
     constructor() {
     }
     isPermissionExist(permissionName: string): boolean {
@@ -409,4 +410,23 @@ export class RewardRuleHelper {
                    .replace(/([a-z])([A-Z])/g, '$1 $2')) // Add space in camel case
     .join(', '); // Join back with comma and space
 }
+    getMultiplierPreviewText(multiData: MultiPlierReward): string {
+        let previewText: string = 'Earning Value must be greater than or equal to 1';
+        if (multiData.maxBaseEarning > 0 && multiData.maxCountPerDay > 0) {
+            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountName} based on earning in ${multiData.baseAccountName},
+                           with Max Base Earning of ${multiData.maxBaseEarning} and Max Award Count Per Day is ${multiData.maxCountPerDay}.`;
+        }
+        else if (multiData.maxBaseEarning > 0 && multiData.maxCountPerDay != 0) {
+            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountName} based on earning in ${multiData.baseAccountName},
+                            with Max Base Earning of $${multiData.maxBaseEarning}.`;
+        }
+        else if (multiData.maxBaseEarning && multiData.maxCountPerDay > 0) {
+            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountName} based on earning in ${multiData.baseAccountName}
+                           and Max Award Count Per Day is ${multiData.maxCountPerDay}.`;
+        }
+        else {
+            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountName} based on earning in ${multiData.baseAccountName}.`;
+        }
+        return previewText;
+    }
 }
