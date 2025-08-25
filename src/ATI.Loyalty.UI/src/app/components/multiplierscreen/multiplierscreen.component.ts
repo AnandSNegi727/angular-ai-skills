@@ -279,9 +279,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     if (this.rewardRuleService.isEditOrCopyModeEnable())
       this.editModeProcessInMultiplierForm();
 
-
-    console.log( this.tiercollection.controls)
-
   }
   private addValidationInTierCollection() {
     let tiers = this.getAllTiers()
@@ -452,9 +449,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
               { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
               { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname }
             ]
-            rewardRuleObj.extensions.push({ name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus });
-
-            console.log("rewardRuleObj", rewardRuleObj);
+            rewardRuleObj.extensions.push({ name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus });           
 
             this.saveFinalMultiplier(rewardRuleObj, iscancel, isback);
           });          
@@ -815,20 +810,15 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   showPreviewText() {
     var rewardRuleObj: RewardRule = {} as RewardRule;
 
-    if (this.rewardRuleMultiplierForm.valid) {
-      //if (!this.rewardRuleService.isEditOrCopyModeEnable() && (this.rewardRuleData.reward == undefined || this.rewardRuleData.reward == null)) {
+    if (this.rewardRuleMultiplierForm.valid) {      
       rewardRuleObj = this.rewardRuleData;
       var pointMultiplierData: Reward = {} as Reward;
       pointMultiplierData = this.GetPointMultiplierData();
       pointMultiplierData.rewardType =  EnumRewardType.Multiplier;
       rewardRuleObj.reward = pointMultiplierData
 
-      console.log(pointMultiplierData.multiPlierReward);
-
-      this.multiplierplaintext = this.rewardruleHelper.getMultiplierPreviewText(pointMultiplierData.multiPlierReward);
-
-      //this.saveFinalMultiplier(rewardRuleObj, iscancel, isback);
-      //}
+      this.multiplierplaintext = this.rewardruleHelper.getMultiplierPreviewText(pointMultiplierData.multiPlierReward);    
+      
     }
     else {
       this.rewardRuleMultiplierForm.markAllAsTouched();
