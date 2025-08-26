@@ -202,12 +202,14 @@ export class BucketearningComponent {
   }
   ngOnInit() {     
     if (this.rewardRuleChangeBucketEarningData != undefined && this.rewardRuleChangeBucketEarningData != null) {
-      this.Initialize();
+      const ratingTypeId: any = this.rewardRuleData.criteria.ruleCriterias
+        .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
+        ?.split('=')[1]
+        ?.trim();
+      this.Initialize(ratingTypeId);
     }
 
-    if(this.rewardRuleService.isEditOrCopyModeEnable())
-    {
-     // this.Initialize(9)//TODO
+    if (this.rewardRuleService.isEditOrCopyModeEnable()) {
       this.editModeProcessInBucketEarningForm();
     }
 
@@ -681,10 +683,8 @@ export class BucketearningComponent {
       else if (valid == true) {
         this.showLoader = true;
         var rewardRuleObj: RewardRule = {} as RewardRule;
-        if (!this.rewardRuleService.isEditOrCopyModeEnable() && (this.rewardRuleData.reward == undefined || this.rewardRuleData.reward == null)) {          
-
+        if (!this.rewardRuleService.isEditOrCopyModeEnable() && (this.rewardRuleData.reward == undefined || this.rewardRuleData.reward == null)) {
           rewardRuleObj = this.settingRewardRuleObj(rewardRuleObj, iscancel, isback);
-
           this.saveFinalBucketEarning(rewardRuleObj, iscancel, isback, isStepper);
         }
         else {

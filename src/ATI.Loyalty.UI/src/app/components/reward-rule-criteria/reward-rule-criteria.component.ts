@@ -384,7 +384,7 @@ export class RewardRuleCriteriaComponent {
     }
     else
     {
-       if (this.rewardruleHelper.completedSteps.length > 3 && this.rewardRuleData.reward != null && this.rewardRuleData.reward?.rewardType == EnumRewardType.BucketEarning) {
+       if (this.rewardruleHelper.completedSteps.length > 3 && displayName === RewardRuleConstant.REWARDRULERatingType && this.rewardRuleData.reward != null && this.rewardRuleData.reward?.rewardType == EnumRewardType.BucketEarning) {
         const editRatingTypeId: any = this.rewardRuleData.criteria.ruleCriterias
           .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
           ?.split('=')[1]
@@ -1451,27 +1451,28 @@ export class RewardRuleCriteriaComponent {
   }
 
   private resetRatingType() {
-    const editRatingTypeId: any = this.rewardRuleService.isEditOrCopyModeEnable() ? this.editResponseData.criteria.ruleCriterias : this.rewardRuleData.criteria.ruleCriterias
+    const editRatingTypeId: any = this.rewardRuleService.isEditOrCopyModeEnable() ? this.editResponseData.criteria.ruleCriterias : this.rewardRuleData.criteria?.ruleCriterias
       .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
       ?.split('=')[1]
       ?.trim();
 
-    if (this.rewardruleHelper.completedSteps.length < 4) {
-      if(this.isBackRoute || this.isStepperClick)
-      {
+    if (editRatingTypeId != undefined && editRatingTypeId != null) {
+      if (this.rewardruleHelper.completedSteps.length < 4) {
+        if (this.isBackRoute || this.isStepperClick) {
           this.rewardruleHelper.completedSteps.push(3);
           this.rewardruleHelper.completedSteps.push(4);
+        }
       }
-    }
-    else {
-      const allCategoryDetails = this.ControlsResult.flatMap(item => item.categoryDetails);
-      let ctrlId = allCategoryDetails.filter(x => x.name == '@RatingTypeID')[0];
-      if (ctrlId != undefined && ctrlId.datatype == null && ctrlId.controlType == 'DropDown') {
-        let ctrlName: string = `${ctrlId.name + '_' + ctrlId.controlSortOrder}`;
-        this.categoryForm.get(ctrlName)?.setValue(editRatingTypeId);
-        if (this.rewardruleHelper.completedSteps.length < 4) {
-          this.rewardruleHelper.completedSteps.push(3);
-          this.rewardruleHelper.completedSteps.push(4);
+      else {
+        const allCategoryDetails = this.ControlsResult.flatMap(item => item.categoryDetails);
+        let ctrlId = allCategoryDetails.filter(x => x.name == '@RatingTypeID')[0];
+        if (ctrlId != undefined && ctrlId.datatype == null && ctrlId.controlType == 'DropDown') {
+          let ctrlName: string = `${ctrlId.name + '_' + ctrlId.controlSortOrder}`;
+          this.categoryForm.get(ctrlName)?.setValue(editRatingTypeId);
+          if (this.rewardruleHelper.completedSteps.length < 4) {
+            this.rewardruleHelper.completedSteps.push(3);
+            this.rewardruleHelper.completedSteps.push(4);
+          }
         }
       }
     }
