@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ISearchBarConfig } from '@aristocrat/components/atoms/search-bar';
@@ -367,17 +367,31 @@ export class RewardRuleCriteriaComponent {
   }
 
   onOperatorChange(displayName: string, selectedValue: any): void {
+
     if (this.rewardRuleService.isEditOrCopyModeEnable()
       && displayName === RewardRuleConstant.REWARDRULERatingType && selectedValue.data != ''
-      && this.editResponseData.criteria != undefined && this.editResponseData.criteria != null) {
-      if (this.rewardruleHelper.completedSteps.length > 0) {
+      && this.editResponseData.criteria != undefined && this.editResponseData.criteria != null) 
+    {
+      if (this.rewardruleHelper.completedSteps.length > 3 && this.editResponseData.reward != null && this.editResponseData.reward?.rewardType == EnumRewardType.BucketEarning) {
         const editRatingTypeId: any = this.editResponseData.criteria.ruleCriterias
           .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
           ?.split('=')[1]
           ?.trim();
         if (editRatingTypeId != Number(selectedValue.data.value) && this.rewardruleHelper.completedSteps.length >= 4) {
           (document.querySelector('#criteria-back-RatingType-modal button') as HTMLElement).click();
-        }      
+        }
+      }
+    }
+    else
+    {
+       if (this.rewardruleHelper.completedSteps.length > 3 && this.rewardRuleData.reward != null && this.rewardRuleData.reward?.rewardType == EnumRewardType.BucketEarning) {
+        const editRatingTypeId: any = this.rewardRuleData.criteria.ruleCriterias
+          .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
+          ?.split('=')[1]
+          ?.trim();
+        if (editRatingTypeId != Number(selectedValue.data.value) && this.rewardruleHelper.completedSteps.length >= 4) {
+          (document.querySelector('#criteria-back-RatingType-modal button') as HTMLElement).click();
+        }
       }
     }
 
@@ -1201,8 +1215,6 @@ export class RewardRuleCriteriaComponent {
         this.isBackRoute=false;
         break;
       case '':
-        if (this.rewardruleHelper.completedSteps.length < 4)
-          this.resetRatingType();
         this.isBackRoute = false;
         this.isStepperClick = undefined;       
         this.savedAfterPopup.emit({ saved: false });
@@ -1429,8 +1441,8 @@ export class RewardRuleCriteriaComponent {
         this.rewardruleHelper.completedSteps.splice(3, 2);
         break;
       case 'No':
+      case '':
         this.resetRatingType();
-
         break;
       default:
 
@@ -1439,7 +1451,7 @@ export class RewardRuleCriteriaComponent {
   }
 
   private resetRatingType() {
-    const editRatingTypeId: any = this.editResponseData.criteria.ruleCriterias
+    const editRatingTypeId: any = this.rewardRuleService.isEditOrCopyModeEnable() ? this.editResponseData.criteria.ruleCriterias : this.rewardRuleData.criteria.ruleCriterias
       .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
       ?.split('=')[1]
       ?.trim();

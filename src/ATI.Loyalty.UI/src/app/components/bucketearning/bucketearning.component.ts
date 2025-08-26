@@ -928,6 +928,12 @@ export class BucketearningComponent {
     this.excludeConfig.dropdownControl?.markAsUntouched();
     this.variableValueConfig.control?.markAsPristine();
     this.variableValueConfig.control?.markAsUntouched();
+    if (this.isPending) {
+      this.pendingHourConfig.control?.markAsPristine();
+      this.pendingHourConfig.control?.markAsUntouched();
+    }
+    this.reinvestmentRate.control?.markAsPristine();
+    this.reinvestmentRate.control?.markAsUntouched();
   }
 
 
@@ -1019,8 +1025,12 @@ export class BucketearningComponent {
       this.reinvestmentRate.control,
     ];
 
-    if (checks.some(ctrl => ctrl?.dirty || ctrl?.invalid)) return true;
-    if (this.showcustomformula && !this.textareacontent) return true;
+    if (checks.some(ctrl => ctrl?.dirty || ctrl?.invalid)) {
+      return true;
+    }
+    if (this.showcustomformula && !this.textareacontent) {
+      return true;
+    } 
 
     return false;
   }

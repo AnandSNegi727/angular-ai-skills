@@ -224,6 +224,11 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     }
   }
   private async setControlDynamic(tierids: number[] = [], tiercoll: any = '') {
+    await this.setControls(tiercoll, tierids);
+    if (this.rewardRuleService.isEditOrCopyModeEnable())
+      this.editModeProcessInMultiplierForm();
+  }
+  private async setControls(tiercoll: any='', tierids: number[]=[]) {
     let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=MultiplierEarningTimeframe,BucketView`;
     const responsedata = this.externalService.GetAllData(marketingMetaDataUrl);
     const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
@@ -237,31 +242,31 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     let tierDataUrl: string = `${environment.web_propertyeapi_url}propertyinfo/clubranks`;
     const tierDataResponse = this.externalService.GetAllData(tierDataUrl);
     const tierDataResult = await lastValueFrom(tierDataResponse).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
-    let tierResponse = tierDataResult.result.single.filter((X: any) => X.clubActive === true)
+    let tierResponse = tierDataResult.result.single.filter((X: any) => X.clubActive === true);
     this.allActiveTiers = [];
     if (tierResponse != undefined) {
       if (tiercoll != '' && tiercoll.tierMultiplierDefinitionsValue.length > 0) {
         tierResponse.forEach((element: any) => {
-          let d1 = tiercoll.tierMultiplierDefinitionsValue.find((x: any) => x.tierName === element.clubName)
+          let d1 = tiercoll.tierMultiplierDefinitionsValue.find((x: any) => x.tierName === element.clubName);
           if (d1 != undefined) {
-            this.dynamicTierList[element.clubName] = element.clubId
-            this.allActiveTiers.push({ tierName: element.clubName, maxEarning: d1.maxEarning })
+            this.dynamicTierList[element.clubName] = element.clubId;
+            this.allActiveTiers.push({ tierName: element.clubName, maxEarning: d1.maxEarning });
           }
         });
       }
       else if (tierids.length > 0) {
         tierResponse.forEach((element: any) => {
           if (tierids.includes(element.clubId)) {
-            this.dynamicTierList[element.clubName] = element.clubId
-            this.allActiveTiers.push({ tierName: element.clubName, maxEarning: '' })
+            this.dynamicTierList[element.clubName] = element.clubId;
+            this.allActiveTiers.push({ tierName: element.clubName, maxEarning: '' });
           }
         });
       }
       else {
         this.isTierEnabled = false;
         tierResponse.forEach((element: any) => {
-          this.dynamicTierList[element.clubName] = element.clubId
-          this.allActiveTiers.push({ tierName: element.clubName, maxEarning: '' })
+          this.dynamicTierList[element.clubName] = element.clubId;
+          this.allActiveTiers.push({ tierName: element.clubName, maxEarning: '' });
         });
       }
     }
@@ -273,13 +278,11 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       this.tiercollection.push(this.rewaruleMultiplierBuilder.group({
         tierName: element.tierName,
         maxearning: [element.maxEarning]
-      }))
+      }));
     }
     this.addValidationInTierCollection();
-    if (this.rewardRuleService.isEditOrCopyModeEnable())
-      this.editModeProcessInMultiplierForm();
-
   }
+
   private addValidationInTierCollection() {
     let tiers = this.getAllTiers()
     let tiercollectionControlData = this.rewardRuleMultiplierForm.get(RewardRuleConstant.TIERCOLLECTION) as FormArray;
@@ -478,7 +481,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           let backRouteDetails: any = { backCall: isback, rewardData: res?.result?.single[0]?.right, stepperClick: this.isStepperClick ? this.isStepperClick : undefined };
           this.backMultiplier.emit(backRouteDetails);
         }
-
         else
           this.savemultiplier.emit(res?.result?.single[0]?.right);
       },
@@ -555,9 +557,13 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.isBackRoute = true;
     this.isStepperClick=undefined;
     if (this.selectedRadioOption === "1") {
-      this.childComponent.backButtonEarning();
       if (this.childComponent.hasDirtyOrInvalidBucketEarningControls()) {
         this.isBackRoute = true;
+        (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
+      }
+      else {
+        this.backMultiplier.emit({backCall:this.isBackRoute});
+        this.isBackRoute = false;
       }
     }
     else if (this.selectedRadioOption === "3") {
@@ -571,9 +577,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       }
     }
   }
-  public checkDirtyAndConfirmNavigation() {
-    const hasUnsavedChanges = this.hasDirtyOrInvalidMultiplierControls();
-    if ((hasUnsavedChanges || this.rewardRuleMultiplierForm.touched) && this.selectedRadioOption == '3') {
+  public checkDirtyAndConfirmNavigation() {    
+    if (this.selectedRadioOption == '3' && (this.hasDirtyOrInvalidMultiplierControls() || this.rewardRuleMultiplierForm.touched)) {
       (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
       this.isStepperClick=true;
       this.confirmNavigation.emit(false);
@@ -691,35 +696,17 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   onChangeRadioOption() {
     switch (this.selectedRadioOption) {
       case "1":
-        // this.rewardRuleMultiplierForm.reset();
-        // this.rewardRuleMultiplierForm.markAsPristine();
-        // this.rewardRuleMultiplierForm.markAsUntouched();
-        // this.rewardRuleMultiplierForm.updateValueAndValidity();
-        // //console.log(this.allActiveTiers);
-        // //console.log(this.dynamicVariables)
-        //  this.disabletierchlbox = true;
-        //  this.isTierEnabled = false;
-        // // for (let index = 0; index < this.tiercollection.controls.length; index++) {
-        // //   const element = this.tiercollection.controls[index];
-        // //   element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.setValue('');
-        // //   element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.clearValidators();
-        // //   element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.updateValueAndValidity();
-        // //   const existingValidators = element.validator ? [element.validator] : [];
-        // //   element.setValidators([...existingValidators, this.minValueValidatorForTiermaxEarning(RewardRuleConstant.DEFAULTMINVALUE), this.maxValueValidator()])
-        // //   element.updateValueAndValidity();
-        // // }
-        // //this.createFormControls();
-        // this.setControlDynamic();
         break;
       case "2":
         break;
       case "3":
+        this.resetMultiplierForm();
         break;
     }
   }
 
   editResponseData: RewardRule;
-  cancelButtonPopUpLabel:string|undefined=undefined;
+  cancelButtonPopUpLabel:string|undefined=undefined; 
   async editModeProcessInMultiplierForm() {
     try {
       let ruleid:number;
@@ -817,6 +804,11 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       pointMultiplierData.rewardType =  EnumRewardType.Multiplier;
       rewardRuleObj.reward = pointMultiplierData
 
+      let targetDisplayName = this.targetBucketView.list?.find(x => x.value == pointMultiplierData.multiPlierReward?.targetAccountName)?.label;
+      pointMultiplierData.multiPlierReward!.targetAccountDisplayName = targetDisplayName;
+      let baseDisplayName = this.baseBucketViewConfig.list?.find(x => x.value == pointMultiplierData.multiPlierReward?.baseAccountName)?.label;
+      pointMultiplierData.multiPlierReward!.baseAccountDisplayName = baseDisplayName;     
+
       this.multiplierplaintext = this.rewardruleHelper.getMultiplierPreviewText(pointMultiplierData.multiPlierReward);    
       
     }
@@ -831,6 +823,43 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.valueChanges.subscribe((tiermaxEarningValue: any) => {
       this.multiplierplaintext = '';
     });
+  }
+  private resetMultiplierForm() {
+    this.rewardRuleMultiplierForm.reset();
+    this.rewardRuleMultiplierForm.markAsPristine();
+    this.rewardRuleMultiplierForm.markAsUntouched();
+    this.rewardRuleMultiplierForm.updateValueAndValidity();
+    this.isTierEnabled = false;
+    this.disabletierchlbox = true;
+    this.createFormControls();
+    if (this.rewardRuleService.isEditOrCopyModeEnable()) {
+      if (this.editResponseData.reward != undefined && this.editResponseData.reward != null
+        && this.editResponseData.reward.multiPlierReward != null && this.editResponseData.reward.multiPlierReward != undefined) {
+        this.setControls(this.editResponseData.reward.multiPlierReward, []);
+      }
+      else if (this.editResponseData.playerEligibility != null && this.editResponseData.playerEligibility.playerEligibilityCriterias.length > 0) {
+        let myString = this.editResponseData.playerEligibility.playerEligibilityCriterias[RewardRuleConstant.TIERINDEX];
+        const index: number | undefined = myString.indexOf(RewardRuleConstant.TIERFILTERTEXT);
+        if (index != undefined && index > -1) {
+          let getTierFromEligibility = this.getPlayerEligibilityTiers(myString);
+          this.setControls('', getTierFromEligibility);
+        }
+        else {
+          this.setControls();
+        }
+      }
+    }
+    else {
+      let myString = this.rewardRuleData.playerEligibility.playerEligibilityCriterias[RewardRuleConstant.TIERINDEX];
+      const index: number | undefined = myString.indexOf(RewardRuleConstant.TIERFILTERTEXT);
+      if (index != undefined && index > -1) {
+        let getTierFromEligibility = this.getPlayerEligibilityTiers(myString);
+        this.setControls('', getTierFromEligibility);
+      }
+      else {
+        this.setControls();
+      }
+    }
   }
   // #endregion
 }
