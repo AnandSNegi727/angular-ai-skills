@@ -265,25 +265,9 @@ export class SummaryScreenComponent {
         }
 
         this.RewardsData = responseData?.rewards;
-
-        this.periodicAwardText = "";
-        var result = "";
         if (this.RewardsData?.periodicAward != null && this.RewardsData?.periodicAward != undefined) {
           this.periodicAwardData = this.RewardsData?.periodicAward;
-          if (this.periodicAwardData.isBucketEarningFixed) {
-            result = `Player gets <span class='bold-text'>${this.periodicAwardData.amount}</span> dollars of periodic award in
-            <span class='bold-text'>${this.periodicAwardData.accountName}</span> bucket with threshold <span class='bold-text'>${this.periodicAwardData.threshold}</span>`
-          } else {
-            result = `Player gets <span class='bold-text'>${this.periodicAwardData.amount}</span> times periodic award multiplier in
-            <span class='bold-text'>${this.periodicAwardData.accountName}</span> bucket with threshold <span class='bold-text'>${this.periodicAwardData.threshold}</span>`
-          }
-          if (this.periodicAwardData.maxCountPerPeriod > 0) {
-            result += ` and max award count per day is <span class='bold-text'>${this.periodicAwardData.maxCountPerRuleForEachPlayer}</span>`
-          }
-          if (this.periodicAwardData.maxCountPerRuleForEachPlayer > 0) {
-            result += ` and max award count per promotion is <span class='bold-text'>${this.periodicAwardData.maxCountPerPeriod}</span>`
-          }
-          this.periodicAwardText = result + '.';
+          this.periodicAwardText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.periodicAwardData);
         }
         this.showLoader = false;
       },

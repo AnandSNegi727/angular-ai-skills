@@ -35,6 +35,8 @@ export class PeriodicAwardComponent {
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   @Output() savePeriodicAward = new EventEmitter<RewardRule>();
   @Output() backPeriodicAward = new EventEmitter<any>();
+  rewardRuleObj: RewardRule = {} as RewardRule;
+  isShowPreviewText: boolean = false;
   constructor(private rewardRuleService: RewardruleService, private externalService: ExternalService,
     private router: Router, public authService: AuthService, public rewardruleHelper: RewardRuleHelper, private fb: FormBuilder) { }
 
@@ -63,6 +65,21 @@ export class PeriodicAwardComponent {
       this.selectedRadioOption = this.rewardRuleData?.reward?.periodicAward?.isBucketEarningFixed;
       this.getPreviewText();
     }
+    this.maxCountPerPromotionConfig.control?.valueChanges.subscribe(value => {
+      this.previewText = "";
+    });
+    this.maxAwardCountPerDay.control?.valueChanges.subscribe(value => {
+      this.previewText = "";
+    });
+    this.thresholdPointConfig.control?.valueChanges.subscribe(value => {
+      this.previewText = "";
+    });
+    this.amountConfig.control?.valueChanges.subscribe(value => {
+      this.previewText = "";
+    });
+    this.bucketTypeConfig.dropdownControl?.valueChanges.subscribe(value => {
+      this.previewText = "";
+    });
   }
 
   patchPeriodicFormData() {
@@ -118,23 +135,35 @@ export class PeriodicAwardComponent {
     };
   }
 
-  onSubmit(iscancel: boolean, isback: boolean, isStepper: boolean | undefined) {
+  setDataForSave() {
     this.periodicAwardForm.get('isBucketEarningFixed')?.setValue(this.selectedRadioOption)
     if (this.periodicAwardForm.valid) {
-      var rewardRuleObj: RewardRule = {} as RewardRule;
-      rewardRuleObj = this.rewardRuleData;
-      rewardRuleObj.reward = {} as Reward;
+      this.isShowPreviewText = true;
+      this.rewardRuleObj = {} as RewardRule;
+      this.rewardRuleObj = this.rewardRuleData;
+      this.rewardRuleObj.reward = {} as Reward;
       var periodicAwardObj: PeriodicAward = {} as PeriodicAward;
       const { limits, ...rest } = this.periodicAwardForm.value;
       periodicAwardObj = {...periodicAwardObj,...rest,...limits};
-      rewardRuleObj.reward.rewardType = EnumRewardType.PeriodicAward;
-      rewardRuleObj.reward.periodicAward = periodicAwardObj;
-      rewardRuleObj.extensions = [
+      this.rewardRuleObj.reward.rewardType = EnumRewardType.PeriodicAward;
+      this.rewardRuleObj.reward.periodicAward = periodicAwardObj;
+      this.rewardRuleObj.extensions = [
         { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
         { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname }
       ]
+    } else {
+      this.isShowPreviewText = false;
+      this.periodicAwardForm.markAllAsTouched();
+      this.periodicAwardForm.updateValueAndValidity();
+      this.previewText = "";
+    }
+  }
+
+  onSubmit(iscancel: boolean, isback: boolean, isStepper: boolean | undefined) {
+    this.setDataForSave();
+    if (this.rewardRuleObj?.ruleId > 0) {
       let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
-      this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
+      this.rewardRuleService.putRewardRule(urlname, this.rewardRuleObj).pipe(
         catchError((error) => {
           return throwError(() => error);
         })
@@ -165,9 +194,6 @@ export class PeriodicAwardComponent {
           (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();
         }
       });
-    } else {
-      this.periodicAwardForm.markAllAsTouched();
-      this.periodicAwardForm.updateValueAndValidity();
     }
   }
 
@@ -208,34 +234,18 @@ export class PeriodicAwardComponent {
   }
 
   getPreviewText() {
-    var result: string = "";
-    this.previewText = "";
-    if (this.periodicAwardForm.valid) {
-      if (this.selectedRadioOption) {
-        result = `Player gets ${this.periodicAwardForm.get('amount')?.value} dollars of periodic award in
-        ${this.periodicAwardForm.get('accountName')?.value} bucket with threshold ${this.periodicAwardForm.get('threshold')?.value}`
-      } else {
-        result = `Player gets ${this.periodicAwardForm.get('amount')?.value} times periodic award multiplier in
-        ${this.periodicAwardForm.get('accountName')?.value} bucket with threshold ${this.periodicAwardForm.get('threshold')?.value}`
+    this.setDataForSave();
+    if (this.rewardRuleObj?.ruleId > 0 && this.isShowPreviewText) {
+      if (this.rewardRuleObj?.reward?.periodicAward?.accountName != "") {
+        this.rewardRuleObj.reward.periodicAward.accountName = this.bucketTypeList?.find(x => x.value == this.rewardRuleObj?.reward?.periodicAward.accountName)?.label;
+        this.previewText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.rewardRuleObj?.reward?.periodicAward,true);
       }
-      if (this.periodicAwardForm.get('limits')?.get('maxCountPerPeriod')?.value > 0) {
-        result += ` and max award count per day is ${this.periodicAwardForm.get('limits')?.get('maxCountPerRuleForEachPlayer')?.value}`
-      }
-      if (this.periodicAwardForm.get('limits')?.get('maxCountPerRuleForEachPlayer')?.value > 0) {
-        result += ` and max award count per promotion is ${this.periodicAwardForm.get('limits')?.get('maxCountPerPeriod')?.value}`
-      }
-      this.previewText = result + '.';
-    } else {
-      this.periodicAwardForm.markAllAsTouched();
-      this.periodicAwardForm.updateValueAndValidity();
-      this.previewText = "";
     }
   }
 
   setCurrencySymbol(event: any) {
     if (event?.data?.value != "") {
       var filteredObj: any = this.bucketTypeMasterList?.find(x => x.accountName === event?.data?.value);
-      console.log("filteredObj:", filteredObj);
       if (filteredObj?.accountType === "Money") {
         this.amountConfig.prefixText = filteredObj?.currencySymbol;
       } else {
