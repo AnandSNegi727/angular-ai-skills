@@ -39,7 +39,6 @@ export class PeriodicAwardComponent {
     private router: Router, public authService: AuthService, public rewardruleHelper: RewardRuleHelper, private fb: FormBuilder) { }
 
   ngOnInit() {
-    console.log("rewardRuleData:", this.rewardRuleData);
     this.periodicAwardForm = this.fb.group({
       limits: this.fb.group(
         {
