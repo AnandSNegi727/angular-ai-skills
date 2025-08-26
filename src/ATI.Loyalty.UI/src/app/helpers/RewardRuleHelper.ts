@@ -411,21 +411,21 @@ export class RewardRuleHelper {
     .join(', '); // Join back with comma and space
 }
     getMultiplierPreviewText(multiData: MultiPlierReward): string {
-        let previewText: string = 'Earning Value must be greater than or equal to 1';
+        let previewText: string = '';
         if (multiData.maxBaseEarning > 0 && multiData.maxCountPerDay > 0) {
-            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountName} based on earning in ${multiData.baseAccountName},
+            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName},
                            with Max Base Earning of ${multiData.maxBaseEarning} and Max Award Count Per Day is ${multiData.maxCountPerDay}.`;
         }
         else if (multiData.maxBaseEarning > 0 && multiData.maxCountPerDay != 0) {
-            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountName} based on earning in ${multiData.baseAccountName},
+            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName},
                             with Max Base Earning of $${multiData.maxBaseEarning}.`;
         }
         else if (multiData.maxBaseEarning && multiData.maxCountPerDay > 0) {
-            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountName} based on earning in ${multiData.baseAccountName}
+            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName}
                            and Max Award Count Per Day is ${multiData.maxCountPerDay}.`;
         }
         else {
-            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountName} based on earning in ${multiData.baseAccountName}.`;
+            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName}.`;
         }
         return previewText;
     }

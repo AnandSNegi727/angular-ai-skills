@@ -234,6 +234,8 @@ export interface MultiPlierReward {
   targetAccountName: string;
   defineForEachTier: boolean;
   tierMultiplierDefinitionsValue: TierMultiplierDefinitionsValue[];
+  baseAccountDisplayName?:string;
+  targetAccountDisplayName?:string;
 }
 
 export interface TierMultiplierDefinitionsValue {
