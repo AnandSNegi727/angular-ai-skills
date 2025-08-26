@@ -72,7 +72,8 @@ export const RewardRuleConstant = {
   COPY:'Copy',
   RuleUpdateStatus: 'RuleUpdateStatus',
   MULTIPLIER:'Multiplier',
-  BUCKETEARNING:'Bucket Earning',
+  BUCKETEARNING: 'Bucket Earning',
+  PERIODICAWARD: 'Periodic Award',
   TIMEFORMAT:'24',
   REWARDRULEUPDATEDMESSAGE: 'Rule have been updated successfully.',
 }
@@ -80,5 +81,5 @@ export const RewardRuleConstant = {
 export enum EnumRewardType{
   BucketEarning = 'BucketEarning',
   PeriodicAward = 'PeriodicAward',
-  Multiplier = 'Multiplier'  
+  Multiplier = 'Multiplier' 
 }

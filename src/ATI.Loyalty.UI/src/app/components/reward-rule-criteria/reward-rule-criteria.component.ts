@@ -1007,8 +1007,18 @@ export class RewardRuleCriteriaComponent {
           this.editResponseData = {} as RewardRule
           this.editResponseData = getallResponse.result.single;
           this.editResponseData.ruleStatus = rulestatus;
-          if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
-            this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+          if (this.editResponseData.reward != null) {
+            switch (this.editResponseData.reward.rewardType) {
+              case RewardRuleConstant.BUCKETEARNING:
+                this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+                break;
+              case RewardRuleConstant.PERIODICAWARD:
+                this.editResponseData.reward.rewardType = EnumRewardType.PeriodicAward;
+                break;
+              case RewardRuleConstant.MULTIPLIER:
+                this.editResponseData.reward.rewardType = EnumRewardType.Multiplier;
+                break;
+            }
           }
         }
       };
@@ -1306,8 +1316,18 @@ export class RewardRuleCriteriaComponent {
 
         this.editResponseData = getallResponse.result.single;
         this.editResponseData.ruleStatus = rulestatus;
-        if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
-          this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+        if (this.editResponseData.reward != null) {
+          switch (this.editResponseData.reward.rewardType) {
+            case RewardRuleConstant.BUCKETEARNING:
+              this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+              break;
+            case RewardRuleConstant.PERIODICAWARD:
+              this.editResponseData.reward.rewardType = EnumRewardType.PeriodicAward;
+              break;
+            case RewardRuleConstant.MULTIPLIER:
+              this.editResponseData.reward.rewardType = EnumRewardType.Multiplier;
+              break;
+          }
         }
 
         if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType == null) {

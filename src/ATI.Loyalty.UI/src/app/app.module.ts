@@ -80,6 +80,7 @@ import { RewardrulepreviewComponent } from './components/rewardrulepreview/rewar
 import { RewardRuleCriteriaComponent } from './components/reward-rule-criteria/reward-rule-criteria.component';
 import { BucketearningComponent } from './components/bucketearning/bucketearning.component';
 import { SummaryScreenComponent } from './components/summary-screen/summary-screen.component';
+import { PeriodicAwardComponent } from './components/periodic-award/periodic-award.component';
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
 }
@@ -105,7 +106,8 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     RewardrulepreviewComponent,
     RewardRuleCriteriaComponent,
     BucketearningComponent,
-    SummaryScreenComponent
+    SummaryScreenComponent,
+    PeriodicAwardComponent
   ],
   imports: [CommonModule,
     ATPaginationModule,

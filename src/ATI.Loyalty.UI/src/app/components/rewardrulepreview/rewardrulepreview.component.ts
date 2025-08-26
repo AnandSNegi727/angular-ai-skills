@@ -1,5 +1,5 @@
 import { Component, EventEmitter, HostListener, Input, OnInit, Output, SimpleChanges, ViewEncapsulation } from '@angular/core';
-import { BucketEarningReward, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
+import { BucketEarningReward, PeriodicAward, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { catchError, throwError } from 'rxjs';
@@ -53,7 +53,10 @@ export class RewardrulepreviewComponent implements OnInit {
   rewardData:Reward;
   plainTextbucketearning:string|undefined=undefined;
   defaultDraftButtonText: string='Save as Draft'
-  defaultApprovalText: string='Send for Approval';
+  defaultApprovalText: string = 'Send for Approval';
+  RewardsData: Reward = {} as Reward;
+  periodicAwardData: PeriodicAward = {} as PeriodicAward;
+  periodicAwardText: string = "";
   /**
    * Constructor for the RewardrulepreviewComponent.
    * @param router - The Angular Router for navigation.
@@ -420,6 +423,28 @@ export class RewardrulepreviewComponent implements OnInit {
           && this.rewardData.bucketEarningReward != null && this.rewardData.bucketEarningReward.isCustomFormula) {
           this.plainTextbucketearning = this.rewardData.bucketEarningReward.customFormula.trim();
           this.rewardRuleService.setTempData(null);
+        }
+
+        this.RewardsData = responseData?.rewards;
+
+        this.periodicAwardText = "";
+        var result = "";
+        if (this.RewardsData?.periodicAward != null && this.RewardsData?.periodicAward != undefined) {
+          this.periodicAwardData = this.RewardsData?.periodicAward;
+          if (this.periodicAwardData.isBucketEarningFixed) {
+            result = `Player gets <span class='bold-text'>${this.periodicAwardData.amount}</span> dollars of periodic award in
+            <span class='bold-text'>${this.periodicAwardData.accountName}</span> bucket with threshold <span class='bold-text'>${this.periodicAwardData.threshold}</span>`
+          } else {
+            result = `Player gets <span class='bold-text'>${this.periodicAwardData.amount}</span> times periodic award multiplier in
+            <span class='bold-text'>${this.periodicAwardData.accountName}</span> bucket with threshold <span class='bold-text'>${this.periodicAwardData.threshold}</span>`
+          }
+          if (this.periodicAwardData.maxCountPerPeriod > 0) {
+            result += ` and max award count per day is <span class='bold-text'>${this.periodicAwardData.maxCountPerRuleForEachPlayer}</span>`
+          }
+          if (this.periodicAwardData.maxCountPerRuleForEachPlayer > 0) {
+            result += ` and max award count per promotion is <span class='bold-text'>${this.periodicAwardData.maxCountPerPeriod}</span>`
+          }
+          this.periodicAwardText = result + '.';
         }
         this.showLoader = false;
       },

@@ -121,12 +121,21 @@
       </div>
 
       <div class="form-section"
-        *ngIf="plainTextbucketearning!=undefined && plainTextbucketearning!=null">
+           *ngIf="RewardsData.periodicAward != null && RewardsData.periodicAward != undefined">
+        <div class="section-previewtitle">Reward Type</div>
+        <div class="section-previewvalue">{{RewardsData.rewardType}}</div>
+        <div class="section-previewtitle"></div>
+        <div class="section-previewvaluemultiplier" [innerHTML]="periodicAwardText">
+        </div>
+      </div>
+
+      <div class="form-section"
+           *ngIf="plainTextbucketearning!=undefined && plainTextbucketearning!=null">
         <div class="section-previewtitle">Reward Type</div>
         <div class="section-previewvalue">Bucket Earning</div>
         <div class="section-previewtitle"></div>
-       <div class="section-previewvaluemultiplier" [innerHTML]="plainTextbucketearning">               
-      </div>       
+        <div class="section-previewvaluemultiplier" [innerHTML]="plainTextbucketearning">
+        </div>
       </div>
 
       <div class="form-section"

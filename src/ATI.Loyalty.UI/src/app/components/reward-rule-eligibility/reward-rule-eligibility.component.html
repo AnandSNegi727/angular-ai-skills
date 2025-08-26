@@ -104,7 +104,7 @@
                   <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && !hasDateInvalidError(group) && eligibilityForm.errors?.['dateOrderInvalid_' + group.displayName]">
                     From date should be less than to date.
                   </div>
-                  <div class="error-msg" style="margin-left:14px;" *ngIf="group.displayName != tripCountDisplayName && !isGroupInvalid(group) && !hasDateInvalidError(group) && eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName]">
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="group.displayName != tripCountDisplayName && !hasMinValueError(group) && !isGroupInvalid(group) && !hasDateInvalidError(group) && eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName]">
                     Minimum value must be less than maximum value.
                   </div>
                   <div class="error-msg" style="margin-left:14px;" *ngIf="!isGroupInvalid(group) && hasMinValueError(group)">

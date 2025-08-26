@@ -205,7 +205,17 @@ export interface Criteria {
 export interface Reward {
   bucketEarningReward: BucketEarningReward;
   multiPlierReward: MultiPlierReward;
+  periodicAward: PeriodicAward;
   rewardType:string;
+}
+
+export interface PeriodicAward {
+  accountName: string;
+  isBucketEarningFixed: boolean;
+  amount: number;
+  threshold: number;
+  maxCountPerRuleForEachPlayer: number;
+  maxCountPerPeriod: number;
 }
 
 export interface BucketEarningReward {
