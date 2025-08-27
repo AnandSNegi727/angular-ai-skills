@@ -531,6 +531,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           )
         }
         if (this.selectedRadioOption == '2') {
+          this.periodicAwardChildComponent.patchPeriodicFormData();
           this.backMultiplier.emit({ backCall: this.isBackRoute, stepperClick: this.isStepperClick });
           this.isBackRoute = false;
           this.isStepperClick = undefined;
