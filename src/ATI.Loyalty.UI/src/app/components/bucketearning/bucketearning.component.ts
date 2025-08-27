@@ -89,7 +89,6 @@ export class BucketearningComponent {
   ngOnChanges(changes: SimpleChanges) {
     if (changes[RewardRuleConstant.REWARDRULECHNAGEDATATEXT]) {
       let rewardRuleChangeData = changes[RewardRuleConstant.REWARDRULECHNAGEDATATEXT]
-
       if (!this.rewardRuleService.isEditOrCopyModeEnable()) {
         if (rewardRuleChangeData.currentValue != undefined && rewardRuleChangeData.currentValue != null &&
           rewardRuleChangeData.currentValue.reward != null &&
@@ -127,8 +126,7 @@ export class BucketearningComponent {
       else if (rewardRuleChangeData.currentValue.criteria != null &&
         rewardRuleChangeData.currentValue.reward != null &&
         (rewardRuleChangeData.currentValue.reward.bucketEarningReward != null)) {
-
-        const editRatingTypeId: any = this.editResponseData.criteria.ruleCriterias
+        const editRatingTypeId: any = this.editResponseData?.criteria.ruleCriterias
           .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
           ?.split('=')[1]
           ?.trim();
@@ -142,14 +140,9 @@ export class BucketearningComponent {
           this.editModeProcessInBucketEarningForm();
         }
       }
-
       else if (rewardRuleChangeData.currentValue.criteria != null &&
         rewardRuleChangeData.currentValue.reward != null &&
-        (rewardRuleChangeData.currentValue.reward.bucketEarningReward == null || rewardRuleChangeData.currentValue.reward.bucketEarningReward == undefined)
-        ) 
-        
-        {
-       
+        (rewardRuleChangeData.currentValue.reward.bucketEarningReward == null || rewardRuleChangeData.currentValue.reward.bucketEarningReward == undefined)) {
         const runAsync = async () => {
           let ruleid: number;
           let ruleDetails: any;
@@ -177,11 +170,8 @@ export class BucketearningComponent {
             this.editResponseData.ruleStatus = rulestatus;
           }
         };
-
         runAsync().then(() => {
-
           if (this.editResponseData.reward.bucketEarningReward == undefined || this.editResponseData.reward.bucketEarningReward == null) {
-
             const ratingTypeId: any = rewardRuleChangeData.currentValue.criteria.ruleCriterias
               .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
               ?.split('=')[1]
@@ -189,18 +179,13 @@ export class BucketearningComponent {
 
             this.Initialize((ratingTypeId == undefined || ratingTypeId == null || ratingTypeId == '') ? 0 : ratingTypeId);
           }
-
         });
 
-        
-
-      }
-
-      
+      }    
       
     }
   }
-  ngOnInit() {     
+  ngOnInit() {
     if (this.rewardRuleChangeBucketEarningData != undefined && this.rewardRuleChangeBucketEarningData != null) {
       const ratingTypeId: any = this.rewardRuleData.criteria.ruleCriterias
         .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
@@ -208,11 +193,9 @@ export class BucketearningComponent {
         ?.trim();
       this.Initialize(ratingTypeId);
     }
-
     if (this.rewardRuleService.isEditOrCopyModeEnable()) {
       this.editModeProcessInBucketEarningForm();
     }
-
   }
   @HostListener('window:resize')
   onResize() { 

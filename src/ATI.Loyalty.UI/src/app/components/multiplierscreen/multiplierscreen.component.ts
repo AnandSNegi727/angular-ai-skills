@@ -687,7 +687,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     return this.rewardRuleMultiplierForm.get(RewardRuleConstant.TIERCOLLECTION) as FormArray
   }
   backBucketEarning(data:any) {
-    this.backMultiplier.emit({backCall:this.isBackRoute,rewardData:data.rewardData,stepperClick:data.stepperClick});
+    this.backMultiplier.emit({backCall:data.backCall,rewardData:data.rewardData,stepperClick:data.stepperClick});
   }
   saveBucketEarning($event: RewardRule) {
     this.savemultiplier.emit($event);
