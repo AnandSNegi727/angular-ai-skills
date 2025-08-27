@@ -2,7 +2,7 @@ import { Component, EventEmitter, HostListener, Input, OnInit, Output, SimpleCha
 import { BucketEarningReward, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
-import { catchError, throwError } from 'rxjs';
+import { catchError, lastValueFrom, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { AuthService } from '@aristocrat/components/auth';
@@ -10,6 +10,7 @@ import { ExternalService } from 'src/app/services/external.service';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-rewardrulepreview',
@@ -88,51 +89,12 @@ export class RewardrulepreviewComponent implements OnInit {
                 this.cancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus);
 
               if (this.editResponseData.reward.rewardType == RewardRuleConstant.BUCKETEARNING) {
-                if (this.editResponseData.reward.bucketEarningReward.accountName != null && this.editResponseData.reward.bucketEarningReward.accountName != undefined) {
-                  if (this.editResponseData.reward.bucketEarningReward.variableName != null && this.editResponseData.reward.bucketEarningReward.variableName != undefined) {
-                    const input = this.editResponseData.reward.bucketEarningReward.variableName;
-                    const output = this.formatTags(input);
-                    this.editResponseData.reward.bucketEarningReward.varibaleDisplayName = output;
-                  }
-
-                  if (this.editResponseData.reward.bucketEarningReward.excluding != null)
-                    this.editResponseData.reward.bucketEarningReward.excludeDisplayNameList = this.formatTags(this.editResponseData.reward.bucketEarningReward.excluding).split(',');
-
-                  let bucketwithCurrencyKeyValues: { [key: string]: [string, string, string] } = {};
-                  let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=BucketView`;
-                  this.externalService.GetAllData(marketingMetaDataUrl).subscribe({
-                    next: (response: any) => {
-                      let getallResponse = response;
-                      if (getallResponse.result.single != undefined) {
-                        getallResponse.result.single.baseBucketViewList.forEach((element: any) => {
-                          bucketwithCurrencyKeyValues[element.bucketViewDisplayName] = [element.accountType, element.currencySymbol, element.accountName];
-                        });
-                      }
-                      if (bucketwithCurrencyKeyValues[this.editResponseData.reward.bucketEarningReward.accountName][0] === RewardRuleConstant.MONEY) {
-                        this.editResponseData.reward.bucketEarningReward.currencySymbol = bucketwithCurrencyKeyValues[this.editResponseData.reward.bucketEarningReward.accountName][1];
-                      }
-                      else {
-                        this.editResponseData.reward.bucketEarningReward.currencySymbol = RewardRuleConstant.POINT
-                      }                   
-
-
-                      this.getRewardRuleStatus(this.editResponseData.ruleName, this.editResponseData.ruleId);
-                      this.getPreviewRewardRuleData(this.editResponseData.ruleId);
-
-                    },
-                    error: (err: any) => {
-                      this.showLoader = false;
-                      if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-                        this.authService.signout();
-                      }
-                    }
-                  });
-                }                
+                this.loadPreviewForBucketEarning();
               }
               else {
-                  this.getRewardRuleStatus(this.editResponseData.ruleName, this.editResponseData.ruleId);
-                  this.getPreviewRewardRuleData(this.editResponseData.ruleId);
-                }
+                this.getRewardRuleStatus(this.editResponseData.ruleName, this.editResponseData.ruleId);
+                this.getPreviewRewardRuleData(this.editResponseData.ruleId);
+              }
 
             }
           },
@@ -150,6 +112,47 @@ export class RewardrulepreviewComponent implements OnInit {
     }
   }  
   
+  private loadPreviewForBucketEarning() {
+    if (this.editResponseData.reward.bucketEarningReward.accountName != null && this.editResponseData.reward.bucketEarningReward.accountName != undefined) {
+      if (this.editResponseData.reward.bucketEarningReward.variableName != null && this.editResponseData.reward.bucketEarningReward.variableName != undefined) {
+        const input = this.editResponseData.reward.bucketEarningReward.variableName;
+        const output = this.formatTags(input);
+        this.editResponseData.reward.bucketEarningReward.varibaleDisplayName = output;
+      }
+
+      if (this.editResponseData.reward.bucketEarningReward.excluding != null)
+        this.editResponseData.reward.bucketEarningReward.excludeDisplayNameList = this.formatTags(this.editResponseData.reward.bucketEarningReward.excluding).split(',');
+
+      let bucketwithCurrencyKeyValues: { [key: string]: [string, string, string]; } = {};
+      let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=BucketView`;
+      this.externalService.GetAllData(marketingMetaDataUrl).subscribe({
+        next: (response: any) => {
+          let getallResponse = response;
+          if (getallResponse.result.single != undefined) {
+            getallResponse.result.single.baseBucketViewList.forEach((element: any) => {
+              bucketwithCurrencyKeyValues[element.bucketViewDisplayName] = [element.accountType, element.currencySymbol, element.accountName];
+            });
+          }
+          if (bucketwithCurrencyKeyValues[this.editResponseData.reward.bucketEarningReward.accountName][0] === RewardRuleConstant.MONEY) {
+            this.editResponseData.reward.bucketEarningReward.currencySymbol = bucketwithCurrencyKeyValues[this.editResponseData.reward.bucketEarningReward.accountName][1];
+          }
+          else {
+            this.editResponseData.reward.bucketEarningReward.currencySymbol = RewardRuleConstant.POINT;
+          }
+          this.getRewardRuleStatus(this.editResponseData.ruleName, this.editResponseData.ruleId);
+          this.getPreviewRewardRuleData(this.editResponseData.ruleId);
+
+        },
+        error: (err: any) => {
+          this.showLoader = false;
+          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+            this.authService.signout();
+          }
+        }
+      });
+    }
+  }
+
   formatTag(tag: string): string {
     // Remove '@' if it exists
     const cleaned = tag.replace(/^@/, '');
@@ -202,9 +205,19 @@ export class RewardrulepreviewComponent implements OnInit {
         this.rewardRuleData.reward.multiPlierReward != undefined &&
         this.rewardRuleData.reward.multiPlierReward != null &&
         this.rewardRuleData.ruleId != undefined) {
-        this.getRewardRuleStatus();
-        this.getPreviewRewardRuleData();        
-        this.rewardData=this.rewardRuleData.reward;
+
+        if (this.rewardRuleService.isEditOrCopyModeEnable()) {
+          this.refreshEditResponse().then(() => {
+            this.getRewardRuleStatus();
+            this.getPreviewRewardRuleData();
+            this.rewardData = this.rewardRuleData.reward;
+          })
+        }
+        else {
+          this.getRewardRuleStatus();
+          this.getPreviewRewardRuleData();
+          this.rewardData = this.rewardRuleData.reward;
+        }
       }
       else if(this.rewardRuleData != undefined && this.rewardRuleData.reward != undefined &&
         this.rewardRuleData.reward != null &&
@@ -212,16 +225,35 @@ export class RewardrulepreviewComponent implements OnInit {
         this.rewardRuleData.reward.bucketEarningReward != null &&
         this.rewardRuleData.ruleId != undefined)
       {
-        this.rewardData=this.rewardRuleData.reward;
-        this.getRewardRuleStatus();
-        this.getPreviewRewardRuleData();        
+        if (this.rewardRuleService.isEditOrCopyModeEnable()) {
+          this.refreshEditResponse().then(() => {
+            this.rewardData = this.rewardRuleData.reward;
+            this.getRewardRuleStatus();
+            this.getPreviewRewardRuleData();
+          })
+        }
+        else {
+          this.rewardData = this.rewardRuleData.reward;
+          this.getRewardRuleStatus();
+          this.getPreviewRewardRuleData();
+        }     
       }
       else if (this.rewardRuleData != undefined && this.rewardRuleData != null &&
         ((this.rewardRuleData.playerEligibility != null && this.rewardRuleData.playerEligibility != undefined)
           || (this.rewardRuleData.criteria != null && this.rewardRuleData.criteria != undefined))) {
-        this.rewardData = this.rewardRuleData.reward;
-        this.getRewardRuleStatus();
-        this.getPreviewRewardRuleData();
+
+        if (this.rewardRuleService.isEditOrCopyModeEnable()) {
+          this.refreshEditResponse().then(() => {
+            this.rewardData = this.rewardRuleData.reward;
+            this.getRewardRuleStatus();
+            this.getPreviewRewardRuleData();
+          })
+        }
+        else {
+          this.rewardData = this.rewardRuleData.reward;
+          this.getRewardRuleStatus();
+          this.getPreviewRewardRuleData();
+        }
       }
     }
   }  
@@ -601,5 +633,42 @@ export class RewardrulepreviewComponent implements OnInit {
         break;
     }
     return d1;
+  }
+
+  async refreshEditResponse() {
+    const runAsync = async () => {
+      let ruleid: number;
+      let ruleDetails: any;
+      let rulestatus: string;
+
+      if (this.rewardRuleData != undefined && this.rewardRuleData != null && !this.rewardRuleService.isEditOrCopyModeEnable()) {
+        ruleid = this.rewardRuleData.ruleId;
+        rulestatus = RewardRuleConstant.DRAFT;
+      }
+      else {
+        ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+        ruleid = ruleDetails.ruleId;
+        rulestatus = ruleDetails.ruleStatus;
+      }
+
+      let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+      const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
+      const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
+        error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
+          this.authService.signout() : null;
+      });
+      if (getallResponse.result.single != undefined) {
+        this.editResponseData = {} as RewardRule
+        this.editResponseData = getallResponse.result.single;
+        this.editResponseData.ruleStatus = rulestatus;
+
+        if (this.editResponseData.reward.rewardType == RewardRuleConstant.BUCKETEARNING) {
+          this.loadPreviewForBucketEarning();
+        }
+        
+      }
+    };
+
+    return runAsync();
   }
 }

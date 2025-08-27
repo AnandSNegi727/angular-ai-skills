@@ -367,32 +367,63 @@ export class RewardRuleCriteriaComponent {
   }
 
   onOperatorChange(displayName: string, selectedValue: any): void {
+    if (displayName === RewardRuleConstant.REWARDRULERatingType) {
+      let ruleid: number | undefined;
+      let ruleDetails: any;
+      let rulestatus: string;
+      const runAsync = async () => {
+        if (this.rewardRuleData != undefined && this.rewardRuleData != null && !this.rewardRuleService.isEditOrCopyModeEnable()) {
+          ruleid = this.rewardRuleData.ruleId;
+          rulestatus = RewardRuleConstant.DRAFT;
+        }
+        else {
+          ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+          ruleid = ruleDetails.ruleId;
+          rulestatus = ruleDetails.ruleStatus;
+        }
 
-    if (this.rewardRuleService.isEditOrCopyModeEnable()
-      && displayName === RewardRuleConstant.REWARDRULERatingType && selectedValue.data != ''
-      && this.editResponseData.criteria != undefined && this.editResponseData.criteria != null) 
-    {
-      if (this.rewardruleHelper.completedSteps.length > 3 && this.editResponseData.reward != null && this.editResponseData.reward?.rewardType == EnumRewardType.BucketEarning) {
-        const editRatingTypeId: any = this.editResponseData.criteria.ruleCriterias
-          .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
-          ?.split('=')[1]
-          ?.trim();
-        if (editRatingTypeId != Number(selectedValue.data.value) && this.rewardruleHelper.completedSteps.length >= 4) {
-          (document.querySelector('#criteria-back-RatingType-modal button') as HTMLElement).click();
+        if (ruleid != undefined && ruleid != null && ruleid > 0) {
+          let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+          const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
+          const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
+            error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
+              this.authService.signout() : null;
+          });
+          if (getallResponse.result.single != undefined) {
+            this.editResponseData = {} as RewardRule
+            this.editResponseData = getallResponse.result.single;
+            this.editResponseData.ruleStatus = rulestatus;
+            if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
+              this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+            }
+          }
         }
-      }
-    }
-    else
-    {
-       if (this.rewardruleHelper.completedSteps.length > 3 && displayName === RewardRuleConstant.REWARDRULERatingType && this.rewardRuleData.reward != null && this.rewardRuleData.reward?.rewardType == EnumRewardType.BucketEarning) {
-        const editRatingTypeId: any = this.rewardRuleData.criteria.ruleCriterias
-          .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
-          ?.split('=')[1]
-          ?.trim();
-        if (editRatingTypeId != Number(selectedValue.data.value) && this.rewardruleHelper.completedSteps.length >= 4) {
-          (document.querySelector('#criteria-back-RatingType-modal button') as HTMLElement).click();
+      };
+      runAsync().then(() => {
+        if (this.rewardRuleService.isEditOrCopyModeEnable() && selectedValue.data != ''
+          && this.editResponseData.criteria != undefined && this.editResponseData.criteria != null) {
+          if (this.rewardruleHelper.completedSteps.length > 3 && this.editResponseData.reward != null && this.editResponseData.reward?.rewardType == EnumRewardType.BucketEarning) {
+            const editRatingTypeId: any = this.editResponseData.criteria.ruleCriterias
+              .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
+              ?.split('=')[1]
+              ?.trim();
+            if (editRatingTypeId != Number(selectedValue.data.value) && this.rewardruleHelper.completedSteps.length >= 4) {
+              (document.querySelector('#criteria-back-RatingType-modal button') as HTMLElement).click();
+            }
+          }
         }
-      }
+        else {
+          if (this.rewardruleHelper.completedSteps.length > 3 && this.rewardRuleData.reward != null && this.rewardRuleData.reward?.rewardType == EnumRewardType.BucketEarning) {
+            const editRatingTypeId: any = this.rewardRuleData.criteria.ruleCriterias
+              .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
+              ?.split('=')[1]
+              ?.trim();
+            if (editRatingTypeId != Number(selectedValue.data.value) && this.rewardruleHelper.completedSteps.length >= 4) {
+              (document.querySelector('#criteria-back-RatingType-modal button') as HTMLElement).click();
+            }
+          }
+        }
+      });
     }
 
     if (this.operatorValues.find(x => x.UniqueID == selectedValue?.data?.value)?.UniqueID) {
@@ -1451,7 +1482,7 @@ export class RewardRuleCriteriaComponent {
   }
 
   private resetRatingType() {
-    const editRatingTypeId: any = this.rewardRuleService.isEditOrCopyModeEnable() ? this.editResponseData.criteria.ruleCriterias : this.rewardRuleData.criteria?.ruleCriterias
+    const editRatingTypeId: any = (this.rewardRuleService.isEditOrCopyModeEnable() ? this.editResponseData.criteria.ruleCriterias : this.rewardRuleData.criteria?.ruleCriterias)
       .find((cond: any) => cond.includes(RewardRuleConstant.RATINGTYPEIDCRITERIATEXT))
       ?.split('=')[1]
       ?.trim();
