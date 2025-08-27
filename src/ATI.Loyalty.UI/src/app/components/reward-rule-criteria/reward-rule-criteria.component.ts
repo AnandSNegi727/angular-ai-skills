@@ -148,7 +148,7 @@ export class RewardRuleCriteriaComponent {
    criteriaRatingTypeChnageModelConfig: IPopUpDialogData = {
    crossIcon: true,
    popupTitleIcon: "at-popup-danger",
-   title: "Save your changes?",
+   title: "Are you sure to change the rating type?",
    body: "Changing the rating type will clear your existing reward mapping. This action cannot be undone. Continue?",
    buttons: [
      {
