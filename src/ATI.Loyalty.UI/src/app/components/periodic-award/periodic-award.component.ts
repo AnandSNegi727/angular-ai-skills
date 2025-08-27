@@ -60,7 +60,7 @@ export class PeriodicAwardComponent {
     this.amountConfig = this.getAmountInputFieldConfig(this.periodicAwardForm.get('amount') as FormControl);
     this.bucketTypeConfig = this.getDropdownConfig(this.periodicAwardForm.get('accountName') as FormControl);
     this.bucketTypeConfig.list = this.bucketTypeList;
-    if (this.rewardRuleData?.ruleId > 0 && this.rewardRuleService.isEditOrCopyModeEnable()) {
+    if (this.rewardRuleData?.ruleId > 0 && this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.PERIODICAWARD && this.rewardRuleService.isEditOrCopyModeEnable()) {
       this.patchPeriodicFormData();
       this.selectedRadioOption = this.rewardRuleData?.reward?.periodicAward?.isBucketEarningFixed;
       this.getPreviewText();
