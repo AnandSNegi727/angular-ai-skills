@@ -719,7 +719,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.savemultiplier.emit($event);
   }
   backPeriodicAward(data: any) {
-    this.backMultiplier.emit({ backCall: this.isBackRoute, rewardData: data.rewardData, stepperClick: data.stepperClick });
+    this.backMultiplier.emit({ backCall: data.backCall, rewardData: data.rewardData, stepperClick: data.stepperClick });
   }
   savePeriodicAward($event: RewardRule) {
     this.savemultiplier.emit($event);
