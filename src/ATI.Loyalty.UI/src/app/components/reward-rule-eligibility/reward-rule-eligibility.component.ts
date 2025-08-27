@@ -923,8 +923,18 @@ export class RewardRuleEligibilityComponent {
           this.editResponseData = {} as RewardRule
           this.editResponseData = getallResponse.result.single;
           this.editResponseData.ruleStatus = rulestatus;
-          if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
-            this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+          if (this.editResponseData.reward != null) {
+            switch (this.editResponseData.reward.rewardType) {
+              case RewardRuleConstant.BUCKETEARNING:
+                this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+                break;
+              case RewardRuleConstant.PERIODICAWARD:
+                this.editResponseData.reward.rewardType = EnumRewardType.PeriodicAward;
+                break;
+              case RewardRuleConstant.MULTIPLIER:
+                this.editResponseData.reward.rewardType = EnumRewardType.Multiplier;
+                break;
+            }
           }
         }
       };
@@ -1177,9 +1187,19 @@ export class RewardRuleEligibilityComponent {
         }
         this.editResponseData = getallResponse.result.single;
         this.editResponseData.ruleStatus = rulestatus;   
-        if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
-          this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
-        }     
+        if (this.editResponseData.reward != null) {
+          switch (this.editResponseData.reward.rewardType) {
+            case RewardRuleConstant.BUCKETEARNING:
+              this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
+              break;
+            case RewardRuleConstant.PERIODICAWARD:
+              this.editResponseData.reward.rewardType = EnumRewardType.PeriodicAward;
+              break;
+            case RewardRuleConstant.MULTIPLIER:
+              this.editResponseData.reward.rewardType = EnumRewardType.Multiplier;
+              break;
+          }
+        }   
         if (this.editResponseData.playerEligibility != undefined && this.editResponseData.playerEligibility != null) {
           let meetCondition: boolean = this.editResponseData.playerEligibility.meetsAllConditions;
           this.selectedRadioOption = meetCondition ? 'AND' : 'OR';

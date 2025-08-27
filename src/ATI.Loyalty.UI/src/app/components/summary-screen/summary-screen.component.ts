@@ -1,5 +1,5 @@
 import { Component, HostListener, Input, ViewEncapsulation } from '@angular/core';
-import { Reward, RewardRule } from '../../models/rewardrule';
+import { PeriodicAward, Reward, RewardRule } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
@@ -48,6 +48,9 @@ export class SummaryScreenComponent {
   meetanyconditionsText: string = 'Meet any of the following conditions';
   bucketEarnigRewardData: Reward;
   plainTextbucketearning: string | undefined = undefined;
+  RewardsData: Reward = {} as Reward;
+  periodicAwardData: PeriodicAward = {} as PeriodicAward;
+  periodicAwardText: string = "";
   /**
    * Constructor for the RewardrulepreviewComponent.
    * @param router - The Angular Router for navigation.
@@ -259,6 +262,12 @@ export class SummaryScreenComponent {
           && this.bucketEarnigRewardData.bucketEarningReward != null && this.bucketEarnigRewardData.bucketEarningReward.isCustomFormula) {
           this.plainTextbucketearning = this.bucketEarnigRewardData.bucketEarningReward.customFormula.trim();
           this.rewardRuleService.setTempData(null);
+        }
+
+        this.RewardsData = responseData?.rewards;
+        if (this.RewardsData?.periodicAward != null && this.RewardsData?.periodicAward != undefined) {
+          this.periodicAwardData = this.RewardsData?.periodicAward;
+          this.periodicAwardText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.periodicAwardData);
         }
         this.showLoader = false;
       },

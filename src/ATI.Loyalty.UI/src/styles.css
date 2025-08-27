@@ -1113,3 +1113,11 @@ app-bucketearning .columncustomformula {
   outline: none !important;
   outline-offset: 0 !important;
 }
+
+#custom-dropdown-field .mat-mdc-form-field-icon-suffix > .mat-icon {
+  padding: 11px 8px 0px 0px !important;
+}
+
+#custom-input-field .at-inputfield .mat-mdc-form-field-text-prefix {
+  padding: 8px 16px !important;
+}

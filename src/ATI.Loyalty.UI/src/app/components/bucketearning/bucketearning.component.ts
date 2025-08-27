@@ -946,7 +946,7 @@ export class BucketearningComponent {
 
       if (getallResponse.result.single != undefined) {
         this.editResponseData = getallResponse.result.single;
-        this.editResponseData.ruleStatus = rulestatus;        
+        this.editResponseData.ruleStatus = rulestatus;
         if (this.editResponseData.reward != null && this.editResponseData.reward.rewardType === RewardRuleConstant.BUCKETEARNING) {
           this.editResponseData.reward.rewardType = EnumRewardType.BucketEarning;
         }

@@ -5,7 +5,7 @@ import { FormControl } from "@angular/forms";
 import { IDropdownConfig } from "@aristocrat/components/atoms/dropdown";
 import { IPaginationConfig } from "@aristocrat/components/molecules/pagination";
 import { ColumnDefinition } from "@aristocrat/components/molecules/customtable";
-import { BucketEarningReward, MultiPlierReward, RewardRule } from "../models/rewardrule";
+import { BucketEarningReward, MultiPlierReward, PeriodicAward, RewardRule } from "../models/rewardrule";
 import { IInputFieldConfig } from "@aristocrat/components/atoms/input-field";
 
 export class RewardRuleHelper {
@@ -428,5 +428,33 @@ export class RewardRuleHelper {
             previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName}.`;
         }
         return previewText;
+  }
+
+  getPreviewTextForPeriodicAward(periodicAwardData: PeriodicAward, onlyForTempPreview: boolean=false): string {
+    var result: string = "";
+
+    var amount: string = onlyForTempPreview ? `${periodicAwardData.amount}` : `<span class="bold-text">${periodicAwardData.amount}</span>`;
+    var accountName: string = onlyForTempPreview ? `${periodicAwardData.accountName}` : `<span class="bold-text">${periodicAwardData.accountName}</span>`;
+    var threshold: string = onlyForTempPreview ? `${periodicAwardData.threshold}` : `<span class="bold-text">${periodicAwardData.threshold}</span>`;
+    var maxCountPerPeriod: string = onlyForTempPreview ? `${periodicAwardData.maxCountPerPeriod}` : `<span class="bold-text">${periodicAwardData.maxCountPerPeriod}</span>`;
+    var maxCountPerRuleForEachPlayer: string = onlyForTempPreview ? `${periodicAwardData.maxCountPerRuleForEachPlayer}` : `<span class="bold-text">${periodicAwardData.maxCountPerRuleForEachPlayer}</span>`;
+
+    if (periodicAwardData.isBucketEarningFixed) {
+      result = `Player gets ${amount} dollars of periodic award in
+        ${accountName} bucket with threshold ${threshold}`
+    } else {
+      result = `Player gets ${amount} times periodic award multiplier in
+        ${accountName} bucket with threshold ${threshold}`
     }
+    if (periodicAwardData.maxCountPerPeriod > 0) {
+      result += ` and max award count per day is ${maxCountPerPeriod}`
+    }
+    if (periodicAwardData.maxCountPerRuleForEachPlayer > 0) {
+      result += ` and max award count per promotion is ${maxCountPerRuleForEachPlayer}`
+    }
+    if (result != "")
+      return result + '.';
+    else
+      return "";
+  }
 }

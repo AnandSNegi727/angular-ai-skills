@@ -15,6 +15,7 @@ import { Router } from '@angular/router';
 import { ExternalService } from '../../services/external.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { BucketearningComponent } from '../bucketearning/bucketearning.component';
+import { PeriodicAwardComponent } from '../periodic-award/periodic-award.component';
 
 @Component({
   selector: 'app-multiplierscreen',
@@ -26,6 +27,8 @@ import { BucketearningComponent } from '../bucketearning/bucketearning.component
 export class MultiplierscreenComponent implements OnInit, OnChanges {
 
   // #region Public & private Members
+  bucketTypeList: any[] | null;
+  bucketTypeMasterList: any[] | null;
   multiplierMaxLength: number = 9;
   customOptions = [{ label: "Bucket Earning", value: "1" }, { label: "Periodic Award", value: "2" }, { label: "Multiplier", value: "3" }];
   selectedRadioOption: string = "1";
@@ -92,6 +95,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   isStepperClick:boolean|undefined=undefined;
   isBackRoute:boolean=false;
   @ViewChild(BucketearningComponent) childComponent!: BucketearningComponent;
+  @ViewChild(PeriodicAwardComponent) periodicAwardChildComponent!: PeriodicAwardComponent;
   multiplierplaintext: string='';
   // #endregion
 
@@ -238,6 +242,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           this.baseBucketViewConfig.list?.push({ label: element.bucketViewDisplayName, value: element.accountName });
         });
       }
+      this.bucketTypeList = this.baseBucketViewConfig.list;
+      this.bucketTypeMasterList = getallResponse.result.single.baseBucketViewList;
     }
     let tierDataUrl: string = `${environment.web_propertyeapi_url}propertyinfo/clubranks`;
     const tierDataResponse = this.externalService.GetAllData(tierDataUrl);
@@ -384,6 +390,9 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     if (this.selectedRadioOption === "1") {
       this.childComponent.submitBucketEarning(iscancel, isback,this.isStepperClick);
     }
+    else if (this.selectedRadioOption === "2") {
+      this.periodicAwardChildComponent.onSubmit(iscancel, isback, this.isStepperClick);
+    }
     else if (this.selectedRadioOption === "3") {
       if (this.rewardRuleMultiplierForm.valid) {
 
@@ -520,7 +529,12 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
             this.isStepperClick=undefined;
           }
           )
-        }       
+        }
+        if (this.selectedRadioOption == '2') {
+          this.backMultiplier.emit({ backCall: this.isBackRoute, stepperClick: this.isStepperClick });
+          this.isBackRoute = false;
+          this.isStepperClick = undefined;
+        }  
         break;
       case 'Save':   
         if (this.rewardRuleMultiplierForm.invalid && this.selectedRadioOption === '3') {
@@ -566,6 +580,12 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         this.isBackRoute = false;
       }
     }
+    else if (this.selectedRadioOption === "2") {
+      this.periodicAwardChildComponent.backFromPeriodicAward();
+      if (this.periodicAwardChildComponent.hasDirtyOrInvalidPeriodicAwardControls()) {
+        this.isBackRoute = true;
+      }
+    }
     else if (this.selectedRadioOption === "3") {
       const hasUnsavedChanges = this.hasDirtyOrInvalidMultiplierControls();
       if (hasUnsavedChanges || this.rewardRuleMultiplierForm.touched) {
@@ -581,6 +601,12 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     if (this.selectedRadioOption == '3' && (this.hasDirtyOrInvalidMultiplierControls() || this.rewardRuleMultiplierForm.touched)) {
       (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
       this.isStepperClick=true;
+      this.confirmNavigation.emit(false);
+      return false
+    }
+    else if (this.selectedRadioOption == '2' && this.periodicAwardChildComponent.hasDirtyOrInvalidPeriodicAwardControls()) {
+      (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
+      this.isStepperClick = true;
       this.confirmNavigation.emit(false);
       return false
     }
@@ -692,6 +718,12 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   saveBucketEarning($event: RewardRule) {
     this.savemultiplier.emit($event);
   }
+  backPeriodicAward(data: any) {
+    this.backMultiplier.emit({ backCall: this.isBackRoute, rewardData: data.rewardData, stepperClick: data.stepperClick });
+  }
+  savePeriodicAward($event: RewardRule) {
+    this.savemultiplier.emit($event);
+  }
 
   onChangeRadioOption() {
     switch (this.selectedRadioOption) {
@@ -738,6 +770,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
         }
         let multiplierReward = this.editResponseData.reward.multiPlierReward;
+        let periodicAward = this.editResponseData.reward.periodicAward;
+        this.rewardRuleData = this.editResponseData;
         if (multiplierReward != null && multiplierReward != undefined) {
           this.selectedRadioOption = "3"
           this.rewardRuleMultiplierForm.get('multiplierpoint')?.setValue(multiplierReward.multiplier)
@@ -784,6 +818,9 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
               }
             }
           }
+        }
+        else if (periodicAward != null && periodicAward != undefined) {
+          this.selectedRadioOption = "2"
         }
         else {
           this.selectedRadioOption = "1"
