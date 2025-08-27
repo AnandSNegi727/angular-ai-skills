@@ -430,9 +430,8 @@ export class RewardRuleHelper {
         return previewText;
   }
 
-  getPreviewTextForPeriodicAward(periodicAwardData: PeriodicAward, onlyForTempPreview: boolean=false): string {
+  getPreviewTextForPeriodicAward(periodicAwardData: PeriodicAward, accountType: string, onlyForTempPreview: boolean=false): string {
     var result: string = "";
-
     var amount: string = onlyForTempPreview ? `${periodicAwardData.amount}` : `<span class="bold-text">${periodicAwardData.amount}</span>`;
     var accountName: string = onlyForTempPreview ? `${periodicAwardData.accountName}` : `<span class="bold-text">${periodicAwardData.accountName}</span>`;
     var threshold: string = onlyForTempPreview ? `${periodicAwardData.threshold}` : `<span class="bold-text">${periodicAwardData.threshold}</span>`;
@@ -440,7 +439,9 @@ export class RewardRuleHelper {
     var maxCountPerRuleForEachPlayer: string = onlyForTempPreview ? `${periodicAwardData.maxCountPerRuleForEachPlayer}` : `<span class="bold-text">${periodicAwardData.maxCountPerRuleForEachPlayer}</span>`;
 
     if (periodicAwardData.isBucketEarningFixed) {
-      result = `Player gets ${amount} dollars of periodic award in
+      var currencyText: string = accountType == 'Money' ? 'dollars' : accountType == 'Numeric' ? '' : '';
+
+      result = `Player gets ${amount} ${currencyText} of periodic award in
         ${accountName} bucket with threshold ${threshold}`
     } else {
       result = `Player gets ${amount} times periodic award multiplier in

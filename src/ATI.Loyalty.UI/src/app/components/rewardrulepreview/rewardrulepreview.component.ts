@@ -58,6 +58,7 @@ export class RewardrulepreviewComponent implements OnInit {
   RewardsData: Reward = {} as Reward;
   periodicAwardData: PeriodicAward = {} as PeriodicAward;
   periodicAwardText: string = "";
+  bucketViewList: any[] = [];
   /**
    * Constructor for the RewardrulepreviewComponent.
    * @param router - The Angular Router for navigation.
@@ -460,7 +461,7 @@ export class RewardrulepreviewComponent implements OnInit {
         this.RewardsData = responseData?.rewards;
         if (this.RewardsData?.periodicAward != null && this.RewardsData?.periodicAward != undefined) {
           this.periodicAwardData = this.RewardsData?.periodicAward;
-          this.periodicAwardText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.periodicAwardData);
+          this.getBucketViewList();
         }
         this.showLoader = false;
       },
@@ -679,5 +680,23 @@ export class RewardrulepreviewComponent implements OnInit {
     };
 
     return runAsync();
+  }
+
+  getBucketViewList() {
+    let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=BucketView`;
+    this.rewardRuleService.GetEnrollmentOtherConfiguration(urlname).subscribe({
+      next: (response: any) => {
+        if (response?.result?.single?.baseBucketViewList?.length > 0) {
+          this.bucketViewList = response.result.single.baseBucketViewList;
+          var accountType = this.bucketViewList.find(x => x.bucketViewDisplayName == this.periodicAwardData.accountName)?.accountType;
+          this.periodicAwardText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.periodicAwardData, accountType);
+        }
+      },
+      error: (err: any) => {
+        if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+          this.authService.signout();
+        }
+      }
+    });
   }
 }

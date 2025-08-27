@@ -238,7 +238,8 @@ export class PeriodicAwardComponent {
     if (this.rewardRuleObj?.ruleId > 0 && this.isShowPreviewText) {
       if (this.rewardRuleObj?.reward?.periodicAward?.accountName != "") {
         this.rewardRuleObj.reward.periodicAward.accountName = this.bucketTypeList?.find(x => x.value == this.rewardRuleObj?.reward?.periodicAward.accountName)?.label;
-        this.previewText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.rewardRuleObj?.reward?.periodicAward,true);
+        var accountType = this.bucketTypeMasterList?.find(x => x.bucketViewDisplayName == this.rewardRuleObj.reward.periodicAward.accountName)?.accountType;
+        this.previewText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.rewardRuleObj?.reward?.periodicAward, accountType, true);
       }
     }
   }
