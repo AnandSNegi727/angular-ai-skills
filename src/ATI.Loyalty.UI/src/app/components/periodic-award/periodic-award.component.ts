@@ -147,6 +147,7 @@ export class PeriodicAwardComponent {
       periodicAwardObj = {...periodicAwardObj,...rest,...limits};
       this.rewardRuleObj.reward.rewardType = EnumRewardType.PeriodicAward;
       this.rewardRuleObj.reward.periodicAward = periodicAwardObj;
+      this.rewardRuleObj.properties = this.rewardRuleObj.properties[0].split(',').map(str => str.trim());
       this.rewardRuleObj.extensions = [
         { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
         { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname }
