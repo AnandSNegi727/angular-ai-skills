@@ -62,8 +62,6 @@ export class PeriodicAwardComponent {
     this.bucketTypeConfig.list = this.bucketTypeList;
     if (this.rewardRuleData?.ruleId > 0 && this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.PERIODICAWARD && this.rewardRuleService.isEditOrCopyModeEnable()) {
       this.patchPeriodicFormData();
-      this.selectedRadioOption = this.rewardRuleData?.reward?.periodicAward?.isBucketEarningFixed;
-      this.getPreviewText();
     }
     this.maxCountPerPromotionConfig.control?.valueChanges.subscribe(value => {
       this.previewText = "";
@@ -83,6 +81,7 @@ export class PeriodicAwardComponent {
   }
 
   patchPeriodicFormData() {
+    this.selectedRadioOption = this.rewardRuleData?.reward?.periodicAward?.isBucketEarningFixed;
     this.periodicAwardForm.patchValue({
       limits: {
         maxCountPerPeriod: this.rewardRuleData?.reward?.periodicAward.maxCountPerPeriod,
