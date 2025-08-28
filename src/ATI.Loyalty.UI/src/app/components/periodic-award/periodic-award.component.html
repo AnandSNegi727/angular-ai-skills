@@ -10,7 +10,7 @@
   <div style="width:18%">
     <label class="form-label control-label">Earning Type</label>
     <div id="custom-radio-button">
-      <at-radio-button class="peridic-radio-btn-gap" [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
+      <at-radio-button class="peridic-radio-btn-gap" [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event;onChangeRadioOption()"></at-radio-button>
     </div>
   </div>
   <div class="small-column">
