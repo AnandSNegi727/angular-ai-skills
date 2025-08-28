@@ -234,11 +234,6 @@ export class PeriodicAwardComponent {
     }
   }
 
-  hasDirtyOrInvalidPeriodicAwardControls(): boolean {
-    if (this.periodicAwardForm.dirty && this.periodicAwardForm.touched) return true;
-    return false;
-  }
-
   cancelFromPeriodicAward() {
     (document.querySelector('#eligibility-cancel-button-modal button') as HTMLElement).click();
   }
@@ -310,5 +305,23 @@ export class PeriodicAwardComponent {
     const labelSet = new Set(fullList.map(item => item.value));
     const hasAnyMatch = labelSet.has(value);
     return hasAnyMatch;
+  }
+
+  hasDirtyOrInvalidPeriodicAwardControls(): boolean {
+    const checks = [
+      this.bucketTypeConfig.dropdownControl,
+      this.amountConfig.control,
+      this.thresholdPointConfig.control,
+      this.maxAwardCountPerDay.control,
+      this.maxCountPerPromotionConfig.control
+    ];
+    if (this.periodicAwardForm.dirty && this.periodicAwardForm.touched) {
+      return true;
+    }
+    if (checks.some(ctrl => ctrl?.dirty || ctrl?.invalid)) {
+      return true;
+    }
+
+    return false;
   }
 }
