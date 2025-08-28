@@ -435,8 +435,8 @@ export class RewardRuleHelper {
     var amount: string = onlyForTempPreview ? `${periodicAwardData.amount}` : `<span class="bold-text">${periodicAwardData.amount}</span>`;
     var accountName: string = onlyForTempPreview ? `${periodicAwardData.accountName}` : `<span class="bold-text">${periodicAwardData.accountName}</span>`;
     var threshold: string = onlyForTempPreview ? `${periodicAwardData.threshold}` : `<span class="bold-text">${periodicAwardData.threshold}</span>`;
-    var maxCountPerPeriod: string = onlyForTempPreview ? `${periodicAwardData.maxCountPerPeriod}` : `<span class="bold-text">${periodicAwardData.maxCountPerPeriod}</span>`;
-    var maxCountPerRuleForEachPlayer: string = onlyForTempPreview ? `${periodicAwardData.maxCountPerRuleForEachPlayer}` : `<span class="bold-text">${periodicAwardData.maxCountPerRuleForEachPlayer}</span>`;
+    var maxAwardCountPerDay: string = onlyForTempPreview ? `${periodicAwardData.maxAwardCountPerDay}` : `<span class="bold-text">${periodicAwardData.maxAwardCountPerDay}</span>`;
+    var maxAwardCountPerPromotion: string = onlyForTempPreview ? `${periodicAwardData.maxAwardCountPerPromotion}` : `<span class="bold-text">${periodicAwardData.maxAwardCountPerPromotion}</span>`;
 
     if (periodicAwardData.isBucketEarningFixed) {
       var currencyText: string = accountType == 'Money' ? 'dollars' : accountType == 'Numeric' ? 'points' : '';
@@ -447,11 +447,11 @@ export class RewardRuleHelper {
       result = `Player gets ${amount} times periodic award multiplier in
         ${accountName} bucket with threshold ${threshold}`
     }
-    if (periodicAwardData.maxCountPerPeriod > 0) {
-      result += ` and max award count per day is ${maxCountPerPeriod}`
+    if (periodicAwardData.maxAwardCountPerDay > 0) {
+      result += ` and max award count per day is ${maxAwardCountPerDay}`
     }
-    if (periodicAwardData.maxCountPerRuleForEachPlayer > 0) {
-      result += ` and max award count per promotion is ${maxCountPerRuleForEachPlayer}`
+    if (periodicAwardData.maxAwardCountPerPromotion > 0) {
+      result += ` and max award count per promotion is ${maxAwardCountPerPromotion}`
     }
     if (result != "")
       return result + '.';

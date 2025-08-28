@@ -44,8 +44,8 @@ export class PeriodicAwardComponent {
     this.periodicAwardForm = this.fb.group({
       limits: this.fb.group(
         {
-          maxCountPerPeriod: [null],
-          maxCountPerRuleForEachPlayer: [null]
+          maxAwardCountPerDay: [null],
+          maxAwardCountPerPromotion: [null]
         },
         { validators: this.maxCountValidator() }
       ),
@@ -54,8 +54,8 @@ export class PeriodicAwardComponent {
       amount: [null, [Validators.required, Validators.min(0)]],
       threshold: [null, Validators.required]
     });
-    this.maxCountPerPromotionConfig = this.getInputFieldConfig(this.periodicAwardForm.get('limits')?.get('maxCountPerRuleForEachPlayer') as FormControl);
-    this.maxAwardCountPerDay = this.getInputFieldConfig(this.periodicAwardForm.get('limits')?.get('maxCountPerPeriod') as FormControl);
+    this.maxCountPerPromotionConfig = this.getInputFieldConfig(this.periodicAwardForm.get('limits')?.get('maxAwardCountPerPromotion') as FormControl);
+    this.maxAwardCountPerDay = this.getInputFieldConfig(this.periodicAwardForm.get('limits')?.get('maxAwardCountPerDay') as FormControl);
     this.thresholdPointConfig = this.getInputFieldConfig(this.periodicAwardForm.get('threshold') as FormControl);
     this.amountConfig = this.getAmountInputFieldConfig(this.periodicAwardForm.get('amount') as FormControl);
     this.bucketTypeConfig = this.getDropdownConfig(this.periodicAwardForm.get('accountName') as FormControl);
@@ -84,8 +84,8 @@ export class PeriodicAwardComponent {
     this.selectedRadioOption = this.rewardRuleData?.reward?.periodicAward?.isBucketEarningFixed;
     this.periodicAwardForm.patchValue({
       limits: {
-        maxCountPerPeriod: this.rewardRuleData?.reward?.periodicAward.maxCountPerPeriod,
-        maxCountPerRuleForEachPlayer: this.rewardRuleData.reward.periodicAward.maxCountPerRuleForEachPlayer,
+        maxAwardCountPerDay: this.rewardRuleData?.reward?.periodicAward.maxAwardCountPerDay,
+        maxAwardCountPerPromotion: this.rewardRuleData.reward.periodicAward.maxAwardCountPerPromotion,
       },
       accountName: this.rewardRuleData.reward.periodicAward.accountName,
       isBucketEarningFixed: this.rewardRuleData.reward.periodicAward.isBucketEarningFixed,
@@ -210,7 +210,7 @@ export class PeriodicAwardComponent {
       this.periodicAwardForm.controls[controlName].setValue(event.target.value, { emitEvent: true });
     }
 
-    if (['maxCountPerPeriod', 'maxCountPerRuleForEachPlayer'].includes(controlName)) {
+    if (['maxAwardCountPerDay', 'maxAwardCountPerPromotion'].includes(controlName)) {
       this.periodicAwardForm.get('limits')?.updateValueAndValidity(); // re-run validator
     }
   }
@@ -256,8 +256,8 @@ export class PeriodicAwardComponent {
   }
   maxCountValidator(): ValidatorFn {
     return (formGroup: AbstractControl): ValidationErrors | null => {
-      const period = formGroup.get('maxCountPerPeriod');
-      const perPlayer = formGroup.get('maxCountPerRuleForEachPlayer');
+      const period = formGroup.get('maxAwardCountPerDay');
+      const perPlayer = formGroup.get('maxAwardCountPerPromotion');
 
       if (!period || !perPlayer) return null;
 
@@ -272,5 +272,31 @@ export class PeriodicAwardComponent {
 
       return null;
     };
+  }
+
+  searchDropdownItems(searchTerm: any, control: any) {
+    const searchText = searchTerm?.data?.trim().toLowerCase() || '';
+    if (searchText != '') {
+      const filteredList = this.bucketTypeList?.filter(item =>
+        item.label.toLowerCase().includes(searchTerm?.data?.toLowerCase())
+      );
+      if (filteredList?.length === 0) {
+        this.bucketTypeConfig.list = filteredList ?? [];
+        this.bucketTypeConfig.list?.push({ label: 'No results found', value: '' });
+      } else {
+        this.bucketTypeConfig.list = filteredList ?? [];
+      }
+      if (!this.validateLabelsAgainstList(control?.value, this.bucketTypeConfig.list ?? [])) {
+        control?.setValue('');
+      }
+    } else {
+      this.bucketTypeConfig.list = this.bucketTypeList;
+    }
+  }
+
+  validateLabelsAgainstList(value: string, fullList: { label: string, value: string }[]): boolean {
+    const labelSet = new Set(fullList.map(item => item.value));
+    const hasAnyMatch = labelSet.has(value);
+    return hasAnyMatch;
   }
 }
