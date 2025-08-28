@@ -34,12 +34,12 @@
   <div class="small-column">
     <label class="form-label">Max Award Count Per Day</label>
     <at-input-field id="custom-input-field" [ngClass]="{'invalid-border': periodicAwardForm.get('limits')?.errors?.['maxCountInvalid'] &&
-             (periodicAwardForm.get('limits')?.get('maxCountPerPeriod')?.touched || periodicAwardForm.get('limits')?.get('maxCountPerRuleForEachPlayer')?.touched)}" (input)="enforcePositiveIntegerRule(maxAwardCountPerDay.control, $event)" [config]="maxAwardCountPerDay"></at-input-field>
+             (periodicAwardForm.get('limits')?.get('maxAwardCountPerDay')?.touched || periodicAwardForm.get('limits')?.get('maxAwardCountPerPromotion')?.touched)}" (input)="enforcePositiveIntegerRule(maxAwardCountPerDay.control, $event)" [config]="maxAwardCountPerDay"></at-input-field>
   </div>
   <div class="small-column">
     <label class="form-label">Max Award Count Per Promotion</label>
     <at-input-field id="custom-input-field" [ngClass]="{'invalid-border': periodicAwardForm.get('limits')?.errors?.['maxCountInvalid'] &&
-             (periodicAwardForm.get('limits')?.get('maxCountPerPeriod')?.touched || periodicAwardForm.get('limits')?.get('maxCountPerRuleForEachPlayer')?.touched)}" (input)="enforcePositiveIntegerRule(maxCountPerPromotionConfig.control, $event)" [config]="maxCountPerPromotionConfig"></at-input-field>
+             (periodicAwardForm.get('limits')?.get('maxAwardCountPerDay')?.touched || periodicAwardForm.get('limits')?.get('maxAwardCountPerPromotion')?.touched)}" (input)="enforcePositiveIntegerRule(maxCountPerPromotionConfig.control, $event)" [config]="maxCountPerPromotionConfig"></at-input-field>
   </div>
   <div class="small-column">
   </div>
@@ -50,7 +50,7 @@
 </div>
 <div style="padding-bottom:20px">
   <div class="error-msg" *ngIf="periodicAwardForm.get('limits')?.errors?.['maxCountInvalid'] &&
-             (periodicAwardForm.get('limits')?.get('maxCountPerPeriod')?.touched || periodicAwardForm.get('limits')?.get('maxCountPerRuleForEachPlayer')?.touched)">
+             (periodicAwardForm.get('limits')?.get('maxAwardCountPerDay')?.touched || periodicAwardForm.get('limits')?.get('maxAwardCountPerPromotion')?.touched)">
     Max Award Count Per Day should be less than Max Award Count Per Promotion
   </div>
 
