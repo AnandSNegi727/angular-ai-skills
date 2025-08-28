@@ -273,4 +273,30 @@ export class PeriodicAwardComponent {
       return null;
     };
   }
+
+  searchDropdownItems(searchTerm: any, control: any) {
+    const searchText = searchTerm?.data?.trim().toLowerCase() || '';
+    if (searchText != '') {
+      const filteredList = this.bucketTypeList?.filter(item =>
+        item.label.toLowerCase().includes(searchTerm?.data?.toLowerCase())
+      );
+      if (filteredList?.length === 0) {
+        this.bucketTypeConfig.list = filteredList ?? [];
+        this.bucketTypeConfig.list?.push({ label: 'No results found', value: '' });
+      } else {
+        this.bucketTypeConfig.list = filteredList ?? [];
+      }
+      if (!this.validateLabelsAgainstList(control?.value, this.bucketTypeConfig.list ?? [])) {
+        control?.setValue('');
+      }
+    } else {
+      this.bucketTypeConfig.list = this.bucketTypeList;
+    }
+  }
+
+  validateLabelsAgainstList(labels: string, fullList: { UniqueID: string, Value: any }[]): boolean {
+    const labelSet = new Set(fullList.map(item => item.UniqueID));
+    const hasAnyMatch = labelSet.has(labels);
+    return hasAnyMatch;
+  }
 }

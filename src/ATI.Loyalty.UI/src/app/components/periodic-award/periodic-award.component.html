@@ -1,7 +1,7 @@
 <div class="periodic-conatiner">
   <div class="small-column">
     <label class="form-label control-label">Bucket Type</label>
-    <at-dropdown id="custom-dropdown-field" (handleEvents)="setCurrencySymbol($event)" [ngClass]="{'invalid-border': periodicAwardForm.get('accountName')?.touched && periodicAwardForm.get('accountName')?.hasError('required')}" [config]="bucketTypeConfig">
+    <at-dropdown id="custom-dropdown-field" (handleDropDownSearchEvent)="searchDropdownItems($event, bucketTypeConfig.dropdownControl)" (handleEvents)="setCurrencySymbol($event)" [ngClass]="{'invalid-border': periodicAwardForm.get('accountName')?.touched && periodicAwardForm.get('accountName')?.hasError('required')}" [config]="bucketTypeConfig">
     </at-dropdown>
     <div class="error-msg" *ngIf="periodicAwardForm.get('accountName')?.touched && periodicAwardForm.get('accountName')?.hasError('required')">
       Bucket Type is required.
