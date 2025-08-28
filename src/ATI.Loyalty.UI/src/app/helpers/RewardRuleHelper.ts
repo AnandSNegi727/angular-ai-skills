@@ -439,7 +439,7 @@ export class RewardRuleHelper {
     var maxCountPerRuleForEachPlayer: string = onlyForTempPreview ? `${periodicAwardData.maxCountPerRuleForEachPlayer}` : `<span class="bold-text">${periodicAwardData.maxCountPerRuleForEachPlayer}</span>`;
 
     if (periodicAwardData.isBucketEarningFixed) {
-      var currencyText: string = accountType == 'Money' ? 'dollars' : accountType == 'Numeric' ? 'Points' : '';
+      var currencyText: string = accountType == 'Money' ? 'dollars' : accountType == 'Numeric' ? 'points' : '';
 
       result = `Player gets ${amount} ${currencyText} of periodic award in
         ${accountName} bucket with threshold ${threshold}`
