@@ -144,6 +144,7 @@ export class PeriodicAwardComponent {
   }
 
   setDataForSave(): boolean {
+    this.periodicAwardForm.get('isBucketEarningFixed')?.setValue(this.selectedRadioOption);
     if (this.periodicAwardForm.valid) {
       this.isShowPreviewText = true;
       this.rewardRuleObj = {} as RewardRule;
@@ -323,5 +324,17 @@ export class PeriodicAwardComponent {
     }
 
     return false;
+  }
+
+  resetPeriodicAwardForm() {
+    this.periodicAwardForm.reset();
+    this.bucketTypeConfig.dropdownControl?.reset();
+    this.amountConfig.control?.reset();
+    this.thresholdPointConfig.control?.reset();
+    this.maxAwardCountPerDay.control?.reset();
+    this.maxCountPerPromotionConfig.control?.reset();
+    this.selectedRadioOption = true;
+    this.previewText = "";
+    this.isShowPreviewText = false;
   }
 }

@@ -531,8 +531,10 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           )
         }
         if (this.selectedRadioOption == '2') {
-          if (this.rewardRuleData?.ruleId > 0 && this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.PERIODICAWARD && this.rewardRuleService.isEditOrCopyModeEnable()) {
-              this.periodicAwardChildComponent.patchPeriodicFormData();
+          if (this.rewardRuleData?.ruleId > 0 && (this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.PERIODICAWARD || this.rewardRuleData?.reward?.rewardType == EnumRewardType.PeriodicAward)) {
+            this.periodicAwardChildComponent.patchPeriodicFormData();
+          } else {
+            this.periodicAwardChildComponent.resetPeriodicAwardForm();
           }
           this.periodicAwardChildComponent.periodicAwardForm.markAsPristine();
           this.periodicAwardChildComponent.periodicAwardForm.markAsUntouched();
