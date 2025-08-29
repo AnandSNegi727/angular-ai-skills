@@ -531,7 +531,12 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           )
         }
         if (this.selectedRadioOption == '2') {
-          this.periodicAwardChildComponent.patchPeriodicFormData();
+          if (this.rewardRuleData?.ruleId > 0 && this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.PERIODICAWARD && this.rewardRuleService.isEditOrCopyModeEnable()) {
+              this.periodicAwardChildComponent.patchPeriodicFormData();
+          }
+          this.periodicAwardChildComponent.periodicAwardForm.markAsPristine();
+          this.periodicAwardChildComponent.periodicAwardForm.markAsUntouched();
+          this.periodicAwardChildComponent.periodicAwardForm.updateValueAndValidity();
           this.backMultiplier.emit({ backCall: this.isBackRoute, stepperClick: this.isStepperClick });
           this.isBackRoute = false;
           this.isStepperClick = undefined;
@@ -582,9 +587,13 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       }
     }
     else if (this.selectedRadioOption === "2") {
-      this.periodicAwardChildComponent.backFromPeriodicAward();
       if (this.periodicAwardChildComponent.hasDirtyOrInvalidPeriodicAwardControls()) {
         this.isBackRoute = true;
+        (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
+      }
+      else {
+        this.backMultiplier.emit({ backCall: this.isBackRoute });
+        this.isBackRoute = false;
       }
     }
     else if (this.selectedRadioOption === "3") {

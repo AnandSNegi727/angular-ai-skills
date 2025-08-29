@@ -78,6 +78,9 @@ export class PeriodicAwardComponent {
     this.bucketTypeConfig.dropdownControl?.valueChanges.subscribe(value => {
       this.previewText = "";
     });
+    this.periodicAwardForm.get('isBucketEarningFixed')?.valueChanges.subscribe(value => {
+      this.previewText = "";
+    });
   }
 
   patchPeriodicFormData() {
@@ -134,8 +137,13 @@ export class PeriodicAwardComponent {
     };
   }
 
-  setDataForSave() {
-    this.periodicAwardForm.get('isBucketEarningFixed')?.setValue(this.selectedRadioOption)
+  onChangeRadioOption() {
+    this.periodicAwardForm.get('isBucketEarningFixed')?.setValue(this.selectedRadioOption);
+    this.periodicAwardForm.get('isBucketEarningFixed')?.markAsTouched();
+    this.periodicAwardForm.get('isBucketEarningFixed')?.markAsDirty();
+  }
+
+  setDataForSave(): boolean {
     if (this.periodicAwardForm.valid) {
       this.isShowPreviewText = true;
       this.rewardRuleObj = {} as RewardRule;
@@ -151,17 +159,19 @@ export class PeriodicAwardComponent {
         { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
         { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname }
       ]
+      return true;
     } else {
       this.isShowPreviewText = false;
       this.periodicAwardForm.markAllAsTouched();
       this.periodicAwardForm.updateValueAndValidity();
       this.previewText = "";
+      return false;
     }
   }
 
   onSubmit(iscancel: boolean, isback: boolean, isStepper: boolean | undefined) {
-    this.setDataForSave();
-    if (this.rewardRuleObj?.ruleId > 0) {
+    var isFormValid:boolean = this.setDataForSave();
+    if (this.rewardRuleObj?.ruleId > 0 && isFormValid) {
       let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
       this.rewardRuleService.putRewardRule(urlname, this.rewardRuleObj).pipe(
         catchError((error) => {
@@ -224,11 +234,6 @@ export class PeriodicAwardComponent {
     }
   }
 
-  hasDirtyOrInvalidPeriodicAwardControls(): boolean {
-    if (this.periodicAwardForm.dirty && this.periodicAwardForm.touched) return true;
-    return false;
-  }
-
   cancelFromPeriodicAward() {
     (document.querySelector('#eligibility-cancel-button-modal button') as HTMLElement).click();
   }
@@ -265,11 +270,13 @@ export class PeriodicAwardComponent {
 
       const val1 = +period.value;
       const val2 = +perPlayer.value;
-
-      if (!isNaN(val1) && !isNaN(val2) && val1 > val2) {
-        return { maxCountInvalid: true };
+      if (!isNaN(val1) && !isNaN(val2)) {
+        if (val1 > 0 && val2 > 0) {
+          if (val1 > val2) {
+            return { maxCountInvalid: true };
+          }
+        }
       }
-
       return null;
     };
   }
@@ -298,5 +305,23 @@ export class PeriodicAwardComponent {
     const labelSet = new Set(fullList.map(item => item.value));
     const hasAnyMatch = labelSet.has(value);
     return hasAnyMatch;
+  }
+
+  hasDirtyOrInvalidPeriodicAwardControls(): boolean {
+    const checks = [
+      this.bucketTypeConfig.dropdownControl,
+      this.amountConfig.control,
+      this.thresholdPointConfig.control,
+      this.maxAwardCountPerDay.control,
+      this.maxCountPerPromotionConfig.control
+    ];
+    if (this.periodicAwardForm.dirty && this.periodicAwardForm.touched) {
+      return true;
+    }
+    if (checks.some(ctrl => ctrl?.dirty || ctrl?.invalid)) {
+      return true;
+    }
+
+    return false;
   }
 }
