@@ -70,6 +70,8 @@ export class BucketearningComponent {
   variableKeyValuesnew: { [key: string]: [string, any[]] } = {};
   reinvestgreaterthanzero: boolean=false;
   isStepperClick:boolean|undefined=undefined;
+  editResponseData: RewardRule;
+
   constructor(private rewardRuleService: RewardruleService, private externalService: ExternalService,
     private router: Router, public authService: AuthService,public rewardruleHelper: RewardRuleHelper) {
       this.setConfig();
@@ -230,8 +232,7 @@ export class BucketearningComponent {
           this.bucketwithCurrencyKeyValues[element.bucketViewDisplayName] = [element.accountType, element.currencySymbol, element.accountName];
         });
       }
-    }
-    
+    }    
 
     let ratingTypeUrl: string = `${environment.web_backendeapi_url}MetaData/GetAllRatingTypes`
     const resultData=this.externalService.GetAllData(ratingTypeUrl);
@@ -343,9 +344,7 @@ export class BucketearningComponent {
         this.varaibleConfig.dropdownControl?.setValidators([Validators.required]);
         if (!editMode)
           this.varaibleConfig?.dropdownControl?.reset();
-        this.varaibleConfig?.dropdownControl?.updateValueAndValidity();
-        
-        this.excludeConfig.dropdownControl?.clearValidators();
+        this.varaibleConfig?.dropdownControl?.updateValueAndValidity();                
         if (!editMode) {
           this.showwxclude = false;
           this.excludeConfig.dropdownControl?.reset();
@@ -390,23 +389,20 @@ export class BucketearningComponent {
             this.excludeConfig.list?.push({ label: element.displayName, value: element.name });
           });
           this.showwxclude = true;
-          this.excludeConfig.dropdownControl?.setValidators([Validators.required]);
           if (!editMode)
             this.excludeConfig.dropdownControl?.reset();
           this.excludeConfig.dropdownControl?.updateValueAndValidity();                
         }
         else {
-          this.showwxclude = false;
-          this.excludeConfig.dropdownControl?.clearValidators();
+          this.showwxclude = false;          
           this.excludeConfig.dropdownControl?.reset();
           this.excludeConfig.dropdownControl?.updateValueAndValidity();
         }
         this.paddingLeft = window.innerWidth > 1300 ? '0px' :this.applyAwardConfig.dropdownControl?.value === 'Multiplied' ? '0px' : this.showvariablevalue && !this.showwxclude?'0px': '17px';   
-        this.previewClickAlignment();
-        
+        this.previewClickAlignment();        
       }
       if (value && value != RewardRuleConstant.TIMEPLAYEDVARIABLE) {
-        this.variableValueConfig.prefixText = RewardRuleConstant.DOLLARPREFIXTEXT;
+        this.variableValueConfig.prefixText = this.getprefixText(RewardRuleConstant.DOLLARPREFIXTEXT);
         if (this.applyAwardConfig?.dropdownControl?.value === RewardRuleConstant.MULTIPLIED) {
           this.showvariablevalue = false;
           this.variableValueConfig.control?.clearValidators();
@@ -425,19 +421,18 @@ export class BucketearningComponent {
         this.variableValueConfig.prefixText = RewardRuleConstant.MINPREFIXTEXT;
         if (this.applyAwardConfig?.dropdownControl?.value == RewardRuleConstant.ONEVERY) {
           this.showvariablevalue = true;
-          this.variableValueConfig.control?.setValidators([Validators.required,this.minValueValidator(0)]);
+          this.variableValueConfig.control?.setValidators([Validators.required, this.minValueValidator(0)]);
           if (!editMode)
             this.variableValueConfig.control?.reset();
           this.variableValueConfig.control?.updateValueAndValidity();
-        }     
-
+        }
         else {
           this.showvariablevalue = false;
           this.variableValueConfig.control?.clearValidators();
           this.variableValueConfig.control?.reset();
           this.variableValueConfig.control?.updateValueAndValidity();
           this.paddingLeft = '0px';
-        }      
+        }
       }
       this.earningplaintext='';      
     });
@@ -470,8 +465,7 @@ export class BucketearningComponent {
       this.bucketTypeConfig.dropdownControl,
       this.valueConfig.control,
       this.applyAwardConfig.dropdownControl,
-      this.varaibleConfig.dropdownControl,
-      this.excludeConfig.dropdownControl,
+      this.varaibleConfig.dropdownControl,      
       this.variableValueConfig.control,
       this.reinvestmentRate.control,
       this.pendingHourConfig.control,
@@ -517,8 +511,7 @@ export class BucketearningComponent {
       this.applyAwardConfig.dropdownControl,
       this.varaibleConfig.dropdownControl,
       this.variableValueConfig.control,
-      this.isPending ? this.pendingHourConfig.control : null,
-      this.showwxclude ? this.excludeConfig.dropdownControl : null,
+      this.isPending ? this.pendingHourConfig.control : null,      
       this.reinvestmentRate.control,
       this.iscustomformula ? this.customFormulaTextConfig.control : null
     ].forEach(ctrl => {
@@ -526,9 +519,9 @@ export class BucketearningComponent {
         valid = false;
         ctrl.markAsTouched();
       }
-    });   
+    });
     if (valid) {
-      this.buildPreviewPlainText();     
+      this.buildPreviewPlainText();
     }
   }
   
@@ -540,13 +533,13 @@ export class BucketearningComponent {
     let ispointBucket: boolean = currencySymbol === RewardRuleConstant.POINT ? true : false;
     let variableDisplayName:string=this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][0];
     let excludeName:any[]=this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][1];  
-    if (this.showwxclude) {
+    if (this.showwxclude && this.excludeConfig.dropdownControl?.value != null && this.excludeConfig.dropdownControl?.value.length > 0) {
       const filterValues = this.excludeConfig.dropdownControl?.value.join(',');
       const filteredItems = excludeName.filter(item => filterValues.includes(item.name));
       excludeName = filteredItems.map(x => x.displayName);
     }
     if (this.applyAwardConfig.dropdownControl?.value === RewardRuleConstant.MULTIPLIED) {
-      if (this.showwxclude) {
+      if (this.showwxclude && this.excludeConfig.dropdownControl?.value != null && this.excludeConfig.dropdownControl?.value.length > 0) {
         this.earningplaintext = `Player earns ${this.rewardruleHelper.getMultipltext(ispointBucket)} in the ${this.bucketTypeConfig.dropdownControl?.value} Bucket equal to 
                                   ${this.valueConfig.control?.value} ${this.rewardruleHelper.GetApplyText(this.applyAwardConfig.dropdownControl?.value)} ${variableDisplayName}, excluding (${this.rewardruleHelper.formatWithAnd(excludeName.join(', '))})                                  
                                   ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at a reinvestment rate of '+this.reinvestmentRate.control?.value+'%'}${this.isPending ? ', ' + this.pendingHourConfig.control?.value + ' hours post rating.' : '.'}`;
@@ -563,10 +556,9 @@ export class BucketearningComponent {
                                         ${this.isInvalid(this.reinvestmentRate.control?.value)?'': 'at a reinvestment rate of '+this.reinvestmentRate.control?.value+'%'}${this.isPending ? ', ' + this.pendingHourConfig.control?.value + ' hours post rating.' : '.'}`;
         }
       }
-
     }
     else {
-      if (this.showwxclude) {
+      if (this.showwxclude && this.excludeConfig.dropdownControl?.value != null && this.excludeConfig.dropdownControl?.value.length > 0) {
         this.earningplaintext = `Player earns ${this.getValueConfigText(this.valueConfig.control?.value)} in ${this.bucketTypeConfig.dropdownControl?.value} bucket on
                                     ${this.rewardruleHelper.GetApplyText(this.applyAwardConfig.dropdownControl?.value)} ${this.variableValueConfig.prefixText}${this.variableValueConfig.control?.value}
                                     of ${ variableDisplayName}, excluding (${this.rewardruleHelper.formatWithAnd(excludeName.join(', '))}) 
@@ -650,10 +642,6 @@ export class BucketearningComponent {
       if (this.isPending && this.pendingHourConfig.control?.invalid) {
         valid = false;
         this.pendingHourConfig.control?.markAsTouched();
-      }
-      if (this.showwxclude && this.excludeConfig.dropdownControl?.invalid) {
-        valid = false;
-        this.excludeConfig.dropdownControl?.markAsTouched();
       }
       if (this.reinvestmentRate.control?.invalid) {
         valid = false;
@@ -742,7 +730,7 @@ export class BucketearningComponent {
     //?.replace(/,/g, '');
     bucketEarningReward.rewardApplicationMethod = this.applyAwardConfig.dropdownControl?.value;
     bucketEarningReward.variableName = this.varaibleConfig.dropdownControl?.value;
-    if (this.showwxclude)
+    if (this.showwxclude && this.excludeConfig.dropdownControl?.value != null && this.excludeConfig.dropdownControl?.value.length > 0)
       bucketEarningReward.excluding = this.excludeConfig.dropdownControl?.value.join(',');
     bucketEarningReward.variableValue = this.variableValueConfig.control?.value;
     bucketEarningReward.reinvestmentRate = this.reinvestmentRate.control?.value;
@@ -754,7 +742,7 @@ export class BucketearningComponent {
       }
       let variableDisplayName: string = this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][0];
       let excludeName: any[] = this.variableKeyValuesnew[this.varaibleConfig.dropdownControl?.value][1];
-      if (this.showwxclude) {
+      if (this.showwxclude && this.excludeConfig.dropdownControl?.value != null && this.excludeConfig.dropdownControl?.value.length > 0) {
         const filterValues = bucketEarningReward.excluding;
         const filteredItems = excludeName.filter(item => filterValues.includes(item.name));
         excludeName = filteredItems.map(x => x.displayName);
@@ -918,9 +906,7 @@ export class BucketearningComponent {
     this.reinvestmentRate.control?.markAsPristine();
     this.reinvestmentRate.control?.markAsUntouched();
   }
-
-
-  editResponseData: RewardRule;
+  
   public async editModeProcessInBucketEarningForm() {
     try {
       let ruleid: number;
@@ -1003,8 +989,7 @@ export class BucketearningComponent {
       this.applyAwardConfig.dropdownControl,
       this.varaibleConfig.dropdownControl,
       this.variableValueConfig.control,
-      this.isPending ? this.pendingHourConfig.control : null,
-      this.showwxclude ? this.excludeConfig.dropdownControl : null,
+      this.isPending ? this.pendingHourConfig.control : null,      
       this.reinvestmentRate.control,
     ];
 

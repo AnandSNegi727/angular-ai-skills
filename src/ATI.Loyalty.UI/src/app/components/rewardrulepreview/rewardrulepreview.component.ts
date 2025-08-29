@@ -122,7 +122,7 @@ export class RewardrulepreviewComponent implements OnInit {
         const input = this.editResponseData.reward.bucketEarningReward.variableName;
         const output = this.formatTags(input);
         this.editResponseData.reward.bucketEarningReward.varibaleDisplayName = output;
-      }
+      }      
 
       if (this.editResponseData.reward.bucketEarningReward.excluding != null)
         this.editResponseData.reward.bucketEarningReward.excludeDisplayNameList = this.formatTags(this.editResponseData.reward.bucketEarningReward.excluding).split(',');
@@ -306,7 +306,6 @@ export class RewardrulepreviewComponent implements OnInit {
         this.meetEligibilityonditionText = '';
         this.meetCriteriaConditionText = ''; 
         this.plainTextbucketearning = undefined;
-
         
         if (this.rewardRuleService.isEditOrCopyModeEnable() && this.rewardRuleData.playerEligibility==undefined) {
           this.rewardData=this.editResponseData.reward;
@@ -336,8 +335,7 @@ export class RewardrulepreviewComponent implements OnInit {
           else {
             this.meetCriteriaConditionText = this.meetanyconditionsText;
           }
-        }
-        
+        }        
 
         this.previewerewardruledata = responseData;
         this.modifiedProperty =  this.actualProperty='';        
@@ -365,7 +363,7 @@ export class RewardrulepreviewComponent implements OnInit {
           this.previewerewardruledata.criterias.forEach((element: any) => {
             if (element.criteriaComponentName === RewardRuleConstant.REWARDRULERatingType) {
               element.criteria.forEach((element1: any) => {
-                this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 1 });            
+                this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 1 });
 
                 let modifiedValue = element1.criteriaValue;
                 if (modifiedValue.length > this.propertylength) {
@@ -445,12 +443,40 @@ export class RewardrulepreviewComponent implements OnInit {
         }
         else if (this.rewardData!=null && this.rewardData!=undefined && this.rewardData.bucketEarningReward!=undefined 
           && this.rewardData.bucketEarningReward!=null  && !this.rewardData.bucketEarningReward.isCustomFormula) {
-           let data=this.rewardRuleService.getTempData(); 
-          let earningData: RewardRule = data!=undefined?data: this.rewardRuleService.isEditOrCopyModeEnable()?this.editResponseData:data;
+           let data=this.rewardRuleService.getTempData();           
           let rewardRuleHelperInstance: RewardRuleHelper = new RewardRuleHelper();
-          let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(earningData);          
-          this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
-          this.rewardRuleService.setTempData(null);
+          let earningData: RewardRule = data != undefined ? data : this.rewardRuleService.isEditOrCopyModeEnable() ? this.editResponseData : data;
+          
+          if (earningData.reward.rewardType == RewardRuleConstant.BUCKETEARNING && earningData.reward.bucketEarningReward.excluding != null && earningData.reward.bucketEarningReward.excluding.length>0) {
+            const runAsync = async () => {
+              let ratingTypeNameFromCriteria = this.criteriaValueKeyValuePair[RewardRuleConstant.REWARDRULERatingType][0]
+              let ratingAttributeUrl: string = `${environment.web_marketingapi_url}rewardrule/ratingattributes/${ratingTypeNameFromCriteria}`
+              const ratingAttributeData = this.externalService.GetAllData(ratingAttributeUrl);
+              const getallResponse: any = await lastValueFrom(ratingAttributeData).catch((error: HttpErrorResponse) => {
+                error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
+                  this.authService.signout() : null;
+              });
+              if (getallResponse.result.single != undefined) {
+                let ratingAttributes = getallResponse.result.single.ratingAttributes;                                  
+                let filterByVaraibleName = ratingAttributes.filter((item: any) => item.name === earningData.reward.bucketEarningReward.variableName);
+                if (filterByVaraibleName != undefined && filterByVaraibleName != null && filterByVaraibleName.length > 0) {
+                  if (earningData.reward.bucketEarningReward.excluding != null)
+                    earningData.reward.bucketEarningReward.excludeDisplayNameList = filterByVaraibleName[0].excludedAttributes.map((x: any) => x.displayName);
+                }                
+              }
+            }
+            runAsync().then(() => {              
+              let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(earningData);
+              this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
+              this.rewardRuleService.setTempData(null);
+            });
+          }
+          else {
+            let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(earningData);
+            this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
+            this.rewardRuleService.setTempData(null);
+          }
+         
         }
         else if (this.rewardData != null && this.rewardData != undefined && this.rewardData.bucketEarningReward != undefined
           && this.rewardData.bucketEarningReward != null && this.rewardData.bucketEarningReward.isCustomFormula) {
@@ -463,7 +489,7 @@ export class RewardrulepreviewComponent implements OnInit {
           this.periodicAwardData = this.RewardsData?.periodicAward;
           this.getBucketViewList();
         }
-        this.showLoader = false;
+        this.showLoader = false;        
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {

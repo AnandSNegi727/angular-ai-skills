@@ -73,16 +73,14 @@
       Variable is required.
     </div>
   </div>
+
   <div class="box" style="max-width: 200px;" *ngIf="showApplyandValue && showvaraibleother && showwxclude">
-    <label class="form-label control-label">Exclude</label>
-    <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border': excludeConfig.dropdownControl?.touched 
-                    && excludeConfig.dropdownControl?.hasError('required')}" [config]="excludeConfig">
+    <label class="form-label">Exclude</label>
+    <at-dropdown id="custom-dropdown-field" [config]="excludeConfig">
     </at-dropdown>
-      <div class="error-msg" style="padding-left: 4px;"
-      *ngIf="excludeConfig.dropdownControl?.touched && excludeConfig.dropdownControl?.hasError('required')">
-      Exclude is required.
-    </div>
   </div>
+
+
   <div class="box" style="max-width: 106px;" *ngIf="showApplyandValue && showvaraibleother && showvariablevalue">
     <label class="form-label control-label">Value</label>
     <at-input-field id="custom-input-field" (handleKey)="validateDecimalInput($event,variableValueConfig.control)"

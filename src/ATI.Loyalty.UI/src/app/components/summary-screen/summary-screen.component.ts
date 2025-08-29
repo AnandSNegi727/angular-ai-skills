@@ -8,6 +8,8 @@ import { ExternalService } from 'src/app/services/external.service';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
+import { lastValueFrom } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-summary-screen',
@@ -232,7 +234,6 @@ export class SummaryScreenComponent {
             next: (response: any) => {
               let getallResponse = response;
               if (getallResponse.result.single != undefined) {
-
                 let bucketView = getallResponse.result.single.baseBucketViewList.filter((x: any) => x.bucketViewDisplayName === this.rewardRuleData.reward.bucketEarningReward.accountName)
 
                 if (bucketView.length > 0) {
@@ -244,10 +245,34 @@ export class SummaryScreenComponent {
                   }
                 }
                 this.rewardRuleData.reward.bucketEarningReward.varibaleDisplayName = this.rewardruleHelper.formatTags(this.rewardRuleData.reward.bucketEarningReward.variableName)
-                if (this.rewardRuleData.reward.bucketEarningReward.excluding != null)
-                  this.rewardRuleData.reward.bucketEarningReward.excludeDisplayNameList = this.rewardruleHelper.formatTags(this.rewardRuleData.reward.bucketEarningReward.excluding).split(',');
-                let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(this.rewardRuleData);
-                this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
+
+                if (this.rewardRuleData.reward.bucketEarningReward.excluding != null) {
+                  const runAsync = async () => {
+                    let ratingTypeNameFromCriteria = this.criteriaValueKeyValuePair[RewardRuleConstant.REWARDRULERatingType][0]
+                    let ratingAttributeUrl: string = `${environment.web_marketingapi_url}rewardrule/ratingattributes/${ratingTypeNameFromCriteria}`
+                    const ratingAttributeData = this.externalService.GetAllData(ratingAttributeUrl);
+                    const getallResponse: any = await lastValueFrom(ratingAttributeData).catch((error: HttpErrorResponse) => {
+                      error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
+                        this.authService.signout() : null;
+                    });
+                    if (getallResponse.result.single != undefined) {
+                      let ratingAttributes = getallResponse.result.single.ratingAttributes;
+                      let filterByVaraibleName = ratingAttributes.filter((item: any) => item.name === this.rewardRuleData.reward.bucketEarningReward.variableName);
+                      if (filterByVaraibleName != undefined && filterByVaraibleName != null && filterByVaraibleName.length > 0) {
+                        if (this.rewardRuleData.reward.bucketEarningReward.excluding != null)
+                          this.rewardRuleData.reward.bucketEarningReward.excludeDisplayNameList = filterByVaraibleName[0].excludedAttributes.map((x: any) => x.displayName);
+                      }
+                    }
+                  }
+                  runAsync().then(() => {
+                    let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(this.rewardRuleData);
+                    this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
+                  });                  
+                }
+                else {
+                  let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(this.rewardRuleData);
+                  this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
+                }
               }
             },
             error: (err: any) => {
