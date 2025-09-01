@@ -788,6 +788,8 @@ export class BucketearningComponent {
         }
         else {
           let earningResponse: any = res?.result?.single[0]?.right;
+          if (this.bucketTypeConfig.dropdownControl?.value != undefined && this.bucketTypeConfig.dropdownControl?.value != null)
+            earningResponse.reward.bucketEarningReward.accountName = this.bucketTypeConfig.dropdownControl?.value;
           this.savebucketearning.emit(earningResponse);
         }
       },
