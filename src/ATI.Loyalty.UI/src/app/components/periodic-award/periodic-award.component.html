@@ -51,7 +51,7 @@
 <div style="padding-bottom:20px">
   <div class="error-msg" *ngIf="periodicAwardForm.get('limits')?.errors?.['maxCountInvalid'] &&
              (periodicAwardForm.get('limits')?.get('maxAwardCountPerDay')?.touched || periodicAwardForm.get('limits')?.get('maxAwardCountPerPromotion')?.touched)">
-    Max Award Count Per Day should be less than Max Award Count Per Promotion
+    Max Award Count Per Day should be less than or equal to Max Award Count Per Promotion
   </div>
 
 </div>
