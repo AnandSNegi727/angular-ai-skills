@@ -259,8 +259,13 @@ export class SummaryScreenComponent {
                       let ratingAttributes = getallResponse.result.single.ratingAttributes;
                       let filterByVaraibleName = ratingAttributes.filter((item: any) => item.name === this.rewardRuleData.reward.bucketEarningReward.variableName);
                       if (filterByVaraibleName != undefined && filterByVaraibleName != null && filterByVaraibleName.length > 0) {
-                        if (this.rewardRuleData.reward.bucketEarningReward.excluding != null)
-                          this.rewardRuleData.reward.bucketEarningReward.excludeDisplayNameList = filterByVaraibleName[0].excludedAttributes.map((x: any) => x.displayName);
+                        if (this.rewardRuleData.reward.bucketEarningReward.excluding != null) {
+                          const excludingList = this.rewardRuleData.reward.bucketEarningReward.excluding.split(',');
+                          const exclusdedis = filterByVaraibleName[0].excludedAttributes
+                            .filter((attr: any) => excludingList.includes(attr.name))
+                            .map((attr: any) => attr.displayName);
+                          this.rewardRuleData.reward.bucketEarningReward.excludeDisplayNameList = exclusdedis;
+                        }
                       }
                     }
                   }

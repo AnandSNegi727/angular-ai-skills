@@ -458,10 +458,15 @@ export class RewardrulepreviewComponent implements OnInit {
               });
               if (getallResponse.result.single != undefined) {
                 let ratingAttributes = getallResponse.result.single.ratingAttributes;                                  
-                let filterByVaraibleName = ratingAttributes.filter((item: any) => item.name === earningData.reward.bucketEarningReward.variableName);
+                let filterByVaraibleName:any = ratingAttributes.filter((item: any) => item.name === earningData.reward.bucketEarningReward.variableName);
                 if (filterByVaraibleName != undefined && filterByVaraibleName != null && filterByVaraibleName.length > 0) {
-                  if (earningData.reward.bucketEarningReward.excluding != null)
-                    earningData.reward.bucketEarningReward.excludeDisplayNameList = filterByVaraibleName[0].excludedAttributes.map((x: any) => x.displayName);
+                  if (earningData.reward.bucketEarningReward.excluding != null) {
+                    const excludingList = earningData.reward.bucketEarningReward.excluding.split(',');
+                    const exclusdedis = filterByVaraibleName[0].excludedAttributes
+                      .filter((attr:any) => excludingList.includes(attr.name))
+                      .map((attr:any) => attr.displayName);
+                    earningData.reward.bucketEarningReward.excludeDisplayNameList = exclusdedis;
+                  }
                 }                
               }
             }
