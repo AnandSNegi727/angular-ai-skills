@@ -237,7 +237,8 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnViewList_Click(object sender, EventArgs e)
         {
-            Response.Redirect($"ManageGroupPatronDetails.aspx{Request.Url.Query}", false);
+            var tabNum = Request.QueryString["tab"];
+            Response.Redirect(string.Format("ManageGroupPatronDetails.aspx?tab={0}", tabNum), false);
         }
 
         protected void ddlPlayerAction_SelectedIndexChanged(object sender, EventArgs e)
