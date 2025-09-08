@@ -179,11 +179,104 @@ namespace ATI.Loyalty.Rewards.DAL
                 cp.GenerateExecutable = false;
                 cp.GenerateInMemory = true;
 
-                var buf = getBufferCode();
+                StringBuilder buf = new StringBuilder(200);
+                buf.Append("\r\nusing System;						");
+                buf.Append("\r\nnamespace Engine					");
+                buf.Append("\r\n{									");
+                buf.Append("\r\n\tpublic class BoolEvaluator");
+                buf.Append("\r\n\t{								");
+                buf.Append("\r\n\t\tpublic bool EvaluateBool()	");
+                buf.Append("\r\n\t\t{							");
+                buf.Append("\r\n\t\t\tif ( " + expression + " ) ");
+                buf.Append("\r\n\t\t\t\t\treturn true;	");
+                buf.Append("\r\n\t\t\telse					");
+                buf.Append("\r\n\t\t\t\t\treturn false;	");
+                buf.Append("\r\n\t\t}							");
+
+                buf.Append("\r\n\t\tpublic  T ValidateFunction<T>()");
+                buf.Append("\r\n\t\twhere T: struct");
+                buf.Append("\r\n\t\t{");
+                buf.Append("\r\n\t\t\treturn new T();");
+                buf.Append("\r\n\t}");
+
+                buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1)");
+                buf.Append("\r\n\t\twhere T: struct");
+                buf.Append("\r\n\t\t{");
+                buf.Append("\r\n\t\t\treturn new T();");
+                buf.Append("\r\n\t}");
+
+                buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2)");
+                buf.Append("\r\n\t\twhere T: struct");
+                buf.Append("\r\n\t\t{");
+                buf.Append("\r\n\t\t\treturn new T();");
+                buf.Append("\r\n\t}");
+
+                buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3)");
+                buf.Append("\r\n\t\twhere T: struct");
+                buf.Append("\r\n\t\t{");
+                buf.Append("\r\n\t\t\treturn new T();");
+                buf.Append("\r\n\t}");
+
+                buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4)");
+                buf.Append("\r\n\t\twhere T: struct");
+                buf.Append("\r\n\t\t{");
+                buf.Append("\r\n\t\t\treturn new T();");
+                buf.Append("\r\n\t}");
+
+                buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4, object para5)");
+                buf.Append("\r\n\t\twhere T: struct");
+                buf.Append("\r\n\t\t{");
+                buf.Append("\r\n\t\t\treturn new T();");
+                buf.Append("\r\n\t}");
+
+                buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4, object para5, object para6)");
+                buf.Append("\r\n\t\twhere T: struct");
+                buf.Append("\r\n\t\t{");
+                buf.Append("\r\n\t\t\treturn new T();");
+                buf.Append("\r\n\t}");
+
+                buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4, object para5, object para6, object para7)");
+                buf.Append("\r\n\t\twhere T: struct");
+                buf.Append("\r\n\t\t{");
+                buf.Append("\r\n\t\t\treturn new T();");
+                buf.Append("\r\n\t}");
+
+                buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4, object para5, object para6, object para7, object para8)");
+                buf.Append("\r\n\t\twhere T: struct");
+                buf.Append("\r\n\t\t{");
+                buf.Append("\r\n\t\t\treturn new T();");
+                buf.Append("\r\n\t}");
+
+                buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4, object para5, object para6, object para7, object para8, object para9)");
+                buf.Append("\r\n\t\twhere T: struct");
+                buf.Append("\r\n\t\t{");
+                buf.Append("\r\n\t\t\treturn new T();");
+                buf.Append("\r\n\t}");
+
+                buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4, object para5, object para6, object para7, object para8, object para9, object para10)");
+                buf.Append("\r\n\t\twhere T: struct");
+                buf.Append("\r\n\t\t{");
+                buf.Append("\r\n\t\t\treturn new T();");
+                buf.Append("\r\n\t}");
+
+                buf.Append("\r\n\t\tpublic string ValidateString(object para1) { return string.Empty; }");
+                buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2) { return string.Empty; }");
+                buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3) { return string.Empty; }");
+                buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4) { return string.Empty; }");
+                buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4, object para5) { return string.Empty; }");
+                buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4, object para5, object para6) { return string.Empty; }");
+                buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4, object para5, object para6, object para7) { return string.Empty; }");
+                buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4, object para5, object para6, object para7, object para8) { return string.Empty; }");
+                buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4, object para5, object para6, object para7, object para8, object para9) { return string.Empty; }");
+                buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4, object para5, object para6, object para7, object para8, object para9, object para10) { return string.Empty; }");
+
+
+                buf.Append("\r\n\t}								");
+                buf.Append("\r\n}\r\n									");
 
                 //log.Debug("Code:\r\n" + buf.ToString());
 
-                CompilerResults cr = comp.CompileAssemblyFromSource(cp, buf);
+                CompilerResults cr = comp.CompileAssemblyFromSource(cp, buf.ToString());
                 foreach (System.CodeDom.Compiler.CompilerError ce in cr.Errors)
                 {
                     if (sError.Length > 0)
@@ -202,7 +295,7 @@ namespace ATI.Loyalty.Rewards.DAL
                     Object o = a.CreateInstance("Engine.BoolEvaluator");
                     Type type = o.GetType();
                     MethodInfo mi = type.GetMethod("EvaluateBool");
-                    bool x = (bool)mi.Invoke(o, new object[] { expression });
+                    bool x = (bool)mi.Invoke(o, null);
 
                 }
                 else
@@ -219,109 +312,6 @@ namespace ATI.Loyalty.Rewards.DAL
                 return new ValidationResult { Error = true, ErrorMessage = ex.Message };
             }
             return new ValidationResult { Error = false, ErrorMessage = "Validation Successful" };
-        }
-
-        private static string getBufferCode()
-        {
-
-            StringBuilder buf = new StringBuilder(200);
-            buf.Append("\r\nusing System;						");
-            buf.Append("\r\nnamespace Engine					");
-            buf.Append("\r\n{									");
-            buf.Append("\r\n\tpublic class BoolEvaluator");
-            buf.Append("\r\n\t{								");
-            buf.Append("\r\n\t\tpublic bool EvaluateBool(string input) ");
-            buf.Append("\r\n\t\t{ ");
-            buf.Append("\r\n\t\t\tbool result; ");
-            buf.Append("\r\n\t\t\tif (bool.TryParse(input, out result)) ");
-            buf.Append("\r\n\t\t\t\treturn result; ");
-            buf.Append("\r\n\t\t\telse ");
-            buf.Append("\r\n\t\t\t\treturn false; ");
-            buf.Append("\r\n\t\t} ");
-
-
-            buf.Append("\r\n\t\tpublic  T ValidateFunction<T>()");
-            buf.Append("\r\n\t\twhere T: struct");
-            buf.Append("\r\n\t\t{");
-            buf.Append("\r\n\t\t\treturn new T();");
-            buf.Append("\r\n\t}");
-
-            buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1)");
-            buf.Append("\r\n\t\twhere T: struct");
-            buf.Append("\r\n\t\t{");
-            buf.Append("\r\n\t\t\treturn new T();");
-            buf.Append("\r\n\t}");
-
-            buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2)");
-            buf.Append("\r\n\t\twhere T: struct");
-            buf.Append("\r\n\t\t{");
-            buf.Append("\r\n\t\t\treturn new T();");
-            buf.Append("\r\n\t}");
-
-            buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3)");
-            buf.Append("\r\n\t\twhere T: struct");
-            buf.Append("\r\n\t\t{");
-            buf.Append("\r\n\t\t\treturn new T();");
-            buf.Append("\r\n\t}");
-
-            buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4)");
-            buf.Append("\r\n\t\twhere T: struct");
-            buf.Append("\r\n\t\t{");
-            buf.Append("\r\n\t\t\treturn new T();");
-            buf.Append("\r\n\t}");
-
-            buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4, object para5)");
-            buf.Append("\r\n\t\twhere T: struct");
-            buf.Append("\r\n\t\t{");
-            buf.Append("\r\n\t\t\treturn new T();");
-            buf.Append("\r\n\t}");
-
-            buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4, object para5, object para6)");
-            buf.Append("\r\n\t\twhere T: struct");
-            buf.Append("\r\n\t\t{");
-            buf.Append("\r\n\t\t\treturn new T();");
-            buf.Append("\r\n\t}");
-
-            buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4, object para5, object para6, object para7)");
-            buf.Append("\r\n\t\twhere T: struct");
-            buf.Append("\r\n\t\t{");
-            buf.Append("\r\n\t\t\treturn new T();");
-            buf.Append("\r\n\t}");
-
-            buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4, object para5, object para6, object para7, object para8)");
-            buf.Append("\r\n\t\twhere T: struct");
-            buf.Append("\r\n\t\t{");
-            buf.Append("\r\n\t\t\treturn new T();");
-            buf.Append("\r\n\t}");
-
-            buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4, object para5, object para6, object para7, object para8, object para9)");
-            buf.Append("\r\n\t\twhere T: struct");
-            buf.Append("\r\n\t\t{");
-            buf.Append("\r\n\t\t\treturn new T();");
-            buf.Append("\r\n\t}");
-
-            buf.Append("\r\n\t\tpublic  T ValidateFunction<T>(object para1, object para2, object para3, object para4, object para5, object para6, object para7, object para8, object para9, object para10)");
-            buf.Append("\r\n\t\twhere T: struct");
-            buf.Append("\r\n\t\t{");
-            buf.Append("\r\n\t\t\treturn new T();");
-            buf.Append("\r\n\t}");
-
-            buf.Append("\r\n\t\tpublic string ValidateString(object para1) { return string.Empty; }");
-            buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2) { return string.Empty; }");
-            buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3) { return string.Empty; }");
-            buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4) { return string.Empty; }");
-            buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4, object para5) { return string.Empty; }");
-            buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4, object para5, object para6) { return string.Empty; }");
-            buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4, object para5, object para6, object para7) { return string.Empty; }");
-            buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4, object para5, object para6, object para7, object para8) { return string.Empty; }");
-            buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4, object para5, object para6, object para7, object para8, object para9) { return string.Empty; }");
-            buf.Append("\r\n\t\tpublic string ValidateString(object para1, object para2, object para3, object para4, object para5, object para6, object para7, object para8, object para9, object para10) { return string.Empty; }");
-
-
-            buf.Append("\r\n\t}								");
-            buf.Append("\r\n}\r\n									");
-            return buf.ToString();
-
         }
 
     }
