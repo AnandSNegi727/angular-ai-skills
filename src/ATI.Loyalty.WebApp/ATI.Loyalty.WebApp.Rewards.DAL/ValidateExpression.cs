@@ -179,7 +179,7 @@ namespace ATI.Loyalty.Rewards.DAL
                 cp.GenerateExecutable = false;
                 cp.GenerateInMemory = true;
 
-                var buf = getBufferCode(expression);
+                var buf = getBufferCode();
 
                 //log.Debug("Code:\r\n" + buf.ToString());
 
@@ -202,7 +202,7 @@ namespace ATI.Loyalty.Rewards.DAL
                     Object o = a.CreateInstance("Engine.BoolEvaluator");
                     Type type = o.GetType();
                     MethodInfo mi = type.GetMethod("EvaluateBool");
-                    bool x = (bool)mi.Invoke(o, null);
+                    bool x = (bool)mi.Invoke(o, new object[] { expression });
 
                 }
                 else
@@ -221,7 +221,7 @@ namespace ATI.Loyalty.Rewards.DAL
             return new ValidationResult { Error = false, ErrorMessage = "Validation Successful" };
         }
 
-        private static string getBufferCode(string expression)
+        private static string getBufferCode()
         {
 
             StringBuilder buf = new StringBuilder(200);
@@ -230,13 +230,15 @@ namespace ATI.Loyalty.Rewards.DAL
             buf.Append("\r\n{									");
             buf.Append("\r\n\tpublic class BoolEvaluator");
             buf.Append("\r\n\t{								");
-            buf.Append("\r\n\t\tpublic bool EvaluateBool()	");
-            buf.Append("\r\n\t\t{							");
-            buf.Append("\r\n\t\t\tif ( " + expression + " ) ");
-            buf.Append("\r\n\t\t\t\t\treturn true;	");
-            buf.Append("\r\n\t\t\telse					");
-            buf.Append("\r\n\t\t\t\t\treturn false;	");
-            buf.Append("\r\n\t\t}							");
+            buf.Append("\r\n\t\tpublic bool EvaluateBool(string input) ");
+            buf.Append("\r\n\t\t{ ");
+            buf.Append("\r\n\t\t\tbool result; ");
+            buf.Append("\r\n\t\t\tif (bool.TryParse(input, out result)) ");
+            buf.Append("\r\n\t\t\t\treturn result; ");
+            buf.Append("\r\n\t\t\telse ");
+            buf.Append("\r\n\t\t\t\treturn false; ");
+            buf.Append("\r\n\t\t} ");
+
 
             buf.Append("\r\n\t\tpublic  T ValidateFunction<T>()");
             buf.Append("\r\n\t\twhere T: struct");
