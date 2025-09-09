@@ -499,8 +499,8 @@ export class RewardruleformComponent implements OnInit {
       this.activationSchedule.controls.forEach(x => {
         if (!x.get('isDisable')?.value) {
           x.get('isActive')?.setValue(true);
-          x.get('startTime')?.setValue("00:00");
-          x.get('endTime')?.setValue("23:59");
+          x.get('startTime')?.setValue("");
+          x.get('endTime')?.setValue("");
           this.setValidatorForActivationStartEndTime(x as FormControl);
           this.updateValueAndValidityForActivationStartEndTime(x as FormControl);
         }
@@ -585,8 +585,6 @@ export class RewardruleformComponent implements OnInit {
 
   setValidatorForActivationStartEndTime(control: FormControl) {
     control?.setValidators([this.timeRangeValidator.bind(this)]);
-    control?.get('startTime')?.setValidators(Validators.required);
-    control?.get('endTime')?.setValidators(Validators.required);
   }
 
   clearValidatorForActivationStartEndTime(control: FormControl) {
@@ -610,8 +608,8 @@ export class RewardruleformComponent implements OnInit {
     }
     if (this.activationSchedule.controls[index].get('isActive')?.value) {
       this.setValidatorForActivationStartEndTime(this.activationSchedule.controls[index] as FormControl);
-      this.activationSchedule.controls[index]?.get('startTime')?.setValue("00:00");
-      this.activationSchedule.controls[index]?.get('endTime')?.setValue("23:59");
+      this.activationSchedule.controls[index]?.get('startTime')?.setValue("");
+      this.activationSchedule.controls[index]?.get('endTime')?.setValue("");
     } else {
       this.clearValidatorForActivationStartEndTime(this.activationSchedule.controls[index] as FormControl);
     }
@@ -653,9 +651,8 @@ export class RewardruleformComponent implements OnInit {
       if (x.get("isActive")?.value) {
         var activationScheduleObj: ActivationSchedule = {} as ActivationSchedule;
         activationScheduleObj.day = x.get("day")?.value;
-        activationScheduleObj.isActive = x.get("isActive")?.value;
         activationScheduleObj.startTime = x.get("startTime")?.value;
-        activationScheduleObj.endTime = x.get("endTime")?.value == "23:59" ? "23:59:59" : x.get("endTime")?.value;;
+        activationScheduleObj.endTime = x.get("endTime")?.value;;
         activationSchedule.push(activationScheduleObj);
       }
     })
@@ -873,10 +870,8 @@ export class RewardruleformComponent implements OnInit {
         if (daysInRange.has(weekdayIndex)) {
           dayGroup.get('isDisable')?.setValue(false);
           dayGroup.get('isActive')?.setValue(true);
-          // dayGroup.get('startTime')?.setValue(isEditMode?dayGroup.get('startTime')?.value: "00:00");
-          // dayGroup.get('endTime')?.setValue(isEditMode?dayGroup.get('endTime')?.value: "23:59");
-           dayGroup.get('startTime')?.setValue(dayGroup.get('startTime')?.value==""?"00:00":dayGroup.get('startTime')?.value);
-           dayGroup.get('endTime')?.setValue(dayGroup.get('endTime')?.value==""?"23:59":dayGroup.get('endTime')?.value);
+           dayGroup.get('startTime')?.setValue(dayGroup.get('startTime')?.value);
+           dayGroup.get('endTime')?.setValue(dayGroup.get('endTime')?.value);
           this.setValidatorForActivationStartEndTime(dayGroup as FormControl);
         } else {
           dayGroup.get('isDisable')?.setValue(true);
@@ -1118,6 +1113,7 @@ export class RewardruleformComponent implements OnInit {
           this.rewardRuleOverviewForm.get('rewardRuleEndTime')?.setValue(endDateAndTime.timePart);
         }
         this.setRewardRuleEndDate({ value: new Date(endDateAndTime.formattedDate) })
+        //------------------set daily scheduling---------------------------
         const activationSchedule = this.activationSchedule;
         this.isAddDayWiseSchedule = false;
         for (let index = 0; index < activationSchedule.controls.length; index++) {
@@ -1125,16 +1121,28 @@ export class RewardruleformComponent implements OnInit {
           let dayvalue: any = element.get('day')?.value;
           let result = this.editResponseData.activationSchedule.filter(x => x.day === dayvalue.toLowerCase())
           if (result != undefined && result.length > 0) {
-            if (element.get('startTime')?.value!='' && element.get('endTime')?.value!='' && 
-                (result[0].startTime.slice(0, 5) != element.get('startTime')?.value || result[0].endTime.slice(0, 5) != element.get('endTime')?.value)) {
+            if (!this.isEmptyValue(result[0].startTime) && !this.isEmptyValue(result[0].endTime)) {
+              element.get('endTime')?.setValue(result[0].endTime.slice(0, 5))
+              element.get('startTime')?.setValue(result[0].startTime.slice(0, 5))
               this.isAddDayWiseSchedule = true;
             }
-            element.get('endTime')?.setValue(result[0].endTime.slice(0, 5))
-            element.get('startTime')?.setValue(result[0].startTime.slice(0, 5))     
           }
           else {
             element.get('isActive')?.setValue(true);
             this.toggleDayActive(index);
+          }
+        }
+        if (this.isAddDayWiseSchedule) {
+          const defaultStart = '00:00';
+          const defaultEnd = '23:59';
+          for (let index = 0; index < activationSchedule.controls.length; index++) {
+            const element = activationSchedule.controls[index];
+            const start = element.get('startTime')?.value;
+            const end = element.get('endTime')?.value;
+            if (!start || !end) {
+              element.get('startTime')?.setValue(defaultStart);
+              element.get('endTime')?.setValue(defaultEnd);
+            }
           }
         }
         if (this.editResponseData.rewardRuleRestrictions != undefined && this.editResponseData.rewardRuleRestrictions != null && this.editResponseData.rewardRuleRestrictions.length > 0) {          

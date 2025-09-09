@@ -15,7 +15,7 @@
   </div>
   <div class="small-column">
     <label class="form-label control-label">Amount</label>
-    <at-input-field id="custom-input-field" [ngClass]="{'invalid-border': periodicAwardForm.get('amount')?.touched && periodicAwardForm.get('amount')?.hasError('required')}" (input)="enforcePositiveIntegerRule(amountConfig.control, $event)" [config]="amountConfig"></at-input-field>
+    <at-input-field id="RewardInputFiledAmount" [ngClass]="{'invalid-border': periodicAwardForm.get('amount')?.touched && periodicAwardForm.get('amount')?.hasError('required')}" (input)="enforcePositiveIntegerRule(amountConfig.control, $event)" [config]="amountConfig"></at-input-field>
     <div class="error-msg" *ngIf="periodicAwardForm.get('amount')?.touched && periodicAwardForm.get('amount')?.hasError('required')">
       Amount is required.
     </div>

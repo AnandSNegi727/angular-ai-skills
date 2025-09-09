@@ -181,7 +181,6 @@ export interface RewardRule {
 
 export interface ActivationSchedule {
   day: string;
-  isActive: boolean;
   startTime: string;
   endTime: string;
 }

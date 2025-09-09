@@ -64,7 +64,7 @@ export class RewardRuleListComponent implements OnInit {
    actionDisabled: false
  }  
   ruleStatusRecordWithPermission: Record<string, any[]> = {
-    'Active': [this.inactiveStatusDetail,this.getAction(RewardRuleConstant.EDITMODE,true),this.getAction(RewardRuleConstant.COPY,false)],
+    'Active': [this.inactiveStatusDetail, this.getAction(RewardRuleConstant.EDITMODE, true), this.copyAction],
     'Awaiting approval': [this.activeStatusDetail, this.inactiveStatusDetail,this.editAction,this.copyAction],
     'Draft': [this.awaitingapprovalStatusDetail, this.inactiveStatusDetail,this.editAction,this.copyAction],
     'Inactive': [this.draftStatusDetail, this.awaitingapprovalStatusDetail,this.editAction,this.copyAction],
