@@ -947,7 +947,9 @@ export class BucketearningComponent {
             if (bucketEarningAward.isCustomFormula) {
               this.iscustomformula = true;
               this.showcustomformula = true;
-              this.textareacontent = bucketEarningAward.customFormula
+              this.textareacontent = bucketEarningAward.customFormula;
+              this.disbledPending = true;
+              this.bucketTypeConfig.dropdownControl?.disable();
             }
             else {
               this.bucketTypeConfig.dropdownControl?.setValue(bucketEarningAward.accountName)

@@ -23,7 +23,7 @@ export class RewardrulepreviewComponent implements OnInit {
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   @Output() savePreviewRewardrule = new EventEmitter<RewardRule>();
   @Output() backPreviewRewardrule = new EventEmitter<any>();
-
+  shouldShowScheduleBlock: boolean = false;
   criteriaData: any[] = [];
   restrictionResult: any[] = [];
   modifiedRestrictionResult: any[] = [];
@@ -359,6 +359,27 @@ export class RewardrulepreviewComponent implements OnInit {
             this.modifiedRestrictionResult = this.restrictionResult.slice(0, this.restrictionLength);
           }
         }
+
+        //------------------set daily scheduling---------------------------
+        // const activationSchedule = this.activationSchedule;
+        const hasAnyTime = this.previewerewardruledata.overviewSchedule.dayWiseSchedules.some((day: any) =>
+          day.startTime !== null || day.endTime !== null
+        );
+
+        if (hasAnyTime) {
+          const defaultStart = '12:00 AM';
+          const defaultEnd = '11:59 PM';
+
+          this.previewerewardruledata.overviewSchedule.dayWiseSchedules.forEach((day: any) => {
+            if (day.startTime === null) {
+              day.startTime = defaultStart;
+            }
+            if (day.endTime === null) {
+              day.endTime = defaultEnd;
+            }
+          });
+        }
+        this.shouldShowScheduleBlock = hasAnyTime;
         if (this.previewerewardruledata.criterias != undefined && this.previewerewardruledata.criterias != null && this.previewerewardruledata.criterias.length > 0) {
           this.previewerewardruledata.criterias.forEach((element: any) => {
             if (element.criteriaComponentName === RewardRuleConstant.REWARDRULERatingType) {

@@ -15,8 +15,8 @@
     </div>
     <div class="section-previewtitle">Active On</div>
     <div class="section-previewvalue">{{previewerewardruledata.overviewSchedule.activeOnDays}}</div>
-    <div class="section-previewtitle">Day Wise schedule</div>
-    <div class="days-table">
+    <div class="section-previewtitle" *ngIf="shouldShowScheduleBlock">Day Wise schedule</div>
+    <div class="days-table" *ngIf="shouldShowScheduleBlock">
       <div class="table-header">
         <div class="table-cell">Days</div>
         <div class="table-cell">Start time</div>
