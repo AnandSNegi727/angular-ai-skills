@@ -651,13 +651,8 @@ export class RewardruleformComponent implements OnInit {
       if (x.get("isActive")?.value) {
         var activationScheduleObj: ActivationSchedule = {} as ActivationSchedule;
         activationScheduleObj.day = x.get("day")?.value;
-        if (this.isAddDayWiseSchedule) {
-          activationScheduleObj.startTime = x.get("startTime")?.value;
-          activationScheduleObj.endTime = x.get("endTime")?.value;;
-        } else {
-          activationScheduleObj.startTime = "";
-          activationScheduleObj.endTime = "";
-        }
+        activationScheduleObj.startTime = x.get("startTime")?.value;
+        activationScheduleObj.endTime = x.get("endTime")?.value;
         activationSchedule.push(activationScheduleObj);
       }
     })
@@ -1091,7 +1086,13 @@ export class RewardruleformComponent implements OnInit {
           this.overviewCancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
           this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
         }
-        this.rewardRuleOverviewForm.get('corprop')?.setValue(this.editResponseData.properties.map(prop => prop.trim()));
+
+        let output: any[] = []
+        for (let index = 0; index < this.editResponseData.properties[0].split(',').length; index++) {
+          const element = this.editResponseData.properties[0].split(',')[index];
+          output.push(element.trim())
+        }
+        this.rewardRuleOverviewForm.get('corprop')?.setValue(output);
         this.ruleName.setValue(this.editResponseData.ruleName)
         const startDateTimeValue = this.editResponseData.rewardRuleStartDateTime;
         const endDateTimeValue = this.editResponseData.rewardRuleEndDateTime;
@@ -1130,19 +1131,6 @@ export class RewardruleformComponent implements OnInit {
           else {
             element.get('isActive')?.setValue(true);
             this.toggleDayActive(index);
-          }
-        }
-        if (this.isAddDayWiseSchedule) {
-          const defaultStart = '00:00';
-          const defaultEnd = '23:59';
-          for (let index = 0; index < activationSchedule.controls.length; index++) {
-            const element = activationSchedule.controls[index];
-            const start = element.get('startTime')?.value;
-            const end = element.get('endTime')?.value;
-            if (!start || !end) {
-              element.get('startTime')?.setValue(defaultStart);
-              element.get('endTime')?.setValue(defaultEnd);
-            }
           }
         }
         if (this.editResponseData.rewardRuleRestrictions != undefined && this.editResponseData.rewardRuleRestrictions != null && this.editResponseData.rewardRuleRestrictions.length > 0) {          
