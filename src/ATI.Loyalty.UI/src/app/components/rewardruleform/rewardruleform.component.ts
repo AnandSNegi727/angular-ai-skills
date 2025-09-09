@@ -651,8 +651,13 @@ export class RewardruleformComponent implements OnInit {
       if (x.get("isActive")?.value) {
         var activationScheduleObj: ActivationSchedule = {} as ActivationSchedule;
         activationScheduleObj.day = x.get("day")?.value;
-        activationScheduleObj.startTime = x.get("startTime")?.value;
-        activationScheduleObj.endTime = x.get("endTime")?.value;;
+        if (this.isAddDayWiseSchedule) {
+          activationScheduleObj.startTime = x.get("startTime")?.value;
+          activationScheduleObj.endTime = x.get("endTime")?.value;;
+        } else {
+          activationScheduleObj.startTime = "";
+          activationScheduleObj.endTime = "";
+        }
         activationSchedule.push(activationScheduleObj);
       }
     })
@@ -1086,12 +1091,7 @@ export class RewardruleformComponent implements OnInit {
           this.overviewCancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
           this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
         }
-        let output: any[] = []
-        for (let index = 0; index < this.editResponseData.properties[0].split(',').length; index++) {
-          const element = this.editResponseData.properties[0].split(',')[index];
-          output.push(element.trim())
-        }
-        this.rewardRuleOverviewForm.get('corprop')?.setValue(output);
+        this.rewardRuleOverviewForm.get('corprop')?.setValue(this.editResponseData.properties.map(prop => prop.trim()));
         this.ruleName.setValue(this.editResponseData.ruleName)
         const startDateTimeValue = this.editResponseData.rewardRuleStartDateTime;
         const endDateTimeValue = this.editResponseData.rewardRuleEndDateTime;
