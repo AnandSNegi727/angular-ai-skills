@@ -697,7 +697,7 @@ export class RewardRuleListComponent implements OnInit {
     ).subscribe({
       next: (res: any) => {
         let newruleid = res?.result?.single[0]?.right;
-        let value = JSON.stringify({ ruleId: newruleid, ruleStatus: this.selectedItem.ruleStatus })
+        let value = JSON.stringify({ ruleId: newruleid, ruleStatus: RewardRuleConstant.DRAFT })
         this.rewardRuleService.setRewardRuleEditDataInLocalStorage(RewardRuleConstant.COPY, value);
         this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
 
