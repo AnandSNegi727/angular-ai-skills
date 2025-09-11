@@ -47,8 +47,8 @@ export class SummaryScreenComponent {
   splitter: any[] = [];
   meetEligibilityonditionText: string = '';
   meetCriteriaConditionText: string = '';
-  meetallconditionsText: string = 'Meet all conditions';
-  meetanyconditionsText: string = 'Meet any of the following conditions';
+  meetallconditionsText: string = 'Meets all conditions';
+  meetanyconditionsText: string = 'Meets any of the following conditions';
   bucketEarnigRewardData: Reward;
   plainTextbucketearning: string | undefined = undefined;
   RewardsData: Reward = {} as Reward;

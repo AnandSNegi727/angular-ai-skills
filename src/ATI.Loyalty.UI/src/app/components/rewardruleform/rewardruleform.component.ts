@@ -525,6 +525,12 @@ export class RewardruleformComponent implements OnInit {
 
   addDayWiseSchedule(event: any) {
     this.isAddDayWiseSchedule = event;
+    if (!this.isAddDayWiseSchedule) {
+      this.activationSchedule.controls.forEach(x => {
+          x.get("startTime")?.setValue("");
+          x.get("endTime")?.setValue("");
+      })
+    }
   }
 
   addBlackoutDays(event: any) {

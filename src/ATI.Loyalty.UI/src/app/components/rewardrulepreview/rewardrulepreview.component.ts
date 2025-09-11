@@ -49,8 +49,8 @@ export class RewardrulepreviewComponent implements OnInit {
   splitter: any[]= [];
   meetEligibilityonditionText: string = '';
   meetCriteriaConditionText: string = '';
-  meetallconditionsText: string = 'Meet all conditions';
-  meetanyconditionsText: string = 'Meet any of the following conditions';
+  meetallconditionsText: string = 'Meets all conditions';
+  meetanyconditionsText: string = 'Meets any of the following conditions';
   rewardData:Reward;
   plainTextbucketearning:string|undefined=undefined;
   defaultDraftButtonText: string='Save as Draft'
