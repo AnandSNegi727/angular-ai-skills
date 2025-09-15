@@ -1179,6 +1179,19 @@ export class RewardruleformComponent implements OnInit {
             this.toggleDayActive(index);
           }
         }
+        if (this.isAddDayWiseSchedule) {
+          const defaultStart = '00:00';
+          const defaultEnd = '23:59';
+          for (let index = 0; index < activationSchedule.controls.length; index++) {
+            const element = activationSchedule.controls[index];
+            const start = element.get('startTime')?.value;
+            const end = element.get('endTime')?.value;
+            if (!start || !end) {
+              element.get('startTime')?.setValue(defaultStart);
+              element.get('endTime')?.setValue(defaultEnd);
+            }
+          }
+        }
         if (this.editResponseData.rewardRuleRestrictions != undefined && this.editResponseData.rewardRuleRestrictions != null && this.editResponseData.rewardRuleRestrictions.length > 0) {          
           this.restrictionchecked = true;
           this.isAddRestriction=true;          
