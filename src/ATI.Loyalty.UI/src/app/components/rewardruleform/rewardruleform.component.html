@@ -107,14 +107,18 @@
                       <label class="scheduler-label">{{ schedule.get('day')?.value }}</label>
                     </div>
                     <div class="time-picker">
-                      <label class="time-label">Start Time</label>
-                      <input [class.is-invalid]="(schedule.get('startTime')?.invalid || schedule.errors?.['timeRangeInvalid']) && schedule.get('startTime')?.touched" id="startTime" type="time" formControlName="startTime" class="form-control" />
-                   
+                      <label class="time-label control-label">Start Time</label>
+                      <input [class.is-invalid]="(schedule.get('startTime')?.invalid || schedule.errors?.['timeRangeInvalid'] || schedule.get('startTime')?.hasError('required')) && schedule.get('startTime')?.touched" id="startTime" type="time" formControlName="startTime" class="form-control" />
+                      <div class="error-msg" *ngIf="schedule.get('startTime')?.touched && schedule.get('startTime')?.hasError('required')">
+                        Start Time is required.
+                      </div>
                     </div>
                     <div class="time-picker">
-                      <label class="time-label">End Time</label>
-                      <input [class.is-invalid]="(schedule.get('endTime')?.invalid || schedule.errors?.['timeRangeInvalid']) && schedule.get('endTime')?.touched" id="endTime" type="time" formControlName="endTime" class="form-control" />
-                     
+                      <label class="time-label control-label">End Time</label>
+                      <input [class.is-invalid]="(schedule.get('endTime')?.invalid || schedule.errors?.['timeRangeInvalid'] || schedule.get('endTime')?.hasError('required')) && schedule.get('endTime')?.touched" id="endTime" type="time" formControlName="endTime" class="form-control" />
+                      <div class="error-msg" *ngIf="schedule.get('endTime')?.touched && schedule.get('endTime')?.hasError('required')">
+                        End Time is required.
+                      </div>
                     </div>
                   </div>
                   <div class="error-msg" *ngIf="schedule.errors?.['timeRangeInvalid'] && schedule.touched">
