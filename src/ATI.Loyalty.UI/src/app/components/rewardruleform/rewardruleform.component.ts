@@ -197,7 +197,9 @@ export class RewardruleformComponent implements OnInit {
 
     const startCtrl = this.fb.control('', [Validators.required, this.validDateValidator.bind(this)]);
     const endCtrl = this.fb.control('', [Validators.required, this.validDateValidator.bind(this)]);
+    const blackOutIdCtrl = this.fb.control(null);
     const group = this.fb.group({
+      blackOutId: blackOutIdCtrl,
       restrictionStartDateTime: startCtrl,
       restrictionStartTime: ['', Validators.required],
       restrictionEndDateTime: endCtrl,
@@ -381,6 +383,7 @@ export class RewardruleformComponent implements OnInit {
   createRestrictionGroup(): FormGroup {
     return this.fb.group({
       isActive: [false],
+      blackOutId:[null],
       restrictionStartDateTime: [''],
       restrictionEndDateTime: [''],
       restrictionStartTime: [''],
@@ -702,6 +705,7 @@ export class RewardruleformComponent implements OnInit {
       const slots = this.rewardRuleOverviewForm.get('rewardRuleRestrictions') as FormArray;
       slots.controls.forEach(slot => {
         var restrictionScheduleeObj: RewardRuleRestriction = {} as RewardRuleRestriction;
+        restrictionScheduleeObj.ruleBlackOutId = slot.get("blackOutId")?.value;
         const startDateIsoString = `${this.datePipe.transform(slot.get("restrictionStartDateTime")?.value?.value ?? slot.get("restrictionStartDateTime")?.value, 'YYYY-MM-dd')}T${slot.get("restrictionStartTime")?.value}`;
         restrictionScheduleeObj.restrictionStartDateTime = startDateIsoString;
         const endDateIsoString = `${this.datePipe.transform(slot.get("restrictionEndDateTime")?.value?.value ?? slot.get("restrictionEndDateTime")?.value, 'YYYY-MM-dd')}T${slot.get("restrictionEndTime")?.value}`;
@@ -732,7 +736,36 @@ export class RewardruleformComponent implements OnInit {
           this.rewardRuleOverviewForm.updateValueAndValidity();
           rewardRuleObj.ruleId = res?.result?.single[0]?.right.ruleId;
           this.ruleId = rewardRuleObj.ruleId;
+        /*  ----------------------------------------------------------*/
+          if (res?.result?.single[0]?.right.rewardRuleRestrictions != undefined && res?.result?.single[0]?.right.rewardRuleRestrictions != null && res?.result?.single[0]?.right.rewardRuleRestrictions.length > 0) {
+            for (let index = 0; index < res?.result?.single[0]?.right.rewardRuleRestrictions.length; index++) {
+              const element = res?.result?.single[0]?.right.rewardRuleRestrictions[index];
+              let restrictionStartDateTime = this.getDateAndTimePart(element.restrictionStartDateTime);
+              let restrictionEndDateTime = this.getDateAndTimePart(element.restrictionEndDateTime);
+              this.removeSlot(index);
+              this.addSlot();
+              let slots = this.rewardRuleRestrictions;
+              slots.controls[index].get('restrictionStartDateTime')?.setValue(new Date(restrictionStartDateTime.formattedDate));
 
+              slots.controls[index].get('blackOutId')?.setValue(element.ruleBlackOutId);
+              if (restrictionStartDateTime.timePart.includes(RewardRuleConstant.TIMEFORMAT)) {
+                slots.controls[index].get('restrictionStartTime')?.setValue(this.extractTimeValue(element.restrictionStartDateTime));
+              }
+              else {
+                slots.controls[index].get('restrictionStartTime')?.setValue(restrictionStartDateTime.timePart);
+              }
+
+              slots.controls[index].get('restrictionEndDateTime')?.setValue(new Date(restrictionEndDateTime.formattedDate));
+
+              if (restrictionEndDateTime.timePart.includes(RewardRuleConstant.TIMEFORMAT)) {
+                slots.controls[index].get('restrictionEndTime')?.setValue(this.extractTimeValue(element.restrictionEndDateTime));
+              }
+              else {
+                slots.controls[index].get('restrictionEndTime')?.setValue(restrictionEndDateTime.timePart);
+              }
+            }
+          }
+       /*  ----------------------------------------------------------*/
           if (isFromCancelButton)
             this.router.navigate(['/rewardrulelist']);
           else
@@ -1203,6 +1236,8 @@ export class RewardruleformComponent implements OnInit {
             this.addSlot();
             let slots = this.rewardRuleRestrictions;// this.rewardRuleOverviewForm.get('rewardRuleRestrictions') as FormArray;
             slots.controls[index].get('restrictionStartDateTime')?.setValue(new Date(restrictionStartDateTime.formattedDate));
+
+            slots.controls[index].get('blackOutId')?.setValue(element.ruleBlackOutId);
             if (restrictionStartDateTime.timePart.includes(RewardRuleConstant.TIMEFORMAT)) {
               slots.controls[index].get('restrictionStartTime')?.setValue(this.extractTimeValue(element.restrictionStartDateTime));
             }

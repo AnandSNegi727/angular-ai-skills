@@ -91,9 +91,8 @@ namespace BUSINESS.ReportFilterHelper
             lstStatus.Add("", "All"); 
             lstStatus.Add("1", "Draft"); 
             lstStatus.Add("2", "Awaiting Approval");
-            lstStatus.Add("3", "Approved");
-            lstStatus.Add("4", "Active");
-            lstStatus.Add("5", "Inactive");  
+            lstStatus.Add("3", "Active");
+            lstStatus.Add("4", "Inactive");  
             return lstStatus;
         }
         private object BindStatus()
