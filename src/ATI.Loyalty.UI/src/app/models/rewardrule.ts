@@ -1,5 +1,5 @@
 import { IDropdownConfig } from "@aristocrat/components/atoms/dropdown";
-import { BaseResponse, Extension, IndexedPage } from "./common";
+import { BaseResponse, IndexedPage } from "./common";
 import { IDatePickerConfig } from "@aristocrat/components/atoms/date-picker";
 import { IInputFieldConfig } from "@aristocrat/components/atoms/input-field";
 
