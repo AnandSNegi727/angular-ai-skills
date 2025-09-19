@@ -393,7 +393,12 @@ export class RewardRuleListComponent implements OnInit {
           let newStatus = this.getSelectedStatus(ruleDetail.selectedvalue.innerText.replaceAll('\n', ''));
           let RuleStatus: any[] = [{
             ruleid: ruleDetail.currentrowvalue.ruleId,
-            RewardRuleStatus: newStatus
+            RewardRuleStatus: newStatus,
+            extensions:[
+              { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+              { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+              { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: newStatus }
+            ]
           }]
           this.rewardRuleService.UpdateRewardRuleStatus(urlname, RuleStatus)
             .pipe(
@@ -580,7 +585,12 @@ export class RewardRuleListComponent implements OnInit {
           const element = this.finalDataToSave[index];
           RuleStatus.push({
             ruleid: element.ruleId,
-            RewardRuleStatus: newStatus
+            RewardRuleStatus: newStatus,
+            extensions: [
+              { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+              { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+              { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: newStatus }
+            ]
           });
 
         }

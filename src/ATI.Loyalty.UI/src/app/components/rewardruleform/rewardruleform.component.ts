@@ -195,8 +195,8 @@ export class RewardruleformComponent implements OnInit {
       return;
     }
 
-    const startCtrl = this.fb.control('', [Validators.required, this.validDateValidator.bind(this)]);
-    const endCtrl = this.fb.control('', [Validators.required, this.validDateValidator.bind(this)]);
+    const startCtrl = this.fb.control('', [Validators.required, this.validDateValidator.bind(this), this.dateFilterValidator(this.dateFilter)]);
+    const endCtrl = this.fb.control('', [Validators.required, this.validDateValidator.bind(this), this.dateFilterValidator(this.dateFilter)]);
     const blackOutIdCtrl = this.fb.control(null);
     const group = this.fb.group({
       blackOutId: blackOutIdCtrl,
@@ -298,14 +298,19 @@ export class RewardruleformComponent implements OnInit {
       parentFields.forEach(field => {
         this.rewardRuleOverviewForm.get(field)?.valueChanges.subscribe(() => {
           this.updateActivationDays();
-          this.revalidateAllRestrictions();
         });
       });
+
       this.inputConfig.control = this.rewardRuleOverviewForm.get('ruleName') as FormControl;
       this.ruleName = this.inputConfig.control;
       this.dropdownConfig.dropdownControl = this.rewardRuleOverviewForm.get('corprop') as FormControl;
       this.rewardRuleStartDtConfig.control = this.rewardRuleOverviewForm.get('rewardRuleStartDate') as FormControl;
       this.rewardRuleEndDtConfig.control = this.rewardRuleOverviewForm.get('rewardRuleEndDate') as FormControl;
+
+      this.rewardRuleOverviewForm.get('activationSchedule')?.valueChanges.subscribe(() => {
+        this.getCalendarConfig();
+        this.revalidateAllRestrictions();
+      });
 
       if (this.rewardRuleService.isEditOrCopyModeEnable()) {
         this.propertyProfiles.subscribe((x: any[]) => {
@@ -318,13 +323,34 @@ export class RewardruleformComponent implements OnInit {
 
     }
   }
-  
+
   revalidateAllRestrictions(): void {
     const restrictions = this.rewardRuleOverviewForm.get('rewardRuleRestrictions') as FormArray;
 
     restrictions.controls.forEach(ctrl => {
+      const startCtrl = ctrl.get('restrictionStartDateTime');
+      const endCtrl = ctrl.get('restrictionEndDateTime');
+
+      if (startCtrl) {
+        startCtrl.setValidators([
+          Validators.required,
+          this.validDateValidator.bind(this),
+          this.dateFilterValidator(this.dateFilter)  // pass current dateFilter fn
+        ]);
+        startCtrl.updateValueAndValidity({ onlySelf: true, emitEvent: false });
+      }
+      if (endCtrl) {
+        endCtrl.setValidators([
+          Validators.required,
+          this.validDateValidator.bind(this),
+          this.dateFilterValidator(this.dateFilter)
+        ]);
+        endCtrl.updateValueAndValidity({ onlySelf: true, emitEvent: false });
+      }
       ctrl.updateValueAndValidity({ onlySelf: false, emitEvent: true });
     });
+    restrictions.updateValueAndValidity({ onlySelf: false, emitEvent: true });
+    this.rewardRuleOverviewForm.updateValueAndValidity();
   }
 
   validDateValidator(control: AbstractControl): ValidationErrors | null {
@@ -722,8 +748,13 @@ export class RewardruleformComponent implements OnInit {
     rewardRuleObj.rewardRuleEndDateTime = rewardEndDateIsoString;
     rewardRuleObj.activationSchedule = activationSchedule;
     rewardRuleObj.rewardRuleRestrictions = restrictionSchedule;
-
     if (this.ruleId <= 0 && !this.rewardRuleService.isEditOrCopyModeEnable()) {
+
+      rewardRuleObj.extensions = [
+        { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+        { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+        { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: RewardRuleConstant.DRAFT }
+      ]
       let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
       this.rewardRuleService.postRewardRule(urlname, rewardRuleObj).pipe(
         catchError((error) => {

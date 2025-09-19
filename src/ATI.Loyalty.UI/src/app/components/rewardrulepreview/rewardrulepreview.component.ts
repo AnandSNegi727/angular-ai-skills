@@ -599,7 +599,12 @@ export class RewardrulepreviewComponent implements OnInit {
     let urlname=`${environment.web_api_url}${environment.web_marketingapi_url}rewardrule`;
     let RuleStatus: any[] = [{
       ruleid: this.rewardRuleService.isEditOrCopyModeEnable()?this.editResponseData.ruleId: rewardRuleObj.ruleId,
-      RewardRuleStatus: ruleStatus
+      RewardRuleStatus: ruleStatus,
+      extensions: [
+        { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+        { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+        { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: ruleStatus }
+      ]
     }];
     this.showLoader = true;    
     this.rewardRuleService.UpdateRewardRuleStatus(urlname, RuleStatus)
