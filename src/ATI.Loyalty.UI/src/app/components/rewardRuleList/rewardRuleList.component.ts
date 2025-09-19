@@ -5,7 +5,7 @@ import { ISearchBarConfig, ISearchBarEvent } from '@aristocrat/components/atoms/
 import { AuthService } from '@aristocrat/components/auth';
 import { RewardRuleHelper } from 'src/app/helpers/RewardRuleHelper';
 import { Configuiconstant } from 'src/app/shared/constants/Configuiconstant';
-import { RewardRule, RewardRuleListRight, RewardRuleListSearchFilter } from '../../models/rewardrule';
+import { RewardRule, RewardRuleListRight, RewardRuleListSearchFilter, RewardRuleStatus } from '../../models/rewardrule';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { environment } from '../../../environments/environment';
 import { DatePipe } from '@angular/common';
@@ -393,14 +393,16 @@ export class RewardRuleListComponent implements OnInit {
           let newStatus = this.getSelectedStatus(ruleDetail.selectedvalue.innerText.replaceAll('\n', ''));
           let RuleStatus: any[] = [{
             ruleid: ruleDetail.currentrowvalue.ruleId,
-            RewardRuleStatus: newStatus,
-            extensions:[
-              { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
-              { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
-              { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: newStatus }
-            ]
+            RewardRuleStatus: newStatus
           }]
-          this.rewardRuleService.UpdateRewardRuleStatus(urlname, RuleStatus)
+          var ruleStatusObj: RewardRuleStatus = {} as RewardRuleStatus;
+          ruleStatusObj.ruleStatus = RuleStatus;
+          ruleStatusObj.extensions = [
+            { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+            { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+            { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: newStatus }
+          ]
+          this.rewardRuleService.UpdateRewardRuleStatus(urlname, ruleStatusObj)
             .pipe(
               catchError((error) => {
                 this.showLoader = false;
@@ -595,7 +597,14 @@ export class RewardRuleListComponent implements OnInit {
 
         }
       }
-      this.rewardRuleService.UpdateRewardRuleStatus(urlname, RuleStatus)
+      var ruleStatusObj: RewardRuleStatus = {} as RewardRuleStatus;
+      ruleStatusObj.ruleStatus = RuleStatus;
+      ruleStatusObj.extensions = [
+        { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+        { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+        { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: newStatus }
+      ]
+      this.rewardRuleService.UpdateRewardRuleStatus(urlname, ruleStatusObj)
         .pipe(
           catchError((error) => {
             this.showLoader = false;

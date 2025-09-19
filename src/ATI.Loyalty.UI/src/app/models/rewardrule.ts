@@ -324,3 +324,18 @@ export interface EnrollmentException {
   CreatedBy: string
   Extensions: any[]
 }
+export interface RewardRuleStatus {
+  ruleStatus: RuleStatus[]
+  extensions: Extension[]
+}
+
+export interface RuleStatus {
+  ruleid: number
+  RewardRuleStatus: string
+}
+
+export interface Extension {
+  name: string
+  type: string
+  value: string
+}

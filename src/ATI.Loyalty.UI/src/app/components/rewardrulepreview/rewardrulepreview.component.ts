@@ -1,5 +1,5 @@
 import { Component, EventEmitter, HostListener, Input, OnInit, Output, SimpleChanges, ViewEncapsulation } from '@angular/core';
-import { BucketEarningReward, PeriodicAward, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
+import { BucketEarningReward, PeriodicAward, Reward, RewardRule, RewardRuleResponse, RewardRuleStatus } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { catchError, lastValueFrom, throwError } from 'rxjs';
@@ -606,8 +606,16 @@ export class RewardrulepreviewComponent implements OnInit {
         { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: ruleStatus }
       ]
     }];
-    this.showLoader = true;    
-    this.rewardRuleService.UpdateRewardRuleStatus(urlname, RuleStatus)
+    this.showLoader = true;
+
+    var ruleStatusObj: RewardRuleStatus = {} as RewardRuleStatus;
+    ruleStatusObj.ruleStatus = RuleStatus;
+    ruleStatusObj.extensions = [
+      { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+      { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+      { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: ruleStatus }
+    ]
+    this.rewardRuleService.UpdateRewardRuleStatus(urlname, ruleStatusObj)
       .pipe(
         catchError((error) => {
           this.showLoader = false;
