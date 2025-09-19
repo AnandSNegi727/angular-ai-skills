@@ -530,7 +530,7 @@ export class RewardruleformComponent implements OnInit {
           x.get('isActive')?.setValue(true);
           if (this.isAddDayWiseSchedule) {
             x.get('startTime')?.setValue("00:00");
-            x.get('endTime')?.setValue("11:59");
+            x.get('endTime')?.setValue("23:59");
             this.setValidatorForActivationStartEndTime(x as FormControl);
           } else {
             x.get('startTime')?.setValue("");
@@ -572,7 +572,7 @@ export class RewardruleformComponent implements OnInit {
     } else {
       this.activationSchedule.controls.forEach(x => {
         x.get("startTime")?.setValue("00:00");
-        x.get("endTime")?.setValue("11:59");
+        x.get("endTime")?.setValue("23:59");
 
         this.setValidatorForActivationStartEndTime(x as FormControl);
 
@@ -667,7 +667,7 @@ export class RewardruleformComponent implements OnInit {
     if (this.activationSchedule.controls[index].get('isActive')?.value) {
       if (this.isAddDayWiseSchedule) {
         this.activationSchedule.controls[index]?.get('startTime')?.setValue("00:00");
-        this.activationSchedule.controls[index]?.get('endTime')?.setValue("11:59");
+        this.activationSchedule.controls[index]?.get('endTime')?.setValue("23:59");
         this.setValidatorForActivationStartEndTime(this.activationSchedule.controls[index] as FormControl);
       } else {
         this.activationSchedule.controls[index]?.get('startTime')?.setValue("");
