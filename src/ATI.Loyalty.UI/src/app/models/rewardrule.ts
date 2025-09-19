@@ -1,5 +1,5 @@
 import { IDropdownConfig } from "@aristocrat/components/atoms/dropdown";
-import { BaseResponse, Extension, IndexedPage } from "./common";
+import { BaseResponse, IndexedPage } from "./common";
 import { IDatePickerConfig } from "@aristocrat/components/atoms/date-picker";
 import { IInputFieldConfig } from "@aristocrat/components/atoms/input-field";
 
@@ -323,4 +323,19 @@ export interface EnrollmentException {
   Active: boolean
   CreatedBy: string
   Extensions: any[]
+}
+export interface RewardRuleStatus {
+  ruleStatus: RuleStatus[]
+  extensions: Extension[]
+}
+
+export interface RuleStatus {
+  ruleid: number
+  RewardRuleStatus: string
+}
+
+export interface Extension {
+  name: string
+  type: string
+  value: string
 }
