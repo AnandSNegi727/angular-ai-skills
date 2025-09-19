@@ -587,12 +587,7 @@ export class RewardRuleListComponent implements OnInit {
           const element = this.finalDataToSave[index];
           RuleStatus.push({
             ruleid: element.ruleId,
-            RewardRuleStatus: newStatus,
-            extensions: [
-              { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
-              { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
-              { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: newStatus }
-            ]
+            RewardRuleStatus: newStatus
           });
 
         }
