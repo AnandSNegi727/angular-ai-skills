@@ -229,12 +229,17 @@ export class RewardRuleCriteriaComponent {
         case 'DropDown':
           const isOperator = this.isOperator(detail.dataValue ?? []);
           let originalList: any[] = [];
-
           if (Array.isArray(detail.dataValue) && detail.dataValue.length > 0) {
-            const sampleValue = detail.dataValue.find(item => item?.Value != null)?.Value;
+            // First, clean up UniqueID (remove trailing/leading spaces)
+            const cleanedData = detail.dataValue.map(item => ({
+              ...item,
+              UniqueID: item?.UniqueID?.toString().trim(), // Ensure UniqueID is trimmed
+            }));
+
+            const sampleValue = cleanedData.find(item => item?.Value != null)?.Value;
             const isNumeric = !isNaN(Number(sampleValue));
 
-            originalList = detail.dataValue.sort((a, b) => {
+            originalList = cleanedData.sort((a, b) => {
               const aVal = a.Value ?? '';
               const bVal = b.Value ?? '';
 
