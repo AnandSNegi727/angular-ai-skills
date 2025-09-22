@@ -759,7 +759,15 @@ export class BucketearningComponent {
     if (this.rewardRuleService.isEditOrCopyModeEnable()) {
       rewardRuleObj.extensions = [
         { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: this.editResponseData.ruleStatus },
+        { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+        { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
       ];
+    } else {
+      rewardRuleObj.extensions = [
+        { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+        { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+        { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: RewardRuleConstant.DRAFT }
+      ]
     }
     if (!iscancel && !isback) {
       let rewardRuleObjPreview = JSON.parse(JSON.stringify(rewardRuleObj));
