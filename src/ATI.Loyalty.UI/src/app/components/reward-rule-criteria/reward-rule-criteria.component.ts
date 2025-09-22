@@ -1024,11 +1024,17 @@ export class RewardRuleCriteriaComponent {
     crietriaObj.ruleCriterias = data;
 
     if(!this.rewardRuleService.isEditOrCopyModeEnable() && (this.rewardRuleData.criteria == undefined || this.rewardRuleData.criteria == null)) {
-      rewardRuleObj = this.rewardRuleData;      
+      rewardRuleObj = this.rewardRuleData;
       if ((rewardRuleObj.reward == undefined || rewardRuleObj.reward == null)) {
         rewardRuleObj.reward = {} as Reward;
       }
       rewardRuleObj.criteria = crietriaObj;
+
+      rewardRuleObj.extensions = [
+        { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+        { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname },
+        { name: RewardRuleConstant.RuleUpdateStatus, type: RewardRuleConstant.STRINGTYPE, value: RewardRuleConstant.DRAFT }
+      ]
       this.saveCriteriaFinal(rewardRuleObj, isFromCancelButton, isFromBackButton);
     }
     else {
