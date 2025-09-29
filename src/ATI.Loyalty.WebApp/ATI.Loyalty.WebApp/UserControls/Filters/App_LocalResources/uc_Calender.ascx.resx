@@ -594,4 +594,16 @@
   <data name="LastPlayToTime" xml:space="preserve">
     <value>Last Play To Time</value>
   </data>
+  <data name="ModifiedFromDate" xml:space="preserve">
+    <value>Modified From Date</value>
+  </data>
+  <data name="ModifiedFromTime" xml:space="preserve">
+    <value>Modified From Time</value>
+  </data>
+  <data name="ModifiedToDate" xml:space="preserve">
+    <value>Modified To Date</value>
+  </data>
+  <data name="ModifiedToTime" xml:space="preserve">
+    <value>Modified To Time</value>
+  </data>
 </root>
