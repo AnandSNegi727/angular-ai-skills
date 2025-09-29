@@ -88,11 +88,11 @@ namespace BUSINESS.ReportFilterHelper
         private object BindRewardRuleStatus()
         {
             Dictionary<string, string> lstStatus = new Dictionary<string, string>();
-            lstStatus.Add("All", "All");
-            lstStatus.Add("Active", "Active"); 
-            lstStatus.Add("AwaitingApproval", "Awaiting Approval");
-            lstStatus.Add("InDevelopment", "In Development");
-            lstStatus.Add("Inactive", "Inactive");
+            lstStatus.Add("", "All"); 
+            lstStatus.Add("1", "Draft"); 
+            lstStatus.Add("2", "Awaiting Approval");
+            lstStatus.Add("3", "Active");
+            lstStatus.Add("4", "Inactive");  
             return lstStatus;
         }
         private object BindStatus()

@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using BUSINESS.Manager;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.Common.Shared;
+using System.Net;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -505,7 +506,7 @@ namespace ATI.Loyalty.WebApp
             PhotoId = Convert.ToInt64(campaignPhoto.ID);
             hdnFileName.Value = campaignPhoto.DocumentLocation.ToString();
             ImgPhotoURL = campaignPhoto.DocumentLocation;
-            lblfileName.Text = txtName.Text;
+            lblfileName.Text = WebUtility.HtmlEncode(txtName.Text);
             ImageTypeId = Convert.ToInt64(campaignPhoto.DocumentTypeID);
             chkPrimaryImage.Checked = campaignPhoto.IsPrimaryImage;
         }

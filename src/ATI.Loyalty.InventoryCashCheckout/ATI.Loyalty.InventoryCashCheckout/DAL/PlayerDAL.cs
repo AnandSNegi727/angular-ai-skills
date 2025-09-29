@@ -159,6 +159,40 @@ namespace GiftPointsRedemptionClient.DAL
 
             return isVictim;
         }
+
+        /// <summary>
+        /// Determines whether [is player archived] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if [is player archived] [the specified player identifier]; otherwise, <c>false</c>.
+        /// </returns>
+        public static bool IsPlayerArchived(long PlayerID, long defaultPropertyId = 0)
+        {
+            bool isArchived = false;
+            var dt = new DataTable();
+
+            DbCommand dbCommand = Db.GetStoredProcCommand("dbo.usp_PlayerLastActivity_sel");
+            try
+            {
+                Db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
+                Db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, defaultPropertyId);
+                dt = Db.ExecuteDataSet(dbCommand).Tables[0];
+
+                if ((dt?.Rows?.Count ?? 0) > 0)
+                {
+                    isArchived = string.IsNullOrEmpty(Convert.ToString(dt.Rows[0]["Archived"])) ? false : Convert.ToBoolean(dt.Rows[0]["Archived"].ToString());
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDal.ErrorLog("IsPlayerArchived", "GiftPointsRedemptionClient.PlayerDAL", ex.ToString());
+                return false;
+            }
+
+            return isArchived;
+        }
         /// <summary>
         /// Get Property Id by Player Id
         /// </summary>

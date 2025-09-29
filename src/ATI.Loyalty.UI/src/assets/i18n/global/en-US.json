@@ -1,0 +1,54 @@
+{
+  "global": {
+    "app": "UAC",
+    "language": "en-US",
+    "headerConfig": {
+      "logo": {
+        "imageUrl": "assets/Logo2.svg",
+        "logoAltText": "Company logo",
+        "url": "https://www.aristocrat.com"
+      },
+      "menu": [
+        {
+          "title": "Apps",
+          "type": "link",
+          "icon": "at-all-apps",
+          "isWindowHref": false,
+          "ariaLabel": "Apps",
+          "positionLeft": true,
+          "visible": true
+        },
+        {
+          "title": "Application logo",
+          "type": "image",
+          "logo": {
+            "imageUrl": "assets/HeaderLogo.svg",
+            "logoAltText": "Application logo"
+          },
+          "ariaLabel": "",
+          "positionLeft": true,
+          "divider": true,
+          "visible": true
+        }
+      ],
+      "showLogo": true
+    },
+
+
+  "sideNavConfig": {
+      "opened": true,
+      "menu": [
+        {
+          "id": "rewardlistgmenu",
+          "title": "Rules",
+          "type": "link",
+          "url": "/rewardrulelist",
+          "icon": "at-ruleicon",
+          "selected": false
+          
+        }
+      ]
+    }
+
+  }
+}

@@ -1,0 +1,50 @@
+<div  id="stepperWrapper" class="mystepper">
+<at-progress-stepper
+  [steps]="steps"
+  [currentStep]="currentStep"
+  [clickableSteps]="clickableSteps"
+  [showSelectedStepContent]="showSelectedStepContent"
+  [completedSteps]="rewardruleHelper.completedSteps"
+  (stepClicked)="onStepClicked($event)"
+></at-progress-stepper>
+</div>
+
+<app-rewardruleform #overviewComp [hidden]="componentToShow !== 'rewardruleoverview'"  
+  (proceedWithDontsave)="backFromCurrent('rewardruleoverview', $event)" (saveOverview)="onSaveChildComponent('rewardruleoverview',$event)"
+  (savedAfterPopup)="onChildSavedAfterPopup('rewardruleoverview', $event)"></app-rewardruleform>
+<app-reward-rule-eligibility #eligibilityComp [hidden]="componentToShow !== 'eligibility'" [rewardRuleData]="rewardRuleData"
+                          (backEligibility)="backFromCurrent('eligibility',$event)"
+                             (saveEligibility)="onSaveChildComponent('eligibility',$event)"
+                             (confirmNavigation)="onStepConfirmNavigation($event)"
+                             (savedAfterPopup)="onChildSavedAfterPopup('eligibility',$event)"></app-reward-rule-eligibility>
+
+<app-reward-rule-criteria #criteriaComp [hidden]="componentToShow !== 'criteria'" [rewardRuleData]="rewardRuleData"
+                          (backCriteria)="backFromCurrent('criteria',$event)"
+                          (saveCriteria)="onSaveChildComponent('criteria',$event)"
+                          (confirmNavigation)="onStepConfirmNavigation($event)"
+                          (savedAfterPopup)="onChildSavedAfterPopup('criteria',$event)"></app-reward-rule-criteria>
+
+
+<app-multiplierscreen #multiplierComp [hidden]="componentToShow !== 'multiplier'" [rewardRuleData]="rewardRuleData"
+                          (backMultiplier)="backFromCurrent('multiplier',$event)"
+                      (savemultiplier)="onSaveChildComponent('multiplier',$event)"
+                      (confirmNavigation)="onStepConfirmNavigation($event)"
+                      (savedAfterPopup)="onChildSavedAfterPopup('multiplier',$event)"></app-multiplierscreen>
+
+<app-rewardrulepreview #previewComp [hidden]="componentToShow !== 'previewrewardrule'" [rewardRuleData]="rewardRuleData"
+  (backPreviewRewardrule)="backFromCurrent('previewrewardrule',$event)"
+  (savePreviewRewardrule)="onSaveChildComponent('previewrewardrule',$event)">
+</app-rewardrulepreview>
+
+<div class="modal-overlay" *ngIf="!buildRulePermission">
+  <div class="modal-content">
+    <button class="close-btn" [routerLink]="'/rewardrulelist'">X</button>
+    <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="lock"></mat-icon>
+
+    <h2 style="font-family: Arial, Helvetica, sans-serif; font-size: large;">Alert</h2>
+    <p style="font-family: Arial, Helvetica, sans-serif; font-size:small;">
+      You do not have permission to create a reward rule.
+    </p>
+    <button class="ok-btn" [routerLink]="'/rewardrulelist'">OK</button>
+  </div>
+</div>

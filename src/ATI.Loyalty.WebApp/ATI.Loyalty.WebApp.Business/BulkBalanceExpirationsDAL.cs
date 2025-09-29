@@ -16,17 +16,15 @@ using static BUSINESS.DAL.BulkBalanceExpirationDAL;
 
 namespace BUSINESS
 {
-    public class BulkBalanceExpirationsDAL : IBulkBalanceExpirationDAL
+    public class BulkBalanceExpirationsDal : IBulkBalanceExpirationDAL
     {
-        private readonly LogDAL _logger;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BalanceExpirationsDAL"/> class.
+        /// Initializes a new instance of the <see cref="BalanceExpirationsDal"/> class.
         /// </summary>
-        public BulkBalanceExpirationsDAL()
+        public BulkBalanceExpirationsDal()
         {
 
-            _logger = new LogDAL();
         }
 
 
@@ -34,16 +32,16 @@ namespace BUSINESS
         /// Gets RunId 
         /// </summary>
         /// <param name="fileName">File name</param>
-        /// <param name="interFaceId">Menu Id</param
+        /// <param name="uploadTypeId">Menu Id</param
         /// <param name="userId">User Id</param>
         /// <returns>Returns unique long RunId</returns>
-        public long GetRunId(string fileName, long interFaceId, string userId, long propId)
+        public long GetRunId(string fileName, long uploadTypeId, string userId, long propId)
         {
             long runId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_MU_OnboardingRun_Insert");
-            db.AddInParameter(dbCommand, "UpdateType", DbType.Int64, interFaceId);
+            db.AddInParameter(dbCommand, "UpdateType", DbType.Int64, uploadTypeId);
             db.AddInParameter(dbCommand, "FileName", DbType.String, fileName);
             db.AddInParameter(dbCommand, "CreatedBy", DbType.String, userId);
             db.AddInParameter(dbCommand, "CreatedDate", DbType.DateTime, DateTime.Now);
@@ -143,7 +141,7 @@ namespace BUSINESS
         /// <param name="dateTimeOffset">Datetime offset.</param>     
         /// <param name="runId">Run id.</param>          
         /// <returns>Returns status 1 or 0 1:success 0:error</returns>
-        public int BulkInsertUniversalIds(DataTable dtUniversalIds, DateTimeOffset dateTimeOffset, long runId)
+        public int BulkInsertUniversalIds(DataTable dtUniverSalIds, DateTimeOffset dateTimeOffset, long runId)
         {
             int id = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -167,7 +165,7 @@ namespace BUSINESS
                         {
                             bulkCopy.ColumnMappings.Add(column.ToString(), column.ToString());
                         }
-                        foreach (DataRow row in dtUniversalIds.Rows)
+                        foreach (DataRow row in dtUniverSalIds.Rows)
                         {
                             if (row["Universal ID"] != null && row["Universal ID"].ToString().Trim().Length > 0)
                             {
@@ -197,13 +195,11 @@ namespace BUSINESS
 
         public DataSet GetErrorLogs(long? runId)
         {
-            DataSet dataSet = new DataSet();
-             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UCMUBalanceExpirationExceptions_sel");
             db.AddInParameter(dbCommand, "@RunID", DbType.Int64, runId);
-            dataSet = db.ExecuteDataSet(dbCommand);
-            return dataSet;
+            return db.ExecuteDataSet(dbCommand);
         }
 
         /// <summary>
@@ -221,7 +217,6 @@ namespace BUSINESS
                 {
                     if (dataReader != null)
                     {
-                        String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                         while (dataReader.Read())
                         {
                             bulkErrors = new BulkErrors()

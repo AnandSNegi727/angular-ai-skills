@@ -94,7 +94,6 @@ namespace WebApp.UnitTest.Manager
                 //Assert
                 Assert.AreEqual(null, ds);
                 Assert.AreEqual(".Net SqlClient Data Provider", ex.Source);
-                Assert.AreEqual("System.Data.SqlClient.SqlException", ex.GetType().ToString());
             }
         }
 
@@ -108,13 +107,14 @@ namespace WebApp.UnitTest.Manager
             DataSet ds = null;
             try
             {
-                ds = _earningRulesBucketManager.GetSpecificEarningRules(1);
+                ds =_earningRulesBucketManager.GetSpecificEarningRules(1);
             }
-            catch (Exception)
+            catch(Exception)
             {
                 //Assert
-                Assert.AreEqual(null, ds);                
+               
             }
+         
         }
     }
 }

@@ -86,11 +86,11 @@
     <Reference Include="ATI.Loyalty.Common.Command, Version=6.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Command.6.0.0-1\lib\net462\ATI.Loyalty.Common.Command.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.4.0.0-9\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-227-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.Common.Data2, Version=6.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.6.0.0-1\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
+    <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-142-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Enrollment, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Enrollment.6.0.0-2\lib\netstandard2.0\ATI.Loyalty.Common.Enrollment.dll</HintPath>
@@ -360,16 +360,16 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="BulkBalanceExpirationsDAL.cs" />
-    <Compile Include="BalanceExpirationsDAL.cs" />
-    <Compile Include="BusinessCommon\APIHandler.cs" />
+    <Compile Include="BulkBalanceExpirationsDal.cs" />
+    <Compile Include="BalanceExpirationsDal.cs" />
+    <Compile Include="BusinessCommon\ApiHandler.cs" />
     <Compile Include="CacheHelper\CacheHelper.cs" />
     <Compile Include="CacheHelper\CachingHelper.cs" />
     <Compile Include="Config\ConnectionString.cs" />
     <Compile Include="ApplicationEnum.cs" />
     <Compile Include="BucketDAL.cs" />
     <Compile Include="Config\Config.cs" />
-    <Compile Include="DAL\ADGroupDepartmentDAL.cs" />
+    <Compile Include="DAL\ADGroupDepartmentDal.cs" />
     <Compile Include="DAL\ADGroupLocationDAL.cs" />
     <Compile Include="DAL\AdministrationReportDAL.cs" />
     <Compile Include="DAL\AgreementOfferDAL.cs" />

@@ -185,34 +185,34 @@ namespace BUSINESS.DAL
         #endregion CRUD Operations
 
         #region Get Default BucketViews
-        public List<BucketViewInfo> GetBucketViews()
-        {
-            List<BucketViewInfo> result = new List<BucketViewInfo>();
-            DbCommand dbCommand = _db.GetStoredProcCommand("FLX.usp_BucketViewsListRewardRules_sel");
-            try
-            {
-                var reader = _db.ExecuteReader(dbCommand);
-                while (reader.Read())
-                {
-                    short id = 0;
-                    short.TryParse(reader["ID"].ToString(), out id);
-                    result.Add(
-                        new BucketViewInfo
-                        {
+        //public List<BucketViewInfo> GetBucketViews()
+        //{
+        //    List<BucketViewInfo> result = new List<BucketViewInfo>();
+        //    DbCommand dbCommand = _db.GetStoredProcCommand("FLX.usp_BucketViewsListRewardRules_sel");
+        //    try
+        //    {
+        //        var reader = _db.ExecuteReader(dbCommand);
+        //        while (reader.Read())
+        //        {
+        //            short id = 0;
+        //            short.TryParse(reader["ID"].ToString(), out id);
+        //            result.Add(
+        //                new BucketViewInfo
+        //                {
 
-                            Name = reader["Name"].ToString(),
-                            Id = id
-                        }
-                    );
-                }
-            }
-            catch(Exception ex)
-            {
-                result = new List<BucketViewInfo>();
-                ErrorLoggerDAL.ErrorLog("CountDownTypeDAL", "GetBucketViews", ex.ToString());
-            }
-            return (result).Count > 0 ? result.OrderBy(x=> x.Name).ToList() : result;
-        }
+        //                    Name = reader["Name"].ToString(),
+        //                    Id = id
+        //                }
+        //            );
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        result = new List<BucketViewInfo>();
+        //        ErrorLoggerDAL.ErrorLog("CountDownTypeDAL", "GetBucketViews", ex.ToString());
+        //    }
+        //    return (result).Count > 0 ? result.OrderBy(x => x.Name).ToList() : result;
+        //}
         #endregion
     }
 }

@@ -13,7 +13,12 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "allowedCommonJsDependencies":["exceljs","file-saver","oidc-client"],
+            "allowedCommonJsDependencies": [
+              "exceljs",
+              "file-saver",
+              "oidc-client",
+              "moment"
+            ],
             "outputPath": "dist/ati.loyalty.ui",
             "index": "src/index.html",
             "main": "src/main.ts",
@@ -24,10 +29,33 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "ignore": [
+                  "**/test/*"
+                ],
+                "output": "/assets/"
+              },
+              {
+                "glob": "**/*",
+                "input": "node_modules/@aristocrat/components/src/assets",
+                "output": "assets"
+              },
+              {
+                "glob": "**/*",
+                "input": "node_modules/@aristocrat/theme/src/lib/assets",
+                "output": "assets"
+              }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "node_modules/@aristocrat/theme/src/lib/assets/ati-theme.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/tokens.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/ati-grid.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/typographytokens.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/figma-spacing.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/materialoverrides.scss"
             ],
             "scripts": []
           },
@@ -36,16 +64,22 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "3mb",
+                  "maximumWarning": "5mb",
                   "maximumError": "5mb"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "10kb",
+                  "maximumWarning": "20kb",
                   "maximumError": "20kb"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": true,
+              "sourceMap": false,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true
             },
             "development": {
               "buildOptimizer": false,
@@ -62,10 +96,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "ATI.Loyalty.UI:build:production"
+              "buildTarget": "ATI.Loyalty.UI:build:production"
             },
             "development": {
-              "browserTarget": "ATI.Loyalty.UI:build:development"
+              "buildTarget": "ATI.Loyalty.UI:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -73,7 +107,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "ATI.Loyalty.UI:build"
+            "buildTarget": "ATI.Loyalty.UI:build"
           }
         },
         "test": {
@@ -97,19 +131,28 @@
               "src/app/services/base-api.service.ts",
               "src/app/services/bulk-operation.service.ts",
               "src/app/services/errorhandler.service.ts",
-              "src/app/services/initializer.service.ts"            
+              "src/app/services/initializer.service.ts"
             ],
             "assets": [
               "src/favicon.ico",
               "src/assets"
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "node_modules/@aristocrat/theme/src/lib/assets/ati-theme.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/tokens.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/ati-grid.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/typographytokens.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/figma-spacing.scss",
+              "node_modules/@aristocrat/theme/src/lib/assets/materialoverrides.scss"
             ],
             "scripts": []
           }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

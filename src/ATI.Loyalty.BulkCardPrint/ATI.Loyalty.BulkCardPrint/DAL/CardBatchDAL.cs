@@ -737,9 +737,10 @@ namespace BulkCardPrint.DAL
         /// <returns>
         ///   <c>true</c> if this instance [can print expire date] the specified ln player identifier; otherwise, <c>false</c>.
         /// </returns>
-        public static bool CanPrintExpireDate(long lnPlayerID)
+        public static bool CanPrintExpireDate(long lnPlayerID, out string tierName)
         {
             bool canPrintExpireDate = false;
+            tierName = string.Empty;
             try
             {
                 long tierId = 0;
@@ -772,6 +773,7 @@ namespace BulkCardPrint.DAL
                 if (ds != null && ds.Tables[0].Rows.Count > 0)
                 {
                     canPrintExpireDate = Convert.ToBoolean(ds.Tables[0].Rows[0]["PrintExpirationDate"]);
+                    tierName = ds.Tables[0].Rows[0]["TierName"] is DBNull ? string.Empty : ds.Tables[0].Rows[0]["TierName"].ToString();
                 }
             }
             catch (Exception)

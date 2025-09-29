@@ -749,7 +749,7 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private void BindddlDepartment()
         {
-            ADGroupDepartmentDAL dal = new ADGroupDepartmentDAL();
+            ADGroupDepartmentDal dal = new ADGroupDepartmentDal();
             try
             {
                 var departments = dal.GetADGroupDepartmentXref(null, _objGetSessionInfo.ADGroups);
@@ -937,7 +937,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 DataSet comments = dal.GetActive(Convert.ToInt64(Session["PlayerId"]), _objGetSessionInfo.ADGroups, _objGetSessionInfo.LoginName);
-                ADGroupDepartmentDAL departmentDal = new ADGroupDepartmentDAL();
+                ADGroupDepartmentDal departmentDal = new ADGroupDepartmentDal();
                 var departments = departmentDal.GetADGroupDepartmentXref(null, _objGetSessionInfo.ADGroups);
 
                 if (departments == null || departments.Tables.Count == 0 || departments.Tables[0].Rows.Count == 0 && (comments == null || comments.Tables.Count == 0 || comments.Tables[0].Rows.Count < 1))

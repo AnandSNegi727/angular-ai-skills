@@ -16,6 +16,7 @@ using System.Reflection;
 using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.Common.Shared;
+using System.Net;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -1036,7 +1037,7 @@ namespace ATI.Loyalty.WebApp
 						}
 						if (dsOfferDetails.Tables[0].Rows[0][IS_EXPIRED].ToString().ToLower() == TRUE)
 						{
-							lblMessage.Text = String.Format(OFFER_HAS_BEEN_EXPIRED, txtOfferName.Text);
+							lblMessage.Text = String.Format(OFFER_HAS_BEEN_EXPIRED, WebUtility.HtmlEncode(txtOfferName.Text));
 						}
 
 						var objP = dsOfferDetails.Tables[0].Rows[0][PROPERTIES] == DBNull.Value ? string.Empty : Convert.ToString(dsOfferDetails.Tables[0].Rows[0][PROPERTIES]);

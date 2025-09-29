@@ -1,0 +1,65 @@
+<div class="periodic-conatiner">
+  <div class="small-column">
+    <label class="form-label control-label">Bucket Type</label>
+    <at-dropdown id="custom-dropdown-field" (handleDropDownSearchEvent)="searchDropdownItems($event, bucketTypeConfig.dropdownControl)" (handleEvents)="setCurrencySymbol($event)" [ngClass]="{'invalid-border': periodicAwardForm.get('accountName')?.touched && periodicAwardForm.get('accountName')?.hasError('required')}" [config]="bucketTypeConfig">
+    </at-dropdown>
+    <div class="error-msg" *ngIf="periodicAwardForm.get('accountName')?.touched && periodicAwardForm.get('accountName')?.hasError('required')">
+      Bucket Type is required.
+    </div>
+  </div>
+  <div style="width:18%">
+    <label class="form-label control-label">Earning Type</label>
+    <div id="custom-radio-button">
+      <at-radio-button class="peridic-radio-btn-gap" [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event;onChangeRadioOption()"></at-radio-button>
+    </div>
+  </div>
+  <div class="small-column">
+    <label class="form-label control-label">Amount</label>
+    <at-input-field id="RewardInputFiledAmount" [ngClass]="{'invalid-border': periodicAwardForm.get('amount')?.touched && periodicAwardForm.get('amount')?.hasError('required')}" (input)="enforcePositiveIntegerRule(amountConfig.control, $event)" [config]="amountConfig"></at-input-field>
+    <div class="error-msg" *ngIf="periodicAwardForm.get('amount')?.touched && periodicAwardForm.get('amount')?.hasError('required')">
+      Amount is required.
+    </div>
+  </div>
+  <div class="small-column">
+    <label class="form-label control-label">Threshold</label>
+    <at-input-field id="custom-input-field" [ngClass]="{'invalid-border': periodicAwardForm.get('threshold')?.touched && periodicAwardForm.get('threshold')?.hasError('required')}" (input)="enforcePositiveIntegerRule(thresholdPointConfig.control, $event)" [config]="thresholdPointConfig"></at-input-field>
+    <div class="error-msg" *ngIf="periodicAwardForm.get('threshold')?.touched && periodicAwardForm.get('threshold')?.hasError('required')">
+      Threshold is required.
+    </div>
+  </div>
+  <div class="small-column">
+  </div>
+</div>
+<div class="periodic-conatiner">
+  <div class="small-column">
+    <label class="form-label">Max Award Count Per Day</label>
+    <at-input-field id="custom-input-field" [ngClass]="{'invalid-border': periodicAwardForm.get('limits')?.errors?.['maxCountInvalid'] &&
+             (periodicAwardForm.get('limits')?.get('maxAwardCountPerDay')?.touched || periodicAwardForm.get('limits')?.get('maxAwardCountPerPromotion')?.touched)}" (input)="enforcePositiveIntegerRule(maxAwardCountPerDay.control, $event)" [config]="maxAwardCountPerDay"></at-input-field>
+  </div>
+  <div class="small-column">
+    <label class="form-label">Max Award Count Per Promotion</label>
+    <at-input-field id="custom-input-field" [ngClass]="{'invalid-border': periodicAwardForm.get('limits')?.errors?.['maxCountInvalid'] &&
+             (periodicAwardForm.get('limits')?.get('maxAwardCountPerDay')?.touched || periodicAwardForm.get('limits')?.get('maxAwardCountPerPromotion')?.touched)}" (input)="enforcePositiveIntegerRule(maxCountPerPromotionConfig.control, $event)" [config]="maxCountPerPromotionConfig"></at-input-field>
+  </div>
+  <div class="small-column">
+  </div>
+  <div class="small-column">
+  </div>
+  <div class="small-column">
+  </div>
+</div>
+<div style="padding-bottom:20px">
+  <div class="error-msg" *ngIf="periodicAwardForm.get('limits')?.errors?.['maxCountInvalid'] &&
+             (periodicAwardForm.get('limits')?.get('maxAwardCountPerDay')?.touched || periodicAwardForm.get('limits')?.get('maxAwardCountPerPromotion')?.touched)">
+    Max Award Count Per Day should be less than or equal to Max Award Count Per Promotion
+  </div>
+
+</div>
+<div class="row preview">
+  <div style="width:10%">
+    <a (click)="getPreviewText()">Preview Reward</a>
+  </div>
+  <div style="color: #000000; font-weight: 400; width: 85%;line-height:normal">
+    <label>{{previewText}}</label>
+  </div>
+</div>

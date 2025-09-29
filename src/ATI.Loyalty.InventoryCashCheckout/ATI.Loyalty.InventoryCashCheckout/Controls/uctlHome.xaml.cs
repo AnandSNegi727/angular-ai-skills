@@ -305,8 +305,14 @@ namespace GiftPointsRedemptionClient.Controls
                             }
                             else if (PlayerDal.IsPlayerDeceased(objPlayerInfo.PlayerId) || PlayerDal.IsPlayerMergeVictim(objPlayerInfo.PlayerId))
                             {
-                                LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerExcluded, txtUniversalPlayerId.Text));
-                                App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgYouAreExcluded;
+                                LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgForInactivePlayer, txtUniversalPlayerId.Text));
+                                App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgForInactivePlayer;
+                                _errFlashTimer.Start();
+                            }
+                            else if(PlayerDal.IsPlayerArchived(objPlayerInfo.PlayerId))
+                            {
+                                LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerNotFound, txtUniversalPlayerId.Text));
+                                App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgPlayerNotFound;
                                 _errFlashTimer.Start();
                             }
                             else if (objPlayerInfo.IsPlayerLoaded && objPlayerInfo.IsPlayerQualified)

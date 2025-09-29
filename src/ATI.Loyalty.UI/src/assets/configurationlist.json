@@ -4782,6 +4782,36 @@
           "key": "Error"
         }
       ]
+    },
+    {
+      "name": "Reward Rule Collection",
+      "value": "Reward Rule Collection",
+      "sheetname": "Reward Rule Collection",
+      "order": 1,
+      "apiurl": "",
+      "isSelected": false,
+      "excelheader": [       
+        {
+          "header": "Name",
+          "key": "Name"
+        },
+        {
+          "header": "Status",
+          "key": "Status"
+        },
+        {
+          "header": "Start Date/Time",
+          "key": "Start Date/Time"
+        },
+        {
+          "header": "End Date/Time",
+          "key": "End Date/Time"
+        },
+         {
+          "header": "Property",
+          "key": "Property"
+        }
+      ]
     }
   ]
 }

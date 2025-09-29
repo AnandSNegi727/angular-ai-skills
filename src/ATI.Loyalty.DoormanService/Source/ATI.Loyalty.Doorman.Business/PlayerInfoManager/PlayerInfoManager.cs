@@ -86,7 +86,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
                 // if the player is not currently excluded, verify if this Doorman is a list-based Doorman and if so, if they are invited
                 if (!playerInfo.IsExcluded)
                 {
-                    if (access.ListBasedAccess)
+                    if (access != null && access.ListBasedAccess)
                     {
                         if (!access.Invited)
                         {
@@ -217,8 +217,11 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
             }
             catch (Exception ex)
             {
-                playerInfo.Success = false;
-                _logger.LogMessage(LogLevel.Error, ex.Message, playerInfo.PlayerID, doormanId);
+                if (playerInfo != null)
+                {
+                    playerInfo.Success = false;
+                    _logger.LogMessage(LogLevel.Error, ex.Message, playerInfo.PlayerID, doormanId);
+                }
             }
 
             return playerInfo;

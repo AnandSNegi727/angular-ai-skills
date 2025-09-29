@@ -2029,6 +2029,7 @@ namespace ATI.Loyalty.WebApp
                             userContAdd = (ucPlayerAddress)LoadControl("~/Player Enrollment/ucPlayerAddress.ascx");
                             ((HiddenField)userContAdd.FindControl("hdnCounter")).Value = AddressList.Count.ToString();
                             userContAdd.ID = AddressList[lastKey];
+                            Session[userContAdd.ClientID] = addr.CountryCodeID.ToString();
                             userContAdd.BindData(false, addr.PropertyId, true);
                             userContAdd.BindAddress(addr);
                             pnlAddress.Controls.AddAt(index, userContAdd);

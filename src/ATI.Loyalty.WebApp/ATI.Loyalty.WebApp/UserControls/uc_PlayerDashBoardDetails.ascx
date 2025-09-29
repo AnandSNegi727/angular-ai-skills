@@ -12,7 +12,6 @@
     Namespace="Infragistics.UltraChart.Data" TagPrefix="igchartdata" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="igE" %>
-<%@ Register Src="~/ucDashboardAchiever.ascx" TagName="ucDashboardAchiever" TagPrefix="uc1" %>
 <%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2" Namespace="Infragistics.UltraChart.Resources.Appearance"
     TagPrefix="igchartprop" %>
 <%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2" Namespace="Infragistics.UltraChart.Data"
@@ -149,7 +148,7 @@
                                                             </div>
                                                         </div>
 
-                                                        <div class="row">
+                                                        <div id="divTierImg" class="row" runat="server">
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
                                                                     <b><%=Localize("CURRENT_TIER") %></b>
@@ -165,7 +164,7 @@
                                                             </div>
                                                         </div>
 
-                                                        <div class="row">
+                                                        <div id="divTierPointDetails" class="row" runat="server">
                                                             <div class="col-6 col-sm-6 fill">
                                                                 <asp:Image ID="imgTierImage" runat="server" Height="75px" Width="145px" />
                                                             </div>
@@ -1670,7 +1669,7 @@
                         <div class="row table-responsive p-0 gridview">
                             <asp:Repeater ID="repeaterBucketExpiration" runat="server">
                                 <HeaderTemplate>
-                                    <table style="width: 100%; table-layout: fixed;" class="table table-head-fixed text-nowrap">
+                                    <table aria-describedby="Bucket Expiration" style="width: 100%; table-layout: fixed;" class="table table-head-fixed text-nowrap">
                                         <tr>
                                             <th><%= Localize("BucketViewName") %></th>
                                             <th><%= Localize("ExpirationDate") %></th>

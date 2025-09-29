@@ -1,0 +1,340 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { IDropdownConfig } from '@aristocrat/components/atoms/dropdown';
+import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
+import { PeriodicAward, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
+import { environment } from '../../../environments/environment';
+import { Router } from '@angular/router';
+import { AuthService } from '@aristocrat/components/auth';
+import { catchError, throwError } from 'rxjs';
+import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
+import { ExternalService } from '../../services/external.service';
+import { RewardruleService } from '../../services/rewardrule.service';
+import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
+import { EnumRewardType, RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
+
+@Component({
+  selector: 'app-periodic-award',
+  templateUrl: './periodic-award.component.html',
+  styleUrl: './periodic-award.component.css'
+})
+export class PeriodicAwardComponent {
+  showPreview: boolean = false;
+  previewText: string = "";
+  selectedRadioOption: boolean = true;
+  customOptions = [{ label: "Fixed", value: true }, { label: "Multiplier", value: false }];
+  maxCountPerPromotionConfig: IInputFieldConfig;
+  maxAwardCountPerDay: IInputFieldConfig;
+  thresholdPointConfig: IInputFieldConfig;
+  amountConfig: IInputFieldConfig;
+  bucketTypeConfig: IDropdownConfig;
+  periodicAwardForm: FormGroup;
+  @Input() bucketTypeList: any[] | null;
+  @Input() bucketTypeMasterList: any[] | null;
+  backPopUp: string = '#multiplier-back-button-modal button'
+  @Input() rewardRuleData: RewardRule = {} as RewardRule;
+  @Output() savePeriodicAward = new EventEmitter<RewardRule>();
+  @Output() backPeriodicAward = new EventEmitter<any>();
+  rewardRuleObj: RewardRule = {} as RewardRule;
+  isShowPreviewText: boolean = false;
+  constructor(private rewardRuleService: RewardruleService, private externalService: ExternalService,
+    private router: Router, public authService: AuthService, public rewardruleHelper: RewardRuleHelper, private fb: FormBuilder) { }
+
+  ngOnInit() {
+    this.periodicAwardForm = this.fb.group({
+      limits: this.fb.group(
+        {
+          maxAwardCountPerDay: [null],
+          maxAwardCountPerPromotion: [null]
+        },
+        { validators: this.maxCountValidator() }
+      ),
+      accountName: ['', Validators.required],
+      isBucketEarningFixed: [true, Validators.required],
+      amount: [null, [Validators.required, Validators.min(0)]],
+      threshold: [null, Validators.required]
+    });
+    this.maxCountPerPromotionConfig = this.getInputFieldConfig(this.periodicAwardForm.get('limits')?.get('maxAwardCountPerPromotion') as FormControl);
+    this.maxAwardCountPerDay = this.getInputFieldConfig(this.periodicAwardForm.get('limits')?.get('maxAwardCountPerDay') as FormControl);
+    this.thresholdPointConfig = this.getInputFieldConfig(this.periodicAwardForm.get('threshold') as FormControl);
+    this.amountConfig = this.getAmountInputFieldConfig(this.periodicAwardForm.get('amount') as FormControl);
+    this.bucketTypeConfig = this.getDropdownConfig(this.periodicAwardForm.get('accountName') as FormControl);
+    this.bucketTypeConfig.list = this.bucketTypeList;
+    if (this.rewardRuleData?.ruleId > 0 && this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.PERIODICAWARD && this.rewardRuleService.isEditOrCopyModeEnable()) {
+      this.patchPeriodicFormData();
+    }
+    this.maxCountPerPromotionConfig.control?.valueChanges.subscribe(value => {
+      this.previewText = "";
+    });
+    this.maxAwardCountPerDay.control?.valueChanges.subscribe(value => {
+      this.previewText = "";
+    });
+    this.thresholdPointConfig.control?.valueChanges.subscribe(value => {
+      this.previewText = "";
+    });
+    this.amountConfig.control?.valueChanges.subscribe(value => {
+      this.previewText = "";
+    });
+    this.bucketTypeConfig.dropdownControl?.valueChanges.subscribe(value => {
+      this.previewText = "";
+    });
+    this.periodicAwardForm.get('isBucketEarningFixed')?.valueChanges.subscribe(value => {
+      this.previewText = "";
+    });
+  }
+
+  patchPeriodicFormData() {
+    this.selectedRadioOption = this.rewardRuleData?.reward?.periodicAward?.isBucketEarningFixed;
+    this.periodicAwardForm.patchValue({
+      limits: {
+        maxAwardCountPerDay: this.rewardRuleData?.reward?.periodicAward.maxAwardCountPerDay,
+        maxAwardCountPerPromotion: this.rewardRuleData.reward.periodicAward.maxAwardCountPerPromotion,
+      },
+      accountName: this.rewardRuleData.reward.periodicAward.accountName,
+      isBucketEarningFixed: this.rewardRuleData.reward.periodicAward.isBucketEarningFixed,
+      amount: this.rewardRuleData.reward.periodicAward.amount,
+      threshold: this.rewardRuleData.reward.periodicAward.threshold
+    });
+  }
+
+  getInputFieldConfig(control: FormControl) {
+    return {
+      id: "inputField",
+      size: "large",
+      disabled: false,
+      showError: false,
+      control: control,
+    };
+  }
+
+
+  getAmountInputFieldConfig(control: FormControl) {
+    return {
+      id: "inputField",
+      size: "large",
+      prefixText: "",
+      disabled: false,
+      showError: false,
+      control: control,
+    };
+  }
+
+  getDropdownConfig(control: FormControl) {
+    return {
+      id: "dropdownField",
+      suffixIcon: "at-down",
+      placeholder: "Select",
+      dropdownControl: control,
+      multiple: false,
+      showSearch: false,
+      showSelectAll: false,
+      showSearchInput: true,
+      valueSelector: {
+        viewValue: "label",
+        value: "value"
+      },
+      list: []
+    };
+  }
+
+  onChangeRadioOption() {
+    this.periodicAwardForm.get('isBucketEarningFixed')?.setValue(this.selectedRadioOption);
+    this.periodicAwardForm.get('isBucketEarningFixed')?.markAsTouched();
+    this.periodicAwardForm.get('isBucketEarningFixed')?.markAsDirty();
+  }
+
+  setDataForSave(): boolean {
+    this.periodicAwardForm.get('isBucketEarningFixed')?.setValue(this.selectedRadioOption);
+    if (this.periodicAwardForm.valid) {
+      this.isShowPreviewText = true;
+      this.rewardRuleObj = {} as RewardRule;
+      this.rewardRuleObj = this.rewardRuleData;
+      this.rewardRuleObj.reward = {} as Reward;
+      var periodicAwardObj: PeriodicAward = {} as PeriodicAward;
+      const { limits, ...rest } = this.periodicAwardForm.value;
+      periodicAwardObj = {...periodicAwardObj,...rest,...limits};
+      this.rewardRuleObj.reward.rewardType = EnumRewardType.PeriodicAward;
+      this.rewardRuleObj.reward.periodicAward = periodicAwardObj;
+      this.rewardRuleObj.properties = this.rewardRuleObj.properties[0].split(',').map(str => str.trim());
+      this.rewardRuleObj.extensions = [
+        { name: RewardRuleConstant.USERNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.loggedinusername },
+        { name: RewardRuleConstant.DOMAINNAME, type: RewardRuleConstant.STRINGTYPE, value: environment.domainname }
+      ]
+      return true;
+    } else {
+      this.isShowPreviewText = false;
+      this.periodicAwardForm.markAllAsTouched();
+      this.periodicAwardForm.updateValueAndValidity();
+      this.previewText = "";
+      return false;
+    }
+  }
+
+  onSubmit(iscancel: boolean, isback: boolean, isStepper: boolean | undefined) {
+    var isFormValid:boolean = this.setDataForSave();
+    if (this.rewardRuleObj?.ruleId > 0 && isFormValid) {
+      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
+      this.rewardRuleService.putRewardRule(urlname, this.rewardRuleObj).pipe(
+        catchError((error) => {
+          return throwError(() => error);
+        })
+      ).subscribe({
+        next: (res: RewardRuleResponse) => {
+          this.periodicAwardForm.markAsPristine();
+          this.periodicAwardForm.markAsUntouched();
+          this.periodicAwardForm.updateValueAndValidity();
+          if (iscancel) {
+            this.router.navigate(['/rewardrulelist']);
+          }
+          else if (isback) {
+            let backRouteDetails: any = { backCall: isback, rewardData: res?.result?.single[0]?.right, stepperClick: isStepper ? isStepper : undefined };
+            this.backPeriodicAward.emit(backRouteDetails);
+          }
+          else {
+            this.savePeriodicAward.emit(res?.result?.single[0]?.right);
+          }
+        },
+        error: (err: any) => {
+          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+            this.authService.signout();
+          }
+          else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
+            if (err.error.errors?.length > 0) {
+            }
+          }
+          (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();
+        }
+      });
+    }
+  }
+
+  enforcePositiveIntegerRule(controlName: any, event: any): void {
+    let value = event.target.value;
+    value = value.replace(/[^0-9]/g, '');
+    const numericValue = parseInt(value, 10);
+    if (!isNaN(numericValue) && numericValue > 0 && numericValue < 1000000000) {
+      event.target.value = numericValue.toString();
+    } else {
+      event.target.value = '';
+    }
+    if (controlName && this.periodicAwardForm.controls[controlName]) {
+      this.periodicAwardForm.controls[controlName].setValue(event.target.value, { emitEvent: true });
+    }
+
+    if (['maxAwardCountPerDay', 'maxAwardCountPerPromotion'].includes(controlName)) {
+      this.periodicAwardForm.get('limits')?.updateValueAndValidity(); // re-run validator
+    }
+  }
+
+
+  backFromPeriodicAward() {
+    if (this.periodicAwardForm.dirty && this.periodicAwardForm.touched) {
+      (document.querySelector(this.backPopUp) as HTMLElement).click();
+    } else {
+      this.backPeriodicAward.emit({ backCall: true });
+    }
+  }
+
+  cancelFromPeriodicAward() {
+    (document.querySelector('#eligibility-cancel-button-modal button') as HTMLElement).click();
+  }
+
+  getPreviewText() {
+    this.setDataForSave();
+    if (this.rewardRuleObj?.ruleId > 0 && this.isShowPreviewText) {
+      if (this.rewardRuleObj?.reward?.periodicAward?.accountName != "") {
+        this.rewardRuleObj.reward.periodicAward.accountName = this.bucketTypeList?.find(x => x.value == this.rewardRuleObj?.reward?.periodicAward.accountName)?.label;
+        var accountType = this.bucketTypeMasterList?.find(x => x.bucketViewDisplayName == this.rewardRuleObj.reward.periodicAward.accountName)?.accountType;
+        this.previewText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.rewardRuleObj?.reward?.periodicAward, accountType, true);
+      }
+    }
+  }
+
+  setCurrencySymbol(event: any) {
+    if (event?.data?.value != "") {
+      var filteredObj: any = this.bucketTypeMasterList?.find(x => x.accountName === event?.data?.value);
+      if (filteredObj?.accountType === "Money") {
+        this.amountConfig.prefixText = filteredObj?.currencySymbol;
+      } else {
+        this.amountConfig.prefixText = "";
+      }
+    }
+  }
+  maxCountValidator(): ValidatorFn {
+    return (formGroup: AbstractControl): ValidationErrors | null => {
+      const period = formGroup.get('maxAwardCountPerDay');
+      const perPlayer = formGroup.get('maxAwardCountPerPromotion');
+
+      if (!period || !perPlayer) return null;
+
+      if (period.invalid || perPlayer.invalid) return null;
+
+      const val1 = +period.value;
+      const val2 = +perPlayer.value;
+      if (!isNaN(val1) && !isNaN(val2)) {
+        if (val1 > 0 && val2 > 0) {
+          if (val1 > val2) {
+            return { maxCountInvalid: true };
+          }
+        }
+      }
+      return null;
+    };
+  }
+
+  searchDropdownItems(searchTerm: any, control: any) {
+    const searchText = searchTerm?.data?.trim().toLowerCase() || '';
+    if (searchText != '') {
+      const filteredList = this.bucketTypeList?.filter(item =>
+        item.label.toLowerCase().includes(searchTerm?.data?.toLowerCase())
+      );
+      if (filteredList?.length === 0) {
+        this.bucketTypeConfig.list = filteredList ?? [];
+        this.bucketTypeConfig.list?.push({ label: 'No results found', value: '' });
+      } else {
+        this.bucketTypeConfig.list = filteredList ?? [];
+      }
+      if (!this.validateLabelsAgainstList(control?.value, this.bucketTypeConfig.list ?? [])) {
+        control?.setValue('');
+      }
+    } else {
+      this.bucketTypeConfig.list = this.bucketTypeList;
+    }
+  }
+
+  validateLabelsAgainstList(value: string, fullList: { label: string, value: string }[]): boolean {
+    const labelSet = new Set(fullList.map(item => item.value));
+    const hasAnyMatch = labelSet.has(value);
+    return hasAnyMatch;
+  }
+
+  hasDirtyOrInvalidPeriodicAwardControls(): boolean {
+    const checks = [
+      this.bucketTypeConfig.dropdownControl,
+      this.amountConfig.control,
+      this.thresholdPointConfig.control,
+      this.maxAwardCountPerDay.control,
+      this.maxCountPerPromotionConfig.control
+    ];
+    if (this.periodicAwardForm.dirty && this.periodicAwardForm.touched) {
+      return true;
+    }
+    if (checks.some(ctrl => ctrl?.dirty || ctrl?.invalid)) {
+      return true;
+    }
+
+    return false;
+  }
+
+  resetPeriodicAwardForm() {
+    this.periodicAwardForm.reset();
+    this.bucketTypeConfig.dropdownControl?.reset();
+    this.amountConfig.control?.reset();
+    this.thresholdPointConfig.control?.reset();
+    this.maxAwardCountPerDay.control?.reset();
+    this.maxCountPerPromotionConfig.control?.reset();
+    this.selectedRadioOption = true;
+    this.previewText = "";
+    this.isShowPreviewText = false;
+  }
+}

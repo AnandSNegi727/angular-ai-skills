@@ -38,7 +38,9 @@ export const environment = {
   propertyCode:'MC',
   userid:1,//Default
   isAutoConfigAllowed:false,
-  loggedinusername:'oladmin'
+  loggedinusername:'oladmin',
+  usergroupPermission:'',
+  domainname:'dev.local'
 };
 
 /*

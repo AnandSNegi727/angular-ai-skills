@@ -428,7 +428,7 @@ namespace ATI.Loyalty.Doorman.Data.DAL
                 response = _repositoryHelper.Query<ValidateResponse>(connection,
                     "LNG.usp_UC_PL_ValidateLoungePlayer", dynamicParameters, commandType: CommandType.StoredProcedure)?.ToList();
             }
-            if (response.Count > 0)
+            if (response != null && response?.Count > 0)
                 return response[0];
             else
                 return null;
@@ -580,7 +580,7 @@ namespace ATI.Loyalty.Doorman.Data.DAL
                 {
                     while (reader.Read())
                     {
-                        if (reader["OverrideType"].ToString().Contains("Doorman Access"))
+                        if (reader["OverrideType"].ToString().Contains("Venue Access"))
                         {
                             data.RequireComment = Convert.ToBoolean(reader["RequireComment"]);
                             data.ShowComment = Convert.ToBoolean(reader["ShowComment"]);

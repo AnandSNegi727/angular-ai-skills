@@ -1,0 +1,461 @@
+import { environment } from "src/environments/environment";
+import { RewardRuleConstant } from "../shared/constants/rewardRuleConstant";
+import { ISearchBarConfig } from "@aristocrat/components/atoms/search-bar";
+import { FormControl } from "@angular/forms";
+import { IDropdownConfig } from "@aristocrat/components/atoms/dropdown";
+import { IPaginationConfig } from "@aristocrat/components/molecules/pagination";
+import { ColumnDefinition } from "@aristocrat/components/molecules/customtable";
+import { BucketEarningReward, MultiPlierReward, PeriodicAward, RewardRule } from "../models/rewardrule";
+import { IInputFieldConfig } from "@aristocrat/components/atoms/input-field";
+
+export class RewardRuleHelper {
+    permissionList: any = environment.usergroupPermission;
+    completedSteps: number[] = [];
+    constructor() {
+    }
+    isPermissionExist(permissionName: string): boolean {
+      let permissionExist: boolean = false;
+      if (!Array.isArray(this.permissionList)) return false;
+        let permission = this.permissionList?.find((x: any) => x.FunctionName === permissionName)
+        if (permission != undefined)
+            permissionExist = true;
+        return permissionExist;
+    }
+    getFilterBySelectedStatus(selectedStatus: string = "") {
+        if (selectedStatus === '') {
+            selectedStatus = RewardRuleConstant.ACTIVESTATUS.toLowerCase()
+        }
+        switch (selectedStatus) {
+            case RewardRuleConstant.AllSTATUS.toLowerCase():
+                return [
+                    RewardRuleConstant.DRAFT.toLowerCase(),
+                    RewardRuleConstant.ACTIVESTATUS.toLowerCase(),
+                    RewardRuleConstant.INACTIVE.toLowerCase(),
+                    RewardRuleConstant.AWAITINGAPPROVAL.toLowerCase()
+                ];
+            default:
+                return [selectedStatus];
+        }
+    }
+    getRuleStateByStatus(ruleStatus: string): string {
+        let rleStatus: string = '';
+
+        switch (ruleStatus) {
+            case RewardRuleConstant.INACTIVE:
+                rleStatus = RewardRuleConstant.REJECTEDSTATE.toLowerCase()
+                break;
+            case RewardRuleConstant.DRAFT:
+                rleStatus = RewardRuleConstant.DRAFT.toLowerCase()
+                break;
+            case RewardRuleConstant.ACTIVESTATUS:
+                rleStatus = RewardRuleConstant.APPROVEDSTATE.toLowerCase()
+                break;
+            case RewardRuleConstant.AWAITINGAPPROVAL:
+                rleStatus = RewardRuleConstant.PENDINGSTATE.toLowerCase()
+                break;
+            default:
+                break;
+        }
+
+        return rleStatus;
+    }
+    getDefaultSearbarConfig(): ISearchBarConfig {
+        let searchBarConfig: ISearchBarConfig = {
+            id: "search-bar",
+            placeholder: "Search",
+            type: "text",
+            size: "medium",
+            color: "grey",
+            disabled: false,
+            control: new FormControl()
+        }
+        return searchBarConfig;
+    }
+    getDefaultDropDownConfig(): IDropdownConfig {
+        let defaultDropDownConfig: IDropdownConfig = {
+            suffixIcon: 'at-down',
+            placeholder: 'Select',
+            pagination: true,
+            defaultValue: 'active',
+            dropdownControl: new FormControl(''),
+            showSearch: false,
+            multiple: false,
+            valueSelector: {
+                viewValue: 'label',
+                value: 'value',
+            },
+            list: [...this.getDefaultStatusList()]
+        };
+        return defaultDropDownConfig;
+    }
+    getDefaultPaginationConfig(): IPaginationConfig {
+      let defaultDropDownConfig: IPaginationConfig = {
+        paginationPlacement: 'bottom',
+            previousButtonDisabled: false,
+            nextButtonDisabled: false,
+            totalResults: RewardRuleConstant.DEFAULTTOPVALUE,
+            pageSize: RewardRuleConstant.DEFAULTPAGESIZEVALUE,
+            pageOffsets: [25, 50, 75, 100],
+            pageNumber: 1,
+            changePageImmediately: true,
+            includeWrapper: true,
+            errorTimeout: 3000,
+            handleError: true,
+            dropdownLabel: 'Items per page',
+            previousButtonAriaLabel: 'Previous page',
+            nextButtonAriaLabel: 'Next page',
+            paginationAriaLabel: 'Pagination navigation',
+            ofLabel: 'of',
+            inputAriaLabel: 'Page number',
+            pageLabel: '',
+            idPrefix: 'storybook-',
+        };
+        return defaultDropDownConfig;
+    }
+    getDefaultStatusList() {
+        let statsList: any[] = [];
+        statsList = [
+            { label: RewardRuleConstant.AllSTATUS, value: 'all' },
+            { label: RewardRuleConstant.ACTIVESTATUS, value: 'active' },
+            { label: RewardRuleConstant.AWAITINGAPPROVAL, value: 'awaiting approval' },
+            { label: RewardRuleConstant.INDRAFT, value: 'draft' },
+            { label: RewardRuleConstant.INACTIVE, value: 'inactive' },
+        ]
+        return statsList
+    }
+    take<T>(array: T[], count: number | undefined): T[] {
+        return array.slice(0, count);
+    }
+    skip<T>(array: T[], count: number): T[] {
+        return array.slice(count);
+    }
+    getDefaultSuccessSnabarConfig(messageshow:string='Success Message',hideafterValue:number=1000) {
+        let successSnackBar = {
+            type: 'success',
+            message: messageshow,
+            buttonText: '',
+            hideAfter: hideafterValue
+        }
+        return successSnackBar;
+    }
+    getDefaultErrorSnabarConfig(messageshow:string='Error Message',hideafterValue:number=1000) {
+        let errorSnackBar = {
+            type: 'error',
+            message: messageshow,
+            buttonText: '',
+            hideAfter: hideafterValue
+        }
+        return errorSnackBar;
+    }
+    getBulkActionActionsByRuleStatus(ruleStatus:string,disableActiveAction:boolean=false,disableInactiveAction:boolean=false)
+    {
+        let ruleStatusWithPerm: any[] = [];
+        let message: string = 'Not Available For This Rule Status';
+        switch (ruleStatus) {            
+              case RewardRuleConstant.ACTIVESTATUS.toLowerCase():
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.DRAFT, disabledAction: true, disableMessage: message })
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.MAKEINACTIVE, disabledAction: disableInactiveAction })                
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.SENDFORAPPROVAL, disabledAction: true, disableMessage: message })          
+                         
+                break;
+            case RewardRuleConstant.AWAITINGAPPROVAL.toLowerCase():
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.DRAFT, disabledAction: true, disableMessage: message })
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.MAKEACTIVE, disabledAction: disableActiveAction })                
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.MAKEINACTIVE, disabledAction: disableInactiveAction })                
+                break;
+            case RewardRuleConstant.DRAFT.toLowerCase():
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.MAKEACTIVE, disabledAction: true, disableMessage: message })
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.MAKEINACTIVE, disabledAction: disableInactiveAction })                
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.SENDFORAPPROVAL, disabledAction: false })                
+                break;
+            case RewardRuleConstant.INACTIVE.toLowerCase():
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.DRAFT, disabledAction: false })
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.MAKEACTIVE, disabledAction: true, disableMessage: message })
+                ruleStatusWithPerm.push({ action: RewardRuleConstant.SENDFORAPPROVAL, disabledAction: false })                                
+                break;
+            default:
+                break;
+        }
+
+        return ruleStatusWithPerm;
+    }
+
+    getDefaultCancelPopUpConfig() {
+        return {
+            crossIcon: true,
+            popupTitleIcon: "at-popup-danger",
+            title: "Are you sure you want to cancel?",
+            body: "All your progress will be lost.",
+            buttons: [
+                {
+                    label: "Yes",
+                    disabled: false,
+                    color: "primary",
+                    show: true,
+                    actionType: "cancel",
+                    id: "cancel",
+                    type: "primary",
+                    size: "medium"
+                }, {
+                    label: "Save as Draft",
+                    disabled: false,
+                    color: "primary",
+                    show: true,
+                    actionType: "saveasdraft",
+                    id: "saveasdraft",
+                    type: "primary",
+                    size: "medium"
+                }
+            ],
+            mobileButtonAlignment: "horizontal",
+            projectedContent: false,
+            popUpType: "Message"
+        }
+    }
+
+    getDefaultbackPopUpConfig() {
+        return {
+            crossIcon: true,
+            popupTitleIcon: "at-popup-danger",
+            title: "Save your changes?",
+            body: "Your changes will be lost if you don’t save them.",
+            buttons: [
+                {
+                    label: "Save",
+                    disabled: false,
+                    color: "primary",
+                    show: true,
+                    actionType: "save",
+                    id: "save",
+                    type: "primary",
+                    size: "medium"
+                }, {
+                    label: "Don't Save",
+                    disabled: false,
+                    color: "primary",
+                    show: true,
+                    actionType: "discard",
+                    id: "discard",
+                    type: "primary",
+                    size: "medium"
+                }
+            ],
+            mobileButtonAlignment: "horizontal",
+            projectedContent: false,
+            popUpType: "Message"
+        }
+    }
+    GetApplyText(value: any): string {
+        let result: any = value;
+        switch (value) {
+            case RewardRuleConstant.ONEVERY:
+                result = 'every'
+                break;
+            case RewardRuleConstant.MULTIPLIED:
+                result = 'times'
+                break;
+            default:
+                break;
+        }
+        return result;
+    }
+
+  getBucketEarningRewardPlainText(tempData: RewardRule): string {
+    if (tempData != null && tempData != undefined) {
+      let plainText: string = '';
+      let bucketEarningrewardData: BucketEarningReward = tempData.reward.bucketEarningReward;
+      let ispointBucket: boolean = bucketEarningrewardData.currencySymbol === RewardRuleConstant.POINT ? true : false;
+      if (tempData.reward.bucketEarningReward.rewardApplicationMethod === RewardRuleConstant.MULTIPLIED) {
+        if (bucketEarningrewardData.excluding != undefined && bucketEarningrewardData.excluding.length > 0) {
+          plainText = `Player earns <span class='bold-text'>${this.getMultipltext(ispointBucket)}</span> in the <span class='bold-text'>${bucketEarningrewardData.accountName}</span> Bucket equal to 
+                                    <span class='bold-text'>${bucketEarningrewardData.earningValue}</span> <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> 
+                                    <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span>, excluding 
+                                    <span class='bold-text'>(${this.formatWithAnd(bucketEarningrewardData.excludeDisplayNameList.join(', '))})</span> ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveTextMultiplier(bucketEarningrewardData.reinvestmentRate)}<span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ', ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
+        }
+        else {
+          if (bucketEarningrewardData.variableName === RewardRuleConstant.TIMEPLAYEDVARIABLE) {
+            plainText = `Player earns <span class='bold-text'>${this.getMultipltext(ispointBucket)}</span> in the <span class='bold-text'>${bucketEarningrewardData.accountName}</span> Bucket equal to 
+                                <span class='bold-text'>${bucketEarningrewardData.earningValue}</span>                               
+                                <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span> ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveTextMultiplier(bucketEarningrewardData.reinvestmentRate)}<span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ', ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
+          }
+          else {
+            plainText = `Player earns <span class='bold-text'>${this.getMultipltext(ispointBucket)}</span> in the <span class='bold-text'>${bucketEarningrewardData.accountName}</span> Bucket equal to 
+                                                        <span class='bold-text'>${bucketEarningrewardData.earningValue}</span>
+                                                        <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> 
+                                                        <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span>     
+                                                         ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveTextMultiplier(bucketEarningrewardData.reinvestmentRate)}<span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ', ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
+          }
+        }
+      }
+      else {
+        if (bucketEarningrewardData.excluding != undefined && bucketEarningrewardData.excluding.length > 0) {
+          plainText = `Player earns <span class='bold-text'>${this.getEarningvalueText(bucketEarningrewardData.earningValue,bucketEarningrewardData.currencySymbol,ispointBucket)}</span> 
+                                in <span class='bold-text'>${bucketEarningrewardData.accountName} bucket</span> on 
+                                <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> 
+                                <span class='bold-text'>$${bucketEarningrewardData.variableValue}</span> 
+                                of <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span>, excluding <span class='bold-text'>(${this.formatWithAnd(bucketEarningrewardData.excludeDisplayNameList.join(', '))})</span> 
+                                ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveText(bucketEarningrewardData.reinvestmentRate)}<span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ', ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
+        }
+        else {
+          if (bucketEarningrewardData.variableName === RewardRuleConstant.TIMEPLAYEDVARIABLE) {
+            plainText = `Player earns <span class='bold-text'>${this.getEarningvalueText(bucketEarningrewardData.earningValue,bucketEarningrewardData.currencySymbol,ispointBucket)}</span>                                                          
+                                        in <span class='bold-text'>${bucketEarningrewardData.accountName} bucket</span> on 
+                                        <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> 
+                                        <span class='bold-text'>${bucketEarningrewardData.variableValue}</span> minutes of 
+                                        <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span> 
+                                     ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveText(bucketEarningrewardData.reinvestmentRate)}<span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ', ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
+
+
+          }
+          else {
+            plainText = `Player earns <span class='bold-text'>${this.getEarningvalueText(bucketEarningrewardData.earningValue,bucketEarningrewardData.currencySymbol,ispointBucket)}</span> in
+                                <span class='bold-text'>${bucketEarningrewardData.accountName} bucket</span> on 
+                                <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> 
+                                <span class='bold-text'>$${bucketEarningrewardData.variableValue}</span> 
+                                of <span class='bold-text'>${bucketEarningrewardData.varibaleDisplayName}</span> 
+                                ${this.isInvalid(bucketEarningrewardData.reinvestmentRate)?'':this.reinveText(bucketEarningrewardData.reinvestmentRate)}<span class='bold-text'>${bucketEarningrewardData.isPendingEarning ? ', ' + bucketEarningrewardData.pendingHours + '</span> hours post rating.' : '.'}`
+          }
+        }
+      }
+      return plainText;
+    } else {
+      return "";
+    }
+    }
+    formatWithAnd(str: string): string {
+        let parts = str.split(",").map(s => s.trim());
+        if (parts.length == 1) return str;
+        const last = parts.pop();
+        return `${parts.join(", ")} and ${last}`;
+    }
+    getMultipltext(ispointBucket: boolean): string {
+        return ispointBucket ? RewardRuleConstant.POINT + '(s)' : 'comp(s)'
+    }
+    getEarningvalueText(earningValue: number, currencySymbol: string, ispointBucket: boolean): string {
+        let result: string = '';
+        result = ispointBucket ? earningValue + ' ' + currencySymbol+'(s)' : currencySymbol + ' ' + earningValue+' dollars(s)';
+        return result;
+    }
+    reinveText(reinvestmentRate: number):string {
+       return '<span class=\'bold-text\'> at reinvestment rate of '+ reinvestmentRate + '%</span>';
+    }
+    reinveTextMultiplier(reinvestmentRate: number):string {
+       return '<span class=\'bold-text\'> at a reinvestment rate of '+ reinvestmentRate + '%</span>';
+    }
+
+    isInvalid(value: any):boolean {
+    return value==undefined || value==null || value=='';
+  }  
+    getDefaultDropDownConfigWithParam(dataValue:any[]=[],multipleselection:boolean=false,showSearchInput:boolean=false): IDropdownConfig {
+      let defaultDropDownConfig: IDropdownConfig = {
+          suffixIcon: "at-down",
+          placeholder: "Select",
+          dropdownControl: new FormControl(),
+          multiple:multipleselection,
+          showSearchInput:showSearchInput,
+          valueSelector: {
+              viewValue: "label",
+              value: "value"
+          },
+          list: [...dataValue],
+      };
+        return defaultDropDownConfig;
+    }
+    getDefaultInputConfig(prefixTextValue: string|undefined, textAreaValue: boolean|undefined): IInputFieldConfig {
+        let defaultValue: IInputFieldConfig =
+        {
+            id: "inputField",
+            size: "small",
+            disabled: false,
+            showError: false,
+            prefixText: prefixTextValue,
+            textArea: textAreaValue,
+            control: new FormControl()
+        }
+        return defaultValue;
+    }
+    draftButtonTextModify(ruleStatus: string): string {
+        let buttonText: string = '';
+        switch (ruleStatus) {
+            case RewardRuleConstant.AWAITINGAPPROVAL:
+                buttonText = 'Save as Active'
+                break;
+            case RewardRuleConstant.DRAFT:
+            case RewardRuleConstant.INACTIVE:
+                buttonText = 'Save as Draft'
+                break;
+            default:
+                break;
+        }
+        return buttonText;
+    }
+    cancelButtonTextModifyByRuleStatus(ruleStatus: string): string {
+        let buttonText: string = 'Save Changes';
+        return buttonText;
+    }
+    formatTag(tag: string): string {
+    // Remove '@' if it exists
+    const cleaned = tag.replace(/^@/, '');
+
+    // Insert space before capital letters (except the first one)
+    const spaced = cleaned.replace(/([a-z])([A-Z])/g, '$1 $2');
+
+    return spaced;
+  }
+
+  formatTags(input: string): string {
+  return input
+    .split(',') // Split by comma to get individual tags
+    .map(tag => tag.replace(/^@/, '') // Remove '@' from start
+                   .replace(/([a-z])([A-Z])/g, '$1 $2')) // Add space in camel case
+    .join(', '); // Join back with comma and space
+}
+    getMultiplierPreviewText(multiData: MultiPlierReward): string {
+        let previewText: string = '';
+        if (multiData.maxBaseEarning > 0 && multiData.maxCountPerDay > 0) {
+            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName},
+                           with Max Base Earning of ${multiData.maxBaseEarning} and Max Award Count Per Day is ${multiData.maxCountPerDay}.`;
+        }
+        else if (multiData.maxBaseEarning > 0 && multiData.maxCountPerDay != 0) {
+            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName},
+                            with Max Base Earning of $${multiData.maxBaseEarning}.`;
+        }
+        else if (multiData.maxBaseEarning && multiData.maxCountPerDay > 0) {
+            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName}
+                           and Max Award Count Per Day is ${multiData.maxCountPerDay}.`;
+        }
+        else {
+            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName}.`;
+        }
+        return previewText;
+  }
+
+  getPreviewTextForPeriodicAward(periodicAwardData: PeriodicAward, accountType: string, onlyForTempPreview: boolean=false): string {
+    var result: string = "";
+    var amount: string = onlyForTempPreview ? `${periodicAwardData.amount}` : `<span class="bold-text">${periodicAwardData.amount}</span>`;
+    var accountName: string = onlyForTempPreview ? `${periodicAwardData.accountName}` : `<span class="bold-text">${periodicAwardData.accountName}</span>`;
+    var threshold: string = onlyForTempPreview ? `${periodicAwardData.threshold}` : `<span class="bold-text">${periodicAwardData.threshold}</span>`;
+    var maxAwardCountPerDay: string = onlyForTempPreview ? `${periodicAwardData.maxAwardCountPerDay}` : `<span class="bold-text">${periodicAwardData.maxAwardCountPerDay}</span>`;
+    var maxAwardCountPerPromotion: string = onlyForTempPreview ? `${periodicAwardData.maxAwardCountPerPromotion}` : `<span class="bold-text">${periodicAwardData.maxAwardCountPerPromotion}</span>`;
+
+    if (periodicAwardData.isBucketEarningFixed) {
+      var currencyText: string = accountType == 'Money' ? 'dollars' : accountType == 'Numeric' ? 'points' : '';
+
+      result = `Player gets ${amount} ${currencyText} of periodic award in
+        ${accountName} bucket with threshold ${threshold}`
+    } else {
+      result = `Player gets ${amount} times periodic award multiplier in
+        ${accountName} bucket with threshold ${threshold}`
+    }
+    if (periodicAwardData.maxAwardCountPerDay > 0) {
+      result += ` and max award count per day is ${maxAwardCountPerDay}`
+    }
+    if (periodicAwardData.maxAwardCountPerPromotion > 0) {
+      result += ` and max award count per promotion is ${maxAwardCountPerPromotion}`
+    }
+    if (result != "")
+      return result + '.';
+    else
+      return "";
+  }
+}

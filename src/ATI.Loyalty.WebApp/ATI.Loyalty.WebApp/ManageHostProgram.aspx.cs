@@ -22,6 +22,7 @@ using System.Web.UI.WebControls;
 using BUSINESS.Utitlity.ProgressBar;
 using ATI.Loyalty.WebApp.Business.CacheHelper;
 using ATI.Loyalty.Common.Shared.Utilities;
+using System.Net;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -1024,7 +1025,7 @@ namespace ATI.Loyalty.WebApp
                     else
                     {
                         BindPlayerType();
-                        lblPlayerUnvID.Text = txtPlayerId.Text.Trim();
+                        lblPlayerUnvID.Text = WebUtility.HtmlEncode(txtPlayerId.Text.Trim());
                         lblPlayerName.Text = Convert.ToString(ds.Tables[0].Rows[0]["PlayerName"]);
                         lblTier.Text = Convert.ToString(ds.Tables[0].Rows[0]["PlayerTier"]);
                         txtProperty.Text = Convert.ToString(ds.Tables[0].Rows[0]["DomProperty"]);

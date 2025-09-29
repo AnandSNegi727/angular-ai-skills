@@ -75,7 +75,7 @@ namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
                     if (access != null)
                         playerInfo.GroupMasterID = access.GroupMasterID;
 
-                    if (access.ListBasedAccess)
+                    if (access != null && access.ListBasedAccess)
                     {
                         if (access.BlackListed)
                         {

@@ -20,6 +20,7 @@ using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utils;
 using ATI.Loyalty.WebApp.Utitlity;
+using System.Net;
 
 namespace ATI.Loyalty.WebApp.Event_Management
 {
@@ -557,7 +558,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
 
         protected void btnAddChangeOffer_Click(object sender, EventArgs e)
         {
-            string currentPageFileName = new FileInfo(this.Request.Url.LocalPath).Name;
+            string currentPageFileName = Path.GetFileName(this.Request.Url.LocalPath);
             if (currentPageFileName == "EVTManageEventsEdit.aspx")
             {
                 var masterEvent = (EVTManageEventsEdit)this.Page;
@@ -586,7 +587,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
         {
             try
             {
-                string currentPageFileName = new FileInfo(this.Request.Url.LocalPath).Name;
+                string currentPageFileName = Path.GetFileName(this.Request.Url.LocalPath);
                 if (currentPageFileName == "EVTManageEventsEdit.aspx")
                 {
                     var award = (EVTManageEventsEdit)this.Page;

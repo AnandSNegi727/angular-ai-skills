@@ -41,7 +41,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridTemplateColumn Header="Doorman Visit" IsReadOnly="True" Width="100">
+                <DataGridTemplateColumn Header="Venue Visit" IsReadOnly="True" Width="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Path=OveridedDoormanVisit}" />
