@@ -42,6 +42,7 @@
           "IsDurable": true,
           "IsExclusive": false,
           "IsAutoDelete": false,
+          "IsQuorumQueue": true,
           "QueueExchangeBindings": [
             {
               "ExchangeName": "loyalty.unimerge.service.topic.exchange",
@@ -56,6 +57,7 @@
           "IsDurable": true,
           "IsExclusive": false,
           "IsAutoDelete": false,
+          "IsQuorumQueue": true,
           "QueueExchangeBindings": [
             {
               "ExchangeName": "loyalty.unimerge.service.topic.exchange",

@@ -1,21 +1,21 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework> 	  
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Ati.Buckets.Gateway.Client" Version="3.0.0-5" />
-    <PackageReference Include="ATI.Loyalty.Common" Version="4.0.0-2" />
-    <PackageReference Include="ATI.Loyalty.Common.Bus" Version="4.0.0-2" />
-    <PackageReference Include="ATI.Loyalty.Common.Business" Version="4.0.0-2" />
-    <PackageReference Include="ATI.Loyalty.Common.Data2" Version="4.0.0-2" />
-    <PackageReference Include="ATI.Loyalty.Models" Version="4.0.0-2" />	
-	<PackageReference Include="ATI.Loyalty.API.Common" Version="4.0.0-2" />	
-	<PackageReference Include="ATI.Loyalty.Shared" Version="4.0.0-2" />	
-	<PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="6.0.0-2" />	
+    <PackageReference Include="Ati.Buckets.Gateway.Client" Version="1.0.0-24-Daily" />
+    <PackageReference Include="ATI.Loyalty.Common" Version="1.0.0-38-Daily" />
+    <PackageReference Include="ATI.Loyalty.Common.Bus" Version="1.0.0-57-Daily" />
+    <PackageReference Include="ATI.Loyalty.Common.Business" Version="1.0.0-126-Daily" />
+    <PackageReference Include="ATI.Loyalty.Common.Data2" Version="1.0.0-153-Daily" />
+    <PackageReference Include="ATI.Loyalty.Models" Version="1.0.0-357-Daily" />	
+	<PackageReference Include="ATI.Loyalty.API.Common" Version="1.0.0-137-Daily" />	
+	<PackageReference Include="ATI.Loyalty.Shared" Version="1.0.0-14-Daily" />	
+	<PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="1.0.0-35-Daily" />	
 	<PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
   </ItemGroup>
 

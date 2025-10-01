@@ -1,4 +1,6 @@
 ﻿using Ati.Loyalty.Cache;
+using ATI.DistributedCache.Common;
+using ATI.DistributedCache.NoCache;
 using ATI.EAPI.Framework.Auth.Client.Extensions;
 using ATI.EAPI.Framework.Configuration.Abstractions.Messages;
 using ATI.EAPI.Framework.Configuration.Abstractions.Models;
@@ -6,11 +8,7 @@ using ATI.EAPI.Framework.Configuration.Client.Extensions;
 using ATI.EAPI.Framework.Messaging.MT.Core.Extensions;
 using ATI.EAPI.Framework.Messaging.MT.RabbitMQTransport.Extensions;
 using ATI.Loyalty.API.Common;
-using ATI.Loyalty.API.Common.Factory;
 using ATI.Loyalty.API.Common.Settings;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using ATI.Loyalty.Common.Business.System;
 using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.UniMergeService.ServiceHost.Helper;
 using CoreWCF.Configuration;
@@ -70,14 +68,14 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
             services.AddServiceModelServices();
             services.AddServiceModelMetadata();
             services.AddSingleton<IServiceBehavior, UseRequestHeadersForMetadataAddressBehavior>();
-
+            services.Add(ServiceDescriptor.Singleton<IATIDistributedCache, ATINoCache>());
             #endregion
 
             services
                   .AddHttpClient()
                   .AddEAPIMessagingMTRabbitMQTransport(configuration)
                   .AddEAPIMessagingMT()
-                  .AddConfiguration()
+                  .AddConfiguration(configuration)
                   .AddAuthClient(configuration)
                   .AddCachingServices()
                   .AddLocalization(opt => { opt.ResourcesPath = "Resources"; })
