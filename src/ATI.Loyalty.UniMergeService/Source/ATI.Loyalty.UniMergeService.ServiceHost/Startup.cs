@@ -1,4 +1,5 @@
-﻿using ATI.Loyalty.UniMergeService.ServiceHost.Helper;
+﻿using ATI.EAPI.Framework.Http.Extensions;
+using ATI.Loyalty.UniMergeService.ServiceHost.Helper;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using CoreWCF;
 using CoreWCF.Channels;
@@ -49,11 +50,10 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
             {
                 app.UseHsts();
             }
-
+            app.UseRouting();
             #region Add WCF Services 
-
+            app.UseHealthCheckEndpoints();
             var ServiceVirtualDirectoryPath = _configuration.GetSection(SERVICE_VIRTUAL_DIRECTORY_PATH).Value.ToString();
-
             app.UseServiceModel(serviceBuilder =>
             {
                 string ServiceUrl = $"{LOCALHOST_URL_HTTPS}{ServiceVirtualDirectoryPath}/";
@@ -67,7 +67,7 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
                 serviceMetadataBehavior.HttpGetEnabled = true;
                 serviceMetadataBehavior.HttpsGetEnabled = true;
             });
-
+          
             #endregion
 
         }

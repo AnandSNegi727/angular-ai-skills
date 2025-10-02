@@ -5,6 +5,8 @@ using ATI.EAPI.Framework.Auth.Client.Extensions;
 using ATI.EAPI.Framework.Configuration.Abstractions.Messages;
 using ATI.EAPI.Framework.Configuration.Abstractions.Models;
 using ATI.EAPI.Framework.Configuration.Client.Extensions;
+using ATI.EAPI.Framework.Http;
+using ATI.EAPI.Framework.Http.Extensions;
 using ATI.EAPI.Framework.Messaging.MT.Core.Extensions;
 using ATI.EAPI.Framework.Messaging.MT.RabbitMQTransport.Extensions;
 using ATI.Loyalty.API.Common;
@@ -40,13 +42,13 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
             ILogger logger)
         {            
             logger.Information("Service Registration started..");
+            services.AddSingleton<XForwardedPrefixMiddleware>();
+
             string conString = configuration.GetConnectionStringWithAppName("ExtendedBucketDB");
-            services.AddSingleton<IHealthCheckPublisher, HealthCheckPublisher>();
-            services.Configure<HealthCheckPublisherOptions>(options =>
-            {
-                options.Delay = TimeSpan.FromSeconds(5);
-                options.Period = TimeSpan.FromSeconds(30);
-            });
+            services
+            .AddHttpContextAccessor()
+            .AddHttpClient();
+
             services.AddTransient<ServiceSettings>();
             services.LoadServiceLevelDefaultSettings(configuration, ServiceProviderServiceExtensions.GetService<ServiceSettings>(GetServiceProvider(services)).RawSettingsTobeSeeded);
             var loggerFactory = new LoggerFactory().AddSerilog(Log.Logger);
@@ -90,7 +92,8 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
 
             // As of now, we had to register IRepositoryHelper in another dependency container (ATI.Loyalty.Common.Container.Unity) too
             // because in constructor of ConfigurationBLL, we are resolving same by this 2nd container.
-            ATI.Loyalty.Common.Container.Unity.CheckRegistered<IRepositoryHelper>(repository);            
+            ATI.Loyalty.Common.Container.Unity.CheckRegistered<IRepositoryHelper>(repository);
+            services.AddHealthCheckers(addSqlHealthChecker: true, sqlConnectionString: conString, addRabbitMQHealthChecker: true, addRedisHealthChecker: true);
 
             return services;
         }
