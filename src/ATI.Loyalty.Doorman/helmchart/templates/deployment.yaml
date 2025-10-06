@@ -59,26 +59,25 @@ spec:
             - name: https
               containerPort: 443
               protocol: TCP
-          livenessProbe:
-            exec:
-              command:
-                - find
-                - healthy.txt
-                - -mmin
-                - '-1'             
-            initialDelaySeconds: 60
-            periodSeconds: 60            
+          livenessProbe:            
+            httpGet:
+              scheme: HTTPS
+              path: /live
+              port: 443           
+            initialDelaySeconds: 30
+            periodSeconds: 30            
             timeoutSeconds: 30
+            failureThreshold: 3
           readinessProbe:
-            exec:
-              command:
-                - find
-                - healthy.txt
-                - -mmin
-                - '-1'  
-            initialDelaySeconds: 60
-            periodSeconds: 5            
-            timeoutSeconds: 5
+            httpGet:
+              scheme: HTTPS
+              path: /ready
+              port: 443
+            initialDelaySeconds: 30
+            periodSeconds: 30            
+            timeoutSeconds: 30
+            failureThreshold: 3
+            successThreshold: 1
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           env:

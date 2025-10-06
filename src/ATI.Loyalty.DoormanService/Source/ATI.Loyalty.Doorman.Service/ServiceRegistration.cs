@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using System.Net;
-using Ati.Loyalty.Cache;
+﻿using Ati.Loyalty.Cache;
 using ATI.EAPI.Framework.Auth.Client.Extensions;
 using ATI.EAPI.Framework.Configuration.Abstractions.Messages;
 using ATI.EAPI.Framework.Configuration.Abstractions.Models;
 using ATI.EAPI.Framework.Configuration.Client.Extensions;
+using ATI.EAPI.Framework.Http;
+using ATI.EAPI.Framework.Http.Extensions;
 using ATI.EAPI.Framework.Messaging.MT.Core.Extensions;
 using ATI.EAPI.Framework.Messaging.MT.RabbitMQTransport.Extensions;
 using ATI.Loyalty.API.Common;
@@ -23,6 +21,10 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging;
 using Serilog;
 using Serilog.Core;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+using System.Net;
 using ILogger = Serilog.ILogger;
 
 namespace ATI.Loyalty.Doorman.Service
@@ -38,12 +40,11 @@ namespace ATI.Loyalty.Doorman.Service
         {
             logger.Information("Service Registration started..");
             string conString = configuration.GetConnectionStringWithAppName("ExtendedBucketDB");
-            services.AddSingleton<IHealthCheckPublisher, HealthCheckPublisher>(); 
-            services.Configure<HealthCheckPublisherOptions>(options =>
-            {
-                options.Delay = TimeSpan.FromSeconds(5);
-                options.Period = TimeSpan.FromSeconds(30);
-            });
+            services.AddSingleton<XForwardedPrefixMiddleware>();
+            services
+           .AddHttpContextAccessor()
+           .AddHttpClient();
+
             services.AddTransient<ServiceSettings>();
             services.LoadServiceLevelDefaultSettings(configuration, ServiceProviderServiceExtensions.GetService<ServiceSettings>(GetServiceProvider(services)).RawSettingsTobeSeeded);
             var loggerFactory = new LoggerFactory().AddSerilog(Log.Logger);
@@ -72,7 +73,7 @@ namespace ATI.Loyalty.Doorman.Service
                   .AddHttpClient()
                   .AddEAPIMessagingMTRabbitMQTransport(configuration)
                   .AddEAPIMessagingMT()
-                  .AddConfiguration()
+                  .AddConfiguration(configuration)
                   .AddAuthClient(configuration)
                 //  .AddCachingServices()
                   .AddLocalization(opt => { opt.ResourcesPath = "Resources"; })
@@ -88,6 +89,7 @@ namespace ATI.Loyalty.Doorman.Service
             // As of now, we had to register IRepositoryHelper in another dependency container (ATI.Loyalty.Common.Container.Unity) too
             // because in constructor of ConfigurationBLL, we are resolving same by this 2nd container.
             ATI.Loyalty.Common.Container.Unity.CheckRegistered<IRepositoryHelper>(repository);
+            services.AddHealthCheckers(addSqlHealthChecker: true, sqlConnectionString: conString);
 
             return services;
         }

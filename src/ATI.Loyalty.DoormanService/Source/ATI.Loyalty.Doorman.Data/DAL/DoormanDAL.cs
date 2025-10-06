@@ -5,12 +5,11 @@ using System.Transactions;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 using ATI.Loyalty.Common.Data2.Helper;
-using Serilog;
 using Dapper;
 using System.Linq;
 using Data2Config = ATI.Loyalty.Common.Data2.DAL.Abstractions;
 using ATI.Loyalty.Common.Shared;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using ATI.Loyalty.Doorman.Common.Enums;
 
 namespace ATI.Loyalty.Doorman.Data.DAL
