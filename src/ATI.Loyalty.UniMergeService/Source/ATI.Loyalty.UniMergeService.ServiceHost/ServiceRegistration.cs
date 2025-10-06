@@ -93,7 +93,7 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
             // As of now, we had to register IRepositoryHelper in another dependency container (ATI.Loyalty.Common.Container.Unity) too
             // because in constructor of ConfigurationBLL, we are resolving same by this 2nd container.
             ATI.Loyalty.Common.Container.Unity.CheckRegistered<IRepositoryHelper>(repository);
-            services.AddHealthCheckers(addSqlHealthChecker: true, sqlConnectionString: conString, addRabbitMQHealthChecker: true, addRedisHealthChecker: true);
+            services.AddHealthCheckers(addSqlHealthChecker: true, sqlConnectionString: conString, addRabbitMQHealthChecker: true);
 
             return services;
         }
