@@ -145,11 +145,11 @@
           </div>
         </div>
         <div *ngIf="selectedRadioOption=='1'">
-          <app-bucketearning [rewardRuleData]="rewardRuleData" (savebucketearning)="saveBucketEarning($event)"
+          <app-bucketearning [rewardRuleData]="rewardRuleData" [errorSnackbarConfig]="errorSnackbarConfig" (savebucketearning)="saveBucketEarning($event)"
                              (backbucketearning)="backBucketEarning($event)"></app-bucketearning>
         </div>
         <div *ngIf="selectedRadioOption == '2'">
-          <app-periodic-award [rewardRuleData]="rewardRuleData" [bucketTypeList]="bucketTypeList" [bucketTypeMasterList]="bucketTypeMasterList" (savePeriodicAward)="savePeriodicAward($event)"
+          <app-periodic-award [rewardRuleData]="rewardRuleData" [errorSnackbarConfig]="errorSnackbarConfig" [bucketTypeList]="bucketTypeList" [bucketTypeMasterList]="bucketTypeMasterList" (savePeriodicAward)="savePeriodicAward($event)"
                               (backPeriodicAward)="backPeriodicAward($event)"></app-periodic-award>
         </div>
       </div>

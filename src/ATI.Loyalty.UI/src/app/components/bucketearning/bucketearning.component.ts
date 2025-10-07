@@ -40,6 +40,7 @@ export class BucketearningComponent {
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   @Output() savebucketearning = new EventEmitter<RewardRule>();
   @Output() backbucketearning = new EventEmitter<any>();
+  @Input() errorSnackbarConfig: any = {};
   previewclicked: boolean = false;
   isPending: boolean = false;
   isbaserule: boolean = false;
@@ -808,6 +809,7 @@ export class BucketearningComponent {
         }
         else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
           if (err.error.errors?.length > 0) {
+            this.errorSnackbarConfig.message = err.error.errors[0].detail;
           }
         }
         (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();

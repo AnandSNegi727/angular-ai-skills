@@ -306,38 +306,23 @@ export class RewardrulepreviewComponent implements OnInit {
         this.meetEligibilityonditionText = '';
         this.meetCriteriaConditionText = ''; 
         this.plainTextbucketearning = undefined;
-        
-        if (this.rewardRuleService.isEditOrCopyModeEnable() && this.rewardRuleData.playerEligibility==undefined) {
-          this.rewardData=this.editResponseData.reward;
-          if (this.editResponseData.playerEligibility.meetsAllConditions) {
-            this.meetEligibilityonditionText = this.meetallconditionsText;
-          }
-          else {
-            this.meetEligibilityonditionText = this.meetanyconditionsText;
-          }
-          if (this.editResponseData.criteria!=null && this.editResponseData.criteria.meetsAllConditions) {
-            this.meetCriteriaConditionText = this.meetallconditionsText;
-          }
-          else {
-            this.meetCriteriaConditionText = this.meetanyconditionsText;
-          }
+        this.previewerewardruledata = responseData;
+        if (this.rewardRuleService.isEditOrCopyModeEnable() && this.rewardRuleData.playerEligibility == undefined) {
+          this.rewardData = this.editResponseData.reward;
+        }
+        if (this.previewerewardruledata.meetAnyPreAction) {
+          this.meetEligibilityonditionText = this.meetallconditionsText;
         }
         else {
-          if (this.rewardRuleData.playerEligibility.meetsAllConditions) {
-            this.meetEligibilityonditionText = this.meetallconditionsText;
-          }
-          else {
-            this.meetEligibilityonditionText = this.meetanyconditionsText;
-          }
-          if (this.rewardRuleData.criteria!=undefined && this.rewardRuleData.criteria!=null && this.rewardRuleData.criteria.meetsAllConditions) {
-            this.meetCriteriaConditionText = this.meetallconditionsText;
-          }
-          else {
-            this.meetCriteriaConditionText = this.meetanyconditionsText;
-          }
-        }        
+          this.meetEligibilityonditionText = this.meetanyconditionsText;
+        }
+        if (this.previewerewardruledata.meetAnyRuleFormula) {
+          this.meetCriteriaConditionText = this.meetallconditionsText;
+        }
+        else {
+          this.meetCriteriaConditionText = this.meetanyconditionsText;
+        }
 
-        this.previewerewardruledata = responseData;
         this.modifiedProperty =  this.actualProperty='';        
         this.actualProperty =   this.previewerewardruledata.overviewSchedule.properties;        
         this.modifiedProperty = this.actualProperty;
@@ -636,7 +621,7 @@ export class RewardrulepreviewComponent implements OnInit {
           }
           else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
             if (err.error.errors?.length > 0) {
-              this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+              this.errorSnackbarConfig.message = err.error.errors[0].detail;
               (document.querySelector(this.errorMessageToast) as HTMLElement).click();
             }
           }

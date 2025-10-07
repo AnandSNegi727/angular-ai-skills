@@ -110,20 +110,20 @@ export class SummaryScreenComponent {
         this.meetEligibilityonditionText = '';
         this.meetCriteriaConditionText = '';
         this.plainTextbucketearning = undefined;
-        if (this.rewardRuleData.playerEligibility?.meetsAllConditions) {
+        this.previewerewardruledata = responseData;
+
+        if (this.previewerewardruledata.meetAnyPreAction) {
           this.meetEligibilityonditionText = this.meetallconditionsText;
         }
         else {
           this.meetEligibilityonditionText = this.meetanyconditionsText;
         }
-        if (this.rewardRuleData.criteria?.meetsAllConditions) {
+        if (this.previewerewardruledata.meetAnyRuleFormula) {
           this.meetCriteriaConditionText = this.meetallconditionsText;
         }
         else {
           this.meetCriteriaConditionText = this.meetanyconditionsText;
         }
-        this.previewerewardruledata = responseData;
-
         this.modifiedProperty = this.actualProperty = '';
         this.actualProperty = this.previewerewardruledata.overviewSchedule.properties;
         this.modifiedProperty = this.actualProperty;

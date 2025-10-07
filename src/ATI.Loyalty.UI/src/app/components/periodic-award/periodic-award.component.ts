@@ -31,6 +31,7 @@ export class PeriodicAwardComponent {
   periodicAwardForm: FormGroup;
   @Input() bucketTypeList: any[] | null;
   @Input() bucketTypeMasterList: any[] | null;
+  @Input() errorSnackbarConfig: any = {};
   backPopUp: string = '#multiplier-back-button-modal button'
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
   @Output() savePeriodicAward = new EventEmitter<RewardRule>();
@@ -200,6 +201,7 @@ export class PeriodicAwardComponent {
           }
           else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
             if (err.error.errors?.length > 0) {
+              this.errorSnackbarConfig.message = err.error.errors[0].detail;
             }
           }
           (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();
