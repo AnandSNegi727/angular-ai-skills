@@ -1,7 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
-    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <TargetFramework>net8.0</TargetFramework>
+	  
+	    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
     <OutputType>Exe</OutputType>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
@@ -34,37 +35,13 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="ATI.Authentication.Module" Version="2.0.0-2" />
-    <PackageReference Include="Ati.Buckets.Gateway.Client" Version="3.0.0-5" />
-    <PackageReference Include="ATI.EAPI.Framework.Configuration.Abstractions" Version="2.0.0-17" />
-    <PackageReference Include="ATI.EAPI.Framework.Configuration.Client.Extensions" Version="2.0.0-17" />
-    <PackageReference Include="ATI.Loyalty.API.Common" Version="4.0.0-2" />
-    <PackageReference Include="ATI.Loyalty.Common.Authentication" Version="4.0.0-2" />
-    <PackageReference Include="ATI.Loyalty.Common.Data2" Version="4.0.0-2" />
-    <PackageReference Include="ATI.Loyalty.Common.Engine" Version="4.0.0-9" />
-    <PackageReference Include="ATI.Loyalty.Common.Shared" Version="4.0.0-2" />
-    <PackageReference Include="ATI.Loyalty.Models" Version="4.0.0-2" />
-    <PackageReference Include="ATI.Loyalty.Utility" Version="4.0.0-4" />
-    <PackageReference Include="ATI.Serilog.Plumbing" Version="2.0.0-4" />
-    <PackageReference Include="CommonServiceLocator" Version="2.0.4" />
+    <PackageReference Include="ATI.EAPI.Framework.Configuration.Client.Extensions" Version="8.0.0-9" />
+    <PackageReference Include="ATI.Loyalty.API.Common" Version="1.0.0-151-Daily" />
     <PackageReference Include="CoreWCF.Http" Version="1.3.1" />
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
-    <PackageReference Include="Microsoft.DotNet.PlatformAbstractions" Version="2.0.4" />
     <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="6.0.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="3.1.8" />
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.15.1" />
-    <PackageReference Include="Serilog" Version="2.9.1-dev-01169" />
-    <PackageReference Include="Serilog.AspNetCore" Version="3.4.0" />
-    <PackageReference Include="Serilog.Settings.AppSettings" Version="2.2.2" />
-    <PackageReference Include="Serilog.Settings.Configuration" Version="3.1.0" />
-    <PackageReference Include="Serilog.Sinks.Console" Version="3.1.1" />
-    <PackageReference Include="Serilog.Sinks.RollingFileAlternate" Version="2.0.9" />
-    <PackageReference Include="SerilogMetrics" Version="2.1.0" />
-    <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="7.0.0" />
-    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" />
-    <PackageReference Include="System.Security.AccessControl" Version="6.0.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ATI.Loyalty.Doorman.Business\ATI.Loyalty.Doorman.Business.csproj" />

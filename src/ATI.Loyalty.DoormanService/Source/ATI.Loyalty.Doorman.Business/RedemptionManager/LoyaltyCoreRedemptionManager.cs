@@ -206,20 +206,20 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             Config objConfig = new Config();
             UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);
 
-            var voidcomp = new CompIssueReversal()
+            List<CompIssueReversal> voidcomp = new List<CompIssueReversal>(){new CompIssueReversal()
             {
                 Amount = null,
                 BucketViewId = adjustmentRequest.BucketViewId,
                 DefaultPropertyId = objProperty.PropertyID,
-                InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.Doorman,               
+                InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.Doorman,
                 ParentTransactionId = adjustmentRequest.TransactionId,
                 PlayerId = adjustmentRequest.PlayerId,
                 UserId = userId,
                 TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.Doorman,
-            };           
+            }};           
 
             BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString: _helper.DbConnectionString, sessionUserId: userId, menuId: null);
-            var transactionMessage = bucketApiAccessLayer.VoidComp(voidcomp);
+            var transactionMessage = bucketApiAccessLayer.VoidComp(adjustmentRequest.PlayerId,voidcomp);
 
             Int64? transactionId = null;
             if (transactionMessage.Item3 > 0)

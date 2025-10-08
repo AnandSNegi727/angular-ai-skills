@@ -1,4 +1,4 @@
-﻿using System;
+﻿using ATI.EAPI.Framework.Http.Extensions;
 using ATI.Loyalty.Doorman.Common.ServiceContract;
 using ATI.Loyalty.Doorman.Service.Helper;
 using CoreWCF;
@@ -12,6 +12,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Serilog;
+using System;
 
 namespace ATI.Loyalty.Doorman.Service
 {
@@ -44,7 +45,8 @@ namespace ATI.Loyalty.Doorman.Service
             {
                 app.UseHsts();
             }
-
+            app.UseRouting();
+            app.UseHealthCheckEndpoints();
             #region Add WCF Services           
             var ServiceVirtualDirectoryPath = _configuration.GetSection(SERVICE_VIRTUAL_DIRECTORY_PATH).Value.ToString();
 
