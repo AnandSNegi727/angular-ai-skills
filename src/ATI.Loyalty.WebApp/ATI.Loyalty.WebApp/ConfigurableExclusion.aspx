@@ -30,6 +30,7 @@
         .multiselect-selected-text {
           font-size: .875rem !important;
         }
+        .multiselect-container.dropdown-menu { max-height: 300px; overflow-y: auto; }
     </style>
 </asp:Content>
 <asp:Content ID="contentBody" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
