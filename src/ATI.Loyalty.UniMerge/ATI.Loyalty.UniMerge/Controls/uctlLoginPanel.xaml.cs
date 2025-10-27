@@ -123,22 +123,22 @@ namespace UniMerge.Controls
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
         void uctlLoginPanel_Loaded(object sender, RoutedEventArgs e)
-        {            
+        {
             UsernameTextBox.Text = string.Empty;
             UserPasswordBox.Password = string.Empty;
             try
             {
-                List<DomainInfo> domainList = null;               
-                    try
-                    {                    
+                List<DomainInfo> domainList = null;
+                try
+                {
                     domainList = _serviceClient.LoadDomains();
-                    }
-                    catch(Exception ex)
-                    {
+                }
+                catch(Exception ex)
+                {
                     LoggingManager.WriteInfo(ex.ToString());
                     domainList = new List<DomainInfo>();
-                    }
-               
+                }
+
                 List<Domain> domains = new List<Domain>();
                 foreach (var d in domainList)
                 {
@@ -210,70 +210,87 @@ namespace UniMerge.Controls
                     long defaultProperty = 0;
                     List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos;
 
-                    GetAdGroups(userId, domain, ref groupList, out activeDirectoryGroupInfos);
-
-                    loginSuccess = _serviceClient.AuthorizeUser(userId, password, domain, out permissions, out defaultProperty, out isRestrictTransaction, activeDirectoryGroupInfos);
-
-                    if (loginSuccess)
+                    try
                     {
-                        //Save Settings
-                        ATI.Loyalty.UniMerge.Properties.Settings.Default.Domain = TxtDomainName.Text;
-                        ATI.Loyalty.UniMerge.Properties.Settings.Default.UserID = UsernameTextBox.Text;
-                        if (RememberMeCheckBox.IsChecked != null)
-                            ATI.Loyalty.UniMerge.Properties.Settings.Default.RememberMe = RememberMeCheckBox.IsChecked.Value;
 
-                        ATI.Loyalty.UniMerge.Properties.Settings.Default.Save();
+                        GetAdGroups(userId, domain, password, ref groupList, out activeDirectoryGroupInfos);
 
-                        //get user default property id from ad group list
-                        try
+                        if (activeDirectoryGroupInfos != null && activeDirectoryGroupInfos.Count > 0)
                         {
-                            App.AdGroupList = groupList;
-                            App.UserDefaultPropId = defaultProperty;
-                            App.IsRestrictTransaction = isRestrictTransaction;
 
-                            App.CanMergeDAPPlayer = permissions.Contains(MERGEDAPACCOUNT);
-                            App.CanMergeCreditLimitedPlayer = permissions.Contains(MERGECMSCREDITACCOUNT);
-                            App.CanMergeMassOperation = permissions.Contains(MERGEMASSOPERATION);
-                            App.CanMergeViewAllOperations = permissions.Contains(MERGEVIEWALLOPERATIONS);
-                            App.CanMergeInquiry = permissions.Contains(MERGEINQUIRY);
-                            App.CanUnmerge = permissions.Contains(UNMERGEOPERATION);
-                            App.IsWalletMergeAllowed = permissions.Contains(WALLETMERGE);
+                            loginSuccess = _serviceClient.AuthorizeUser(userId, password, domain, out permissions, out defaultProperty, out isRestrictTransaction, activeDirectoryGroupInfos);
+
+                            if (loginSuccess)
+                            {
+                                //Save Settings
+                                ATI.Loyalty.UniMerge.Properties.Settings.Default.Domain = TxtDomainName.Text;
+                                ATI.Loyalty.UniMerge.Properties.Settings.Default.UserID = UsernameTextBox.Text;
+                                if (RememberMeCheckBox.IsChecked != null)
+                                    ATI.Loyalty.UniMerge.Properties.Settings.Default.RememberMe = RememberMeCheckBox.IsChecked.Value;
+
+                                ATI.Loyalty.UniMerge.Properties.Settings.Default.Save();
+
+                                //get user default property id from ad group list
+                                try
+                                {
+                                    App.AdGroupList = groupList;
+                                    App.UserDefaultPropId = defaultProperty;
+                                    App.IsRestrictTransaction = isRestrictTransaction;
+
+                                    App.CanMergeDAPPlayer = permissions.Contains(MERGEDAPACCOUNT);
+                                    App.CanMergeCreditLimitedPlayer = permissions.Contains(MERGECMSCREDITACCOUNT);
+                                    App.CanMergeMassOperation = permissions.Contains(MERGEMASSOPERATION);
+                                    App.CanMergeViewAllOperations = permissions.Contains(MERGEVIEWALLOPERATIONS);
+                                    App.CanMergeInquiry = permissions.Contains(MERGEINQUIRY);
+                                    App.CanUnmerge = permissions.Contains(UNMERGEOPERATION);
+                                    App.IsWalletMergeAllowed = permissions.Contains(WALLETMERGE);
+                                }
+                                catch (Exception ex)
+                                {
+                                    loginSuccess = true;
+                                    _serviceClient.ErrorLog(SIGNIN_BUTTON_CLICK, UTCLLOGINPANEL, ex.ToString());
+                                    _serviceClient.OverrideLogLoginResult(userId, UNIMERGE, FAILED, App.UserDefaultPropId, IpAddress);
+                                }
+
+                                App.CurrentUserId = userId;
+                                App.CurrentDomain = domain;
+                                Window parentWindow = Application.Current.MainWindow;
+                                var ucHeader = (Controls.uctlHeader)parentWindow.FindName(HEADER);
+                                if (ucHeader != null) ucHeader.WillShowMenu();
+                                _serviceClient.OverrideLogLoginResult(userId, UNIMERGE, SUCCESSFUL, App.UserDefaultPropId, IpAddress);
+                                _serviceClient.AddUpdateUserLogin(TxtDomainName.Text, UsernameTextBox.Text);
+
+                                MergeUtlity.Redirect(this, Constants.UcHome);
+
+                            }
                         }
-                        catch (Exception ex)
-                        {
-                            loginSuccess = true;
-                            _serviceClient.ErrorLog(SIGNIN_BUTTON_CLICK, UTCLLOGINPANEL, ex.ToString());
-                            _serviceClient.OverrideLogLoginResult(userId, UNIMERGE, FAILED, App.UserDefaultPropId, IpAddress);
+                        else
+                        {                            
+                            _serviceClient.ErrorLog(SIGNIN_BUTTON_CLICK, UTCLLOGINPANEL, "No ADGroups found.");                                                        
                         }
-
-                        App.CurrentUserId = userId;
-                        App.CurrentDomain = domain;
-                        Window parentWindow = Application.Current.MainWindow;
-                        var ucHeader = (Controls.uctlHeader)parentWindow.FindName(HEADER);
-                        if (ucHeader != null) ucHeader.WillShowMenu();
-                        _serviceClient.OverrideLogLoginResult(userId, UNIMERGE, SUCCESSFUL, App.UserDefaultPropId, IpAddress);
-                        _serviceClient.AddUpdateUserLogin(TxtDomainName.Text, UsernameTextBox.Text);
-
-                        MergeUtlity.Redirect(this, Constants.UcHome);
 
                     }
+                    catch (Exception ex)
+                    {                        
+                        _serviceClient.ErrorLog(SIGNIN_BUTTON_CLICK, UTCLLOGINPANEL, ex.ToString());                     
+                    }
                 }
-            }
 
-            if (!loginSuccess)
-            {
-                _serviceClient.OverrideLogLoginResult(userId, UNIMERGE, FAILED, App.UserDefaultPropId, IpAddress);
-                MergeUtlity.ShowMessage(Constants.InvalidLogin);
+                if (!loginSuccess)
+                {
+                    _serviceClient.OverrideLogLoginResult(userId, UNIMERGE, FAILED, App.UserDefaultPropId, IpAddress);
+                    MergeUtlity.ShowMessage(Constants.InvalidLogin);
+                }
             }
         }
 
-        private void GetAdGroups(string userId, string domain, ref string groupList, out List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos)
+        private void GetAdGroups(string userId, string domain, string password, ref string groupList, out List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos)
         {
             activeDirectoryGroupInfos = null;
             var adsHelper = _serviceClient.GetActiveDirectorySearcher(domain);
             if (adsHelper != null)
             {
-                activeDirectoryGroupInfos = GetUserGroups(adsHelper, userId);
+                activeDirectoryGroupInfos = GetUserGroups(adsHelper, userId, password);
             }
             else
             {
@@ -296,20 +313,11 @@ namespace UniMerge.Controls
             }
         }
 
-        private List<ActiveDirectoryGroupInfo> GetUserGroups(IADSHelper adsHelper, string userId)
+        private List<ActiveDirectoryGroupInfo> GetUserGroups(IADSHelper adsHelper, string userId, string password)
         {
-            var groups = adsHelper.GetGroups(userId);
             List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();
-            if (groups != null)
-            {
-                foreach (var usergroup in groups)
-                {
-                    ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
-                    activeDirectoryGroupInfos.Add(activeDirectoryGroupInfo);
-                }
-            }
-
-            return activeDirectoryGroupInfos;
+            activeDirectoryGroupInfos = adsHelper.GetADUserGroup(userId, password);
+            return activeDirectoryGroupInfos;           
         }
 
         /// <summary>
