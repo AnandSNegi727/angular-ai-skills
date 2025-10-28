@@ -126,19 +126,22 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       ) {
         this.setControlDynamic([], rewardRuleChangeData.currentValue.reward.multiPlierReward)
       }
-      else if (rewardRuleChangeData.currentValue.playerEligibility != null && rewardRuleChangeData.currentValue.playerEligibility.playerEligibilityCriterias.length > 0) {
-        let myString = rewardRuleChangeData.currentValue.playerEligibility.playerEligibilityCriterias[RewardRuleConstant.TIERINDEX];
-        const index: number | undefined = myString.indexOf(RewardRuleConstant.TIERFILTERTEXT);
-        if (index != undefined && index > -1) {
-          let getTierFromEligibility = this.getPlayerEligibilityTiers(myString)
-          this.setControlDynamic(getTierFromEligibility, '')
-        }
-        else {
+      else if (rewardRuleChangeData.currentValue.playerEligibility != null) {
+        if (rewardRuleChangeData.currentValue.playerEligibility.meetsAllConditions) {
+          if (rewardRuleChangeData.currentValue.playerEligibility.playerEligibilityCriterias.length > 0) {
+            let myString = rewardRuleChangeData.currentValue.playerEligibility.playerEligibilityCriterias[RewardRuleConstant.TIERINDEX];
+            const index: number | undefined = myString.indexOf(RewardRuleConstant.TIERFILTERTEXT);
+            if (index != undefined && index > -1) {
+              let getTierFromEligibility = this.getPlayerEligibilityTiers(myString)
+              this.setControlDynamic(getTierFromEligibility, '')
+            }
+            else {
+              this.setControlDynamic();
+            }
+          }
+        } else {
           this.setControlDynamic();
         }
-      }
-      else if (rewardRuleChangeData.currentValue.playerEligibility != null) {
-        this.setControlDynamic();
       }
     }
   }
@@ -251,24 +254,32 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     let tierResponse = tierDataResult.result.single.filter((X: any) => X.clubActive === true);
     this.allActiveTiers = [];
     if (tierResponse != undefined) {
-      if (tiercoll != '' && tiercoll.tierMultiplierDefinitionsValue.length > 0) {
-        tierResponse.forEach((element: any) => {
-          let d1 = tiercoll.tierMultiplierDefinitionsValue.find((x: any) => x.tierName === element.clubName);
-          if (d1 != undefined) {
-            this.dynamicTierList[element.clubName] = element.clubId;
-            this.allActiveTiers.push({ tierName: element.clubName, maxEarning: d1.maxEarning });
-          }
-        });
-      }
-      else if (tierids.length > 0) {
-        tierResponse.forEach((element: any) => {
-          if (tierids.includes(element.clubId)) {
+      if (this.rewardRuleData?.playerEligibility?.meetsAllConditions) {
+        if (tiercoll != '' && tiercoll.tierMultiplierDefinitionsValue.length > 0) {
+          tierResponse.forEach((element: any) => {
+            let d1 = tiercoll.tierMultiplierDefinitionsValue.find((x: any) => x.tierName === element.clubName);
+            if (d1 != undefined) {
+              this.dynamicTierList[element.clubName] = element.clubId;
+              this.allActiveTiers.push({ tierName: element.clubName, maxEarning: d1.maxEarning });
+            }
+          });
+        }
+        else if (tierids.length > 0) {
+          tierResponse.forEach((element: any) => {
+            if (tierids.includes(element.clubId)) {
+              this.dynamicTierList[element.clubName] = element.clubId;
+              this.allActiveTiers.push({ tierName: element.clubName, maxEarning: '' });
+            }
+          });
+        }
+        else {
+          this.isTierEnabled = false;
+          tierResponse.forEach((element: any) => {
             this.dynamicTierList[element.clubName] = element.clubId;
             this.allActiveTiers.push({ tierName: element.clubName, maxEarning: '' });
-          }
-        });
-      }
-      else {
+          });
+        }
+      } else {
         this.isTierEnabled = false;
         tierResponse.forEach((element: any) => {
           this.dynamicTierList[element.clubName] = element.clubId;
@@ -515,6 +526,9 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         this.savedAfterPopup.emit({ saved: false });
         break;
       case "Don't Save":
+        this.rewardRuleMultiplierForm.markAsPristine();
+        this.rewardRuleMultiplierForm.markAsUntouched();
+        this.rewardRuleMultiplierForm.updateValueAndValidity();
         if (this.selectedRadioOption == '3') {
           this.editModeProcessInMultiplierForm().then(x => {
             this.backMultiplier.emit({backCall:this.isBackRoute,stepperClick:this.isStepperClick});            
@@ -821,8 +835,13 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
               let ctrlValue = multiplierReward.tierMultiplierDefinitionsValue.filter(x => x.tierName === dayvalue)
 
               if ((ctrlValue == undefined || ctrlValue.length == 0)) {
-                let removeControl = tierColl.controls.findIndex(x => x.get('tierName')?.value == dayvalue)
-                this.tiercollection.removeAt(removeControl)
+                if (this.rewardRuleData?.playerEligibility?.meetsAllConditions) {
+                  let removeControl = tierColl.controls.findIndex(x => x.get('tierName')?.value == dayvalue)
+                  this.tiercollection.removeAt(removeControl)
+                } else {
+                  element.get('maxearning')?.setValue(multiplierReward.maxBaseEarning)
+                  this.clearPreviewTextByTier(element);
+                }
               }
               else {
                 element.get('maxearning')?.setValue(ctrlValue[0].maxEarning)
@@ -900,7 +919,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     }
     else {
       let myString = this.rewardRuleData.playerEligibility.playerEligibilityCriterias[RewardRuleConstant.TIERINDEX];
-      const index: number | undefined = myString.indexOf(RewardRuleConstant.TIERFILTERTEXT);
+      const index: number | undefined = myString?.indexOf(RewardRuleConstant.TIERFILTERTEXT);
       if (index != undefined && index > -1) {
         let getTierFromEligibility = this.getPlayerEligibilityTiers(myString);
         this.setControls('', getTierFromEligibility);
