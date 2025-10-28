@@ -80,7 +80,7 @@
                                         [config]="control.config">
                         </at-date-picker>
                         <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && control.config.control.hasError('required') && (control.config.control.touched || control.config.control.dirty)">
-                          Trip Date is required.
+                          Trip {{control.config.placeholder}} Date is required.
                         </div>
                       </div>
                     </ng-container>

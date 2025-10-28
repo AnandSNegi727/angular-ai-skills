@@ -79,11 +79,11 @@ export class RewardRuleEligibilityComponent {
       }, {
         label: "Save as Draft",
         disabled: false,
-        color: "primary",
+        color: "secondary",
         show: true,
         actionType: "saveasdraft",
         id: "saveasdraft",
-        type: "primary",
+        type: "secondary",
         size: "medium"
       }
     ],
@@ -109,11 +109,11 @@ export class RewardRuleEligibilityComponent {
       }, {
         label: "Don't Save",
         disabled: false,
-        color: "primary",
+        color: "secondary",
         show: true,
         actionType: "discard",
         id: "discard",
-        type: "primary",
+        type: "secondary",
         size: "medium"
       }
     ],
