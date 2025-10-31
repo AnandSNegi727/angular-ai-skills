@@ -834,8 +834,13 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
               let ctrlValue = multiplierReward.tierMultiplierDefinitionsValue.filter(x => x.tierName === dayvalue)
 
               if ((ctrlValue == undefined || ctrlValue.length == 0)) {
-                let removeControl = tierColl.controls.findIndex(x => x.get('tierName')?.value == dayvalue)
-                this.tiercollection.removeAt(removeControl)
+                if (this.rewardRuleData?.playerEligibility?.meetsAllConditions) {
+                  let removeControl = tierColl.controls.findIndex(x => x.get('tierName')?.value == dayvalue)
+                  this.tiercollection.removeAt(removeControl)
+                } else {
+                  element.get('maxearning')?.setValue(multiplierReward.maxBaseEarning)
+                  this.clearPreviewTextByTier(element);
+                }
               }
               else {
                 element.get('maxearning')?.setValue(ctrlValue[0].maxEarning)
