@@ -1230,7 +1230,7 @@ export class RewardruleformComponent implements OnInit {
         for (let index = 0; index < activationSchedule.controls.length; index++) {
           const element = activationSchedule.controls[index];
           let dayvalue: any = element.get('day')?.value;
-          let result = this.editResponseData.activationSchedule.filter(x => x.day === dayvalue.toLowerCase())
+          let result = this.editResponseData.activationSchedule.filter(x => x.day === dayvalue)
           if (result != undefined && result.length > 0) {
             if (!this.isEmptyValue(result[0].startTime) && !this.isEmptyValue(result[0].endTime)) {
               element.get('endTime')?.setValue(result[0].endTime.slice(0, 5))
