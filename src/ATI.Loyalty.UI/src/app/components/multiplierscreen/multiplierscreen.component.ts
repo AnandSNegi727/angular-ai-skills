@@ -280,7 +280,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           });
         }
       } else {
-        this.isTierEnabled = false;
         tierResponse.forEach((element: any) => {
           this.dynamicTierList[element.clubName] = element.clubId;
           this.allActiveTiers.push({ tierName: element.clubName, maxEarning: '' });
@@ -835,13 +834,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
               let ctrlValue = multiplierReward.tierMultiplierDefinitionsValue.filter(x => x.tierName === dayvalue)
 
               if ((ctrlValue == undefined || ctrlValue.length == 0)) {
-                if (this.rewardRuleData?.playerEligibility?.meetsAllConditions) {
-                  let removeControl = tierColl.controls.findIndex(x => x.get('tierName')?.value == dayvalue)
-                  this.tiercollection.removeAt(removeControl)
-                } else {
-                  element.get('maxearning')?.setValue(multiplierReward.maxBaseEarning)
-                  this.clearPreviewTextByTier(element);
-                }
+                let removeControl = tierColl.controls.findIndex(x => x.get('tierName')?.value == dayvalue)
+                this.tiercollection.removeAt(removeControl)
               }
               else {
                 element.get('maxearning')?.setValue(ctrlValue[0].maxEarning)

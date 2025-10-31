@@ -964,31 +964,67 @@ export class RewardRuleEligibilityComponent {
             let tierResponse = tierDataResult.result.single.filter((X: any) => X.clubActive === true)
             let allActiveTiers = [];
             if (tierResponse != undefined) {
+              if (rewardRuleObj.playerEligibility.meetsAllConditions) {
+                let f1 = d3.split('OR');
+                let exstitier = d2.multiPlierReward
+                let persitExistingTier = exstitier.tierMultiplierDefinitionsValue;
+                exstitier.tierMultiplierDefinitionsValue=[];
 
-              let f1 = d3.split('OR');
-              let exstitier = d2.multiPlierReward
-              let persitExistingTier = exstitier.tierMultiplierDefinitionsValue;
-              exstitier.tierMultiplierDefinitionsValue=[];              
+                for (let index = 0; index < f1.length; index++) {
+                  const element = f1[index];
+                  let f2 = element.split('=')
+                  let tierId = f2[1].trim();
+                  let newtier = tierResponse.find((x: any) => x.clubId == tierId);
+                  let t1 = persitExistingTier.find((x: any) => x.tierName == newtier.clubName);
+                  let earning: any;
+                  if (t1 != undefined) {
+                    earning = t1.maxEarning;
+                  }
+                  exstitier.tierMultiplierDefinitionsValue.push({ tierName: newtier.clubName, maxEarning: earning == undefined ? exstitier.maxBaseEarning : earning });
 
-              for (let index = 0; index < f1.length; index++) {
-                const element = f1[index];
-                let f2 = element.split('=')
-                let tierId = f2[1].trim();
-                let newtier = tierResponse.find((x: any) => x.clubId == tierId);
-                let t1 = persitExistingTier.find((x: any) => x.tierName == newtier.clubName);
-                let earning: any;
-                if (t1 != undefined) {
-                  earning = t1.maxEarning;                  
                 }
-                exstitier.tierMultiplierDefinitionsValue.push({ tierName: newtier.clubName, maxEarning: earning == undefined ? exstitier.maxBaseEarning : earning });
+                persitExistingTier = [];
 
-              }
-              persitExistingTier=[];
+                rewardRuleObj.reward.multiPlierReward.tierMultiplierDefinitionsValue = exstitier.tierMultiplierDefinitionsValue;
+              } else {
+                for (let index = 0; index < tierResponse.length; index++) {
+                  const element = tierResponse[index];
 
-              rewardRuleObj.reward.multiPlierReward.tierMultiplierDefinitionsValue = exstitier.tierMultiplierDefinitionsValue;             
+                  // Check if tierName already exists in the array
+                  const alreadyExists = d2.multiPlierReward.tierMultiplierDefinitionsValue.some(
+                    (x: any) => x.tierName === element.clubName
+                  );
+
+                  // If it already exists, skip this iteration
+                  if (alreadyExists) {
+                    continue;
+                  }
+
+                  // Find tier details
+                  const t1 = d2.multiPlierReward.tierMultiplierDefinitionsValue.find(
+                    (x: any) => x.tierName === element.clubName
+                  );
+
+                  let earning: any;
+                  if (t1 !== undefined) {
+                    earning = t1.maxEarning;
+                  }
+
+                  // Push only if not existing
+                  d2.multiPlierReward.tierMultiplierDefinitionsValue.push({
+                    tierName: element.clubName,
+                    maxEarning:
+                      earning === undefined
+                        ? d2.multiPlierReward.maxBaseEarning
+                        : earning,
+                  });
+                }
+
+                rewardRuleObj.reward.multiPlierReward.tierMultiplierDefinitionsValue =
+                  d2.multiPlierReward.tierMultiplierDefinitionsValue;
+
+              }      
             }
-
-
           }
           else {
             rewardRuleObj.reward = this.editResponseData.reward;            
