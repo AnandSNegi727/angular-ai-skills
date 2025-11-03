@@ -985,7 +985,7 @@ export class RewardRuleEligibilityComponent {
           rewardRuleObj.reward = this.editResponseData.reward;
           let d2 = this.editResponseData.reward;
           let d3: any = data.find(x => x.includes('@Tier'));
-          if (d2 != undefined && d3 != undefined && d2.multiPlierReward.defineForEachTier) {
+          if (d2 != undefined && d2.multiPlierReward.defineForEachTier) {
 
             let tierDataUrl: string = `${environment.web_propertyeapi_url}propertyinfo/clubranks`;
             const tierDataResponse = this.externalService.GetAllData(tierDataUrl);
@@ -993,7 +993,7 @@ export class RewardRuleEligibilityComponent {
             let tierResponse = tierDataResult.result.single.filter((X: any) => X.clubActive === true)
             let allActiveTiers = [];
             if (tierResponse != undefined) {
-              if (rewardRuleObj.playerEligibility.meetsAllConditions) {
+              if (rewardRuleObj.playerEligibility.meetsAllConditions && d3 != undefined) {
                 let f1 = d3.split('OR');
                 let exstitier = d2.multiPlierReward
                 let persitExistingTier = exstitier.tierMultiplierDefinitionsValue;
