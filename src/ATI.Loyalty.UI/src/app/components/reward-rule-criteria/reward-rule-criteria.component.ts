@@ -74,7 +74,6 @@ export class RewardRuleCriteriaComponent {
   filteredCategories: typeof this.categoriesWithUniqueDisplayNames = [];
   singleDisplayCategories: string[] = [];
   categoryForm: FormGroup = new FormGroup({});
-  //selectedRadioOption: string = "AND";
   customOptions = [{ label: "Meets All Conditions", value: "AND" }, { label: "Meets Any of the Following Conditions", value: "OR" }];
   groupedCategoryDetails: any[] = [];
   checkedDisplayNamesInOrder: string[] = [];
