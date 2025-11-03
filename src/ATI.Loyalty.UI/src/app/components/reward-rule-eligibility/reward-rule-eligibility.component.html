@@ -52,7 +52,7 @@
                           Trip Count is required.
                         </div>
                         <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && control.config.control.hasError('min') && (control.config.control.touched || control.config.control.dirty)">
-                          Trip count should be greater than 0 or equal to 1.
+                          {{getTripCountValidationMsg(group) == '<' ? 'Trip count should be at least 2' : 'Trip count should be greater than 0 or equal to 1'}}.
                         </div>
                       </div>
                       <div *ngIf="control.controlType === 'DropDown'"

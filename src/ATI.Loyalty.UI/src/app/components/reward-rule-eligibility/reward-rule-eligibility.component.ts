@@ -1465,4 +1465,8 @@ export class RewardRuleEligibilityComponent {
   get selectedRadioControl(): FormControl {
     return this.eligibilityForm.get('selectedRadioOption') as FormControl;
   }
+
+  getTripCountValidationMsg(group: any):string {
+    return group.controls.find((x: any) => x.controlType == "DropDown")?.formControl.value;
+  }
 }
