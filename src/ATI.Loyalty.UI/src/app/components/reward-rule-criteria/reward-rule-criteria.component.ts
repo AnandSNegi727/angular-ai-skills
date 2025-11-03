@@ -74,7 +74,7 @@ export class RewardRuleCriteriaComponent {
   filteredCategories: typeof this.categoriesWithUniqueDisplayNames = [];
   singleDisplayCategories: string[] = [];
   categoryForm: FormGroup = new FormGroup({});
-  selectedRadioOption: string = "AND";
+  //selectedRadioOption: string = "AND";
   customOptions = [{ label: "Meets All Conditions", value: "AND" }, { label: "Meets Any of the Following Conditions", value: "OR" }];
   groupedCategoryDetails: any[] = [];
   checkedDisplayNamesInOrder: string[] = [];
@@ -202,6 +202,7 @@ export class RewardRuleCriteriaComponent {
 
     const groupedMap = new Map<string, any[]>();
     const formControls: { [key: string]: FormControl } = {};
+    formControls['selectedRadioOption'] = new FormControl('AND');
 
     allCategoryDetails.forEach(detail => {
       const controlName = `${detail.name}_${detail.controlSortOrder}`;
@@ -1020,7 +1021,7 @@ export class RewardRuleCriteriaComponent {
   SavePlayerCriteria(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
     var rewardRuleObj: RewardRule = {} as RewardRule;   
     var crietriaObj: Criteria = {} as Criteria;
-    crietriaObj.meetsAllConditions = this.selectedRadioOption == 'AND' ? true : false;
+    crietriaObj.meetsAllConditions = this.categoryForm.get("selectedRadioOption")?.value == 'AND' ? true : false;
     crietriaObj.ruleCriterias = data;
 
     if(!this.rewardRuleService.isEditOrCopyModeEnable() && (this.rewardRuleData.criteria == undefined || this.rewardRuleData.criteria == null)) {
@@ -1390,7 +1391,7 @@ export class RewardRuleCriteriaComponent {
 
         if (this.editResponseData.criteria != undefined && this.editResponseData.criteria != null) {
           let meetCondition: boolean = this.editResponseData.criteria.meetsAllConditions;
-          this.selectedRadioOption = meetCondition ? 'AND' : 'OR';
+          this.categoryForm.get("selectedRadioOption")?.setValue(meetCondition ? 'AND' : 'OR');
           let outputCriteria = this.editResponseData.criteria;
 
           if (this.criteriaCancelPopupModelConfig.buttons != undefined) {
@@ -1538,5 +1539,16 @@ export class RewardRuleCriteriaComponent {
         }
       }
     }
+  }
+
+  changesRadioOption(value: any) {
+    const control = this.categoryForm.get('selectedRadioOption');
+    control?.setValue(value);
+    control?.markAsTouched();
+    control?.markAsDirty();
+  }
+
+  get selectedRadioControl(): FormControl {
+    return this.categoryForm.get('selectedRadioOption') as FormControl;
   }
 }

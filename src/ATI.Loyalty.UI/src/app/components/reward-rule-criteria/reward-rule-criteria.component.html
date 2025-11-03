@@ -52,7 +52,7 @@
       </div>
 
       <div class="row" style="margin-top:-9px">
-        <at-radio-button id="custom-radio-button" [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
+        <at-radio-button id="custom-radio-button" [formControl]="selectedRadioControl" [options]="customOptions" (selectedValueChange)="changesRadioOption($event)"></at-radio-button>
       </div>
       <div class="customlabel" style="margin-top:10px">
         <label>Select the criteria & conditions you want to use from the left panel</label>
