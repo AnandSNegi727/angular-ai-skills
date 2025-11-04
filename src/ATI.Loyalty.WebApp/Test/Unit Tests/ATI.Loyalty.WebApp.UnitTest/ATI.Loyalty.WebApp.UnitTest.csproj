@@ -335,6 +335,8 @@
   </Choose>
   <ItemGroup>
     <Compile Include="Data\ChecksumUtilHelperTests.cs" />
+    <Compile Include="Handler\AlivenessHandlerTest.cs" />
+    <Compile Include="Handler\ReadinessHandlerTest.cs" />
     <Compile Include="Manager\AssetGroupManagerTest.cs" />
     <Compile Include="Manager\BalanceExpirationManagerTest.cs" />
     <Compile Include="Manager\BCOProgramManagerTest.cs" />
