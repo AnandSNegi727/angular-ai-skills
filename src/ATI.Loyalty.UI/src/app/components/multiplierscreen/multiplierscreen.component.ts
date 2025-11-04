@@ -42,7 +42,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   errorSnackbarConfig: any = {};
   cancelPopupModelConfig: IPopUpDialogData;
   backPopupModelConfig: IPopUpDialogData;
-  isTierEnabled: boolean = false;
   tierCheckboxlabel: string = RewardRuleConstant.TIERCHECKBOXLABEL;
   multiplierPointConfig: IInputFieldConfig = {
     id: "inputField",
@@ -149,6 +148,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   // #region Private methods
   private createFormControls() {
     this.rewardRuleMultiplierForm = this.rewaruleMultiplierBuilder.group({
+      isTierEnabled:[false],
       multiplierpoint: ['', [Validators.required, Validators.maxLength(this.multiplierMaxLength)]],
       maxbaseearning: ['', [Validators.maxLength(this.multiplierMaxLength)]],
       maxawardcountperday: [''],
@@ -165,7 +165,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       if (value != null && value != undefined) {
         if (value.length > 0) {
           this.disabletierchlbox = false;
-          if (this.isTierEnabled) {
+          if (this.rewardRuleMultiplierForm.get("isTierEnabled")?.value) {
             for (let index = 0; index < this.tiercollection.controls.length; index++) {
               const element = this.tiercollection.controls[index];
               element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.clearValidators();
@@ -179,7 +179,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         }
         else if (value.length === 0) {
           this.disabletierchlbox = true;
-          this.isTierEnabled = false
+          this.rewardRuleMultiplierForm.get("isTierEnabled")?.setValue(false);
         }
       }
       this.multiplierplaintext='';
@@ -273,7 +273,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           });
         }
         else {
-          this.isTierEnabled = false;
+          this.rewardRuleMultiplierForm.get("isTierEnabled")?.setValue(false);
           tierResponse.forEach((element: any) => {
             this.dynamicTierList[element.clubName] = element.clubId;
             this.allActiveTiers.push({ tierName: element.clubName, maxEarning: '' });
@@ -345,7 +345,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     rewardInstance.multiPlierReward.baseAccountName = this.rewardRuleMultiplierForm.get(RewardRuleConstant.BASEBUCKETCONTROL)?.value;
     rewardInstance.multiPlierReward.targetAccountName = this.rewardRuleMultiplierForm.get(RewardRuleConstant.TARGETBUCKETCONTROL)?.value;
     rewardInstance.multiPlierReward.defineForEachTier = false;
-    if (this.isTierEnabled && maxbaseEarning > 0) {
+    if (this.rewardRuleMultiplierForm.get("isTierEnabled")?.value && maxbaseEarning > 0) {
       rewardInstance.multiPlierReward.defineForEachTier = true;
       rewardInstance.multiPlierReward.tierMultiplierDefinitionsValue = [];
       for (let index = 0; index < this.tiercollection.controls.length; index++) {
@@ -381,10 +381,13 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.bindTargetBucketByBaseBucketViewId(dropDownSelectedValue.data.value);
   }
   handleTierChecked(event: any) {
-    this.isTierEnabled = event;
+    const control = this.rewardRuleMultiplierForm.get('isTierEnabled');
+    control?.setValue(event);
+    control?.markAsTouched();
+    control?.markAsDirty();
     for (let index = 0; index < this.tiercollection.controls.length; index++) {
       const element = this.tiercollection.controls[index];
-      if (this.isTierEnabled) {
+      if (this.rewardRuleMultiplierForm.get('isTierEnabled')?.value) {
         let maxbaseearningControl = this.rewardRuleMultiplierForm.get(RewardRuleConstant.MAXBASEEARNINGCONTROL) as FormControl;
         element.get(RewardRuleConstant.MAXEARNINGCONTROL)?.setValue(maxbaseearningControl.value);
       }
@@ -823,11 +826,11 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           if (multiplierReward.maxCountPerDay != null && multiplierReward.maxCountPerDay != undefined)
             this.rewardRuleMultiplierForm.get('maxawardcountperday')?.setValue(multiplierReward.maxCountPerDay) 
 
-          
-          this.isTierEnabled = false;
+
+          this.rewardRuleMultiplierForm.get('isTierEnabled')?.setValue(false);
           if (multiplierReward.defineForEachTier && multiplierReward.tierMultiplierDefinitionsValue != undefined && multiplierReward.tierMultiplierDefinitionsValue != null &&
             multiplierReward.tierMultiplierDefinitionsValue.length > 0) {
-            this.isTierEnabled = true
+            this.rewardRuleMultiplierForm.get('isTierEnabled')?.setValue(true);
             const tierColl = this.tiercollection as FormArray;
             const ctrlData: any[] = [];
             tierColl.controls.forEach(element => {
@@ -902,7 +905,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.rewardRuleMultiplierForm.markAsPristine();
     this.rewardRuleMultiplierForm.markAsUntouched();
     this.rewardRuleMultiplierForm.updateValueAndValidity();
-    this.isTierEnabled = false;
+    this.rewardRuleMultiplierForm.get('isTierEnabled')?.setValue(false);
     this.disabletierchlbox = true;
     this.createFormControls();
     if (this.rewardRuleService.isEditOrCopyModeEnable()) {
@@ -910,12 +913,17 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         && this.editResponseData.reward.multiPlierReward != null && this.editResponseData.reward.multiPlierReward != undefined) {
         this.setControls(this.editResponseData.reward.multiPlierReward, []);
       }
-      else if (this.editResponseData.playerEligibility != null && this.editResponseData.playerEligibility.playerEligibilityCriterias.length > 0) {
-        let myString = this.editResponseData.playerEligibility.playerEligibilityCriterias[RewardRuleConstant.TIERINDEX];
-        const index: number | undefined = myString.indexOf(RewardRuleConstant.TIERFILTERTEXT);
-        if (index != undefined && index > -1) {
-          let getTierFromEligibility = this.getPlayerEligibilityTiers(myString);
-          this.setControls('', getTierFromEligibility);
+      else if (this.editResponseData.playerEligibility != null) {
+        if (this.editResponseData.playerEligibility.playerEligibilityCriterias.length > 0) {
+          let myString = this.editResponseData.playerEligibility.playerEligibilityCriterias[RewardRuleConstant.TIERINDEX];
+          const index: number | undefined = myString.indexOf(RewardRuleConstant.TIERFILTERTEXT);
+          if (index != undefined && index > -1) {
+            let getTierFromEligibility = this.getPlayerEligibilityTiers(myString);
+            this.setControls('', getTierFromEligibility);
+          }
+          else {
+            this.setControls();
+          }
         }
         else {
           this.setControls();
@@ -933,6 +941,14 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         this.setControls();
       }
     }
+  }
+
+  get isTierEnableControl(): FormControl {
+    return this.rewardRuleMultiplierForm.get('isTierEnabled') as FormControl;
+  }
+
+  isTierEnableValue(): boolean {
+    return this.rewardRuleMultiplierForm.get('isTierEnabled')?.value
   }
   // #endregion
 }
