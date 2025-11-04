@@ -1,6 +1,7 @@
 ﻿using Ati.Buckets.Models.BO.BucketStore;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.WebApp.Handlers;
@@ -12,6 +13,7 @@ using System.Configuration;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
@@ -26,16 +28,18 @@ namespace ATI.Loyalty.WebApp.UnitTest.Handler
         {
             // Arrange
             var handler = new ReadinessHandler();
-            var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-            config.ConnectionStrings.ConnectionStrings.Clear();
-            config.ConnectionStrings.ConnectionStrings.Add(
-                new ConnectionStringSettings("LoyaltyConnString",
-                    "Data Source=core-w2k19-10.dev.local;Initial Catalog=LoyaltyDB_16_0;User ID=sa;Password=@ATISecure1;pooling=true;Max Pool Size=300;application name=LoyaltyWebApp")
-            );
-            config.Save(ConfigurationSaveMode.Modified, true);
-            ConfigurationManager.RefreshSection("connectionStrings");
+            var fakeApiClient = new ATI.Loyalty.Common.Data2.BucketsApiHelper.ApiClientConfiguration(null, "fake-connection");
 
-            var result = new ApiClientConfiguration(It.IsAny<Serilog.ILogger>(), It.IsAny<string>());
+            var fakeSystemSettingsDal = new Mock<ATI.Loyalty.Common.Data2.DAL.Abstractions.ISystemSettingsDal>();
+            fakeSystemSettingsDal.Setup(x => x.GetSettingByName("Backend.Api.Address"))
+                                 .Returns("https://olty-dev16-rhel.dev.local/loyalty.backendapi");
+            fakeSystemSettingsDal.Setup(x => x.GetSettingByName("BucketManagement.Api.Address"))
+                                 .Returns("https://olty-dev16-rhel.dev.local/loyalty.bucketmanagementapi");
+
+            typeof(ATI.Loyalty.Common.Data2.BucketsApiHelper.ApiClientConfiguration)
+                .GetField("_systemSettingDal", BindingFlags.NonPublic | BindingFlags.Static)
+                ?.SetValue(null, fakeSystemSettingsDal.Object);
+
             var stringWriter = new StringWriter();
             var httpResponse = new HttpResponse(stringWriter);
             var httpRequest = new HttpRequest("", "http://localhost/ready", "");
@@ -54,16 +58,17 @@ namespace ATI.Loyalty.WebApp.UnitTest.Handler
         {
             // Arrange
             var handler = new ReadinessHandler();
-            var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-            config.ConnectionStrings.ConnectionStrings.Clear();
-            config.ConnectionStrings.ConnectionStrings.Add(
-                new ConnectionStringSettings("FakeConString",
-                    "Data Source=core-w2k19-10.dev.local;Initial Catalog=LoyaltyDB_16_0;User ID=sa;Password=@ATISecure1;pooling=true;Max Pool Size=300;application name=LoyaltyWebApp")
-            );
-            config.Save(ConfigurationSaveMode.Modified, true);
-            ConfigurationManager.RefreshSection("connectionStrings");
+            var fakeSystemSettingsDal = new Mock<ATI.Loyalty.Common.Data2.DAL.Abstractions.ISystemSettingsDal>();
+            fakeSystemSettingsDal.Setup(x => x.GetSettingByName(It.IsAny<string>()))
+                                 .Throws(new Exception("Simulated DAL failure"));
 
-            var result = new ApiClientConfiguration(It.IsAny<Serilog.ILogger>(), It.IsAny<string>());
+            // Inject mock into ApiClientConfiguration
+            typeof(ATI.Loyalty.Common.Data2.BucketsApiHelper.ApiClientConfiguration)
+            .GetField("_systemSettingDal", BindingFlags.NonPublic | BindingFlags.Static)
+            ?.SetValue(null, fakeSystemSettingsDal.Object);
+
+
+
             var stringWriter = new StringWriter();
             var httpResponse = new HttpResponse(stringWriter);
             var httpRequest = new HttpRequest("", "http://localhost/ready", "");
@@ -81,14 +86,17 @@ namespace ATI.Loyalty.WebApp.UnitTest.Handler
         {
             // Arrange
             var handler = new ReadinessHandler();
-            var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-            config.ConnectionStrings.ConnectionStrings.Clear();
-            config.ConnectionStrings.ConnectionStrings.Add(
-                new ConnectionStringSettings("LoyaltyConnString",
-                    "Data Source=core-w2k19-10.dev.local;Initial Catalog=LoyaltyDB_16_0;User ID=sa;Password=@ATISecure1;pooling=true;Max Pool Size=300;application name=LoyaltyWebApp")
-            );
-            config.Save(ConfigurationSaveMode.Modified, true);
-            ConfigurationManager.RefreshSection("connectionStrings");
+            var fakeApiClient = new ATI.Loyalty.Common.Data2.BucketsApiHelper.ApiClientConfiguration(null, "fake-connection");
+
+            var fakeSystemSettingsDal = new Mock<ATI.Loyalty.Common.Data2.DAL.Abstractions.ISystemSettingsDal>();
+            fakeSystemSettingsDal.Setup(x => x.GetSettingByName("Backend.Api.Address"))
+                                 .Returns("https://olty-dev16-rhel.dev.local/loyalty.backendapi");
+            fakeSystemSettingsDal.Setup(x => x.GetSettingByName("BucketManagement.Api.Address"))
+                                 .Returns("https://olty-dev16-rhel.dev.local/loyalty.bucketmanagementapi");
+
+            typeof(ATI.Loyalty.Common.Data2.BucketsApiHelper.ApiClientConfiguration)
+                .GetField("_systemSettingDal", BindingFlags.NonPublic | BindingFlags.Static)
+                ?.SetValue(null, fakeSystemSettingsDal.Object);
 
             var stateField = typeof(ReadinessHandler)
             .GetField("_state", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
