@@ -53,10 +53,6 @@
     <Reference Include="ATI.EAPI.Entities.Verification, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\..\nugetPackages\ATI.EAPI.Entities.Verification.1.0.0-3\lib\netstandard2.0\ATI.EAPI.Entities.Verification.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.EAPI.Framework.Http.HealthChecks, Version=8.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\..\..\Users\D117393\AppData\Local\Temp\Temporary ASP.NET Files\root\6fd4e213\_shadow\9fec2499\48348\ATI.EAPI.Framework.Http.HealthChecks.dll</HintPath>
-    </Reference>
     <Reference Include="ATI.Loyalty.Common, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.4.0.0-2\lib\netstandard2.0\ATI.Loyalty.Common.dll</HintPath>
     </Reference>
