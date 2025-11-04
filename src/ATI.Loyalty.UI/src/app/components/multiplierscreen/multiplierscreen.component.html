@@ -86,7 +86,7 @@
           </div>
           <div class="row">
             <div class="column">
-              <at-checkbox class="eachtier" [disabled]="disabletierchlbox" [label]="tierCheckboxlabel" [checked]="isTierEnabled"
+              <at-checkbox class="eachtier" [disabled]="disabletierchlbox" [label]="tierCheckboxlabel" [control]="isTierEnableControl"
                            [indeterminate]="false" (checkboxChange)="handleTierChecked($event)">
               </at-checkbox>
               <div style="margin-left: 155px;
@@ -96,10 +96,10 @@
                   <span class="material-icons" style="font-size: 16px;">info</span>
                 </span>
               </div>
-              <div *ngIf="isTierEnabled" class="day-wise-schedule" formArrayName="tiercollection">
+              <div *ngIf="isTierEnableValue()" class="day-wise-schedule" formArrayName="tiercollection">
                 <div *ngFor="let schedule of tiercollection.controls; let i=index">
                   <div style="display: flex; flex-direction: column; padding: 10px 10px 15px 0px;" [formGroupName]="i"
-                       *ngIf="isTierEnabled">
+                       *ngIf="isTierEnableValue()">
                     <div class="scheduler-grid">
                       <div class="scheduler-item">
                         <label class="scheduler-label">{{ schedule.get('tierName')?.value }}</label>
@@ -132,7 +132,7 @@
                   <div style="color: #000000; font-weight: 400;line-height:normal">
                     <label>{{multiplierplaintext}}</label>
 
-                    <div *ngIf="isTierEnabled && multiplierplaintext.length>0" style="margin-top:7px">
+                    <div *ngIf="isTierEnableValue() && multiplierplaintext.length>0" style="margin-top:7px">
                       <label> Max Base earning for each tier:</label>
                       <div *ngFor="let schedule of tiercollection.controls; let i=index">
                         {{ schedule.get('tierName')?.value }} : ${{ schedule.get('maxearning')?.value }}
