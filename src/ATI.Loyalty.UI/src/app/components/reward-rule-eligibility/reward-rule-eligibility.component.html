@@ -17,7 +17,7 @@
   <div class="eligibility-container2">
     <div class="form-section">
       <div class="row">
-        <at-radio-button id="custom-radio-button" [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event"></at-radio-button>
+        <at-radio-button id="custom-radio-button" [formControl]="selectedRadioControl" [options]="customOptions" (selectedValueChange)="changesRadioOption($event)"></at-radio-button>
 
       </div>
       <div class="customlabel" style="margin-top:16px">
@@ -35,12 +35,13 @@
                       <div *ngIf="control.controlType === 'TextBox' && shouldShowControl(group.displayName, control.controlName, 'TextBox')"
                            [ngClass]="getColumnClass(control.displayName, control.controlType)"
                            style="padding:0px 0px 20px 9px">
-                        <at-input-field (input)="handleInputChange(control.controlName, $event, control.dataType)"
+                        <at-input-field (input)="group.displayName != tripCountDisplayName ? handleInputChange(control.controlName, $event, control.dataType) : ''"
                                         id="custom-input-field"
                                         [ngClass]="{
                                           'invalid-border': control.config.control.touched && (
                                           control.config.control.hasError('required') ||
                                           control.config.control.hasError('minValue') ||
+                                          control.config.control.hasError('min') ||
                                           isPartOfInvalidRange(group.displayName, control.controlName)
                                           )
                                           }"
@@ -49,6 +50,9 @@
                         </at-input-field>
                         <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && control.config.control.hasError('required') && (control.config.control.touched || control.config.control.dirty)">
                           Trip Count is required.
+                        </div>
+                        <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && control.config.control.hasError('min') && (control.config.control.touched || control.config.control.dirty)">
+                          {{getTripCountValidationMsg(group) == '<' ? 'Trip count should be at least 2' : 'Trip count should be greater than 0 or equal to 1'}}.
                         </div>
                       </div>
                       <div *ngIf="control.controlType === 'DropDown'"

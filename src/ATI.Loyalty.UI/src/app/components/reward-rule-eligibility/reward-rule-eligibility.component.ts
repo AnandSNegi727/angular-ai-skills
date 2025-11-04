@@ -55,7 +55,6 @@ export class RewardRuleEligibilityComponent {
   eligibilityWithUniqueDisplayNames: { category: IAccordionPanelData; uniqueDisplayNames: { label: string, isChecked: boolean }[] }[] = [];
   filteredCategories: typeof this.eligibilityWithUniqueDisplayNames = [];
   eligibilityForm: FormGroup = new FormGroup({});
-  selectedRadioOption: string = "AND";
   customOptions = [{ label: "Meets All Conditions", value: "AND" }, { label: "Meets Any of the Following Conditions", value: "OR" }];
   groupedEligibilityDetails: any[] = [];  
   checkedDisplayNamesInOrder: string[] = [];
@@ -164,7 +163,7 @@ export class RewardRuleEligibilityComponent {
 
     const groupedMap = new Map<string, any[]>();
     const formControls: { [key: string]: FormControl } = {};
-
+    formControls['selectedRadioOption'] = new FormControl('AND');
     allCategoryDetails.forEach(detail => {
       const controlName = `${detail.name}_${detail.controlSortOrder}`;
       const formControl = new FormControl(null);
@@ -362,7 +361,21 @@ export class RewardRuleEligibilityComponent {
                   Validators.required,
                   this.dateRangeValidator(RewardRuleConstant.MINDATE, RewardRuleConstant.MAXDATE)
                 ]);
-              } else if (controlItem.controlType === 'TextBox') {
+              } else if (controlItem.controlType === 'TextBox' && controlItem.displayName.includes(RewardRuleConstant.TRIPCOUNTDISPLAYNAME)) {
+                var validators: ValidatorFn[] = [];
+                if (selectedOperator == "=") {
+                  validators = [Validators.required, Validators.min(1)];
+                } else if (selectedOperator == "in between") {
+                  validators = [Validators.required, Validators.min(1)];
+
+                } else if (selectedOperator == ">") {
+                  validators = [Validators.required, Validators.min(0)];
+
+                } else if (selectedOperator == "<") {
+                  validators = [Validators.required, Validators.min(2)];
+                }
+                control.setValidators(validators);
+              } else if (controlItem.controlType === 'TextBox' && !controlItem.displayName.includes(RewardRuleConstant.TRIPCOUNTDISPLAYNAME)) {
                 const validators = [Validators.required];
                 control.setValidators(validators);
               }
@@ -482,7 +495,23 @@ export class RewardRuleEligibilityComponent {
           dateTimeCount++;
         }
         else if (controlItem.controlType === 'TextBox') {
-          const validators = [Validators.required];
+          var validators: ValidatorFn[] = [];
+          if (controlItem.displayName.includes(RewardRuleConstant.TRIPCOUNTDISPLAYNAME)) {
+            var selectedOperator = group.controls.find((x: any) => x.controlType == "DropDown")?.formControl.value;
+            if (selectedOperator == "=") {
+              validators = [Validators.required, Validators.min(1)];
+            } else if (selectedOperator == "in between") {
+              validators = [Validators.required, Validators.min(1)];
+
+            } else if (selectedOperator == ">") {
+              validators = [Validators.required, Validators.min(0)];
+
+            } else if (selectedOperator == "<") {
+              validators = [Validators.required, Validators.min(2)];
+            }
+          } else {
+            validators = [Validators.required];
+          }
           const sortOrder = +controlItem.controlName.split('_').pop();
           if (displayName === 'Age') {
             const textBoxControls = group.controls
@@ -886,7 +915,7 @@ export class RewardRuleEligibilityComponent {
   SavePlayerEligibility(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
     var rewardRuleObj: RewardRule = {} as RewardRule;    
     var eligibilityObj: PlayerEligibility = {} as PlayerEligibility;
-    eligibilityObj.meetsAllConditions = this.selectedRadioOption == 'AND' ? true : false;
+    eligibilityObj.meetsAllConditions = this.eligibilityForm.get("selectedRadioOption")?.value == 'AND' ? true : false;
     eligibilityObj.playerEligibilityCriterias = data;    
 
     if (!this.rewardRuleService.isEditOrCopyModeEnable() && (this.rewardRuleData.playerEligibility == undefined || this.rewardRuleData.playerEligibility == null)) {
@@ -956,7 +985,7 @@ export class RewardRuleEligibilityComponent {
           rewardRuleObj.reward = this.editResponseData.reward;
           let d2 = this.editResponseData.reward;
           let d3: any = data.find(x => x.includes('@Tier'));
-          if (d2 != undefined && d3 != undefined && d2.multiPlierReward.defineForEachTier) {
+          if (d2 != undefined && d2.multiPlierReward.defineForEachTier) {
 
             let tierDataUrl: string = `${environment.web_propertyeapi_url}propertyinfo/clubranks`;
             const tierDataResponse = this.externalService.GetAllData(tierDataUrl);
@@ -964,7 +993,7 @@ export class RewardRuleEligibilityComponent {
             let tierResponse = tierDataResult.result.single.filter((X: any) => X.clubActive === true)
             let allActiveTiers = [];
             if (tierResponse != undefined) {
-              if (rewardRuleObj.playerEligibility.meetsAllConditions) {
+              if (rewardRuleObj.playerEligibility.meetsAllConditions && d3 != undefined) {
                 let f1 = d3.split('OR');
                 let exstitier = d2.multiPlierReward
                 let persitExistingTier = exstitier.tierMultiplierDefinitionsValue;
@@ -1238,7 +1267,7 @@ export class RewardRuleEligibilityComponent {
         }   
         if (this.editResponseData.playerEligibility != undefined && this.editResponseData.playerEligibility != null) {
           let meetCondition: boolean = this.editResponseData.playerEligibility.meetsAllConditions;
-          this.selectedRadioOption = meetCondition ? 'AND' : 'OR';
+          this.eligibilityForm.get("selectedRadioOption")?.setValue(meetCondition ? 'AND' : 'OR');
           let actualdatafromapi = this.editResponseData.playerEligibility.playerEligibilityCriterias;
           this.bindcontrolwithdata(actualdatafromapi);
           if (this.eligibilityCancelPopupModelConfig.buttons != undefined) {
@@ -1426,4 +1455,18 @@ export class RewardRuleEligibilityComponent {
     });
   }
 
+  changesRadioOption(value: any) {
+    const control = this.eligibilityForm.get('selectedRadioOption');
+    control?.setValue(value);
+    control?.markAsTouched();
+    control?.markAsDirty();
+  }
+
+  get selectedRadioControl(): FormControl {
+    return this.eligibilityForm.get('selectedRadioOption') as FormControl;
+  }
+
+  getTripCountValidationMsg(group: any):string {
+    return group.controls.find((x: any) => x.controlType == "DropDown")?.formControl.value;
+  }
 }

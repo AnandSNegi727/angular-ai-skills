@@ -281,8 +281,14 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         }
       } else {
         tierResponse.forEach((element: any) => {
-          this.dynamicTierList[element.clubName] = element.clubId;
-          this.allActiveTiers.push({ tierName: element.clubName, maxEarning: '' });
+          let d1 = tiercoll.tierMultiplierDefinitionsValue?.find((x: any) => x.tierName === element.clubName);
+          if (d1 != undefined) {
+            this.dynamicTierList[element.clubName] = element.clubId;
+            this.allActiveTiers.push({ tierName: element.clubName, maxEarning: d1.maxEarning });
+          } else {
+            this.dynamicTierList[element.clubName] = element.clubId;
+            this.allActiveTiers.push({ tierName: element.clubName, maxEarning: '' });
+          }
         });
       }
     }
