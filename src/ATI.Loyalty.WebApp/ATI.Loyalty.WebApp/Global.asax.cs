@@ -9,6 +9,10 @@ using System.Configuration;
 using System.Web;
 using System.Web.SessionState;
 using ATI.Loyalty.Common.Data2.Helper;
+using Serilog;
+using ATI.EAPI.Framework.Http.HealthChecks;
+using Unity.Injection;
+using Unity.Lifetime;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -28,7 +32,33 @@ namespace ATI.Loyalty.WebApp
             if (!ContainerUnity.IsRegistered<IRepositoryHelper>())
                 ContainerUnity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
 
+
+            if (!ContainerUnity.IsRegistered<ILogger>())
+                ContainerUnity.RegisterInstance<ILogger>(Log.ForContext("SourceContext", "HealthCheck"));
+
+            RegisterHealthCheckers(connectionString);
             getCachedObjects();
+        }
+
+
+        private void RegisterHealthCheckers(string connectionString)
+        {
+            var logger = ContainerUnity.Resolve<ILogger>();
+            ApiClientConfiguration apiClientConfiguration = new ApiClientConfiguration(logger, connectionString);
+     
+            var apiUrls = new[]
+            {
+                apiClientConfiguration.GetBucketManagementApiAddress(),
+                apiClientConfiguration.GetBackendApiAddress()
+            };
+            var sqlChecker = new SqlHealthChecker(connectionString, logger);
+            ContainerUnity.RegisterInstance<IHealthChecker>("SqlHealthChecker", sqlChecker);
+
+            var apiChecker = new MultiApiHealthChecker(apiUrls, logger);
+            ContainerUnity.RegisterInstance<IHealthChecker>("MultiApiHealthChecker", apiChecker);
+
+            ContainerUnity.RegisterInstance(new HealthCheckState());
+
         }
 
         protected void Application_BeginRequest(object sender, EventArgs e)

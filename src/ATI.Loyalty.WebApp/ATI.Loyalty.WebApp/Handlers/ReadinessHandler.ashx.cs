@@ -11,6 +11,7 @@ using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
 using System.Web;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.WebApp.Handlers
 {
@@ -19,35 +20,27 @@ namespace ATI.Loyalty.WebApp.Handlers
     /// </summary>
     public class ReadinessHandler : IHttpHandler
     {
-        private ILogger _logger;
-        private HealthCheckState _state;
+        private readonly ILogger _logger;
+        private readonly HealthCheckState _state;
+        private readonly IEnumerable<IHealthChecker> _healthCheckers;
 
         public bool IsReusable => false;
 
         public ReadinessHandler()
         {
-            _logger = Log.ForContext<ReadinessHandler>();
-            _state = new HealthCheckState { IsEnabled = true };
+            _logger = ContainerUnity.Resolve<ILogger>();
+            _healthCheckers = new List<IHealthChecker>
+            {
+                ContainerUnity.Resolve<IHealthChecker>("SqlHealthChecker"),
+                ContainerUnity.Resolve<IHealthChecker>("MultiApiHealthChecker")
+            };
+            _state = ContainerUnity.Resolve<HealthCheckState>();
         }
 
         public void ProcessRequest(HttpContext context)
         {
             try
             {
-                string connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-
-                ApiClientConfiguration apiClientConfiguration = new ApiClientConfiguration(_logger, connectionString);
-                var backendAPI = apiClientConfiguration.GetBackendApiAddress();
-                var managementAPI = apiClientConfiguration.GetBucketManagementApiAddress();
-
-                var healthCheckers = HealthCheckerHelper.CreateAll(
-                    _logger,
-                    addSqlHealthChecker: true,
-                    sqlConnectionString: connectionString,
-                    addMultiApiHealthChecker: true,
-                    apiUrls: new[] { backendAPI, managementAPI }
-                );
-
                 context.Response.ContentType = "application/json";
 
                 if (!_state.IsEnabled)
@@ -62,7 +55,7 @@ namespace ATI.Loyalty.WebApp.Handlers
                     return;
                 }
 
-                var manager = new HealthCheckManager(healthCheckers.ToList(), _logger);
+                var manager = new HealthCheckManager(_healthCheckers.ToList(), _logger);
                 var result = Task.Run(async () => await manager.Execute()).GetAwaiter().GetResult();
                 _state.Result = result;
 

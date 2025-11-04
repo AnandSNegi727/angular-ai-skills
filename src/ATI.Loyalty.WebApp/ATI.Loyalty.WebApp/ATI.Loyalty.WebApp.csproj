@@ -6028,7 +6028,6 @@
     </Compile>
     <Compile Include="Utility\ContactInformationHelper.cs" />
     <Compile Include="Utility\ExcelHandler.cs" />
-    <Compile Include="Utility\HealthCheckerHelper.cs" />
     <Compile Include="Utility\ValidationsHelper.cs" />
     <Compile Include="Utility\WebAppPageHelper.cs" />
     <Compile Include="EVTViewBlock.aspx.cs">
