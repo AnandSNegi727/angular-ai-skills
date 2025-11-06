@@ -37,8 +37,6 @@ export class RewardruleformComponent implements OnInit {
   propertyProfiles: Observable<PropertySingle[]>;
   weekdaysBetween: string[];
   isAllSelected: boolean = false;
-  //isAddDayWiseSchedule: boolean = false;
-  //isAddRestriction: boolean = false;
   disableSelectAllCheckbox: boolean = true;
   checkboxLabel: string = "Select All";
   scheduleLabel: string = "Add Daily Schedule";
@@ -179,7 +177,6 @@ export class RewardruleformComponent implements OnInit {
     };
   dummyConfigs: any[] = []; 
   isload: boolean=false;
-  //restrictionchecked: boolean=false;
   showLoader: boolean=false;
   isStepperClick:boolean|undefined=undefined;
   constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, 
@@ -1268,8 +1265,7 @@ export class RewardruleformComponent implements OnInit {
             }
           }
         }
-        if (this.editResponseData.rewardRuleRestrictions != undefined && this.editResponseData.rewardRuleRestrictions != null && this.editResponseData.rewardRuleRestrictions.length > 0) {          
-          //this.restrictionchecked = true;
+        if (this.editResponseData.rewardRuleRestrictions != undefined && this.editResponseData.rewardRuleRestrictions != null && this.editResponseData.rewardRuleRestrictions.length > 0) { 
           this.rewardRuleOverviewForm.get('isAddRestriction')?.setValue(true);         
           for (let index = 0; index < this.editResponseData.rewardRuleRestrictions.length; index++) {
             const element = this.editResponseData.rewardRuleRestrictions[index];
