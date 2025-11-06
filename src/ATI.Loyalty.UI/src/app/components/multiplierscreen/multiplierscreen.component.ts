@@ -89,7 +89,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   private allActiveTiers: any[] = [];
   cancelButtonClick: boolean = false
   backButtonClick: boolean = false
-  disabletierchlbox: boolean = true;
   dynamicTierList: { [key: string]: any } = {};
   isStepperClick:boolean|undefined=undefined;
   isBackRoute:boolean=false;
@@ -161,10 +160,11 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.maxAwardCountPerDayConfig.control = this.rewardRuleMultiplierForm.get(RewardRuleConstant.MAXAWARDCOUNTPERDAYCONTROL) as FormControl;
     this.baseBucketViewConfig.dropdownControl = this.rewardRuleMultiplierForm.get(RewardRuleConstant.BASEBUCKETCONTROL) as FormControl;
     this.targetBucketView.dropdownControl = this.rewardRuleMultiplierForm.get(RewardRuleConstant.TARGETBUCKETCONTROL) as FormControl;
+    this.rewardRuleMultiplierForm.get('isTierEnabled')?.disable();
     this.rewardRuleMultiplierForm.get(RewardRuleConstant.MAXBASEEARNINGCONTROL)?.valueChanges.subscribe((value: any) => {
       if (value != null && value != undefined) {
         if (value.length > 0) {
-          this.disabletierchlbox = false;
+          this.rewardRuleMultiplierForm.get('isTierEnabled')?.enable();
           if (this.rewardRuleMultiplierForm.get("isTierEnabled")?.value) {
             for (let index = 0; index < this.tiercollection.controls.length; index++) {
               const element = this.tiercollection.controls[index];
@@ -178,7 +178,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           }
         }
         else if (value.length === 0) {
-          this.disabletierchlbox = true;
+          this.rewardRuleMultiplierForm.get('isTierEnabled')?.disable();
           this.rewardRuleMultiplierForm.get("isTierEnabled")?.setValue(false);
         }
       }
@@ -817,9 +817,10 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
             }
           })
 
-          this.disabletierchlbox = true;
+          this.rewardRuleMultiplierForm.get('isTierEnabled')?.disable();
+
           if (multiplierReward.maxBaseEarning != null && multiplierReward.maxBaseEarning != undefined) {
-            this.disabletierchlbox = false;
+            this.rewardRuleMultiplierForm.get('isTierEnabled')?.enable();
             this.rewardRuleMultiplierForm.get('maxbaseearning')?.setValue(multiplierReward.maxBaseEarning)
           }
 
@@ -906,7 +907,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.rewardRuleMultiplierForm.markAsUntouched();
     this.rewardRuleMultiplierForm.updateValueAndValidity();
     this.rewardRuleMultiplierForm.get('isTierEnabled')?.setValue(false);
-    this.disabletierchlbox = true;
+    this.rewardRuleMultiplierForm.get('isTierEnabled')?.disable();
     this.createFormControls();
     if (this.rewardRuleService.isEditOrCopyModeEnable()) {
       if (this.editResponseData.reward != undefined && this.editResponseData.reward != null
@@ -949,6 +950,10 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
 
   isTierEnableValue(): boolean {
     return this.rewardRuleMultiplierForm.get('isTierEnabled')?.value
+  }
+
+  isTierDisabledValue(): boolean | undefined {
+    return this.rewardRuleMultiplierForm.get('isTierEnabled')?.disabled;
   }
   // #endregion
 }
