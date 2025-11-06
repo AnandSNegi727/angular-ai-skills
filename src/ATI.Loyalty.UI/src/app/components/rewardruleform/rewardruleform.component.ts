@@ -37,8 +37,8 @@ export class RewardruleformComponent implements OnInit {
   propertyProfiles: Observable<PropertySingle[]>;
   weekdaysBetween: string[];
   isAllSelected: boolean = false;
-  isAddDayWiseSchedule: boolean = false;
-  isAddRestriction: boolean = false;
+  //isAddDayWiseSchedule: boolean = false;
+  //isAddRestriction: boolean = false;
   disableSelectAllCheckbox: boolean = true;
   checkboxLabel: string = "Select All";
   scheduleLabel: string = "Add Daily Schedule";
@@ -179,7 +179,7 @@ export class RewardruleformComponent implements OnInit {
     };
   dummyConfigs: any[] = []; 
   isload: boolean=false;
-  restrictionchecked: boolean=false;
+  //restrictionchecked: boolean=false;
   showLoader: boolean=false;
   isStepperClick:boolean|undefined=undefined;
   constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, 
@@ -260,6 +260,8 @@ export class RewardruleformComponent implements OnInit {
       this.isload=true;
       this.getProperties();
       this.rewardRuleOverviewForm = this.fb.group({
+        isAddDayWiseSchedule: [false],
+        isAddRestriction:[false],
         ruleName: ['', [
           Validators.required,
           Validators.maxLength(this.maxLength)
@@ -298,6 +300,7 @@ export class RewardruleformComponent implements OnInit {
       parentFields.forEach(field => {
         this.rewardRuleOverviewForm.get(field)?.valueChanges.subscribe(() => {
           this.updateActivationDays();
+          this.isAddRestrictionDisable();
         });
       });
 
@@ -528,7 +531,7 @@ export class RewardruleformComponent implements OnInit {
       this.activationSchedule.controls.forEach(x => {
         if (!x.get('isDisable')?.value) {
           x.get('isActive')?.setValue(true);
-          if (this.isAddDayWiseSchedule) {
+          if (this.rewardRuleOverviewForm.get('isAddDayWiseSchedule')?.value) {
             x.get('startTime')?.setValue("00:00");
             x.get('endTime')?.setValue("23:59");
             this.setValidatorForActivationStartEndTime(x as FormControl);
@@ -552,6 +555,7 @@ export class RewardruleformComponent implements OnInit {
       })
     }
     this.rewardRuleOverviewForm.get('activationSchedule')?.markAsTouched();
+    this.rewardRuleOverviewForm.get('activationSchedule')?.markAsDirty();
   }
 
   get corprops() {
@@ -559,8 +563,11 @@ export class RewardruleformComponent implements OnInit {
   }
 
   addDayWiseSchedule(event: any) {
-    this.isAddDayWiseSchedule = event;
-    if (!this.isAddDayWiseSchedule) {
+    const control = this.rewardRuleOverviewForm.get('isAddDayWiseSchedule');
+    control?.setValue(event);
+    control?.markAsTouched();
+    control?.markAsDirty();
+    if (!control?.value) {
       this.activationSchedule.controls.forEach(x => {
         x.get("startTime")?.setValue("");
         x.get("endTime")?.setValue("");
@@ -583,7 +590,10 @@ export class RewardruleformComponent implements OnInit {
   }
 
   addBlackoutDays(event: any) {
-    this.isAddRestriction = event;
+    const control = this.rewardRuleOverviewForm.get('isAddRestriction');
+    control?.setValue(event);
+    control?.markAsTouched();
+    control?.markAsDirty();
     this.onCheckboxChange(event);
   }
 
@@ -595,8 +605,8 @@ export class RewardruleformComponent implements OnInit {
   }
 
   onSubmit(isFromCancelButton: boolean = false) {
-   if (this.rewardRuleOverviewForm.valid) {
-      if (this.isAddRestriction) {
+    if (this.rewardRuleOverviewForm.valid) {
+      if (this.rewardRuleOverviewForm.get('isAddRestriction')?.value) {
         const slots = this.rewardRuleOverviewForm.get('rewardRuleRestrictions') as FormArray;
         slots.controls.forEach(slot => {
           slot.updateValueAndValidity({ onlySelf: false, emitEvent: true });
@@ -623,7 +633,7 @@ export class RewardruleformComponent implements OnInit {
         this.activationSchedule.setValidators([this.atLeastOneEnabledDayActiveValidator.bind(this)]);
         this.activationSchedule.updateValueAndValidity();
       }
-      if (this.isAddRestriction) {
+      if (this.rewardRuleOverviewForm.get('isAddRestriction')?.value) {
         const slots = this.rewardRuleOverviewForm.get('rewardRuleRestrictions') as FormArray;
         slots.controls.forEach((x, i) => {
           this.dummyConfigs[i]?.startConfig.control.markAsTouched();
@@ -665,7 +675,7 @@ export class RewardruleformComponent implements OnInit {
       this.clearValidatorForActivationStartEndTime(this.activationSchedule.controls[index] as FormControl);
     }
     if (this.activationSchedule.controls[index].get('isActive')?.value) {
-      if (this.isAddDayWiseSchedule) {
+      if (this.rewardRuleOverviewForm.get('isAddDayWiseSchedule')?.value) {
         this.activationSchedule.controls[index]?.get('startTime')?.setValue("00:00");
         this.activationSchedule.controls[index]?.get('endTime')?.setValue("23:59");
         this.setValidatorForActivationStartEndTime(this.activationSchedule.controls[index] as FormControl);
@@ -678,6 +688,8 @@ export class RewardruleformComponent implements OnInit {
       this.clearValidatorForActivationStartEndTime(this.activationSchedule.controls[index] as FormControl);
     }
     this.updateValueAndValidityForActivationStartEndTime(this.activationSchedule.controls[index] as FormControl);
+    this.rewardRuleOverviewForm.get('activationSchedule')?.markAsTouched();
+    this.rewardRuleOverviewForm.get('activationSchedule')?.markAsDirty();
   }
   resetRestrictionSection() {
     this.rewardRuleRestrictions.controls.forEach((group: AbstractControl,i) => {
@@ -715,7 +727,7 @@ export class RewardruleformComponent implements OnInit {
       if (x.get("isActive")?.value) {
         var activationScheduleObj: ActivationSchedule = {} as ActivationSchedule;
         activationScheduleObj.day = x.get("day")?.value;
-        if (this.isAddDayWiseSchedule) {
+        if (this.rewardRuleOverviewForm.get('isAddDayWiseSchedule')?.value) {
           activationScheduleObj.startTime = x.get("startTime")?.value;
           activationScheduleObj.endTime = x.get("endTime")?.value;
         } else {
@@ -727,7 +739,7 @@ export class RewardruleformComponent implements OnInit {
     })
 
     var restrictionSchedule: RewardRuleRestriction[] = [] as RewardRuleRestriction[];
-    if (this.isAddRestriction) {
+    if (this.rewardRuleOverviewForm.get('isAddRestriction')?.value) {
       const slots = this.rewardRuleOverviewForm.get('rewardRuleRestrictions') as FormArray;
       slots.controls.forEach(slot => {
         var restrictionScheduleeObj: RewardRuleRestriction = {} as RewardRuleRestriction;
@@ -974,7 +986,7 @@ export class RewardruleformComponent implements OnInit {
         if (daysInRange.has(weekdayIndex)) {
           dayGroup.get('isDisable')?.setValue(false);
           dayGroup.get('isActive')?.setValue(true);
-          if (this.isAddDayWiseSchedule) {
+          if (this.rewardRuleOverviewForm.get('isAddDayWiseSchedule')?.value) {
             dayGroup.get('startTime')?.setValue(dayGroup.get('startTime')?.value == "" ? "00:00" : dayGroup.get('startTime')?.value);
             dayGroup.get('endTime')?.setValue(dayGroup.get('endTime')?.value == "" ? "23:59" : dayGroup.get('endTime')?.value);
             this.setValidatorForActivationStartEndTime(dayGroup as FormControl);
@@ -1226,7 +1238,7 @@ export class RewardruleformComponent implements OnInit {
         this.setRewardRuleEndDate({ value: new Date(endDateAndTime.formattedDate) })
         //------------------set daily scheduling---------------------------
         const activationSchedule = this.activationSchedule;
-        this.isAddDayWiseSchedule = false;
+        this.rewardRuleOverviewForm.get('isAddDayWiseSchedule')?.setValue(false);
         for (let index = 0; index < activationSchedule.controls.length; index++) {
           const element = activationSchedule.controls[index];
           let dayvalue: any = element.get('day')?.value;
@@ -1235,7 +1247,7 @@ export class RewardruleformComponent implements OnInit {
             if (!this.isEmptyValue(result[0].startTime) && !this.isEmptyValue(result[0].endTime)) {
               element.get('endTime')?.setValue(result[0].endTime.slice(0, 5))
               element.get('startTime')?.setValue(result[0].startTime.slice(0, 5))
-              this.isAddDayWiseSchedule = true;
+              this.rewardRuleOverviewForm.get('isAddDayWiseSchedule')?.setValue(true);
             }
           }
           else {
@@ -1243,7 +1255,7 @@ export class RewardruleformComponent implements OnInit {
             this.toggleDayActive(index);
           }
         }
-        if (this.isAddDayWiseSchedule) {
+        if (this.rewardRuleOverviewForm.get('isAddDayWiseSchedule')?.value) {
           const defaultStart = '00:00';
           const defaultEnd = '23:59';
           for (let index = 0; index < activationSchedule.controls.length; index++) {
@@ -1257,8 +1269,8 @@ export class RewardruleformComponent implements OnInit {
           }
         }
         if (this.editResponseData.rewardRuleRestrictions != undefined && this.editResponseData.rewardRuleRestrictions != null && this.editResponseData.rewardRuleRestrictions.length > 0) {          
-          this.restrictionchecked = true;
-          this.isAddRestriction=true;          
+          //this.restrictionchecked = true;
+          this.rewardRuleOverviewForm.get('isAddRestriction')?.setValue(true);         
           for (let index = 0; index < this.editResponseData.rewardRuleRestrictions.length; index++) {
             const element = this.editResponseData.rewardRuleRestrictions[index];
             let restrictionStartDateTime = this.getDateAndTimePart(element.restrictionStartDateTime);
@@ -1333,4 +1345,26 @@ export class RewardruleformComponent implements OnInit {
     return time24;
   }
 
+  get isAddDayWiseScheduleControl(): FormControl {
+    return this.rewardRuleOverviewForm.get('isAddDayWiseSchedule') as FormControl;
+  }
+
+  get isAddRestrictionControl(): FormControl {
+    return this.rewardRuleOverviewForm.get('isAddRestriction') as FormControl;
+  }
+  isAddDayWiseSchedule(): boolean {
+    return this.isAddDayWiseScheduleControl?.value;
+  }
+  isAddRestriction(): boolean {
+    return this.isAddRestrictionControl?.value;
+  }
+  isAddRestrictionDisable(): boolean | undefined {
+    if (this.activationSchedule.errors?.['noDayActive']) {
+      this.rewardRuleOverviewForm.get('isAddRestriction')?.disable();
+      return this.rewardRuleOverviewForm.get('isAddRestriction')?.disabled;
+    } else {
+      this.rewardRuleOverviewForm.get('isAddRestriction')?.enable();
+      return false;
+    }
+  }
 }

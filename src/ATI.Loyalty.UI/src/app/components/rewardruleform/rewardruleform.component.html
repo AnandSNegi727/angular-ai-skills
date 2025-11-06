@@ -99,13 +99,13 @@
         <div class="row" *ngIf="atLeastOneDaySelected()">
           <div class="column" style="padding-top:0px;padding-left:13px">
             <div style="display:flex">
-              <at-checkbox *ngIf="atLeastOneDaySelected()" [disabled]="false" [label]="scheduleLabel" [checked]="isAddDayWiseSchedule" [indeterminate]="false" (checkboxChange)="addDayWiseSchedule($event)"></at-checkbox>
+              <at-checkbox *ngIf="atLeastOneDaySelected()" [label]="scheduleLabel" [control]="isAddDayWiseScheduleControl" [indeterminate]="false" (checkboxChange)="addDayWiseSchedule($event)"></at-checkbox>
               <span class="info-icon scheduling-tooltip-wrapper" data-tooltip="Add Start And End Time.">
                 <span style="margin-top: 15px; font-size: 16px;" class="material-icons">info</span>
               </span>
             </div>
             
-            <div style="padding-left:3px" *ngIf="isAddDayWiseSchedule" formArrayName="activationSchedule">
+            <div style="padding-left:3px" *ngIf="isAddDayWiseSchedule()" formArrayName="activationSchedule">
               <div *ngFor="let schedule of activationSchedule.controls; let i=index">
                 <div style="display: flex; flex-direction: column; padding: 10px 10px 15px 0px;" [formGroupName]="i" *ngIf="schedule.get('isActive')?.value && isAddDayWiseSchedule">
                   <div class="scheduler-grid">
@@ -142,8 +142,8 @@
         <div class="row">
           <div class="column">
             <div style="display:flex">
-              <at-checkbox [disabled]="activationSchedule.errors?.['noDayActive']" [checked]="restrictionchecked" [label]="restrictLabel" [indeterminate]="false" (checkboxChange)="addBlackoutDays($event)"></at-checkbox>
-              <span *ngIf="isAddRestriction" class="info-icon restriction-tooltip-wrapper" data-tooltip="Dates falling out of selected active days and rule period will be greyed out.">
+              <at-checkbox [control]="isAddRestrictionControl" [label]="restrictLabel" [indeterminate]="false" (checkboxChange)="addBlackoutDays($event)"></at-checkbox>
+              <span *ngIf="isAddRestriction()" class="info-icon restriction-tooltip-wrapper" data-tooltip="Dates falling out of selected active days and rule period will be greyed out.">
                 <span style="margin-top: 15px; font-size: 16px;" class="material-icons">info</span>
               </span>
             </div>
