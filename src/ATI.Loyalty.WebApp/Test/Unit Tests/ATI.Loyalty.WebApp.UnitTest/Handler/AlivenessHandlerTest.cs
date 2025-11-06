@@ -28,7 +28,6 @@ namespace ATI.Loyalty.WebApp.UnitTest.Handler
 
             // Act
             handler.ProcessRequest(httpContext);
-
             // Assert
             Assert.AreEqual((int)HttpStatusCode.OK, httpContext.Response.StatusCode);
             StringAssert.Contains(stringWriter.ToString(), "Aliveness check successful");
