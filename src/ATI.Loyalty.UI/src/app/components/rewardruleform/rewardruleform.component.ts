@@ -1095,6 +1095,7 @@ export class RewardruleformComponent implements OnInit {
       case 'Save':
         if(this.rewardRuleOverviewForm.invalid)
         {
+          this.onSubmit();   
           this.savedAfterPopup.emit({ saved: false, isvalid: 'invalid' });
         }
         else
