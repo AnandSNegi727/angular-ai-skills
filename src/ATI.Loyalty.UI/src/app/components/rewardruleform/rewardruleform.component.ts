@@ -687,6 +687,10 @@ export class RewardruleformComponent implements OnInit {
     this.updateValueAndValidityForActivationStartEndTime(this.activationSchedule.controls[index] as FormControl);
     this.rewardRuleOverviewForm.get('activationSchedule')?.markAsTouched();
     this.rewardRuleOverviewForm.get('activationSchedule')?.markAsDirty();
+    const allActive = this.activationSchedule.controls.every(
+      (ctrl) => (ctrl as FormGroup).get('isActive')?.value === true
+    );
+    this.isAllSelected = allActive;
   }
   resetRestrictionSection() {
     this.rewardRuleRestrictions.controls.forEach((group: AbstractControl,i) => {
