@@ -1,5 +1,5 @@
 import { Component, HostListener, Input, ViewEncapsulation } from '@angular/core';
-import { PeriodicAward, Reward, RewardRule } from '../../models/rewardrule';
+import { BucketEarningReward, PeriodicAward, PreviewRewardRuleResponse, PreviewRewardRuleSingle, Reward, RewardRule } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
@@ -26,7 +26,7 @@ export class SummaryScreenComponent {
   modifiedRestrictionResult: any[] = [];
   snackbarConfig: any;
   errorSnackbarConfig: any;
-  previewerewardruledata: any;
+  previewerewardruledata: PreviewRewardRuleSingle = {} as PreviewRewardRuleSingle;
   shouldShowScheduleBlock: boolean = false;
   previewMultiplierData: any;
   previewMultiplierTierData: any[];
@@ -51,7 +51,7 @@ export class SummaryScreenComponent {
   meetanyconditionsText: string = 'Meets any of the following conditions';
   bucketEarnigRewardData: Reward;
   plainTextbucketearning: string | undefined = undefined;
-  RewardsData: Reward = {} as Reward;
+  //RewardsData: Reward = {} as Reward;
   periodicAwardData: PeriodicAward = {} as PeriodicAward;
   periodicAwardText: string = "";
   bucketViewList: any[] = [];
@@ -74,7 +74,8 @@ export class SummaryScreenComponent {
     this.previewMultiplierData = undefined;
     this.previewMultiplierTierData = [];
     this.bucketEarnigRewardData = {} as Reward;
-    this.getPreviewRewardRuleData();
+    //this.getPreviewRewardRuleData();
+    this.loadPreviewData(this.rewardRuleData.ruleId);
   }
 
   @HostListener('window:resize', ['$event'])
@@ -97,230 +98,69 @@ export class SummaryScreenComponent {
     });
   }
 
-  getPreviewRewardRuleData() {
-   this.showLoader = true;
-   this.bucketEarnigRewardData.bucketEarningReward=this.rewardRuleData.reward.bucketEarningReward
-    let urlname: string = `${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}/preview`;
+  formatTags(input: string): string {
+    return input
+      .split(',') // Split by comma to get individual tags
+      .map(tag => tag.replace(/^@/, '') // Remove '@' from start
+        .replace(/([a-z])([A-Z])/g, '$1 $2')) // Add space in camel case
+      .join(', '); // Join back with comma and space
+  }
+
+  private loadPreviewData(ruleid: number) {
+    this.showLoader = true;
+    let urlname: string = `${environment.web_marketingapi_url}rewardrule/${ruleid ?? this.rewardRuleData.ruleId}/preview`;
     this.externalService.GetAllData(urlname).subscribe({
-      next: (response: any) => {
+      next: (response: PreviewRewardRuleResponse) => {
         let responseData = response.result.single;
-        this.criteriaValueKeyValuePair = {};
-        this.criteriaData = [];
-        this.restrictionResult = [];
-        this.meetEligibilityonditionText = '';
-        this.meetCriteriaConditionText = '';
-        this.plainTextbucketearning = undefined;
+        responseData.rewards.bucketEarning = {
+          ...responseData?.rewards?.bucketEarning,
+          currencySymbol: responseData?.rewards?.bucketEarning?.currencySymbol ?? ''
+        }
         this.previewerewardruledata = responseData;
-
-        if (this.previewerewardruledata.meetAnyPreAction) {
-          this.meetEligibilityonditionText = this.meetallconditionsText;
-        }
-        else {
-          this.meetEligibilityonditionText = this.meetanyconditionsText;
-        }
-        if (this.previewerewardruledata.meetAnyRuleFormula) {
-          this.meetCriteriaConditionText = this.meetallconditionsText;
-        }
-        else {
-          this.meetCriteriaConditionText = this.meetanyconditionsText;
-        }
-        this.modifiedProperty = this.actualProperty = '';
-        this.actualProperty = this.previewerewardruledata.overviewSchedule.properties;
-        this.modifiedProperty = this.actualProperty;
-        this.windowWidth = window.innerWidth;
-        if (this.windowWidth > this.desktopWidth) {
-          this.propertylength = this.defaultDesktopMaxLength;
-        } else {
-          this.propertylength = this.defaultOtherScreenMaxLength;
-        }
-        if (this.actualProperty.length > this.propertylength) {
-          this.modifiedProperty = this.actualProperty.substring(0, this.propertylength) + "...";
-        }
-        if (this.previewerewardruledata.overviewSchedule.restrictionPeriods != undefined || this.previewerewardruledata.overviewSchedule.restrictionPeriods != null) {
-          this.previewerewardruledata.overviewSchedule.restrictionPeriods.forEach((element: any) => {
-            this.restrictionResult.push({ startDateTime: element.startDateTime, endDateTime: element.endDateTime });
-          });
-          this.modifiedRestrictionResult = this.restrictionResult;
-          if (this.restrictionResult.length > this.restrictionLength) {
-            this.modifiedRestrictionResult = this.restrictionResult.slice(0, this.restrictionLength);
-          }
-        }
-
-        //------------------set daily scheduling---------------------------
-        // const activationSchedule = this.activationSchedule;
-        const hasAnyTime = this.previewerewardruledata.overviewSchedule.dayWiseSchedules.some((day: any) =>
-          day.startTime !== null || day.endTime !== null
-        );
-
-        if (hasAnyTime) {
-          const defaultStart = '12:00 AM';
-          const defaultEnd = '11:59 PM';
-
-          this.previewerewardruledata.overviewSchedule.dayWiseSchedules.forEach((day: any) => {
-            if (day.startTime === null) {
-              day.startTime = defaultStart;
+        if (this.previewerewardruledata.rewards.rewardType == RewardRuleConstant.BUCKETEARNING) {
+          let bucketEarning: BucketEarningReward = {} as BucketEarningReward;
+          bucketEarning = this.previewerewardruledata.rewards.bucketEarning;
+          if (bucketEarning.accountName != null && bucketEarning.accountName != undefined) {
+            if (bucketEarning.variableName != null && bucketEarning.variableName != undefined) {
+              const input = bucketEarning.variableName;
+              const output = this.formatTags(input);
+              bucketEarning.varibaleDisplayName = output;
             }
-            if (day.endTime === null) {
-              day.endTime = defaultEnd;
-            }
-          });
-        }
-        this.shouldShowScheduleBlock = hasAnyTime;
-        if (this.previewerewardruledata.criterias != undefined && this.previewerewardruledata.criterias != null && this.previewerewardruledata.criterias.length > 0) {
-          this.previewerewardruledata.criterias.forEach((element: any) => {
-            if (element.criteriaComponentName === RewardRuleConstant.REWARDRULERatingType) {
-              element.criteria.forEach((element1: any) => {
-                this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 1 });
 
-                let modifiedValue = element1.criteriaValue;
-                if (modifiedValue.length > this.propertylength) {
-                  modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+            if (bucketEarning.excluding != null)
+              bucketEarning.excludeDisplayNameList = this.formatTags(bucketEarning.excluding).split(',');
+
+            let bucketwithCurrencyKeyValues: { [key: string]: [string, string, string]; } = {};
+            let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=BucketView`;
+            this.externalService.GetAllData(marketingMetaDataUrl).subscribe({
+              next: (response: any) => {
+                let getallResponse = response;
+                if (getallResponse.result.single != undefined) {
+                  getallResponse.result.single.baseBucketViewList.forEach((element: any) => {
+                    bucketwithCurrencyKeyValues[element.bucketViewDisplayName] = [element.accountType, element.currencySymbol, element.accountName];
+                  });
                 }
-                this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
-              });
-            }
-            if (element.criteriaComponentName === RewardRuleConstant.REWARDRULEGamingActivity) {
-              element.criteria.forEach((element1: any) => {
-                this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 2 });
-                let modifiedValue: string = element1.criteriaValue;
-                if (modifiedValue.length > this.propertylength) {
-                  modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
-                }
-                this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
-
-              });
-            }
-            if (element.criteriaComponentName == RewardRuleConstant.REWARDRULEFinancialSpendBehavior) {
-              element.criteria.forEach((element1: any) => {
-                this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 3 });
-
-
-                let modifiedValue = element1.criteriaValue;
-                if (modifiedValue.length > this.propertylength) {
-                  modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
-                }
-                this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
-              });
-            }
-            if (element.criteriaComponentName == RewardRuleConstant.REWARDRULERetailAndTransportationActivity) {
-              element.criteria.forEach((element1: any) => {
-                this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 4 });
-
-                let modifiedValue = element1.criteriaValue;
-                if (modifiedValue.length > this.propertylength) {
-                  modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
-                }
-                this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
-              });
-            }
-            if (element.criteriaComponentName == RewardRuleConstant.REWARDRULEPropertyAndLocationBasedTargeting) {
-              element.criteria.forEach((element1: any) => {
-                this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 5 });
-
-
-                let modifiedValue = element1.criteriaValue;
-                if (modifiedValue.length > this.propertylength) {
-                  modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
-                }
-                this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
-              });
-            }
-          });
-          this.criteriaData.sort((a, b) => a.sortorder - b.sortorder)
-        }
-        if (this.previewerewardruledata.playerEligibilities != undefined && this.previewerewardruledata.playerEligibilities
-          && this.previewerewardruledata.playerEligibilities.length > 0) {
-
-          this.previewerewardruledata.playerEligibilities.forEach((element: any) => {
-            let modifiedValue = element.eligibilityValue;
-            if (modifiedValue.length > this.propertylength) {
-              modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
-            }
-            this.criteriaValueKeyValuePair[element.eligibilityName] = [element.eligibilityValue, modifiedValue.toString().replace(/,/g, ', ')];
-          });
-        }
-
-        if (this.previewerewardruledata != undefined && this.previewerewardruledata != null && this.previewerewardruledata.rewards != undefined
-          && this.previewerewardruledata.rewards != null && this.previewerewardruledata.rewards.multiplier != undefined && this.previewerewardruledata.rewards.multiplier != null) {
-          this.previewMultiplierData = this.previewerewardruledata.rewards.multiplier.multiplierPlainText
-
-          if (this.isMultiplierTierEarningValid(this.previewerewardruledata.rewards.multiplier.multiplierTierEarning)) {
-            this.previewMultiplierTierData = this.previewerewardruledata.rewards.multiplier.multiplierTierEarning;
-          }
-        }
-        else if (this.bucketEarnigRewardData != null && this.bucketEarnigRewardData != undefined && this.bucketEarnigRewardData.bucketEarningReward != undefined
-          && this.bucketEarnigRewardData.bucketEarningReward != null && !this.bucketEarnigRewardData.bucketEarningReward.isCustomFormula) {          
-          let rewardRuleHelperInstance: RewardRuleHelper = new RewardRuleHelper();
-          let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=BucketView`;
-          this.externalService.GetAllData(marketingMetaDataUrl).subscribe({
-            next: (response: any) => {
-              let getallResponse = response;
-              if (getallResponse.result.single != undefined) {
-                let bucketView = getallResponse.result.single.baseBucketViewList.filter((x: any) => x.bucketViewDisplayName === this.rewardRuleData.reward.bucketEarningReward.accountName)
-
-                if (bucketView.length > 0) {
-                  if (bucketView[0].currencySymbol == null) {
-                    this.rewardRuleData.reward.bucketEarningReward.currencySymbol = RewardRuleConstant.POINT;
-                  }
-                  else {
-                    this.rewardRuleData.reward.bucketEarningReward.currencySymbol = bucketView[0].currencySymbol;
-                  }
-                }
-                this.rewardRuleData.reward.bucketEarningReward.varibaleDisplayName = this.rewardruleHelper.formatTags(this.rewardRuleData.reward.bucketEarningReward.variableName)
-
-                if (this.rewardRuleData.reward.bucketEarningReward.excluding != null) {
-                  const runAsync = async () => {
-                    let ratingTypeNameFromCriteria = this.criteriaValueKeyValuePair[RewardRuleConstant.REWARDRULERatingType][0]
-                    let ratingAttributeUrl: string = `${environment.web_marketingapi_url}rewardrule/ratingattributes/${ratingTypeNameFromCriteria}`
-                    const ratingAttributeData = this.externalService.GetAllData(ratingAttributeUrl);
-                    const getallResponse: any = await lastValueFrom(ratingAttributeData).catch((error: HttpErrorResponse) => {
-                      error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-                        this.authService.signout() : null;
-                    });
-                    if (getallResponse.result.single != undefined) {
-                      let ratingAttributes = getallResponse.result.single.ratingAttributes;
-                      let filterByVaraibleName = ratingAttributes.filter((item: any) => item.name === this.rewardRuleData.reward.bucketEarningReward.variableName);
-                      if (filterByVaraibleName != undefined && filterByVaraibleName != null && filterByVaraibleName.length > 0) {
-                        if (this.rewardRuleData.reward.bucketEarningReward.excluding != null) {
-                          const excludingList = this.rewardRuleData.reward.bucketEarningReward.excluding.split(',');
-                          const exclusdedis = filterByVaraibleName[0].excludedAttributes
-                            .filter((attr: any) => excludingList.includes(attr.name))
-                            .map((attr: any) => attr.displayName);
-                          this.rewardRuleData.reward.bucketEarningReward.excludeDisplayNameList = exclusdedis;
-                        }
-                      }
-                    }
-                  }
-                  runAsync().then(() => {
-                    let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(this.rewardRuleData);
-                    this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
-                  });                  
+                if (bucketwithCurrencyKeyValues[this.previewerewardruledata.rewards.bucketEarning.accountName][0] === RewardRuleConstant.MONEY) {
+                  bucketEarning.currencySymbol = bucketwithCurrencyKeyValues[bucketEarning.accountName][1];
                 }
                 else {
-                  let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(this.rewardRuleData);
-                  this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
+                  bucketEarning.currencySymbol = RewardRuleConstant.POINT;
+                }
+               // this.getRewardRuleStatus(this.previewerewardruledata?.overviewSchedule?.ruleName, ruleid);
+                this.getPreviewRewardRuleData();
+
+              },
+              error: (err: any) => {
+                this.showLoader = false;
+                if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+                  this.authService.signout();
                 }
               }
-            },
-            error: (err: any) => {
-              this.showLoader = false;
-              if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-                this.authService.signout();
-              }
-            }
-          });         
-          
-        }
-        else if (this.bucketEarnigRewardData != null && this.bucketEarnigRewardData != undefined && this.bucketEarnigRewardData.bucketEarningReward != undefined
-          && this.bucketEarnigRewardData.bucketEarningReward != null && this.bucketEarnigRewardData.bucketEarningReward.isCustomFormula) {
-          this.plainTextbucketearning = this.bucketEarnigRewardData.bucketEarningReward.customFormula.trim();
-          this.rewardRuleService.setTempData(null);
-        }
-
-        this.RewardsData = responseData?.rewards;
-        if (this.RewardsData?.periodicAward != null && this.RewardsData?.periodicAward != undefined) {
-          this.periodicAwardData = this.RewardsData?.periodicAward;
-          this.getBucketViewList();
+            });
+          }
+        } else {
+         // this.getRewardRuleStatus(this.previewerewardruledata?.overviewSchedule?.ruleName, ruleid);
+          this.getPreviewRewardRuleData();
         }
         this.showLoader = false;
       },
@@ -333,6 +173,202 @@ export class SummaryScreenComponent {
         (document.querySelector(this.errorMessageToast) as HTMLElement).click();
       }
     });
+  }
+
+  getPreviewRewardRuleData() {
+    this.criteriaValueKeyValuePair = {};
+    this.criteriaData = [];
+    this.restrictionResult = [];
+    this.meetEligibilityonditionText = '';
+    this.meetCriteriaConditionText = '';
+    this.plainTextbucketearning = undefined;
+    if (this.previewerewardruledata.meetAnyPreAction) {
+      this.meetEligibilityonditionText = this.meetallconditionsText;
+    }
+    else {
+      this.meetEligibilityonditionText = this.meetanyconditionsText;
+    }
+    if (this.previewerewardruledata.meetAnyRuleFormula) {
+      this.meetCriteriaConditionText = this.meetallconditionsText;
+    }
+    else {
+      this.meetCriteriaConditionText = this.meetanyconditionsText;
+    }
+
+    this.modifiedProperty = this.actualProperty = '';
+    this.actualProperty = this.previewerewardruledata.overviewSchedule.properties;
+    this.modifiedProperty = this.actualProperty;
+    this.windowWidth = window.innerWidth;
+    if (this.windowWidth > this.desktopWidth) {
+      this.propertylength = this.defaultDesktopMaxLength;
+    } else {
+      this.propertylength = this.defaultOtherScreenMaxLength;
+    }
+    if (this.actualProperty.length > this.propertylength) {
+      this.modifiedProperty = this.actualProperty.substring(0, this.propertylength) + "...";
+    }
+    if (this.previewerewardruledata.overviewSchedule.restrictionPeriods != undefined || this.previewerewardruledata.overviewSchedule.restrictionPeriods != null) {
+      this.previewerewardruledata.overviewSchedule.restrictionPeriods.forEach((element: any) => {
+        this.restrictionResult.push({ startDateTime: element.startDateTime, endDateTime: element.endDateTime });
+      });
+      this.modifiedRestrictionResult = this.restrictionResult;
+      if (this.restrictionResult.length > this.restrictionLength) {
+        this.modifiedRestrictionResult = this.restrictionResult.slice(0, this.restrictionLength);
+      }
+    }
+
+    //------------------set daily scheduling---------------------------
+    // const activationSchedule = this.activationSchedule;
+    const hasAnyTime = this.previewerewardruledata.overviewSchedule.dayWiseSchedules.some((day: any) =>
+      day.startTime !== null || day.endTime !== null
+    );
+
+    if (hasAnyTime) {
+      const defaultStart = '12:00 AM';
+      const defaultEnd = '11:59 PM';
+
+      this.previewerewardruledata.overviewSchedule.dayWiseSchedules.forEach((day: any) => {
+        if (day.startTime === null) {
+          day.startTime = defaultStart;
+        }
+        if (day.endTime === null) {
+          day.endTime = defaultEnd;
+        }
+      });
+    }
+    this.shouldShowScheduleBlock = hasAnyTime;
+    if (this.previewerewardruledata.criterias != undefined && this.previewerewardruledata.criterias != null && this.previewerewardruledata.criterias.length > 0) {
+      this.previewerewardruledata.criterias.forEach((element: any) => {
+        if (element.criteriaComponentName === RewardRuleConstant.REWARDRULERatingType) {
+          element.criteria.forEach((element1: any) => {
+            this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 1 });
+
+            let modifiedValue = element1.criteriaValue;
+            if (modifiedValue.length > this.propertylength) {
+              modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+            }
+            this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
+          });
+        }
+        if (element.criteriaComponentName === RewardRuleConstant.REWARDRULEGamingActivity) {
+          element.criteria.forEach((element1: any) => {
+            this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 2 });
+            let modifiedValue: string = element1.criteriaValue;
+            if (modifiedValue.length > this.propertylength) {
+              modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+            }
+            this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
+
+          });
+        }
+        if (element.criteriaComponentName == RewardRuleConstant.REWARDRULEFinancialSpendBehavior) {
+          element.criteria.forEach((element1: any) => {
+            this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 3 });
+
+
+            let modifiedValue = element1.criteriaValue;
+            if (modifiedValue.length > this.propertylength) {
+              modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+            }
+            this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
+          });
+        }
+        if (element.criteriaComponentName == RewardRuleConstant.REWARDRULERetailAndTransportationActivity) {
+          element.criteria.forEach((element1: any) => {
+            this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 4 });
+
+            let modifiedValue = element1.criteriaValue;
+            if (modifiedValue.length > this.propertylength) {
+              modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+            }
+            this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
+          });
+        }
+        if (element.criteriaComponentName == RewardRuleConstant.REWARDRULEPropertyAndLocationBasedTargeting) {
+          element.criteria.forEach((element1: any) => {
+            this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 5 });
+
+
+            let modifiedValue = element1.criteriaValue;
+            if (modifiedValue.length > this.propertylength) {
+              modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+            }
+            this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
+          });
+        }
+      });
+      this.criteriaData.sort((a, b) => a.sortorder - b.sortorder)
+    }
+    if (this.previewerewardruledata.playerEligibilities != undefined && this.previewerewardruledata.playerEligibilities
+      && this.previewerewardruledata.playerEligibilities.length > 0) {
+
+      this.previewerewardruledata.playerEligibilities.forEach((element: any) => {
+        let modifiedValue = element.eligibilityValue;
+        if (modifiedValue.length > this.propertylength) {
+          modifiedValue = modifiedValue.substring(0, this.propertylength) + "...";
+        }
+        this.criteriaValueKeyValuePair[element.eligibilityName] = [element.eligibilityValue, modifiedValue.toString().replace(/,/g, ', ')];
+      });
+    }
+
+    if (this.previewerewardruledata != undefined && this.previewerewardruledata != null && this.previewerewardruledata.rewards != undefined
+      && this.previewerewardruledata.rewards != null && this.previewerewardruledata.rewards.multiplier != undefined && this.previewerewardruledata.rewards.multiplier != null) {
+      this.previewMultiplierData = this.previewerewardruledata.rewards.multiplier.multiplierPlainText
+
+      if (this.isMultiplierTierEarningValid(this.previewerewardruledata.rewards.multiplier.multiplierTierEarning)) {
+        this.previewMultiplierTierData = this.previewerewardruledata.rewards.multiplier.multiplierTierEarning;
+      }
+    }
+    else if (this.previewerewardruledata?.rewards != null && this.previewerewardruledata?.rewards != undefined && this.previewerewardruledata?.rewards.bucketEarning != undefined
+      && this.previewerewardruledata?.rewards.bucketEarning != null && !this.previewerewardruledata?.rewards.bucketEarning.isCustomFormula) {
+      let rewardRuleHelperInstance: RewardRuleHelper = new RewardRuleHelper();
+
+      if (this.previewerewardruledata.rewards.rewardType == RewardRuleConstant.BUCKETEARNING && this.previewerewardruledata.rewards.bucketEarning.excluding != null && this.previewerewardruledata.rewards.bucketEarning.excluding.length > 0) {
+        const runAsync = async () => {
+          let ratingTypeNameFromCriteria = this.criteriaValueKeyValuePair[RewardRuleConstant.REWARDRULERatingType][0]
+          let ratingAttributeUrl: string = `${environment.web_marketingapi_url}rewardrule/ratingattributes/${ratingTypeNameFromCriteria}`
+          const ratingAttributeData = this.externalService.GetAllData(ratingAttributeUrl);
+          const getallResponse: any = await lastValueFrom(ratingAttributeData).catch((error: HttpErrorResponse) => {
+            error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
+              this.authService.signout() : null;
+          });
+          if (getallResponse.result.single != undefined) {
+            let ratingAttributes = getallResponse.result.single.ratingAttributes;
+            let filterByVaraibleName: any = ratingAttributes.filter((item: any) => item.name === this.previewerewardruledata.rewards.bucketEarning.variableName);
+            if (filterByVaraibleName != undefined && filterByVaraibleName != null && filterByVaraibleName.length > 0) {
+              if (this.previewerewardruledata.rewards.bucketEarning.excluding != null) {
+                const excludingList = this.previewerewardruledata.rewards.bucketEarning.excluding.split(',');
+                const exclusdedis = filterByVaraibleName[0].excludedAttributes
+                  .filter((attr: any) => excludingList.includes(attr.name))
+                  .map((attr: any) => attr.displayName);
+                this.previewerewardruledata.rewards.bucketEarning.excludeDisplayNameList = exclusdedis;
+              }
+            }
+          }
+        }
+        runAsync().then(() => {
+          let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(this.previewerewardruledata);
+          this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
+          this.rewardRuleService.setTempData(null);
+        });
+      }
+      else {
+        let earningPlainText = rewardRuleHelperInstance.getBucketEarningRewardPlainText(this.previewerewardruledata);
+        this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
+        this.rewardRuleService.setTempData(null);
+      }
+
+    }
+    else if (this.previewerewardruledata?.rewards != null && this.previewerewardruledata?.rewards != undefined && this.previewerewardruledata?.rewards?.bucketEarning != undefined
+      && this.previewerewardruledata?.rewards?.bucketEarning != null && this.previewerewardruledata?.rewards?.bucketEarning.isCustomFormula) {
+      this.plainTextbucketearning = this.previewerewardruledata?.rewards?.bucketEarning.customFormula.trim();
+    }
+
+    if (this.previewerewardruledata?.rewards?.periodicAward != null && this.previewerewardruledata?.rewards?.periodicAward != undefined) {
+      this.periodicAwardData = this.previewerewardruledata?.rewards?.periodicAward;
+      this.getBucketViewList();
+    }
+    this.showLoader = false;
   }
 
   viewAllProperties() {
@@ -379,5 +415,11 @@ export class SummaryScreenComponent {
         }
       }
     });
+  }
+
+  getCriteriaByEligibilityName(name: string): any {
+    if (this.criteriaValueKeyValuePair[name]?.length > 0) {
+      return this.criteriaValueKeyValuePair[name][1];
+    }
   }
 }
