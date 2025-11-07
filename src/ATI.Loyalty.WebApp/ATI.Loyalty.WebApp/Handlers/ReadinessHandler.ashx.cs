@@ -72,19 +72,10 @@ namespace ATI.Loyalty.WebApp.Handlers
                     LoggingManager.WriteError("Readiness check failed: {@HealthResult}");
                     context.Response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
                 }
-
-                LoggingManager.WriteInfo(_state.Result);
-                context.Response.Write("going well!!");
-                try
-                {
-                    context.Response.Write(Newtonsoft.Json.JsonConvert.SerializeObject(
-                         new ApiResponseModel<HealthCheckResult>(_state.Result)
-                        ));
-                }
-                catch (Exception ex)
-                {
-                    LoggingManager.WriteError(ex.ToString());
-                }
+                
+                context.Response.Write(Newtonsoft.Json.JsonConvert.SerializeObject(
+                        new ApiResponseModel<HealthCheckResult>(_state.Result)
+                ));
              
             }
             catch (Exception ex)
