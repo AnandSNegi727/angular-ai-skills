@@ -2,8 +2,10 @@
 using ATI.Loyalty.Common.Data2.BucketsApiHelper;
 using ATI.Loyalty.Common.Data2.Models;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.WebApp.Utility;
 using Serilog;
+using Serilog.Core;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -20,7 +22,7 @@ namespace ATI.Loyalty.WebApp.Handlers
     /// </summary>
     public class ReadinessHandler : IHttpHandler
     {
-        private readonly ILogger _logger;
+        private readonly ILogger _log;
         private readonly HealthCheckState _state;
         private readonly IEnumerable<IHealthChecker> _healthCheckers;
 
@@ -28,7 +30,7 @@ namespace ATI.Loyalty.WebApp.Handlers
 
         public ReadinessHandler()
         {
-            _logger = ContainerUnity.Resolve<ILogger>();
+            _log = ContainerUnity.Resolve<ILogger>();
             _healthCheckers = new List<IHealthChecker>
             {
                 ContainerUnity.Resolve<IHealthChecker>("SqlHealthChecker"),
@@ -38,6 +40,7 @@ namespace ATI.Loyalty.WebApp.Handlers
         }
 
         public void ProcessRequest(HttpContext context)
+        
         {
             try
             {
@@ -45,7 +48,7 @@ namespace ATI.Loyalty.WebApp.Handlers
 
                 if (!_state.IsEnabled)
                 {
-                    _logger.Information("Health check is disabled.");
+                    LoggingManager.WriteInfo("Health checks are disabled");
                     _state.Result = new HealthCheckResult { IsHealthy = false };
 
                     context.Response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
@@ -55,17 +58,18 @@ namespace ATI.Loyalty.WebApp.Handlers
                     return;
                 }
 
-                var manager = new HealthCheckManager(_healthCheckers.ToList(), _logger);
+                var manager = new HealthCheckManager(_healthCheckers.ToList(), _log);
                 var result = Task.Run(async () => await manager.Execute()).GetAwaiter().GetResult();
                 _state.Result = result;
 
                 if (_state.Result.IsHealthy)
                 {
+                    LoggingManager.WriteInfo("Health checks passed!");
                     context.Response.StatusCode = (int)HttpStatusCode.OK;
                 }
                 else
                 {
-                    _logger.Warning("Readiness check failed: {@HealthResult}", _state.Result);
+                    LoggingManager.WriteError("Readiness check failed: {@HealthResult}");
                     context.Response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
                 }
 
@@ -75,7 +79,7 @@ namespace ATI.Loyalty.WebApp.Handlers
             }
             catch (Exception ex)
             {
-                _logger.Error(ex, "Exception in readiness handler");
+                LoggingManager.WriteError(ex.ToString());
                 context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
                 context.Response.Write("{\"success\":false,\"error\":\"Internal Server Error\"}");
             }
