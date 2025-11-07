@@ -74,9 +74,18 @@ namespace ATI.Loyalty.WebApp.Handlers
                 }
 
                 LoggingManager.WriteInfo(_state.Result);
-                context.Response.Write(Newtonsoft.Json.JsonConvert.SerializeObject(
-                    new ApiResponseModel<HealthCheckResult>(_state.Result)
-                ));
+                context.Response.Write("going well!!");
+                try
+                {
+                    context.Response.Write(Newtonsoft.Json.JsonConvert.SerializeObject(
+                         new ApiResponseModel<HealthCheckResult>(_state.Result)
+                        ));
+                }
+                catch (Exception ex)
+                {
+                    LoggingManager.WriteError(ex.ToString());
+                }
+             
             }
             catch (Exception ex)
             {
