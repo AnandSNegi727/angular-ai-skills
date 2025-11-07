@@ -73,6 +73,7 @@ namespace ATI.Loyalty.WebApp.Handlers
                     context.Response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
                 }
 
+                LoggingManager.WriteInfo(_state.Result);
                 context.Response.Write(Newtonsoft.Json.JsonConvert.SerializeObject(
                     new ApiResponseModel<HealthCheckResult>(_state.Result)
                 ));
