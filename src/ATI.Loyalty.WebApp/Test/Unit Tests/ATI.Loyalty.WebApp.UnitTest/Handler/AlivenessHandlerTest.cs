@@ -1,5 +1,6 @@
 ﻿using ATI.Loyalty.WebApp.Handlers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -19,6 +20,9 @@ namespace ATI.Loyalty.WebApp.UnitTest.Handler
         public void ProcessRequest_ShouldReturnOk_WhenAlivenessCheckSucceeds()
         {
             // Arrange
+            var fakeLogger = new Mock<Serilog.ILogger>().Object;
+            ATI.Loyalty.Common.Container.Unity.RegisterInstance<Serilog.ILogger>(fakeLogger);
+
             var handler = new AlivenessHandler();
 
             var stringWriter = new StringWriter();

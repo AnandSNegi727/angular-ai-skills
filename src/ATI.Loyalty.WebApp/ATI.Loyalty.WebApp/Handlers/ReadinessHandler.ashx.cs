@@ -38,6 +38,7 @@ namespace ATI.Loyalty.WebApp.Handlers
         }
 
         public void ProcessRequest(HttpContext context)
+        
         {
             try
             {
@@ -55,12 +56,13 @@ namespace ATI.Loyalty.WebApp.Handlers
                     return;
                 }
 
-                var manager = new HealthCheckManager(_healthCheckers.ToList(), _logger);
+                var manager = new HealthCheckManager(_healthCheckers.ToList(),_logger);
                 var result = Task.Run(async () => await manager.Execute()).GetAwaiter().GetResult();
                 _state.Result = result;
 
                 if (_state.Result.IsHealthy)
                 {
+                    _logger.Information("Health checks passed!");
                     context.Response.StatusCode = (int)HttpStatusCode.OK;
                 }
                 else
@@ -68,10 +70,11 @@ namespace ATI.Loyalty.WebApp.Handlers
                     _logger.Warning("Readiness check failed: {@HealthResult}", _state.Result);
                     context.Response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
                 }
-
+                
                 context.Response.Write(Newtonsoft.Json.JsonConvert.SerializeObject(
-                    new ApiResponseModel<HealthCheckResult>(_state.Result)
+                        new ApiResponseModel<HealthCheckResult>(_state.Result)
                 ));
+             
             }
             catch (Exception ex)
             {

@@ -1,10 +1,13 @@
 ﻿using ATI.Loyalty.Common.Data2.Models;
+using ATI.Loyalty.Common.Shared;
 using Serilog;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
+
 
 namespace ATI.Loyalty.WebApp.Handlers
 {
@@ -17,7 +20,7 @@ namespace ATI.Loyalty.WebApp.Handlers
         public bool IsReusable => false;
         public AlivenessHandler()
         {
-            _logger = Log.ForContext<AlivenessHandler>();
+            _logger = ContainerUnity.Resolve<ILogger>();
         }
         /// <summary>
         /// Process the aliveness check request.
