@@ -8,6 +8,7 @@ export type RewardRuleListResponse = BaseResponse<RewardRuleListResult>;
 export type DynamicControlsResponse = BaseResponse<ControlsResult>;
 export type Properties = BaseResponse<PropertiesResult>;
 export type RewardRuleResponse = BaseResponse<RewardRuleResult>;
+export type PreviewRewardRuleResponse = BaseResponse<PreviewRewardRuleResult>;
 
 export interface RewardRuleListSearchFilter {
   ruleName: string;
@@ -338,4 +339,68 @@ export interface Extension {
   name: string
   type: string
   value: string
+}
+export interface PreviewRewardRuleResult {
+  modelType: string
+  single: PreviewRewardRuleSingle
+  indexedPage: any
+}
+export interface PreviewRewardRuleSingle {
+  overviewSchedule: OverviewScheduleModel;
+  meetAnyPreAction: boolean;
+  playerEligibilities: PlayerEligibilityModel[];
+  meetAnyRuleFormula: boolean;
+  criterias: RuleCriteriaModel[];
+  rewards: RewardModel;
+}
+
+export interface OverviewScheduleModel {
+  ruleName: string;
+  schedule: string;
+  properties: string;
+  activeOnDays: string;
+  dayWiseSchedules: DayWiseSchedule[];
+  restrictionPeriods: RestrictionPeriod[];
+}
+
+export interface RestrictionPeriod {
+  startDateTime: string;
+  endDateTime: string;
+}
+
+export interface DayWiseSchedule {
+  day: string;
+  startTime: string;
+  endTime: string;
+}
+
+export interface PlayerEligibilityModel {
+  eligibilityName: string;
+  eligibilityValue: string;
+}
+
+export interface RuleCriteriaModel {
+  criteriaComponentName: string;
+  criteria: CriteriaModel[];
+}
+
+export interface RewardModel {
+  rewardType: string;
+  bucketEarning: BucketEarningReward;
+  periodicAward: PeriodicAward;
+  multiplier: MultiplierModel;
+}
+
+export interface MultiplierModel {
+  multiplierPlainText: string;
+  multiplierTierEarning: MultiplierTierEarningModel[];
+}
+
+export interface MultiplierTierEarningModel {
+  tierName: string;
+  maxEarning: string;
+}
+export interface CriteriaModel {
+  criteriaName: string;
+  criteriaValue: string;
 }

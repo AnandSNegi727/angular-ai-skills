@@ -5,7 +5,7 @@ import { FormControl } from "@angular/forms";
 import { IDropdownConfig } from "@aristocrat/components/atoms/dropdown";
 import { IPaginationConfig } from "@aristocrat/components/molecules/pagination";
 import { ColumnDefinition } from "@aristocrat/components/molecules/customtable";
-import { BucketEarningReward, MultiPlierReward, PeriodicAward, RewardRule } from "../models/rewardrule";
+import { BucketEarningReward, MultiPlierReward, PeriodicAward, PreviewRewardRuleSingle } from "../models/rewardrule";
 import { IInputFieldConfig } from "@aristocrat/components/atoms/input-field";
 
 export class RewardRuleHelper {
@@ -260,12 +260,12 @@ export class RewardRuleHelper {
         return result;
     }
 
-  getBucketEarningRewardPlainText(tempData: RewardRule): string {
+  getBucketEarningRewardPlainText(tempData: PreviewRewardRuleSingle): string {
     if (tempData != null && tempData != undefined) {
       let plainText: string = '';
-      let bucketEarningrewardData: BucketEarningReward = tempData.reward.bucketEarningReward;
+      var bucketEarningrewardData: BucketEarningReward = tempData.rewards.bucketEarning;
       let ispointBucket: boolean = bucketEarningrewardData.currencySymbol === RewardRuleConstant.POINT ? true : false;
-      if (tempData.reward.bucketEarningReward.rewardApplicationMethod === RewardRuleConstant.MULTIPLIED) {
+      if (tempData.rewards.bucketEarning.rewardApplicationMethod === RewardRuleConstant.MULTIPLIED) {
         if (bucketEarningrewardData.excluding != undefined && bucketEarningrewardData.excluding.length > 0) {
           plainText = `Player earns <span class='bold-text'>${this.getMultipltext(ispointBucket)}</span> in the <span class='bold-text'>${bucketEarningrewardData.accountName}</span> Bucket equal to 
                                     <span class='bold-text'>${bucketEarningrewardData.earningValue}</span> <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> 

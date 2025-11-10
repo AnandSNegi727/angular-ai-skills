@@ -1,14 +1,14 @@
 <div class="section section-1">
 
   <div class="section-previewmaintitle">Overview & Schedule</div>
-  <div class="form-section" *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null">
+  <div class="form-section" *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata?.overviewSchedule != null">
     <div class="section-previewtitle">Rule Name</div>
     <div class="section-previewvalue">{{previewerewardruledata.overviewSchedule.ruleName}}</div>
     <div class="section-previewtitle">Schedule</div>
     <div class="section-previewvalue">{{previewerewardruledata.overviewSchedule.schedule}}</div>
     <div class="section-previewtitle">Properties</div>
     <div class="section-previewvalue">{{modifiedProperty}}</div>
-    <div *ngIf="modifiedProperty.includes('...')" class="section-previewactionlink">
+    <div *ngIf="modifiedProperty?.includes('...')" class="section-previewactionlink">
       <a href="javascript:void(0)" (click)="viewAllProperties()">
         View All
       </a>
@@ -60,7 +60,7 @@
     <div class="section-previewvalue" style="padding-top: 15px;">{{meetEligibilityonditionText}}</div>
     <div *ngFor="let item of previewerewardruledata.playerEligibilities">
       <div class="section-previewtitle">{{item.eligibilityName}}</div>
-      <div class="section-previewvalue">{{this.criteriaValueKeyValuePair[item.eligibilityName][1]}}</div>
+      <div class="section-previewvalue">{{getCriteriaByEligibilityName(item.eligibilityName)}}</div>
       <div *ngIf="item.eligibilityValue!=undefined && item.eligibilityValue!=null
            && item.eligibilityValue.length>
         getLength(item.eligibilityValue)
@@ -101,9 +101,9 @@
 
 
   <div class="form-section"
-       *ngIf="RewardsData.periodicAward != null && RewardsData.periodicAward != undefined">
+       *ngIf="previewerewardruledata?.rewards?.periodicAward != null && previewerewardruledata?.rewards?.periodicAward != undefined">
     <div class="section-previewtitle">Reward Type</div>
-    <div class="section-previewvalue">{{RewardsData.rewardType}}</div>
+    <div class="section-previewvalue">{{previewerewardruledata.rewards.rewardType}}</div>
     <div class="section-previewtitle"></div>
     <div class="section-previewvaluemultiplier" [innerHTML]="periodicAwardText">
     </div>
