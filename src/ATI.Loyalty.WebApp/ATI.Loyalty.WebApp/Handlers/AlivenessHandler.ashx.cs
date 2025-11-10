@@ -1,10 +1,13 @@
 ﻿using ATI.Loyalty.Common.Data2.Models;
 using ATI.Loyalty.Common.Shared;
+using Serilog;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
+
 
 namespace ATI.Loyalty.WebApp.Handlers
 {
@@ -13,9 +16,11 @@ namespace ATI.Loyalty.WebApp.Handlers
     /// </summary>
     public class AlivenessHandler : IHttpHandler
     {
+        private readonly ILogger _logger;
         public bool IsReusable => false;
         public AlivenessHandler()
         {
+            _logger = ContainerUnity.Resolve<ILogger>();
         }
         /// <summary>
         /// Process the aliveness check request.
@@ -26,7 +31,7 @@ namespace ATI.Loyalty.WebApp.Handlers
             context.Response.ContentType = "application/json";
             try
             {
-                LoggingManager.WriteInfo("Aliveness check successful.");
+                _logger.Information("Aliveness check successful.");
                 context.Response.StatusCode = (int)HttpStatusCode.OK;
                 context.Response.Write(Newtonsoft.Json.JsonConvert.SerializeObject(
                     new ApiResponseModel<string>("Aliveness check successful.", (int)HttpStatusCode.OK)
@@ -34,7 +39,7 @@ namespace ATI.Loyalty.WebApp.Handlers
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex.ToString());
+                _logger.Error(ex, "Exception during aliveness check");
 
                 context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
                 context.Response.ContentType = "application/json";

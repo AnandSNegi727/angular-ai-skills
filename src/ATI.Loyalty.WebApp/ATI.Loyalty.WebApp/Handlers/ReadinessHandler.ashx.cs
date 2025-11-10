@@ -20,6 +20,7 @@ namespace ATI.Loyalty.WebApp.Handlers
     /// </summary>
     public class ReadinessHandler : IHttpHandler
     {
+        private readonly ILogger _logger;
         private readonly HealthCheckState _state;
         private readonly IEnumerable<IHealthChecker> _healthCheckers;
 
@@ -27,6 +28,7 @@ namespace ATI.Loyalty.WebApp.Handlers
 
         public ReadinessHandler()
         {
+            _logger = ContainerUnity.Resolve<ILogger>();
             _healthCheckers = new List<IHealthChecker>
             {
                 ContainerUnity.Resolve<IHealthChecker>("SqlHealthChecker"),
@@ -44,7 +46,7 @@ namespace ATI.Loyalty.WebApp.Handlers
 
                 if (!_state.IsEnabled)
                 {
-                    LoggingManager.WriteInfo("Health checks are disabled");
+                    _logger.Information("Health check is disabled.");
                     _state.Result = new HealthCheckResult { IsHealthy = false };
 
                     context.Response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
@@ -54,18 +56,18 @@ namespace ATI.Loyalty.WebApp.Handlers
                     return;
                 }
 
-                var manager = new HealthCheckManager(_healthCheckers.ToList(), LoggingManagerSerilog.Log);
+                var manager = new HealthCheckManager(_healthCheckers.ToList(),_logger);
                 var result = Task.Run(async () => await manager.Execute()).GetAwaiter().GetResult();
                 _state.Result = result;
 
                 if (_state.Result.IsHealthy)
                 {
-                    LoggingManager.WriteInfo("Health checks passed!");
+                    _logger.Information("Health checks passed!");
                     context.Response.StatusCode = (int)HttpStatusCode.OK;
                 }
                 else
                 {
-                    LoggingManager.WriteWarning(_state.Result,"Readiness check failed: {@HealthResult}");
+                    _logger.Warning("Readiness check failed: {@HealthResult}", _state.Result);
                     context.Response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
                 }
                 
@@ -76,7 +78,7 @@ namespace ATI.Loyalty.WebApp.Handlers
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex.ToString(), "Exception in readiness handler");
+                _logger.Error(ex, "Exception in readiness handler");
                 context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
                 context.Response.Write("{\"success\":false,\"error\":\"Internal Server Error\"}");
             }
