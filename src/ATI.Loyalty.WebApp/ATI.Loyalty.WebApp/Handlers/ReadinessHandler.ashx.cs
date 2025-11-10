@@ -65,7 +65,7 @@ namespace ATI.Loyalty.WebApp.Handlers
                 }
                 else
                 {
-                    LoggingManager.WriteError("Readiness check failed: {@HealthResult}");
+                    LoggingManager.WriteWarning(_state.Result,"Readiness check failed: {@HealthResult}");
                     context.Response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
                 }
                 
