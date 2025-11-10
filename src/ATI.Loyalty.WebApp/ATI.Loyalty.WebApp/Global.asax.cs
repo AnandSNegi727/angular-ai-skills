@@ -32,9 +32,10 @@ namespace ATI.Loyalty.WebApp
             if (!ContainerUnity.IsRegistered<IRepositoryHelper>())
                 ContainerUnity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
 
+            Log.Logger = new LoggerConfiguration().CreateLogger();
 
             if (!ContainerUnity.IsRegistered<ILogger>())
-                ContainerUnity.RegisterInstance<ILogger>(Log.ForContext("SourceContext", "HealthCheck"));
+                ContainerUnity.RegisterInstance<ILogger>(Log.Logger);
 
             RegisterHealthCheckers(connectionString);
             getCachedObjects();
