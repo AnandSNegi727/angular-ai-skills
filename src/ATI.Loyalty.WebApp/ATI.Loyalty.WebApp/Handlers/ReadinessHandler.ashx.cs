@@ -76,7 +76,7 @@ namespace ATI.Loyalty.WebApp.Handlers
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex.ToString());
+                LoggingManager.WriteError(ex.ToString(), "Exception in readiness handler");
                 context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
                 context.Response.Write("{\"success\":false,\"error\":\"Internal Server Error\"}");
             }
