@@ -22,7 +22,6 @@ namespace ATI.Loyalty.WebApp.Handlers
     /// </summary>
     public class ReadinessHandler : IHttpHandler
     {
-        private readonly ILogger _log;
         private readonly HealthCheckState _state;
         private readonly IEnumerable<IHealthChecker> _healthCheckers;
 
@@ -30,7 +29,6 @@ namespace ATI.Loyalty.WebApp.Handlers
 
         public ReadinessHandler()
         {
-            _log = ContainerUnity.Resolve<ILogger>();
             _healthCheckers = new List<IHealthChecker>
             {
                 ContainerUnity.Resolve<IHealthChecker>("SqlHealthChecker"),
@@ -58,7 +56,7 @@ namespace ATI.Loyalty.WebApp.Handlers
                     return;
                 }
 
-                var manager = new HealthCheckManager(_healthCheckers.ToList(), _log);
+                var manager = new HealthCheckManager(_healthCheckers.ToList(), LoggingManagerSerilog.Log);
                 var result = Task.Run(async () => await manager.Execute()).GetAwaiter().GetResult();
                 _state.Result = result;
 
