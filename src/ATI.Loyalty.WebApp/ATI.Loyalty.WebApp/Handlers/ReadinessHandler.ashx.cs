@@ -2,10 +2,8 @@
 using ATI.Loyalty.Common.Data2.BucketsApiHelper;
 using ATI.Loyalty.Common.Data2.Models;
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.WebApp.Utility;
 using Serilog;
-using Serilog.Core;
 using System;
 using System.Collections.Generic;
 using System.Configuration;

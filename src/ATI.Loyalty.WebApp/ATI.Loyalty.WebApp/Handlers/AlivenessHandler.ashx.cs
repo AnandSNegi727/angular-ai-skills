@@ -1,7 +1,5 @@
 ﻿using ATI.Loyalty.Common.Data2.Models;
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Rewards.DAL;
-using Serilog;
 using System;
 using System.Collections.Generic;
 using System.Linq;
