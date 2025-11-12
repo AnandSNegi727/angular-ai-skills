@@ -278,17 +278,18 @@ namespace ATI.Loyalty.WebApp
 
         private string ConcatenateCheckBoxItems()
         {
-            string statusList = (bool)chkActive.Checked ? "6" : "";
+            string statusList = (bool)chkInvited.Checked ? "6" : "";
             statusList = (bool)chkRsvp.Checked ? statusList + ",1" : statusList;
             statusList = (bool)chkWaitlist.Checked ? statusList + ",5" : statusList;
             statusList = (bool)chkPickedUp.Checked ? statusList + ",2" : statusList;
             statusList = (bool)chkNoShow.Checked ? statusList + ",3" : statusList;
             statusList = (bool)chkCancelled.Checked ? statusList + ",4" : statusList;
+            statusList = (bool)chkAccepted.Checked ? statusList + ",7" : statusList;
+            statusList = (bool)chkDeclined.Checked ? statusList + ",8" : statusList;
             if (statusList.Length > 0 && statusList.Substring(0, 1) == ",")
                 statusList = statusList.Substring(1, statusList.Length - 1);
             return statusList;
         }
-
         private void DisplayPlayerInfo()
         {
             string strUniversalPlayerId = Convert.ToString(Session["str_UniversalPlayerID"]);
