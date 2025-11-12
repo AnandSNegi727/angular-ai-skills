@@ -90,7 +90,7 @@
 
 </asp:Content>
 <asp:Content ID="mainContent" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
-     <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
+    <uc1:Message runat="server" ID="CommonPopup" OnCancel="CommonPopup_Cancel" Visible="false" />
     <div class="row">
         <div class="col-12 col-sm-12">
             <div class="card card-outline card-info">
@@ -120,10 +120,13 @@
                                                 <div class="row form-group">
                                                     <div class="col-4 col-md-4">Events Blocks Assigned to Patron</div>
                                                     <div class="col col-md form-check">
-                                                        <asp:CheckBox ID="chkActive" runat="server" Text="Active" Checked="True" AutoPostBack="true" OnCheckedChanged="ChkStatusChanged" />
+                                                        <asp:CheckBox ID="chkInvited" runat="server" Text="Invited" Checked="True" AutoPostBack="true" OnCheckedChanged="ChkStatusChanged" />
                                                     </div>
                                                     <div class="col col-md form-check">
                                                         <asp:CheckBox ID="chkRsvp" runat="server" Text="RSVP" Checked="True" AutoPostBack="true" OnCheckedChanged="ChkStatusChanged" />
+                                                    </div>
+                                                    <div class="col col-md form-check">
+                                                        <asp:CheckBox ID="chkAccepted" runat="server" Text="Accepted" Checked="True" AutoPostBack="true" OnCheckedChanged="ChkStatusChanged" />
                                                     </div>
                                                     <div class="col col-md form-check">
                                                         <asp:CheckBox ID="chkWaitlist" runat="server" Text="Waitlist" Checked="True" AutoPostBack="true" OnCheckedChanged="ChkStatusChanged" />
@@ -136,6 +139,9 @@
                                                     </div>
                                                     <div class="col col-md form-check">
                                                         <asp:CheckBox ID="chkCancelled" runat="server" Text="Cancelled" Checked="True" AutoPostBack="true" OnCheckedChanged="ChkStatusChanged" />
+                                                    </div>
+                                                    <div class="col col-md form-check">
+                                                        <asp:CheckBox ID="chkDeclined" runat="server" Text="Declined" Checked="True" AutoPostBack="true" OnCheckedChanged="ChkStatusChanged" />
                                                     </div>
                                                 </div>
 
