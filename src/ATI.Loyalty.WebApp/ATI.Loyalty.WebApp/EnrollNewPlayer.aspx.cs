@@ -868,11 +868,10 @@ namespace ATI.Loyalty.WebApp
 
                         EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
                         EnrollmentDefaultList = manager.GetEnrollmentDefault();
-                        if (!StaticGlobalInfo.objConfigInfo.DisplayCaptureIdImage)
-                        {
-                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "hideCaptureImageBtn", "hideCaptureImageBtn();", true);
-                        }
-
+                    }
+                    if (!StaticGlobalInfo.objConfigInfo.DisplayCaptureIdImage)
+                    {
+                        ScriptManager.RegisterStartupScript(this.Page, GetType(), "hideCaptureImageBtn", "hideCaptureImageBtn();", true);
                     }
                     if (pnlSubSection.Visible)
                     {
