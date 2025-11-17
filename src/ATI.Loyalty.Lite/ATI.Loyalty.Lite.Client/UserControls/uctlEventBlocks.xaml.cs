@@ -105,12 +105,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 string statusList = string.Empty;
 
-                statusList = (bool)ShowActive.IsChecked ? "6" : "";
+                statusList = (bool)ShowInvited.IsChecked ? "6" : "";
                 statusList = (bool)ShowRSVP.IsChecked ? statusList + ",1" : statusList;
                 statusList = (bool)ShowWaitlist.IsChecked ? statusList + ",5" : statusList;
                 statusList = (bool)ShowPickedUp.IsChecked ? statusList + ",2" : statusList;
                 statusList = (bool)ShowNoShow.IsChecked ? statusList + ",3" : statusList;
                 statusList = (bool)ShowCancelled.IsChecked ? statusList + ",4" : statusList;
+                statusList = (bool)ShowAccepted.IsChecked ? statusList + ",7" : statusList;
+                statusList = (bool)ShowDeclined.IsChecked ? statusList + ",8" : statusList;
                 if (statusList.Length > 0 && statusList.Substring(0, 1) == ",")
                     statusList = statusList.Substring(1, statusList.Length - 1);
 
