@@ -7,7 +7,7 @@
              xmlns:igDP="http://infragistics.com/DataPresenter"
              xmlns:userControls="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
              mc:Ignorable="d" 
-            Height="Auto" Width="700" Loaded="UctlAddPatrontoEvent_OnLoaded" IsVisibleChanged="UserControl_IsVisibleChanged">
+            Height="Auto" Width="800" Loaded="UctlAddPatrontoEvent_OnLoaded" IsVisibleChanged="UserControl_IsVisibleChanged">
     <Grid>
         <Grid.Resources>
             <Style x:Key="ColumnColor" TargetType="ContentControl">
@@ -25,7 +25,7 @@
             </Style>
         </Grid.Resources>
         <Border Name="DialogPanel" Height="auto" Width="auto" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0">
-            <StackPanel Width="700" Height="Auto">
+            <StackPanel Width="800" Height="Auto">
                 <StackPanel>
                     <Grid Background="{DynamicResource TitleBackGroundColor}">
                         <TextBlock Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="5,0,0,0" FontWeight="Bold" >Patron Name - Player ID</TextBlock>
