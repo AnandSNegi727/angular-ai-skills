@@ -1631,22 +1631,6 @@ namespace ATI.Loyalty.WebApp
             {
                 e.Row.Items[9].CssClass = "chk-disabled";
             }
-            //if (!playerStatus.Equals("Active"))
-            //{
-            //    var cell = e.Row.Items.FindItemByKey("Name"); // column key = "Name"
-            //    if (cell != null)
-            //    {
-            //        // Access template control
-            //        var link = cell.FindControl("lnkName") as LinkButton;
-            //        if (link != null)
-            //        {
-            //            link.Enabled = false;
-            //        }
-            //    }
-
-
-            //}
-
 
         }
         #endregion

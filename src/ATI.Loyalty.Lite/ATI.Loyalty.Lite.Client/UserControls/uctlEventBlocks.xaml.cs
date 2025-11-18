@@ -24,22 +24,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             InitializeComponent();
         }
-        ///// <summary>
-        ///// The client manager
-        ///// </summary>
-        //private ClientManager _clientManager;
-
-        ///// <summary>
-        ///// Gets or sets the client manager.
-        ///// </summary>
-        ///// <value>
-        ///// The client manager.
-        ///// </value>
-        //public ClientManager ClinetManagerBLL
-        //{
-        //    get { return _clientManager; }
-        //    set { _clientManager = value; }
-        //}
+     
         private void CloseButton_OnClick(object sender, RoutedEventArgs e)
         {
             try
