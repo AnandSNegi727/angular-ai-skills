@@ -605,13 +605,14 @@ namespace BUSINESS.DAL
         /// <param name="eventScheduleBlockId"></param>
         /// <param name="Searchtext"></param>
         /// <returns></returns>
-        public List<EventScheduleWaitList> GetEventBlocksPlayerList(long eventScheduleBlockId, String Searchtext = "")
+        public List<EventScheduleWaitList> GetEventBlocksPlayerList(long eventScheduleBlockId, long propertyId, String Searchtext = "")
         {
             List<EventScheduleWaitList> objList = new List<EventScheduleWaitList>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_X_GetBlockAllocationPlayerList");
             db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleBlockId);
+            db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, propertyId);
             try
             {
                 using (var reader = db.ExecuteReader(dbCommand))
@@ -633,7 +634,8 @@ namespace BUSINESS.DAL
                             State = DataParser.GetSafeString(reader, "StateCodeDesc", string.Empty),
                             PhoneNumber = DataParser.GetSafeString(reader, "PhoneNumber", string.Empty),
                             Check = false,
-                            GroupName = DataParser.GetSafeString(reader, "GroupName", string.Empty)
+                            GroupName = DataParser.GetSafeString(reader, "GroupName", string.Empty),
+                            PlayerStatus= DataParser.GetSafeString(reader, "PlayerStatus", string.Empty)
                         };
                         objList.Add(data);                        
                     }

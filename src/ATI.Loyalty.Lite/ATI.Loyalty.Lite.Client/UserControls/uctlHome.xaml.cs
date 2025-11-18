@@ -2164,18 +2164,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         Show_UserControl(UIHelper.EnrollPlayer);
                         break;
                     case "EVENTBLOCK":
-                        if (ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId) || ClientManager.IsTempPlayer(ClientManager.AccountDetails.PlayerId) || ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
-                        {
-                            App.getMessage("DAPPlDeny");
-                            UIHelper.RemoveAndLoadComponent(ModalPopUpHolderInner, UIHelper.MESSAGEBOX);
-                            ModalPopUpHolder.Visibility = Visibility.Visible;
-                            ModalPopUpHolderInner.Visibility = Visibility.Visible;
-                        }
-                        else
-                        {
+                        //if (ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId) || ClientManager.IsTempPlayer(ClientManager.AccountDetails.PlayerId) || ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
+                        //{
+                        //    App.getMessage("DAPPlDeny");
+                        //    UIHelper.RemoveAndLoadComponent(ModalPopUpHolderInner, UIHelper.MESSAGEBOX);
+                        //    ModalPopUpHolder.Visibility = Visibility.Visible;
+                        //    ModalPopUpHolderInner.Visibility = Visibility.Visible;
+                        //}
+                        //else
+                        //{
                             ClientManager.EnrollmentMode = string.Empty;
                             Show_UserControl(UIHelper.EventBlocks);
-                        }
+                       // }
                         break;
                     case TICKET_PICK_UP:
                         App.CardSwipeMode = EVENT_MANAGEMENT;

@@ -181,7 +181,8 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnView_Click(object sender, EventArgs e)
         {
-            if (!_deceased && !_tempPlayer && !_IsMergeVictim && !archived)
+            PlayerRestriction playerRestriction = PlayerRestriction(_playerId, _propertyId, Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
+            if (!playerRestriction.IsRestricted && !_deceased && !_tempPlayer && !_IsMergeVictim && !archived)
             {
                 if (eventBlockGrid.Behaviors.Selection.SelectedRows.Count > 0)
                 {
@@ -200,8 +201,7 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             else
-            {
-                var playerRestriction = new PlayerRestriction() { IsRestricted = false };
+            {                
                 ShowInactivePlayerModal(playerRestriction, _IsMergeVictim, _deceased || _tempPlayer, archived, GlobalConstants.EVENT_BLOCK_HEADER);
             }
         }

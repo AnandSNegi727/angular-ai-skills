@@ -395,7 +395,7 @@ namespace ATI.Loyalty.WebApp
                             foreach (GridRecord row in grdPatronGrid.Rows)
                             {
                                 string playerID = Convert.ToString(row.Items[0].Value);
-                                bool isSelected = Convert.ToBoolean(row.Items[8].Value);
+                                bool isSelected = Convert.ToBoolean(row.Items[9].Value);
                                 if (isSelected)
                                 {
                                     lstplayerIDs.Add(playerID);
@@ -1130,28 +1130,46 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="CommandEventArgs"/> instance containing the event data.</param>
         protected void lnkName_Command(object sender, CommandEventArgs e)
         {
-            var lnk = (LinkButton)sender;
-            _ = e.CommandName;
-            string[] one = Convert.ToString(e.CommandArgument).Split(';');
+            var lnk = (LinkButton)sender; _ = e.CommandName;
+            string[] commandArgs = Convert.ToString(e.CommandArgument).Split(';');
             Session["EventState"] = "view";
-            Session["PlayerId"] = Convert.ToString(one[0]);
+            Session["PlayerId"] = Convert.ToString(commandArgs[0]);
             Session["EventId_View"] = hdnEventID.Value.ToString();
-            Session["BlocationId"] = Convert.ToString(one[1]);
+            Session["BlocationId"] = Convert.ToString(commandArgs[1]);
             Session["Tag_ViewBlock"] = "ViewBlock";
-            Session["str_UniversalPlayerID"] = Convert.ToString(one[2]);
-            string header = lnk.Text + " - " + Convert.ToString(one[2]);
+            Session["str_UniversalPlayerID"] = Convert.ToString(commandArgs[2]);
+            string header = lnk.Text + " - " + Convert.ToString(commandArgs[2]);
             string popupHeaderTitle = header;
             string pageName = "ViewPatronDetails";
             string popupHeight = "580px";
 
-            StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+            string playerStatus = Convert.ToString(commandArgs[3]);
+            if (playerStatus.Equals("Active")) //if the status is active then popup to changes staus will apear
+            {
+                StringBuilder jsScriptBuilder = new StringBuilder();
+                jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
 
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
 
+            }
+            else // display inactive player pop up
+            {
+                string message = string.Empty;
+                if (playerStatus.IsIn("Archived", "Merge Victim", "Deceased"))
+                {
+                    message = GlobalConstants.FUNCTIONNOTALLOWED;
+                }
+                else 
+                {
+                    message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE,playerStatus);
+                }
+                message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
+                string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, Globalize(GlobalResourceKeys.ALERT_KEY), message);
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
 
-        }
+            }
+            }
 
         /// <summary>
         /// Handles the Click event of the lnkRefreshGrid control.
@@ -1608,10 +1626,27 @@ namespace ATI.Loyalty.WebApp
         protected void grdPatronGrid_OnInitializeRow(object sender, RowEventArgs e)
         {
             var status = e.Row.Items[grdPatronGrid.Columns.FromKey("AllocationStatus").Index].Value.ToString();
-            if (status == "Picked Up")
+            var playerStatus = e.Row.Items[grdPatronGrid.Columns.FromKey("PlayerStatus").Index].Value.ToString();
+            if (status == "Picked Up" || !playerStatus.Equals("Active"))
             {
-                e.Row.Items[8].CssClass = "chk-disabled";
+                e.Row.Items[9].CssClass = "chk-disabled";
             }
+            //if (!playerStatus.Equals("Active"))
+            //{
+            //    var cell = e.Row.Items.FindItemByKey("Name"); // column key = "Name"
+            //    if (cell != null)
+            //    {
+            //        // Access template control
+            //        var link = cell.FindControl("lnkName") as LinkButton;
+            //        if (link != null)
+            //        {
+            //            link.Enabled = false;
+            //        }
+            //    }
+
+
+            //}
+
 
         }
         #endregion
@@ -1643,7 +1678,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblError.Text = string.Empty;
                 List<EventScheduleWaitList> lst = new List<EventScheduleWaitList>();
-                lst = _eventBlockManager.GetEventBlocksPlayerList(eventScheduleBlockID, searchtext);
+                lst = _eventBlockManager.GetEventBlocksPlayerList(eventScheduleBlockID, Convert.ToInt64(Session["PropertyIdBasedOnEvent"]), searchtext);
 
                 grdPatronGrid.ClearDataSource();
                 Session["EventScheduleWaitList"] = null;
@@ -1895,7 +1930,7 @@ namespace ATI.Loyalty.WebApp
                         };
                         List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
                         voidRequest.Add(voidcomp);
-                        (bool isSuccess, string message, long transactionId) = BucketApiHandler.ApiAccess.VoidComp(playerId,voidRequest);
+                        (bool isSuccess, string message, long transactionId) = BucketApiHandler.ApiAccess.VoidComp(playerId, voidRequest);
 
                         if (isSuccess && string.IsNullOrEmpty(message) && !transactionId.Equals(0))
                         {
