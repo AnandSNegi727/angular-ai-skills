@@ -1156,7 +1156,7 @@ namespace ATI.Loyalty.WebApp
             else // display inactive player pop up
             {
                 string message = string.Empty;
-                if (playerStatus.IsIn("Archived", "Merge Victim", "Deceased"))
+                if (playerStatus.IsIn("Archived", "Merge Victim", "Deceased"))  // these values are same as they are in DB
                 {
                     message = GlobalConstants.FUNCTIONNOTALLOWED;
                 }
