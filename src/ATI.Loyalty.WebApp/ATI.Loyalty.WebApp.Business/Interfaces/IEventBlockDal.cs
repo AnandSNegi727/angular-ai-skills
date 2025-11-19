@@ -181,6 +181,6 @@ namespace BUSINESS.Interfaces
         /// <param name="eventScheduleBlockId"></param>
         /// <param name="Searchtext"></param>
         /// <returns></returns>
-        List<EventScheduleWaitList> GetEventBlocksPlayerList(long eventScheduleBlockId, String Searchtext = "");
+        List<EventScheduleWaitList> GetEventBlocksPlayerList(long eventScheduleBlockId, long propertyId,String Searchtext = "");
     }
 }

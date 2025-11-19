@@ -903,7 +903,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_LINKPLAYER);
                     LinkPlayerStackPanel.Visibility = function != null ? Visibility.Visible : Visibility.Collapsed;
 
-                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper().IsIn(SC_ARCHIVEPLAYER , SC_DONOTARCHIVE));
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper().IsIn(SC_ARCHIVEPLAYER, SC_DONOTARCHIVE));
                     ArchivePlayerStatusStackPanel.Visibility = function != null ? Visibility.Visible : System.Windows.Visibility.Collapsed;
 
                     function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_PLAYERHISTORY);
@@ -2164,18 +2164,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         Show_UserControl(UIHelper.EnrollPlayer);
                         break;
                     case "EVENTBLOCK":
-                        if (ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId) || ClientManager.IsTempPlayer(ClientManager.AccountDetails.PlayerId) || ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
-                        {
-                            App.getMessage("DAPPlDeny");
-                            UIHelper.RemoveAndLoadComponent(ModalPopUpHolderInner, UIHelper.MESSAGEBOX);
-                            ModalPopUpHolder.Visibility = Visibility.Visible;
-                            ModalPopUpHolderInner.Visibility = Visibility.Visible;
-                        }
-                        else
-                        {
-                            ClientManager.EnrollmentMode = string.Empty;
-                            Show_UserControl(UIHelper.EventBlocks);
-                        }
+                        ClientManager.EnrollmentMode = string.Empty;
+                        Show_UserControl(UIHelper.EventBlocks);
                         break;
                     case TICKET_PICK_UP:
                         App.CardSwipeMode = EVENT_MANAGEMENT;
@@ -2725,7 +2715,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 btnGe.Visibility = _participationFlags.Any(x => x.IsEarner.HasValue && x.IsEarner.Value) ? Visibility.Visible : Visibility.Collapsed;
 
                 _bucketbalanceExpiration = _clientManager.GetBucketBalanceExpirationByPlayerId(PlayerID);
-                btnBE.Visibility = _bucketbalanceExpiration.Any()? Visibility.Visible : Visibility.Collapsed;               
+                btnBE.Visibility = _bucketbalanceExpiration.Any() ? Visibility.Visible : Visibility.Collapsed;
 
 
                 if (isFirstSearch)

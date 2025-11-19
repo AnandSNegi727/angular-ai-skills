@@ -177,8 +177,11 @@ namespace Entity
         public string TierName { get; set; }
         public string DateWaitList { get; set; }
         public string AllocationStatus { get; set; }
-        public bool Check { get; set; }
+    
         public string GroupName { get; set; }
+
+        public string PlayerStatus { get; set; } 
+        public bool Check { get; set; }
     }
 
     [Serializable]

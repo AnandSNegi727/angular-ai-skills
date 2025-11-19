@@ -879,10 +879,10 @@ namespace WebApp.UnitTest.Manager
         public void GetEventBlocksPlayerList_Success()
         {
             //Arrange
-            _eventBlockDal.Setup(x => x.GetEventBlocksPlayerList(It.IsAny<long>(), It.IsAny<string>())).Returns(new List<EventScheduleWaitList>() { new EventScheduleWaitList() { } });
+            _eventBlockDal.Setup(x => x.GetEventBlocksPlayerList(It.IsAny<long>(), It.IsAny<long>(),It.IsAny<string>())).Returns(new List<EventScheduleWaitList>() { new EventScheduleWaitList() { } });
 
             //Act
-            var actual = _eventBlockManager.GetEventBlocksPlayerList(ONE);
+            var actual = _eventBlockManager.GetEventBlocksPlayerList(ONE,ONE);
 
             //Assert
             Assert.IsNotNull(actual);
@@ -896,13 +896,13 @@ namespace WebApp.UnitTest.Manager
         public void GetEventBlocksPlayerList_Error()
         {
             //Arrange
-            _eventBlockDal.Setup(x => x.GetEventBlocksPlayerList(It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception(SQL_EXCEPTION));
+            _eventBlockDal.Setup(x => x.GetEventBlocksPlayerList(It.IsAny<long>(), It.IsAny<long>(),It.IsAny<string>())).Throws(new Exception(SQL_EXCEPTION));
 
             List<EventScheduleWaitList> actual = null;
             try
             {
                 //Act
-                actual = _eventBlockManager.GetEventBlocksPlayerList(ONE);
+                actual = _eventBlockManager.GetEventBlocksPlayerList(ONE,ONE);
             }
             catch (Exception ex)
             {

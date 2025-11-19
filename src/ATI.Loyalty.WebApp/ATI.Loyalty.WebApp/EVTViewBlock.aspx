@@ -38,6 +38,7 @@
         }
            .chk-disabled {
             pointer-events: none;
+                filter: grayscale(100%)
 
         }
     </style>
@@ -527,7 +528,7 @@
                                                             </ig:BoundDataField>
                                                             <ig:TemplateDataField Header-Text="Name" Key="Name" CssClass="hand BreadCrumb">
                                                                 <ItemTemplate>
-                                                                    <asp:LinkButton ID="lnkName" runat="server" Font-Underline="false" CssClass="hand BreadCrumb" Text='<%#DataBinder.Eval(Container, "DataItem.Name") %>' OnCommand="lnkName_Command" CommandArgument='<% #Eval("PlayerID") + ";" + Eval("BlockAllocationID") + ";" + Eval("UniversalPlayerID") %>  '></asp:LinkButton>
+                                                                    <asp:LinkButton ID="lnkName" runat="server" Font-Underline="false" CssClass="hand BreadCrumb" Text='<%#DataBinder.Eval(Container, "DataItem.Name") %>' OnCommand="lnkName_Command" CommandArgument='<% #Eval("PlayerID") + ";" + Eval("BlockAllocationID") + ";" + Eval("UniversalPlayerID")+";" + Eval("PlayerStatus") %>  '></asp:LinkButton>
                                                                 </ItemTemplate>
                                                             </ig:TemplateDataField>
                                                             <ig:BoundDataField DataFieldName="UniversalPlayerID" Key="UniversalPlayerID">
@@ -548,6 +549,9 @@
                                                             <ig:BoundDataField DataFieldName="GroupName" Key="GroupName" CssClass="displayNone"> 
                                                                 <Header Text="Group Name" CssClass="displayNone"></Header>
                                                             </ig:BoundDataField>
+                                                             <ig:bounddatafield datafieldname="PlayerStatus" key="PlayerStatus">
+                                                                <header text="Player Status"></header>
+                                                            </ig:bounddatafield>
                                                             <ig:BoundCheckBoxField  Key="Check" Header-Text="<input type='checkbox' Style='margin-left:-5px;' onchange='headerCheckedChangedHandlerPatron(this);'"
                                                                 CssClass="wdgEditBlockCheck" />
                                                            </Columns>
@@ -561,7 +565,8 @@
                                                                             <ig:EditingColumnSetting ColumnKey="PhoneNumber" ReadOnly="true" />
                                                                             <ig:EditingColumnSetting ColumnKey="City" ReadOnly="true" />
                                                                             <ig:EditingColumnSetting ColumnKey="State" ReadOnly="true" />
-                                                                            <ig:EditingColumnSetting ColumnKey="AllocationStatus" ReadOnly="true" />
+                                                                            <ig:EditingColumnSetting ColumnKey="AllocationStatus" ReadOnly="true" />                                                                           
+                                                                            <ig:EditingColumnSetting columnkey="PlayerStatus" readonly="true" />
                                                                         </ColumnSettings>
                                                                     </ig:CellEditing>
                                                                 </Behaviors>
