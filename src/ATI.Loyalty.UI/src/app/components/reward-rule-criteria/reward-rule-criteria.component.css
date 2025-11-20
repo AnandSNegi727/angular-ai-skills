@@ -169,3 +169,12 @@
   .criteria-fixed-buttons .outline-save-button .btn-medium:hover {
     background-color: #5577FF;
   }
+
+
+.criteria-container2 .trip-msg {
+  font-size: 10px;
+  color: #EF0000;
+  font-weight: 400;
+  margin-top: 2px;
+  font-family: Plus Jakarta Sans !important;
+}

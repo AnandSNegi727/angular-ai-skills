@@ -1180,7 +1180,8 @@ export class RewardRuleEligibilityComponent {
         break;
       case 'Save':        
         if (this.eligibilityForm.invalid) {
-          this.isStepperClick=undefined;
+          this.isStepperClick = undefined;
+          this.eligibilityForm.markAllAsTouched();
           this.savedAfterPopup.emit({ saved: false, isvalid: 'invalid' });
         } else {
           this.submitEligibilityForm(false, true);
@@ -1208,15 +1209,33 @@ export class RewardRuleEligibilityComponent {
   }
 
   public checkDirtyAndConfirmNavigation() {
-    if (this.eligibilityForm.dirty && this.eligibilityForm.touched) {
+    const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
+    if (hasUnsavedChanges || this.eligibilityForm.touched) {
       (document.querySelector('#eligibility-back-button-modal button') as HTMLElement).click();
-      this.isStepperClick=true;
+      this.isStepperClick = true;
       this.confirmNavigation.emit(false);
       return false;
     } else {
       this.confirmNavigation.emit(true);
       return true;
     }
+  }
+
+  private hasVisibleDirtyOrInvalidControls(): boolean {
+    for (let displayName of this.selectedDisplayNames) {
+      const group = this.groupedEligibilityDetails.find(g => g.displayName === displayName);
+      if (!group) {
+        continue;
+      }
+      for (let controlItem of group.controls) {
+        const control = this.eligibilityForm.get(controlItem.controlName);
+        const isVisible = this.shouldShowControl(displayName, controlItem.controlName, controlItem.controlType);
+        if (control && isVisible && (control.dirty || control.invalid)) {
+          return true;
+        }
+      }
+    }
+    return false;
   }
   
   async editModeProcessInEligibilityForm() {
