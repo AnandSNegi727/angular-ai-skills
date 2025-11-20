@@ -450,8 +450,7 @@ export class RewardRuleCriteriaComponent {
 
           if (control) {
             if (willBeVisible) {
-              if (!this.rewardRuleService.isEditOrCopyModeEnable())
-                control.reset();
+              control.reset();
               control.clearValidators();
               control.setErrors(null);
 
@@ -466,15 +465,29 @@ export class RewardRuleCriteriaComponent {
                   Validators.required,
                   this.dateRangeValidator(RewardRuleConstant.MINDATE, RewardRuleConstant.MAXDATE)
                 ]);
-              } else if (controlItem.controlType === 'TextBox') {
+              } else if (controlItem.controlType === 'TextBox' && controlItem.dataType == 'Decimal') {
+                var validators: ValidatorFn[] = [];
+                if (selectedOperator == "=" || selectedOperator == "<" || selectedOperator == "in between") {
+                  validators = [Validators.required, Validators.min(0.0001)];
+                } else if (selectedOperator == ">") {
+                  validators = [Validators.required];
+                }
+                control.setValidators(validators);
+              } else if (controlItem.controlType === 'TextBox' && controlItem.dataType == 'Int') {
+                var validators: ValidatorFn[] = [];
+                if (selectedOperator == "=" || selectedOperator == "<" || selectedOperator == "in between") {
+                  validators = [Validators.required, Validators.min(1)];
+                } else if (selectedOperator == ">") {
+                  validators = [Validators.required];
+                }
+                control.setValidators(validators);
+              } else if (controlItem.controlType === 'TextBox' && controlItem.dataType == 'String') {
                 const validators = [Validators.required];
                 control.setValidators(validators);
               }
-
               control.updateValueAndValidity();
             } else {
-              if (!this.rewardRuleService.isEditOrCopyModeEnable())
-                control.reset();
+              control.reset();
               control.clearValidators();
               control.setErrors(null);
               control.updateValueAndValidity();
@@ -756,43 +769,44 @@ export class RewardRuleCriteriaComponent {
   enforcePositiveIntegerRule(controlName: any, event: any): void {
     let value = event.target.value;
     value = value.replace(/[^0-9]/g, '');
-    const numericValue = parseInt(value, 10);
-    if (!isNaN(numericValue) && numericValue > 0 && numericValue < 1000000000) {
-      event.target.value = numericValue.toString();
-    } else {
-      event.target.value = '';
+    if (value.length > 1) {
+      value = value.replace(/^0+/, '');
     }
+    value = value.substring(0, 9);
+    event.target.value = value;
     if (controlName && this.categoryForm.controls[controlName]) {
-      this.categoryForm.controls[controlName].setValue(event.target.value, { emitEvent: false });
+      const numericValue = value === '' ? null : Number(value);
+      this.categoryForm.controls[controlName].setValue(numericValue, { emitEvent: false });
     }
   }
+
 
   enforceDecimalRule(controlName: any, event: any): void {
     let value = event.target.value;
     value = value.replace(/[^0-9.]/g, '');
-    const parts = value.split('.');
-
-    let integerPart = parts[0] || '';
-    let decimalPart = parts[1] || '';
-
-    integerPart = integerPart.substring(0, 10);
-
+    const dotCount = (value.match(/\./g) || []).length;
+    if (dotCount > 1) {
+      const firstDot = value.indexOf('.');
+      value =
+        value.substring(0, firstDot + 1) +
+        value.substring(firstDot + 1).replace(/\./g, '');
+    }
+    let parts = value.split('.');
+    let intPart = parts[0] || '';
+    let decPart = parts[1] || '';
+    intPart = intPart.substring(0, 9);
     if (parts.length > 1) {
-      decimalPart = decimalPart.substring(0, 4);
-      value = integerPart + '.' + decimalPart;
+      decPart = decPart.substring(0, 4);
+      value = intPart + '.' + decPart;
     } else {
-      value = integerPart;
+      value = intPart;
     }
+    event.target.value = value;
 
-    const numericValue = parseFloat(value);
-    if (!isNaN(numericValue) && numericValue === 0 && /^0*\.?0*$/.test(value)) {
-      value = '';
-      event.target.value = '';
-    } else {
-      event.target.value = value;
-    }
     if (controlName && this.categoryForm.controls[controlName]) {
-      this.categoryForm.controls[controlName].setValue(value, { emitEvent: false });
+      this.categoryForm.controls[controlName].setValue(value, {
+        emitEvent: false,
+      });
     }
   }
 

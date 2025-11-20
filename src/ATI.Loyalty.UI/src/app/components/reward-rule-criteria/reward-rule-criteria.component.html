@@ -73,11 +73,14 @@
                                         id="custom-input-field"
                                         [ngClass]="{
                                           'invalid-border': control.config.control.touched &&
-                                          (control.config.control.hasError('required') || categoryForm.errors?.['numericOrderInvalid_' + group.displayName])
+                                          (control.config.control.hasError('required') || control.config.control?.errors?.min || categoryForm.errors?.['numericOrderInvalid_' + group.displayName])
                                           }"
                                         class="criteria-margin"
                                         [config]="control.config">
                         </at-input-field>
+                        <div class="trip-msg" *ngIf="control.config.control?.errors?.min && (control.config.control.touched || control.config.control.dirty)">
+                          {{displayName}} must be greater than or equal to {{control.dataType == 'Decimal' ? '0.0001' : '1'}}
+                        </div>
                       </div>
                       <div *ngIf="control.controlType === 'DropDown'"
                            [ngClass]="getColumnClass(control.displayName, control.controlType)"
