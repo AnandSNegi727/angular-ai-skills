@@ -6,7 +6,8 @@ using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.Enums.Bucket;
 using ATI.Loyalty.WebApp.App_Constants;
-using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using Newtonsoft.Json;
 using System;
@@ -14,7 +15,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Linq;
-using System.Reflection;
+using System.Web;
 using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp.Utils
@@ -624,6 +625,45 @@ namespace ATI.Loyalty.WebApp.Utils
         public static bool IsIDSLoginEnabled()
         {
             return ConfigurationManager.AppSettings["IsIDSLoginEnabled"] == "Y" ? true : false;
+        }
+        public static void GetAdGroupIdHavingMaxAdjustmentLimit(int defaultBucketViewId, int bucketViewId, ConfigADGroupManager adGroupManager, ref long adGroupIdHavingMaxLimit, Dictionary<int, List<long>> adGroupBucketViewMapper)
+        {
+            decimal maxLimit = 0, maxLimitOfCurrentAdGroup = 0;
+            var adgroupsAndLimits = adGroupManager.GetADGroupAdjustmentLimits(defaultBucketViewId);
+            if (adgroupsAndLimits.Count > 0)
+            {
+                foreach (var adGroupId in adGroupBucketViewMapper[bucketViewId])
+                {
+                    if (adgroupsAndLimits.Exists(x => x.ADGroupID == adGroupId))
+                    {
+                        maxLimitOfCurrentAdGroup = adgroupsAndLimits.Where(x => x.ADGroupID == adGroupId).FirstOrDefault().MaxAdjustment;
+                        if (maxLimitOfCurrentAdGroup > maxLimit)
+                        {
+                            adGroupIdHavingMaxLimit = adGroupId;
+                            maxLimit = maxLimitOfCurrentAdGroup;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                Loyalty.Common.Shared.LoggingManager.WriteWarning(string.Format("No adjustment limit found for defaultBucketViewId {0}", defaultBucketViewId));
+            }
+        }
+
+        public static long GetAdGroupIdTobeUsedForAdjustment(int bucketViewId, int bucketId, ConfigADGroupManager adGroupManager)
+        {
+            Dictionary<int, List<long>> adGroupBucketViewMapper = (Dictionary<int, List<long>>)HttpContext.Current.Session["BUCKETVIEWTOADGROUPSMAP"];
+            List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews();
+            extendedBucketViewList = extendedBucketViewList.Where(y => y.IsDefaultBucketView).ToList();
+            var defaultbucketView = extendedBucketViewList.Where(z => z.BucketInfo.Where(a => a.Id == bucketId).FirstOrDefault() != null).FirstOrDefault();
+
+            long adGroupIdHavingMaxLimit = adGroupBucketViewMapper[bucketViewId].FirstOrDefault(); //by default assign first ADGroupID. 
+
+            GetAdGroupIdHavingMaxAdjustmentLimit(defaultbucketView.Id, bucketViewId, adGroupManager, ref adGroupIdHavingMaxLimit, adGroupBucketViewMapper);
+
+            Loyalty.Common.Shared.LoggingManager.WriteDebug(string.Format("For adjustment, adgroupid {0}, bucketId {1}, bucketviewid {2}, defaultbucketViewId {3}", adGroupIdHavingMaxLimit, bucketId, bucketViewId, defaultbucketView.Id));
+            return adGroupIdHavingMaxLimit;
         }
     }
 }
