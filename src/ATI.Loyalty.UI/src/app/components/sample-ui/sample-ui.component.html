@@ -31,7 +31,7 @@
       </div>
 
       <div class="btn-container" *ngIf="!showcompslip">
-        <a [routerLink]="['']" id="btnDownloadError" class="downloaderrorlink" *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>
+        <a style="cursor:pointer" id="btnDownloadError" class="downloaderrorlink" *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>
         <at-button id="autoconfig-btn" type="raised" class="button-right" color="primary" size="small" (handleClick)="ImportData()">Import</at-button>
       </div>
       <div style="text-align: center; margin-top: 2%;" *ngIf="showcompslip">
