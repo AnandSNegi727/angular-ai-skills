@@ -1,5 +1,8 @@
 using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.Enums;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.BusinessLogics;
 using ATI.Loyalty.Lite.Client.Interfaces;
@@ -28,7 +31,7 @@ namespace ATI.Loyalty.Lite.Client.ViewModel
         private string _cardSwipeHeader = string.Empty;
         private string _name = string.Empty;
         private string _universalPlayerId = string.Empty;
-        private string _visibility; 
+        private string _visibility;
         private string _buttonVisibility;
         private string _ticketPickUpWindowVisibility;
         private string _successVisibility;
@@ -473,8 +476,21 @@ namespace ATI.Loyalty.Lite.Client.ViewModel
             {
                 if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EVENTBLOCKEDIT_PATRONTICKETSTATUS") != null)
                 {
+                    PlayerSearch player = GetPlayerDetails(App.UniversalPlayerId);
+                    long _playerId = Convert.ToInt64(player.PlayerId);
+                    ClientManager manager = new ClientManager();
                     EventSheduleBlock eventBlockDetail = GetEventBlockDetail(_eventScheduleBlockId);
-                    if (eventBlockDetail == null)
+                    PlayerRestriction playerRestriction = manager.GetPlayerRestriction(ClientManager.PropertyID, App.UniversalPlayerId, Restrictions.RsvpEventBlockManagementReservations, ClientManager.HasDapOverridePermissionGranted);
+
+                    if (player.IsPlayerMerged || ClientManager.CheckDeceasedFlag(_playerId) || ClientManager.IsTempPlayer(_playerId) || ClientManager.IsArchivedPlayer(_playerId))
+                    {
+                        ErrorMessage = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                    }
+                    else if (playerRestriction.IsRestricted)
+                    {
+                        ErrorMessage = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerRestriction?.ExclusionPlan?.ExclusionPlanName);
+                    }
+                    else if (eventBlockDetail == null)
                     {
                         ErrorMessage = "Player is not invited to any Event.";
                     }

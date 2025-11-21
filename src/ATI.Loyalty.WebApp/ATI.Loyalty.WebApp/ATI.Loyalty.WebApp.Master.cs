@@ -21,6 +21,11 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Business.System.Common;
+using BUSINESS.DAL;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -863,9 +868,39 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                var objPlayerManager = new PlayerManager();
+                long _playerId = Convert.ToInt64(Session["EventPlayerId"]);
+                bool deceased = objPlayerManager.PlayerDeceased(_playerId);
+                bool _tempPlayer = objPlayerManager.IsTempPlayer(_playerId);
+                MergeAccountInquiryManager objMergeInquiryMgr = new MergeAccountInquiryManager();
+                bool merged = objMergeInquiryMgr.IsPlayerMergeVictim(_playerId);
+                bool archived = false;
+
+                PlayerArchivalStatusDAL objPlayerArchivalStatus = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());
+                DataTable dtPlayerArchivalStatus = objPlayerArchivalStatus.FetchPlayerArchivalStatus(_playerId);
+                if ((dtPlayerArchivalStatus?.Rows?.Count ?? 0) > 0)
+                {
+                    archived = String.IsNullOrEmpty(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString()) ? false : Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString());
+                }
+                PlayerRestriction playerRestriction = PlayerRestriction(_playerId, Convert.ToInt64(Session[DEFAULT_PROP]), Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
+
+
                 if (!_objGroupPermission.EVENTBLOCKEDIT_PATRONTICKETSTATUS)
                 {
                     PickUpTicketsError.Text = TICKETS_PICKUP_ACCESS_DENIED;
+                }
+                else if (deceased || _tempPlayer || archived || merged || playerRestriction.IsRestricted)
+                {
+                    string message = string.Empty;
+                    if (merged || deceased || archived || _tempPlayer)
+                    {
+                        message = GlobalConstants.FUNCTIONNOTALLOWED;
+                    }
+                    else if (playerRestriction.IsRestricted)
+                    {
+                        message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerRestriction.ExclusionPlan != null ? playerRestriction.ExclusionPlan.ExclusionPlanName : string.Empty);
+                    }
+                    PickUpTicketsError.Text = message;
                 }
                 else
                 {
@@ -915,6 +950,14 @@ namespace ATI.Loyalty.WebApp
                 TicketsToPick.Focus();
             }
         }
+
+        private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
+        {
+            IExclusionManager _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
+            PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
+            return playerRestricted;
+        }
+
 
         /// <summary>
         /// Picks up tickets.
@@ -1271,7 +1314,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void lnkCloseDashboard_OnClick(object sender, EventArgs e)
-        { 
+        {
             Session["IsCloseButton"] = true;
             Response.Redirect("Home.aspx", true);
         }
