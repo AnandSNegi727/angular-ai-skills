@@ -92,7 +92,7 @@ export class ExcelService {
       this.ProcessFifthOrderData(bulkData);
     } else {
       this.showloader = false;
-      this.exhelper.SnackbarOpen(this._snackBar, 'Please choose valid file to import!');
+      this.exhelper.SnackbarOpen(this._snackBar, 'Please choose valid file to import!','error-snackbar');
     }
   }
   ExportErrorExcel() {
@@ -131,7 +131,7 @@ export class ExcelService {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequestInstance);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
-        this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!');
+        this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
       });
       if (bulkResult != undefined) {
         let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
@@ -148,7 +148,7 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!');
+      this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
     })
     if (bulkOpDetailResult != undefined && bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
@@ -195,7 +195,7 @@ export class ExcelService {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequestInstance);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
-        this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!');
+        this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
       });
       if (bulkResult != undefined) {
         let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
@@ -224,7 +224,7 @@ export class ExcelService {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequestInstance);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
-        this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!');
+        this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
       });
       if (bulkResult != undefined) {
         let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
@@ -241,7 +241,7 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!');
+      this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
     });;
     if (bulkOpDetailResult != undefined && bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
@@ -269,7 +269,7 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!');
+      this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
     });;
     if (bulkOpDetailResult != undefined && bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
@@ -311,7 +311,7 @@ export class ExcelService {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequestInstance);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
-        this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!');
+        this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
       });
       if (bulkResult != undefined) {
         let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
@@ -328,7 +328,7 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!');
+      this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
     });;
     if (bulkOpDetailResult != undefined && bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);

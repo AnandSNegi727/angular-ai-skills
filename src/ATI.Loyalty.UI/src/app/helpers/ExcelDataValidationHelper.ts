@@ -216,7 +216,7 @@ export class ExcelDataValidationHelper {
     }
   }
   SnackbarOpen(snbar: MatSnackBar, snbarMessage: string, cssclassname: string = 'custom-snackbar') {
-    snbar.open(snbarMessage, 'X', { duration: Configuiconstant.SNACKBARDEFAULTDURATION, verticalPosition: 'top', horizontalPosition: 'right', panelClass: cssclassname });
+    snbar.open(snbarMessage, 'X', { duration: Configuiconstant.SNACKBARDEFAULTDURATION, verticalPosition: 'top', horizontalPosition: 'right', panelClass: [cssclassname] });
   }
 
   AddValidationInSCountdownsheet(worksheet: Excel.Worksheet) {

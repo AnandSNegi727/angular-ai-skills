@@ -34,40 +34,6 @@
   padding-top: 26px;
 }
 
-.custom-snackbar {
-  font-size: 16px;
-  font-weight: 600;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-style: semi-bold;
-  line-height: 100%;
-  letter-spacing: 0%;
-  color: rgba(255, 255, 255, 1);
-}
-
-.success-snackbar {
-  margin-top: 70px !important;
-  margin-right: 24px !important;
-  padding: 2% 3% !important;
-  min-height: 0px !important;
-  background-color: rgb(2, 184, 2);
-}
-
-.success-with-error-snackbar {
-  margin-top: 70px !important;
-  margin-right: 24px !important;
-  padding: 2% 3% !important;
-  min-height: 0px !important;
-  background-color: rgb(248, 178, 47);
-}
-
-.mat-simple-snack-bar-content {
-  color: black;
-}
-
-.mat-simple-snackbar-action {
-  color: black;
-}
-
 
 .mat-dialog-container {
   display: block;
@@ -1171,3 +1137,103 @@ app-bucketearning .columncustomformula {
 #RewardInputFiledAmount .at-inputfield .mat-mdc-form-field-text-prefix {
   padding: 8px 16px !important;
 }
+
+#autoconfig-btn .mdc-button {
+  background: #4AA0B5 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2) !important;
+}
+.success-snackbar {
+  background-color: rgb(2, 184, 2) !important;
+  color: #fff !important;
+  font-weight: 500;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.error-snackbar {
+  background-color: #B94D45 !important;
+  color: #fff !important;
+  font-weight: 500;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.success-with-error-snackbar {
+  background-color: rgb(248, 178, 47) !important;
+  color: #fff !important;
+  font-weight: 500;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.mat-mdc-snack-bar-container.error-snackbar .mat-mdc-snackbar-surface {
+  background-color: #f44336 !important;
+  color: #000 !important;
+}
+.error-snackbar button:hover {
+  background:none !important;
+}
+.error-snackbar .mat-mdc-button .mat-mdc-button-persistent-ripple {
+  display: none !important;
+}
+.error-snackbar .mat-mdc-snack-bar-action {
+  color: #000 !important;
+  margin-right: -19px !important;
+}
+.mat-mdc-snack-bar-container.error-snackbar {
+  margin: 80px 15px 0px 0px !important;
+}
+  .mat-mdc-snack-bar-container.error-snackbar .mat-mdc-snackbar-surface {
+    height: 39px !important;
+  }
+
+.mat-mdc-snack-bar-container.success-snackbar .mat-mdc-snackbar-surface {
+  background-color: rgb(2, 184, 2) !important;
+  color: #000 !important;
+}
+
+.success-snackbar button:hover {
+  background: none !important;
+}
+
+.success-snackbar .mat-mdc-button .mat-mdc-button-persistent-ripple {
+  display: none !important;
+}
+
+.success-snackbar .mat-mdc-snack-bar-action {
+  color: #000 !important;
+  margin-right: -19px !important;
+}
+
+.mat-mdc-snack-bar-container.success-snackbar {
+  margin: 80px 15px 0px 0px !important;
+}
+
+  .mat-mdc-snack-bar-container.success-snackbar .mat-mdc-snackbar-surface {
+    height: 39px !important;
+  }
+
+.mat-mdc-snack-bar-container.success-with-error-snackbar .mat-mdc-snackbar-surface {
+  background-color: rgb(248, 178, 47) !important;
+  color: #000 !important;
+}
+
+.success-with-error-snackbar button:hover {
+  background: none !important;
+}
+
+.success-with-error-snackbar .mat-mdc-button .mat-mdc-button-persistent-ripple {
+  display: none !important;
+}
+
+.success-with-error-snackbar .mat-mdc-snack-bar-action {
+  color: #000 !important;
+  margin-right:-19px !important;
+}
+
+.mat-mdc-snack-bar-container.success-with-error-snackbar {
+  margin: 80px 15px 0px 0px !important;
+}
+
+  .mat-mdc-snack-bar-container.success-with-error-snackbar .mat-mdc-snackbar-surface {
+    height: 39px !important;
+  }
