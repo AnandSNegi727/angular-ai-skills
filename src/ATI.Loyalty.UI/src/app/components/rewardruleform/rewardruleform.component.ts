@@ -290,7 +290,9 @@ export class RewardruleformComponent implements OnInit {
       });
       const parentFields = [
         'rewardRuleStartDate',
+        'rewardRuleStartTime',
         'rewardRuleEndDate',
+        'rewardRuleEndTime'
       ];
       parentFields.forEach(field => {
         this.rewardRuleOverviewForm.get(field)?.valueChanges.subscribe(() => {
@@ -975,16 +977,21 @@ export class RewardruleformComponent implements OnInit {
       for (let d = new Date(startDt); d <= endDt; d.setDate(d.getDate() + 1)) {
         daysInRange.add(d.getDay());
       }
-
       const weekDays = this.rewardRuleOverviewForm.get('activationSchedule') as FormArray;
-
       weekDays.controls.forEach((dayGroup: AbstractControl) => {
         const weekdayName = dayGroup.get('day')?.value;
         const weekdayIndex = this.getWeekdayIndex(weekdayName);
 
         if (daysInRange.has(weekdayIndex)) {
           dayGroup.get('isDisable')?.setValue(false);
-          dayGroup.get('isActive')?.setValue(true);
+
+          if (dayGroup.get('isActive')?.value == false && isEditMode && ((startDate + ':00') != this.editResponseData.rewardRuleStartDateTime || (endDate + ':00') != this.editResponseData.rewardRuleEndDateTime)) {
+            dayGroup.get('isActive')?.setValue(false);
+          }
+          else {
+            dayGroup.get('isActive')?.setValue(true);
+          }
+          
           if (this.rewardRuleOverviewForm.get('isAddDayWiseSchedule')?.value) {
             dayGroup.get('startTime')?.setValue(dayGroup.get('startTime')?.value == "" ? "00:00" : dayGroup.get('startTime')?.value);
             dayGroup.get('endTime')?.setValue(dayGroup.get('endTime')?.value == "" ? "23:59" : dayGroup.get('endTime')?.value);
