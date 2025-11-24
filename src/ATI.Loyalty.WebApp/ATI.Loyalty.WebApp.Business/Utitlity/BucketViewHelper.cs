@@ -1,16 +1,18 @@
+using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketView;
+using Ati.Buckets.Models.TVParameters;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
+using BUSINESS.Enums;
+using Serilog;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Linq;
-using Ati.Buckets.Models.BO.BucketStore;
-using Ati.Buckets.Models.BO.BucketView;
-using BUSINESS.Enums;
-using ATI.Loyalty.Common.Data;
-using ATI.Loyalty.Common.Data.BucketsApiHelper;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Utilities;
-using Serilog;
+using System.Web;
 
 namespace BUSINESS.Utility
 {
@@ -19,8 +21,7 @@ namespace BUSINESS.Utility
         private static readonly ILogger Logger = LoggingManagerSerilog.Log;
         private static string ConnectionString { get; } = ConfigurationManager.ConnectionStrings[GlobalConstants.PennDB].ConnectionString;
 
-        private static readonly BucketPermissionDal BucketPermissionDal = new BucketPermissionDal(Logger, GlobalConstants.PennDB);
-        public static Dictionary<BucketViewInfo, long> AdGroupBucketViewMapper = new Dictionary<BucketViewInfo, long>();
+        private static readonly BucketPermissionDal BucketPermissionDal = new BucketPermissionDal(Logger, GlobalConstants.PennDB);        
 
         /// <summary>
         /// This method will filter out the PIT Bucket Views from the Input Bucket Views
@@ -193,7 +194,7 @@ namespace BUSINESS.Utility
 
         public static List<BucketViewInfo> CheckBucketViewPermission(this List<BucketViewInfo> allBucketViews, List<BucketViewInfo> bucketViews, List<long> AdGroupValue)
         {
-            AdGroupBucketViewMapper = new Dictionary<BucketViewInfo, long>();
+            var adGroupBucketViewMapper = new Dictionary<int, List<long>>();
             var permissionEnabledBucketVeiws = new List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo>();
             try
             {
@@ -201,7 +202,7 @@ namespace BUSINESS.Utility
                     .Where(b => b.IsDefaultBucketView)
                     .ToList().ToDictionary(x => x.Id, x => x.BucketInfo.First().Id);
 
-                var dictpermissionEnabledBuckets = new Dictionary<int, long>(); //bucketViewID,AdGroupId
+                var dictpermissionEnabledBuckets = new Dictionary<int, List<long>>(); //bucketViewID, all linked AdGroupIds
                 var bucketViewAdGroups = BucketPermissionDal.GetAllBucketViewAdGroup(AdGroupValue);
                 if (bucketViewAdGroups != null && dictDefaultBucketViewBuckets != null)
                 {
@@ -210,9 +211,14 @@ namespace BUSINESS.Utility
                         if (p.IsActive && dictDefaultBucketViewBuckets.ContainsKey(p.BucketViewId))
                         {
                             var bucketId = dictDefaultBucketViewBuckets[p.BucketViewId];
-                            if (!dictpermissionEnabledBuckets.ContainsKey(bucketId))
+
+                            if (dictpermissionEnabledBuckets.ContainsKey(bucketId))
                             {
-                                dictpermissionEnabledBuckets.Add(bucketId, p.AdGroupId.Value);
+                                dictpermissionEnabledBuckets[bucketId].Add(p.AdGroupId.Value);
+                            }
+                            else
+                            {
+                                dictpermissionEnabledBuckets.Add(bucketId, new List<long>() { p.AdGroupId.Value });
                             }
                         }
                     });
@@ -225,20 +231,28 @@ namespace BUSINESS.Utility
                         if (b.BucketInfo != null && b.BucketInfo.All(bi => dictpermissionEnabledBuckets.ContainsKey(bi.Id)))
                         {
                             permissionEnabledBucketVeiws.Add(b);
-                            long adGroupId = dictpermissionEnabledBuckets.Where(x => x.Key == b.BucketInfo.ToList()[0].Id)
-                            .Select(kvp => new
+
+                            if (!adGroupBucketViewMapper.ContainsKey(b.Id))
                             {
-                                k = kvp.Value,
-                            }).FirstOrDefault().k;
-                            AdGroupBucketViewMapper.Add(b, adGroupId);
+                                adGroupBucketViewMapper.Add(b.Id, dictpermissionEnabledBuckets[b.BucketInfo.ToList()[0].Id]);
+                            }
+                            else
+                            {
+                                LoggingManager.WriteWarning(string.Format("CheckBucketViewPermission: {0} is already present in dictionary, skipping it", b.Id));
+                            }
+
                         }
                     });
                 }
+
             }
             catch (Exception ex)
             {
                 Logger.Error($"CheckBucketViewPermission | CheckBucketViewPermission | {ex.Message}");
             }
+
+            HttpContext.Current.Session["BUCKETVIEWTOADGROUPSMAP"] = adGroupBucketViewMapper;
+
             return permissionEnabledBucketVeiws;
         }
 
