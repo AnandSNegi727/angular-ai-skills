@@ -290,9 +290,7 @@ export class RewardruleformComponent implements OnInit {
       });
       const parentFields = [
         'rewardRuleStartDate',
-        'rewardRuleStartTime',
         'rewardRuleEndDate',
-        'rewardRuleEndTime'
       ];
       parentFields.forEach(field => {
         this.rewardRuleOverviewForm.get(field)?.valueChanges.subscribe(() => {
