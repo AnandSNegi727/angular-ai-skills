@@ -427,7 +427,6 @@ namespace ATI.Loyalty.WebApp
         /// <returns></returns>
         private bool GetActiveDirectoryUsers(UserSessionInfo objUserSessionInfo)
         {
-
             string adsgroup = null;
             string AdGroupSites = string.Empty;
             string LoginName = string.Empty;
