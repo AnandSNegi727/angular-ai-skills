@@ -201,9 +201,11 @@
                                                                 <ig:TemplateDataField Key="EditChild" Width="12%">
                                                                     <ItemTemplate>
                                                                         <%--<asp:HiddenField runat="server" ID="hdnChild" Value='<%# Eval("BlockID") %>' />--%>
-                                                                        <asp:ImageButton ID="imgbtnDelete" runat="server" Visible='<%# Eval("FieldVisibility") %>' AlternateText="Delete" OnCommand="imgbtnDelete_Command"
-                                                                            ImageUrl="~/Images/icon-clear.png" CssClass="buttonStyles" CommandArgument='<%# Eval("EventScheduleBlockID") %>' OnClientClick="return confirm('Are you sure, you want to delete?');" />
-                                                                        <asp:HiddenField ID="hdnEventScheduleID" runat="server" Value='<%# Eval("EventScheduleBlockID")%>' />
+                                                                        <asp:ImageButton ID="imgbtnDelete" runat="server" Visible='<%# Eval("FieldVisibility") %>' AlternateText="Delete"  CommandArgument='<%# Eval("EventScheduleBlockID") %>' OnClick="imgbtnDelete_Click"
+                                                                         ImageUrl="~/Images/icon-clear.png" CssClass="buttonStyles" />
+                                                         
+                                                                         <asp:HiddenField ID="hdnEventScheduleID" runat="server" Value='<%# Eval("EventScheduleBlockID")%>' />
+                                                                       <asp:HiddenField ID="hdnPickedUpCount" runat="server" Value='<%# Eval("PickedUp")%>' />
                                                                     </ItemTemplate>
                                                                 </ig:TemplateDataField>
 
@@ -275,6 +277,57 @@
 
 <asp:HiddenField ID="hdnRedirectionEnabled" Value="1" runat="server" />
 
+                    <div id="dvConfirmPopup" class="modal fade" role="dialog">
+                    <div class="modal-dialog ">
+                        <div class="modal-content">
+                            <div class="modal-header alert-info">
+                                <h4 class="modal-title"></h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true" class="h2">&times;</span>
+                                </button>
+                            </div>
+                            <asp:UpdatePanel runat="server" ID="upAlertPopup" UpdateMode="Conditional">
+                                <ContentTemplate>
+                                    <div class="modal-body">
+                                        <div class="row align-content-center">
+                                            <asp:Label ID="lblConfirmMessage1"  Text="Confirm from aspx" runat="server" />
+                                        </div>
+                                        <div class="row pt-2" style="padding-left: 40px;">
+                                            <div class="col text-danger">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ContentTemplate>
+                            </asp:UpdatePanel>
+                            <div class="modal-footer justify-content-center">
+                                <asp:Button ID="Button1" CssClass="btn btn-secondary" runat="server"
+                                    Text="Cancel" data-dismiss="modal" OnClick="btnCancel_Click" />
+                                <asp:Button ID="btnOK" CssClass="btn btn-success" Width="70px" runat="server" OnClick="btnOK_Click" UseSubmitBehavior="False" Text="OK" />
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+  <%-- warn modal popup --%>
+  <%-- <div class="modal fade" id="warn-modal-default">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h4 class="modal-title" id="modelTitle3">Alert</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>--%>
 <script type="text/javascript">
 
     function Cancel() {
@@ -347,5 +400,14 @@
     $(document).ready(function () {
 
     });
+    function ShowConfirmPopup(title) {
+        $("#dvConfirmPopup .modal-title").html(title);
+        $("#dvConfirmPopup").modal({ backdrop: 'static', keyboard: false });
+    }
+    function CloseConfirmPopup() {
+        $('#ConfirmationPopUp').modal('hide');
+        $('body').removeClass('modal-open');
+        $('.modal-backdrop').remove();
+    }
 </script>
 

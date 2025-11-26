@@ -8529,7 +8529,9 @@
     <Content Include="App_LocalResources\ManageTripDefinition.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_LocalResources\EVTManageEventsEdit.aspx.resx" />
+    <Content Include="App_LocalResources\EVTManageEventsEdit.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\EVTManageOnetimeSchedule.aspx.resx" />
     <Content Include="App_LocalResources\EVTViewBlock.aspx.resx">
       <SubType>Designer</SubType>
@@ -8547,8 +8549,12 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\ManageBucketAwardBlackouts.aspx.resx" />
-    <Content Include="App_LocalResources\DashboardOffer.aspx.resx" />
-    <Content Include="App_LocalResources\AwardPrizeDetail.aspx.resx" />
+    <Content Include="App_LocalResources\DashboardOffer.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\AwardPrizeDetail.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\AwardsUploadEngine.aspx.resx" />
     <Content Include="App_LocalResources\AwardEventDetail.aspx.resx" />
     <Content Include="App_LocalResources\ExpirationRulesBucket.aspx.resx" />
