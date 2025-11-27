@@ -290,7 +290,7 @@
                                 <ContentTemplate>
                                     <div class="modal-body">
                                         <div class="row align-content-center">
-                                            <asp:Label ID="lblConfirmMessage1"  Text="Confirm from aspx" runat="server" />
+                                            <asp:Label ID="lblConfirmMessage1"  Text="" runat="server" />
                                         </div>
                                         <div class="row pt-2" style="padding-left: 40px;">
                                             <div class="col text-danger">
