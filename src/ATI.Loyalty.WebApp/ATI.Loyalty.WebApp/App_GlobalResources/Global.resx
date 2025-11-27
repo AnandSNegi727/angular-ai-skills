@@ -548,7 +548,7 @@
     <value>MM/dd/yyyy h:mm:ss tt</value>
   </data>
     <data name="PickedUpAlert" xml:space="preserve">
-    <value>The Event Block cannot be deleted because some tickets have already been pickedUp.</value>
+    <value>The Event Block cannot be deleted because some tickets have already been Picked Up.</value>
   </data>
 	<data name="CONFIRM_DELETE" xml:space="preserve">
     <value>Are you sure, you want to delete?</value>
